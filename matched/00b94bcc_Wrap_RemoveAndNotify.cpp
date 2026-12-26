@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the largest number of characters of the edit field with the given handle.
+// NAME: XuiEditSetTextLimit
 int __stdcall Resource_GetByHandle(int h, int* out);
 
 struct Obj {

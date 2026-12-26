@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out the size in memory of a texture level from its row length; packed formats store four rows as one.
+// NAME: Texture_GetLevelDataSize
 struct Texture {
   int format;
   char pad_4[0x1c - 4];

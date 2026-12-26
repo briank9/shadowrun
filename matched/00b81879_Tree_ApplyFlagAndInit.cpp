@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets or clears the mark 0x2000 for a tree of menu elements and sends the message 0x805 to all of them.
+// NAME: XuiElement_SetFlag2000AndTell
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

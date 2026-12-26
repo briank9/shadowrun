@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Files] Finds a package in the cache by its name and returns it with one more owner, or 0.
+// NAME: XuiPackageCache_Get
 struct Inner {
     virtual void __stdcall Release0();
 };

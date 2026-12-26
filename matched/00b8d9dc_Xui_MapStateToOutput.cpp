@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills in what an image shows: kind 2 for a brush, 1 for a scene, 0 for nothing, and the handle.
+// NAME: XuiImageSource_GetInfo
 struct XuiState {
     char pad0[0x74];
     int f74;

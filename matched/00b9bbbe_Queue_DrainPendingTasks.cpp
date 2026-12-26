@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Undoes the last change of a multi-line edit field, or a whole group of changes, moves the records to the redo list and tells the parents.
+// NAME: XuiMultilineEdit_Undo
 struct Task {
     virtual void v0(); virtual void v1();
     virtual int Process();

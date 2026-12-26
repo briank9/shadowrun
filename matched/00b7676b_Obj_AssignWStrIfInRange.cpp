@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a new font name in a text object; when a font is loaded it is exchanged first, and on failure the name stays as it was.
+// NAME: XuiFont_SetName
 // FUNCTION: 00b7676b
 int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
 void __stdcall Refcount_DecrementAndRelease(int p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the text cursor of an edit field one character to the left and scrolls when needed.
+// NAME: XuiEdit_CursorLeft
 extern int __stdcall isReady(unsigned);
 struct Object {
     unsigned handle;

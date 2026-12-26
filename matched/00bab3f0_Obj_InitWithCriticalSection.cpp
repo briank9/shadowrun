@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of the device object of the menu drawing with its texture cache; no device yet.
+// NAME: XuiRenderDevice_ctor
 extern "C" void* __cdecl memset(void*, int, unsigned);
 struct Object;
 struct Guard {

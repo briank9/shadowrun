@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies a number of wheel records.
+// NAME: CopyWheels_00b6c8b0
 struct Elem {
     char pad[0xc0];
     void Run(Elem* end);

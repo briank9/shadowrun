@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Destroys a prepared figure.
+// NAME: XuiDestroyShape
 struct Obj {
     void ReleaseMemberPointers_00ba3293();
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves one animated property on by a time step (60 frames a second); after a new start it begins at its first frame.
+// NAME: XuiTrack_Advance
 struct Anim {
     unsigned flags;
     int frame;

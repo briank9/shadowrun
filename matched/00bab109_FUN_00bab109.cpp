@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Passes the call that sets constants of the pixel shader on to the graphics device.
+// NAME: XuiRenderDevice_SetPixelShaderConstants
 // FUNCTION: 00bab109
 struct Outer { char pad_0[0xc]; void* sub; };
 struct Inner {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls the third function of every listener with one value, last one first.
+// NAME: hkCharacterProxy_fireContactPointAdded_00b59ec0
 struct ChildNode {
     virtual void v0();
     virtual void v1();

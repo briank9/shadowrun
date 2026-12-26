@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Clears a menu element from all places that store pressed elements and focus.
+// NAME: XuiPress_ForgetElement
 int __stdcall Global_Lookup(int h);
 void __stdcall Global_Release(int r);
 extern int g_handleSingle;

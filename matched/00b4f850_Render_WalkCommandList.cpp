@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Collects the places of all pointers in an object by the description of its class.
+// NAME: hkPointerCollector_CollectPointers
 // Helpers copied from the matched 00b4f740/00b4f790/00b4f7f0 shapes; /arch:SSE2 turns off their ebx/eax register arguments.
 struct hkStreamWriter;
 struct hkOstream {

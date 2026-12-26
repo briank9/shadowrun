@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a menu element with the message 3 whether a point lies on it.
+// NAME: XuiElementHitTest
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

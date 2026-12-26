@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files: corrects the member types of a class, its parents and all classes it uses.
+// NAME: hkVersion_FixMemberTypes
 // Havok versioning: like 00aa1a50, but the visited map holds flags (bit 2 = done) instead of plain presence.
 struct hkClass;
 struct hkClassMember {

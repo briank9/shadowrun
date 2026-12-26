@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives a gradient a new list of stops (colour and place) and marks its owner as changed.
+// NAME: XuiGradient_SetStops
 void* __stdcall allocate(unsigned);
 struct Pair {
     int a, b;

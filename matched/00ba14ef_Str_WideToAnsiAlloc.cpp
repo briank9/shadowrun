@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Changes a wide text to a new text in the code page of Windows; 0 when it fails.
+// NAME: XuiWideToAnsi
 #include <windows.h>
 extern void* __stdcall Allocate(unsigned);
 extern void __stdcall Free(void*);

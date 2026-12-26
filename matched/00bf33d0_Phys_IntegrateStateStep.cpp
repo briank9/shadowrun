@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Between two rounds of the solver: adds a part of the solved speeds to the sums of a body and adds gravity, or, in the last round, scales the sums.
+// NAME: hkSolver_IntegrateVelocities
 struct __declspec(align(16)) V4 {
     float x, y, z, w;
     void sub(const V4& a, const V4& b) {

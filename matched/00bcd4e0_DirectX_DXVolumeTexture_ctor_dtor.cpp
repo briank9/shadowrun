@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destructor of a volume texture object: gives its texture back to the texture manager.
+// NAME: DirectX_DXVolumeTexture_dtor
 // DirectX::DXVolumeTexture::~DXVolumeTexture (same shape as DXCubeTexture 00bcc7c0)
 struct D3DVOLUME_DESC { int Format, Type; unsigned Usage; int Pool; unsigned Width, Height, Depth; };
 struct IDirect3DVolumeTexture9 {

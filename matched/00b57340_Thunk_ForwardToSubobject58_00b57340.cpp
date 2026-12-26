@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body and applies a torque for a time (which function of the motion it is, is a guess).
+// NAME: hkRigidBody_applyTorque_00b57340
 // FUNCTION: 00b57340
 struct Sub {
     virtual void v00();

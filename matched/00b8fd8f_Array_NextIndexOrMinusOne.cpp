@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the number of the point after a given one in a closed figure, or -1.
+// NAME: XuiFigurePoints_Next
 struct Arr {
     char pad_0[8];
     int count;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Wakes one waiting thread when somebody waits and at least one of two queues has work.
+// NAME: hkJobQueue_WakeOneThread_00bda780
 // Havok thiscall (first stack arg unused): if (o->count == 0) return; if (o->a + o->b == 0) return;
 // o->count -= 1; this+0x80 sub-object ->Fn(1).
 struct Sub99 { void Fn(int v); };

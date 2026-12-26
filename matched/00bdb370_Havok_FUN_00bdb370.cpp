@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Containers] Makes a search table with texts as keys a copy of another one.
+// NAME: hkStringMap_Assign
 // FUNCTION: 0x00bdb370
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

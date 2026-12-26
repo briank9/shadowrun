@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Runs once at the start of the program: fills the table of seven small records at 01106000 with a text, an empty colour and three numbers each. What the table is for is not known.
+// NAME: Init_RenderSlotTableB
 struct WString {
     wchar_t* data;
     WString(const wchar_t* text);                     // 0x467320

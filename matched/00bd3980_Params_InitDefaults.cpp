@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Constructor of the settings of the solver that puts the feet on the ground: no joints, limits for the knee and the foot heights.
+// NAME: FootIkData_ctor
 struct V4 {
     float x, y, z, w;
     V4() {}

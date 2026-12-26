@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a text such as "a-z0-9" into a list of character ranges; an error when it is not well formed.
+// NAME: XuiCharRanges_Parse
 #include <string.h>
 #pragma intrinsic(wcslen)
 struct PairList {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0xA of a multi-line edit field: lets go of its objects and cancels text that the Windows input method is composing.
+// NAME: XuiMultilineEdit_OnDestroy
 extern void __stdcall Handle_ValidateAndFinalize(void*);
 extern void* (__stdcall *Acquire)(void*);
 extern void (__stdcall *Notify)(void*, int, int, int);

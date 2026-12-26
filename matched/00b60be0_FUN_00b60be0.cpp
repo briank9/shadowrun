@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the mass values of a closed body made of triangles; without a proper volume those of its box are taken.
+// NAME: hkInertiaTensorComputer_computeGeometryVolumeMassProperties
 // Havok hkInertiaTensorComputer::computeGeometryVolumeMassProperties (x87).
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

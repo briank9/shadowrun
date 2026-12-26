@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the first and last frame for the thumb of a slider in its state: "Normal" or "Focus", or the forms with "Disable".
+// NAME: XuiSlider_GetThumbFrames
 int __stdcall Xui_GetValueByName(int handle, const wchar_t* name, int* out);
 
 // FUNCTION: 00b8cc9a

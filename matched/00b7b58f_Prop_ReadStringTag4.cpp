@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "Volume" of a sound: sends the new number to the object as a message.
+// NAME: XuiSound_SetPropVolume
 struct TagVal { int tag; float fval; };
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

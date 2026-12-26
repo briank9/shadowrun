@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Makes a brush for a colour gradient along a line: takes the gradient texture from the cache or paints a new one of 128 points.
+// NAME: XuiLinearGradientBrush_Create
 struct IUnk {
     virtual void __stdcall v0() = 0;
     virtual void __stdcall v1() = 0;

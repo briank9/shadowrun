@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the exact class of an object: asks the register of vtables when the class has virtual functions, else returns the given class.
+// NAME: hkPackfileWriter_GetExactClass_00b4c610
 struct Ifc { virtual void s0(); virtual void s1(); virtual void s2(); virtual int Run(int a); };
 struct Mgr { unsigned char* Find(unsigned char* p); };
 

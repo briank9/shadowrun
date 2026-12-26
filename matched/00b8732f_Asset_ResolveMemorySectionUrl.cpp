@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a file by its locator, first in the variant for the present language.
+// NAME: XuiResourceOpenLocalized
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 

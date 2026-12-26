@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b50900
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Destroys a list of kept texts and frees them all.
+// NAME: hkStringPool_dtor
 
 extern char g_0195b754[];
 typedef unsigned long DWORD;

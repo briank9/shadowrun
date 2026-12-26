@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of an image presenter for a menu handle and sets the mark 8 of its element.
+// NAME: XuiImagePresenter_Create
 extern void* __stdcall Allocate(unsigned);
 extern void __stdcall Free(void*);
 struct Object2 {

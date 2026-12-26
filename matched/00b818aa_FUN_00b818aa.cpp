@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b80f6b)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Passes a value to the shape part of a figure (function 00b89e76); an error when the object is no figure.
+// NAME: XuiFigure_Forward89E76_00b818aa
 // FUNCTION: 00b818aa
 extern int g_EnableLookupName;
 void* __stdcall Lookup_ResolveHandleToValue(int h, int name);

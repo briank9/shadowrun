@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills a menu message: size, number and data block.
+// NAME: XuiMessage_InitD_00b99bbc
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

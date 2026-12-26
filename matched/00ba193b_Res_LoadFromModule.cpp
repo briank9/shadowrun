@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a resource of a program file by its locator "module,name" and returns a stream over its data.
+// NAME: XuiResourceTransport_Open
 extern "C" __declspec(dllimport) void* __stdcall FindResourceA(void* mod, const char* name, const char* type);
 extern "C" __declspec(dllimport) void* __stdcall LoadResource(void* mod, void* res);
 extern "C" __declspec(dllimport) void* __stdcall LockResource(void* h);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x801 of a multi-line edit field with a command number: 0/1 can undo/redo, 2 undo, 3 redo, 4 delete the selection, 5 cut, 6 copy, 7 paste.
+// NAME: XuiMultilineEdit_OnEditCommand
 struct Property { unsigned id; int value; };
 struct Message { int a, b, handled, d; Property *property; };
 struct Control {

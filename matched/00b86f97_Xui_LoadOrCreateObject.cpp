@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Opens a file by transport, path and part in a package: opens the package and keeps it, tells whether the contents lie in memory, and reports errors to the program.
+// NAME: XuiResourceOpen
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // FLAGS: /O1 /Oy- /Gy

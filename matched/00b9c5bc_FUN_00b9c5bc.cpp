@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Unregisters the menu classes for multi-line edit fields and input suggestions and unloads imm32.dll.
+// NAME: XuiExtended_Unregister
 extern char g_00ff283c[];
 extern char g_00ff286c[];
 extern char g_00ff2890[];

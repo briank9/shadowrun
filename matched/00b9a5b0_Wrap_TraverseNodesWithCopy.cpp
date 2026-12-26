@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts the texts of a text table into the data of a loaded menu file, with a given start of the names.
+// NAME: XuiStringTable_Apply
 struct Tmp_00b9a5b0 {
   int a;
   int b;

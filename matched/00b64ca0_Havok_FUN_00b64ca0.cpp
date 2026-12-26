@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the reading order of the float and int copies only steers the order of loads and stores; not proven to be in the original.
 // FLAGS: /O2 /Gy /fp:fast
+// DOES: [Physics] Copies atoms of a constraint block by block.
+// NAME: hkConstraintAtoms_assign_00b64ca0
 struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct HavokObj {
     unsigned short f0;

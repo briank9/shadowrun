@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] A mouse button goes down on a menu element: gives it the focus unless the menus are locked for the player or it has the focus already.
+// NAME: XuiMouse_FocusOnPress
 struct SmallRec
 {
     char pad_0[8];

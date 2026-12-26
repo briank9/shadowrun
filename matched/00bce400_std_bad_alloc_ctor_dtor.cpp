@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Creates a node of a linked list with its two neighbours and its value.
+// NAME: List_CreateNode_00bce400
 // VS2005 std::list::_Buynode(next, prev, val) with the game allocator (Mem_AllocWithTlsHeap + throw bad_alloc).
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

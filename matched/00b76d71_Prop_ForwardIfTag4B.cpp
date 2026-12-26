@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /EHsc /arch:SSE2
+// DOES: [UI] Property setter "PointSize" of a text presenter: takes a number (type 4) and exchanges the font.
+// NAME: XuiTextPresenter_SetPropPointSize
 extern int __stdcall Resource_GetByHandle(int h, void** out);
 struct Target { int SetFloat(float val); };
 struct Prop { int tag; float fval; };

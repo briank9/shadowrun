@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the size and the points of a figure from big-endian numbers of a menu file.
+// NAME: XuiFigurePoints_Read
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong)
 struct Rec { unsigned v[6]; unsigned extra; };

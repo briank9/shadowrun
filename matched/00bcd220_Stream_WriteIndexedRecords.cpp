@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Writes the levels of a volume texture with their descriptions to a stream.
+// NAME: DXVolumeTexture_Save
 struct RecA { int v[3]; };
 struct RecB { int v[7]; };
 

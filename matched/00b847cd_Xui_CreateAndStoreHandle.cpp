@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates menu objects from a loaded description, starts them when asked to and destroys everything again on an error.
+// NAME: XuiCreateObjectTree
 struct XuiData { int a; int b; unsigned flags; };
 
 void __stdcall TLS_AdjustNestingCounter(int inc);

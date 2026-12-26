@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Reports the points of all tyre marks to the memory statistics.
+// NAME: hkTyremarksInfo_calcContentStatistics
 extern const char g_name[];
 struct hkStatisticsCollector {
   virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Font] Paints a path on a bitmap: cuts the rectangle to the bitmap, collects the edges and fills the rows.
+// NAME: Rasterizer_DrawPath
 struct Emitter { int d[8]; };
 struct Surface { int f0, f4, f8, fc; };
 struct Spans { int mode; };

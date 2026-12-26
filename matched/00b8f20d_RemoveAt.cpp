@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Containers] Removes one entry (4 bytes) from a list; 0 when it does not exist.
+// NAME: XuiDwordArray_RemoveAt
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);
 struct SimpleArr { int* m_aT; int m_nSize; int RemoveAt(int nIndex); };
 // FUNCTION: 00b8f20d

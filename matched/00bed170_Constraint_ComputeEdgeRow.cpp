@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing for one motor of a chain link: target against the speeds of both bodies, damped.
+// NAME: hkPoweredChain_CalcMotorError
 // Havok x87, relative velocity for a single edge row.
 typedef float hkReal;
 struct Scalar { hkReal value; Scalar(hkReal x) : value(x) {} };

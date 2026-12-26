@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the value of a slider, kept inside its range, flashes the arrow, asks and tells the parents and shows it.
+// NAME: XuiSlider_SetValue
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" wchar_t* __cdecl _itow(int, wchar_t*, int);

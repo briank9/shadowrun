@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes a property of a menu object by its description: with its own function, or into the field by type; refuses read-only ones and wrong types.
+// NAME: XuiObject_SetPropertyByDef
 // XUI property setter: write an XUIOBJPROPERTYVALUE-style variant into an object field described by a property def.
 struct D3DXVECTOR3 {
   float x, y, z;

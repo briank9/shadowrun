@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Turns a mouse message of Windows into the message of the menus (move, press, release, double click, wheel) with button and key marks.
+// NAME: XuiMouse_TranslateMessage
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

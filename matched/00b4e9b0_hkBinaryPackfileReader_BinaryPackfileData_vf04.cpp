@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Returns the lists of names that a loaded Havok file needs and gives out.
+// NAME: hkPackfileData_getImportsExports
 // hkBinaryPackfileReader::BinaryPackfileData::vf04 (00b4e9b0)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_195b754;

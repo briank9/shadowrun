@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates a text table for the menus from the contents of a .xus file; frees it again on an error.
+// NAME: XuiStringTable_Create
 void* __stdcall Allocate(unsigned);
 void __stdcall Free(void*);
 struct Obj {

@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), __stdcall, the name is the literal Id
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the property "Id" in the data of a loaded menu element and hands out its text.
+// NAME: XuiNode_GetId
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 struct NamedEntryItem { char pad[0x10]; const wchar_t* m_name; };

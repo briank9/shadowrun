@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Forbids two sets of groups to touch; with no groups at all it sets the usual answer to no.
+// NAME: hkGroupCollisionFilter_disableCollisionGroups
 struct MemMgrPool {
     char pad_0[0x30];
     unsigned char flag;

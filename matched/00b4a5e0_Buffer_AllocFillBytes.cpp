@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Files] Fills a file up with a number of equal bytes.
+// NAME: hkStreamWriter_PadOut_00b4a5e0
 struct Buffer {
   virtual void slot0();
   virtual void slot1();

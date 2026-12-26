@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the first node of a sorted tree and makes the tree empty.
+// NAME: Map_InitHead_00bc1130
 struct Node {
   Node* next;       // +0
   Node* prev;       // +4

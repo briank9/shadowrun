@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Creates a bitmap with one bit per dot.
+// NAME: MonoBitmap_Create
 void* __stdcall Mem_AllocWithFloatConst(int size);
 
 __forceinline int AlignWidth(int bits) {

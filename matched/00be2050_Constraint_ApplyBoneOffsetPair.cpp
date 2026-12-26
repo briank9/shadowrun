@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the two solver rows that let two bodies turn only about one common axis.
+// NAME: hkSolver_Build2dAngAtom
 struct V4 {
   float x, y, z, w;
   inline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

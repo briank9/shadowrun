@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Debug] Constructor of the trace stream of Havok with an empty list.
+// NAME: hkTraceStream_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

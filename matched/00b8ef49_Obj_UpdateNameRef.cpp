@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads the texture of a nine-part picture again from its path.
+// NAME: XuiNineGrid_LoadTexture
 extern void __stdcall ReleaseValue(void*);
 extern int __stdcall BuildName(wchar_t**, void*, int);
 extern int __stdcall ResolveName(const wchar_t*, void**);

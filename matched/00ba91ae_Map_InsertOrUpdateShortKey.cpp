@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Registers a function that supplies the picture of a special character and refreshes the fonts.
+// NAME: XuiCustomGlyphs_Set
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 void* __stdcall Mem_Realloc(void* p, unsigned size);   // 0x427740

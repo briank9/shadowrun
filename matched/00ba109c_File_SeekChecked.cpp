@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Moves the read position of a file on the disk: from the start (1), from the present place (2) or from the end (4).
+// NAME: XuiFileStream_Seek
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* h, long dist, long* high, unsigned long method);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the named frames and the timeline tracks of an element from a menu file.
+// NAME: XuiFile_ReadTimelines
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
 

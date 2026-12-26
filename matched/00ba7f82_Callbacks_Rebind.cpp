@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Registers all typefaces that have a substitute again without it, when the built-in font engine is in use.
+// NAME: XuiFonts_DisableFallback
 struct Info {
     int a;
     int b;

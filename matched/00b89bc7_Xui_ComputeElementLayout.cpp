@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Places a menu element anew by its anchors after its parent has got another size (the source shows the loop over the children).
+// NAME: XuiElement_LayoutAnchored
 struct Vec3 { float x, y, z; };
 typedef void* Handle;
 struct Element {

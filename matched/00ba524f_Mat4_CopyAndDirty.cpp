@@ -1,5 +1,7 @@
 // FUNCTION: 00ba524f
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Rendering] Sets the matrix of the element to draw; passes it to the shader during a frame.
+// NAME: XuiRenderContext_SetWorldMatrix
 struct Mat4 { int d[16]; };
 struct Obj {
     int f0;

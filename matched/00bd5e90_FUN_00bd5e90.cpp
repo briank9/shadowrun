@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template emptytag)
+// DOES: [Containers] Returns an empty mark that tells the kind of an iterator; it does nothing at run time.
+// NAME: IteratorTag_Get_00bd5e90
 struct Tag {
 };
 

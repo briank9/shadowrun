@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Reports a warning of the PNG library when a warning function is set.
+// NAME: png_warning
 struct Obj {
   char pad_0[0x44];
   void (*field_44)(Obj* self, int arg);

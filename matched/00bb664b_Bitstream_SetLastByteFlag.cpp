@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Marks the last point of a path as the end of its outline.
+// NAME: GlyphPath_EndFigure
 struct Bitstream {
   int f0;
   int f4;

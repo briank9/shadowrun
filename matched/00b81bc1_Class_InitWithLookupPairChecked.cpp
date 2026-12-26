@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the range of a progress bar.
+// NAME: XuiProgressBarGetRange
 struct Entry {
   void Get_Field8And12Out(int* a, int* b);
 };

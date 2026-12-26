@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes a loaded property into a menu object; goes into nested objects and lists, and remembers the property "ClassOverride" when asked to.
+// NAME: XuiLoader_SetPropertyTree
 struct PropVal;
 void __stdcall Variant_ZeroTypeAndValue(PropVal* v);
 void __stdcall Variant_ResetHandle(PropVal* v);

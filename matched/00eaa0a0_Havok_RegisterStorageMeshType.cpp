@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // ported from sister 00eaa0e0: the ctor flag is a one-int struct passed by value (xor eax,eax; push eax)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkStorageMeshShape, so that objects of it can be finished after loading.
+// NAME: hkStorageMeshShape_RegisterType
 extern const char* g_hkStorageName;
 extern char LAB_00a58cf0[];
 extern char LAB_00a584b0[];

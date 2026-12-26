@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Writes the usual values of all members that the older class did not have.
+// NAME: hkVersionUtil_copyDefaults
 struct hkBool { char v; hkBool(bool b) : v(b) {} hkBool(const hkBool& o) : v(o.v) {} };
 struct Entry { int name; int Name() const { return name; } char pad_4[0x12 - 4]; unsigned short id; };
 struct hkStreamWriter;

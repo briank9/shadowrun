@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Breaks a text into lines for a rectangle and hands out the position where each line starts.
+// NAME: XuiFont_GetLineStarts
 void* __stdcall Mem_Alloc(unsigned size);   // 0x427700
 void __stdcall Mem_Free(void* p);           // 0x427720
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /EHsc /GS-
+// DOES: [UI] Writes a property of an object by its number after checking the number against its property table.
+// NAME: XuiPropObject_SetProperty
 struct Item {
   int f00;
   unsigned int key;

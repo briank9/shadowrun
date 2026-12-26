@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Throws out the packages whose time in the cache is over.
+// NAME: XuiPackageCache_Sweep
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 struct Entry {
     int pad[2];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Works out the measures of a special character that is a picture, by its alignment to the line.
+// NAME: XuiCustomGlyph_GetMetrics
 struct Glyph {
     short pad_0;
     unsigned short advance;

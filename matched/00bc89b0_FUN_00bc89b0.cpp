@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Math] Works out where an object is at a time from its last position and speed, at most half a second away.
+// NAME: PositionSample_Extrapolate
 struct Vec3 { float x, y, z; };
 struct Self_bc89b0 {
     char pad0[0x10];

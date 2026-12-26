@@ -1,4 +1,6 @@
 // STATUS: MATCH (family_4: no named w local - spill reload order follows symbol creation order)
+// DOES: [Image] Returns the weight of the Lanczos filter at a distance; 0 beyond its width.
+// NAME: ImageProcessing_Lanczos3_GetWeight
 #include <math.h>
 #pragma intrinsic(sin)
 

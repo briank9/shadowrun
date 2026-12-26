@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of the tyre mark of a wheel, without points.
+// NAME: hkTyremarksWheel_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

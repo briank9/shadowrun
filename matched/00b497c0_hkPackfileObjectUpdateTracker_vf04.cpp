@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Files] Lets a place point to another object and corrects the record of who points where.
+// NAME: hkPackfileObjectUpdateTracker_objectPointedBy
 extern void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
 struct EntryH {

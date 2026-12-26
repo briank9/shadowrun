@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets up a message box: title, text, up to 9 buttons with their texts and places, and the focused button.
+// NAME: XuiMessageBox_Build
 #include <string.h>
 #pragma intrinsic(wcslen)
 

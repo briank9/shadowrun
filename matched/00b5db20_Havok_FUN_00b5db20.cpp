@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports an array with 48-byte entries to the memory statistics, but only when it owns its memory.
+// NAME: hkStatistics_AddArray48_00b5db20
 struct HdrB5d {
     int d0;
     int d4;

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b6dbb0
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Shifts up or down when the engine speed leaves its range; the clutch stays pressed for a while.
+// NAME: hkVehicleDefaultTransmission_updateCurrentGear
 
 struct TransState {
     float m_00;

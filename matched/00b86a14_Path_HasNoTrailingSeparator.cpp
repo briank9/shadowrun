@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Tells whether a path is not empty and does not end with "#", "/" or a backslash.
+// NAME: XuiPath_NeedsSeparator
 extern "C" size_t __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 // FUNCTION: 00b86a14

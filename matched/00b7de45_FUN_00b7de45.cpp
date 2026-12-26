@@ -1,5 +1,7 @@
 // STATUS: MATCH (FLAGS /O1 /Gy (library region))
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the first named frame, from a given one on, that is not before the given frame; -1 when there is none.
+// NAME: XuiTimeline_FindNamedFrameFrom
 struct Elem { int a; unsigned key; int b[2]; };
 struct Table { char pad0[0x24]; Elem* items; int count; };
 // FUNCTION: 00b7de45

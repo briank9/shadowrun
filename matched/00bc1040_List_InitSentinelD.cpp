@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the first node of a sorted tree and makes the tree empty.
+// NAME: Map_InitHead_00bc1040
 // FUNCTION: 00bc1040 ?InitSentinelD@List@@QAEXXZ
 struct SNode {
     SNode* f0;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Lets the present state of a character work out the new speed from the input.
+// NAME: hkCharacterContext_update
 struct Vec4 {
     float x, y, z, w;
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the present value of one property of an element, for a transition.
+// NAME: XuiTransition_ReadProperty
 struct Variant {
   int type;
   int value;

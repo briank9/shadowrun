@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the four edges of a character of a sized font; an error is kept in the object.
+// NAME: XuiFontSurface_GetGlyphBox
 struct Key { int pad; int value; };
 int __stdcall Query(int, int, int, int*, int*, int*, int*);
 struct Obj {

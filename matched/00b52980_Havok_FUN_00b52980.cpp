@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Containers] Destroys an array whose memory came from the stack memory of the thread: gives that back, and memory from elsewhere too.
+// NAME: hkLocalArray_dtor_00b52980
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkStackMemory {

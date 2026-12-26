@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Counts up the frame number of the fonts. It also walks through all fonts without doing anything with them.
+// NAME: XuiFonts_NextFrame
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

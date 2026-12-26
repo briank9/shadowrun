@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Appends an entry of 48 bytes to a list.
+// NAME: hkArray_PushBack48_00b5da60
 struct Vector {
     float x, y, z, w;
     Vector& operator=(const Vector& other) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the empty first node (40 bytes) of a sorted tree.
+// NAME: Map_CreateHeadNode40
 // Obj_CreateDefaultDescriptor (00bc0ee0)
 extern "C" void* __cdecl f_5d7010(int a, int b);
 struct Desc {

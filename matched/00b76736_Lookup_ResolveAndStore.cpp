@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property getter "ColorWriteFlags" of a menu element: returns it as a number (type 3).
+// NAME: XuiElement_GetPropColorWriteFlags
 // FUNCTION: 00b76736
 int __stdcall Lookup_Resolve_A(int v, int* pv);
 int __stdcall Lookup_GetFlagNibbleOut(int v);

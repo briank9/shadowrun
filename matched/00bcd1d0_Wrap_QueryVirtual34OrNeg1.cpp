@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the number of levels of the volume texture, or -1 without a texture.
+// NAME: DXVolumeTexture_GetLevelCount
 struct IObj {
     virtual long __stdcall v0(); virtual long __stdcall v1(); virtual long __stdcall v2(); virtual long __stdcall v3();
     virtual long __stdcall v4(); virtual long __stdcall v5(); virtual long __stdcall v6(); virtual long __stdcall v7();

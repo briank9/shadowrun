@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 00bc40c0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Debug] Runs all tests of the sorter with floats, unsigned and signed numbers of different counts and ranges.
+// NAME: RadixSort_RunTests
 extern const float g_f28c20;
 extern const float g_ff6400;
 extern const float g_ff6404;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /MD /EHsc
+// DOES: [Image] Resizes a picture of floats, first in one direction, then in the other, with a filter.
+// NAME: Image_Resize
 #include <new>
 extern void* DAT_011e86d8;                                          // heap
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap); // 0x4665d0

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row for one direction at a point with a given target value.
+// NAME: hkSolver_BuildLinearRowWithRhs
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }

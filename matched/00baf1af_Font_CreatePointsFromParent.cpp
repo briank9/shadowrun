@@ -1,5 +1,7 @@
 // FUNCTION: 00baf1af
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Font] Constructor of a typeface in one size; keeps the error code.
+// NAME: XuiSizedFont_ctor
 struct Parent {
     int f0;
     void* f4;

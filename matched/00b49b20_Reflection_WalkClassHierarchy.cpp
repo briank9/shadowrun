@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading Havok 3.0 files: clears the marks for a vtable in the parents of a class and counts what a class adds; goes through all classes it uses.
+// NAME: hkVersion_ClearVirtualFlags_00b49b20
 // Havok versioning: walk a class tree once (visited flags bit 1), clear hasVtable up the parent chain,
 // count implemented interfaces, recurse into member struct classes and the parent.
 struct hkClass;

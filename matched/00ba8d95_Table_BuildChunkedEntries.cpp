@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the two locals sit in one struct only to fix their stack order
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Creates another texture page for a font and cuts it into rows for letters.
+// NAME: XuiFont_AddPage
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void __stdcall SafeFree_Object(void* p);                  // 0x427720
 void* __stdcall Mem_Realloc(void* p, unsigned size);      // 0x427740

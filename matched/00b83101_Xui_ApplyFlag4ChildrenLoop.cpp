@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] If a scene is marked for it (4), asks upwards for the path of its file and has the whole tree take over its texts again (message 0x1F).
+// NAME: XuiScene_ApplyPendingStrings_00b83101
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

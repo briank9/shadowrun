@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter of the stroke of a figure: takes a colour (type 6) and marks the object as changed.
+// NAME: XuiStroke_SetPropColor
 // Stdcall HRESULT-style helper: copies an int from a tagged value (tag 6) into an object.
 struct Val { int tag; int i; };
 struct Obj { int a0; int f4; int f8; unsigned flags; };

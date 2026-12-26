@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Sets the bits of a bitmap row between the crossings that the letter painter found.
+// NAME: RasterOutput_FillRow
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 struct Emitter {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Inserts characters at a position of an edit buffer; the memory is doubled when needed.
+// NAME: XuiTextBuffer_Insert
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 void* __stdcall Mem_Realloc(void* p, unsigned int size);

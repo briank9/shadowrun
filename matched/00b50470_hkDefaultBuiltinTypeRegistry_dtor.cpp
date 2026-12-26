@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Destroys the lists of all built-in classes.
+// NAME: hkDefaultBuiltinTypeRegistry_dtor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

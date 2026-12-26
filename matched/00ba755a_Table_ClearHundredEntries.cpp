@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Empties the two stores of spare font objects.
+// NAME: XuiGlyphPools_Clear
 void __stdcall SafeFree_Object(void*);
 
 static __forceinline void ClearEntry(void*& entry)

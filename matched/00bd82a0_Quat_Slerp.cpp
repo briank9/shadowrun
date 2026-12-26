@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the rotation that turns one direction part of the way into another, by a gain from 0 to 1.
+// NAME: hkQuaternion_SetShortestRotationDamped
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;

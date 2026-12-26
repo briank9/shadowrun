@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes on to the next entry of a table with 27 slots.
+// NAME: XuiHashTable_Next
 
 struct HashTable {
     unsigned int buckets[0x1b];

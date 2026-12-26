@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destructor of a cube texture object: gives its texture back to the texture manager.
+// NAME: DirectX_DXCubeTexture_dtor
 // DirectX::DXCubeTexture::~DXCubeTexture: if the D3D texture (+4) is attached, query its info (slot 3) and detach (slot 2),
 // then hand it to the global renderer's cube release (slot 57) and clear it; base DeferredDeleteable dtor runs last.
 struct Info { int b[8]; };

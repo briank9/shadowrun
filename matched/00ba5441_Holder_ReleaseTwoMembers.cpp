@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O1 /Gy, COM Release + __stdcall helper)
 // FUNCTION: 00ba5441
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Lets go of the texture of a brush with a round colour gradient and gives it back to the texture cache.
+// NAME: XuiRadialGradientBrush_FreeResources
 struct IUnk {
     virtual long __stdcall QI(void*, void**);
     virtual unsigned long __stdcall AddRef();

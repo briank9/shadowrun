@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Starts the fonts of the menus: gets the memory for the corner points of letters and sets the built-in font engine.
+// NAME: XuiFonts_Init
 extern int g_buf_1988bd0;
 extern int g_buf_1988bd8;
 int __stdcall Mem_AllocWithFloatConst(int size);

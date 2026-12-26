@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Creates a texture of 32-bit pixels for the letters of a font.
+// NAME: XuiFont_CreateTexture
 unsigned Global_GetNotFlagBit0();
 unsigned Global_GetFlagBit9();
 

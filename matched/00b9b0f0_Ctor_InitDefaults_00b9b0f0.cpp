@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Constructor of an undo record for deleted text.
+// NAME: XuiUndoDelete_ctor
 // FUNCTION: 00b9b0f0
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 

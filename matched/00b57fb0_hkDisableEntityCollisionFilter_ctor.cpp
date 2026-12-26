@@ -1,5 +1,6 @@
 // STATUS: MATCH 00b57fb0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Constructor of a filter with an empty list of bodies that touch nothing.
 // BATCH: fresh_0333
 // FUNCTION: 00b57fb0
 struct hkRef_00b57fb0 {

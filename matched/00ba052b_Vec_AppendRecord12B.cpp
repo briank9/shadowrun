@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ba052b
 // FLAGS: /O1 /Oy- /Gy /GS- /EHs-c-
+// DOES: [UI] Adds a text key with a value at the end of a package table; 0 when memory is short.
+// NAME: XuiStringMap_AppendB
 
 extern "C" void* __stdcall Wrap_Realloc(void* p, unsigned int size);
 

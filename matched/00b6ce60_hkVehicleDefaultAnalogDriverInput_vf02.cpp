@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b6ce60
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out accelerator, brake, steering, handbrake and reverse gear from the state of the controls.
+// NAME: hkVehicleDefaultAnalogDriverInput_calcDriverInput
 struct State {
     char pad[0x10];
     unsigned char m_flag;

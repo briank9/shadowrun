@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Stores the path and the text table for a skin prefix (none: the common entry), or removes the entry when there is no path.
+// NAME: XuiSkins_SetEntry
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);

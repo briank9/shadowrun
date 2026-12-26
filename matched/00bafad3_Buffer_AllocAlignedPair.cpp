@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Makes the common bitmap for letters large enough: rounds the size up and replaces bitmap and surface when needed.
+// NAME: XuiBuiltinFontRenderer_ResizeBitmap
 void* operator new(unsigned int n);
 
 struct Buf {

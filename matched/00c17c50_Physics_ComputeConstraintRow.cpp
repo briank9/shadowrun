@@ -1,4 +1,6 @@
 // STATUS: MATCH (w = J_(a.w * b.w) in inline setMul4: float join moves the x87 register choice)
+// DOES: [Physics] Works out what is still missing along two solver rows, with factors for the target and for the speed.
+// NAME: hkSolver_CalcTwoScaledErrors
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };

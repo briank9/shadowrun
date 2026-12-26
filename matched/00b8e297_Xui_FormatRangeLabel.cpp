@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Goes to the previous tab with the frames "2To1" and so on; at the start to the last one when that is allowed.
+// NAME: XuiTabScene_Prev
 #include <string.h>
 #pragma intrinsic(wcscat)
 int __cdecl w__vswprintf(wchar_t* buf, const wchar_t* fmt, ...);

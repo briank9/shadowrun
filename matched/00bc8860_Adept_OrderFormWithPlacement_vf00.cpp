@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Destroys an order with a place and, when wanted, frees it.
+// NAME: Adept_OrderFormWithPlacement_Delete
 extern int OrderFormWithPlacement_vftable[];
 extern int OrderForm_vftable[];
 extern void* DAT_011e86d8;

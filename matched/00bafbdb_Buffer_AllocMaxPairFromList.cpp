@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Finds the largest letters of all fonts and makes the common bitmap large enough for them.
+// NAME: XuiBuiltinFontRenderer_FitBitmap
 struct Node {
     Node* next;
     unsigned Height();

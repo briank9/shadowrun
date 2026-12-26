@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Writes zeros for a member that the old object did not have.
+// NAME: hkObjectCopier_WriteZero
 // Havok hkObjectCopier.cpp: write zero bytes for a class member (sized by the output layout rules).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

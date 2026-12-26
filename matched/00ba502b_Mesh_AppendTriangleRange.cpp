@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Fills a closed outline with triangles by cutting off its corners one after another; writes the point numbers of the triangles.
+// NAME: XuiPointRing_Triangulate
 void __stdcall Pool_FreeSlotLocked(void* p);
 
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };

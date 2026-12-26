@@ -1,5 +1,7 @@
 // FUNCTION: 00b97738
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Reads a number of a menu file that takes 1, 2, 3 or 5 bytes, depending on its size.
+// NAME: XuiFileMask_ReadCount
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 #pragma intrinsic(_byteswap_ushort, _byteswap_ulong)

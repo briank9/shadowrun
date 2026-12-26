@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the numbers of the two transitions of a navigation button; an error when the object is none.
+// NAME: XuiNavButton_GetTransitions
 struct PropertyPair {
     int reserved[3];
     int first, second;

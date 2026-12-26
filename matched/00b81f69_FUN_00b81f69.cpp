@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Allows or forbids going from tab to tab in a tab scene.
+// NAME: XuiTabSceneEnableTabbing
 // FUNCTION: 00b81f69
 extern int g_1987228;
 struct Flags { int a; unsigned flags; };

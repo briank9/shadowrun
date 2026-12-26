@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Containers] Makes room at the end of a growing buffer, moving out of the fixed memory when needed; returns the place.
+// NAME: PointBuffer_Reserve
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 void* __stdcall Mem_Realloc(void* p, unsigned int size);
 

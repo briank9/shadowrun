@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Files] Writes the head of a Havok file.
+// NAME: hkBinaryPackfileWriter_WriteFileHeader
 struct hkString {
   static void* __cdecl memSet(void* p, int v, int n);                       // 0xa4e110
   static void* __cdecl memCpy(void* d, const void* s, int n);               // 0xa4e0f0

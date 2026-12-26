@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes a text out of a search table; returns 0 when it was there, else 1.
+// NAME: hkStringMap_Remove
 struct Q1e {
   int d0;
   int d4;

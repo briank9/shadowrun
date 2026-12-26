@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Read function for the PNG library: copies bytes from a block of memory; an error when it runs out.
+// NAME: XuiPng_ReadFromMemory
 struct Buf { int ptr; unsigned size; };
 struct Obj { char pad_0[0x54]; Buf* buf; };
 void __stdcall Obj_Assert(Obj* o, unsigned msg);

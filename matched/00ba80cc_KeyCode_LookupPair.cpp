@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Text] Finds in a sorted table whether a line must not end after a character or must not start with it.
+// NAME: XuiLineBreak_Lookup
 struct Key {
     unsigned short code;
     unsigned char first, second;

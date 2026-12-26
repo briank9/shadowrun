@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Applies a push along a pulley row, with a direction for each body, to the speeds of both bodies and adds it to the sum.
+// NAME: hkSolver_ApplyPulleyImpulse
 
 struct __declspec(align(16)) V4 {
     float x, y, z, w;

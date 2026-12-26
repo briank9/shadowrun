@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Works out the layout of an edit field: font, line height, size of the text box, line breaks and the limits for scrolling.
+// NAME: XuiEdit_UpdateLayout
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(wcslen)

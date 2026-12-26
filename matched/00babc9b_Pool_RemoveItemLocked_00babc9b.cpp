@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Frees an entry of the texture cache that has no users, under the lock.
+// NAME: XuiTextureCache_FreeEntry
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

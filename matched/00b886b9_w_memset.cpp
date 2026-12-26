@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills a report to the parents (message 0xE) with its data block.
+// NAME: XuiMessage_InitNotifyB_00b886b9
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

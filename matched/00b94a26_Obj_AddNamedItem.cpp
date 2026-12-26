@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves the text cursor of an edit field one character to the right and scrolls when needed.
+// NAME: XuiEdit_CursorRight
 #include <wchar.h>
 #pragma intrinsic(wcslen)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Looks up the parts of an edit field in its visual ("Caret", "Text" and four scroll arrows), gets the font and shows the arrows that fit to one or several lines.
+// NAME: XuiMultilineEdit_FindParts
 typedef void* HXUIOBJ;
 typedef int BOOL;
 typedef long HRESULT;

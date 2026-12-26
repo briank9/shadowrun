@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills a menu message with four values (Probably about a key: code, character, marks and player).
+// NAME: XuiMessage_InitKey_00b7fcc6
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

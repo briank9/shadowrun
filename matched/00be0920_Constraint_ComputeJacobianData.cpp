@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row that keeps the distance of two points along a direction between two limits.
+// NAME: hkSolver_BuildLinearLimitRow
 // NOTE: unused refs to g_heap and self-assignments are no-code knobs for the x87 operand order, probably not original source.
 extern void* g_heap;
 struct __declspec(align(16)) hkVector4 {

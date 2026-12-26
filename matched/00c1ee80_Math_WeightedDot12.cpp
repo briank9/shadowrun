@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // The unused const float& refs and the angA.y / angB.z self-assigns are no-code x87 operand order knobs.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a push along one solver row changes another row between the same two bodies.
+// NAME: hk1Lin2AngJacobian_GetNonDiagonalSameBodies
 struct hkSimdReal {
   float r;
   hkSimdReal(float f) : r(f) {}

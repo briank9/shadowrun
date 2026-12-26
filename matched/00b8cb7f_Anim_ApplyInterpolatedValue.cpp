@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the value of a progress bar: puts the timeline of its body to the frame that fits to the value.
+// NAME: XuiProgressBar_ShowValue
 struct Timeline;
 int __stdcall getTimeline(int, Timeline**);
 int __stdcall getFrameCount(Timeline*);

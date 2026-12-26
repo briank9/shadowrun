@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Shared] Sets 18 numbers to zero.
+// NAME: ClearRecord18_00b6c1e0
 struct ZeroBlock18 {
     float f00;
     float f04;

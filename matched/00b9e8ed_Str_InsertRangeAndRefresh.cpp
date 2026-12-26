@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [UI] Undo record of inserted text: inserts the text again and puts the text cursor behind it.
+// NAME: XuiUndoInsert_Redo
 struct Sub {
     int Insert(int a, int b, int c);
 };

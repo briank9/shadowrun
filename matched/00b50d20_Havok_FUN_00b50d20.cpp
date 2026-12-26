@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Tells whether two sets of layout rules (four bytes) are equal.
+// NAME: hkLayoutRules_equal
 struct RetBool { bool v; };
 struct Quad4 {
     char b[4];

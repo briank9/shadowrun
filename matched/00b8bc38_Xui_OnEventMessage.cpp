@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a text presenter: draws the text of its control and exchanges the font when size or style differ.
+// NAME: XuiTextPresenter_OnMessage
 struct XUIMessage {
     unsigned cbSize;
     unsigned dwMessage;

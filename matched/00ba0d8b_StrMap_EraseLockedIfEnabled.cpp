@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [Files] Throws a package out of the cache by its name, under the lock.
+// NAME: XuiPackageCache_RemoveLocked
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct StrMap {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Paints a character of a font into a texture; virtual function 10 in the vtable 00ff38c0.
+// NAME: XuiBuiltinFontRenderer_DrawCharToTexture
 struct Pair { int a, b; };
 struct Slot {
     int Count();

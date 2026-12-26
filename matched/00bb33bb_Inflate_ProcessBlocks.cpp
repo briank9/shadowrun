@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Compression] Unpacks the blocks of packed data: stored ones, and ones with fixed or own code tables (zlib).
+// NAME: inflate_blocks
 // zlib 1.1.4 infblock.c inflate_blocks (whole file built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

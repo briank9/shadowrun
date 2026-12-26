@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a value under a text key to a table with 27 slots; 0 when memory is short.
+// NAME: XuiHashTable_Insert
 extern void *__stdcall Allocate(unsigned);
 extern unsigned __stdcall Hash(const wchar_t *);
 struct Node {

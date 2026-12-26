@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Returns the address 32 bytes behind the argument. Probably: the place behind a solver command of 32 bytes.
+// NAME: hkSolverSchema_Next20_00be14b0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Reads one big-endian text with its length from a text table file.
+// NAME: XuiStringTable_ReadString
 typedef unsigned short Word;
 extern void *__stdcall Allocate(unsigned);
 #include <stdlib.h>

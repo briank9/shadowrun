@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Puts the name of a folder in front of the file name of a path; used for the language folders of texts and files.
+// NAME: XuiPath_InsertFolder
 extern "C" size_t __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 

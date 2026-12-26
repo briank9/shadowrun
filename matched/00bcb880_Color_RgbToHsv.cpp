@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a colour into hue, saturation and brightness after applying the brightness curve 2.2.
+// NAME: Color_RgbToHsv
 #include <math.h>
 
 struct Rgba { float r, g, b, a; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the usual steering, with an empty list of wheels.
+// NAME: hkVehicleDefaultSteering_ctor_00b6e360
 // FUNCTION: 00b6e360
 struct hkC6base {
     short pad4;

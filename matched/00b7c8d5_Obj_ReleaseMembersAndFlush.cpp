@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Destructor of the data of a scene: frees its texts and destroys the linked menu object when that has no parent.
+// NAME: XuiScene_dtor
 void __stdcall Free(void*);
 void __stdcall GetParent(int, int*);
 void __stdcall Flush(int);

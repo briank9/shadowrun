@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the torque that goes from the engine to the wheels; none while the clutch is pressed.
+// NAME: hkVehicleDefaultTransmission_calcMainTransmittedTorque
 struct Param1 {
     char pad[0xb4];
     float scale;

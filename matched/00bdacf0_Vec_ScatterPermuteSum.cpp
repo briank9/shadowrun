@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives the elements new group numbers by a table and adds up the sizes of the groups that fall together.
+// NAME: hkUnionFind_RenumberGroups
 // Havok: remap this array's indices through 'map', then sum 'vals' into n buckets selected by 'map'.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

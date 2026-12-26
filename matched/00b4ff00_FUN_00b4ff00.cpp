@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Calls a function for every entry of a zero-ended list.
+// NAME: PointerList_CallEach_00b4ff00
 struct Unl6894_Cb {
     virtual void v0();
     virtual void v1();

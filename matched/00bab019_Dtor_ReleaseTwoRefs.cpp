@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Empties the texture cache of the device object and lets go of the device and of Direct3D.
+// NAME: XuiRenderDevice_Reset
 struct HashTable {
     int dummy;
     void ClearAllBuckets();

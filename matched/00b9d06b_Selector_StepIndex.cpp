@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0xE of a multi-line edit field: when one of its scroll arrows reports something, scrolls by one line up or down or by one character left or right.
+// NAME: XuiMultilineEdit_OnNotify
 struct Event { int type; void* source; };
 struct Message {
     int header[2];

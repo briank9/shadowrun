@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "DefaultTab" of a tab scene: takes a number (type 3) from 1 to the number of tabs.
+// NAME: XuiTabScene_SetPropDefaultTab
 
 void __stdcall Resource_GetByHandle(int handle, int* out);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b81f05)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes to the tab with a given number in a tab scene.
+// NAME: XuiTabSceneGoto
 extern int g_dat;
 
 struct Res {

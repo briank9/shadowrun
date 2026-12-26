@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets up a brush with a round colour gradient: gradient texture and matrix, with a ready-made picture or a shader for the circle.
+// NAME: XuiRadialGradientBrush_ApplyWithMatrix
 struct Mat { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
 struct Vec4 { float x, y, z, w; };
 

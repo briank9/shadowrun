@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Appends an entry of three values to a list.
+// NAME: hkArray_PushBackTriple_00b494f0
 void Grow(void*, int);
 struct Entry { int a,b,c; };
 struct Vec {

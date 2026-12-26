@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a binding of a mouse axis.
+// NAME: DirectX_MouseAxisBinding_ctor
 struct DeviceBinding {
   DeviceBinding(const char* name);
   virtual ~DeviceBinding();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Puts a texture part into the sorted list of free parts of a font and joins it with free neighbours.
+// NAME: XuiFont_InsertFreeBlock
 struct Node {
     int* key;           // +0x00
     int f4;             // +0x04

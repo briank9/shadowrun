@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds a pair in a list; returns its place or -1.
+// NAME: hkPairArray_IndexOf_00b56950
 struct Unl6894_Pair {
     int a;
     int b;

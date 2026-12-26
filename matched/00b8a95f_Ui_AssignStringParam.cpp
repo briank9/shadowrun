@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "Visual" of a menu control: stores the name and has the visual created anew (message 9).
+// NAME: XuiControl_SetPropVisual
 #include <string.h>
 #pragma intrinsic(memset)
 struct XUIMessage {

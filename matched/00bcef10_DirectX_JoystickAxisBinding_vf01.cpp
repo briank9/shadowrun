@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Returns the scaled value of a pair of inputs as one axis, with the given limits.
+// NAME: DirectX_JoystickAxisBinding_GetRangedValue
 
 extern int* DAT_01279680;
 

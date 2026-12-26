@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x7EE of a multi-line edit field: sets the topmost visible line.
+// NAME: XuiMultilineEdit_OnSetTopLine
 struct Obj {
     char pad_0[0x8];
     int f8;

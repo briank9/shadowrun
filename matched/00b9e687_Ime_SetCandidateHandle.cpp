@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the changed input suggestions of Windows in the open list and chooses the right entry.
+// NAME: XuiMultilineEdit_ChangeCandidates
 struct Candidate { int pad[3], mode, index; };
 struct Record { int tag; Candidate *candidate; };
 extern int kind;

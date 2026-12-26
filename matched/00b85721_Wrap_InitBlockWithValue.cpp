@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the menu message 0x802, which tells a control that the mouse is on it or has left it.
+// NAME: XuiMessage_Init802_00b85721
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

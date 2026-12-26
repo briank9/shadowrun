@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the first value at +0x118 that is set in a menu element or one of its parents, or 0.
+// NAME: XuiElement_FindValue118
 extern int g_dat;
 
 struct Node {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "Vertical" of a slider: takes a yes/no value (type 1).
+// NAME: XuiSlider_SetPropVertical
 extern "C" void __stdcall Resource_GetByHandle(int handle, int* out);
 
 struct Obj48 {

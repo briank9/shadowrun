@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Clears the counters of the codes for a new block (zlib).
+// NAME: init_block
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

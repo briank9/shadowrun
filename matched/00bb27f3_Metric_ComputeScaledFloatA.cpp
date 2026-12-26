@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out the line height of a font at its size, with the addition for bold text.
+// NAME: SizedFont_GetLineHeight
 extern "C" double __cdecl ceil(double);
 struct Face {
     char pad[0x294];

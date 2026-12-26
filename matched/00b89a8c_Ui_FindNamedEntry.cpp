@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds a direct child of a menu element by its name; an error when it is missing.
+// NAME: XuiElement_FindChildById
 extern "C" int __cdecl wcscmp(const wchar_t *, const wchar_t *);
 #pragma intrinsic(wcscmp)
 struct Entry {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Test output: writes the sides of every level of a cube texture to TGA files in C:\.
 // Gfx_DumpCubeFacesToTga: debug dump of every cube face of every mip level to c:\debug_<level>_d.tga.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the part of the visual that fits a scroll arrow: "ScrollMore", "Scrolling" and similar.
+// NAME: XuiScrollEnd_PlayState
 typedef void* HXUIOBJ;
 
 int __stdcall XuiGetChild(HXUIOBJ h, int* out);                                        // 0xb82e9b

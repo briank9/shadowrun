@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the record of loaded physics data and gives its world settings and systems back.
+// NAME: hkPhysicsData_dtor
 extern "C" unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the descriptions of the 16 properties every menu element has (id, size, position, opacity, ...) and builds them at the first use.
+// NAME: XuiElement_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

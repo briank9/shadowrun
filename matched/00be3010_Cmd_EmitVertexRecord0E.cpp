@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends a solver row of kind 0x0E for a motor that turns two bodies: target, forces and strengths.
+// NAME: hkSolver_WriteAngularMotor
 struct Emitter { float* position; };
 
 // FUNCTION: 00be3010

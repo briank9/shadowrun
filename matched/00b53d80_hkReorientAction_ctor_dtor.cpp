@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b53d80
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of an action that keeps a body upright: two axes, strength and damping.
+// NAME: hkReorientAction_ctor
 extern void* g_reorientVtbl;
 struct hkUnaryAction {
     void* m_vtbl;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the 11 locks of the menu library.
+// NAME: XuiLocks_InitAll
 #include <windows.h>
 extern CRITICAL_SECTION lock_1988504;
 extern CRITICAL_SECTION lock_1987238;

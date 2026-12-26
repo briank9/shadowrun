@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes to the next tab of a tab scene.
+// NAME: XuiTabSceneGotoNext
 unsigned __stdcall Lookup_b81f99(unsigned h, unsigned table);
 extern unsigned g_1987228;
 struct Rec_b81f99 { unsigned Q(); };

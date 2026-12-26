@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out middle and inertia of a number of points that share a mass evenly.
+// NAME: hkInertiaTensorComputer_computeVertexCloudMassProperties
 // Compute center of mass and inertia for an equally weighted point cloud.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;

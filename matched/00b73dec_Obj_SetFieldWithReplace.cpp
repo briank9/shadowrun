@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: Slot_Replace is the game's 0x00b73d85 (matched in its own file); it is static noinline here so that cl passes the slot in esi, and Set2 is a second caller.
 // FLAGS: /O1 /Gy
+// DOES: [UI] Changes the size of the letters of a menu text; creates the font anew when there is one.
+// NAME: XuiText_SetPointSize_00b73dec
 int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
 void __stdcall Refcount_DecrementAndRelease(int p);
 static __declspec(noinline) int __stdcall Slot_Replace(int* slot, int a, float b, int c) {

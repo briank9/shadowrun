@@ -1,3 +1,5 @@
+// DOES: [Core] Sets all input values of a controller to 0 and calls its function 1C.
+// NAME: PC_InputController_ClearValues
 // FUNCTION: 00bcd920
 struct KeyboardMouseInputController {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

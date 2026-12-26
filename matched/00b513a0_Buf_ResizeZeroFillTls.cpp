@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Fills a file with zeros up to a multiple of a number.
+// NAME: hkObjectCopier_PadUp
 // Havok packfile writer padUp(): pad the stream up to a multiple of `pad` with zeros from an hkLocalArray<char>.
 // Static helper with `pad` in eax (register convention from plain cl, caller in the same file).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

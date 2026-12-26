@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the data a menu object holds for a class, given its handle; 0 when it is not of that class.
+// NAME: XuiObjectFromHandleOfClass
 int __stdcall FUN_00b75b31(int a, int b);
 int __stdcall Resource_GetByHandle(int h, int* out);
 

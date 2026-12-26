@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out the four clipping planes of a drawing context.
+// NAME: XuiGetClipPlanes
 struct Obj {
     int CopyBlock(int a, int b);
 };

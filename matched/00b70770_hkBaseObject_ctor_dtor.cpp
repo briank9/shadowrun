@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the tyre mark of a wheel and frees its points.
+// NAME: hkTyremarksWheel_dtorBody
 // FUNCTION: 00b70770 ??1hkTyremarksWheel@@UAE@XZ
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns 1 when mark 2 of a sound is set. Probably: the sound file does not depend on the path of the scene.
+// NAME: XuiSoundHasMark2
 extern int g_lookupKey;
 int __stdcall FUN_00b75b31(int param, int key);
 int __stdcall Resource_GetByHandle(int handle, int* out);

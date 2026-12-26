@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: big-endian 16-bit read, arg in eax; twin of 00bb1cfc)
+// DOES: [Font] Reads a big-endian 16-bit number from a font file.
+// NAME: ReadBigEndian16_00bb4268
 // Caller in this file gives the register convention (eax = pointer).
 // FUNCTION: 00bb4268
 static __declspec(noinline) unsigned short Rd16BE(const unsigned char* p)

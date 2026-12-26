@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Calls a function for each property of an element and of everything below it, except parts only used while designing.
+// NAME: XuiElement_ForEachPropertyDeep
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcscmp, memset)

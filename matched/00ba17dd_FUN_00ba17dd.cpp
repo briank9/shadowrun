@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Files] Replaces the object at +0x14 of a memory stream and keeps count of the owners. Probably: the transport that opened it.
+// NAME: XuiMemoryStream_SetParent
 typedef void (__stdcall *VF0_ba17dd)(void* self);
 struct Obj_ba17dd {
     char pad_0[0x14];

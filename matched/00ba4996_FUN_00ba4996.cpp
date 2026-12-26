@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), (object, out args), COM calls
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out statistics: two counters of a drawing context (+0xE0, +0xE4) and number and memory of the textures in the cache.
+// NAME: XuiRender_GetTextureStatistics
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct ComCreateArgs { int a, b; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mu8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Finds the node with a number as key in a sorted tree, or the end.
+// NAME: Map_Find_00bd64e0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

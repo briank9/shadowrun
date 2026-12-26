@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Takes a font file out of the list of open files, frees its data and closes the file.
+// NAME: FontFile_Close
 struct Buffer {
     void* data;
     unsigned handle, size;

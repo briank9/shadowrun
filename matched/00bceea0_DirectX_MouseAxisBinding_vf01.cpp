@@ -1,5 +1,7 @@
 // FUNCTION: 00bceea0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Returns the scaled movement of a mouse axis; the two given limits are not used.
+// NAME: DirectX_MouseAxisBinding_GetRangedValue
 struct InputMgr {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

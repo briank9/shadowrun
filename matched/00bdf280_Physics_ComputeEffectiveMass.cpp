@@ -1,5 +1,7 @@
 // STATUS: MATCH (no-code self-assign knob `sumA.y = sumA.y;` flips the x87 x/y fadd order)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row for turning two bodies about an axis, with its strength.
+// NAME: hkSolver_BuildAngularRow
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sends a mouse message to a menu element with the point turned into its own coordinates.
+// NAME: XuiMouse_SendToElement
 struct Matrix { float m[4][4]; };
 struct Point {
     float x, y, z;

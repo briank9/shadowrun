@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Copies a block of 256 bytes of a packed font file to the caller. Probably: which characters are to be taken from the substitute.
+// NAME: FontFile_CopyHeaderBlock_00bb220c
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 

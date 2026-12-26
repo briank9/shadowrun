@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Reflection] Goes through two lists side by side and enters the vtable of each class that has one.
+// NAME: hkBuiltinTypeRegistry_RegisterVtables_00b529d0
 typedef void (__thiscall *CbFn)(void*, int, int);
 struct CallbackOwner {
   virtual void f0();

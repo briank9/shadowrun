@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Passes the matrix from pixels to the screen, the other matrices and the overall colour to the shaders.
+// NAME: XuiRenderContext_ApplyScreenMatrix
 struct D3DXMATRIX {
     float _11, _12, _13, _14;
     float _21, _22, _23, _24;

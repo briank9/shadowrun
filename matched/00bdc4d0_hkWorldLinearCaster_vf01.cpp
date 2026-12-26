@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), unused broad phase index; collidable address computed twice
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Tests a moving object against one that the world search has found, when the filter allows it, with the function for the two shapes.
+// NAME: hkWorldLinearCaster_AddBroadPhaseHandle
 struct hkShape {
     char pad[0xc];
     int m_type;

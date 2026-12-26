@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a vector (type 7) as a property value.
+// NAME: XuiValue_SetVector
 // FUNCTION: 00b85e16
 struct Vec3Words {
     unsigned int v[3];

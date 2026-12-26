@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Copies as much of the packed data as possible to the output (zlib).
+// NAME: flush_pending
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

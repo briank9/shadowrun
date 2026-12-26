@@ -1,5 +1,7 @@
 // STATUS: MATCH (cache extern eps in local float with /O2 /Gy /fp:fast)
 // FLAGS: /O2 /Gy /fp:fast
+// DOES: [Physics] Sets a record to its start values: four zeros, four copies of a fixed number and a rotation without turning (class not known).
+// NAME: hkAngularDashpotAction_InitFields_00b58cb0
 extern const float g_eps_00f30dc4;
 struct Hv { float f[16]; Hv& Init(); };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves a range of 4-byte values and returns the end of the target.
+// NAME: Move_Dwords_00bc1190
 // w_memmove_s: VS2005 _Copy_opt for scalar pointers (callee-pop after LTCG): result = dest + (last-first);
 // memmove_s the range when it is not empty.
 #include <stddef.h>

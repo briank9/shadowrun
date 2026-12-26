@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Locks a texture so that its pixels can be written.
+// NAME: XuiRenderDevice_LockTexture
 struct ForwardTarget {
   virtual void __stdcall s0();
   virtual void __stdcall s1();

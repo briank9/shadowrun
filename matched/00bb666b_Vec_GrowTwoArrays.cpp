@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Makes room for more points in a path.
+// NAME: GlyphPath_Reserve
 extern void* __stdcall Resize(void*, unsigned);
 struct Vector {
     int reserved;

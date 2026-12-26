@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Inverts a matrix with 2 x 2 values; returns whether it was possible.
+// NAME: hkMatrix2_Invert
 // FUNCTION: 00c1f1d0
 struct R { bool b; R(bool x) : b(x) {} };
 R hk_00c1f1d0(const float* m, float* out, float eps) {

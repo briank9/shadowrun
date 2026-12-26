@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Skips damaged packed data up to the next full flush mark (zlib).
+// NAME: inflateSync
 // zlib 1.1.4 inflate.c (whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

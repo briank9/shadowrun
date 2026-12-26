@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy /GS-, hkFinishLoadedObjectFlag)
 // FUNCTION: 00ee4110
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkDisableEntityCollisionFilter, so that objects of it can be finished after loading.
+// NAME: hkDisableEntityCollisionFilter_RegisterType
 extern "C" const char* g_name;
 extern "C" void* g_fn1;
 extern "C" void* g_fn2;

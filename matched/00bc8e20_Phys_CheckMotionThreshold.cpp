@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Decides whether the position or speed of an object must be sent again, because the guess of the other side is too far off or too old.
+// NAME: PositionTrack_NeedsUpdate
 // Phys_CheckMotionThreshold: decides whether a new position/velocity sample must be sent (dead-reckoning check).
 #include <math.h>
 #pragma intrinsic(fabs)

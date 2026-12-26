@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Constructor of the base class for writing Havok files; the three basic class descriptions are known from the start.
+// NAME: hkPackfileWriter_ctor
 // hkPackfileWriter::ctor_dtor (00b4cb70)
 extern char g_195b830;
 extern char g_195b7e8;

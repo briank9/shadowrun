@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether a tab scene may go to another tab now: not switched off, and while a change is running only when the property "UserInterrupt" allows it.
+// NAME: XuiTabScene_CanSwitch
 struct FlagHolder {
     char pad_0[4];
     unsigned flags;  // +0x4

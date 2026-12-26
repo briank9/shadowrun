@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Takes a letter out of the search table of a font.
+// NAME: XuiFont_RemoveGlyphFromHash
 struct HashNode {
     unsigned char key;
     char pad_1[0x47];

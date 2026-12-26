@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Puts a letter at the end of the list of a font that is sorted by last use.
+// NAME: XuiFont_AppendGlyph
 struct ANode {
   char pad_0[0x4c];
   ANode* f4c;

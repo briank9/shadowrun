@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Turns all curves of a closed figure into straight lines and passes the points on.
+// NAME: XuiFigurePoints_Flatten
 struct Point { int x, y; };
 struct Key { Point start, controlA, controlB; int flags; };
 struct Curve { Point start, controlA, controlB, end; };

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b50b80
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 // STATUS: MATCH
+// DOES: [Files] Constructor of the writer that can change objects to the layout of another platform.
+// NAME: hkPlatformObjectWriter_ctor
 
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

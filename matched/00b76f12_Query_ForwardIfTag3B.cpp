@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00b76ecb
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "Direction" of a scroll arrow: takes a number (type 3), checked by the object.
+// NAME: XuiScrollEnd_SetPropDirection
 struct Tagged { int tag; int val; };
 int __stdcall Query_Lookup(int h, void** out);
 struct QObj { int Query_Forward(int v); };

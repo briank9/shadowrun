@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Removes all special characters and frees their list.
+// NAME: XuiCustomGlyphs_Clear
 void __stdcall Release_IfNotNull(void* p);
 void __stdcall SafeFree_Object(void* p);
 

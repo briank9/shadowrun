@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Doubles the room of a list of points; from then on it uses normal memory.
+// NAME: XuiPointPath_Grow
 #include <string.h>
 struct Pair { int a, b; };
 extern Pair* __stdcall allocate(unsigned);

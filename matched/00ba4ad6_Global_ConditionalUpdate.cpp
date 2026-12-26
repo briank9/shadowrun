@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Frees all textures of the cache that nobody uses, unless the cache says that it does that itself.
+// NAME: XuiTextureCache_FreeUnused
 // FUNCTION: 00ba4ad6 ?Global_ConditionalUpdate@@YGXH@Z
 
 struct IObj {

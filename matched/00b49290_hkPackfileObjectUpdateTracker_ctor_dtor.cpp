@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b49290
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Files] Constructor of the record of changes to the objects of a loaded Havok file.
+// NAME: hkPackfileObjectUpdateTracker_ctor
 typedef unsigned short WORD;
 
 struct hkReferencedObject {

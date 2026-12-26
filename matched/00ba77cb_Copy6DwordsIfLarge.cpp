@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Writes the six corner points (two triangles) of a letter with their texture coordinates; needs room for six.
+// NAME: XuiFont_WriteQuad
 struct Rc { float l, t, r, b; };
 struct Vtx { float x, y, u, v; };
 

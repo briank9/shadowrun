@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Copies a dictionary into the window of the unpacking (zlib).
+// NAME: inflate_set_dictionary
 // zlib 1.1.4 infblock.c inflate_blocks (whole file built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

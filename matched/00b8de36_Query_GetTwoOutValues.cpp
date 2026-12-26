@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out two values of an edit field (+0x48 and +0x44). What they mean is not known.
+// NAME: XuiEdit_GetValues44And48
 int __stdcall Resource_GetByHandle(int h, int* out);
 
 // FUNCTION: 00b8de36

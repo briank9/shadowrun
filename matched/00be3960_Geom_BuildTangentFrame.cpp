@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out axis, limits and present angle for a limit of the angle between an axis of each body; returns 1 when the axes are the same.
+// NAME: hkConstraint_CalcConeLimitInfo
 // hkp limit builder: angle between an axis of A and an axis of B, limit axis = normalized cross * sign
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

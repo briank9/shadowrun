@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds the next object of a class name in the main container of a Havok file.
+// NAME: hkRootLevelContainer_findObjectByType
 // FUN_00b499f0: Havok registry lookup: find the next entry (after 'prev') whose name equals 'name'; return its object.
 struct hkClass { const char* getName() const; };            // 0xa4c2c0
 int hkString_strCmp(const char* a, const char* b);          // 0xa4de70

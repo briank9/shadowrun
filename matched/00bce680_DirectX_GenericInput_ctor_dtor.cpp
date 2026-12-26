@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destructor of the input object: shuts down and deletes all input devices.
+// NAME: DirectX_GenericInput_dtor
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

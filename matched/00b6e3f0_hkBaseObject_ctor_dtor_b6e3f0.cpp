@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the usual steering and frees its list of wheels.
+// NAME: hkVehicleDefaultSteering_dtorBody
 struct MemMgr {
     void deallocateChunk(void* p, int size, int cls);
 };

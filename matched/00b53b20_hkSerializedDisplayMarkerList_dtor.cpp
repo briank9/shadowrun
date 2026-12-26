@@ -1,5 +1,7 @@
 // FUNCTION: 00b53b20
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a list of display markers and gives the references to all of them back.
+// NAME: hkSerializedDisplayMarkerList_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

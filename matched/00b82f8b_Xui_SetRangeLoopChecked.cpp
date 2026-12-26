@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Plays the first pair of named frames of a fallback table that the visual of a control has.
+// NAME: XuiControl_PlayVisualFallback
 // FUNCTION: 00b82f8b
 extern int g_xuiTbl[];
 int __stdcall Xui_SetRangeChecked(int h, int normal, int zero, int end);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates a menu object of a class around an object that exists already and returns its handle.
+// NAME: XuiObject_CreateAround_00b7b9cc
 struct Entry {
     unsigned short generation;
     unsigned short flags;

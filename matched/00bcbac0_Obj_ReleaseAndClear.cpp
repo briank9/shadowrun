@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Rendering] Gives the texture back to the texture manager and forgets it.
+// NAME: DXTexture_Release
 // Obj_ReleaseAndClear: when an object is attached (+4), query it into a local 32-byte buffer (slot 3), run slot 2,
 // then hand the object to the global manager's release (slot 54) and clear it.
 struct Info { char b[32]; };

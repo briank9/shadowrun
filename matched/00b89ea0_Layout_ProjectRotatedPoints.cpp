@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Computes the texture matrix of a fill that is turned and fitted to the turned box.
+// NAME: XuiFill_BuildMatrixStretched
 // Layout_ProjectRotatedPoints: when the dirty bit is set, rebuild the rotation*scale matrix and put the projected
 // origin into its translation row.
 struct D3DXVECTOR2 {

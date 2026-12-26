@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Creates the empty first node (48 bytes) of a sorted tree.
+// NAME: Map_CreateHeadNode48
 // FUNCTION: 00bc0bc0
 void* __cdecl AllocNode(int count, int tag);
 void Class_CreateDefaultNode(void) {

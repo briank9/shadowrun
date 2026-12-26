@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a menu element and its parents (message 0x18) for the path of the scene file.
+// NAME: XuiElement_GetScenePathB_00b88dc8
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

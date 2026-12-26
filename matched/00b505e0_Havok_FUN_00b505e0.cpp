@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Returns the kept copy of a text and makes one when it is new.
+// NAME: hkStringPool_insert
 struct Sub5e0 {
     int Try(int a, int* out);
     void Put(int a, int b);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Gives an empty array new memory for a number of 4-byte elements; throws an error when the number is too large, returns 0 for none.
+// NAME: Vector_Allocate_00bc6fd0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

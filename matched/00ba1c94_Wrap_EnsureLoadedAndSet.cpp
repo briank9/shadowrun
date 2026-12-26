@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls the mouse press function of controls (00ba1c20) with its two arguments the other way round.
+// NAME: XuiMouse_PressControlSwapped
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

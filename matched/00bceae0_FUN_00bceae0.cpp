@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004e00a0)
+// DOES: [Containers] Adds a value at the end of a linked list.
+// NAME: List_PushBack_00bceae0
 // Havok::hk_008f4910_dup: VS2005 std::list<int>::push_back.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

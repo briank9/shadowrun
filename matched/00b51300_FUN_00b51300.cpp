@@ -1,4 +1,6 @@
 // STATUS: 10.0% body identical, but cl passes only n in a register (edi); original also passes ptrs in ebx (static reg-ABI; ptrs use-count too low?)
+// DOES: [Reflection] Writes a number of pointers in the pointer size of the wanted layout.
+// NAME: hkObjectCopier_WritePointers
 // hkBinaryPackfileWriter helper: write an array of pointers, widened to 8 bytes when the target pointer size is not 4.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

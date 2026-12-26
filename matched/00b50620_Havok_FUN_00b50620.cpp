@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes real addresses to all noted places of a copied object.
+// NAME: hkRelocationInfo_applyLocalAndGlobal
 // FUNCTION: 00b50620
 struct RelA { int off; int val; };
 struct RelB { int off; int val; int extra; };

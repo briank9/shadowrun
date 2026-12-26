@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc
+// DOES: [UI] Gets the first memory of a byte buffer; returns 0 when it has some already or there is none.
+// NAME: XuiByteBuffer_Reserve
 extern "C" unsigned __stdcall Make_427700(unsigned x);
 struct Q { unsigned a0; unsigned a4; unsigned a8; };
 // FUNCTION: 00b9fa95

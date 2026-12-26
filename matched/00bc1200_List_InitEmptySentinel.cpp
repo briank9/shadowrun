@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an empty sorted tree.
+// NAME: Map_ctor_00bc1200
 // List_InitSentinel: VS2005 std::_Tree constructor body (_Init): buy the head node, mark it nil, link it to
 // itself as root / leftmost / rightmost, size 0.
 struct Node {

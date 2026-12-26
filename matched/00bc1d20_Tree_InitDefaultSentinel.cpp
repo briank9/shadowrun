@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Constructor of an empty sorted tree.
+// NAME: Map_ctor_00bc1d20
 struct Node {
     Node* f0;
     Node* f4;

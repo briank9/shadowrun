@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Destructor of the fast heap: deletes its tiers, the extra blocks and the main block.
+// NAME: Generic_FastHeap_dtor
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

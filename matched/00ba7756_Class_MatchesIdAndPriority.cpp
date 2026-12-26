@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Returns 1 when a font has the given typeface, size and style.
+// NAME: XuiFont_Matches
 int __stdcall Xui_CompareTupleKey_00b7f225(unsigned a, unsigned b);
 
 struct MatchRec {

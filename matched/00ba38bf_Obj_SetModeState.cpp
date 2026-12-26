@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the vertex format and vertex shader: 1 for plain points, 2 for points with texture coordinates, 0 forgets the setting.
+// NAME: XuiRenderContext_SetVertexMode
 struct Device {
     struct Methods {
         void *pad[0x38 / 4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Lists all constraints of a body and the bodies at their other ends.
+// NAME: hkConstraintChainUtil_FindConstraintsOfEntity
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 
 template<class T> struct hkArray {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Hands out the path ("package#file"), size and place of the entry with the given number in a menu package.
+// NAME: XuiPackage_GetItem
 #include <string.h>
 #pragma intrinsic(wcslen, wcscpy, wcscat)
 struct Item { int a; int b; int c; int d; };

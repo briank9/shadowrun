@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Copies the rectangle to paint in and makes room for a row of dots.
+// NAME: Rasterizer_SetClip
 struct Rect { int left, top, right, bottom; };
 struct Buffer {
   int field0;

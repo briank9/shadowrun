@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Marks a timer of a menu element for removal; an error when there is none.
+// NAME: XuiKillTimer
 extern char g_cs[];
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the object of an entry from the template of the list, places it and shows it.
+// NAME: XuiList_CreateItem
 struct Entry;
 long __stdcall Create(int, Entry**, int, int, int);
 void __stdcall Configure(Entry*, int);

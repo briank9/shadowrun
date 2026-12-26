@@ -1,5 +1,7 @@
 // STATUS: MATCH (static __declspec(noinline) register-ABI callee with same-TU caller under /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver rows for friction when turning, or skips a result value when it is off.
+// NAME: hkSolver_BuildAngFrictionAtom
 struct Record {
     union { float value; unsigned char type; };
     unsigned char index;

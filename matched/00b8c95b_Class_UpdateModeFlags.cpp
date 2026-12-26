@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the marks of a list that depend on the order of its entries.
+// NAME: XuiList_UpdateOrderFlags
 struct ModeClass {
     char pad_0[0x5c];
     int f5c;

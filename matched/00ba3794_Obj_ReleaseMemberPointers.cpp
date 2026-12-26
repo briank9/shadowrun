@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Frees the shaders and vertex formats of the drawing context and lets go of the device.
+// NAME: XuiRenderContext_FreeResources
 struct IUnk {
     virtual void __stdcall s0();
     virtual unsigned long __stdcall AddRef();

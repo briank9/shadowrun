@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of an action that turns a body around an axis with a wanted speed.
+// NAME: hkMotorAction_ctor
 
 
 // FLAGS: /O2 /Gy /EHs-c-

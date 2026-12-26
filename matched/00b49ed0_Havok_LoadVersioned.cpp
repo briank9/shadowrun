@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: includes the body of the matched 00b49c20 as a static function, so that cl gives it register arguments.
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Reflection] Brings a class description from an older Havok file up to date, by the number of the file format and the version.
+// NAME: hkVersion_UpdateClassInFile
 struct hkClassMember {
     char pad[0x12];
     unsigned short offset;

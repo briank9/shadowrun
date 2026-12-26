@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: _ReadWriteBarrier() is a no-code knob: it makes cl read o->handle again after InitMsg. The static noinline helpers stand in this file so that cl passes their pointers in registers.
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Sends a message about a timeline to the menu object it belongs to.
+// NAME: XuiTimeline_Notify
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memset(void*, int, unsigned int);

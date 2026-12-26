@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out two numbers of the device settings. Probably: width and height of the screen.
+// NAME: XuiRenderGetDeviceSize
 struct Pair { unsigned a, b; };
 struct Inner { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual Pair* __stdcall Get(); };
 struct Outer { Inner* in; };

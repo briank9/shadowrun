@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets the value of a place in a search table with texts as keys.
+// NAME: hkStringMap_SetValueAt
 struct Arr9 {
   int* data;
   int pad_4;

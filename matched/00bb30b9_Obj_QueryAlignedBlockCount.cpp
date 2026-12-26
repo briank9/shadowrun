@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Font] Hands out how far the pen moves for a character, rounded to whole dots.
+// NAME: FontSurface_GetAdvance
 struct Resource {
     int reserved[7];
     void* data;

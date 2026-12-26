@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes the kept value of one property back to an element.
+// NAME: XuiTransition_WriteProperty
 struct Variant {
   int type;
   int value;

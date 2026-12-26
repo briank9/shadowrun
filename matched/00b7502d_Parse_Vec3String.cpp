@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads three numbers with commas as a vector value.
+// NAME: XuiParse_Vector
 #include <stddef.h>
 
 struct Vec3 { float x, y, z; };

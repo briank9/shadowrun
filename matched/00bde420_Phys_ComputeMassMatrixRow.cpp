@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the volatile diagonal reproduces its reloads, probably not original source.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the equations of a chain of constraints, where each link only touches its neighbours, so that they can be solved in one pass.
+// NAME: hkChain_FactorTriDiagonal
 extern const float g_unusedReal; // only bound to unused references: no code, x87 load order
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

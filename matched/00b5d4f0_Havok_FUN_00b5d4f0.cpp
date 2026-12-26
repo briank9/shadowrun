@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Returns the speed of the body at a contact point, or zero when there is no body.
+// NAME: hkCharacterProxy_getSurfaceVelocity_00b5d4f0
 struct Unl6894_V4 {
     float x;
     float y;

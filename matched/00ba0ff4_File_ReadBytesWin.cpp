@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Reads bytes of a file on the disk, at most up to its end; hands out how many were read.
+// NAME: XuiFileStream_Read
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void*, void*, unsigned, unsigned*, void*);
 extern "C" __declspec(dllimport) long __stdcall GetLastError();
 struct File {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Calls a function of every receiver of debug drawings with two values, guarded for several threads.
+// NAME: hkDebugDisplay_CallAll2_00b70bb0
 #include <windows.h>
 struct Lock {
     char reserved[12];

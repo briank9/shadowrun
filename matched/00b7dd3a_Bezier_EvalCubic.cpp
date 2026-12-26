@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Computes a point of an ease curve between two keys.
+// NAME: XuiBezier_Evaluate
 struct Point {
     float x, y;
 };

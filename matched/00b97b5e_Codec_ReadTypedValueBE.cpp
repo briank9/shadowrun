@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a property value of a menu file by its kind; texts, vectors and rotations are looked up in the tables of the file.
+// NAME: XuiFile_ReadValue
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)

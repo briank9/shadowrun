@@ -1,4 +1,6 @@
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Physics] Constructor of a hkVehicleRaycastWheelCollide that was loaded from a file: only sets its vtables.
+// NAME: hkVehicleRaycastWheelCollide_ctorFinish
 // FUNCTION: 00b69220
 extern char vt_b69220_a;
 extern char vt_b69220_b;

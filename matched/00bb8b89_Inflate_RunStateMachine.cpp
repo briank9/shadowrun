@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Reads the codes of a block and copies single bytes and repeats to the output (zlib).
+// NAME: inflate_codes
 // zlib 1.1.4 infblock.c inflate_blocks (whole file built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

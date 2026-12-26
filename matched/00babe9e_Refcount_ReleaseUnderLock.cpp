@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Drops one user of a texture in the cache; frees it at once when that is wanted and it was not drawn lately.
+// NAME: XuiTextureCache_ReleaseEntry
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

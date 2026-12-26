@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Passes the new state of a scroll arrow of an edit field on to the arrow: off, on or being pressed.
+// NAME: XuiEdit_UpdateArrow
 struct Object {
     void* target;
     int current, requested;

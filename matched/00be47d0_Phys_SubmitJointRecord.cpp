@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row for friction when sliding along an axis, or skips a result value when it is off.
+// NAME: hkSolver_BuildLinFrictionAtom
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4() {}

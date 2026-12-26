@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Writes all remembered properties back to an element after a transition.
+// NAME: XuiTransition_RestoreProperties
 struct Resolver;
 struct Variant {
     int type;

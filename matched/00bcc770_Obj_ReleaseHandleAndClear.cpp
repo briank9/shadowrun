@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Rendering] Gives the cube texture back to the texture manager and forgets it.
+// NAME: DXCubeTexture_Release_00bcc770
 struct Info { char b[32]; };
 struct Mgr {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

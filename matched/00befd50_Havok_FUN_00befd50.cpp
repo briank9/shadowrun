@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks a solver row as kind 9 and returns the place behind it.
+// NAME: hkSolverSchema_EndType9
 // thiscall with one unused stack arg (ret 4): float at +0 += 2^-23 (x87 double constant), low byte of it = 9; returns this+0x30.
 struct Hv {
   float f_0;

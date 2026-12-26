@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "BrushFlags" of an image presenter: passes the value on to its brush.
+// NAME: XuiImagePresenter_SetPropBrushFlags
 // FUNCTION: 00b77602
 int __stdcall Resource_GetByHandle(int h, int* out);
 

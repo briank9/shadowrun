@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Destroys a menu object: takes the input focus away, sends it the message 10 and frees it as soon as nobody uses it.
+// NAME: XuiDestroyObject
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

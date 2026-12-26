@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Asks the control above a text presenter (message 0x7DF) for text, size, style and the ranges with their own style, and checks the ranges.
+// NAME: XuiTextPresenter_QueryText
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

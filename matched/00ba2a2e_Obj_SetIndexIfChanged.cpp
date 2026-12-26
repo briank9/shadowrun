@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the texture of the menu drawing, only when it changes.
+// NAME: XuiRenderContext_SetTexture
 struct Inner {
   virtual void __stdcall s0();
   virtual void __stdcall s1();

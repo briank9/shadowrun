@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b584f0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys the filter for joined bodies and gives the other filter it uses back.
+// NAME: hkConstrainedSystemFilter_dtorBody
 extern void* g_v0;
 extern void* g_v2;
 extern void* g_v3;

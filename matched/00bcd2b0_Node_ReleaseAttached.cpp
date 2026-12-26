@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Rendering] Gives the volume texture back to the texture manager and forgets it.
+// NAME: DXVolumeTexture_Release_00bcd2b0
 struct Info { char b[28]; };
 struct Mgr {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E28)
+// DOES: [Containers] Copies a range of 8-byte values from the end to the start, for overlapping ranges.
+// NAME: MoveBackward_Pairs_00bd5ea0
 // copy_backward of 0x8-byte elements (memberwise assignment, x87 for float/double; returns the new dest).
 struct T {
     int f_0;

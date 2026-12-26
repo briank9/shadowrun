@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Memory] Constructor of a section of the fast heap: empty.
+// NAME: Generic_HeapSection_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

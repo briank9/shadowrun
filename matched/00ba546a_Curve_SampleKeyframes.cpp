@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Paints a colour gradient, given by colours and positions, into the first row of a texture.
+// NAME: XuiGradient_BakeLine
 // Curve_SampleKeyframes: bakes a colour gradient (sorted {colour, position} keys) into level 0 of an A8R8G8B8
 // texture, one texel per column, lerping between neighbouring keys with D3DXCOLOR arithmetic.
 typedef unsigned long DWORD;

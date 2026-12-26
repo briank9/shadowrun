@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Calls a function of every receiver of debug drawings with seven values, guarded for several threads (called once a step of the game world).
+// NAME: hkDebugDisplay_CallAll7_00b70c10
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Looks up the parts of an edit field in its visual: "Caret", "Text" and the four scroll arrows.
+// NAME: XuiEdit_FindParts
 typedef void* HXUIOBJ;
 long __stdcall Xui_GetChildHandleChecked(HXUIOBJ h, HXUIOBJ* out);
 long __stdcall Xui_FindNamedEntryChecked(HXUIOBJ h, const wchar_t* name, HXUIOBJ* out);

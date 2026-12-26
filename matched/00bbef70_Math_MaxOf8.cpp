@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves a box by a matrix and returns the largest z of its corners.
+// NAME: Box_GetMaxZ
 // Havok: transform the 8 corners of this box by m, return the largest z.
 struct Vec3 { float x, y, z; };
 struct Mat;

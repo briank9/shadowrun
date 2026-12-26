@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads which property a timeline track of a menu file changes and turns it into a property path.
+// NAME: XuiFile_ReadTrackProperty
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);

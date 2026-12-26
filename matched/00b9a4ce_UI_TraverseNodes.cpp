@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts the texts of a text table into the data of a loaded element and everything below it, by their full names.
+// NAME: XuiStringTable_ApplyToTree
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
 #pragma intrinsic(wcscmp)
 extern const wchar_t g_nameStr[];                      // 0xf10950

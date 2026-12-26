@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkpInertiaTensorComputer::setShapeVolumeMassProperties: computes the shape's mass properties and writes mass/com/inertia into the rigid body info.
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the mass values of a shape for a wanted mass and writes them to the settings of a body.
+// NAME: hkInertiaTensorComputer_setShapeVolumeMassProperties
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void setZero4() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; }

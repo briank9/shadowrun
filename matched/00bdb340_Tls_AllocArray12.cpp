@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Destructor of a search table with texts as keys: frees its memory.
+// NAME: hkStringMap_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b754;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ on t0.horizontalAdd3() + no-code x87 self-assigns t0.y/t1.z before add4, t0.z/t1.y after)
+// DOES: [Physics] Builds the turning parts of a solver row about an axis and hands out its strength.
+// NAME: hkSolver_BuildAngularMotorAxis
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_vi1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Math] Inverts a matrix with 6 x 6 values by calling the full function at 00c21f20.
+// NAME: hkMatrix6_Invert
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

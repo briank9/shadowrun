@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (66/66b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00eaa130
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkMoppEmbeddedShape, so that objects of it can be finished after loading.
+// NAME: hkMoppEmbeddedShape_RegisterType
 struct hkFinishLoadedObjectFlag_t {
     int m_finishing;
     hkFinishLoadedObjectFlag_t() : m_finishing(0) {}

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a spring that pulls a body towards the mouse, with given points, damping and strength.
+// NAME: hkMouseSpringAction_ctorValues
 struct Vec4f { float x, y, z, w; Vec4f& operator=(const Vec4f& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct HBase { HBase(int a, int b); virtual ~HBase(); char pad_4[0x20 - 4]; };   // 0xc21610 (thiscall, 2 args)
 struct HObj : HBase {

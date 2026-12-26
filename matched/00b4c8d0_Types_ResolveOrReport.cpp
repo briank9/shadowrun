@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Finds the section in which an object is written: its own, that of its class or parent class, or the given one.
+// NAME: hkPackfileWriter_GetSectionForObject
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // NOTE: no-code knob: the empty if/else with _ReadWriteBarrier at the top only raises the use count of `this`.

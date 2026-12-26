@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Sets up a texture brush with its own matrix.
+// NAME: XuiTextureBrush_Apply
 struct Fwd_00ba3f30 {
     virtual void v0();
     virtual void v1();

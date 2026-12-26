@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether two bodies may touch, by their groups.
+// NAME: hkGroupCollisionFilter_isCollisionEnabledBodies
 // hkGroupFilter::vf01: hkCollidableCollidableFilter::isCollisionEnabled override (this = the +8 subobject): test
 // the two collision filter infos (+0x1c).
 struct hkBool { char m_bool; hkBool() {} hkBool(const hkBool& o) : m_bool(o.m_bool) {} };

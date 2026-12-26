@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Remembers all properties of an element that a transition changes, and its turning point.
+// NAME: XuiTransition_SaveProperties
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void __stdcall Mem_Free(void* p);                          // 0x427720
 

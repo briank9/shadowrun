@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Counts up the frame number of the menu drawing, frees textures that are no longer used and deletes fonts without users.
+// NAME: XuiRenderNextFrame
 // FUNCTION: 00ba4b76
 struct IObj {
     virtual void __stdcall s0();

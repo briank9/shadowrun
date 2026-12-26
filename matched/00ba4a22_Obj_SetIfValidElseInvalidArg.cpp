@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the overall colour of a drawing context, by which everything drawn is multiplied.
+// NAME: XuiSetColorFactor
 // Wrap_NullCheckSetSource: E_INVALIDARG for a null object, else forward the argument to its member.
 typedef long HRESULT;
 struct Obj { HRESULT SetSource(void* src); };

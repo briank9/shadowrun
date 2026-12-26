@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 22 of an object with one value. The free test camera uses it; what the function does is not known here.
+// NAME: Call_VirtualFunction22
 // FUNCTION: 00bd3130
 struct Vt_Obj {
     virtual void d0();

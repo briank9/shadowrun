@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Hands out the sRGB setting of a PNG picture when it has one.
+// NAME: png_get_sRGB
 struct Obj6759 { int p0; int p4; int flags; char pad[0x20]; unsigned char tag; };
 
 // FUNCTION: 00baccbb

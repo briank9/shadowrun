@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the number of a property of a menu object by its name, in its class and all parent classes.
+// NAME: XuiObject_GetPropertyId
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

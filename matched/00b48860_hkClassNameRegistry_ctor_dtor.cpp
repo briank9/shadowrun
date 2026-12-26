@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Constructor of an empty list of classes by name.
+// NAME: hkClassNameRegistry_ctor
 // hkClassNameRegistry::ctor_dtor: constructor: hkReferencedObject base (refcount 1), vptr, string map member at +8.
 struct hkStringMap { hkStringMap() throw(); int a, b, c; };
 class hkReferencedObject {

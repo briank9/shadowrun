@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Ends the composing of text in an edit field and puts the text back as it was before.
+// NAME: XuiMultilineEdit_EndComposition
 extern void __stdcall Free(void*);
 struct Child {
     int Detach(void*);

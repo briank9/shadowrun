@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Works out the hash of a name in lower case (times 33).
+// NAME: XuiTextureCache_HashName
 extern "C" unsigned short __cdecl towlower(unsigned short c);
 // FUNCTION: 00bab82b
 unsigned int __stdcall w_towlower(const unsigned short* p)

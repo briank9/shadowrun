@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Debug] Destroys the object that hands debug drawings on, and its lock.
+// NAME: hkDebugDisplay_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

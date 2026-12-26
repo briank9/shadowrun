@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the first named frame, from a given one on, that is not before a time in milliseconds (60 frames a second); -1 when there is none.
+// NAME: XuiTimeline_FindKeyFromTime
 struct Key {
     int id;
     unsigned frame;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the text style of the text object of an edit field: line breaks for several lines, or the marks for a single line.
+// NAME: XuiMultilineEdit_UpdateTextStyle
 unsigned int __stdcall Prop_LookupValue(unsigned int h);
 int __stdcall Class_SetFieldViaLookup(unsigned int h, unsigned int v);
 struct X { char pad_0[0x28]; unsigned flags; char pad_2c[0x40 - 0x2c]; unsigned int h; void Xui_UpdateFlagsFromMode(); };

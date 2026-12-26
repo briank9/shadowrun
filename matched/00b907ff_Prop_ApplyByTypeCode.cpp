@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a check box: sets and tells the check mark, changes it when pressed and picks the visual state.
+// NAME: XuiCheckbox_OnMessage
 struct XUIMessage {
   unsigned cbSize;
   unsigned dwMessage;

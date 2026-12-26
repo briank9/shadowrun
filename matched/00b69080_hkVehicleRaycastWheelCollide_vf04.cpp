@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (50/50 bytes) agent=g7
 // FUNCTION: 0x00b69080
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends the box phantom of a car to a list.
+// NAME: hkVehicleRaycastWheelCollide_getPhantoms
 struct hkArray_b69080 {
     int* m_data;
     int m_size;

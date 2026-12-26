@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Calls the function that was registered for a special character so that it hands out its picture and size.
+// NAME: XuiCustomGlyphs_Load
 // Find a handler entry by 16-bit id and call it (XUI-style property dispatch).
 typedef long HRESULT;
 typedef HRESULT (__stdcall *Handler)(void* obj, unsigned short id, void* ctx, wchar_t* name, wchar_t* type,

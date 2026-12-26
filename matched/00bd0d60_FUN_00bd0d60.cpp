@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a part of a texture level into a side of a cube texture with the Direct3D helper library.
+// NAME: D3D_CopyLevelToCubeFace
 extern "C" int __stdcall D3DXLoadSurfaceFromSurface(void* dst, const void* dpal, const void* drect, void* src, const void* spal, const void* srect, unsigned int filter, unsigned int colorkey);
 
 // FUNCTION: 00bd0d60

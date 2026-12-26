@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gives a block back to the fast heap: puts it on the free list of its section, under the lock.
+// NAME: Generic_FastHeap_Free
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

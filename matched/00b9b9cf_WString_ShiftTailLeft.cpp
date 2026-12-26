@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deletes the characters between two positions of an edit buffer.
+// NAME: XuiTextBuffer_DeleteRange
 void* __cdecl memmove(void* d, const void* s, unsigned n);
 struct WStr {
   wchar_t* buf;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out the four clipping planes of the menu drawing and the mark which ones are on.
+// NAME: XuiRenderContext_GetClipPlanes
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 #pragma intrinsic(memcpy)
 

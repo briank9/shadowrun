@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b6e170 ??_GhkVehicleSuspension@@UAEPAXI@Z
 // FLAGS: /O2 /Gy /EHs-c- /MT
+// DOES: [Physics] Destroys a hkVehicleSuspension and frees its memory if asked to.
+// NAME: hkVehicleSuspension_DeletingDestructor
 extern "C" {
     unsigned long g_tls_195b754;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

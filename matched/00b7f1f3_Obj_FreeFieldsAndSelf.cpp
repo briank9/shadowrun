@@ -1,5 +1,7 @@
 // FUNCTION: 00b7f1f3
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Frees an entry of the font list with its four texts.
+// NAME: XuiFontEntry_Free
 extern void __stdcall FreeItem(void* p);
 struct Obj {
     void* p0;

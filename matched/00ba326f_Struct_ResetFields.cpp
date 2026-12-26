@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of the drawing data of a figure (outline points, fill triangles): everything empty.
+// NAME: XuiFigureMesh_ctor
 struct S {
     int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c;
     float f20;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Writes an empty block so that the reader can get at all data so far (zlib).
+// NAME: _tr_align
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

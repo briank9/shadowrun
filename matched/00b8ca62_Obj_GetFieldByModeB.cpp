@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns how many entries of a list stand side by side in a row, taking its direction into account.
+// NAME: XuiList_GetItemsPerRow
 struct Obj {
   char pad_00[0x60];
   int mode_60;

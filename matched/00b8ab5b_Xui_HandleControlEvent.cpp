@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [UI] Handles a key for a button: compares it with the property "PressKey" (0x5840 accept, 0x5841 back, else the key itself) and starts the press.
+// NAME: XuiButton_OnKey
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

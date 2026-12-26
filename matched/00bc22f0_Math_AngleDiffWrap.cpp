@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the difference of two angles in the range from -pi to pi.
+// NAME: Angle_Difference
 // Math_AngleDiffWrap: *out = wrap(wrap(fmod(*b,2pi)) - wrap(fmod(*a,2pi))) into [-pi, pi].
 #include <math.h>
 #pragma intrinsic(fmod)

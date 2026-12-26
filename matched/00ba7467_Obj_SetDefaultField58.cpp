@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Notes in which frame a letter was used last.
+// NAME: XuiGlyph_Touch
 int __stdcall Callee_ba42d8();
 extern int g_default_1988be0;
 

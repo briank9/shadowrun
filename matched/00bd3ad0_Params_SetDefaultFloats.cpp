@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Constructor of the input for one step of the solver that puts the feet on the ground, with the usual gains.
+// NAME: FootIkInput_ctor
 struct Params {
     int pad_0[24];
     char b60;

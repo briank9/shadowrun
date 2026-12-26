@@ -1,6 +1,8 @@
 // FUNCTION: 00bc9290 ?Eval@Obj00bc9290@@QAEXPAMN@Z
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Works out the shown position at a time: during the blend between the old and the new path, afterwards by the last speed.
+// NAME: PositionTrack_Evaluate
 
 struct Obj00bc9290 {
     char pad00[0x10];

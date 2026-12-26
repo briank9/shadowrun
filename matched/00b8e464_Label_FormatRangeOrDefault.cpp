@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes to the next or previous tab for a key, when there is one and no change is under way.
+// NAME: XuiTabScene_Navigate
 struct Label {
     int reserved;
     unsigned flags, count, index;

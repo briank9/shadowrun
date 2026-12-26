@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b5dfc0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Containers] Constructor of a working array of large entries in the stack memory of the thread.
+// NAME: hkLocalArray_ctorVectors_00b5dfc0
 typedef unsigned long DWORD;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

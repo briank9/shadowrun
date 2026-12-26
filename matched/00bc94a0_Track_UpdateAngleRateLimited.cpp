@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Decides whether an angle must be sent again: turning speed, distance to the guess of the other side and the time since the last message.
+// NAME: AngleTrack_NeedsUpdate
 #include <math.h>
 #pragma intrinsic(fabs)
 inline float fabsf_(float x) { return (float)fabs((double)x); }

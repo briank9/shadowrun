@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Reads a field of a record, with checks for missing addresses.
+// NAME: XuiClass_GetPropCount_00b754e4
 // FUNCTION: 00b754e4
 struct FieldSource {
     char pad_0[0x20];

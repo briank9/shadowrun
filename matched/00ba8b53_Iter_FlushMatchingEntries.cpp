@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Gives up all letters of a font that were not used lately and makes their texture parts free.
+// NAME: XuiFont_FreeOldGlyphs
 struct Entry {
   char pad_0[0x18];
   void* value;

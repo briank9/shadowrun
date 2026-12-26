@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Constructor part of the store of changed class descriptions: two empty tables and an empty list.
+// NAME: hkPlatformObjectWriter_Cache_Init_00b51050
 struct Pool {
     void AllocZero0x80();
 };

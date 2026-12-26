@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns whether a point lies inside an outline (counts the crossed edges).
+// NAME: XuiGeom_PolygonContains
 struct Vec2 { float x, y; };
 struct Polygon {
   int f0;

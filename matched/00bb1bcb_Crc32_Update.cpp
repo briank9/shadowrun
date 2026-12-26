@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Works out the check sum CRC-32 of a block of bytes (zlib).
+// NAME: crc32
 // zlib 1.1.4 crc32.c (DYNAMIC_CRC_TABLE off)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

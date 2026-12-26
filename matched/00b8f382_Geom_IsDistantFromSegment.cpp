@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns 1 when a Bezier curve is so flat that a straight line can stand for it.
+// NAME: XuiBezier_IsFlat
 struct Vec2 {
     float x, y;
     Vec2() {}

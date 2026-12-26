@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the place that stores the pressed menu element of a player, or the common one.
+// NAME: XuiPress_GetSlot
 extern int g_tableFlag;
 extern unsigned int g_slots[];
 extern unsigned int g_defaultSlot;

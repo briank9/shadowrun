@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a range of characters to a list; empties the list when memory is short.
+// NAME: XuiCharRanges_Add
 struct PairNode {
     unsigned short a;
     unsigned short b;

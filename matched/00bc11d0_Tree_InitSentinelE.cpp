@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an empty sorted tree.
+// NAME: Map_ctor_00bc11d0
 // Tree_InitSentinelE: creates the head node (sentinel), self-links it, flags it, zeroes the size; returns this.
 struct TreeNode {
   TreeNode* left;    // +0x00

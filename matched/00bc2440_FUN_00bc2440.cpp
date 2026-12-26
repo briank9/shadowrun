@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns 1 when four values of two records are equal.
+// NAME: FourValues_Equal_00bc2440
 struct Vec3Flag {
   float x, y, z;
   unsigned char f;

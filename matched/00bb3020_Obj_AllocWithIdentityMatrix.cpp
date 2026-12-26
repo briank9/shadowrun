@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Gets the memory for a drawing surface and fills it: bitmap with one more user and the unit matrix.
+// NAME: FontSurface_Alloc
 struct Matrix { int data[7]; };
 struct Obj {
     void* owner;

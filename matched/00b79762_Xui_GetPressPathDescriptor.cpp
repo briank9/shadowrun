@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Returns the descriptions of the 4 properties of a navigation button and builds them at the first use.
+// NAME: XuiNavButton_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

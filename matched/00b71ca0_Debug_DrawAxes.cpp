@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Draws the three axes of a transform for debugging, each in its own colour.
+// NAME: hkDebugDisplay_displayFrame
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

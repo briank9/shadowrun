@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // stdcall-style lookup into an array of 0x44-byte records: if (idx in range) { Helper1(arg2, &items[idx]); Helper2(o); return 0; } return E_INVALIDARG
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the data of an animated property to a given place of a timeline and updates the length of the timeline.
+// NAME: XuiTimeline_SetTrack
 struct Obj {
     char pad_0[0x1c];
     int count;

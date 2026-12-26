@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Removes a special character by its number and throws its picture out of all fonts.
+// NAME: XuiCustomGlyphs_RemoveAt
 struct Listener {
     char pad[0x18];
     Listener* next;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Moves a named frame (16 bytes) to another place and clears the old one.
+// NAME: XuiNamedFrame_Move
 struct V4 { int a, b, c, d; };
 
 // FUNCTION: 00ba2675

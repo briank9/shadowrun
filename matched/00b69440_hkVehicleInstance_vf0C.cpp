@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), thiscall (int, header), no loop at the end
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the result record of a car for one step.
+// NAME: hkVehicleInstance_InitOutputRecord_00b69440
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the old matrix, colour and clipping again after an element has been drawn.
+// NAME: XuiRender_RestoreState
 struct Child {
     int count;
     unsigned data[1];

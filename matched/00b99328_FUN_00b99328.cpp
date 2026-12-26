@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /MD
+// DOES: [UI] Carries out all waiting orders of a list under its lock and empties it; each order calls one of four functions of its target.
+// NAME: XuiCommandQueue_Run
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

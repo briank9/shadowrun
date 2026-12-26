@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Adds an 8-byte value at the end of a growing array.
+// NAME: Vector_PushBackPair_00bd7b20
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

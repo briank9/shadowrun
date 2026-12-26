@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the player whose focus is on a menu element: 0xff for the common one, 0 to 3, or 0xfe for nobody.
+// NAME: XuiElement_GetFocusPlayer
 struct Object;
 extern Object* g_default;
 Object* __stdcall fromHandle(unsigned handle);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Asks a sound for its volume in decibels (message 0x7F9), or 0.
+// NAME: XuiSoundGetVolume
 
 static __declspec(noinline) void __stdcall Rec_InitTag7F9Zeroed(float* out, unsigned int* buf)
 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (743 bytes) - duplicated `if (hr < 0) return hr;` per branch (21.5 -> 99.1); `static` g_shadowVerts fixed the last inc [ebx+0xe8] / mov eax,[ebx] order
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Draws the collected letters of a text with the text colour and, when wanted, first the shadow one pixel to the right and down.
+// NAME: XuiFont_DrawGlyphs
 // XUI renderer: sets the pixel-shader colour from the renderer ARGB, optional shadow pass (offset +1,+1 with the
 // second colour), then draws count/3 triangles with DrawPrimitiveUP.
 typedef unsigned long DWORD;

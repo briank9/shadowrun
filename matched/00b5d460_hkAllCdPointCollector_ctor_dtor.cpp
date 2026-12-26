@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds out whether a character stands on something, with a collector of its own.
+// NAME: hkCharacterProxy_checkSupport
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 extern DWORD g_tlsIndex;   // 0x195b754

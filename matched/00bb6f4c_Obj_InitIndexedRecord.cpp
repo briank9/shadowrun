@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Sets up an edge of the letter painter from a list of points and works out its first step.
+// NAME: RasterEdge_Init
 struct IdxRec {
     char pad_0[8];
     short f8;

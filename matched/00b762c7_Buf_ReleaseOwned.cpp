@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the memory of a small list and sets its three fields to zero.
+// NAME: XuiList_FreeAndClear_00b762c7
 // Frees the handle at +0 when set, then clears it and the two dwords at +4 and +8.
 void __stdcall Mem_Free(void* p);
 

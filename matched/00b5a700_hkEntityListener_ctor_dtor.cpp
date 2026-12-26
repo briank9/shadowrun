@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b5a700
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a character that is moved by the program, from its settings.
+// NAME: hkCharacterProxy_ctor
 struct hkReferencedObject {
     virtual ~hkReferencedObject() {}
     unsigned short m_memSize;

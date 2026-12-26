@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkConstraintUtils::checkAndFixConstraint in stock Havok x87 form (setSub4/lengthSquared3/setInterpolate4); one no-code self-assign childPivotInChild.y fixes the first dot3 load order.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Checks how far a constraint has come apart; when it is too far, warns and moves a body back.
+// NAME: hkConstraintUtils_checkAndFixConstraint
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 typedef hkReal hkSimdRealParameter;

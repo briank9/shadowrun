@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Writes the head of a block with its own codes: counts and the lengths of both trees (zlib).
+// NAME: send_all_trees
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

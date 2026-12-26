@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Cuts a text to a given length when it is longer.
+// NAME: XuiString_Truncate
 struct ShortArray {
     short* data;   // +0x0
     int pad_4;     // +0x4

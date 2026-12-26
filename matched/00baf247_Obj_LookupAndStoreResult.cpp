@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out how far the pen moves for a character of a sized font; an error is kept in the object.
+// NAME: XuiFontSurface_GetAdvance
 int __stdcall Obj_QueryAlignedBlockCount(int a, int b, int c, int* d);
 
 struct Obj {

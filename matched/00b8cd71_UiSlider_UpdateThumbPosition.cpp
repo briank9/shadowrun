@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the value of a slider: puts the timeline of the thumb to the frame between the first and last one of its state.
+// NAME: XuiSlider_ShowValue
 int __stdcall Handle_FindSlotForValue(int h);
 int __stdcall Resource_GetValueAfterZeroInit7D2(int h);
 long __stdcall Xui_QueryStringPropertyChecked(int h, int* out);

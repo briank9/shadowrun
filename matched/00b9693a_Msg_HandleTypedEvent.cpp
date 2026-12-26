@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of an edit field: keys, typed characters, scrolling, text, visual and focus.
+// NAME: XuiEdit_OnMessage
 #include <string.h>
 #pragma intrinsic(memset)
 #pragma intrinsic(wcslen)

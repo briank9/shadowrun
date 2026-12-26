@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps a in its register.
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "NumStops" of a gradient: marks the owner as changed and changes the number of stops.
+// NAME: XuiGradient_SetPropNumStops
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

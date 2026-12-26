@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Loads a picture file into a volume texture; a flat picture is taken as a row of slices.
+// NAME: VolumeTexture_LoadFromImageFile
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

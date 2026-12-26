@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Constructor of an object that sweeps a shape through the world: own matrix and a phantom with the shape, filter numbers and a pointer back.
+// NAME: ShapeCaster_ctor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMemoryTlsIndex;

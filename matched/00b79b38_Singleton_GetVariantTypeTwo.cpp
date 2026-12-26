@@ -1,5 +1,7 @@
 // FUNCTION: 00b79b38
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Returns the standard value 2 for the state of a sound and builds it at the first use.
+// NAME: XuiDefault_UnsignedTwo
 extern void __stdcall InitVar(void* p, int v);
 struct Variant {
     int d[4];

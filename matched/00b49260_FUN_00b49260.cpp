@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an empty table that can hold several values for one pointer.
+// NAME: hkPointerMultiMap_ctor_00b49260
 // FUNCTION: 00b49260
 struct Pool {
     int a;

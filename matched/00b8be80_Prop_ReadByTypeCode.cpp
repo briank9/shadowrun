@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a canvas: stores and returns the path of its file and its skin prefix, and puts the texts in again.
+// NAME: XuiCanvas_OnMessage
 struct Event {
     int pad, type, handled, reserved;
     int* data;

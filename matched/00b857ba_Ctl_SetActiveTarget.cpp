@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Changes the menu element under the mouse: tells the old and the new one with the message 0x802; waits while a button is pressed.
+// NAME: XuiMouse_SetHover
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

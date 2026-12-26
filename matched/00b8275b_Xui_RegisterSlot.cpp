@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Gives the focus of a player (0 to 3, or 0xff for the common one) to a menu element: tells the old one (message 0xD) and the new one (0xC), which can refuse.
+// NAME: XuiElementSetUserFocus
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

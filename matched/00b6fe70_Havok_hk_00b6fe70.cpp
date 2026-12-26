@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Adds a point to the tyre mark of a wheel; the oldest one is lost, and empty ones are kept only once.
+// NAME: hkTyremarksWheel_addTyremarkPoint
 struct V4 { float x, y, z, w; __forceinline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Entry { V4 a, b; };
 struct RingBuf {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Havok: zeroes 12 floats and the int/byte tail of a 0x51-byte struct in the original store order (barriers pin the order).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears a record of 12 numbers and further values (Probably: the contact of a wheel).
+// NAME: hkCollisionInfo_Reset_00b6c260
 struct ZS {
   float f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
   int i30, i34;

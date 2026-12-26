@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical, 64 bytes)
 // FUNCTION: 0x00b78330
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a tab scene for a menu handle.
+// NAME: XuiTabScene_Create
 void* __stdcall Alloc(unsigned int sz);
 struct Obj {
     void* p0;

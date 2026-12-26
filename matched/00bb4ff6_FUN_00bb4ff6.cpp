@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 00bb4ff6
 // FLAGS: /O1 /Gy
+// DOES: [Font] Remembers the character table of a font file when it is of kind 0 or 4.
+// NAME: FontFile_ChooseCharTable
 struct Obj {
     char pad_0[0x138];
     const unsigned char* p;

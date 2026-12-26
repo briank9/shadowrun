@@ -2,6 +2,8 @@
 // Accumulate a force and its scaled torque: out.force += f; out.torque += m * (r x f). Torque sits at +0xc.
 // The accumulated Vec3 goes BY VALUE into the inline add helper (its three loads precede the stores).
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Adds a force at a distance from the centre to a sum of force and turning force.
+// NAME: Wrench_AddForceAtPoint
 struct Vec3 { float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the values of a wheel.
+// NAME: hkVehicleInstance_WheelInfo_assign
 struct S {
     float f00;
     float f04;

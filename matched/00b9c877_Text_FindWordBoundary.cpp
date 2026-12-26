@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the start of the next word after a position, using the character classes of Windows.
+// NAME: XuiMultilineEdit_NextWord
 typedef unsigned short WORD;
 typedef const unsigned short* LPCWSTR;
 extern "C" __declspec(dllimport) int __stdcall GetStringTypeW(unsigned long, LPCWSTR, int, WORD*);

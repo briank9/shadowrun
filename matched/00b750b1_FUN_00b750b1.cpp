@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the entry behind a menu handle, or an error when it is no longer valid.
+// NAME: XuiHandle_ToObject
 struct Obj;
 struct Entry { unsigned short tag; unsigned char flags; unsigned char pad; Obj* obj; int extra; };
 extern unsigned g_handleCount;

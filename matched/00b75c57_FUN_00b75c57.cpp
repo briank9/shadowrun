@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: Str16_Compare is the game's 0x00b7478e (matched in its own file); it is static noinline here so that cl passes its arguments in registers.
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a new text in a global value when it differs and carries out all pending changes (Probably: the language of the menus).
+// NAME: XuiLocale_Set_00b75c57
 #include <string.h>
 #pragma intrinsic(wcscmp)
 static __declspec(noinline) int Str16_Compare(const wchar_t* a, const wchar_t* b) {

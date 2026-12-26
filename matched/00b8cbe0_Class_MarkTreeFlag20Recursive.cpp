@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Marks an element and everything below it so that a change of size is done by scaling (mark 0x20).
+// NAME: XuiElement_SetScaleOnResize
 struct Node {
     char pad[0xec];
     unsigned flags;

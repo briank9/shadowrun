@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Tells all button bindings of one input that they must be let go before they count again.
+// NAME: GenericInput_ResetBindings
 // FUNCTION: 00bce1e0 ?ForEach_NotifyMatching@Holder@@QAEXH@Z
 
 struct Node {

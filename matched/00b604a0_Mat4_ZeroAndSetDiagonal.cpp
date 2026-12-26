@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets all three parts of an inertia to the largest one (Probably: to make a body turn the same way round all axes).
+// NAME: hkInertiaTensorComputer_makeSpherical_00b604a0
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
 struct hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the drawing data of a figure and builds it after a change, scaled to the size of the element.
+// NAME: XuiFigure_GetMesh
 typedef long HRESULT;
 struct Res;
 void __stdcall Obj_ReleaseMembersFreeChecked(Res* p);   // 0x00ba6060

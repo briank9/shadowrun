@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates a menu object of a named class and returns its handle.
+// NAME: XuiCreateObject
 // FUNCTION: 00b7bcff
 int __stdcall Node_CreateAndLinkChild(int a, int b, int c, int d, unsigned** out);
 int __stdcall Xui_GetDwordValue(int a, unsigned* out) {

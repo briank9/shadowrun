@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates once a fixed vertex buffer with four corner points of 20 bytes, for drawing over the whole screen.
+// NAME: Rasterizer_CreateQuadBuffer
 struct Instance {
     virtual void vf00();
     virtual void Init();

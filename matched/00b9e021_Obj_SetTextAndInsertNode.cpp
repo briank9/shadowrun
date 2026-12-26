@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x2D of a multi-line edit field: inserts a text at a given position.
+// NAME: XuiMultilineEdit_OnInsertText
 extern "C" unsigned __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 struct TextArgs { int position; const wchar_t* text; };

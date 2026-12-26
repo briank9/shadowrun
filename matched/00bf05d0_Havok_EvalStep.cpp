@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: static function with a private calling convention (s in ecx, caller pops the floats), reached through Use().
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Splits a target speed of a contact: moves a limited part per step into a stored value, so that bodies are pushed apart gently. Not certain in the details.
+// NAME: hkSolver_LimitRecoverySpeed
 // FUNCTION: 00bf05d0
 extern const float g_c1;
 extern const float g_c2;

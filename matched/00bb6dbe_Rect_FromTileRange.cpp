@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Moves a rectangle by a fixed-point matrix and puts its edges in order.
+// NAME: FixedMatrix_TransformRect
 struct Rect {
     int left, top, right, bottom;
 };

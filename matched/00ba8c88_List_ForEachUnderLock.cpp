@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Font] Sorts the letters of all fonts by their last use at the end of a frame.
+// NAME: XuiFonts_EndFrame
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

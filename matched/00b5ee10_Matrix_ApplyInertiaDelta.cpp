@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes an inertia from a point back to the middle of mass.
+// NAME: hkInertiaTensorComputer_ShiftInertiaToCenter_00b5ee10
 struct hkVector4 {
     float v[4];
     float& operator()(int i) { return v[i]; }

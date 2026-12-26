@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Measures how much room a text needs in a text element.
+// NAME: XuiTextMeasureText
 // FUNCTION: 00b83376
 extern void* DAT_019871bc;
 unsigned int __stdcall Init_Query_00b80311(unsigned int h, void* g);

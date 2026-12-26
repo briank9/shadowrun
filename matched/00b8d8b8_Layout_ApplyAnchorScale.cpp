@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Fits a scene that serves as picture to the box of an image: takes over the size, centres or scales it.
+// NAME: XuiImageSource_FitScene
 struct XUIVec3 { float x; float y; float z; };
 
 int __stdcall Xui_GetFloatPair(int h, float* px, float* py);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the description of the menu property "PressKey" with its editor and builds it at its first use.
+// NAME: XuiPressKey_GetPropertyDef_00b746a6
 void* Singleton_GetDataBlock();
 
 struct EditorItem {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00422b10)
+// DOES: [Containers] Frees all nodes of a sorted tree and its first node.
+// NAME: Map_Free_00bc1c60
 // FUN_00bc1c60: VS2005 std::_Tree::_Tidy(): erase(begin(), end()), free the head node, reset.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

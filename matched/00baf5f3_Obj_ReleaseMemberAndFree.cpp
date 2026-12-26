@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of a font file and, when wanted, frees the typeface object.
+// NAME: XuiFontFace_Delete
 // Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
 // this through the same stdcall release.
 void __stdcall Obj_ReleaseRefcounted_00bb21b5(void* p);

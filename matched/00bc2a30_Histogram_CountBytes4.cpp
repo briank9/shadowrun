@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Counts the byte values of signed numbers for sorting; tells whether they are sorted already.
+// NAME: RadixSort_CountInts
 // Opcode-style RadixSort: create byte histograms of signed int keys, early out when already sorted (temporal coherence).
 typedef unsigned int udword;
 typedef unsigned char ubyte;

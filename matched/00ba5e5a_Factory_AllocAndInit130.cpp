@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a drawing context for the menus and, when the drawing is started, its shaders.
+// NAME: XuiRenderCreateDC
 extern void* g_context;
 struct Object {
     char data[0x130];

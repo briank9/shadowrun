@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all entries of a text table.
+// NAME: XuiStringTable_Clear
 void __stdcall SafeFree_Object(unsigned p);
 
 struct Table {

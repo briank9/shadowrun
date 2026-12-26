@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] The Backspace key in an edit field: deletes the selection or the character before the cursor.
+// NAME: XuiMultilineEdit_BackspaceKey
 struct Ring {
   char pad_0[0x98];
   int f98;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (identity joins J_(x) = x ? x : x on: j->linA.w * x)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a pulley row, with factors for the target and for the speed.
+// NAME: hkSolver_CalcScaledPulleyError
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }

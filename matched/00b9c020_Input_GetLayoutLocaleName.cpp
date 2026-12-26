@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the character that shows the input mode of the Asian keyboard: asks Windows for the keyboard language and the mode (Chinese, Korean or Japanese).
+// NAME: XuiMultilineEdit_UpdateInputIndicator
 typedef void* HKL;
 typedef void* HWND;
 typedef void* HIMC;

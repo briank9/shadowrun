@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Returns an entry of a table of floats, or 0 outside of it.
+// NAME: FloatGrid_Get
 // 4-float grid lookup: column-major data[c*rows + r] inside bounds, else 0.0f
 struct Grid {
     float* data;

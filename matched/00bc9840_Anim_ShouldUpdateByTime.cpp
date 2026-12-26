@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Decides whether a rotation must be sent again: when it changed enough and the shortest time has passed, or after five seconds.
+// NAME: QuatTrack_NeedsUpdate
 extern const float g_tol;
 
 struct __declspec(align(16)) hkVector4 {

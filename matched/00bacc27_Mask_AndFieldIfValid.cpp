@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Tells whether a PNG file has the asked kinds of chunks.
+// NAME: png_get_valid
 // FUNCTION: 00bacc27
 unsigned __stdcall Mask_AndFieldIfValid(int param_1, unsigned* param_2, unsigned param_3) {
   unsigned r;

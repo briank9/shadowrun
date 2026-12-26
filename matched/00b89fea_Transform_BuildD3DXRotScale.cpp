@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Computes the texture matrix of a fill from scale and rotation about the middle of a box given in pixels.
+// NAME: XuiFill_BuildMatrixPixels
 struct D3DXMATRIX { float m[4][4]; };
 
 D3DXMATRIX* __stdcall D3DXMatrixRotationZ(D3DXMATRIX* out, float angle);

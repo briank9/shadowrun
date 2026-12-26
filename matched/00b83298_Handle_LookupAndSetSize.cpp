@@ -1,5 +1,7 @@
 // FUNCTION: 00b83298
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Sets width and height of a menu element; an error when the object is no element.
+// NAME: XuiElementSetBounds
 struct Entry {
     void SetSize(float w, float h);
 };

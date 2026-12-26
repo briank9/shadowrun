@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Property setter "Multiline" of an edit field (mark 2); also changes the text style.
+// NAME: XuiMultilineEdit_SetMultiline
 // FUNCTION: 00b9d03d
 void __cdecl Xui_UpdateFlagsFromMode(void);
 struct FlagObj {

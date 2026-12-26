@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "NoCenter" of a nine-grid image: takes a yes/no value (type 1) and marks the object as changed.
+// NAME: XuiNineGrid_SetPropNoCenter
 // FUNCTION: 00b779ca
 int __stdcall Resource_GetByHandle(int h, int* out);
 struct Rec { char pad_0[4]; unsigned f4; char pad_8[0x18]; int f20; };

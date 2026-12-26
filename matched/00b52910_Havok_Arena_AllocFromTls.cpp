@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (97/97b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00b52910
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Constructor of a working array of bytes in the stack memory of the thread.
+// NAME: hkLocalArray_ctorBytes_00b52910
 extern "C" {
     unsigned long g_tls_b52910;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

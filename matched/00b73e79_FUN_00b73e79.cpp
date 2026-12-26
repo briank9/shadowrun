@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a menu text: draws the text (message 0) and gets its font when needed; gives the font back when unused things are freed (0x28) and gets it again when the scene becomes active (0x29).
+// NAME: XuiText_OnMessage
 int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* out);
 void __stdcall Refcount_DecrementAndRelease(int p);
 

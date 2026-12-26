@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds up the memory a font entry and its four texts take.
+// NAME: XuiFontEntry_GetMemorySize
 extern unsigned __stdcall sizeOf(void*);
 struct Record {
     void *first, *second, *third;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates a copy of a font entry (four texts and a number) and frees everything again on an error.
+// NAME: XuiFontEntry_Copy
 // Obj_CreateAndCopy20: allocate a 0x14-byte record, copy three wide strings, a float and a fourth string from src;
 // on failure free the partial record.
 #include <string.h>

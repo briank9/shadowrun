@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Ends the present edge of an outline by calling the same step of the letter painter.
+// NAME: Rasterizer_EndEdgeOf
 struct Node {
     Node* next;     // +0
     Node* prev;     // +4

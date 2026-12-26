@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a sound: sets and tells the volume (-96 to 6 decibels) and starts or stops the sound when its timer comes.
+// NAME: XuiSound_OnMessage
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);
 #pragma intrinsic(wcscmp)
 

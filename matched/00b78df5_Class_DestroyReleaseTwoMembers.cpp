@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destructor of the fill of a figure: frees the file name, gives the texture back and frees the gradient.
+// NAME: XuiFill_dtor
 extern char Cls_vftable[];
 extern char Inner_vftable[];
 void __stdcall Func_427720(int x);

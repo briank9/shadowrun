@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns how many characters a property value needs at most as a text; an error for types that have none.
+// NAME: XuiValue_GetTextLength
 #include <string.h>
 #pragma intrinsic(wcslen)
 

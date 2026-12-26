@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// DOES: [Rendering] Hands out the texture of a brush with a round colour gradient, with one more owner.
+// NAME: XuiRadialGradientBrush_GetTexture
 // COMPILER: 1310
 struct Ba4f52 {
   char pad_0[0x10];

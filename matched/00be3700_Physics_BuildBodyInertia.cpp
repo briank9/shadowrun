@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out axis, limits and present angle for a limit of twisting; the strength falls when the two axes point away from each other.
+// NAME: hkConstraint_CalcTwistLimitInfo
 #include <math.h>
 
 typedef float hkReal;

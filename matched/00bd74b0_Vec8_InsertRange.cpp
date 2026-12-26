@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Inserts a number of copies of an 8-byte value into an array; moves to larger memory when needed.
+// NAME: Vector_InsertPairs_00bd74b0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

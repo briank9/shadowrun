@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes room for the data of menu elements (44 bytes each) from the block of a menu file.
+// NAME: XuiFilePool_AllocNodes
 struct Record {
     char pad[0x24];
     unsigned flags;

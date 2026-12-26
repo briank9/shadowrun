@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "ReadOnly" of a multi-line edit field (mark 1).
+// NAME: XuiMultilineEdit_SetReadOnly
 struct FlagObj {
     char pad_0[0x28];
     unsigned flags;  // +0x28

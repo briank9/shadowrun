@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%)
 // FUNCTION: 0x00b69650
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Constructor of a car around a body, without its parts yet.
+// NAME: hkVehicleInstance_ctor_00b69650
 
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

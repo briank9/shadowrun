@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [UI] Returns the brush of the fill of a figure and creates it after a change: colour, gradient along a line, round gradient or texture.
+// NAME: XuiFill_GetBrush
 struct IObj;
 struct Mat { float m[16]; };
 

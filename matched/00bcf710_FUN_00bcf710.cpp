@@ -1,4 +1,6 @@
 // STATUS: MATCH (static noinline register-ABI callee: data in ecx, channel in eax, value in xmm0)
+// DOES: [Image] Sets a value of a picture that is stored channel after channel.
+// NAME: Image_SetPlaneValue
 
 // FUNCTION: 00bcf710
 static __declspec(noinline) void Image_SetTexel(float* data, int x, int y, int w, int h, int c, float v)

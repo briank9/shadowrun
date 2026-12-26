@@ -1,5 +1,7 @@
 // STATUS: MATCH (wording may differ: 00b755d5 is declared as a member of the handle; its body never reads ecx, but only a thiscall keeps h in ecx here)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the description of a property by name for a menu handle.
+// NAME: XuiObject_FindPropertyByName
 struct HandleEntry { unsigned short m_gen; unsigned char m_flags; unsigned char m_pad; void* m_obj; unsigned int m_next; };
 extern unsigned int g_maxHandles;
 extern HandleEntry* volatile g_handlePages[];

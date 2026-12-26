@@ -1,5 +1,7 @@
 // STATUS: MATCH (second half written with direct a->/b->/j-> member access, J_ joins on wA base, relative and impulseA, unused const float& refs before lb and impulse flip x87 operand order, lb setMul4 copy with (&x)[0] = a.x * J_(&b.x)[0])
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a pulley row: works out the push that is missing and applies it to both bodies, the second one by the ratio.
+// NAME: hkSolver_SolvePulleyRow
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) V4 {
     float x, y, z, w;

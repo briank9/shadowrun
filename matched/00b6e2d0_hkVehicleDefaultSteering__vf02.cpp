@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Works out the steering angle and gives it to the wheels that can steer.
+// NAME: hkVehicleDefaultSteering_calcSteering
 struct Out {
   float mainAngle;
   float* wheelAngles;

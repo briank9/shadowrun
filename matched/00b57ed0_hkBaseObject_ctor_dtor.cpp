@@ -1,5 +1,7 @@
 // STATUS: MATCH (224/224 bytes)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the filter with a list of bodies and stops listening to them.
+// NAME: hkDisableEntityCollisionFilter_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b754;
 struct hkMemAlloc {

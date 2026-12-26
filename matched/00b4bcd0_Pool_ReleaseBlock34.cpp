@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array of 0x34-byte entries unless that memory is not its own.
+// NAME: hkArray_FreeSections_00b4bcd0
 // Pool_ReleaseTlsBlock: hkArray<0x34-byte T> destructor: release the buffer through hkThreadMemory (class 0x15).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

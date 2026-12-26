@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes memory from the main block of the fast heap in steps of 16 bytes, or gets an extra block when it is full.
+// NAME: FastHeap_AllocRaw
 extern void* g_heap;
 extern void* __stdcall allocate(unsigned, void*);
 struct Blocks {

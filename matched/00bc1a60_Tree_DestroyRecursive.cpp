@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees a branch of a sorted tree with all its nodes and their arrays.
+// NAME: Map_EraseSubtree_00bc1a60
 // Tree_DestroyRecursive: thiscall method taking one node pointer (ret 4). Walks the sibling chain via +0x0 (next),
 // recursing into +0x8 (child), frees +0x1c, clears +0x1c..+0x24, frees the node itself. Stops at flag +0x29 != 0.
 void __stdcall Mem_FreeOrRelease(void* p, void* dat);

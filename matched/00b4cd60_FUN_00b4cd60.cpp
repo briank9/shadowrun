@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Enters an object for writing and goes on with everything it points to.
+// NAME: hkPackfileWriter_addObject
 // Havok hkPackfileWriter.cpp: hkPackfileWriter::addObject (recursive walk over the object's pointers).
 void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);   // 0xa4dc60 (hkArrayUtil::_reserveMore)
 

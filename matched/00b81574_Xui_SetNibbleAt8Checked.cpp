@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the property "ColorWriteFlags" of a menu element.
+// NAME: XuiElementSetColorWriteFlags
 // FUNCTION: 00b81574
 extern int g_EnableLookupName;
 void* __stdcall Lookup_ResolveHandleToValue(int h, int name);

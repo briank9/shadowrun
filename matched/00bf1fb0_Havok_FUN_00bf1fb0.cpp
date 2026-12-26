@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Marks solver rows as kind 0x14 and sets three values and a number. Probably: friction of a contact in two directions and about its axis.
+// NAME: hkSolverSchema_SetType14
 // Thiscall setter: stores three float parameters and an int at +0x80..+0x8c, adds a double constant to the first float and writes a tag byte.
 extern const double g_bf1fb0_k;
 struct Z {

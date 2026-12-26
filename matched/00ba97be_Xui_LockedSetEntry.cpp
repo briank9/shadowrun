@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Registers the function that supplies the picture of a special character, or removes it when there is none.
+// NAME: XuiSetCustomGlyph
 struct Lock;
 extern Lock g_lock;
 __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);

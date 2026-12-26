@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Network] Puts a tracked angle at a value at once, with the times that the object keeps.
+// NAME: AngleTrack_ResetNow
 struct Anim {
     char pad_0[0x40];
     double d40;

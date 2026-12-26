@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Draws the outline of a prepared figure with the given line width.
+// NAME: XuiRenderContext_StrokeShape
 struct Matrix {
     float m[16];
     __forceinline void Identity() {

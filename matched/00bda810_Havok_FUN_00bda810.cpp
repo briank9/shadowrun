@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of the data of a job queue: five empty queues and no waiting threads.
+// NAME: hkJobQueueData_ctor
 struct Z { char pad[0xc];
   int fc;
   int f10;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Goes on to the next row when painting a letter: takes in edges that start, moves the active ones and keeps them sorted from left to right.
+// NAME: Rasterizer_AdvanceEdges
 struct Node {
     Node* next;     // +0
     Node* prev;     // +4

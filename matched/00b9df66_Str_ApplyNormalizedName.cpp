@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message 0x7E0 of a multi-line edit field: sets the whole text, cut at the text limit unless the program answers message 3000, and forgets the undo list; coloured runs and a second text are refused.
+// NAME: XuiMultilineEdit_OnSetText
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(memset, wcslen)

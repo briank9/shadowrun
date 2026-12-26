@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Constructor of the writer for binary Havok files.
+// NAME: hkBinaryPackfileWriter_ctor
 extern const char* g_classnames;
 struct hkPackfileWriter {
     hkPackfileWriter();

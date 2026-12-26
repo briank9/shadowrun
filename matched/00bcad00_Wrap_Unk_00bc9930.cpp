@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Network] Puts a tracked rotation at a value at once, with the times that the object keeps.
+// NAME: QuatTrack_ResetNow
 void __stdcall Anim_RecordPoseSample(double a, double b, void* c);
 
 struct Wrap_Unk_00bc9930_A {

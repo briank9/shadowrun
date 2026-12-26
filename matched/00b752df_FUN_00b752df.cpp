@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets short-lived memory of the menu library, guarded for several threads.
+// NAME: XuiTemp_AllocLocked
 #include <windows.h>
 
 extern CRITICAL_SECTION g_lock;

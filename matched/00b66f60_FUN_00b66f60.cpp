@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a joint to a chain of ball joints; fails when its kind is not supported.
+// NAME: hkConstraintChainUtil_addConstraintToChain
 // Havok hkpConstraintChainUtil::addConstraintToChain.
 struct hkVector4 {
   float x, y, z, w;

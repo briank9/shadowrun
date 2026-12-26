@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a ray may hit a part of a shape, by their groups.
+// NAME: hkGroupCollisionFilter_isCollisionEnabledRayShape
 // FUNCTION: 00b57940
 struct FilterArg_b57940 {
     char pad[0x20];

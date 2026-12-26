@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a turn along one solver row changes another row between the same two bodies.
+// NAME: hk2AngJacobian_GetNonDiagonal
 // Havok: angular/linear jacobian diagonal: (J*J') weighted by both bodies' inverse masses
 typedef float hkReal;
 class __declspec(align(16)) hkVector4 {

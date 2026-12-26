@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets start, first, last frame and repeat of a timeline and of all its animated properties and lets it run.
+// NAME: XuiTimeline_SetPlayRange
 struct Key { char data[0x44]; };
 struct Curve {
     int tag, mode, start, value, parameter, oldStart, oldValue;

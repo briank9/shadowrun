@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds an entry of a table by name and returns the entry.
+// NAME: XuiPropertyTable_FindEntryByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Entry {

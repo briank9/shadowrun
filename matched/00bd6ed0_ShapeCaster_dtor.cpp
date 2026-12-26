@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Destructor of an object that sweeps a shape through the world: lets go of the phantom and frees the matrix.
 extern "C" unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

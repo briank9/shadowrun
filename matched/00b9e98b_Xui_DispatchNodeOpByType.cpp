@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x24 of a multi-line edit field: arrow and page keys, Home, End, Delete, Backspace, Insert and the Control keys Z, Y, X, C, V and A.
+// NAME: XuiMultilineEdit_OnKey
 struct KeyData {
     unsigned keyCode;   // 0x0
     unsigned short wch; // 0x4

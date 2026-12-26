@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Copies a timeline key with its time, easing and property values.
+// NAME: XuiKeyFrame_Copy
 
 struct XUIValue;
 void __stdcall Variant_ZeroTypeAndValue(XUIValue* p);                     // 0xb85c4f

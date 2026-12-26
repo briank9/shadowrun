@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Builds the strip of triangles of a stretched picture with fixed borders. Probably: the form without the middle, as it has fewer points than 00b8ea8b.
+// NAME: XuiNineGrid_BuildHollow
 // Build a triangle strip for a stretched image with fixed-width borders.
 long __stdcall Xui_GetFloatPair(void* object, float* width, float* height); // 0xb88dfc
 long __stdcall GetTextureSize(void* texture, unsigned* width, unsigned* height); // 0xba48e7

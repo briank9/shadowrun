@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Gives an unpacking the dictionary it asked for, after comparing its check sum (zlib).
+// NAME: inflateSetDictionary
 // zlib 1.1.4 inflate.c (whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

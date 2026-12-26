@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the best speed along the one, two, three or more planes that stop an object now and drops the planes that are not needed.
+// NAME: hkSimplexSolver_ExamineActivePlanes
 struct __declspec(align(16)) Vec {
   float x, y, z, w;
   void set(const Vec& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

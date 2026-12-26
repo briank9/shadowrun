@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks the control around an image presenter for the picture (message 0x7E1) and loads it when it has changed.
+// NAME: XuiImagePresenter_Update
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #include <wchar.h>

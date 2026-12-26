@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a transition (40 bytes) for a menu handle.
+// NAME: XuiTransition_Create
 #include <stddef.h>
 extern "C" void* __stdcall Havok_Alloc40(size_t n);
 struct Obj40 {

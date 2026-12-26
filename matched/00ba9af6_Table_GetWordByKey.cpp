@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Returns the width of a character in a font, or 0.
+// NAME: XuiFont_GetCharWidth
 short* __stdcall Table_GetOrCreateEntry(unsigned int key, int* a, int* b);
 
 // FUNCTION: 00ba9af6

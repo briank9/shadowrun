@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Sets up the code trees for a new packing (zlib).
+// NAME: _tr_init
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

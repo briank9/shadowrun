@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Image] Lets the PNG library scale the pixels back to their real number of bits.
+// NAME: png_set_shift
 struct Five { char b[5]; };
 struct Tgt155 {
   char pad_0[0x60];

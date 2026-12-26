@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the six colour brushes of a multi-line text presenter.
+// NAME: XuiMultilineTextPresenter_FreeBrushes
 void __stdcall Ref_AddIfNonNull(int p);
 
 struct Obj_ReleaseSixHandles_O {

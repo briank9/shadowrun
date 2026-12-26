@@ -1,5 +1,7 @@
 // FUNCTION: 00b88004
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Tells whether a character lies in one of the ranges of a list; used for the property "AllowedChars".
+// NAME: XuiCharRanges_Contains
 struct Node {
     unsigned short lo;
     unsigned short hi;

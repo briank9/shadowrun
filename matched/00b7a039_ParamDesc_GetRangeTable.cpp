@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the descriptions of the 3 properties of a progress bar (range, value) and builds them at the first use.
+// NAME: XuiProgressBar_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

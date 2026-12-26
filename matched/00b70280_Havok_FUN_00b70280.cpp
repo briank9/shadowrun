@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of the tyre marks of a car: one for each wheel with a number of points.
+// NAME: hkTyremarksInfo_ctor_00b70280
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;                      // 0x195b754
 struct hkThreadMemory {

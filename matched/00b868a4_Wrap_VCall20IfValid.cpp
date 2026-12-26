@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Files] Asks a file object for the memory its contents lie in; an error without an object.
+// NAME: XuiStream_GetMemory
 struct IFace {
     virtual void v0();
     virtual void v1();

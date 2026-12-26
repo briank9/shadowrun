@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Constructor of a letter in the font cache: everything empty.
+// NAME: XuiGlyph_ctor
 struct Object {
     short type, subtype;
     int reserved;

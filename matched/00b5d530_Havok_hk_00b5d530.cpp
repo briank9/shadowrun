@@ -1,6 +1,8 @@
 // STATUS: MATCH - hkCharacterProxy fuzzy contact distance
 // NOTE: noalias on getPointVelocity is a no-code knob: the type byte is then read before the zero stores.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells how different two contact points are by normal, distance and speed.
+// NAME: hkCharacterProxy_fuzzyPointDistance
 typedef float hkReal;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;

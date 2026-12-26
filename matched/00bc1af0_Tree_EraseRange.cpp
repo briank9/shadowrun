@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(first,last), value = refcounted string from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Takes a range of nodes out of a sorted tree; the whole tree at once when the range is everything.
+// NAME: Map_EraseRange_00bc1af0
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

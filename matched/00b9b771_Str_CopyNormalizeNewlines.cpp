@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the text of an edit buffer: line ends become single line feeds and characters that are not allowed are left out.
+// NAME: XuiTextBuffer_SetText
 #include <string.h>
 #pragma intrinsic(wcslen)
 void __stdcall SafeFree_Object(void* p);

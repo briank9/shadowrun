@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the part of a car that finds the ground below the wheels with rays.
+// NAME: hkVehicleRaycastWheelCollide_ctor
 // FUNCTION: 00b68720
 extern char vt_b68720_a;
 extern char vt_b68720_b;

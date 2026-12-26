@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b4c2f0
 // STATUS: MATCH (100.0%)
+// DOES: [Files] Constructor of the working block for writing a Havok file: options, empty lists and the object writer.
+// NAME: hkBinaryPackfileWriter_Context_ctor
 extern unsigned char g_byte1164461;
 struct Writer {
     char pad[0x10];

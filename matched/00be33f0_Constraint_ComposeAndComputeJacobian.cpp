@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row for a limit of sliding along an axis of a body.
+// NAME: hkSolver_BuildLinLimitAtom
 struct Vec4 { float x, y, z, w;
   Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Body { Vec4 rows[3]; Vec4 m30; };

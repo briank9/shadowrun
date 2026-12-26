@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Does the last undone change (or group of changes) of a multi-line edit field again and tells the parents.
+// NAME: XuiMultilineEdit_Redo
 struct Node {
   virtual void v00();
   virtual int Process();

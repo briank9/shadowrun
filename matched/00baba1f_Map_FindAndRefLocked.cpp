@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Finds the texture of a colour gradient in the cache and counts one more user.
+// NAME: XuiTextureCache_GetByGradient
 struct Lock { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Lock *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Lock *);

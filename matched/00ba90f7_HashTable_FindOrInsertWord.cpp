@@ -1,5 +1,7 @@
 // STATUS: MATCH (f18/f20 tests and the f20 store go through __restrict locals, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Creates the cache entry of a special character or clears the old one so that its picture is fetched again.
+// NAME: XuiFont_PrepareCustomGlyph
 struct IUnk { virtual void s0(); virtual void s1(); virtual unsigned long __stdcall Release(); };
 struct Node {
   unsigned short key;

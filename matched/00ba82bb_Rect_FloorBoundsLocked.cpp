@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Asks the font engine for the measures of a font (height, rise, descent and others), rounded to whole pixels.
+// NAME: XuiGetFontMetrics
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);

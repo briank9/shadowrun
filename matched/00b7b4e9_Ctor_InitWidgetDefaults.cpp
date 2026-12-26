@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Constructor of the data of a figure: no points, standard stroke and fill, scale 1.
+// NAME: XuiFigure_ctor
 struct Layout {
   char data[0x8c];
   Layout();

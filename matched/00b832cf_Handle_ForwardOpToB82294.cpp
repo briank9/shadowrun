@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the whole fill of a figure; an error when the object is no figure.
+// NAME: XuiFigureSetFill
 extern int DAT_019871cc;
 int __stdcall Lookup_ResolveHandleToValue(int h, int t);
 struct Obj { char pad_0[0x14]; };

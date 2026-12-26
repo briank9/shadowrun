@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the solver command 1, the head of a constraint: places of both bodies, address of the results and number of values.
+// NAME: hkSolver_WriteHeader_00be5e70
 struct Src { char pad[0x50]; int a; int b; };
 struct Entry { union { float f0; struct { unsigned char tag, b1; short p2; }; }; short s4, s6; int f8; int fc; };
 // FUNCTION: 00be5e70

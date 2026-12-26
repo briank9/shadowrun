@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the value of one input of an input device.
+// NAME: PC_DInput_GetValue
 struct Sub {
   char pad_0[0xc];
   float* data;

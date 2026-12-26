@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Writes a key and a value (8 bytes) to a given place of a list.
+// NAME: XuiStringMap8_StoreAt
 struct Ent12 { unsigned v[3]; };
 struct Ent8 { unsigned v[2]; };
 

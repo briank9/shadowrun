@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Sets up a straight curve piece from its start, first value, last value and length; returns whether the end is reached well enough.
+// NAME: LinearKey_Init
 #include <math.h>
 extern const float g_eps;
 

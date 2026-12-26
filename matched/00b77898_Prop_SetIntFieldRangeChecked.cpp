@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "TabCount" of a tab scene: takes a number (type 3) that is not below the usual tab.
+// NAME: XuiTabScene_SetPropTabCount
 void __stdcall Resource_GetByHandle(int h, int* out);
 
 struct Val {

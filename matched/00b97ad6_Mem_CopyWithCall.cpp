@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a table of vectors or rotations from a menu file and turns the bytes of its numbers round.
+// NAME: XuiFileFloats_Load
 #include <stdlib.h>
 #include <string.h>
 #pragma intrinsic(_byteswap_ulong)

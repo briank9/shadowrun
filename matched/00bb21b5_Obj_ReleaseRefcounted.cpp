@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Drops one user of a font file; the last one closes and frees it.
+// NAME: FontFile_Release
 void __stdcall ListUnlinkNode(int node);
 void __stdcall Obj_FreeThreeBuffers(int p);
 void __stdcall SafeFree_Object(int p);

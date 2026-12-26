@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00602b10)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Takes a node out of a linked list, frees it and hands out the next one.
+// NAME: List_Erase_00bce2c0
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

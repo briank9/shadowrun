@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gets a level of a volume texture, reads its description and lets it go.
+// NAME: VolumeTexture_GetLevelDesc
 // FUNCTION: 00bcf650
 typedef void (__stdcall *FA)(void* self, int a, void** out);
 typedef void (__stdcall *FB)(void* self, int a);

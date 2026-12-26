@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Marks an object of Havok as being read, so that wrong use by several threads would be noticed; guarded by a common lock.
+// NAME: hkMultiThreadCheck_MarkForRead
 struct Mutex {
     char pad[0xc];
     char cs[0x1c];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Allows or forbids input for a menu element and everything below it.
+// NAME: XuiElement_SetInputEnabledTree
 struct ClassNode {
   char pad_0[0x18];
   ClassNode* first_child;      // 0x18

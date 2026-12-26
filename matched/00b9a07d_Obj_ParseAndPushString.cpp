@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Adds a property that can be translated, with its present text and full name, to a text table.
+// NAME: XuiStringTable_CollectProperty
 // Read a property value as a string, pair it with a copy of the name and push the pair into a list.
 struct Variant { int d[5]; };
 void __stdcall Variant_ZeroTypeAndValue(Variant* v);          // 0xb85c4f

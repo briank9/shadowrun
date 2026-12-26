@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00622290)
+// DOES: [Memory] Gives a working buffer back to the stack memory of the thread.
+// NAME: HkStackBuffer_dtor_00bdc490
 // FUNCTION: 00bdc490
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_0195b754;

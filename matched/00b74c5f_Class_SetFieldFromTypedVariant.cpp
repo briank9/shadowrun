@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter: takes a whole number (type 3); any other type is an error.
+// NAME: XuiControl_SetPropNumber_00b74c5f
 // Class_SetFieldFromTypedVariant: if variant type == 3 store its value in +0x80 and return 0, else return E_INVALIDARG
 struct Variant { int type; int value; };
 struct Class {

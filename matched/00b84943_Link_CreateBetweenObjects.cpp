@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Goes from one scene to the next one: links both, gives the new one the focus of the player and starts both transitions; the old one stays or disappears.
+// NAME: XuiSceneNavigateForward
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

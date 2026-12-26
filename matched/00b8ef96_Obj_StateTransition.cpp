@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a nine-part picture: loads the texture, builds the points again after a change of size and draws.
+// NAME: XuiNineGrid_OnMessage
 struct Msg {
     int f0;
     int id;         // +4

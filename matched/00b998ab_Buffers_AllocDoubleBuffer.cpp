@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the handle table of the menus with two pages (1024 handles).
+// NAME: XuiHandleTable_Init_00b998ab
 void* __stdcall Alloc(unsigned size);
 
 struct Buffers {

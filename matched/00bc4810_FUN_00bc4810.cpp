@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the present value of a rotation that turns evenly from a start to an end in a given time.
+// NAME: LerpQuat_Update
 struct V4 {
     float x, y, z, w;
     void Blend(const V4* p, const V4* q, float t);

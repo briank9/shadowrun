@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the next sibling of a menu element.
+// NAME: XuiElementGetNext
 // Obj_QueryStringProperty: clear *out; look the object up under the global class; missing -> 0x80300016;
 // otherwise *out = the duplicated string of its property (+0x20) or null; S_OK.
 extern void* g_class;                                  // DAT_019871c4

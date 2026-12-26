@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Destructor of the data of a figure: frees its shape, fill, stroke and points.
+// NAME: XuiFigure_dtor
 // Xui_ShutdownSubsystems (thiscall): release the pointer at +0xc4 if set (stdcall helper), then members at +0xa0, +0x14, and tail-call the method of the member at +0x4.
 void __stdcall Obj_ReleaseMembersFreeChecked(int p);
 

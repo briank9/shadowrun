@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether the entry behind a menu handle has a given class.
+// NAME: XuiHandle_IsOfClass_00b75ade
 struct Object {
     char pad[0x18];
     void* owner;

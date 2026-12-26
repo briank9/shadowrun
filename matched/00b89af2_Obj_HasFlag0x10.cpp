@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether the parent of a menu element is just placing its children (mark 0x10).
+// NAME: XuiElement_IsParentLayouting
 // Obj_HasFlag0x10: returns whether flag bit 0x10 is set on the subobject at +0x28 (0 when there is none)
 struct SubObj {
     char pad_0[0xec];

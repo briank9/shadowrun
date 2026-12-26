@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Called with the object an order created: notes it in the waiting record, puts it at its place and shows it. Returns 1 only when the object is of the wrong class.
+// NAME: OrderFormWithPlacement_OnCreated
 struct Tree { bool IsAncestorOf(int k); };
 struct Reg { virtual void v0(); };
 struct Target {

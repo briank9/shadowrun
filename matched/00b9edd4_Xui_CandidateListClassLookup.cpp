@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Registers the menu class "XuiHorzCandidateList" (a kind of candidate list) with its functions.
+// NAME: XuiHorzCandidateList_RegisterClass
 // Xui_ClassLookupCanvas: XUI runtime class registration: zeroed XUIClass (class name, base class name, the three
 // method thunks, no property definitions), XuiRegisterClass into the class handle global.
 #include <string.h>

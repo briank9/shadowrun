@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Destroys the list of classes with changed names (the class is a guess).
+// NAME: hkRenamedClassNameRegistry_dtor
 // Havok dtor of a novtable derived class: two member dtors (a at +8, b at +0x14), then the base vptr store. Global instance forces the dtor to be emitted.
 // FUNCTION marker is the dtor symbol.
 struct Sub_b4e210 { int p[3]; ~Sub_b4e210() throw(); };

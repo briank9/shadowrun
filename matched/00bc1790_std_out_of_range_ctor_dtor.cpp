@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, map<__int64, vector<int>>; twin 004256f0 with 8-byte key)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Takes a node with an array out of a sorted tree, puts the tree back in balance and frees the node.
+// NAME: Map_EraseNode_00bc1790
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

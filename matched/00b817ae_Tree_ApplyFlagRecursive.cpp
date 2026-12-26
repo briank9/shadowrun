@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets or clears the mark 0x2000 for a menu element and everything below it: stops the timelines, or sets them back to frame 0 and updates the controls.
+// NAME: XuiElement_SetFlag2000Tree
 typedef void* HXUIOBJ;
 typedef void* HXUICLASS;
 extern HXUICLASS g_xuiElementClass;   // DAT_019871c4

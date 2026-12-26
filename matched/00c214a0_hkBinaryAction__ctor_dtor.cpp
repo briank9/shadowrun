@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Constructor of an action for two bodies; counts one more owner for each.
+// NAME: hkBinaryAction_ctor_00c214a0
 struct hkReferencedObject {
   virtual void vf00();
   unsigned short m_memSizeAndFlags;

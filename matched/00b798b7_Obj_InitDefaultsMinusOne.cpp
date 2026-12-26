@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of a text presenter: standard text settings and no measured size (-1).
+// NAME: XuiTextPresenter_ctorDefaults
 struct Sub { void LoadSevenFields(); };
 struct Obj {
   char pad_0[4];

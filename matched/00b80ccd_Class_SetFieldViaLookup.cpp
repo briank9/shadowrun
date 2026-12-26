@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the text style marks of a text presenter; an error when the object is none.
+// NAME: XuiTextPresenter_SetStyle
 struct XuiField2 { char pad_0[0x18]; int value_18; };
 XuiField2* __stdcall Xui_Lookup2(int key, int table);
 extern int g_xuiFieldTable2;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /MD
+// DOES: [Font] Takes an edge out of the list of active edges and puts it back to the free ones.
+// NAME: RasterEdge_Remove
 struct FreeNode;
 struct FreeList { FreeNode* head; void Push(FreeNode* n); };
 struct Owner { char pad_0[0xa4]; FreeList freeList; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Rendering] Gives the cube texture back to the texture manager and forgets it.
+// NAME: DXCubeTexture_Release_00bcc5b0
 // Obj_ReleaseDeviceHandle: when an object is attached (+4), query it into a local 32-byte buffer (slot 3), run slot 2,
 // then hand the object to the global manager's release (slot 54) and clear it.
 struct Info { char b[32]; };

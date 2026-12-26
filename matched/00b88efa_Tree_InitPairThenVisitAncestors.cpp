@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Reports to a menu object and its parents that another entry is chosen, with the new and the old number.
+// NAME: XuiNotify_SelectionChanged
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

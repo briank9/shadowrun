@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Reads another glyph and adds its outline. Probably: a part of a glyph that is made up of others.
+// NAME: GlyphOutline_LoadPart
 // FILLER: _ReadWriteBarrier() makes no code; it keeps the copy of the first parameter in esi.
 // FUNCTION: 00bb58a8
 extern "C" void _ReadWriteBarrier();

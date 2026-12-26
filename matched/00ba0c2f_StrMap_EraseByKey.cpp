@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Throws the package with the given name out of the cache.
+// NAME: XuiPackageCache_Remove
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 

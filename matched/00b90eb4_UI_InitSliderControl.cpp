@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a slider: finds its parts, handles keys, mouse, arrows and the timer, and shows changes.
+// NAME: XuiSlider_OnMessage
 struct XUIMessage {
     unsigned cbSize;
     unsigned dwMessage;

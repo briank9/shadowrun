@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [Font] Sets the text style marks that are used when a text asks for none; combinations that exclude each other are refused.
+// NAME: XuiSetDefaultTextStyle
 // FUNCTION: 00ba8499
 extern unsigned g_flags_saved;
 int __stdcall SetFlags(unsigned f) {

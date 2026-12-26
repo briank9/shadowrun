@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out how the step of a slider grows while a key is held: the increase and its time.
+// NAME: XuiSlider_GetAccel
 struct Obj {
   char pad_00[0x10];
   int field_10;

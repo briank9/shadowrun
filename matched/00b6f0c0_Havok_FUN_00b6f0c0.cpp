@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Constructor of the settings of a car, with their usual values.
+// NAME: hkVehicleData_ctor_00b6f0c0
 // FILLER: m_20 is cleared through a pointer or J_(this) (no code), which fixes its place between the integer and the float stores.
 #include <intrin.h>
 #include <string.h>

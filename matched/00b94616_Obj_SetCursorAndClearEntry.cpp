@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the largest number of characters of an edit field and cuts a longer text.
+// NAME: XuiEdit_SetTextLimit
 // FUNCTION: 00b94616
 void Anim_UpdateElementTiming(void);
 struct Obj {

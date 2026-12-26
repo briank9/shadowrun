@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Calls a function for each property of an element and everything below it, beginning with an empty name.
+// NAME: XuiElement_ForEachPropertyRoot
 unsigned int __stdcall Xui_BuildVisualTree(unsigned int a, unsigned int b, unsigned int* c, unsigned int d);
 
 struct Tri3 {

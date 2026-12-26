@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: Tn(x) = x ? x : x is a no-code knob: it loads the page pointer into a register before the add.
 // FLAGS: /O1 /Gy /EHsc
+// DOES: [UI] Returns where a property of a menu object lies in memory, by its number.
+// NAME: XuiObject_GetPropertyAddress_00b75a31
 struct HandleEntry {
     short gen;
     unsigned char flags;

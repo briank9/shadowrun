@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Creates a second stream for the same file inside a menu package, with its own read position.
+// NAME: XuiPackageStream_Clone
 extern void* __stdcall Allocate(unsigned);
 struct Src { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
   virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();

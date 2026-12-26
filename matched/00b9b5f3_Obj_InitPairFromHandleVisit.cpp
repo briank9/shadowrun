@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: The static noinline helpers stand in this file so that cl passes their pointers in registers.
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Tells the parents of an edit field about an event (message 0xE): 0xC the selection changed, 0xD the text changed.
+// NAME: XuiMultilineEdit_Notify
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage { unsigned cbSize, dwMessage, dwFlags, cbData; void* pvData; __declspec(noinline) void Init(unsigned id); };

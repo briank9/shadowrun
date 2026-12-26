@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Part of the mass of a body made of triangles: turns the sums into the middle of mass and the inertia.
+// NAME: hkInertiaTensorComputer_FinishIntegrals_00b5f630
 // Havok mass-properties accumulator: centre of mass = first moment / mass, inertia from the second
 // moments (scaled), shifted to the centre of mass (parallel-axis theorem). x87 code (no SSE2).
 struct hkVector4 { float x, y, z, w; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the report 4 (message 0xE), that another entry is chosen, with the new and the old number.
+// NAME: XuiMessage_InitNotify4
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

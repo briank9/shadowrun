@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Constructor of a stream that only counts bytes: position and length 0.
+// NAME: hkOffsetOnlyStreamWriter_ctor
 struct hkReferencedObject_560 {
     unsigned short memSize;
     unsigned short refCount;

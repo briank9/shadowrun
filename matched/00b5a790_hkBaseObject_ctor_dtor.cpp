@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b5a790
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Destroys a character: stops listening to the bodies and phantoms it touches and gives its shape back.
+// NAME: hkCharacterProxy_dtor
 
 typedef unsigned int hkUInt32;
 typedef int hkInt32;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Copies a record of 96 bytes and returns the target.
+// NAME: Struct96_Copy_00bbbe20
 struct S96_00bbbe20 {
     float f00;
     float f04;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the blending of the graphics device for the blend mode of the context (1 to 6: normal, additive, subtractive and others).
+// NAME: XuiRenderContext_ApplyBlendMode
 struct Device {
   struct VTable {
     void *pad[12];

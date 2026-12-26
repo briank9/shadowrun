@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Looks up a member of a class by its name and notes the member and its address in an object.
+// NAME: hkMemberAccessor_InitByName_00bd9030
 struct StrTableEntry2 {
   char pad_0[0x12];
   unsigned short offset;

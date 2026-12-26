@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Moves an array of points by a fixed-point matrix; faster ways for a unit matrix, a shift or a scale.
+// NAME: FixedMatrix_TransformPoints
 #include <string.h>
 struct Mat { int a, b, c, d, tx, ty, type; };
 struct Pt { int x, y; };

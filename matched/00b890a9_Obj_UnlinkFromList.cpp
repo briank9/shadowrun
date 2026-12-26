@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes a menu element out of the list of children of its parent, tells the parent (message 0x20) and the elements below.
+// NAME: XuiElement_Unlink
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

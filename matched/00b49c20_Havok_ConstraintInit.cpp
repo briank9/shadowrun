@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading Havok 3.0.0 files: brings a class description up to date.
+// NAME: hkVersion_UpdateClass300_00b49c20
 struct hkClassMember {
     char pad[0x12];
     unsigned short offset;

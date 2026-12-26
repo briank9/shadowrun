@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Frees the two memory blocks of the text table of a menu file.
+// NAME: XuiFileStrings_Free
 // FUNCTION: 00b9704f
 extern "C" void __stdcall SafeFree_Object(void* p);
 struct Obj8 {

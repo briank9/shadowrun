@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Splits a locator "module,name" of a program resource: the module is a hexadecimal address or "@" and a number of the table at 01988a90.
+// NAME: XuiResourceTransport_ParseLocator
 extern "C" wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)

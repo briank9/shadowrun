@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Reports a warning of the PNG library when a warning function is set.
+// NAME: png_warning
 // libpng 1.0.5 (game build: PNG_NO_STDIO, no text/bKGD/..., one shared error string), next to zlib 1.1.4
 #include <setjmp.h>
 typedef unsigned char Byte;

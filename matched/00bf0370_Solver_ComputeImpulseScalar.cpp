@@ -1,5 +1,7 @@
 // STATUS: MATCH (getNonDiag split: helper fills caller vectors a0/a1/linA by ref, horizontalAdd3 after d0/d1 reads in caller; x87 ties fixed by unused const hkReal& refs + a0.x self-assign + J_ on mB.x leaf)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the strength that remains for a contact row when the row beside it is taken into account.
+// NAME: hkContact_ReduceRowStrength
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkSimdReal {

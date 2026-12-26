@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the file path of an image element.
+// NAME: XuiImageGetPath
 struct Rec { int a; int val; };
 extern void* g_key;
 void* __stdcall FindProp(void* h, void* key);

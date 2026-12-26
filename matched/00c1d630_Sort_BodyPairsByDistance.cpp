@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sorts the planes that hold an object by rank and speed, so that the most important ones are solved first.
+// NAME: hkSimplexSolver_SortPlanes
 struct Body { int pad0[4]; float x, y, z; int pad1[5]; int k; };
 struct Pair { int a; Body* b; int c; };
 struct PairList { Pair p[4]; int count; };

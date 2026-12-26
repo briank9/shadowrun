@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the nearest parent of a menu element that is a control, or 0.
+// NAME: XuiElement_FindParentControl
 extern unsigned g_019871d0;
 int __stdcall Obj_QueryStringProperty(unsigned h, unsigned* out);
 int __stdcall FUN_00b75b31(unsigned h, unsigned k);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Constructor of a record of three joint numbers (none), a vector and four limits. Probably: settings for a leg.
+// NAME: FootIkSetup_ctor
 struct V4 {
     float x, y, z, w;
     V4() {}

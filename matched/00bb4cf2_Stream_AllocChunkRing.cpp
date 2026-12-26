@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Font] Hands out a block of packed outlines: from the common list of blocks, or read and unpacked, replacing the oldest one when there are too many.
+// NAME: GlyphReader_GetBlock
 typedef unsigned char Byte;
 typedef unsigned short Word;
 struct Source { char pad[0x14]; };

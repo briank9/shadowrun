@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Makes a texture brush use a picture file: takes it from the texture cache or loads it with the function of the program and adds it.
+// NAME: XuiTextureBrush_CreateFromFile
 struct IUnk {
   virtual long __stdcall QueryInterface(void*, void**);
   virtual unsigned long __stdcall AddRef();

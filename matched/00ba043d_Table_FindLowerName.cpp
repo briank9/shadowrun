@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Looks up a file inside a menu package by its name and fills in its size and place; error 0x80300013 when it is not there.
+// NAME: XuiPackageTransport_GetInfo
 // XUI: look up a name (lower-cased copy) in a string table and fill a 9-dword info struct.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

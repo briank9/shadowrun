@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Copies a level of a volume texture into a level of another one with the Direct3D helper library.
+// NAME: D3D_CopyVolumeLevel
 struct IUnk { virtual void __stdcall v0(); virtual void __stdcall v1(); virtual void __stdcall Release(); };
 struct IObj {
     virtual void __stdcall m0(); virtual void __stdcall m1(); virtual void __stdcall m2(); virtual void __stdcall m3(); virtual void __stdcall m4(); virtual void __stdcall m5();

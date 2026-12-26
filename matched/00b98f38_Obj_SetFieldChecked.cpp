@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter of a sound: takes an unsigned number as its new state and lets the sound act on it.
+// NAME: XuiSound_SetStateProperty
 struct Res {
   int pad;
   int val;

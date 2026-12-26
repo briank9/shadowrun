@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Sets the main object of a Havok file to write and enters everything it points to.
+// NAME: hkPackfileWriter_setContents
 extern "C" const char* g_dataStr;
 struct HashTable {
     int m_ptr;

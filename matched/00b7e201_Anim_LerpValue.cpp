@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Mixes two property values (number, colour, vector or rotation) for an animation.
+// NAME: XuiValue_Lerp
 // XUI animation: interpolate a property value (int/float/color/vector/quaternion) between two keyframes.
 typedef unsigned long DWORD;
 typedef unsigned char UCHAR;

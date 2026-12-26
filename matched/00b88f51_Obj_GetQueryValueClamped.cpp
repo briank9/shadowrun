@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Asks a list for its number of entries (message 0x7DC), at least 0.
+// NAME: XuiListGetItemCount
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

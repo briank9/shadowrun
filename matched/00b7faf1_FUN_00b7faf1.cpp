@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [UI] Sets the four parts of a vector.
+// NAME: XuiVec4_Set
 // FUNCTION: 00b7faf1
 struct F4 { float x, y, z, w; F4& Set(float a, float b, float c, float d); };
 F4& F4::Set(float a, float b, float c, float d) {

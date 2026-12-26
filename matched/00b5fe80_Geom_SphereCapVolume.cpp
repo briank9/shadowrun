@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out volume, middle and inertia of a hollow ball: outer ball less inner ball.
+// NAME: hkInertiaTensorComputer_computeSphereSurfaceMassProperties
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
 struct hkVector4 {

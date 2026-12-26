@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (86/86b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00b6d360
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a copy of the state of the controls of a car.
+// NAME: hkVehicleDriverInputAnalogStatus_clone
 extern "C" {
     unsigned long g_tls_b6d360;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

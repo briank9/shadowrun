@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns 1 when the focused entry of a list exists and is among the visible ones.
+// NAME: XuiList_HasVisibleFocus
 struct Cls {
     int pad0[0x1b];
     int f6c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Sets an entry of a table of floats by its number, when it exists.
+// NAME: FloatGrid_SetAt
 // thiscall store: if (data && 0 <= i < rows*cols) data[i] = v
 struct G {
     float* data;

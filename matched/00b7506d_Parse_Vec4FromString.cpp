@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads four numbers with commas as a rotation value.
+// NAME: XuiParse_Quaternion
 struct Vec4 { float x, y, z, w; };
 int __cdecl swscanf(const wchar_t* s, const wchar_t* fmt, ...);
 long __stdcall Variant_InitVec4(void* dst, Vec4* v);

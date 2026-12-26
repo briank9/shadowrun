@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Scrolls an edit field up or down just far enough that a line can be seen.
+// NAME: XuiMultilineEdit_ScrollToLine
 struct Selection {
     char pad[0x84];
     int first, unused, visible;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the part of the visual that fits a checkbox: focus or not, enabled or not, checked or not.
+// NAME: XuiCheckbox_UpdateVisualState
 typedef void* HXUIOBJ;
 struct PosInfo { int byHandle; int value; int hasAlt; int altOk; };
 extern unsigned char g_xuiFlags;

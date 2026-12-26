@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the typeface name of a menu text and gives its font back.
+// NAME: XuiText_ReleaseFontBody
 struct Holder {
     char pad_0[0xc];
     int f0c;

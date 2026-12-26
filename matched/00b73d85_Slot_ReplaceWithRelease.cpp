@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), file-static __stdcall function, slot pointer in esi
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the font for a menu text from typeface, size and style, puts it in the place of the old one and gives that back.
+// NAME: XuiText_ReplaceFont
 // FUNCTION: 00b73d85
 int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
 void __stdcall Refcount_DecrementAndRelease(int p);

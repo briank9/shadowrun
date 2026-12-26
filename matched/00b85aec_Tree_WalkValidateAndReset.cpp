@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sends a mouse message to the tree of menu elements; when nobody lies under the point, no element has the mouse on it any more.
+// NAME: XuiMouse_DispatchFromRoot
 // FUNCTION: 00b85aec
 int __stdcall Tree_WalkValidateChildren(unsigned int a, unsigned int b);
 void __stdcall Ctl_SetActiveTarget(int v);

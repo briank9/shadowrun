@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the element below a menu element that an animated part belongs to and fills the part from the loaded file.
+// NAME: XuiTimeline_LoadNamedTrack
 unsigned __stdcall Xui_FindNamedEntryChecked(unsigned a, unsigned b, int* out);
 unsigned __stdcall Serial_ReadArrayItems(int h, int* s, unsigned a, unsigned b, unsigned c);
 

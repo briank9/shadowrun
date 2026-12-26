@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Undo record of deleted text: inserts the text again and restores the text cursor and the selection.
+// NAME: XuiUndoDelete_Undo
 struct Range {
     int Update(int start, int value, int count);
 };

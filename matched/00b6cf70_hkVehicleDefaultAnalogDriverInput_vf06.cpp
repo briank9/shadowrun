@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Physics] Works out the steering from the stick: nothing near the middle, then a flat and a steep part.
+// NAME: hkVehicleDefaultAnalogDriverInput_calcSteeringInput
 #include <math.h>
 struct Input {
     char pad[8];

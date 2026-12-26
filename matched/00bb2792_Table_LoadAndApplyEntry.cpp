@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Loads the outline of a glyph, turns it into a path and paints it on a surface.
+// NAME: SizedFont_DrawGlyph
 struct State { int data[6]; };
 struct Table {
     void* font;

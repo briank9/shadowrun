@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Does all chosen changes on a PNG row one after another: palette, alpha, gamma, reducing, bit order, filler and so on.
 // libpng 1.0.5 (game build: PNG_NO_STDIO, no text/bKGD/..., one shared error string), next to zlib 1.1.4
 #include <setjmp.h>
 typedef unsigned char Byte;

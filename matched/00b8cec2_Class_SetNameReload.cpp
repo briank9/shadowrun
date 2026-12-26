@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter for the allowed characters of an edit field: reads the list of characters and ranges and keeps the text of it.
+// NAME: XuiEdit_SetAllowedChars
 void __stdcall SafeFree_Object(void*);
 int __stdcall WStr_AssignAlloc(wchar_t** dest, const wchar_t* text);
 struct List {

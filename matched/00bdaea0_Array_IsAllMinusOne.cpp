@@ -1,5 +1,7 @@
 // STATUS: MATCH (return int index i instead of bool under /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Returns the first used place of a search table with texts as keys.
+// NAME: hkStringMap_FirstUsed
 struct Array_IsAllMinusOne_A {
   int* data_0;
   char pad_4[4];

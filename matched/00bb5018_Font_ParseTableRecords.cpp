@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Reads the tables of a font file: name, measures, character table, places and widths of the glyphs; an error when one is missing.
+// NAME: FontFile_ParseTables
 #include <string.h>
 #pragma intrinsic(memcpy)
 typedef unsigned char Byte;

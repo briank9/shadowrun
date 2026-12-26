@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00bebd30
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Prepares one link of a chain with motors for the solving: takes the influence of the link before away and inverts its matrix.
+// NAME: hkPoweredChain_FactorLink
 
 struct BEBD_Obj {
     char pad00[0xc0];

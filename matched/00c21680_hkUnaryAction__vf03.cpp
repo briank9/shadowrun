@@ -1,5 +1,7 @@
 // FUNCTION: 0x00c21680
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Adds the body of an action to a list.
+// NAME: hkUnaryAction_GetEntities
 struct hkArray {
     int* m_data;
     int m_size;

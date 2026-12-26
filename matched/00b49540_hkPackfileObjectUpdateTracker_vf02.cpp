@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Notes a block of memory that must be freed with the loaded Havok file.
+// NAME: hkPackfileObjectUpdateTracker_addAllocation
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);
 struct hkArray {
     void** m_data;

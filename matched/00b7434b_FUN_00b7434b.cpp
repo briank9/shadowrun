@@ -1,4 +1,6 @@
 // STATUS: MATCH (/O1 /Gy /EHsc with direct o->f84 expression)
+// DOES: [UI] Property setter "BrushFlags" of a fill: takes a number and stores it in the upper bits of the marks.
+// NAME: XuiFill_SetPropBrushFlags
 struct Req7434b { int kind; unsigned val; };
 struct Obj7434b { char pad_0[0x84]; unsigned f84; };
 

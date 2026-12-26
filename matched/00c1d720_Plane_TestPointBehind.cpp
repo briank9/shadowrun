@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether a speed goes against a plane, with a small tolerance.
+// NAME: hkSimplexSolver_IsViolated
 struct __declspec(align(16)) Vec {
   float x, y, z, w;
   void setSub3(const Vec &a, const Vec &b) {

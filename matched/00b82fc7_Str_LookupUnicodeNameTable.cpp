@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the visual of a control between two named frames; when they are missing it tries a second pair and then the fallback table with 30 standard names.
+// NAME: XuiControlPlayVisualRange
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

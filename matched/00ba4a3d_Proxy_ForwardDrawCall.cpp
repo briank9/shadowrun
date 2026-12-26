@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Passes a loaded texture with its name on to the texture cache of the menus.
+// NAME: XuiTextureCache_AddTexture
 // Proxy: forwards 4 stdcall args to the draw slot of the object returned by the global provider (vtable slot 3 -> slot 4).
 extern void** g_provider;
 

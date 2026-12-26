@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the empty names of a text table from another one of the same length.
+// NAME: XuiStringTable_CopyMissing
 struct State {
   int field_0;
   unsigned handle;

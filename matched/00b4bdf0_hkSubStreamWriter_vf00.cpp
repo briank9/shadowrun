@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkSubStreamWriter and frees its memory if asked to.
+// NAME: hkSubStreamWriter_DeletingDestructor_00b4bdf0
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

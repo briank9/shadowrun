@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the stroke of a figure: standard width and colour, marked as changed.
+// NAME: XuiStroke_ctor
 extern char VT_00ff0acc[];
 struct Src {
   int a0;

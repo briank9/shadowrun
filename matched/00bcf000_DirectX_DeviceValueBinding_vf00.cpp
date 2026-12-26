@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an input binding and, when wanted, frees it.
+// NAME: DirectX_DeviceValueBinding_Delete
 // DirectX::DeviceBinding::vf00: scalar deleting destructor: own vptr, release the ref-counted name at +4,
 // game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8

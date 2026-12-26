@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 00ba052b
 // FUNCTION: 00b84d67
 // FLAGS: /O1 /Oy- /Gy /GS- /EHs-c-
+// DOES: [UI] Adds a text key with a value at the end of a list; 0 when memory is short.
+// NAME: XuiStringMap_Append_00b84d67
 
 extern "C" void* __stdcall Wrap_Realloc(void* p, unsigned int size);
 

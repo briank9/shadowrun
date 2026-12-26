@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Gives an entry back to the texture cache of the menus; the second argument tells whether an unused texture may be freed at once.
+// NAME: XuiTextureCache_ReleaseTexture
 struct Prod;
 struct Factory {
     virtual void p0(); virtual void p1(); virtual void p2();

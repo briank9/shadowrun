@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Enters the information about a class under its name.
+// NAME: hkFinishLoadedObjectRegistry_registerTypeInfo
 struct HashTable {
     void Insert(char* key, unsigned value);
 };

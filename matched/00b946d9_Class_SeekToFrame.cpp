@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Scrolls an edit field with several lines to a line, at once or smoothly.
+// NAME: XuiEdit_ScrollToLine
 struct Timeline {
   char pad_0[0x5c];
   void* m_scene;            // 0x5c

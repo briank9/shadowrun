@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Constructor of a writer that counts its places from the present place of another one.
+// NAME: hkSubStreamWriter_ctor
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;

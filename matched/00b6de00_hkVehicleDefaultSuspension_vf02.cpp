@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the push of the springs for every wheel on the ground.
+// NAME: hkVehicleDefaultSuspension_calcSuspension
 // FUNCTION: 00b6de00
 // hkVehicleDefaultSuspension::vf02 (00b6de00)
 struct Motion {

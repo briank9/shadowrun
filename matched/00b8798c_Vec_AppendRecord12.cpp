@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b8798c
 // FLAGS: /O1 /Oy- /Gy
 // STATUS: MATCH
+// DOES: [Files] Adds a name with its transport at the end of the list; 0 when memory is short.
+// NAME: XuiTransports_Append
 
 extern "C" void* __stdcall MyRealloc(void* p, unsigned int sz);
 

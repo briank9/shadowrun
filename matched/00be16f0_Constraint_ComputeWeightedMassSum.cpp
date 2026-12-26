@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how easily two bodies give way along a pulley row, where the second body counts by the ratio of the pulley.
+// NAME: hkPulleyJacobian_GetDiagonal
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
   inline void setMul(const Vec4& a, const Vec4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }

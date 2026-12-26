@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the path and the text table of a new skin entry; 0 when memory is short.
+// NAME: XuiSkinEntry_Set
 int __stdcall WideString_AssignCopy(int s);
 struct Obj {
     char pad_0[0xc];

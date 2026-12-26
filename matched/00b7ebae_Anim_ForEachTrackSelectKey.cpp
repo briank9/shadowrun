@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets all animated properties of a timeline to the values of a given frame.
+// NAME: XuiTimeline_ApplyFrame
 void __stdcall Anim_SelectKeyframeByTime(char* rec, int t);
 
 struct TrackSet {

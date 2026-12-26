@@ -1,5 +1,7 @@
 // STATUS: MATCH (body in a forceinline helper taking the global as a parameter (mov ecx,[g] before push edi))
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Takes one mark for reading off an object of Havok; without marks the object is free again.
+// NAME: hkMultiThreadCheck_UnmarkForRead
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Mgr {
   int pad0[3];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of an action for two bodies: lets go of both.
+// NAME: hkBinaryAction_dtor
 struct hkReferencedObject {
     void removeReference_00ac1820();
 };

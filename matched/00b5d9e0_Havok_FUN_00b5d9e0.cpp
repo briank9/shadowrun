@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Removes a 48-byte array entry by putting the last one in its place.
+// NAME: hkArray_EraseSwap48_00b5d9e0
 struct Elem48 {
   float f[8];
   int i[4];

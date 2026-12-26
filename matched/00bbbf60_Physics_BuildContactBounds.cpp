@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the eight corners and twelve edges of a view volume from its six planes.
+// NAME: Frustum_ComputeCornersAndEdges
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_one, g_zero;

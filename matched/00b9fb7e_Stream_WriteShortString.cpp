@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a text to a buffer: its length and then each character, all big-endian; returns the length.
+// NAME: XuiByteBuffer_AppendString
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 void __stdcall Stream_WriteBigEndianShort(void* s, unsigned x);

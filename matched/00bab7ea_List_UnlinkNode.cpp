@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Takes an entry out of the list of the texture cache that is sorted by last use.
+// NAME: XuiTextureCache_UnlinkUse
 struct N { char pad_0[0x44]; N* next; N* prev; };
 struct L { char pad_0[0x48]; N* head; N* tail; void List_UnlinkNode(N* n); };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives a sorter room for a number of values and puts the order back to 0, 1, 2 and so on.
+// NAME: RadixSort_Resize
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

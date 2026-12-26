@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts a new node with a 16-bit key into a sorted tree and brings the tree back into balance; throws the error "map/set<T> too long" when it is full.
+// NAME: Map_InsertNodeShort_00bd6a50
 // std::_Tree<T>::_Insert(addleft, wherenode, val) (VS2005 STL): throws length_error("map/set<T> too long").
 struct StdString {
   int pad_0[7];

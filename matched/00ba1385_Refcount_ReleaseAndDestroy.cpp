@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Drops one owner of a file stream; the last one closes the file and frees the stream.
+// NAME: XuiFileStream_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 void __stdcall SafeFree_Object(void* p);

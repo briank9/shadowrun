@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets one value of an entry of a list (message 0x7E4; probably its check mark).
+// NAME: XuiListSetItemValue7E4_00b89173
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

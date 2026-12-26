@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [UI] Undo record of inserted text: removes the text again and puts the text cursor there.
+// NAME: XuiUndoInsert_Undo
 struct Pool {
   void Flush();
   void DestroyB(int a, int b);

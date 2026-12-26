@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Tests a ray against an object the world search has found, when the filter allows it, and keeps the nearest hit.
+// NAME: hkSimpleWorldRayCaster_AddBroadPhaseHandle
 
 typedef float hkReal;
 

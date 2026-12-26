@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Lets the program exchange a locator for another one; without an answer it stays as it is.
+// NAME: XuiLocator_Resolve
 struct Resolver {
     virtual int __stdcall Resolve(const wchar_t* name, unsigned* id);
 };

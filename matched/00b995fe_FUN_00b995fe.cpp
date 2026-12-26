@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Throws the unused entries out of the three caches at 0198872c, 01988754 and 01988704.
+// NAME: XuiRefCaches_CleanUp
 // FUNCTION: 00b995fe
 struct hkDtorObj {
     void Release();

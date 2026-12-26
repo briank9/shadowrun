@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink 4s_ws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Returns the address 16 bytes behind the argument. Probably: the place behind a solver command of 16 bytes.
+// NAME: hkSolverSchema_Next10_00be14f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

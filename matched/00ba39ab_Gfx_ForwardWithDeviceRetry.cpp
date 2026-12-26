@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Shows the drawn frame on the screen; when the device was lost, tries to set it up again.
+// NAME: XuiRenderContext_Present
 struct Device {
     struct VTable {
         void* pad[17];

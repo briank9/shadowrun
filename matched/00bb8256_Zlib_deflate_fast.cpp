@@ -1,5 +1,7 @@
 // STATUS: MATCH (zlib 1.1.4 deflate_fast, original source; same file as 00bb7fe4 fill_window)
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Packs quickly: takes each repeat as soon as it is found (zlib).
+// NAME: deflate_fast
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

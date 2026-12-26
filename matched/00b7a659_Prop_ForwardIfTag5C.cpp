@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Property setter "ImagePath" of an image: takes a text (type 5).
+// NAME: XuiImage_SetPropImagePath
 typedef long HRESULT;
 struct XUIValue { int type; int value; };
 struct Element { HRESULT Set(int v); };

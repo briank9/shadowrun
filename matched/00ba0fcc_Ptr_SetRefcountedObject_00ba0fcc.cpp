@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Replaces the object at +0x1C of a file stream and keeps count of the owners. Probably: the transport that opened it.
+// NAME: XuiFileStream_SetParent
 struct RefObj {
   virtual int __stdcall AddRef();
   virtual int __stdcall Release();

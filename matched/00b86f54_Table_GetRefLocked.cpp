@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Returns the transport with a given name and counts a reference; an error when it is unknown.
+// NAME: XuiTransports_GetRef
 struct CS_ { int v[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS_*);

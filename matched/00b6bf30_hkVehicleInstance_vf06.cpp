@@ -1,5 +1,7 @@
 // STATUS: MATCH 100.0% (281/281B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Creates a copy of a car for another body; parts that hold a state are copied, the others shared.
+// NAME: hkVehicleInstance_clone
 typedef unsigned long DWORD;
 typedef void* LPVOID;
 extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the text for a number in a sorted text table by halving the range.
+// NAME: XuiStringTable_FindById
 struct Entry {
     unsigned key;
     void* value;

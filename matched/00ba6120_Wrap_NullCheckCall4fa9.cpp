@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets which colour channels a drawing context draws; "bad argument" without a context.
+// NAME: XuiSetColorWriteFlags
 // Wrap_NullCheckSetSource: E_INVALIDARG for a null object, else forward the argument to its member.
 typedef long HRESULT;
 struct Obj { HRESULT SetSource(void* src); };

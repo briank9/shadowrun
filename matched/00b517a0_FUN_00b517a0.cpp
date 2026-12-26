@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Copies the members of an object from the layout of one class to that of another; members are matched by name.
+// NAME: hkObjectCopier_SaveBody
 // Havok hkObjectCopier.cpp: hkObjectCopier::saveBody (copy one object from klassIn layout to klassOut layout).
 struct hkStreamWriter {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

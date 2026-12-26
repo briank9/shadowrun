@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns the squared distance of a point from a line.
+// NAME: XuiGeom_LineDistanceSq
 struct Vec2 { float x, y; };
 __forceinline Vec2 operator-(const Vec2& a, const Vec2& b) { Vec2 r; r.x = a.x - b.x; r.y = a.y - b.y; return r; }
 __forceinline Vec2 operator+(const Vec2& a, const Vec2& b) { Vec2 r; r.x = a.x + b.x; r.y = a.y + b.y; return r; }

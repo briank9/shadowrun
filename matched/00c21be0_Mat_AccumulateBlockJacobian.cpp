@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two matrices with 6 x 6 values.
+// NAME: hkMatrix6_SetMul_00c21be0
 // Havok hkMatrix6 multiply (2x2 blocks of hkMatrix3), free function: out = a * b. add4 through local float* pointers fixes the x87 operand order.
 struct hkVector4 { float v[4];
     void add4(const hkVector4& a) { float* p = v; const float* q = a.v; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; p[3] += q[3]; } };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b495d0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Files] An object of a loaded Havok file was replaced: changes all pointers to it to the new one.
+// NAME: hkPackfileObjectUpdateTracker_replaceObject
 
 struct hkClass {
     int getName() const;

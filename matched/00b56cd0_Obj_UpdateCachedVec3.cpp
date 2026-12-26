@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Moves the point that the spring pulls to and wakes the body when it really moved.
+// NAME: hkMouseSpringAction_setMousePosition
 // Havok x87: if the new position moved more than eps (xyz), notify the owner; then cache it.
 #include <math.h>
 

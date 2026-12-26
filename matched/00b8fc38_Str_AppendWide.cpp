@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a number of characters to a text; false when memory is short.
+// NAME: XuiString_AppendChars
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 
 struct Str {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G24)
+// DOES: [Containers] Exchanges two blocks of three values.
+// NAME: SwapTriple_00b4b5d0
 // swap of a 3-int struct with another, field by field through a temp.
 struct V { int a, b, c; void Swap(V& o); };
 

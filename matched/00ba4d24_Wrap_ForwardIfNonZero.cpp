@@ -1,5 +1,7 @@
 // STATUS: MATCH (callee is a thiscall member on the first arg)
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets a texture brush of a drawing context with extra options and a matrix.
+// NAME: XuiSetTextureBrushEx
 struct StoreObj { void __thiscall Obj_StoreObjectAndInit(int a, int b, int c); };
 
 // FUNCTION: 00ba4d24

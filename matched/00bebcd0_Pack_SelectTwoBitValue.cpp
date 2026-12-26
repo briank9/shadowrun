@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: v is volatile only to store and reload it through the stack slot.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes the upper or lower limit of a motor as its push, depending on the side at which it is stopped.
+// NAME: hkPoweredChain_GetLimitImpulse
 struct S { float a, b, c, d, e; };
 struct Row { unsigned char bits; char p[3]; S s[3]; };
 struct Out { float a[4]; float v[4]; };

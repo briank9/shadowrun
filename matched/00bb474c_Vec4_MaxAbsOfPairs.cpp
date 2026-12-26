@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // XMVectorAbs (no-intrinsics form): Max(V, Negate(V)), 16-byte vector passed and returned by value.
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns the values of a vector without their signs.
+// NAME: XMVectorAbs
 struct XMVECTOR { float x, y, z, w; };
 
 __forceinline XMVECTOR XMVectorNegate(XMVECTOR V) {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out an empty record for a letter, from the store or new.
+// NAME: XuiGlyphPools_AllocGlyph
 struct Object {
     char data[0x5c];
     void resetFields();

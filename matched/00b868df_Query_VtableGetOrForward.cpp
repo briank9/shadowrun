@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Reads bytes from a file object; without a target it only returns the size.
+// NAME: XuiStream_Read
 struct IFace {
   virtual void s0();
   virtual void s1();

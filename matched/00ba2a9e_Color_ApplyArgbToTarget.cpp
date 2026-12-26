@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Passes the overall colour of the menu drawing to the pixel shader as four numbers from 0 to 1.
+// NAME: XuiRenderContext_ApplyColor
 struct RGBA { float r, g, b, a; };
 struct Target {
   struct VTable {

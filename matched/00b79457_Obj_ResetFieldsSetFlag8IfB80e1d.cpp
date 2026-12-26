@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of a scene: everything empty; whether transitions can be interrupted comes from the setting of the menu library.
+// NAME: XuiScene_ctorDefaults
 extern int IsEnabled();
 
 struct Object {

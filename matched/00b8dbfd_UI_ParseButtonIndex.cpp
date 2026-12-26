@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a message box: when "Button0" to "Button9" is pressed, closes the box, gives the focus back and tells the owner the number (message 0x7EC).
+// NAME: XuiMessageBox_OnMessage
 // UI_ParseButtonIndex: XUI message handler; for message 0xe whose single property is "ButtonN" (N digit),
 // marks it handled, refreshes the owner and sends message 0x7ec carrying N.
 extern "C" void* __cdecl memset(void*, int, unsigned int);

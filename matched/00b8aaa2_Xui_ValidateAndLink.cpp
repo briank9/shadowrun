@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether the element a scene has remembered still exists and lies below it.
+// NAME: XuiScene_IsLastFocusValid_00b8aaa2
 int __stdcall Handle_IsLiveEntry(int h);
 int __stdcall Obj_WalkUntilHandleMatch(int a, int h);
 struct XuiLink {

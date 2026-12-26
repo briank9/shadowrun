@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [UI] Starts the menu library: takes over the settings of the program, creates handle table, memory and locks and registers the 31 standard classes; 1 when it runs already.
+// NAME: XuiInit
 // XuiInit: validate the init params, set globals, alloc TLS, create the buffers, then run 31 class registrations.
 typedef long HRESULT;
 struct XUIInitParams { unsigned long cbSize; unsigned long dwFlags; unsigned long dwExtra; };

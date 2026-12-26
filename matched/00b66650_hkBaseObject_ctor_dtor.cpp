@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the list of character states and gives them back.
+// NAME: hkCharacterStateManager_dtor
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
 };

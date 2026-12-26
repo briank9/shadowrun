@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Ends the fonts of the menus: deletes them, frees the font engine and the stores, and the special characters unless they should stay.
+// NAME: XuiFonts_Uninit
 struct Device { virtual void v0(); virtual void release(); };
 struct Registry { void clear(); };
 struct Cache { void flush(); };

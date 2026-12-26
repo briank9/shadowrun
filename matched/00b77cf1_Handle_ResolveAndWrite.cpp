@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00b75993
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes a property of a menu object by its number, through the class that holds it.
+// NAME: XuiObjectSetProperty
 struct Node { char pad_0[0x18]; char* arr; char pad_1c[4]; Node* next; unsigned base; unsigned count; };
 struct Obj { unsigned handle; Obj* parent; char pad_8[0x10]; Node* node; char pad_1c[4]; unsigned ctx; };
 struct HEntry { unsigned short tag; unsigned char flags; char pad; Obj* obj; int x; };

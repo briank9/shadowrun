@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a navigation button: message 0x803 returns its four settings (path, stay visible, transitions), 0x804 stores them.
+// NAME: XuiNavButton_OnMessage
 struct Data { int id, value, enabled, a, b; };
 struct Message { int id, code, handled, reserved; Data* data; };
 int __stdcall setValue(int*, int);

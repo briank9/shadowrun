@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives an action for two bodies another second body and tells the world.
+// NAME: hkBinaryAction_SetEntityB
 struct Child {
     void AddReference();
     void RemoveReference();

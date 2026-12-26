@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Finds a place in the texture pages for a letter, making room or adding a page when needed, and lets the font engine paint it.
+// NAME: XuiFont_RenderGlyph
 typedef unsigned short Word;
 struct Texture;
 struct Glyph;

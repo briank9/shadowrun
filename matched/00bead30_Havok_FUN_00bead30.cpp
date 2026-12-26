@@ -1,5 +1,7 @@
 // FUNCTION: 00bead30
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Copies a matrix with 6 x 6 values.
+// NAME: hkMatrix6_Copy
 
 struct DataC0 {
     float f0, f1, f2, f3;

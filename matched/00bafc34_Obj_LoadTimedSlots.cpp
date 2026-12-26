@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Loads the typeface and the optional substitute of a font at a size and keeps the larger one of each measure.
+// NAME: XuiBuiltinFont_Load
 #include <string.h>
 #pragma intrinsic(memcmp)
 float __stdcall Floor(float value);               // 0xb88132

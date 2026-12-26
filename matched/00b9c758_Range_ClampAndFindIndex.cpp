@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the character of the text that is nearest to a point of the text box.
+// NAME: XuiMultilineEdit_CharFromPos
 void __stdcall Com_GetPairValue(void* obj, float* a, float* b);
 
 struct TextRange {

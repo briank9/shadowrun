@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: J32)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Writes the solver command 0x16 with a vector and a number. Judging by its use: a change of speed for one of the bodies.
+// NAME: hkSolverSchema_SetType16
 // hkVector4 copy + int, then x nudged by a double constant (1.1920928955078125e-07) and the low byte overwritten with 0x16.
 struct V4 { float f[4]; };
 struct S { float f[4]; int i; void Set(const V4& x, int v); };

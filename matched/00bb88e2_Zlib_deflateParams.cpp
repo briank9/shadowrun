@@ -1,5 +1,7 @@
 // STATUS: MATCH (zlib 1.1.4 deflateParams, original source; same file as 00bb7fe4 fill_window)
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Changes the level and method during a packing (zlib).
+// NAME: deflateParams
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

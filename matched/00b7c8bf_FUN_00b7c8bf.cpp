@@ -1,5 +1,7 @@
 // STATUS: MATCH (second call takes a3, not a2)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property getter "Text" of a menu control.
+// NAME: XuiControl_GetPropText
 int __stdcall Stage1_00b7c8bf(int a);
 int __stdcall Stage2_00b7c8bf(int a, int b);
 // FUNCTION: 00b7c8bf

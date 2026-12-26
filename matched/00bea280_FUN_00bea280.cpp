@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills the solver command 3, which skips a number of result values.
+// NAME: hkSolverSchema_SetSkipResults
 struct Tag10 {
   union { float a; unsigned char t; };
   unsigned char c4;

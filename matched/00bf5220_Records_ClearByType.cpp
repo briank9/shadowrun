@@ -3,6 +3,8 @@
 // add4 as a 4-iteration loop fixes the x87 fadd operand order; the named record pointer set between the
 // vector copy and `e` fixes the prologue schedule.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the sums of all bodies before solving and adds gravity to the speed of the normal ones.
+// NAME: hkSolver_ClearAccumulators
 struct __declspec(align(16)) V4 {
   float q[4];
   inline void setZero4() { q[0] = q[1] = q[2] = q[3] = 0.0f; }

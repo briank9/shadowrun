@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the solver command 0x16 with a change of speed for one body and moves the write position on.
+// NAME: hkSolver_WriteVelocityShift
 
 // FUNCTION: 00bdf4f0
 void Stream_WriteRecordType16(float* param_1, unsigned param_2, float** param_3)

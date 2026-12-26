@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Files] Writes all collected objects as a binary Havok file: head, sections with data and references, and at the end the section heads.
+// NAME: hkBinaryPackfileWriter_save
 struct hkString {
   static void* __cdecl memSet(void* p, int v, int n);                       // 0xa4e110
   static void* __cdecl memCpy(void* d, const void* s, int n);               // 0xa4e0f0

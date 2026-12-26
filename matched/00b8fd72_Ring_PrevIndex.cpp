@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the number of the point before a given one in a closed figure, or -1.
+// NAME: XuiFigurePoints_Prev
 struct Ring {
   char pad_0[0x8];
   int count_8;

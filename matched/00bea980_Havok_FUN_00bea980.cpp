@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends a solver row of kind 0x0E for a motor that turns two bodies; the same as be3010.
+// NAME: hkSolver_WriteAngularMotor_00bea980
 // Same body as the matched sister 00be3010 (vertex record with tag byte 0x0e); see that file.
 struct Emitter980 { float* position; };
 

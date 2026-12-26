@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the listener that keeps the car body out of the wheel rays.
+// NAME: hkRejectRayChassisListener_ctor
 extern char g_vt_fedec0;
 extern char g_vt_feded0;
 extern char g_ref_f58d34;

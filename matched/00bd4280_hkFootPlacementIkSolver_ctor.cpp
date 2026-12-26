@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE
+// DOES: [Animation] Constructor of the solver that puts the feet on the ground: copies the settings and starts without influence.
 struct Vec { float x, y, z, w; Vec() {} Vec(const Vec& o) { x = o.x; y = o.y; z = o.z; w = o.w; } Vec& operator=(const Vec& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Data { char pad[0x30]; Vec t; Data() {} Data(const Data&); };
 struct D80 { char d[0x80]; D80(const Data& m); };

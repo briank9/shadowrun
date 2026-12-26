@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a solver row of a chain with a straight direction, without an extra target value.
+// NAME: hkChain_CalcLinearErrorNoOffset
 // Havok x87: 3-part (linear + two angular) jacobian row velocity error against two bodies
 typedef float hkReal;
 class __declspec(align(16)) hkVector4 {

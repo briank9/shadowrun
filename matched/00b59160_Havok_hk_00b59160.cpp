@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b59160 ?init@Dst00b59160@@QAEXPBUSrc00b59160@@@Z
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes over the settings of a character: shape, place, friction, largest slope and further limits.
+// NAME: hkCharacterProxy_loadCinfo
 
 #include <math.h>
 typedef float hkReal;

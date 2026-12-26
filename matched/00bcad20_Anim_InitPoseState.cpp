@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Constructor of a tracked position with its start place, speed, time and four limits.
+// NAME: PositionTrack_ctor
 struct Member80 {
     int d[5];
     Member80(int n, float f);

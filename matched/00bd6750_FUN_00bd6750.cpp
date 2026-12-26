@@ -3,6 +3,8 @@
 // tail jump into _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
 // T is a non-scalar element (the callee copy-constructs each element).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Copies a range of elements into new memory, by jumping to the shared copy function.
+// NAME: Copy_ToNewMemory_00bd6750
 #define _SECURE_SCL 0
 #include <memory>
 struct Elem_00bd6750 { char* s; Elem_00bd6750(const Elem_00bd6750& o); ~Elem_00bd6750(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns an input value of a controller, cut to a range and scaled to 0 to 1.
+// NAME: Controller_GetNormalizedValue
 static inline float Lerp(float a, float b, float t) { float d = b - a; return a + d * t; }
 
 struct Curve {

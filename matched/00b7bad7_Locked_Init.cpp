@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Registers a menu class: checks name and functions, links it to its parent class and stores it in the class table.
+// NAME: XuiRegisterClass
 #include <windows.h>
 #include <string.h>
 #pragma intrinsic(memset)

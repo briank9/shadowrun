@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the whole font list and the name of the usual font.
+// NAME: XuiFonts_FreeAll
 struct Lock;
 extern Lock lock;
 __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);

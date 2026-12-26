@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Deletes the selected text of an edit field as a change that can be undone, and tells the parents.
+// NAME: XuiMultilineEdit_DeleteSelection
 // FILLER: no-code knob: one volatile read of lo, so it is loaded into edi directly.
 struct Obj;
 

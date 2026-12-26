@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Throws all packages out of the package cache.
+// NAME: XuiPackageCache_Clear
 void __stdcall SafeFree_Object(void* p);
 
 struct Node {

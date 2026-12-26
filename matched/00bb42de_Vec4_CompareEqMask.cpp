@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Compares two vectors part by part; equal parts give a full mask.
+// NAME: XMVectorEqual
 struct Vec { float x, y, z, w; };
 struct Mask { int x, y, z, w; };
 

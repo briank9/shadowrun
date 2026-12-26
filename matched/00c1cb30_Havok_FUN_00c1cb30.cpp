@@ -1,5 +1,7 @@
 // STATUS: MATCH (static reg-ABI helper: s in eax, by-value C k on stack; J_ join on k.c loads dl first)
 // FLAGS: /O2 /Gy
+// DOES: [Text] Finds a character in a text, or returns null.
+// NAME: FindChar_00c1cb30
 // FUNCTION: 00c1cb30 ?Find@@YAPADPADUC@@@Z
 struct C { char c; };
 template<class T> inline T J_(T x){ return x ? x : x; }

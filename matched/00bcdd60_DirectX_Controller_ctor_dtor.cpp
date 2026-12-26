@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor of the common part of a controller: frees its values.
+// NAME: DirectX_Controller_dtor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

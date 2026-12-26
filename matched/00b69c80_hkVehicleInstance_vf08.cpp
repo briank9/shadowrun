@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: the local references 'unusedTransform' and 'pos' emit no code; they fix the x87 load order.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out where a wheel is and how it is turned, for drawing.
+// NAME: hkVehicleInstance_calcCurrentPositionAndRotation
 typedef float hkReal;
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {

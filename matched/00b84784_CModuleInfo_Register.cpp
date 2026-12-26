@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a text object to a list, which doubles its room when it is full.
+// NAME: XuiStringArray_Append
 void* __stdcall Realloc(void* ptr, unsigned bytes);
 
 struct Entry {

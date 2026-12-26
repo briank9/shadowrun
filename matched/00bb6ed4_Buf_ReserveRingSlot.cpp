@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out room for some points from the memory blocks of the letter painter; gets a new block when the last one is full.
+// NAME: RasterBlocks_Reserve
 struct Block { int size; char* data; Block* next; };
 extern void* __stdcall Allocate(int);
 extern void __stdcall Free(void*);

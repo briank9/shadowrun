@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the first value of the object behind a menu handle, or 0.
+// NAME: XuiHandle_GetFirstValue_00b75ba6
 struct Obj {
   char pad_0[0xc];
   unsigned* value;

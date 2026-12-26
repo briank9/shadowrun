@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkCachingShapePhantom, so that objects of it can be finished after loading.
+// NAME: hkCachingShapePhantom_RegisterType
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct __declspec(align(16)) hkCachingShapePhantom {
     char pad[0x140];

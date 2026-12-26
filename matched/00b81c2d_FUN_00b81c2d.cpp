@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the value of a progress bar.
+// NAME: XuiProgressBarGetValue
 extern unsigned g_19886b0;
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 struct Rec { unsigned Get(); };

@@ -1,6 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
 // STATUS: 0.0% unfinished
+// DOES: [Physics] Constructor of an action that keeps a body upright, without a body and with zeros.
+// NAME: hkReorientAction_ctorEmpty
 extern char Obj_vftable_feca78[];
 struct Obj {
     void Init(int a, int b);

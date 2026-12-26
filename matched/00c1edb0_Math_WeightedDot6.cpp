@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how strongly a push on one body acts along a solver row, weighted by mass and turning resistance.
+// NAME: hkJacobian_DotWithImpulse
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

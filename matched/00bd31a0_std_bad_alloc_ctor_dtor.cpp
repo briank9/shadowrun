@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of an object of the computer players that walks along a path: own path search, no target yet.
+// NAME: AIPathFollower_ctor
 namespace std {
 class exception {
 public:

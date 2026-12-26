@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes the first entry of a linked list.
+// NAME: List_PopFront_00bce4c0
 // ObjList_PopFrontFree: VS2005 std::list::pop_front (erase(begin()) for a non-empty-checked list), node freed on
 // the game heap.
 extern void* g_heap;                                   // DAT_011e86d8

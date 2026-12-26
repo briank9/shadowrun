@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Copies a list of numbers and hands it to a function that goes through the branches of a tree (Probably: evens out the inertias of a ragdoll).
+// NAME: hkInertiaTensorComputer_BalanceTree_00b640a0
 // Havok: copy n indices into an hkLocalArray<int> and pass it to the recursive subtree builder.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

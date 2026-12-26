@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the standard value "yes" for menu properties; it is set again at every call.
+// NAME: XuiDefault_True
 // Function-local static XUIElementPropVal (ctor XUIElementPropVal_Construct 0xb85c4f, dtor registered atexit),
 // set to BOOL TRUE on every call.
 typedef int BOOL;

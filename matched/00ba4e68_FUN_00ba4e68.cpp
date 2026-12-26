@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: I32)
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out the width and height of a texture brush.
+// NAME: XuiTextureBrush_GetSize
 // `void Get(int* x, int* y) { *x = a; *y = b; }`.
 struct X {
     char pad_0[0x54];

@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Reflection] Hands every entry of a list to a registering function.
+// NAME: hkVersionUtil_RegisterList_00b4d420
 // Havok: walks n 8-byte slots starting at this+4 (owner in ecx, count in eax, target in ebx: a register-convention
 // static, the caller below gives it that ABI). Each non-null slot p becomes t->VF3(p->Sub()) (vtable slot 3).
 struct Node { void* Sub(); };

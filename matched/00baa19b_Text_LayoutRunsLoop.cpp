@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Works out the number and the width of the lines of a text; repeats it with less text until it fits. Probably: used when text is to be cut off with dots.
+// NAME: XuiFont_LayoutTruncated
 struct TextLayout {
     int MeasureLine(const wchar_t* text, bool b, unsigned flags);
     int SplitLine(const wchar_t** pp, unsigned flags, int remain, int width, int* a, int* w, const wchar_t** end, int* x);

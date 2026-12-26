@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Calls a virtual function (the eleventh) of a file object that returns one value; an error without an object.
+// NAME: XuiStream_CallVirtual10_00b86880
 
 struct IX86 {
   virtual void s0() {} virtual void s1() {} virtual void s2() {}

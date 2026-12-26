@@ -1,5 +1,7 @@
 // STATUS: MATCH (image resampler contribution list: reflect-border filter weights)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Image] Works out for each new pixel which old pixels count and how much, with a filter for making a picture smaller or larger.
+// NAME: Image_BuildResizeWeights
 #include <new>
 #include <math.h>
 

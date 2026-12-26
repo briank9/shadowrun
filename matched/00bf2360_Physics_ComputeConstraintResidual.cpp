@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a turning solver row: target minus the present turning speed of both bodies.
+// NAME: hkSolver_CalcAngularError
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void setMul4(const hkVector4& a, const hkVector4& b) {

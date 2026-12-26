@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out how far a font rises above the line at its size, with the addition for bold text.
+// NAME: SizedFont_GetAscent
 #include <math.h>
 
 struct Metrics {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds the inertia of a mass that lies away from the middle.
+// NAME: hkInertiaTensorComputer_ShiftInertiaFromCenter_00b5eec0
 struct hkVector4 { float x, y, z, w; };
 struct hkMatrix3 { float m[12]; };
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x33 of a multi-line edit field: selects text up to the mouse while the button is held.
+// NAME: XuiMultilineEdit_OnMouseMove
 int __stdcall lookup(int);
 int current();
 struct Coordinates { char pad[0x14]; float x, y; };

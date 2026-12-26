@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Passes the message 0x7D6 with a given state on to a linked menu object.
+// NAME: XuiControl_ForwardVisualState_00b8a76f
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

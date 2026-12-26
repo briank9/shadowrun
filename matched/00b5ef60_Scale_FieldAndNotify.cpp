@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Multiplies mass and inertia by a factor.
+// NAME: hkMassProperties_ScaleMass_00b5ef60
 struct Mat3x4 {
     void __thiscall ScaleAll(float s);
 };

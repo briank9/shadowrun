@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the number of a free place in a list: a freed one, or a new one at the end.
+// NAME: hkMultiMap_NewEntry_00b494b0
 void Buffer_GrowDoubleCopy(void* self, int elemSize);
 
 struct PoolNode {

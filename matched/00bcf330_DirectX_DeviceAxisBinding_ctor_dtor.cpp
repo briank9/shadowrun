@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a binding of two inputs as one axis.
+// NAME: DirectX_DeviceAxisBinding_ctor
 namespace DirectX {
 struct DeviceBinding {
   DeviceBinding(const char* name);

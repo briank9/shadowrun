@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00bdbf60
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Constructor of the table that chooses what to do with a pair of near objects by their kinds; at first all 64 places do nothing.
+// NAME: hkTypedBroadPhaseDispatcher_ctor
 
 extern char g_00ff6b58[];
 extern char g_0195b754[];

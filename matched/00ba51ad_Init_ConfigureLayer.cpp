@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Renderer state reset: cached fields, device render states (slot 0x30) and sampler states (slot 0x34).
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the graphics device to the usual state of the menu drawing: solid, both sides, blending, smooth textures, screen matrix.
+// NAME: XuiRenderContext_ResetStates
 struct IDevice {
     virtual void __stdcall f0() = 0; virtual void __stdcall f1() = 0; virtual void __stdcall f2() = 0;
     virtual void __stdcall f3() = 0; virtual void __stdcall f4() = 0; virtual void __stdcall f5() = 0;

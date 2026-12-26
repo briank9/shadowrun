@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b56c00
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a spring that pulls a body towards the mouse, with its usual values.
+// NAME: hkMouseSpringAction_ctor
 struct hkVec4 {
     float x, y, z, w;
     void setZero4() {

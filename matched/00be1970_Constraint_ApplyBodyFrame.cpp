@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row that keeps two bodies together along one axis of the second one.
+// NAME: hkSolver_BuildLinearAtom
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
 

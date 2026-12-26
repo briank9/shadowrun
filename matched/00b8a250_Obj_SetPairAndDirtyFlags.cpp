@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the size of a figure and marks shape, fill and stroke as changed.
+// NAME: XuiFigure_SetSizeInternal
 // The flags dword at +0x98 belongs to a member SUB-OBJECT at +0x14 (its own methods use [ecx+0x84]: 00b74211 is
 // the out-of-line Mark, 00b882c3 reads bits 2..7). Marking it through the sub-object's inline method gives the
 // inlinee its own `this` (= this+0x14), which cl does not prove equal/disjoint to the outer members: the two ORs are

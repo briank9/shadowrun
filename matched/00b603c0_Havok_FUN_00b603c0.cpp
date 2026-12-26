@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Raises small parts of the inertia of a body so that the largest is at most a given number of times larger.
 // hkInertiaTensorComputer::clipInertia: raise every axis inertia to at least max(all axes) / maxInertiaRatio
-// NAME: Havok_FUN_00b603c0
+// NAME: hkInertiaTensorComputer_clipInertia
 
 struct hkRigidBodyCinfo {
     unsigned char pad00[0x50];

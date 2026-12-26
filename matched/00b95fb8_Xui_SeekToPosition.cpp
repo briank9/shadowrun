@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the text cursor of an edit field to a position of the text, scrolling when needed.
+// NAME: XuiEdit_SetCursor
 #include <wchar.h>
 #pragma intrinsic(wcslen)
 extern int __stdcall CanSeek(void *);

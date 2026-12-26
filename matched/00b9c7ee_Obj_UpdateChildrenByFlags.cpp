@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Switches the scroll arrows of an edit field on or off, depending on whether there is more text above and below, or left and right.
+// NAME: XuiMultilineEdit_UpdateScrollArrows
 int __stdcall Resource_InvokeAfterHelper(int hObj, int a0);
 
 struct Obj {

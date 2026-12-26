@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives the largest group the number 0 by exchanging it with the first one.
+// NAME: hkUnionFind_MoveLargestGroupFirst
 // Havok: move the largest element of 'a' to index 0 and remap this array's indices to match.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

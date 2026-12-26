@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: F05)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a figure for a menu handle.
+// NAME: XuiFigure_Create
 // XUI class factory (/O1): new T (0xd4 bytes, class stdcall operator new 0x427700, nothrow ctor);
 // E_OUTOFMEMORY on failure, else store the object handle and hand the instance out.
 struct T {

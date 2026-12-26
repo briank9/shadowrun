@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Passes a place on to the shape of a character, with the sum of two distances.
+// NAME: hkCharacterProxy_setTransform_00b58fc0
 struct PoseTarget {
     void Obj_SetPoseAndInterpolate(unsigned int p, float v);
 };

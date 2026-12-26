@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the usual engine with its usual torque and speed values.
+// NAME: hkVehicleDefaultEngine_ctor
 // Note: BaseF1 initializes f8, BaseF2 initializes s6=1, float literal for fc (0xfee11c; 0.5f placeholder value) hoists fld above vptr store.
 extern const float K1, K3, K4, K5;
 struct BaseF1 {

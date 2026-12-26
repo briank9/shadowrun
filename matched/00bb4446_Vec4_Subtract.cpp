@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Subtracts one vector from another.
+// NAME: XMVectorSubtract
 // Vec4_Subtract: component-wise a - b of two Vec4 passed by value (x87), result stored through the pointer.
 // FUNCTION: 00bb4446
 void __stdcall Vec4_Subtract(float* out, float a0, float a1, float a2, float a3,

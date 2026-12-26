@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the timer of a menu element with a given number, or 0.
+// NAME: XuiTimers_Find
 extern int DAT_01988668;
 
 // FUNCTION: 00b85488

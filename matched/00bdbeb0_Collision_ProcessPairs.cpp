@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Goes through new pairs of near objects and, where the filter allows it, tells the function for the two kinds of objects.
+// NAME: hkTypedBroadPhaseDispatcher_AddPairs
 struct Body {
     int data;
     signed char type;

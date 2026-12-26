@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row that keeps the turning of two bodies about an axis between two angles.
+// NAME: hkSolver_BuildAngularLimitRow
 // NOTE: rotation y/z flips via pointer-join leaf forms in rotateB (lesson 34); setAdd/sum fadd order via unused const float& refs + self-assigns (lesson 39).
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) Vec4 {

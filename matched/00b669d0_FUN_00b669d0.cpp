@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to a chain with motors: works out the joint point and the relative rotation, with three motors.
+// NAME: hkConstraintChainUtil_AddPoweredLink_00b669d0
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
   void InvTransform(const float* m, const float* p);

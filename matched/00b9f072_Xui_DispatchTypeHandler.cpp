@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a multi-line edit field: passes each menu message (keys, mouse, text, selection, scrolling, edit commands) to its handler.
+// NAME: XuiMultilineEdit_OnMessage
 struct XUIMessage {
   unsigned size;
   unsigned code;

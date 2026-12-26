@@ -2,6 +2,8 @@
 // hkRejectRayChassisListener deleting-dtor adjustor thunk for the hkPhantomOverlapListener base at +8:
 // `sub ecx,8; jmp ??_G` (00b691e0).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of a hkRejectRayChassisListener called through another base class: moves the pointer back to the start of the object and goes on to the real one.
+// NAME: hkRejectRayChassisListener_dtorThunk
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
 };

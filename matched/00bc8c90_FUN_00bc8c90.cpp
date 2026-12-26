@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Copies a sample of an angle.
+// NAME: AngleSample_Copy
 struct Rec24 {
   float f0;                                            // +0x00
   float f4;                                            // +0x04

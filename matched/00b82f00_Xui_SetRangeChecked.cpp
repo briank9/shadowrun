@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the timeline of the visual of a control between two named frames, from an optional third one on.
+// NAME: XuiControl_PlayVisualRange
 long __stdcall Xui_GetChildHandleChecked(int h, int* out);
 long __stdcall Xui_GetValueByName(int h, const wchar_t* name, int* out);
 long __stdcall Xui_PropagateToChildrenChecked(int h, int a, int b, int c, int d, int e);

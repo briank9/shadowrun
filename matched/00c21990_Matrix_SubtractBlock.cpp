@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Takes a matrix with 6 x 6 values away from another.
+// NAME: hkMatrix6_SubFrom
 struct Row {
     float x, y, z, w;
     __forceinline void Sub(const Row& rhs) {

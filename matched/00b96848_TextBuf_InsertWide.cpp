@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deletes a number of characters from the text of an edit field and corrects the text cursor.
+// NAME: XuiEdit_DeleteText
 #include <string.h>
 #pragma intrinsic(wcslen)
 

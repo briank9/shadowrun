@@ -1,5 +1,7 @@
 // STATUS: MATCH (float array transpose through a temp new float[]; x87 copies, no /arch:SSE2)
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Image] Reorders a picture in place: from the channels side by side to one channel after the other.
+// NAME: Image_InterleavedToPlanar
 #include <new>
 #include <string.h>
 

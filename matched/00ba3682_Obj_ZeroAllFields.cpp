@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of the drawing context of the menus: unit matrices, no shaders, no brush, usual blending.
+// NAME: XuiRenderContext_ctor
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

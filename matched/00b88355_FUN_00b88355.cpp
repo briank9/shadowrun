@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns the out pointer)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Returns the sum of two vectors with three parts.
+// NAME: XuiVec3_Add
 // Stdcall Vec3 add (x87 float math): out = a + b.
 struct Vec3 { float x, y, z; };
 

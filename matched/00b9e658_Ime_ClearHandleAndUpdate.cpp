@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destroys an old list of input suggestions and shows a new one.
+// NAME: XuiMultilineEdit_OpenCandidates
 void __stdcall Handle_ValidateAndFinalize(int h);
 
 struct Ime {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Asks the texture for the description of one of its levels.
+// NAME: DXTexture_GetLevelDesc
 // Child_InvokeVirtual44: forwards its two arguments to vtable slot 17 (+0x44) of the child object at [this+4] (stdcall virtual)
 struct IChild {
     virtual void __stdcall s0();

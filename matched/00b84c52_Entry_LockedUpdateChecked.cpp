@@ -2,6 +2,8 @@
 // FILLER: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of q (kept in esi)
 // FUNCTION: 00b84c52
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates the visual with a given name from the loaded skins; an error when a visual contains itself.
+// NAME: XuiCreateVisual_00b84c52
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct CRITICAL_SECTION_ { int d[6]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a tracked position at a place at once and notes it as the newest sample.
+// NAME: PositionTrack_Reset
 struct Vec3 {
     float x, y, z;
     Vec3() {}

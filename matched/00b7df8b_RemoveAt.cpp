@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes an entry of a list by its number and closes the gap.
+// NAME: XuiPointerArray_RemoveAt
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 struct Arr {
   unsigned long* data; int size;

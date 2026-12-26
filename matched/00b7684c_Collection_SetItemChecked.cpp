@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a property of an object by its number after checking the number against its property table.
+// NAME: XuiPropObject_GetProperty
 struct Entry { int kind; unsigned id; int pad[11]; };
 struct Collection {
     virtual Entry* Entries(unsigned*);

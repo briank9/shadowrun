@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sends message 0x7FD with one value to a sound. What the message means is not known.
+// NAME: XuiSoundSet7FD
 // FUNCTION: 00b98cb5
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Network] Works out the shown rotation at a time: turns from the old to the new one during the blend.
+// NAME: QuatTrack_Evaluate
 // FILLER: no-code knob: J_() (x ? x : x), for register choice or load order.
 #include <intrin.h>
 template<class T> __forceinline T& J_(T& x) { return &x ? x : x; }

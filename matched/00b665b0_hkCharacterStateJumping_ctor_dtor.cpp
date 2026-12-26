@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the state "jumping" with a height of 1.5.
+// NAME: hkCharacterStateJumping_ctor
 struct hkReferencedObject_5b0 {
     unsigned short memSize;
     unsigned short refCount;

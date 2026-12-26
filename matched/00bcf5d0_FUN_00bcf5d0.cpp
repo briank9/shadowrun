@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gets the surface of a texture level, calls its function 12 (D3D: description) and lets it go.
+// NAME: Texture_CallSurface12
 // FUNCTION: 00bcf5d0
 typedef void (__stdcall *FA)(void* self, int a, void** out);
 typedef void (__stdcall *FB)(void* self, int a);

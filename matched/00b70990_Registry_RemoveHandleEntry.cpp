@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Takes a receiver of debug drawings out of the list, guarded for several threads.
+// NAME: hkDebugDisplay_removeDebugDisplayHandler
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Mutex {
     char pad[12];

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: unused references to g_unusedReal are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row of kind 0x0D for each of several axes, each with its error.
+// NAME: hkSolver_BuildAngularFrictionRows
 extern const float g_unusedReal; // only bound to unused references: no code, x87 load order
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

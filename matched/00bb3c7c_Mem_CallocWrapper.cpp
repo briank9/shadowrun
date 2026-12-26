@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Gets cleared memory for zlib from the memory functions of the menus.
+// NAME: zcalloc
 // zlib 1.1.4 zutil.c zcalloc, changed to use the game's allocator (a __stdcall malloc) + memset
 typedef void* voidpf;
 extern "C" void* __cdecl memset(void*, int, unsigned int);

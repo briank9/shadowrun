@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Register-ABI static (ctx in eax, out on stack, ret 4); static noinline callee in file lets cl reuse eax (preserved) after the call. 0x80 pair via forceinline helper fixes store order.
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out the object that paints letters: the kept one of the last time, or a new one; sets it up for an output.
+// NAME: Rasterizer_Create
 void* __stdcall Mem_AllocWithFloatConst(unsigned int size);
 
 struct IdxRec {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Reads "true" or "false" as a property value.
+// NAME: XuiParse_Bool
 int __cdecl _wcsicmp(const wchar_t* a, const wchar_t* b);
 void __stdcall Variant_SetTypeBool(unsigned int dst, int value);
 

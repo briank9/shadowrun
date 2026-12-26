@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Takes an entry out of the search table and the list of last use of the texture cache.
+// NAME: XuiTextureCache_Unlink
 struct Node_00babc5d {
   char pad_0[0x4];
   unsigned key;

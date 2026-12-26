@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00c21650
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of an action for one body: lets go of the body.
+// NAME: hkUnaryAction_dtor
 struct Inner_c21650 {
     void Release();
 };

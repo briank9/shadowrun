@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Takes a block from the list of free ones, or from the ordinary memory when none is left.
+// NAME: XuiFixedPool_Alloc
 void* __stdcall Forward_427700(void*);
 
 struct FreeListHolder {

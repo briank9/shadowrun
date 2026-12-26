@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Hands out a piece of a font file: a pointer into it when it lies in memory, else a copy that was read.
+// NAME: FontStream_GetRange
 typedef long HRESULT;
 struct Stream;
 struct Buf {

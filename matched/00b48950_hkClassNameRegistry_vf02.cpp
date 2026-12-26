@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Adds a class to the list of classes by name, under its own or another name.
+// NAME: hkClassNameRegistry_registerClass
 struct ClassDesc {
     const char* getName() const;
 };

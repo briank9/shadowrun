@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Sets the 11 fields of the data of a menu element to zero.
+// NAME: XuiNode_Clear
 // FUNCTION: 00b970c6
 void __stdcall Obj_ZeroInit11B(int* p)
 {

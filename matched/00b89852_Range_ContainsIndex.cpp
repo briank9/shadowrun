@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether an entry of a list is among the visible ones.
+// NAME: XuiListIsItemVisible
 // FUNCTION: 00b89852
 int __stdcall Class_GetOrMinusOne(int p);
 int __stdcall Query_IntOrZeroB(int p);

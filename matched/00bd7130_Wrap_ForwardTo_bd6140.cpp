@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 8-byte values into new memory of an array and returns the end.
+// NAME: Vector_CopyPairs_00bd7130
 // Wrap_Forward3Args: VS2005 vector::_Ucopy -> stdext::unchecked_uninitialized_copy(first, last, dest, alval):
 // calls _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
 struct Elem;

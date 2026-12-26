@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Draws a debug arrow given in the space of a transform.
+// NAME: hkDebugDisplay_displayArrowTransformed
 // hkDebugDisplay::displayArrow(const hkQsTransform&, from, dir, color, tag): transform the start point,
 // rotate the direction by the transform's quaternion (inline setRotatedDir, x87), then draw.
 typedef float hkReal;

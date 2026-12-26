@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Starts an unpacking with a chosen window size; checks the version and structure size (zlib).
+// NAME: inflateInit2_00bb0239
 // zlib 1.1.4 inflate.c (whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

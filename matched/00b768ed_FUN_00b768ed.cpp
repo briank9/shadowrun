@@ -1,5 +1,7 @@
 // STATUS: MATCH (callee is a thiscall member on a2; FLAGS /O1 /Gy; early-return guard)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "Radial" of a gradient: takes a yes/no value (type 1).
+// NAME: XuiGradient_SetPropRadial
 struct P { int type; int v; };
 struct Q { void __thiscall G3_b768cb(int v); };
 

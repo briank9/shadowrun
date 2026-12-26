@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b8159e)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the step of a slider.
+// NAME: XuiSliderGetStep
 // FUNCTION: 00b81d64
 extern int g_19886ac;
 struct Inner { unsigned GetFlagNibble(); };

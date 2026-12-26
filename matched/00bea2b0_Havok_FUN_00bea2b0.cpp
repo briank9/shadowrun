@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks a solver row as kind 0x0E and returns the place behind it.
+// NAME: hkSolverSchema_EndType0E
 // Havok_BumpTypeFromBase: f += 2^-23 (double constant), type byte = 14, returns this + 0x20 (one unused arg).
 struct HkBumpType {
   union {

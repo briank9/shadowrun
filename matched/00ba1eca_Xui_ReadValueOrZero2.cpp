@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: The static noinline helpers stand in this file so that cl passes their pointers in registers.
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Presses a control for a player (message 0x7E5) and returns the answer, or 0 when the message fails.
+// NAME: XuiControlPress
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage { unsigned cbSize, dwMessage, dwFlags, cbData; void* pvData; __declspec(noinline) void Init(unsigned id); };

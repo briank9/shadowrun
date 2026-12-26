@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // FUNCTION: 00b53460
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a copy of a spring for two other bodies.
+// NAME: hkSpringAction_clone
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory;
 struct hkMemory { void* allocateChunk(int size, int memType); };

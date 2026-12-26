@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the file name of the texture that fills a figure.
+// NAME: XuiFigure_SetTexture
 extern int Unl6894_gB;
 void* __stdcall Unl6894_Lookup1(int key, int gl);
 struct Unl6894_Sub14 {

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether the car should go backwards: only when the driver wants it and it is not moving forward.
+// NAME: hkVehicleDefaultTransmission_calcIsReversing
 struct hkBool { char m; inline hkBool(bool b) : m(b) {} };
 struct A { char p[0xb0]; char f; };
 struct B { char p[0xe]; signed char v; };

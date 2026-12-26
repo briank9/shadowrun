@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns whether a point lies strictly left of the line through two points; the direction of the outline is taken into account.
+// NAME: XuiGeom_IsLeft
 int __stdcall Geom_Orient2D(int a, int b, int c, int d, int e, int f);
 struct G { char pad_0[0x18]; int swap; bool Geom_OrientPositiveSwap(int a, int b, int c, int d, int e, int f); };
 

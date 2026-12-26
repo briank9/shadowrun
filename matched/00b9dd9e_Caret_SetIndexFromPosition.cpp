@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves the text cursor down by as many lines as can be seen; Shift selects.
+// NAME: XuiMultilineEdit_PageDown
 struct Caret {
     char pad[0x8c];
     int visible;

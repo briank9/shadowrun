@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Sets a timeline to its start values: no object, no tracks, no named frames, standing still.
+// NAME: XuiTimeline_InitDefaults
 struct State {
     int id;
     int sub[6];

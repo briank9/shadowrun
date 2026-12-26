@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Applies a push along a solver row to the speeds of both bodies and adds it to the sum.
+// NAME: hkSolver_ApplyLinearImpulse_00bf2950
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   inline void setMul4(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }

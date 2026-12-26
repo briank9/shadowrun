@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether a menu handle still belongs to an object.
+// NAME: XuiHandle_IsValid
 struct Entry {
     unsigned short generation, flags;
     void* object;

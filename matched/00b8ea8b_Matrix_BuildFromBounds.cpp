@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Builds the strip of triangles (28 points) of a stretched picture with fixed borders and a middle.
+// NAME: XuiNineGrid_BuildFull
 // Build a triangle strip for a stretched image with fixed-width borders (28-vertex variant of 00b8e5f5).
 long __stdcall Xui_GetFloatPair(void* object, float* width, float* height); // 0xb88dfc
 long __stdcall GetTextureSize(void* texture, unsigned* width, unsigned* height); // 0xba48e7

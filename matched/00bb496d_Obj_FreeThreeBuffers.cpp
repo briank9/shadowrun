@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Frees the buffers of the part of a font file that reads the glyphs.
+// NAME: GlyphReader_Free
 void __stdcall Free(void*);
 void __stdcall Cleanup(void*);
 struct Object {

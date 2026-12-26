@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Returns the transport with a given name, or 0.
+// NAME: XuiTransports_Get
 // FUNCTION: 00b86dc9
 struct Arr2 {
     int pad;

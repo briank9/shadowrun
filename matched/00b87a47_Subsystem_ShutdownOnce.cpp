@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Shuts down the file part of the menu library: frees the open packages, the font list and the transports.
+// NAME: XuiResources_Shutdown
 
 extern unsigned char g_subsystemInitFlag;
 extern int g_subsystemObject;

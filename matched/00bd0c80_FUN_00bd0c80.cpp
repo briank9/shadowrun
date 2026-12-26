@@ -1,5 +1,7 @@
 // FUNCTION: 0x00bd0c80
 // STATUS: MATCH (100.0%)
+// DOES: [Rendering] Copies a part of a texture level into a level of another texture with the Direct3D helper library.
+// NAME: D3D_CopyTextureLevelRect
 struct IUnk {
     virtual void v0();
     virtual void v1();

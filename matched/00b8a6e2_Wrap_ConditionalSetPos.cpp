@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the visual of a control between two named frames, or the frames for the mouse where the mouse is on it or has just left it.
+// NAME: XuiControl_PlayRangeHover
 // Wrap_ConditionalSetPos: unless the global flag forbids it, try to set the range on hObj; otherwise (or on failure)
 // fall back to the plain set call with either the primary or the alternate string pair.
 struct PosInfo {

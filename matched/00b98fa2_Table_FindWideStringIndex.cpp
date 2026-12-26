@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the number of an entry in a cache by its text key; -1 when there is none.
+// NAME: XuiRefCache_FindKey
 // Table_FindWideKeyIndex: index of the 12-byte entry whose wide-string key equals the argument (inline wcscmp),
 // -1 when none.
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);

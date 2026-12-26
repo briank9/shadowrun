@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes a menu class from the class table; refused while objects or child classes still use it.
+// NAME: XuiUnregisterClass
 extern "C" {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

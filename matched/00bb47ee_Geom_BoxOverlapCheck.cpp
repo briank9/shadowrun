@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Oy- /Gy
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when the first two parts of two vectors differ by no more than a limit.
+// NAME: XMVector2NearEqual
 struct V4 { float x, y, z, w; };
 
 // FUNCTION: 00bb47ee

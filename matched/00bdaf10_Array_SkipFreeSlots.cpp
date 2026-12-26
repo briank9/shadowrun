@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the next used place of a search table with texts as keys.
+// NAME: hkStringMap_NextUsed
 struct FreeArray {
     int* data;
     int pad_4;

@@ -1,5 +1,7 @@
 // FUNCTION: 00bd2ef0
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Loads a picture file and copies it into the level of a texture that has the same size.
+// NAME: Texture_ReplaceLevelFromFile
 
 struct D3DSURFACE_DESC {
     int pad[6];

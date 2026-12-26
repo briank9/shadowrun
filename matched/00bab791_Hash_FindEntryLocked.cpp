@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Finds the entry of a colour gradient in the texture cache.
+// NAME: XuiTextureCache_FindGradient
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern int __stdcall matchKey(void*, unsigned, void*, unsigned);

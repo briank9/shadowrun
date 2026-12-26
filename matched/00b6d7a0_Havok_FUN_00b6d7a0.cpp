@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkVehicleDefaultVelocityDamper loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkVehicleDefaultVelocityDamper_FinishLoaded_00b6d7a0
 extern char g_ref_0;
 struct T {
     void* f_0;

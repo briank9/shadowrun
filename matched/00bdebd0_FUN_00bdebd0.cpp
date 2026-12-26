@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks a solver row as kind 8 and sets its value.
+// NAME: hkSolverSchema_SetType8
 struct Tag9 {
   union { float a; unsigned char t; };
   char pad_4[0x2c];

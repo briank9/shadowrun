@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an empty sorted tree.
+// NAME: Map_ctor_00bc15b0
 
 struct ListNode {
     ListNode* link0;

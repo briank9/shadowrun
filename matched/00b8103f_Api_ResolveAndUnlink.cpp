@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Takes a menu element out of its parent.
+// NAME: XuiElementUnlink
 struct ApiNode { int Unlink(int flag); };
 ApiNode* __stdcall Xui_Lookup(int key, int table);
 extern int g_apiTable;

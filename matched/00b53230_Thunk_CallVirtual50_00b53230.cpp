@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body and applies a force for a time at a point (which kind of force is a guess).
+// NAME: hkRigidBody_applyForceAtPoint_00b53230
 // Thiscall with (float, int, int): calls this->RegisterInListIfIdle(), then virtual slot 20 (+0x50) of the sub-object at +0xa0 with the same three args.
 struct Sub {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

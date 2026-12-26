@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the blend mode of the menu drawing; passes it to the device when it changes during a frame.
+// NAME: XuiRenderContext_SetBlendMode
 struct Obj {
     char pad_0[0xc4];
     int f_c4;

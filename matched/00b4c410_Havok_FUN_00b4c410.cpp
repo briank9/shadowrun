@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Changes the number of working records of file sections and prepares the new ones.
+// NAME: hkPackfileSectionArray_setSize_00b4c410
 // hkObjectArray<T>::setSize(int) for a 0x34-byte T (4 hkArrays + int).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Adds a point at the end of a closed outline and widens its box.
+// NAME: XuiPointRing_AddPoint
 void* __stdcall Mem_Alloc_b752df(unsigned int size);
 
 struct PtNode {

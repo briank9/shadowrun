@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Destroys the visual of a menu control and clears the mark for it.
+// NAME: XuiControl_DestroyVisual
 struct HandleHolder {
   unsigned handle;
   char pad_4[0xc];

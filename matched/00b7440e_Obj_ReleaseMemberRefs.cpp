@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the eight texts a menu control holds (class override, visual, navigation targets, text, picture).
+// NAME: XuiControl_FreeStrings
 void __stdcall Release_427720(int p);
 struct Obj {
   char pad_0[4];

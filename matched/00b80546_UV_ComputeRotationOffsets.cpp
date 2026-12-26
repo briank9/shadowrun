@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Computes the two control points of the ease curve of a key from its three ease numbers.
+// NAME: XuiKeyframe_ComputeEase_00b80546
 struct D3DXVECTOR2 {
   float x, y;
   D3DXVECTOR2() {}

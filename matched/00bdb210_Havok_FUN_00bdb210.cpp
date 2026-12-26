@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Walks through a search table with texts as keys and looks every one up again; always returns 1.
+// NAME: hkStringMap_Check
 
 extern int __cdecl StrEq(const char* a, const char* b);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Creates a copy of the damper for two other bodies.
+// NAME: hkAngularDashpotAction_clone
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long g_tls;
 struct Pool {

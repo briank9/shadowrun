@@ -1,5 +1,7 @@
 // STATUS: MATCH (/O1 /Gy + 0-arg NotifyRelease)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Lets a menu element hold the mouse: ends the hold of the old one, which is returned, and tells the program.
+// NAME: XuiSetCapture
 struct Sink {
     virtual void __stdcall v0();
     virtual void __stdcall v1();

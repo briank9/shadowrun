@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [UI] Returns the value at +0x08 of a menu element (use not known).
+// NAME: XuiElement_GetValue08_00b814a4
 typedef long HRESULT;
 extern int g_lookupHeap;
 void* __stdcall Lookup_ResolveHandle(void* h, int heap);

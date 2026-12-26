@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out how far a font goes below the line at its size.
+// NAME: SizedFont_GetDescent
 
 // FUNCTION: 00bb293b
 int __stdcall Image_GetScaleRatio(int* param_1, float* param_2)

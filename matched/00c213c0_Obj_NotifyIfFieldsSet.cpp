@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Physics] Counts one more owner for both bodies of an action.
+// NAME: hkBinaryAction_AddReferences
 void __fastcall Refcount_IncrementIfFlagged(int p);
 
 struct Obj_NotifyIfFieldsSet_O {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Copies a block of 256 bytes of a packed font file to the caller. The meaning of the block is not known.
+// NAME: FontFile_CopyHeaderBlock_00bb223e
 #include <string.h>
 #pragma intrinsic(memcpy)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00bcb760)
+// DOES: [Rendering] Asks the volume texture for the full description of one of its levels.
+// NAME: DXVolumeTexture_GetLevelBoxDesc
 // FUN_00bcd160: forwards its two arguments to vtable slot 17 (+0x44) of the child object at [this+4] (stdcall virtual)
 struct IChild {
     virtual void __stdcall s0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Creates a font for a typeface, size and style and puts it into the list of fonts.
+// NAME: XuiFonts_Create
 void* __stdcall allocate(unsigned);
 void __stdcall release(void*);
 struct Voice {

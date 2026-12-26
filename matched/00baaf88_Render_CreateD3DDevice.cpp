@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a Direct3D device for a window at the size of the screen and keeps its abilities.
+// NAME: XuiRenderDevice_CreateDevice
 // Small D3D9 helper: windowed device at screen size, software vertex processing, then caches the device caps.
 typedef long HRESULT;
 typedef void* HWND;

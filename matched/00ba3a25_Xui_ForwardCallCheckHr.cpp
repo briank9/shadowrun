@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a vertex shader through the device; fails without a device.
+// NAME: XuiRenderContext_CreateVertexShader
 struct Iface {
     virtual void s0();
     virtual void s1();

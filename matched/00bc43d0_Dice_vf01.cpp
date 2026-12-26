@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Starts the random numbers of a dice object from a seed; the seed 1 takes the clock.
+// NAME: Dice_Seed
 extern "C" __declspec(dllimport) long __cdecl _time64(long* t);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int seed);
 extern "C" __declspec(dllimport) int __cdecl rand(void);

@@ -1,5 +1,7 @@
 // FUNCTION: 00b67a10
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Copies a number of 32-byte entries, last one first.
+// NAME: Copy32Backwards_00b67a10
 
 struct Vec4 {
     float x, y, z, w;

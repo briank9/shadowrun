@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Constructor of an empty record for the data of a loaded Havok file.
+// NAME: hkPackfileData_ctor
 // hkPackfileData::ctor_dtor (00b4e810)
 struct Member {
   Member() throw();

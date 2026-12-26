@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a menu object that is marked for removal once nobody uses it any more.
+// NAME: XuiObject_FreeIfUnused
 struct Object {
     char pad[16];
     int state;

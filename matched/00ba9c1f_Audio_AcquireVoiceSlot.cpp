@@ -1,5 +1,7 @@
 // STATUS: MATCH (family_3: FindMatch result copied through a join `tmp = f ? f : f` - join temps are allocated outside the scratch round robin)
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out a font for a typeface name (or the usual one), size and style: a loaded one or a new one.
+// NAME: XuiCreateFont
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

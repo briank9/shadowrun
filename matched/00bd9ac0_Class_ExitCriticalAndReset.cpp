@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes room for a number of jobs in the first two queues, under the lock.
+// NAME: hkJobQueue_Reserve
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* cs);
 

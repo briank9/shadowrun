@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes the size and the points of a figure as big-endian numbers for a menu file.
+// NAME: XuiFigurePoints_Write
 struct Bounds { float w, h; };
 struct Xui {
     void Xui_GetCachedBounds(Bounds* out);   // 0x00b92308

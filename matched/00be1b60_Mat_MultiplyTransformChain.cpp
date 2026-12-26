@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the frames of a constraint in the world from the frames it has in both bodies.
+// NAME: hkConstraintAtoms_ApplyLocalTransforms
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   float& operator()(int i) { return (&x)[i]; }

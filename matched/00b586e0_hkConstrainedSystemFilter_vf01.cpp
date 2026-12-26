@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks the other filter about a ray; without one the answer is yes.
+// NAME: hkConstrainedSystemFilter_isCollisionEnabledRay
 struct hkBool { unsigned char m_bool; hkBool(bool b) { m_bool = b; } };
 struct Filter {
     virtual void v0();

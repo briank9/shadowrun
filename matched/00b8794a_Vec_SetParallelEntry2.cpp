@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Writes a name and a transport to a given place of the list.
+// NAME: XuiTransports_StoreAt
 // Obj_StoreVec3AndFloatByIndex: stores a 12-byte vec3 and a float into two arrays by index.
 struct Vec3 { int x, y, z; };
 

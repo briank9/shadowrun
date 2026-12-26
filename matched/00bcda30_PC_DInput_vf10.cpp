@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Notes the time and updates all active input devices.
+// NAME: PC_DInput_UpdateDevices
 struct Clock {
     double Now();
 };

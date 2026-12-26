@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Ends the drawing of a menu frame.
+// NAME: XuiRenderEnd
 struct Stream {
   int FinishIfReady();
 };

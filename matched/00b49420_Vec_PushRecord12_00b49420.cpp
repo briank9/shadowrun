@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends an entry of 12 bytes to a list.
+// NAME: hkArray_PushBack12_00b49420
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 
 struct Rec12 {

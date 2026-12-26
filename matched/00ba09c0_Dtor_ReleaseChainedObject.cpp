@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Destructor of an entry of the package cache: lets go of the package and frees its name.
+// NAME: XuiPackageCacheNode_dtor
 void __stdcall SafeFree_Object(int p);
 struct Ref {
   virtual void s0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [UI] Exchanges the text table of a skin entry and frees the old one.
+// NAME: XuiSkin_ReplaceStringTable
 // (the per-branch store form with a goto-less single if; /O1 keeps the store as one shared tail)
 void __stdcall SafeFree_Object(void* p);
 struct Table { void ClearEntries(); };

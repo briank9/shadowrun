@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Creates the object that opens files from memory and registers it.
+// NAME: XuiMemoryTransport_Register
 void* __stdcall Alloc(unsigned);
 struct Obj {
     virtual int __stdcall AddRef();

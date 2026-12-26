@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives the focus of a player to the list itself; a mark (2) says meanwhile that the list does it on its own.
+// NAME: XuiList_TakeFocusSelf_00b88495
 int __stdcall Slot_FindIndexForHandle(int h);
 int __stdcall FUN_00b75ba6(int v);
 void __stdcall Xui_RegisterSlot(int a, int b);

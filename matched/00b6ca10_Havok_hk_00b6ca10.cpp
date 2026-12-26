@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies all values of a car, wheels included.
+// NAME: hkVehicleInstance_assign
 typedef unsigned int uint;
 typedef unsigned short ushort;
 typedef unsigned char uchar;

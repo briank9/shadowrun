@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Core] Constructor of the job queue of Havok: lock, three semaphores and the empty queues.
+// NAME: hkJobQueue_ctor
 typedef unsigned long DWORD;
 typedef void* LPVOID;
 extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex);

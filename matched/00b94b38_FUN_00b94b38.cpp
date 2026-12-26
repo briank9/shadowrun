@@ -1,6 +1,8 @@
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b94b38
 // STATUS: MATCH
+// DOES: [UI] Sets the text of an edit field and puts the text cursor to its start; refused when it is longer than the limit.
+// NAME: XuiEdit_SetText
 #include <wchar.h>
 #pragma intrinsic(wcslen)
 

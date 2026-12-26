@@ -1,5 +1,7 @@
 // STATUS: MATCH (callee is a thiscall member on p; FLAGS /O1 /Gy; combined || guard)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "TextureFileName" of a fill: takes a text (type 5).
+// NAME: XuiFill_SetPropTextureFileName
 struct Q00b76ab8 {
   int tag;
   int payload;

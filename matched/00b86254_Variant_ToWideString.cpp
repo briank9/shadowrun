@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Turns a property value into a text by its type, in new memory.
+// NAME: XuiValue_ToText
 extern "C" wchar_t* __cdecl _itow(int value, wchar_t* dest, int radix);
 extern "C" int __cdecl _snwprintf(wchar_t* dest, unsigned count, const wchar_t* format, ...);
 extern "C" wchar_t* __cdecl wcscpy(wchar_t* dest, const wchar_t* src);

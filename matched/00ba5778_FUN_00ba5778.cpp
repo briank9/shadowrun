@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Paints a round colour gradient, given by colours and positions, into a texture; for graphics cards without the needed shaders.
+// NAME: XuiGradient_BakeRound
 // Fill the level-zero A8R8G8B8 texture with a radial gradient.
 #include <math.h>
 #pragma intrinsic(sqrt)

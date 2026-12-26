@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the keys of one animated property, or gives the shared ones back, and sets it to its start values.
+// NAME: XuiTrack_Free
 struct Object {
     char pad[0x1c];
     unsigned height;

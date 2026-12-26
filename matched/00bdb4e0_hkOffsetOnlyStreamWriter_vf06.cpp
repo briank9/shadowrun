@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Moves the counted position, from the start, the present place or the end.
+// NAME: hkOffsetOnlyStreamWriter_Seek
 
 struct hkOffsetOnlyStreamWriter {
     char m_pad00[8];

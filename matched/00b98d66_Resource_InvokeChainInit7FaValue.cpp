@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets the volume of a sound in decibels (message 0x7FA).
+// NAME: XuiSoundSetVolume
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage {

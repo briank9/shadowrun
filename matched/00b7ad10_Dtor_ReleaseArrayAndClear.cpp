@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all texts of a list and the list.
+// NAME: XuiStringArray_Free
 struct Elem {
   void ReleaseAndClear3();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the output of the network library, so that none is in use, and, when wanted, frees it.
+// NAME: Netlib_Console_Delete
 extern int g_Console_flag;
 struct Console {
     virtual ~Console() throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver rows of a contact with changed masses: writes the new masses, the contact and then the old masses again.
+// NAME: hkContactModifier_BuildMassChange
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void setMul4(float s, const hkVector4& v) {

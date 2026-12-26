@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Works out the matrix from the box of a figure to its fill (texture or colour gradient), with moving, turning and scaling.
+// NAME: XuiFill_GetMatrix
 struct D3DXMATRIX { float m[4][4]; };
 
 D3DXMATRIX* __stdcall D3DXMatrixScaling(D3DXMATRIX* out, float sx, float sy, float sz);

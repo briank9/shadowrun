@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::list<V> clear() from the real <list>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Frees all nodes of a linked list and makes it empty.
+// NAME: List_Clear_00bc6c00
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

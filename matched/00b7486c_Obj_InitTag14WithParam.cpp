@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the data block of a menu message with its size 20 and one value.
+// NAME: XuiMessage_InitType20_00b7486c
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct Obj {

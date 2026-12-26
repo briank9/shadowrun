@@ -1,5 +1,7 @@
 // STATUS: MATCH - the string lookup sits in the else arm and jumps back into the detach code
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Ends a transition of a scene: takes the scene out of the tree where the mode asks for it, allows input again, tells it with the message 0x1E and destroys it when the answer says so.
+// NAME: XuiScene_EndTransition
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

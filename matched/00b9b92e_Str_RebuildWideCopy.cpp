@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the text of an edit buffer with the password character in place of each letter and builds that copy after a change.
+// NAME: XuiTextBuffer_GetPasswordText
 void __stdcall SafeFree_Object(void* p);
 void* __stdcall Mem_AllocWithFloatConst(unsigned int size);
 

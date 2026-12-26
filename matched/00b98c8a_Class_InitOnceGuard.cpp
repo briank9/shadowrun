@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Starts a timer that lets a sound act on its new state at the next chance.
+// NAME: XuiSound_ScheduleUpdate
 void __stdcall Timer_GetTickLocked(int a, unsigned b, int c);
 
 struct Class_InitOnceGuard_C {

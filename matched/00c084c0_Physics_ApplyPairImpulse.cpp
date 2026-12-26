@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok form, getVel/applyImpulse/sumVel forceinline helpers; impB.x fmul order fixed by giving impA its own setMul4B copy written with operator() leaves, then add3A leaf forms)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a solver row for one direction with its own strength and damping and applies the push to both bodies.
+// NAME: hkSolver_SolveLinearRowDamped
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkSimdReal {

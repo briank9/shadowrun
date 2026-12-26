@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first node of a sorted tree whose 16-bit key is not smaller than a number.
+// NAME: Map_LowerBoundNodeShort_00bd5fc0
 // FUNCTION: 00bd5fc0
 struct TNode {
     TNode* left;

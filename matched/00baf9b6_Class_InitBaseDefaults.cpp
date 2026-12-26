@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
+// DOES: [Font] Constructor of the built-in font engine: no fonts, no bitmap.
+// NAME: XuiBuiltinFontRenderer_ctor
 extern char PTR_Obj_StartOnce_00ff38e4;
 
 struct BaseDefaults {

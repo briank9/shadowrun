@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Image] Loads a PNG picture from a file or packed file and makes a texture of it.
+// NAME: XuiLoadTexturePng
 int __stdcall Asset_ResolveMemorySectionUrl(void* url, void** pStream, int* pIsMem);
 int __stdcall Wrap_VCall20IfValid(void* stream, void** pBuf);
 int __stdcall Obj_ReleaseVirtual(void* stream);

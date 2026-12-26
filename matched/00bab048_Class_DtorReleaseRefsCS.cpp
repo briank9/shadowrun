@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destructor of the device object of the menu drawing: frees the textures and the device.
+// NAME: XuiRenderDevice_dtor
 struct CSMember {
   ~CSMember() throw();
 };

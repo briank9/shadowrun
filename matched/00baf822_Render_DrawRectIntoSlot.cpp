@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Paints a character in eight times the size on the bitmap and turns it into soft-edged pixels of a texture.
+// NAME: XuiBuiltinFont_DrawGlyph
 #include <string.h>
 
 int __stdcall Copy_ReverseQuad(int* a, int* b);

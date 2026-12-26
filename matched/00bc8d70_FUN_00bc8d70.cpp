@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a sample of a rotation: rotation, turning speed, time step, time and number.
+// NAME: QuatSample_Set
 struct V4 { float x, y, z, w; };
 struct Rec {
     V4 a;

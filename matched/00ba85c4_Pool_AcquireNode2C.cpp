@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out an empty record for a texture part, from the store or new.
+// NAME: XuiGlyphPools_AllocBlock
 void* __stdcall Allocate(unsigned bytes);
 struct Node {
     char data[0x2c];

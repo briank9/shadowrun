@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys all view regions (52 bytes each) of an array and frees it.
+// NAME: ViewRegionArray_Free_00bcb580
 // FUNCTION: 00bcb580
 void __stdcall VecDtor_9892c8(void* p, int size, int count, void (*dtor)(void*));
 void ElemDtor_4d0fc0(void* p);

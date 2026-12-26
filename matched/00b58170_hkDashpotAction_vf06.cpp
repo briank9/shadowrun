@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b58170
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Creates a copy of the damper for two other bodies.
+// NAME: hkDashpotAction_clone
 #include <new>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b754;

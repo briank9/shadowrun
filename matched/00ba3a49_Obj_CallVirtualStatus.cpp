@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a pixel shader through the device; fails without a device. Probably: told apart from the function before by its use.
+// NAME: XuiRenderContext_CreatePixelShader
 struct Iface {
     virtual void s0();
     virtual void s1();

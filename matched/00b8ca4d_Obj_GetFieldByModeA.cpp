@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns how many rows of entries a list shows, taking its direction into account.
+// NAME: XuiList_GetRowCount
 struct Obj {
   char pad_00[0x60];
   int mode_60;

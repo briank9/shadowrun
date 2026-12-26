@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of a small object that holds the result of a search in a sorted tree and its end.
+// NAME: MapLookup_ctor_00bd67a0
 // Havok::hk_00884090_dup: constructor of a (map, found, end) lookup holder: iterators default to 0, then
 // found = map->find(key), end = map->end(); returns this.
 struct Node;

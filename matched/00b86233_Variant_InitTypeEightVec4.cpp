@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a rotation (type 8) as a property value.
+// NAME: XuiValue_SetRotationB_00b86233
 // FUNCTION: 00b86233
 void __stdcall Variant_ResetHandle(unsigned int* p);
 

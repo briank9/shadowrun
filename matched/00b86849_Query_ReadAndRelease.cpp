@@ -1,5 +1,7 @@
 // FUNCTION: 00b86849
 // FLAGS: /O1 /Gy /Oy- /GS-
+// DOES: [Files] Finds the open package file for a transport and a path in the store, or 0.
+// NAME: XuiPackages_Find
 extern int __stdcall Query(void** out, void* a, void* b, int c);
 extern int __stdcall ReadVal(void* p);
 extern void __stdcall FreeObj(void* p);

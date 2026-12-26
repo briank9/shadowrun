@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Destroys a drawing context of the menus.
+// NAME: XuiRenderDestroyDC
 struct Obj {
     void ReleaseMemberPointers();
 };

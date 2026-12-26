@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Applies a turning push along a solver row to both bodies and adds it to the sum.
+// NAME: hkSolver_ApplyAngularImpulse_00bf32b0
 __forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {

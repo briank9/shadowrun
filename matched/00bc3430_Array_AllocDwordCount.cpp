@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an array of a fixed number of 4-byte values.
+// NAME: DwordArray_ctor_00bc3430
 // Array_AllocDwordCount (00bc3430)
 extern "C" void* __cdecl f_4010e1(unsigned int bytes, void* tag);
 extern "C" void __stdcall f_466680(void* p, void* pool);

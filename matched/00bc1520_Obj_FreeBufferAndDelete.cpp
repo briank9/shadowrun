@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the array of an object (+0x1C) and, when wanted, the object.
+// NAME: CacheEntry_Delete
 // Class_ReleaseBufferAndFree: scalar deleting destructor: the buffer member at +0x1c frees itself (game heap) and
 // clears its three pointers, then free this with the game heap when bit 0 of the flags is set.
 extern void* g_heap;                                   // DAT_011e86d8

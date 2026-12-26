@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "InterruptTransitions" of a scene: 1 off, 2 on, 0 takes the setting of the whole menu library.
+// NAME: XuiScene_SetPropInterruptTransitions
 struct Resource {
     char pad[0x38];
     unsigned flags;

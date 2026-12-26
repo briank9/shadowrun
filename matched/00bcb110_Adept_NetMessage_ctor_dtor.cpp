@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Constructor of a network message of a kind with an own buffer of 16 KB.
+// NAME: Adept_NetMessage_ctor
 #include <string.h>
 namespace Netlib {
 struct Bitstream {

@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00ba5f91
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a texture brush from a texture that exists already.
+// NAME: XuiCreateTextureBrushFromTexture
 void* __stdcall Allocate(unsigned size);
 extern void* g_context;
 

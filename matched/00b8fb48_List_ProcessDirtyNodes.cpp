@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Draws all children of an element that are shown and not fully transparent.
+// NAME: XuiElement_RenderChildren
 #include <string.h>
 #pragma intrinsic(memset)
 struct Data { unsigned fields[2], mode, last; };

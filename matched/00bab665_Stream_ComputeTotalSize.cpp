@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Adds up the memory of all levels of a texture.
+// NAME: XuiTexture_GetMemorySize
 struct SurfDesc {
     int Format, Type, Usage, Pool, MultiSampleType, MultiSampleQuality;
     unsigned Width, Height;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Updates a button binding: pressed when the value rises enough, let go when it falls enough; states 0 up, 2 just pressed, 3 held, 1 just let go.
+// NAME: DirectX_JoystickSwitchBinding_Update
 struct JoystickSwitchBinding {
   virtual void vf00();
   virtual void vf01();

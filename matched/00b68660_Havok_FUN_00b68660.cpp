@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H12)
+// DOES: [Physics] Constructor of an object with a second base class and an empty field (class not known).
+// NAME: hkRejectRayChassisListener_ctorBase_00b68660
 // Havok shape ctor: hkReferencedObject (refcount 1) + a second polymorphic base at +0x8 (its inline ctor's
 // vptr store survives), then the type/member store in the body.
 struct hkBaseObject { virtual ~hkBaseObject() {} };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Core] Checks the text of the Havok licence for the needed parts and its end date; puts an error text together when something is missing.
+// NAME: hkCheckKeycode_00c1cb60
 #include <string.h>
 #pragma intrinsic(strlen)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O2 /Oy- /Gy)
 // FLAGS: /O2 /Oy- /Gy
+// DOES: [Shared] Hands the order over to the object that takes orders (01279074, function 0B) and then deletes the order.
+// NAME: OrderForm_SubmitAndDelete
 extern void* g_orderFormSvc;
 namespace gaia {
 struct OrderFormAI { virtual void vf00(int); virtual void vf01(); };

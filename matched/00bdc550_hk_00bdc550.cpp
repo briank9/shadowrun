@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves an object along a line through the world and reports what it would hit; prepares the box and the path for the search.
+// NAME: hkWorldLinearCaster_LinearCast
 #include <math.h>
 
 typedef float hkReal;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Starts the menu drawing with a graphics device of its own for a window; needs the function that loads textures.
+// NAME: XuiRenderInit
 void* __stdcall Mem_AllocWithFloatConst(unsigned int n);
 void __stdcall SafeFree_Object(void* p);
 int Init_AllocAndInitBuffer2580(void);

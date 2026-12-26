@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of an image presenter: fields zero, brush at its start values, matrix without change.
+// NAME: XuiImagePresenter_ctorDefaults
 // XuiControl_InitDefaults: constructor - member at +4 constructed, three ints zeroed, 4x4 matrix at +0x98 set to
 // identity in the D3DXMatrixIdentity order (chained assignments).
 struct Member4 {

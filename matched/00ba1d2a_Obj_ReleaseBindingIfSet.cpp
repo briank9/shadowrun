@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] A slider that is being dragged lets go of the mouse.
+// NAME: XuiSlider_OnMouseUp
 void Global_ReleaseAndNotify();
 
 struct Obj {

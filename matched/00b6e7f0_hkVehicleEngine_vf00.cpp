@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkVehicleEngine and frees its memory if asked to.
+// NAME: hkVehicleEngine_DeletingDestructor_00b6e7f0
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

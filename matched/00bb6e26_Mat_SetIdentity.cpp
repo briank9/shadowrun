@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Sets a 2D matrix to the unit matrix.
+// NAME: FloatMatrix_SetIdentity
 struct Mat {
   float f0;
   float f4;

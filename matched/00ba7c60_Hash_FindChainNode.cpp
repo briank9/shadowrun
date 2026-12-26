@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Finds a letter in the cache of a font by its character.
+// NAME: XuiFont_FindGlyph
 // FUNCTION: 00ba7c60
 struct Node {
     unsigned short key;

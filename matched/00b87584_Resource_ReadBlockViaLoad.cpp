@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [Files] Reads a whole file into new memory without a variant for a language.
+// NAME: XuiResourceLoadAllPlain
 int __stdcall Load(int a, void** out, int flag);
 int __stdcall Read(void* obj, void** dst, int arg);
 void __stdcall Release(void* obj);

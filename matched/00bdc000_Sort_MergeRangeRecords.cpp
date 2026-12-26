@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Drops the pairs that stand in both the list of new and the list of ended pairs; uses a search table for long lists.
+// NAME: hkTypedBroadPhaseDispatcher_RemoveDuplicates
 // Havok hkpTypedBroadPhaseDispatcher::removeDuplicates: cancel pairs that appear both in the new and the deleted
 // broadphase pair lists (small lists: n^2 scan, large lists: hkMap<hkUint64,hkUint64> on a stack buffer).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

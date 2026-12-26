@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), 4 parameters, hkBool read through a by-value copy, max2(v, 0)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how far the brake is pressed: the stick pulled back; reversed when the car goes backwards and that is wanted.
+// NAME: hkVehicleDefaultAnalogDriverInput_calcBrakeInput
 struct hkFlag14 { char m_bool; __forceinline operator bool() const { return m_bool != 0; } __forceinline hkFlag14 get() const { return *this; } };
 static __forceinline float hkMax2(float a, float b) { return a > b ? a : b; }
 static __forceinline float hkMax3(float a, float b) { return a < b ? b : a; }

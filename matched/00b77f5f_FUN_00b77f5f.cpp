@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a canvas for a menu handle.
+// NAME: XuiCanvas_Create
 void* __stdcall Unl6894_Alloc12(unsigned n);
 struct Unl6894_N12 {
     int a, b, c;

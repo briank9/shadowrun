@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a button binding with the amounts by which the value must fall and rise.
+// NAME: DirectX_JoystickSwitchBinding_ctor
 struct DeviceBinding {
   DeviceBinding(const char* name);
   virtual ~DeviceBinding();

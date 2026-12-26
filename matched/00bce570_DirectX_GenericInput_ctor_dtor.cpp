@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of the input object (01279680): no devices, no bindings; notes the start time.
+// NAME: DirectX_GenericInput_ctor
 struct Node;
 struct ListA {
     int alloc;

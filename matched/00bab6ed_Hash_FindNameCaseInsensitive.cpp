@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Finds the entry of a picture file in the texture cache; case does not matter.
+// NAME: XuiTextureCache_FindName
 struct Lock { char data[24]; };
 __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(Lock*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out volume, middle and inertia of a cylinder between two points.
+// NAME: hkInertiaTensorComputer_computeCylinderVolumeMassProperties
 #include <math.h>
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Starts the timer (16 ms) that scrolls an edit field smoothly, unless it is running.
+// NAME: XuiEdit_StartScrollTimer
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void __stdcall Timer_GetTickLocked(int a, unsigned b, int c);
 

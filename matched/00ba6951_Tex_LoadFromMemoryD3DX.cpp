@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Loads a texture from a file or packed file with the Direct3D helper library and hands out its size and format.
+// NAME: XuiLoadTextureD3DX
 struct ImageInfo { int w, h, d, mips, fmt, type, ff; };   // D3DXIMAGE_INFO-like, 0x1c bytes
 
 struct Device {

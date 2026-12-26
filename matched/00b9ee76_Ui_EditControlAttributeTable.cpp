@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property table of the menu class "XuiMultilineEdit": TextLimit, AllowedChars, PasswordChar, ReadOnly and Multiline.
+// NAME: XuiMultilineEdit_GetProperties
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

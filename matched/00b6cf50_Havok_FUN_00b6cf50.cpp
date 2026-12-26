@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a small object with a number and a mark, both 0 (class not known).
+// NAME: hkVehicleDriverInputAnalogStatus_ctorBase_00b6cf50
 // FUNCTION: 00b6cf50
 struct hkFloatBase {
     short pad4;

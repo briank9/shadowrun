@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00be5760)
 // FLAGS: /O2 /Gy /EHsc /fp:fast
+// DOES: [Physics] Writes the solver command 1, the head of a constraint: places of both bodies, address of the results and number of values.
+// NAME: hkSolver_WriteHeader_00be5e30
 
 extern const double g_double_00fc9b90;   // 1.1920928955078125e-07 (3e80000000000000)
 struct Src {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows a message box with title, text and 1 to 9 buttons: finds the outermost scene, creates the box from its visual and gives it the focus.
+// NAME: XuiShowMessageBoxEx
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcslen, memset)

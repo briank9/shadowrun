@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 006205d0)
+// DOES: [Containers] Frees the memory of an array unless that memory is not its own.
+// NAME: hkArray_Free_00b4bf70
 extern int DAT_0195b754;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

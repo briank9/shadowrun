@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Returns the distance between two lines: the line height plus an extra spacing, at least 0.
+// NAME: XuiFont_GetLineStep
 float __stdcall XuiCeilF(float value);
 static __forceinline float CeilF(float v) { return XuiCeilF(v); }
 

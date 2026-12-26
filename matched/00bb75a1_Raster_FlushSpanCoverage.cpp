@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Paints a letter row by row: finds where the edges cross the row and hands the crossings to the output.
+// NAME: Rasterizer_PaintRows
 #include <stdlib.h>
 #pragma intrinsic(abs)
 struct Ctx;

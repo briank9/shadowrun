@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves the eight corners of a box by a matrix.
+// NAME: Box_TransformCorners
 struct Vec3 { float x, y, z; };
 struct Mat34 { float m[4][3]; };
 struct Box { char pad[0x60]; Vec3 corners[8]; };

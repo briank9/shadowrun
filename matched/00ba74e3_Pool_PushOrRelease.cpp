@@ -1,5 +1,7 @@
 // FUNCTION: 00ba74e3
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Font] Puts the record of a texture part back into the store, or frees it when the store is full.
+// NAME: XuiGlyphPools_FreeBlock
 extern void __stdcall ReleaseItem(void* p);
 struct Pool {
     void* items[100];

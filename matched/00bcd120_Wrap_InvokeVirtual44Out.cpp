@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Hands out format, width and height of a level of a volume texture.
+// NAME: DXVolumeTexture_GetLevelDesc
 struct Inner {
   virtual void __stdcall S0();
   virtual void __stdcall S1();

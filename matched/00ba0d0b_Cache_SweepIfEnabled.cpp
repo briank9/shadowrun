@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Files] Throws out the packages whose time is over, under the lock, when the cache is switched on.
+// NAME: XuiPackageCache_SweepLocked
 // FUNCTION: 00ba0d0b
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

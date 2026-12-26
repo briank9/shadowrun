@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [Compression] Packs a block of memory in one go with a chosen level (zlib).
+// NAME: compress2
 struct z_stream {
     unsigned char* next_in;
     unsigned int avail_in;

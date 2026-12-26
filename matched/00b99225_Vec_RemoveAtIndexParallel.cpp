@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 00b835f9
 // FUNCTION: 00b99225
 // FLAGS: /O1 /Gy /EHsc /MD
+// DOES: [UI] Removes the entry with the given number from the two lists of a cache.
+// NAME: XuiRefCache_RemoveAt
 
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);
 extern "C" void* __stdcall ReallocB83(void* ptr, unsigned int size);

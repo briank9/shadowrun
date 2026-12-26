@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Compression] Frees the part of the unpacking that reads the codes (zlib).
+// NAME: inflate_codes_free
 // FUNCTION: 00bb90cd
 typedef void (__stdcall *Cb24Fn)(int, int);
 

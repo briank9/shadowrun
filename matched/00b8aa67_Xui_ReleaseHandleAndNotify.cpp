@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Puts the translated texts into a scene again when it knows the path of its file.
+// NAME: XuiElement_ReapplyStrings
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage {

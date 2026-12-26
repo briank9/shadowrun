@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Returns the descriptions of the 7 properties of a text presenter and builds them at the first use.
+// NAME: XuiTextPresenter_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef int (__stdcall *PropertyCallback)(void*, void*, void*);
 struct XUIElementPropDef {

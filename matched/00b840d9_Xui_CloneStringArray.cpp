@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Builds a timeline from a loaded file: its named frames with jump targets (own or shared) and all its animated parts.
+// NAME: XuiTimeline_Load
 #include <string.h>
 #pragma intrinsic(wcslen, wcscpy)
 

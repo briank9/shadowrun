@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Tells whether a menu element is another one or lies below it.
+// NAME: XuiElement_IsInSubtree
 typedef long HRESULT;
 HRESULT __stdcall Node_GetParent(void* node, void** out);
 

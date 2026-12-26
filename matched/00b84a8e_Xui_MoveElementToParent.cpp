@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Goes back from a scene to an earlier one: drops the scenes in between, gives the old scene its focus again and starts both transitions.
+// NAME: XuiSceneNavigateBack
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Starts a timer of a menu element with a number and a length in milliseconds, or starts an existing one again.
+// NAME: XuiSetTimer
 struct Section;
 extern Section lock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Section *);

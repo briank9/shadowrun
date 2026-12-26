@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Inserts a typed character; control characters are ignored and Enter makes a new line only in a field with several lines.
+// NAME: XuiMultilineEdit_TypeChar
 struct Input {
     char pad_0[0x28];
     unsigned flags;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Constructor of an empty search table with texts as keys: 16 places.
+// NAME: hkStringMap_ctor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b754;
 void* __cdecl memset(void*, int, unsigned int);

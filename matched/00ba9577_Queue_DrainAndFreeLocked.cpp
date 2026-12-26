@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Deletes all fonts without users that were not drawn lately.
+// NAME: XuiFonts_DeleteUnused
 #include <windows.h>
 extern void __stdcall Free(void*);
 struct Nodeba866e {

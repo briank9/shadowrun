@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Draws a small debug star: three lines through a point.
+// NAME: hkDebugDisplay_displayStar
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
 struct hkVector4 {

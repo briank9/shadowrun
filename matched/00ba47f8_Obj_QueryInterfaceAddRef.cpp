@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out the graphics device behind a drawing context with one more owner.
+// NAME: XuiRenderGetDeviceOfContext
 struct IRef {
   virtual void __stdcall vf0();
   virtual void __stdcall AddRef();

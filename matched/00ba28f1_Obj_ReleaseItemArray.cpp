@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the property values of a timeline key; values from the shared block of a loaded file are only cleared.
+// NAME: XuiKeyFrame_Free
 void __stdcall Variant_ResetHandle(int item);
 struct Sub { void Dtor(int kind); };
 struct ItemArray {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b9a72d)
+// DOES: [UI] Sets a property of a loaded element (16 bytes) to zero.
+// NAME: XuiProperty_Clear_00b9a746
 struct Rec {
     unsigned short w0;
     unsigned short w2;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Reads how far the pen moves for a character from the width table of a font file.
+// NAME: FontFile_GetAdvance
 int __stdcall Table_LookupCodeRange(void* t, unsigned int key);
 struct Table {
   char pad_0[0x130];

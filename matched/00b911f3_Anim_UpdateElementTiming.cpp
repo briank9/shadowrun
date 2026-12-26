@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the text of an edit field again: places the text cursor or the scrolled text and updates the scroll arrows.
+// NAME: XuiEdit_UpdateDisplay
 struct Vec3 { float x, y, z; };
 struct Rect { float left, top, right, bottom; };
 struct Range { unsigned start, end, style, color; };

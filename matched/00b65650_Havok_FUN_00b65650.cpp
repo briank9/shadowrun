@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies atoms of a constraint block by block.
+// NAME: hkConstraintAtoms_assign_00b65650
 // FUNCTION: 0x00b65650
 struct Sub_00b65650 {
     char data[0x40];

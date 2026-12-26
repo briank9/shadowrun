@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Counts the children of a menu element and gives each control its number.
+// NAME: XuiControl_NumberChildren
 struct CNode;
 void __stdcall Node_Step1(CNode* x, CNode** out);
 void __stdcall Node_Visit(CNode* x, int n);

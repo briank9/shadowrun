@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Moves the read position of a file inside a menu package: from the start (1), from the present place (2) or from the end (4).
+// NAME: XuiPackageStream_Seek
 typedef long HRESULT;
 
 struct IInner {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the start of the word before a position, using the character classes of Windows.
+// NAME: XuiMultilineEdit_PrevWord
 extern "C" __declspec(dllimport) int __stdcall GetStringTypeW(unsigned, const wchar_t*, int, unsigned short*);
 struct String {
     int data(const wchar_t**);

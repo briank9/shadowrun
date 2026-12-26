@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Returns the standard value of the property "Rotation" (no rotation) and builds it at the first use.
+// NAME: XuiDefault_Rotation
 struct Vec4 {
     float x, y, z, w;
     Vec4() : x(0), y(0), z(0), w(1) {}

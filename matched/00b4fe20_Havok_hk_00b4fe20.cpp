@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b4fe20
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Files] Collects the names that a section of a Havok file needs, with the places that wait for them.
+// NAME: hkPackfileSection_getImports
 struct Pair { const char* name; void* ptr; };
 struct hkArrayPair { Pair* m_data; int m_size; int m_cap; };
 void hkArray_Grow(void* arr, int elemSize);

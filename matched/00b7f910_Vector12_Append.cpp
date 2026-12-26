@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Adds a text key with a value at the end of a list; 0 when memory is short.
+// NAME: XuiStringMap_Append
 struct Str {
   wchar_t* p;
   int cap;

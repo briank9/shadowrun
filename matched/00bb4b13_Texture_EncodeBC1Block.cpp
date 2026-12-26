@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Turns the points of a TrueType outline into a path of lines and curves.
+// NAME: GlyphOutline_ToPath
 // TrueType glyph outline -> path: per contour, on-curve pairs become lines, quadratic segments become cubics.
 struct Pt { short x, y; int flags; };
 

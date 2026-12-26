@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a texture brush from a picture file.
+// NAME: XuiCreateTextureBrush
 void* __stdcall Allocate(unsigned size);
 extern void* g_context;
 

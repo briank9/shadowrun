@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a group: when the parent has got another size it places its children anew.
+// NAME: XuiGroup_OnMessage
 struct EventData { int pad[2]; float x, y; };
 struct Message { int size, type, flags, dataSize; EventData* data; };
 struct Target {

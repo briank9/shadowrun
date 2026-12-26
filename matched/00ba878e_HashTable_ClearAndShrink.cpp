@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Frees all texture pages of a font whose letters are no longer needed.
+// NAME: XuiFont_FreeUnusedPages
 void __stdcall Release_IfNotNull(void* p);
 void __stdcall SafeFree_Object(void* p);
 

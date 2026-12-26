@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Scrolls an edit field to a line, kept between the first and the last possible one; returns whether it had to be corrected.
+// NAME: XuiMultilineEdit_SetTopLine
 struct Stream {
     char reserved[0x84];
     int position;

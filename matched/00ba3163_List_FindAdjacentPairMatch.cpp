@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns whether the line between two corners of an outline crosses none of its edges.
+// NAME: XuiGeom_IsFreeDiagonal
 struct Point { int x, y; };
 extern bool __stdcall intersects(Point, Point, Point, Point);
 struct Node {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes an action for one body out of the world when the body is removed.
+// NAME: hkUnaryAction_EntityRemoved
 struct hkWorld {
     void removeAction(void* action);
 };

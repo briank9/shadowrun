@@ -1,5 +1,7 @@
 // STATUS: MATCH (2-arg Xui_BindChildByHandle calling FUN_00b75ba6, /O1 /Oy- /GS- /Gy)
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sends a menu control its text with the message 0x7E0.
+// NAME: XuiControl_SetText7E0_00b891ba
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage {

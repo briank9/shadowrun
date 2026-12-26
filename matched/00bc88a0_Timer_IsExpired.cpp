@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when more than one second has passed since the time an object keeps.
+// NAME: SyncTimer_IsOverOneSecond
 struct Timer {
     int pad[0x2e];        // +0 .. +0xb7
     double lastTime;      // +0xb8

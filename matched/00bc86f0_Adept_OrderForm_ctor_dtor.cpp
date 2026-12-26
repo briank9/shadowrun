@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Destructor of an order with a place: tells the waiting record that the order is gone.
+// NAME: Adept_OrderFormWithPlacement_dtor
 extern int OrderFormWithPlacement_vftable[];
 extern int OrderForm_vftable[];
 

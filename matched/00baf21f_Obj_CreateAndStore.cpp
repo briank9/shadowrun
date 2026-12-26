@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Draws a character with a sized font on the surface; an error is kept in the object.
+// NAME: XuiFontSurface_DrawGlyph
 int __stdcall Obj_EnsureLayoutAndApply(int a, int b, int c, int d);
 
 struct Holder {

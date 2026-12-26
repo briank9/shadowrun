@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a visual for a menu handle.
+// NAME: XuiVisual_Create
 struct Obj8 { void* a; int b; };
 void* __stdcall Mem_Alloc8(unsigned size);
 // FUNCTION: 00b78018

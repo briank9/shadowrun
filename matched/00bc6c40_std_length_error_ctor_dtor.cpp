@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds to the length of a linked list; throws the error "list<T> too long" when it gets too large.
+// NAME: List_AddToSize_00bc6c40
 // std::list/_Tree<T>::_Incsize-style size check: throws length_error("list<T> too long") on overflow, else size += count.
 struct StdString {
   int pad_0[7];

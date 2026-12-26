@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when the four parts of two vectors differ by no more than a limit for each part.
+// NAME: Vector4_IsWithinTolerance
 
 namespace hkMath {
     inline float fabs(float r) { unsigned rv = (*(unsigned*)&r) & 0x7fffffff; return *(float*)&rv; }

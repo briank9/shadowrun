@@ -1,5 +1,7 @@
 // FUNCTION: 00ba76f8
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Font] Returns 1 when a font can be deleted: no users, and not drawn in this or the last frame.
+// NAME: XuiFont_IsUnused
 extern int __cdecl GetCur();
 extern int __cdecl IsActive();
 struct Obj {

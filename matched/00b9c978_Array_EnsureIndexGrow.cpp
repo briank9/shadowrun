@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Scrolls a single-line edit field sideways in steps of 4 characters until the wanted character can be seen.
+// NAME: XuiMultilineEdit_ScrollToChar
 struct Array {
     char reserved[0x68];
     int current;

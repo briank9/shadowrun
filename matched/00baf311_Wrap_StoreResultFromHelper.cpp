@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Constructor of a bitmap for painting letters; keeps the error code.
+// NAME: XuiFontBitmap_ctor
 int __stdcall Alloc_CreateBitArrayState(int a, int b, int size, int* out);
 
 struct SizeHdr {

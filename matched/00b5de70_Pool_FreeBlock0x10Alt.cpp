@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array unless that memory is not its own.
+// NAME: hkArray_Free_00b5de70
 // Obj_FreeTlsAllocation: hkArray<T>::releaseMemory (sizeof(T) == 16): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class HK_MEMORY_CLASS_ARRAY (0x15).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

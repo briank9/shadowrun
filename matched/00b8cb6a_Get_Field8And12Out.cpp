@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the smallest and the largest value of a slider.
+// NAME: XuiSlider_GetRange
 struct Obj {
   char pad_00[0x8];
   int field_08;

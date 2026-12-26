@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: no-code knob: _ReadWriteBarrier() only stops the conversion and the division being copied into both arms.
 // FLAGS: /O2 /Gy
+// DOES: [UI] Returns the topmost line of an edit field from its scroll position, or from the one it is scrolling to.
+// NAME: XuiEdit_GetTopLine
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

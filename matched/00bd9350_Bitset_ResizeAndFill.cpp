@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of bits of a bit field; keeps the old ones and sets or clears the new ones.
+// NAME: hkBitField_Resize
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_threadMemoryTls;   // 0x195b754
 void* hkMemCpy(void* d, const void* s, int n);

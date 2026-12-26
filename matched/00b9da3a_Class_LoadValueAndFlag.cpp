@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message 0x10 of a multi-line edit field: lets the parent class handle it and works out the layout again.
+// NAME: XuiMultilineEdit_OnParentSizeChanged
 int __stdcall Handle_ResolveTableEntry(unsigned int h, unsigned int* out);
 void __stdcall Resource_InvokeChainForHandle(unsigned int h, unsigned int p);
 

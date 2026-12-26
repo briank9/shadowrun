@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the data of a menu element: children, properties, timelines and named frames, and lets go of the shared tables.
+// NAME: XuiNode_Destroy
 typedef void(__stdcall* ElemFn)(void*);
 struct VArray {
   int count;

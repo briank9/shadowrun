@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the first node of a linked list, linked to itself.
+// NAME: List_CreateHeadNode_00bc6f00
 int* __cdecl Callee_00bc67c0(int a, int b);
 
 // FUNCTION: 00bc6f00

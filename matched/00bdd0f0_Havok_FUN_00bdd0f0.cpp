@@ -1,6 +1,8 @@
 // FUNCTION: 00bdd0f0
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the head of the solver command 0x18, for a chain of constraints: number of links, size, two strengths and the places of the bodies.
+// NAME: hkChainSchema_InitType18
 struct Header {
     union {
         float f0;

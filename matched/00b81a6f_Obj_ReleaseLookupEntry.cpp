@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the text (property "Text") of a text element, or 0.
+// NAME: XuiText_GetValue20
 // FUNCTION: 00b81a6f
 extern int g_lookupRoot;
 struct Entry {

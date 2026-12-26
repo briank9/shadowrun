@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b50a50
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Files] Writes an object in the layout of the wanted platform and notes its addresses.
+// NAME: hkPlatformObjectWriter_writeObject
 // NOTE: the barrier in both arms of `if (this)` and Tn(x) = x ? x : x make no code; they only steer the register choice.
 typedef int hkResult;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };

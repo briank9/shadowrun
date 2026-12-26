@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports an array with 192-byte entries to the memory statistics, but only when it owns its memory.
+// NAME: hkStatistics_AddWheelArray_00b6c3f0
 struct Desc { unsigned p; unsigned n; int cnt; };
 struct Obj {
     virtual void v0();

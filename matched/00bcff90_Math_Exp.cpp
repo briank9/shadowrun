@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Constructor of a row of weights in the shape of a bell curve whose sum is 1.
+// NAME: GaussianKernel_ctor
 #include <math.h>
 #pragma intrinsic(exp)
 

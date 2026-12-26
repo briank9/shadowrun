@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Inserts a number of copies of a 4-byte value into an array; moves to larger memory when needed.
+// NAME: Vector_InsertDwords_00bd7880
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

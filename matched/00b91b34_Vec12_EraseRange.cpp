@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes a number of texts from a list of texts.
+// NAME: XuiStringArray_EraseRange
 extern "C" void* __cdecl memmove(void*, const void*, unsigned);
 struct Item {
     int fields[3];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out volume, middle and inertia of a hollow box: outer box less inner box.
+// NAME: hkInertiaTensorComputer_computeBoxSurfaceMassProperties
 // hkpInertiaTensorComputer::computeBoxSurfaceMassProperties
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };

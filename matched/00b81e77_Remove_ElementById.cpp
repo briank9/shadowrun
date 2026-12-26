@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a text table of the menus.
+// NAME: XuiStringTable_Free
 // FUNCTION: 00b81e77
 void* __stdcall Stub_ReturnFirstArg(int a);
 void __stdcall SafeFree_Object(void* p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Image] Blurs a picture of floats with a bell curve of the given radius; the alpha channel is left alone.
+// NAME: Image_GaussianBlur
 #include <new>
 #include <string.h>
 

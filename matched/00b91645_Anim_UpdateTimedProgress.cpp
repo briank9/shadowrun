@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves the text of an edit field one step further while it scrolls smoothly and stops at the target.
+// NAME: XuiEdit_ScrollStep
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __stdcall Registry_MarkEntryLocked(int handle, unsigned id);
 struct Transition {

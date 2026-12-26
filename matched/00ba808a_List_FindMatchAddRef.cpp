@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Finds a loaded font by typeface, size and style and counts one more owner.
+// NAME: XuiFonts_Find_00ba808a
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 struct Node {

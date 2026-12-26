@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destroys the list of input suggestions of an edit field and frees its data.
+// NAME: XuiMultilineEdit_CloseCandidates
 void __stdcall Handle_ValidateAndFinalize(unsigned h);
 void __stdcall SafeFree_Object(unsigned p);
 

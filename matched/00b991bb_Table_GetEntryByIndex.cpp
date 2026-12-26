@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the entry of a cache for a text key, or 0.
+// NAME: XuiRefCache_Get
 // FUNCTION: 00b991bb
 struct Arr2 {
     int pad;

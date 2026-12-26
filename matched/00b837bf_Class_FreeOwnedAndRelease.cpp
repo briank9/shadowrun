@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [UI] Frees the text table and the path of a skin entry.
+// NAME: XuiSkinEntry_Free
 // FUNCTION: 00b837bf
 struct Inner {
     void Table_ClearEntries();

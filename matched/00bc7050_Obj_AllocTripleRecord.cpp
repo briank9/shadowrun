@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Creates a node of a linked list with its two neighbours and its value.
+// NAME: List_CreateNode_00bc7050
 inline void* operator new(unsigned, void* p) throw() { return p; }
 struct N { int a, b, c; };
 N* Alloc(int n, void* h);

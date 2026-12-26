@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Marks a solver row as double contact of kind 0x11, 0x12 or later, by a number, and sets its value.
+// NAME: hkSolverSchema_SetContactPair
 struct H {
     float a;
     char pad[0x5c];

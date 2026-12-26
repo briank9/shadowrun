@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00bbb720
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Containers] Finds the handle of an object in a list, clears it and puts the list on the common list for later cleaning (01268e5c).
+// NAME: HandleList_Unregister
 
 struct CRITICAL_SECTION { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);

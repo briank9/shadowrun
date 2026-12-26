@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C04)
+// DOES: [Containers] Hands out the place of an element of an array by its number.
+// NAME: Vector_IteratorAt_00bd6350
 // Iterator at index i: returns first + i as a 4-byte iterator (user copy ctor -> hidden return pointer).
 struct It { int* p; It(int* q) : p(q) {} It(const It& o) : p(o.p) {} };
 struct Vec {

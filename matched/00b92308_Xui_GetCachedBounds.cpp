@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the size of the box around a figure and works it out first when needed.
+// NAME: XuiFigure_GetBounds
 // FUNCTION: 00b92308
 struct Xui {
     char pad_0[0xbc];

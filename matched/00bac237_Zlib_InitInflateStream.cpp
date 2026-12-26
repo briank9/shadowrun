@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Creates the main object for reading a PNG file, checks the version and starts zlib.
+// NAME: png_create_read_struct
 // libpng (customised, stdcall) built next to zlib 1.1.4: pngread.c / pngmem.c
 #include <setjmp.h>
 typedef unsigned char Byte;

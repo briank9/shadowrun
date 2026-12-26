@@ -1,4 +1,6 @@
 // STATUS: MATCH (w = J_(a.w * b.w) in inline setMul3: float join)
+// DOES: [Physics] Works out the speed of two bodies against each other along a solver row.
+// NAME: hkSolver_CalcRelativeVelocity
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {

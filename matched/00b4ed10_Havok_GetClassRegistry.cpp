@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the list of classes of a Havok version, and builds it at its first use.
+// NAME: hkVersionRegistry_getClassNameRegistry
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;
 

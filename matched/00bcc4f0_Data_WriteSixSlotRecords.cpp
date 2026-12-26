@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Writes the levels of all six sides of a cube texture with their descriptions to a stream.
+// NAME: DXCubeTexture_Save
 // Data_WriteSixSlotRecords: DXCubeTexture: write mip levels [first, last) of all 6 faces of the wrapped
 // IDirect3DCubeTexture9 (GetLevelCount 0x34, GetLevelDesc 0x44, LockRect 0x4c READONLY, UnlockRect 0x50).
 struct D3DSURFACE_DESC { int Format, Type, Usage, Pool, MultiSampleType, MultiSampleQuality; unsigned Width, Height; };

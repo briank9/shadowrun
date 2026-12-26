@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Scales a 2D vector to the length 1, with care for zero and infinite lengths.
+// NAME: XMVector2Normalize
 #include <math.h>
 #pragma intrinsic(sqrt)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Core] Destroys a lock of Havok and takes it out of the common list of locks (0195b8e8).
+// NAME: hkCriticalSection_dtor
 struct CRIT { char b[24]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRIT*);
 struct Lock {

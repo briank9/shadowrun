@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Hands the order over to the object that takes orders (01279074, function 0C); that one keeps it.
+// NAME: OrderForm_Submit
 // FUNCTION: 00bc85c0
 struct ExtObj {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] The mouse wheel turns over a list: scrolls it by one row for each step, unless the menus are locked for the player.
+// NAME: XuiList_OnMouseWheel
 struct Inner {
   int pad[2];
   int v;

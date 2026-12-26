@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Shares two limits of a joint evenly between its motors (Probably: smallest and largest force).
+// NAME: hkPoweredChainMapper_setMaxForce_00b55170
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

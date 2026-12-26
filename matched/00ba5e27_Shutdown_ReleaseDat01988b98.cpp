@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Ends the menu drawing: frees the fonts and the device object and clears the settings.
+// NAME: XuiRenderUninit
 void Wrap_00ba9b73(void);
 extern void* DAT_01988b98;
 extern int DAT_01988bac;

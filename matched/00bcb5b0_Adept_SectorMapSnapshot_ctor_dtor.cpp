@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Destructor of the snapshot of a sector map: frees its two lists.
+// NAME: Adept_SectorMapSnapshot_dtor
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }

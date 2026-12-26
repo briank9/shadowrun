@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Returns a letter of a font: from the cache, as a picture, from the substitute typeface, or newly measured and painted.
+// NAME: XuiFont_GetGlyph
 typedef long HRESULT;
 float __stdcall floorf(float x);
 

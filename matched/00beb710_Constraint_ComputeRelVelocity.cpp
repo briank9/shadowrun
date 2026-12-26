@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a turning row of a chain: target against the speeds of both bodies, damped.
+// NAME: hkChain_CalcAngularError
 // Havok x87: relative velocity of a jacobian row against two bodies' accumulated/original velocities
 typedef float hkReal;
 class __declspec(align(16)) hkVector4 {

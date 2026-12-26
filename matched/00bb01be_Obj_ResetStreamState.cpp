@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Starts the unpacking over with the same buffers (zlib).
+// NAME: inflateReset
 // zlib 1.1.4 inflate.c (whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

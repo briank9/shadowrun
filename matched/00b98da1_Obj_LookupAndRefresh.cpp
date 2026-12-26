@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Lets the sound with the given handle act on its state at the next chance.
+// NAME: XuiSoundUpdate
 
 extern int g_lookupKey;
 

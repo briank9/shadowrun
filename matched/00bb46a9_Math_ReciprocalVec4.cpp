@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Works out one divided by the square root for the four parts of a vector.
+// NAME: XMVectorReciprocalSqrt
 #include <math.h>
 #pragma intrinsic(sqrt)
 

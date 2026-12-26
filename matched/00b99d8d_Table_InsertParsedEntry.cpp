@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts a text from a text table into the data of a loaded element: replaces the property or adds it.
+// NAME: XuiNode_SetPropertyText
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcscmp, memcpy)

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b4def0
 // FLAGS: /O2 /EHs-c-
+// DOES: [Reflection] Brings objects from one Havok version to another by running all steps between them; the usual aim is 4.5.0-r1.
+// NAME: hkVersionUtil_updateToVersion
 
 struct MemMgr_00b4def0 {
     void Dealloc(void* p, int size, int memClass);

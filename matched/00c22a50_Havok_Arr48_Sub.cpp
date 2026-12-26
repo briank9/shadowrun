@@ -1,5 +1,7 @@
 // FUNCTION: 00c22a50
 // FLAGS: /O2 /Gy
+// DOES: [Math] Takes a matrix with 6 x 6 values away from another.
+// NAME: hkMatrix6_Sub
 struct Arr48 {
     float v[48];
     void Op(const Arr48& o);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gets one memory block for the keys of a timeline track and the property values of each key.
+// NAME: XuiKeyTable_Alloc
 struct Variant { int data[5]; };
 struct Record {
   int data[6];

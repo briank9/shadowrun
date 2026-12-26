@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Shuts the menu library down: frees all objects, removes the 31 standard classes and frees tables, locks and memory; 1 when it was not started.
+// NAME: XuiUninit
 extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned long idx);
 void __stdcall SafeFree_Object(void* p);                // 0x427720
 

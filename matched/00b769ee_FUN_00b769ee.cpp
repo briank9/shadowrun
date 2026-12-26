@@ -1,7 +1,8 @@
 // STATUS: MATCH (/O1)
 // FLAGS: /O2 /Gy /O1
+// DOES: [UI] Property getter "StopPos" of a gradient: returns the place of one stop.
 // FUNCTION: 00b769ee
-// NAME: FUN_00b769ee
+// NAME: XuiGradient_GetPropStopPos
 
 struct E769 {
     int k;

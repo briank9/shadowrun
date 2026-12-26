@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Puts the mark "start of a group" on the undo list of a multi-line edit field.
+// NAME: XuiMultilineEdit_BeginUndoGroup
 void* __stdcall Alloc(unsigned size);
 
 struct Node {

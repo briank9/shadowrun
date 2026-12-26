@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the text of an edit buffer and the copies made of it.
+// NAME: XuiTextBuffer_Free
 void __stdcall SafeFree_Object(unsigned p);
 
 struct BufOwner {

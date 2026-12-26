@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a binding of a mouse axis and, when wanted, frees it.
+// NAME: DirectX_MouseAxisBinding_Delete
 // DirectX::DeviceBinding::vf00: scalar deleting destructor: own vptr, release the ref-counted name at +4,
 // game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8

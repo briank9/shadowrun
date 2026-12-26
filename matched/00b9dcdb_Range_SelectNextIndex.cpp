@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Moves the text cursor one line down and keeps its place in the line.
+// NAME: XuiMultilineEdit_LineDown
 struct Range {
     char pad[0x98];
     int position;

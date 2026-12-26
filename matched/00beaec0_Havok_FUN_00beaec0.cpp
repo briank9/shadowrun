@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Sets a matrix with 6 x 6 values to zero.
+// NAME: hkMatrix6_SetZero
 struct M48 {
     float m[48];
     void Zero();

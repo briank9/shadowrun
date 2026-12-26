@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies an entry (vector or rotation) from a number table of a menu file; 0 when it does not exist.
+// NAME: XuiFileFloats_Get
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 
 struct MemBlob {

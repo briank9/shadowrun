@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws a debug line between two points that are given in the space of a transform.
+// NAME: hkDebugDisplay_displayLineTransformed_00b70da0
 struct __declspec(align(16)) Transform {
     float data[12];
     Transform(const void*);

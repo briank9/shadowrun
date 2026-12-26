@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Frees all memory blocks in a list of the letter painter.
+// NAME: RasterBlockList_Free
 void __stdcall SafeFree_Object(void* p);
 
 struct ListNode { int pad0; void* payload; ListNode* next; };

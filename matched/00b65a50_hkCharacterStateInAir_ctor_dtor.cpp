@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy /EHsc x87 base m_refCount(1))
 // FUNCTION: 00b65a50
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the state "in the air" with its usual speed-up and top speed.
+// NAME: hkCharacterStateInAir_ctor
 struct hkRefObj_00b65a50 {
     virtual ~hkRefObj_00b65a50();
     unsigned short m_memSizeAndFlags;

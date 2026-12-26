@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes back from a scene to the first one of its chain; 0 when there is no earlier one.
+// NAME: XuiSceneNavigateBackToFirst
 int __stdcall Unl6894_F1(int v);
 int __stdcall Unl6894_F2(int a, int b, int c);
 

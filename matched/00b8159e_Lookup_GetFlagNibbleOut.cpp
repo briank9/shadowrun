@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property "ColorWriteFlags" of a menu element.
+// NAME: XuiElementGetColorWriteFlags
 // FUNCTION: 00b8159e
 extern int g_19871c4;
 struct Inner { unsigned GetFlagNibble(); };

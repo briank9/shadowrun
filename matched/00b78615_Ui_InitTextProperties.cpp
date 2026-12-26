@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Returns the descriptions of the properties of a text element (text, colours, size, font, ...) and builds them at the first use.
+// NAME: XuiText_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

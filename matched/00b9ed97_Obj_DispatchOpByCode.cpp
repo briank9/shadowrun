@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Handles a notice of the Windows input method: suggestions changed (3), closed (4) or opened (5), input mode changed (8).
+// NAME: XuiMultilineEdit_OnImeNotify
 
 void __stdcall Ime_SetCandidateHandle(unsigned h);
 void __stdcall Obj_ReleaseBufferPair(void);

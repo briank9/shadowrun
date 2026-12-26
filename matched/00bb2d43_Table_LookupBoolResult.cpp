@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out whether a font has a character.
+// NAME: SizedFont_HasGlyph
 int __stdcall Table_LookupCodeRange(int tbl, int code);
 
 // FUNCTION: 00bb2d43

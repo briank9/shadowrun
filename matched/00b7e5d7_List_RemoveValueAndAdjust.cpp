@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Takes a timeline out of the list of running ones, guarded for several threads.
+// NAME: XuiTimeline_StopRunning
 struct Lock;
 extern Lock lock;
 __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);

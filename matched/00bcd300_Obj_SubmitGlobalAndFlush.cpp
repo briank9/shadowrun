@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty volume texture with the texture manager; virtual function 04 in the vtable of DXVolumeTexture.
+// NAME: DXVolumeTexture_Create
 struct VolumeTexture {
     virtual void __stdcall vf00();
     virtual void __stdcall vf01();

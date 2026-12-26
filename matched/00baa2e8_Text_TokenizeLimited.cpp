@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Works out how many lines a text needs at a width and how wide the widest one is.
+// NAME: XuiFont_CountLines
 struct TextLayout {
     int SplitLine(const wchar_t** pp, unsigned flags, int remain, int width, int* a, int* w, const wchar_t** end, int* x);
     int Tokenize(const wchar_t* text, unsigned flags, int width, int maxLines, int maxChars, int* pLines, int* pWidth);

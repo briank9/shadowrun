@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Adds the texture of a picture file to the cache, making room when it is full; returns 1 when the name is there already.
+// NAME: XuiTextureCache_AddName
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700

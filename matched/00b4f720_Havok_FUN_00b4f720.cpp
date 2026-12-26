@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b51170)
+// DOES: [Reflection] Returns the number of entries of an array member, or 1 for a single one.
+// NAME: hkClassMember_getCountOrOne_00b4f720
 struct Accessor {
     int GetShortField0E();
 };

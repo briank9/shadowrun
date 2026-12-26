@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets which colour channels are drawn; passes it to the device when it changes during a frame.
+// NAME: XuiRenderContext_SetColorWrite
 struct Obj {
     char pad_0[0xc4];
     int f_c4;

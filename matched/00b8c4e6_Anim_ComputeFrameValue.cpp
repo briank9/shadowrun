@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Computes size and place of an entry of a list for its six kinds of order (row, column, grid, ...), with the larger chosen entry.
+// NAME: XuiList_GetItemRect
 #include <math.h>
 static __forceinline float Floorf(float x) { volatile float r = (float)floor((double)x); return r; }
 template<class T> __forceinline T Max(T a, T b) { return a > b ? a : b; }

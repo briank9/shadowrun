@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts an element at the end of the children of another one and tells the parent (message 4); refused when it has a parent already.
+// NAME: XuiElement_AttachChild
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

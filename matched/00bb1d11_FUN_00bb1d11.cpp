@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oi
+// DOES: [Font] Constructor of an open font file: one user, no data, linked only to itself.
+// NAME: FontFile_ctor
 #include <string.h>
 void __stdcall FUN_00bb3e7b(void* p);
 struct D { int v[3]; };

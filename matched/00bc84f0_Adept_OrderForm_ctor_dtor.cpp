@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Constructor of an order for creating an object: no class and no names yet.
+// NAME: Adept_OrderForm_ctor
 extern int g_orderform_vftable;
 extern int g_orderform_default_a;
 extern int g_orderform_default_b;

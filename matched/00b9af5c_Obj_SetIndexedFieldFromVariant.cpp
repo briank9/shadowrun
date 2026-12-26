@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets one of the six colours of a multi-line text presenter from a property value and frees the old brush.
+// NAME: XuiMultilineTextPresenter_SetColor
 struct Object {
     int pad;
     unsigned values[6];

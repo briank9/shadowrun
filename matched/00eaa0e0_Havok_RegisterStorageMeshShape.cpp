@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkStorageExtendedMeshShape, so that objects of it can be finished after loading.
+// NAME: hkStorageExtendedMeshShape_RegisterType
 extern const char* g_hkName;
 extern char LAB_00a5a390[];
 extern char LAB_00a597a0[];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Files] Collects the names that a section of a Havok file gives out, with their addresses.
+// NAME: hkPackfileSection_getExports
 // FUNCTION: 0x00b4fd70
 struct Pair {
     const char* name;

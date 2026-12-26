@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Reads the whole contents of a file object into new memory; frees it again on an error.
+// NAME: XuiStream_ReadAll
 struct Serial;
 extern int __stdcall Seek(Serial *, int, int);
 extern int __stdcall Read(Serial *, void *, unsigned, unsigned *);

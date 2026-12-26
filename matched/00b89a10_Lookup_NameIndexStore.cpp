@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the number of a named frame in the timeline of a menu element; -1 when it is missing.
+// NAME: XuiElement_FindNamedFrame
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
 #pragma intrinsic(wcscmp)
 struct Entry { const wchar_t* name; int index; int reserved[2]; };

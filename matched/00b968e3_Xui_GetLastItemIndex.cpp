@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deletes the character before the text cursor of an edit field.
+// NAME: XuiEdit_Backspace
 // FUNCTION: 00b968e3 ?Xui_GetLastItemIndex@XuiObj@@QAEHXZ
 
 int __stdcall Resource_GetValueAfterZeroInit7D2(int v);

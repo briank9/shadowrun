@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the named frame of a timeline by its name.
+// NAME: XuiTimeline_FindNamedFrame
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Entry {

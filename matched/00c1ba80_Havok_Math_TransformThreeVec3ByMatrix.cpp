@@ -1,5 +1,7 @@
 // STATUS: MATCH (hkVector4Util::setMul = inlined rotatePoints(aTb, &bTc.col0, 3, &out.col0) with vu_hdr2 shapes: hkMatrix3 copy ctor via operator=)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two rotation matrices.
+// NAME: hkMatrix3_SetMul_00c1ba80
 // hkVector4Util::setMul(aTb, bTc, aTcOut) = rotatePoints(aTb, &bTc.col0, 3, &out.col0) (Havok 5.1 FPU)
 typedef float hkReal;
 struct hkMatrix3;

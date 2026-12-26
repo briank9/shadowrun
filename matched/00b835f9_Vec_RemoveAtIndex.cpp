@@ -1,5 +1,7 @@
 // FUNCTION: 00b835f9
 // FLAGS: /O1 /Gy /EHsc /MD
+// DOES: [UI] Removes the key and the value with a given number and makes the lists smaller.
+// NAME: XuiStringMap_RemoveAt_00b835f9
 
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);
 extern "C" void* __stdcall ReallocB83(void* ptr, unsigned int size);

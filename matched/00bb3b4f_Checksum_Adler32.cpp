@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Compression] Works out the check sum Adler-32 of a block of bytes (zlib).
+// NAME: adler32
 // zlib 1.1.4 adler32.c
 typedef unsigned char Byte;
 typedef unsigned int uInt;

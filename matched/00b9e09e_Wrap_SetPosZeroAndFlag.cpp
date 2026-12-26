@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x7EB of a multi-line edit field: moves the text cursor to a position.
+// NAME: XuiMultilineEdit_OnSetCaret
 void __stdcall Range_SetClampedPosition(int a, int b);
 
 struct Wrap {

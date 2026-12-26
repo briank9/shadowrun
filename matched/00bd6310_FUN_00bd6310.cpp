@@ -1,5 +1,7 @@
 // STATUS: MATCH (while (!x->isnil) under /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Hands out the first node of a sorted tree whose 16-bit key is not smaller than a number.
+// NAME: Map_LowerBoundShort_00bd6310
 struct Unl6894_TNode {
     Unl6894_TNode* left;
     Unl6894_TNode* parent;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "SizeMode" of an image presenter: takes a number (type 3) and marks the object as changed.
+// NAME: XuiImagePresenter_SetPropSizeMode
 // FUNCTION: 00b775c9
 int __stdcall Resource_GetByHandle(int h, int* out);
 struct Rec { char pad_0[8]; int v8; unsigned char f0c; };

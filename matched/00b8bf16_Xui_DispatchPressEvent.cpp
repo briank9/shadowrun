@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Plays the part of the visual that fits a list entry: pressed, focus, enabled and checked.
+// NAME: XuiListItem_UpdateVisual
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

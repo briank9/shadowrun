@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a tracked rotation at a value at once and notes it as the newest sample.
+// NAME: QuatTrack_Reset
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
   Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

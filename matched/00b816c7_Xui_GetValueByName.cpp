@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the number of a named frame in the timeline of a menu element; -1 when it is missing.
+// NAME: XuiElementFindNamedFrame
 
 extern unsigned g_xui_lookup_root;
 void* __stdcall Lookup_ResolveHandleToValue(unsigned handle, unsigned root);

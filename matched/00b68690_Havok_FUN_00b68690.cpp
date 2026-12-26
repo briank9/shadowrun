@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the listener that keeps the car body out of the wheel rays: only sets the base vtables.
+// NAME: hkRejectRayChassisListener_dtorBody
 // FUNCTION: 00b68690
 extern char g_vt_b1[];
 extern char g_vt_b2[];

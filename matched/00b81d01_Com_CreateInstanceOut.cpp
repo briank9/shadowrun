@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [UI] Returns the value of a slider.
+// NAME: XuiSliderGetValue
 // Com_CreateInstanceOut (00b81d01)
 struct Inner {
   int f_b8cc3c();

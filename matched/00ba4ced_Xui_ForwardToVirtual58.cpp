@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Draws points with texture coordinates from memory with the graphics device.
+// NAME: XuiDrawTexturedVertices
 // FUNCTION: 00ba4ced
 struct Outer {
     void* inner;

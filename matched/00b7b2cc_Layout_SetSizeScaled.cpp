@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gives a menu element a new size (not below 0, stretched with its parent when it is anchored on both sides) and tells the element and its children.
+// NAME: XuiElement_Resize
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

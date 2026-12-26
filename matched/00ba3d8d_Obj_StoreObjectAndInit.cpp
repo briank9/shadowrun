@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets a texture brush for the next shapes with extra options and a matrix; no brush clears the texture.
+// NAME: XuiRenderContext_SetTextureBrush
 struct Holder;
 struct Target {
     virtual void v0();

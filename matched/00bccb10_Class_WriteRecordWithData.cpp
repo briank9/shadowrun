@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Writes a texture level to a stream: description, size and pixels.
+// NAME: Texture_WriteLevel
 struct TexDesc {
     int format;
     int f[6];

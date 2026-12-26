@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Constructor of a typeface of the built-in font engine: opens the font file and keeps the error code.
+// NAME: XuiFontFace_ctor
 // FUNCTION: 00baf13d
 int __stdcall Font_CacheLookupOrCreate(int p, int* out);
 struct Slot {

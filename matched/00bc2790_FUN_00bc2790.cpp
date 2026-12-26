@@ -1,5 +1,7 @@
 // STATUS: MATCH (x,z,y order + extern const float eps + forceinline diff_gt + single OR)
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Returns 1 when one of the three parts of two vectors differs by more than a small limit.
+// NAME: Vector3_Differs_00bc2790
 // FUNCTION: 00bc2790
 #include <math.h>
 #pragma intrinsic(fabs)

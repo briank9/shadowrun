@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message 0x30 of a multi-line edit field: the left button puts the text cursor under the mouse, takes the mouse capture and starts a timer of 100 ms for selecting.
+// NAME: XuiMultilineEdit_OnMouseDown
 // Timeline_OnEventRange: on a type-1 event, converts the event's float range to ints, stores it,
 // adjusts it, finds the index and (unless it is inside the current visible window) refreshes.
 struct EventData {

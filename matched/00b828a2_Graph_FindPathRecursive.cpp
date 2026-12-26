@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Looks for the menu control to go to in a direction: follows the names in NavLeft, NavRight, NavUp and NavDown past hidden and switched-off ones, without running in circles.
+// NAME: XuiNavigate_Find
 typedef void* HXUIOBJ;
 typedef void* HXUICLASS;
 extern HXUICLASS g_xuiNavClass;     // DAT_019871d0

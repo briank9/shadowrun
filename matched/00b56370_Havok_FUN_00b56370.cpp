@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Stores two values as a pair, the larger one first.
+// NAME: hkPair_SetOrdered_00b56370
 // FUNCTION: 00b56370
 struct hkPair2 {
     unsigned x;

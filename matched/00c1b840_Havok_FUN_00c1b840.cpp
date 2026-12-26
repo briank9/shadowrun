@@ -1,8 +1,9 @@
 // FUNCTION: 00c1b840
-// NAME: Havok_FUN_00c1b840
+// NAME: hkMatrix3_add_00c1b840
 // SIZE: 114
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Math] Adds a matrix to another.
 
 struct hkVec4 {
     float x, y, z, w;

@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Returns the timeline of a menu element.
+// NAME: XuiElement_GetTimeline
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned v);
 extern unsigned g_handle_19871c4;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws a small debug star at a point given in the space of a transform.
+// NAME: hkDebugDisplay_displayStarTransformed_00b71300
 struct Sweep {
   int v[4];
   void Apply(int a, int b);

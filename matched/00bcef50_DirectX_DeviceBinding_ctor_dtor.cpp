@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of an input binding with its name.
+// NAME: DirectX_DeviceBinding_ctor
 struct RcWStr {
     wchar_t* str;
     RcWStr() : str(0) {}

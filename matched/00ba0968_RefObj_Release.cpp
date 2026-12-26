@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Drops one owner of an open menu package; the last one closes its file and frees it.
+// NAME: XuiPackageTransport_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall SafeFree_Object(void* p);
 

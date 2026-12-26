@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Fills once two tables for colour bytes: the plain value from 0 to 1, and the value with the brightness curve 2.2.
+// NAME: Color_InitGammaTables
 #include <math.h>
 
 extern bool g_ready;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Hides all tabs of a tab scene except the present one.
+// NAME: XuiTabScene_HideOthers
 extern int Format(wchar_t *, const wchar_t *, ...);
 extern int __stdcall Find(void *, const wchar_t *, void **);
 extern int __stdcall Show(void *, int);

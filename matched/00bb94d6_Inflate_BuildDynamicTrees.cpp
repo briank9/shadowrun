@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Builds the two tables of a block with its own codes (zlib).
+// NAME: inflate_trees_dynamic
 // zlib 1.1.4 inftrees.c (huft_build is `local` = static; the game's LTCG passes its 7th arg m in eax)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

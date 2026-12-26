@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Returns the descriptions of the 4 properties of a gradient (radial, number, colour and place of the stops) and builds them at the first use.
+// NAME: XuiGradient_GetPropertyDefs
 // Gradient property table (Radial, NumStops, StopColor, StopPos).
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;

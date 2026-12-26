@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Builds the text table of a menu file: turns the big-endian texts into normal ones with a list of their starts.
+// NAME: XuiFileStrings_Load
 // XUI: build a string table from a big-endian, length-prefixed wide string blob.
 typedef long HRESULT;
 typedef unsigned short WORD;

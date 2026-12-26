@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Replaces a text by a copy of another one.
+// NAME: XuiString_Assign
 #include <wchar.h>
 #pragma intrinsic(wcslen, wcscpy)
 void* __stdcall Allocate(unsigned);

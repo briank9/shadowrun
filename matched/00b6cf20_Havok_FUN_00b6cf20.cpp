@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkVehicleDriverInputAnalogStatus loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkVehicleDriverInputAnalogStatus_FinishLoaded_00b6cf20
 extern char g_ref_0;
 struct T {
     void* f_0;

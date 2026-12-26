@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Tells whether a curve is so flat that a line can stand for it; else cuts it into two halves.
+// NAME: Bezier_IsFlatEnough
 struct Pt { int x, y; };
 
 // FUNCTION: 00bb68c4

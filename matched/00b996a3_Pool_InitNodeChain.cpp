@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Links the handles of a new page into the chain of free ones.
+// NAME: XuiHandleTable_LinkFree
 struct Node {
     unsigned short flags, tag;
     int next, previous;

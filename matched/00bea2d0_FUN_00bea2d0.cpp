@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks a solver row as kind 0x0C and sets its three values.
+// NAME: hkSolverSchema_SetType0C
 struct Sx {
   union { float f0; unsigned char tag; };             // +0x00
   char pad_4[0x1c];

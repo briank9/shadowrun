@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Drops one owner of a package stream; the last one lets go of the package and frees the stream.
+// NAME: XuiPackageStream_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall SafeFree_Object(void*);
 extern void* g_baseVtable[];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all entries of a linked list.
+// NAME: XuiList_FreeAllNodes
 // FUNCTION: 00b73c80
 struct ListNode { int a; ListNode* next; };
 extern "C" void __stdcall SafeFree_Object(ListNode* n);

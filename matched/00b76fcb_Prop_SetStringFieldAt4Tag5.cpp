@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "ItemsText" of a list: stores the text and builds the entries again.
+// NAME: XuiCommonList_SetPropItemsText
 struct Variant { int tag; int val; };
 struct Rec { int a; int s4; int s8; int sC; void Sync(); };
 void __stdcall Resource_GetByHandle(void* h, void** out);

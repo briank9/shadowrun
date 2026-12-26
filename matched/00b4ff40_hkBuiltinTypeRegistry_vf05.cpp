@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Enters a class with its object information in the three lists: by name, for completing and by vtable.
+// NAME: hkBuiltinTypeRegistry_addType
 // FUNCTION: 00b4ff40
 // hkBuiltinTypeRegistry::vf05 (00b4ff40)
 struct ObjA {

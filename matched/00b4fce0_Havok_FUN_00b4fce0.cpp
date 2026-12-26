@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F13)
+// DOES: [Containers] Makes room for a number of entries at the end of an array and returns their place.
+// NAME: hkArray_ExpandBy_00b4fce0
 // hkArray<T>::expandBy(n) for a 0x8-byte T: grow to max(newSize, 2 * capacity) via hkArrayUtil::_reserve,
 // set the size, return a pointer to the first new element.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };

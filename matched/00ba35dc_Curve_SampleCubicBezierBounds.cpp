@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Works out 13 points along a cubic Bezier curve and widens the box around them.
+// NAME: XuiBezier_Sample
 struct Vec2 { float x, y; };
 void __stdcall Curve_EvalCubicBezier2D(Vec2* out, const Vec2* p0, const Vec2* p1, const Vec2* p2, const Vec2* p3, float t);
 

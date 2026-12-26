@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Counts one more reader of a lock and waits while somebody writes.
+// NAME: MultiReadLock_WaitForWriter
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long* addend, long value);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* event, unsigned long timeout);
 

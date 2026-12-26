@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out the line height of a font.
+// NAME: XuiGetFontHeight
 #include <windows.h>
 
 extern CRITICAL_SECTION g_lock;

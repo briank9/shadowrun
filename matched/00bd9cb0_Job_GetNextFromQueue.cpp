@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // The table ends at 0xbda0d0, just before the final ret 0x14.
 // FLAGS: /O2 /Gy
+// DOES: [Core] Notes that a job is done and hands the thread its next one; waits for new work, or returns when there is none.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

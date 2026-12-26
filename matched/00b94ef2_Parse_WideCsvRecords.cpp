@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the points of a figure from text: their number and then six numbers and a mark for each.
+// NAME: XuiFigurePoints_FromText
 // Parse_WideCsvRecords: "count,f,f,f,f,f,f,i,..." -> append count 28-byte records (6 floats + long) to a vector.
 long __cdecl wcstol(const wchar_t* s, wchar_t** end, int base);   // 0x989a72
 double __cdecl wcstod(const wchar_t* s, wchar_t** end);           // 0xbd8218

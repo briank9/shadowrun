@@ -1,5 +1,7 @@
 // STATUS: MATCH (built with tools/match/ltcg.py: the original is LTCG; compProjectionIntegrals is defined here (noinline, never touches ecx) so this stays in ecx across the call)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Part of the mass of a body made of triangles: works out the sums over a triangle.
+// NAME: hkInertiaTensorComputer_CompFaceIntegrals
 // Mirtich polyhedral mass properties: compFaceIntegrals (Havok inertia tensor computer, x87 build).
 inline float SQR(float x) { return x * x; }
 inline float CUBE(float x) { return x * x * x; }

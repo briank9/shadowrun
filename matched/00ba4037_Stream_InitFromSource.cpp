@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Makes a texture brush use a given texture and reads its size.
+// NAME: XuiTextureBrush_CreateFromTexture
 struct Info {
     int pad[6];
     int first, second;

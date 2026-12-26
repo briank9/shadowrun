@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Makes room in an array of 32-byte entries.
+// NAME: hkArray_InsertSpace32_00b67c70
 // Insert a range of ball-and-socket constraint pivots into a Havok array.
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

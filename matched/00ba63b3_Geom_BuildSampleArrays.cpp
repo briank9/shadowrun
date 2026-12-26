@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Prepares a closed figure from its points with two handles each: turns the curves into lines and fills the outline, as a fan or as triangles.
+// NAME: XuiFigureMesh_BuildFromSegments
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 

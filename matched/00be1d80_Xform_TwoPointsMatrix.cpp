@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the points of a constraint in the world from the points it has in both bodies.
+// NAME: hkConstraintAtoms_ApplyLocalTranslations
 // Havok (x87 build): transform the two local pivots (translationA/B) by the bodies' transforms into the
 // translation part of two world transforms. Static function: atom in ecx, outB in edx, outA in esi, query in edi.
 struct hkVector4 {

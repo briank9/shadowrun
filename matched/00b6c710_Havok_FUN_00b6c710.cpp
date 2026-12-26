@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of two arrays unless it is not their own.
+// NAME: hkTwoArrays_dtor_00b6c710
 extern "C" __declspec(dllimport) void* __stdcall GetTlsPool(void* key);
 extern void* g_poolKey2;
 struct Pool10 {

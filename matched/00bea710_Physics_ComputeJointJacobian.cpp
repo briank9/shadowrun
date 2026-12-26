@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row that keeps the turning of two bodies about an axis between two angles; the same as be2960.
+// NAME: hkSolver_BuildAngularLimitRow_00bea710
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     __forceinline void operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

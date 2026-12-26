@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, l4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Adds a value at the start of a linked list.
+// NAME: List_PushFront_00bc7500
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

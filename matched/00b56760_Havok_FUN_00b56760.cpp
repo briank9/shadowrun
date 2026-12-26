@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a filter with an empty list of pairs of bodies.
+// NAME: hkPairwiseCollisionFilter_ctorEmpty_00b56760
 class hkReferencedObject {
 public:
     hkReferencedObject() : m_referenceCount(1) {}

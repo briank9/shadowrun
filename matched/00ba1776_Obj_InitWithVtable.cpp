@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Constructor of a stream over a block of memory: owner object, address and size, position 0.
+// NAME: XuiMemoryStream_ctor
 extern char g_Obj_vftable[];
 struct Obj {
     void* vt;

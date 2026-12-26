@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Remembers size and place of a menu element as designed, together with the size of the parent, for the anchors; not while the parent places its children.
+// NAME: XuiElement_RememberDesignSize
 struct Triple { int x, y, z; };
 struct Point { float x, y; };
 struct Child { void *handle; };

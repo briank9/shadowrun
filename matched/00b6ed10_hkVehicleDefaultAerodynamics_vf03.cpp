@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out how much the air holds a car back at a speed.
+// NAME: hkVehicleDefaultAerodynamics_calcAerodynamicDrag
 #include <math.h>
 struct hkVehicleDefaultAerodynamics {
     char pad[8];

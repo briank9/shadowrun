@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a number (type 4) as a property value.
+// NAME: XuiValue_SetFloat
 // Resets the variant, then sets type 4 and stores the float argument.
 struct Variant {
   int type;

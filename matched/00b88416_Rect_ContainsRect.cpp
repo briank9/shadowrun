@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Tells whether a point lies in a rectangle, edges included.
+// NAME: XuiRect_ContainsPoint
 struct Point { float x, y; };
 struct Rect {
     float left, top, right, bottom;

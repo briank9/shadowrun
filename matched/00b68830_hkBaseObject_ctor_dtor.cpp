@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the wheel ray part: takes its listener off the phantom and gives that back.
+// NAME: hkVehicleRaycastWheelCollide_dtor
 struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} };
 struct Li { virtual ~Li() {} };
 struct L2 : Li { virtual ~L2() {} };

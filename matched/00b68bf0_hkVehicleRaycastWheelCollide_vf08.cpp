@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Casts the ray of one wheel against everything near the car.
+// NAME: hkVehicleRaycastWheelCollide_castSingleWheelRay
 struct __declspec(align(16)) Query {
     float f[8];
     unsigned char flag;

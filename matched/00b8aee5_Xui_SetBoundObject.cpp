@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Chooses a button of a radio group: takes the mark from the old one, sets the new one and reports the change.
+// NAME: XuiRadioGroup_SetSelected
 struct Object;
 extern Object *__stdcall GetObject(Object *);
 extern int __stdcall Accepts(Object *, Object *);

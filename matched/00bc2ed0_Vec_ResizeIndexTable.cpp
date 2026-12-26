@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets the number of values of a sorter; when it changed the order starts from 0, 1, 2 again.
+// NAME: RadixSort_SetCount
 struct IdxTab {
   char p0[0x10];
   unsigned* f10;

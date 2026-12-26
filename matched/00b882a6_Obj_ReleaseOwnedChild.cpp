@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives the texture of a fill back and marks it as changed.
+// NAME: XuiFill_ReleaseTexture
 void __stdcall Ref_AddIfNonNull(int p);
 
 struct Obj_ReleaseOwnedChild_Obj {

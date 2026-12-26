@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Goes to the next tab with the frames "1To2" and so on; at the end back to the first when that is allowed.
+// NAME: XuiTabScene_Next
 extern "C" wchar_t* __cdecl wcscat(wchar_t*, const wchar_t*);
 #pragma intrinsic(wcscat)
 

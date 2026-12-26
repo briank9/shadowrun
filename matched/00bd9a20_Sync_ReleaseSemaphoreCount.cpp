@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Wakes as many threads as wait for work in a queue and clears their number.
+// NAME: hkJobQueue_WakeWaitingThreads
 struct SemInner
 {
     void Release(int n);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the present value of three angles that move from a start to an end in a given time, by the shape of a curve.
+// NAME: CurveLerpAngles_Update
 struct Vec3 {
   float x, y, z;
   void Lerp(const Vec3&, const Vec3&, float);

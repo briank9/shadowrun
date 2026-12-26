@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the filter for joined bodies that was loaded from a file: only sets its vtables.
+// NAME: hkConstrainedSystemFilter_ctorFinish
 class hkReferencedObject {
 public:
     hkReferencedObject() : m_referenceCount(1) {}

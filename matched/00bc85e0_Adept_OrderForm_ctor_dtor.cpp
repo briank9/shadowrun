@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Constructor of an order for creating an object at a place: class, values, matrix (the unit matrix when none is given) and a waiting record.
+// NAME: Adept_OrderFormWithPlacement_ctor
 namespace Adept {
 
 struct Handle {

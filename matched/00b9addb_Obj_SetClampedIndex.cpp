@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the first visible character of a single-line edit field, kept inside the text.
+// NAME: XuiMultilineEdit_SetFirstChar
 struct Obj {
     char pad_0[0x20];
     int count20;

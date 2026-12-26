@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b6da70
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the engine speed from the turning of the wheels and the gear.
+// NAME: hkVehicleDefaultTransmission_calcTransmissionRPM
 struct Wheel {
     char pad0[0xa0];
     float m_a0;

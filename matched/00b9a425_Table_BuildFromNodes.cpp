@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts the texts of a text table into the data of one loaded element, class by class.
+// NAME: XuiStringTable_ApplyToNode
 extern const wchar_t g_fmtStr[];                       // 0xf10e58
 
 struct WStrBuf {

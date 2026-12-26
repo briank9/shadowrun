@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Counts how many entries of a list fit into its box, at least 1 when there are any.
+// NAME: XuiList_CountVisible
 struct XUIVec2 { float x; float y; };
 struct XUIVec3 { float x; float y; float z; };
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Compression] Unpacks a block of memory in one go (zlib).
+// NAME: uncompress
 struct Stream {
     const unsigned char* nextIn;
     unsigned availIn, totalIn;

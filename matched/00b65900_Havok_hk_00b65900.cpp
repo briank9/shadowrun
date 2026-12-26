@@ -2,6 +2,7 @@
 // NAME: Havok::hk_00b65900
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the state of a character: calls the leaving function of the old one and the entering function of the new one.
 struct Handler {
     void** vtbl;
     void vf0c(void* self, int oldIdx, int p2, int p3) {

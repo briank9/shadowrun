@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the four bits of the property "ColorWriteFlags" in the marks of an element.
+// NAME: XuiElement_SetColorWriteBits
 struct Flags {
     char pad_0[0xec];
     unsigned f_ec;

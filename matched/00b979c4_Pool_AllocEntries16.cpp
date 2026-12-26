@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes room for timeline keys from the block of a menu file and sets them to their start values.
+// NAME: XuiFilePool_AllocKeys
 struct Record {
     unsigned data[4];
 };

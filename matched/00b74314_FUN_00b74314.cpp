@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "WrapY" of a fill: takes a number from 0 to 3 and stores it in two bits of the marks.
+// NAME: XuiFill_SetPropWrapY
 struct R { int k; unsigned v; };
 struct O { char p[0x84]; unsigned f; };
 // FUNCTION: 00b74314

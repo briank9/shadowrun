@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds bytes to a growing buffer (first 512 bytes, then doubled); returns the number, or 0 when memory is short.
+// NAME: XuiByteBuffer_Append
 #include <string.h>
 struct Buffer { char* data; unsigned used, capacity; };
 char* __stdcall Reallocate(char*, unsigned);

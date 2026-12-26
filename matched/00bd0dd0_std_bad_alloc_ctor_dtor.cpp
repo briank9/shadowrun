@@ -1,5 +1,7 @@
 // STATUS: MATCH (D3D surface LockRect + vertical/horizontal 32bpp flip)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Turns the picture in a rectangle of a surface upside down, left to right, or both.
+// NAME: D3D_FlipSurface
 #include <new>
 #include <string.h>
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (extern __stdcall Class_AddRefReturn0 makes push edi the arg push under /O1 /Oy- /Gy /GS-)
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [Font] Fills a drawing surface: bitmap with one more user and the unit matrix.
+// NAME: FontSurface_Init
 void __stdcall Mat_SetIdentity(void* m);
 void __stdcall Mat_CopyFromRecordFixed(void* dst, void* src);
 int __stdcall Class_AddRefReturn0(int v);

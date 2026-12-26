@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the object that joins powered chains with the joints of a ragdoll and gives the chains back.
+// NAME: hkPoweredChainMapper_dtor
 // hkBaseObject::ctor_dtor (00b55050)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_195b754;

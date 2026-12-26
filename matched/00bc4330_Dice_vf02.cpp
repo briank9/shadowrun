@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the next random number of a dice object; two threads never get the same one.
+// NAME: Dice_NextRandom
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 struct Dice {

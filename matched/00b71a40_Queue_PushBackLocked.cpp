@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds a receiver of debug drawings, guarded for several threads.
+// NAME: hkDebugDisplay_addDebugDisplayHandler
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Lock {
     char pad[0x28];

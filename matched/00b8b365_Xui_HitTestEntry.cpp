@@ -1,6 +1,8 @@
 // STATUS: MATCH (x87 pop order: x set in a no-code if/else diamond; stack slots: locals grouped in small structs in the original slot order)
 // The unstyled path draws a single string. Styled text is measured and drawn one span at a time.
 // FLAGS: /O1 /Gy
+// DOES: [UI] Draws a text in the box of a menu element: shadow, alignment and scrolling; texts with several styles are measured and drawn piece by piece.
+// NAME: XuiTextStyle_DrawText
 extern "C" unsigned __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 

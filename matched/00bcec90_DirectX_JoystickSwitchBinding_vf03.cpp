@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the state of a button binding; 0 as long as it waits for the button to be let go.
+// NAME: DirectX_JoystickSwitchBinding_GetState
 namespace DirectX {
 struct JoystickSwitchBinding {
     char pad_0[0x24];

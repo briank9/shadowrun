@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the largest number of characters of the edit field with the given handle.
+// NAME: XuiEditGetTextLimit
 int __stdcall Resource_GetByHandle(int h, int* out);
 
 // FUNCTION: 00b8dec0

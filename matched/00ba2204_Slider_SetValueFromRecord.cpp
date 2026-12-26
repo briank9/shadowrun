@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] The mouse wheel turns over a slider: moves its value by one step for each turn, in the direction of the slider.
+// NAME: XuiSlider_OnMouseWheel
 struct Record {
     int x, y, delta;
 };

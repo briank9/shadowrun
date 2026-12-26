@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Stops a sound and forgets that it runs (mark 0x20).
+// NAME: XuiSound_Stop
 int __stdcall Resource_InvokeChainInit7F5(int key);
 
 struct FlagObj2 {

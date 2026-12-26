@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Constructor of a list of classes by name with a table of changed names on top of another list.
+// NAME: hkRenamedClassNameRegistry_ctor
 struct Map {
     int a, b, c;
     Map();

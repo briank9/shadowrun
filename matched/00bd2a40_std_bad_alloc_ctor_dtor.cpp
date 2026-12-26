@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Loads a picture file into a cube texture; a flat picture is taken as a cross of the six sides.
+// NAME: CubeTexture_LoadFromImageFile
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

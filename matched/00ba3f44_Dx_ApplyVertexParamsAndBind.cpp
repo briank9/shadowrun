@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Sets up a texture brush: texture, repeating or not, smoothing, and the matrix from the shape to the texture.
+// NAME: XuiTextureBrush_ApplyWithMatrix
 // Dx_ApplyVertexParamsAndBind
 struct D3DXMATRIX {
     float _11, _12, _13, _14;

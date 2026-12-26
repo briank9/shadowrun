@@ -1,5 +1,7 @@
 // STATUS: MATCH (/O1 /Gy without _ReadWriteBarrier, extern vtbl symbols)
 // FLAGS: /O1 /Gy
+// DOES: [Compression] Hands out the two tables for blocks with the fixed codes (zlib).
+// NAME: inflate_trees_fixed
 extern char g_vt_ff4620[];
 extern char g_vt_ff5620[];
 // FUNCTION: 00bb95eb

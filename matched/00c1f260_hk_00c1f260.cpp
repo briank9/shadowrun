@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Limits the two friction pushes of a contact so that they stay inside an ellipse, by steps from a table, and works out how fast the contact slips.
+// NAME: hkFriction_ClampToEllipse
 #include <math.h>
 
 struct C1F2_State {

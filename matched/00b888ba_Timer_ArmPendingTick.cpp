@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Starts the timer after which the step of a slider grows, when the property "AccelTime" is set and it does not run yet.
+// NAME: XuiSlider_StartAccel
 void __stdcall Timer_Post(int handle, unsigned magic, int value);
 struct TimerObj {
     int handle;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Works out the edges of a character in pixels from its outline head, with the additions for slanted and bold text.
+// NAME: SizedFont_GetGlyphBox
 #include <math.h>
 
 struct Face {

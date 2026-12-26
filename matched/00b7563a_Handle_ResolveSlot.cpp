@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property list behind a menu handle and its number of entries.
+// NAME: XuiHandle_GetProperties_00b7563a
 struct Slot { char pad[0x18]; void* records; int count; };
 struct Obj { char pad[0x18]; Slot* slot; };
 struct Entry { unsigned short tag; unsigned char flags; unsigned char pad; Obj* obj; int extra; };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: unused references to g_heap are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row of kind 5 that removes the distance of two points along a direction.
+// NAME: hkSolver_BuildLinearErrorRow
 extern void* g_heap;
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

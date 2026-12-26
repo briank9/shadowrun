@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Inserts a number of equal entries (4 bytes each) at a place of a list, or at its end.
+// NAME: XuiDwordArray_InsertN_00b94ca1
 extern "C" void* __cdecl memmove(void*, const void*, unsigned);
 extern void* __stdcall Resize(void*, unsigned);
 struct Vec8 {

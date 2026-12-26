@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes a visual from the table of loaded skins and gives its data back.
+// NAME: XuiVisuals_Remove
 #include <windows.h>
 struct Entry { void* first; void* second; };
 struct Table {

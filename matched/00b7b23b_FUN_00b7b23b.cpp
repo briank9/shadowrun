@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of an image for a menu handle and sets the mark 8 of its element.
+// NAME: XuiImage_Create
 extern void* __stdcall FUN_00b7b23b_Alloc(unsigned);
 extern void __stdcall FUN_00b7b23b_Free(void*);
 struct Sub_b7b23b {

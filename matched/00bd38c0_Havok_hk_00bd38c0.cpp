@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Copies the settings of the solver that puts the feet on the ground.
+// NAME: FootIkData_Copy
 struct CopyStruct_bd38c0 {
     int f00;
     unsigned short f04;

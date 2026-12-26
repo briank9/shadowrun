@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b81f05)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives a figure a new list of points; an error when the object is no figure.
+// NAME: XuiFigure_SetPoints
 extern int g_dat;
 
 struct Res {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Breaks the text of an edit field into lines for the size of its text box.
+// NAME: XuiEdit_BreakLines
 struct Rect { float x, y, width, height; };
 extern void __stdcall Release(void*);
 extern void __stdcall Create(void*, void*, int, unsigned, unsigned, int, Rect*, unsigned*, void**);

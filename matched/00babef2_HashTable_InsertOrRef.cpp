@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Adds the texture of a colour gradient to the cache, making room when it is full; returns 1 when it is there already.
+// NAME: XuiTextureCache_AddGradient
 // HashTable_InsertOrRef: under the table lock, find an entry by key and add a reference to it, or create and insert a new one.
 struct Entrybab4e5;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out target speed, largest forces, strength and damping of a constraint motor: position, speed, spring or own function.
+// NAME: hkConstraint_CalcMotorData
 #include <math.h>
 
 struct StepInfo {

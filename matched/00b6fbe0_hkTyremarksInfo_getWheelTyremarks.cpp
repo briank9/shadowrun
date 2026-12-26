@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the left and right edge points of the tyre mark of a wheel, for drawing.
+// NAME: hkTyremarksInfo_getWheelTyremarksStrips
 typedef float hkReal;
 struct hkVector4 {
     hkReal x, y, z, w;

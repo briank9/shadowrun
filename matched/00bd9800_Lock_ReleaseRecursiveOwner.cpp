@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Marks an object of Havok as being written by this thread, so that wrong use by several threads would be noticed; guarded by a common lock.
+// NAME: hkMultiThreadCheck_MarkForWrite
 struct Mutex {
     char pad[0xc];
     char cs[0x1c];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the present value of a rotation that turns from a start to an end in a given time, by the shape of a curve.
+// NAME: CurveLerpQuat_Update
 struct Quat {
   float x, y, z, w;
   Quat& operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

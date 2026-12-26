@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Frees unused textures of the cache, oldest first, until enough memory is free.
+// NAME: XuiTextureCache_FreeMemory
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

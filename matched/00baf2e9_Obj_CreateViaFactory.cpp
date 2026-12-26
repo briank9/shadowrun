@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out whether a sized font has a character; an error is kept in the object.
+// NAME: XuiFontSurface_HasGlyph
 int __stdcall Obj_EnsureLayoutAndApply(int a, int b, int c, int d);
 
 struct Holder {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Loads the text table (.xus) that belongs to a menu file; 0 when there is none or no language is set.
+// NAME: XuiLoadStringTableForFile
 struct Loader;
 int __stdcall Xui_IsInitialized();
 void __stdcall Xui_GetExtension(const wchar_t*, wchar_t**);

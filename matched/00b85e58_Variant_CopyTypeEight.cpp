@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a rotation (type 8) as a property value.
+// NAME: XuiValue_SetRotation
 void __stdcall Variant_ResetHandle(int* p);
 
 struct Four {

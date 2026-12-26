@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Hands out the vector of a property of a loaded element.
+// NAME: XuiProperty_GetVector
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3(const float* v) : x(v[0]), y(v[1]), z(v[2]) {}

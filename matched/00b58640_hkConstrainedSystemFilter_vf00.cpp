@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), 5 parameters plus hidden result
+// DOES: [Physics] Asks the other filter about a part of a shape; without one the answer is yes.
+// NAME: hkConstrainedSystemFilter_isCollisionEnabledShape
 struct hkBool { unsigned char m_bool; hkBool(bool b) { m_bool = b; } };
 struct Filter {
     virtual hkBool isOk(int a, int b, int c, int d, int e);

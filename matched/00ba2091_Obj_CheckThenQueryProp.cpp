@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] A mouse button goes down on an entry of a list: makes it the chosen entry of its list.
+// NAME: XuiListItem_OnMouseDown
 struct Msg { int pad[2]; int handled; };
 extern int* __stdcall Table_GetEntryOrDefault(unsigned);
 extern void __stdcall Obj_QueryStringProperty(void*, const wchar_t**);

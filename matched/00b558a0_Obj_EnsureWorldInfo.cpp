@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies the settings and the contents of a world to a record for saving.
+// NAME: hkPhysicsData_populateFromWorld
 struct World {
     int header;
     unsigned short size;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns the out pointer + __restrict on out)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the difference of two vectors with two parts.
+// NAME: XuiVec2_Subtract_00b88226
 struct Vec2b88226 {
     float x;
     float y;

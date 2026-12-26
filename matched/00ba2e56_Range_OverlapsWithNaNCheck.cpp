@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns whether a point lies on the line between two points, ends included.
+// NAME: XuiGeom_IsOnSegment
 struct Pt { float x, y; };
 bool __stdcall Geom_IsCollinear(Pt a, Pt b, Pt p);
 

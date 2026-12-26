@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [UI] Updates the state of a menu control with an empty request (kind 0); an error when the object is no control.
+// NAME: XuiControl_PlayNormal_00b80bab
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XuiObj {

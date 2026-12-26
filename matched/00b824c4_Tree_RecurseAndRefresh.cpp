@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends a menu element and everything below it the message 5 (start), children first after the element, then the message 0x13.
+// NAME: XuiElement_InitTree
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma function(memset)
 

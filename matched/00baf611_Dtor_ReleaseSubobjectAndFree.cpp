@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of a sized font and, when wanted, frees the object.
+// NAME: XuiSizedFont_Delete
 // Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
 // this through the same stdcall release.
 void __stdcall Obj_ReleaseRefcounted_00bb24e1(void* p);

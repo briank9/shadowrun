@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives a block back to the list of free ones, or to the ordinary memory.
+// NAME: XuiFixedPool_Free
 void __stdcall SafeFree_Object(unsigned* p);
 
 struct Pool {

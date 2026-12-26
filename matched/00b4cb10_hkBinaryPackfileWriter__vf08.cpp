@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b4cb10
 // STATUS: MATCH (100.0%)
+// DOES: [Files] Sets the section in which a certain object is written.
+// NAME: hkPackfileWriter_setSectionForObject
 struct HashSet {
   void Insert(int a, int b);
 };

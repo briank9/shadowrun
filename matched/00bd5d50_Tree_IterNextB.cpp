@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Goes back to the previous node of a sorted tree.
+// NAME: Tree_IteratorPrevious_00bd5d50
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

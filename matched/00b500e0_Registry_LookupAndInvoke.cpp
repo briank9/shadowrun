@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Completes a loaded object with the function for its class name, if there is one.
+// NAME: hkFinishLoadedObjectRegistry_finishLoadedObject
 struct RegEntry {
     int pad_0;
     void (*callback)(int);

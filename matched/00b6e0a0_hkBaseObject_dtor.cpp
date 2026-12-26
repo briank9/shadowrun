@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the base part of the springs and frees its list.
+// NAME: hkVehicleSuspension_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a locator and passes the target on to its transport or package (Probably to list the files in it).
+// NAME: XuiResourceForEach_00b871b4
 
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);
 void __stdcall SafeFree_Object(void* p);

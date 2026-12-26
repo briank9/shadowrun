@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Passes the call "set sampler state" on to the graphics device.
+// NAME: XuiRenderDevice_SetSamplerState
 // FUNCTION: 00bab16f
 struct Outer { char pad_0[0xc]; void* sub; };
 struct Inner {

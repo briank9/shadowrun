@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends a solver row of kind 9 for a motor that moves two bodies along an axis: target, forces and strengths.
+// NAME: hkSolver_WriteLinearMotor
 struct Emitter { float* position; };
 
 // FUNCTION: 00bf02c0

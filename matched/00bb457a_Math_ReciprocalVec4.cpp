@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Works out 1/x for the four parts of a vector.
+// NAME: XMVectorReciprocal
 typedef unsigned int UINT;
 struct XMVECTOR {
     union {

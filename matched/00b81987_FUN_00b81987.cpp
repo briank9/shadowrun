@@ -1,5 +1,7 @@
 // v1: /O1 /Gy with early error return if (!r)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Computes the texture matrix of the fill of a figure for its present size.
+// NAME: XuiFigure_GetFillTransform_00b81987
 extern void* g_ui_root;
 void* __stdcall Lookup_b80311(int key, void* root);
 struct Sub { void __thiscall Set(int a, float x, float y); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the report that the value of a slider has changed (message 0xE) with two values.
+// NAME: XuiMessage_InitNotifyValue_00b88cb7
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

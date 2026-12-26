@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Draws a rectangle as two triangles with the present brush.
+// NAME: XuiRenderContext_FillRect
 struct Device {
     struct Methods {
         void *pad[0x58/4];

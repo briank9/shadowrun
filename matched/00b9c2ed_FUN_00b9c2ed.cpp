@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the start and the end of the selection of a multi-line edit field. Probably: named from the two neighbouring values.
+// NAME: XuiMultilineEditGetSelection
 struct PropertyPair {
     char pad[0x9c];
     int first, second;

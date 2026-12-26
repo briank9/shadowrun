@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Sets the overall colour of the menu drawing; passes it on when it changes during a frame.
+// NAME: XuiRenderContext_SetColor
 struct Color {
     char pad_0[0xc4];
     int count;

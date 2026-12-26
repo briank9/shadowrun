@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F11)
+// DOES: [Math] Copies a sample of a position.
+// NAME: PositionSample_Copy
 // user operator= copying 9 field(s) member by member (float/double through x87 fld/fstp), returns *this.
 struct S {
     float f_0;

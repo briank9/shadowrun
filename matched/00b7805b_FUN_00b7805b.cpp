@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Creates the data of a button for a menu handle; the usual key is 0x5840.
+// NAME: XuiButton_Create
 struct Obj12 {
     void* f0;
     int f4;

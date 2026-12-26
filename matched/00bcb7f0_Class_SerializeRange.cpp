@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Writes the levels of a texture with their descriptions to a stream.
+// NAME: DXTexture_Save
 // Class_SerializeRange: DXTexture: write mip levels [first, last) of the wrapped IDirect3DTexture9 to a stream
 // (GetLevelCount 0x34, GetLevelDesc 0x44, LockRect 0x4c with D3DLOCK_READONLY, UnlockRect 0x50).
 struct D3DSURFACE_DESC { int Format, Type, Usage, Pool, MultiSampleType, MultiSampleQuality; unsigned Width, Height; };

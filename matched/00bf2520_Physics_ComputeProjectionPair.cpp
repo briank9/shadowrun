@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along two solver rows, for friction in two directions.
+// NAME: hkSolver_CalcTwoErrors
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

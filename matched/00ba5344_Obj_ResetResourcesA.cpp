@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Lets go of the texture of a texture brush and gives it back to the texture cache.
+// NAME: XuiTextureBrush_FreeResources
 struct IFace {
   virtual void __stdcall vf0();
   virtual void __stdcall vf1();

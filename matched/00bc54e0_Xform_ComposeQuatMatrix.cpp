@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves a position and rotation on by its speed and turning speed over a time step.
+// NAME: Transform_Integrate
 extern const float g_two;  // 0xf1b194
 struct Vec3 {
     float x, y, z;

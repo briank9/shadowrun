@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a scene: focus between its controls, keys for moving the focus and going back, linking scenes and their transitions.
+// NAME: XuiScene_OnMessage
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

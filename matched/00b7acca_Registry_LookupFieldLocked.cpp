@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds a registered menu class by its name, guarded for several threads.
+// NAME: XuiFindClassLocked
 #include <windows.h>
 extern CRITICAL_SECTION DAT_01987238;
 struct HashEntry { char pad0[8]; unsigned int f8; };

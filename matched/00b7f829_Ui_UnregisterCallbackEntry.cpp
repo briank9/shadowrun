@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes a font from the font list by its name; when it was the first, the next one becomes the usual font.
+// NAME: XuiUnregisterTypeface
 // Ui_UnregisterCallbackEntry: under the global lock, remove the entry named `name` from the global table; when it was
 // the first entry, the current name becomes the next entry's name (or is freed when it was the last).
 struct _RTL_CRITICAL_SECTION;

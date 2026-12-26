@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Frees all points of a closed outline (a ring of linked points).
+// NAME: XuiPointRing_Clear
 void __stdcall Pool_FreeSlotLocked(int p);
 
 struct LinkList {

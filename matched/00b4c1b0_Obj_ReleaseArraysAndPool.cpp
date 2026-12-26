@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Destroys a list of working records of file sections.
+// NAME: hkPackfileSectionArray_dtor_00b4c1b0
 extern unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct Arena {

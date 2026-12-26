@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the usual gearbox, with empty lists.
+// NAME: hkVehicleDefaultTransmission_ctor
 // Havok-style ctor (no SSE2): vtable word and dword stores in order, five float fields set to 0.0 (x87 fst), two sentinel dwords.
 extern char g_vt_fee094;
 struct HC {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Switches an edit field to read-only and hides its text cursor, or back; fields with several lines can only be read.
+// NAME: XuiEdit_SetReadOnly
 void __stdcall Notify(unsigned handle, int disabled);
 struct Obj {
     int pad_0[0x54 / 4];

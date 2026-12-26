@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Creates a drawing surface for letters over a bitmap.
+// NAME: XuiFontSurface_Create
 struct Handle {
   unsigned LoadHandleFromField(int unused);
 };

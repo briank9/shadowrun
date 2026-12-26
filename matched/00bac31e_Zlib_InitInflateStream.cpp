@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Clears the main object for reading a PNG file, keeps its jump place and starts zlib.
+// NAME: png_read_init
 // libpng (customised, stdcall) built next to zlib 1.1.4: pngread.c / pngmem.c
 #include <setjmp.h>
 typedef unsigned char Byte;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how far the accelerator is pressed: the stick pushed forward; reversed when the car goes backwards and that is wanted.
+// NAME: hkVehicleDefaultAnalogDriverInput_calcAcceleratorInput
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
 struct P2 {
     char pad0[0xcc];

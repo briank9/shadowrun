@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the value at +0x80 of an image element (use not known).
+// NAME: XuiImage_GetState80_00b81b05
 extern int DAT_01987224;
 int __stdcall FUN_00b75b31(int a, int b);
 void __stdcall Resource_GetByHandle(int handle, int* out);

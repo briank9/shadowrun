@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Places all children of a menu element anew by their anchors after a change of size.
+// NAME: XuiElement_LayoutChildren
 struct Child {
     int handle;
     char pad[0x1c];

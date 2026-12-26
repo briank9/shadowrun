@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the new speed of a character along the ground from the wanted speed, limited by a largest speed-up.
 // NAME: Havok::hk_00b68180
 // SIZE: 1153
 // FUNCTION: 00b68180

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a file by its locator without a variant for a language.
+// NAME: XuiResourceOpenPlain
 extern bool initialized;
 extern int __stdcall Resolve(const wchar_t *, wchar_t **);
 extern int __stdcall Split(wchar_t *, wchar_t **, wchar_t **, wchar_t **);

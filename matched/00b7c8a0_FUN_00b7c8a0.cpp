@@ -1,5 +1,7 @@
 // STATUS: MATCH (FLAGS /O1 /Gy (library region))
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "Text" of a menu control: takes a text (type 5).
+// NAME: XuiControl_SetPropText
 int __stdcall Callee_b7b80b(int a, int b);
 struct Hdr { int tag; int f4; };
 

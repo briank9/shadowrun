@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Feeds the first recorded input into its device when its time has come: sticks, triggers and buttons. Probably: for playing back recorded input.
+// NAME: DirectX_GenericInput_PlayRecorded
 extern "C" __declspec(dllimport) void __cdecl Mem_FreeOrRelease(void* p, void* heap);
 void __stdcall Mem_Free(void* p, void* heap);       // 0x466680
 extern void* g_heap;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of a multi-line edit field: several lines allowed, text limit 65534, everything else empty.
+// NAME: XuiMultilineEdit_ctor
 #include <string.h>
 #pragma intrinsic(memset)
 

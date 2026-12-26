@@ -1,5 +1,7 @@
 // FUNCTION: 00b773af
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Frees the four texts and the list of an edit field.
+// NAME: XuiEdit_FreeMembers
 extern void __stdcall FreeObj(void* p);
 struct Inner {
     void Release();

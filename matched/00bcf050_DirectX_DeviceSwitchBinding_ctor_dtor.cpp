@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a button binding; adds it to the list of the input object.
+// NAME: DirectX_DeviceSwitchBinding_ctor
 struct DeviceBinding {
   DeviceBinding(const char* name);
   virtual ~DeviceBinding();

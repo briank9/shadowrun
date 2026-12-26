@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Tells the Windows input method to finish the text it is composing.
+// NAME: XuiMultilineEdit_CompleteComposition
 unsigned int __stdcall Node_FindAncestorValue_00b85b7a(unsigned int h);
 extern unsigned int (__stdcall* g_fn_198879c)(unsigned int);
 extern void (__stdcall* g_fn_1988780)(unsigned int, unsigned int, unsigned int, unsigned int);

@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Reads input data for the packing and adds it to the check sum (zlib).
+// NAME: read_buf
 extern "C" void* __cdecl hk_memcpy(void*, const void*, unsigned);
 unsigned __stdcall adler32(unsigned a, const unsigned char* b, unsigned n);
 struct State { char p[0x18]; int noheader; };

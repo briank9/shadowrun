@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Copies a matrix with rows and columns exchanged.
+// NAME: hkMatrix3_setTranspose_00bdc9c0
 struct Matrix3 {
     float m[3][4];
     void Transpose(const Matrix3& src);

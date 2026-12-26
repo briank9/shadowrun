@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Puts all entries of a list to their places.
+// NAME: XuiList_PlaceItems
 struct Obj {
   char pad_0[0x6c];
   int count;        // +0x6c

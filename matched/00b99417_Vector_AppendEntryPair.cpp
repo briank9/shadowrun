@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b99417
 // FLAGS: /O1 /Oy- /Gy /GS- /EHs-c-
+// DOES: [UI] Adds a text key with an entry at the end of a cache; 0 when memory is short.
+// NAME: XuiRefCache_Append
 
 extern "C" void* __stdcall Wrap_Realloc(void* p, unsigned int size);
 

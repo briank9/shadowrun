@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets one of the five pixel shaders of the menu drawing, only when it changes.
+// NAME: XuiRenderContext_SetPixelShader
 struct Obj2 {
   void** vt;
 };

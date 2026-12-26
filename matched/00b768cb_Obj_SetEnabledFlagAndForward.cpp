@@ -1,5 +1,7 @@
 // FUNCTION: 00b768cb
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Sets or clears the mark "Radial" of a gradient and marks its owner as changed.
+// NAME: XuiGradient_SetRadial
 struct Parent {
     unsigned char pad[0x84];
     unsigned int flags;

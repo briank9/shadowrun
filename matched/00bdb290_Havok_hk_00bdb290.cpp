@@ -1,4 +1,6 @@
 // STATUS: MATCH (for i < m_8+1 uncached bound)
+// DOES: [Containers] Empties a search table with texts as keys; the memory stays.
+// NAME: hkStringMap_Clear
 // FUNCTION: 00bdb290
 struct Havok_00bdb290 {
     int* m_arr;

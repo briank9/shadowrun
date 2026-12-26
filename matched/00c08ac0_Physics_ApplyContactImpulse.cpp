@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a solver row that can only push the bodies apart, never pull them together.
+// NAME: hkSolver_SolveContactOneSided
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) V4 {
     float x, y, z, w;

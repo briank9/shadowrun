@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Constructor of a filter by groups that was loaded from a file: only sets its vtables.
+// NAME: hkGroupCollisionFilter_ctorFinish
 struct Base {
   virtual void v0();
   unsigned short m_mem;

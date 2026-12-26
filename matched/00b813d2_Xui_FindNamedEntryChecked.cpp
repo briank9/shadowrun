@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds a menu element below another one by its name (property "Id").
+// NAME: XuiElementGetChildById
 struct Entry { long Find(void* name, void** out); };
 extern void* g_key;
 Entry* __stdcall Lookup(void* h, void* key);

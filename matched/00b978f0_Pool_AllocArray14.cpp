@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes room for property values (20 bytes each) from the block of a menu file.
+// NAME: XuiFilePool_AllocValues
 struct Variant {
     unsigned data[5];
 };

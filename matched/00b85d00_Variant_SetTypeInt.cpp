@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a whole number (type 2) as a property value.
+// NAME: XuiValue_SetInt
 // Resets the variant, then sets type 1 and stores the int argument.
 struct Variant {
   int type;

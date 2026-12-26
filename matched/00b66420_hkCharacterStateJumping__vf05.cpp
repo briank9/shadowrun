@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] State "jumping": gives the speed that reaches the wanted height, then changes to "in the air".
+// NAME: hkCharacterStateJumping_update
 #include <math.h>
 __forceinline float Pad(float a) { float q = a; return q; }
 

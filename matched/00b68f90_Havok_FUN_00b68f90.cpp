@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Completes a hkVehicleRaycastWheelCollide loaded from a file: sets its vtables; null is allowed.
+// NAME: hkVehicleRaycastWheelCollide_FinishLoaded
 #include <intrin.h>
 extern int g_vt_a;
 extern int g_vt_b;

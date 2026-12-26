@@ -1,5 +1,7 @@
 // STATUS: MATCH (unused const float& ref knobs: 7 in a per-site setMul4 copy for n1, 1 after `high`; J_ on k1)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a turning motor row: works out the push from the target and the damped speeds, keeps it within the forces of the motor and applies it.
+// NAME: hkSolver_SolveAngularMotor
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
 struct __declspec(align(16)) hkVector4 {

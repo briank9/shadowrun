@@ -1,5 +1,7 @@
 // STATUS: MATCH (224/224 bytes)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the contact points and lists of a character to the memory statistics.
+// NAME: hkCharacterProxy_calcStatistics
 struct hkArrayBase {
     void* m_data;
     int m_size;

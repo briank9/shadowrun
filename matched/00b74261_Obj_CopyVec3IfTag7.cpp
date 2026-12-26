@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "Scale" of a fill: takes a vector (type 7) and marks the object as changed.
+// NAME: XuiFill_SetPropScale
 struct Vec3 {
     float x, y, z;
 };

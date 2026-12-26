@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects the motors that belong to a joint from the chains.
+// NAME: hkPoweredChainMapper_getMotorsForLink_00b546c0
 void Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
 struct IntArray {

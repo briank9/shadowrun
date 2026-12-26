@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Registers the menu class "XuiElement", the parent of all others, with its functions and properties.
+// NAME: XuiElement_RegisterClass
 #include <string.h>
 #pragma intrinsic(memset)
 typedef long HRESULT;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to a chain with ball joints: works out the joint point in both bodies.
+// NAME: hkConstraintChainUtil_AddBallSocketLink_00b66930
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
   void InvTransform(const float* m, const float* p);

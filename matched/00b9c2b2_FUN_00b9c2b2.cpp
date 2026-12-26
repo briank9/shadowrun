@@ -1,5 +1,7 @@
 // STATUS: MATCH (/O1 /Gy returning int (r->f & 1) == 1)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns 1 when a multi-line edit field may only be read.
+// NAME: XuiMultilineEditIsReadOnly
 // FUNCTION: 00b9c2b2
 extern void* g_handle_b9;
 struct Rec { char pad_0[0x28]; unsigned f; };

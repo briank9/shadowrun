@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of a bitmap for letters and, when wanted, frees the object.
+// NAME: XuiFontBitmap_Delete
 // Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
 // this through the same stdcall release.
 void __stdcall Buffer_ReleaseRefOrFree(void* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkVehicleVelocityDamper: sets its vtable and one reference.
+// NAME: hkVehicleVelocityDamper_ctor_00b6d7d0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

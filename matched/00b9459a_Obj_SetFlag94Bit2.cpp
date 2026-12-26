@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Switches smooth scrolling of an edit field on or off; it also needs several lines and read-only.
+// NAME: XuiEdit_SetSmoothScroll
 void __stdcall Obj_SetModeAndNotify(int v);
 
 struct Obj94 {

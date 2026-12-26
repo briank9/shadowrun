@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Prepares all registered special characters in a new font.
+// NAME: XuiCustomGlyphs_AddToFont
 // FUNCTION: 00ba92bd
 struct Entry { unsigned short key; char pad_2[10]; };
 struct HashTable { void FindOrInsertWord(unsigned short w); };

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // NAME: hkCharacterStateInAir::vf05
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] State "in the air": changes to ground or climbing when possible, else steers a little and adds gravity.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct hkSimdReal {

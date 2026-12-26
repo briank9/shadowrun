@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Adds the points of another path at the end, in the same or in reverse order.
+// NAME: GlyphPath_AppendPath
 #include <string.h>
 
 struct Entry { int a; int b; };

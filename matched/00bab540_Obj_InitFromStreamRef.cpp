@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [Rendering] Fills an entry of the texture cache for a picture file: name, hash, texture and description.
+// NAME: XuiTextureCacheEntry_InitName
 struct Stream {
     virtual long __stdcall QueryInterface(void*, void**);
     virtual unsigned __stdcall AddRef();

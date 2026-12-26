@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the present value of a float that moves from a start to an end value in a given time, by the shape of a curve.
+// NAME: CurveLerpFloat_Update
 struct Curve { float evaluate(float); };
 struct Lerp {
     bool dirty;

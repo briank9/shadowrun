@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Asks a sound for a value with message 0x7FC, or 0. What the value means is not known.
+// NAME: XuiSoundGet7FC
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

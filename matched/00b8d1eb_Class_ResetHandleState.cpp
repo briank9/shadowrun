@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Lets go of what an image shows: frees a brush, or takes away and destroys a loaded scene, unless it belongs to somebody else.
+// NAME: XuiImageSource_Reset
 extern void __stdcall Api_ResolveAndUnlink(unsigned);
 extern void __stdcall Handle_ValidateAndFinalize(unsigned);
 extern void __stdcall Ref_AddIfNonNull(unsigned);

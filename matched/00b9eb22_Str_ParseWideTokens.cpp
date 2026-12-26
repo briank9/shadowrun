@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the text an input method is composing in place of the last one and colours its parts by their state.
+// NAME: XuiMultilineEdit_SetComposition
 extern "C" unsigned __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), message 0x7e2 with six fields
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sets the picture of an entry of a list (message 0x7E2).
+// NAME: XuiListSetItemImage
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

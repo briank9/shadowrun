@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether a menu element takes input.
+// NAME: XuiElementInputEnabled
 extern unsigned g_19871c4;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 

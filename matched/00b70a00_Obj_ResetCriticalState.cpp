@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Empties a list, guarded for several threads.
+// NAME: hkDebugDisplay_ClearLocked_00b70a00
 // FUNCTION: 00b70a00
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

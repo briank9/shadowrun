@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Pulls a body with a spring towards the mouse point, limited by a largest force.
+// NAME: hkMouseSpringAction_applyAction
 #include <math.h>
 typedef float hkReal;
 static __forceinline hkReal hkMathSqrt(const hkReal r) { return hkReal(::sqrt(r)); }

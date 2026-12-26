@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the first part of a nine-grid image: change mark 2, everything else zero.
+// NAME: XuiNineGrid_ctorDefaults
 struct FieldBlock {
     int f0;
     int f4;

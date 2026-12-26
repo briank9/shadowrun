@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns whether this thread has marked an object of Havok as being written, or the check is off.
+// NAME: hkMultiThreadCheck_IsMarkedForWrite
 struct CS {
     void LockWithTrace();
     char pad0[0x28];

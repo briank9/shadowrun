@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the value of a progress bar, kept inside its range, and shows it.
+// NAME: XuiProgressBar_SetValue
 void __cdecl Value_Format(int v, char* buf, int radix);
 struct ValueC {
     int f0;

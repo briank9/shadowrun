@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Draws a filled rectangle with the brush of a drawing context; "bad argument" without a context.
+// NAME: XuiFillRect
 // Wrap_NullCheckSetSource: E_INVALIDARG for a null object, else forward the argument to its member.
 typedef long HRESULT;
 struct Obj { HRESULT SetSource(void* src); };

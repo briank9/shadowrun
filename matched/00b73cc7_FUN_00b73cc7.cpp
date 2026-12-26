@@ -1,5 +1,7 @@
 // STATUS: MATCH (3rd param unsigned* a3 checked for *a3 == 7 and passed a3 + 1 to o->Set, 45/45B)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Menu property setter: takes a vector (type 7) and gives it to the element as its new layout value.
+// NAME: XuiElement_SetPropPosition_00b73cc7
 struct Obj73_b73cc7 {
   __declspec(noinline) void Set(unsigned* p);
 };

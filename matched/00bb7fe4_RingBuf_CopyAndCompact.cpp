@@ -1,5 +1,7 @@
 // STATUS: MATCH (zlib fill_window, 337 bytes; 0xbb8135-0xbb8875 = unlisted deflate_stored/deflate_fast/deflate_slow)
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Fills the window of the packing with new input and moves the old half away when needed (zlib).
+// NAME: fill_window
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

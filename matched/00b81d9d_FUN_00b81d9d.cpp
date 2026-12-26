@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets how the step of a slider grows while a key is held: the increase and its time.
+// NAME: XuiSliderSetAccel
 unsigned __stdcall Lookup_b81d9d(unsigned h, unsigned table);
 extern unsigned g_19886ac;
 struct Rec_b81d9d { unsigned f0; unsigned f4; unsigned f8; unsigned fc; unsigned f10; unsigned f14; unsigned f18; unsigned f1c; unsigned f20; unsigned f24; };

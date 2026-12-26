@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Starts the menu drawing on a graphics device of the program, or takes over new settings when it runs on that device already.
+// NAME: XuiRenderInitShared
 void* __stdcall Mem_AllocWithFloatConst(unsigned int n);
 void __stdcall SafeFree_Object(void* p);
 

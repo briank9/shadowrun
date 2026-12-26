@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the common part of a controller and, when wanted, frees it.
+// NAME: DirectX_Controller_Delete
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* heap;
 extern void __stdcall Free(void*, void*) throw();

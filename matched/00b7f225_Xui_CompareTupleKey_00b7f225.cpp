@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Compares two font entries without regard to upper and lower case: 0 when they agree, 1 when not, an error when a name or file is missing.
+// NAME: XuiFontEntry_Compare
 extern "C" int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);
 
 struct TupleKey {

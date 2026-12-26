@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Works out the full path of a sound file, seen from the scene of the sound.
+// NAME: XuiSoundResolveFile
 int __stdcall Xui_IsEnabledFlag2(unsigned);
 long __stdcall Path_ResolveOrAssign(unsigned* out, unsigned a, unsigned b);
 

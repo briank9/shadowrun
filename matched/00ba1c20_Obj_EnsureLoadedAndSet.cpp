@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] A mouse button goes down on a control: gives it the focus and, for the left button, sends the press message 0x7E5.
+// NAME: XuiMouse_PressControl
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

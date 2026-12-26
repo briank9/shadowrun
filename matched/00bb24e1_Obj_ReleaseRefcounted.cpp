@@ -1,5 +1,7 @@
 // FUNCTION: 00bb24e1
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Font] Drops one user of a sized font; the last one frees it.
+// NAME: SizedFont_Release
 extern void __stdcall ReleaseInner(void* p);
 extern void __stdcall FreeObj(void* p);
 extern void __stdcall CleanupList(void* p);

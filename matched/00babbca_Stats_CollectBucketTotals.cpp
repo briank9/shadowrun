@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Counts the textures of the cache and their memory, all and unused ones.
+// NAME: XuiTextureCache_GetStatistics
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

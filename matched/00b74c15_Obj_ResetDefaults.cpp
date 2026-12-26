@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Sets the fields of a menu control to their start values.
+// NAME: XuiControl_ResetFields_00b74c15
 struct Obj {
     int f0;
     int f4;

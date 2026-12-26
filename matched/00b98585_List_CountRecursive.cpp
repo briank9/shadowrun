@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the properties of an element from a menu file, first those of its parent classes; hands out their number.
+// NAME: XuiFile_ReadClassProperties
 struct Rect16 { int v[4]; };
 
 long __stdcall Get_FieldOrInvalidArg(void* h, void** out);                    // 0xb754e4

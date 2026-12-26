@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a block of memory given as the text "address,size" (hexadecimal) and returns a stream for it.
+// NAME: XuiMemoryTransport_Open
 extern "C" wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)

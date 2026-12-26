@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the matrix of a brush with a colour gradient along a line.
+// NAME: XuiLinearGradientBrush_SetMatrix
 void __stdcall Obj_Forward16b(void* dst, void* src);
 
 struct Obj16b {

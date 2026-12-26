@@ -1,5 +1,7 @@
 // STATUS: MATCH (implicit scalar deleting dtor on derived class under /O2 /Gy without /EHsc)
 // FLAGS: /O2 /Gy
+// DOES: [Files] Destroys the helper that lists all objects of a loaded Havok file and frees its memory if asked to.
+// NAME: PackfileObjectsCollector_DeletingDestructor
 void operator delete(void* p);
 struct PoolMember {
     ~PoolMember();

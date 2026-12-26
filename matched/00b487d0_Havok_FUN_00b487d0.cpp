@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes an 8-byte array entry and moves the later ones forward.
+// NAME: hkArray_EraseKeepOrder8_00b487d0
 struct Pair487 { int a; int b; };
 struct Arr487 {
   Pair487* data;

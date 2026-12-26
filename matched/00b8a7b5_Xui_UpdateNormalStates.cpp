@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the part of the visual that fits the state of a control: focus or not, enabled or not, and first focus.
+// NAME: XuiControl_UpdateVisual
 typedef void* HXUIOBJ;
 struct PosInfo { int byHandle; int value; int hasAlt; int altOk; };
 extern unsigned char g_xuiFlags;

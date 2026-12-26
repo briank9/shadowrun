@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Allows two sets of groups to touch; with no groups at all it sets the usual answer to yes.
+// NAME: hkGroupCollisionFilter_enableCollisionGroups
 struct Filter {
     char pad[0x30];
     unsigned char m_flag;

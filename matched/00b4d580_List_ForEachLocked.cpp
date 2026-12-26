@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Works out the places of the members of all classes in a list anew.
+// NAME: hkVersionUtil_recomputeClassMemberOffsets
 struct Table {
     void* data;
     unsigned count;

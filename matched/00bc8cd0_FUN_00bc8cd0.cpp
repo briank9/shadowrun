@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Sets a sample of a position: position, speed, time step, time and number.
+// NAME: PositionSample_Set
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a list of font entries with all their texts.
+// NAME: XuiFontEntries_FreeArray
 void __stdcall Free(void*);
 
 struct Entry {

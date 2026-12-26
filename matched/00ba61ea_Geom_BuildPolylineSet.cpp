@@ -2,6 +2,8 @@
 // NOTE: shares the tail of twin 00ba63b3. The flatten count lands in the dead `count` param home ([ebp+0xc]) next to f ([ebp+8]);
 //       only addressing it relative to f gives that slot assignment (&count or a separate local get other slots).
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Prepares a closed figure from a list of curve points: turns the curves into lines and fills the outline, as a fan or as triangles.
+// NAME: XuiFigureMesh_BuildFromPoints
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<unsigned,T> insert(hint,val) from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Inserts a key with its value into a sorted tree, trying a given place first.
+// NAME: Map_InsertAtHint_00bd71c0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

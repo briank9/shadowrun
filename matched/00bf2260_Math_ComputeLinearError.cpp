@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a solver row: target minus the present speed of both bodies.
+// NAME: hkSolver_CalcLinearError
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

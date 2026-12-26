@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Finds a text in a text table by its name; does nothing without a table.
+// NAME: XuiStringTable_Find
 // FUNCTION: 00b81ebc
 struct SortedTable {
     void Sorted_FindStringIndex(int a, int* b);

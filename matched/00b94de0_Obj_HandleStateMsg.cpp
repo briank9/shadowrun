@@ -1,6 +1,8 @@
 // COMPILER: RTM
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of all menu elements: drawing, hit test, size, showing, turning input on or off, and cleaning up at the end.
+// NAME: XuiElement_OnMessage
 struct XUIMessage {
     unsigned cbSize;
     unsigned dwMessage;

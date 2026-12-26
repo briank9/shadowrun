@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Handles a press of a menu control: asks the parents, marks it as pressed, turns its check mark and updates the visual.
+// NAME: XuiControl_OnPress
 typedef void* HXUIOBJ;
 
 HXUIOBJ __stdcall XuiGetOuter(HXUIOBJ h);                                    // 0xb75ba6

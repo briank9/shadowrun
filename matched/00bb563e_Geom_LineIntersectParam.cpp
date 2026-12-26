@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Works out where two 2D lines meet; special values when they are parallel or the same.
+// NAME: XMVector2IntersectLine
 typedef unsigned int UINT;
 struct XMVECTOR {
     union {

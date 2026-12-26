@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Multiplies the fourth value of a vector by a number.
+// NAME: hkSolver_ScaleW
 struct Hv_bf0350 {
     char pad_0[0xc];
     float f_c;

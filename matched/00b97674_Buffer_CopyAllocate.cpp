@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies the block with the data of custom properties of a menu file.
+// NAME: XuiFileCustom_Load
 // FUNCTION: 00b97674 ?CopyAllocate@Buffer@@QAEHPAXI@Z
 
 #include <stddef.h>

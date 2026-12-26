@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies a matrix with 6 x 6 values by a pair of vectors.
+// NAME: hkMatrix6_MulVector
 // Havok hkMatrix6 times hkVector8, using four 3x3 blocks.
 struct hkMatrix3;
 struct __declspec(align(16)) hkVector4 {

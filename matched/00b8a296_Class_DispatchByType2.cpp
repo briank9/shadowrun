@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reports to the parents of a menu object that it has got or lost the focus (codes 2 and 3).
+// NAME: XuiNotify_Focus
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // (retry2_2568: fixed rotate z typo m[1].z->m[2].z; x87 order via staged sinks: per-site rotate copies, dummy refs, *J_(&directionA)/*J_(&scaled) copies; all knobs needed)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row for a pulley: a direction and a point for each body, where the second one counts by a ratio, and the strength.
+// NAME: hkSolver_BuildPulleyRow
 #include <math.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) Vec4 {

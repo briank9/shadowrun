@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Puts a job at the end or the start of a queue under the lock and wakes a waiting thread when there is work.
+// NAME: hkJobQueue_AddJob
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 struct Queue {
     int pad[4], count;

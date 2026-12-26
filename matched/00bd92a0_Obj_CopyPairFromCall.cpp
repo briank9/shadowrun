@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns the out pointer)
 // FLAGS: /O1 /Gy
+// DOES: [Reflection] Hands out the access to the structure that a member contains: its address and its class.
+// NAME: hkMemberAccessor_GetObject
 struct Inner {
   unsigned int GetX();
 };

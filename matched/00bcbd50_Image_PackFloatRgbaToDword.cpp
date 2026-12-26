@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Rendering] Fills the first level of a texture with one colour.
+// NAME: DXTexture_Fill
 typedef unsigned long DWORD;
 typedef unsigned int UINT;
 extern const float g_255;   // 0x00f1b184 = 255.0f

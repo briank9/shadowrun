@@ -1,6 +1,8 @@
 // FUNCTION: 00bdc760
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills a table of 32 directions (0195c318) with sine and cosine values, widened by two angles. Probably: limits for a friction or cone test.
+// NAME: hkSolver_InitFrictionTables
 #include <math.h>
 
 typedef float hkReal;

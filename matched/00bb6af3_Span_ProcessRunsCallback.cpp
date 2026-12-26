@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /GS- /Gy
+// DOES: [Font] Walks through a path, moves its points by a matrix and hands lines and flattened curves to a function.
+// NAME: GlyphPath_Flatten
 struct Pt { int x, y; };
 struct Seg { Pt p[4]; };
 struct GrowBuf { int buf, hdr, cap, grow, inl, f14; };

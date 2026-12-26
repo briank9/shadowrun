@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Sets up the output of the letter painter for a bitmap: the functions for a row and its end.
+// NAME: RasterOutput_Init
 extern "C" void Lab_bb9703(void);
 extern "C" void Lab_bb973e(void);
 extern "C" void Lab_bb9741(void);

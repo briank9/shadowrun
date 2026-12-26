@@ -1,5 +1,7 @@
 // v1: /O1 /Gy (COM/XLive region uses /O1 /Gy!)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the number at +0x114 of a menu element (use not known).
+// NAME: XuiElement_GetValue114_00b8146c
 extern "C" void* __stdcall Lookup_b80311(void* a, void* g);
 extern void* g_b871c4;
 struct Ob { char pad[0x114]; int v114; };

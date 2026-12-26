@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Frees the object for painting letters that was kept for the next time (01988f4c).
+// NAME: Rasterizer_FreeCached
 struct Node { int data; void* payload; Node* next; };
 struct Raster {
     char pad0[0x18];

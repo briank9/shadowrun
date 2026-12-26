@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter for the character that hides the text of an edit field.
+// NAME: XuiEdit_SetPasswordChar
 void __stdcall SafeFree_Object(void*);
 void* __stdcall Mem_AllocWithFloatConst(unsigned);
 struct Element {

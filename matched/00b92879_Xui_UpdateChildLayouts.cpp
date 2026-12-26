@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Lays out a list again after a change of size: arrows, size of the entries and how many of them fit; creates or removes entry objects.
+// NAME: XuiList_OnSizeChanged
 struct Vec3 { float x, y, z; };
 typedef void* Handle;
 struct Element {

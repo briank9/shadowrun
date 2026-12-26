@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts a text with its value into a search table, or replaces the value of a text that is there; enlarges the table when half of it is used.
 int Str_CompareOrdinal(const char* a, const char* b);
 
 struct StringHash {

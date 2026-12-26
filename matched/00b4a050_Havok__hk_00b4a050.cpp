@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Files] Prepares the head of every section with its name.
+// NAME: hkBinaryPackfileWriter_InitSectionHeaders
 // FUNCTION: 00b4a050 ?hk_00b4a050@Owner@@QAEXPAUContainer@@@Z
 extern "C" void __cdecl Buffer_ReallocWithCopy(void* arr, int cap, int elemSize);
 extern "C" void __cdecl hkMemset(void* dst, int val, int size);

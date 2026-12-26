@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Ends the present edge of an outline and puts it into the sorted list of edges.
+// NAME: Rasterizer_EndEdge
 struct Node {
     Node* next;     // +0
     Node* prev;     // +4

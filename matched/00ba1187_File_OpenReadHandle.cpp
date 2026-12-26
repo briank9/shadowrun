@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a file on the disk for reading and returns a stream for it.
+// NAME: XuiFileTransport_Open
 extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* name, unsigned long access,
     unsigned long share, void* sa, unsigned long disp, unsigned long flags, void* tmpl);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void* h, unsigned long* hi);

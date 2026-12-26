@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /MD
+// DOES: [UI] Mixes two vectors with four parts.
+// NAME: XuiVec4_Lerp
 struct Vec4 {
     float x, y, z, w;
 };

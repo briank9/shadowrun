@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the description of the property "Wrap" of a list and builds it at the first use.
+// NAME: XuiList_GetPropertyDefs
 struct Variant;
 Variant* GetVariantFive();
 inline unsigned initialId() { return 0; }

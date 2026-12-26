@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Returns whether the line from one corner of an outline to another starts inside the outline.
+// NAME: XuiGeom_IsInCone
 struct GNode { int pad0; int x; int y; int pad0c; GNode* a; GNode* b; };
 struct Geom {
   char Geom_OrientPositiveSwap(int, int, int, int, int, int);   // 0xba2d9a

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Draws a plane for debugging as a square with a cross.
+// NAME: hkDebugDisplay_displayPlane
 // hkDebugDisplay::displayPlane(plane, offset, scale, color, tag)
 #include <math.h>
 typedef float hkReal;

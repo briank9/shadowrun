@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Constructor of the data of an edit field: no texts and at most 0xfffe characters.
+// NAME: XuiEdit_ctorDefaults
 struct Params {
   float f[7];
   int i1c;

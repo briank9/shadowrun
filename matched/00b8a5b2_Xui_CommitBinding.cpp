@@ -1,5 +1,7 @@
 // STATUS: MATCH - Touch() is an inline member with its own local; the item blob is 32 bytes
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates the visual of a menu control: the one from the property "Visual", else the standard one of its class or a parent class, and fits it to the size.
+// NAME: XuiControl_CreateVisual
 int __stdcall Class_GetItemByType(unsigned h);                                   // 0xb88d94
 int __stdcall Xui_IsFlag2000Set(unsigned h);                                     // 0xb81786
 int __stdcall Entry_LockedUpdateChecked(const short* p, int cls, int* out, int f); // 0xb84c52

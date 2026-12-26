@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] A mouse button goes down on a slider: gives it the focus, takes the mouse capture and moves the value to the mouse.
+// NAME: XuiSlider_OnMouseDown
 struct Data { int mode; };
 struct Event { int reserved[2], handled, other; Data* data; };
 extern int __stdcall Query(void*);

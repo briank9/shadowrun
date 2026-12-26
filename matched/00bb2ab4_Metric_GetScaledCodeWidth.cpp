@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Returns how far the pen moves for a character in fixed-point pixels, with the addition for bold text.
+// NAME: SizedFont_GetAdvance
 #include <math.h>
 
 struct Font {

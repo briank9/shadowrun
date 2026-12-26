@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of a menu list: everything zero, no chosen entry (-1).
+// NAME: XuiList_ctorDefaults
 struct Cls {
   int pad_0;
   int m4, m8, mc, m10, m14, m18, m1c;

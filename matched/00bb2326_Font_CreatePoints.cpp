@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Creates a sized font; the size is given in pixels or in points (then times 4/3).
+// NAME: SizedFont_Create
 #include <string.h>
 #pragma intrinsic(memset)
 struct Face {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (float* pf=&f64; *pf=*p and same for f94 forces fstp before movsd/cnt)
+// DOES: [Network] Puts a tracked angle at a value at once and notes it as the newest sample.
+// NAME: AngleTrack_Reset
 struct Sample {
     float a;
     float b;

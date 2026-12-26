@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the edges of a character; works out the scale of the font first when needed.
+// NAME: FontSurface_GetGlyphBox
 struct Obj {
     char pad_0[0x1c];
     int ready;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads "Pivot", "Width" and "Height" from the loaded properties of an object (60 x 40 when they are missing); an error without a pivot.
+// NAME: XuiLoader_GetPivotAndSize
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);
 #pragma intrinsic(wcscmp)
 struct Prop { int a; const wchar_t** info; };

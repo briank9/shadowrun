@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Destroys a section of the fast heap and, when wanted, frees it.
+// NAME: Generic_HeapSection_Delete
 void __stdcall Mem_FreeOrRelease(void* p, void* q);
 extern char HeapSection_vftable[];
 extern void* DAT_011e86d8;

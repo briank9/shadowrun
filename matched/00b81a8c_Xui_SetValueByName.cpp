@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gives an image element a new file path.
+// NAME: XuiImageSetPath
 int __stdcall FUN_00b75b31(unsigned int v, unsigned int tbl);
 int __stdcall Resource_GetByHandle(unsigned int h, unsigned int* out);
 struct XuiObj {

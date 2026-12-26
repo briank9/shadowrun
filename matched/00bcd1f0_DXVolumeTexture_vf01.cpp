@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the depth of the largest level of the volume texture, or -1 without a texture.
+// NAME: DXVolumeTexture_GetDepth
 // FUNCTION: 00bcd1f0
 namespace DirectX {
 struct DXVolumeTexture {

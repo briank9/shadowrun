@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Adds points of an outline to the edges of the letter painter; starts a new edge where the outline turns up or down.
+// NAME: Rasterizer_AddPoints
 struct Node {
     Node* next;     // +0
     Node* prev;     // +4

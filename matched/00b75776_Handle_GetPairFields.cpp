@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property list of a class and its number of entries.
+// NAME: XuiClass_GetProperties_00b75776
 // FUNCTION: 00b75776
 int __stdcall Handle_GetPairFields(int h, int* a, int* b) {
   if (a != 0 && b != 0) {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of the typeface of a sized font and frees its buffers.
+// NAME: SizedFont_Free
 // FUNCTION: 00bb22f8
 extern "C" void __stdcall Free_a(void* p);
 extern "C" void __stdcall Free_b(void* p);

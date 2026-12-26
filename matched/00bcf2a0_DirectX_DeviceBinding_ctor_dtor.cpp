@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor of an input binding: lets go of its name.
+// NAME: DirectX_DeviceBinding_dtor
 // DirectX::DeviceBinding::ctor_dtor: destructor: own vptr, release the ref-counted name at +4.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

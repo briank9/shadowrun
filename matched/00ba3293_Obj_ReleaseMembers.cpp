@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Frees the points, triangles and outline strip of the drawing data of a figure.
+// NAME: XuiFigureMesh_Free
 void __stdcall SafeFree_Object(int p);
 
 struct Obj {

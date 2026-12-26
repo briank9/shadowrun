@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), 3 parameters, array behind m_data
 // FLAGS: /O2 /Gy
+// DOES: [Files] Notes a sized block of memory that must be freed with the loaded Havok file.
+// NAME: hkPackfileObjectUpdateTracker_addChunk
 struct Fixup495 { int a, b, c; Fixup495(int x, int y, int z) : a(x), b(y), c(z) {} };
 void Buffer_GrowDoubleCopy(void* v, int elemSize);                    // 0xa4dc60
 template<class T> struct hkArray {

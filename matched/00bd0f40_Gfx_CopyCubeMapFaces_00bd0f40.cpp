@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the six sides of a cube texture level into a level of another cube texture.
 struct Surface {
     virtual void f0(); virtual void f1();
     virtual unsigned __stdcall Release();

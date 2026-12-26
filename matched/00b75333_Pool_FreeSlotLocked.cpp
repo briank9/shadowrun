@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives short-lived memory of the menu library back, guarded for several threads.
+// NAME: XuiTemp_FreeLocked
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void __stdcall Release_427720(unsigned p);

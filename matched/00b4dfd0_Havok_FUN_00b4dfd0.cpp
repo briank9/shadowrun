@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Brings the objects of a loaded Havok file to the version of the game, 4.5.0-r1, if they are older.
+// NAME: hkVersionUtil_updateToCurrentVersion
 // FUNCTION: 0x00b4dfd0
 extern const char g_str[];
 extern int __cdecl StrCmp(const char* a, const char* b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the difference of two controller inputs, for example left minus right; the second one is the next input when none is given.
+// NAME: PC_DInput_GetAxisDifference
 struct DInput {
     virtual void vf0();
     virtual void vf1();

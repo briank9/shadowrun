@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Exchanges the font a text presenter holds.
+// NAME: XuiTextPresenter_ReplaceFont_00b881be
 // FUNCTION: 00b881be
 int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
 void __stdcall Refcount_DecrementAndRelease(int p);

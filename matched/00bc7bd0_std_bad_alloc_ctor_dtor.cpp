@@ -1,5 +1,7 @@
 // STATUS: MATCH (HeapTier::Alloc: real VS2005 list<HeapSection*,GameAlloc> push_front inline)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Hands out a block of a tier of the fast heap: from a section with room, or from a new section.
+// NAME: HeapTier_Alloc
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

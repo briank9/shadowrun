@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Registers the menu class "XuiCommonList" with its functions and properties.
+// NAME: XuiCommonList_RegisterClass
 // Xui_RegisterElementTypes: XUI runtime class registration: zeroed XUIClass (class name, base class name, the three
 // method thunks, property definitions from the class's GetPropDefs), XuiRegisterClass into the class handle global.
 #include <string.h>

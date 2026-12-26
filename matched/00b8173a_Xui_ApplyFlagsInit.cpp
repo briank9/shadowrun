@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a tree of menu elements with the message 0x28 to free what it does not need; the marks also choose two common stores (1 and 4).
+// NAME: XuiFreeUnusedResources_00b8173a
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

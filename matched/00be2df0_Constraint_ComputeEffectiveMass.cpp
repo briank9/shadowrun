@@ -1,4 +1,6 @@
 // STATUS: MATCH (identity joins J_(x) = x ? x : x on: t0.horizontalAdd3())
+// DOES: [Physics] Builds the turning parts of a solver row about an axis and hands out its strength; the same as be2be0.
+// NAME: hkSolver_BuildAngularMotorAxis_00be2df0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {

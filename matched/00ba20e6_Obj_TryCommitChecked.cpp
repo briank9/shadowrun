@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] The mouse enters an entry of a list: when the focus follows the mouse (start option 2), gives the list the focus and chooses the entry.
+// NAME: XuiListItem_OnHover
 extern unsigned g_flags;
 void __stdcall Obj_QueryStringProperty(int id, int *out);
 int __stdcall Xui_QueryStoredValue(int handle);

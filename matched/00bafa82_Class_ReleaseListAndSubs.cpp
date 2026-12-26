@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Frees the bitmap, the surface and all fonts of the built-in font engine.
+// NAME: XuiBuiltinFontRenderer_Clear
 void __stdcall Free(void* ptr);
 struct First { void Release(int dispose); };
 struct Second { void Release(int dispose); };

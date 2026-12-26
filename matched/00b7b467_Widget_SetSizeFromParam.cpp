@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "Height" of a menu element: takes a number (type 4), at least 0.
+// NAME: XuiElement_SetPropHeight
 struct Property {
     int type;
     float value;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Returns the motors of a hinge with limits or of a ragdoll joint.
+// NAME: hkConstraintUtils_getConstraintMotors
 // Havok hkConstraintUtils: get the motors of a limited-hinge (2) or ragdoll (7) constraint.
 struct hkStreamWriter;
 struct hkOstream {

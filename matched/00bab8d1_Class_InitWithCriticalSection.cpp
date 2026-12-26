@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of a texture cache: empty, limit 512, own lock.
+// NAME: XuiTextureCache_ctor
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 extern "C" void* __cdecl memset(void*, int, unsigned);
 struct C {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc /Oy- /arch:SSE2
+// DOES: [UI] Takes room for named frames (16 bytes each) from the block of a menu file.
+// NAME: XuiFilePool_AllocNamedFrames
 // Buffer_BumpAllocInit16 (00b97a5a)
 extern "C" void __stdcall f_ba26c2(char* p);
 struct Buf {

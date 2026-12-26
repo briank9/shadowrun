@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Adds a copy of a text to a list; 0 when memory is short.
+// NAME: XuiStringArray_AppendText
 struct Entry {
     unsigned a, b, c;
     Entry() : a(0), b(0), c(0) {}

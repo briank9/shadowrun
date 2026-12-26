@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the character of a line that is nearest to a horizontal position, adding up the widths of the letters.
+// NAME: XuiMultilineEdit_CharFromX
 #include <stdlib.h>
 #pragma intrinsic(abs)
 

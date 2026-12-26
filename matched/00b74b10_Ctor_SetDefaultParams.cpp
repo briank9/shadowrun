@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of a record with four zeros and three usual values (use not known).
+// NAME: XuiRenderParams_ctorDefaults_00b74b10
 extern const float g_default_10;
 extern const float g_default_14;
 extern const float g_default_18;

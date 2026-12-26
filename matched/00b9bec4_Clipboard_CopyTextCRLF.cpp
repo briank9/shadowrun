@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies the selected text of an edit field to the clipboard, with a carriage return before each line feed; does nothing for a password field or without a selection.
+// NAME: XuiMultilineEdit_Copy
 #include <windows.h>
 
 int __stdcall Node_FindAncestorValue(int h);

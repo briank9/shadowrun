@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deletes a number of characters from an edit field as a change that can be undone, and tells the parents.
+// NAME: XuiMultilineEdit_DeleteRange
 struct Owner;
 void* __stdcall allocate(unsigned);
 struct Recordb9b0f0 {

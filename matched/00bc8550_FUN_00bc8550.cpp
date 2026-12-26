@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Shared] Constructor of an order for creating an object, with its class handle and four further values.
+// NAME: Adept_OrderForm_ctorWithData
 #include <intrin.h>
 extern int g_vt550;
 struct Pair550 { int a; int b; };

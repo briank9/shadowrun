@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Cuts a texture that shows the sides of a cube as a cross into the six sides of a cube texture.
+// NAME: D3D_CrossToCubeTexture
 // Copy a vertical-cross texture into the 6 faces of a cube texture (-Z face flipped first).
 typedef unsigned int UINT;
 struct RECT_ { int left, top, right, bottom; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Works out the member places of all classes in a list.
+// NAME: hkVersionRegistry_ProcessClassList_00b4ecc0
 struct hkClass;
 struct ClassMap {
     void* data;

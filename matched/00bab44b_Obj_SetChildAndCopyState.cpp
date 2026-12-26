@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Lets the device object use a graphics device of the program and copies its settings and abilities.
+// NAME: XuiRenderDevice_AttachDevice
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 #pragma intrinsic(memcpy)
 

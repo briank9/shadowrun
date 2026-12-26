@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Plays the timeline of a menu element: start frame, first frame, last frame, repeat, and whether everything below it plays too.
+// NAME: XuiElementPlayTimeline
 extern int g_xuiGlobalHandle;
 int __stdcall Xui_FindObject(int h, int g);
 struct XuiObj {

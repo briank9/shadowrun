@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the four clipping planes of the menu drawing and switches them on, or switches them off when there are none.
+// NAME: XuiRenderContext_SetClipPlanes
 struct Device {
     struct Vtable {
         void* slots0[12];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Frees all textures of the cache that nobody uses and that were not drawn lately.
+// NAME: XuiTextureCache_FreeAllUnused
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

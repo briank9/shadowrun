@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // std::bad_alloc::ctor_dtor (really: in-place 3D transpose of a float volume through a temp buffer)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Image] Reorders a picture in place: from one channel after the other to the channels side by side, with rows and columns swapped.
+// NAME: Image_PlanarToInterleavedTransposed
 #include <new>
 #include <string.h>
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a property by its number with the function of its entry.
+// NAME: XuiPropertyTable_GetValue
 struct Table;
 struct Entry {
     unsigned flags;

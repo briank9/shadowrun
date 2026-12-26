@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies a named frame with its two texts.
+// NAME: XuiNamedFrame_Copy
 struct StringPair {
     wchar_t* first;
     int x, y;

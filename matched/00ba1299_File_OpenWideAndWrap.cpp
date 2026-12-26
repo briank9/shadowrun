@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens the same file a second time and returns a stream with its own read position.
+// NAME: XuiFileStream_Clone
 // Opens a file (CreateFileW on a copy of the path) and wraps the handle in a stream object.
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Cuts a locator into its parts: transport in front of "://", path, and the part in the package after "#"; an error without "://".
+// NAME: XuiLocator_Split
 #include <wchar.h>
 
 // FUNCTION: 00b8666f

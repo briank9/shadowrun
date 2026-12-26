@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b86021
 // FLAGS: /O1 /Gy /Oi
+// DOES: [UI] Compares two property values of the same type; an empty text and no text count as equal.
+// NAME: XuiValue_Equals
 #include <string.h>
 #include <wchar.h>
 struct VariantVtbl {

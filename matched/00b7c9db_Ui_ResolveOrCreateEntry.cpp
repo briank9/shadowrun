@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Puts the texts of the present language into a loaded scene: from a given table, else from the usual scene file and the .xus file next to the present one.
+// NAME: XuiApplyStringTable
 struct XObj {
     int SetParent(int a);              // 0xb9a3ec
     int Init(int a, int b);            // 0xb9a3ff

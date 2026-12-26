@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sends several rays from one point through the world and keeps the nearest hits.
+// NAME: hkSimpleWorldRayCaster_CastRaysFromPoint
 // Havok: ray cast setup with TtRayCstFSPSim timer marks; fills this, builds a 0x20 input and calls shape vf 0x40.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Returns whether two lines between points cross or touch each other.
+// NAME: XuiGeom_SegmentsTouch
 // Four pair tests, returns 1 on the first hit. Segment test is a stdcall free function (no ecx set before it),
 // the three range tests are thiscall members on the same object (ecx = this, kept in esi).
 struct Geom {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the pragma turns frame pointer omission on for this function only; its two callees in the same file need a frame.
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Adds the points of a flattened outline to the letter painter and ends the edge with the last portion.
+// NAME: Rasterizer_AddLines
 struct Node {
     Node* next;     // +0
     Node* prev;     // +4

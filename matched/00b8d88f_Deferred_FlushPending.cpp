@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fits the texture of an image to its box again when the size has changed.
+// NAME: XuiImageSource_UpdateTexture
 // FUNCTION: 00b8d88f
 struct Deferred {
     char pad_0[4];

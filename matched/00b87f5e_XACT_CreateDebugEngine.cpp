@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Audio] Creates the XACT sound engine; takes the test version when the registry or the start marks ask for it (inline function from xact3.h).
 // xact3.h inline XACT3CreateEngine (registry DebugEngine check, then CoCreateInstance)
 typedef unsigned long DWORD;
 typedef long LONG;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Moves the text cursor up by as many lines as can be seen; Shift selects.
+// NAME: XuiMultilineEdit_PageUp
 struct Caret {
     char pad[0x8C];
     int page;

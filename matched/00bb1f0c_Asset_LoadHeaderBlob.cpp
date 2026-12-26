@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Reads the head of a packed font file, checks it and unpacks the tables that lie in front of the outlines.
+// NAME: FontFile_ReadPackedHeader
 #include <string.h>
 #pragma intrinsic(memcpy)
 

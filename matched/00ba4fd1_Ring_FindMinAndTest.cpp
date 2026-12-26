@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Finds out in which direction the points of a closed outline run, by the corner at its topmost point.
+// NAME: XuiPointRing_FindDirection
 struct Point { float x, y; };
 struct Node {
   int field0;

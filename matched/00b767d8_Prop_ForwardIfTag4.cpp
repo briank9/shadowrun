@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Gy /Oy- (units.py: compilation-unit flags)
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Property setter "PointSize" of a text element: takes a number (type 4) and exchanges the font.
+// NAME: XuiText_SetPropPointSize
 // FUNCTION: 00b767d8
 int __stdcall Resource_GetByHandle(int handle, int* out);
 struct FieldTarget { int SetField(float v); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the list of numbers that leads to a property, unless it belongs to a loaded file.
+// NAME: XuiPropertyPath_Free
 void __stdcall SafeFree_Object(int p);
 struct Buf {
   int w0;

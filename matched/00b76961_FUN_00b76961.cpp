@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /EHsc
+// DOES: [UI] Property setter "StopPos" of a gradient: stores the place of one stop and marks the owner as changed when it differs.
+// NAME: XuiGradient_SetPropStopPos
 struct Ent_b76961 {
     int a0;
     float v4;

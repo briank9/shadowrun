@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 51/51B)
 // FUNCTION: 0x00b78103
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the data of a radio group for a menu handle.
+// NAME: XuiRadioGroup_Create
 void* __stdcall Unl6894_Alloc12(unsigned n);
 struct Unl6894_N12 {
     int a;

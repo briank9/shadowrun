@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Frees the points and marks of a path.
+// NAME: GlyphPath_Free
 void __stdcall SafeFree_Object(void* p);
 
 struct Obj {

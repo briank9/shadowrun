@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "FillType" of a fill: stores the kind, switches its gradient for the kinds 2 and 3 and marks everything as changed.
+// NAME: XuiFill_SetPropFillType
 struct Handler {
     char pad[12];
     unsigned flags;

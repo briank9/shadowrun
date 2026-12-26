@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the composed text, its colours and the cursor position from the Windows input method and shows them.
+// NAME: XuiMultilineEdit_ReadComposition
 typedef long (__stdcall *ImmGetCompStrFn)(void* himc, unsigned long index, void* buf, unsigned long len);
 extern ImmGetCompStrFn g_pImmGetCompositionStringW;
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Removes the entry with the given value from a list; 0 when it is not there.
+// NAME: XuiDwordArray_Remove
 // FUNCTION: 00b94c80
 int __stdcall Table_FindWideStrIndex(unsigned int id);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Adds a user to an open menu package; the first one takes back its time limit in the cache.
+// NAME: XuiPackage_AddUser
 void __stdcall Table_ClearFieldLocked(int v);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct Obj {

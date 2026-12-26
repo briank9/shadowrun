@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gives a new child its number: the next one when it is the last child, else all children are counted anew.
+// NAME: XuiControl_NumberNewChild
 extern int g_tbl;
 int __stdcall LookupValue(int h, int tbl);
 int __stdcall Resource_GetByHandle(int handle, int* out);

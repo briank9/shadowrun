@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Creates an empty bitmap of the same size as another one.
+// NAME: MonoBitmap_CreateSameSize
 // FUNCTION: 00bb2ee7
 void* __stdcall Mem_AllocWithFloatConst(int size);
 

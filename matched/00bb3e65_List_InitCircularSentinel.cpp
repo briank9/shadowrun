@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Makes a list of the font engine empty.
+// NAME: FontList_Init
 struct ListHead {
     int* head;      // +0x0
     int count;      // +0x4

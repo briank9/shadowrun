@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00bc4a70
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Math] Returns whether two pairs of vectors are nearly the same.
+// NAME: VectorPair_NearEqual
 struct Vec3 {
     float x, y, z;
     Vec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}

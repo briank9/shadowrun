@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destroys every menu object that still has a handle; used at the end.
+// NAME: XuiHandleTable_DestroyAll
 void __stdcall Notify(unsigned handle);
 
 struct Entry {

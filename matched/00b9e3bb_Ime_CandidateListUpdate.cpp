@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gets the input suggestions from Windows and shows them in a menu list, sideways for Korean keyboards, below the text cursor.
+// NAME: XuiMultilineEdit_UpdateCandidates
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

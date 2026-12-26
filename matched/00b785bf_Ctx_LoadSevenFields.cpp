@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills the text settings (colours, size, style, line spacing) with the standard values and leaves the font empty.
+// NAME: XuiTextStyle_ctorDefaults
 struct S4 { int pad; int v; };
 struct F4 { int pad; float v; };
 S4* Get0(); S4* Get1(); F4* Get2(); S4* Get3(); S4* Get4();

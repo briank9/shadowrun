@@ -1,6 +1,8 @@
 // STATUS: MATCH (67/67 bytes, VS2005)
 // FUNCTION: 0x00b8191b
 // FLAGS: /O1 /Gy /EHsc
+// DOES: [UI] Sets two values of the fill of a figure, at +0xA4 and +0xA8 (use not known).
+// NAME: XuiFigure_SetFillTexture_00b8191b
 struct Sub {
   int a0;
   float a4;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (dtor: delete each list<Item*> element, real VS2005 std::list dtor)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Destructor of a tier of the fast heap: deletes all its sections.
+// NAME: Generic_HeapTier_dtor
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

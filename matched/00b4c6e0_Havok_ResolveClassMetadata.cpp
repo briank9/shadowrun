@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Files] Enters a class or enum description for writing; a copy of a known one is replaced, with a warning when they differ.
+// NAME: hkPackfileWriter_AddMetadata
 // Havok hkPackfileWriter.cpp: track hkClass / hkClassEnum metadata objects, replacing duplicates by the known copy.
 struct hkStreamWriter;
 struct hkOstream {

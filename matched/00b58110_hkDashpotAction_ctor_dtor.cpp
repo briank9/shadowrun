@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of an action that damps the movement between two points of two bodies, with its usual values.
+// NAME: hkDashpotAction_ctor
 extern "C" void* vt_dashpot[];
 struct hkDashpotAction {
     void* vt;

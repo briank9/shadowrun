@@ -1,5 +1,7 @@
 // STATUS: MATCH (two inlined verbatim Havok rotatePoints: hkMatrix3 unaliased = t via user copy ctor/operator=, _setMul3; vu_hdr2 shapes)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns the axes of a constraint in both bodies into the world.
+// NAME: hkConstraintAtoms_ApplyLocalRotations
 // Havok (x87 build): two inlined hkVector4Util::rotatePoints (see 00b3d2e0) over 4 vectors each.
 // Static function: atom in edi, query in esi.
 typedef float hkReal;

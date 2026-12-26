@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Takes room for a list of child elements (44 bytes each, with a head of 8 bytes) from the block of a menu file.
+// NAME: XuiFilePool_AllocChildren
 struct Record {
     int pad[9];
     unsigned flags;

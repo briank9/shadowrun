@@ -1,5 +1,7 @@
 // STATUS: MATCH (local Pair copy before grow check keeps args in ebx/edi)
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Appends a pair of values to a list.
+// NAME: hkArray_PushBackPair_00b4be30
 struct Pair { int a; int b; };
 struct Vec8 {
     Pair* data;

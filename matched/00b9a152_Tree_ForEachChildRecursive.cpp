@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Calls a function for each property of an element, first those of its parent classes, with the full name of the property.
+// NAME: XuiElement_ForEachProperty
 // Walks the parent chain first (recursively, depth-1), then calls cb for every child entry with the path
 // string extended by the entry name; the string is truncated back after each callback.
 extern const wchar_t g_fmtStr[];                       // 0xf10e58

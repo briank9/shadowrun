@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of a hkDisableEntityCollisionFilter called through another base class: moves the pointer back to the start of the object and goes on to the real one.
+// NAME: hkDisableEntityCollisionFilter_dtorThunk_00b58020
 // deleting-dtor adjustor thunk of the +8 base (hkCollidableCollidableFilter): sub ecx,8; jmp the scalar deleting dtor (00b58070).
 class hkReferencedObject {
 public:

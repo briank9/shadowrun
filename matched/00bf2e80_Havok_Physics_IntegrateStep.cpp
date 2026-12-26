@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00bf2d10)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Applies a push along a solver row to the speeds of both bodies and adds it to the sum.
+// NAME: hkSolver_ApplyLinearImpulse_00bf2e80
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J0_(T x) { return x ? x : x; }
 struct __declspec(align(16)) V4 {

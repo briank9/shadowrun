@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Math] Returns 1 when two points in the plane are equal.
+// NAME: XuiVec2_Equals
 
 struct Vec2 {
     float x;

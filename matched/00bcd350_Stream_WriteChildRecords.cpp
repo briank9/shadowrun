@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads all levels of a volume texture from a stream, by way of a system-memory copy when needed.
+// NAME: DXVolumeTexture_Load
 // DirectX::DXVolumeTexture: create the texture through the device manager, then fill every mip level from the
 // stream (via a SYSTEMMEM staging texture + UpdateTexture when the pool is DEFAULT).
 struct D3DVOLUME_DESC { int Format, Type; unsigned Usage; int Pool; unsigned Width, Height, Depth; };

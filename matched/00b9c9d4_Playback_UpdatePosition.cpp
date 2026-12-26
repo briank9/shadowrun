@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Places the text cursor of an edit field, scrolls to it if asked to, hides it when it is out of sight and updates the scroll arrows.
+// NAME: XuiMultilineEdit_UpdateCaret
 typedef void* HXUIOBJ;
 struct D3DXVECTOR3 { float x, y, z; };
 long __stdcall XuiElementSetPosition(HXUIOBJ h, const D3DXVECTOR3* pos);   // 0xb81239

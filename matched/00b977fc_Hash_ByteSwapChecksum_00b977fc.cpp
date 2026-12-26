@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oi
+// DOES: [UI] Works out from the numbers in the head of a menu file how much memory its data need. Probably: four times a weighted sum of the ten numbers.
+// NAME: XuiFile_GetPoolSize
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
 // FUNCTION: 00b977fc

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Image] Reads the pixel of a picture at a place given from 0 to 1 in both directions.
+// NAME: XuiImage_SampleNearest
 // Grid_GetValueByRowCol: clamps (u, v) to [0,1], scales by (width-1, height-1) and reads the
 // 32-bit texel at row*pitch + col*4.
 struct Grid {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Destructor of a menu font: frees its letters, texture pages and typeface.
+// NAME: XuiFont_dtor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_SumChildSizes(void* p);
 void __stdcall Obj_FreeFieldsAndSelf(void* p);

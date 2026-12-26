@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Draws the outline of a figure with a line width of at least 1; builds the strip again when the width changes.
+// NAME: XuiFigureMesh_DrawStroke
 struct Device {
   struct VTable {
     void *pad[22];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Inserts text into an edit field as a change that can be undone, no more than the text limit allows; a selection is deleted first in the same group.
+// NAME: XuiMultilineEdit_InsertText
 // Inserts a node with capacity clamp: IsReady check, optional list alloc + record link, alloc 0x24 node,
 // fill it, push it onto the list; cleanup frees the node if still owned and runs the trailing Obj_InitPairFromHandleVisit(0xd).
 struct Obj;

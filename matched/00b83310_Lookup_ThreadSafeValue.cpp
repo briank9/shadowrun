@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the path of the file that belongs to a skin prefix (none: the common one), guarded for several threads.
+// NAME: XuiSkin_GetPath
 struct ValueTable {
     int size;
     int** values;

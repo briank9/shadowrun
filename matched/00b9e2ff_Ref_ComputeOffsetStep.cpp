@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x34 of a multi-line edit field: scrolls three lines for each step of the wheel.
+// NAME: XuiMultilineEdit_OnMouseWheel
 struct Inner {
   int pad[2];
   int v;

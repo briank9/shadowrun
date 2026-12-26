@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row that brakes the sliding of two bodies along an axis, with the largest push.
+// NAME: hkSolver_BuildLinearFrictionRow
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

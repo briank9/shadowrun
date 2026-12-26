@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of an input binding with name, device, input, limits and scale.
+// NAME: DirectX_DeviceValueBinding_ctor
 struct DeviceBinding {
     DeviceBinding(const char* name);
     virtual ~DeviceBinding();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Works out the scale of a sized font in fixed point and the pixel box that holds every character.
+// NAME: SizedFont_UpdateScale
 struct Face {
   char pad_0[0x294];
   short unitsPerEm;     // +0x294

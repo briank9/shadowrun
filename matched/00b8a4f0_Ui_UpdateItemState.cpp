@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Ends the press of a menu control when its visual has finished: reports the press to the parents, updates the visual and goes on with its timeline.
+// NAME: XuiControl_EndPress
 // Ui_UpdateItemState: XUI element refresh. Gets the element of f0, and if it is valid re-inits it,
 // sets the slot handle state from the byte at +0x30, optionally the string-prop byte, then finds the
 // child/curve object and re-initialises its curve keys.

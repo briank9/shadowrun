@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a text and gives the reference to an object back.
+// NAME: XuiHolder_ReleaseTwo_00b74cf2
 struct Obj {
     char pad_0[0x8];
     int f8;

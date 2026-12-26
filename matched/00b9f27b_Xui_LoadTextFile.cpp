@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Handles a change of the text the Windows input method is composing: puts in the finished text and shows the unfinished one.
+// NAME: XuiMultilineEdit_OnImeComposition
 extern void* (__stdcall *g_resOpen)(void* mod);
 extern unsigned (__stdcall *g_resRead)(void* h, unsigned what, void* buf, unsigned size);
 extern void (__stdcall *g_resClose)(void* mod, void* h);

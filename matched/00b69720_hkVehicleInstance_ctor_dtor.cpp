@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b69720
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Destroys a car and gives all its parts back (engine, gears, brakes, wheels and so on).
+// NAME: hkVehicleInstance_dtor
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

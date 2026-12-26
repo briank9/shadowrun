@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Copies a timeline track with its name, properties, keys and values.
+// NAME: XuiTrack_Copy
 
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 

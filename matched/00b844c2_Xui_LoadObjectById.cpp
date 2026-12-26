@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates a menu object with all its children from a loaded description: properties, class exchange by "ClassOverride", numbers of the children and timelines.
+// NAME: XuiLoader_CreateObjectTree
 struct PropVal { int type; int val; int d[3]; };
 void __stdcall Variant_ZeroTypeAndValue(PropVal* v);   // 0xb85c4f
 void __stdcall Variant_ResetHandle(PropVal* v);        // 0xb86215

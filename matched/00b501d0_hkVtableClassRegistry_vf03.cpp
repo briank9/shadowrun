@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds the class of an object from its vtable, or returns 0.
+// NAME: hkVtableClassRegistry_getClassFromVirtualInstance
 #define HK_NULL 0
 typedef unsigned long hkUlong;
 struct hkMapU {

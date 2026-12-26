@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver rows of a contact with a shift of speed on one body before it and back after it. Probably: for a changed centre of mass or a moving surface.
+// NAME: hkContactModifier_BuildCenterOfMass
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

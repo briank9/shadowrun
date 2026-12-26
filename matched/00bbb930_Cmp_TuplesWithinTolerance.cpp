@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when six pairs of vectors differ by no more than a limit.
+// NAME: SixVectors_AreWithinTolerance
 namespace hkMath {
     inline float fabs(float r) { unsigned rv = (*(unsigned*)&r) & 0x7fffffff; return *(float*)&rv; }
 }

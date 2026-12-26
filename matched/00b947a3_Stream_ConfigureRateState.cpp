@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Scrolls an edit field with several lines one line up, at once or smoothly; an error at the start.
+// NAME: XuiEdit_LineUp
 int __stdcall Resource_GetValueAfterZeroInit7D2(int h);   // 0x00b89365
 
 struct Stream {

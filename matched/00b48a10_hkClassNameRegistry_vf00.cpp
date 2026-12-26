@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkClassNameRegistry and frees its memory if asked to.
+// NAME: hkClassNameRegistry_DeletingDestructor_00b48a10
 // hkClassNameRegistry::vf00: scalar deleting destructor (novtable): string map member at +8 destroyed, base vptr,
 // class operator delete returns the object to hkThreadMemory (class 0x13).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

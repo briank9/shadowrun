@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Returns how far the pen moves for a character in pixels, from the main typeface or the substitute.
+// NAME: XuiBuiltinFont_GetAdvance
 struct Query {
     int error;
     void Exists(int, int, int*);

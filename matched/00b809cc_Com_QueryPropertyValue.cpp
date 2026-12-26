@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a menu element with the message 0xB for a handle (Probably: the focused element below it).
+// NAME: XuiElement_GetFocusedChild_00b809cc
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

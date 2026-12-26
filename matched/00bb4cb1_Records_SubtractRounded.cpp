@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Slants the points of an outline: moves each one sideways by its height.
+// NAME: GlyphOutline_Slant
 extern const double g_half;
 struct Rec { short a; short b; int pad; };
 struct S { char pad_0[0x10]; float scale; };

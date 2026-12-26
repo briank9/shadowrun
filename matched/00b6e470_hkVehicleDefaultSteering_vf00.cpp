@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a hkVehicleDefaultSteering and frees its memory if asked to.
+// NAME: hkVehicleDefaultSteering_DeletingDestructor_00b6e470
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves the object of an entry to its place in the list and shows or hides it depending on whether it fits.
+// NAME: XuiList_PlaceItem
 struct XUIVec2 { float x; float y; };
 struct XUIVec3 { float x; float y; float z; };
 

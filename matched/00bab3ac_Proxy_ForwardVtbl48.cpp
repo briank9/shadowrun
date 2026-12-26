@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Passes the call that hands out the picture in the background on to the graphics device.
+// NAME: XuiRenderDevice_GetBackBuffer
 // Forwarder: pushes 4 args reversed, calls vtable slot 0x48 of the object at +0xc. Stdcall (ret 0x14).
 struct Inner {
     virtual void __stdcall v00();

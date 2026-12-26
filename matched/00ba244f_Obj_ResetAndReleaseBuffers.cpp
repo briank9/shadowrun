@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a timeline track: name, properties, keys and values; parts from the shared block of a loaded file are only cleared.
+// NAME: XuiTrack_Free_00ba244f
 extern "C" void __stdcall SafeFree_Object(void* p);        // 0x427720
 void __stdcall Release(void* p);
 struct ItemAb76dff;

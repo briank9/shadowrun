@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out gear, engine speed and the torque for every wheel for a step.
 // NAME: hkVehicleDefaultTransmission::vf02
 // SIZE: 125
 // FUNCTION: 00b6d9f0

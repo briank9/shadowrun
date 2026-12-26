@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Works out how many rows of dots a font needs in the bitmap (8 dots per pixel), from the larger of its two heights.
+// NAME: XuiBuiltinFont_GetPixelHeight
 struct Calc_SevenMinus
 {
     char pad_0[8];

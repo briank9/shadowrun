@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Finds the number of an entry in a list of 4-byte values, or -1.
+// NAME: XuiDwordArray_Find
 struct Vec {
     int* data;
     int count;

@@ -3,6 +3,8 @@
 // started counter, clears three fields, optionally sets the colour, calls the device's stdcall vtable slots,
 // then bumps the counter and calls the mode setter on this.
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Starts the drawing of a menu frame: usual state, clears the counters and, unless the program does it, the screen; begins the scene of the device.
+// NAME: XuiRenderContext_Begin
 struct Dev {
   virtual int __stdcall vf00() = 0;
   virtual int __stdcall vf01() = 0;

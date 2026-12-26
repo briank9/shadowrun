@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Drops one user of a bitmap; the last one frees it.
+// NAME: MonoBitmap_Release
 void __stdcall SafeFree_Object(int p);
 
 struct BufRef {

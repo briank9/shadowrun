@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink mi_ivi2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Frees the array inside a node of a cache (+0x1C) and makes it empty.
+// NAME: CacheNode_FreeArray_00bc1460
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

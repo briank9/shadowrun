@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Changes a colour with one of the colour tables at 00ff3518. Probably: to the colour space of a screen standard.
+// NAME: XuiConvertColor
 extern float g_colorMats[][4][4];
 
 // FUNCTION: 00ba4bd1

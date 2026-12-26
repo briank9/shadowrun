@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Finds the number of a transport by its name; -1 when there is none.
+// NAME: XuiTransports_FindIndex
 // Table_FindWideKeyIndex: index of the 12-byte entry whose wide-string key equals the argument (inline wcscmp),
 // -1 when none.
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);

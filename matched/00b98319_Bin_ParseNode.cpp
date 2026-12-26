@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads the properties of one class of an element from a menu file; a mask tells which ones are there.
+// NAME: XuiFile_ReadProperties
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
 

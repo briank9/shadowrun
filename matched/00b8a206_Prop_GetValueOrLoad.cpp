@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the texture of a fill and loads it anew when its file name has changed.
+// NAME: XuiFill_GetTexture
 extern void __stdcall FreeValue(void*);
 extern int __stdcall LoadValue(int id, void** value);
 

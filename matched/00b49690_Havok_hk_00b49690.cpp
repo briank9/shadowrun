@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Notes one more place that points to an object.
+// NAME: hkPackfileObjectUpdateTracker_AddPointer_00b49690
 
 extern void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);
 

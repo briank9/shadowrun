@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Takes a spare object for a key out of a cache, links it to its new place and starts it; null when there is none.
+// NAME: gaia_AICache_Take
 #define _SECURE_SCL 0
 #include <vector>
 struct Item {

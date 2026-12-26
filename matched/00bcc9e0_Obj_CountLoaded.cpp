@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how many bytes a pixel of a texture takes, or -1 without a texture.
+// NAME: DXBaseTexture_GetBytesPerPixel
 // FUNCTION: 00bcc9e0 ?CountLoaded@Obj@@QAEHXZ
 
 int __cdecl Texture_FourCCToBlockSize(int v);

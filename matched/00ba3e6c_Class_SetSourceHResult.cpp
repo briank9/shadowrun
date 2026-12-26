@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Sets the font for the next texts and switches on smooth textures; null is refused.
+// NAME: XuiRenderContext_SetFont
 struct Src {
     char pad_0[0xc0];
     void* src;

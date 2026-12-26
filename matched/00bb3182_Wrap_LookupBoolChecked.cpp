@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Checks its arguments and hands out whether a font has a character.
+// NAME: FontSurface_HasGlyph
 int __stdcall Table_LookupBoolResult(int a, int b, int c);
 
 // FUNCTION: 00bb3182

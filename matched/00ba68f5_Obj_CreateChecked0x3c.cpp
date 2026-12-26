@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a prepared figure from its points with two handles each.
+// NAME: XuiCreateShape
 extern void* __stdcall Allocate(unsigned);
 extern void __stdcall Free(void*);
 struct Object {

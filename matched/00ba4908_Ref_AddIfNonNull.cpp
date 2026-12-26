@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Destroys a brush; "bad argument" for null.
+// NAME: XuiDestroyBrush
 struct IRef {
     virtual void Add(int n);
 };

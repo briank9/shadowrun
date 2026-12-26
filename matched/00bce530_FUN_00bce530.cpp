@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D07)
+// DOES: [Containers] Inserts a value into a linked list before a node.
+// NAME: List_Insert_00bce530
 // std::list<T>::_Insert(where, val) (_SECURE_SCL 0: the iterator is the node pointer): _Buynode and _Incsize
 // out of line, then link the new node before `where`.
 struct Node { Node* next; Node* prev; int val; };

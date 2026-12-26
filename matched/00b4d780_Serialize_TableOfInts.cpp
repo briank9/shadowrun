@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Copies the objects that changed between two Havok versions to their new layout.
+// NAME: hkVersionUtil_CopyChangedObjects
 struct Pool {
     char* Alloc(int, int);
     void Free(void*, unsigned, int);

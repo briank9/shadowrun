@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls the function of a menu object that has a given number; an error when the class has none.
+// NAME: XuiObject_CallMethod
 // FUNCTION: 00b77d8f
 // FILLER: J_ (x ? x : x) makes no code; it only selects registers.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

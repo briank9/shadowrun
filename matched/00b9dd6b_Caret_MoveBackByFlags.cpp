@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the text cursor one character to the left, or one word with the Control key; Shift selects.
+// NAME: XuiMultilineEdit_CharLeft
 struct Caret {
   char pad_0[0x98];
   int pos;   // 0x98

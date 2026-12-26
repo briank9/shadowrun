@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Lets the font engine draw a text itself with the matrices of the drawing context and restores the shader settings.
+// NAME: XuiFont_DrawWithEngine
 struct D3DXMATRIX {
     float _11, _12, _13, _14;
     float _21, _22, _23, _24;

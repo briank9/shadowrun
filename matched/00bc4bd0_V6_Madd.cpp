@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Adds a scaled pair of vectors to another pair.
+// NAME: Vector6_MultiplyAdd
 struct V3 { float x, y, z;
   __forceinline void Madd(const V3& a, const V3& b, float s) { x = b.x * s + a.x; y = b.y * s + a.y; z = b.z * s + a.z; } };
 struct V6 {

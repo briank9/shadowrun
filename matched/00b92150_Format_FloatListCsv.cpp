@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes the points of a figure as text: their number and then six numbers and a mark for each.
+// NAME: XuiFigurePoints_ToText
 
 struct WStrBuf {
   int a;

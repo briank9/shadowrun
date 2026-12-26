@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the number of an entry by its name in a list with a given count; -1 when there is none.
+// NAME: XuiNamedArray_Find
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

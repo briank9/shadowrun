@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the animated properties and named frames of a timeline, or gives the shared ones back, and sets it to its start values.
+// NAME: XuiTimeline_Free
 struct Track;
 void __stdcall Stop(Track*);
 void __stdcall Release(void*);

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Appends pointer places with their classes to a list.
+// NAME: hkPointerCollector_AddPairs_00b4f7f0
 struct Source { int key, value; };
 struct Pair { const Source* src; int value; };
 struct Vec { Pair* data; int size, capacity; };

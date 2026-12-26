@@ -1,5 +1,7 @@
 // FUNCTION: 00b84354
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Starts the transition "TransTo" of a scene, with which it appears.
+// NAME: XuiScene_PlayTransTo
 struct Elem {
     unsigned char pad[0x2c];
     int f2c;

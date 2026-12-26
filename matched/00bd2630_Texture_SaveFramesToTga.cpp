@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Test output: writes every level of a texture to a TGA file.
 // Texture_SaveFramesToTga: debug dump of every mip level of a texture to <name>_<level>.tga.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

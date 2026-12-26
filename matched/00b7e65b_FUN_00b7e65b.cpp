@@ -1,5 +1,7 @@
 // STATUS: MATCH 00b7e65b
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the data of one animated property to another place and leaves the old place empty.
+// NAME: XuiTrack_Move
 // BATCH: fresh_0331
 // FUNCTION: 00b7e65b
 struct Sub_00b7e65b {

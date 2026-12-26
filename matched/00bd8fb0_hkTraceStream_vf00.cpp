@@ -1,5 +1,7 @@
 // FUNCTION: 0x00bd8fb0
 // STATUS: MATCH (100.0%)
+// DOES: [Debug] Destroys a trace stream of Havok and, when wanted, frees it.
+// NAME: hkTraceStream_Delete
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

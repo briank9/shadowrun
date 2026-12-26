@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Copies an object and all data that hangs on it to a file in another layout.
+// NAME: hkObjectCopier_copyObject
 // hkObjectCopier::copyObject; padUp (0xb513a0) is a static helper with pad in eax, so its body is in this file
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

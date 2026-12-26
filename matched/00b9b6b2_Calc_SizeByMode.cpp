@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x7EF of a multi-line edit field: tells the number of lines: all (0), visible now (1) or as many as fit (2).
+// NAME: XuiMultilineEdit_OnGetLineCount
 struct Request {
     int mode;
     unsigned size;

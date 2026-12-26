@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Drops one owner of the object that opens files from memory; the last one frees it.
+// NAME: XuiMemoryTransport_Release
 // FUNCTION: 00ba174d
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall SafeFree_Object(void* p);

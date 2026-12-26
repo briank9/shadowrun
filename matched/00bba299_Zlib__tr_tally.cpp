@@ -1,5 +1,7 @@
 // STATUS: MATCH (zlib 1.1.4 _tr_tally, original source; same file as 00bb983c)
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Notes a single byte or a repeat for the present block; tells whether the block is full (zlib).
+// NAME: _tr_tally
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Hands out the counters of a drawing context: draws, corner points and three times the last counter.
+// NAME: XuiRenderGetStatistics
 struct Info {
     int field0;
     int a, b, c;

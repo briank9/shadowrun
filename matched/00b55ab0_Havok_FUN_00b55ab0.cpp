@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Finds a body by name in all systems, without regard to capital letters, or returns 0.
+// NAME: hkPhysicsData_findRigidBodyByName
 int StrCmp(const char* a, const char* b);
 struct Inner {
     char pad[0x48];

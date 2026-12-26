@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Finds out how much of a text fits on one line: at spaces and allowed places, with cutting and the marks for shortened text.
+// NAME: XuiFont_ParseLine
 template<class T> __forceinline T Tn(T x){ return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

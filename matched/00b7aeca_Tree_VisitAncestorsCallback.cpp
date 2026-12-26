@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy-
+// DOES: [UI] Sends a message to a menu object and then to its parents until one has handled it.
+// NAME: XuiBubbleMessage
 // Tree_VisitAncestorsCallback: stdcall(param_1, node). Null node -> E_INVALIDARG. Clears node->+8, invokes the
 // chain for the node, then walks the parent chain via Obj_QueryStringProperty while the flag at +8 stays 0.
 int __stdcall Resource_InvokeChainForHandle(int a, int b);

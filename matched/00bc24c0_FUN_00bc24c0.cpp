@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a chance that is decided anew at intervals: chance, interval, never asked so far.
+// NAME: TimedChance_ctor
 // Thiscall init: two floats copied from the arguments, a timer slot set to -999999, a flag cleared.
 struct Tm {
     float a;

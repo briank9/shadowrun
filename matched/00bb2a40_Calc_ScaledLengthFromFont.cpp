@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out the height of the box that holds every character at the size of the font, with the addition for bold text.
+// NAME: SizedFont_GetBoxHeight
 extern "C" double __cdecl ceil(double);
 struct Face {
     char pad[0x294];

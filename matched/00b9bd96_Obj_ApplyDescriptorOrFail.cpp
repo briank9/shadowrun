@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "AllowedChars" of a multi-line edit field: reads the list of allowed characters and ranges, keeps the text of it and puts the present text in again so that it is filtered.
+// NAME: XuiMultilineEdit_SetAllowedChars
 struct Descriptor {
     long Apply(const wchar_t*);
     void Clear();

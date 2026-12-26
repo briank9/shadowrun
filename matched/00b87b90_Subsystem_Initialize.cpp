@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Starts the file part of the menu library: creates its store and registers the three built-in transports; frees everything again on an error.
+// NAME: XuiResources_Init
 // XUI subsystem init: create the global object list and register the built-in class, undo everything on failure.
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void __stdcall SafeFree_Object(void* p);                 // 0x427720

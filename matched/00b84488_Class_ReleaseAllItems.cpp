@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all skin entries and their list.
+// NAME: XuiSkins_FreeAll
 struct ReleasableItem {
     void Class_FreeOwnedAndRelease();
 };

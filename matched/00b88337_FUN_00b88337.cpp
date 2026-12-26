@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the difference of two vectors with two parts.
+// NAME: XuiVec2_SubtractB_00b88337
 // FUNCTION: 00b88337
 struct hkVec2f {
     float x;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of a working array in the stack memory of the thread.
+// NAME: hkLocalArray_ctor_00b5def0
 // hkLocalArray<T>(int capacity), sizeof(T) == 64: stack allocation from the thread's hkThreadMemory.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

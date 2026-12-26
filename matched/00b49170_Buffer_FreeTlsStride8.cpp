@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Destroys a hash table and the array in front of it.
+// NAME: hkPackfileFixupMap_dtor_00b49170
 typedef void* (__stdcall *TlsGetValueFn)(unsigned long);
 extern TlsGetValueFn g_fn_0198b184;
 extern unsigned long DAT_0195b754;

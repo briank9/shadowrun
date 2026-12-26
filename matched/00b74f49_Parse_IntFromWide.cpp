@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a whole number as a property value.
+// NAME: XuiParse_Int
 int __cdecl swscanf(const wchar_t* buf, const wchar_t* fmt, ...);
 void __stdcall Variant_SetTypeInt(unsigned int dst, int value);
 

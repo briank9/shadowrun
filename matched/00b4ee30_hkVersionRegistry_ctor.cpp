@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Constructor of the list of Havok versions, with the fixed table of steps between them.
+// NAME: hkVersionRegistry_ctor
 
 extern const void* g_versionEntries[];
 

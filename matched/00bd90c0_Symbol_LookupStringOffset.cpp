@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Constructor of an access to a member, found by its name in a class; empty when there is no such member.
+// NAME: hkMemberAccessor_ctorName
 struct StrTableEntry {
   char pad_0[0x12];
   unsigned short offset;

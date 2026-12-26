@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Skips a stored texture level in a stream.
+// NAME: Texture_SkipLevel
 struct Stream {
     virtual void s0();
     virtual void s1();

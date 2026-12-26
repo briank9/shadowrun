@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row for one direction at a point and hands out its strength for a motor.
+// NAME: hkSolver_BuildLinearMotorAxis
 // NOTE: unused refs to g_heap and self-assignments are no-code knobs for the x87 operand order, probably not original source.
 extern void* g_heap;
 struct __declspec(align(16)) hkVector4 {

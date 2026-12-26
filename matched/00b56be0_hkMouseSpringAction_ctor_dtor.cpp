@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /GS- /Gy
+// DOES: [Physics] Creates an empty hkMouseSpringAction on the stack and returns its vtable, for the class table.
+// NAME: hkMouseSpringAction_GetVtable
 struct __declspec(align(16)) hkUnaryAction {
     void* vftable;
     unsigned char m_pad[0x4c];

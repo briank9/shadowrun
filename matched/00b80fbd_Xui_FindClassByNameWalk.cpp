@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks the children of a menu element and then the element itself with the message 3 and two values; returns the first one that says yes (Probably a test which element lies at a point).
+// NAME: XuiElement_HitTestChildren_00b80fbd
 struct Node {
     void* handle;
     char pad4[0x18];

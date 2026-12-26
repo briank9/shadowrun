@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes the motors that are at their limit out of the matrices of a chain link: their row becomes that of a unit matrix.
+// NAME: hkPoweredChain_ClearFixedRows
 // Havok (x87): per axis-pair mask bit, zero one component of six vectors and set the diagonal to 1.
 struct hkVector4 { float v[4]; };
 struct Block {

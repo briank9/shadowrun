@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the edges of a character in pixels (from eighths), from the main typeface or the substitute.
+// NAME: XuiBuiltinFont_GetGlyphBox
 struct Holder {
     int value;
     int field;

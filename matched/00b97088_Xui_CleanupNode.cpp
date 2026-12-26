@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Frees the shared tables of a menu file: texts, vectors, rotations and custom data.
+// NAME: XuiFileTables_Free
 void __stdcall SafeFree_Object(void* p);
 
 struct Node {

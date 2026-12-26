@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gives an animated property a new list of keys, its own or a shared one with an owner that is counted, and remembers its last frame.
+// NAME: XuiTrack_SetKeys
 struct Slot {
     unsigned key;
     char reserved[24];

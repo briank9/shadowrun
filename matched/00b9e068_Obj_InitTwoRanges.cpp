@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Message 0x2E of a multi-line edit field: deletes a number of characters from a given position.
+// NAME: XuiMultilineEdit_OnDeleteText
 struct Obj {
     char pad_0[8];
     int state_8;

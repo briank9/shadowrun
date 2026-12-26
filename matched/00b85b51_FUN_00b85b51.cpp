@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a value at +0x118 of a menu element (use not known); an error when the object is no element.
+// NAME: XuiElement_SetValue118
 extern int Unl6894_gA;
 void* __stdcall Unl6894_Lookup1(int key, int gl);
 struct Unl6894_Obj3 {

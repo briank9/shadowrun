@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the selection of the multi-line edit field with the given handle.
+// NAME: XuiMultilineEditSetSelection
 struct Obj { void Y(int a, int b); };
 extern int g_198866c;
 Obj* __stdcall Xfn_6759(int a, int b);

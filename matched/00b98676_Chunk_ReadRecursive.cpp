@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads an element with its class, properties, children and timelines from a menu file; calls itself for each child.
+// NAME: XuiFile_ReadNode
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
 

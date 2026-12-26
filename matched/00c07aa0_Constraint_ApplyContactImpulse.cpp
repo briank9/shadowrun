@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok form + knobs; low-block impB.x fmul order is symbol-count driven: one unused `const float&` ref before add3A in applyImpulse1, then add3A leaf forms)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a solver row with two limits: pushes only when the speed leaves the range between them.
+// NAME: hkSolver_SolveLinearLimits
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkSimdReal {

@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Font] Removes the special character with the given code.
+// NAME: XuiCustomGlyphs_Remove
 struct Slots {
     short* entries;
     int count;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the range of a progress bar; the first value must be below the second.
+// NAME: XuiProgressBarSetRange
 // FUNCTION: 00b81b85
 extern int g_handleDefault;
 struct PairObj {

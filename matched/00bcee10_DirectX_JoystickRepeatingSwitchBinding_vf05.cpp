@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Updates a button binding that repeats: while the button is held it counts as pressed again after a delay and then at intervals.
+// NAME: DirectX_JoystickRepeatingSwitchBinding_Update
 namespace DirectX {
 struct JoystickSwitchBinding {
     char data[0x24];

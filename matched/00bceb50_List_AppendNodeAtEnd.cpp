@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a button binding to the list of the input object.
+// NAME: GenericInput_AddBinding
 // ported from sister 00491220 (List::InsertNode): head and the node maker live in one sub-object (alloc at 0x34, head at 0x38)
 struct Node {
   void* f0;      // 0x00

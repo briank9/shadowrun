@@ -1,5 +1,7 @@
 // FUNCTION: 00b4c350 ??1ObjB4C@@QAE@XZ
 // FLAGS: /O2 /Gy /MD
+// DOES: [Files] Destroys the working block for writing a Havok file.
+// NAME: hkBinaryPackfileWriter_Context_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), file-static function (stream, data, type, size, count), falls through to the common write
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Writes an array of plain values by their type.
+// NAME: hkObjectCopier_WritePlainArray
 struct hkCopierErrStream {
     char pad[0xc];
     hkCopierErrStream(char* buf, int size); // 0xa4aa60

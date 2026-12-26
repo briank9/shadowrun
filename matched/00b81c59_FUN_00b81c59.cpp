@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b81b85)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the range of a slider; the first value must be below the second.
+// NAME: XuiSliderSetRange
 // FUNCTION: 00b81c59
 extern int g_handleDefault;
 struct PairObj {

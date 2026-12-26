@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Measures how much room a text needs in the box of a menu element; loads the font at its first use.
+// NAME: XuiTextStyle_MeasureText
 struct Rect { float x, y, w, h; };
 void __stdcall GetSize(void*, float*, float*);
 int __stdcall Acquire(void*, float, int, int, void**);

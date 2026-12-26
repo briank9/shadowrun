@@ -2,6 +2,8 @@
 // Skel_ComputeBoneDeltas (Havok-side, x87): out[0] = zero; for each bone i:
 //   tmp = bone[i].m0 * out[i]; tmp = src[i] - tmp; out[i+1] = bone[i].m1 * tmp.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] First pass of solving a chain with motors: goes from the first to the last link and takes the influence of the link before away.
+// NAME: hkPoweredChain_ForwardPass
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }

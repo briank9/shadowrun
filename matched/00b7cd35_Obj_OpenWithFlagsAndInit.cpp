@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads a menu file and creates its objects, puts the translated texts in and, if asked to, refreshes the tree; destroys everything again on an error.
+// NAME: XuiLoadSceneFile_00b7cd35
 typedef long HRESULT;
 struct Chunk;
 struct Obj;

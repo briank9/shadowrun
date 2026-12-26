@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets or clears the mark 8 of a menu element (images set it when they are created; exact meaning not known).
+// NAME: XuiElement_SetFlag8_00b81704
 extern int g_xuiGlobalHandle;
 int __stdcall Xui_FindObject(int h, int g);
 struct XuiFlagObj {

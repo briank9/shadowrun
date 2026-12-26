@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Sets a timeline key to its start values: time 0, no easing, easing scale 50, no values.
+// NAME: XuiKeyFrame_Init
 // FUNCTION: 00ba27b3
 struct Rec {
     int a;

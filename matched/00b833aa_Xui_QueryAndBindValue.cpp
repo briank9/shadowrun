@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads a text table (.xus); when it only holds the differences to another version it loads that too and joins both.
+// NAME: XuiLoadStringTableFile
 struct XuiObj {
     char pad[0xc];
     unsigned char flags;

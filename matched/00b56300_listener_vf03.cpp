@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Usual answer of a body listener when a body is destroyed: treats it as taken out of the world if it still has one.
+// NAME: hkEntityListener_entityDeletedCallback_00b56300
 // FUNCTION: 00b56300
 struct Arg {
     int pad0;

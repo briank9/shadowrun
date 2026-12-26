@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Computes the matrix of a menu element anew from position, scale, rotation and turning point where it has changed, together with those of its parents.
+// NAME: XuiElement_UpdateMatrix
 struct D3DXMATRIX { float m[16]; };
 struct D3DXVECTOR3 { float x, y, z; };
 struct D3DXQUATERNION { float x, y, z, w; };

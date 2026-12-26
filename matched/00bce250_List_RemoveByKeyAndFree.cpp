@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Removes all entries with a given value from a linked list.
+// NAME: List_RemoveValue_00bce250
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a progress bar: finds the "ProgressBody" of its visual, refuses the focus and hands out its value as text.
+// NAME: XuiProgressBar_OnMessage
 struct XUIMessage {
   int cbSize;
   int dwMessage;

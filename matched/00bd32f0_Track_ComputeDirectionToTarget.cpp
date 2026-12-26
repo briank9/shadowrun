@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the farthest point of the path that can be reached in a straight line and hands out direction, pitch and distance to it; zero without a path.
+// NAME: AIPathFollower_GetDirection
 // Track_ComputeDirectionToTarget: pick (once) the farthest path point that is still reachable, then output yaw,
 // pitch and distance from pos to it (or zero when there is no target).
 #include <math.h>

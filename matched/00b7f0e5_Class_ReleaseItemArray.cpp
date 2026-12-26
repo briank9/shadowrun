@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all animated properties of a timeline and its list of them.
+// NAME: XuiTimeline_FreeTracks
 struct Item {
     char data[0x44];
     void* VectorDelete(unsigned flags);

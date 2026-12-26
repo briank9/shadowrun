@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the places on the walking map for a start and a target and gives a search for a path between them to the path finder.
+// NAME: AIPathFollower_StartSearch
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

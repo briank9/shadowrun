@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Text] Tells whether a line may be broken between two characters, with the rules for numbers, punctuation and Asian languages.
+// NAME: XuiLineBreak_IsAllowed
 typedef unsigned short WCHAR;
 typedef unsigned long DWORD;
 

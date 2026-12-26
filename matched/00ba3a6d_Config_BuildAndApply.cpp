@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates the vertex formats, two vertex shaders and the pixel shaders of the menu drawing for a device.
+// NAME: XuiRenderContext_CreateResources
 struct VElem {
     unsigned short Stream;
     unsigned short Offset;

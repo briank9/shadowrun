@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives an image a new file path: drops the old picture and marks the object as changed.
+// NAME: XuiImage_SetPath
 // FUNCTION: 00b777c9
 struct Inner {
     int a;

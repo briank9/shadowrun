@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Inserts characters into the text of an edit field; refused when it is read-only, off or would get longer than the limit.
+// NAME: XuiEdit_InsertText
 #include <string.h>
 #pragma intrinsic(wcslen)
 

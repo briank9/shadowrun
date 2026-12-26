@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical with // COMPILER: RTM; 559/559 bytes)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver rows of a soft contact: weaker strengths for the time and a limit for the speed at which bodies are pushed apart.
+// NAME: hkContactModifier_BuildSoft
 struct hkBool {
     char b;
     hkBool(bool value) : b(value) {}

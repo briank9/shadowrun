@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Debug] Test of the sorter with random unsigned numbers in a range.
+// NAME: RadixSort_TestUInts
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

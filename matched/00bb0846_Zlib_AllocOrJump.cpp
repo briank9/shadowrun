@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Gets memory for the PNG library; an error when there is none.
+// NAME: png_malloc
 // libpng (customised, stdcall) built next to zlib 1.1.4: pngread.c / pngmem.c
 #include <setjmp.h>
 typedef unsigned char Byte;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls function 11 of the input device with the given number and returns the result.
+// NAME: PC_DInput_CallDevice11
 namespace PC {
 struct ElemIface {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();

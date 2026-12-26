@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Drops one owner of a stream in memory; the last one frees it.
+// NAME: XuiMemoryStream_Release
 // FUNCTION: 00ba1851
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall SafeFree_Object(void* p);

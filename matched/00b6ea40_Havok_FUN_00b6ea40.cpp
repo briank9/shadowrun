@@ -1,5 +1,7 @@
 // STATUS: MATCH (non-poly PolyBase refCount(1) + embedded Arr)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Constructor of the usual brakes, with an empty list of wheels.
+// NAME: hkVehicleDefaultBrake_ctor_00b6ea40
 struct Arr {
     int data;
     int size;

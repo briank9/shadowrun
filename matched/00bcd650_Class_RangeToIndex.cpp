@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Turns the number of a controller input into a group: below 8, 8 to 11, 0xAA to 0xAF, others. Probably the kinds of inputs.
+// NAME: DInput_InputToGroup
 
 // FUNCTION: 00bcd650
 int __stdcall Class_RangeToIndex(int param_1) {

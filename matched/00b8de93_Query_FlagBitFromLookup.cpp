@@ -1,5 +1,7 @@
 // FUNCTION: 00b8de93
 // FLAGS: /O1 /Gy /Oy- /GS-
+// DOES: [UI] Returns 1 when the edit field with the given handle may only be read.
+// NAME: XuiEditIsReadOnly
 struct Obj {
     unsigned char pad[0x94];
     int flags;

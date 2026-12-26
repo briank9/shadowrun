@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Removes a special character from the cache of a font.
+// NAME: XuiFont_RemoveCustomGlyph
 // FUNCTION: 00ba8920
 int __stdcall Hash_FindChainNode(int key);
 struct Node { char pad_0[0x1c]; char flag; };

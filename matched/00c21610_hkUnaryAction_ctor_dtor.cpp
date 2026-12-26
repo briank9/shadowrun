@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of an action for one body; counts one more owner for it.
+// NAME: hkUnaryAction_ctor_00c21610
 struct hkReferencedObject {
     void addReference();
 };

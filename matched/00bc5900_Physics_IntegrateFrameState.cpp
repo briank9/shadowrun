@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the speed and turning speed of a flying object after a time step, with slowing down, and turns them into its new frame.
+// NAME: FlightState_Integrate
 // SSE2 mulsd operand roles are hash-like: fixed by unused `const float&` dummy declarations (count sweep per position;
 // counts act roughly mod 8) plus m[0]/m[1] pointer leaves for a.x/a.y in Rotate2.
 #include <math.h>

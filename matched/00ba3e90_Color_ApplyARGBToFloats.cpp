@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets up a brush of one colour: pixel shader 0 and its colour.
+// NAME: XuiSolidBrush_Apply
 struct Sink {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

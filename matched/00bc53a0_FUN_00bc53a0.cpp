@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Adds to the turning speed of a body what a force or push at a distance from its centre causes, scaled per axis.
+// NAME: Body_AddTorqueFromForce
 struct Vec3 {
     float x, y, z;
     Vec3() {}

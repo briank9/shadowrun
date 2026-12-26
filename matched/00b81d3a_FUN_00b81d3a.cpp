@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b80f6b)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the step of a slider.
+// NAME: XuiSliderSetStep
 // FUNCTION: 00b81d3a
 extern int g_EnableLookupName;
 void* __stdcall Lookup_ResolveHandleToValue(int h, int name);

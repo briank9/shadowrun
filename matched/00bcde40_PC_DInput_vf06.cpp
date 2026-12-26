@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns an input value of an input device, cut to a range and scaled to 0 to 1.
+// NAME: PC_DInput_GetNormalizedValue
 // FUNCTION: 00bcde40 ?vf06@DInput@PC@@QAEXHHMM@Z
 namespace PC {
 struct NormObj {

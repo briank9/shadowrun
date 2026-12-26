@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Virtual function: writes a property of the menu object of the holder.
+// NAME: XuiPropTarget_SetProperty
 int __stdcall Thunk_Call751cb_00b77cf1(void* obj, unsigned a, unsigned b, unsigned c);
 
 struct Forwarder {

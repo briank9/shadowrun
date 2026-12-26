@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Font] Creates a drawing surface over a bitmap; an error without a bitmap.
+// NAME: FontSurface_Create
 int __stdcall Obj_AllocWithIdentityMatrix(int handle, unsigned* out);
 
 // FUNCTION: 00bb2f97

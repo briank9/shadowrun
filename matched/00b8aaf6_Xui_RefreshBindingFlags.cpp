@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the running transitions of a scene to their last frame: its own (mark 1) and the one of the transition object above it (mark 2).
+// NAME: XuiScene_FinishTimelines
 extern int g_type;
 void __stdcall Query(int, int*);
 void __stdcall Update(int);

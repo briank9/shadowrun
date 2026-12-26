@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Writes a key (12 bytes) and a value to a given place of a package table.
+// NAME: XuiStringMap_StoreAtB
 // Obj_StoreVec3AndFloatByIndex: stores a 12-byte vec3 and a float into two arrays by index.
 struct Vec3 { int x, y, z; };
 

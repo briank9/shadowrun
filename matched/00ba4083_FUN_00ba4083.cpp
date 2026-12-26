@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the matrix of a texture brush.
+// NAME: XuiTextureBrush_SetMatrix
 void __stdcall Obj_Forward16(void* dst, void* src);
 
 struct Obj16 {

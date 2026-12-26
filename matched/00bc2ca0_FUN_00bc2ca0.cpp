@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Tells whether sorting by one of the four bytes is needed: not when all numbers have the same byte there.
+// NAME: RadixSort_NeedsPass
 struct Lut {
     char* data;
     bool Test(unsigned a, unsigned b, int c, unsigned char* out);

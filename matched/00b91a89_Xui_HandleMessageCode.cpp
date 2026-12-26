@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a menu image: loads the picture when needed, draws it, and frees or fits it again.
+// NAME: XuiImage_OnMessage
 struct Data { int flags, value; };
 struct Message { int size, code, handled, bytes; Data* data; };
 struct Handler {

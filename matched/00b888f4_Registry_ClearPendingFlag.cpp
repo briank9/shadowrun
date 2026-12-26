@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stops the timer after which the step of a slider grows.
+// NAME: XuiSlider_StopAccel
 void __stdcall Registry_MarkEntryLocked(int a, unsigned int b);
 
 struct Registry {

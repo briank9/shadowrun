@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets the one memory block for all data of a menu file.
+// NAME: XuiFilePool_Init
 void* __stdcall Mem_AllocWithFloatConst(int size);
 
 struct Obj {

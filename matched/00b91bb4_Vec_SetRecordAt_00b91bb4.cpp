@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Copies a point (28 bytes) to a given place of the point list of a figure.
+// NAME: XuiFigurePoints_SetAt
 // FUNCTION: 00b91bb4
 struct Rec7 {
     int v[7];

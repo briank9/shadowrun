@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads all levels of the six sides of a cube texture from a stream, by way of a system-memory copy when needed.
+// NAME: DXCubeTexture_Load
 // DXCubeTexture: load all levels of all 6 faces from a stream into the wrapped IDirect3DCubeTexture9
 // (via a temporary staging texture + UpdateTexture when the texture is not directly lockable).
 struct D3DSURFACE_DESC { int Format, Type, Usage, Pool, MultiSampleType, MultiSampleQuality; unsigned Width, Height; };

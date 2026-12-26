@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the matrix of a brush.
+// NAME: XuiBrushSetTransform
 struct Wrap_NullCheckVtbl10_I {
   virtual void s0();
   virtual void s1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of a button binding that repeats, with delay and interval.
+// NAME: DirectX_JoystickRepeatingSwitchBinding_ctor
 struct JoystickSwitchBinding {
     virtual void update();
     JoystickSwitchBinding(int, int, int, float, float, float, float, float);

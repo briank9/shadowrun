@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Switches the edit field with the given handle to read-only or back.
+// NAME: XuiEditSetReadOnly
 int __stdcall Resource_GetByHandle(int h, int* out);
 
 struct Obj {

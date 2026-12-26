@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets room for a number of 16-byte entries from the stack memory of the thread.
+// NAME: HkStack_AllocVectors_00b5dc50
 extern void* g_mgr;
 extern "C" __declspec(dllimport) void* __stdcall Imp_GetMgr(void*);
 struct Pool {

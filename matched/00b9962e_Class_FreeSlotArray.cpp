@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees all pages of the handle table of the menus.
+// NAME: XuiHandleTable_Free
 void __stdcall SafeFree_Object(void* p);
 
 struct SlotHolder {

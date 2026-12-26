@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores one of two values at +0x48 or +0x4C of a scene (Probably the scenes linked by transitions).
+// NAME: XuiScene_SetLinkedScene_00b81a1b
 struct Elem {
     char pad_0[0x48];
     int f48;

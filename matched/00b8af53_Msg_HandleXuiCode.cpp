@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a radio group: counts its buttons, follows presses and focus, and answers questions about the chosen button.
+// NAME: XuiRadioGroup_OnMessage
 typedef void* HXUIOBJ;
 struct XUIMessage {
     unsigned size;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 3 of a figure: first tests the box, then whether the point lies inside the outline.
+// NAME: XuiFigure_OnHitTest
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

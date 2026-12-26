@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Brings the objects of a list in line with its entries: numbers, check marks, enabled state, focus and scroll arrows.
+// NAME: XuiList_UpdateItems
 int __stdcall XuiGetOuter(int h);                                   // 0xb75ba6
 int __stdcall Obj_GetQueryValueClamped(int hObj);                   // 0xb88f51
 int __stdcall Xui_SetFieldByName(int key, int value);               // 0xb80c4e

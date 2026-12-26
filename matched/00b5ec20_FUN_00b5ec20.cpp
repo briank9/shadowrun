@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the mass values of a shape to zero.
+// NAME: hkMassProperties_Clear_00b5ec20
 struct ZeroBlock {
     float f00;
     float f04;

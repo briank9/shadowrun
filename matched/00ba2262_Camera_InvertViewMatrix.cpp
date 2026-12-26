@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the value of a slider from the mouse position, rounded to its step.
+// NAME: XuiSlider_SetFromMouse
 struct D3DXMATRIX { float m[16]; };
 struct D3DXVECTOR3 { float x, y, z; };
 D3DXMATRIX* __stdcall D3DXMatrixInverse(D3DXMATRIX* out, float* det, const D3DXMATRIX* m);

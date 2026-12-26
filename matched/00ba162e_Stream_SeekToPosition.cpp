@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Moves the read position of a stream in memory: from the start (1), from the present place (2) or from the end (4).
+// NAME: XuiMemoryStream_Seek
 struct Strm {
     int pad[2];
     int size;

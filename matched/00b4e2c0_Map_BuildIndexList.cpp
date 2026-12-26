@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds the update rule for every object of a file and lists the objects that have one.
+// NAME: hkVersionUtil_ActionMap_ctor
 struct Obj { const char* getName() const; };
 struct Entry { int key; Obj* obj; };
 

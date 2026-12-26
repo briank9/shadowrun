@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00bdb120
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Containers] Takes a place out of a search table with texts as keys and moves later entries up so that they are still found.
+// NAME: hkStringMap_RemoveAt
 
 struct HashMapBDB {
     unsigned int* m_keys;

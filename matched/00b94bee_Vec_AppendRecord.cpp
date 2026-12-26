@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds a point (28 bytes) at the end of the point list of a figure; 0 when memory is short.
+// NAME: XuiFigurePoints_Append
 void* __stdcall Realloc(void* ptr, unsigned bytes);
 
 struct Entry {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Destroys the 11 locks of the menu library.
+// NAME: XuiLocks_DeleteAll
 #include <windows.h>
 extern CRITICAL_SECTION lock_1988504;
 extern CRITICAL_SECTION lock_1987238;

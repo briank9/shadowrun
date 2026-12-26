@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of an image presenter: gets the picture from the control around it and draws it; a grey box when there is none.
+// NAME: XuiImagePresenter_OnMessage
 struct Buf { int a[4]; };
 struct Msg {
     char pad_0[4];

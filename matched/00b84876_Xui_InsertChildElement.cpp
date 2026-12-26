@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Shows the first scene: puts it below a parent, tells it (message 0x29), gives it the focus of a player and starts its transition.
+// NAME: XuiSceneNavigateFirst
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

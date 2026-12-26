@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the entry for a text key in a table with 27 slots; 0 when there is none.
+// NAME: XuiHashTable_Find
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 unsigned __stdcall Hash_StringBy33(const wchar_t*);

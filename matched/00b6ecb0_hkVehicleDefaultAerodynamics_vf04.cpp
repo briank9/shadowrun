@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out how much the air presses a car up or down at a speed.
+// NAME: hkVehicleDefaultAerodynamics_calcAerodynamicLift
 struct hkVehicleDefaultAerodynamics {
     char pad[8];
     float m_f08;

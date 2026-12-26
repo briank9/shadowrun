@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the value of the bell curve at a distance for a given spread.
+// NAME: Math_Gaussian
 // Gaussian: exp(-x^2 / (2 sigma^2)) * k / sigma. Three things were needed:
 //  - returns DOUBLE (no fstp/fld rounding before ret), although the args and locals are float;
 //  - <math.h> C++ float overload of exp = inline (float)exp((double)x): fstp/fld, call __CIexp, fstp/fld;

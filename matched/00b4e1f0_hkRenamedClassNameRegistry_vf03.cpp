@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds a class by name after looking up whether its name was changed.
+// NAME: hkRenamedClassNameRegistry_getClassByName
 // FUNCTION: 00b4e1f0
 struct Map {
     const char* lookup(const char* a, const char* b);

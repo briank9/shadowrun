@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(iterator) from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Takes a node out of a sorted tree, puts the tree back in balance and frees the node.
+// NAME: Map_EraseNode_00bc0c00
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

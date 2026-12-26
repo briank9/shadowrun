@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00bef440
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the head of the solver command 0x1A, for a chain with motors: number of links, size, strengths, places of the bodies and data of the links.
+// NAME: hkChainSchema_InitType1A
 struct Mat { float m[16]; };
 struct Job {
     float f0;

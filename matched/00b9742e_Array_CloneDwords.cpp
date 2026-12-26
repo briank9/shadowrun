@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies the list of numbers that leads to a property.
+// NAME: XuiPropertyPath_Copy
 struct Array {
     int field;
     int count;

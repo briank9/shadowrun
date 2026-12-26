@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical, 60 bytes)
 // FUNCTION: 0x00b815ff
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the data of an animated property to a given place in the timeline of a menu element.
+// NAME: XuiElement_SetTrack_00b815ff
 extern void* g_ctx;
 struct Sub { int pad; };
 struct Obj { char pad[0xe0]; Sub* sub; };

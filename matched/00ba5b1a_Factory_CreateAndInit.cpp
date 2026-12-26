@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Creates a texture and paints a round colour gradient into it.
+// NAME: XuiGradient_CreateRoundTexture
 struct ITex {
   virtual long __stdcall QueryInterface(void*, void**);
   virtual unsigned long __stdcall AddRef();

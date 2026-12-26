@@ -1,5 +1,7 @@
 // FUNCTION: 00ba3d66
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Rendering] Sets the brush for the next filled shapes and lets it set up its texture and shader; no brush clears the texture.
+// NAME: XuiRenderContext_SetBrush
 struct Handler {
     virtual void v0();
     virtual int Init(void* owner, void* arg);

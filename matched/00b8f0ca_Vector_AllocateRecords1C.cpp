@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets the memory for the points of a figure (28 bytes each); returns 1 when it worked.
+// NAME: XuiFigurePoints_Alloc
 int __stdcall Mem_AllocWithFloatConst(int size);
 
 struct Records {

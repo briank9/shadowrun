@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Closes the file of a font and clears the record.
+// NAME: FontStream_Close
 // Three zero stores come out as xor eax,eax + stosd x3 (edi = pointer), so the tail is a memset of 12 bytes.
 #include <string.h>
 #pragma intrinsic(memset)

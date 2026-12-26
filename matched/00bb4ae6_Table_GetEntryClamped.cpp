@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Reads the space to the left of a glyph from the width table of a font file.
+// NAME: FontFile_GetLeftBearing
 // Table_GetEntryClamped: clamps the index to the entry count, reads a big-endian 16-bit value from the table.
 struct Table {
   char pad_0[0x130];

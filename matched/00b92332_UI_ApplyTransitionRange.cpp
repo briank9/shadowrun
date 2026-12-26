@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the frames of a scene for a change of scenes: "TransTo", "TransFrom", "TransBackTo" or "TransBackFrom", also with the number of the other scene.
+// NAME: XuiScene_PlayTransition
 typedef long HRESULT;
 extern const wchar_t g_fmtNum[];                       // 0xf1614c
 

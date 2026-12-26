@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "PasswordChar" of a multi-line edit field: keeps the character that hides the text and draws the text again.
+// NAME: XuiMultilineEdit_SetPasswordChar
 void __stdcall Free(void*);
 void* __stdcall Allocate(unsigned);
 struct Class {

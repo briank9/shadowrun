@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Places the list of input suggestions below the text cursor and keeps it inside the window.
+// NAME: XuiMultilineEdit_PlaceCandidates
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, RECT* rc);
 

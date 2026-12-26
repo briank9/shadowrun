@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes room for timeline tracks (32 bytes each) from the block of a menu file.
+// NAME: XuiFilePool_AllocTracks
 struct Record {
     unsigned data[8];
 };

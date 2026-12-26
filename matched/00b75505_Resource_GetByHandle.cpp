@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the program object that belongs to a menu handle, or an error.
+// NAME: XuiObject_FromHandle
 struct Obj { char pad[0x20]; void* resource; };
 struct HEntry { unsigned short tag; unsigned char flags; char pad; Obj* obj; int x; };
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00bd98b0)
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Takes one mark for writing off an object of Havok; without marks the object is free again.
+// NAME: hkMultiThreadCheck_UnmarkForWrite
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Mgr {
   int pad0[3];

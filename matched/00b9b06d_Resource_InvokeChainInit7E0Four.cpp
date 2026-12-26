@@ -1,5 +1,7 @@
 // STATUS: MATCH (2-arg twin of 00b891ba under /O1 /Oy- /GS- /Gy)
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sets the text of a control with message 0x7E0.
+// NAME: XuiControlSetTextB
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage {

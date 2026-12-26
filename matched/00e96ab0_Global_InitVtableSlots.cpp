@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Runs once at the start of the program: writes the functions of the loading state (load, unload, update, draw) into its table at 01942ca0.
+// NAME: Init_LoadingStateFunctions
 // Init_StoreFourHandlers01277bc0: dynamic initializer storing four member-function pointers (most general 16-byte
 // representation: the class was incomplete when the pointer type was declared) into a global table.
 class Handler;

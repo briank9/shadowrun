@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Numbers the groups one after another, gives every element the number of its group and hands out the sizes.
+// NAME: hkUnionFind_AssignGroups
 struct Array {
     int* data;
     int size, capacity;

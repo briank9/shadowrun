@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Containers] Hands out the value of a text in a search table; returns 0 when found, else 1.
+// NAME: hkStringMap_Get
 // FUNCTION: 0x00bdb0b0
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

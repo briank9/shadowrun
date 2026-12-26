@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Goes to the tab with the given number without playing the change.
+// NAME: XuiTabScene_Goto
 int __cdecl w__vswprintf(wchar_t* buf, const wchar_t* fmt, ...);
 long __stdcall Resource_InvokeChainInitOneField(void* h, int v);
 

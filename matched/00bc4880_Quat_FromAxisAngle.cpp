@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Makes a rotation from a vector whose direction is the axis and whose length is the angle.
+// NAME: Quat_FromRotationVector
 #include <math.h>
 
 struct Vec3 { float x, y, z; };

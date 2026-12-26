@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the whole fill of a figure: kind, colour or gradient stops, rotation, scale and translation.
+// NAME: XuiFill_Set
 struct Vec2 { float x, y; };
 
 struct Holder {

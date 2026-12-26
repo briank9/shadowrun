@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes a point from the point list of a figure.
+// NAME: XuiFigurePoints_RemoveAt
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 
 struct Entry { int data[7]; };

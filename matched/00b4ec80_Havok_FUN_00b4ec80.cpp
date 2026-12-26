@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Counts the entries of a zero-ended list.
+// NAME: PointerList_Count_00b4ec80
 // Count the non-null pointers at the start of a null-terminated pointer array (this points at the array).
 struct S {
     int first;

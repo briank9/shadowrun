@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets a button binding, or all bindings of the same input, wait until the button is let go.
+// NAME: DirectX_JoystickSwitchBinding_Reset
 struct Target { void NotifyMatching(int p); };
 extern Target* g_target;
 struct JoystickSwitchBinding {

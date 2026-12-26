@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [UI] Returns the property "BlendMode" of a menu element.
+// NAME: XuiElementGetBlendMode
 typedef long HRESULT;
 extern int g_lookupHeap;
 void* __stdcall Lookup_ResolveHandle(void* h, int heap);

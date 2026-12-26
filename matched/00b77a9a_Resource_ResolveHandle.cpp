@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the function of a menu object with a given number in its class or a parent class.
+// NAME: XuiHandle_ResolveMethod_00b77a9a
 // FILLER: J_ (x ? x : x) on the page pointer and the equal-armed barrier branch on h make no code; they keep the page load separate and pick ecx for the handle.
 // FUNCTION: 00b77a9a
 // Resource_ResolveHandle: register-ABI static helper (index in eax, out handle in ebx).

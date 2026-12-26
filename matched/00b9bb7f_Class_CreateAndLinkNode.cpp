@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Puts the mark "end of a group" on the undo list of a multi-line edit field, so that several changes are undone in one step.
+// NAME: XuiMultilineEdit_EndUndoGroup
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);
 extern char g_NodeVtable[];
 

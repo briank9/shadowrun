@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message function of a button: key, mouse button and update of the visual.
+// NAME: XuiButton_OnMessage
 struct Payload { char reserved[12]; unsigned char code; };
 struct Message { int reserved, type, handled, flags; Payload* data; };
 extern int __stdcall HasValue(unsigned);

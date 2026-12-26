@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row that keeps two points at a fixed distance.
+// NAME: hkSolver_BuildStiffSpring
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

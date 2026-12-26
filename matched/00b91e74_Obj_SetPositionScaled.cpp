@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the position of a menu element; it is scaled when the parent resizes by scaling.
+// NAME: XuiElement_SetPosition_00b91e74
 struct Vec3 { float x, y, z; };
 struct Object {
     char reserved[0xc];

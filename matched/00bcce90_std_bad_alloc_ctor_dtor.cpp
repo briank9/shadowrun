@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Asks the device manager for the size of some data, creates a block of that size and has it filled.
+// NAME: DeviceBlock_CreateFrom
 // Create(a,b,c): query size via g_mgr slot 0x50, new Block(size) registers itself (slot 0x48), counters.
 namespace std {
 class exception {

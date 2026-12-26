@@ -1,5 +1,7 @@
 // STATUS: MATCH (no-code self-assigns after a0.add4(linA): ref-form a0.y + linA.y)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a push along one solver row changes another row between the same two bodies; the same as bdcb90.
+// NAME: hk1Lin2AngJacobian_GetNonDiagonal_00bdcd20
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

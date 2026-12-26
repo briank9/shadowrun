@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Hands out a value of a font file, or an error without a file. Probably: whether the file is of the packed kind.
+// NAME: FontFile_GetPackedFlag
 struct Item {
     char pad_0[0x10];
     unsigned value;

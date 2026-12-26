@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates a store with n blocks of equal size, linked as a list of free ones.
+// NAME: XuiFixedPool_Create
 extern void* __stdcall allocate(unsigned);
 struct Array2D {
     char* storage;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Unpacks as much data as input and output allow: head, dictionary, blocks and check sum (zlib).
+// NAME: inflate
 // zlib 1.1.4 inflate.c (whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

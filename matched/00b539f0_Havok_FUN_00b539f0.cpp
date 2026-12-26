@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkSerializedDisplayMarkerList loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkSerializedDisplayMarkerList_FinishLoaded_00b539f0
 extern char g_ref_0;
 struct T {
     void* f_0;

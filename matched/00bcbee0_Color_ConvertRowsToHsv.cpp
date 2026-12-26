@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns all pixels of a 32-bit texture into hue, saturation and brightness.
+// NAME: DXTexture_ConvertToHsv
 typedef unsigned long DWORD;
 typedef unsigned int UINT;
 

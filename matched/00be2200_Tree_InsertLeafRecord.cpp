@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Writes a command in front of the contact commands and then those of the contact itself. Probably: for a conveyor belt or a similar change of the contact.
+// NAME: hkContactModifier_WriteVelocityShift
 struct __declspec(align(16)) Rec { int d[0x18]; };
 struct Node { unsigned short type; char pad_2[0xe]; char data[4]; Node* child; };
 struct Tree { char pad_0[0x12]; unsigned short key; Node* root; };

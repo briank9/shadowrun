@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns *this)
 // FLAGS: /O2 /Gy
+// DOES: [Shared] Copies a record of 13 values.
+// NAME: CopyRecord_00b58f30
 struct Blob {
   float field_0[12];
   unsigned int field_30;

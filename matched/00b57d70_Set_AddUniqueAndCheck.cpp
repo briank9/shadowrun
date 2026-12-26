@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to the list of those that touch nothing and listens for its end; tells whether it was new.
+// NAME: hkDisableEntityCollisionFilter_addEntity
 // Havok: add an entity to a filter/listener list if absent and register the +0x30 listener on it.
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} hkBool(const hkBool& o) : m_bool(o.m_bool) {} };
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] The mouse enters or leaves a control: sends message 0x7D6 so that the control changes its look.
+// NAME: XuiMouse_EnterLeaveUpdate
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

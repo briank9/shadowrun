@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Part of the mass of a body made of triangles: works out the sums for the shadow of a triangle on a plane.
+// NAME: hkInertiaTensorComputer_CompProjectionIntegrals
 // Projection integrals of a triangle for polyhedral mass properties.
 struct FaceIntegrator {
     int A, B, C;

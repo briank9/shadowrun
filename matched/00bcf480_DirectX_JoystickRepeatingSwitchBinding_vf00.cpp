@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a button binding that repeats and, when wanted, frees it.
+// NAME: DirectX_JoystickRepeatingSwitchBinding_Delete
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 struct FramePrimitive {

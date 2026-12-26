@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [UI] Destroys the data of a transition: its two lists and a block of memory.
+// NAME: XuiTransition_dtor
 void __stdcall SafeFree_Object(void* p);
 
 struct DtorA { void DestructFree(int flags); };

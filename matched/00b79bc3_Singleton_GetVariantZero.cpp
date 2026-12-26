@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the standard value 0 for the layout of a list item and builds it at the first use.
+// NAME: XuiDefault_UnsignedZero_00b79bc3
 // Singleton_GetVariantTypeThree: function-local static initialised from a by-value (__stdcall) maker, destroyed atexit.
 struct Variant {
   int v[4];

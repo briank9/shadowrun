@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: The identical-arm test of seg is a no-code knob: its extra use puts seg in ebx and start in the dead slot of code.
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Finds the glyph number of a character in the table of a font file (kinds 0 and 4), or 0.
+// NAME: FontFile_CharToGlyph
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Font {

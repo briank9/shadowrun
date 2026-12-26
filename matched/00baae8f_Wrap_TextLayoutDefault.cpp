@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Draws a whole text in a rectangle with a font and style.
+// NAME: XuiDrawText
 void __stdcall Text_LayoutDrawLocked(int a, int b, int c, int d, int e, int f, float g);
 
 // FUNCTION: 00baae8f

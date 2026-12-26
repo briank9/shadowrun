@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Brings all objects of a file from one Havok version to the next: copies changed ones, removes others and calls the special functions.
+// NAME: hkVersionUtil_updateSimple
 struct Pool {
     char* Alloc(int, int);
     void Free(void*, unsigned, int);

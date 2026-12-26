@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the address of the field in an object that belongs to a property number.
+// NAME: XuiPropertyTable_GetFieldPointer
 struct Entry {
     unsigned flags;
     unsigned id;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Text] Adds a formatted text to a text buffer.
+// NAME: XuiStringBuffer_AppendFormatV
 typedef char* va_list;
 extern "C" int _vscwprintf(const wchar_t*, va_list);
 extern "C" int _vswprintf(wchar_t*, const wchar_t*, va_list);

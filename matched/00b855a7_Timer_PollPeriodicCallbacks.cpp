@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends the timer message to all menu elements whose timers have run out, frees the marked timers and tidies the file store.
+// NAME: XuiTimerRun
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

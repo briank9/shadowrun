@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the middle and size of the box around a list of points.
+// NAME: hkGeometry_CalcCenterAndExtents
 // Havok: centre and extents of the AABB of a point list (hkVector4 points). x87 code.
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

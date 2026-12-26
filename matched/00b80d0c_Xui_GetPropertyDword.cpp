@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property "LineSpacingAdjust" of a text presenter, or 0.
+// NAME: XuiTextPresenter_GetLineSpacing
 extern int DAT_019871f4;
 int __stdcall Lookup_ResolveHandleToValue(unsigned int h, int table);
 

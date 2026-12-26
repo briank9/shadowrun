@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Compression] Tells whether an unpacking stands right behind a flush mark (zlib).
+// NAME: inflateSyncPoint
 
 int __stdcall G_bb3b40(void* q);
 struct Mid_bb07b8 { char pad[0x14]; void* f14; };

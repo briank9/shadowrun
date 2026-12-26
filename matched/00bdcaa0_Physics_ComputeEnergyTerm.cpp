@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how easily two bodies give way along one solver row: turning part and masses, plus a tiny amount.
+// NAME: hk1Lin2AngJacobian_GetDiagonal
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }

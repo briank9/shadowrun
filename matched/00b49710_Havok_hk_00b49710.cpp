@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Files] Forgets a place that pointed to an object and links the others together.
+// NAME: hkPackfileObjectUpdateTracker_RemovePointer_00b49710
 // FUNCTION: 00b49710
 struct B497_Elem {
     int val;

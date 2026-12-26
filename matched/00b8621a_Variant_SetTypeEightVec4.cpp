@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Makes a property value a rotation (type 8) without clearing it first.
+// NAME: XuiValue_InitRotation
 struct Vec4Part {
     void Vec4_Copy(int v);
 };

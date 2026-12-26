@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Replaces the text of an object by its own copy of another one; 0 when memory is short.
+// NAME: XuiString_CopyOwned
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcslen)

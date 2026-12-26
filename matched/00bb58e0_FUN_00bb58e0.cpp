@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Makes an outline thicker: moves its edges outwards and puts the points where the moved edges meet.
+// NAME: GlyphOutline_Embolden
 #include <math.h>
 #include <float.h>
 #pragma intrinsic(sqrt)

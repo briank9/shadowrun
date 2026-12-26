@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Finds the update rule for a class or one of its parents by name.
+// NAME: hkVersionUtil_FindActionForClass
 struct Node {
     const char* GetName();
     Node* GetNext();

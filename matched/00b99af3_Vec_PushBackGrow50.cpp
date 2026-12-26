@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Adds an entry to the list of a text table; the memory grows by 50 entries.
+// NAME: XuiStringTable_Append
 #include <string.h>
 extern void* __stdcall Resize(void*, unsigned);
 struct Vec {

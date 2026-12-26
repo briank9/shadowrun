@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns this (mov eax,ecx up front))
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of a list item: everything zero, both sizes empty.
+// NAME: XuiListItem_ctorDefaults
 // FUNCTION: 00b76e8f
 struct Vec3 { float x, y, z; };
 struct Z8 {

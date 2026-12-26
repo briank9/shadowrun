@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the property table of the menu class "XuiMultilineTextPresenter": colours for selected, composed and converted text (letters and background).
+// NAME: XuiMultilineTextPresenter_GetProperties
 struct Variant;
 Variant* __stdcall GetDefaultColor(int index);   // 0xb9d44b
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Filters a picture with a table of weights; mirrors the picture at its edges.
+// NAME: Image_Convolve
 struct Kernel {
   float* data;
   int width, height;

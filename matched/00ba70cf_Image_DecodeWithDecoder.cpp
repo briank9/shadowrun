@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Image] Decodes a PNG picture from memory to 32-bit pixels and hands out its width and height.
+// NAME: XuiPng_Decode
 #include <setjmp.h>
 
 struct png_struct { jmp_buf jmpbuf; };

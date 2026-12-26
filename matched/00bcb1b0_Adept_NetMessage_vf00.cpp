@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a network message and, when wanted, frees it.
+// NAME: Adept_NetMessage_Delete
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Shows the drawn frame on the screen.
+// NAME: XuiRenderPresent
 struct Dev {
     int Gfx_ForwardWithDeviceRetry(int a, int b, int c);
 };

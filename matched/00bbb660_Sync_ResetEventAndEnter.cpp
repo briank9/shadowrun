@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns the InterlockedIncrement result: eax stays live, so the spin loop uses ecx/edx)
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Core] Takes a lock for writing: stops new readers and waits until the present ones are done.
+// NAME: MultiReadLock_EnterWrite
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* addend, long val);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

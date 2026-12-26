@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Writes a text object to a given place of a list.
+// NAME: XuiStringArray_SetAt
 struct CModuleInfo {
     int a, b, c;
 };

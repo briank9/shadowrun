@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out sin(pi x) / (pi x).
+// NAME: Math_Sinc
 extern "C" double __cdecl sin(double x);
 #pragma intrinsic(sin)
 

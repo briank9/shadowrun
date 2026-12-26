@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Lets a spring pull or push its two bodies, by length and speed.
+// NAME: hkSpringAction_applyAction
 #include <math.h>
 typedef float hkReal;
 static __forceinline hkReal hkMathSqrt(const hkReal r) { return hkReal(::sqrt(r)); }

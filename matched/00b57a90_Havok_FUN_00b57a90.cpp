@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 0x00b57a90
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a filter by groups: nothing touches in the table, the usual answer is yes.
+// NAME: hkGroupCollisionFilter_ctor
 struct hkBase {
     virtual ~hkBase();
     unsigned short m_memSizeAndFlags;

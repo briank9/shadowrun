@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Replaces all points of a figure.
+// NAME: XuiFigure_SetPoints_00b95883
 struct Record { int fields[7]; };
 struct Vector {
     char data[0xc4];

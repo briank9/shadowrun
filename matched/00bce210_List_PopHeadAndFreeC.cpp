@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Frees all nodes of a linked list and makes it empty.
+// NAME: List_Clear_00bce210
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

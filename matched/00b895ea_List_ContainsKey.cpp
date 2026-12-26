@@ -1,5 +1,7 @@
 // STATUS: MATCH (flag sweep: /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether an entry with a given handle is in a chain of menu elements.
+// NAME: XuiElement_ChainContains
 // FUNCTION: 00b895ea
 struct ListNode {
     int key;

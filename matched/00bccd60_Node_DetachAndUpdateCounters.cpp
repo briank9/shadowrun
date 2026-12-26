@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives a block back to the device manager and corrects the counters of blocks and bytes.
+// NAME: DeviceBlock_Release
 struct Mgr {
     virtual void s0();
     virtual void s1();

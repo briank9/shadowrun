@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an object that groups linked elements: every element is a group of its own.
+// NAME: hkUnionFind_ctor
 struct SlotBase {
   int* arr;
 };

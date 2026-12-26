@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Clears a record of six values and sets the fourth one. Its use is not known.
+// NAME: SixValues_InitFourth
 // FUNCTION: 00bb3eb6
 struct hkSix {
     int f0;

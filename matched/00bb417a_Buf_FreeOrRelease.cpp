@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Gives back a piece of a font file that bb40ba handed out.
+// NAME: FontStream_FreeRange
 void __stdcall SafeFree_Object(int p);
 void __stdcall Wrap_VCall24IfValid(int a, int b);
 

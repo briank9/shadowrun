@@ -1,5 +1,7 @@
 // FUNCTION: 00ba5b9d
 // FLAGS: /O1 /Gy /GS-
+// DOES: [Rendering] Draws the outline of a prepared figure in a drawing context; "bad argument" without a context.
+// NAME: XuiStrokeShape
 struct Obj {
     int Draw(void* a2, float f3, void* a4);
 };

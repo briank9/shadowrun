@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns how the step of a slider grows while a key is held: the increase and its time.
+// NAME: XuiSliderGetAccel
 struct PP_00b81dca { int reserved[8]; int first, second; };
 extern int g_propertyId_00b81dca;
 extern PP_00b81dca* __stdcall FindProperty_00b81dca(void* object, int id);

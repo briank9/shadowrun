@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees a list of properties and their values.
+// NAME: XuiPropertyList_Free
 // FUNCTION: 00b98620
 void __stdcall Value_FreeTreeRecursive(int p);
 void __stdcall SafeFree_Object(int p);

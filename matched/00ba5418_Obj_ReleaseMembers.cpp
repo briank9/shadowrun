@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Oy- /Gy
 // STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
+// DOES: [Rendering] Lets go of the texture of a brush with a colour gradient along a line and gives it back to the texture cache.
+// NAME: XuiLinearGradientBrush_FreeResources
 // FUNCTION: 00ba5418
 // FUNCTION: 00ba5418
 struct Ref {

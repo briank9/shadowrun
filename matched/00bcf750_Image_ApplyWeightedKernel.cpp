@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Works out the rows of a picture at a new length: each new value is a weighted sum of old ones, kept from 0 to 1. The result is stored with rows and columns swapped.
+// NAME: Image_ResampleRows
 struct KernelTap { int index; float weight; };
 struct KernelRow { int count; KernelTap* taps; };
 

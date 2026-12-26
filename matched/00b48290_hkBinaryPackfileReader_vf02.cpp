@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b48290
 // STATUS: MATCH (100.0%)
+// DOES: [Files] Reads a whole Havok file: head, section heads, all sections and the references between them.
+// NAME: hkBinaryPackfileReader_loadEntireFile
 struct Header {
     char pad[0x14];
     int m_numSections;

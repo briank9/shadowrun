@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the scaled movement of a mouse axis; the two given limits are not used.
+// NAME: DirectX_MouseAxisBinding_GetRangedValue
 struct DevObj {
     virtual void s0();
     virtual void s1();

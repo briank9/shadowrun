@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Fills a sized font: typeface with one more user, size, style marks and an empty outline.
+// NAME: SizedFont_Init
 #include <string.h>
 #pragma intrinsic(memset)
 struct Face {

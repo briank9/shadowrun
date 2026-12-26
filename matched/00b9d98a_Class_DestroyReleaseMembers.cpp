@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destructor of a multi-line edit field: frees the undo and redo lists, texts, brushes, runs and line starts.
+// NAME: XuiMultilineEdit_dtor
 void __stdcall SafeFree_Object(void* p);
 void __stdcall Ref_AddIfNonNull(void* p);
 

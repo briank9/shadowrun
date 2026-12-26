@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the edges and the pen step of a character of the built-in font engine; virtual function 0F in the vtable 00ff38c0.
+// NAME: XuiBuiltinFontRenderer_GetCharMetrics
 struct Bounds { float left, top, right, bottom, advance; };
 struct Font {
     int getBounds(int, int, float*, float*, float*, float*);

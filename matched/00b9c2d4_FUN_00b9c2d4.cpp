@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Returns the largest number of characters of a multi-line edit field (+0x24).
+// NAME: XuiMultilineEditGetTextLimit
 struct R_b9c2d4 { char pad_0[0x24]; int f24; };
 R_b9c2d4* __stdcall G_b9c2d4(int a, R_b9c2d4* g);
 extern R_b9c2d4* g_b9c2d4;

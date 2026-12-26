@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Compression] Writes a big-endian 16-bit number into the output buffer of the packing (zlib).
+// NAME: putShortMSB
 struct BufWriter { int f0; int f4; char* data; int f0c; int f10; int pos; };
 
 // FUNCTION: 00bb793f

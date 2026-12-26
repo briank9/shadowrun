@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns 1 when the last entry of a list can be seen completely, so that it cannot be scrolled further.
+// NAME: XuiList_IsEndVisible
 struct Rect2 { float x, y, z; };
 struct Pair { float x, y; };
 

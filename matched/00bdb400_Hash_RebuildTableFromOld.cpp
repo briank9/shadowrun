@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives a search table with texts as keys a new number of places and puts all entries in again.
+// NAME: hkStringMap_Resize
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b754;

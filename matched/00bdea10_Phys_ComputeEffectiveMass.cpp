@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how easily two bodies turn along one solver row without a push in a straight line, plus a tiny amount.
+// NAME: hk2AngJacobian_GetDiagonal
 // Havok (FPU hkVector4): inverse effective mass of an angular jacobian pair: sum(ang0^2*invI_A + ang1^2*invI_B) + eps.
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

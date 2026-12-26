@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Window function for the text input: passes the message on to the edit field that has the focus.
+// NAME: XuiEdit_ImeWndProc
 typedef void *HWND;
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcW(HWND, unsigned, unsigned, long);
 struct Window {

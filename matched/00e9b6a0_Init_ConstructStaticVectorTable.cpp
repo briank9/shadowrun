@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Runs once at the start of the program: makes the 512 places of the common store of texts (01957d08) empty.
+// NAME: Init_StringPool
 struct Name {
     unsigned value;
     Name(unsigned);

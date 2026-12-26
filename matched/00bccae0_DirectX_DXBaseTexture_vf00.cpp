@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the common part of a texture object and, when wanted, frees it.
+// NAME: DirectX_DXBaseTexture_Delete
 extern int g_xuiModuleTag;
 extern char CXuiModule_vftable[];
 void __stdcall Mem_FreeOrRelease(void* p, int tag);

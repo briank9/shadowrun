@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Subtracts one pair of vectors from another.
+// NAME: hkVector8_SetSub
 struct V8 {
   float f[8];
   void Sub(const V8& a, const V8& b);

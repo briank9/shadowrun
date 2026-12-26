@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D04)
+// DOES: [Containers] Changes the number of entries of an array of wheels.
+// NAME: hkArray_SetSizeWheels_00b6c2d0
 // hkArray<T>::setSize(n) for a 0xc0-byte T: inline reserve (grow to max(n, 2 * capacity)), then m_size = n.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { int v[48]; };               // sizeof 0xc0

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b57620
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Tells whether two sets of groups may touch, from a table of 32 groups.
+// NAME: hkGroupCollisionFilter_isCollisionEnabledGroups
 struct B576_Filter {
     char pad00[0x30];
     unsigned char m_default;

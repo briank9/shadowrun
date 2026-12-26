@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Counts one reader less of a lock.
+// NAME: MultiReadLock_LeaveRead
 // FUNCTION: 00bbb600
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long volatile* addend, long value);
 

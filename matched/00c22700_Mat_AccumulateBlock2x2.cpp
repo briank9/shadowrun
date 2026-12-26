@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two matrices with 6 x 6 values.
+// NAME: hkMatrix6_SetMul_00c22700
 // Havok hkMatrix6::setMul (2x2 blocks of hkMatrix3).
 struct hkQuadReal { float v[4]; };
 struct hkVector4 { hkQuadReal m_quad;

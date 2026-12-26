@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Gives all transports back and empties their list, guarded for several threads.
+// NAME: XuiTransports_FreeAll
 struct CS;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS*);

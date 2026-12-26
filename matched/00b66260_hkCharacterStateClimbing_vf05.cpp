@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] State "climbing": changes to "in the air" when the ladder ends or the player jumps off, else works out the climbing speed.
+// NAME: hkCharacterStateClimbing_update
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Builds the text an edit field shows: the part from the first visible character on, or the password character for each one.
+// NAME: XuiEdit_UpdateDisplayText
 #include <wchar.h>
 #pragma intrinsic(wcslen)
 

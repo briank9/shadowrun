@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the contents of a Havok array to new memory with the given room and frees the old one unless it belongs to somebody else.
+// NAME: hkArrayUtil_Reserve
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_threadMemoryTls;   // 0x195b754

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Writes the solver command 0x15 with two vectors. Judging by its use: new mass values for both bodies.
+// NAME: hkSolverSchema_SetType15
 extern const double g_k_bdec30;   // .rdata = 1.1920928955078125e-07 (FLT_EPSILON)
 struct V4 {
   float x, y, z, w;

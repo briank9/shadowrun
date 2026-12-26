@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a number after checking that it lies in the allowed range.
+// NAME: XuiEnumProp_SetChecked_00b748bb
 struct Setter {
   char pad_0[4];
   int index;

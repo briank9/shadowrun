@@ -1,5 +1,7 @@
 // STATUS: MATCH (Tn(find.p)+&vec for lea esi; Tn(o) for Touch edi)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Puts an object that is no longer needed into a cache for later use when its kind has a limit that is not reached; returns whether it was kept.
+// NAME: gaia_AICache_Return
 #include <cstddef>
 
 typedef unsigned __int64 KT;

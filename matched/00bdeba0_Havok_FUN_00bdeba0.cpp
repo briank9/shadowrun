@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Marks a solver row as kind 6 and sets its two values.
+// NAME: hkSolverSchema_SetType6
 struct EvKind {
   union {
     float t;

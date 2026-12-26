@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves a menu element; values fixed by anchors stay, and the place is adjusted when the parent has another size than designed.
+// NAME: XuiElement_SetPosition
 struct Vec2 {
     float x, y;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends a transform to a list.
+// NAME: hkArray_PushBackTransform_00b64750
 struct Base {
     char data[0x50];
     void Assign(const Base&);

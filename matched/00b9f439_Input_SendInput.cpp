@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message 0xE of a list of input suggestions: when an entry is pressed, chooses it in the Windows input method and closes the list.
+// NAME: XuiCandidateList_OnNotify
 struct KEYBDIN { unsigned short wVk; unsigned short wScan; unsigned long dwFlags; unsigned long time; unsigned long dwExtraInfo; };
 struct MOUSEIN { long dx; long dy; unsigned long mouseData; unsigned long dwFlags; unsigned long time; unsigned long dwExtraInfo; };
 struct INPUTREC { unsigned long type; union { MOUSEIN mi; KEYBDIN ki; }; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves a box by a matrix and returns the smallest z of its corners.
+// NAME: Box_GetMinZ
 struct Vec3 { float x, y, z; };
 struct Mat;
 struct Box;

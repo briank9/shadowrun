@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Adds up the widths of the letters up to the next place where the line may be broken, or up to the end of the line.
+// NAME: XuiFont_MeasureWord
 struct Glyph { unsigned short id, width; };
 struct Font {
     bool isBreak(wchar_t, wchar_t, int);

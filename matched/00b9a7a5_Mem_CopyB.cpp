@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the value of a property of a loaded element with its kind; texts, vectors and rotations come from the tables of the file.
+// NAME: XuiProperty_GetValue
 struct Sub {
     void Get(void* src, void* dst);
     void Copy(void* src, void* dst, int n);

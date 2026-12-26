@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Ends the drawing of a menu frame and marks the letters of the fonts as no longer in use; ends the scene of the device unless the program does it.
+// NAME: XuiRenderContext_End
 struct Child {
   virtual void __stdcall Slot0();
   virtual void __stdcall Slot1();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Turns a Bezier curve into straight lines: halves it until each piece is flat and passes on the end points.
+// NAME: XuiBezier_Flatten
 struct Bezier {
     float p[8];
 };

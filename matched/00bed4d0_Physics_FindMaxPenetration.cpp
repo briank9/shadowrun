@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Second pass of solving a chain with motors: goes back through the links, finds the motor that exceeds its limit most and stops it there.
+// NAME: hkPoweredChain_FindWorstMotor
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

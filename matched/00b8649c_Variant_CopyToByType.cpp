@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Writes a property value by its type to a stream, highest byte first.
+// NAME: XuiValue_WriteBinary
 struct Buf { int a, b, c; };
 struct Variant;
 typedef long (__stdcall *SaveFn)(int v, Buf* out, int flags);

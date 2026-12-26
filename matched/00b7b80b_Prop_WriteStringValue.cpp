@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00b9b06d
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sends a menu control a message with its new text.
+// NAME: XuiControl_SetText
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct XUIMessage {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a 4-byte value at the end of a growing array.
+// NAME: Vector_PushBackDword_00bd7be0
 // Vec_PushBack: VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 typedef int Ty;
 struct _Nonscalar_ptr_iterator_tag {};

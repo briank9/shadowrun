@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Takes the texture part of an old letter for a new one and gives back what is left over.
+// NAME: XuiFont_ReuseGlyphBlock
 struct Block {
     Block* head;
     int f4;

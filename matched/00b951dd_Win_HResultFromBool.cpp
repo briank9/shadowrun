@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Adds a point to a list of points; error "out of memory" when that fails.
+// NAME: XuiPointList_AddPoint
 struct Vec {
     int PushBackPtrGrow(void* p);
 };

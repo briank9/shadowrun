@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the size of a block from a stream, creates the block and goes on with the data in the stream.
+// NAME: DeviceBlock_Load
 namespace std {
 class exception {
 public:

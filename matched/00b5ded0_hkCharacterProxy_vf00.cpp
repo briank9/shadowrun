@@ -2,6 +2,8 @@
 // hkCharacterProxy deleting-dtor adjustor thunk for the hkPhantomListener base at +0xc:
 // `sub ecx,0xc; jmp ??_G` (00b5e160).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of a hkCharacterProxy called through another base class: moves the pointer back to the start of the object and goes on to the real one.
+// NAME: hkCharacterProxy_dtorThunk_00b5ded0
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
 };

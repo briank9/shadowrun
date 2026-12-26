@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collects both points, an axis and two numbers and passes them on for a solver row. Probably: for a pulley.
+// NAME: hkSolver_BuildPulleyAtom
 struct Vec4 { float x, y, z, w;
   Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Body { Vec4 m0; char pad_10[0x20]; Vec4 m30; };

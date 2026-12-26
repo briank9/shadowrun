@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the description of a property by name in a class and its parent classes.
+// NAME: XuiClass_FindPropertyByName
 // Table_FindWideNameEntry: walk a chain of tables, find the 0x34-byte entry whose name equals the key.
 #include <string.h>
 #pragma intrinsic(wcscmp)

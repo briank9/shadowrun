@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out how much the last samples scatter, leaving out the smallest and largest ones; a rough square root of the variance.
+// NAME: SampleWindow_GetDeviation
 // Real size 572 (TSV 565). The square-root bit trick reuses the dead param slots (trimEnd = |v|, start = bits).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>

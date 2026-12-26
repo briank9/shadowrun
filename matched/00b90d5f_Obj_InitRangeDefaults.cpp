@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Constructor of a slider: range 0 to 100, value 0, step 1.
+// NAME: XuiSlider_ctor
 struct Obj_00b90d5f {
   char pad_0[0x4];
   int f4;

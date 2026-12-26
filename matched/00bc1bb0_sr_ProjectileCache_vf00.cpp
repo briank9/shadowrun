@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // sr::ProjectileCache::vf00: call slot 7 on every object of every map entry's vector, then clear the map.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Empties a cache of spare objects: calls function 7 of every kept object and clears the table.
+// NAME: Connect_NodeCache_Clear
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

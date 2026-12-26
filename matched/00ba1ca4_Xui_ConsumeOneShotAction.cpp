@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] The left mouse button is let go: ends the held press, stops timer 1 and gives the mouse capture back.
+// NAME: XuiMouse_ReleaseControl
 void __stdcall Registry_MarkEntryLocked(int id, int v);
 void Global_ReleaseAndNotify(void);
 

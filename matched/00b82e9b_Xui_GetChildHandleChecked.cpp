@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the visual of a menu control (its first child); an error when it has none.
+// NAME: XuiControlGetVisual
 extern int g_parentType;
 extern int g_childType;
 void* __stdcall CheckType(int, int);

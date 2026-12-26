@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // setRotatedDir in the stock Havok form (broadcast w, setAddMul4, addMul4 vec*vec, dot3 over v[]).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns a body so that it stays upright, with strength and damping.
+// NAME: hkReorientAction_applyAction
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b666a0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Enters a state in the list of character states and gives the old one of that place back.
+// NAME: hkCharacterStateManager_registerState
 struct hkRefObj {
     virtual void scalar_dtor(int flags);
     unsigned short m_memSizeAndFlags;

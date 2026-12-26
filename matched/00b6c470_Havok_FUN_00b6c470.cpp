@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports an array of bytes to the memory statistics, but only when it owns its memory.
+// NAME: hkStatistics_AddArrayOfBytes_00b6c470
 struct Q { int x; int y; int z; };
 struct Obj {
   virtual void s0(); virtual void s1();

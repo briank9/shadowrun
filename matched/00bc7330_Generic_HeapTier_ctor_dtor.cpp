@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Constructor of a tier of the fast heap for blocks of one size: size, number per section and heap; no sections yet.
+// NAME: Generic_HeapTier_ctor
 namespace Generic {
 struct Lst {
   int u0;

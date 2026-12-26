@@ -1,5 +1,7 @@
 // STATUS: MATCH (identity joins J_(x) = x ? x : x on: d.slowMultiplier)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks after solving whether a body moves so slowly that it may come to rest: slows it down, stops it, or starts the count again; replaces broken numbers.
+// NAME: hkSolver_DeactivateBody
 #include <math.h>
 
 namespace hkMath {

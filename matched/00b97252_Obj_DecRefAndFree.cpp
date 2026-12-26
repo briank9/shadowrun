@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Drops one owner of the data of a menu element; the last one frees it with everything below.
+// NAME: XuiNode_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 void __stdcall Obj_Destroy(struct RefObj* o);
 void __stdcall Obj_FreeMem(struct RefObj* o);

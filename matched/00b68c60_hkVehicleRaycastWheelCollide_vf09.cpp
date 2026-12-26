@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (50/50 bytes) agent=g7
 // FUNCTION: 0x00b68c60
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves the box phantom of a car to its present place.
+// NAME: hkVehicleRaycastWheelCollide_updateBeforeCollisionDetection
 struct __declspec(align(16)) Data_b68c60 {
     int x[8];
 };

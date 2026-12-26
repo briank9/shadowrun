@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Reads codes quickly while enough input and output is left (zlib).
+// NAME: inflate_fast
 // zlib 1.1.4 infblock.c inflate_blocks (whole file built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

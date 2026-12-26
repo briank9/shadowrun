@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a solver row for one direction: works out the push that is missing and applies it to both bodies.
+// NAME: hkSolver_SolveLinearRow
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) V4 {
   float x, y, z, w;

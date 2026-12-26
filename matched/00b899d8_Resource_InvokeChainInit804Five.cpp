@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets path, visibility and transitions of an entry of a menu object (message 0x804).
+// NAME: XuiListSetItemNavInfo_00b899d8
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

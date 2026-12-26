@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the length of a timeline to the largest last frame of its animated properties.
+// NAME: XuiTimeline_UpdateLength
 struct Elem {
     char pad_0[0x24];
     int val;

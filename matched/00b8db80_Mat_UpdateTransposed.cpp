@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Works out the matrix of the texture of an image presenter again when its size has changed.
+// NAME: XuiImagePresenter_UpdateMatrix
 // FUNCTION: 00b8db80
 void __stdcall Layout_ComputeFitRect(int a, int b, int c, void* d, void* e);
 void __stdcall D3DXMatrixTranspose(void* out, void* in);

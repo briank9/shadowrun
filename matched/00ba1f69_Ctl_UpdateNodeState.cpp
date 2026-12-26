@@ -1,5 +1,7 @@
 // STATUS: MATCH (helper 00ba1af3 written as the XUI static __stdcall noinline XuiMessage helper: msg arrives in eax)
 // FLAGS: /O1 /GS- /Gy
+// DOES: [UI] The mouse enters or leaves a control: either gives the focus to the control (start option 2) or only updates its look with message 0x7D6.
+// NAME: XuiMouse_OnHover
 int __stdcall Res_GetForHandle(int handle);
 int __stdcall Xui_QueryStoredValue(int h);
 void __stdcall Com_QueryPropertyValue(int h, int* out);

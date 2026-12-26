@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes the first job (128 bytes) out of a queue in a ring.
+// NAME: hkQueue_Dequeue
 struct C128 { int d[0x20]; };
 struct Ring {
     char* base;

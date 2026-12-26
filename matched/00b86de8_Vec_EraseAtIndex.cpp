@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 00b835f9
 // FUNCTION: 00b86de8
 // FLAGS: /O1 /Gy /EHsc /MD
+// DOES: [Files] Removes the transport with a given number from the list and makes the lists smaller.
+// NAME: XuiTransports_RemoveAt
 
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);
 extern "C" void* __stdcall ReallocB83(void* ptr, unsigned int size);

@@ -1,5 +1,7 @@
 // FUNCTION: 00b7c93e
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Constructor of the data of a list with fixed entries: everything zero.
+// NAME: XuiCommonList_ctorDefaults
 struct Obj {
     int f0;
     int f4, f8, fc;

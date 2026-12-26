@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the scaled value of the input a button binding belongs to.
+// NAME: DirectX_JoystickSwitchBinding_GetValue
 struct IfaceJ
 {
     virtual void s0();

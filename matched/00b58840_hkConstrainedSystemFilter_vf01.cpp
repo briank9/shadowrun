@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of a hkConstrainedSystemFilter called through another base class: moves the pointer back to the start of the object and goes on to the real one.
+// NAME: hkConstrainedSystemFilter_dtorThunk_00b58840
 // hkCollisionFilter deleting-dtor adjustor thunk of the +0xc base (hkShapeCollectionFilter): sub ecx,0xc; jmp ??_GhkCollisionFilter (00b588e0).
 class hkReferencedObject {
 public:

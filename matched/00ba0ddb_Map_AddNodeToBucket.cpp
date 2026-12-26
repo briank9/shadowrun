@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Adds a package under a name to the cache; returns 1 when the name is there already.
+// NAME: XuiPackageCache_Add
 void* __stdcall Mem_AllocWithFloatConst(unsigned int size);
 void __stdcall SafeFree_Object(void* p);
 long __stdcall WStr_AssignAlloc(wchar_t** dst, const wchar_t* src);

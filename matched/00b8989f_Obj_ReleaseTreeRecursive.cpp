@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stops the timeline of a menu element and, if asked to, of everything below it that allows it.
+// NAME: XuiElement_StopTimelineTree
 void __stdcall Class_MarkReady(int v);
 
 struct Node {

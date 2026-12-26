@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Creates the box phantom around a car that collects what the wheel rays can hit.
+// NAME: hkVehicleRaycastWheelCollide_init
 // FUNCTION: 00b68760
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a number as a property value.
+// NAME: XuiParse_Float
 typedef long HRESULT;
 extern "C" int __cdecl sscanf(const char* s, const char* fmt, ...);
 void __stdcall Store_FloatOut(void* out, float v);

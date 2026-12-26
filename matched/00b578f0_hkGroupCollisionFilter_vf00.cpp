@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (66/66b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00b578f0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether a body and a part of another shape may touch, by their groups.
+// NAME: hkGroupCollisionFilter_isCollisionEnabledShape
 struct Node_b578f0 {
     char pad0[0xc];
     Node_b578f0* m_parent;

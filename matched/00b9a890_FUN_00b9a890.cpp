@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the 16 bytes (rotation) of a property of a loaded element.
+// NAME: XuiProperty_GetQuaternion
 struct Sub { void Fetch(void* p, void* dst, int n); };
 struct Pool { char pad_0[0x18]; Sub sub; };
 struct Blk { int v[4]; };

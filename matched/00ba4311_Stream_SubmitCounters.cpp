@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Draws the inside of a figure, as a fan or as a list of triangles, and counts it for the statistics.
+// NAME: XuiFigureMesh_DrawFill
 struct Device {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

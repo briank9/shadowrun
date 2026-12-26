@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the place of a text in a search table, or the place behind the end.
 int Str_CompareOrdinal(const char* a, const char* b);
 
 struct StringHash {

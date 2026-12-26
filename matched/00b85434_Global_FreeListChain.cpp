@@ -1,5 +1,7 @@
 // FUNCTION: 00b85434
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Frees all timers of the menus.
+// NAME: XuiTimers_FreeAll
 struct Node {
     unsigned char pad[0x14];
     Node* next;

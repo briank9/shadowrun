@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Starts the fonts again when no font is loaded and the built-in font engine is in use; returns whether it did.
+// NAME: XuiFonts_Restart
 extern int g_1988bd8;                                  // DAT_01988bd8
 extern int* g_1988bdc;                                 // DAT_01988bdc
 extern char g_1988bf0;                                 // DAT_01988bf0

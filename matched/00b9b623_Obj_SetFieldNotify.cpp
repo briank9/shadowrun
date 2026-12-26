@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Shows or hides the text cursor of an edit field, only when it changes.
+// NAME: XuiMultilineEdit_ShowCaret
 void __stdcall Resource_InvokeChainInit12StoreOne(int owner, int value);
 
 struct Obj_SetFieldNotify_O {

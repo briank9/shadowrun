@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Gives a visual the size of its control and places its children anew.
+// NAME: XuiVisual_SetSize
 typedef void* HXUIOBJ;
 typedef long HRESULT;
 HRESULT __stdcall XuiElementGetBounds(HXUIOBJ h, float* pfWidth, float* pfHeight);

@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Oi /Oy- /Gy
+// DOES: [Math] Returns the length of a vector in the plane.
+// NAME: XuiVec2_Length
 // FUNCTION: 00ba2970
 #include <math.h>
 struct Vec2f { float x; float y; };

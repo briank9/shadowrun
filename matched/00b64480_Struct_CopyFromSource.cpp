@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the mass values of a shape.
+// NAME: hkMassProperties_assign_00b64480
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a property value from a text by its type.
+// NAME: XuiParse_ValueByType
 int __cdecl swscanf(const wchar_t* buf, const wchar_t* fmt, ...);
 struct Variant;
 unsigned int __stdcall Parse_BoolWideString(const wchar_t* s, Variant* v);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies all entries of the font list into a new list, guarded for several threads.
+// NAME: XuiFonts_CopyAll
 // Table_CopyEntriesSnapshot: under the table lock, copy every 0x14-byte entry (4 wide strings + a float) into a new
 // array; on failure free the partial array.
 #include <string.h>

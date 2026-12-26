@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a list entry: key, mouse, update of the visual, and its text, picture and check mark, which come from the list.
+// NAME: XuiListItem_OnMessage
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma intrinsic(memset)
 

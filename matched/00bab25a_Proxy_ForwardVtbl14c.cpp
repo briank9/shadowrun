@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Passes the call that draws triangles from memory on to the graphics device.
+// NAME: XuiRenderDevice_DrawPrimitiveUP
 typedef void (__stdcall *VFn14c)(void* self, int a, int b, int c, int d);
 
 struct Proxy {

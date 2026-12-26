@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Message 0x7D6 of a multi-line edit field: lets the parent class and the text cursor handle it with the state of the focus.
+// NAME: XuiMultilineEdit_OnUpdateVisual
 struct Data { int active, value, first, second; };
 struct Event { int pad[2]; int handled; int pad2; Data* data; };
 extern void __stdcall parent(unsigned, unsigned*);

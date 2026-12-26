@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the fill of a figure: standard colour, no texture, scale 1 and no rotation.
+// NAME: XuiFill_ctor
 extern char VT_00ff0f14[];
 extern char VT_00ff0d38[];
 struct Src { int a0; int i4; };

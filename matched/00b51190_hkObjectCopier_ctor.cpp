@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Reflection] Constructor of the object that copies objects from one memory layout to another; notes whether bytes must be swapped.
+// NAME: hkObjectCopier_ctor
 // FUNCTION: 00b51190
 extern void* g_vft;
 struct hkObjectCopier {

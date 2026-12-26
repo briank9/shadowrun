@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Asks the cube texture for the description of one of its levels.
+// NAME: DXCubeTexture_GetLevelDesc
 // Child_InvokeVirtual44: forwards its two arguments to vtable slot 17 (+0x44) of the child object at [this+4] (stdcall virtual)
 struct IChild {
     virtual void __stdcall s0();

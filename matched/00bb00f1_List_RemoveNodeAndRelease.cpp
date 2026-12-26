@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Deletes a font of the built-in font engine; frees the bitmap with the last one; virtual function 0D in the vtable 00ff38c0.
+// NAME: XuiBuiltinFontRenderer_ReleaseFont
 void __stdcall Free(void* p);
 
 struct Nodebaf62f {

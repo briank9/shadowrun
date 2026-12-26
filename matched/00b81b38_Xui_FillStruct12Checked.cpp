@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Fills a record of 12 bytes with the state of the brush of an image element.
+// NAME: XuiImage_GetBrushInfo_00b81b38
 struct Output {
     unsigned size;
     int values[2];

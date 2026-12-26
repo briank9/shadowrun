@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /GS-
+// DOES: [Files] Opens a package file by transport and path, or takes it from the store of open ones.
+// NAME: XuiPackages_Open
 
 struct CritSec { int data[6]; };
 extern CritSec g_netCritSec;

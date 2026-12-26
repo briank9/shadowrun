@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] State "on the ground": changes to jumping, climbing or falling when needed, else works out the walking speed along the ground.
+// NAME: hkCharacterStateOnGround_update
 #include <math.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 

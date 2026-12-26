@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Pastes the text of the clipboard into an edit field; a text the input method is composing is finished first.
+// NAME: XuiMultilineEdit_Paste
 #include <windows.h>
 #pragma intrinsic(wcslen)
 int __stdcall Node_FindAncestorValue(int h);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Returns the object at +0x1C of a file stream with one more owner. Probably: the transport that opened it.
+// NAME: XuiFileStream_GetParent
 struct Obj {
     char pad_0[0x1c];
     void* f1c;

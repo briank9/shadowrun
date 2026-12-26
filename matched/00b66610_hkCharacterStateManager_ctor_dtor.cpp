@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (50/50 bytes) agent=g7
 // FUNCTION: 0x00b66610
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of an empty list of 11 character states.
+// NAME: hkCharacterStateManager_ctor
 struct hkBase_b66610 {
     virtual ~hkBase_b66610();
     short m_4;

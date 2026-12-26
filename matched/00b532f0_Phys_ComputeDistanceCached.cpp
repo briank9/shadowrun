@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the two end points of a spring from points in world space and takes their distance as its length at rest.
+// NAME: hkSpringAction_setPositionsInWorldSpace_00b532f0
 #include <math.h>
 
 struct hkTransform;

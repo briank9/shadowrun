@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds an element by a path of names with backslashes; ".." means the parent.
+// NAME: XuiElementFindByPath
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcslen, wcscmp, wcscpy)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Sends a key to the focused menu element of its player: key message first, and for a key that writes something the character message 0x26; tells whether nobody handled it.
+// NAME: XuiProcessInput
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

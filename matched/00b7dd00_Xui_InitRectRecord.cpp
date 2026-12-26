@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets start, first, last frame and repeat of one animated property.
+// NAME: XuiTrack_SetPlayRange
 // FUNCTION: 00b7dd00
 void __stdcall Xui_InitRectRecord(int* p, int a, int b, int c, int d, int flag)
 {

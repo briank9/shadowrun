@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives the tyre mark of a wheel room for a number of points, all cleared.
+// NAME: hkTyremarksWheel_setNumPoints
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
     void clear() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }

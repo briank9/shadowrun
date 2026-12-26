@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the part of the visual that fits a button: "Press", "PressDisable" and similar while it is pressed, else the usual state.
+// NAME: XuiButton_UpdateVisual
 typedef void* HXUIOBJ;
 struct ButtonState { int byHandle; int value; };
 

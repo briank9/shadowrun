@@ -1,5 +1,7 @@
 // STATUS: MATCH (extern string symbol for the pushed .rdata address)
 // FLAGS: /O1 /Gy
+// DOES: [Image] Chooses what the PNG library does with wrong check sums, for needed and for optional chunks.
+// NAME: png_set_crc_action
 extern "C" const char g_str_f0b108[];
 struct Obj { char pad_0[0x5c]; unsigned flags; };
 extern "C" void __stdcall Fatal00bad(Obj* o, const char* msg);

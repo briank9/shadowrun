@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Returns the points in both bodies at which a constraint holds, by its kind.
+// NAME: hkConstraintUtils_getConstraintPivots
 // Havok hkConstraintUtils::getConstraintPivots.
 struct hkStreamWriter;
 struct hkOstream {

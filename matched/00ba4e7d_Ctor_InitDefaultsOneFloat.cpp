@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of a brush with a colour gradient along a line (kind 3): no texture, unit matrix.
+// NAME: XuiLinearGradientBrush_ctor
 struct Matrix {
   float m[4][4];
   __forceinline void SetIdentity() {

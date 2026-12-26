@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row for one direction at one point of two bodies: turning parts and strength.
+// NAME: hkSolver_BuildLinearRow
 // Havok (FPU hkVector4): builds a 1-linear/2-angular jacobian for a direction through a pivot and stores the
 // inverse effective mass (w of angular[1]) and factor / invEffMass (w of angular[0]).
 struct __declspec(align(16)) hkVector4 {

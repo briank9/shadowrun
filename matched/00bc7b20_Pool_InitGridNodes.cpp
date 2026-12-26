@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets the memory for a section of the fast heap and links all its blocks into the free list.
+// NAME: HeapSection_Init
 struct Arena {
     void* Allocate(int nbytes);
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Draws the picture of an image: a rectangle with the brush, or fits the scene that serves as picture.
+// NAME: XuiImageSource_OnRender
 struct Buf { int a[4]; };
 struct Msg {
     char pad_0[8];

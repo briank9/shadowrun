@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the columns of the motors that are at their limit in the matrix between two chain links.
+// NAME: hkPoweredChain_ClearFixedColumns
 struct hkVector4 {
   float v[4];
   void setZero4() { v[0] = v[1] = v[2] = v[3] = 0.0f; }

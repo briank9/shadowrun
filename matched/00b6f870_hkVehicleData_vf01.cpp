@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b6f870
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Reports the wheel settings of a car to the memory statistics.
+// NAME: hkVehicleData_calcContentStatistics
 struct hkStatisticsCollector {
     virtual void v0();
     virtual void beginObject(const char* name, int type, const void* obj);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Sets up a brush with a colour gradient along a line: gradient texture, no repeating, matrix.
+// NAME: XuiLinearGradientBrush_ApplyWithMatrix
 struct Mat { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
 struct Vec4 { float x, y, z, w; };
 

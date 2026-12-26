@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Puts edges of the letter painter back to the free ones and resets the memory blocks.
+// NAME: RasterEdge_RemoveToPool
 // FUNCTION: 00bb739b
 struct Pool;
 struct Node { int pad[2]; Node* next; void Release(Pool* p); };

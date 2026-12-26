@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates a list with a head (number and size of the entries) and runs a start function on each entry.
+// NAME: XuiItemArray_Create
 struct Array {
     int count;
     int stride;

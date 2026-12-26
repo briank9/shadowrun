@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), pair of ints
 // FLAGS: /O2 /Gy
+// DOES: [Files] Notes a pair of places in a list.
+// NAME: hkRelocationInfo_AddPair_00b52850
 struct PtrPair528 { int a, b; PtrPair528(int x, int y) : a(x), b(y) {} };
 void Buffer_GrowDoubleCopy(void* v, int elemSize);                    // 0xa4dc60
 template<class T> struct hkArray {

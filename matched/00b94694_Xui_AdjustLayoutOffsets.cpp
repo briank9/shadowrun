@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Scrolls the text of an edit field by 5 characters towards its end.
+// NAME: XuiEdit_ScrollRight
 int __stdcall Resource_Get(int h);                    // 0xb89365
 void __cdecl Anim_Update();                           // 0xb911f3
 struct Cur {

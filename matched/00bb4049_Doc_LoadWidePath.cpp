@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Opens a font file or packed file for the font engine and notes its size.
+// NAME: FontStream_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct Buffer {

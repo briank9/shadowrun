@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Stores or clears the pressed menu element of a player.
+// NAME: XuiPress_SetElement_00b8082e
 int __stdcall FUN_00b75ba6(int);
 void __stdcall Global_ReleaseIfSet();
 

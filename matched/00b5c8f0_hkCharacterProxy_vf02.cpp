@@ -1,6 +1,8 @@
 // STATUS: MATCH (hkCharacterProxy::updateManifold)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Updates the list of contacts of a character from the points at the start and those found on the way, and listens to the bodies it touches.
+// NAME: hkCharacterProxy_updateManifold
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;

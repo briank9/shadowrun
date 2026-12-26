@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] When a constraint joins two bodies: finds their contact agent and lets the filter decide anew.
+// NAME: hkConstrainedSystemFilter_constraintAddedCallback
 struct Inner { virtual void v0(); virtual void v1(); virtual void v2(); virtual int v3(); };
 struct Sub { int x; }; struct Body { char pad[0x10]; Sub sub; };
 struct Input { char pad00[0x0c]; Inner* m_0c; int m_10; Body* m_14; Body* m_18; };

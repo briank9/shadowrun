@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Returns the speed of a car in kilometres per hour.
+// NAME: hkVehicleInstance_calcKMPH
 #include <math.h>
 struct Vec4 { float x, y, z, w; };
 struct Body {

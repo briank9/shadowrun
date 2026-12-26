@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row for a motor that moves a body along an axis to a target, or skips a result value when it is off.
+// NAME: hkSolver_BuildLinMotorAtom
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Stock Havok form. Per-site copies setMul4A/add3A, unused const float& refs and `x.y = x.y` are no-code x87 operand order knobs.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a friction row for turning: the push never gets larger than allowed.
+// NAME: hkSolver_SolveAngularFriction
 #include <math.h>
 #pragma intrinsic(fabs)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

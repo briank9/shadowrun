@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads the picture of an image from a path: a menu scene when the file name ends in ".xu" and a letter, otherwise a texture.
+// NAME: XuiImageSource_Load
 #include <wchar.h>
 #pragma intrinsic(wcslen)
 typedef long HRESULT;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends a mouse message to the element that holds the mouse, else to the topmost control under the point; children come before their parent.
+// NAME: XuiMouse_Dispatch
 struct Node { int h; char pad_4[0x20]; Node* next; };
 struct Holder { char pad_0[0x1c]; Node* first; };
 struct Pair { char pad_0[0xc]; int a; int b; float pos[3]; };

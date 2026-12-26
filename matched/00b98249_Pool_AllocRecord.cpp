@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Takes room for a list of properties (16 bytes each, with a head of 8 bytes) from the block of a menu file.
+// NAME: XuiFilePool_AllocProperties
 struct Record {
     int count, stride;
     char data[1];

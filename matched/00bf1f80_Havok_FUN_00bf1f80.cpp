@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks solver rows as kind 0x13 and sets two values and a number. Probably: friction of a contact in two directions.
+// NAME: hkSolverSchema_SetType13
 struct Sy {
   union { float f0; unsigned char tag; };             // +0x00
   char pad_4[0x5c];

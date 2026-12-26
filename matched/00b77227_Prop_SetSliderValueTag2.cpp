@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00b7712c
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "Value" of a slider: takes a whole number (type 2) and keeps it in the range.
+// NAME: XuiSlider_SetPropValue
 // FUNCTION: 00b77227
 int __stdcall Resource_GetByHandle(int h, int* out);
 struct Res7712 { void FwdTypeTwo(int v); };

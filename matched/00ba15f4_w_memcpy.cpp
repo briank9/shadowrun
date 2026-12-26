@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Copies bytes from a stream in memory, at most what is left; hands out how many.
+// NAME: XuiMemoryStream_Read
 // w_memcpy: copies min(cap, vt[5]()) bytes from a stream buffer at pos, advances pos, reports the count.
 extern "C" void* memcpy(void* d, const void* s, unsigned n);
 

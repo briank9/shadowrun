@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds a property of a menu class by the number of steps up to a parent class and its place there.
+// NAME: XuiClass_GetPropertyByLevel
 struct Item { char data[0x34]; };
 struct Node;
 extern int __stdcall Entries(Node *, Item **, unsigned *);

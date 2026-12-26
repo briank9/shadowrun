@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the background brush for selected (1), composed (3) or converted (5) text, from the text presenter or the usual ones of the field.
+// NAME: XuiMultilineEdit_GetBrush
 
 struct XuiSlotObj {
     int Obj_GetOrCreateSlot(int kind);

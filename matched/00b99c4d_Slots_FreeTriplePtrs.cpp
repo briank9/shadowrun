@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees an entry of a text table with its name and text.
+// NAME: XuiStringTable_FreeEntry
 extern void __stdcall SafeFree_Object(void*);
 struct Slot { void* first; void* second; };
 struct Slots {

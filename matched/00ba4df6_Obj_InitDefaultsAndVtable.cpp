@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of a texture brush (kind 2): no texture, unit matrix.
+// NAME: XuiTextureBrush_ctor
 extern const void* g_vtable[];
 struct Obj {
     const void** volatile vtable;

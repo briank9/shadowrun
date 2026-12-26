@@ -1,5 +1,7 @@
 // STATUS: 100.0% MATCH (int return with /O1 /Gy emits shl eax,2 and xor eax,eax; inc eax)
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Removes a number of entries (4 bytes each) from a list; 0 when the range does not exist.
+// NAME: XuiDwordArray_EraseRange_00b8f1ae
 extern "C" void* memmove(void*, const void*, unsigned int);
 struct IntArr {
   int* data;

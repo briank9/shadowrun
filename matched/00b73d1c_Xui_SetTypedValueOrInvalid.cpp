@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Menu property setter: takes a whole number (type 3), stores it in the element and tells it.
+// NAME: XuiElement_SetPropNumber_00b73d1c
 // 52-byte typed setter; tag 3 resolves handle and stores field, else invalid-arg HRESULT.
 typedef unsigned int undefined4;
 int __stdcall Handle_ResolveOrZero(undefined4 h);

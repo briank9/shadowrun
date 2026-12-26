@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Hands out the texture of a cache entry with one more owner and, when wanted, its description (28 bytes).
+// NAME: XuiTextureCache_GetEntryTexture
 extern "C" void* memcpy(void* d, const void* s, unsigned n);
 #pragma intrinsic(memcpy)
 struct Obj3 {

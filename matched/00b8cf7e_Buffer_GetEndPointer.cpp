@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Returns the text an edit field shows (it lies behind the real text in the same memory), or 0.
+// NAME: XuiEdit_GetDisplayText
 struct Buffer_GetEndPointer_Obj {
     char pad_0[0x5c];
     int field_5c;

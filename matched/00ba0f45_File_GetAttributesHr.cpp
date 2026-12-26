@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Hands out the attributes, times and size of a file on the disk.
+// NAME: XuiFileTransport_GetInfo
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExW(const wchar_t*, int, void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern long __stdcall resolvePath(const wchar_t**, const wchar_t*);

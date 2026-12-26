@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a turn along one solver row changes the next row of a chain, through the body they share.
+// NAME: hk2AngJacobian_GetChainNonDiagonal
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void SetMul(const Vec4& a, const Vec4& b) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an array of a fixed number of 4-byte values.
+// NAME: DwordArray_ctor_00bc33d0
 extern void __stdcall Free(void*, unsigned);
 struct Pool;
 extern Pool pool;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Finds the smallest free texture part that is wide enough for a letter and splits it when it is larger.
+// NAME: XuiFont_AllocBlock
 struct Node {
     int owner_0;
     int pad_4;

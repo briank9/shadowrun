@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkCharacterContext and frees its memory if asked to.
+// NAME: hkCharacterContext_DeletingDestructor_00b659a0
 // hkOArchive::vf00: scalar deleting destructor of an hkReferencedObject subclass holding a reference at +8:
 // own vptr, removeReference() on it, then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

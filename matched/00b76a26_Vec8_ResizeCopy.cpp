@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Changes the number of stops of a gradient, copies the present ones and marks the owner as changed.
+// NAME: XuiGradient_ResizeStops
 struct Pair {
     int a, b;
     static void* __stdcall operator new[](unsigned);

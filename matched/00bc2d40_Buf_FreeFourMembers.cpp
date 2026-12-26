@@ -1,5 +1,7 @@
 // FUNCTION: 00bc2d40 ??1FourBufs@@QAE@XZ
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Containers] Destructor of a sorter: frees its four arrays.
+// NAME: RadixSort_dtor
 
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,6 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 81.1% all 73 own bytes identical; Ghidra size also covers png_check_sig)
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Compares some bytes with the signature of a PNG file.
 // libpng 1.0.5 (game build: PNG_NO_STDIO, no text/bKGD/..., one shared error string), next to zlib 1.1.4
 #include <setjmp.h>
 typedef unsigned char Byte;

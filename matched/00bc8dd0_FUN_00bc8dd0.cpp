@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Copies a sample of a rotation.
+// NAME: QuatSample_Copy
 struct S73 {
   float f[8];                                          // +0x00
   float g;                                             // +0x20

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Removes the key and the value (8 bytes) with a given number and makes the lists smaller.
+// NAME: XuiStringMap8_RemoveAt
 struct Str {
   wchar_t* p;
   int cap;

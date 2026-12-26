@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Prepares the reading of PNG rows once and brings the picture data up to date with the chosen changes.
+// NAME: png_read_update_info
 struct Image {
   char pad_0[0x5c];
   unsigned char flags_5c;

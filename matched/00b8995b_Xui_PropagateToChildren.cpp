@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Plays the timeline of a menu element and, if asked to, of everything below it that allows it, visuals excepted.
+// NAME: XuiElement_PlayTimelineTree
 extern void __stdcall InitCurve(void *, int, int, int, int, int);
 extern int __stdcall GetType(int);
 extern int __stdcall CheckOwner(int, int);

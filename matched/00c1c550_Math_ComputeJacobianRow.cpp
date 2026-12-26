@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the speed of two bodies against each other in the directions of a constraint, from their turning and straight speeds.
+// NAME: hkSolver_CalcPointVelocity
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

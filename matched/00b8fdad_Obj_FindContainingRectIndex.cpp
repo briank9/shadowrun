@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the point of a figure that is no more than 3 units away from a position, or -1.
+// NAME: XuiFigurePoints_HitTest
 struct Rect {
     float left, top, right, bottom;
     int Contains(const Rect&);

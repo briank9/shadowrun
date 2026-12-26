@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oi
+// DOES: [UI] Gives a text object its own copy of another text; 0 when memory is short.
+// NAME: XuiString_Set
 extern "C" unsigned __cdecl wcslen(const wchar_t*);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 extern void* __stdcall allocate(unsigned);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Draws a debug arrow from a point in a direction, with every receiver.
+// NAME: hkDebugDisplay_displayArrow
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
 };

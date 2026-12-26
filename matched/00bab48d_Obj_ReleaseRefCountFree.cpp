@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Rendering] Drops one owner of the device object of the menu drawing; the last one frees it.
+// NAME: XuiRenderDevice_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 void __stdcall SafeFree_Object(void* p);
 void __stdcall Dtor_Helper(void* p);

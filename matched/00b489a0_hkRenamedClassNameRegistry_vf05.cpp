@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Reflection] Adds all entries of another list of classes by name.
+// NAME: hkClassNameRegistry_merge
 struct hkStringMap {
     int getStartIndex() const;
     int getNextIndex(int idx) const;

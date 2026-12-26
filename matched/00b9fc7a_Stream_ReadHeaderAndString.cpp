@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Reads one entry of the table of a menu package: size, place and name, all big-endian; reports a damaged file when it is too short.
+// NAME: XuiPackage_ReadEntry
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)

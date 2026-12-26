@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x31 of a multi-line edit field: when the left button is let go, stops the selection timer and gives the mouse capture back.
+// NAME: XuiMultilineEdit_OnMouseUp
 struct Ev_00b9be48 {
   char pad_0[0x8];
   int f8;

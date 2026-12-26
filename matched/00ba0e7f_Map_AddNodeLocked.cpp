@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Adds a package to the cache, under the lock.
+// NAME: XuiPackageCache_AddLocked
 struct MapObj {
   int AddNode(int a, int b);
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (callee is a thiscall member on p; FLAGS /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets the brush of a drawing context; "bad argument" without a context.
+// NAME: XuiSetBrush
 struct HandlerObj { int __thiscall Obj_SetHandlerAndInit(int a, int b); };
 
 // FUNCTION: 00ba4875

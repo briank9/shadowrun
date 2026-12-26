@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of the common part of a controller: no values, active.
+// NAME: DirectX_Controller_ctor
 // FUNCTION: 00bcdcf0
 namespace DirectX {
 struct Controller {

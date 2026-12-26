@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes a large array entry by putting the last one in its place.
+// NAME: hkArray_EraseSwap64_00b5d7c0
 struct Blob {
   float field_0[12];
   unsigned int field_30;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // w__wcslwr: stdcall wrapper. Lowercases with _wcslwr, then turns every backslash into a forward slash. Returns 0.
 // FLAGS: /O1 /Gy
+// DOES: [Files] Makes a path lower-case and turns backslashes into slashes.
+// NAME: XuiPath_Normalize
 wchar_t* __cdecl _wcslwr(wchar_t* s);
 
 // FUNCTION: 00b9fd95

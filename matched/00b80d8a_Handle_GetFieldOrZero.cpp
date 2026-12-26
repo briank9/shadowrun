@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the path of the scene a navigation button leads to, or 0.
+// NAME: XuiNavButton_GetPressPath
 extern int DAT_019871e0;
 int __stdcall Lookup_ResolveHandleToValue(unsigned int h, int table);
 

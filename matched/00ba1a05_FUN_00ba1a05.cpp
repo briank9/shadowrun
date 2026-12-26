@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Creates a second stream over the same memory with its own read position.
+// NAME: XuiMemoryStream_Clone
 struct Src18 { char pad0[4]; int b4; int b8; char pad1[8]; int b14; };
 struct T18 {
     static void* __stdcall operator new(unsigned int);

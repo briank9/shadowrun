@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Fills an undo record for deleted text: copies the characters and remembers the cursor and the selection.
+// NAME: XuiUndoDelete_Init
 void* __stdcall allocate(unsigned);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 struct Source {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves a list by a number of rows: the chosen entry in the paging modes 2 and 3, otherwise the topmost visible entry.
+// NAME: XuiList_ScrollBy
 unsigned __stdcall getHandle(unsigned);
 int __stdcall getPosition(unsigned);
 void __stdcall setPosition(unsigned, int);

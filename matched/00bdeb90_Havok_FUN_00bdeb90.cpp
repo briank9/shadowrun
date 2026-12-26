@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Marks a solver row as kind 5 (one direction between two points).
+// NAME: hkSolverSchema_SetType5
 // Havok x87 member: float at +0 gets a double epsilon added, then the byte at +0 is set to a tag (ret 4 = 1 stack arg).
 struct HkTagged {
     union {

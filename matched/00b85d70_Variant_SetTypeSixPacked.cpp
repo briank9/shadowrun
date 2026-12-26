@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Stores a colour (type 6), given as four bytes, as a property value.
+// NAME: XuiValue_SetColorBytes
 void __stdcall Variant_ResetHandle(int* p);
 
 // FUNCTION: 00b85d70

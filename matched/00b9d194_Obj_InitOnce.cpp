@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets an edit field ready for text composed by an input method: deletes the selection, makes the brushes and keeps a copy of the text.
+// NAME: XuiMultilineEdit_BeginComposition
 void* __stdcall Mem_AllocWithFloatConst(int size);
 void __stdcall SafeFree_Object(void* p);
 int __stdcall Com_CreateObjectWithRef(void* clsid, void** out);

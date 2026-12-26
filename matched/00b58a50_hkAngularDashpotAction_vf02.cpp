@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Damps the turning between two bodies towards a wanted relative rotation.
+// NAME: hkAngularDashpotAction_applyAction
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;

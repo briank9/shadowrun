@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads a skin file: every object with an "Id" becomes a visual under prefix and name, with its translated texts.
+// NAME: XuiLoadVisuals
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
 extern "C" unsigned int __cdecl wcslen(const wchar_t*);
 extern "C" wchar_t* __cdecl wcscpy(wchar_t*, const wchar_t*);

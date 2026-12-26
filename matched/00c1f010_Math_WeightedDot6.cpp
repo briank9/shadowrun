@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a push along one solver row changes another row through one body.
+// NAME: hk1Lin1AngJacobian_GetNonDiagonal
 struct hkSimdReal {
   float r;
   hkSimdReal(float f) : r(f) {}

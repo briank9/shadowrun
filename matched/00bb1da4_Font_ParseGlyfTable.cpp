@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Reads the directory of a TrueType file and notes where the outline table ("glyf") starts and which table comes last.
+// NAME: FontFile_FindOutlines
 
 extern "C" int __cdecl strncmp(const char*, const char*, unsigned int);   // 0x98922c
 

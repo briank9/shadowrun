@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Destroys the common part of a trace stream of Havok and, when wanted, frees it.
+// NAME: hkSingleton_hkTraceStream_Delete
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

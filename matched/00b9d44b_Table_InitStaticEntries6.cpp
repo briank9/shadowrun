@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns one of the six standard colours as a property value and builds the table at the first call.
+// NAME: XuiMultilineTextPresenter_GetDefaultColor
 struct Variant;
 extern void __stdcall Init(Variant *);
 struct Variant {

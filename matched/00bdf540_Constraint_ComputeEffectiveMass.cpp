@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a solver row that holds the turning of two bodies about an axis, with limits, and moves the write position on.
+// NAME: hkSolver_BuildAngularFrictionRow
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }

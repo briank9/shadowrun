@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Sets up a brush with a round colour gradient with its own matrix.
+// NAME: XuiRadialGradientBrush_Apply
 struct Fwd_00ba418e {
     virtual void v0();
     virtual void v1();

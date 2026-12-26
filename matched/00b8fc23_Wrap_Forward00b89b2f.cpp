@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Works out the box of an element again from its width and height.
+// NAME: XuiElement_CacheRect
 void __stdcall Obj_CacheRectAndDerive(float a, float b);
 
 struct Obj {

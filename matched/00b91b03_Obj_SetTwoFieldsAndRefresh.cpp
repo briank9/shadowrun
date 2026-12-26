@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets two values of an edit field (+0x48 and +0x44) and shows the text again. What they mean is not known.
+// NAME: XuiEdit_SetValues44And48
 typedef long HRESULT;
 HRESULT __stdcall Resource_GetByHandle(void* h, void** out);
 

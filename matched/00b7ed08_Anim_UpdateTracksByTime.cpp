@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves a timeline on by a time step: updates all properties, carries out the commands of named frames (stop, jump, ...) and sends messages at its start and end.
+// NAME: XuiTimeline_Advance
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 

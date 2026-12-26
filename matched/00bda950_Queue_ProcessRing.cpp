@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Takes the next job for a kind of thread from the first of its queues that has one; the job goes back when only a part of it was taken. Returns 1 when all are empty.
+// NAME: hkJobQueue_FindNextJob
 // Havok hkJobQueue: pop the next job from the first non-empty queue of a queue-selection list,
 // hand it to the pop callback, put it back in front if the callback says so.
 struct __declspec(align(16)) JobQueueEntry { int d[32]; };

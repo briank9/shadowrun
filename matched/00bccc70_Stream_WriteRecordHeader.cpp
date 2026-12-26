@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads a level of a volume texture from a stream into locked memory; skips the description.
+// NAME: VolumeTexture_ReadLevel
 struct Stream {
     virtual void s0();
     virtual void s1();

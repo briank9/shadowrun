@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Corrects the class pointers in all named objects that an object contains.
+// NAME: hkVersionUtil_updateVariantClassPointers
 class hkClass;
 struct hkClassMember {
     enum Type { TYPE_ARRAY = 22, TYPE_STRUCT = 25, TYPE_SIMPLEARRAY = 26, TYPE_VARIANT = 28 };

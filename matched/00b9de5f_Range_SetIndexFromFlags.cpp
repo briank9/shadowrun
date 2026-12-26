@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Moves the text cursor to the start of the line, or of the text with the Control key; Shift selects.
+// NAME: XuiMultilineEdit_Home
 void __stdcall Array_FindUpperBoundIndex(void* arr, unsigned* out);
 
 struct Range {

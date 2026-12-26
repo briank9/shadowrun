@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Switches an edit field to several lines (then it can only be read) or back, and changes the text style.
+// NAME: XuiEdit_SetMultiline
 extern unsigned __stdcall GetStyle(void *);
 extern void __stdcall SetStyle(void *, unsigned);
 struct Control {

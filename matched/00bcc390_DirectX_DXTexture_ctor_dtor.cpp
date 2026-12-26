@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destructor of a texture object: gives its texture back to the texture manager.
+// NAME: DirectX_DXTexture_dtor
 // DirectX::DXTexture::~DXTexture: if the D3D texture (+4) is attached, query its info (slot 3) and detach (slot 2),
 // then hand it to the global renderer's release (slot 54) and clear it; base DeferredDeleteable dtor runs last.
 struct Info { int b[8]; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Divides a vector with two parts by a number.
+// NAME: XuiVec2_Divide
 struct Vec2 {
     float x;
     float y;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a visual: takes over the size of its control and answers questions for its file path and skin prefix.
+// NAME: XuiVisual_OnMessage
 typedef void* HXUIOBJ;
 typedef long HRESULT;
 

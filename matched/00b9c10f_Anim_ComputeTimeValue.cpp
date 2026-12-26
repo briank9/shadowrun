@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Works out the size an upright list of input suggestions needs for a number of entries; 0 when the list is not upright.
+// NAME: XuiCandidateList_GetSizeVertical
 struct Layout {
     char pad[0x20];
     float width, height;

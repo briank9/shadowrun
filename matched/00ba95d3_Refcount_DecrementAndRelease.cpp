@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Drops one user of a font and deletes the fonts that nobody needs any more.
+// NAME: XuiReleaseFont
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void Queue_DrainAndFreeLocked(void);
 

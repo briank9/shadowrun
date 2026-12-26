@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the width of the largest level of a texture, or -1 without a texture.
+// NAME: DXBaseTexture_GetWidth
 struct Obj {
     virtual void s0();
     virtual void s1();

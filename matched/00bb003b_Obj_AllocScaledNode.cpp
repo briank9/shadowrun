@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Creates a font of the built-in font engine from a typeface, a size in points and style marks; virtual function 0C in the vtable 00ff38c0.
+// NAME: XuiBuiltinFontRenderer_CreateFont
 // thiscall (ret 0x14): allocate a zeroed 0x34-byte node, load it at size*scale/72, push it on the list at +0x1c,
 // then run the list update; on failure unlink + release, free and return the HRESULT.
 #include <string.h>

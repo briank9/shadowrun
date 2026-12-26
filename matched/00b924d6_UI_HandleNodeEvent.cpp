@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a transition: at the end of its timeline takes the scene out again, restores its properties and removes itself.
+// NAME: XuiTransition_OnMessage
 
 struct XUIMessage {
     unsigned cbSize;

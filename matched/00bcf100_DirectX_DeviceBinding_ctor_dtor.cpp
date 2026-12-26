@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor of a button binding; removes it from the list of the input object.
+// NAME: DirectX_DeviceSwitchBinding_dtor
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

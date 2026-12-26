@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Constructor of a tracked angle with its start value, time and four limits.
+// NAME: AngleTrack_ctor
 struct Member50 {
     int d[5];
     Member50(int n, float f);

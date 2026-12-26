@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Destroys a dice object with a lock and, when wanted, frees it.
+// NAME: ThreadsafeDice_Delete
 // FUNCTION: 00bc4540
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 void __stdcall Free(void* p, int tag); extern int g_tag;

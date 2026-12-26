@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Passes the call that sets constants of the vertex shader on to the graphics device.
+// NAME: XuiRenderDevice_SetVertexShaderConstants
 // FUNCTION: 00bab0ea
 struct Outer { char pad_0[0xc]; void* sub; };
 struct Inner {

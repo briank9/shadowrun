@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Switches a tab scene to its present tab: plays the frames of the change, tells the old tab, hides it and shows and focuses the new one.
+// NAME: XuiTabScene_Switch
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

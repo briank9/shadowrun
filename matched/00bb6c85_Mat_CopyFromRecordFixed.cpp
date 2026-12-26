@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Turns a matrix of floats into one with fixed-point numbers.
+// NAME: FixedMatrix_FromFloat
 void __stdcall Math_ConvertFloatBitsToFixed(void* dst, int bits, const void* src, int n);
 struct Rec {
   char pad_0[0x18];

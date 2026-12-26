@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how many bits a pixel takes in a Direct3D picture format.
+// NAME: D3DFormat_GetBitsPerPixel
 // FUNCTION: 00bcc880
 int Texture_FourCCToBlockSize(unsigned format) {
     switch (format) {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Splits a cubic Bezier curve in the middle into two halves.
+// NAME: XuiBezier_Split
 
 struct Pt {
     float x, y;

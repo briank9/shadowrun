@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out drag and lift of the air for a car, and an extra gravity.
+// NAME: hkVehicleDefaultAerodynamics_calcAerodynamics
 // hkpVehicleDefaultAerodynamics::calcAerodynamics (Havok 4.5), stock FPU hkVector4 forms.
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

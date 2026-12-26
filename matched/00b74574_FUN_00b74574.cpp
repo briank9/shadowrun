@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [UI] Sets a 4x4 matrix to no change.
+// NAME: XuiMatrix_SetIdentity
 struct Mat4 {
     float f00;
     float f04;

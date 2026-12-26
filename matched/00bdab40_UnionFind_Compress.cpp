@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00bdab40
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Lets every element point directly at the first one of its group.
+// NAME: hkUnionFind_CollapseTree
 struct UnionFind {
     int** arr;
     int count;

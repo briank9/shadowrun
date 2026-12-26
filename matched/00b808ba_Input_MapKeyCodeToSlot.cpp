@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Turns a key into a direction of the menu navigation: 1 left, 2 right, 3 up, 4 down, 5/6 page up/down, 7 tab, 0 none; keyboard keys only when that is allowed.
+// NAME: XuiInput_KeyToDirection
 extern unsigned g_inputFlags;   // DAT_01987298
 
 // FUNCTION: 00b808ba

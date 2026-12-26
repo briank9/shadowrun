@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Looks up a member of an object by its name and hands out the access to it.
+// NAME: hkClassAccessor_GetMember
 struct Entry { char pad_0[0x12]; unsigned short off; };
 struct Table { Entry* FindEntryByNameB(int name); };
 struct Holder { Table* GetField4(); };

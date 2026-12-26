@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Inserts a 16-bit key with its value into a sorted tree when the key is not there yet.
+// NAME: Map_InsertShort_00bd7070
 // std::map<unsigned short, int>::insert(const value_type&) (VS2005 _Tree::insert, real <xtree>)
 #define _SECURE_SCL 0
 #include <map>

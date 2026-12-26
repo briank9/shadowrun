@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the mass values of a shape for a wanted mass.
+// NAME: hkInertiaTensorComputer_computeShapeVolumeMassProperties
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void setZero4() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; }

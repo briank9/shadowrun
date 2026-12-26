@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Sets which colour channels are drawn; no setting means all of them.
+// NAME: XuiRenderContext_ApplyColorWrite
 struct Render_Inner;
 
 struct Render_Inner {

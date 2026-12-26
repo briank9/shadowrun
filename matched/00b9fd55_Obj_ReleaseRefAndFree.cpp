@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Takes a user off an open menu package; after the last one it is thrown out of the cache at once or gets a time limit of 5 seconds.
+// NAME: XuiPackage_ReleaseUser
 // FUNCTION: 00b9fd55 ?ReleaseRefAndFree@RefObj@@QAEXD@Z
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

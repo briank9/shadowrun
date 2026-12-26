@@ -1,5 +1,7 @@
 // FUNCTION: 00b78565
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Returns the standard value 0x10 of the property "TextStyle" and builds it at the first use.
+// NAME: XuiDefault_TextStyle
 extern void __stdcall InitVar(void* p, int v);
 struct Variant {
     int d[4];

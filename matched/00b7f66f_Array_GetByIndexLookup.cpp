@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the value of a text key, or 0.
+// NAME: XuiStringMap_Get
 // FUNCTION: 00b7f66f
 struct Arr2 {
     int pad;

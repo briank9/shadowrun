@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Constructor of a cache of spare objects: creates its table of limits and its table of kept objects.
+// NAME: Connect_NodeCache_ctor
 // Connect::NodeCache constructor: vptr, then new std::set<> (game allocator) at +4 and +8.
 #define _SECURE_SCL 0
 #include <set>

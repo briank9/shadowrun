@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Callee stood in by an in-file __declspec(noinline) body so cl knows ecx survives the call.
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns 1 when the focused entry is the first visible one of a list.
+// NAME: XuiList_IsFocusOnFirst
 struct Check {
     char pad_0[0x74];
     int f74;

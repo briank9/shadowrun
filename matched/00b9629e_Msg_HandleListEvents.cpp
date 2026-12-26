@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a list that keeps its own entries: number, inserting, deleting, text, picture, check mark and enabled state.
+// NAME: XuiCommonList_OnMessage
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

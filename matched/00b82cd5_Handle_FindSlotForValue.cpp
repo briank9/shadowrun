@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Tells whether a menu element or anything below it has the focus of any player.
+// NAME: XuiElementTreeHasFocus
 extern int g_current;
 int __stdcall ReadSlot(unsigned char);
 int __stdcall GetHandle(void*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of the bitmap of a drawing surface and frees the surface.
+// NAME: FontSurface_Destroy
 void __stdcall Buffer_ReleaseRefOrFree(int v);
 void __stdcall SafeFree_Object(void* p);
 // FUNCTION: 00bb3068

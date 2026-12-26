@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Frees the value of a property of a loaded element: a list, a memory block, a shared table or a normal value.
+// NAME: XuiProperty_Free
 struct Object { void release_00b97136(); };
 struct Array {
     int count;

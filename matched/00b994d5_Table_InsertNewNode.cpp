@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Creates a cache entry with two values and one owner and adds it under the lock.
+// NAME: XuiRefCache_AddLocked
 #include <windows.h>
 extern void* __stdcall Allocate(unsigned);
 extern void __stdcall Free(void*);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b9f884
 // FLAGS: /O1
+// DOES: [UI] Registers the menu classes for multi-line edit fields and input suggestions and loads the input functions of imm32.dll.
+// NAME: XuiExtended_Register
 int __cdecl Fn_b9f7cc();
 int __cdecl Fn_b9f833();
 int __cdecl Fn_b9edd4();

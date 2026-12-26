@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// DOES: [Font] Adds points to a path, as lines or curves; leaves out the first one when it equals the last.
+// NAME: GlyphPath_AppendPoints
 #include <string.h>
 
 struct Entry { int a; int b; };

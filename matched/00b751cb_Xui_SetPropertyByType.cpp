@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a property of a menu object by its description: with its own function, or from the field by type.
+// NAME: XuiObject_GetPropertyByDef
 // XUI: read a property value from an object by its property definition into a XUIValue.
 struct XUIValue;
 struct Vec3 { unsigned v[3]; };

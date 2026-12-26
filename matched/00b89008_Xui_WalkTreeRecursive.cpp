@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends the message 5 with three values to a menu element and everything below it; used when a part of the tree is put in or taken out.
+// NAME: XuiElement_NotifyTreeMoved_00b89008
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

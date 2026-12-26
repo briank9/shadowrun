@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Marks the corners of an outline that can be cut off as a triangle; first step of filling the outline with triangles.
+// NAME: XuiGeom_InitEars
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct Node {
     char pad_0[0xc];

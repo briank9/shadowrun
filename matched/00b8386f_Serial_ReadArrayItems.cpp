@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Fills one animated part of a timeline from a loaded file: finds the properties it moves and builds the list of keys, or shares the one built before.
+// NAME: XuiTimeline_LoadTrack
 // XUI timeline load: resolve the animated property paths, then build the keyframe table (or share a cached one).
 struct D3DXVECTOR2 {
   float x, y;

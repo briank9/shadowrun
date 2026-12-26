@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Finds the number of a texture page of a font, or -1.
+// NAME: XuiFont_FindPage
 struct KeyRec {
     int key;
 };

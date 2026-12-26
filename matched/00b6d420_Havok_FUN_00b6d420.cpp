@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkVehicleDriverInputAnalogStatus: sets its vtable and one reference.
+// NAME: hkVehicleDriverInputAnalogStatus_ctor_00b6d420
 extern char g_ref_0_0;
 struct S {
     void* f_0;

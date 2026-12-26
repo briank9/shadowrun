@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Works out again where each line of a multi-line edit field starts: breaks the text at the width of the text box, or keeps a single line.
+// NAME: XuiMultilineEdit_RebuildLines
 // Text edit control: rebuild the line-start table (single line unless multiline flag)
 #include <wchar.h>
 

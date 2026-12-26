@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Hands out the two ends of the selection of an edit field, the smaller one first.
+// NAME: XuiMultilineEdit_GetSelectionRange
 struct MinMaxPair {
   char pad_0[0x9c];
   int a;

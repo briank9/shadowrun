@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets a text property of a menu object from a text table, found by number or by name.
+// NAME: XuiStringTable_ApplyToProperty
 struct Variant;
 void __stdcall Variant_ZeroTypeAndValue(Variant* p);
 void __stdcall Variant_ResetHandle(Variant* p);

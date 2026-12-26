@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Reads a timeline key of a menu file: time, easing and the values of all properties.
+// NAME: XuiFile_ReadKey
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 #pragma intrinsic(_byteswap_ulong)
 

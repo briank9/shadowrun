@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Selects the whole text of an edit field.
+// NAME: XuiMultilineEdit_SelectAll
 // FUNCTION: 00b9e14e
 void __stdcall Range_SetClampedInterval(int a, int b);
 struct Range {

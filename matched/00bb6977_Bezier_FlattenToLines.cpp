@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /GS- /Gy
+// DOES: [Math] Turns a curve into short lines by halving it and hands the points to a function in portions.
+// NAME: Bezier_Flatten
 struct Pt { int x, y; };
 struct Seg { Pt p[4]; };
 struct GrowBuf { int buf, hdr, cap, grow, inl, f14; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the object behind a menu handle: place in the lower and count in the upper half; 0 when it is no longer valid.
+// NAME: XuiHandle_ResolveInTable_00b74d8b
 struct Ent { unsigned short w0; unsigned char b2; unsigned char b3; unsigned int d4; unsigned int d8; };
 struct Table {
   char pad_0[0x21c];

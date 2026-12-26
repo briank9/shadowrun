@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along a solver row by calling its own function.
+// NAME: hkSolver_CalcLinearError_00bf2400
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

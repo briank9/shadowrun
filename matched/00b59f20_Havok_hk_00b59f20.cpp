@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a listener to a character, in the first free place.
+// NAME: hkCharacterProxy_addListener
 struct Vec {
     int* data;
     unsigned int count;

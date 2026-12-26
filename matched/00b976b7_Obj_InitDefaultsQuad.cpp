@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Constructor of the shared tables of a menu file: texts, vectors (3 numbers), rotations (4 numbers) and custom data; one owner.
+// NAME: XuiFileTables_ctor
 struct Obj {
   int f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10;
   Obj* InitDefaultsQuad();

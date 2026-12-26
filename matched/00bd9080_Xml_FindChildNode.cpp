@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Constructor of an access to a member of an object, found by its name; empty when there is no such member.
+// NAME: hkMemberAccessor_ctorObject
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the table pointer in its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of entries of an array and fills the new ones with a value.
+// NAME: hkArray_SetSizeFill_00b48de0
 struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); };
 struct hkArrayC {
   int* m_data;

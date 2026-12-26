@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the present value of a float that moves evenly from a start to an end value in a given time.
+// NAME: LerpFloat_Update
 struct Interpolator {
     bool dirty;
     float time, duration, value, start, end;

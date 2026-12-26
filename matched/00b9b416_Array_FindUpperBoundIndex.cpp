@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the line that holds a character of the text and hands out where the line starts.
+// NAME: XuiMultilineEdit_LineFromChar
 struct Array {
   char pad[0xac];
   int count;

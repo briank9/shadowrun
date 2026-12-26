@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Constructor of a menu font: no letters, no typeface; keeps the device object.
+// NAME: XuiFont_ctor
 extern "C" void *memset(void *, int, unsigned);
 struct Owner {
     struct Methods { void (__stdcall *AddRef)(Owner *); } *methods;

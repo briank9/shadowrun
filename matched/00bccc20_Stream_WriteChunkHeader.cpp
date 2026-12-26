@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Writes a level of a volume texture to a stream: description, size and pixels.
+// NAME: VolumeTexture_WriteLevel
 struct Header { int fields[6]; int stride; };
 struct Chunk { int reserved; int count; void* data; };
 struct Stream {

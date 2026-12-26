@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Creates the stream object for tracing in the Havok library: 28 bytes, empty.
+// NAME: hkTraceStream_Create
 extern "C" __declspec(dllimport) void* __stdcall Havok_Heap0(int tag);
 struct Sa {
     int vt;

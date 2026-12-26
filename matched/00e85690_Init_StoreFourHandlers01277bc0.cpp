@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Runs once at the start of the program: writes four functions (004ca2f0 to 004ca320) of a program state into the table at 01277bc0.
+// NAME: Init_StateFunctions_00e85690
 // Init_StoreFourHandlers01277bc0: dynamic initializer storing four member-function pointers (most general 16-byte
 // representation: the class was incomplete when the pointer type was declared) into a global table.
 class Handler;

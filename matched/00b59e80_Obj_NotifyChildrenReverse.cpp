@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls the second function of every listener with two values, last one first.
+// NAME: hkCharacterProxy_fireConstraintsProcessed_00b59e80
 typedef void (__thiscall *NotifyFn)(void* self, int a, int b);
 
 struct Parent {

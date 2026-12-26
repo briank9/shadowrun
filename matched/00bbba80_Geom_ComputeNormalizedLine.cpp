@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Math] Cuts a line, given by start, direction and length, at a plane and sets its new start, direction and length.
+// NAME: Line_ClipByPlane
 // NOTE: no-code knobs: the local copy of normal in ProjectB, the separate ProjectA/ProjectB copies and da, a double copy of the first distance for the sign test.
 #include <math.h>
 #pragma intrinsic(sqrt)

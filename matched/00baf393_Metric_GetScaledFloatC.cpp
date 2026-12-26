@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Returns how far a sized font rises above the line; an error is kept in the object.
+// NAME: XuiSizedFont_GetAscent
 // The float out-slot is an uninitialised local whose address goes to the callee (stdcall, 2 args).
 struct Metric {
     int result;

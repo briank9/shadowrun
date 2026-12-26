@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a brush with a colour gradient along a line.
+// NAME: XuiCreateLinearGradientBrush
 extern void* g_context;
 struct Stream {
     virtual ~Stream();

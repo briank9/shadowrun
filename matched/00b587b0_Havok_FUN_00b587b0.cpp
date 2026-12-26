@@ -1,5 +1,7 @@
 // FUNCTION: 0x00b587b0
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the filter for joined bodies, without another filter behind it.
+// NAME: hkConstrainedSystemFilter_ctorEmpty
 extern char g_f30afc[];
 extern char g_f30af0[];
 extern char g_f30b14[];

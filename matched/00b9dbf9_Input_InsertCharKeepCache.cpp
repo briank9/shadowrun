@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x26 of a multi-line edit field: takes a typed character; a text being composed is taken away before and started again after it.
+// NAME: XuiMultilineEdit_OnChar
 
 struct CharRec {
     char pad_0[8];

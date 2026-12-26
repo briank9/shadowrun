@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Fills an undo record for inserted text: copies the allowed characters without carriage returns and remembers the cursor and the selection.
+// NAME: XuiUndoInsert_Init
 void* __stdcall Mem_AllocWithFloatConst(int size);
 
 struct RangeList {

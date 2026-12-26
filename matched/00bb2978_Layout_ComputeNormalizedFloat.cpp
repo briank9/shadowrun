@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the width of the box that holds every character at the size of the font, with the additions for slanted and bold text.
+// NAME: SizedFont_GetBoxWidth
 #include <math.h>
 struct Face {
   char pad_0[0x294];

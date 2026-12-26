@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Property setter "TextureFileName" of a nine-grid image: stores the text and marks the picture as changed.
+// NAME: XuiNineGrid_SetPropTextureFileName
 struct Ob { int a; unsigned fl; int s; void Set(int off, int v) { *(int*)(off + (char*)this) = v; fl |= 2; } void Mk() { fl |= 1; } };
 struct Va { int k, v; };
 int __stdcall Get(Ob* h, Ob** o);

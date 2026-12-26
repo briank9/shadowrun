@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Reads a piece of a font file into memory of the caller; an error when it is not complete.
+// NAME: FontStream_Read
 struct Buffer {
     int field0;
     void* stream;

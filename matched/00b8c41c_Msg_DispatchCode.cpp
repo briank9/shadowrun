@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Message function of a scroll arrow: mouse, timer, end of the visual and change of state.
+// NAME: XuiScrollEnd_OnMessage
 typedef void* HXUIOBJ;
 int __stdcall Query_StringPropThenVisitAncestors(HXUIOBJ h, int v);   // 0xb8a2de
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Files] Tells whether a file is a binary Havok file, an XML one or neither, from its first bytes.
+// NAME: hkPackfileReader_detectFormat
 struct hkStreamReader {
     virtual void v0();
     virtual void v1();

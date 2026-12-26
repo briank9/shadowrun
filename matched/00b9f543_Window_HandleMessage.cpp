@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Handles the Windows messages for typing with an input method while an edit field has the focus, and finishes the composed text when the window loses the focus.
+// NAME: XuiMultilineEdit_WindowMessage
 typedef void* HWND;
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcW(HWND, unsigned, unsigned, long);
 int __stdcall Node_FindAncestorValue(int h);

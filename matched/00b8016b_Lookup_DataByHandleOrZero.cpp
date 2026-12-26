@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a menu element and its parents for one value with the message 0x22; 0 when nobody answers.
+// NAME: XuiElement_Query22_00b8016b
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

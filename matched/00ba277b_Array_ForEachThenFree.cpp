@@ -1,5 +1,7 @@
 // STATUS: MATCH (/O1 /Gy with base = (char*)(arr + 1))
 // FLAGS: /O1 /Gy
+// DOES: [UI] Runs an end function on each entry of a list with a head and frees the list.
+// NAME: XuiItemArray_Free
 struct Array_Hdr {
     int count;
     int elemSize;

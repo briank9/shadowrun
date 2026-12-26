@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Fills the solver command 1, the head of a constraint: places of both bodies, address of the results and number of values.
+// NAME: hkSolverSchema_SetHeader
 // FUNCTION: 00bea250
 struct R {
     union { float f; struct { unsigned char flag; unsigned char b1; }; };

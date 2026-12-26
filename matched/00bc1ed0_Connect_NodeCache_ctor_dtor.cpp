@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destructor of a cache of spare objects: empties it and deletes its two tables.
+// NAME: Connect_NodeCache_dtor
 // Connect::NodeCache destructor: Clear() (0xbc1bb0), then deletes two owned std::set<> (game allocator) at +4/+8.
 #define _SECURE_SCL 0
 #include <set>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Text] Makes sure that a text buffer has room for n characters; at least doubles it.
+// NAME: XuiStringBuffer_Reserve
 int __stdcall Wrap_Unk_00427740(int old, int bytes);
 
 struct VecBuf {

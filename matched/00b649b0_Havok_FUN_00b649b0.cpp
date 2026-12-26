@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an array with room for one transform of its own, set to no movement.
+// NAME: hkInplaceArray_ctorTransform_00b649b0
 // FUNCTION: 00b649b0
 struct Inner { void Run(); };
 struct Obj {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Returns 1 when two colour gradients have the same colours and positions.
+// NAME: XuiGradient_Equals
 struct Pair {
     int key;
     float value;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Applies a turning push along a solver row to both bodies and adds it to the sum.
+// NAME: hkSolver_ApplyAngularImpulse_00bf2c30
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   inline void setMul3(const V4& a, float s) { x = a.x * s; y = a.y * s; z = a.z * s; }

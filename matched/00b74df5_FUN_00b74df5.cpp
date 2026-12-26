@@ -1,4 +1,6 @@
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets short-lived memory from a 4096-byte block, or from the ordinary memory when it is full.
+// NAME: XuiTempPool_Alloc
 struct Pool2 { char* base; int count; unsigned used; void* Alloc(unsigned size); };
 void* __stdcall Mem_AllocBig(unsigned size);
 // FUNCTION: 00b74df5

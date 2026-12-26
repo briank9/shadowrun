@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Multiplies the matrix of the element, the view matrix and a slight perspective and passes the result to the vertex shader.
+// NAME: XuiRenderContext_ApplyWorldMatrix
 struct D3DXMATRIX {
     float _11, _12, _13, _14;
     float _21, _22, _23, _24;

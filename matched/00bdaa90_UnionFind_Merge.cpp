@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Joins the groups of two linked elements.
+// NAME: hkUnionFind_AddLink
 // hkUnionFind::addEdge: order the pair, find+collapse both roots (returns the walked index), union the roots.
 template<class T> struct hkArray {
     T* m_data; int m_size; int m_capacityAndFlags;

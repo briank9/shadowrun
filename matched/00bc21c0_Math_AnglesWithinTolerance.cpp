@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when two angles differ by no more than a limit, across the jump at pi too.
+// NAME: Angle_AreWithinTolerance
 #include <math.h>
 #pragma intrinsic(fabs)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Image] Gives a table of floats a new number of rows and columns and new memory.
+// NAME: FloatGrid_Resize
 #include <new>
 extern void* volatile g_heap;
 extern void* __stdcall allocate(unsigned, void*);

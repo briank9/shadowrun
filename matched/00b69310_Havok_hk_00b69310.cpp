@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Sets the values of a wheel to their start: no contact, no turning, no slipping.
+// NAME: hkVehicleInstance_WheelInfo_init
 __declspec(align(16)) struct hkVec4 {
     float x, y, z, w;
     void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }

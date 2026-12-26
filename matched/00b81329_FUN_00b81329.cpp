@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the opacity of a menu element; an error when the object is no element.
+// NAME: XuiElementSetOpacity
 extern unsigned g_19871c4;
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 struct Rec { unsigned Method(float f); };

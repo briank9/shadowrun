@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Returns the ratio of the present gear times the main ratio; negative for reverse.
+// NAME: hkVehicleDefaultTransmission_getCurrentRatio
 struct Input {
     char pad[0xd];
     char isReversing;

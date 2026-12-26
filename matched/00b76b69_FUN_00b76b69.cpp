@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: I66)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property getter "WrapY" of a fill: returns two bits of its marks.
+// NAME: XuiFill_GetPropWrapY
 // /O1 `if (!p || !q) return E_INVALIDARG; G(q, (p->f >> 4) & 0x3); return 0;`.
 struct P { char pad[0x84]; unsigned f; };
 void __stdcall G(int q, unsigned v);

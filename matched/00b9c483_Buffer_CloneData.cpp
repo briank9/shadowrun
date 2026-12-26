@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies the contents of a text buffer to another one and marks it as the only copy; used to keep the text while an input method composes.
+// NAME: XuiTextBuffer_CopyTo
 extern void* __stdcall allocate(unsigned);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 struct Buffer {

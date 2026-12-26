@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property getter "StopColor" of a gradient: returns the colour of one stop.
+// NAME: XuiGradient_GetPropStopColor
 void __stdcall Unl6894_Notify2(int a, int b);
 
 struct Unl6894_Elem8 {

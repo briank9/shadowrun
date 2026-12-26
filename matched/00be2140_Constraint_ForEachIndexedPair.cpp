@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds one to three solver rows that stop two bodies from turning against each other about chosen axes.
+// NAME: hkSolver_BuildAngAtom
 struct V4 {
   float x, y, z, w;
   inline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

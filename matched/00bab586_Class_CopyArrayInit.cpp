@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Fills an entry of the texture cache for a colour gradient: copy of the colours, hash and texture.
+// NAME: XuiTextureCacheEntry_InitGradient
 #include <string.h>
 extern void* __stdcall allocate(unsigned);
 struct Pair { int a, b; };

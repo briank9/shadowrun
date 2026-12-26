@@ -1,6 +1,8 @@
 // STATUS: MATCH (Init returning this in eax)
 // FUNCTION: 00b6ece0
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of the usual air drag part, with zeros.
+// NAME: hkVehicleDefaultAerodynamics_ctor
 extern char Unl6894_vt4[];
 struct Unl6894_Ctor4 {
     Unl6894_Ctor4* Init();

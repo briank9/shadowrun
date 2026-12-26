@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS-
+// DOES: [UI] Property setter "TextLimit" of a multi-line edit field: a longer text is cut and the undo list forgotten, unless the program answers message 3000.
+// NAME: XuiMultilineEdit_SetTextLimit
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma intrinsic(memset)
 struct Scratch { int size; int id; int field_8; int pad[2]; __declspec(noinline) void Init(int v); };

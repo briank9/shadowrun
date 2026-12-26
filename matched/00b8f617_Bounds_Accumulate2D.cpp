@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Widens a box so that it holds one more point.
+// NAME: XuiBounds_AddPoint
 struct Bounds {
     int flags;
     float minX, minY, maxX, maxY;

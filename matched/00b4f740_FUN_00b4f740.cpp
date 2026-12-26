@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Collects the pointers in all entries of an array member.
+// NAME: hkPointerCollector_WalkArray_00b4f740
 struct Type { int GetStride() const; };
 struct Visitor;
 int Walk(char* element, const Type* type, Visitor* visitor);

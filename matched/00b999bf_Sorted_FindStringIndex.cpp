@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Finds the text for a name in a sorted text table by halving the range.
+// NAME: XuiStringTable_FindByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Entry { const wchar_t* key; int value; };

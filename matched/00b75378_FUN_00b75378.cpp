@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies a text into short-lived memory.
+// NAME: XuiTemp_DuplicateString
 #include <string.h>
 #pragma intrinsic(wcslen, wcscpy)
 extern void* __stdcall allocate(unsigned);

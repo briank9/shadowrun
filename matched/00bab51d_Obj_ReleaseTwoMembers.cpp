@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Destructor of an entry of the texture cache: frees its name or colours and lets go of the texture.
+// NAME: XuiTextureCacheEntry_dtor
 struct Ref;
 struct RefVT {
     void* s0;

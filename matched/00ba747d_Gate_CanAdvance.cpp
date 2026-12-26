@@ -1,5 +1,7 @@
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 // FLAGS: /O1 /Gy
+// DOES: [Font] Returns 1 when the place of a letter in the font texture may be given to another one: not marked and not used in this or the last frame.
+// NAME: XuiGlyph_IsReusable
 int __cdecl FUN_00ba42d8();
 extern int DAT_01988be0;
 

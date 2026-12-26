@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Scrolls an edit field with several lines one line down, at once or smoothly; an error at the end.
+// NAME: XuiEdit_LineDown
 // XAudio-style voice start: validity checks, then pitch/volume ramp setup, two state transitions, final update.
 typedef long HRESULT;
 int __stdcall Res_Lookup(int h);                 // 0xb89365

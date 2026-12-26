@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns an angle brought into the range from -pi to pi.
+// NAME: Angle_WrapFloat
 #include <math.h>
 #pragma intrinsic(fmod)
 

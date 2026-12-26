@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Constructor of the snapshot of a sector map: the common part and two empty lists.
+// NAME: Adept_SectorMapSnapshot_ctor
 namespace Adept {
 
 struct SnapshotBase {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Solves a friction row for sliding: the push never gets larger than allowed.
+// NAME: hkSolver_SolveLinearFriction
 #include <math.h>
 #pragma intrinsic(fabs)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

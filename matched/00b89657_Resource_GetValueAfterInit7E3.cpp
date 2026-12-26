@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks a list for one value of an entry (message 0x7E3; probably whether it is checked).
+// NAME: XuiListGetItemValue7E3_00b89657
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

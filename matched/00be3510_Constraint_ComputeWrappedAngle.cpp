@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out axis, limits and present angle for a limit of turning about an axis; keeps the angle within one turn of the last one.
+// NAME: hkConstraint_CalcAngLimitInfo
 // Havok angular-motor style atom setup: copy the motor axis, compute the current angle between the perpendicular
 // axes with atan2, then wrap it to within PI of the (negated) previous target angle.
 struct __declspec(align(16)) Vec4 { float x, y, z, w;

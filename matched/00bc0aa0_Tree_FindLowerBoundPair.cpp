@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Finds the node of a key of two values in a sorted tree, or the end.
+// NAME: Map_FindNode_00bc0aa0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

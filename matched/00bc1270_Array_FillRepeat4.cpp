@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Writes one 4-byte value into a number of places and returns the end.
+// NAME: Fill_Dwords_00bc1270
 // Array_FillNDwords: fill count elements at dest with val (callee-pop after LTCG); returns dest + count.
 typedef int Ty;
 

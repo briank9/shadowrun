@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Opens a file inside a menu package by its name (case does not matter) and returns a stream for it; error 0x80300013 when it is not there.
+// NAME: XuiPackageTransport_Open
 // XUI: look up a name (lower-cased copy) in a string table and create a resource object for it.
 typedef long HRESULT;
 typedef wchar_t* LPWSTR;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the text of a place in a search table with texts as keys.
+// NAME: hkStringMap_GetKeyAt
 // FUNCTION: 00bdaec0
 struct Vec {
   int* base;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Math] Sets a transform to no turning and no movement.
+// NAME: hkTransform_setIdentity_00b646c0
 struct Vec2 {
     float x, y;
     __forceinline Vec2() { x = 0.0f; y = 0.0f; }

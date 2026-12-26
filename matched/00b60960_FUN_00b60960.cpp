@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the mass values of a body made of triangles; without a proper volume those of its box are taken.
+// NAME: hkInertiaTensorComputer_computeConvexGeometryMass_00b60960
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
 struct hkVector4 {

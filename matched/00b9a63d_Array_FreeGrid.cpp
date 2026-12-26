@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Frees the keys of a timeline track with their property values.
+// NAME: XuiKeyTable_Free
 struct Cell { char data[0x14]; };
 struct Row {
     char reserved[0x18];

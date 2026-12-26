@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destroys the objects of all entries and the two scroll arrows of a list; the focus goes to the list itself.
+// NAME: XuiList_FreeItems
 extern int __stdcall GetChild(int);
 extern int __stdcall Remove(int, int);
 extern void __stdcall Clear(int);

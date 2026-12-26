@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Files] Finds the entry of a package in the package cache by its name.
+// NAME: XuiPackageCache_Find
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Makes a full path out of a relative one, with the scene file of a menu element or the common skin as its base.
+// NAME: XuiPath_ResolveForElement
 int __stdcall HasWide(int s);
 void __stdcall AssignAlloc(int dst, int s);
 int __stdcall LookupTs(int z);

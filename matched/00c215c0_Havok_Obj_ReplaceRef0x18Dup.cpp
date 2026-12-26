@@ -1,5 +1,7 @@
 // FUNCTION: 0x00c215c0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Gives an action for one body another body and tells the world.
+// NAME: hkUnaryAction_SetEntity
 struct RefObj {
     void AddRef();
     void RemoveRef();

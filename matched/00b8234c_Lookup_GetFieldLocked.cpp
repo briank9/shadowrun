@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the text table that belongs to a skin prefix (none: the common one), guarded for several threads.
+// NAME: XuiSkin_GetStringTable
 #include <windows.h>
 
 struct Entry {

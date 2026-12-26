@@ -3,6 +3,8 @@
 // storage of the first two hkErrStreams, L = {swap temp in a union with the third hkErrStream, pivotA, pivotB, relative};
 // hkErrStream is 0xc bytes (vptr, memSize/refcount, m_writer).
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Makes a chain with motors from a number of joints with motors.
+// NAME: hkConstraintChainUtil_buildPoweredChain
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

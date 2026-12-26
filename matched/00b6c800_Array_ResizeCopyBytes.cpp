@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an array of bytes, with new memory when there is not enough.
+// NAME: hkArray_AssignBytes_00b6c800
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_threadMemorySlot;
 

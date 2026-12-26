@@ -1,5 +1,7 @@
 // STATUS: MATCH (__thiscall Resource::GetValue + __stdcall helper with _XuiMessageExtra + CheckHR)
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Asks a sound for its state with message 0x7F6; bit 1 of the answer is tested before it is started.
+// NAME: XuiSound_GetState
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

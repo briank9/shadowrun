@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Containers] Appends a pair of values to a list.
+// NAME: hkArray_PushBackPair_00b4e7d0
 // FUNCTION: 00b4e7d0
 struct Pair { int a; int b; };
 struct hkArray {

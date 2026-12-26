@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Loads a scene from a file, given with a full path or relative to a base, tells it its path, puts the translated texts in and starts it with the message 5; destroys it on an error.
+// NAME: XuiLoadScene
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

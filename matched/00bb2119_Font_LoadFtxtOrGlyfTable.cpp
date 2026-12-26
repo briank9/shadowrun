@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Opens a font file and reads its directory, either of the packed kind or as a normal TrueType file.
+// NAME: FontFile_Load
 // Font_LoadFtxtOrGlyfTable: static helper, font object in ebx (register convention, built from its caller below).
 struct Buf { void* data; unsigned handle; unsigned size; };
 

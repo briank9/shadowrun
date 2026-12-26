@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Files] Writes the check number and name of a class to the section of class names and notes the place.
+// NAME: hkBinaryPackfileWriter_WriteClassName
 // NOTE: The last call goes through an explicit function table read before the length is computed, because the original keeps the table pointer in ebx across that call.
 // FUNCTION: 00b49fa0
 extern "C" void _ReadWriteBarrier();

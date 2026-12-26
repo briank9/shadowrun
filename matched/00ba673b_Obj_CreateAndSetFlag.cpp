@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Makes a brush for a round colour gradient without the shader: takes a painted texture of 128 x 128 from the cache or makes one.
+// NAME: XuiRadialGradientBrush_CreateBaked
 struct Cache {
   virtual void __stdcall v0();
   virtual int __stdcall Lookup(int a, int b, void **out);

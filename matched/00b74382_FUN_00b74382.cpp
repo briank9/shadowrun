@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical, 55 bytes)
 // FUNCTION: 0x00b74382
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "TransformVersion" of a fill: takes a number (type 3), stores it in the marks and sets the second change mark.
+// NAME: XuiFill_SetPropTransformVersion
 
 struct Obj { char pad[0x84]; unsigned int flags; };
 struct Arg { int kind; unsigned int val; };

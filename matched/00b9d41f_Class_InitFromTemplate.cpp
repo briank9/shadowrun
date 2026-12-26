@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of a multi-line text presenter: copies the six standard colours; no brushes yet.
+// NAME: XuiMultilineTextPresenter_ctor
 extern int g_class_init_template[6];
 
 struct ClassInit {

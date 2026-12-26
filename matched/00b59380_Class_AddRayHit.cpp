@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds an upright plane for a slope that is too steep, so that the character cannot walk up.
+// NAME: hkCharacterProxy_addMaxSlopePlane
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>

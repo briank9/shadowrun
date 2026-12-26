@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Works out where a character of the text stands on the screen; returns 0 when it is scrolled out of sight.
+// NAME: XuiMultilineEdit_GetCharPos
 // NOTE: no-code knob Tn (x ? x : x) on the line start read back from FindLine.
 // Text edit control: pixel x/y of a character position (x87, (int) casts go through _ftol2)
 

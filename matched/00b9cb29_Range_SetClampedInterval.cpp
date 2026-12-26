@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sets the selection of an edit field, kept inside the text, prepares its coloured run and tells the parents.
+// NAME: XuiMultilineEdit_SetSelection
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct SelRec {

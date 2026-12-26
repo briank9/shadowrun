@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Sets up a bitmap with one bit per dot: size, row length and memory.
+// NAME: MonoBitmap_Init
 void* __stdcall Mem_AllocWithFloatConst(int size);
 
 __forceinline int AlignWidth(int bits) {

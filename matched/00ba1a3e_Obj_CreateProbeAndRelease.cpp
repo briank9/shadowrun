@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00ba1673
 // FLAGS: /O1 /Gy
+// DOES: [Files] Creates the object that opens program resources and registers it.
+// NAME: XuiResourceTransport_Register
 void* __stdcall Alloc(unsigned);
 struct Obj {
     virtual int __stdcall AddRef();

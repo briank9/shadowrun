@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Copies a part of a cube texture side into a side of another cube texture with the Direct3D helper library.
+// NAME: D3D_CopyCubeFaceRect
 extern "C" int __stdcall D3DXLoadSurfaceFromSurface(void* dst, const void* dpal, const void* drect, void* src, const void* spal, const void* srect, unsigned int filter, unsigned int colorkey);
 // FUNCTION: 00bd0cf0
 int FUN_00bd0cf0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8) {

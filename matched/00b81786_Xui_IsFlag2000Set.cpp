@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Tells whether the mark 0x2000 of a menu element is set.
+// NAME: XuiElement_HasFlag2000
 extern unsigned g_19871c4;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 

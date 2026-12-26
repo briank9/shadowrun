@@ -1,8 +1,9 @@
 // FUNCTION: 00b7584e
-// NAME: FUN_00b7584e
+// NAME: XuiClass_FindPropertyById
 // SIZE: 97
 // COMPILER: RTM
 // FLAGS: /O1 /Gy
+// DOES: [UI] Finds the description of a property by number in a class and its parent classes.
 
 struct Item_00b7584e {
     int f0;

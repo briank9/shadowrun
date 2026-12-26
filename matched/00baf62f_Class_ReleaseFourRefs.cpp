@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Lets go of the typefaces and sized fonts of a font: the main one and the substitute.
+// NAME: XuiBuiltinFont_Release
 struct Item { void Release(int); };
 struct Data { void Release(int); };
 

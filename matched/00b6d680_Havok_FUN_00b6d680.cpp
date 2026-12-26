@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the part that damps the turning of a car, with its usual values.
+// NAME: hkVehicleDefaultVelocityDamper_ctor
 extern char g_GcVtable[];
 struct Gc {
   int a0;                                              // +0x00

@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Creates the data of a scroll arrow for a menu handle.
+// NAME: XuiScrollEnd_Create
 // XUI-style factory (/O1): new T14 (0x14 bytes, class stdcall operator new 0x427700), inline zero of +4..+0x10, first field from the argument,
 // E_OUTOFMEMORY on failure, else hand the instance out.
 struct T14 {

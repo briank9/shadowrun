@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the width of the widest character of a font at its size, with the addition for bold text.
+// NAME: SizedFont_GetMaxAdvance
 #include <math.h>
 
 struct Metrics {

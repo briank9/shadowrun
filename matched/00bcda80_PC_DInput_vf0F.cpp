@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Asks an input device whether something is pressed and notes the time; returns 1 after ten minutes without an active device.
+// NAME: PC_DInput_CheckIdle
 struct Timer { double Seconds(); };
 extern Timer *timer;
 struct Device {

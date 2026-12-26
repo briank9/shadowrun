@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Takes a letter out of the list of a font that is sorted by last use.
+// NAME: XuiFont_UnlinkGlyph
 struct N { char pad_0[0x4c]; N* next; N* prev; };
 struct L { char pad_0[0xcc]; N* head; N* tail; void List_UnlinkNode_00ba7f09(N* n); };
 

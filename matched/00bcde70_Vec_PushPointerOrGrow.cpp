@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an input device to a list and counts one more owner.
+// NAME: DInput_AddDevice
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

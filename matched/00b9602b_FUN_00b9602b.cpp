@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template stores)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [UI] Fills the function table of the property kind "points of a figure": to and from text, to and from file.
+// NAME: XuiFigurePoints_TypeInfo_ctor
 extern char g_ref_0_0;
 extern char g_ref_4_1;
 extern char g_ref_8_2;

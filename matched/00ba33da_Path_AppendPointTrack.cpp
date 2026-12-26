@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Adds a point to a list of points, widens the box and notes when the outline gets a dent.
+// NAME: XuiPointPath_AddPoint
 #include <math.h>
 #pragma intrinsic(fabs)
 struct D3DXVECTOR2 {

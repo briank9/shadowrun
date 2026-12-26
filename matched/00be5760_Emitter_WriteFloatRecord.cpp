@@ -1,5 +1,7 @@
 // STATUS: MATCH (volatile int f50 forces 32-bit mov edx,[edx+0x50] and /fp:fast eliminates float round-trip spill, 51/51B)
 // FLAGS: /O2 /Gy /EHsc /fp:fast
+// DOES: [Physics] Writes the solver command 1, the head of a constraint: places of both bodies, address of the results and number of values.
+// NAME: hkSolver_WriteHeader_00be5760
 
 extern const double g_double_00fc9b90;   // 1.1920928955078125e-07 (3e80000000000000)
 struct Src {

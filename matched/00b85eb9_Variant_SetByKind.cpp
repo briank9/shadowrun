@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Copies a property value by its type; texts are doubled.
+// NAME: XuiValue_Copy
 // Variant_SetByKind: XUI property value copy - sets dst from src by src->type (1..9).
 struct Vec3 { unsigned v[3]; };
 struct Quat { unsigned v[4]; };

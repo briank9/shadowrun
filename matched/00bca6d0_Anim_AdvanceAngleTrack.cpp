@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes in a new angle from the network: notes the time step, starts a blend from the shown angle and adapts the blend time.
+// NAME: AngleTrack_AddSample
 #include <math.h>
 #pragma intrinsic(fabs)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the descriptions of the 4 properties of a sound (state, loop, finish, volume) and builds them at the first use.
+// NAME: XuiSound_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 struct XUIElementPropDef {

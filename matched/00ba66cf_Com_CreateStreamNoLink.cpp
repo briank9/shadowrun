@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Makes a brush for a round colour gradient that is worked out by a shader: takes the gradient texture from the cache or paints a new one.
+// NAME: XuiRadialGradientBrush_Create
 struct Service {
     virtual void v0();
     virtual void* __stdcall Lookup(int, int, void**);

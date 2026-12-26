@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the usual brakes and frees the list of wheels.
+// NAME: hkVehicleDefaultBrake_dtorBody
 struct MemMgr {
     void deallocateChunk(void* p, int size, int cls);
 };

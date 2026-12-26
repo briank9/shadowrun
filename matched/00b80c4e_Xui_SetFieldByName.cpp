@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the number at +0x0C of a menu control; an error when the object is no control.
+// NAME: XuiControl_SetItemData_00b80c4e
 struct XuiField { char pad_0[0xc]; int value_c; };
 extern int g_xuiFieldTable;                            // DAT_019871d0
 XuiField* __stdcall Xui_Lookup(int key, int table);

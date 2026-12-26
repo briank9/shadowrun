@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00bd2fe0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Rendering] Loads a picture file and copies it into the level of a cube texture that has the same size.
+// NAME: CubeTexture_ReplaceLevelFromFile
 
 extern char g_0127967c[];
 struct Guid8 {

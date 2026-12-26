@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Loads the picture of a menu image when a new path waits for it.
+// NAME: XuiImage_LoadPending
 struct PendingSub {
     int first;          // +0
     char pad_4[0x78 - 4];

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Copy constructor of the atoms of a joint (Probably: a ragdoll joint).
+// NAME: hkRagdollConstraintAtoms_copyCtor_00b65730
 struct Sub40 {
     char pad[0x40];
     Sub40(const Sub40& o);

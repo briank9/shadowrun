@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Asks the texture cache of the menus for the texture and size of an entry.
+// NAME: XuiTextureCache_GetTexture
 struct Target {
   virtual void s0();
   virtual void s1();

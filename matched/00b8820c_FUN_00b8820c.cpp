@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the sum of two vectors with two parts.
+// NAME: XuiVec2_Add_00b8820c
 struct Vec2820c {
     float x;
     float y;

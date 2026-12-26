@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads a texture with its levels from a stream; leaves out the largest levels by the detail setting and goes by way of a system-memory copy when needed.
+// NAME: DXTexture_Load
 struct SurfDesc { int d[8]; };
 struct LockedRect { int pitch; void* bits; };
 

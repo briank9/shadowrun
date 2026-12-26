@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Destructor of the data of a list with fixed entries: frees the three texts and all entries.
+// NAME: XuiCommonList_dtor
 void __stdcall Free(void *);
 struct Entry {
   int field0;

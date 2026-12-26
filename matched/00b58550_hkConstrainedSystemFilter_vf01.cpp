@@ -1,6 +1,8 @@
 // STATUS: MATCH (1-byte hkBool return + external hkEntity methods, /O2 /Gy)
 // FUNCTION: 0x00b58550
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether two bodies may touch: no when they are joined by a constraint; else the other filter decides.
+// NAME: hkConstrainedSystemFilter_isCollisionEnabled
 struct hkBool {
     char m_bool;
     hkBool() {}

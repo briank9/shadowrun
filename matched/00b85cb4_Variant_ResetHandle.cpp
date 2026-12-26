@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Empties a property value and frees its text.
+// NAME: XuiValue_Clear
 void __stdcall SafeFree_Object(int p);
 
 // FUNCTION: 00b85cb4

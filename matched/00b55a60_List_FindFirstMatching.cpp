@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Finds an entry by name without regard to capital letters, or returns 0.
+// NAME: hkPhysicsData_findSystemByName_00b55a60
 int String_CompareIgnoreCase(const char* a, const char* b);
 
 struct Entry {

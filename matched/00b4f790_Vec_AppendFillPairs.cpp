@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Appends a number of pointer places with the same class to a list.
+// NAME: hkPointerCollector_AddRange_00b4f790
 struct Pair { int* key; int value; };
 void Buffer_ReallocWithCopy(void* array, int capacity, int stride);
 struct Vec { Pair* data; int size; int cap;

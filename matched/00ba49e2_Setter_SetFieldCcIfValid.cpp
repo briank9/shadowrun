@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Sets the colour of the shadow of texts in a drawing context.
+// NAME: XuiSetTextDropShadowColor
 // FUNCTION: 00ba49e2
 struct Obj {
     char pad_0[0xcc];

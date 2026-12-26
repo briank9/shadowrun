@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Constructor of the part of a font file that reads the glyphs: 4 KB buffer and an empty path.
+// NAME: GlyphReader_ctor
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern void* __stdcall allocate(unsigned);
 extern void __stdcall init(int, void*);

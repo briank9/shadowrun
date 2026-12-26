@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Moves the text cursor to a position inside the text; the selection grows with it or is dropped.
+// NAME: XuiMultilineEdit_MoveCaret
 struct Range {
     char pad[0x20];
     int maximum;

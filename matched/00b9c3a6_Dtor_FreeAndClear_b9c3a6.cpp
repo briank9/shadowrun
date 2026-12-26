@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Frees the memory of a small list and sets its three fields to zero.
+// NAME: XuiArray_FreeAndClear_00b9c3a6
 // Frees the handle at +0 when set, then clears it and the two dwords at +4 and +8.
 void __stdcall Mem_Free(void* p);
 

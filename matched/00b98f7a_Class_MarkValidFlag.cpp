@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Starts a sound and remembers that it runs (mark 0x20).
+// NAME: XuiSound_Start
 int __stdcall Resource_InvokeChainInit7F4(int key);
 
 struct FlagObj {

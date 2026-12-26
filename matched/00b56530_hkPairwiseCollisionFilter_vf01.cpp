@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether two bodies may touch: yes unless their pair is in the list.
+// NAME: hkPairwiseCollisionFilter_isCollisionEnabled
 struct hkBool { char m; inline hkBool() {} inline hkBool(bool b) : m(b) {} inline hkBool& operator=(bool b) { m = b; return *this; } };
 struct Cd { char p[0x10]; signed char o; };
 struct Pa { unsigned a, b; bool operator==(const Pa& x) const { return a == x.a && b == x.b; } };

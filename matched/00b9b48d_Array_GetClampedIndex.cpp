@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Returns the position where a line of the text starts; the line number is kept inside the text.
+// NAME: XuiMultilineEdit_GetLineStart
 struct Arr {
     char pad_0[0xac];
     int count;

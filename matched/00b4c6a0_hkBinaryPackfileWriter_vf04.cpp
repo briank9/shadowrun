@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Enters an object with a value and marks it as not to be written (Probably: an object that other files provide).
+// NAME: hkPackfileWriter_addExport_00b4c6a0
 struct Map {
     void insert(void* k, int v);
 };

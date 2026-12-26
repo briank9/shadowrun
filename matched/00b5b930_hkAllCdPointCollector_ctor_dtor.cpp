@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b5b930
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Looks for the nearest contacts at the present place of a character with a larger tolerance, and updates its list.
+// NAME: hkCharacterProxy_refreshManifold
 
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

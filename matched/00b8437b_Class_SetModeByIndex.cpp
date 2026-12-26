@@ -1,5 +1,7 @@
 // FUNCTION: 00b8437b
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Starts the transition "TransFrom" of a scene, with which it leaves; the mode (0 to 2) says what happens to the scene afterwards.
+// NAME: XuiScene_PlayTransFrom
 struct Entry {
     unsigned char pad[0x28];
     int f28;

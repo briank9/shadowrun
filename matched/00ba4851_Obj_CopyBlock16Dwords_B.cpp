@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Copies the matrix at +0x44 of a drawing context. Probably: the view matrix.
+// NAME: XuiRenderGetViewMatrix
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 #pragma intrinsic(memcpy)
 

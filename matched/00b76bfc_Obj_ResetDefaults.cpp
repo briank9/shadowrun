@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of the data of a menu control: no texts, enabled, no player (0xff).
+// NAME: XuiControl_ctorDefaults
 extern const float g_resetFloat;
 
 struct ResetObj {

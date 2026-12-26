@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Asks a menu control to update its visual for a given focus state (message 0x7D6).
+// NAME: XuiControl_RefreshVisualFocus_00b894f4
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

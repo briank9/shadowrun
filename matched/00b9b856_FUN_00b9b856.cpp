@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Text] Counts the line feeds among the first characters of a text.
+// NAME: XuiCountLineFeeds
 // Counts entries equal to 10 in a wide-char array, stopping at a zero element or after n items.
 // `unused` takes ecx, p arrives in edx (fastcall), n is the stdcall-cleaned stack argument.
 // FUNCTION: 00b9b856

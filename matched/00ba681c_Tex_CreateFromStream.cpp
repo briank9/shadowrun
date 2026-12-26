@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Rendering] Creates a brush with a round colour gradient; the way depends on whether the graphics card knows pixel shaders 2.0.
+// NAME: XuiCreateRadialGradientBrush
 struct Caps { char pad[0xcc]; unsigned version; };
 struct Device {
     struct Methods {

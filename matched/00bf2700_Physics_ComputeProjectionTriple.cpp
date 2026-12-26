@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out what is still missing along two straight solver rows and a turning one, for friction with twisting.
+// NAME: hkSolver_CalcThreeErrors
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void setSub(const Vec4& a, const Vec4& b) {

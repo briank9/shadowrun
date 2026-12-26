@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Message 0x13 of a multi-line edit field: gets the memory for the coloured run of the selection and its background brush.
+// NAME: XuiMultilineEdit_OnInit
 extern "C" void* __cdecl memset(void*, int, size_t);
 void* __stdcall Mem_Alloc(int n);
 extern void* g_class;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Generic::FastHeap ctor: allocates the block and creates one HeapTier per {size,count} entry.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Constructor of the fast heap: gets the main block and creates a tier for each size of the given table.
+// NAME: Generic_FastHeap_ctor
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

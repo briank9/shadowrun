@@ -1,5 +1,7 @@
 // STATUS: MATCH (callee is a thiscall member on the looked-up object (ecx = obj))
 // FLAGS: /O1 /Gy
+// DOES: [UI] Property setter "Layout" of a list item: takes a number (type 3), checked by the item.
+// NAME: XuiListItem_SetPropLayout
 struct Tagged { int tag; int val; };
 int __stdcall Query_Lookup(int h, void** out);
 struct QObj { int Query_Forward(int v); };

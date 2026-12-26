@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gives a menu element a new timeline: stops and frees the old one and adds the new one to the running ones.
+// NAME: XuiElement_SetTimeline
 struct Resource { int id; };
 void __stdcall Detach(Resource*);
 void __stdcall Destroy(Resource*);

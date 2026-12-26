@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Returns the number of a section by name and creates it when it is new.
+// NAME: hkPackfileWriter_GetSectionIndex
 struct Table {
     int Find(const char *, int *);
     void Insert(const char *, int);

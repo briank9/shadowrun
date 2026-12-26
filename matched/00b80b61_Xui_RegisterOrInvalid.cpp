@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Lets a menu control give its handle back and clear a mark (Probably: its visual); an error when the object is no control.
+// NAME: XuiControl_ReleaseVisual_00b80b61
 struct XuiObjOps { void Register(); };
 XuiObjOps* __stdcall Xui_Lookup(int key, int table);
 extern int g_xuiFieldTable;

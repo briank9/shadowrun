@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Gets the drawing of a menu element ready: opacity, blending, colour channels, matrix and, when it clips, the four clipping planes; keeps the old settings.
+// NAME: XuiElement_BeginRender
 typedef unsigned long DWORD;
 typedef long HRESULT;
 

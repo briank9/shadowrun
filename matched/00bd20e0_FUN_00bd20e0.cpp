@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_(row) (x ? x : x) is a no-code knob; unused inline helpers are kept because declaration changes can move stack slots.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Works out the smaller levels of a texture from its first level: resizing with a filter, brightness curve and sharpening or blurring by a setting.
+// NAME: Texture_BuildMipLevels
 #include <new>
 #include <string.h>
 

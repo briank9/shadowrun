@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Moves an entry from one system to another.
+// NAME: hkPhysicsSystem_MoveItem_00b559d0
 // FILLER: static function with one register argument (dst in esi); the item parameter is a one-pointer struct and src is read through a reference, which keeps both on the stack; BB() is an if/else of two empty barriers (no code) that raises the register priority of dst. The callers are stand-ins.
 #include <iso646.h>
 struct hkBool { char m; hkBool() {} hkBool(bool b) : m(b) {} operator bool() const { return m != 0; } };

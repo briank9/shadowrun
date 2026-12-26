@@ -1,6 +1,8 @@
 // STATUS: MATCH (multiple-inheritance inline virtual dtors + hkArray dtor js check, /O2 /Gy)
 // FUNCTION: 0x00b567d0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the filter with a list of pairs and stops listening to their bodies.
+// NAME: hkPairwiseCollisionFilter_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsIndex;
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Constructor of a timeline: sets the start values.
+// NAME: XuiTimeline_ctor
 void __stdcall Init_Sub_b9a605(void*);
 void __stdcall Init_Sub_b7dd93(void*);
 

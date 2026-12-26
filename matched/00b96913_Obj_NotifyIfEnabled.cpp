@@ -1,5 +1,7 @@
 // FUNCTION: 00b96913
 // FLAGS: /O1 /Gy /GS-
+// DOES: [UI] Inserts a typed character at the text cursor of an edit field.
+// NAME: XuiEdit_TypeChar
 extern int __stdcall IsEnabled(void* h);
 struct Obj {
     void* h;

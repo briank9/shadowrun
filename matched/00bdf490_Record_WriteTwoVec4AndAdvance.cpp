@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the solver command 0x15 with the mass values of both bodies and moves the write position on.
+// NAME: hkSolver_WriteMassChange
 struct Vec4 {
     float x, y, z, w;
     void Set(const Vec4& src) {

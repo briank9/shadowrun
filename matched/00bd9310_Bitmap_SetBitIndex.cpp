@@ -1,5 +1,6 @@
 // STATUS: MATCH (hkBitField::setUnusedBits; getSize() called twice, used bit count in a local)
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Sets or clears the unused bits in the last word of a bit field.
 // hkBitField::setUnusedBits: called by resize (00bd9350) for the bits of the last word beyond the size.
 struct hkBitField {
     unsigned* m_words;

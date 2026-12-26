@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), one parameter, returns the message's result field
 // FLAGS: /O1 /Oy- /GS- /Gy
+// DOES: [UI] Asks a control for its text with message 0x7DF.
+// NAME: XuiControlGetTextB
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Compression] Builds the table for the code lengths of a block (zlib).
+// NAME: inflate_trees_bits
 // zlib 1.1.4 inftrees.c (huft_build is `local` = static; the game's LTCG passes its 7th arg m in eax)
 typedef unsigned char Byte;
 typedef unsigned int uInt;

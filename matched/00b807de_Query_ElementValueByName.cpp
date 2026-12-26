@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the data of a scene behind a menu handle, or 0.
+// NAME: XuiScene_FromHandle
 // FUNCTION: 00b807de
 extern int g_QueryDefaultName;
 int __stdcall Query_FindElement(int a, int name);

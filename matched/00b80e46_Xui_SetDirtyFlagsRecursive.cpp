@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends the message 0x2A to the linked scene or to the linked scenes nearby when a transition mark (1 or 2) is set there.
+// NAME: XuiScene_FinishTransitions_00b80e46
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

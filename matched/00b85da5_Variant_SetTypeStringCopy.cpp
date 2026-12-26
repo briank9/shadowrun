@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores a copy of a text (type 5) as a property value; an empty text becomes none.
+// NAME: XuiValue_SetText
 #include <wchar.h>
 #pragma intrinsic(wcslen, wcscpy)
 struct Variant {

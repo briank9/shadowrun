@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Mixes two angles along the shorter way round.
+// NAME: Angle_LerpShortest
 #include <math.h>
 
 #define ANG_PI 3.14159265358979f

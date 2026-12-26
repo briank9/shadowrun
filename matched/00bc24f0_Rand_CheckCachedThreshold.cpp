@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether a chance comes true; the answer stays the same until the interval has passed.
+// NAME: TimedChance_Roll
 int Rand_NextWord();
 extern const float g_randScale;
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [UI] Sets the data of one animated property to its start values: no keys, no present key.
+// NAME: XuiTrack_InitDefaults
 struct EditorObj {
     char pad_0[0x18];
     int f18;

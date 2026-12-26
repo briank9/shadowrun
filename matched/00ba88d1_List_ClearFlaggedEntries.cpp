@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Moves the letters used in the last frame to the end of the list, so that the oldest ones are reused first.
+// NAME: XuiFont_SortUsedGlyphs
 extern bool g_enabled;
 
 struct Node {

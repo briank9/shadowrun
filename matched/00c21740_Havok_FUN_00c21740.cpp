@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Adds a matrix with 6 x 6 values to another.
+// NAME: hkMatrix6_AddTo
 // 48 floats = 3 x 4 hkVector4; x87 fadd operand order follows per-vector add4 helper form (hill-climbed).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkVector4 { float v[4];

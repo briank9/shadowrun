@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives a lock back after writing and lets the waiting readers go on.
+// NAME: MultiReadLock_LeaveWrite
 struct CriticalSectionSignal
 {
     char pad_0[0x18];

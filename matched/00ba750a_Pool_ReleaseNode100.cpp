@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Puts the record of a letter back into the store, or frees it when the store is full; lets go of its picture.
+// NAME: XuiGlyphPools_FreeGlyph
 void __stdcall SafeFree_Object(void*);
 
 struct Interface {

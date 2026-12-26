@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Brings an angle object into the range from -pi to pi.
+// NAME: Angle_Normalize
 #include <math.h>
 
 struct Angle {

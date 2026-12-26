@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Timer 1 of a control whose mouse button is held: presses the control again, from then on every 120 ms, or stops when it was let go.
+// NAME: XuiMouse_OnRepeatTimer
 int __stdcall Registry_MarkEntryLocked(int handle, int flag);
 void __stdcall Global_ReleaseAndNotify();
 int __stdcall Xui_ReadValueOrZero2(int handle, int value);

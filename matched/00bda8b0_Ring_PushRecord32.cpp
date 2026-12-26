@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts a job (128 bytes) at the end of a queue in a ring; doubles the room when it is full.
+// NAME: hkQueue_Enqueue
 struct Record {
     unsigned data[32];
 };

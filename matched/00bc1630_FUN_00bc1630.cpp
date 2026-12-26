@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a growing array and makes it empty.
+// NAME: Vector_Free_00bc1630
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Buf { char pad_[0x1c]; void* p; int q; int r; };

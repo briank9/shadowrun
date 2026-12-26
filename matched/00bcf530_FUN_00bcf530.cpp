@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Image] Returns 1 when a row and column lie inside a table of floats that has data.
+// NAME: FloatGrid_Contains
 // thiscall bool bounds check: 0 <= r < rows, 0 <= c < cols and data != 0
 struct G {
     float* data;

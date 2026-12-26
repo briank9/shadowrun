@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Reads bytes of a file inside a menu package, at most up to its end; hands out how many were read.
+// NAME: XuiPackageStream_Read
 struct Reader {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

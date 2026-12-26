@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the two end points of a spring in body space and takes their distance as its length at rest.
+// NAME: hkSpringAction_setPositionsInBodySpace_00b53390
 #include <math.h>
 typedef float hkReal;
 struct hkTransform;

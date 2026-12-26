@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [UI] Returns the descriptions of the 7 properties of a scene (first focus, transitions, ...) and builds them at the first use.
+// NAME: XuiScene_GetPropertyDefs
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

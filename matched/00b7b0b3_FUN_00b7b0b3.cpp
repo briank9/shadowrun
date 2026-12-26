@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH twin of 00b7b0b3
+// DOES: [UI] Creates the data of a radio button for a menu handle; the usual key is 0x5840.
+// NAME: XuiRadioButton_Create
 struct Obj12 {
     void* f0;
     int f4;

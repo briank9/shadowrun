@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Havok-style pos/rot interpolation setup (x87): dq = q1*q0^-1, axis*angle*t; `a = getAngle(); a *= t;` fixes the last mul4.
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the speed of movement and (nearly) of turning that leads from one place to another in a time.
+// NAME: hkMotionInterpolation_SetApprox_00b5e190
 #include <math.h>
 
 namespace hkMath {

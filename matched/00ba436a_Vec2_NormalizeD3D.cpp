@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Builds the strip of triangles for the outline of a figure with a given line width.
+// NAME: XuiFigureMesh_BuildStroke
 struct Vec2 {
     float x, y;
     Vec2() {}

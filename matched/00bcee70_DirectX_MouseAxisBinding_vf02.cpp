@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the scaled movement of a mouse axis.
+// NAME: DirectX_MouseAxisBinding_GetValue
 struct InputDev {
     virtual void s0();
     virtual void s1();

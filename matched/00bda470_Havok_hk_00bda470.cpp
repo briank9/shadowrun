@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00bda470
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Core] Destructor of the job queue of Havok: frees the queues, the semaphores and the lock.
+// NAME: hkJobQueue_dtor
 extern "C" {
     __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

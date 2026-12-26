@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees all nodes of a sorted tree and makes it empty.
+// NAME: Map_Clear_00bc0eb0
 
 struct ListNode {
     ListNode* link0;

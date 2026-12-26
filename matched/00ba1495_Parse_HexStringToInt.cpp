@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Files] Reads part of a text as a hexadecimal number; 0 when there is another character in it.
+// NAME: XuiParseHex
 // FUNCTION: 00ba1495
 int __stdcall Parse_HexStringToInt(const wchar_t* text, int first, int last, unsigned* out) {
   unsigned result = 0;

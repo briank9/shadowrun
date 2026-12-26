@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Paints the bar for underlined text into its part of the font texture, with soft upper and lower ends.
+// NAME: XuiFont_DrawUnderlineGlyph
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);   // 0x98924c
 float __stdcall Xui_Floorf(float f);                            // 0xb88132

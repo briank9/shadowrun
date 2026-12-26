@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Creates a brush of one colour.
+// NAME: XuiCreateSolidBrush
 #include <new>
 
 struct Object {

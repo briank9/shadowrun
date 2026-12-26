@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Font] Hands out the open font file with this path, or opens it, reads its tables and puts it into the list.
+// NAME: FontFile_Open
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcscmp, wcslen, wcscpy, memset)

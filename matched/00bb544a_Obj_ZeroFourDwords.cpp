@@ -1,5 +1,7 @@
 // STATUS: MATCH (returns the pointer param)
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Math] Sets a vector to zero.
+// NAME: XMVectorZero_00bb544a
 struct Quad { float v[4]; };
 
 // FUNCTION: 00bb544a

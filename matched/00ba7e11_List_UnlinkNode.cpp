@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] Takes a texture part out of the list of free parts of a font.
+// NAME: XuiFont_UnlinkFreeBlock
 // FUNCTION: 00ba7e11
 struct ListNode {
     char p0[0x18];

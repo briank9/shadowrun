@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the input device with the given number is active; 0 for a wrong number.
+// NAME: PC_DInput_IsDeviceActive
 struct DInputItem {
     virtual void s0();
     virtual void s1();

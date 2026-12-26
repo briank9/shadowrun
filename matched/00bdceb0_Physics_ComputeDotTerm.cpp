@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how much a push along one solver row changes the next row of a chain, through the body they share.
+// NAME: hk1Lin2AngJacobian_GetChainNonDiagonal
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

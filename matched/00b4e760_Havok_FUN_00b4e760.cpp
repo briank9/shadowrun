@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Stores a copy of a name and frees the old one.
+// NAME: hkPackfileData_setName
 extern void* g_hk_b4e760;
 __declspec(dllimport) void* __stdcall Hk_ImportGetPool(void* g);
 void* __cdecl Hk_FreeAndCall(void* p);

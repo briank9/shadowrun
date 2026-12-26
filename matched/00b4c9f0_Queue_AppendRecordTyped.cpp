@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Appends an object with its class and section to the list of objects to write; class descriptions are counted apart.
+// NAME: hkPackfileWriter_AddPending
 void Buffer_GrowDoubleCopy(void* self, int n);
 extern char DAT_0195b854;
 

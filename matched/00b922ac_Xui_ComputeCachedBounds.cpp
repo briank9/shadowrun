@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Works out the size of the box around a figure from its curves.
+// NAME: XuiFigure_ComputeBounds
 struct Bounds {
     Bounds();
     unsigned flags;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x4-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Gets memory for a number of elements of 4 bytes; throws an error when the number is too large.
+// NAME: std_Allocate_Elem4_00bc6880
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

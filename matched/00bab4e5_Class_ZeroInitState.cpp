@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Rendering] Constructor of an entry of the texture cache: everything empty.
+// NAME: XuiTextureCacheEntry_ctor
 // Class_ZeroInitState: zeroes nineteen state fields (thiscall, returns this)
 struct Class {
   unsigned f[19];

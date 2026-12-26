@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Takes the scroll arrows and the template of an entry from the visual of a list, reads its spacing and builds the entry objects.
+// NAME: XuiList_BindVisual
 typedef long HRESULT;
 typedef unsigned HXUIOBJ;
 
