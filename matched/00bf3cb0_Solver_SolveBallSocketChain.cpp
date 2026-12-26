@@ -1,4 +1,4 @@
-// STATUS: 10.7% written from the scalar sibling 00bf35d0; frame, calls and flow equal, 217 rows differ with stack slots masked (246 before), 5495 bytes against 5482; left: original keeps a second pointer for the first row in the forward loop, x87 operand order
+// STATUS: 11.6% written from the scalar sibling 00bf35d0; frame, calls and flow equal, 217 of 1200 rows differ (484 before), 5497 bytes against 5482; left: the original steps two row addresses at the end of the forward loop (rows and rows + 0x48), ours one at the top; x87 operand order
 // FLAGS: /O2 /Gy
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
@@ -7,9 +7,9 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { const hkReal* q = &a.x; const hkReal* r = &b.x; x = q[0] - r[0]; y = q[1] - r[1]; z = q[2] - r[2]; w = q[3] - r[3]; }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { hkReal* p = &x; const hkReal* q = &a.x; const hkReal* r = &b.x; p[0] = r[0] * q[0]; p[1] = r[1] * q[1]; p[2] = r[2] * q[2]; p[3] = r[3] * q[3]; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+  __forceinline void mul4(const hkVector4& a) { hkReal* p = &x; const hkReal* q = &a.x; p[0] = q[0] * p[0]; p[1] = q[1] * p[1]; p[2] = q[2] * p[2]; p[3] = q[3] * p[3]; }
   __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
@@ -19,10 +19,10 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkReal horizontalAdd3() const { return z + (x + y); }
   __forceinline void setMul4(const hkVector4& a, hkReal s) { hkReal* p = &x; const hkReal* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
   __forceinline void setMul3(const hkVector4& a, hkReal s) { const hkReal* q = &a.x; x = q[0] * s; y = q[1] * s; z = q[2] * s; }
-  __forceinline void mul3(const hkVector4& a) { hkReal* p = &x; const hkReal* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
+  __forceinline void mul3(const hkVector4& a) { (*this)(0) *= a(0); (*this)(1) *= a(1); (*this)(2) *= a(2); }
   __forceinline void setAdd3(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 3; i++) (*this)(i) = a(i) + b(i); }
   __forceinline void add3(const hkVector4& a) { hkReal* p = &x; const hkReal* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; }
-  __forceinline void sub3(const hkVector4& a) { hkVector4& t = *this; t(0) -= a(0); t(1) -= a(1); t(2) -= a(2); }
+  __forceinline void sub3(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
 };
 struct hkMatrix3 {
   hkVector4 col0, col1, col2;
@@ -40,7 +40,7 @@ struct Body {
 struct Jac {
   hkVector4 lin, angA, angB;
   static __forceinline void velocity(const Jac& j, const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out) {
-    hkVector4 d; d.setSub4(linA, linB); hkVector4 ta; ta.setMul4(vA, j.angA); hkVector4 tb; tb.setMul4(vB, j.angB); d.mul4(j.lin); ta.setAdd4(tb, ta); out.setAdd4(ta, d);
+    hkVector4 d; d.setSub4(linA, linB); hkVector4 ta; ta.setMul4(vA, j.angA); hkVector4 tb; tb.setMul4(vB, j.angB); d.mul4(j.lin); ta.setAdd4(ta, tb); out.setAdd4(ta, d);
   }
 };
 __forceinline void hkVector4::_setRotatedDir(const hkMatrix3& m, const hkVector4& v) {
@@ -111,15 +111,17 @@ void solveBallSocketChain(const SolverInfo& info, void* unused, char* accumulato
 
   v[-1].setZero4();
 
+  const Rows* rp = rows;
   for (int i = 0; i < n; i++)
   {
+    const Rows* r = rp++;
     const Body* a = (const Body*)(accumulators + offsets[i]);
     const Body* b = (const Body*)(accumulators + offsets[i + 1]);
 
     hkVector4 rhs;
-    rhs(0) = calcRhs(info, schema, rows[i].row[0], a, b);
-    rhs(1) = calcRhs(info, schema, rows[i].row[1], a, b);
-    rhs(2) = calcRhs(info, schema, rows[i].row[2], a, b);
+    rhs(0) = calcRhs(info, schema, r->row[0], a, b);
+    rhs(1) = calcRhs(info, schema, r->row[1], a, b);
+    rhs(2) = calcRhs(info, schema, r->row[2], a, b);
 
     hkVector4 t; t._setRotatedDir(tri[i].lower, v[i - 1]);
     t.setSub4(rhs, t);

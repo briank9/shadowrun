@@ -5287,3 +5287,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - If removing an unused local changes the score, it is filler: strip unused initialised locals from every candidate before scoring a knob search (nat.py in hard_hav83) (00b12630).
   - Key order `r0.y < [p.z] < r0.x` in a cross product: the two members lie on either side of a jump in the symbol numbers; move the jump by changing how many symbols come before it (00b12630).
   - `fld st(0); fmulp st(n)` with `fld qword` at the loop top and a `jmp` past it on entry: a double copied per iteration and multiplied in place (`double t = c; t *= v.x; o.x = t;`). `fld dword; fst qword; fst qword`: two double copies of one value; by-value `hkReal` parameters keep both (00bee170).
+- 00933210 (MATCH with one labelled filler, noalias knobs replaced by real callee bodies), 00c1f810 453 to 59 rows with slots masked (exact frame, RTM), 00bf3cb0 11.6%:
+  - The same operation on [0] and [1] with a frame that is too big: a `for (i < 2)` loop that cl unrolls completely; hand-tuned named doubles then hurt (00c1f810).
+  - A cross product reloads one component: name only that component in setCross, `const hkReal bx = v2.x;` after the x line. `add edi, 0xa0` one row off: declare the work reference before the axle reference (00c1f810).
+  - Row pointer copied, then `add [esp+..], 0x90` at the loop top: `r = rp++` (00bf3cb0).
+  - Counting rows with difflib can misalign badly (710 rows where a minimal diff gives 281) and hide a good form: count with `diff -d` (m2.py in hard_big86).

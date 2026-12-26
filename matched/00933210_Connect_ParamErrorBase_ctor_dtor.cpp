@@ -1,7 +1,9 @@
-// STATUS: 99.9% 4 instruction rows differ: the handle check of the third loop holds the entry tag in edx and the zero in ecx, the original the other way round
+// STATUS: MATCH
+// FILLER: the test (w != key) in Resolve3 is never true; it puts the tag in ecx and the zero in edx in the third loop. About 4,300 natural forms did not. Older no-code knobs: see NOTE
 // DOES: [HUD] Fills the buy screen with the header texts and the priced lists of gear and other items from the current store.
 // NAME: sr::HUDBuy::Populate
-// NOTE: no-code knobs: noalias/throw() declarations stand in for whole-program knowledge, J_(x) is a value join (x ? x : x), Resolve2 reads the handle through a volatile pointer, the handle entries are align(8), and the decode helpers are written in several equivalent forms per use.
+// NOTE: the callees have their real bodies (from their own matched files) instead of noalias declarations. Still no-code knobs: throw() on Mem_FreeOrRelease, J_(x) is a value join (x ? x : x), Resolve2 reads the handle through a volatile pointer, the handle entries are align(8), and the decode helpers are written in several equivalent forms per use.
+#include <new>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -13,6 +15,7 @@ struct StrBuf {
   static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
+__declspec(noinline) StrBuf::~StrBuf() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
 struct MsgArray {
   StrBuf* p;
   int cap;
@@ -29,6 +32,7 @@ struct ErrorLog {
 struct ResId {
     unsigned lo, hi;
     ResId() {}
+    ResId(unsigned l, unsigned h) : lo(l), hi(h) {}
     ResId(const ResId& id) : lo(id.lo), hi(id.hi) {}
     bool operator!=(const ResId& id) const { return lo != id.lo || hi != id.hi; }
 };
@@ -57,6 +61,29 @@ struct Entry { void* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline T Pad(T x) { T q = x; return q; }
+__forceinline void* ResolveC(Entry* p, unsigned h) {
+    volatile Entry* q = p;
+    void* o = q->obj; unsigned t = q->tag;
+    unsigned hh = h;
+    volatile Entry e;
+    e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+__forceinline void* ResolveD(Entry* p, unsigned h) {
+    volatile Entry* q = p;
+    void* o = q->obj; unsigned t = q->tag;
+    volatile Entry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
 __forceinline void* Resolve1(Entry* p, const unsigned& handle) {
     volatile Entry* q = p; __declspec(align(8)) volatile Entry e;
     void* obj = q->obj;
@@ -88,9 +115,9 @@ __forceinline void* Resolve3(Entry* p, const unsigned& handle) {
     unsigned key = handle;
     e.obj = obj;
     e.tag = tag;
-    unsigned __int64 value = key;
+    unsigned __int64 w = key; if (w != key) return 0;   // FILLER: never true, a second use of the handle that cl folds away
     unsigned __int64 check = e.tag;
-    if (check == value) return e.obj;
+    if (check == key) return e.obj;
     return 0;
 }
 __forceinline void* Resolve4(Entry* p, const unsigned& handle) {
@@ -103,28 +130,69 @@ __forceinline void* Resolve4(Entry* p, const unsigned& handle) {
     if (check == handle) return e.obj;
     return 0;
 }
+extern "C" __declspec(dllimport) size_t __cdecl wcsnlen(const wchar_t* s, size_t maxlen);
 struct String {
     wchar_t* data;
+    void Copy(const wchar_t* text, size_t n);
     void Assign(const wchar_t*);                           // 0x467320
     __forceinline String(const wchar_t* text) { Assign(text); }
     ~String();                                             // 0x40114f
 };
+__declspec(noinline) String::~String() { if (data != 0 && InterlockedDecrement((long*)data - 1) == 0) Mem_FreeOrRelease((long*)data - 1, DAT_011e86d8); }
+__declspec(noinline) void String::Assign(const wchar_t* text) {
+    if (text == 0) { data = (wchar_t*)text; return; }
+    size_t n = wcsnlen(text, 0x7fffffff);
+    Copy(text, n + 1);
+}
 inline void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);   // 0x4665d0
+extern void* DAT_0118f420;
+inline void* operator new[](unsigned int n, void* heap, int) { return Mem_AllocWithTlsHeap(n, heap); }
 struct WS {
     wchar_t* data;
     long* Rc() { return (long*)data - 1; }
     WS() : data(0) {}
+    void Copy(const wchar_t* text, size_t n);
     void Assign(const wchar_t*);                           // 0x467320
     __forceinline WS(const wchar_t* text) { Assign(text); }
+    __declspec(noinline) void Reserve(unsigned n) {   // 0x411810
+        if (data != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc());
+        if (n == 0) { data = 0; return; }
+        int* p = (int*)new (DAT_0118f420, 0) wchar_t[n + 3];
+        if (!p) throw std::bad_alloc();
+        data = (wchar_t*)p;
+        *(int*)data = 1;
+        data = (wchar_t*)((char*)data + 4);
+        data[n] = 0;
+    }
+    WS& operator=(const WS& o) {
+        if (data != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc());
+        data = o.data;
+        if (data != 0) InterlockedIncrement(Rc());
+        return *this;
+    }
     ~WS() {
         if (data != 0 && InterlockedDecrement(Rc()) == 0)
             Free(Rc());
     }
 };
-__declspec(noalias) void Format(WS&, const wchar_t*, ...);                      // 0x412400
+__declspec(noinline) void WS::Assign(const wchar_t* text) {
+    if (text == 0) { data = (wchar_t*)text; return; }
+    size_t n = wcsnlen(text, 0x7fffffff);
+    Copy(text, n + 1);
+}
+typedef char* va_list;
+extern "C" __declspec(dllimport) int __cdecl _vscwprintf(const wchar_t* fmt, va_list args);
+extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t* buf, unsigned size, unsigned count, const wchar_t* fmt, va_list args);
+__declspec(noinline) void Format(WS& s, const wchar_t* fmt, ...) {   // 0x412400
+    va_list args = (va_list)&fmt + 4;
+    int n = _vscwprintf(fmt, args) + 1;
+    s.Reserve(n);
+    _vsnwprintf_s(s.data, n, n, fmt, args);
+}
 struct EncodedName {
     unsigned handle;
-    const wchar_t* Decode();                               // 0x4ea990
+    __declspec(noinline) const wchar_t* Decode() const { return (const wchar_t*)((handle & 0x55555555u) | (~handle & 0xaaaaaaaau)); }   // 0x4ea990
 };
 inline int Decode(const unsigned& v, unsigned key) {
     union { int val; unsigned bits; } x;
@@ -238,7 +306,7 @@ extern Manager* g_manager;                                 // 0x127905c
 struct ClassInfo { bool IsKindOf(ClassInfo*); };
 extern ClassInfo* g_gearClass;
 struct Resource {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(int); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -247,7 +315,7 @@ struct Resource {
     ClassInfo* type;
     long refs;
     unsigned key;
-    void Destroy();                                        // 0x46d8c0
+    __declspec(noinline) void Destroy() { if (this) v00(1); }   // 0x46d8c0
 };
 struct Item : Resource {
     char pad14[0x50 - 0x14];
@@ -281,13 +349,19 @@ struct Ref {
     Ref(Resource* r) : id(r ? r->handle : 0) {
         if (r) InterlockedIncrement(&r->refs);
     }
-    __declspec(noalias) ~Ref();                                                // 0x40155f
+    ~Ref();                                                // 0x40155f
     Item* GetItem();                                       // 0x7d1940
-    Limits* GetLimits() throw();                                   // 0x811cc0
+    Limits* GetLimits();                                   // 0x811cc0
     Resource* Get() const {
         return (Resource*)Resolve2(&g_HandleTable[id & 0xffff], id);
     }
 };
+__declspec(noinline) Item* Ref::GetItem() { return (Item*)ResolveC(&g_HandleTable[id & 0xffff], id); }
+__declspec(noinline) Limits* Ref::GetLimits() { return (Limits*)ResolveC(&g_HandleTable[id & 0xffff], id); }
+__declspec(noinline) Ref::~Ref() {
+    Resource* p = (Resource*)ResolveC(&g_HandleTable[id & 0xffff], id);
+    if (p && InterlockedDecrement(&p->refs) == 0) p->Destroy();
+}
 struct ItemRef;
 struct ItemRef {
     unsigned id;
@@ -301,16 +375,50 @@ struct ItemRef {
     }
 };
 
+struct RowRef {
+    unsigned id;
+    RowRef() : id(0) {}
+    ~RowRef() { ((Ref*)this)->~Ref(); }
+    __declspec(noinline) RowRef& operator=(Resource* r) {   // 0x47c770
+        if (r) InterlockedIncrement(&r->refs);
+        Resource* old = (Resource*)ResolveD(&g_HandleTable[id & 0xffff], id);
+        if (old && InterlockedDecrement(&old->refs) == 0) old->Destroy();
+        if (r) id = r->handle; else id = 0;
+        return *this;
+    }
+};
 struct ItemRow {
-    int fields[14];
-    __declspec(noalias) ItemRow(const WS&, int, int, int, Item*, int, float, int, const WS&); // 0x922f10
-    __declspec(noalias) ItemRow(const WS&, int, const ResId&, int, const WS&) throw();               // 0x91fa60
-    ~ItemRow();                                                         // 0x922660
+    WS name;
+    int icon, code, cost;
+    ResId resource;
+    int price, amount;
+    RowRef item;
+    int code2;
+    float duration;
+    int option;
+    WS description;
+    bool header, chosen;
+    __declspec(noinline) ItemRow(const WS& n, int a, int b, int c, Item* i, int d, float e, int f, const WS& text) : resource(0, 0) {   // 0x922f10
+        name = n; icon = a; code = b; amount = c; header = false; item = i;
+        code2 = d; duration = e; option = f; description = text; chosen = false;
+    }
+    __declspec(noinline) ItemRow(const WS& n, int a, const ResId& r, int c, const WS& text) : resource(0, 0) {   // 0x91fa60
+        name = n; price = a; resource = r; header = true; amount = c; description = text; chosen = false;
+    }
+    __declspec(noinline) ~ItemRow() {}   // 0x922660
 };
 struct GearRow {
-    int fields[12];
-    __declspec(noalias) GearRow(const WS&, const WS&, int, const ResId&, int, int, Gear*, int, int);
-    ~GearRow();                                                         // 0x922700
+    ResId limits;
+    WS name, description;
+    int icon, cost, extra;
+    RowRef gear;
+    int low, high;
+    bool chosen;
+    int pad2c;
+    __declspec(noinline) GearRow(const WS& n, const WS& text, int a, const ResId& r, int c, int x, Gear* g, int l, int h) : limits(0, 0) {   // 0x922df0
+        name = n; description = text; icon = a; limits = r; cost = c; extra = x; gear = g; low = l; high = h; chosen = false;
+    }
+    __declspec(noinline) ~GearRow() {}   // 0x922700
 };
 template<class T> struct List {
     int data[6];
