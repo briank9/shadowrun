@@ -1,21 +1,20 @@
-// STATUS: 95.8% frame, slots, length, block order and the second pair of matrix products match; left: operand roles in the first pair (MulA, MulB are the same product spelled per call; one shared Mul gives 90.5%)
+// STATUS: 99.5% one shared matrix product for all five calls, every instruction and the length match; left: operand order of three products in the first Mul (8 rows)
 // DOES: [Objects] Per-tick update that places the VTV object: follows its owner's attachment node or site (or its own rotation, position and offset when driven), passes the new transform and velocities on, and returns whether it moved.
-struct Vec3 { float x, y, z; };
-struct Float3 {
-  float value[3];
-  __forceinline const float& operator[](int i) const { return value[i]; }
+struct Vec3 {
+  float x, y, z;
+  __forceinline void Copy(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
 };
 struct Mat {
-  Float3 rows[4];
-  __forceinline float* operator[](int i) { return rows[i].value; }
-  __forceinline const float* operator[](int i) const { return rows[i].value; }
-  __forceinline const float& At(int i, int j) const { return rows[i].value[j]; }
-  __forceinline const float& operator()(int i, int j) const { return rows[i][j]; }
-  __forceinline const Float3& Row(int i) const { return rows[i]; }
-  __forceinline float& Ref(int i, int j) { return rows[i].value[j]; }
+  float m[4][3];
+  __forceinline float* Data(int i) { return m[i]; }
+  __forceinline float* Row(int i) { return Data(i); }  // the two nested accessors were found by search: they set the operand order
+  __forceinline float* operator[](int i) { return Row(i); }
+  __forceinline const float* operator[](int i) const { return m[i]; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
+  __forceinline Vec3& W(int i) { return *(Vec3*)m[i]; }
+  __forceinline void SetPos(const Vec3& p) { W(3).Copy(p); }
   void Set(const Mat& o);               // 0x4ceb80
   void SetRotation(const void* rot);    // 0x505d70
   void CopyFrom(const Mat& o);          // 0x401352
@@ -28,42 +27,14 @@ __forceinline void Mul(Mat& product, const Mat& a, const Mat& b) {
     product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
     product[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
     product[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
-    product[0][1] = a[0][0] * b.At(0,1) + a[0][1] * b.At(1,1) + a[0][2] * b.At(2,1);
-    { float& e = product.rows[1].value[1]; e = a[1][0] * b.At(0,1) + a[1][1] * b.At(1,1) + a[1][2] * b.At(2,1); }
-    product[2][1] = a[2][0] * b.Row(0)[1] + a[2][1] * b.Row(1)[1] + a[2][2] * b.Row(2)[1];
-    product[3][1] = a[3][0] * b.At(0,1) + a[3][1] * b.At(1,1) + a[3][2] * b.At(2,1) + b.At(3,1);
+    product[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    product[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    product[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    product[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b[3][1];
     product[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
     product[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
     product[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
     product[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
-}
-__forceinline void MulA(Mat& product, const Mat& a, const Mat& b) {
-    { float& e = product.rows[0].value[0]; e = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0]; }
-    product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
-    product[3][0] = b[0][0] * a[3][0] + b[1][0] * a[3][1] + b[2][0] * a[3][2] + b[3][0];
-    product[0][1] = b.At(1,1) * a[0][1] + b.At(0,1) * a[0][0] + b.At(2,1) * a[0][2];
-    product.Ref(1,1) = b.At(1,1) * a[1][1] + b.At(0,1) * a[1][0] + b.At(2,1) * a[1][2];
-    product[2][1] = b.Row(1)[1] * a[2][1] + b.Row(0)[1] * a[2][0] + b.Row(2)[1] * a[2][2];
-    product[3][1] = b.At(1,1) * a[3][1] + b.At(0,1) * a[3][0] + b.At(2,1) * a[3][2] + b.At(3,1);
-    product[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product[3][2] = b[1][2] * a[3][1] + b[0][2] * a[3][0] + b[2][2] * a[3][2] + b[3][2];
-}
-__forceinline void MulB(Mat& product, const Mat& a, const Mat& b) {
-    product[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
-    product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product[2][0] = b[1][0] * a[2][1] + b[0][0] * a[2][0] + b[2][0] * a[2][2];
-    product[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
-    product[0][1] = a[0][0] * b.At(0,1) + a[0][1] * b.At(1,1) + a[0][2] * b.At(2,1);
-    product[1][1] = a[1][0] * b.At(0,1) + a[1][1] * b.At(1,1) + a[1][2] * b.At(2,1);
-    product[2][1] = a[2][1] * b(1,1) + a[2][0] * b(0,1) + a[2][2] * b(2,1);
-    product.rows[3].value[1] = a[3][0] * b.At(0,1) + a[3][1] * b.At(1,1) + a[3][2] * b.At(2,1) + b.At(3,1);
-    product.Ref(0,2) = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product.Ref(1,2) = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product.Ref(2,2) = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product.Ref(3,2) = b[1][2] * a[3][1] + b[0][2] * a[3][0] + b[2][2] * a[3][2] + b[3][2];
 }
 __forceinline void RotateTo(Vec3& r, const Mat& m, const Vec3& v) {
     r.x = m[0][0]*v.x + m[1][0]*v.y + m[2][0]*v.z;
@@ -87,23 +58,6 @@ struct Driver {
 struct Obj { int a, b; Tree* tree; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-struct HRef {
-  volatile HandleEntry e;
-  __forceinline void Init(HandleEntry* p, const unsigned& h) {
-    volatile HandleEntry* q = p;
-    Obj* o = q->obj; unsigned t = q->tag;
-    e.obj = o; unsigned hh = h; e.tag = t;
-    hv = hh;
-  }
-  unsigned hv;
-  __forceinline bool IsValid() {
-    unsigned __int64 a = e.tag;
-    unsigned __int64 b = hv;
-    Obj* r = 0;
-    if (a == b) r = ((HandleEntry&)e).obj;
-    return r != 0;
-  }
-};
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     Obj* o = q->obj;
@@ -174,6 +128,7 @@ struct VTV {
   bool reset;            // 0x336
   bool advance;          // 0x337
   void SetTransform(const Mat* m, int flag);  // 0x52b290
+  __forceinline bool IsDriven(Driver* d) const { bool r = d && d->GetIndex() >= 0 && driven; return r; }
   bool vf59(const Update* u);
 };
 
@@ -208,15 +163,13 @@ bool VTV::vf59(const Update* u)
         base = m2;
         moved = true;
       }
-      if (driver && driver->GetIndex() >= 0 && driven && ((!n && !s) || overrideParent)) {
+      if (IsDriven(driver) && ((!n && !s) || overrideParent)) {
         Matrix m;
         m.SetRotation(rotation);
         Matrix t;
-        m[3][0] = position.x;
-        m[3][1] = position.y;
-        m[3][2] = position.z;
-        MulA(t, m, offset);
-        MulB(m, t, base);
+        m.SetPos(position);
+        Mul(t, m, offset);
+        Mul(m, t, base);
         SetTransform(&m, 0);
         moved = true;
       }
@@ -263,9 +216,7 @@ bool VTV::vf59(const Update* u)
     Matrix m;
     m.SetRotation(rotation);
     Matrix t;
-    m[3][0] = position.x;
-    m[3][1] = position.y;
-    m[3][2] = position.z;
+    m.SetPos(position);
     Mul(t, m, offset);
     Mul(m, t, base);
     SetWorld(&m);

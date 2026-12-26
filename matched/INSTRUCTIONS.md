@@ -5113,3 +5113,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Registers pushed only after the argument checks: plain `return E` for those checks. A second `mov eax,E` near the end: `else return E` (00ba5d26).
   - Several independent leftovers: track each spot separately instead of the total row count (00bef4e0).
 - Renaming a class or function: update the `// FUNCTION:` line as well, or check.py finds no symbol and scores 0%. Run check.py itself on every renamed file (66 files broke this way on Dec 25).
+- 00569740 (94.2% to MATCH, no filler), 008e00d0 (95.8% to 99.5%, 8 rows left):
+  - Swapped mulsd/addsd operands spread over several inlined matrix products: use ONE shared Mul for all calls, then vary how `operator[]` is defined; each nested accessor call adds symbols at every use (008e00d0).
+  - One compiler temporary missing (single swapped sums far apart): move a repeated `p && p->Get() >= 0 && flag` test into an inline bool member; `return a && b`, `bool r = ...; return r;` and `if (...) return false; return x;` give different counts (008e00d0).
+  - Position stores into row 3 change the later product order: store through a row reference or an inline vector copy, not `m[3][0] = ...` (008e00d0).
+  - An operand's number comes from its first direct mention in the function; mentions through an inline helper's reference parameter do not count, and `float hx = ax;` copies cannot renumber it (004fb030).
