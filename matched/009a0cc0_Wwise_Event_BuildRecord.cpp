@@ -1,25 +1,23 @@
 // STATUS: MATCH
-// DOES: [Audio] Sends one block of monitoring data to the profiler: counts the entries whose first slot is in use, then writes a record per entry (id, a value, its four slots and a flag for each slot) into a ring buffer and signals the reader.
-// FILLER: J_() makes no code; on buckets, on the size and on this it only decides which registers they get.
+// FUNCTION: 009a0cc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-typedef void* HANDLE;
-extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE hEvent);
+// DOES: [Audio] Sends one block of monitoring data to the profiler: counts the entries whose first slot is in use, then writes a record per entry (id, a value, its four slots and a flag for each slot) into a ring buffer and signals the reader.
+// NOTE: the entry list is a hash list object with its pool id in front (0x24); the packet pointer and its size live in a creator object whose destructor sends the packet (same classes as 009a0ea0).
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
 struct RingBuf {
     void* TryReserve(int size);        // 0x9926b0
     void Advance(void* ptr, int size); // 0x992850
 };
-
 struct Monitor {
-    unsigned char pad0[0x0c];
-    HANDLE hEvent;          // +0x0c
-    unsigned char pad1[0x10];
-    int field_20;           // +0x20
-    unsigned char pad2[0x40];
-    RingBuf ring;           // +0x64
+    char pad0[0x0c];
+    void* hEvent;    // 0x0c
+    char pad10[0x10];
+    int enabled;     // 0x20
+    char pad24[0x40];
+    RingBuf ring;    // 0x64
 };
-
 struct FlagMap {
     unsigned char GetFlagForId(unsigned id); // 0x994050
 };
@@ -28,101 +26,94 @@ extern Monitor* g_monitor;  // 0x195aee0
 extern unsigned int g_seq;  // 0x195aeec
 extern FlagMap* g_flagMap;  // 0x195ae50
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Elem {
     unsigned id;
     int b;
     int c;
 };
-
 struct Entry {
-    unsigned char pad00[0x50];
+    char pad0[0x50];
     Elem elems[4];  // 0x50
-    unsigned char pad80[0xc];
+    char pad80[0xc];
     int f8c;        // 0x8c
 };
-
-struct Node {
-    Node* next;
-    unsigned id;
-    Entry* entry;
+struct Assoc { unsigned key; Entry* pEntry; };
+struct Item {
+    Item* pNext;
+    Assoc a;
 };
-
 struct Rec {
     unsigned id;
     int f8c;
     Elem elems[4];
     unsigned char flags[4];
 };
+struct Packet {
+    int type;
+    int time;
+    int count;
+    Rec records[1];
+};
 
-struct Table {
-    unsigned char pad00[0x28];
-    Node* buckets[31];
-
+struct DataCreator {
+    Packet* m_pData;
+    long m_lSize;
+    DataCreator(long lSize) : m_lSize(lSize) { m_pData = 0; if (g_monitor->enabled) m_pData = (Packet*)g_monitor->ring.TryReserve(m_lSize); }
+    ~DataCreator() { if (m_pData) { Monitor* pM = g_monitor; pM->ring.Advance(m_pData, m_lSize); SetEvent(pM->hEvent); } }
+};
+struct HashList {
+    int m_poolId;
+    Item* m_table[31];
+    unsigned int m_uiSize;
     struct Iterator {
-        Node** table;
-        unsigned bucket;
-        Node* item;
+        Item** pTable;
+        unsigned int uiTable;
+        Item* pItem;
+
         Iterator& operator++() {
-            item = item->next;
-            while (!item && ++bucket < 31) {
-                item = table[bucket];
-            }
+            pItem = pItem->pNext;
+            while ((pItem == 0) && (++uiTable < 31)) pItem = pTable[uiTable];
             return *this;
         }
-        bool operator!=(const Iterator& o) const { return item != o.item; }
+        Assoc& operator*() { return pItem->a; }
+        bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
     };
-    __forceinline Iterator Begin() {
-        Iterator it;
-        it.item = J_(buckets)[0];
-        it.bucket = 0;
-        it.table = buckets;
-        while (!it.item && ++it.bucket < 31) {
-            it.item = buckets[it.bucket];
-        }
-        return it;
+    Iterator Begin() {
+        Iterator r;
+        r.pTable = m_table; r.uiTable = 0; r.pItem = m_table[0];
+        while ((r.pItem == 0) && (++r.uiTable < 31)) r.pItem = m_table[r.uiTable];
+        return r;
     }
-    __forceinline Iterator End() {
-        Iterator it;
-        it.item = 0;
-        return it;
-    }
-
+    Iterator End() { Iterator r; r.pItem = 0; return r; }
+};
+struct Table {
+    char pad0[0x24];
+    HashList m_list;
     void Event_BuildRecord();
 };
 
-// FUNCTION: 009a0cc0
 void Table::Event_BuildRecord() {
     int count = 0;
-    for (Iterator it = Begin(); it != End(); ++it) {
-        if (it.item->entry->elems[0].id != (unsigned)-1) {
-            count++;
-        }
+    for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++it) {
+        if ((*it).pEntry->elems[0].id != (unsigned)-1) ++count;
     }
-    int size = J_(count * 0x3c + 0xc);
-    if (g_monitor->field_20 != 0) {
-        unsigned* out = (unsigned*)g_monitor->ring.TryReserve(size);
-        if (out != 0) {
-            out[0] = 0x400000;
-            { unsigned& q = out[1]; q = g_seq; }
-            out[2] = count;
-            Iterator it = J_(this)->Begin();
-            int k = 0;
-            for (; it != End(); ++it) {
-                Elem* src = it.item->entry->elems;
-                if (src[0].id != (unsigned)-1) {
-                    ((Rec*)(out + 3))[k].id = it.item->id;
-                    ((Rec*)(out + 3))[k].f8c = it.item->entry->f8c;
-                    for (int i = 0; i < 4; i++) {
-                        ((Rec*)(out + 3))[k].elems[i] = src[i];
-                        ((Rec*)(out + 3))[k].flags[i] = g_flagMap->GetFlagForId(src[i].id);
-                    }
-                    k++;
+    DataCreator c(count * sizeof(Rec) + 12);
+    if (c.m_pData) {
+        c.m_pData->type = 0x400000;
+        c.m_pData->time = g_seq;
+        c.m_pData->count = count;
+        int k = 0;
+        for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++it) {
+            Elem* src = (*it).pEntry->elems;
+            if (src[0].id != (unsigned)-1) {
+                c.m_pData->records[k].id = (*it).key;
+                c.m_pData->records[k].f8c = (*it).pEntry->f8c;
+                for (int i = 0; i < 4; ++i) {
+                    c.m_pData->records[k].elems[i] = src[i];
+                    c.m_pData->records[k].flags[i] = g_flagMap->GetFlagForId(src[i].id);
                 }
+                ++k;
             }
-            Monitor* m = g_monitor;
-            m->ring.Advance(out, size);
-            SetEvent(m->hEvent);
         }
     }
 }

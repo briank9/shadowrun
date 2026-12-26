@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Audio] Sends the Wwise authoring tool the state of the eight listeners and the listener mask of every registered game object, then signals the monitor event.
 // FUNCTION: 009a1160
-// NOTE: the packet size is the second field of an 8 byte local struct; its first field is never used here, it only shows in the frame layout.
+// NOTE: the registry is a hash list object with its pool id in front (0x24); the packet pointer and its size live in a creator object whose destructor sends the packet (same classes as 009a0ea0).
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -59,93 +59,69 @@ struct GameObj {
     AkUInt32 uListenerMask;
 };
 
-struct HashNode {
-    HashNode* pNext;
-    AkUInt32 key;
-    GameObj* pObj;
+struct Assoc { AkUInt32 key; GameObj* pObj; };
+struct Item {
+    Item* pNext;
+    Assoc a;
 };
-
-struct HashTable {
-    HashNode* m_table[31];
-
-    struct Iterator {
-        HashTable* pTable; AkUInt32 uBucket; HashNode* pNode;
-        
-        Iterator& operator++() {
-            pNode = pNode->pNext;
-            while (!pNode && ++uBucket < 31) {
-                pNode = pTable->m_table[uBucket];
-            }
-            return *this;
-        }
-        bool operator!=(const Iterator& other) const { return pNode != other.pNode; }
-    };
-
-    void BeginOut(Iterator& it) { it.pTable = this; it.uBucket = 0; it.pNode = m_table[0]; while (!it.pNode && ++it.uBucket < 31) it.pNode = m_table[it.uBucket]; }
-    Iterator Begin() {
-        Iterator it;
-        it.pTable = this;
-        it.uBucket = 0;
-        it.pNode = m_table[0];
-        while (!it.pNode && ++it.uBucket < 31) {
-            it.pNode = m_table[it.uBucket];
-        }
-        return it;
-    }
-
-    Iterator End() {
-        Iterator it;
-        it.pNode = 0;
-        return it;
-    }
-};
-
-struct RegistryObj {
-    AkUInt8 pad0[0x28];
-    HashTable m_table; // +0x28..+0xa4
-    AkUInt32 m_uCount; // +0xa4
-
-    void Audio_WriteStateRecord();
-    HashTable::Iterator BeginObj() { HashTable::Iterator b; b.pTable = &m_table; b.uBucket = 0; b.pNode = m_table.m_table[0]; while (!b.pNode && ++b.uBucket < 31) b.pNode = m_table.m_table[b.uBucket]; return b; }
-    HashTable::Iterator EndObj() { HashTable::Iterator e; e.pNode = 0; return e; }
-};
-
 extern MonitorData* g_pMonitor;
 extern AkUInt32 g_uTimeStamp;
 extern ListenerState g_Listeners[8];
 
+
+struct DataCreator {
+    ListenerPacket* m_pData;
+    long m_lSize;
+    DataCreator(long lSize) : m_lSize(lSize) { m_pData = 0; if (g_pMonitor->bConnected) m_pData = (ListenerPacket*)g_pMonitor->ringBuf.TryReserve(m_lSize); }
+    ~DataCreator() { if (m_pData) { MonitorData* pM = g_pMonitor; pM->ringBuf.AdvanceAlloc(m_pData, m_lSize); SetEvent(pM->hEvent); } }
+};
+struct HashList {
+    int m_poolId;
+    Item* m_table[31];
+    AkUInt32 m_uiSize;
+    struct Iterator {
+        Item** pTable;
+        AkUInt32 uiTable;
+        Item* pItem;
+
+        Iterator& operator++() {
+            pItem = pItem->pNext;
+            while ((pItem == 0) && (++uiTable < 31)) pItem = pTable[uiTable];
+            return *this;
+        }
+        Assoc& operator*() { return pItem->a; }
+        bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+    };
+    Iterator Begin() {
+        Iterator r;
+        r.pTable = m_table; r.uiTable = 0; r.pItem = m_table[0];
+        while ((r.pItem == 0) && (++r.uiTable < 31)) r.pItem = m_table[r.uiTable];
+        return r;
+    }
+    Iterator End() { Iterator r; r.pItem = 0; return r; }
+    AkUInt32 Length() const { return m_uiSize; }
+};
+struct RegistryObj {
+    AkUInt8 pad0[0x24];
+    HashList m_list; // +0x24
+    void Audio_WriteStateRecord();
+};
+
 void RegistryObj::Audio_WriteStateRecord() {
-    AkUInt32 uCount = m_uCount;
-    struct { AkUInt32 uUnused, uSize; } s; s.uSize = uCount * 8 + 0xec;
-
-    if (!g_pMonitor->bConnected) {
-        return;
+    AkUInt32 uCount = m_list.Length();
+    DataCreator c(uCount * sizeof(GameObjEntry) + 0xec);
+    if (c.m_pData) {
+        c.m_pData->uType = 0x800000;
+        c.m_pData->uTime = g_uTimeStamp;
+        for (int i = 0; i < 8; ++i) {
+            c.m_pData->listeners[i].bSpatialized = g_Listeners[i].bSpatialized;
+            c.m_pData->listeners[i].pos = g_Listeners[i].pos;
+        }
+        c.m_pData->uNumObjects = uCount;
+        AkUInt32 i = 0;
+        for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++i, ++it) {
+            c.m_pData->objects[i].objId = (*it).key;
+            c.m_pData->objects[i].uListenerMask = (*it).pObj->uListenerMask;
+        }
     }
-    ListenerPacket* pPkt = (ListenerPacket*)g_pMonitor->ringBuf.TryReserve(s.uSize);
-    if (!pPkt) {
-        return;
-    }
-
-    pPkt->uType = 0x800000;
-    pPkt->uTime = g_uTimeStamp;
-
-    for (int i = 0; i < 8; ++i) {
-        pPkt->listeners[i].bSpatialized = g_Listeners[i].bSpatialized;
-        pPkt->listeners[i].pos = g_Listeners[i].pos;
-    }
-
-    pPkt->uNumObjects = uCount;
-
-    AkUInt32 i = 0;
-    HashTable::Iterator b; b.pTable = &m_table; b.uBucket = 0; b.pNode = m_table.m_table[0]; while (!b.pNode && ++b.uBucket < 31) b.pNode = m_table.m_table[b.uBucket]; HashTable::Iterator it = b;
-    while (it != m_table.End()) {
-        pPkt->objects[i].objId = it.pNode->key;
-        pPkt->objects[i].uListenerMask = it.pNode->pObj->uListenerMask;
-        ++i;
-        ++it;
-    }
-
-    MonitorData* pMon = g_pMonitor;
-    pMon->ringBuf.AdvanceAlloc(pPkt, s.uSize);
-    SetEvent(pMon->hEvent);
 }

@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (91.8%, 15 wrong rows; was 80.8%, 36 rows), exact length, no filler; left: the original keeps a second copy of the scaled direction on the x87 stack in the axis setup (10 rows) and the operand order of two of the three start times (4 rows)
+// STATUS: PARTIAL (92.1%, 9 wrong rows and one padding), exact length, no filler; left: the original keeps a second copy of the scaled direction on the x87 stack in the axis setup
 // NAME: hkp3AxisSweep::castRay
 // DOES: [Physics] Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit.
 // FLAGS: /O2 /Gy /GS-
@@ -172,7 +172,7 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
         const hkAxis* cache = input.m_aabbCacheInfo; if (!cache) cache = m_axis; hkUint32 mask = 0x11; for (int a = 0; a < 3; mask <<= 1, a++)
 
         {
-            startPtr[a] = flipToStart(cache[a], start[a], mask, bits);
+            const hkAxis& axis = cache[a]; const hkUint32& pos = start[a]; startPtr[a] = flipToStart(axis, pos, mask, bits);
         }
     }
 
@@ -229,7 +229,7 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
                 }
             }
         }
-        time[0] = ptr[0]->m_value * invDir(0) - offset(0);
+        time[0] = ptr[0]->m_value * invDir.x - offset(0);
         time[1] = ptr[1]->m_value * invDir(1) - offset(1);
         time[2] = ptr[2]->m_value * invDir(2) - offset(2);
 
