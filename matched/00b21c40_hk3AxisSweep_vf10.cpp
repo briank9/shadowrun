@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (92.1%, 9 wrong rows and one padding), exact length, no filler; left: the original keeps a second copy of the scaled direction on the x87 stack in the axis setup
+// STATUS: MATCH
+// COMPILER: RTM
 // NAME: hkp3AxisSweep::castRay
 // DOES: [Physics] Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit.
 // FLAGS: /O2 /Gy /GS-
@@ -102,7 +103,6 @@ static __forceinline void addHandle(hkUint32 h, const hkpCastRayInput& input, hk
 {
     if (!(h & 1)) { hkBroadPhaseCastCollector* collector = collectorBase; for (int i = 0; i < input.m_numCasts; i++) { earlyOuts[i] = hkMath::min2(earlyOuts[i], collector->addBroadPhaseHandle(h, i)); collector = hkAddByteOffset(collector, collectorStriding); } }
 }
-typedef double hkSimd;   // off/scale are kept on the x87 stack without a float store, so they are not plain hkReal locals
 static __forceinline const hkEndPoint* flipToStart(const hkAxis& axis, const hkUint32& pos0, const hkUint32& mask, hkUint8* const& bits)
 {
     int size = axis.m_size; hkEndPoint* p = axis.m_data;
@@ -129,19 +129,6 @@ static __forceinline const hkEndPoint* flipToStart(const hkAxis& axis, const hkU
                 while (!(p->m_value <= pos)) { FLIP(p->m_nodeIndex); p--; }
                 return p + 1;
             }
-}
-
-static __forceinline void setupAxis(hkSimd d, hkSimd from, const hkReal& floorCorr, int& step, const hkEndPoint*& ptr, hkReal& invDir, hkReal& offset)
-{
-                    step = sizeof(hkEndPoint);
-                    hkReal inv = hkReal(1.0f / d);
-                    if (d < 0.0f)
-                    {
-                        step = -(int)sizeof(hkEndPoint);
-                        ptr--;
-                    }
-                    invDir = inv;
-                    offset = hkReal(from - floorCorr) * inv;
 }
 
 static __forceinline void resetBits(void* bits, const int& numNodes)
@@ -216,22 +203,24 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             hkVector4 dir; dir.setSub4(to, input.m_from);
             for (int i = 0; i < 3; i++)
             {
-                const hkReal e = dir(i) * m_scale(i); const hkSimd d = e; hkReal absD = hkMath::fabs(e); const hkSimd off = m_offsetLow(i); const hkSimd sc = m_scale(i);
-                hkReal from = hkReal((input.m_from(i) + off) * sc);
-                if (absD < from * 1.1920929e-07f || absD < hkReal((to(i) + off) * sc) * 1.1920929e-07f)
+                const hkReal d = dir(i) * m_scale(i); const hkReal absD = fabsf(d); 
+                const hkReal from = (input.m_from(i) + m_offsetLow(i)) * m_scale(i);
+                const hkReal eps = 1.1920929e-07f; const hkReal toS = (to(i) + m_offsetLow(i)) * m_scale(i); if (absD < from * eps || absD < toS * eps)
                 {
                     invDir(i) = 0.0f;
                     offset(i) = -2.0f;
                 }
                 else
                 {
-                    setupAxis(d, from, m_intToFloatFloorCorrection, step[i], ptr[i], invDir(i), offset(i));
+                    step[i] = sizeof(hkEndPoint);
+                    const hkReal inv = 1.0f / d;
+                    if (d < 0.0f) { step[i] = -(int)sizeof(hkEndPoint); ptr[i]--; }
+                    invDir(i) = inv;
+                    offset(i) = hkReal(from - m_intToFloatFloorCorrection) * inv;
                 }
             }
         }
-        time[0] = ptr[0]->m_value * invDir.x - offset(0);
-        time[1] = ptr[1]->m_value * invDir(1) - offset(1);
-        time[2] = ptr[2]->m_value * invDir(2) - offset(2);
+        for (int k = 0; k < 3; k++) time[k] = ptr[k]->m_value * invDir(k) - offset(k);
 
         while (1)
         {

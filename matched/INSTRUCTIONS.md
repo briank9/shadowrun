@@ -5366,3 +5366,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x87 operand order wrong in many places of a big inlined function, but right when each part is compiled alone: symbol count. Put k dummy constants at the head of a case and read which k fixes which rows (test only, never in a file), then find used locals that give the same count; one named, used local is +1, also inside an inlined getter, once per call (00b0d7c0).
   - A switch whose cases equal the functions just before it in the exe: write static functions with one shared helper library and score each one alone too (00b0d7c0).
   - One wrong `fld`/`fmul` pair in a row helper: name the second velocity and its jacobian part just before that product (00c19c40).
+- MATCH 00b21c40 (2,710 bytes) and 00bb2518 (634 bytes), both without filler; 009ab6a0 unchanged (12 batches, notes in hard_fin109):
+  - A Havok function sticks on x87 copies or on a "second local copy" that never survives: look at its neighbours in the exe first. If they are marked `COMPILER: RTM`, recompile under RTM with plain source and drop the SP1 workarounds; those make RTM look worse at first (23 rows became 79, then 0) (00b21c40).
+  - `fld st(0); fld st(0); fabs`, then `fdivrp st(2)` and `fcomp st(2)`: RTM with one plain `const hkReal d` used for fabsf, the inverse and the sign test (00b21c40).
+  - `lea eax,[a+b]; movsx edx,ax` while the untruncated eax is used again: the value was stored in a `short` member, read back, and the member overwritten later in the same block, so the first store disappears (00bb2518).
+  - cl 13.10 puts a constant-return block directly before the shared exit if that exit is otherwise empty, and behind it if one instruction is left in it (009ab6a0).

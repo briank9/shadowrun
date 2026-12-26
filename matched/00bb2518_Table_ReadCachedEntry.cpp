@@ -1,4 +1,4 @@
-// STATUS: 92.3% by bytes, right size, 10 wrong rows, all in the bounds block at the end (the older version had 74.6% and 12); left: scaleX has to load before the sum, and left + shift is added untruncated and sign-extended once
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00bb2518
 #include <string.h>
@@ -59,7 +59,7 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
         memcpy(font->data, p, bytes);
         font->code = p ? (Word)code : 0;
         font->glyph = p ? glyph : 0;
-        bool b_ = font->code && bytes; if (b_) {
+        if (font->code && bytes) {
             const Byte* data = font->data;
             int shift = 0;
             short left = Read(data + 2);
@@ -76,15 +76,15 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
                 right += (Word)(int)ceil(font->boldX * 2.0);
                 top += (Word)(int)ceil(font->boldY * 2.0);
             }
-            unsigned x = left + shift;
-            int y = -top;
-            int h = top - bottom;
-            int w = right + shift - x;
-            const Matrix& m = font->m;
-            int x0 = (short)x * m.a;
-            int y0 = y * m.d;
-            int x1 = ((short)x + (short)w) * m.a;
-            int y1 = (y + (short)h) * m.d;
+            // unscaled bounds first, then the same fields scaled with the 16.16 matrix
+            font->x = left + shift;
+            font->y = -top;
+            font->width = right + shift - font->x;
+            font->height = top - bottom;
+            int x0 = font->x * font->m.a;
+            int y0 = font->y * font->m.d;
+            int x1 = (font->x + font->width) * font->m.a;
+            int y1 = (font->y + font->height) * font->m.d;
             x0 >>= 16; y0 >>= 16;
             x1 = (x1 + 0xffff) >> 16; y1 = (y1 + 0xffff) >> 16;
             font->x = x0; font->y = y0;
