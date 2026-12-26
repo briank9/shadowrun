@@ -5147,3 +5147,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Stack reloads at a loop head in the wrong order follow rising candidate numbers from a last-in-first-out free list: a named pointer set just before the inner loop gives the first counter a low number (00713150).
   - `cmp [esi+eax+N]` with base and index swapped: declare the array pointer after the index variable (00713150).
   - 64-bit handle compare with the tag and zero registers swapped: compare against the 32-bit key directly and define the wide key before reading the tag (00933210).
+- 004ebc10, 005f9470 (MATCH, no filler), 00b20630, 0074b650 (MATCH, one labelled filler each):
+  - A value is spilled at once while an array pointer keeps its register: the else arm stands twice in the source. eax/ecx swapped in a loop over records: read the member first, then take the record reference (004ebc10).
+  - A shared float gets a later xmm register than the original: write the shared statements out in every arm, each copy counts as a reference before the arms are merged (005f9470, 59 to 21 rows). A constant is loaded later than in the original: use the global directly in each compare (21 to 2 rows). The squares of `x*x + z*z` in the wrong order: bind the returned vector to a `const Vec3&`.
+  - Constant 0 takes ebx instead of constant 1: make a loop body that uses only 1 longer before registers are given out, for example a by-value inline for one member (0074b650).
+  - A `je` jumps past a reload and the value stays in one register: the store after the call stands in both arms. The loop pointer sits on the wrong one of two arrays: the array with more counted references wins (0074b650).
+  - Reload order of it/end/bits after a scan loop: the end expression is also used before the loop (00b20630).
