@@ -5258,3 +5258,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x and y loads swapped in a squared length: `float a = x, b = y, c = z; return a*a + b*b + c*c;`. Row normalize: `float inv = 1.0f; float x = v.x; inv /= sqrtf(..)` gives x the later number (008935f0, 006af7e0).
   - Matrix rows loaded before the stores: read the rows through the same `Mat& frame`, not through a `Vec&` parameter (006af7e0).
   - Null part of a handle constructor placed far away: `h = n ? n->handle : 0; if (n) Inc` as in 008d93b0. A list reloaded on every turn: take `list = ctx->views` inside the loop (006ae9b0).
+- 006851c0 (54.8% to MATCH, 2,212 bytes, no filler); 009e7930 unchanged, cause narrowed down in hard_mix85/notes.md:
+  - A value loses a callee-saved register by a few priority points and its byte fields are compared or logged: by-value inline getters (`unsigned char Loaded() const`), +2 to +4 per use without any code (006851c0).
+  - cl 13.10 copies a small end block after a `while` loop for the zero-iterations path; writing the second copy by hand can keep both (009e7930).
+  - check.py can rise by several points only because the length becomes equal: count masked rows too, and do not install when they went up.

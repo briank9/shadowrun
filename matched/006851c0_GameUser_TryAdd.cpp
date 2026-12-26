@@ -1,7 +1,8 @@
-// STATUS: 54.8% by bytes (one byte too long), but only 3 wrong rows (the older version had 97.2% and 14); left: lea ecx,[eax+0xe4] at gc->name
+// STATUS: MATCH (100%, no filler)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GR
 // DOES: [Network] Decides whether a game user transaction (add, team, race, loaded, biped or fever change) is allowed for its sender and logs the reason when it is refused.
-// NOTE: the original calls gc->name.Equals(from); written the other way round here only because it scores closer.
+// NOTE: the by-value getters of the three flags (user and message, also in the log lines) are needed: each counts one
+//       more use of gu or of a message value, which gives gu ebx before gc gets eax and so `lea ecx,[eax+0xe4]`.
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -54,8 +55,7 @@ struct Ident : NameBuf {
     char pad_24[0x44 - 0x24];
     bool NotEquals(Ident* o);   // 0x6599b0
     bool Equals(Ident* o);      // 0x63ec50
-    bool Eq(Ident* o) { return Equals(o); } bool EqR(Ident& o) { return Equals(&o); } bool operator==(Ident& o) { return Equals(&o); } bool Is(Ident* o) { return o->Equals(this); }
-    static bool Same(Ident* a, Ident* b) { return a->Equals(b); } static bool SameR(Ident& a, Ident& b) { return a.Equals(&b); } const char* Text() { return Str(); } Ident* Self() { return this; }
+    bool operator==(Ident& o) { return Equals(&o); }
 };
 struct TeamIdent : NameBuf {
     char pad_24[0x44 - 0x24];
@@ -76,12 +76,14 @@ struct Msg {
     int type;                   // +0xd0
     int pad_d4;
     Ident user;                 // +0xd8
-    TeamIdent& Team() { return *(TeamIdent*)((char*)this + 0x20c); } Ident* From() { return &from; } Ident& FromR() { return from; } int Type() const { return type; }
     char pad_11c[0x20c - 0x11c];
     TeamIdent team;             // +0x20c
     RaceIdent race;             // +0x254
 };
 struct MsgB {
+    unsigned char Loaded() const { return loaded; }
+    unsigned char Biped() const { return biped; }
+    unsigned char Fever() const { return fever; }
     char pad[0x29c];
     unsigned char loaded;       // +0x29c
     unsigned char biped;        // +0x29d
@@ -93,7 +95,6 @@ struct DyconetClient { virtual ~DyconetClient(); };
 struct GameClient : DyconetClient {
     char pad_4[0xe4 - 4];
     Ident name;                 // +0xe4
-    Ident* Name() { return &name; } Ident& NameR() { return name; }
 };
 
 struct User { virtual ~User(); };
@@ -101,7 +102,9 @@ struct GameUser : User {
     char pad_4[0x58 - 4];
     NameBuf name;               // +0x58
     char pad_7c[0xa8 - 0x7c];
-    char* ClientId() { return clientId; } unsigned char Isloaded() const { return loaded; } unsigned char Isbiped() const { return biped; } unsigned char Isfever() const { return fever; }
+    unsigned char Loaded() const { return loaded; }
+    unsigned char Biped() const { return biped; }
+    unsigned char Fever() const { return fever; }
     char clientId[0xa0];        // +0xa8
     TeamIdent team;             // +0x148
     RaceIdent race;             // +0x190
@@ -123,11 +126,6 @@ struct GameConn {
     User* FindUser(Ident* u);   // 0x63d940
     DyconetClient* GetClient(void* id);  // 0x641a70
     void CountUsersByTeam(unsigned* counts, int n);   // 0x684cc0
-    GameClient* ClientOf(GameUser* u) { return dynamic_cast<GameClient*>(GetClient(u->clientId)); } GameUser* UserOf(Ident* n) { return dynamic_cast<GameUser*>(FindUser(n)); } Ident* Authority() { return &authority; }
-    bool FromClient(GameClient* c, Ident* f) { return c->name.Equals(f); } bool FromClient2(GameClient& c, Ident& f) { return c.name.Equals(&f); }
-    GameClient* Client(GameUser* u) { DyconetClient* d = GetClient(u->clientId); return dynamic_cast<GameClient*>(d); }
-    GameClient* Client2(char* id) { return dynamic_cast<GameClient*>(GetClient(id)); }
-    Ident* ClientName(GameUser* u) { return &dynamic_cast<GameClient*>(GetClient(u->clientId))->name; }
     bool TryAdd(Msg* msg);
 };
 
@@ -158,12 +156,23 @@ bool GameConn::TryAdd(Msg* msg)
             if (ch->Enabled())
                 Log_FormatMessage(ch, "unable to authorize game user transaction: %s is not available", user->Str());
         } else {
-            User* fu = FindUser(user); GameUser* gu = dynamic_cast<GameUser*>(fu); GameClient* gc; gc = dynamic_cast<GameClient*>(GetClient(gu->clientId)); Ident* from = &msg->from; Ident& nr = gc->name; if (nr == *from || authority == *from) r = true; else { r = false; if ((f10 != 0 && g_netState.IsLoggedIn())) r = true; }
+            User* fu = FindUser(user);
+            GameUser* gu = dynamic_cast<GameUser*>(fu);
+            GameClient* gc = dynamic_cast<GameClient*>(GetClient(gu->clientId));
+            Ident* from = &msg->from;
+            Ident& clientName = gc->name;
+            if (clientName == *from || authority == *from) {
+                r = true;
+            } else {
+                r = false;
+                if (f10 != 0 && g_netState.IsLoggedIn())
+                    r = true;
+            }
             if (!r) {
                 GET_CH(ch, g_ch3, s_ch3)
                 if (ch->Enabled())
                     Log_FormatMessage(ch, "unable to authorize game user transaction: request from %s does not come from authority %s or user client %s",
-                                      from->Str(), authority.Str(), nr.Str());
+                                      from->Str(), authority.Str(), clientName.Str());
             } else {
                 if (type == 3) {
                     r = gu->race.Equals(&msg->race);
@@ -195,33 +204,42 @@ bool GameConn::TryAdd(Msg* msg)
                                               gu->name.Str(), gu->team.Str());
                     }
                 } else if (type == 4) {
-                    r = gu->Isloaded() != ((MsgB*)msg)->loaded;
+                    r = gu->Loaded() != ((MsgB*)msg)->Loaded();
                     if (!r) {
                         GET_CH(ch, g_ch7, s_ch7)
                         if (ch->Enabled())
                             Log_FormatMessage(ch, "unable to authorize game user loaded change: %s player loaded %d match",
-                                              gu->name.Str(), gu->loaded);
+                                              gu->name.Str(), gu->Loaded());
                     }
                 } else if (type == 11) {
-                    r = gu->Isfever() != ((MsgB*)msg)->fever;
+                    r = gu->Fever() != ((MsgB*)msg)->Fever();
                     if (!r) {
                         GET_CH(ch, g_ch8, s_ch8)
                         if (ch->Enabled())
                             Log_FormatMessage(ch, "unable to authorize game user loaded change: %s player has fever %d match",
-                                              gu->name.Str(), gu->fever);
+                                              gu->name.Str(), gu->Fever());
                     }
                 } else if (type == 5) {
-                    r = gu->Isbiped() != ((MsgB*)msg)->biped;
+                    r = gu->Biped() != ((MsgB*)msg)->Biped();
                     if (!r) {
                         GET_CH(ch, g_ch9, s_ch9)
                         if (ch->Enabled())
                             Log_FormatMessage(ch, "unable to authorize game user biped bound change: %s biped bound %d match",
-                                              gu->name.Str(), gu->biped);
+                                              gu->name.Str(), gu->Biped());
                     }
                 } else if (type != 1) {
-                    if (type == 6) r = true; else if (type == 7) r = true; else if (type == 8) r = true; else if (type == 9) r = true; else r = false;
+                    if (type == 6)
+                        r = true;
+                    else if (type == 7)
+                        r = true;
+                    else if (type == 8)
+                        r = true;
+                    else if (type == 9)
+                        r = true;
+                    else
+                        r = false;
                 }
-                        }
+            }
         }
     } else {
         r = false;
