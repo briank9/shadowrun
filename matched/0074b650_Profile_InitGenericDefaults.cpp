@@ -1,6 +1,6 @@
-// STATUS: 71.5% same calls, frame and loops, constant 1 in ebx as in the original; left: one extra compare in the first array copy, order of the field stores, ecx/edx roles
+// STATUS: MATCH
 // DOES: [Data] Fills the four slots of a profile with default values and copies of two parameter lists, one of them from the "generic_profile" record.
-// NOTE: capacity >= 1 in Assign is what keeps 1 in ebx (the original tests > 0). Writing the twelve int fields in struct order is closer to the original (12 instead of 22 of 240 instructions differ) but scores 30.8% because its length is off
+// NOTE: which constant (0 or 1) gets ebx, and arrA's capacity in ecx, depend on small things: one member copied through an inline that takes the element by value, and the capacity store in both arms of operator=
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -15,11 +15,12 @@ template<class T> struct Array {
     Array() : data(0), capacity(0) {}
     Array(const Array& o);                            // 0x00737f60
     ~Array() throw() { if (data) delete[] data; }
+    static __forceinline int FirstOf(T v) { return v.a; }
     __forceinline Array& Assign(const Array& o) {
         if (this != &o) {
-            if (o.capacity >= 1) {
+            if (o.capacity > 0) {
                 const T* src = o.data;
-                if (o.capacity != capacity) {
+                if (capacity != o.capacity) {
                     if (data) delete[] data;
                     capacity = o.capacity;
                     data = new (g_allocDesc) T[o.capacity];
@@ -37,11 +38,43 @@ template<class T> struct Array {
         if (this != &o) {
             if (o.capacity > 0) {
                 if (o.capacity != capacity) {
+                    if (data) {
+                        delete[] data;
+                        capacity = o.capacity;
+                    } else {
+                        capacity = o.capacity;
+                    }
+                    data = new (g_allocDesc) T[o.capacity];
+                }
+                for (int i = 0; i < capacity; i++) {
+                    T* d = data;
+                    d[i].a = FirstOf(o.data[i]);
+                    d[i].b = o.data[i].b;
+                }
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
+            }
+        }
+        return *this;
+    }
+    __forceinline Array& CopyFrom(const Array& o) {
+        if (this != &o) {
+            if (o.capacity > 0) {
+                if (o.capacity != capacity) {
                     if (data) delete[] data;
                     capacity = o.capacity;
                     data = new (g_allocDesc) T[o.capacity];
                 }
-                for (int i = 0; i < capacity; i++) { T* d = data; d[i].a = o.data[i].a; d[i].b = o.data[i].b; }
+                int i = 0;
+                // FILLER: this test repeats the loop's own and emits nothing; it keeps the loop pointer (esi) on arrB instead of arrA
+                if (i < capacity)
+                for (; i < capacity; i++) {
+                    T* d = data;
+                    d[i].a = FirstOf(o.data[i]);
+                    d[i].b = o.data[i].b;
+                }
             } else if (data) {
                 delete[] data;
                 capacity = 0;
@@ -59,7 +92,11 @@ struct WString {
     ~WString() throw() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 2, g_heap); }
 };
 
-struct Param { int a, b; };
+struct Param {
+    int a, b;
+    Param() {}
+    Param(const Param& o) : a(o.a), b(o.b) {}
+};
 struct Entry { char pad[0x64]; Array<Param> arr; };
 struct Owner { Entry* Send(int idx); };              // 0x00746620
 struct Svc {
@@ -104,25 +141,26 @@ void Profile_InitGenericDefaults(Profile* p) {
     Owner* o = g_svc->GetOwner();
     Entry* e = o->Send(0);
     Array<Param> b;
-    Array<Param> a(e->arr);
+    const Array<Param>& defaults = e->arr;
+    Array<Param> a(defaults);
     Rec* r = g_paramMgr.Find(WString(L"generic_profile"));
     if (r)
         b.Assign(r->arr);
     for (int i = 0; i < 4; i++) {
+        p->a04[i] = 1;
+        p->a14[i] = 1;
+        p->a24[i] = 0;
+        p->a34[i] = 2;
+        p->a44[i] = 2;
+        p->a54[i] = 50;
+        p->a64[i] = 50;
+        p->a74[i] = 1;
         p->a84[i] = 1;
         p->a94[i] = 0;
-        p->a24[i] = 0;
-        p->af4[i] = 0;
-        p->a04[i] = 1;
-        p->a34[i] = 2;
-        p->a14[i] = 1;
-        p->a64[i] = 50;
-        p->a44[i] = 2;
         p->ae4[i] = 0;
-        p->a74[i] = 1;
-        p->a54[i] = 50;
+        p->af4[i] = 0;
         p->arrA[i] = a;
-        p->arrB[i] = b;
+        p->arrB[i].CopyFrom(b);
         p->b104[i] = 1;
         p->b108[i] = 0;
         p->b10c[i] = 1;

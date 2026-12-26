@@ -201,7 +201,7 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     const unsigned* it = bits;
     const Node* row = nodes.data;
     const unsigned* end = bits + (nodes.size >> 5) + 1;
-    // The guard repeats the end expression; that decides the reload order at the end of the scan loop.
+    // FILLER: this test repeats the loop's own and emits nothing; it fixes the reload order (it, end, bits) at the end of the scan loop.
     if (it < bits + (nodes.size >> 5) + 1)
     for (; it < end; row += 32, it++)
     {
