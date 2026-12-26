@@ -5262,3 +5262,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A value loses a callee-saved register by a few priority points and its byte fields are compared or logged: by-value inline getters (`unsigned char Loaded() const`), +2 to +4 per use without any code (006851c0).
   - cl 13.10 copies a small end block after a `while` loop for the zero-iterations path; writing the second copy by hand can keep both (009e7930).
   - check.py can rise by several points only because the length becomes equal: count masked rows too, and do not install when they went up.
+- 00508340 52.6% (31 rows, frame and slots right), 00b99f33 25.8% to 57.4%; 009ab6a0 and 00bb2518 unchanged (leads in hard_ret77/notes.md):
+  - A local's .y/.z get a low symbol number when the function text itself writes `center.y`, and one after the whole function when only inline helpers or `center[1]` name them; past 2048 the sort key wraps (00508340).
+  - Hoisted 0.0 and 0.5 loaded in the wrong order: `static const float kHalf = 0.5f;` at file scope, used for all the halves. Matrix slots of 48 bytes instead of 36: the product returns an `align(16)` type derived from the matrix. `h * y` swapped after an inline call: pass y as `const float&` (00508340).
+  - `mov [ebp-10],ecx; mov ecx,[eax]` before the zero stores: read the magic number into a local declared before the zeroed locals. Constant 0 takes ebx from a counter: a separate header pointer, with the data pointer moved on before the flags store (00b99f33).

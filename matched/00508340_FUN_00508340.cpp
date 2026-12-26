@@ -1,4 +1,4 @@
-// STATUS: 52.1% about 40 instructions differ, 3 bytes short: one swapped sum in the matrix product, p1.y read before p0.y in the triangle set-up, order of the 0.0 and 0.5 loads, late load of decal->color
+// STATUS: 52.6% by bytes, about 31 wrong rows, 6 bytes short; frame, slots and constants are right. Left: one swapped sum in the matrix product, the y of the first triangle edge, operand order and registers of the first tangent loads
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -22,13 +22,12 @@ struct Vec3 {
     explicit Vec3(float s) : x(s), y(s), z(s) {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    void Negate() { x = -x; y = -y; z = -z; }
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
+    void Set(float a, float b, float c) { x = a; y = b; z = c; } void Negate() { Set(-x, -y, -z); }
     Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x-v.x; r.y = y-v.y; r.z = z-v.z; return r; }
-    float PDot(const Vec3& v) const { float r = x*v.x + y*v.y + z*v.z; return r; }
+    float Dot(const Vec3& v) const { float r = x*v.x + y*v.y + z*v.z; return r; }
     void SetCross(const Vec3& a, const Vec3& v) { x = v.z*a.y - v.y*a.z; y = v.x*a.z - v.z*a.x; z = v.y*a.x - v.x*a.y; }
     Vec3 Cross(const Vec3& v) const {
-        const Vec3& u = *this; return Vec3(u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]);
+        const Vec3& u = *this; Vec3 r(u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]); return r;
     }
     void Scale(float s) { x *= s; y *= s; z *= s; }
     float Magnitude() const { return sqrtf(x*x + y*y + z*z); }
@@ -50,12 +49,9 @@ struct Vec3 {
 struct Mat33 {
     Vec3 m[3];
     Mat33() {}
-    const float& At(int i, int j) const { return m[i][j]; }
     float Get(int i, int j) const { return m[i][j]; }
-    const float& operator()(int i, int j) const { return m[i][j]; }
     Vec3& operator[](int i) { return m[i]; }
     const Vec3& operator[](int i) const { return m[i]; }
-    const Vec3& Row(int i) const { return m[i]; }
     Vec3& R(int i) { return m[i]; }
     __declspec(noinline) Mat33& SetFromEulerAngles(const Vec3& a) {
         float sx = sinf(a.x), cx = cosf(a.x);
@@ -73,8 +69,9 @@ struct Mat33 {
         return *this;
     }
 };
-__forceinline Mat33 operator*(const Mat33& a, const Mat33& b) {
-        Mat33 o;
+struct __declspec(align(16)) AlignedMat33 : Mat33 {};
+__forceinline AlignedMat33 operator*(const Mat33& a, const Mat33& b) {
+        AlignedMat33 o;
         o.R(0)[0] = a.Get(0, 1) * b.Get(1, 0) + a.Get(0, 0) * b.Get(0, 0) + a.Get(0, 2) * b.Get(2, 0);
         o.R(1)[0] = a.Get(1, 1) * b.Get(1, 0) + a.Get(1, 0) * b.Get(0, 0) + a.Get(1, 2) * b.Get(2, 0);
         o.R(2)[0] = a.Get(2, 1) * b.Get(1, 0) + a.Get(2, 0) * b.Get(0, 0) + a.Get(2, 2) * b.Get(2, 0);
@@ -129,26 +126,52 @@ template<class T> struct Buffer {
 
 __forceinline float Saturate(float x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
 
-__forceinline void Project(Vec2& uv, const Vec3& point, const Vec3& center,
-                           const Vec3& u, const Vec3& v, float invW, float invH, const DecalFrame& rect) {
-    Vec3 delta; delta = point - center;
-    float x = u.PDot(delta) * invW + 0.5f;
-    float y = v.PDot(delta) * invH + 0.5f;
+__forceinline void ToFrame2(Vec2& uv, const float& x, const float& y, const DecalFrame& rect) {
     uv.u = x * rect.w + rect.u;
     uv.u = Saturate(uv.u);
     uv.v = y * rect.h + rect.v;
     uv.v = Saturate(uv.v);
 }
-// Same projection, clamped in place
-__forceinline void ProjectAndClamp(Vec2& uv, const Vec3& point, const Vec3& center,
-                           const Vec3& u, const Vec3& v, float invW, float invH, const DecalFrame& rect) {
-    Vec3 delta = point - center;
-    float x = u.PDot(delta) * invW + 0.5f;
-    float y = v.PDot(delta) * invH + 0.5f;
+// Position on the plane of the decal, 0..1 inside it
+__forceinline void Project(float& x, float& y, Vec3 delta, const Vec3& u, const Vec3& v, float invW, float invH) {
+    x = u.Dot(delta) * invW + 0.5f;
+    y = v.Dot(delta) * invH + 0.5f;
+}
+__forceinline void ToDecal(float& x, float& y, const Vec3& point, const Vec3& center,
+                           const Vec3& u, const Vec3& v, float invW, float invH) {
+    Vec3 delta(point[0] - center.x, point[1] - center.y, point[2] - center.z);
+    x = u.Dot(delta) * invW + 0.5f;
+    y = v.Dot(delta) * invH + 0.5f;
+}
+__forceinline void ToFrame(Vec2& uv, float x, float y, const DecalFrame& rect) {
     uv.u = x * rect.w + rect.u;
     if (uv.u < 0) uv.u = 0; else if (uv.u > 1) uv.u = 1;
     uv.v = y * rect.h + rect.v;
     if (uv.v < 0) uv.v = 0; else if (uv.v > 1) uv.v = 1;
+}
+
+static const float kHalf = 0.5f;
+__forceinline bool IsZero(float x) { if (fabsf(x) <= g_uvEpsilon) return true; return false; }
+// Texture direction of the triangle; false when the texture triangle has no area
+__forceinline bool ComputeTangent(Vec3& tangent, const Vec3& p0, const Vec3& p1, const Vec3& p2, const Vec2* uv) {
+    float x1, x2, y1, y2, z1, z2;
+    x1 = p1.x - p0.x;
+    x2 = p2.x - p0.x;
+    y1 = p1.y - p0.y;
+    y2 = p2.y - p0.y;
+    z1 = p1.z - p0.z;
+    z2 = p2.z - p0.z;
+    float dv1 = uv[1].v - uv[0].v;
+    float dv2 = uv[2].v - uv[0].v;
+    float du1 = uv[1].u - uv[0].u;
+    float du2 = uv[2].u - uv[0].u;
+    float det = du1 * dv2 - du2 * dv1;
+    if (IsZero(det)) return false;
+    float inv = 1.0f / det;
+    tangent.x = inv * (dv2*x1 - dv1*x2);
+    tangent.y = inv * (dv2*y1 - dv1*y2);
+    tangent.z = inv * (dv2*z1 - dv1*z2);
+    return true;
 }
 
 namespace Adept {
@@ -169,13 +192,13 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
     center = world.pos;
     int count = points->Size() / 3;
     float width, height;
-    __declspec(align(16)) Mat33 axes;
+    AlignedMat33 axes;
     {
         Vec3 angles;
         angles.x = 0;
         angles.y = float(Rand_NextWord() % 360) * 0.01745329238474369;
         angles.z = 0;
-        __declspec(align(16)) Mat33 rotation;
+        AlignedMat33 rotation;
         rotation.SetFromEulerAngles(angles);
         height = decal->height * scale;
         width = decal->width * scale;
@@ -187,15 +210,15 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
         ClipPlane zPos, zNeg, xPos, xNeg, yPos, yNeg;
         float depth;
         depth = height > width ? height : width;
-        float z = axes.m[2].PDot(center);
-        zPos.Set(axes.m[2], 0.5f * height - z);
-        zNeg.normal = zPos.normal; zNeg.normal.Negate(); zNeg.d = z + 0.5f * height;
-        float x = axes.m[0].PDot(center);
-        xPos.Set(axes.m[0], 0.5f * width - x);
-        xNeg.normal = xPos.normal; xNeg.normal.Negate(); xNeg.d = x + 0.5f * width;
-        float y = axes.m[1].PDot(center);
-        yPos.Set(axes.m[1], 0.5f * depth - y);
-        yNeg.normal = yPos.normal; yNeg.normal.Negate(); yNeg.d = y + 0.5f * depth;
+        float z = axes.m[2].Dot(center);
+        zPos.Set(axes.m[2], kHalf * height - z);
+        zNeg.normal = zPos.normal; zNeg.normal.Negate(); zNeg.d = z + kHalf * height;
+        float x = axes[0].Dot(center);
+        xPos.Set(axes.m[0], kHalf * width - x);
+        xNeg.normal = xPos.normal; xNeg.normal.Negate(); xNeg.d = x + kHalf * width;
+        float y = axes.m[1].Dot(center);
+        yPos.Set(axes.m[1], kHalf * depth - y);
+        yNeg.normal = yPos.normal; yNeg.normal.Negate(); yNeg.d = y + kHalf * depth;
         Buffer<Vec3>& input = clipped;
         input.Resize(0, Vec3());
         n = 0;
@@ -207,7 +230,7 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
             Vec3 normal = a.Cross(b);
             if (!normal.Near(Vec3::Zero(), Vec3::Epsilon())) {
                 float len = normal.Magnitude(); normal.Scale(1.0f / len);
-                if (axes.m[1].PDot(normal) > -0.707f) {
+                if (axes.m[1].Dot(normal) > -0.707f) {
                     input.Append(points->first[j]);
                     input.Append(points->first[j+1]);
                     input.Append(points->first[j+2]);
@@ -238,6 +261,7 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
     float invH = 1.0f / height;
     const DecalFrame& frame = decal->frames[index];
     Vec3 normal, u, v, tangent;
+    float x = 0, y = 0;
     for (int i = 0; i < vertexCount; ++i) {
         if (i % 3 == 0) {
             Vec3* list = clipped.first;
@@ -262,30 +286,13 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
 
             if (area >= 0.0001f) {
                 Vec2 uv[3];
-                Vec3* list = clipped.first;
-                const Buffer<Vec3>& cb = clipped;
-                const Vec3* pt = &cb.first[i];
-                for (int k = 0; k < 3; ++k, ++pt)
-                    Project(uv[k], *pt, center, u, v, invW, invH, frame);
-                Vec2 ex, ey, ez;
-                ex.u = list[i+1].x - list[i].x;
-                ex.v = list[i+2].x - list[i].x;
-                ey.u = list[i+1].y - list[i].y;
-                ey.v = list[i+2].y - list[i].y;
-                ez.u = list[i+1].z - list[i].z;
-                ez.v = list[i+2].z - list[i].z;
-                float dv1 = uv[1].v - uv[0].v;
-                float dv2 = uv[2].v - uv[0].v;
-                float du1 = uv[1].u - uv[0].u;
-                float du2 = uv[2].u - uv[0].u;
-                float det = du1 * dv2 - du2 * dv1;
-                if (!(fabsf(det) <= g_uvEpsilon)) {
-                    float inv = 1.0f / det;
-                    tangent.x = inv * (dv2*ex.u - dv1*ex.v);
-                    tangent.y = inv * (dv2*ey.u - dv1*ey.v);
-                    tangent.z = inv * (dv2*ez.u - dv1*ez.v);
-                    goto haveTangent;
+                Vec3* tri = &clipped[i];
+                for (int k = 0; k < 3; ++k) {
+                    Vec3 delta(clipped[i + k][0] - center[0], clipped[i + k][1] - center[1], clipped[i + k][2] - center[2]);
+                    Project(x, y, delta, u, v, invW, invH);
+                    ToFrame2(uv[k], x, y, frame);
                 }
+                if (ComputeTangent(tangent, tri[0], tri[1], tri[2], uv)) goto haveTangent;
             }
             tangent.x = 1; tangent.y = 0; tangent.z = 0;
             haveTangent:;
@@ -294,8 +301,11 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
         vertex.pos = clipped[i];
         vertex.normal = normal;
         vertex.tangent = tangent;
+        float x, y;
         vertex.color = decal->color;
-        ProjectAndClamp(vertex.uv, clipped[i], center, u, v, invW, invH, frame);
+        const Vec3* __restrict pr = &clipped[i];
+        ToDecal(x, y, *pr, center, u, v, invW, invH);
+        ToFrame(vertex.uv, x, y, frame);
         vertices.Append(vertex);
     }
     return true;
