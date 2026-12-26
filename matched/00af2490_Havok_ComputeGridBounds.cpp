@@ -1,30 +1,39 @@
-// STATUS: 20.0% original uses Havok hkToIntFast inline asm (fld/fistp dword into dead arg slots); /QIfist gives fistp qword + 8-byte larger frame
-// FLAGS: /O2 /Gy /QIfist
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Finds the triangles of a compressed collision tree (MOPP) near a sphere: converts its centre and radius to fixed point and starts the tree query.
+// FLAGS: /O2 /Gy
 struct Grid {
     char pad_0[0x10];
     float origin[3];   // +0x10
     float scale;       // +0x1c
     int f20;           // +0x20
 };
-struct Query {
-    int a, b, c, d;
-    int e[4];
-    int z0;
-    int flags;
+struct QueryInt {
+    int m_pos[3];
+    int m_extent;
+    int m_offset[3];
+    unsigned m_primitiveOffset;
+    int m_shift;
+    unsigned m_properties;
 };
-__forceinline int hkToIntFast(float r) { return (int)r; }
-void __stdcall Stream_DecodeOpcodes(Query* q, int v);
-
-struct GridRange {
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
+struct MoppVm {
     int f0;
     int pad_4[3];
     int lo[3];      // +0x10
     int hi;         // +0x1c
+    void queryRecurse(const QueryInt* query, int code);   // 00af1e20
     void Compute(Grid* g, const float* p, int v);
 };
 
 // FUNCTION: 00af2490
-void GridRange::Compute(Grid* g, const float* p, int v)
+void MoppVm::Compute(Grid* g, const float* p, int v)
 {
     int d = g->f20;
     f0 = v;
@@ -32,13 +41,13 @@ void GridRange::Compute(Grid* g, const float* p, int v)
     lo[1] = hkToIntFast((p[1] - g->origin[1]) * g->scale) - 1;
     lo[2] = hkToIntFast((p[2] - g->origin[2]) * g->scale) - 1;
     hi = hkToIntFast(p[3] * g->scale) + 2;
-    Query q;
-    q.a = lo[0] >> 16;
-    q.d = (hi >> 16) + 1;
-    q.b = lo[1] >> 16;
-    q.c = lo[2] >> 16;
-    q.e[0] = 0; q.e[1] = 0; q.e[2] = 0; q.e[3] = 0;
-    q.flags = 0;
-    q.z0 = 0x10;
-    Stream_DecodeOpcodes(&q, d);
+    QueryInt q;
+    q.m_pos[0] = lo[0] >> 16;
+    q.m_pos[1] = lo[1] >> 16;
+    q.m_pos[2] = lo[2] >> 16;
+    q.m_extent = (hi >> 16) + 1;
+    q.m_offset[0] = 0; q.m_offset[1] = 0; q.m_offset[2] = 0; q.m_primitiveOffset = 0;
+    q.m_properties = 0;
+    q.m_shift = 0x10;
+    queryRecurse(&q, d);
 }

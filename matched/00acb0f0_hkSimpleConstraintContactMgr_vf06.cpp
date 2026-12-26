@@ -1,17 +1,23 @@
-// STATUS: 75.8% exact size, same instructions; left: Havok's inline-asm hkToIntFast (fistp dword, ours fistp qword) and the stack slots that the 8-byte temporary moves
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
 // NAME: hkSimpleConstraintContactMgr::addToi
 // DOES: [Physics] Handles a time-of-impact contact between two bodies: works out its friction and bounce, and lets listeners on the world and on both bodies change the impact speed or refuse the contact.
 // SIZE: 343
-// NOTE: stock hkMath::hkToIntFast is inline asm (fld r; fistp dword). We use no inline asm: a volatile reference gives the fstp/fld pair, /QIfist the fistp.
-// FLAGS: /O2 /Gy /GS- /EHs-c- /QIfist
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <math.h>
 typedef float hkReal;
 typedef unsigned short hkUint16;
 typedef unsigned char hkUint8;
 typedef hkUint16 hkContactPointId;
-namespace hkMath { __forceinline int Fist(volatile hkReal& t) { return (int)t; }
+namespace hkMath {
   __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-  __forceinline int hkToIntFast(hkReal r) { volatile hkReal& t = r; return (int)t; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 }
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
@@ -83,7 +89,7 @@ struct hkToiPointAddedEvent {
   __forceinline hkToiPointAddedEvent(hkDynamicsContactMgr* mgr, const hkCdBody& a, const hkCdBody& b, hkContactPoint* cp, const void* cache,
       hkContactPointMaterial* props, hkReal vel, const void* input, hkProcessCollisionOutput* output, hkReal toi)
     : m_bodyA(a), m_bodyB(b), m_type(0), m_contactPoint(cp), m_gskCache(cache), m_contactPointProperties(props), m_projectedVelocity(vel),
-      m_status(CONTACT_POINT_ACCEPT), m_internalContactMgr(mgr), m_collisionInput(input), m_collisionOutput(output), m_toi(toi) {}
+      m_internalContactMgr(mgr), m_collisionInput(input), m_collisionOutput(output), m_toi(toi) { m_status = CONTACT_POINT_ACCEPT; }
 };
 void fireContactPointAdded(void* world, hkToiPointAddedEvent& ev);        // 0xacc820
 void fireContactPointAdded(hkRigidBody* body, hkToiPointAddedEvent& ev);  // 0xacc2e0

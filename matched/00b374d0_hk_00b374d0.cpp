@@ -1,7 +1,6 @@
-// STATUS: 85.3% Havok hkToIntFast is inline asm (fistp dword); /QIfist gives fistp qword, plus a few load/sub-vs-add schedule rows around it
-// FLAGS: /O2 /Gy /EHs-c- /QIfist
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Tests whether anything in a compressed collision tree (MOPP) overlaps a box: converts the box to grid cells, runs the tree query and reports to the callback on a hit.
+// FLAGS: /O2 /Gy /EHs-c-
 extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int);
 extern unsigned char DAT_01986187;
 
@@ -37,8 +36,14 @@ struct B374_Self {
     void __thiscall fn(B374_Grid* grid, const float* aabb, B374_Callback* cb);
 };
 
-struct FI { int i; float f; };
-__forceinline int toInt(float f) { FI u; *(volatile float*)&u.f = f; return (int)*(volatile float*)&u.f; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 // FUNCTION: 00b374d0
 void __thiscall B374_Self::fn(B374_Grid* grid, const float* aabb, B374_Callback* cb) {
@@ -48,18 +53,18 @@ void __thiscall B374_Self::fn(B374_Grid* grid, const float* aabb, B374_Callback*
     m_grid = grid;
     m_cb = cb;
     m_00 = 0;
-    m_20 = toInt((aabb[0] - m_grid->ox) * m_grid->scale) + -1;
-    m_10 = toInt((aabb[4] - m_grid->ox) * m_grid->scale) + 1;
-    m_24 = toInt((aabb[1] - m_grid->oy) * m_grid->scale) + -1;
-    m_14 = toInt((aabb[5] - m_grid->oy) * m_grid->scale) + 1;
-    m_28 = toInt((aabb[2] - m_grid->oz) * m_grid->scale) + -1;
-    m_18 = toInt((aabb[6] - m_grid->oz) * m_grid->scale) + 1;
+    m_20 = hkToIntFast((aabb[0] - m_grid->ox) * m_grid->scale) + -1;
+    m_10 = hkToIntFast((aabb[4] - m_grid->ox) * m_grid->scale) + 1;
+    m_24 = hkToIntFast((aabb[1] - m_grid->oy) * m_grid->scale) + -1;
+    m_14 = hkToIntFast((aabb[5] - m_grid->oy) * m_grid->scale) + 1;
+    m_28 = hkToIntFast((aabb[2] - m_grid->oz) * m_grid->scale) + -1;
+    m_18 = hkToIntFast((aabb[6] - m_grid->oz) * m_grid->scale) + 1;
     B374_Box box;
-    box.maxX = ((short*)&m_20)[1];
-    box.minX = ((short*)&m_10)[1] + 1;
-    box.maxY = ((short*)&m_24)[1];
-    box.minY = ((short*)&m_14)[1] + 1;
-    box.maxZ = ((short*)&m_28)[1];
+    box.maxX = (m_20 >> 16);
+    box.minX = (m_10 >> 16) + 1;
+    box.maxY = (m_24 >> 16);
+    box.minY = (m_14 >> 16) + 1;
+    box.maxZ = (m_28 >> 16);
     box.minZ = (m_18 >> 16) + 1;
     box.extra[0] = 0;
     box.extra[1] = 0;
@@ -67,7 +72,6 @@ void __thiscall B374_Self::fn(B374_Grid* grid, const float* aabb, B374_Callback*
     box.extra[3] = 0;
     box.extra[4] = 0;
     box.extra[5] = 0;
-_ReadWriteBarrier();
     unsigned char hit;
     processStream(&hit, &box, m_grid->stream, 0);
     if (hit) {

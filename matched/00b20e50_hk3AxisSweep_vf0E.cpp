@@ -1,11 +1,19 @@
-// STATUS: 67.9% hkp3AxisSweep::shiftBroadPhase; code identical except hkToIntFast: original is Havok inline asm (fld; fistp dword, no fldcw), /QIfist gives fistp qword + 16-byte larger frame, so every esp offset shifts by 8
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Shifts the whole broad phase by a distance: rounds the shift to whole grid steps, moves all end points and collects the objects that reach the border.
 // NAME: hk3AxisSweep::vf0E
-// FLAGS: /O2 /Gy /QIfist
+// FLAGS: /O2 /Gy
 // hkp3AxisSweep::shiftBroadPhase (Havok 4.5)
 typedef float hkReal;
 typedef unsigned short hkUint16;
 
-__forceinline int hkToIntFast(hkReal r) { volatile hkReal v = r; return (int)v; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
@@ -61,9 +69,8 @@ void hkp3AxisSweep::shiftBroadPhase(const hkVector4& shiftDistance, hkVector4& e
     hkVector4 shift = shiftDistance;
     int intShift[3];
     for (int i = 0; i < 3; i++) {
-        int s = hkToIntFast(m_scale(i) * shift(i)) & ~1;
-        intShift[i] = s;
-        shift(i) = hkReal(s) / m_scale(i);
+        intShift[i] = hkToIntFast(m_scale(i) * shift(i)) & ~1;
+        shift(i) = hkReal(intShift[i]) / m_scale(i);
     }
     effectiveShiftDistanceOut = shift;
 

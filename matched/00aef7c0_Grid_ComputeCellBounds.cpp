@@ -1,12 +1,19 @@
-// STATUS: 86.1% code complete; only Havok's inline-asm hkToIntFast differs (fistp dword, ours /QIfist fistp qword), the slots of hx/hy/int temp and the fld order next to it
-// NOTE: hx and hy sit in one-field structs with a pad (volatile stores) only to get the stack slots
-// FLAGS: /O2 /Gy /GS- /QIfist
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Computes the grid cells covered by a transformed box with a margin: converts its bounds to fixed point and stores the low and high cells.
+// FLAGS: /O2 /Gy /GS-
 #include <math.h>
 
 namespace hkMath {
     inline float fabs(float r) { return fabsf(r); }
 }
-__forceinline int hkToIntFast(float r) { volatile float v = r; return (int)v; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -37,24 +44,20 @@ struct GridRange {
 // FUNCTION: 00aef7c0
 void GridRange::Compute(const float* he, const hkTransform* m, float tol, CellQuery* q)
 {
-    struct { int i; float x; } s; struct { int i; float y; } u;
-    *(volatile float*)&s.x = he[0];
-#define hx s.x
-    *(volatile float*)&u.y = he[1];
-#define hy u.y
+    hkVector4 a, b, e, n;
+    hkVector4 c;
+    float hx = he[0];
+    float hy = he[1];
     float hz = he[2];
-    hkVector4 a, b, c;
     a.x = m->col0.x * hx; a.y = m->col0.y * hx; a.z = m->col0.z * hx;
     b.x = m->col1.x * hy; b.y = m->col1.y * hy; b.z = m->col1.z * hy;
     c.x = m->col2.x * hz; c.y = m->col2.y * hz; c.z = m->col2.z * hz;
     a.x = hkMath::fabs(a.x); a.y = hkMath::fabs(a.y); a.z = hkMath::fabs(a.z);
     b.x = hkMath::fabs(b.x); b.y = hkMath::fabs(b.y); b.z = hkMath::fabs(b.z);
     c.x = hkMath::fabs(c.x); c.y = hkMath::fabs(c.y); c.z = hkMath::fabs(c.z);
-    hkVector4 e;
     e.x = b.x + a.x; e.y = b.y + a.y; e.z = b.z + a.z;
     e.x = e.x + c.x; e.y = e.y + c.y; e.z = e.z + c.z;
     e.x = e.x + tol; e.y = e.y + tol; e.z = e.z + tol;
-    hkVector4 n;
     n.x = -e.x; n.y = -e.y; n.z = -e.z;
     e.x = e.x + m->t.x; e.y = e.y + m->t.y; e.z = e.z + m->t.z;
     n.x = m->t.x + n.x; n.y = m->t.y + n.y; n.z = m->t.z + n.z;

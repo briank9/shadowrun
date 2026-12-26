@@ -129,7 +129,8 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
   `git pull --rebase` and continue. (Example: native Windows compiles were fixed in `tools/match/cl2005.py` on
   Dec 7 - pull if `check.py` cannot start VS2005.)
 - **No inline assembly** (`__asm`, `__declspec(naked)`): that is not decompiling.
-  Only exception: the Havok timer (`rdtsc`), marked `// INLINE ASM: Havok timer`.
+  Only exceptions: the Havok timer (`rdtsc`), marked `// INLINE ASM: Havok timer`, and Havok's float to int rounding,
+  marked `// INLINE ASM: Havok rounding`. Both must be written exactly as in `tools/match/asmrule.py`.
   Every use is listed in [docs/INLINE_ASM.md](docs/INLINE_ASM.md).
 - **Filler is a last resort** (unused locals, equal-armed branches, self-assigns that emit no code): only if it gives a
   MATCH after a serious search for natural code, and marked `// FILLER: <what it fixes>`.

@@ -1,6 +1,19 @@
-// STATUS: 54.9% partial: cl gives fistp qword and duplicated loop tests, the original has fistp dword (inline assembly rounding in the source)
-// NOTE: volatile step value: the original stores and loads it around every operation; /fp:precise /fp:except keeps the constants in memory
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
 // DOES: [Havok] Finds the smallest step (in 0.01 steps up to 1.1) that the FPU rounds to a value other than 0; 1.0 if there is none.
-// FLAGS: /O2 /Gy /QIfist /fp:precise /fp:except
+// FLAGS: /O2 /Gy
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 // FUNCTION: 00a65610
-float FindFirstRoundedStep() { volatile float x = 0.0f; do { int r = (int)x; if (r != 0) return x; x = x + 0.01f; } while (1.1f > x); return 1.0f; }
+float FindFirstRoundedStep()
+{
+    for (float x = 0.0f; x < 1.1f; x += 0.01f) {
+        if (hkToIntFast(x) != 0) return x;
+    }
+    return 1.0f;
+}

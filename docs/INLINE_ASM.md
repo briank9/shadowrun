@@ -5,10 +5,10 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Kind | Files | State |
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 2 unfinished files | allowed, rule in `tools/match/asmrule.py` |
-| Havok float to int rounding (`hkToIntFast`) | none | test in scratch copies approved on 2026-12-26, not in any file here |
+| Havok float to int rounding (`hkToIntFast`) | 10 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
-Files with assembly are never counted in the main number. The timer files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
+Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
 
 ## Havok timer
 
@@ -87,3 +87,33 @@ __asm {
 | 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.5% |
 | 00a6ecb0 | `Havok::hk_00a6ecb0` | 23.3% (also needs the rounding) |
 | 00b69fb0 | `hkVehicleInstance::vf02` | 51.8% |
+
+## Havok float to int rounding
+
+The original rounds with a 32-bit `fistp dword`, without changing the FPU control word. The compiler never does that by itself: with `/QIfist` it always writes a 64-bit `fistp qword`, which also changes the stack layout. Havok's own source uses a small assembly helper here. It is always written like this:
+
+```cpp
+__forceinline int hkToIntFast(float r)
+{
+    int i;
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
+```
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 00a65610 | `Havok::Util_FindFirstRoundedStep` | 71 | [Havok] Finds the smallest step (in 0.01 steps up to 1.1) that the FPU rounds to a value other than 0; 1.0 if there is none |
+| 00a67200 | `Havok_FUN_00a67200` | 13 | [Havok] Rounds a float to the nearest whole number with the FPU (an out-of-line copy of hkToIntFast) |
+| 00acb0f0 | `hkSimpleConstraintContactMgr::vf06` | 343 | [Physics] Handles a time-of-impact contact between two bodies: works out its friction and bounce, and lets listeners on the world and on both bodies change the impact speed or refuse the contact |
+| 00aef7c0 | `Havok::Grid_ComputeCellBounds` | 785 | [Physics] Computes the grid cells covered by a transformed box with a margin: converts its bounds to fixed point and stores the low and high cells |
+| 00af0260 | `Havok::Class_ComputeBoundsIndices` | 841 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a transformed box: converts the box with its margin to fixed point cells and starts the tree query |
+| 00af05b0 | `Grid_ComputeCellRange` | 328 | [Physics] Finds the triangles of a compressed collision tree (MOPP) inside a box: converts the box to fixed point cells and starts the tree query |
+| 00af2490 | `Havok_ComputeGridBounds` | 225 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a sphere: converts its centre and radius to fixed point and starts the tree query |
+| 00b20e50 | `hk3AxisSweep::vf0E` | 439 | [Physics] Shifts the whole broad phase by a distance: rounds the shift to whole grid steps, moves all end points and collects the objects that reach the border |
+| 00b34dc0 | `Havok::AABB_ComputeGridBounds` | 947 | [Physics] Computes the grid cells covered by a transformed box: works out its bounds with a margin, converts them to fixed point, and stores the low, high and centre cells and the radius |
+| 00b374d0 | `Havok::hk_00b374d0` | 414 | [Physics] Tests whether anything in a compressed collision tree (MOPP) overlaps a box: converts the box to grid cells, runs the tree query and reports to the callback on a hit |

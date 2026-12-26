@@ -1,15 +1,26 @@
-// STATUS: 86.0% code complete, same size; only Havok's inline-asm hkToIntFast differs (fistp dword, ours /QIfist fistp qword), the hx/int temp slot and the fld order next to it
-// NOTE: the vectors sit in one local struct only to get the original stack slot order
-// FLAGS: /O2 /Gy /GS- /QIfist /EHs-c-
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Finds the triangles of a compressed collision tree (MOPP) near a transformed box: converts the box with its margin to fixed point cells and starts the tree query.
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <math.h>
 
 namespace hkMath {
     inline float fabs(float r) { return fabsf(r); }
 }
-__forceinline int hkToIntFast(float r) { volatile float v = r; return (int)v; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAdd(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); }
+    __forceinline void add(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) += a(2); }
 };
 struct hkTransform {
     hkVector4 col0, col1, col2, t;
@@ -36,34 +47,33 @@ struct GridRange {
     void query(Grid* g, const hkTransform* m, const float* he, float tol, void* out);
 };
 
-__forceinline void Vaddp(hkVector4& r, const hkVector4& a, const hkVector4& b) { float x = a.x + b.x, y = a.y + b.y, z = a.z + b.z; r.x = x; r.y = y; r.z = z; }
 // FUNCTION: 00af0260
 void GridRange::query(Grid* g, const hkTransform* m, const float* he, float tol, void* out)
 {
     f0 = out;
     grid = g;
-    struct __declspec(align(16)) { hkVector4 e, n, a, b; } s;
+    hkVector4 a, b, e, n, c;
     float hx = he[0];
     float hy = he[1];
     float hz = he[2];
-    s.a.x = m->col0.x * hx; s.a.y = m->col0.y * hx; s.a.z = m->col0.z * hx;
-    s.b.x = m->col1.x * hy; s.b.y = m->col1.y * hy; s.b.z = m->col1.z * hy;
-    s.n.x = m->col2.x * hz; s.n.y = m->col2.y * hz; s.n.z = m->col2.z * hz;
-    s.a.x = hkMath::fabs(s.a.x); s.a.y = hkMath::fabs(s.a.y); s.a.z = hkMath::fabs(s.a.z);
-    s.b.x = hkMath::fabs(s.b.x); s.b.y = hkMath::fabs(s.b.y); s.b.z = hkMath::fabs(s.b.z);
-    s.n.x = hkMath::fabs(s.n.x); s.n.y = hkMath::fabs(s.n.y); s.n.z = hkMath::fabs(s.n.z);
-    s.e.x = s.b.x + s.a.x; s.e.y = s.b.y + s.a.y; s.e.z = s.b.z + s.a.z;
-    s.e.x = s.e.x + s.n.x; s.e.y = s.e.y + s.n.y; s.e.z = s.e.z + s.n.z;
-    s.e.x = s.e.x + tol; s.e.y = s.e.y + tol; s.e.z = s.e.z + tol;
-    s.n.x = -s.e.x; s.n.y = -s.e.y; s.n.z = -s.e.z;
-    s.e.x = s.e.x + m->t.x; s.e.y = s.e.y + m->t.y; s.e.z = s.e.z + m->t.z;
-    Vaddp(s.n, m->t, s.n);  
-    lo[0] = hkToIntFast((s.n.x - grid->origin[0]) * grid->scale) + -1;
-    hi[0] = hkToIntFast((s.e.x - grid->origin[0]) * grid->scale) + 1;
-    lo[1] = hkToIntFast((s.n.y - grid->origin[1]) * grid->scale) + -1;
-    hi[1] = hkToIntFast((s.e.y - grid->origin[1]) * grid->scale) + 1;
-    lo[2] = hkToIntFast((s.n.z - grid->origin[2]) * grid->scale) + -1;
-    hi[2] = hkToIntFast((s.e.z - grid->origin[2]) * grid->scale) + 1;
+    a.x = m->col0.x * hx; a.y = m->col0.y * hx; a.z = m->col0.z * hx;
+    b.x = m->col1.x * hy; b.y = m->col1.y * hy; b.z = m->col1.z * hy;
+    c.x = m->col2.x * hz; c.y = m->col2.y * hz; c.z = m->col2.z * hz;
+    a.x = hkMath::fabs(a.x); a.y = hkMath::fabs(a.y); a.z = hkMath::fabs(a.z);
+    b.x = hkMath::fabs(b.x); b.y = hkMath::fabs(b.y); b.z = hkMath::fabs(b.z);
+    c.x = hkMath::fabs(c.x); c.y = hkMath::fabs(c.y); c.z = hkMath::fabs(c.z);
+    e.setAdd(b, a);
+    e.add(c);
+    e.x = e.x + tol; e.y = e.y + tol; e.z = e.z + tol;
+    n.x = -e.x; n.y = -e.y; n.z = -e.z;
+    e.setAdd(e, m->t);
+    n.setAdd(n, m->t);
+    lo[0] = hkToIntFast((n.x - grid->origin[0]) * grid->scale) + -1;
+    hi[0] = hkToIntFast((e.x - grid->origin[0]) * grid->scale) + 1;
+    lo[1] = hkToIntFast((n.y - grid->origin[1]) * grid->scale) + -1;
+    hi[1] = hkToIntFast((e.y - grid->origin[1]) * grid->scale) + 1;
+    lo[2] = hkToIntFast((n.z - grid->origin[2]) * grid->scale) + -1;
+    hi[2] = hkToIntFast((e.z - grid->origin[2]) * grid->scale) + 1;
     CellQuery q;
     q.lo[0] = lo[0] >> 16;
     q.hi[0] = (hi[0] >> 16) + 1;

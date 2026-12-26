@@ -5247,3 +5247,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - An int array load is moved out of the loop: an array of a one-int struct, no volatile. Swapped operands or temp register at a loop head: write that one access as `array[index].field` instead of through the reference. Wrong y term in scalar times vector: `double` parameter with `hkReal(s)` at each use (00bef4e0).
   - Constant 1 in a register in loop 1 only, `add reg,1` in later loops: change the declaration order of the locals of the OTHER loops, counter first (00b0e9e0).
   - Score each batch before compiling the next one: .obj names are reused.
+- Havok float to int rounding (10 matches, allowed by the maintainer on Dec 26, listed in docs/INLINE_ASM.md): `fstp [f]; fld [f]; fistp dword ptr [i]` without fldcw is Havok's `hkToIntFast`. Use exactly the helper text in tools/match/asmrule.py, only where the original shows `fistp dword`, and drop /QIfist. Every other inline assembly still scores 0.
+  - Then remove old volatile, struct and barrier tricks first: they made up for the wrong conversion width.
+  - ecx is never reused before a call that looks like stdcall: the callee is a member of the same object (00af2490). Two zero stores with another store between them in an event set-up: set that one field in the constructor body (00acb0f0).
+  - Pointer and int swapped between edx and esi in a small loop: store into the array and read it back, no local (00b20e50).

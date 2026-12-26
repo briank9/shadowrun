@@ -1,5 +1,6 @@
-// STATUS: 76.5% original uses Havok hkToIntFast inline asm (fistp dword, float temp at +0xc); /QIfist gives fistp qword; zero stores scheduled after push
-// FLAGS: /O2 /Gy /QIfist
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Physics] Finds the triangles of a compressed collision tree (MOPP) inside a box: converts the box to fixed point cells and starts the tree query.
+// FLAGS: /O2 /Gy
 struct Grid {
     char pad_0[0x10];
     float origin[3];   // +0x10
@@ -11,7 +12,14 @@ struct __declspec(align(16)) CellQuery {
     int lo[4];
     int z[6];
 };
-__forceinline int hkToIntFast(float r) { volatile float v = r; return (int)v; }
+__forceinline int hkToIntFast(float r) { int i; 
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 struct GridRange {
     int f0;

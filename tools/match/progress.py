@@ -343,7 +343,7 @@ def write_readme(pf, pb, nf, tf, nb, tb, near, nt=0, ntb=0):
     badges = ' '.join([badge('functions', f'{pf:.2f}%', '8eb5de'), badge('code bytes', f'{pb:.2f}%', 'e0662a'),
                        badge('near', f'{near:,} at 90-99.9%', 'f0a83a'), badge('compilers', 'VS2005 + VS.NET 2003', '828cb4'),
                        badge('match', '100% or nothing', '5cc24a')])
-    extra = (f'<b>+{nt}</b> more functions ({ntb:,} bytes) match using Havok\'s own two-instruction timer assembly; they are '
+    extra = (f'<b>+{nt}</b> more functions ({ntb:,} bytes) match using Havok\'s own two-instruction timer or rounding assembly; they are '
              f'<a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>\n') if nt else ''
     block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
