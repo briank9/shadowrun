@@ -1,4 +1,4 @@
-// STATUS: 98.4%, no filler; 1 wrong row left: tok.s is loaded after the two stores of the second handle copy, the original loads it before them
+// STATUS: MATCH (no filler)
 // DOES: [Effects] Finds the shape with the given name among this element's handles. Only the token at index 1 of the name is compared, and the handle's own target shape is returned, or null.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -23,15 +23,14 @@ struct Shape;
 struct HandleEntry { Shape* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
+// The entry is copied into a plain local and its tag is read back through the 64-bit view of the copy.
 __forceinline Shape* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Shape* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return ((HandleEntry&)e).obj;
+  HandleEntry e;
+  *(Shape* volatile*)&e.obj = o; *(volatile unsigned*)&e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
 }
 struct Hnd {

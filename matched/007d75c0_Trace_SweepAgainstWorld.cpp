@@ -1,4 +1,4 @@
-// STATUS: 96.6% one group of rows left: the x row of the point transform (matrix elements loaded before the scaled point, roles of the first two products)
+// STATUS: MATCH (no filler)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Moves a collision shape along dir (its own extent in that direction when dist is 0), tests each of its points against the world and returns true with the hit position in out. Without a hit it writes the start position to out, sends the position to the entry's handler and notifies the global object. (stop: return at the first hit; volatile out and the align(8) handle copy are guesses that fit the code.)
 #include <math.h>
@@ -45,10 +45,13 @@ inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; 
 
 struct __declspec(align(16)) Mat43 {
   Vec3 r0, r1, r2, t;
+  Vec3& Row(int i) { return (&r0)[i]; }
+  const Vec3& Row(int i) const { return (&r0)[i]; }
   void BuildFrame(const Vec3& v, int i, int j, int k);   // 0x5294e0
   Vec3 operator*(const Vec3& v) const {
-    
-    return Vec3(r0.x * v.x + r1.x * v.y + r2.x * v.z + t.x, r0.y * v.x + r1.y * v.y + r2.y * v.z + t.y, r0.z * v.x + r1.z * v.y + r2.z * v.z + t.z);
+    return Vec3(Row(0).x * v.x + Row(1).x * v.y + Row(2).x * v.z + t.x,
+                Row(0).y * v.x + Row(1).y * v.y + Row(2).y * v.z + t.y,
+                Row(0).z * v.x + Row(1).z * v.y + Row(2).z * v.z + t.z);
   }
 };
 
@@ -252,10 +255,10 @@ bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, 
     len = (float)sqrt(l.x * l.x + l.y * l.y + l.z * l.z);
   } else len = dist;
   Mat43 m;
-  m.r0 = Vec3(g_one, g_zero, g_zero);
-  m.r1 = Vec3(g_zero, g_one, g_zero);
-  m.r2 = Vec3(g_zero, g_zero, g_one);
-  m.t = Vec3(g_zero, g_zero, g_zero);
+  m.Row(0) = Vec3(g_one, g_zero, g_zero);
+  m.Row(1) = Vec3(g_zero, g_one, g_zero);
+  m.Row(2) = Vec3(g_zero, g_zero, g_one);
+  m.Row(3) = Vec3(g_zero, g_zero, g_zero);
   m.BuildFrame(flat, 2, 1, 0);
   Vec3 pos = s->offset + base;
   pos.x = dir->x * len + pos.x;

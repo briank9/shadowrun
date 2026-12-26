@@ -1,4 +1,4 @@
-// STATUS: 95.7% exact length; load order of the two hashes before Init and of the holder/range before the sweep differ
+// STATUS: MATCH (no filler)
 // DOES: [AI] Handles a path request: direct line if possible, otherwise the search, and falls back to a map trace.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -136,20 +136,29 @@ int Obj::ProcessPathRequest(const State& p, bool b, int c) {
     out.ComputeBounds(v);
     return 1;
   }
-  unsigned from = Hash(state.start); const Bounds& goal = state.goal; unsigned to = Hash(goal);
-  int type = state.start.type; int row = state.start.row; Map* map = Cur()->GetMap(type, row);
-  int r = Init(from, to, p.limit);
+  unsigned from = Hash(state.start);
+  const Bounds& goal = state.goal;
+  unsigned to = Hash(goal);
+  int type = state.start.type;
+  int row = state.start.row;
+  Map* map = Cur()->GetMap(type, row);
+  int limit = p.limit;
+  int r = Init(from, to, limit);
   if (r == -1 && !Cur()->special && state.f0) {
-    float range = p.range; bool ok = map->Search(state.start, goal, range, 0);
-    if (!ok) {
-      float range2 = p.range;
-      int t = state.start.type;
-      GridHolder* h = g_world->grid;
+    float range = p.range;
+    bool found = true;
+    if (!map->Search(state.start, goal, range, 0)) {
+      World* world = g_world;
+      const State* __restrict request = &p;
+      float range2 = request->range;
+      const Bounds* __restrict start = &state.start;
+      int t = start->type;
+      GridHolder* h = world->grid;
       const int* o = h->map->Options(t);
       const Range& g = h->map->GetRange(t);
-      ok = map->Sweep(state.start, goal, g, o, range2, 0);
+      found = map->Sweep(state.start, goal, g, o, range2, 0);
     }
-    if (ok) {
+    if (found) {
       E8Vec v2;
       v2.push_back(E8(Hash(state.start), DAT_01279e9c)); v2.push_back(E8(Hash(goal), DAT_01279ea0));
       out.ComputeLength(v2);

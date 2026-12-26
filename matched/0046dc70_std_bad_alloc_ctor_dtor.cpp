@@ -1,4 +1,4 @@
-// STATUS: 98.0% by bytes, 1 instruction in the wrong place (the older version had 99.0% and 4 wrong instructions); left: the low half of the packed value is stored one instruction too late
+// STATUS: MATCH (no filler)
 // NOTE: the volatile accesses to the packed value, the slot and the counter are no-code knobs that force the reloads seen in the original. The body is the same as Cache_PushSlotLocked (0046da50), here inlined.
 // DOES: [Core] Allocates an object, takes a free slot from a handle pool under its lock and links the object and its new handle.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -11,7 +11,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_
 typedef unsigned __int64 u64;
 struct Obj;
 struct Slot {
-    u64 v;   // low half: object pointer or next free slot, high half: handle
+    union {
+        u64 v;   // low half: object pointer or next free slot, high half: handle
+        struct { unsigned lo, hi; };
+    };
     __forceinline void SetKey(unsigned k) { v = (v & 0xFFFFFFFFULL) | ((u64)k << 32); }
     __forceinline void SetPtr(void* p) {
         u64 b = (__int64)(int)p & 0xFFFFFFFFULL;
@@ -52,7 +55,8 @@ static __forceinline void Cache_PushSlotLocked(Obj* obj, int bucket) {
     Slot e;
     e.SetKey(hd);
     e.SetPtr(obj);
-    s->v = *(volatile u64*)&e.v;
+    *(volatile unsigned*)&s->lo = *(volatile unsigned*)&e.lo;
+    *(volatile unsigned*)&s->hi = e.hi;
     c = c + 1;
     if (c >= 0xfff1) c = 1;
     p->counter = c;
