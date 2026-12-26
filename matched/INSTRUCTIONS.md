@@ -5362,3 +5362,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Two saved vertices with z loaded before x and y, then stored and pushed: an inline helper that takes them by value, `AddTriangle(output, at, Vec3 a, Vec3 b, Vec3 c)` (00507d60).
   - Wrong operand order across a whole matrix product: read b's rows through an accessor that returns `const Vec3&`, chosen per row (0096ba50). Casts, pointer arithmetic or named references on a local matrix element never change its reference count.
   - Check a "fewer rows" result against check.py's starred rows too: the aligned count can fall by 15 while the starred count falls by 1.
+- 00b0d7c0 38 to 14 rows (50.2%), 00c19c40 16 rows, 00b0c840 still MATCH without its filler:
+  - x87 operand order wrong in many places of a big inlined function, but right when each part is compiled alone: symbol count. Put k dummy constants at the head of a case and read which k fixes which rows (test only, never in a file), then find used locals that give the same count; one named, used local is +1, also inside an inlined getter, once per call (00b0d7c0).
+  - A switch whose cases equal the functions just before it in the exe: write static functions with one shared helper library and score each one alone too (00b0d7c0).
+  - One wrong `fld`/`fmul` pair in a row helper: name the second velocity and its jacobian part just before that product (00c19c40).

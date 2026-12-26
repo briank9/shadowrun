@@ -1,54 +1,239 @@
-// STATUS: PARTIAL (45.2% of the bytes, 38 wrong rows; was 32.9%, 48 rows), exact length (4638), no filler; the byte percent is low because a few instructions of another length shift the bytes between them; left: x87 load and multiply order in the interpolations (cases 6, 9, 10), one cross product term (cases 7, 9, 13) and the last add-multiply of case 13
+// STATUS: PARTIAL (50.2% of the bytes, 14 wrong rows; was 45.2%, 38 rows), exact length (4638), no filler; the six cases are the inlined bodies of 00b0d200, 00b0d2e0, 00b0c430, 00b0d560, 00b0cca0 and 00b0c840; cases 5, 6, 7, 10 and 13 are right; left: x and y of the cross product in case 9 and one load order in its interpolation; notes in matched/scratch/hard_fin100/notes.md
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest points of two convex shapes from the corners they share at the moment (point, edge or triangle on each side): writes position, distance vector and normal, or says that the corner set is no good.
 #include <math.h>
 typedef float hkReal;
 struct hkSimd { hkReal m; __forceinline hkSimd() {} __forceinline hkSimd(hkReal r) : m(r) {} __forceinline operator hkReal() const { return m; } };
+static __forceinline hkReal sqrt_(const hkReal r) { return sqrtf(r); }
+static __forceinline hkReal inv_(const hkReal r) { return 1.0f / sqrt_(r); }
+struct hkVector4Comparison { enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8 }; int m_mask; __forceinline int getMask() const { return m_mask; } __forceinline int getMask(Mask m) const { return m_mask & m; } };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkVector4() {}
-    __forceinline hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-    __forceinline void set(const hkReal& a, const hkReal& b, const hkReal& c, const hkReal& d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a(0) - b(0); y = a(1) - b(1); z = a(2) - b(2); w = a(3) - b(3); }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const hkReal nx = a.y * b.z - a.z * b.y;
-        const hkReal ny = a.z * b.x - a.x * b.z;
-        const hkReal nz = a.x * b.y - a.y * b.x;
-        set(nx, ny, nz, 0.0f);
-    }
-    __forceinline hkReal dot3(const hkVector4& o) const { return (x * o.x) + (y * o.y) + (z * o.z); }
-    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void mul4(hkReal r) { const hkReal& s = r; x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void normalize3() {
-        hkReal len2 = lengthSquared3();
-        hkReal inv;
-        if (len2 != 0.0f) { hkReal l = sqrtf(len2); inv = 1.0f / l; } else inv = 0.0f;
-        mul4(inv);
-    }
-    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkReal& t) {
-        const hkReal r = t; const hkReal s = 1.0f - r;
-        x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w;
-    }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { hkReal s = r; x = a.x + s * b.x; y = a.y + s * b.y; z = a.z + s * b.z; w = a.w + s * b.w; }
+    __forceinline hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1)*b(2) - a(2)*b(1); const hkReal ny = a(2)*b(0) - a(0)*b(2); const hkReal nz = a(0)*b(1) - a(1)*b(0); set(nx, ny, nz, 0.0f); }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 != 0.0f ? inv_(l2) : 0.0f; }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal rt) { hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * a(0) + t * b(0); d(1) = s * a(1) + t * b(1); d(2) = s * a(2) + t * b(2); d(3) = s * a(3) + t * b(3); }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+    __forceinline void setNeg4(const hkVector4& v) { hkVector4& d = *this; d(0) = -v(0); d(1) = -v(1); d(2) = -v(2); d(3) = -v(3); }
+    __forceinline hkReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setWeighted(const hkVector4& a, const hkReal& s, const hkVector4& b, const hkReal& r) { x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w; }
+    __forceinline hkVector4Comparison compareLessThanZero4() const { hkVector4Comparison ret; ret.m_mask = ((x < 0) ? hkVector4Comparison::MASK_X : 0) | ((y < 0) ? hkVector4Comparison::MASK_Y : 0) | ((z < 0) ? hkVector4Comparison::MASK_Z : 0) | ((w < 0) ? hkVector4Comparison::MASK_W : 0); return ret; }
     __forceinline int lessZero3() const { return ((x < 0.0f) ? 8 : 0) | ((y < 0.0f) ? 4 : 0) | ((z < 0.0f) ? 2 : 0); }
     __forceinline int lessZero() const {
         return ((x < 0.0f) ? 8 : 0) | ((y < 0.0f) ? 4 : 0) | ((z < 0.0f) ? 2 : 0) | ((w < 0.0f) ? 1 : 0);
     }
 };
 
-struct Simplex { unsigned char dimA, dimB, pad2, pad3; unsigned char i0, i1, i2, i3; };
+
+struct hkVector4Util {
+    static __forceinline void dot3_3vs3(const hkVector4& a0, const hkVector4& b0, const hkVector4& a1, const hkVector4& b1, const hkVector4& a2, const hkVector4& b2, hkVector4& dotsOut) { dotsOut(0) = a0.dot3(b0); dotsOut(1) = a1.dot3(b1); dotsOut(2) = a2.dot3(b2); dotsOut(3) = 0; }
+    static __forceinline void dot3_4vs4(const hkVector4& a0, const hkVector4& b0, const hkVector4& a1, const hkVector4& b1, const hkVector4& a2, const hkVector4& b2, const hkVector4& a3, const hkVector4& b3, hkVector4& dotsOut) { dotsOut(0) = a0.dot3(b0); dotsOut(1) = a1.dot3(b1); dotsOut(2) = a2.dot3(b2); dotsOut(3) = a3.dot3(b3); }
+    static __forceinline void dot3_1vs4(const hkVector4& vectorIn, const hkVector4& a0, const hkVector4& a1, const hkVector4& a2, const hkVector4& a3, hkVector4& dotsOut) { dotsOut(0) = a0.dot3(vectorIn); dotsOut(1) = a1.dot3(vectorIn); dotsOut(2) = a2.dot3(vectorIn); dotsOut(3) = a3.dot3(vectorIn); }
+    static __forceinline void dot3_2vs2(const hkVector4& a0, const hkVector4& a2, const hkVector4& b0, const hkVector4& b1, hkVector4& dotsOut) { dotsOut(0) = a0.dot3(b0); dotsOut(1) = a0.dot3(b1); dotsOut(2) = a2.dot3(b0); dotsOut(3) = a2.dot3(b1); }
+};
+struct Simplex { unsigned char dimA, dimB, pad2, pad3; unsigned char i0, i1, i2, i3; int vertexId(int n) const { return (&i0)[n]; } };
+template<class T> __forceinline const T* addOffset(const T* p, int off) { const char* c = (const char*)p + off; return (const T*)c; }
 struct Shape {
-    char pad_0[0x100];
+    hkVector4 m_vertices[16];
     hkVector4 direction;
     char pad_110[0xc];
     float m_11c;
-    const hkVector4& vertex(unsigned char i) const { return *(const hkVector4*)((const char*)this + i); }
+    const hkVector4& vertex(int i) const { return *addOffset(&m_vertices[0], i); }
 };
 struct Result { hkVector4 position, difference, normal; };
+
+struct hkResult { int m_enum; };
+static __forceinline hkResult hkRes(int v) { hkResult r; r.m_enum = v; return r; }
+static __forceinline int Gsk_case5(const Shape* s, const Simplex* t, Result* out) {
+    const int id0 = t->vertexId(0);
+    const int id1 = t->vertexId(1);
+    const hkVector4& a = s->vertex(id0);
+    const hkVector4& b = s->vertex(id1);
+    hkVector4 d;
+    d.setSub4(a, b);
+    float lsq = d.dot3(d);
+    if (lsq > s->m_11c) return 1;
+    out->difference = d;
+    out->normal = s->direction;
+    out->position = a;
+    return 0;
+}
+
+static __forceinline hkResult Gsk_case6(const Shape* s, const Simplex* t, Result* out) {
+    const int id0 = t->vertexId(0);
+    const int id1 = t->vertexId(1);
+    const int id2 = t->vertexId(2);
+    const hkVector4& a = s->vertex(id0);
+    const hkVector4& b0 = s->vertex(id1);
+    const hkVector4& b1 = s->vertex(id2);
+    hkVector4& position = out->position;
+    position = a;
+    hkVector4& normal = out->normal;
+    normal = s->direction;
+    hkVector4 d;
+    hkVector4 e;
+    hkVector4 f;
+    d.setSub4(b1, b0);
+    e.setSub4(b1, a);
+    f.setSub4(a, b0);
+    hkVector4 c;
+    c.setCross(d, e);
+    hkVector4 dots;
+    dots.set(e.dot3(d), f.dot3(d), c.dot3(c), 0.0f);
+    float lsq = d.lengthSquared3();
+    const int mask = dots.compareLessThanZero4().getMask();
+    if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return hkRes(1);
+    const float tt = dots.x / (dots.x + dots.y);
+    hkVector4 p;
+    p.setInterpolate4(b0, b1, tt);
+    hkVector4& difference = out->difference;
+    difference.setSub4(a, p);
+    return hkRes(0);
+}
+
+static __forceinline int Gsk_case7(const Shape* s, const Simplex* t, Result* out) {
+    const hkVector4& p = s->vertex(t->vertexId(0));
+    const hkVector4& a = s->vertex(t->vertexId(1));
+    const hkVector4& b = s->vertex(t->vertexId(2));
+    const hkVector4& c = s->vertex(t->vertexId(3));
+    out->position = p;
+    out->difference.setSub4(p, a);
+    hkVector4 cb;
+    cb.setSub4(c, b);
+    hkVector4 ac;
+    ac.setSub4(a, c);
+    hkVector4 ba;
+    ba.setSub4(b, a);
+    hkVector4 n;
+    n.setCross(cb, ac);
+    n.normalize3();
+    hkVector4 pb;
+    pb.setSub4(p, b);
+    hkVector4 pc;
+    pc.setSub4(p, c);
+    hkVector4 pa;
+    pa.setSub4(p, a);
+    hkVector4 sideB;
+    sideB.setCross(pb, cb);
+    hkVector4 sideC;
+    sideC.setCross(pc, ac);
+    hkVector4 sideA;
+    sideA.setCross(pa, ba);
+    hkVector4 dots;
+    hkVector4Util::dot3_1vs4(n, sideB, sideC, sideA, s->direction, dots);
+    out->normal = n;
+    int mask = dots.compareLessThanZero4().getMask();
+    if (mask & 1) out->normal.setNeg4(n);
+    return ~mask & 14;
+}
+
+static __forceinline int Gsk_case9(const Shape* s, const Simplex* t, Result* out) {
+    const hkVector4& a0 = s->vertex(t->vertexId(0));
+    const hkVector4& a1 = s->vertex(t->vertexId(1));
+    const hkVector4& b = s->vertex(t->vertexId(2));
+    const hkVector4& direction = s->direction;
+    hkVector4& normal = out->normal;
+    normal = direction;
+    hkVector4 d;
+    d.setSub4(a1, a0);
+    hkVector4 e;
+    e.setSub4(a1, b);
+    hkVector4 f;
+    f.setSub4(b, a0);
+    hkVector4 c;
+    c.setCross(d, e);
+    hkVector4 dots;
+    dots.set(e.dot3(d), f.dot3(d), c.dot3(c), 0.0f);
+    float lsq = d.lengthSquared3();
+    hkVector4Comparison comp = dots.compareLessThanZero4(); int mask = comp.getMask();
+    if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
+    float tt = dots(0) / (dots(0) + dots(1));
+    hkVector4& position = out->position; position.setInterpolate4(a1, a0, tt);
+    out->difference.setSub4(out->position, b);
+    return 0;
+}
+
+static __forceinline hkResult Gsk_case10(const Shape* s, const Simplex* t, Result* out) {
+    const hkVector4& a0 = s->vertex(t->vertexId(0));
+    const hkVector4& a1 = s->vertex(t->vertexId(1));
+    const hkVector4& b0 = s->vertex(t->vertexId(2));
+    const hkVector4& b1 = s->vertex(t->vertexId(3));
+    hkVector4 dA;
+    dA.setSub4(a1, a0);
+    hkVector4 dB;
+    dB.setSub4(b1, b0);
+    hkVector4 g;
+    g.setSub4(a0, b0);
+    hkVector4 h;
+    h.setSub4(a1, b1);
+    hkVector4 n;
+    n.setCross(dA, dB);
+    hkVector4 c1;
+    c1.setCross(dA, n);
+    hkVector4 c2;
+    c2.setCross(dB, n);
+    out->normal = s->direction;
+    hkVector4 dots;
+    hkVector4Util::dot3_2vs2(g, h, c2, c1, dots);
+    hkVector4Comparison comp = dots.compareLessThanZero4(); int mask = comp.getMask(); if (mask != 12 && mask != 3) return hkRes(1);
+    float t1 = dots.x / (dots.x - dots.z);
+    out->position.setInterpolate4(a0, a1, t1);
+    hkVector4 q;
+    q.setInterpolate4(b0, b1, dots(1) / (dots(1) - dots(3)));
+    out->difference.setSub4(out->position, q);
+    return hkRes(0);
+}
+
+static __forceinline int Gsk_case13(const Shape* s, const Simplex* t, Result* out) {
+    const int id0 = t->vertexId(0);
+    const int id1 = t->vertexId(1);
+    const int id2 = t->vertexId(2);
+    const int id3 = t->vertexId(3);
+    const hkVector4& a = s->vertex(id0);
+    const hkVector4& b = s->vertex(id1);
+    const hkVector4& c = s->vertex(id2);
+    const hkVector4& p = s->vertex(id3);
+    out->position = p;
+    out->difference.setSub4(a, p);
+    hkVector4 cb;
+    hkVector4 ac;
+    hkVector4 ba;
+    hkVector4 n;
+    cb.setSub4(c, b);
+    ac.setSub4(a, c);
+    ba.setSub4(b, a);
+    n.setCross(cb, ac);
+    n.normalize3();
+    hkVector4 pb;
+    hkVector4 pc;
+    hkVector4 pa;
+    pb.setSub4(p, b);
+    pc.setSub4(p, c);
+    pa.setSub4(p, a);
+    hkVector4 sideB;
+    hkVector4 sideC;
+    hkVector4 sideA;
+    sideB.setCross(pb, cb);
+    sideC.setCross(pc, ac);
+    sideA.setCross(pa, ba);
+    hkVector4 dots;
+    hkVector4Util::dot3_4vs4(sideB, n, sideC, n, sideA, n, n, s->direction, dots);
+    float dist = n.dot3(out->difference);
+    out->position.setAddMul4(p, n, dist);
+    out->normal = n;
+    int mask = dots.compareLessThanZero4().getMask();
+    if (mask & 1) out->normal.setNeg4(n);
+    return ~mask & 14;
+}
 
 // FUNCTION: 00b0d7c0
 static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* s, Result* out) {
@@ -56,177 +241,18 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
     switch (feature) {
     case 0:
         return 1;
-    case 5: {
-        const hkVector4& a = s->vertex(t->i0);
-        const hkVector4& b = s->vertex(t->i1);
-        hkVector4 d;
-        d.setSub4(a, b);
-        float lsq = d.dot3(d);
-        if (lsq > s->m_11c) return 1;
-        out->difference = d;
-        out->normal = s->direction;
-        out->position = a;
-        return 0;
-    }
-    case 6: {
-        const hkVector4& a = s->vertex(t->i0);
-        const hkVector4& b0 = s->vertex(t->i1);
-        const hkVector4& b1 = s->vertex(t->i2);
-        out->position = a;
-        out->normal = s->direction;
-        hkVector4 d;
-        hkVector4 e;
-        hkVector4 f;
-        d.setSub4(b1, b0);
-        e.setSub4(b1, a);
-        f.setSub4(a, b0);
-        hkVector4 c;
-        c.setCross(d, e);
-        hkVector4 dots;
-        dots.x = e.dot3(d); dots.y = f.dot3(d); dots.z = c.dot3(c);
-        float lsq = d.dot3(d);
-        int mask = dots.lessZero3();
-        if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
-        const float tt = dots.x / (dots.x + dots.y);
-        hkVector4 p;
-        p.setInterpolate4(b0, b1, tt);
-        out->difference.setSub4(a, p);
-        return 0;
-    }
-    case 7: {
-        const hkVector4& p = s->vertex(t->i0);
-        const hkVector4& a = s->vertex(t->i1);
-        const hkVector4& b = s->vertex(t->i2);
-        const hkVector4& c = s->vertex(t->i3);
-        out->position = p;
-        out->difference.setSub4(p, a);
-        hkVector4 cb;
-        hkVector4 ac;
-        hkVector4 ba;
-        hkVector4 n;
-        cb.setSub4(c, b);
-        ac.setSub4(a, c);
-        ba.setSub4(b, a);
-        n.setCross(cb, ac);
-        n.normalize3();
-        hkVector4 pb;
-        hkVector4 pc;
-        hkVector4 pa;
-        pb.setSub4(p, b);
-        pc.setSub4(p, c);
-        pa.setSub4(p, a);
-        hkVector4 sideB;
-        hkVector4 sideC;
-        hkVector4 sideA;
-        sideB.setCross(pb, cb);
-        sideC.setCross(pc, ac);
-        sideA.setCross(pa, ba);
-        hkVector4 dots;
-        dots.x = n.dot3(sideB);
-        dots.y = n.dot3(sideC);
-        dots.z = n.dot3(sideA);
-        dots.w = n.dot3(s->direction);
-        out->normal = n;
-        int mask = dots.lessZero();
-        if (mask & 1) out->normal.setNeg4(n);
-        return ~mask & 14;
-    }
-    case 9: {
-        const hkVector4& a0 = s->vertex(t->i0);
-        const hkVector4& a1 = s->vertex(t->i1);
-        const hkVector4& b = s->vertex(t->i2);
-        out->normal = s->direction;
-        hkVector4 d;
-        hkVector4 e;
-        hkVector4 f;
-        d.setSub4(a1, a0);
-        e.setSub4(a1, b);
-        f.setSub4(b, a0);
-        hkVector4 c;
-        c.setCross(d, e);
-        hkVector4 dots;
-        dots.x = e.dot3(d);
-        dots.y = f.dot3(d);
-        dots.z = c.dot3(c);
-        float lsq = d.dot3(d);
-        int mask = dots.lessZero3();
-        if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
-        const float tt = dots.x / (dots.x + dots.y);
-        out->position.setInterpolate4(a1, a0, tt);
-        out->difference.setSub4(out->position, b);
-        return 0;
-    }
-    case 10: {
-        const hkVector4& a0 = s->vertex(t->i0);
-        const hkVector4& a1 = s->vertex(t->i1);
-        const hkVector4& b0 = s->vertex(t->i2);
-        const hkVector4& b1 = s->vertex(t->i3);
-        hkVector4 dA;
-        hkVector4 dB;
-        hkVector4 g;
-        hkVector4 h;
-        dA.setSub4(a1, a0);
-        dB.setSub4(b1, b0);
-        g.setSub4(a0, b0);
-        h.setSub4(a1, b1);
-        hkVector4 n;
-        n.setCross(dA, dB);
-        hkVector4 c1;
-        hkVector4 c2;
-        c1.setCross(dA, n);
-        c2.setCross(dB, n);
-        out->normal = s->direction;
-        hkVector4 dots;
-        dots.set(g.dot3(c2), g.dot3(c1), h.dot3(c2), h.dot3(c1));
-        int mask = dots.lessZero(); if (mask != 12 && mask != 3) return 1;
-        hkSimd t1 = dots.x / (dots.x - dots.z);
-        out->position.setInterpolate4(a0, a1, t1);
-        float t2 = dots.y / (dots.y - dots.w);
-        hkVector4 q;
-        q.setInterpolate4(b0, b1, t2);
-        out->difference.setSub4(out->position, q);
-        return 0;
-    }
-    case 13: {
-        const hkVector4& a = s->vertex(t->i0);
-        const hkVector4& b = s->vertex(t->i1);
-        const hkVector4& c = s->vertex(t->i2);
-        const hkVector4& p = s->vertex(t->i3);
-        out->position = p;
-        out->difference.setSub4(a, p);
-        hkVector4 cb;
-        hkVector4 ac;
-        hkVector4 ba;
-        hkVector4 n;
-        cb.setSub4(c, b);
-        ac.setSub4(a, c);
-        ba.setSub4(b, a);
-        n.setCross(cb, ac);
-        n.normalize3();
-        hkVector4 pb;
-        hkVector4 pc;
-        hkVector4 pa;
-        pb.setSub4(p, b);
-        pc.setSub4(p, c);
-        pa.setSub4(p, a);
-        hkVector4 sideB;
-        hkVector4 sideC;
-        hkVector4 sideA;
-        sideB.setCross(pb, cb);
-        sideC.setCross(pc, ac);
-        sideA.setCross(pa, ba);
-        hkVector4 dots;
-        dots.x = n.dot3(sideB);
-        dots.y = n.dot3(sideC);
-        dots.z = n.dot3(sideA);
-        dots.w = n.dot3(s->direction);
-        hkSimd dist = n.dot3(out->difference);
-        out->position.setAddMul4(p, n, dist);
-        out->normal = n;
-        int mask = dots.lessZero();
-        if (mask & 1) out->normal.setNeg4(n);
-        return ~mask & 14;
-    }
+    case 5:
+        return Gsk_case5(s, t, out);
+    case 6:
+        return Gsk_case6(s, t, out).m_enum;
+    case 7:
+        return Gsk_case7(s, t, out);
+    case 9:
+        return Gsk_case9(s, t, out);
+    case 10:
+        return Gsk_case10(s, t, out).m_enum;
+    case 13:
+        return Gsk_case13(s, t, out);
     }
     return 1;
 }

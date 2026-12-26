@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.3%, 7084 of 7084 bytes, all jump targets and stack slots equal, no filler; left: 18 rows, x87 operand order (before 28); notes in matched/scratch/hard_x8775/notes.md
+// STATUS: PARTIAL 99.3%, 7084 of 7084 bytes, all jump targets and stack slots equal, no filler; left: 16 rows, x87 operand order (before 18); notes in matched/scratch/hard_fin100/notes.md and matched/scratch/hard_x8775/notes.md
 // DOES: [Physics] Walks the list of constraint records after a solver step and writes, for every constraint row, the impulse that was applied and the velocity error that is left for the next step.
 // FLAGS: /O2 /Gy
 
@@ -98,9 +98,8 @@ struct JacAng {
         return ang0.horizontalAdd3();
     }
     __forceinline hkReal getVelInOrder(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
-        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
-        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
+        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
+        const hkVector4& wb = b.m_angularVel; const hkVector4& j1 = m_angular1; hkVector4 ang1; ang1.setMul4(j1, wb);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
@@ -120,10 +119,11 @@ struct Jac2Lin {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
-        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
-        const hkVector4& rb8 = m_linear0; hkVector4 lin0; lin0.setMul4(a.m_linearVel, rb8);
-        const hkVector4& rb9 = b.m_linearVel; hkVector4 lin1; lin1.setMul4(m_linear1, rb9);
+        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; const hkVector4& va = a.m_linearVel; const hkVector4& vb = b.m_linearVel;
+        const hkVector4& j0 = m_angular0; hkVector4 ang0; ang0.setMul4(j0, wa);
+        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
+        const hkVector4& k0 = m_linear0; hkVector4 lin0; lin0.setMul4(va, k0);
+        const hkVector4& k1 = m_linear1; hkVector4 lin1; lin1.setMul4(vb, k1);
         ang0.add4(ang1);
         lin0.setSub4(lin0, lin1);
         ang0.add4(lin0);
