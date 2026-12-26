@@ -5342,3 +5342,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `uDone` zeroed after the `jae` of the ring clamp: declare it without a value and set it inside the if, after `uBlock` (009e99e0).
   - Slow clamp: `uLeft = uFrames - uRun; uRun = pEnd - pC; if (uRun >= uLeft) uRun = uLeft;`. CombAdd output through a local: `fO = *pOut; fO += f; *pOut = fO;`. Order of test and loads in the scalar mix tail: `pEarly` declared before `pLate` (009f8040).
   - Byte score falls while masked rows fall: compare the slot map first, near-ties in the reference count swap slots.
+- MATCH 00b12630 (4,298 bytes, RTM, no filler); 00bee170 98.5% (20 rows); 00b16ee0 25 to 7 rows, all stack slots right:
+  - Method that gave the match: get the hard region exact on its own first, then vary only natural spellings in the other regions and cross over by region (g11.py, h11.py in hard_fin98).
+  - Two pairs of swapped 4-byte slots with equal keys: simulate cl's slot sort; one variable with one reference too many can explain both (00b16ee0).
+  - `[lin+4]` loaded before the stack normal: call `dot3` on the member itself, not through a local reference. `fld st; fmul st,st(1)` for a square: a second local copy (00b12630).
+  - Loop where x needs a small symbol number and y a large one: read x into a variable used earlier, pass y as a by-value inline parameter, copy the columns one by one (00b12630).
+  - Only operand order wrong, everything else exact: accessor layers in `setZero` (`getBlock`, `getColumn`, `(i)`) shift the temp numbers without changing the code (00bee170).

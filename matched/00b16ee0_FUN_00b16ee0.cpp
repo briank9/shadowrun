@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (98.2%, 25 wrong rows, 3 with stack slots masked, exact length; before 27.4%, 105 rows); no filler. Left: the last commit uses eax instead of edx for result, and four 4 byte stack slots are exchanged.
+// STATUS: PARTIAL (98.0%, 7 wrong rows, exact length, stack slots exact; before 98.2%, 25 rows); no filler. Left: the last commit uses eax instead of edx for result, and the replace arm keeps cpArray in ecx instead of reading it again.
 // DOES: [Physics] Runs the GSK closest point test of two convex shapes and updates their contact manifold: keeps, adds or removes contact points and writes them to the output.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -297,14 +297,13 @@ REJECT:
       {
         newPoint = cpArray;
       }
-      else if (status == ADD_REPLACE)
-      {
-        result.abortContactPoints(1);
-        newPoint = cpArray;
-      }
       else
       {
-        newPoint = cpArray + status;
+        newPoint = cpArray;
+        if (status == ADD_REPLACE)
+          result.abortContactPoints(1);
+        else
+          newPoint = cpArray + status;
       }
     }
   }
