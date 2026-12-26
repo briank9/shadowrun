@@ -1,4 +1,4 @@
-// STATUS: 99.8% hk3AxisSweep query of one AABB; left: at 0xb20c93 the bit field pointer is reloaded between the two loop pointers (original: after them)
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box.
@@ -187,7 +187,7 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     int count = nodes.size;
     unsigned* bits = (unsigned*)hkThreadMemory::getInstance().allocate((count >> 5) * 4 + 32);
     hkVector4* block = (hkVector4*)bits;
-    for (int i = count >> 7; i >= 0; --i) (block++)->setZero4();
+    const int blocks = count >> 7; for (int i = blocks; i >= 0; --i) (block++)->setZero4();
 
     struct { Quantized lo, hi; } range;
     Quantized& lo = range.lo; Quantized& hi = range.hi;
@@ -198,10 +198,11 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     Bounds& box = indexBox;
     y.range(lo.y, hi.y, box.min.y, box.max.y); z.range(lo.z, hi.z, box.min.z, box.max.z);
     // Test the objects of the active set, four bits at a time.
-    const hkArray<Node>& nodeList = nodes;
     const unsigned* it = bits;
-    const Node* row = nodeList.data;
-    const unsigned* end = it + (nodeList.size >> 5) + 1;
+    const Node* row = nodes.data;
+    const unsigned* end = bits + (nodes.size >> 5) + 1;
+    // The guard repeats the end expression; that decides the reload order at the end of the scan loop.
+    if (it < bits + (nodes.size >> 5) + 1)
     for (; it < end; row += 32, it++)
     {
         unsigned mask = *it;

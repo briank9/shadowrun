@@ -1,4 +1,4 @@
-// STATUS: 74.9% by bytes, but 59 wrong rows (the older version had 87.1% and 67); the row products come from an inline function that returns the vector; left: later xmm registers
+// STATUS: MATCH
 // DOES: [Math] Computes the direction between two points in world and local space and presets the yaw and pitch angles for degenerate cases.
 extern const float g_zero; // 0xf1b18c
 extern const float g_eps; // 0xf1b174
@@ -54,10 +54,18 @@ inline void Set(Vec3& r, float x, float y, float z) { r.x = x; r.y = y; r.z = z;
 // FUNCTION: 005f9470
 void Basis::Build()
 {
-__declspec(align(16)) Mat3 m = mat; Vec3 a = from; Vec3 d = to - a; Set(dir, d.x, d.y, d.z); Vec3 l = Rot2(m, d); Set(local, l.x, l.y, l.z); dirty = true; float zero = g_zero; float xz = d.z * d.z + d.x * d.x; float rr = l.x * l.x + l.z * l.z; lenSq = d.y * d.y + xz;
-    float diff = AbsF(lenSq - zero);
-    float eps = g_eps;
-    if (diff <= eps) {
+    __declspec(align(16)) Mat3 m = mat;
+    Vec3 a = from;
+    Vec3 d = to - a;
+    Set(dir, d.x, d.y, d.z);
+    const Vec3& l = Rot2(m, d);
+    Set(local, l.x, l.y, l.z);
+    dirty = true;
+    float zero = g_zero;
+    float xz = d.z * d.z + d.x * d.x;
+    float rr = l.x * l.x + l.z * l.z;
+    lenSq = d.y * d.y + xz;
+    if (AbsF(lenSq - zero) <= g_eps) {
         roll = zero;
         pitch = zero;
         yaw = zero;
@@ -69,20 +77,27 @@ __declspec(align(16)) Mat3 m = mat; Vec3 a = from; Vec3 d = to - a; Set(dir, d.x
         vRoll = true;
         vLocal = true;
         vLocal2 = true;
-    } else {
-        if (!(AbsF(xz - zero) <= eps))
-            goto L;
-        pitch = zero;
-        if (d.y > zero)
+        vLenSq = true;
+        len = zero;
+        vLen = true;
+        vAngle = true;
+    } else if (AbsF(xz - zero) <= g_eps) {
+        if (d.y > zero) {
+            pitch = zero;
             yaw = -g_halfPi;
-        else
+            vLenSq = true;
+            len = zero;
+            vLen = true;
+            vAngle = true;
+        } else {
+            pitch = zero;
             yaw = g_halfPi;
+            vLenSq = true;
+            len = zero;
+            vLen = true;
+            vAngle = true;
+        }
     }
-    vLenSq = true;
-    len = zero;
-    vLen = true;
-    vAngle = true;
-L:
     if (AbsF(rr - zero) <= g_eps && !vLocal) {
         lpitch = zero;
         lyaw = l.y > zero ? -g_halfPi : g_halfPi;

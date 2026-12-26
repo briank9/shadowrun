@@ -1,4 +1,4 @@
-// STATUS: 83.5%, 58 wrong rows (before 89.5% and 61, with a wrong item size); items are now 20 bytes as in the original and in the matched 00723f60. Left: the loop index has its own stack slot in the original while the work array stays in esi; eax/ecx swapped in the second loop
+// STATUS: MATCH
 // DOES: [Core] Processes all queued items of an object manager in batches: items that depend on another item wait until that one is done, and the work queue is drained between batches.
 // NAME: ObjectManager::ProcessItems
 // Object manager processes ready items in batches, draining the queue between batches.
@@ -130,11 +130,14 @@ void Mgr::ProcessItems()
             Obj* obj = item->obj;
             Obj* owner = Resolve(&g_HandleTable[obj->handle & 0xffff], obj->handle);
             Record* rec = &g_scratch->records.data[last];
-            unsigned index;
-            const unsigned& pos = index;
-            if (owner && (index = owner->id - g_base) < (unsigned)n) {
-                rec->dependency = &items[pos];
-                --last;
+            if (owner) {
+                unsigned index = owner->id - g_base;
+                if (index < (unsigned)n) {
+                    rec->dependency = &items[index];
+                    --last;
+                } else {
+                    rec = &g_scratch->records.data[ready++];
+                }
             } else {
                 rec = &g_scratch->records.data[ready++];
             }
@@ -146,11 +149,11 @@ void Mgr::ProcessItems()
     int start = 0;
     for (;;) {
         for (int i = start; i < ready; ++i) {
+            Item* item = g_scratch->records.data[i].item;
             Record& rec = g_scratch->records.data[i];
-            Item* item = rec.item;
             if (rec.priority > 0 && !item->obj->IsSkipped()) {
                 if (useQueue) q->PushEventPair(ProcessItem, item);
-                else item->obj->Process(item, 0, -33);
+                else { Obj* object = item->obj; object->Process(item, 0, -33); }
                 for (int j = ready; j < n; ++j) {
                     Record& other = g_scratch->records.data[j];
                     if (other.dependency == item) other.dependency = 0;
