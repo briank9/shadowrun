@@ -1,7 +1,6 @@
-// STATUS: 21.8% by bytes, but only 158 wrong rows, 136 without stack slots (the older version had 43.7% and 189, 225, with a volatile reference, now gone); classes as in the matched 0062cb60; left: event is kept in ebx, the original reloads it and keeps the other body in ebx (1487/1533 bytes)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Records a new Havok contact of a rigid body in the first free slot: speed, intensity from 0 to 1, both materials, layer, normal and position. Contacts that are too slow or too soon after the last one are stored as inactive.
-// Record a newly added Havok contact in the first free slot.
 // The other body's material uses the root shape with the leaf shape key.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -22,28 +21,12 @@ struct __declspec(align(8)) HandleEntry { Object* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 struct Handle {
     unsigned h;
-    // The two lookups reload the handle on opposite sides of the object store.
-    __forceinline Object* get0() const {
+    __forceinline Object* Get() const {
         volatile HandleEntry* p = &g_HandleTable[h & 0xffff];
         Object* obj = p->obj;
         unsigned tag = p->tag;
         unsigned handle;
-        handle = h;
-        volatile HandleEntry e;
-        e.obj = obj;
-        
-        e.tag = tag;
-        unsigned __int64 a = e.tag;
-        unsigned __int64 b = handle;
-        if (a == b) return e.obj;
-        return 0;
-    }
-    __forceinline Object* get1() const {
-        volatile HandleEntry* p = &g_HandleTable[h & 0xffff];
-        Object* obj = p->obj;
-        unsigned tag = p->tag;
-        unsigned handle;
-        
+
         volatile HandleEntry e;
         e.obj = obj;
         handle = h;
@@ -68,7 +51,7 @@ struct hkCdBody {
     unsigned shapeKey;
     const void* motion;
     const hkCdBody* parent;
-    const hkCollidable* getRootCollidable() const; const hkShape* getShape() const { return shape; } unsigned getShapeKey() const { return shapeKey; }
+    const hkCollidable* getRootCollidable() const;
 };
 struct hkCollidable : hkCdBody {
     signed char ownerOffset;
@@ -88,7 +71,7 @@ namespace Havok { struct RigidBodyGlue; }
 struct hkPropertyValue {
     Havok::RigidBodyGlue* glue;
     unsigned hi;
-    hkPropertyValue() : glue(0), hi(0) {}
+    hkPropertyValue() {}
 };
 struct hkProperty {
     int key;
@@ -102,16 +85,14 @@ struct hkEntity {
     char pad54[0x16];
     unsigned short processContactCallbackDelay;
 
-    __forceinline bool hasProperty(int key) const {
+    __forceinline hkBool hasProperty(int key) const {
         for (int i = 0; i < propertyCount; ++i)
             if (properties[i].key == key) return true;
         return false;
     }
-    int numProps() const { return propertyCount; } const hkProperty* props() const { return properties; } const hkProperty& prop(int i) const { return properties[i]; }
     hkPropertyValue getProperty(int key) const;   // 0060c720
 };
 
-inline float Abs(float v) { return (float)fabs(v); }
 struct hkContactPoint { hkVector4 position, separatingNormal; };
 struct hkContactPointAddedEvent {
     enum Type { TYPE_TOI, TYPE_MANIFOLD };
@@ -124,7 +105,6 @@ struct hkContactPointAddedEvent {
     void* properties;
     float projectedVelocity;
     int pad20[4];
-    float Speed() const { return (float)fabs(projectedVelocity); } const hkCdBody* A() const { return bodyA; } const hkCdBody* B() const { return bodyB; }
 };
 struct hkManifoldPointAddedEvent : hkContactPointAddedEvent {
     unsigned short contactPointId;
@@ -174,8 +154,6 @@ struct RigidBodyGlue {
     float interval;
     float lastTime;
 
-    __forceinline bool Less(const RigidBodyGlue* o) const { Object* a = handle.get0(); return (unsigned)a < (unsigned)o->handle.get1(); } __forceinline unsigned Id() const { return (unsigned)handle.get1(); }
-    bool SlotUsed(unsigned b) const { return (mask & b) != 0; }
     void vf22(const hkContactPointAddedEvent& event);
 };
 
@@ -188,25 +166,36 @@ void RigidBodyGlue::vf22(const hkContactPointAddedEvent& event)
     float now = (float)g_clock->time;
     if (now < interval + lastTime)
         active = false;
-    unsigned bit = 1; int i = 0;
-    for (; i < contacts.capacity; bit <<= 1, ++i) if (!(mask & bit)) break;
+    unsigned bit = 1;
+    int i = 0;
+    for (; i < contacts.capacity; bit <<= 1, ++i)
+        if (!(mask & bit)) break;
     if (i == contacts.size()) return;
 
-    bool flip = false; if (event.callbackFiredFrom != body) flip = true;
+    bool flip = false;
+    if (event.callbackFiredFrom != body) flip = true;
     const hkCollidable* other; const hkShape* myShape; const hkShape* otherShape; unsigned myKey, otherKey;
+    hkEntity* otherBody; unsigned layer;
     if (event.bodyA->getRootCollidable()->getOwner() == body) {
         other = event.bodyB->getRootCollidable();
-        myShape = event.bodyA->shape; myKey = event.bodyA->shapeKey;
-        otherShape = other->shape; otherKey = event.bodyB->shapeKey;
+        otherBody = other->getOwner();
+        myShape = event.bodyA->shape;
+        myKey = event.bodyA->shapeKey;
+        otherShape = other->shape;
+        otherKey = event.bodyB->shapeKey;
+        layer = other->Layer();
     } else {
         other = event.bodyA->getRootCollidable();
-        myShape = event.bodyB->shape; myKey = event.bodyB->shapeKey;
-        otherShape = other->shape; otherKey = event.bodyA->shapeKey;
+        otherBody = other->getOwner();
+        myShape = event.bodyB->shape;
+        myKey = event.bodyB->shapeKey;
+        otherShape = other->shape;
+        otherKey = event.bodyA->shapeKey;
+        layer = other->Layer();
     }
-    hkEntity* otherBody = other->getOwner();
-    unsigned layer = other->Layer();
     if (otherBody->hasProperty(0)) {
-        RigidBodyGlue* glue = otherBody->getProperty(0).glue; if ((unsigned)glue->handle.get0() < (unsigned)handle.get1()) active = false;
+        hkPropertyValue v = otherBody->getProperty(0);
+        if ((unsigned)v.glue->handle.Get() < (unsigned)handle.Get()) active = false;
     }
     if (active) lastTime = now;
 
@@ -217,10 +206,10 @@ void RigidBodyGlue::vf22(const hkContactPointAddedEvent& event)
         contacts[i].intensity = event.projectedVelocity / scale;
         Clamp(contacts[i].intensity);
         { Contact& k = contacts[i]; k.ownMaterial = GetMaterial(myShape, myKey); }
-        { Contact* k = &contacts[i]; k->otherMaterial = GetMaterial(otherShape, otherKey); }
+        { Contact& k = contacts[i]; k.otherMaterial = GetMaterial(otherShape, otherKey); }
         contacts[i].layer = layer;
         contacts[i].active = active;
-        contacts[i].hasProperty5 = otherBody->hasProperty(5) ? true : false;
+        contacts[i].hasProperty5 = otherBody->hasProperty(5);
         hkVector4 normal(event.contactPoint->separatingNormal);
         hkVector4 position(event.contactPoint->position);
         normal.w = 0.0f;
@@ -228,24 +217,23 @@ void RigidBodyGlue::vf22(const hkContactPointAddedEvent& event)
         Vec3_Copy(&contacts[i].normal, &normal);
         Vec3_Copy(&contacts[i].position, &position);
         event.callbackFiredFrom->processContactCallbackDelay = 0;
-        mask |= bit;
     } else {
         contacts[i].toi = true;
         contacts[i].velocity = event.projectedVelocity;
         contacts[i].intensity = event.projectedVelocity / scale;
         Clamp(contacts[i].intensity);
         { Contact& k = contacts[i]; k.ownMaterial = GetMaterial(myShape, myKey); }
-        { Contact* k = &contacts[i]; k->otherMaterial = GetMaterial(otherShape, otherKey); }
+        { Contact& k = contacts[i]; k.otherMaterial = GetMaterial(otherShape, otherKey); }
         contacts[i].layer = layer;
         contacts[i].active = active;
-        contacts[i].hasProperty5 = otherBody->hasProperty(5) ? true : false;
+        contacts[i].hasProperty5 = otherBody->hasProperty(5);
         hkVector4 normal(event.contactPoint->separatingNormal);
         hkVector4 position(event.contactPoint->position);
         normal.w = 0.0f;
         if (flip) normal.Negate();
         Vec3_Copy(&contacts[i].normal, &normal);
         Vec3_Copy(&contacts[i].position, &position);
-        mask |= bit;
     }
+    mask |= bit;
 }
 }

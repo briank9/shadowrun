@@ -1,18 +1,17 @@
-// STATUS: PARTIAL about 21 of 428 rows left (was 81), 1493 of 1493 bytes, every stack slot right; left: register order (eax/ecx/edx) at the start and at the Query call
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: more knobs: the first field pair of Resolve is copied to an 8 byte aligned local (gives the hole in the frame), and Query is called through an explicit vtable pointer read (load before the zero stores).
-// FILLER: one volatile store of self (keeps self in a stack slot; the original spills it by itself).
-// FILLER: volatile on the 8 byte aligned handle copy in ResolveH (keeps the copy on the stack).
+// NOTE: Transform is 16 byte aligned (the frame is aligned with `and esp,-10h`); the handle slot copy is 8 byte aligned.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
-
+union SlotCopy { struct { Obj* obj; unsigned tag; } e; unsigned __int64 bits; };
 __forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
-  HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;
-  volatile struct __declspec(align(8)) HandleEntry3 { Obj* obj; unsigned tag; } e; e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
-  if (a == b) return e.obj; return 0;
+  Obj* o = p->obj; unsigned t = p->tag;
+  volatile SlotCopy c;
+  c.e.obj = o; unsigned hh = h; c.e.tag = t;
+  unsigned __int64 a = c.e.tag; unsigned __int64 b = hh;
+  if (a == b) return c.e.obj;
+  return 0;
 }
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -67,7 +66,7 @@ struct World {
   void* Find(const Vec3&, float, int);
   void* Lookup(int, int);
 };
-struct Transform {
+struct __declspec(align(16)) Transform {
   float basis[9];
   Vec3 pos;
   Transform& operator=(const Transform&);
@@ -109,10 +108,6 @@ struct Dispatcher {
 };
 Dispatcher* GetDispatcher();    // 0x8a3160
 
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-#define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
-struct Tn3 { int a; bool alt; int b; Tn3() : a(0), b(0), alt(false) {} };
 namespace sr {
 struct srPlayer {
   V16(a0) V16(a1)
@@ -136,9 +131,9 @@ struct srPlayer {
 // FUNCTION: 0077f3f0
 void srPlayer::vf47()
 {
-  srPlayer* self; *(srPlayer* volatile*)&self = this; Obj* actor = ResolveH(&g_HandleTable[h & 0xffff], h);
+  Obj* actor = ResolveH(&g_HandleTable[h & 0xffff], h);
   if (!actor) return;
-  __declspec(align(16)) State* found = actor->state.Get();
+  State* found = actor->state.Get();
   State* state = 0;
   if (found) state = found;
   if (actor->special) {
@@ -159,16 +154,19 @@ void srPlayer::vf47()
   if (director->IsActive()) {
      Target* t = director->GetHandle(0)->Get();
     if (!t) return;
-    if (director->CheckPlayer(&self->id)) special = true;
+    if (director->CheckPlayer(&id)) special = true;
     if (director->tree->IsAncestorOf(g_nodeA)) {
-      Id& playerRel = self->rel;
+      Id& playerRel = rel;
       if (t->rel.IsTypeTwo(playerRel)) typeTwo = true;
       else if (t->rel.TestFlag(playerRel)) flagged = true;
     } else if (director->tree->IsAncestorOf(g_nodeB)) {
       if (t->HasValidHandle()) {
         Id mine(director->GetId());
-        if (self->rel.IsTypeTwo(mine)) typeTwo = true;
-        else if (self->rel.TestFlag(Id(director->GetId()))) flagged = true;
+        if (rel.IsTypeTwo(mine)) typeTwo = true;
+        else {
+          Id again(director->GetId());
+          if (rel.TestFlag(again)) flagged = true;
+        }
       } else {
         typeTwo = true;
         flagged = false;
@@ -179,7 +177,7 @@ void srPlayer::vf47()
       flagged = false;
     }
   }
-  srPlayer* player = self; int a; int b; bool alt; void** vt = *(void***)player; typedef Obj* (__thiscall *FN)(srPlayer*, const Vec3&, int&, int&, bool&); FN fn = (FN)vt[0x108 / 4]; a = 0; b = 0; alt = false; Obj* target = fn(player, pos, a, b, alt);
+ int a = 0; int b = 0; bool alt = false; Obj* target = Query(pos, a, b, alt);
   if (state) {
     if (alt) state->status = 1;
     else if (special) state->status = 3;
@@ -189,7 +187,7 @@ void srPlayer::vf47()
     else if (a == 3) state->status = 5;
   }
   void* entry;
-  if (!player->UseSlot()) {
+  if (!UseSlot()) {
     World* w = g_director->GetWorld();
     entry = w->Find(pos, 0.0f, 0);
     if (!entry) entry = w->Find(pos, 1.0f, 0);
@@ -206,7 +204,7 @@ void srPlayer::vf47()
       GetDispatcher()->ResolveAndForward(0x55, actor, actor, a, b, -1, 0, 0, entry, msg, 0);
     }
   } else if (flagged) {
-    if (!alt && !self->ready) {
+    if (!alt && !ready) {
       Message msg(L"");
       GetDispatcher()->ResolveAndForward(0x56, actor, target, a, b, -1, 0, 0, entry, msg, 0);
     } else {
