@@ -5322,3 +5322,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Float rows kept as qwords across inner loops: no doubles in the source, but RTM, `__restrict` on the read-only pointer parameters and any fully unrolled constant loop (00bee170).
   - `[param]` always the first operand in a sum: its key depends on the parameter's number mod 8. Count the pushes in the caller; an unused last parameter shifts all numbers (00bee170).
   - Row counts with slots masked can hide swapped x and y: check the slot numbers in transform loops (00b12630).
+- 009f8040 26.1% to 86.8% (exact length), 009fa290 16.6% to 46.1%; 00b0d7c0 unchanged (leads in hard_audio92/notes.md):
+  - A large switch with similar cases: look at the functions just before it in the exe, they may be the inlined case bodies (00b0d7c0: 00b0d200, 00b0d2e0, 00b0c430, 00b0d560, 00b0cca0, 00b0c840).
+  - Second comb run with `sub`, `cmp`, `cmovae`: `uRun = uFrames - uRun; if (uRun >= (unsigned long)(pEnd - pC)) uRun = pEnd - pC;`. First clamp `cmp edi,[uFrames]; jne`: `uRun = (uAvail < uFrames ? uAvail : uFrames); if (uFrames == uRun)` (009f8040).
+  - Wrong registers in an inlined helper: try its parameter order and the order of its first locals before changing the body (45 to 9 rows, 009f8040).
+  - cl 13.10: byte score and wrong rows can disagree strongly, because one early length shift moves every jump. Climb on both together.

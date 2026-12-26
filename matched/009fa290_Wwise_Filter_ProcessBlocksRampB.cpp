@@ -1,4 +1,4 @@
-// STATUS: 16.6% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 434 wrong rows with stack slots masked, before 548; 16.6% by bytes, before 36.3%; left: first comb registers, comb and mix sections, one-pole operand order, a few front registers)
+// STATUS: 46.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 44 bytes short; 393 wrong rows with stack slots masked, before 625 by the same count; left: first comb registers and clamps, ring counters, one-pole operand order, first two early-reflection copies, mix set-up)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -86,14 +86,13 @@ struct RampStereoTank {
     float* m_pAllPassEnd[8];  // +0x1d8
     float* m_pAllPassCur[8];  // +0x1f8
 
-    __forceinline void CombFirst(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
-        float fIn = m_fCombIn[c];
-        float fFb = m_fCombFeedback[c];
-        float* pC = m_pCombCur[c];
-        unsigned long uAvail = m_pCombEnd[c] - pC;
+    __forceinline void CombFirst(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = uFrames;
-        if (uAvail < uFrames) uRun = uAvail;
+        float fIn = m_fCombIn[c];
+        float* pC = m_pCombCur[c];
+        float fFb = m_fCombFeedback[c];
+        unsigned long uAvail = pEnd - pC;
+        unsigned long uRun = (uAvail < uFrames ? uAvail : uFrames);
         if (uFrames == uRun) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
@@ -210,8 +209,8 @@ struct RampStereoTank {
                 PrefetchNext((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
             }
         }
-        CombFirst(pIn, pOutL, uFrames, 0);
-        CombFirst(pIn, pOutR, uFrames, 8);
+        CombFirst(pIn, uFrames, pOutL, 0);
+        CombFirst(pIn, uFrames, pOutR, 8);
         for (i = 1; i < 8; ++i) {
             CombAdd(pIn, pOutL, uFrames, i);
             CombAdd(pIn, pOutR, uFrames, i + 8);
@@ -358,8 +357,10 @@ struct RampStereoDiffuser {
         float c[5];
         float* p[5];
         unsigned long i;
-        for (i = 0; i < 5; i++) c[i] = g_ERGainsRamp.g[i];
-        for (i = 0; i < 5; i++) p[i] = m_pTap[i];
+        for (i = 0; i < 5; i++) {
+            p[i] = m_pTap[i];
+            c[i] = g_ERGainsRamp.g[i];
+        }
         unsigned long uRem;
         if (m_uRemain > uFrames) {
             unsigned long uCount = uFrames;
@@ -368,11 +369,11 @@ struct RampStereoDiffuser {
                 t[0] = *p[0] * c[4];
                 float fIn = *pIn++;
                 *p[0] = fIn;
-                float a1 = *p[1] * c[0];
+                float a1 = c[0] * *p[1];
                 float a2 = *p[2] * c[1];
                 float a3 = *p[3] * c[2];
                 t[1] = *p[4] * c[3];
-                float f = a1 + a2 + a3 + t[1] + t[0];
+                float f = t[0] + t[1] + a3 + a2 + a1;
                 p[0]++;
                 p[1]++;
                 p[2]++;
@@ -392,11 +393,11 @@ struct RampStereoDiffuser {
                         t[0] = *p[0] * c[4];
                         float fIn = *pIn++;
                         *p[0] = fIn;
-                        float a1 = *p[1] * c[0];
+                        float a1 = c[0] * *p[1];
                         float a2 = *p[2] * c[1];
                         float a3 = *p[3] * c[2];
                         t[1] = *p[4] * c[3];
-                        float f = a1 + a2 + a3 + t[1] + t[0];
+                        float f = t[0] + t[1] + a3 + a2 + a1;
                         p[0]++;
                         p[1]++;
                         p[2]++;
@@ -579,11 +580,11 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
             float* pLateR = m_apBlocks[4];
             float* pEarlyL = m_apBlocks[0];
             float* pEarlyR = m_apBlocks[2];
+            __m128 vDry = _mm_load1_ps(&fDry);
+            __m128 vWet = _mm_load1_ps(&fWet);
             __m128 vOutput = _mm_load1_ps(&fOutput);
             __m128 vEarly = _mm_load1_ps(&fEarly);
             __m128 vLate = _mm_load1_ps(&fLate);
-            __m128 vDry = _mm_load1_ps(&fDry);
-            __m128 vWet = _mm_load1_ps(&fWet);
             __m128 vCross = _mm_load1_ps(&fCross);
             __m128 vSame = _mm_load1_ps(&fSame);
             float* pOutR = pBufR;

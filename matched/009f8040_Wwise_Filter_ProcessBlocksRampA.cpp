@@ -1,4 +1,4 @@
-// STATUS: 26.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 191 wrong rows with stack slots masked, before 307; 26.1% by bytes, before 46.5%; left: counter registers in the first ring and first comb, a few comb and tap operand orders, mix registers)
+// STATUS: 86.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; exact length; 153 wrong rows with stack slots masked, before 170 by the same count; left: registers and load order in the first comb, counter registers of the first ring, set-up of the mix, 6 rows in the prefetch)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -64,48 +64,40 @@ struct RampMonoTank {
     float* m_pAllPassCur[4];  // +0x108
 
     __forceinline void CombFirst(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
-        float fIn = m_fCombIn[c];
         float* pC = m_pCombCur[c];
-        unsigned long uRun = m_pCombEnd[c] - pC;
-        float fFb = m_fCombFeedback[c];
+        unsigned long uAvail = m_pCombEnd[c] - pC;
         float* pEnd = m_pCombEnd[c];
-        if (uFrames <= uRun) uRun = uFrames;
-        if (uRun == uFrames) {
+        float fIn = m_fCombIn[c];
+        float fFb = m_fCombFeedback[c];
+        unsigned long uRun = (uAvail < uFrames ? uAvail : uFrames);
+        if (uFrames == uRun) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float fX = *pIn;
-                float fB = fFb * fY;
-                *pC = fX * fIn + fB;
+                *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float fX = *pIn;
-                float fB = fFb * fY;
-                *pC = fX * fIn + fB;
+                *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
+            uRun = uFrames - uRun;
+            if (uRun >= (unsigned long)(pEnd - pC)) uRun = (unsigned long)(pEnd - pC);
             for (unsigned long i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float fX = *pIn;
-                float fB = fFb * fY;
-                *pC = fX * fIn + fB;
+                *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         }
     }
-    __forceinline void CombAdd(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
+    __forceinline void CombAdd(unsigned long c, float* pIn, float* pOut, unsigned long uFrames) {
         float fIn = m_fCombIn[c];
-        float* pC = m_pCombCur[c];
         float fFb = m_fCombFeedback[c];
+        float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
         unsigned long uRun = m_pCombEnd[c] - pC;
         if (uFrames <= uRun) uRun = uFrames;
@@ -143,12 +135,13 @@ struct RampMonoTank {
         float* pEnd = m_pAllPassEnd[c];
         unsigned long uRun = (unsigned long)(pEnd - pC) >> 1;
         if (uFrames <= uRun) uRun = uFrames;
+        float fG = 0.7f;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pBuf;
                 float fD0 = pC[0];
                 float fD1 = pC[1];
-                float fY = (fX - fD1) * 0.7f + fD0;
+                float fY = (fX - fD1) * fG + fD0;
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = fY;
@@ -161,7 +154,7 @@ struct RampMonoTank {
                     float fX = *pBuf;
                     float fD0 = pC[0];
                     float fD1 = pC[1];
-                    float fY = (fX - fD1) * 0.7f + fD0;
+                    float fY = (fX - fD1) * fG + fD0;
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = fY;
@@ -169,8 +162,7 @@ struct RampMonoTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
-                uRun = (uAvail < uFrames - uDone ? uAvail : uFrames - uDone);
+                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -196,7 +188,7 @@ struct RampMonoTank {
             }
         }
         CombFirst(pIn, uFrames, pOut, 0);
-        for (i = 1; i < 8; ++i) CombAdd(pIn, uFrames, pOut, i);
+        for (i = 1; i < 8; ++i) CombAdd(i, pIn, pOut, uFrames);
         if (!bLast) {
             for (i = 0; i < 4; ++i) {
                 p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
@@ -350,7 +342,7 @@ struct RampMonoDiffuser {
                 *p[0] = fIn;
                 float a1 = *p[1] * c[0];
                 float a2 = *p[2] * c[1];
-                float a3 = *p[3] * c[2];
+                float a3 = c[2] * *p[3];
                 t[1] = *p[4] * c[3];
                 float f = a1 + a2 + a3 + t[1] + t[0];
                 p[0]++;
@@ -373,7 +365,7 @@ struct RampMonoDiffuser {
                     *p[0] = fIn;
                     float a1 = *p[1] * c[0];
                     float a2 = *p[2] * c[1];
-                    float a3 = *p[3] * c[2];
+                    float a3 = c[2] * *p[3];
                     t[1] = *p[4] * c[3];
                     float f = a1 + a2 + a3 + t[1] + t[0];
                     p[0]++;
@@ -490,8 +482,7 @@ int RampMonoFX::ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF) {
             m_uTailRemaining = (unsigned long)((fDelayA + fDelayB + fDecay) * m_uSampleRate);
             m_fPrevTailDecay = fDecay;
         }
-        unsigned long uRoom = pBuffer->uMaxFrames - uFrames;
-        unsigned long uTail = (m_uTailRemaining < uRoom ? m_uTailRemaining : uRoom);
+        unsigned long uTail = (m_uTailRemaining < pBuffer->uMaxFrames - uFrames ? m_uTailRemaining : pBuffer->uMaxFrames - uFrames);
         memset(&pBuf[uFrames], 0, uTail * sizeof(float));
         uFrames += uTail;
         m_uTailRemaining -= uTail;
@@ -521,8 +512,8 @@ int RampMonoFX::ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF) {
         float fWet = 1.0f - fDry;
         unsigned long uVec = n >> 2;
         unsigned long uRest = n - uVec * 4;
-        float* pEarly = m_apBlocks[0];
         float* pLate = m_apBlocks[2];
+        float* pEarly = m_apBlocks[0];
         __m128 vDry = _mm_load1_ps(&fDry);
         __m128 vWet = _mm_load1_ps(&fWet);
         __m128 vOutput = _mm_load1_ps(&fOutput);
