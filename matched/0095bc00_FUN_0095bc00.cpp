@@ -1,4 +1,4 @@
-// STATUS: 77.8% full body, exact length (18967 B, frame 7D4h), no filler; positional score. The 2nd bone-flag loop of makeChildrenLocalSpace now writes its |=2 / &=~4 through a named hkArray& (flags) while the test reads m_boneFlags directly: the different symbol stops cl from CSE-ing the test address into the or (orig: mov ecx,edx / or [ecx+eax] / sunk lea), which was the 4-byte drift.
+// STATUS: 78.4% (Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score. The 2nd bone-flag loop of makeChildrenLocalSpace now writes its |=2 / &=~4 through a named hkArray& (flags) while the test reads m_boneFlags directly: the different symbol stops cl from CSE-ing the test address into the or (orig: mov ecx,edx / or [ecx+eax] / sunk lea), which was the 4-byte drift.
 // Differs: loop 2 'and [edx+eax]' / lea operand order (orig [eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order (loop-1 counter [esp+9c] vs orig [esp+98]).
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
@@ -180,6 +180,7 @@ struct FootInput {                   // hkaFootPlacementIkSolver::Input
   float m_pelvisGain;                // 0x78
   FootInput();                       // 0xbd3ad0
 };
+struct FootOutput { hkReal m_verticalError; bool m_hitSomething; };
 struct FootSolver {                  // hkaFootPlacementIkSolver
   char pad0[0x14];
   short m_hip, m_knee, m_ankle;      // 0x14
@@ -196,8 +197,8 @@ struct FootSolver {                  // hkaFootPlacementIkSolver
   float f104;
   char pad108[8];
   hkVector4 m_goal;                  // 0x110
-  void doFootPlacement(const FootInput& in, float* vertical, hkaPose* pose);   // 0xbd4340
-  void project(const FootInput& in, float* vertical, hkaPose* pose);           // 0xbd4f80
+  void doFootPlacement(const FootInput& in, FootOutput* out, hkaPose* pose);   // 0xbd4340
+  void project(const FootInput& in, FootOutput* out, hkaPose* pose);           // 0xbd4f80
 };
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -294,7 +295,7 @@ struct Biped {
 
 #define PUT_BONE(N, bone)  \
     int src##N = anim->m_rig->m_boneMap[bone]; \
-    const hkQsTransform& lb##N = local[bone]; hkQsTransform qs##N; qs##N.setMul(wfm, lb##N); \
+    hkQsTransform qs##N; qs##N.setMul(wfm, local[bone]); \
     AMat34 mat##N; MatrixFromXform(&mat##N, &qs##N); \
     AMat34 inv##N; inv##N = root; inv##N.InvertOrtho(); \
     AMat34 res##N; Mul(res##N, mat##N, inv##N); \
@@ -361,12 +362,12 @@ void Biped::UpdateFootIk(Owner* owner)
       inA.m_originalAnkle.Copy(pose->getBoneModelSpace(m_solverA->m_ankle));
       inB.m_originalAnkle.Copy(pose->getBoneModelSpace(m_solverB->m_ankle));
 
-      float vertA;
-      float vertB;
+      FootOutput outA;
+      FootOutput outB;
       if (cfg->f40) { bool on; if (inA.m_footPlacementOn && footA->f50 >= 0.0f) on = true; else on = false; inA.m_footPlacementOn = on; }
-      m_solverA->doFootPlacement(inA, &vertA, pose);
+      m_solverA->doFootPlacement(inA, &outA, pose);
       if (cfg->f40) { bool on; if (inB.m_footPlacementOn && footB->f50 >= 0.0f) on = true; else on = false; inB.m_footPlacementOn = on; }
-      m_solverB->doFootPlacement(inB, &vertB, pose);
+      m_solverB->doFootPlacement(inB, &outB, pose);
 
       Vec3 normA, normB;
       CopyVec3(&normA, &m_solverA->m_normal);
@@ -377,7 +378,7 @@ void Biped::UpdateFootIk(Owner* owner)
       }
 
       float target = 0.0f;
-      if (f709 && (!IsZero(vertA) || !IsZero(vertB))) target = Max(vertA, vertB);
+      if (f709 && (!IsZero(outA.m_verticalError) || !IsZero(outB.m_verticalError))) target = Max(outA.m_verticalError, outB.m_verticalError);
       m_pelvis = (target - m_pelvis) * cfg->f6c + m_pelvis;
       m_pelvis = Clamp(m_pelvis, 0.0f, cfg->f44);
       if (m_pelvis > g_eps) {
@@ -388,12 +389,12 @@ void Biped::UpdateFootIk(Owner* owner)
         hkQsTransform pelvisXform;
         XformFromMatrix(&pelvisXform, &pelvis);
         pose->setBoneLocalSpace(0, pelvisXform);
-        if (vertA > g_eps) { hkReal n = -Min(m_pelvis, vertA); m_solverA->m_goal.addMul4(n, m_solverA->m_up); }
-        if (vertB > g_eps) { hkReal n = -Min(m_pelvis, vertB); m_solverB->m_goal.addMul4(n, m_solverB->m_up); }
+        if (outA.m_verticalError > g_eps) { hkReal n = -Min(m_pelvis, outA.m_verticalError); m_solverA->m_goal.addMul4(n, m_solverA->m_up); }
+        if (outB.m_verticalError > g_eps) { hkReal n = -Min(m_pelvis, outB.m_verticalError); m_solverB->m_goal.addMul4(n, m_solverB->m_up); }
         m_flags |= 4;
       }
-      m_solverA->project(inA, &vertA, pose);
-      m_solverB->project(inB, &vertB, pose);
+      m_solverA->project(inA, &outA, pose);
+      m_solverB->project(inB, &outB, pose);
 
       AMat34 root;
       root.SetIdentity();
