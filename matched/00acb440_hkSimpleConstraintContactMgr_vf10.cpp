@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports that a contact at a time within the step really happens and gives the bodies their push.
+// NAME: hkSimpleConstraintContactMgr_confirmToi
 // NOTE: J_ is a value join without code; it only steers register choice.
 // FUNCTION: 00acb440
 

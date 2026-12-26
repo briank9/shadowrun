@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Adds a body to the list of those near the phantom, unless a listener refuses, and creates an agent for it.
+// NAME: hkCachingShapePhantom_addOverlappingCollidable
 // FILLER: J_ (x ? x : x) makes no code; it only keeps the matrix base and the row pointer in separate registers.
 // FUNCTION: 00abea80
 // hkCachingShapePhantom::vf06 (00abea80)

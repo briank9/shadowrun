@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Copies place, speeds and one mark of this motion to another one.
+// NAME: hkMotion_getMotionStateAndVelocitiesAndDeactivationType
 struct MotionState {
     char pad[0xd0];
     void __thiscall copyFrom(const MotionState* other);

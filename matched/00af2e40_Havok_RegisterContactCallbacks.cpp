@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Enters the functions for a capsule against a triangle in the table of the collision dispatcher.
+// NAME: hkCapsuleTriangleAgent3_registerAgent3
 typedef void (*Callback)();
 extern void GetSize(), Trace(), Update(), Flush(), Process(), Insert(), Remove(), Finish();
 struct __declspec(align(16)) Callbacks {

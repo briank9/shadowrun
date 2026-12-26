@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Tells how much working memory the wheel constraint needs: 6 solver results in 0x30 bytes, or none.
+// NAME: hkWheelConstraintData_getRuntimeInfo
 // hkWheelConstraintData::vf04: getRuntimeInfo: with wantRuntime 0x30 bytes / 6 solver results, otherwise none.
 struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 struct RuntimeInfo {

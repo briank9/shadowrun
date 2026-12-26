@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fetches a buffer from the step before, applies the low-pass filter to it and passes it on.
+// NAME: Wwise::LowPassNode_GetBuffer
 struct Msg { int ptr; unsigned short f04; unsigned short count; __forceinline bool Has() const { return ptr != 0; } };
 struct Handler { virtual void vf0() = 0; virtual int Handle(Msg* pMsg) = 0; };
 struct Config { int pad[3]; int targetLevel; };

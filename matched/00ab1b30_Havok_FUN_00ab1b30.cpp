@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkLimitedForceConstraintMotor: sets its vtable and one reference.
+// NAME: hkLimitedForceConstraintMotor_ctor_00ab1b30
 extern char g_ref_0_0;
 struct S {
     void* f_0;

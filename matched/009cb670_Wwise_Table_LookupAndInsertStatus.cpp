@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Registers a sound format with its two create functions (from a file, from a bank) under a key from company and number; returns 2 when it is there already.
+// NAME: Wwise::PluginTable_RegisterCodec
 struct Entry { int key; int item; int b; };
 struct It { Entry* pItem; It& operator++() { ++pItem; return *this; } Entry& operator*() const { return *pItem; } bool operator==(const It& r) const { return pItem == r.pItem; } bool operator!=(const It& r) const { return pItem != r.pItem; } };
 struct Table { int pad; Entry* m_pItems; Entry* m_pEnd; int* Set(int key, int p3, int p4);

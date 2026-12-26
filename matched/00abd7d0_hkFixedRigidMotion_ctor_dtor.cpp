@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the motion of a body that never moves (kind 7).
+// NAME: hkFixedRigidMotion_ctor
 struct hkMotion_base {
     hkMotion_base(int a, int b);
     virtual ~hkMotion_base();

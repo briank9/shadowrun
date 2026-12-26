@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets a cone limit that is not even: turns the axes of the second body to the middle between both angles.
+// NAME: hkRagdollConstraintData_setAsymmetricConeAngle
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 typedef hkReal hkSimdRealParameter;

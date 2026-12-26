@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d34a0
 // STATUS: MATCH
+// DOES: [Audio] Sets the counter to zero and chooses the function that converts the sample format.
+// NAME: Wwise::ConvertNode_Start
 
 struct Sub {
     int pad[3];

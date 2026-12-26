@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Gets memory for the points and properties of a contact with room for n points.
+// NAME: hkContactAtom_Allocate
 // FILLER: The two _ReadWriteBarrier() calls make no code; they keep the pop of edi behind the member stores.
 // FUNCTION: 00adeb10
 extern "C" void _ReadWriteBarrier();

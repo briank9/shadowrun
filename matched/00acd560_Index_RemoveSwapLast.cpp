@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes an island out of the lists of active or sleeping islands and of changed ones.
+// NAME: hkWorldOperationUtil_removeIsland
 struct Node {
     char pad[0x20];
     unsigned short index, slot;

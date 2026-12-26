@@ -2,6 +2,7 @@
 // Wwise::CritSectObj_Dtor
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the object behind the vtable 0x00f63090 (it only sets the vtable).
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 

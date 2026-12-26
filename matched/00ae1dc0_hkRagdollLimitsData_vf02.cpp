@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ae1dc0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// DOES: [Physics] Checks the limits of a ragdoll joint: proper rotations, a cone angle below pi and limits in the right order.
+// NAME: hkRagdollLimitsData_isValid
 // 00ae1dc0  hkRagdollLimitsData::vf02
 // SIZE: 251
 

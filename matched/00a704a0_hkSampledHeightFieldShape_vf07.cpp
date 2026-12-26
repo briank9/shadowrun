@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Tests a ray against a height field and tells whether it hits.
+// NAME: hkSampledHeightFieldShape_castRay
 struct hkBool { char b; hkBool() {} hkBool(bool x) : b(x) {} hkBool(const hkBool& o) : b(o.b) {} };
 struct Out { char pad[0x10]; float frac; };
 struct Col { virtual void add(); float frac; hkBool hit; Out* out; Col(Out* o) : frac(o->frac), hit(false), out(o) {} };

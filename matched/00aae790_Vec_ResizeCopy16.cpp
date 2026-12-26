@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Copies an array of 16-byte entries and gets new memory when there is not enough room.
+// NAME: hkArray_Assign16
 // Vec_ResizeCopy16: Havok hkArray<T>::operator= (16-byte T, implicit copy; no /arch:SSE2 so it is 4x mov) inlined for the array member at +0x4c,
 // reallocating through the TLS hkThreadMemory when the capacity is too small.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -2,6 +2,7 @@
 // NAME: hkConvexListShape::vf09
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the small spheres of all shapes in the list, one after the other.
 struct hkShape {
     void** vtbl;
     int vf08() { return ((int (__thiscall*)(hkShape*))vtbl[0x20 / 4])(this); }

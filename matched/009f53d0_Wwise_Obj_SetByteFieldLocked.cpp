@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009f53d0
 // STATUS: MATCH
+// DOES: [Audio] Stores a mark for one band of the equalizer, under the lock.
+// NAME: Wwise::EQParams_SetBandDirty
 
 struct Obj {
     virtual void V0();

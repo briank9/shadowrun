@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d5bf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the source with its virtual function 8, then frees its buffer.
+// NAME: Wwise::SourceBank_Term
 
 extern int g_pool;
 int FreeMem(int pool, void* p);

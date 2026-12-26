@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom for a motor that turns.
+// NAME: hkVersion_SetAngMotor
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_ANG_MOTOR (cached), then isEnabled,
 // motorAxis, three offsets, targetAngle and the motor pointer. Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

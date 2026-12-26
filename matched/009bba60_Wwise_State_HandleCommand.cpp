@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out one of five orders (1 to 5) for a playing instance, sets its marks and tells the sound monitor, for example codes 3, 4 and 9.
+// NAME: Wwise::PBI_ProcessCommand
 namespace Wwise {
 
 struct StateObj {

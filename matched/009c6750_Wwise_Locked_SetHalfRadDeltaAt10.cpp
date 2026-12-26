@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the first angle of the sound cone (offset 0x10) as half of it in radians, under the lock of the 3D settings.
+// NAME: Wwise::Positioning_SetConeInnerAngle
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern char g_cs[24];

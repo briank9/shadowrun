@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c6860
 // STATUS: MATCH
+// DOES: [Audio] Stores the value at offset 0x24 of the positioning settings, under the lock of the 3D settings.
+// NAME: Wwise::Positioning_SetField24
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

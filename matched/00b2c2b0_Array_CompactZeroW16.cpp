@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes all points that are marked as not needed.
+// NAME: hkGeomHull_DropMarkedPoints
 struct hkArrayUtil {
     static void _reserve(void* array, int numElem, int sizeElem);
 };

@@ -1,6 +1,7 @@
 // FUNCTION: 0x009a2200
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the memory of a buffer and clears its sizes.
 
 namespace AK {
 namespace MemoryMgr {

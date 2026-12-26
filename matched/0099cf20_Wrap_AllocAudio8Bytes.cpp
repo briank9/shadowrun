@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Gets the memory for 64 entries of an array of the sound engine.
 extern int g_poolId;
 struct Arr { int Init(int cap, int grow, int pool); };
 struct S {

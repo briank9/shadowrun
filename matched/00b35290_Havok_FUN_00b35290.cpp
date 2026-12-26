@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Exchanges one number of a list for a new one and returns the old one.
+// NAME: hkMoppObb_SwapValue_00b35290
 // Swap a float in a table of 8-byte stride entries (base in ecx, index in eax, value on the stack).
 
 // FUNCTION: 00b35290

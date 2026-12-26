@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the delay of an action: its base value with the random part.
+// NAME: Wwise::Action_GetDelay
 // FUNCTION: 009a9800
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Rg { int base; int mn; int mx;

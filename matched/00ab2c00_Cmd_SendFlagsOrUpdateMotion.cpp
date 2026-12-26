@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the kind of motion of a body, or keeps the order for later while the world is locked.
+// NAME: hkRigidBody_setMotionType
 struct Object;
 struct Command {
     char type;

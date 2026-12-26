@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Packs the signs of two directions and two axis numbers to the number of a feature pair of two boxes.
+// NAME: hkBoxBoxCollisionDetection_calcFeatureCode_00afcb60
 struct hkVector4Comparison {
   enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14 };
   int m_mask;

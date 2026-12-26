@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that holds a movement along one axis fixed.
+// NAME: hkVersion_SetLin
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN (cached) and its "axisIndex" byte.
 // Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

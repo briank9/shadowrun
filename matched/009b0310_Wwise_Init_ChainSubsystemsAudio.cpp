@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the five lists of a switch container, with memory from the pool "Lists".
+// NAME: Wwise::SwitchCntr_Init
 // FUNCTION: 009b0310
 extern long g_poolId;
 

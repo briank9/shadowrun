@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders the end of the lowered volume on other buses: creates an action of type 0x50100 with the recovery time of this bus and puts it into the queue.
+// NAME: Wwise::Bus_QueueEndOfDucking
 // FUNCTION: 009b3040
 
 extern long g_poolId;

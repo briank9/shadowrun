@@ -1,4 +1,6 @@
 // STATUS: MATCH (mode 1/2 fallback string or m_str)
+// DOES: [Files] Returns the Havok version of a loaded file as text; old files without one are 3.0.0 or 3.1.0 by their number.
+// NAME: hkBinaryPackfileReader_getContentsVersion
 // FUNCTION: 00b46e50
 extern const char g_00febf40[];
 extern const char g_00febf34[];

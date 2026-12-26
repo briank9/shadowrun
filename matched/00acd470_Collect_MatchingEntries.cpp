@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After a body became fixed: takes the actions of an island that belong to it and marks that island as changed.
+// NAME: hkWorldOperationUtil_moveConstraintsOfFixedEntity
 struct hkArrayUtil {
   static void _reserveMore(void* array, int elemSize);
 };

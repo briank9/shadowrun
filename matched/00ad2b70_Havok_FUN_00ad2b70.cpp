@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds the sizes that a contact with n points needs in the data of the solver.
+// NAME: hkContactSchema_AddSize_00ad2b70
 struct Cursor { int a0; int a4; int a8; int ac; };
 struct Node {
   char pad_0[4];

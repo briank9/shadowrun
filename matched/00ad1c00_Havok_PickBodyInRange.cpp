@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Finds out which of two islands holds an agent, by the address ranges of their blocks.
+// NAME: hkSimulationIsland_FindOwnerOfAgent
 struct hkBool {
   char value;
   hkBool(bool b) : value(b) {}

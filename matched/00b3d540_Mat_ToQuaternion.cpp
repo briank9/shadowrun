@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the quaternion of a rotation matrix.
+// NAME: hkQuaternion_setFromRotation
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

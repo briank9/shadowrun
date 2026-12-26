@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties a switch container: its switch values, its playbacks (each is ended first) and all lists.
+// NAME: Wwise::SwitchCntr_Term
 
 struct SubAC { void Term(); };
 struct SubC0 { void Term(); };

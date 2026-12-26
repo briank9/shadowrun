@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the settings for a body with their usual values: mass 1, friction 0.5, no damping of the movement, 0.05 of the turning.
+// NAME: hkRigidBodyCinfo_ctor
 // hkpRigidBodyCinfo-style default ctor (x87 Havok code, returns this)
 
 struct hkVector4 {

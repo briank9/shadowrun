@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkCapsuleShape that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkCapsuleShape_ctorFinish_00a53690
 extern char g_ref_0_0;
 struct S {
     void* f_0;

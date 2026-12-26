@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a sound of the layer its fade curve; a sound that is not in the layer yet is added.
+// NAME: Wwise::Layer_SetChildCurve
 // FUNCTION: 0x009c1020
 
 struct TargetObj {

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Replaces the curve that gives the volume by the distance and notes the distances of its second and last point.
+// NAME: Wwise::Positioning_SetDistanceCurve
 // FUNCTION: 009c6e40
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

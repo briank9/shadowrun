@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a value in the state group with a given id (from its use while a bank is read: the usual fade time); returns 0x14 when there is no such group.
+// NAME: Wwise::StateGroup_SetDefaultTime_0099d5c0
 struct In { int a; int b; };
 struct E { int k; In* v; };
 struct It { E* p; It& operator++() { ++p; return *this; } E& operator*() const { return *p; } bool operator!=(const It& o) const { return p != o.p; } };

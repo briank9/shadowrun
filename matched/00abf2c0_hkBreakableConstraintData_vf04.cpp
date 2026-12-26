@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells how much working memory the constraint needs: that of the wrapped constraint and 0x34 bytes.
+// NAME: hkBreakableConstraintData_getRuntimeInfo
 struct Out_00abf2c0 {
     unsigned a;
     unsigned b;

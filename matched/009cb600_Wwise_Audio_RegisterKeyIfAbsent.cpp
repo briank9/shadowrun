@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Registers an effect or source plug-in with its two create functions under a key from type, company and number; returns 2 when it is there already.
+// NAME: Wwise::PluginTable_RegisterPlugin
 struct Val8 { int v1, v2; };
 struct Pair12 { int key; Val8 val; };
 struct Map12 { int m_uReserved; Pair12* m_pItems; Pair12* m_pEnd;

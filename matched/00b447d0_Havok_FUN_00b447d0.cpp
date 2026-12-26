@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 006205d0)
+// DOES: [Containers] Changes the number of entries of an array and gives it more room if needed.
+// NAME: hkArray_SetSize_00b447d0
 extern int DAT_0195b754;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

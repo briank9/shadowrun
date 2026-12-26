@@ -1,6 +1,8 @@
 // STATUS: MATCH (56/56 bytes, VS2005)
 // FUNCTION: 0x00a7db90
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Constructor of the agent for a sphere and a triangle: no contact point yet; works out the lengths of the triangle once.
+// NAME: hkSphereTriangleAgent_ctor_00a7db90
 void __cdecl Alloc_af9020(int n, void* p);
 struct HkBase7d {
   unsigned short f4;

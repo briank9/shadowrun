@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ac0b50
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Takes a body off the list of those near the box phantom and tells the listeners.
+// NAME: hkAabbPhantom_removeOverlappingCollidable
 struct hkBool { char m; __forceinline hkBool(bool b) : m((char)b) {} };
 template <class T> struct hkArray { T* m_data; int m_size; int m_cap;
   __forceinline int indexOf(T t) const { for (int i = 0; i < m_size; ++i) if (m_data[i] == t) return i; return -1; }

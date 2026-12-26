@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses or resumes the path along which a playing sound moves.
+// NAME: Wwise::PBI_PausePath_009bbf30
 struct Mgr {
     void Enable(void* p);
     void Disable(void* p);

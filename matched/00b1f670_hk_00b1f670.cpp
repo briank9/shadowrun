@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b1f670
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the box of an object from its places on the three axes.
+// NAME: hk3AxisSweep_getAabbFromNode
 // hkp3AxisSweep::getAabbFromNode (Havok 4.5). J_ = no-code join knob (x ? x : x).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;

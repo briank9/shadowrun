@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives up a reference to a Havok object; the last one destroys it.
+// NAME: HavokObject_removeReferenceB
 // Obj_DecrementRefAndRelease: 16-bit refcount at +6 (active when +4 nonzero); at zero call virtual slot 0 with 1
 struct Obj {
   virtual void Release(int mode);

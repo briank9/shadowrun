@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting of the effect of a sound object and passes it on to the playing sounds; returns 0x47 when the effect is worked in already.
+// NAME: Wwise::Node_SetEffectParam
 struct Sub {
     virtual int vf0(int a, int b, int c);
 };

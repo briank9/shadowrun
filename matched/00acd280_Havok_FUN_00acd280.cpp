@@ -1,5 +1,7 @@
 // STATUS: MATCH 100.0%
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Tells whether one island comes before another, by the number of its first body; empty entries go last.
+// NAME: hkCompare_IslandOrder_00acd280
 struct Inner { char pad_0[0x98]; unsigned int key; };
 struct Holder { Inner* in; };
 struct Obj { char pad_0[0x4c]; Holder* h; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Scales and moves points back to their first size and place.
+// NAME: hkGeomHull_DenormalizePoints
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;

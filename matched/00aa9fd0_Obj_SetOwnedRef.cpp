@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the collision filter of the world (one that lets everything through when none is given) and, on request, asks it again for all pairs.
+// NAME: hkWorld_setCollisionFilter
 // Obj_SetOwnedRef: replace the ref-counted object at +0x6c (refcount word +6, counted only when word +4 != 0);
 // a null argument gets a fresh 0x30-byte object from the TLS heap. Publishes &obj->+0xc in m_68->+8, then
 // optionally refreshes.

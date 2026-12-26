@@ -2,6 +2,8 @@
 // FILLER: the if/else with two _ReadWriteBarrier() emits no code; it uses the search result once so that edi stays saved until the end
 // FUNCTION: 00ac19f0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Looks an object up in a list of the world and leaves the critical section that guards it (purpose not certain).
+// NAME: hkWorldObject_unlockProperty_00ac19f0
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct CS { int d[6]; };

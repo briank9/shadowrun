@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener: sets its vtable and one reference.
+// NAME: hkMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_ctor_00ac8600
 extern char g_ref_0_0;
 struct S {
     void* f_0;

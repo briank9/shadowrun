@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a body out of an island: the last one takes its place; the island is marked for a check whether it falls apart.
+// NAME: hkSimulationIsland_removeEntity
 struct Pool;
 struct Item {
     char pad_0[0x68];

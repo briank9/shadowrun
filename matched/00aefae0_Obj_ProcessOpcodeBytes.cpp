@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: no-code join J_(x) = x ? x : x on the first byte of the 24-bit read in opcode 0x29-0x2b fixes edx/eax
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the commands of a Mopp tree with a box of whole numbers: skips branches outside and collects the triangles inside.
+// NAME: hkMoppObb_queryRecursive
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

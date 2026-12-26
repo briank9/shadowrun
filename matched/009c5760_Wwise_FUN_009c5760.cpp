@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the weight of an entry in the play list of a container.
+// NAME: Wwise::Playlist_SetWeight_009c5760
 // thiscall, two stack args (ret 8): table at this+8 of 8-byte entries, byte stored at entry[idx].+4.
 struct Entry {
   int pad_0;

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the mute of a sound object back, for one game object or for all, with a fade, and tells the monitor (message 0x65).
+// NAME: Wwise::Node_Unmute
 // FUNCTION: 0x009b7d80
 
 void __cdecl MonitorPost(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);

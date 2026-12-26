@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Memory] Constructor of a working array of 12-byte entries in the stack memory of the thread.
+// NAME: HkStackBuffer_ctor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkTlsIndex;
 struct HkThreadMem {

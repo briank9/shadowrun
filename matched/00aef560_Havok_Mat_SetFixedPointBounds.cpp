@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00aef470)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the second kind of search of a Mopp tree with a ball and starts it.
+// NAME: hkMoppSphere_startQueryTopological
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void setZero4() { x = y = z = w = 0.0f; }

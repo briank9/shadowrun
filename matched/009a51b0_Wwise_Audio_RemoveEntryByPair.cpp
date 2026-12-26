@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters an object as a listener of a switch group, either at the group itself when it follows a game parameter or in the general list.
+// NAME: Wwise::RTPCMgr_RegisterSwitchListener
 // FUNCTION: 009a51b0
 
 struct CRITICAL_SECTION {

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a filled buffer to a stream, moves its place on, turns back to the start of the loop when needed, and wakes who waits for data; buffers of a stopped stream are thrown away.
+// NAME: Wwise::AutoStream_AddBuffer
 // FUNCTION: 0x009dce70
 
 #include <stddef.h>

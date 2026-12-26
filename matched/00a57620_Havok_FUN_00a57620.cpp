@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkTransformShape that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkTransformShape_ctorFinish_00a57620
 extern char g_ref_0_0;
 extern char g_ref_10_1;
 struct S {

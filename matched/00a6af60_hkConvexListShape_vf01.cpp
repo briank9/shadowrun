@@ -3,6 +3,7 @@
 // SIZE: 126
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the list and all shapes in it to the memory statistics.
 
 struct hkSerializer {
     virtual void vf0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkBitField: works out the number of bits from the number of words.
+// NAME: hkVersion_BitField_NumBits
 
 struct hkField {
     void* m_00;

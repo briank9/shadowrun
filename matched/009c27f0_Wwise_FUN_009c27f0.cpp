@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the game parameter and the value of the action from bank data.
+// NAME: Wwise::ActionSetGameValue_ReadValues_009c27f0
 template <class T>
 inline T ReadBankData(unsigned char*& rpData, unsigned int& rSize) {
     T val = *(T*)rpData;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the effect of a voice and frees its buffer.
+// NAME: Wwise::EffectNode_Term
 
 namespace AK {
 namespace MemoryMgr {

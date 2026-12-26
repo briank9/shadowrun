@@ -1,6 +1,8 @@
 // COMPILER: RTM
 // STATUS: 21.6% hkVector4Util::calculatePerpendicularVector; everything identical except our compiler builds the index constants as lea edx,[edi+1]/lea esi,[edi+2]/lea edi,[esi-1] where the original uses mov reg,imm (byte shifts cut the score); flags/types/order tried
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out a unit vector at right angles to a given one.
+// NAME: hkVector4Util_calculatePerpendicularVector
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 typedef float hkReal;

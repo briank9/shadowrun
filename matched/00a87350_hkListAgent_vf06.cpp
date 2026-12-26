@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy)
 // FUNCTION: 00a87350
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends the agent: destroys all stored agents of the shape pairs and then itself.
+// NAME: hkListAgent_cleanup
 extern "C" void __cdecl hk_00af7690(void* a, void* b, void* c, void* d);
 struct Agent {
     virtual void* dtor(unsigned int flags) = 0;

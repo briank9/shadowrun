@@ -1,5 +1,7 @@
 // FUNCTION: 009bf830
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes to the next point of a sound path: takes over the place, the time to the following point and the direction there; at the end the next piece is chosen or the path stops.
+// NAME: Wwise::Path_NextPoint
 // COMPILER: 1310
 
 struct PathPoint {

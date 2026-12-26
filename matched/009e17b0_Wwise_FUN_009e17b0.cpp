@@ -1,6 +1,8 @@
 // STATUS: MATCH (coeff before zero)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the limit frequency of a simple filter and clears its memory.
+// NAME: Wwise::OnePoleFilter_SetFrequency_009e17b0
 struct Filter {
     unsigned int sampleRate;
     float s1;

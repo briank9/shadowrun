@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a hkStorageExtendedMeshShape from another extended mesh: copies its values and stores a copy of every part with triangles and every part with shapes.
+// NAME: hkStorageExtendedMeshShape_ctorCopy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;
 struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];

@@ -1,5 +1,7 @@
 // FUNCTION: 00b1e5e0 ?ScalarDelete@hkContinuousSimulation@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a hkContinuousSimulation and frees its memory if asked to.
+// NAME: hkContinuousSimulation_DeletingDestructor_00b1e5e0
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

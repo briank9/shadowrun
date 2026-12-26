@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Init_ResetPhysicsState: thiscall, zeroes/sets default physics fields (0x34..0xbc). No arguments; returns this (the original keeps this in eax).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the search for the planes around the triangles of a Mopp tree; no wanted triangle yet.
+// NAME: hkMoppKDopGeometries_ctor
 struct Physics {
   char pad_0[0x34];
   int field_34;

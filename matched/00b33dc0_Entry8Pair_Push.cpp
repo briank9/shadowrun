@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Starts a hull that has two points: two edges that point at each other.
+// NAME: hkGeomHull_InitLine
 struct E8 {
   short a;
   short b;

@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b2ff0
 // STATUS: MATCH
+// DOES: [Audio] Tells whether this sound object, or one above it up to the first with its own play limit (mark 2), has the given id.
 
 struct Node {
     unsigned char pad0[0xc];

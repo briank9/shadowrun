@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Compares a point with the edges of a simplex.
+// NAME: hkGsk_checkLineOrTriangle_00b05910
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     float v[4];

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Changes one of the four settings of the room reverb effect by its number, under the lock.
+// NAME: Wwise::RoomReverbParams_SetParam_00a06d20
 // FUNCTION: 0x00a06d20
 
 struct PluginParam {

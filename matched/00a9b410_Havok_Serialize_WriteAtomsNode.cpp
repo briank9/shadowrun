@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00a9b390)
+// DOES: [Reflection] For loading older Havok files, class hkPointToPathConstraintData: fills the bridge atom of the new layout.
+// NAME: hkVersion_PointToPath_ToAtoms
 struct hkClassMember;
 struct hkClass {
     int getNumMembers() const;

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the least important playing instance of a game object, or of all, that is not above a given priority and stops it; returns whether one was found.
+// NAME: Wwise::Renderer_StopLeastImportant
 // FUNCTION: 0099b350
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

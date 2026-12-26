@@ -1,4 +1,6 @@
 // STATUS: MATCH (k++; return k < m_24 + m_18 ? k : -1;)
+// DOES: [Physics] Returns the key of the next shape, or -1 at the end.
+// NAME: hkConvexPieceMeshShape_getNextKey
 // FUNCTION: 0x00a6a1b0
 struct Inner {
   char pad[0x18];

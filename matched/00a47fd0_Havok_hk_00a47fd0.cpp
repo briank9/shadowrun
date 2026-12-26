@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a47fd0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Animation] Multiplies the scales of a bone and all its parents.
+// NAME: Pose_GetAccumulatedScale
 struct V4 { float x, y, z, w;
   __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
   __forceinline void mul4(const V4& v) { x *= v.x; y *= v.y; z *= v.z; w *= v.w;  }

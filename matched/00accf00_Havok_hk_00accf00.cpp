@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (39/39 bytes) agent=g7
 // FUNCTION: 0x00accf00
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells the listeners and takes a constraint out of the solver lists.
+// NAME: hkWorldOperationUtil_removeConstraintImmediately
 extern "C" void List_NotifyReverseVtbl08(void* a, void* b);
 extern "C" void Phys_RemoveBroadPhaseEntry(void* b);
 struct S_accf00 {

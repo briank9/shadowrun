@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ab5130
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Destroys the data of a powered chain and gives all motors back.
+// NAME: hkPoweredChainData_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsSlot;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a sound object its own values for a sound state, in place of older ones, and takes them over.
+// NAME: Wwise::Node_SetOwnState
 
 struct ChildObj {
     virtual void V0();

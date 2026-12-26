@@ -3,6 +3,7 @@
 // SIZE: 125
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates the agent for two convex shapes, with or without a manager for contact points.
 
 typedef unsigned int size_t;
 inline void* operator new(size_t, void* p) { return p; }

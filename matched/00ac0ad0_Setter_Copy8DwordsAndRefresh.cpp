@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives a box phantom another box and enters it in the search structure.
+// NAME: hkAabbPhantom_setAabb
 struct Setter {
   char pad_0[0x70];
   float v[8];                                          // +0x70

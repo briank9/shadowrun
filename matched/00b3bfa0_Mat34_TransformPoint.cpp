@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a point by a rotation and position.
+// NAME: hkVector4_setTransformedPos
 // Mat34_TransformPoint: this = m * p (column-major 3x4 transform, translation in column 3), w = 0. x87 code.
 struct Vec4 {
   float x, y, z, w;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an 8-byte key from a table; returns 0, or 1 when it was missing.
+// NAME: hkPointerMap64_RemoveKey
 struct Mg {
     char pad_0[8];
     int limit;

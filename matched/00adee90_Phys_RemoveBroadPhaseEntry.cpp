@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Takes a constraint out of its island and both bodies: lowers the sizes for the solver, closes the gaps in the lists and gives up the reference.
+// NAME: hkWorldConstraintUtil_removeConstraint
 // Havok: remove a constraint instance from its owner island and master/slave entities
 // (hkpWorldConstraintUtil-style removeConstraint), then removeReference().
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);

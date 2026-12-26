@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c0980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters an object into a table of the sound index, under the lock.
+// NAME: Wwise::Layer_AddToIndex_009c0980
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);

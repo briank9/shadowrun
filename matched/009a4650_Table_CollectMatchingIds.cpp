@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Collects the numbers of all game objects that have their own value for a game parameter.
+// NAME: Wwise::RTPCMgr_CollectObjects
 // FUNCTION: 0x009a4650
 
 #include <stddef.h>

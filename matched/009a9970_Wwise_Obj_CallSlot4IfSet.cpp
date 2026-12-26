@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a9970
 // STATUS: MATCH
+// DOES: [Audio] Gives up the object at offset 4 of an entry, if there is one.
+// NAME: Wwise::ContinuationItem_ReleaseSound
 
 struct IObj {
     virtual void V0();

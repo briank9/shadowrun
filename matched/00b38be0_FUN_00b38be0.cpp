@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Searches how deep two convex shapes overlap: builds a first body of corners and grows it at its nearest triangle until it no longer changes.
+// NAME: hkPenetration_Solve
 struct __declspec(align(16)) Vec4 {
     float vals[4];
     void setJitter(float v) {

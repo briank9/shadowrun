@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the distance of a point to the plane of a triangle.
+// NAME: hkGsk_trianglePlaneDistance_00b05fa0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>

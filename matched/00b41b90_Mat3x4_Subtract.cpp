@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Takes a matrix away from another.
+// NAME: hkMatrix3_sub
 struct Matrix {
     float m[12];
     void operator-=(const Matrix &);

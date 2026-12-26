@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks the paused playbacks of a switch container as running, for one game object or for all, and tells the monitor (code 0x17).
+// NAME: Wwise::SwitchCntr_ResumePlaybacks
 namespace Wwise {
 
 struct S16 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the contact point and normal: the point comes from the shape of which one corner is in use, or from a worked out one.
+// NAME: hkGsk_getContactPoint
 struct V4 { float x, y, z, w; };
 struct Out { V4 a; V4 b; float t; };
 struct Src {

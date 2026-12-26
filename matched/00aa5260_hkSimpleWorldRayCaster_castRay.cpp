@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Sends a ray through the world without a stored search and reports hits to a collector.
+// NAME: hkSimpleWorldRayCaster_castRay
 // FUNCTION: 00aa5260
 extern void* g_vft;
 struct __declspec(align(16)) LocalCaster {

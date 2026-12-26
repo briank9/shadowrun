@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees both lists of registered plug-ins.
+// NAME: Wwise::PluginTable_Term
 
 extern long g_poolId;
 

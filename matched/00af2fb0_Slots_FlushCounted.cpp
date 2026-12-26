@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives all contact points of a box/box agent back to the contact manager.
+// NAME: hkBoxBoxAgent3_cleanup
 struct Slot {
     unsigned short key;
     unsigned short id;

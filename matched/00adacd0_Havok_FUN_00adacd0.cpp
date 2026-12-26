@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills an order for a thread of the simulation from the previous one, with a new kind and a value of the solver.
+// NAME: hkIntegrateJob_ctorA_00adacd0
 struct SrcA { short a0; short a2; int a4; int a8; };
 struct OtherB { char pad[0x6c]; int v6c; };
 struct OutC {

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Forgets the stored nearest direction of an agent and calls the function for it of its kind.
+// NAME: hkAgentNnMachine_InvalidateTimOfAgent
 // FUNCTION: 00b175f0 ?hk_00b175f0@@YAXPAUS@@PAUCtx@@@Z
 struct S {
     unsigned char type;

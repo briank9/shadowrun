@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the base part of a phantom that was loaded from a file.
+// NAME: hkPhantom_ctorFinish_00aae840
 struct Unl6894_BaseC {
     virtual void vf();
     Unl6894_BaseC(int a);

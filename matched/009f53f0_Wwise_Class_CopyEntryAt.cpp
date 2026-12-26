@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009f53f0
 // STATUS: MATCH
+// DOES: [Audio] Copies the settings of one band of the equalizer, under the lock.
+// NAME: Wwise::EQParams_GetBand
 struct Entry5 { int a, b, c, d, e; };
 struct Obj {
     virtual void v0();

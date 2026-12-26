@@ -1,6 +1,8 @@
 // FUNCTION: 0x00995600
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds an empty entry at the end of a list and returns the place for its data, or null.
+// NAME: AkList_AddLast_00995600
 
 struct Node {
     Node* pNext;

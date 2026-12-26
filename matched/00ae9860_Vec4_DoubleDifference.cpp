@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Stores the doubled middle of a ball, relative to the offset of a Mopp tree, and its doubled radius.
+// NAME: hkMoppSphere_SetCenter
 struct __declspec(align(16)) Vec {
     float x, y, z, w;
 };

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Text] Tells whether a text object ends with a given text.
+// NAME: hkString_endsWith
 #include <string.h>
 struct hkBool { char m; inline hkBool(bool b) : m(b) {} };
 struct O { const char* d; int L() const { return *(int*)(d - 12); } hkBool K(const char* s, int n) const { for (; *s; ++s, ++n) if (d[n] != *s) return false; return true; } hkBool F(const char* s) const; };

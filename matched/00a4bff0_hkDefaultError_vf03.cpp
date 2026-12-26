@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Switches a message with a given number on or off: switched off ones are kept in a table.
+// NAME: hkDefaultError_setEnabled
 struct ErrSub_a4bff0 {
     void add(int a);
     void set(int a, int b);

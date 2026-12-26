@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Moves and scales a vector and stores its four parts as 2-byte numbers.
+// NAME: Pack_Float4ToShort
 union V4 { float f[4]; unsigned u[4]; };
 
 // FUNCTION: 00a569c0

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a4b3e0
 // 00a4b3e0  Havok::FUN_00a4b3e0
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Core] Replaces the global object that opens files for Havok (0x195b914) and gives back the reference to the old one.
+// NAME: hkStreambufFactory_SetInstance
 
 struct hkReferencedObject {
     virtual ~hkReferencedObject() {}

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the absolute value of the difference of two scaled rows (Probably: the size of both boxes along an edge/edge direction).
+// NAME: hkBoxBoxCollisionDetection_calcAxisDistance_00b01b20
 #include <math.h>
 
 namespace hkMath {

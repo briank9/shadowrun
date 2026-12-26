@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkbFootIkGains: copies the gains for ascending and descending ground to their new names.
+// NAME: hkVersion_FootIkGains_AscendDescend
 struct Node { char* base; void* cls; };
 struct Field {
   char* p;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009dade0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Wakes the thread of an input device when there is work for it that was waiting for a change.
+// NAME: Wwise::IOThread_NotifyMemoryChange
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 struct Obj {

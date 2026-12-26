@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c4b60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an order with two values on to all playing instances of a sound (function Queue_ReinsertLocked).
+// NAME: Wwise::SoundBase_StopInstances_009c4b60
 
 struct Node {
     char pad[0x10];

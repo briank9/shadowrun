@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c4b90
 // STATUS: MATCH
+// DOES: [Audio] Passes an order with two values on to the playing instances of a sound, for one game object or for all (function Queue_ReinsertLocked).
+// NAME: Wwise::SoundBase_StopInstancesOfObject
 struct Entry {
     char pad0[0x10];
     Entry* next;

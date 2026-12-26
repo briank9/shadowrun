@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a stream object with its two locks.
+// NAME: Wwise::AutoStreamDeferred_dtor
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 void __cdecl AkDelete(void* p, unsigned int size);
 

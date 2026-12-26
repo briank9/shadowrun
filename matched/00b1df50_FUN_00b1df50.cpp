@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls a function of a listener with both bodies, a value of the movable one and the contact data.
+// NAME: hkToiEvent_CallListener_00b1df50
 struct Nd_00b1df50 { char pad_0[0x90]; int x90; char pad_94[0xa8 - 0x94]; unsigned char ba8; };
 struct VO_00b1df50 {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

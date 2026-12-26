@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the box of an object in the search structure.
+// NAME: hk3AxisSweep_getAabb
 // FUNCTION: 00b20610
 struct hk16_00b20610 { int v[4]; };
 struct hk3AxisSweep {

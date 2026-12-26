@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a sound state: base part with the id, all values zero.
+// NAME: Wwise::State_ctor_009aab00
 // FUNCTION: 009aab00
 // COMPILER: 1310
 class CBase {

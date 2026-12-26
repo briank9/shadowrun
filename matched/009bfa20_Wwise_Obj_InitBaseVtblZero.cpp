@@ -1,6 +1,8 @@
 // FUNCTION: 0x009bfa20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a fade: all values zero, no users.
+// NAME: Wwise::Transition_ctor
 
 struct Sub {
     int a, b, c;

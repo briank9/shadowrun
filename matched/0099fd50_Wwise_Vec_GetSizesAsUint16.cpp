@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099fd50
 // STATUS: MATCH
+// DOES: [Audio] Gives out how many fades are in the two lists and the largest number, for the monitor.
+// NAME: Wwise::TransitionMgr_GetUsage
 struct Obj {
     int pad0;
     unsigned short m_val4;

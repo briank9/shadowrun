@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a file by its id as a stream for reading or writing on demand, on the device that belongs to it; errors go to the monitor.
+// NAME: Wwise::StreamMgr_CreateStdById_009d98e0
 // FUNCTION: 0x009d98e0
 
 enum AKRESULT {

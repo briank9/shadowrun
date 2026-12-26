@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Completes a hkBreakableConstraintData loaded from a file: runs its loading constructor in place; null is allowed.
+// NAME: hkBreakableConstraintData_FinishLoaded_00abf810
 struct hkRefBase_00abf810 {
     short pad_4;
     short m_6;

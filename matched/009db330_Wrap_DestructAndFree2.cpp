@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a stream and frees its memory.
+// NAME: Wwise::StdStream_Destroy
 extern int g_pool;
 void AkFree(int pool, void* p);
 struct Iface {

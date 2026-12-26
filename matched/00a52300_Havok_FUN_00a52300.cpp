@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a convex shape: stores its type and its radius.
+// NAME: hkConvexShape_ctor_00a52300
 // Base fields (no vptr) are set in the base ctor body in asm order; the derived class stores the vptr last.
 struct Ev52300Base {
   char pad_0[2];

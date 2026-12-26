@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses the function that mixes two channels into the output, by the number of speakers, and runs it.
+// NAME: Wwise::Mixer_SetupStereo
 // FUNCTION: 009d05a0
 struct Buf {
     unsigned char pad00[4];

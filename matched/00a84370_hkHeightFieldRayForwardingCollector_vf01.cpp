@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a collector and frees its memory if asked to.
+// NAME: hkHeightFieldRayForwardingCollector_DeletingDestructor
 // FUNCTION: 00a84370
 void Wrap_FreeWithAllocator(void* p);
 

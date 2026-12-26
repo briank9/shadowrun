@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one reference to a sound state less; at zero it is taken out of the table and destroyed. Returns the number of references left.
+// NAME: Wwise::State_Release_009ab170
 // FUNCTION: 009ab170
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

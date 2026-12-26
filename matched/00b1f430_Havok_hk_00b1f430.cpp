@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Removes the two borders of an object from a sorted axis.
+// NAME: hkBpAxis_removeEndPoints
 // FUNCTION: 00b1f430
 // Havok::hk_00b1f430 (00b1f430)
 struct hkArray {

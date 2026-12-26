@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a listener for near bodies off a phantom.
+// NAME: hkPhantom_removePhantomOverlapListener
 struct PtrList {
     int pad[22];
     void** data;

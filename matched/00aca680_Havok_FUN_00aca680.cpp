@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of an object of the contact managers that stores one pointer (Probably: a factory with the world).
+// NAME: hkContactMgr_ctorWorld_00aca680
 // Havok ctor: base Data (flags at +6, p at +8) stored before the vptr; vptr last.
 struct Data {
   short s4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H12)
+// DOES: [Physics] Constructor of a hkTriSampledHeightFieldCollection, the triangles of a height field.
+// NAME: hkTriSampledHeightFieldCollection_ctor_00a56090
 // Havok shape ctor: hkReferencedObject (refcount 1) + a second polymorphic base at +0x10 (its inline ctor's
 // vptr store survives), then the type/member store in the body. The int argument is unused.
 struct hkBaseObject { virtual ~hkBaseObject() {} };

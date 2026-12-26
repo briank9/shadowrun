@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a layer fade its sounds by another game parameter: signs off from the old one and on to the new one.
+// NAME: Wwise::Layer_SetGameParameter
 struct BoundMgr {
     void Remove(void* pObj, void* pBound);
     int Add(void* pObj, void* pBound);

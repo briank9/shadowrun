@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes an island off the list of changed islands.
+// NAME: hkWorldOperationUtil_ClearDirtyEntry
 struct Holder {
     unsigned char m_pad[0x40];
     void** m_slots;

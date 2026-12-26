@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates the speed entries of a number of bodies, with the entry for fixed bodies in front, and an end mark behind them.
+// NAME: hkSolver_buildAccumulatorsWithFixed
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }

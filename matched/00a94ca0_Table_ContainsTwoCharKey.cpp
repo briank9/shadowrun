@@ -1,4 +1,6 @@
 // STATUS: MATCH (*J_(out) = ...: identity join on the out-pointer store moves its reload out of the scratch round robin, as 00b3be40)
+// DOES: [Physics] Tells whether a pair of corner numbers is already in the list of contact points.
+// NAME: hkGskManifold_HasPoint
 struct Table {
   char pad_0[0x21];
   unsigned char count;                                 // +0x21

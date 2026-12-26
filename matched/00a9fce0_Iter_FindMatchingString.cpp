@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns an hkBool-style 1-byte struct by hidden pointer)
+// DOES: [Reflection] Tells whether a class or one of its parents has a given name.
+// NAME: hkClass_IsOrDerivesFromB
 struct hkBoolA { char v; hkBoolA() {} hkBoolA(bool b) : v(b) {} };
 struct Acc {
     unsigned ReadFirstDword();

@@ -1,5 +1,7 @@
 // FUNCTION: 0x00acbfa0
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the data of a contact constraint: frees its contact points and its list of numbers.
+// NAME: hkSimpleContactConstraintData_dtor
 
 extern void* g_vftable_base;
 extern void* g_vftable_derived;

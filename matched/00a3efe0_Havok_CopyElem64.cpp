@@ -1,5 +1,6 @@
 // FUNCTION: 00a3efe0
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Copies a number of 64-byte entries.
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

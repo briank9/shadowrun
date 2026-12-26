@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_ returns its value unchanged and makes no code of its own: it only sets the order of the stores.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the base part of a phantom: object of kind 2 with two empty lists of listeners.
+// NAME: hkPhantom_ctor_00aaec90
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Sub550 { char pad[0x10]; signed char off; };
 struct Base550 { virtual ~Base550(); char pad4[0xc]; Sub550 sub10; char pad21[0x37]; Base550(int a, int b); };

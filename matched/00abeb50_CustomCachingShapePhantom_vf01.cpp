@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports the phantom and its stored agents to the memory statistics.
+// NAME: hkCachingShapePhantom_calcStatistics
 // Havok hkCachingShapePhantom::calcStatistics(hkStatisticsCollector*)
 struct hkClass;
 struct hkStatisticsCollector {

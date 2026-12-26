@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills the next order (kind 4) after a part of the solver data is ready.
+// NAME: hkJobQueueUtils_SetApplyGravityDone
 struct Header { short kind, n; int a, b; };
 struct Record {
     Header header;

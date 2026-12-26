@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores for another bus how much this bus lowers it, with the fade times and the curve; returns 1, or 2 without memory.
+// NAME: Wwise::Bus_AddDuckingTarget
 // FUNCTION: 009b56b0
 struct EntryData {
     int a;

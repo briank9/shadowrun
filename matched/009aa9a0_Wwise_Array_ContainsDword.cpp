@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009aa9a0
 // STATUS: MATCH
+// DOES: [Containers] Tells whether an array contains a value.
 
 struct Vec {
     int pad0;

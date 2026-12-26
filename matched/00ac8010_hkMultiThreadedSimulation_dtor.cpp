@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ac8010
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
+// DOES: [Physics] Destroys the simulation for several threads with its locks and lists.
+// NAME: hkMultiThreadedSimulation_dtor
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

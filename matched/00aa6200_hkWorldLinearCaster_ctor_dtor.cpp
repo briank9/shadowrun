@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Moves a shape along a line through the world and reports hits to a collector.
+// NAME: hkWorldLinearCaster_linearCast
 extern "C" void* vt_caster[];
 extern "C" float g_initFloat;
 struct Body {

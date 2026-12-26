@@ -1,6 +1,8 @@
 // FUNCTION: 0x009da520
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the vtables of a stream object.
+// NAME: Wwise::StreamObject_ctorC
 
 struct I1 { virtual void v1(); int pad; };
 struct I2 { virtual void v2(); char pad[0x8c]; };

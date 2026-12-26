@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Closes the file of a writer when it owns it.
+// NAME: hkStdioStreamWriter_Close_00a4ba10
 extern "C" __declspec(dllimport) int fclose(void* f);
 
 struct WFile {

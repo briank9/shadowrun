@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Gives out a value that the sound object returns with its virtual function at 0x6c.
+// NAME: Wwise::PBI_GetBusOutputValue
 struct Sub {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

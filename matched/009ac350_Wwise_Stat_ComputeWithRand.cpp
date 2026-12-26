@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a value with its random part, but at least 0.
 // FUNCTION: 009ac350
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Rg { int base; int mn; int mx;

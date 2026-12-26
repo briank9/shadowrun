@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees an object when the mark for it is set.
+// NAME: hkMt_DeleteObject_00addef0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

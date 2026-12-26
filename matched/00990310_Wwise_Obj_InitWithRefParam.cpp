@@ -1,6 +1,8 @@
 // FUNCTION: 0x00990310
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an object that refers to a sound object and counts one more reference to it.
+// NAME: Wwise::PlayTarget_Construct_00990310
 
 struct Target {
     char pad[0xd4];

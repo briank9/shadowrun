@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkMalleableConstraintData: takes the old value tau as the new strength.
+// NAME: hkVersion_MalleableConstraint_Strength
 struct Node { char* base; void* cls; };
 struct hkBool { char m_bool; };
 struct Accessor {

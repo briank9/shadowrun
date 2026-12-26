@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares the entry of an agent for a list of shapes: an empty track of agents.
+// NAME: hkListAgent3_create
 void __cdecl Mem_AllocTlsSlot(unsigned int* p);     // 0xaf68b0
 
 // FUNCTION: 00af4c50

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders the reading of a number of bytes into a buffer, with priority and a time limit; waits for the end if wanted. Checks the size, which must be a multiple of the block size.
+// NAME: Wwise::StdStream_Read_009dbf20
 // FUNCTION: 009dbf20
 
 extern "C" {

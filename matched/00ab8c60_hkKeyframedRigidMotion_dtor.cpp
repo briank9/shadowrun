@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a keyframed motion and gives the motion it holds in store back.
+// NAME: hkKeyframedRigidMotion_dtor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

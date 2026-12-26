@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkp3AxisSweep-style node shift: each node coordinate gets +1 per bound (lo/hi) it exceeds.
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] After an object was added to the sorted axes: raises the places of all entries behind its two borders.
+// NAME: hkBpNode_updateAfterInsert
 typedef unsigned short BpInt;
 struct __declspec(align(16)) B1EC_Node {
     BpInt min_y, min_z, max_y, max_z, min_x, max_x;

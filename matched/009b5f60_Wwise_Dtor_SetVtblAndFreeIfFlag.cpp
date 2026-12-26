@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b5f60
 // STATUS: MATCH
+// DOES: [Audio] Destroys a bus and frees its memory if asked to.
+// NAME: Wwise::Bus_DeletingDestructor
 
 struct Base {
     virtual ~Base();

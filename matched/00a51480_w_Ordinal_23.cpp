@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes the present connection and creates a new TCP socket; returns whether that failed.
+// NAME: hkBsdSocket_createSocket
 int __stdcall Ordinal_23(int a, int b, int c);
 struct WOrdObj {
     virtual void s0();

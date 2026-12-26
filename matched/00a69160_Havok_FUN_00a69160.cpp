@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Adds a vector with three parts to another.
+// NAME: Float3_Add_00a69160
 struct V3_a6916 {
     float x;
     float y;

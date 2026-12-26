@@ -1,5 +1,7 @@
 // FUNCTION: 009ccaf0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets all steps of a paused voice go on; a voice that is not paused is stopped instead and the monitor told (0x3f7).
+// NAME: Wwise::Voice_ResumeNodes
 // COMPILER: 1310
 
 struct SubA {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Goes through a Mopp tree from start to end and handles every triangle; branch commands are only skipped.
+// NAME: hkMoppFindAll_queryForward_00b368b0
 // Notes: sister of matched/00b361b0 (same file). 8-byte Query {offset; property[1]} (the frame is 0x214), plain buf,
 // PROPERTY8 join J_((unsigned)pc[-1]), TERM32 split hi/c3/c4 form, separate key variable with key = cmd - 0x30.
 template<class T> inline T J_(T x) { return x ? x : x; }

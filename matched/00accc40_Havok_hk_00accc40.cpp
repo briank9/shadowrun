@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Tells all listeners that the bodies of an island have been moved.
+// NAME: hkWorldCallbackUtil_fireIslandPostIntegrate
 struct Item {
     virtual void v0();
     virtual void v1(int a, int b);

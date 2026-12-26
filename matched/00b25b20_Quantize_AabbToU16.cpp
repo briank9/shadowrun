@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Turns a box into the 2-byte numbers of the search structure: lower borders even, upper ones odd.
+// NAME: hk3AxisSweep_convertAabb
 // J_ emits no code; it only fixes the x87 operand order of one sum and one product.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned int hkUint32;

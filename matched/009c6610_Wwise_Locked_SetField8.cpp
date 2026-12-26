@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the value at offset 8 of the positioning settings, under the lock of the 3D settings.
+// NAME: Wwise::Positioning_SetField08
 // Wwise::Locked_SetField8: under the global critical section store the value at +8; AK_Success.
 struct CRITICAL_SECTION_ { int v[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for a sphere and a capsule, without a contact point.
+// NAME: hkSphereCapsuleAgent_ctor_00a7f0a0
 // FUNCTION: 00a7f0a0
 struct hkGamma {
     short pad4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the vtable of the base class for movement data of an animation and one reference.
+// NAME: hkAnimatedReferenceFrame_ctor_00a42e10
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,6 @@
 // STATUS: ? (partial; header was wrongly MATCH)
+// DOES: [Network] Destroys the network update for magic effects and frees its memory if asked to.
+// NAME: sr::MagicEffectsUpdate::DeletingDestructor
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 namespace sr {

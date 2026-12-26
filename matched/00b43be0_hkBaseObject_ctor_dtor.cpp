@@ -1,6 +1,8 @@
 // FUNCTION: 00b43be0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Destroys a ragdoll: gives its bodies and joints back.
+// NAME: hkaRagdollInstance_dtorBody
 
 extern char g_00f2011c[];
 extern char g_00feb080[];

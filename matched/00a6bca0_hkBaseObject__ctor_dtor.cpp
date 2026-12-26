@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Destroys a hkBvShape and gives the reference to its bounding shape back.
+// NAME: hkBvShape_dtor
 struct hkReferencedObject {
   virtual void vf00(int flags);
   unsigned short m_memSizeAndFlags;

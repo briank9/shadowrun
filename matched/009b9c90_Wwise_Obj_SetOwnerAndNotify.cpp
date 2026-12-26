@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a sound object to another group of sound states: signs off from the old one and on to the new one, and takes over its present state.
+// NAME: Wwise::Node_SetStateGroup
 namespace Wwise {
 
 struct Mgr {

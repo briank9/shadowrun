@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Destroys the table of collision agents: gives back all contact manager factories and frees its lists.
+// NAME: hkCollisionDispatcher_dtor
 // FUNCTION: 00a913f0 ??1hkObj@@UAE@XZ
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_hkThreadMemoryTls;

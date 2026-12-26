@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Looks for all triangles in a turned box with the Mopp tree.
+// NAME: hkMoppBvTreeShape_queryObb
 struct __declspec(align(16)) Aligned_a619e0 {
     char data[0x40];
     void compute(void* m18, int a, int b, float c, int d);

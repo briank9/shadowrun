@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the pair of triangles of two polytopes that gives the smallest distance.
+// NAME: hkPenetration_FindBestFacePair_00b3a7e0
 #include <math.h>
 #pragma intrinsic(sqrt)
 

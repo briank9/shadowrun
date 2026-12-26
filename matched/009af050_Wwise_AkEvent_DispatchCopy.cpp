@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends one playback of a switch container: tells the monitor (code 0x15) and gives up its playing id.
+// NAME: Wwise::SwitchCntr_EndPlayback
 // FUNCTION: 009af050
 struct Small4 {
     int a, b, c, d;

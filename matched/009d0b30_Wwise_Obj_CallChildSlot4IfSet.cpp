@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d0b30
 // STATUS: MATCH
+// DOES: [Audio] Starts the effect of the main bus anew; returns 1 without one.
+// NAME: Wwise::FinalMix_ResetEffect
 
 struct IChild {
     virtual int V0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00ae9130)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Looks for all triangles in a ball with a Mopp tree, by a second kind of search.
+// NAME: hkMoppSphere_querySphereTopological
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void setZero4() { x = y = z = w = 0.0f; }

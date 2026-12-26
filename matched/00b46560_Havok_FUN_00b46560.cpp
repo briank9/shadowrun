@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Memory] Constructor of a working buffer in the stack memory of the thread.
+// NAME: HkStackBuffer_ctor_00b46560
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 

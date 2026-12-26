@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Compares two faces by direction and distance and decides whether they belong to a contact: 0, 1 or 2 (use not known; the old label names a ball and a capsule).
+// NAME: hkBoxBox_CheckAxis_00af6960
 struct Vec3A {
     float x, y, z, w;
     __forceinline float dot3(const Vec3A& o) const { return x * o.x + y * o.y + z * o.z; }

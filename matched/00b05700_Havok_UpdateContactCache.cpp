@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes all stored contact points of two boxes whose normal is too different (dot product below 0.95) from the present one.
+// NAME: hkBoxBoxCollisionDetection_dropOldPoints
 // Havok_UpdateContactCache: rotate the cached normal into local space, drop every cached contact point whose
 // normal deviates (dot < 0.95) by swapping the last cd-point in, then repack the world normal.
 typedef float hkReal;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives all contact points of a list back to the contact manager and empties it.
+// NAME: hkGskManifold_cleanup
 struct Slot {
     unsigned short data;
     unsigned short id;

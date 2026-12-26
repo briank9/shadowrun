@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Has the simulation of the world move its time on.
+// NAME: hkWorld_advanceTime
 struct Target {
   void Advance(float dt);
 };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Havok hkTransform::setMul (x87): copy a.rot, do-while i=3..0 _setMul3 (v read via const float* p, dest via float* d), add4 source via const float* s.
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two transforms.
+// NAME: hkTransform_setMul
 struct hkMatrix3;
 struct hkVector4 {
     float q[4];

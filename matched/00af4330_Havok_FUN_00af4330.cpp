@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears the corner information of a contact point but keeps the point.
+// NAME: hkPredGskAgent3_createZombie
 struct Unl6894_E8 {
     unsigned char b0;
     unsigned char b1;

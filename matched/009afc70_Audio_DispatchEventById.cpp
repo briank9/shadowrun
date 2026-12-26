@@ -1,5 +1,7 @@
 // FUNCTION: 009afc70
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays a child of a switch container, given by its id, with the fade time of that child and a copy of the user data.
+// NAME: Wwise::SwitchCntr_PlayNode
 // COMPILER: 1310
 
 #include <string.h>

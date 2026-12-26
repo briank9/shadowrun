@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: sets the point in the first body (command 1).
+// NAME: hkConstraintConstructionKit_setPivotA
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 
 struct Vec4 {

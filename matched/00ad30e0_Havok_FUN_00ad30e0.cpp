@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds the sizes for the entries of 0x30 bytes to the needs of a constraint, with two results for each.
+// NAME: hkModifierSchema_AddSizeB_00ad30e0
 template<class T> inline T J_(T x) { return x ? x : x; }
 
 struct Info { int f0; int f4; int f8; int fc; };

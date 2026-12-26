@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (58/58 bytes) agent=g7
 // FUNCTION: 0x00ac9150
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the list of kept orders of a world, with its critical section.
+// NAME: hkWorldOperationQueue_ctor
 struct hkArr_ac9150 {
     void* m_data;
     int m_size;

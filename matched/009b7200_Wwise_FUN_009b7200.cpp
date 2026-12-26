@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G02)
+// DOES: [Audio] Reads the next 4-byte value from bank data and moves the place and the number of bytes left on.
+// NAME: BankData_ReadDword_009b7200
 // stream read of one dword: v = *(*pp)++; *left -= 4; return v.
 // FUNCTION: 009b7200
 unsigned int F_009b7200(unsigned int** pp, int* q)

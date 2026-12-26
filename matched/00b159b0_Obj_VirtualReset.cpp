@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tests one more triangle that a moving shape may touch: asks the filter and calls the function for its shape type.
+// NAME: hkBvAgent_addHit
 struct hkBool {
     char m_bool;
     hkBool() {}

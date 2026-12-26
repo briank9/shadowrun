@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Looks for the next used entry of a table after a given place (the result is not returned in this source).
+// NAME: hkPointerMap64_FindNext_00a4cb40
 struct E8c { unsigned lo; unsigned hi; };
 
 struct Tab8c {

@@ -1,5 +1,7 @@
 // FUNCTION: 009b5bf0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells all buses that this one lowers what to do now, by its state: start, pause or stop lowering.
+// NAME: Wwise::Bus_UpdateDuckingTargets
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

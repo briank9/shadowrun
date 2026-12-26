@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Looks for all triangles in a box with a Mopp tree.
+// NAME: hkMoppAabb_queryAabb
 // FUNCTION: 00ae8760
 struct __declspec(align(16)) GridBoundsHelper {
     float v[8];

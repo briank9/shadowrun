@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, hkArray member ctor)
 // FUNCTION: 00abec80
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a phantom with stored agents from a shape, a transform and a filter value.
+// NAME: hkCachingShapePhantom_ctor
 struct hkArray {
     void* m_data;
     int m_size;

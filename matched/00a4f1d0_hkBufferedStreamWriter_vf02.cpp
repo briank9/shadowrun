@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Core] Tells whether a buffered writer can still take data: asks the writer behind it, else whether the buffer is not full.
+// NAME: hkBufferedStreamWriter_isOk
 struct hkBool { char m; inline hkBool(bool b) : m(b) {} };
 struct W { virtual void a(); virtual void b(); virtual hkBool ok(); };
 struct O { int v, p; W* w; int c, a, b; hkBool F(); };

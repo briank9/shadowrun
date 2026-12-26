@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G14)
+// DOES: [Containers] Frees the memory of an array with 2-byte size and capacity unless that memory is not its own.
+// NAME: hkSmallArray_Free_00ac3430
 // hkSmallArray<T>::releaseMemory for a 0x4-byte T: 16-bit capacity at +6, unless DONT_DEALLOCATE (0x8000)
 // return the buffer to the thread's hkThreadMemory, memory class 0x15. Stock C01 form (n in a local first).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

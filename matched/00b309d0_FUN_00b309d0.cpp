@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks which triangles of a hull stay outside and which fall inside after joining; tells whether that is possible.
+// NAME: hkGeomHull_MarkInsideAndOutside
 struct hkBool {
     char m_bool;
     hkBool(bool b) : m_bool(b) {}

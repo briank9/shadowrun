@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the reverse of a bone pose.
+// NAME: hkQsTransform_setInverse
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

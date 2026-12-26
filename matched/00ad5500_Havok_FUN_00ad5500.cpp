@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Turns a time into the share between start and end of a movement.
+// NAME: hkSweptTransform_getInterpolationValue_00ad5500
 // FUNCTION: 00ad5500
 struct Havok_S0ad5500 {
     char pad_0[0xc];

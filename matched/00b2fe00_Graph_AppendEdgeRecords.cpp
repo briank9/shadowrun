@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Turns the edges of a hull into triangles.
+// NAME: hkGeomHull_GetTriangles
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
 
 struct Tri { int a, b, c; };

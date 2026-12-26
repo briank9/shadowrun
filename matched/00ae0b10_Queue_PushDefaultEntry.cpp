@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: sets the strength for all following parts (command 22).
+// NAME: hkConstraintConstructionKit_setStrength
 // hkpConstraintConstructionKit-style: push a command id + a hkVector4(x,0,0,0) parameter
 struct hkArrayUtil {
     static void __cdecl _reserveMore(void* array, int elemSize);   // 0xa4dc60

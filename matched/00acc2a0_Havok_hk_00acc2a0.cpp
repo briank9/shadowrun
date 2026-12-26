@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a body that it is being destroyed.
+// NAME: hkEntityCallbackUtil_fireEntityDeleted
 struct Listener {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(void* obj);

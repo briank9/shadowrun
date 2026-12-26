@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets the next frame of a voice: prepares sources that have their data now, fetches the samples through all steps, and goes on with the second source when the first one ends.
+// NAME: Wwise::Voice_GetBuffer
 // FUNCTION: 0x009ce030
 
 #include <stddef.h>

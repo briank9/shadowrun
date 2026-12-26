@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the kind of motion that belongs to the name of an old motion class.
+// NAME: hkVersion_MotionTypeFromClassName
 // Havok versioning helper: map an hk*Motion class name to its hkMotion::MotionType enum value.
 struct hkClassEnum {
   int getValueOfName(const char* name, int* val) const;   // 0xa511c0

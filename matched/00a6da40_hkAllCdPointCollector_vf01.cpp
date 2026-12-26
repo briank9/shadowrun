@@ -1,5 +1,7 @@
 // FUNCTION: 00a6da40
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Adds a contact point with both bodies and shape keys to a list.
+// NAME: hkAllCdPointCollector_addCdPoint
 
 extern void hkArrayUtil_reserveMore(void* arr, int elemSize);
 

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees all lists, tables and curves of the game parameters and switches.
+// NAME: Wwise::RTPCMgr_Term
 // FUNCTION: 0x009a5810
 
 #include <stddef.h>

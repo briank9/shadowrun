@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes an action out of an island and marks the island for a check and for a clean-up of its list.
+// NAME: hkSimulationIsland_removeAction
 struct Obj { char pad[0xc]; int f0c; };
 struct Holder {
   char pad0[0x27];

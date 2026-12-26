@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the values of a layer that follow a game parameter, with their curves, and registers them.
+// NAME: Wwise::Layer_ReadGameValues
 // FUNCTION: 009c0130
 
 struct Dispatcher {

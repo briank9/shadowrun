@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Containers] Constructor of a byte array with n entries, all with the same value.
+// NAME: hkByteArray_ctorFill
 extern "C" __declspec(dllimport) void* __stdcall Hk_GetThreadMem(void* tls);
 extern void* g_hkTlsIndex2;
 extern "C" __declspec(dllimport) void* __stdcall Hk_GetThreadMem2(void* tls);

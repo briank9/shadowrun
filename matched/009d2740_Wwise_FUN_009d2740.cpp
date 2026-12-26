@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Divides a value of the first object by the one at offset 8.
+// NAME: Ratio_GetByField_009d2740
 struct T {
     char pad_0[0x10];
     float f_10;

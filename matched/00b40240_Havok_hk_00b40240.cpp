@@ -2,6 +2,7 @@
 // NAME: Havok::hk_00b40240
 // SIZE: 956
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Shortens the movement of a body so that it ends at an earlier time.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
 typedef hkReal hkSimdReal;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Changes data of Havok 4.0.2-r1 to version 4.0.3-r1: enters the new classes once, changes class names and works through its table of changed classes.
+// NAME: hkVersion_402r1_to_403r1_update
 extern void* g_obj;
 extern const char g_data_00fda9c0[], g_data_00fe64b0[];   // tables of addresses, not texts
 void InitName(const char* name);

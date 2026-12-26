@@ -1,6 +1,8 @@
 // FUNCTION: 009d9c70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls the same virtual function of all input devices and returns 1 (from its place in the table: starts the watching by the monitor).
+// NAME: Wwise::StreamMgr_StartMonitoring_009d9c70
 
 struct TaskObj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

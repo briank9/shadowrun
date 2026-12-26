@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkPhantomBroadPhaseListener: sets its vtable and one reference.
+// NAME: hkPhantomBroadPhaseListener_ctor_00aab860
 extern char g_ref_0_0;
 struct S {
     void* f_0;

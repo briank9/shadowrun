@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the limits of a hinge from the transforms of both bodies and an axis.
+// NAME: hkHingeLimitsData_setInWorldSpace
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

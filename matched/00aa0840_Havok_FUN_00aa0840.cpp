@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Reflection] Changes data of Havok 3.3.0-r1 to version 4.0.0-b1: enters the new classes once, works through its table of changed classes and fills in missing classes.
+// NAME: hkVersion_330r1_to_400b1_update
 // FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

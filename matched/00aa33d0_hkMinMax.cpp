@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Animation] Works out offset and range for packing a row of numbers; 8 bits when the wanted number is not between 1 and 16.
+// NAME: Quantization_FromMinMax
 typedef float hkReal;
 // FUNCTION: 00aa33d0
 static __declspec(noinline) void findMinMax(const hkReal* data, int n, hkReal& minOut, hkReal& maxOut)

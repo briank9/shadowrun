@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to an island.
+// NAME: hkSimulationIsland_addEntity
 void Buffer_GrowDoubleCopy(void* self, int n);
 
 struct Item;

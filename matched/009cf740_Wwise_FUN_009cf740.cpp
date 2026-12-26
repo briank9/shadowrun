@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cf740
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a channel with the sum of four pairs of volumes and steps.
+// NAME: Wwise::Mixer_AddSummedVolumes_009cf740
 
 namespace Wwise {
 

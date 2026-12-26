@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Finds the agent of two bodies in the shorter one of their lists, or returns 0.
+// NAME: hkAgentNnMachine_FindAgent
 struct Pair {
     int key;
     int val;

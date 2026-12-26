@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves the constraints whose two bodies are both in use to the front of a list.
+// NAME: hkToiSolver_ActiveConstraintsFirst_00b19920
 struct Body { char pad0[0x68]; unsigned short m_id; char pad6a[0x3e]; char m_motionType; };   // +0x68, +0xa8
 struct Constraint { char pad0[4]; Body* m_entities[2]; };
 struct Entry { char pad0[0x28]; Constraint* m_constraint; };

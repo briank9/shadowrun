@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies the settings of a child by its id; all zero when there are none.
+// NAME: Wwise::SwitchCntr_GetNodeSettings
 struct Entry {
     unsigned char b0;
     unsigned char b1;

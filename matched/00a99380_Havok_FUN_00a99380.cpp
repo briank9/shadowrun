@@ -1,6 +1,8 @@
 // STATUS: MATCH (verbatim Havok 5.1 buildOrthonormal, RTM compiler, two no-code self-assigns)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Math] Builds three directions at right angles to each other from one direction.
+// NAME: hkVector4Util_buildOrthonormal
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

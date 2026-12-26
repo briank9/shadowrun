@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters the functions for two convex shapes in the table of the collision dispatcher.
+// NAME: hkPredGskAgent3_registerAgent3
 typedef void (*Callback)();
 extern void af43f0(), af4620(), af4450(), af4370(), af42b0(), af42f0(), af4330(), af43c0();
 struct __declspec(align(16)) Callbacks {

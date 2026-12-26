@@ -1,6 +1,8 @@
 // FUNCTION: 009d9290 ?Max@@YAHHPAH@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the longest run of free blocks for the statistics of a memory pool.
+// NAME: AK_MemoryMgr_GetLargestFree
 struct Slot { int run, pad; };
 struct CS { char p[0x24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);

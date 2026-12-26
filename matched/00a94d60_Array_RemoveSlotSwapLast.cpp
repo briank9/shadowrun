@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Removes a contact point by putting the last one in its place.
+// NAME: hkGskManifold_removePoint
 struct SlotArray {
   int data[8];          // +0x00
   char pad_20;          // +0x20

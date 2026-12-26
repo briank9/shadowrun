@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the plane of a triangle from its three corners.
+// NAME: hkPolytopeFace_computePlane
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;

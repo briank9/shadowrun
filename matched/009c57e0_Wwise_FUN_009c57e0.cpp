@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the place of a sound in the play list of a container; returns whether it is there.
+// NAME: Wwise::Playlist_FindIndex_009c57e0
 struct Entry {
     int id;
     int val;

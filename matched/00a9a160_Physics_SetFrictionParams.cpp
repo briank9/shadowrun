@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom for friction along one axis.
+// NAME: hkVersion_SetLinFriction
 // Havok versioning helper: sets "type" to TYPE_LIN_FRICTION (cached), "axisIndex", an enabled byte and a real.
 // Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

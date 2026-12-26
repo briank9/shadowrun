@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Gives an array of 28-byte entries more room and moves its entries over; returns whether there was enough memory.
 // FUNCTION: 009ba470
 
 extern int g_iDefaultPoolId;

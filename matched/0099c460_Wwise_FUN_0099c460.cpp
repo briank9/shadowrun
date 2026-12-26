@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Containers] Tells whether two pairs of values are equal.
+// NAME: Pair_Equals_0099c460
 struct Pair99c460 {
     int a;
     int b;

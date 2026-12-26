@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the listener for pairs of near bodies; keeps the world.
+// NAME: hkEntityEntityBroadPhaseListener_ctor
 struct hkReferencedObject_f {
     unsigned short memSize;
     unsigned short refCount;

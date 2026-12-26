@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the collision filter that lets everything through.
+// NAME: hkNullCollisionFilter_ctor
 
 struct hkBaseObject {
     virtual ~hkBaseObject();

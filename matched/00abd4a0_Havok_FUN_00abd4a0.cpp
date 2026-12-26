@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates four empty arrays.
+// NAME: hkGenericConstraintScheme_InitArrays_00abd4a0
 // four {0,0,0x80000000} triples written through a Reset() member of a struct (per-triple constant load)
 // FUNCTION: 00abd4a0
 struct Tri_abd4a0 {

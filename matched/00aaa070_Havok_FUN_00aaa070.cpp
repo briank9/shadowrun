@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkBroadPhaseBorderListener: sets its vtable and one reference.
+// NAME: hkBroadPhaseBorderListener_ctor_00aaa070
 extern char g_ref_0_0;
 struct S {
     void* f_0;

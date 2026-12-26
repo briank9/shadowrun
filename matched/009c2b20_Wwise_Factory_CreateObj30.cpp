@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that sets a sound state (code 0x12000), or returns null.
+// NAME: Wwise::ActionSetState_Create
 extern long g_poolId;
 void* __cdecl AkAlloc(unsigned int size, long poolId);
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b194b0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Adds a time to the stored times of all kept hits after a jump in time.
+// NAME: hkSimulation_warpTime
 struct Elem_b194b0 {
     float val;
     char pad[0x3c];

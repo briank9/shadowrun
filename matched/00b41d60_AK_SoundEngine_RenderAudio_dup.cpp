@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_wsws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Math] Works out the reverse of a symmetric 3x3 matrix; only passes the call on to 00b419b0.
+// NAME: hkMatrix3_invertSymmetric_00b41d60
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

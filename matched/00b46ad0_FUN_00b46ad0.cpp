@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Works out the places of all members of a class unless that was done already.
+// NAME: hkStructureLayout_computeMemberOffsetsInplace
 struct ProbeTarget {
   char pad_0[8];
   int limit;

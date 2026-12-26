@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkpWheelConstraintData::isValid (stock form: hkTransform temps built from the steering rotations + getZero, inline hkMatrix3 copy ctor via hkVector4 operator=)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks a wheel constraint: all four rotations are proper ones and the lower limit is not above the upper one.
+// NAME: hkWheelConstraintData_isValid
 typedef float hkReal;
 struct hkBool {
     char m_bool;

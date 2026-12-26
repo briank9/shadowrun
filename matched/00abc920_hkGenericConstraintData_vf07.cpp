@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Builds the data for the solver from the list of commands of the constraint.
+// NAME: hkGenericConstraintData_buildJacobian
 struct ObjIn {
     char pad[0x4c];
     int m_4c;

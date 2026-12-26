@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends an entry of 32 bytes to a list.
+// NAME: hkArray_PushBack32_00b29ff0
 struct Record {
     float x, y, z, w;
     int a, b, c;

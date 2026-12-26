@@ -1,6 +1,8 @@
 // FUNCTION: 0x0098fa40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends a time measurement and adds the time since the start to the sum.
+// NAME: Wwise::Timer_Stop
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
 struct Timer {

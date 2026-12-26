@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a bank file as a stream, first in the folder of the language, then in the common one, and sets its reading speed and priority.
+// NAME: Wwise::BankReader_OpenFile
 // FUNCTION: 0x00992d10
 
 #include <stddef.h>

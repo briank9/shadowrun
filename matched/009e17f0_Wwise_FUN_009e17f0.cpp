@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets the memory for a delay line of the given length and fills it with zeros; returns 1, or 2 without memory.
+// NAME: DelayLine_Init_009e17f0
 extern "C" void* __cdecl memset(void* dst, int val, unsigned int n);
 #pragma intrinsic(memset)
 

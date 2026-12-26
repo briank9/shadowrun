@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: holds all movement (command 7).
+// NAME: hkConstraintConstructionKit_constrainAllLinearDof
 struct Vector;
 extern void grow(Vector*, int);
 struct Vector {

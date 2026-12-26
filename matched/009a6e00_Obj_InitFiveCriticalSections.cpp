@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the index of all sound objects: empty tables with their locks.
+// NAME: Wwise::Index_ctor
 // FUNCTION: 0x009a6e00
 
 extern "C" {

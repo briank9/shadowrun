@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells which edges two triangles share; false when an edge is shared twice.
+// NAME: hkGeomHull_CheckSharedEdges
 struct hkBool {
     char m_bool;
     hkBool() {}

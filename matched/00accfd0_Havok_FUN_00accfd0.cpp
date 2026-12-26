@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collects the agents for the parts of an island that is split.
+// NAME: hkIslandSplit_CollectAgents_00accfd0
 // FUNCTION: 00accfd0
 struct IntArray { int* data; int size; };
 struct Agent { char pad_0[0xaa]; unsigned short prioA; unsigned short prioB; };   // +0xaa, +0xac

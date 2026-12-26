@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a hkShapePhantom that was loaded from a file.
+// NAME: hkShapePhantom_ctorFinish_00aae8b0
 struct Unl6894_BaseE {
     virtual void vf();
     Unl6894_BaseE(int a);

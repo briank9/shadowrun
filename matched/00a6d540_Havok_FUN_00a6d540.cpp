@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sorts the collected hits of a ray by distance.
+// NAME: hkAllRayHitCollector_sortHits
 // FUNCTION: 00a6d540
 struct hkBool {
     char m_bool;

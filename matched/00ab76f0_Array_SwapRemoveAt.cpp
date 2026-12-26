@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a phantom out of the list of a physics system: gives the reference back and puts the last entry in its place.
+// NAME: hkPhysicsSystem_removePhantom
 struct Elem { void Release(); };
 struct ArrayObj2 {
   char pad_0[0x2c];

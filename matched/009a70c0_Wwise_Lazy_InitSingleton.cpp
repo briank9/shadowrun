@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a70c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the global object at 0x195af1c, if it does not exist yet, and returns it.
+// NAME: Wwise::Index_GetOrCreate
 
 struct Obj {
     int pad[0xca];

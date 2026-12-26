@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkMultiThreadedSimulation::MtBroadPhaseBorderListener: sets its vtable and one reference.
+// NAME: hkMultiThreadedSimulation_MtBroadPhaseBorderListener_ctor_00ac8640
 extern char g_ref_0_0;
 struct S {
     void* f_0;

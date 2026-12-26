@@ -1,6 +1,7 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a copy of a 20-byte entry at the end of a list with a fixed number of nodes; returns it, or null when it is full.
 
 struct Item20 {
     unsigned int d[5];

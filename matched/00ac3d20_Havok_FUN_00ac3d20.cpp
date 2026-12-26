@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes a 4-byte array entry and moves the later ones forward.
+// NAME: hkArray_EraseKeepOrder4_00ac3d20
 // hkArray<4-byte T>::removeAt-style shift: move elements down from index i.
 struct Arr { int* data; int size; void shiftDown(int i); };
 

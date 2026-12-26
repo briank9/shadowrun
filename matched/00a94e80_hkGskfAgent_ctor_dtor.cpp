@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a hkGskfAgent, the agent for two convex shapes, with an empty list of contact points.
+// NAME: hkGskfAgent_ctor
 struct hkGskBaseAgent {
     unsigned char m_pad[0x2c];
     virtual void vf00();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the motion of a body with a stabilized ball inertia (kind 3).
+// NAME: hkStabilizedSphereMotion_ctor
 struct hkMotion {
     unsigned char m_pad[4];
     unsigned char m_type;

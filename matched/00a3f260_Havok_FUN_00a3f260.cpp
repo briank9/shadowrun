@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Containers] Copies a number of entries for bone chains, each with its assignment function.
+// NAME: ChainMappings_Copy_00a3f260
 struct Elem3f260 {
     char pad_0[0x70];
     void Fn3edf0(char* p);

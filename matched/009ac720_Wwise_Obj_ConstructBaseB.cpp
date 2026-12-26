@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a random or sequence container: base part with the id, and the first settings.
+// NAME: Wwise::RanSeqCntr_ctor
 // FUNCTION: 009ac720
 // COMPILER: 1310
 struct Base1 { virtual ~Base1(); unsigned char pad4[0x18]; };

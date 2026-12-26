@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Havok hkpWorld::activateRegion(const hkAabb&): queue while locked, else query the broadphase and activate bodies.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Wakes all bodies in a box; while the world is locked the order is kept for later.
+// NAME: hkWorld_activateRegion
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

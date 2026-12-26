@@ -1,6 +1,8 @@
 // FUNCTION: 0x0098c9f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor: sets the value at offset 0x20 to -1 and prepares the lock of the object.
+// NAME: Wwise::Obj_InitUnset_0098c9f0
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 struct Lock {

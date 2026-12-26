@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates the agent for a shape against a list of shapes, with exchanged bodies.
+// NAME: hkSymmetricListAgent_create_00a87830
 struct Po { void* A(int, int); };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned g_tls;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a body is in the list of those near the phantom.
+// NAME: hkSimpleShapePhantom_isOverlappingAdded
 // List_ContainsIntValue: writes 1 to *out if any 16-byte record's first dword equals v, else 0.
 struct ListI {
   int pad_0[0x130 / 4];

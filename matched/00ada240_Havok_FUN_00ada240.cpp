@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Fills an order for a thread (kind 13) from the previous one and five further values.
+// NAME: hkIntegrateJob_ctorCollide_00ada240
 struct Src {
     short m0;
     short m2;

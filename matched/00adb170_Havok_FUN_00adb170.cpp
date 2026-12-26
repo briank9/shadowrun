@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Work for a thread of the simulation: creates the speed entries of the bodies for the solver (StBuildAccum).
+// NAME: hkMt_BuildAccumulatorsJob
 // FUNCTION: 00adb170
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

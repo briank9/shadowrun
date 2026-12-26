@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects the constraints of a list of islands, except those of contacts (body type 0x16).
+// NAME: hkWorld_CollectConstraintsOfIslands
 struct Type {
   unsigned short id;
   char pad[0x12];

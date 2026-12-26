@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Removes an agent from a track: the last one takes its place and is entered anew in the lists of its bodies.
+// NAME: hkAgentNnTrack_RemoveAgent
 // Havok block stream: remove one 0x80-byte item by moving the last item into its slot.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemorySlot;

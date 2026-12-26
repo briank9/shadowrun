@@ -2,6 +2,8 @@
 // FUNCTION: 009953f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds an item to the list of a playing id, under the lock; returns 1, or 2 when the id is unknown or there is no memory.
+// NAME: Wwise::PlayingMgr_AddItem_009953f0
 struct CS { int pad[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS* cs);

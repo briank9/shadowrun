@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Destroys a hkMalleableConstraintData and frees its memory if asked to.
+// NAME: hkMalleableConstraintData_DeletingDestructor_00ab9120
 #include <intrin.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long g_tlsIdx;

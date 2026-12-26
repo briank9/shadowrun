@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of an empty physics system (a collection of bodies, constraints, actions and phantoms), marked as active.
+// NAME: hkPhysicsSystem_ctor_00ab78f0
 struct hkArray {
     void* m_data;
     int m_size;

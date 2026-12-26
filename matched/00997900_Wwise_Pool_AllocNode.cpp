@@ -1,6 +1,7 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a copy of a 32-byte entry at the end of a list and returns it, or null.
 
 void* __cdecl AK_Malloc(long pool, unsigned int size);
 

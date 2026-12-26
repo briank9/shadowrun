@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads an action from bank data: the sound it is meant for, its delay with random range, its curve, then the special part.
+// NAME: Wwise::Action_ReadValues
 typedef unsigned char U8; typedef unsigned long U32;
 template <class T> inline T Rd(U8*& p, U32& n) { T v = *(T*)p; p += sizeof(T); n -= sizeof(T); return v; }
 struct A { virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9();

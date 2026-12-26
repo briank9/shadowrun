@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Checks under the lock whether a stream needs data and returns the end of its range; else 0.
+// NAME: Wwise::StdStream_GetDeadline_009db380
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCS);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCS);
 

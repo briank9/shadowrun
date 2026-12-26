@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the output of a bus: destroys its effect and the effect's settings and memory, and frees the mixing buffer.
+// NAME: Wwise::Bus_TermEffect
 // FUNCTION: 0x009ceb60
 
 enum AKRESULT {

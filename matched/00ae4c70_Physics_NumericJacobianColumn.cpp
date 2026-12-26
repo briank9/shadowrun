@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out how the size of a box around points changes with its rotation.
+// NAME: hkGeometryUtil_CalcObbGradient
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

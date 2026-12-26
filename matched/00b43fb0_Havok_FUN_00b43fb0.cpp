@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Reads the pose of one bone of a ragdoll from its body.
+// NAME: hkaRagdollInstance_getBoneWorldSpace_00b43fb0
 struct Entry4 { char pad[0xb0]; char sub; };
 struct Obj4 {
     char pad[0x20];

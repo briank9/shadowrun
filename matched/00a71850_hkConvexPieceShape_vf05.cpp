@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns a triangle of the convex piece from the mesh, by its number in the piece.
+// NAME: hkConvexPieceShape_getChildShape
 // FUNCTION: 00a71850
 struct Inner_a71850 {
     virtual void vf00();

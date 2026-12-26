@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Adds up a number (Probably: the enums) of a class and all its parents.
+// NAME: hkClass_getNumEnums_00a4c390
 struct Node {
   char pad_0[4];
   Node* next;

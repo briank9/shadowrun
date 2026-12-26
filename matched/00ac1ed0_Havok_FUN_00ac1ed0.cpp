@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00ac1ed0
 // Havok: hkArray-style release. Returns early when the DONT_DEALLOCATE flag (bit 31) is set; otherwise
 // Free(a, b, data, size*16, capacity*16) through the object's vtable slot 2 (thiscall, ret 0xc).
 struct HkArr16 { void* m_data; int m_size; int m_capacityAndFlags; };

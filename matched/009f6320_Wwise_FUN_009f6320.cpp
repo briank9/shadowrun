@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an equalizer effect with memory from the given allocator, or returns null.
+// NAME: Wwise::EQ_Create_009f6320
 // FUNCTION: 0x009f6320
 
 struct IAlloc_009f6320 { virtual void* Malloc(unsigned int sz); };

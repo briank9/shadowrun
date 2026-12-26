@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: step and q are volatile only to store and reload them through the shared stack slot; identical code to 00a3c120.
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Animation] Looks two numbers up in the two run tables of a compressed animation.
+// NAME: Animation_FindRunLengthIndices_00a40860
 typedef float hkReal;
 inline double MinD(double a, double b) { return a < b ? a : b; }
 // FUNCTION: 00a40860

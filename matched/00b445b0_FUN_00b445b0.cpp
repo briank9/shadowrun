@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Constructor of the control that drives the bodies of a ragdoll, from the ragdoll.
+// NAME: hkaRagdollRigidBodyController_ctor
 // hkaPose-like ctor: three hkArrays, the first set to one identity hkQsTransform, then init from the skeleton.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
 

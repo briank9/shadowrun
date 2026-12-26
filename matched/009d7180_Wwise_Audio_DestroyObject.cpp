@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a source with a buffer: frees the buffer, then the base part.
+// NAME: Wwise::SourceADPCM_dtor
 namespace AK {
 namespace MemoryMgr {
 int __cdecl Free(long in_poolId, void* in_pMemAddress);

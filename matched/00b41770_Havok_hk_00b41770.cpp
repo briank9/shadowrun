@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Builds the matrix that stands for the cross product with a vector.
+// NAME: hkMatrix3_setCrossSkewSymmetric
 
 struct hkMat3 {
     float m[3][4];

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Runs the reverb effect: takes over changed settings for the decay time and the filter, then calls the chosen function.
+// NAME: Wwise::Reverb_Execute
 // FUNCTION: 0x009e1610
 
 #include <xmmintrin.h>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Enters a phantom in the search structure and handles the new pairs.
+// NAME: hkWorldOperationUtil_addPhantomBP
 // Havok: add a phantom/object to the broadphase with an hkLocalArray of new pairs, then dispatch the pairs.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies stored 2-byte sizes to a record of four values.
+// NAME: hkSolverSizes_Fill_00accdc0
 // FUNCTION: 00accdc0
 struct Out5341 { unsigned a, b, c, d; };
 struct Src5341 {

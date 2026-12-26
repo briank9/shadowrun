@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Empties a table with 4-byte keys but keeps its memory.
+// NAME: hkPointerMap32_Clear
 void* memset(void* dst, int c, unsigned int n);
 struct WMemBlock {
     void* data;

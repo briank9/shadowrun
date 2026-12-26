@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (86/86b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00abbb30
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks that both transforms of the constraint have proper rotations.
+// NAME: hkHingeConstraintData_isValid
 struct hkBool_abbb30 { char m_b; hkBool_abbb30(bool b) : m_b(b) {} };
 struct Mat_abbb30 {
     char pad[0x40];

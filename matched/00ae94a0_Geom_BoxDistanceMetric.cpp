@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Compares a box of a Mopp tree with a ball: 0 apart, 1 fully inside (then all its triangles are collected), 2 partly.
+// NAME: hkMoppSphere_TestBox
 #include <math.h>
 
 namespace hkMath {

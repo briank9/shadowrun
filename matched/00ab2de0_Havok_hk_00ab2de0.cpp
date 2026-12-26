@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ab2de0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Sets how a body falls asleep: the shared object that never lets it sleep, or an object of its own.
+// NAME: hkRigidBody_setDeactivator
 
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

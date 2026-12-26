@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (97/97b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00ad2a80
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates an agent for a new pair of near bodies, unless their quality classes say that they do not touch.
+// NAME: hkEntityEntityBroadPhaseListener_addCollisionPair
 struct Body_ad2a80 { char pad[0x1a]; unsigned short m_type; };
 struct Raw_ad2a80 { char pad[5]; char m_off; };
 struct Ctx_ad2a80 { unsigned char* m_table; int pad[3]; unsigned char m_10; };

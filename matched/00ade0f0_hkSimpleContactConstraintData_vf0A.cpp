@@ -1,4 +1,6 @@
 // STATUS: MATCH (forward m_atom, m_atom->m_val, p to __cdecl hk_00ad2d20)
+// DOES: [Physics] Tells the solver how much data the contact needs, from its number of points.
+// NAME: hkSimpleContactConstraintData_getConstraintInfo
 // FUNCTION: 0x00ade0f0
 struct Atom {
   unsigned short pad;

@@ -2,6 +2,8 @@
 // NOTE: the value joins (x ? x : x) and _ReadWriteBarrier() uses are no-code knobs; they only steer instruction order and registers.
 // FUNCTION: 00ad22b0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Sets the time of the world back and changes the stored times of all agents and bodies to match.
+// NAME: hkDefaultWorldMaintenanceMgr_resetWorldTime
 
 struct TimeStep {
     float m_time;      // +0x0

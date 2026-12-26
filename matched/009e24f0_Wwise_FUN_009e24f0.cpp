@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the settings of the reverb effect to their usual values, or takes them from a given block.
+// NAME: Wwise::ReverbParams_Init_009e24f0
 // FUNCTION: 0x009e24f0
 
 struct FxParamObj {

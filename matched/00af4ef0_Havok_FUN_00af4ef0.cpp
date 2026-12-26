@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills the record with the functions for a list of shapes.
+// NAME: hkListAgent3_initAgentFunctions
 extern char Unl6894_vtA[];
 extern char Unl6894_vtB[];
 extern char Unl6894_vtC[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Counts the shapes of a container by going through all their keys.
+// NAME: hkShapeContainer_getNumChildShapes
 struct MeshShape {
     virtual void vf00();
     virtual int vf01();

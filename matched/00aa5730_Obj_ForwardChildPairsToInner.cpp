@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Does the same refresh for all pairs of the two lists.
+// NAME: hkWorld_UpdateAllPairs
 // Havok (x87): for every child pair of the first array call the out-of-line helper 0xaa56b0, for the second array
 // the same body inlined: hkStepInfo(t, t) from the world time, then m_8->vf6(a, b, this, &stepInfo, 1).
 typedef float hkTime;

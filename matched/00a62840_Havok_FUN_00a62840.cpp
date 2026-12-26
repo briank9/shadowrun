@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Returns the filter value of a triangle from the material table of its part of the mesh, or 0 without a material.
+// NAME: hkMeshShape_getCollisionFilterInfo_00a62840
 // Core::Get: look up the index of v, return 0 when absent, else the slot's linear value f28*index + f24.
 struct Ent {
     char pad_0[0x24];

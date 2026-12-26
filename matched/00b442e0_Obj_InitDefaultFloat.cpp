@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Constructor of the settings for driving a ragdoll towards a pose, with their usual values.
+// NAME: hkaKeyFrameHierarchyUtility_ControlData_ctor
 struct Obj {
     float fields[12];
     Obj* Obj_InitDefaultFloat();

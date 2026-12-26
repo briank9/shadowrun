@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes one of the three settings of the silence source by its number, under the lock.
+// NAME: Wwise::SilenceParams_SetParam_00a10cf0
 namespace Wwise {
 
 struct Obj {

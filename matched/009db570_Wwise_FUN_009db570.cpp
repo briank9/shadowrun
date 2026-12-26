@@ -1,6 +1,8 @@
 // FUNCTION: 009db570
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills the record that tells the monitor about a stream (id, priority, size and bytes transferred since the last time).
+// NAME: Wwise::StdStream_GetInfo_009db570
 
 struct OutputInfo {
     unsigned int uField00;

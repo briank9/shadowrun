@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a sound out of a layer; returns 0x10 when it does not belong to it.
+// NAME: Wwise::Layer_RemoveChild
 // FUNCTION: 009c0bb0
 struct Record {
     int key;

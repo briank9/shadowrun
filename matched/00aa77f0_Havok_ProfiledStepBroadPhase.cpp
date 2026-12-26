@@ -2,6 +2,8 @@
 // Note: the queued op and the first hkLocalArray share one slot via a function-scope union (POD local array with init/destroy); the volatile rdtsc timer turns off stack packing, so the union gives the sharing.
 // Havok hkpWorld batch entity broadphase update (sister of 00aa8320 removePhantomBatch): queue op 7 when locked, else collide, broadphase update, addPairs, per-entity callbacks.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Takes a number of bodies out of the world in one go; while the world is locked the order is kept for later.
+// NAME: hkWorld_removeEntityBatch
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

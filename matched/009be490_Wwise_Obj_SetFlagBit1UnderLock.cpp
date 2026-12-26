@@ -1,6 +1,8 @@
 // FUNCTION: 0x009be490
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a mark (bit 1) of a playing instance, under its lock.
+// NAME: Wwise::ContinuousPBI_SetFlag1
 
 struct Obj {
     char pad[0x19c];

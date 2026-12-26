@@ -1,5 +1,7 @@
 // FUNCTION: 0099f900
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the fades: creates the memory pool "Transitions" for up to 255 or the given number of fades, and two lists of that size.
+// NAME: Wwise::TransitionMgr_Init
 // COMPILER: 1310
 
 namespace AK {

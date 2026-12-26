@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the end of a contact at a time within the step.
+// NAME: hkSimpleConstraintContactMgr_removeToi
 struct hkConstraintEvent {
     unsigned short type;
     unsigned short pad02;

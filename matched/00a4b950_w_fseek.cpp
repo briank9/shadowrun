@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves the reading place in a file; returns whether that failed.
+// NAME: hkStdioStreamReader_seek
 extern "C" __declspec(dllimport) int fseek(void* f, long off, int whence);
 struct WFile {
     char pad_00[0xc];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Takes an action off a body and has the island checked for a split.
+// NAME: hkWorldOperationUtil_removeActionFromEntity
 // hkpWorldOperationUtil::detachActionFromEntity(action, entity) style: remove action from the entity's
 // action list, flag the entity island, then move the action to the island of another non-fixed entity.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

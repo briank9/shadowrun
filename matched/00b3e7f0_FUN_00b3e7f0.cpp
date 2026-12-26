@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkQsTransform::get4x4ColumnMajor (Havok FPU build, x87): copyToTransform inline, then hkTransform::get4x4ColumnMajor
 // FLAGS: /O2 /Gy
+// DOES: [Math] Writes a bone pose without its scale as 16 numbers.
+// NAME: hkQsTransform_get4x4ColumnMajor
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     float& operator()(int i) { return (&x)[i]; }

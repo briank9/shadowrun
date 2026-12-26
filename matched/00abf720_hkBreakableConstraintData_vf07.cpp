@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /MT
+// DOES: [Physics] Builds the data for the solver from the wrapped constraint and notes the speeds of both bodies; a broken constraint builds nothing.
+// NAME: hkBreakableConstraintData_buildJacobian
 // hkpBreakableConstraintData::buildJacobian: unbroken = remember both velocities and build the wrapped constraint's
 // jacobian; broken = skip the solver results and optionally remove the constraint from its world.
 struct hkVel { float x, y, z, w; };

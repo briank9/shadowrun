@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates an action of the 36-byte kind (vtable 0x00f64b88) and enters it into the table of actions, or returns null.
+// NAME: Wwise::ActionBreak_Create_009c60a0
 extern void* DAT_01106dd8;
 void* __cdecl Wwise_Alloc(unsigned int size, void* heap);
 struct Obj {

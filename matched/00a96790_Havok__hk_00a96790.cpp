@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Enters the bridge that lets agents of the older kind (objects) work as agents of the newer kind (tables of functions).
+// NAME: hkAgent3Bridge_register
 // FUNCTION: 00a96790 ?hk_00a96790@@YAXPAUObj@@@Z
 struct __declspec(align(16)) Table {
     void* f00;

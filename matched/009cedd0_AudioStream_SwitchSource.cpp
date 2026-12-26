@@ -1,6 +1,8 @@
 // FUNCTION: 009cedd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the effect of a bus: when it is another one than before, the old one is ended and the new one created and started with its settings and memory.
+// NAME: Wwise::Bus_SetEffect
 
 namespace AK {
     namespace MemoryMgr {

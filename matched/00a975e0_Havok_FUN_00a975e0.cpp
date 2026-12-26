@@ -1,5 +1,7 @@
 // FUNCTION: 00a975e0
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkExtendedMeshShapeShapesSubpart: clears a pointer in the old and the new object.
+// NAME: hkVersion_ExtendedMeshShapesSubpart_Clear
 
 struct Node_a975e0 { char* base; void* cls; };
 struct hkBool_a975e0 { char m_bool; };

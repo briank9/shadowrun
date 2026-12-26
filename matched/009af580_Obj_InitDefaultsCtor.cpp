@@ -1,5 +1,7 @@
 // FUNCTION: 009af580
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a switch container: base part with the id, no switch group and no choice yet.
+// NAME: Wwise::SwitchCntr_ctor
 // COMPILER: 1310
 
 struct BaseA {

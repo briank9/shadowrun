@@ -1,4 +1,6 @@
 // STATUS: MATCH (*J_(out) = ...: identity join on the out-pointer store moves its reload out of the scratch round robin, as 00b3be40)
+// DOES: [Physics] Tells whether a body is in the list of those near the phantom.
+// NAME: hkCachingShapePhantom_isOverlappingAdded
 struct Pair { int a; int key; };
 struct Phantom {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

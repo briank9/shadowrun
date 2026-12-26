@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body a movement from its last end to a new position and rotation.
+// NAME: hkSweptTransformUtil_keyframeMotionState
 // Havok hkSweptTransformUtil::keyframeMotionState(stepInfo, pos1, rot1, motionState): shifts the swept transform,
 // computes the delta angle from rot1 * rot0^-1, stores the time info and calcTransAtT1 (sister: 00b40f60).
 typedef float hkReal;

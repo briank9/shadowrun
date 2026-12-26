@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives up the references to all objects in a list, each under the lock of the 3D settings, and frees the list.
 struct CRITICAL_SECTION { char pad[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* cs);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Enters a constraint in the lists of its bodies, in an order given by priority and numbers, and adds its needs to the sizes of the island.
+// NAME: hkWorldConstraintUtil_addConstraint
 // Havok constraint insertion. Master entries are sorted by priority and entity IDs.
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;

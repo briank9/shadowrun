@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Carries out a time step: moves the bodies, looks for contacts and goes on in time, or only the part that is still to do.
+// NAME: hkSimulation_stepDeltaTime
 struct hkSimulation {
     char pad4[0x20];
     int m_mode;

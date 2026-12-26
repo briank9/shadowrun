@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH (unlisted_5173 batch: x87 negate of 3 floats, tail call to the entry swap)
+// DOES: [Physics] Turns the direction of a result around and exchanges the two bodies in the stored corner points.
+// NAME: hkGskCache_flipResult_00a74bb0
 struct Ent;
 struct Tbl {
     char pad_0[0x10];

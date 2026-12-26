@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Keeps only the corners of two shapes that are nearest to each other.
+// NAME: hkGsk_reduceSimplex_00b07b90
 // Contact_FindClosestPoint: simplex pair reduction (x87). If one side is a triangle and a vertex of the
 // other lies inside (test code 14), reduce to that vertex. Otherwise find the closest edge pair over
 // the (1 or 3) edges of each side and drop the vertex opposite the best edge of each triangle.

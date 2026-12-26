@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Audio] Stores a value for a listener; returns 0x1f for a number above 7.
+// NAME: Wwise::Listeners_SetConeValue_009cbc40
 // FUNCTION: 009cbc40
 struct Slot5334 {
     int v;

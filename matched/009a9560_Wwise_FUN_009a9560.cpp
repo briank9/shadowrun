@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F17)
+// DOES: [Audio] Stores three values in fields of the object that follow each other.
+// NAME: Obj_SetThreeValues_009a9560
 // setter storing its arguments (and constants) into fields, in asm store order.
 struct X {
     char pad_0[0x18];

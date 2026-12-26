@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a51070
 // SYMBOL: ??0Outer@@QAE@HE@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Core] Constructor of an archive that writes into a growing array.
+// NAME: hkOArchive_ctorArray
 
 typedef void* (__stdcall *FnTlsGetValue)(unsigned long);
 extern unsigned long g_tlsSlot;

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099f0e0
 // STATUS: MATCH
+// DOES: [Audio] Counts one user of a sound path less and destroys the path when nobody uses it any more.
+// NAME: Wwise::PathMgr_ReleasePath
 typedef unsigned char u8;
 struct Item {
     u8 pad0[0x30];

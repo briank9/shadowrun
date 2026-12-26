@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Reports a contact at a time within the step.
+// NAME: hkReportContactMgr_addToi
 // FUNCTION: 00acaa20
 
 struct hkContactEvent {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004f88b0)
+// DOES: [Math] Returns the scalar product of two vectors.
+// NAME: Float3_Dot_00abbd30
 // FUNCTION: 00abbd30
 struct Vec3 {
   float x;

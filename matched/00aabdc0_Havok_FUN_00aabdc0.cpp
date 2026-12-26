@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Core] Destroys an object and frees its memory if asked to (class not known).
+// NAME: hkObject_DeletingDestructor_00aabdc0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

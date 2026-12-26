@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Destroys the base part of a container.
+// NAME: Wwise::ContainerBase_dtorA
 extern void* g_vtbl0;
 extern void* g_vtbl1;
 struct Base {

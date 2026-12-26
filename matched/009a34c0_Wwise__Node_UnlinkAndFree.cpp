@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes the entry of an iterator from a hash table and returns an iterator for the next entry.
 namespace AK { namespace MemoryMgr { long __cdecl Free(long pool, void* p); } }
 struct Node { Node* pNext; };
 struct Iter { void* pTable; unsigned uiTable; Node* pItem; Node* pPrev; };

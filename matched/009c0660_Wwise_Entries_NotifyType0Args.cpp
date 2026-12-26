@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c0660
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills a message (kind 0, volume) from three values and passes it on to the sounds of the layer.
+// NAME: Wwise::Layer_PassVolumeChange
 
 struct ParamBlock {
     int f0;

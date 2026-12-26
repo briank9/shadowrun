@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the cross product of two vectors.
 
 struct Vec3 {
     float x, y, z;

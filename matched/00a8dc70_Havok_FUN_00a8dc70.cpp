@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes a 12-byte array entry and moves the later ones forward.
+// NAME: hkArray_EraseKeepOrder12_00a8dc70
 struct Elem12 { int a, b, c; };
 struct Arr12 {
   Elem12* data;

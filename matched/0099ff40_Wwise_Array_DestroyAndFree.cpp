@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys all fades of a list and frees the list.
+// NAME: Wwise::TransitionMgr_DestroyList
 
 extern long g_poolId;
 

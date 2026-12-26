@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Same work as the hkTransformAgent does, with the two bodies exchanged.
+// NAME: hkSymmetricTransformAgent_getClosestPoints
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf07: forward to the base member with the bodies swapped.
 struct hkCdBody; struct hkCollisionInput; struct hkCdPointCollector;
 struct Base {

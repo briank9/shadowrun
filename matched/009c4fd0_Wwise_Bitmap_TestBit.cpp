@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Tells whether the bit with the given number is set in a list of bits.
 struct Obj {
     char pad[0x30];
     signed char* bitmap;

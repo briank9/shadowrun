@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 84/84 bytes)
 // FUNCTION: 0x00a612c0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Stores a vector and notes whether it is not zero.
+// NAME: HkVector_SetWithFlag_00a612c0
 struct Vec4_a6 {
   float x, y, z, w;
   float lengthSquared3() const { return x*x + y*y + z*z; }

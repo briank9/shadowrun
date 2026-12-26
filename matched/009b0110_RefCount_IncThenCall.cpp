@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a value under a continuation list as key, or adds a new entry; keys are counted references.
+// NAME: Wwise::SwitchCntr_MapSetPlayback
 // FUNCTION: 0x009b0110
 
 struct RefObj {

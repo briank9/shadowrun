@@ -1,5 +1,7 @@
 // STATUS: MATCH (zero arg is a 4-byte struct passed by value; same as 00a58d10)
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Creates an empty hkStorageExtendedMeshShape on the stack and returns its vtable, for the class table.
+// NAME: hkStorageExtendedMeshShape_GetVtable
 struct Flag { int v; };
 struct hkStorageExtendedMeshShape {
   int field_0;

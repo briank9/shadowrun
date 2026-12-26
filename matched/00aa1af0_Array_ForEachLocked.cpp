@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Corrects the member types in the classes of all objects of a list, each class once.
+// NAME: hkVersion_FixClassesOfObjects
 struct Node;
 struct Entry { int key; Node* node; };
 struct Array { Entry* entries; int count; };

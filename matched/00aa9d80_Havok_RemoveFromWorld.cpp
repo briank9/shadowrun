@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a constraint out of the world, with its own action; while the world is locked the order is kept for later.
+// NAME: hkWorld_removeConstraint
 // Havok hkpWorld::removePhantom-style: queue while locked, else remove now (returns hkBool via hidden pointer).
 struct hkBool {
   char m_bool;

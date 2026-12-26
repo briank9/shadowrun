@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the contact listeners of the world that a contact point has ended.
+// NAME: hkWorldCallbackUtil_fireContactPointRemoved
 struct Listener {
     virtual void nv00(); virtual void vf00();
     virtual void Notify(void*);

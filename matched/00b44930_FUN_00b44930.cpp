@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Switches the motors of all joints of a ragdoll off.
+// NAME: hkaRagdollPoweredConstraintController_stopMotors
 struct hkBool {
   char value;
   hkBool(bool b) : value(b) {}

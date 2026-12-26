@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Stores start and end time, the length between them and 1 divided by it.
+// NAME: hkStepInfo_set
 struct Range {
     float lo, hi, span, invSpan;
     Range* set(float a, float b);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Constructor of a motion object from position and rotation: no speed, and the start values for putting the body to sleep.
+// NAME: hkMotion_ctor_00aa3a20
 typedef float hkReal;
 struct hkVector4 {
     hkReal x, y, z, w;

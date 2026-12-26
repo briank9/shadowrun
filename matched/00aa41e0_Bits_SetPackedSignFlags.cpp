@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores two values in the top bits of two fields, with the bits turned by the order of two numbers (use not known).
+// NAME: hkSignedEdge_SetPacked_00aa41e0
 struct Packed {
     char pad[9];
     unsigned char reference;

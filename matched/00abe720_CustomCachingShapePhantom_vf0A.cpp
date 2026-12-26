@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Runs the stored agents of all bodies near the phantom with a manager that keeps no contacts (Probably: updates them).
+// NAME: hkCachingShapePhantom_ensureDeterministicOrder_00abe720
 struct Input { int a, b, c, d, e; };
 struct hkReferencedObject {
   short m_memSizeAndFlags;

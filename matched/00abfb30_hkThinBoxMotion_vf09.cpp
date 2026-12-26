@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the inverse inertia of a body with a box inertia, in world space.
+// NAME: hkBoxMotion_getInertiaInvWorld
 // hkpBoxMotion::getInertiaInvWorld (00abfb30)
 typedef float hkReal;
 typedef float hkSimdReal;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds an entry by its key and returns its first value, or -1.
+// NAME: Table_FindFirstByKey_00a60210
 struct Pair { int first; unsigned int key; };
 struct Table {
   char pad_0[0x74];

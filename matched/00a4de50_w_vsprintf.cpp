@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Builds a text by a format in a buffer without a check of the size.
+// NAME: hkString_sprintf
 extern "C" __declspec(dllimport) int vsprintf(char* dst, const char* fmt, char* args);
 
 // FUNCTION: 00a4de50

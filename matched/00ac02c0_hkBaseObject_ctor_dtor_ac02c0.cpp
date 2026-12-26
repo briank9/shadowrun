@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a chain of ball joints and frees its list.
+// NAME: hkBallSocketChainData_dtor
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct MemMgr {

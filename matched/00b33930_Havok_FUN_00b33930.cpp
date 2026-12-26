@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a working array: gives the stack memory of the thread back, and other memory when it had to grow.
+// NAME: hkLocalArray_dtor_00b33930
 // hkLocalArray<int>::~hkLocalArray(): give the stack block back, then the inlined ~hkArray (0x622340).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

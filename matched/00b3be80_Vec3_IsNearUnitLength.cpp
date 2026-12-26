@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Tells whether a vector has the length 1 within a tolerance.
+// NAME: hkVector4_isNormalized3
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills the atoms of a sliding constraint with their kinds.
+// NAME: hkPrismaticConstraintData_InitAtoms
 // FILLER: the volatile cast is a no-code knob that keeps the store order
 typedef unsigned short u16; typedef unsigned char u8;
 struct Atom { u16 m_type; __forceinline Atom(int t) { m_type = (u16)t; } };

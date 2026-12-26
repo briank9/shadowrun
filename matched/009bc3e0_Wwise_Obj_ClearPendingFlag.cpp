@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a paused playing instance go on, with its fade and its path.
+// NAME: Wwise::PBI_ResumeNow
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

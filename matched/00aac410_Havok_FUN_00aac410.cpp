@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports an array of 20-byte entries to the memory statistics, but only when the array owns its memory.
+// NAME: hkStatistics_AddArray20_00aac410
 struct HdrAAC {
     int d0;
     int d4;

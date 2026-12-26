@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a source for PCM sound from a file, closes its stream and frees its memory if asked to.
+// NAME: Wwise::SourceStreamPCM_DeletingDestructor
 void AkFree(void* p, unsigned int size);
 struct Base {
     int pad[20];

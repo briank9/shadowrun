@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks the island of a constraint as to be checked and takes the constraint out of the world, with the world locked meanwhile.
+// NAME: hkWorldOperationUtil_removeConstraintLocked
 struct Collidable {
   char pad_0[0x27];
   unsigned char flags27;

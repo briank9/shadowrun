@@ -1,6 +1,8 @@
 // FUNCTION: 0x009aa660
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills a parameter block from three values and passes it to a virtual function of the sound object.
+// NAME: Wwise::Node_SendVolumeChange_009aa660
 
 struct ParamBlock {
     int f0;

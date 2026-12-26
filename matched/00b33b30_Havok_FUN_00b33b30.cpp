@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys an object with a buffer and frees its memory (class not known).
+// NAME: hkGeomHull_DeleteObject_00b33b30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;
 struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];

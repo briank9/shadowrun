@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Clears the memory of the low-pass filter and marks it as new.
+// NAME: Wwise::LowPassState_Reset
 struct S {
     int f_0, f_4, f_8, f_c, f_10, f_14, f_18, f_1c, f_20;
     unsigned char f_24;

@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (58/58 bytes) agent=g7
 // FUNCTION: 0x00addbe0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills an order of the kind 8 for the next group of constraints.
+// NAME: hkIntegrateJob_ctorSolveNextBatch_00addbe0
 struct Sub_addbe0 {
     char pad[0x20];
     int m_20;

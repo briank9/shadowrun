@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Audio] Passes the call on to the object at offset 8 (its virtual function 4); returns 0 without one.
+// NAME: Wwise::VoiceNode_ForwardSlot4_009c7b20
 struct WwiseChild {
     virtual void v0();
     virtual void v1();

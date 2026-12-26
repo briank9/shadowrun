@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkConvexTransformShape that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkConvexTransformShape_ctorFinish_00a69e00
 extern char g_ref_0_0;
 extern char g_ref_14_1;
 struct S {

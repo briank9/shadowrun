@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: friction along an axis.
+// NAME: hkGenericConstraintData_BuildLinFriction
 // Phys_AppendContactPoint: generic-constraint command handler. Reads the axis index from the command stream,
 // one value from the data stream, builds {pivotA - pivotB, axis vector, value, result slot} and calls the
 // jacobian builder; then bumps the result counter.

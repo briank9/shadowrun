@@ -1,6 +1,8 @@
 // FUNCTION: 009b34f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the mute of a bus back with a fade and tells the mixer and the monitor.
+// NAME: Wwise::Bus_Unmute_009b34f0
 
 struct Sub44 {
     unsigned char pad[0x34];

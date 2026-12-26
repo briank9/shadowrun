@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a constraint and sets marks for it.
+// NAME: hkPhysicsCommandMachine_AddConstraint_00ae0d60
 struct Node { char pad[0x12]; unsigned char flags; };
 struct Obj { char pad[0x28]; Node* node; };
 void hk_00acce90(void* a, Obj* b);

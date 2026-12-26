@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Starts the building of a free constraint: takes its scheme and clears all marks.
+// NAME: hkConstraintConstructionKit_begin
 struct Ctx { void* Make(); };
 struct Obj {
     int a;

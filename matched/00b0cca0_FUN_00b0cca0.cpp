@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out a contact point between two edges.
+// NAME: hkGskManifold_CalcEdgeEdge_00b0cca0
 struct __declspec(align(16)) Vec4 {
     union { float v[4]; struct { float x, y, z, w; }; };
     __forceinline void setSub3(const Vec4& a, const Vec4& b) {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkBoneAttachment: copies the transform to its new name and the bone number in its new size.
+// NAME: hkVersion_BoneAttachment_Update
 extern void CopyAttribute(void*, const char*, void*, const char*);
 struct Attribute {
     void* data;

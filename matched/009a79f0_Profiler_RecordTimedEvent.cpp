@@ -1,6 +1,8 @@
 // FUNCTION: 009a79f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the performance numbers (computing time, memory, number of fades and so on) to the sound monitor when the interval is over.
+// NAME: Wwise::Monitor_SendPerformance
 
 typedef void* LPCRITICAL_SECTION;
 typedef void* HANDLE;

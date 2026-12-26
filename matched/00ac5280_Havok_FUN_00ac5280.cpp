@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Runs one agent for a pair of bodies and passes the contact points it found to its contact manager; notes when the memory has run out.
+// NAME: hkSimulation_processAgentCollideOnly
 // FILLER: J_ (x ? x : x) on the collector pointer makes no code; it only selects eax for the load before the call.
 // FUNCTION: 00ac5280
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

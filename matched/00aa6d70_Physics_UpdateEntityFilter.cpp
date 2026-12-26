@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Asks the collision filter again for a body and everything near it; while the world is locked the order is kept for later.
+// NAME: hkWorld_updateCollisionFilterOnEntity
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

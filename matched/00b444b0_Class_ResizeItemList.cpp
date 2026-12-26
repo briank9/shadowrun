@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Stores the bodies and settings of a ragdoll control and notes their present state.
+// NAME: hkaRagdollRigidBodyController_initialize_00b444b0
 struct Item { void Prepare(); };
 struct List { int count; Item **items; int param; };
 struct Array { void *data; int size, flags; void Resize(int); };

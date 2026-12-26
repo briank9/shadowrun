@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Reads the next 4-byte value from bank data and moves the place and the number of bytes left on.
+// NAME: BankData_ReadDword_009aee60
 // FUNCTION: 009aee60
 unsigned int Wwise_FUN_009aee60(unsigned int** pp, int* q)
 {

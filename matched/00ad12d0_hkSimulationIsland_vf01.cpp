@@ -1,5 +1,7 @@
 // STATUS: MATCH (unused references in GetInst set the operand order of the constraint loop)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the bodies, constraints, agents and actions of an island to the memory statistics.
+// NAME: hkSimulationIsland_calcStatistics
 
 extern void* g_heap;
 struct IReporter {

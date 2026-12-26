@@ -1,6 +1,8 @@
 // STATUS: MATCH one body per opcode; the compiler merges the equal ones
 // FUNCTION: 0x00adf990
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Works out from the list of commands how much solver data a freely built constraint needs.
+// NAME: hkConstraintConstructionKit_computeConstraintInfo
 // COMPILER: RTM
 struct IntArr { int* data; int size; };
 struct Stats { int f0; int f4; int f8; int fc; };

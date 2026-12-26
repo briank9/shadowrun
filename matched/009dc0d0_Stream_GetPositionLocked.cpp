@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives out what the next transfer needs: the file, the place in it, the size (at most that of the device) and whether it is the first piece; notes the start time.
+// NAME: Wwise::StdStream_PrepareTransfer
 // FUNCTION: 0x009dc0d0
 
 extern "C" {

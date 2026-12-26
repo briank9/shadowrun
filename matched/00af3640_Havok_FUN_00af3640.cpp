@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the entry of an agent for cylinders: notes which of the shapes is a cylinder.
+// NAME: hkPredGskCylinderAgent3_create
 struct N3640 { char p[0xc]; int tag; };
 struct Pair3640 { N3640** first; N3640** second; };
 struct Out3640 { char p[4]; unsigned char flags; };

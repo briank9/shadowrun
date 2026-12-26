@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells whether a stream has an open request that waits for a transfer.
+// NAME: Wwise::StdStream_IsPending_009db360
 struct Obj {
     char pad0[0x88];
     unsigned char f88;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a table with 4-byte keys unless it is not its own.
+// NAME: hkPointerMap32_dtor
 #include <windows.h>
 extern DWORD DAT_0195b754;
 struct Tls_Obj { void Pool_FreeBlock(unsigned int a, unsigned int b, int c); };

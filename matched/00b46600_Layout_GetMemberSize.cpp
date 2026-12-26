@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Reflection] Works out how many bytes a class member needs under given rules (pointer size and so on).
+// NAME: hkStructureLayout_getMemberSize
 // Havok hkStructureLayout.cpp: size of a class member under given layout rules.
 struct hkStreamWriter;
 struct hkOstream {

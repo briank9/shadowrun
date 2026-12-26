@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Finds the settings of a child by its id and returns the first switch; 0 when there are none.
+// NAME: Wwise::SwitchCntr_GetNodeSetting0_009af1d0
 struct WNode { WNode* next; unsigned key; char data; };
 struct WMgr {
     char pad0[0xe0];

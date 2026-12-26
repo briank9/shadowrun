@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Fills the memory of a delay line with zeros.
+// NAME: DelayLine_Clear_009e1340
 #include <string.h>
 #pragma intrinsic(memset)
 struct MemPool {

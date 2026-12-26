@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Core] Constructor of an object that writes to a file: opens the file with the given name, if there is one.
+// NAME: hkStdioStreamWriter_ctor
 // Havok: small object ctor. Base stores a word (=1), the vptr store follows, then the volatile byte flag (=1), and
 // when the argument is non-null the object keeps the result of an imported 2-argument cdecl call (tag = a rdata address).
 extern const char g_tag_a4b9d0;

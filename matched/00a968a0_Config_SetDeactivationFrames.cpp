@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkMotion: copies the numbers of quiet frames.
+// NAME: hkVersion_Motion_DeactivationFrames
 struct Member { int Count(); };
 struct __declspec(align(8)) Accessor {
     void *p[2];

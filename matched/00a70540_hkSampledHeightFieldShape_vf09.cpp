@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Tests a moving sphere against a height field: moves its way by the radius and casts it like a ray.
+// NAME: hkSampledHeightFieldShape_castSphere
 struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool(const hkBool& o) { m_bool = o.m_bool; } };
 struct __declspec(align(16)) V4 { float x, y, z, w; };
 struct Aabb12 { int i[12]; };

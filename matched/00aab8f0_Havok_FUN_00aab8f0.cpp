@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the address behind the data of an entry in a memory block with a head of 0xa8 bytes.
+// NAME: hkConstraintSchema_GetEnd_00aab8f0
 // thiscall: pointer to element (index*32 + base) of the block at +0xc, 4-byte elements after a 0xa8 header.
 struct Blk_00aab8f0 { char pad_0[0xa8]; int elems[1]; };
 struct Host_00aab8f0 {

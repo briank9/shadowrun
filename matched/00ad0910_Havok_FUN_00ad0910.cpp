@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives memory of an array back when it is more than twice as large as needed.
+// NAME: hkArray_OptimizeCapacity_00ad0910
 // FUNCTION: 00ad0910
 void hkGrowHelper(void* self, int elemSize, void* buf, int n);
 struct hkGrowVec {

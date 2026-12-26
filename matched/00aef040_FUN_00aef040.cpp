@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00aeec00)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the second kind of search of a Mopp tree with a number of planes and starts it.
+// NAME: hkMoppKDop_queryPlanesTopological_00aef040
 #include <math.h>
 
 struct Matrix;

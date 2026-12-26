@@ -1,5 +1,7 @@
 // FUNCTION: 009cc940
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops all steps of both sources of a voice; returns the last error.
+// NAME: Wwise::Voice_StopNodes_009cc940
 // COMPILER: 1310
 
 struct SlotA {

@@ -1,5 +1,7 @@
 // FUNCTION: 00a3d590
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Animation] Checks the table that maps the bones of one skeleton to another and warns about bones with a locked position that would have to move.
+// NAME: hkSkeletonMapper_Validate_00a3d590
 
 #include <math.h>
 

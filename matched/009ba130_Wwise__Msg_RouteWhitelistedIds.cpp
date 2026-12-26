@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a changed setting of the positioning on to the playing sounds, for the known setting numbers only; else returns 2.
+// NAME: Wwise::Node_PassPositioningChange
 // COMPILER: 1310
 // FUNCTION: 009ba130 ?Route@Msg@@QAEJKKKK@Z
 struct Msg {

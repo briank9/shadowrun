@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Returns the address of a place in a section of a loaded Havok file.
+// NAME: hkBinaryPackfileReader_getSectionDataByIndex
 template<class T> struct hkArray {
     T* m_data; int m_size; int m_cap;
     T& operator[](int i) { return m_data[i]; }

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00ab1d60
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sets the inverse inertia of a body to the smallest of the three values.
+// NAME: hkSphereMotion_setInertiaInvLocal
 struct hkSphereMotion {
     char pad[0xd0];
     float m_x;

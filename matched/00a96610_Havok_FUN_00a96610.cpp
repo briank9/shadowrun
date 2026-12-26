@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to virtual function 7 of the agent object behind the bridge.
+// NAME: hkAgent3Bridge_removePoint_00a96610
 // Forwards a[3..6] to virtual slot 7 (+0x1c) of the object at a1->+4 (__stdcall-style callee cleanup, plain cdecl caller).
 struct Iface00a96610 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

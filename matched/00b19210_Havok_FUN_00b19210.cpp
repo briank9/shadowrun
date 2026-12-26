@@ -1,4 +1,6 @@
 // STATUS: MATCH (1-byte struct returned via hidden pointer)
+// DOES: [Physics] Looks up a yes/no mark of the agent for two shape types.
+// NAME: hkCollisionDispatcher_getIsAgent3Symmetric_00b19210
 // FUNCTION: 00b19210
 struct hkB { unsigned char v; };
 struct hkTbl2 {

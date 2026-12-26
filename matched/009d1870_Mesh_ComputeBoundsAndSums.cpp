@@ -1,6 +1,8 @@
 // FUNCTION: 009d1870
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the smallest and largest sample and the sum of squares of a buffer, when somebody watches the output level in the monitor.
+// NAME: Wwise::Sink_MeasureLevels
 
 #include <xmmintrin.h>
 

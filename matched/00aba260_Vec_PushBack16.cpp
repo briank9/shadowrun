@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends a 16-byte entry to an array.
+// NAME: hkArray_PushBack16
 void Grow(void*, int);
 struct Item {
     float x, y, z, w;

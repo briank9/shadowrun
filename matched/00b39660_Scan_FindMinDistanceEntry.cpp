@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Finds the triangle of the polytope with the smallest distance.
+// NAME: hkPolytope_getNearestFace
 struct Entry { char pad_0[0x40]; float dist; char pad_44[0xc]; };
 struct Scan {
   char pad_0[0x10];

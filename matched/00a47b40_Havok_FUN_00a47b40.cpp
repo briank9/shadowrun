@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Animation] Finds a bone by its name, with a given compare function or without regard to capitals; returns its number or -1.
+// NAME: Skeleton_FindBoneByName_00a47b40
 typedef int (__cdecl *StrCmpFn)(const char* a, const char* b);
 int __cdecl DefaultCmp(const char* a, const char* b);
 struct Entry { const char* name; };

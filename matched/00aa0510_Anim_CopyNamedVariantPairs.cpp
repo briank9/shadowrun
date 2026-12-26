@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkRootLevelContainer: changes all named objects in the list.
+// NAME: hkVersion_RootLevelContainer_Variants
 struct hkBool {
   char m_bool;
   hkBool() {}

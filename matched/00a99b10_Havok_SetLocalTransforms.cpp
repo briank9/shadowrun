@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that holds the places of a constraint in both bodies as transforms.
+// NAME: hkVersion_SetLocalTransforms
 // Havok versioning helper: sets "type" to TYPE_SET_LOCAL_TRANSFORMS (cached) and copies transformA/transformB.
 struct hkVariant { void* obj; const void* klass; };
 struct hkTransform { float m[16]; };

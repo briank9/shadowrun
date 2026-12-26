@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty hkCachingShapePhantom on the stack and returns its vtable, for the class table.
+// NAME: hkCachingShapePhantom_GetVtable_00abec50
 // FUNCTION: 00abec50
 extern int g_class_00abec50;
 struct Tag { int v; Tag(int x) : v(x) {} };

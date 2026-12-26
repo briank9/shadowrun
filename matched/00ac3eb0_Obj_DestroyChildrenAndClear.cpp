@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a phantom that its shape has changed, then removes empty entries.
+// NAME: hkPhantom_firePhantomShapeSet
 // FUNCTION: 00ac3eb0
 struct ItemBase {
   virtual void vf0();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Constructor of a hkSeekableStreamReader: sets its vtable, one reference and an unset buffered position (-1).
+// NAME: hkSeekableStreamReader_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

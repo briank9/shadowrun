@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMatrix3::isApproximatelyEqual (Havok FPU build, x87)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Tells whether two matrices are equal within a tolerance.
+// NAME: hkMatrix3_isApproximatelyEqual
 #include <math.h>
 
 namespace hkMath {

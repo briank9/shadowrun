@@ -1,6 +1,8 @@
 // FUNCTION: 009c4980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets how often a sound is repeated: once, without end, or a number of times with random limits.
+// NAME: Wwise::Sound_SetLoop_009c4980
 
 struct LoopInfo {
     unsigned char pad[0xa4];

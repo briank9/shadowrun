@@ -1,6 +1,8 @@
 // FUNCTION: 009cbf50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the volume of each speaker for a sound in space: over all listeners of the game object, from distance, direction, cone, obstacles and spread, once for the direct sound and once for the environments.
+// NAME: Wwise::Positioning_ComputeSpeakerVolumes
 
 typedef unsigned int uint32;
 typedef unsigned char uint8;

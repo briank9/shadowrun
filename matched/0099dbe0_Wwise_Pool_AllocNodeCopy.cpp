@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a copy of a pair at the end of a list and returns it, or null.
 namespace AK {
 namespace MemoryMgr {
 void* Malloc(long in_poolId, unsigned long in_uSize);

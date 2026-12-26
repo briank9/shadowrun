@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a Havok object with one reference that stores one value at offset 0xc (Probably: the type of a shape).
+// NAME: HkObject_ctorTypeValue_00a56e50
 // FUNCTION: 00a56e50
 inline void* operator new(unsigned int, void* p) { return p; }
 struct HkObj {

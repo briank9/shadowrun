@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that sets a switch (code 0x60000), or returns null.
+// NAME: Wwise::ActionSetSwitch_Create
 extern long g_poolId;
 void* __cdecl AkAlloc(unsigned int size, long poolId);
 

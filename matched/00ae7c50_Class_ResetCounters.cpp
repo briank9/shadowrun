@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Builds the triangles of the body that a number of planes enclose; empty when there is none.
+// NAME: hkGeometryUtil_createGeometryFromPlanes
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

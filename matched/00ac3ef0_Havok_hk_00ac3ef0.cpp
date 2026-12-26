@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Takes a listener off a phantom.
+// NAME: hkPhantom_removePhantomListener
 struct Arr {
     int* data;
     int size;

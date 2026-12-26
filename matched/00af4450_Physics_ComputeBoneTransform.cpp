@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the direction and distance between two convex shapes from the stored nearest corners and stores the new ones.
+// NAME: hkPredGskAgent3_sepNormal
 // hkpGskBaseAgent-style separating-normal calculation (hkpGsk on the stack)
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

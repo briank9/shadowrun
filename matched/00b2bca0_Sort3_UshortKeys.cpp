@@ -1,5 +1,7 @@
 // STATUS: MATCH (plain inline swap template under /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sorts the three corner numbers of a triangle.
+// NAME: hkGeomHull_SortTriangleIndices
 typedef unsigned short* Key;
 struct Triple {
     int pad[4];

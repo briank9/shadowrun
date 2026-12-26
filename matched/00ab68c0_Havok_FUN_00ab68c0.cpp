@@ -1,4 +1,6 @@
 // STATUS: MATCH (release is a thiscall member of the sub-object at +0xc (inline Rel passing its own field))
+// DOES: [Physics] Completes a hkPointToPathConstraintData loaded from a file: sets its vtable and its bridge atom; null is allowed.
+// NAME: hkPointToPathConstraintData_FinishLoaded
 // FUNCTION: 00ab68c0
 extern char g_vt_fe9434[];
 struct Sub { char p0[8]; int f8; void Obj_Release_ad3210(int x); void Rel() { Obj_Release_ad3210(f8); } };

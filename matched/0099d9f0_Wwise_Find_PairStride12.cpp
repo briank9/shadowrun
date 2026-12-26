@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Finds an array entry by its key; returns the address of its value, or null.
 struct K { int a, b; bool operator==(const K& o) const { return a == o.a && b == o.b; } };
 struct E { K k; int v; };
 struct It { E* p; It& operator++() { ++p; return *this; } E& operator*() const { return *p; } bool operator!=(const It& o) const { return p != o.p; } };

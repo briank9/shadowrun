@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for a triangle and a sphere: the agent for sphere and triangle with the bodies exchanged.
+// NAME: hkSymmetricSphereTriangleAgent_ctor_00a7e770
 extern char g_vt_fce324[];
 extern char g_vt_fce35c[];
 void __cdecl Havok_SubInit(void* a, void* b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_3934) register-ABI static helper (eax = dividend, ecx = this): this + (x / f_24) * (f_10 + 1)
+// DOES: [Animation] Works out where the data of a frame begins: every block of frames has one additional entry.
+// NAME: Animation_GetFrameAddress_00a408f0
 // The same-file caller below makes cl use the eax/ecx convention for the static helper.
 struct S {
     char pad_0[0x10];

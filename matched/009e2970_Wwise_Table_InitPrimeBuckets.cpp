@@ -1,6 +1,8 @@
 // FUNCTION: 009e2970
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Prepares a group of 8 echo filters and 4 all-pass filters: the delays are prime numbers from tables, scaled to the sample rate, and at least of a given length.
+// NAME: Wwise::ReverbCombs8_Init
 
 #include <string.h>
 

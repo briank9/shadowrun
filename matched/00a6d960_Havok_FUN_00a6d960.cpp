@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Tells whether one hit comes before another (smaller value), for sorting.
+// NAME: HitCompare_IsNearer_00a6d960
 struct BoolWrap { bool b; BoolWrap(bool v) : b(v) {} };
 struct HkF { char pad_0[0x1c]; float v; BoolWrap Less(const HkF* o) const; };
 // FUNCTION: 00a6d960

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads from a network connection until the wanted number of bytes is there or nothing more comes.
+// NAME: hkSocket_ReaderAdapter_read
 struct Socket {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual int read(void* buf, int n);

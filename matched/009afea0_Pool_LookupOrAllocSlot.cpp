@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a sound to the list that belongs to a switch value; returns 0x39 when it is there already and 0x1f for the id -1.
+// NAME: Wwise::SwitchCntr_AddNodeToSwitch
 // FUNCTION: 009afea0
 
 struct U32Array {

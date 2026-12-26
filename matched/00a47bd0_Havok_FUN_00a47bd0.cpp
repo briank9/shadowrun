@@ -1,4 +1,6 @@
 // STATUS: MATCH (hkBool returned via hidden pointer)
+// DOES: [Animation] Checks that all bone numbers of a list lie within the skeleton.
+// NAME: Skeleton_AreIndicesValid_00a47bd0
 struct hkBool { char b; hkBool(bool x) { b = x; } };
 struct Lst_00a47bd0 { int pad_0; short* data; int count; };
 struct Pool_00a47bd0 { char pad_0[0x10]; int limit; };

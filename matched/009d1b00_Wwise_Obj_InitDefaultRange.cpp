@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the DirectSound output: clears its fields.
+// NAME: Wwise::SinkDirectSound_ctor
 extern int g_global;
 
 struct BaseRange {

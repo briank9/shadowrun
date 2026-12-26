@@ -1,6 +1,8 @@
 // FUNCTION: 009e23b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Constructor of the reverb effect: clears its fields.
+// NAME: Wwise::Reverb_ctor
 
 struct Channel {
     float f0, f4, f8, fc;

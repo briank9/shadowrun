@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gets a number of triangles: freed ones first, then new ones.
+// NAME: hkPolytope_TakeFaces
 struct Item { char pad[0x50]; };
 struct PtrArray { Item** data; int size; void Add(Item* x) { data[size] = x; size++; } };
 struct Pool {

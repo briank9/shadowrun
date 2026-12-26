@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Starts a hull that has only one point.
+// NAME: hkGeomHull_InitPoint
 struct __declspec(align(4)) Entry {
     unsigned short value, x, y;
     Entry(unsigned short n) : value(n), x(0), y(0) {}

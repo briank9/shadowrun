@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks the playbacks of a switch container as paused, for one game object or for all, and tells the monitor (code 0x16).
+// NAME: Wwise::SwitchCntr_PausePlaybacks
 // FUNCTION: 009aefc0
 
 struct Vec16 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a file writer and closes its file when it owns it.
+// NAME: hkStdioStreamWriter_dtor
 struct FILE;
 extern "C" __declspec(dllimport) int __cdecl fclose(FILE*);
 struct hkBaseObject { virtual ~hkBaseObject() {} };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Checks an ADPCM format: kind 0x69, one or two channels, 4 bits per sample and a matching block size.
+// NAME: Wwise::ImaAdpcm_IsFormatValid_009d86d0
 struct Msg {
     unsigned short t0;
     unsigned short a2;

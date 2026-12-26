@@ -1,6 +1,7 @@
 // FUNCTION: 0x00a4a8c0
 // SYMBOL: ??0hkOstream@@QAE@PAXHH@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Core] Creates an output stream that writes to a memory buffer or another writer, through a buffer of its own.
 
 typedef void* (__stdcall *FnTlsGetValue)(unsigned long);
 extern unsigned long g_tlsSlot;

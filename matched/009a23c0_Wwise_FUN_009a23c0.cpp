@@ -2,6 +2,8 @@
 // ADDRESS: 0x009a23c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Gives the end mark for walking through a hash table.
+// NAME: AkHashList_End_009a23c0
 
 struct Iter {
     void* a;

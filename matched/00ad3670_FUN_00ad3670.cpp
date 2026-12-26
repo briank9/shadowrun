@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells what a constraint atom that changes others needs: a mark (2) for some kinds, or 0x50 more bytes for others.
+// NAME: hkConstraintAtom_AddModifierInfo
 struct Obj {
     char pad_0[4];
     int x;

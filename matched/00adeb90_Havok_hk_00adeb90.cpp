@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00adeb90
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Copies all points and properties of a contact to another block.
+// NAME: hkContactAtom_CopyContents
 struct Info { int i[8]; };
 struct hkVector4 { float x,y,z,w; __forceinline void operator=(const hkVector4& v) { x=v.x; y=v.y; z=v.z; w=v.w; } };
 struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; 

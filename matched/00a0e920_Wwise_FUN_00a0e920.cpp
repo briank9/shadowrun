@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: J27)
 // FLAGS: /O1 /Gy
+// DOES: [Audio] Creates a tone generator with memory from the given allocator, or returns null.
+// NAME: Wwise::ToneGenerator_Create_00a0e920
 // Wwise factory `p = pool->Malloc(0x150); if (p) return new (p) D(); return 0;` (ctor out of line -> tail jmp).
 struct IAlloc { virtual void* Malloc(unsigned n); };
 inline void* operator new(unsigned, void* p) { return p; }

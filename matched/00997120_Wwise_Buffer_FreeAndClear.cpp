@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array and clears its fields.
 // Wwise::MemoryMgr_FreeSimple: AkArray::Term(): release the item buffer to the default pool, reset, AK_Success.
 namespace AK { namespace MemoryMgr { int Free(int poolId, void* p); } }
 extern int g_DefaultPoolId;                            // DAT_01106dd8

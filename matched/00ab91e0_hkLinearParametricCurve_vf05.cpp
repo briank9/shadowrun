@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Returns 0 (Probably: the start of the path).
+// NAME: hkLinearParametricCurve_getStart_00ab91e0
 namespace Anim {
 struct AnimAimPoseHolderState {
   virtual void vf00(void);

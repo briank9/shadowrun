@@ -1,4 +1,6 @@
 // STATUS: MATCH (UnregisterChild(p) takes the int arg (tail jmp); record local scoped inside the if)
+// DOES: [Physics] Takes an action out of the world, or keeps the order for later while the world is locked.
+// NAME: hkWorld_removeActionImmediatelyOrQueue
 // FUNCTION: 00aa9e30
 struct TypedRecord {
     char type;

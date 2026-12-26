@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the filter value of a triangle from its material, or 0 without a material.
+// NAME: hkExtendedMeshShape_getCollisionFilterInfo
 // FUNCTION: 00a63b20
 struct Base0 {
     int pad[4];

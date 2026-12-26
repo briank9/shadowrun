@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the positioning settings: standard position and directions, no path, no curve.
+// NAME: Wwise::Positioning_ctor
 // FUNCTION: 009c6b30
 
 struct Def16 {

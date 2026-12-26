@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the swapped form of a hkBvTreeStreamAgent and frees its memory if asked to.
+// NAME: hkSymmetricAgent_hkBvTreeStreamAgent_DeletingDestructor_00a75210
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Keeps a hit within the time step for later; warns when the queue is full.
+// NAME: hkContinuousSimulation_addToiEvent
 // Havok hkpContinuousSimulation::addToiEvent.
 struct hkStreamWriter;
 struct hkOstream {

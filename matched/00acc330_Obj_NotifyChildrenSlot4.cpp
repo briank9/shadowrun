@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the contact listeners of a body that a contact really happens.
+// NAME: hkEntityCallbackUtil_fireContactPointConfirmed
 struct Listener {
     virtual void vf00();
     virtual void Notify(void*);

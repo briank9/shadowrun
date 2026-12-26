@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a layer container: switches its layers off and gives them up, then destroys the base part.
+// NAME: Wwise::LayerCntr_dtor
 // FUNCTION: 009b2180 ??1DerivedObj@@QAE@XZ
 
 extern long g_PoolId;

@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound object into the table of all sounds, under the lock.
+// NAME: Wwise::Node_AddToIndex_009aa7f0
 extern char* g_9aa7f0;
 __declspec(dllimport) void __stdcall Lock9aa7f0(void* p);
 __declspec(dllimport) void __stdcall Unlock9aa7f0(void* p);

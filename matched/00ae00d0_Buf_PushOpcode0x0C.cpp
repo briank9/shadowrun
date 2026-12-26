@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: leaves only the turning around one axis free (command 12).
+// NAME: hkConstraintConstructionKit_constrainToAngularDof
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 
 struct IntArray {

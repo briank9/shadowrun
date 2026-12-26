@@ -1,5 +1,7 @@
 // FUNCTION: 00b44650 ??1ObjB44@@QAE@XZ
 // FLAGS: /O2 /Gy /MD
+// DOES: [Animation] Destroys the control of a ragdoll and gives its bodies back.
+// NAME: hkaRagdollRigidBodyController_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

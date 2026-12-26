@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Looks for contacts again after a step that failed, and tells the listeners; checks whether the memory is enough.
+// NAME: hkSimulation_ReCollideAfterFailure
 // hkpSimulation::reCollideAfterStepFailure-style step (Havok 4.5): refilter, collide, out-of-memory check, post-collide callbacks.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

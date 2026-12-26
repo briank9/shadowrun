@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Changes the name of the class of an object by a table of old and new names.
+// NAME: hkVersion_RenameVariantClass
 struct hkVariant;
 struct hkClassMemberAccessor {
   void* m_address;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (getMemberByName(J_(toMem.m_name)) identity join)
+// DOES: [Reflection] Copies all members of an object that have the same name and type in another version of its class, also inside of structures.
+// NAME: hkVersion_CopyMatchingMembers
 // Havok hkVersionUtil-style recursive object copy: copies every member of one hkVariant into the matching member
 // (same name, type, subtype and size) of another.
 #include <string.h>

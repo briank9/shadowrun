@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells the contact listeners of a body about a new contact point.
+// NAME: hkEntityCallbackUtil_fireContactPointAdded
 struct Ow;
 struct Ev { int a, b, c; void* o; };
 struct Ls { virtual void N(Ev*); };

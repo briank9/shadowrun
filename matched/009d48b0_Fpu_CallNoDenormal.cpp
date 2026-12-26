@@ -2,6 +2,7 @@
 // Wwise::Fpu_CallNoDenormal
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Runs a filter with the processor set to treat extremely small numbers as zero.
 
 #include <xmmintrin.h>
 

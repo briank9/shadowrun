@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a bus into the table of buses and prepares its two lists for the lowering of other buses (up to 100 entries each).
+// NAME: Wwise::Bus_AddToIndexAndInit
 // FUNCTION: 009b5330
 
 extern long g_PoolId;

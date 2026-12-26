@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0%
 // FUNCTION: 00abd4d0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the lists of a freely built constraint (commands, values, motors).
+// NAME: hkGenericConstraintScheme_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tls_0195b754;

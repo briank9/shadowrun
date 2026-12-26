@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d29f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the buffer of the pitch step and ends its converter.
+// NAME: Wwise::PitchNode_Term
 
 extern int g_pool;
 int FreeMem(int, void*);

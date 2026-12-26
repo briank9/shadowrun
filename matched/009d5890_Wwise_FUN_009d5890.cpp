@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Sets the source back to its start and its first number of repetitions, unless told to keep the place.
+// NAME: Wwise::SourcePCM_Restart_009d5890
 struct Sub { char pad[0xcc]; unsigned short f_cc; };
 struct S {
     char pad0[0xc];

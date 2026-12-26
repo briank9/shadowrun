@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to a physics system and takes a reference to it.
+// NAME: hkPhysicsSystem_addRigidBody
 void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 struct Ref {
     void IncrementIfFlagged();

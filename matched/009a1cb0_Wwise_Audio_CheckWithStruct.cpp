@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a pair of values under a key in the list of a game object (used by switch containers); returns 1, or 2 on failure.
+// NAME: Wwise::GameObject_SetSwitchValue_009a1cb0
 struct Key { int a; int b; };
 struct Map {
     int FindOrInsert(int param, int a, int b);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Math] Splits a rotation into the turning of an axis and the twist around it, and gives out the angle of the twist.
+// NAME: hkQuaternion_decomposeRestAxis
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     void NormalizeAxis(const float* axis);

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a layer container from bank data: the common settings, its children and its layers.
+// NAME: Wwise::LayerCntr_ReadValues
 // FUNCTION: 009b23e0
 
 struct Item009b23e0 {

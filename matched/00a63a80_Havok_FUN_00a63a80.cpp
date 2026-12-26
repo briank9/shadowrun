@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a number of 4-byte values.
+// NAME: CopyDwords_00a63a80
 // cdecl byte-pointer copy: copies n dwords from src to dst = src + (dst - src), walking src upward.
 // Src is loaded into a local before the n test (the original loads src before jle).
 // FUNCTION: 00a63a80

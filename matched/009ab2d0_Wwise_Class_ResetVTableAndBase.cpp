@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ab2d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a sound: its source, then the base part.
+// NAME: Wwise::Sound_dtor
 
 struct Base {
     virtual ~Base();

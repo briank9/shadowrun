@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Prepares a list: gets the memory for the first nodes from a pool and links them as a reserve; stores the least and largest number of nodes.
 // FUNCTION: 0x00996820
 
 namespace AK {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Changes data of Havok 4.0.0-b1 to version 4.0.0-b2: first takes the motion objects out of the list, then works through its table of changed classes.
+// NAME: hkVersion_400b1_to_400b2_update
 // Havok_ImportKeyedEntries: Havok compat update(): one-time class registration, version context, then
 // hkVersionUtil::updateSingleVersion; on success, a second pass collects new objects appended to the array.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

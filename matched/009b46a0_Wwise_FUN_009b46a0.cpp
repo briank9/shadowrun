@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template vecsize2)
+// DOES: [Audio] Returns the difference between the end and the start of the list of children.
+// NAME: Wwise::Bus_GetChildrenBytes_009b46a0
 struct E { char b[8]; };
 struct S {
     char pad_0[0x68];

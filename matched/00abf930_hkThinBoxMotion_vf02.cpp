@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the mass of a body: stores 1 divided by it.
+// NAME: hkBoxMotion_setMass
 struct hkThinBoxMotion {
     virtual void vf00();
     virtual void vf01();

@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts the order to unload a sound bank into the queue of the bank loader.
 struct UnloadReq {
     int a, b, c, d, e, f, g, h;
 };

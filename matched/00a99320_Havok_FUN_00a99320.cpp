@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Math] Works out the cross product of two vectors.
+// NAME: Float4_Cross_00a99320
 struct V3 { float x, y, z; };
 struct V4 {
   float x, y, z, w;

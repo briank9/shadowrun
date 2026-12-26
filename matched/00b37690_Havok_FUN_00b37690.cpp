@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Math] Works out a random number from 0 to 1 from a start value.
+// NAME: hkRandom_floatFromSeed_00b37690
 extern const double g_b37690_k;
 
 // FUNCTION: 00b37690

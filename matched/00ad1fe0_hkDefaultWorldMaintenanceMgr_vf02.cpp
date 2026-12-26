@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the two time spans for the checks for falling asleep to their start value.
+// NAME: hkDefaultWorldMaintenanceMgr_init
 struct MaintInner {
     int m_pad[4];
     float m_a;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound event and enters it into the table of events.
+// NAME: Wwise::Event_CreateAndRegister
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

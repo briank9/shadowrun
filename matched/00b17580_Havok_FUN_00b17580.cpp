@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After an agent has moved in memory: enters its new address in the lists of both bodies.
+// NAME: hkAgentNnTrack_RelinkEntry_00b17580
 // Havok register-ABI helper (entry in eax): two u16-indexed slot stores into m14/m18 tables.
 // FUNCTION: 00b17580 ?Reg00b17580@@YAXPAUEnt00b17580@@@Z
 struct Slot00b17580 { void* p; int pad; };

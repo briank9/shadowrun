@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of a working array.
+// NAME: hkLocalArray_Create_00b39840
 // Havok_FUN_00b39840 (00b39840)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkWorldLinearCaster and frees its memory if asked to.
+// NAME: hkWorldLinearCaster_DeletingDestructor_00aacd40
 // FUNCTION: 00aacd40
 void Wrap_FreeWithAllocator(void* p);
 

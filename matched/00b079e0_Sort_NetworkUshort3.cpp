@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Writes the numbers of the corners in use to the stored entry, sorted for each shape.
+// NAME: hkGsk_exitToCache
 struct Elem { int pad[3]; unsigned short v; unsigned short pad2; };
 
 struct Out {

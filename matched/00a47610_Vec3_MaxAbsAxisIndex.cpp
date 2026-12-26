@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Returns which of the three axes of a vector has the largest absolute value.
+// NAME: hkVector4_getMajorAxis
 #include <math.h>
 struct __declspec(align(16)) V4 { float v[4]; };
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Looks the value of an enum up by its name, without regard to capitals; returns 0, or 1 when it is missing.
+// NAME: hkClassEnum_getValueOfName
 int String_CompareIgnoreCase(const char* lhs, const char* rhs);
 struct Entry {
     unsigned value;

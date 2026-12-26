@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over all nine settings of the second reverb effect from a block, under the lock.
+// NAME: Wwise::LiteReverbParams_SetBlock
 namespace Wwise {
 
 struct Obj {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Copies a collision input and, when there is one, a block of 0x1008 bytes (Probably: the list of results found so far); the time of the first hit starts at the largest number.
+// NAME: hkProcessCollisionOutput_CopyWithBuffer_00a869a0
 // FUNCTION: 00a869a0
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 struct Xf { char p[0x20]; Xf() {} void set(const Xf& o); };

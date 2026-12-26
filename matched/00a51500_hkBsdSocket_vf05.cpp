@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Network] Sends bytes over a network connection; it is closed after an error, unless it only could not send yet.
+// NAME: hkBsdSocket_write
 // FUNCTION: 00a51500
 extern "C" int __stdcall sockSend(int s, void* buf, int len, int flags);
 extern "C" int __stdcall getSockErr();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Changes the stored times of the agent after a jump in time (the source holds only a call).
+// NAME: hkConvexListAgent_warpTime
 // hkConvexListAgent::vf09 (00a85240)
 extern "C" void __cdecl f_af6700(void* p, float a, float b, int c);
 struct hkConvexListAgent {

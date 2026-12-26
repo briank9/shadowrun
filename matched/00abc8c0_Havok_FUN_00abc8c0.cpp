@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a freely built constraint with an empty list of commands.
+// NAME: hkGenericConstraintData_ctor_00abc8c0
 typedef unsigned short WORD;
 struct hkReferencedObject { virtual ~hkReferencedObject(); WORD m_mem; WORD m_ref; __forceinline hkReferencedObject() : m_ref(1) {} };
 struct __declspec(novtable) hkConstraintData : hkReferencedObject { int m_userData; __forceinline hkConstraintData() : m_userData(0) {} virtual void w1(); };

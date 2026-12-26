@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the length of the tone in milliseconds.
+// NAME: Wwise::ToneGenerator_GetDuration_00a0e0b0
 struct Obj {
     int f0;
     unsigned int f4;

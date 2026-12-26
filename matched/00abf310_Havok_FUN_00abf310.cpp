@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: volatile here only steers the order of loads and stores; not proven to be in the original.
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Constructor of a constraint that breaks: wraps another constraint, breaks at 10, and asks it for its sizes.
+// NAME: hkBreakableConstraintData_ctor_00abf310
 #include <intrin.h>
 struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool(const hkBool& o) { m_bool = o.m_bool; } };
 struct ConstraintInfo { int m_maxSizeOfSchema; int m_sizeOfSolverResults; };

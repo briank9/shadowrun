@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the listeners of the world and of all its bodies that an island has fallen asleep.
+// NAME: hkWorldCallbackUtil_fireIslandDeactivated
 // hkWorldCallbackUtil::fireIslandActivated-style: world listeners, then per-entity listeners.
 
 template <class T> struct hkArray {

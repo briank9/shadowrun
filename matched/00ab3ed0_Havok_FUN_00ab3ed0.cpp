@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Fills the atoms of a pulley constraint with their kinds.
+// NAME: hkPulleyConstraintData_InitAtoms_00ab3ed0
 // FUNCTION: 00ab3ed0
 struct Hdr00ab3ed0 {
     short a4;

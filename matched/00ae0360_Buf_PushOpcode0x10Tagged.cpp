@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: limits the movement along an axis (command 16).
+// NAME: hkConstraintConstructionKit_setLinearLimit
 // hkpConstraintConstructionKit-style: command 0x10 + axis, hkVector4(x,y,0,0) parameter, scheme info update
 struct hkArrayUtil {
     static void __cdecl _reserveMore(void* array, int elemSize);   // 0xa4dc60

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the results and lets the solver work on the constraints built so far, those of low and of high priority.
+// NAME: hkSolver_SolveBatch
 extern "C" void __cdecl hk_00bf6bb0(int a, int b, int c, int d);
 
 struct Foo_ad39f0 {

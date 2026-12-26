@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Physics] Notes the end of the present frame: current time plus a time step.
+// NAME: hkSimulation_SetFrameTimeMarker_00ac4800
 struct S {
     char pad_0[0x10];
     float f_10;

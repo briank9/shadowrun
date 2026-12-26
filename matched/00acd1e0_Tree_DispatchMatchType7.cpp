@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After a body changed between fixed and movable: moves its contact agents to the island where they belong now.
+// NAME: hkWorldOperationUtil_moveAgentsOfFixedEntity
 struct Shape { char pad[0x90]; int owner; char pad2[0xa8 - 0x94]; char type; };
 struct Body { char pad[0x10]; signed char shapeOffset; };
 struct Entry { int key; Body* body; };

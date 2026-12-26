@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b3020
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells whether this sound object or one above it has the given id.
+// NAME: Wwise::Node_IsInsideId
 
 struct Node {
     int pad[3];

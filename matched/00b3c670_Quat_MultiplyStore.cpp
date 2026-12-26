@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a vector by a quaternion.
+// NAME: hkVector4_setRotatedDirQuat
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

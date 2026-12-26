@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the tolerances for building convex hulls with their usual values.
+// NAME: hkGeomConvexHullTolerances_ctor_00ae8310
 struct Cfg { bool on; float f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c, f30; Cfg(); };
 // FUNCTION: 00ae8310
 Cfg::Cfg() {

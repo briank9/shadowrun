@@ -1,6 +1,8 @@
 // STATUS: pending
 // FUNCTION: 00a68a80
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Reports the shape and its inner shape to the memory statistics.
+// NAME: hkConvexTranslateShape_calcStatistics
 extern const char g_name[];
 extern const char g_child[];
 struct hkStatisticsCollector {

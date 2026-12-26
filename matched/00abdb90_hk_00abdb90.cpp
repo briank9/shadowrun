@@ -1,6 +1,8 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), clone(a, b), priority is an 8-bit enum class
 // FUNCTION: 00abdb90
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a copy of a constraint for two other bodies, with the same data.
+// NAME: hkConstraintInstance_clone
 extern "C" unsigned long g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct hkThreadMemory {

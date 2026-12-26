@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Fills a matrix with three rows.
+// NAME: hkMatrix3_setRows
 struct Mat43 {
   float m[12];
   void Set(const float* a, const float* b, const float* c);

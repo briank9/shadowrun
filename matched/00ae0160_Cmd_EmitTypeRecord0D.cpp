@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: holds all turning (command 13).
+// NAME: hkConstraintConstructionKit_constrainAllAngularDof
 struct Array {
     int* data;
     int size, flags;

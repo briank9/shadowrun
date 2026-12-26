@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns the pointer the vcall returned)
+// DOES: [Physics] Calls a function of a stored object and keeps the yes/no answer (Probably: whether a triangle may be removed).
+// NAME: hkMoppModifier_CallVirtual_00b36c00
 // FUNCTION: 00b36c00
 typedef unsigned char* (__thiscall *GetFn)(void* self, int* p, int v, int w);
 struct Sub { void* vt; };

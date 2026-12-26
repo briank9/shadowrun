@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a phantom that it was added to the world, then removes empty entries.
+// NAME: hkPhantom_firePhantomAdded
 // FUNCTION: 00ac3e70
 struct ItemBase {
   virtual void vf0();

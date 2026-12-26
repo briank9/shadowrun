@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over all seven settings of the limiter from a block, under the lock.
+// NAME: Wwise::PeakLimiterParams_SetBlock
 struct Record {
     int f0;
     int f4;

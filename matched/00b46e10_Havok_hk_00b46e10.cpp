@@ -1,4 +1,6 @@
 // STATUS: MATCH (48B struct loop copying m_28 to m_2c/m_24)
+// DOES: [Files] Fills two places in the section heads of an older Havok file from a third one.
+// NAME: hkPackfile_UpgradeSectionHeaders_00b46e10
 // FUNCTION: 00b46e10
 struct S_00b46e10 {
     int pad[9];

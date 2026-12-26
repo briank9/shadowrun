@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009db9b0
 // STATUS: MATCH
+// DOES: [Audio] Tells whether a stream is started and not yet at its end.
+// NAME: Wwise::AutoStream_IsRunning_009db9b0
 
 struct Obj {
     unsigned char pad0[0x88];

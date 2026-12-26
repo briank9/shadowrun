@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets one of the motors of a ragdoll joint; takes a reference to the new one and gives the old one back.
+// NAME: hkRagdollConstraintData_setMotor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

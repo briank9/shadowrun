@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Works out how deep a body may sink into others: 20 percent of its smallest half size, at most 0.1.
+// NAME: hkRigidBody_CalcAllowedPenetration
 // FUNCTION: 00ab27e0 ?hk_00ab27e0@@YIXPBMPAUOut@@@Z
 struct Out {
     unsigned char pad[0x20];

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Multiplies the channels of a buffer by a volume that glides to its goal.
+// NAME: Wwise::EQ_ApplyGainRamp
 // FUNCTION: 009f5b70
 
 struct AudioBuf009f5b70 {

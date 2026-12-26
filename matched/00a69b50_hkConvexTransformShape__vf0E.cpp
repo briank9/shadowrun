@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Gives out the middle of the inner shape after its transform.
+// NAME: hkConvexTransformShape_getCentre
 // FUNCTION: 00a69b50 ?vf0E@hkConvexTransformShape@@UBEXPAUVec4@@@Z
 struct Vec4 {
     float x, y, z, w;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting made of a few bits in a random or sequence container and forgets what was played.
+// NAME: Wwise::RanSeqCntr_SetMode_009ade90
 struct Obj {
     char pad[0xe4];
     unsigned int lo : 4;

@@ -1,6 +1,8 @@
 // STATUS: MATCH (COMPILER 1310 + Tn(arg->f34) fixes push scheduling)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a game parameter to the value of this action, for the game object.
+// NAME: Wwise::ActionSetGameValue_Execute_009c2730
 template<class T> inline T Tn(T x) { return x ? x : x; }
 struct Arg {
   char pad[0x34];

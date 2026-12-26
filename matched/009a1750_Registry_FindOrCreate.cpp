@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds a game object by its number, or creates and enters it and tells the monitor.
+// NAME: Wwise::RegistryMgr_RegisterObject
 // FUNCTION: 0x009a1750
 
 enum AKRESULT {

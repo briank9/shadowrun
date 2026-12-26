@@ -1,6 +1,8 @@
 // COMPILER: RTM
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets a limited hinge from the transforms of both bodies, a point and an axis.
+// NAME: hkLimitedHingeConstraintData_setInWorldSpace
 // hkLimitedHingeConstraintData::setInWorldSpace(bodyA, bodyB, pivot, axis)
 #include <math.h>
 typedef float hkReal;

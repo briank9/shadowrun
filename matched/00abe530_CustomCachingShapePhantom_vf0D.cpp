@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Has the stored agents of all bodies near the phantom look for the closest points.
+// NAME: hkCachingShapePhantom_getClosestPoints
 struct Context { int words[5]; };
 struct World { char pad[0x68]; Context *context; };
 struct Listener {

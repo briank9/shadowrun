@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Looks in the list of agents of a body for another one and returns a value of the agent, or 0.
+// NAME: hkEntity_FindConstraintWith_00ac2370
 struct Obj { char pad_0[0xc]; int f; };
 struct Ent { Obj* obj; int id; };
 struct Holder {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (virtual __thiscall v2 instead of __stdcall function pointer)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00a8dda0
 struct Desc { unsigned p; unsigned n; int cnt; };
 struct Obj {
     virtual int v0();

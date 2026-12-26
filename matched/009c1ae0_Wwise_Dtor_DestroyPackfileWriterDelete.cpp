@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys a sound action with a list of exceptions and frees its memory if asked to.
+// NAME: Wwise::ActionExcept_DeletingDestructor
 // Wwise::BinaryPackfileWriter_Dtor: scalar deleting destructor: empty virtual dtor over an out-of-line base dtor,
 // class-level sized operator delete (p, 0x44).
 struct Base {

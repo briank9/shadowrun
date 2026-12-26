@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Working loop of a thread of the simulation: takes orders from the queue and carries them out until none is left.
+// NAME: hkMultiThreadedSimulation_processJobs
 // Havok hkMultiThreadedSimulation job loop: fetches a job from the queue at this+0x180, allocates the
 // per-thread structure from hkThreadMemory row 9, dispatches on the job type until a job reports done.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

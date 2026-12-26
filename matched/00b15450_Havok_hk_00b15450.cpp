@@ -1,6 +1,8 @@
 // FUNCTION: 00b15450 ?init@hkpGskCache@@QAEXPBVhkpConvexShape@@0ABVhkTransform@@@Z
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills the stored nearest corners of two convex shapes with a first guess: the corners that point towards the other shape.
+// NAME: hkGskCache_init
 
 typedef float hkReal;
 typedef unsigned short hkUint16;

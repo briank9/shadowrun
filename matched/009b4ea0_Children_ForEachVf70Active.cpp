@@ -1,6 +1,8 @@
 // FUNCTION: 0x009b4ea0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes four values on to all children that are playing (virtual function at 0x70).
+// NAME: Wwise::Bus_PassFourValuesB
 
 struct Child {
     virtual void v00();

@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Text] Assigns a text object to another one: both share the memory from then on.
+// NAME: hkString_Assign_00a50980
 // Ref-counted buffer assignment: take a reference on the source buffer, drop the old one (destroy at zero), store the new pointer, return this.
 struct Hdr {
   int a0;

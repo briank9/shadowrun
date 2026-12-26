@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Starts a time step for several threads: sets the times, tells the listeners and puts all islands in the queue.
+// NAME: hkMultiThreadedSimulation_stepBeginSt
 // hkpMultiThreadedSimulation::stepBeginSt(hkReal physicsDeltaTime) (Havok)
 // Timer stamps + hkStepInfo start temp share one union (slot 0x18); six unused const float& refs before setMul4r fix the first setMul4 x87 order.
 #include <intrin.h>

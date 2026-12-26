@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Gives out the memory and limits for solving an exact hit: a stack block and up to 1000 bodies, constraints and so on.
+// NAME: hkDefaultToiResourceMgr_beginToiAndSetupResources
 struct hkThreadMemory {
     virtual void vf00();
     virtual void vf04();

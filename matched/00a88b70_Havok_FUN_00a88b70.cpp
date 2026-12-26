@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the function that creates the agent for two shape types; there is a second table for agents without contact points.
+// NAME: hkCollisionDispatcher_getCreationFunction_00a88b70
 struct Tbl { char pad_[0x994]; int ent[1]; 
     int Lookup(int a, int b, int c) const; };
 // FUNCTION: 00a88b70

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a11110
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Constructor of the silence source: clears its fields, plays once.
+// NAME: Wwise::Silence_ctor_00a11110
 
 struct Obj {
     virtual void v0();

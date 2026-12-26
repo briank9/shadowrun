@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes finished voices from all buses, and destroys the buses that have nothing left to play.
+// NAME: Wwise::LEngine_RemoveFinishedBuses
 
 struct PoolEntry {
     char pad0[0x0c];

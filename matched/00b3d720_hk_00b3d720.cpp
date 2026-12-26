@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Blends two rotations along the shortest arc; for nearly equal ones in a straight line.
+// NAME: hkQuaternion_setSlerp
 #include <cmath>
 
 extern "C" float __cdecl Math_SafeAcos(float x);

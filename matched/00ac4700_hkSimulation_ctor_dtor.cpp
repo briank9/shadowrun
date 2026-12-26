@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, 0.0001f + m_c in body)
 // FUNCTION: 00ac4700
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the simulation of a world: time 0, no step done yet.
+// NAME: hkSimulation_ctor
 struct hkReferencedObject {
     virtual void dummy();
     unsigned short m_size;

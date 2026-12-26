@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets position and rotation of a body; while the world is locked the order is kept for later.
+// NAME: hkRigidBody_setPositionAndRotationQueued
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

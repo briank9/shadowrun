@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects the sleeping bodies of the world and tells whether there are any (from its use: for storing the world as physics systems).
+// NAME: hkWorld_CollectInactiveBodies
 template <class T> struct hkArray {
     T* m_data;
     int m_size;

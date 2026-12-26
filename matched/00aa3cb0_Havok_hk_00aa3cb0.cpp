@@ -1,6 +1,8 @@
 // FUNCTION: 00aa3cb0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the whole motion state: transform, movement during the step, sizes and damping.
+// NAME: hkMotionState_ctorCopy
 
 struct Mat4 {
     char d[0x40];

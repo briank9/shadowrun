@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a spring motor without strength, with forces up to 1000000.
+// NAME: hkSpringDamperConstraintMotor_ctor_00ab1a10
 extern char Unl6894_vt[];
 
 struct Unl6894_FObj {

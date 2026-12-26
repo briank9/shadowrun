@@ -1,4 +1,6 @@
 // STATUS: MATCH (message struct is {byte type; int obj}, byte at offset 0)
+// DOES: [Physics] Has a body marked as not at rest, or keeps the order for later while the world has several threads at work.
+// NAME: hkEntity_RegisterActiveOrQueue_00ac2840
 // FUNCTION: 00ac2840
 struct hkMsgU2 {
 

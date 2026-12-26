@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect of a bus off or on in the mixer; for the bus of the environment effects also in the environment manager.
+// NAME: Wwise::Bus_NotifyBypass_009b3d80
 struct SE;
 extern SE* g_se_main;
 struct Other { char pad_0[0x30]; char b30; };

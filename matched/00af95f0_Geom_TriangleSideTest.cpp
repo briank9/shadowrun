@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether a point lies over a triangle or outside which edges, with values worked out in advance.
+// NAME: hkCollideTriangleUtil_pointTriangleSide_00af95f0
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

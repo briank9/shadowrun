@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkPrismaticConstraintData that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkPrismaticConstraintData_ctorFinish_00ab4c30
 extern char g_ref_0_0;
 struct S {
     void* f_0;

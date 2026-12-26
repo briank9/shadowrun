@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes a switch value with its list of sounds from a switch container; always returns 1.
+// NAME: Wwise::SwitchCntr_RemoveSwitch_009b0f30
 // FUNCTION: 009b0f30
 
 extern long g_PoolId;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses the function that mixes one channel (the LFE) into the output, by the number of speakers, and runs it.
+// NAME: Wwise::Mixer_SetupMono
 // COMPILER: 1310
 // FUNCTION: 009d0520 ?SetupCallbacks@Decoder@@QAEXPAUFmt@@PAUOut@@@Z
 struct Fmt {

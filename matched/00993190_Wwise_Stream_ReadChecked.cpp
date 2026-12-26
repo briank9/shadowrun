@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads an exact number of bytes from a bank; returns the error 0x38 when fewer came.
 struct Stream {
     int ReadBytes(void* buf, int size, int* read);
     int ReadChecked(void* buf, int size);

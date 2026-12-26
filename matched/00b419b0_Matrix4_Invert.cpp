@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMatrix3::invertSymmetric (stock Havok FPU form, hkSimdReal struct, hkReal dinv). Unused const hkReal& refs + a per-site setCross1 copy for r1 fix the x87 operand order (random sink, 3 of 200 matched).
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the reverse of a symmetric 3x3 matrix; a too small determinant is raised.
+// NAME: hkMatrix3_invertSymmetric
 typedef float hkReal;
 static double g_hkMinDet = 1.6940658945086007e-21;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a sound source play a file given by its id: frees the old data and stores id and format.
+// NAME: Wwise::Source_SetFileId
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

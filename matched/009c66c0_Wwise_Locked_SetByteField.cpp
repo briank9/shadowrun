@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores a switch (offset 0xc) of the positioning settings, under the lock of the 3D settings.
+// NAME: Wwise::Positioning_SetByte0C
 // Wwise::Locked_SetByteField: set the byte at +0xc under the global critical section; AK_Success.
 struct CRITICAL_SECTION_ { int v[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);

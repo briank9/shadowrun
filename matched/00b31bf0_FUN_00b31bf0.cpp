@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the convex hull of sorted points: splits them into halves, builds both hulls and joins them; tries again when points had to be left out.
+// NAME: hkGeomHull_BuildRecursive
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

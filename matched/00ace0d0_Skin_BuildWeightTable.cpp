@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// DOES: [Physics] Counts the constraints of every group of a split island and marks groups that are too small to be on their own.
+// NAME: hkIslandSplit_JoinSmallGroups
 // Havok island splitting (not a skin weight table): sums the constraints of every union-find group, marks groups that
 // hold an entity with a deactivation class <= 5, then folds small groups together up to the minimum island size.
 // Static helper of its .cpp file like 00acdf40: hence the dummy caller at the end.

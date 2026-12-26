@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Enters the new box of a phantom in the search structure and handles all bodies that came near or left; while the world is locked the order is kept for later.
+// NAME: hkPhantom_updateBroadPhase
 // Havok hkpPhantom::updateBroadPhase
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

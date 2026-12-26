@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the values of a sound state from bank data: volume, LFE volume, pitch, low-pass and how each is meant.
+// NAME: Wwise::State_ReadValues
 // FUNCTION: 0x009aaee0
 
 enum AKRESULT {

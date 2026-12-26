@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Takes the joints and bodies of a ragdoll out of the world.
+// NAME: hkaRagdollInstance_removeFromWorld
 struct Target;
 struct Result {
     char value;

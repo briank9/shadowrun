@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives up the objects a bank has created; an event stays, but its actions that belong to this bank are removed.
+// NAME: Wwise::Bank_ReleaseItems
 // FUNCTION: 0x00997600
 
 extern "C" {

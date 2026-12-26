@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sorts whole numbers with a compare function (quicksort).
+// NAME: hkSort_QuickInts_00b33cd0
 struct Less { bool operator()(int a, int b) const { return a < b; } };
 
 template <typename T, typename L>

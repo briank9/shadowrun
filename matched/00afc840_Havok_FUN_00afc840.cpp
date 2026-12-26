@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps k in its register.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets bits for a pair of features in a mask unless they are set.
+// NAME: hkBoxBoxManifold_SetBit_00afc840
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

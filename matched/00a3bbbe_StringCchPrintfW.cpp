@@ -1,6 +1,7 @@
 // STATUS: MATCH (/O1 /Gy /hotpatch)
 // FUNCTION: 00a3bbbe
 // FLAGS: /O1 /Gy /hotpatch
+// DOES: [Text] Builds a wide text by a format and further values in a buffer of limited size; sizes above 0x7fffffff are refused.
 #include <stdarg.h>
 typedef long HRESULT;
 typedef wchar_t* STRSAFE_LPWSTR;

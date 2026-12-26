@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Writes silence of a given length into the DirectSound buffer.
+// NAME: Wwise::SinkDirectSound_WriteSilentFrames
 // FUNCTION: 009d25a0
 
 #include <string.h>

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Clears all bits of a list and stores their number.
 #include <string.h>
 #pragma intrinsic(memset)
 struct S {

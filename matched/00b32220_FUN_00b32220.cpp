@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the convex hull of a number of points as a mesh with corners, by the wanted mode.
+// NAME: hkGeomConvexHullBuilder_buildConvexHull
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;
 

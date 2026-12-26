@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a copy of the phantom with its properties and listeners, without agents.
+// NAME: hkCachingShapePhantom_clone
 // FUNCTION: 00abed60 ?vf09@CustomCachingShapePhantom@Havok@@QAEPAXXZ
 
 typedef unsigned long DWORD;

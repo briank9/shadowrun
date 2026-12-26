@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the other one of two stored bodies.
+// NAME: hkConstraint_GetOtherEntity_00adf7c0
 // HkXor3: f8 ^ f4 ^ a.
 struct HkXor3 {
   int f0;

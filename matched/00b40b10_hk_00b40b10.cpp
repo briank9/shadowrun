@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Puts a body at a new place at once: start and end of its movement become the same.
+// NAME: hkSweptTransformUtil_warpTo
 // Havok hkSweptTransformUtil::warpTo(transform, motionState); types from 00b40c50.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

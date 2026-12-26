@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies the edges of a hull that stay after joining and corrects the numbers they use.
+// NAME: hkGeomHull_CopyKeptEdges
 // hkArray remap: copy elements of type 1/2 into dst, build an old->new index map, then remap the copied indices.
 struct hkArrayUtil {
   static void _reserve(void* array, int numElem, int sizeElem);

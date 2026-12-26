@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sends a ray through all bodies near the box phantom and keeps the nearest hit.
+// NAME: hkAabbPhantom_castRay
 
 #include <intrin.h>
 template<class T> inline T J_(T x) { return x ? x : x; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkMultiThreadLock: sets the lock to free.
+// NAME: hkVersion_MultiThreadLock_Reset
 // Serialize_ThreadLockFields (Havok versioning): resets threadId/lockBitStack/lockCount of the
 // new object when all three members exist.
 struct Node { char* base; void* cls; };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the place in a PCM sound forward without playing; goes back to the start of the loop at the end, or returns 0x11 when the sound is over.
+// NAME: Wwise::SourcePCM_SkipFrames_009d5810
 
 struct Ring {
     char pad0[0x20];

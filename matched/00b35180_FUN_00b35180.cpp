@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a Mopp tree has any triangle in a turned box.
+// NAME: hkMoppEarlyExitObb_queryObb
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 
 struct Query {

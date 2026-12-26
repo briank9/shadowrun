@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two 3 by 3 matrices.
 // FUNCTION: 009c7810
 
 void __cdecl Wwise_Mat3_Multiply(const float* A, const float* B, float* C) {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c8270
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Multiplies the volumes of all speakers by a factor.
+// NAME: SpeakerVolumes_Scale_009c8270
 
 struct Vec6 {
     float v[6];

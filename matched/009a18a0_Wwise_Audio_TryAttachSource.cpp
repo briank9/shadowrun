@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a registered game object a new position; returns 2 when the object is unknown.
+// NAME: Wwise::RegistryMgr_SetPosition
 struct Item {
     void Set(int a, int b);
 };

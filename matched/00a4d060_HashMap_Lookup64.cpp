@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value stored under an 8-byte key, or a given other value when it is missing.
+// NAME: hkPointerMap64_GetWithDefault
 struct HashTable {
   unsigned __int64* entries;
   int count;

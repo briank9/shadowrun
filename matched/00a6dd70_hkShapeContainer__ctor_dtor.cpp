@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a6dd70
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Constructor of a shape collection with a type; welding is not switched off.
+// NAME: hkShapeCollection_ctor
 struct hkBaseObject {
     virtual ~hkBaseObject();
 };

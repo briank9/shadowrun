@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the play list of a random or sequence container, forgets what was played and frees its lists.
+// NAME: Wwise::RanSeqCntr_Term
 struct Sub {
     virtual void v0();
     virtual void v1();

@@ -1,6 +1,8 @@
 // FUNCTION: 0x009acaa0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls the same notice function for all children of a container.
+// NAME: Wwise::ParentNode_NotifyChildren
 
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

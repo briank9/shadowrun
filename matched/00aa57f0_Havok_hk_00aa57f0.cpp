@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (58/58 bytes) agent=g7
 // FUNCTION: 0x00aa57f0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the memory that the largest island needs for the solver.
+// NAME: hkSimulation_GetMaxSolverMemory
 struct Elem_aa57f0 {
     char pad0[0xc];
     int m_c;

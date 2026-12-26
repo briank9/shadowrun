@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Memory] Fills a buffer with zeros.
 struct S {
     char pad0[0xc];
     unsigned char* buf;

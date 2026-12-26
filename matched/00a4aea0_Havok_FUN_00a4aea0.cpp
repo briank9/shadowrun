@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Core] Starts a thread with a function and a value; returns whether that failed.
+// NAME: hkThread_StartThread_00a4aea0
 extern "C" __declspec(dllimport) void* __stdcall Hk_Imp_198b14c(void*, void*, void*, void*, void*, void*);
 struct Hk4aea0 {
     void* p0;             // +0x00

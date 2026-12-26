@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00aa44a0)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Passes a time step on to the simulation of the world.
+// NAME: hkWorld_CallSimulationStepA_00aa4460
 struct Target {
   void Advance(float dt);
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Reflection] Sets a class member to 0 when the class has it.
+// NAME: hkVersion_ClearMember_00aa0ba0
 struct hkBool { char m_bool; hkBool() {} operator bool() const { return m_bool != 0; } };
 struct hkClassMemberAccessor {
     void* m_address; const void* m_member;

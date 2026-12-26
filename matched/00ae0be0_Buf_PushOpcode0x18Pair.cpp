@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: adds a call to a changing object with a value (command 24).
+// NAME: hkConstraintConstructionKit_addModifier_00ae0be0
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 
 struct IntArray {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkConvexTranslateShape loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkConvexTranslateShape_FinishLoaded_00a68ea0
 extern char g_ref_0;
 extern char g_ref_14;
 struct T {

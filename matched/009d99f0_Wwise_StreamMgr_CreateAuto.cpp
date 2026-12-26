@@ -1,6 +1,8 @@
 // FUNCTION: 009d99f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a file by its name as a stream that fills its buffers by itself, with speed and priority (0 to 100); errors go to the monitor.
+// NAME: Wwise::StreamMgr_CreateAutoByName_009d99f0
 
 void __cdecl LogError(int code);
 

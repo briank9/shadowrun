@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the values that a sound object keeps for one game object.
+// NAME: Wwise::ObjectData_ctor
 // FUNCTION: 009c6140
 struct Base0 { virtual void v0() = 0; };
 struct Z { int z[9]; Z() { z[0]=0;z[1]=0;z[2]=0;z[3]=0;z[4]=0;z[5]=0;z[6]=0;z[7]=0;z[8]=0; } };

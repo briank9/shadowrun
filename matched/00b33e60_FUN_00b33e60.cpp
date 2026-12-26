@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Starts a hull from three points: a triangle, or a line when they lie in one line.
+// NAME: hkGeomHull_InitTriangle
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

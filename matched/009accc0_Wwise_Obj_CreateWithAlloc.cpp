@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a random or sequence container with the given id and prepares it, or returns null.
+// NAME: Wwise::RanSeqCntr_Create
 extern int g_pool;
 void* AkMalloc(int size, int pool);
 struct Obj {

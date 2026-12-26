@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the last mixing step for 1, 2, 6 or 8 speakers: buffer sizes, normal volume and memory.
+// NAME: Wwise::FinalMix_Init
 // FUNCTION: 009d0740
 
 #include <string.h>

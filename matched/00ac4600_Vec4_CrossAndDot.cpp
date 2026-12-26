@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two rotations.
+// NAME: hkQuaternion_setMul
 struct hkVector4 {
   float v[4];
   float& operator()(int i) { return v[i]; }

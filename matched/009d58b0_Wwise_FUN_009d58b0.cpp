@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how long a PCM sound with its repetitions is, in milliseconds; 0 for an endless one.
+// NAME: Wwise::SourcePCM_GetDuration_009d58b0
 namespace Wwise {
 
 struct StreamFmt {

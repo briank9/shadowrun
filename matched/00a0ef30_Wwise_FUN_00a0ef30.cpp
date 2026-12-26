@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Puts one sample through a filter of second order and keeps the last two in- and outputs.
+// NAME: Wwise::Biquad_ProcessSample_00a0ef30
 
 struct Biquad {
     float b0;

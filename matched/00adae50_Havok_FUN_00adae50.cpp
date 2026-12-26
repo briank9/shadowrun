@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// NAME: Havok_FUN_00adae50
+// DOES: [Physics] Work for a thread of the simulation: builds the solver data for a part of the constraints (StBuildJac).
+// NAME: hkMt_BuildJacobiansJob
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

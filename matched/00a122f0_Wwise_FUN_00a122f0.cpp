@@ -1,5 +1,7 @@
 // FUNCTION: 00a122f0
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Fills the delay lines of the limiter with zeros and clears the measured levels.
+// NAME: Wwise::PeakLimiter_Reset_00a122f0
 // COMPILER: 1310
 
 #include <string.h>

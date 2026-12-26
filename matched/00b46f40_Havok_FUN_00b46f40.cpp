@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the address of the class name of the main object of a Havok file, or 0.
+// NAME: hkBinaryPackfileReader_getContentsClass_00b46f40
 // Havok: thiscall; returns 0 when either field of the pool at +0x18 is negative, else the virtual call
 // through the object's vtable slot 12 with (a, b).
 struct Mgr46 {

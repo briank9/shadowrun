@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the contact between two capsules: nearest points of both middle lines, the direction and the distance; tells when they are too far apart.
+// NAME: hkCollideCapsuleUtil_closestPointCapsVsCaps
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

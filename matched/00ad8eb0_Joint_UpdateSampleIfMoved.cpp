@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Counts the steps of a body and tells at every fourth and sixteenth one whether it has moved less than the limits since the last check.
+// NAME: hkRigidMotionUtil_checkDeactivation
 typedef float hkReal;
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;

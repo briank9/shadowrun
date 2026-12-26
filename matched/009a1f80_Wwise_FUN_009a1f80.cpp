@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Tells whether two pairs of values are equal.
+// NAME: Pair_Equals_009a1f80
 // FUNCTION: 0x009a1f80
 
 struct WwisePair_009a1f80 {

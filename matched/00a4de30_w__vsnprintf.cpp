@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Text] Builds a text by a format in a buffer of limited size.
+// NAME: hkString_snprintf
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, unsigned int count, const char* format, char* argptr);
 
 // FUNCTION: 00a4de30

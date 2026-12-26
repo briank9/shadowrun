@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds a third corner to the simplex: looks in two directions at right angles to the present edge.
+// NAME: hkPenetration_AddThirdVertex_00b380b0
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 typedef float hkReal;

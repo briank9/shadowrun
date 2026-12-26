@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkp3AxisSweep::updateNodesAfterDelete-style node shift: each node coordinate gets -1 per removed end point (lo/hi) below it.
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] After an object was removed from the sorted axes: lowers the places of all entries behind its two borders.
+// NAME: hkBpNode_updateAfterDelete
 typedef unsigned short BpInt;
 struct __declspec(align(16)) BpNode {
     BpInt min_y, min_z, max_y, max_z, min_x, max_x;

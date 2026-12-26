@@ -1,6 +1,8 @@
 // FUNCTION: 0x0098bcc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting of an environment effect; fails when the environments do not exist.
+// NAME: Wwise::SoundEngine_SetEnvironmentEffectParam
 
 struct Mgr {
     int Func(int, int, int, int);

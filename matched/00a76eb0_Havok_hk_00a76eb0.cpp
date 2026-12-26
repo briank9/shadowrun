@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a76eb0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Stores the normal of a contact point with its distance as the fourth part.
+// NAME: hkContactPoint_setNormalAndDistance
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct Vec4 {

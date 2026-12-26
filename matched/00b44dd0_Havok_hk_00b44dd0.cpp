@@ -1,6 +1,8 @@
 // STATUS: MATCH - file-static function, vector in esi; by-value getters in lengthSquared3, the square root goes through a double, each branch has its own mul4
 // FUNCTION: 00b44dd0
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Keeps the length of a vector between two limits and returns how it compares with the lower one.
+// NAME: hkVector4_clampLengthRatio_00b44dd0
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 static __forceinline float hkSqrt(float r) { return (float)sqrt(r); }

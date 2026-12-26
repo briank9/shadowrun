@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H35)
+// DOES: [Physics] Completes a hkShapeContainer loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkShapeContainer_FinishLoaded_00a63210
 // placement-new factory `if (p) new (p) D();` of a Havok shape (hkReferencedObject refcount 1 + a second
 // polymorphic base at +0x10).
 inline void* operator new(unsigned, void* p) { return p; }

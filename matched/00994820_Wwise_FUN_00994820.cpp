@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Adds a pair of bytes to a list with room for 32 (two arrays side by side).
+// NAME: BytePairList_Add_00994820
 // Thiscall push: writes two bytes into two 32-entry arrays at the current index, then increments the index.
 struct PushPair {
     int n;

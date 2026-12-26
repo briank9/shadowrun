@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the contact manager that an agent ends and then destroys the agent.
+// NAME: hkWorldAgentUtil_removeAgentAndFire
 struct D {
     virtual void s0();
     virtual void s1();

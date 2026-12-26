@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates the motion object for a kind of motion in the given memory, with mass, inertia, middle and largest speeds.
+// NAME: hkRigidBody_createMotion
 // hkRigidBody_createMotion (stock Havok hkRigidBody.cpp): placement new per motion type.
 typedef float hkReal;
 

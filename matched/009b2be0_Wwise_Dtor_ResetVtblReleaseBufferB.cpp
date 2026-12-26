@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys a sound container (vtable 0x00f63de0) and frees its memory if asked to.
+// NAME: Wwise::ActorMixer_DeletingDestructorB
 // Wwise::Dtor_ResetVtblReleaseBufferA: scalar deleting destructor of a 0xac-byte class with two vptrs (0, 0x1c):
 // own vptrs, out-of-line base dtor, sized class operator delete (cdecl free(p, size)).
 void AkFree(void* p, unsigned int size);

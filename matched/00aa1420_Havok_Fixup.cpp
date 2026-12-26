@@ -1,6 +1,8 @@
 // FUNCTION: 00aa1420
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Changes data of Havok 3.0.0 to version 3.1.0: enters the new classes once, corrects the type of one member and works through its table of changed classes.
+// NAME: hkVersion_300_to_310_update
 
 struct Entry {
     int f0;

@@ -2,6 +2,8 @@
 // Wwise_FUN_009c4a70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a random 2-byte whole number between two limits.
+// NAME: Wwise::Random_InRangeShort_009c4a70
 
 extern "C" __declspec(dllimport) int __cdecl rand();
 

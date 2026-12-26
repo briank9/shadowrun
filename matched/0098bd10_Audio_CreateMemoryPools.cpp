@@ -1,5 +1,6 @@
 // FUNCTION: 0098bd10
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the three memory pools of the sound engine, "Default", "Lists" and "AudioLib", if they do not exist yet; returns 1, or 2 on failure.
 // COMPILER: 1310
 
 namespace AK {

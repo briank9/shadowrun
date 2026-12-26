@@ -1,5 +1,7 @@
 // STATUS: MATCH (same template as 00a5a3b0: aligned local, 4-byte Flag by value, return field_0)
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Creates an empty collision filter on the stack and returns its vtable, for the class table.
+// NAME: hkGroupFilter_GetVtable
 struct Flag { int v; };
 struct hkShapeCollectionFilter {
   int field_0;

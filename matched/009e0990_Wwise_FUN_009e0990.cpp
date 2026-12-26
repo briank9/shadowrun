@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Creates a delay effect with memory from the given allocator, or returns null.
+// NAME: Wwise::Delay_Create_009e0990
 struct Allocator { virtual void* Alloc(unsigned size); };
 struct Elem { float v[4]; int a; int b; Elem() { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; a = 0; b = 0; } };
 struct Obj {

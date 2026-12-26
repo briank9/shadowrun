@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok flags + flags member inside Unl6894_Arr2::Push0() keeps inner in esi, 49/49B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Building a free constraint: writes the end of the list (command 0).
+// NAME: hkConstraintConstructionKit_end_00ae0c80
 void __cdecl Unl6894_Grow(void* arr, int n);
 struct Unl6894_Arr2 {
     int* data;

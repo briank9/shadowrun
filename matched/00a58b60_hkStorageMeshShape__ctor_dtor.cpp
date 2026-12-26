@@ -1,5 +1,7 @@
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Completes a hkStorageMeshShape loaded from a file: points every part of the mesh to its stored corners, indices and materials.
+// NAME: hkStorageMeshShape_ctorFinish
 // FUNCTION: 00a58b60 ??0hkStorageMeshShape@@QAE@H@Z
 extern char g_00fcd264[];
 extern char g_00fcd284[];

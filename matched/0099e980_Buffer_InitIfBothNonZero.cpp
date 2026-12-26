@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099e980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a sound path its points and lists; returns 0x1f without points.
+// NAME: Wwise::PathMgr_SetPathData
 
 namespace Wwise {
 

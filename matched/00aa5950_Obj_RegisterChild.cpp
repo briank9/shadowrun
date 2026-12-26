@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a phantom to the world, enters it in the search structure and tells the listeners; while the world is locked the order is kept for later.
+// NAME: hkWorld_addPhantom
 struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int elemSize); };
 template<class T> struct hkArray {
     T* m_data; int m_size; int m_capacityAndFlags;

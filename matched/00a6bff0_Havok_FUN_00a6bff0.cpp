@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Stores the half size of a box; the fourth part is the smallest of the three.
+// NAME: hkBoxShape_setHalfExtents_00a6bff0
 // FUNCTION: 00a6bff0
 struct hkVector4 { float x, y, z, w; __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 static __forceinline float Min1(const float& a, const float& b) { return a < b ? a : b; }

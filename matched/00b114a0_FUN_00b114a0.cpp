@@ -1,6 +1,8 @@
 // STATUS: MATCH (x87 commutative operand order was decided by the PARAMETER DECLARATION ORDER of this static helper: b0, b1, a, c, r)
 // Static Havok helper with register args (esi=a, eax=r, edi=c), never called directly in the exe; Caller() below exists only to get the register convention.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how fast the turning of two bodies can bring their surfaces together along a direction.
+// NAME: hk4dGsk_CalcAngularProjection_00b114a0
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (real Havok FPU bodies: addMul4(getMassInv(), imp) with local scalar copy, setSub4, setCross, addMul4(m_inertiaAndMassInv, crossWs))
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body a push at a point: changes its speed and its turning.
+// NAME: hkSphereMotion_applyPointImpulse
 // hkpSphereMotion::applyPointImpulse (00ab1e70), real Havok 5.1 FPU bodies
 typedef float hkReal;
 typedef float hkSimdReal;

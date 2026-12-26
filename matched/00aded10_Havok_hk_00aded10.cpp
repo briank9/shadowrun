@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes a contact point with its properties and moves the later ones forward.
+// NAME: hkContactAtom_RemoveAt
 // FUNCTION: 00aded10
 struct V4 { float x, y, z, w; __forceinline void operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
 struct FloatElem32d { V4 p, n; __forceinline void copyFrom(const FloatElem32d& o) { p = o.p; n = o.n; } };

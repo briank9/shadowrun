@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds an entry by its key and returns its value, or 0.
+// NAME: Table_FindValueByKey_00aa0700
 // static register-ABI lookup: linear scan of 8-byte {key,val} entries, returns val of the matching index or 0
 // (the caller in this file gives the static function its register convention)
 struct Ent { int key; int val; };

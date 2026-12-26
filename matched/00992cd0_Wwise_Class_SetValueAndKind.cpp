@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the speed and the priority (0 to 100) for loading banks; returns 0x1f for values that are not allowed.
+// NAME: Wwise::BankReader_SetIOSettings
 struct Obj {
     char pad[0x20];
     float val;

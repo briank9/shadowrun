@@ -1,6 +1,8 @@
 // FUNCTION: 009c20f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect off or on, or back to normal, for one sound or for all (action codes 0x70010 to 0x80012), except for those on its list.
+// NAME: Wwise::ActionBypass_Execute
 
 extern long g_Pool2;
 

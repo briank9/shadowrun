@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Debug] Destroys the error reporter with its table and its array.
+// NAME: hkDefaultError_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

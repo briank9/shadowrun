@@ -1,6 +1,8 @@
 // FUNCTION: 009b3c10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an action for a bus and all its children, except for those on a list.
+// NAME: Wwise::Bus_ExecuteActionExcept_009b3c10
 
 struct ActionParams {
     int f0;

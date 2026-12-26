@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a text object with its known length to an output stream.
+// NAME: hkOstream_WriteStringObject
 struct Inner {
     virtual void s0();
     virtual void s1();

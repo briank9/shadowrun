@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Gives the positioning of a sound object a new path with its points; returns 2 when it has no positioning.
+// NAME: Wwise::Node_SetPath
 struct Sub { int InitBuffers(int a, int b, int c, int d); };
 struct S {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

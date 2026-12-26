@@ -1,5 +1,7 @@
 // FUNCTION: 0x00aadbe0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Reports the phantom and its list of near bodies to the memory statistics.
+// NAME: hkSimpleShapePhantom_calcStatistics
 struct Stream {
     virtual void v0();
     virtual void Begin(const char* name, int type, void* obj);

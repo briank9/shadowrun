@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Work for a thread of the simulation: splits an island that is marked for it.
+// NAME: hkMt_SplitIslandJob
 // FUNCTION: 0x00ada600
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

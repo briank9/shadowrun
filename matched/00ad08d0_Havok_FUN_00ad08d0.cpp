@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Puts a body with a larger number at the first place of its island and the old first one in its place.
+// NAME: hkIsland_SwapFirstEntity_00ad08d0
 // cdecl: if e->cnt != 0 and e->key > top->key, swap e into arr[0] and top into arr[cnt]
 struct Node { char pad_0[0x20]; unsigned short cnt; char pad_22[0x2e]; int key; };
 struct Mgr { char pad_0[0x28]; Node** arr; };

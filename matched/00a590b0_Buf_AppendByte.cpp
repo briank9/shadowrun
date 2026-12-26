@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends one byte to an array.
+// NAME: hkArray_PushBackByte
 // FUNCTION: 00a590b0
 struct Buf {
     unsigned char* data;

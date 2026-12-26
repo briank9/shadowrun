@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Reports a triangle shape to the memory statistics.
+// NAME: hkTriangleShape_calcStatistics
 // hkSphereShape::vf01: calcStatistics(collector): beginObject("hkSphereShape", 1, this); endObject().
 extern const char g_hkSphereShapeName[];              // "hkSphereShape" (0xfcb088)
 struct hkStatisticsCollector {

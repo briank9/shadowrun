@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the stored times of all agents in the blocks of an island after a jump in time.
+// NAME: hkWorldAgentUtil_warpTimeOfIsland
 struct RangeSet {
     char pad[0x5c];
     int lastBytes;

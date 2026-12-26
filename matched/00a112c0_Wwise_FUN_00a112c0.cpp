@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a112c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Math] Works out the decimal logarithm of a number quickly from its bits, with a short series.
+// NAME: Math_FastLog10_00a112c0
 
 union FloatInt {
     float f;

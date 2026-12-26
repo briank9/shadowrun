@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys an action that plays a sound and goes on with others: signs off from its two fades, gives up the path and the continuation list.
+// NAME: Wwise::PlayAndContinue_dtor
 // FUNCTION: 0x009a8cb0
 
 struct Mgr1 {

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends all playbacks of a switch container.
+// NAME: Wwise::SwitchCntr_EndAllPlaybacks_009af660
 // FUNCTION: 0x009af660
 
 struct ListNode_009af660 {

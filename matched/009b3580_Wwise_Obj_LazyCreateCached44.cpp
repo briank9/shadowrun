@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b3580
 // STATUS: 100.0%
+// DOES: [Audio] Returns the changeable settings of a bus, created the first time.
+// NAME: Wwise::Bus_GetOrCreateSettings
 extern int g_poolId;
 extern void* AkMalloc(unsigned int size, int poolId);
 struct Mgr {

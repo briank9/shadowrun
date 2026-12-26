@@ -1,5 +1,7 @@
 // STATUS: MATCH (hkBool returned via hidden pointer)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Tells whether all values of a bone pose are real numbers.
+// NAME: hkQsTransform_isOk_00b3e440
 struct hkBool { char b; hkBool(bool x) { b = x; } };
 struct Float12 {
     float v[12];

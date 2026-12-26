@@ -1,5 +1,7 @@
 // FUNCTION: 00a11380
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Multiplies all channels of a buffer by the output volume.
+// NAME: Wwise::PeakLimiter_ApplyGain
 // COMPILER: 1310
 
 struct AudioBuf {

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys all input devices and the stream manager itself, then its memory pool.
+// NAME: Wwise::StreamMgr_Destroy
 extern long g_poolId; // 0x0110c818
 namespace AK { namespace MemoryMgr {
     bool __cdecl IsInitialized();      // 0x009d8d00

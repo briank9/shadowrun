@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters the functions for shapes with a search tree in the table of the collision dispatcher.
+// NAME: hkBvTreeAgent3_registerAgent3
 typedef void (*Callback)();
 struct __declspec(align(16)) AgentFuncs {
   Callback create, destroy;

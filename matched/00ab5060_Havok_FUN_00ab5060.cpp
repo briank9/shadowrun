@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Fills a record of numbers from two others: some are copied, some multiplied by the second or third value of the other one. Probably: the settings of a constraint for the solver.
+// NAME: hkConstraint_FillSolverRecord_00ab5060
 // Havok block copy: d[0..4] = a-derived values scaled by b, c[7] = b[2]*a[0].
 // Register-convention callee (d in ecx, b in edx, the pair p on the stack as two pointers).
 // The pair-by-value parameter is what makes cl pass a and c on the stack (a 3-register form was 0%).

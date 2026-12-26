@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds a wide name in the name table of a bank by its hash number and returns the id, or -1.
 // FUNCTION: 0x009934f0
 
 #include <string.h>

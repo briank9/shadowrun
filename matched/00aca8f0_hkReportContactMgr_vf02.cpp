@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// DOES: [Physics] Reports a new contact point with the speed at which the bodies meet there.
+// NAME: hkReportContactMgr_addContactPoint
 // FUNCTION: 00aca8f0
 
 struct __declspec(align(16)) hkVector4 {

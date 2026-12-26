@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a hkConvexListShape (type 0x11) from a list of convex shapes; keeps a stored box.
+// NAME: hkConvexListShape_ctor
 typedef unsigned short WORD;
 struct hkReferencedObject { virtual ~hkReferencedObject(); WORD m_mem; WORD m_ref; __forceinline hkReferencedObject() : m_ref(1) {} };
 struct __declspec(novtable) hkShape : hkReferencedObject { int m_userData; int m_type; __forceinline hkShape(int t) : m_userData(0), m_type(t) {} virtual void s1(); };

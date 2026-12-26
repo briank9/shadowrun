@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills an order of the kind 6 (Probably: solve a whole island) with the places of all solver data.
+// NAME: hkIntegrateJob_ctorSolveIsland_00addca0
 struct SrcA_addca0 {
     unsigned short x0;
     unsigned short x2;

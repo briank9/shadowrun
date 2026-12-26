@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b3f50
 // STATUS: MATCH
+// DOES: [Audio] Returns the first bus on the way up that has an effect of its own.
+// NAME: Wwise::Bus_FindEffectOwner_009b3f50
 
 struct Obj;
 extern Obj* g_singleton;

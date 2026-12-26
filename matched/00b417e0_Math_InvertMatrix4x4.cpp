@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the reverse of a 3x3 matrix; fails when it has none.
+// NAME: hkMatrix3_invert
 #include <math.h>
 typedef float hkReal;
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };

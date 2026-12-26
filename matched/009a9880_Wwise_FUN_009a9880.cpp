@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I12)
+// DOES: [Audio] Takes a sound action out of the table of actions, under the lock.
+// NAME: Wwise::Action_RemoveFromIndex_009a9880
 // Wwise: lock the manager's section at g_mgr+0x1cc, call a member of the object after it with m_c, unlock;
 // m_c is read into a local before the lock (cl keeps it in edi).
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

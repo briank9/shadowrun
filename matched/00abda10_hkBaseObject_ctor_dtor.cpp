@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a constraint and gives the references to both bodies and its data back.
+// NAME: hkConstraintInstance_dtor
 struct RO { virtual ~RO(); unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} inline void Rem() { if (sz) { if (--rc == 0) delete this; } } };
 struct En { void Rm(); };
 struct B : RO { ~B() {} };

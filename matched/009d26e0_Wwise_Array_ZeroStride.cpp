@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d26e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the first samples of all channels to zero.
+// NAME: Wwise::AudioBuffer_ZeroFrames
 
 struct Buf {
     unsigned int* pData;

@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the list of markers of a source and their texts, and clears its fields.
+// NAME: Wwise::SourceBank_FreeMarkers
 
 extern long g_pool;
 int __cdecl AK_Free(long pool, void* p);

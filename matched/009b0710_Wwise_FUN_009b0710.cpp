@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise_FUN_009b0710
+// DOES: [Audio] Sets the second switch in the settings of a child of a switch container; adds settings when there are none yet.
+// NAME: Wwise::SwitchCntr_SetNodeByte1_009b0710
 struct MapVal { unsigned char b0; unsigned char b1; int m_4; int m_8; int m_c; };
 struct MapNode { MapNode* pNext; unsigned long key; MapVal val; };
 struct MapList {

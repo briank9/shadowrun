@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00992680
 // STATUS: MATCH
+// DOES: [Audio] Frees the memory of a buffer, if there is any, and clears its address.
 
 int __cdecl Free(long poolId, void* pMem);
 

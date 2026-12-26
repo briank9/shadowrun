@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells by its filter value whether a ray may hit a body.
+// NAME: hkGroupFilter_isCollisionEnabledRay
 struct Body_gf {
     char pad[0x1c];
     unsigned int f1c;

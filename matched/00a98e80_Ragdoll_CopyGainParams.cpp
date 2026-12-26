@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkbFootIkModifier: copies the gains into the new part for gains.
+// NAME: hkVersion_FootIkModifier_Gains
 // Havok versioning patch: copies the gain reals from the old object's members into the new "gains" struct.
 class hkClass;
 class hkClassMember {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Receives the present value of the fade that lowers a bus, tells the bus the difference, and at the end lets it check whether the lowering is over.
+// NAME: Wwise::DuckItem_OnFadeValue
 // Wwise: thiscall Fn(unused, float x, bool flag) ret 0xc. Stores x - old field as float temp, sets the field to x,
 // optionally resets the sub object and zeroes +8, then passes the temp's bits to sub->Apply(d, 0, 0).
 struct Sub { void Reset(); void Apply(int d, int a, int b); };

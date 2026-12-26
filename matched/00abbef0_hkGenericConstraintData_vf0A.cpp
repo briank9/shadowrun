@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells the solver how much data a freely built constraint needs, from its stored sizes.
+// NAME: hkGenericConstraintData_getConstraintInfo
 
 struct OutInfo {
     unsigned int m_00;

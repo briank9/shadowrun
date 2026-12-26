@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkLimitedForceConstraintMotor and frees its memory if asked to.
+// NAME: hkLimitedForceConstraintMotor_DeletingDestructor_00ab07d0
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the switch containers in a continuation list that this playback is over, and empties the list.
+// NAME: Wwise::ContinuationList_Clear
 // FUNCTION: 009a9a80
 
 extern long g_DefaultPoolId;

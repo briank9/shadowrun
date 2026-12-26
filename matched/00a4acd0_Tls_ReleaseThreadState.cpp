@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Frees the buffer and the time measurement record of this thread.
+// NAME: hkMonitorStream_QuitThread
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long slot, void* value);
 extern unsigned long g_heapSlot, g_threadSlot;

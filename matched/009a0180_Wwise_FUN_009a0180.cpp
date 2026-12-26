@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a0180
 // STATUS: MATCH
+// DOES: [Containers] Adds a value at the end of an array; returns its place, or null when the room is used up.
+// NAME: AkArray_AddValueNoGrow_009a0180
 
 struct Array {
     unsigned int cap;

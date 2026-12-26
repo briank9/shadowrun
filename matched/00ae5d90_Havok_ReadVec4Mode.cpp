@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Looks for the smallest ball around a set of points; calls itself for points that lie outside of the ball so far.
+// NAME: hkGeometryUtil_MinSphereRecursive
 #include <math.h>
 struct hkSimdReal {
   float r;

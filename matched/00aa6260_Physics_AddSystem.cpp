@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Packs the content of the world into physics systems: one for the active objects and one for the sleeping ones.
+// NAME: hkWorld_getWorldAsSystems
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (return data + K * count++ (post-increment in the expression))
+// DOES: [Containers] Makes room for one more 0x38-byte entry at the end of an array and returns its place.
+// NAME: hkArray_ExpandOne_0x38
 struct Pool;
 void __cdecl Buffer_GrowDoubleCopy(Pool* p, int size);
 

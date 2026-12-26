@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Inserts a number of 20-byte entries in an array.
+// NAME: hkArray_InsertAt20
 // Havok hkArray<T>::insertAt(index, const T* p, numtoinsert), 20-byte T.
 struct Elem20 { int d[5]; };
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int elemSize); };

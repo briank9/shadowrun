@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Destroys a network connection and closes its socket.
+// NAME: hkBsdSocket_dtor
 extern "C" void __stdcall closesocket_wrap(int s);
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

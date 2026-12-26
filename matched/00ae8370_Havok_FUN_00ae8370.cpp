@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of an array with n entries of 16 bytes.
+// NAME: hkArray_ctorSize16_00ae8370
 extern void* Unl6894_gHeap;
 __declspec(dllimport) void* __stdcall Unl6894_GetHeap(void* h);
 

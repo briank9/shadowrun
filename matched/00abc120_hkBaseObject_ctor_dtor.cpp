@@ -1,5 +1,7 @@
 // FUNCTION: 0x00abc120
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a freely built constraint and gives its motors back.
+// NAME: hkGenericConstraintData_dtor
 extern void* g_baseVtbl;
 extern void* g_derivedVtbl;
 struct hkRefObj {

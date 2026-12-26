@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sends the list of active voices to the sound monitor if somebody listens to this kind of message (0x1000000).
+// NAME: Wwise::Monitor_SendVoicesIfWanted_009a7260
 struct GlobalA {
     char pad[0xa8];
     unsigned int flags;

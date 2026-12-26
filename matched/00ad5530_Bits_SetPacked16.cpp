@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores a new number in a packed 2-byte entry: two 7-bit numbers and a count of 0 or 1.
+// NAME: hkDeactivationIndex_SetPacked
 struct Bits {
   char pad_0[0xa];
   void SetPacked16(int idx, int p2);

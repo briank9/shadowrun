@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends a 4-byte value to an array whose size and capacity take 2 bytes each.
+// NAME: hkSmallArray_PushBack
 // Array_PushBackIndex16: hkArray with 16-bit size/capacity: pushBack of a 4-byte element (grow when full).
 struct hkArrayUtil { static void _reserveMore_00bd95e0(void* array, int elemSize); };
 struct hkSmallArray {

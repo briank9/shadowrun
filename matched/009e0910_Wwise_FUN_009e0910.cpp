@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Constructor of the delay effect: clears its fields.
+// NAME: Wwise::Delay_ctor_009e0910
 
 struct Sub24 {
     float f00;

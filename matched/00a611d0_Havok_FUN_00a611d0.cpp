@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Copies a number of 8-byte entries, last one first.
+// NAME: Copy8Backwards_00a611d0
 struct E8 { int lo; int hi; };
 
 // FUNCTION: 00a611d0

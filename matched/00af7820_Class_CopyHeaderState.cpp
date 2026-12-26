@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Copies a record field by field.
+// NAME: CopyRecord_00af7820
 struct HeaderState {
     float f0;
     float f1;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the contact listeners of a body about its present contact points.
+// NAME: hkEntityCallbackUtil_fireContactProcess
 struct Listener {
     virtual void nv00(); virtual void nv01(); virtual void vf00();
     virtual void Notify(void*);

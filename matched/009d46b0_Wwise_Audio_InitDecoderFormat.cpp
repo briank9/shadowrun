@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the change of pitch and sample rate: the ratio to 48000 per second and the function for one or two channels; returns 2 for other channel numbers.
+// NAME: Wwise::Resampler_Init
 
 typedef void (__cdecl* DecodeFn)();
 void __cdecl Audio_InterpolateSamples();

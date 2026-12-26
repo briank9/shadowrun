@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Goes through a Mopp tree along the first branch and gives out a triangle; the others are skipped.
+// NAME: hkMoppFindFirst_queryRecursive_00b36550
 // Notes: sister of matched/00b361b0 / 00b368b0 (same Havok MOPP VM file): 8-byte Query, PROPERTY8 join
 // J_((unsigned)pc[-1]), TERM32 split hi/c3/c4 form, separate key variable with key = cmd - 0x30.
 template<class T> inline T J_(T x) { return x ? x : x; }

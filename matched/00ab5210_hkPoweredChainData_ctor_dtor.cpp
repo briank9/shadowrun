@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Creates an empty hkPoweredChainData on the stack and returns its vtable, for the class table.
+// NAME: hkPoweredChainData_GetVtable_00ab5210
 struct RefBase {
     unsigned short flags;
     unsigned short ref;

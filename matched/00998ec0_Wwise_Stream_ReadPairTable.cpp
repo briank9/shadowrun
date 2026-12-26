@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the name tables of a bank: for each one a number and a size, then the block of names, which the bank keeps.
+// NAME: Wwise::BankMgr_ReadNameTables_00998ec0
 // FUNCTION: 00998ec0
 
 namespace AK {

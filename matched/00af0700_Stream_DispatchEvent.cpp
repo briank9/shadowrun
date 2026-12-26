@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tests a ray against one triangle of a mesh: asks the filter and hands the hit to the result or to a collector.
+// NAME: hkMoppRay_addHit
 // Havok ray-cast query collector: cast the ray against one child shape of a shape container.
 struct hkBool {
   char m_bool;

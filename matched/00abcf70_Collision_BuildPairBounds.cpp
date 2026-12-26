@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: limits the twist between two pairs of axes.
+// NAME: hkGenericConstraintData_BuildTwistLimit
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

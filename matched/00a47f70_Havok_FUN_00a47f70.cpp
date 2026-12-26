@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a47f70
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Animation] Blends two poses for the listed bones only, with one common weight.
+// NAME: Pose_BlendListed_00a47f70
 struct Elem {
     char m_pad[0x30];
 };

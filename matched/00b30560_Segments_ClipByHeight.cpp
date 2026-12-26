@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] While joining two hulls: compares edges with nearly the same angle more exactly and keeps the best.
+// NAME: hkGeomHull_MergeNearlyEqual_00b30560
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

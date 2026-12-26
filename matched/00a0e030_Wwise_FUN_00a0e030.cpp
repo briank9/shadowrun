@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Fills a buffer with the next samples of the tone, up to its planned length; returns 0x11 at the end, else 0x2d.
+// NAME: Wwise::ToneGenerator_Execute_00a0e030
 
 #include <xmmintrin.h>
 

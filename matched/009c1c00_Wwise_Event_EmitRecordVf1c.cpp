@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends an action for "all" to the main bus, with its fade time (with the random part) and curve.
+// NAME: Wwise::Action_ApplyToMasterBus
 // FUNCTION: 009c1c00
 struct EventRecord {
     int a;

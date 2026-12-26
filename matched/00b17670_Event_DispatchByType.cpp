@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the stored times of an agent after a jump in time.
+// NAME: hkAgentNnMachine_WarpTimeOfAgent
 extern const float g_minusOne;
 struct Ev;
 typedef void (*Handler)(Ev*, void*, float, float, void**);

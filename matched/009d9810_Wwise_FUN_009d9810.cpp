@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a file by its name as a stream for reading or writing on demand, on the device that belongs to it; errors go to the monitor.
+// NAME: Wwise::StreamMgr_CreateStdByName_009d9810
 // FUNCTION: 009d9810
 
 extern void __cdecl LogError(int code);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (extern vtable symbol instead of literal vptr)
+// DOES: [Core] Creates an output stream that writes to a file, through the global file system object.
+// NAME: hkOstream_OpenFile_00a4a830
 extern char g_hk_vt_fca5a0;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct HkFactory { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual int vf3(int); };

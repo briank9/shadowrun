@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkDefaultStreambufFactory: sets its vtable and one reference.
+// NAME: hkDefaultStreambufFactory_ctor_00a4b6e0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

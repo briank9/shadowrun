@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the reverse of a transform.
+// NAME: hkTransform_setInverse_00af7d10
 struct hkVector4 { float x, y, z, w; };
 struct hkTransform {
     hkVector4 columns[4];

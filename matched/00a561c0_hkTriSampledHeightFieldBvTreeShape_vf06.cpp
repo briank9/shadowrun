@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the box around the shape it contains.
+// NAME: hkTriSampledHeightFieldBvTreeShape_getAabb
 struct Child {
     virtual void vf00();
     virtual void vf01();

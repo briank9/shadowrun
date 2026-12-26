@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ac1370
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a box phantom: frees its list of near bodies, then the base part.
+// NAME: hkAabbPhantom_dtor
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

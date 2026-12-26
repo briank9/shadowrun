@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the contact manager that only reports contacts of two bodies and does not act on them.
+// NAME: hkReportContactMgr_ctor_00aca890
 // Havok-style pair ctor (int c, const HkA* b, const HkA* a): header words, vptr 0xfe9bcc, min of two 16-bit fields at +0x6a.
 extern void* vt_0xfe9bcc;
 struct HkA { char pad0[0x6a]; unsigned short w6a; };

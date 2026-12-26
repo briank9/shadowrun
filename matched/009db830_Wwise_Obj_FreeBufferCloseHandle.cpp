@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Closes the file of a stream, frees its buffer and closes its event object.
+// NAME: Wwise::AutoStream_Term
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
 namespace AK {

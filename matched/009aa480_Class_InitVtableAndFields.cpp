@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor: base part with the id, and three empty fields.
+// NAME: Wwise::SoundObject_ctor_009aa480
 struct Base {
     int pad[3];
     Base(int a);

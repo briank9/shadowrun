@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the way two bodies move in a time span: the span times their factor times their speed.
+// NAME: hk4dGsk_CalcMotions_00b113b0
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     inline void setMul4(const float& s, const hkVector4& v) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: sets an axis for movement in the first body (command 3).
+// NAME: hkConstraintConstructionKit_setLinearDofA
 // Queue_PushTypedEntry: appends the tag 3 and the type to the int stream, appends the 16-byte value to the
 // value array, marks the type as used and returns the value's index.
 void __cdecl Buffer_GrowDoubleCopy(void* self, int elemSize);   // 0xa4dc60

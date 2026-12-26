@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for two spheres, without a contact point.
+// NAME: hkSphereSphereAgent_ctor_00a80e10
 // FUNCTION: 00a80e10
 struct hkDelta {
     short pad4;

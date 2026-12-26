@@ -2,6 +2,8 @@
 // Wwise::Rand_RangeFloat
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a random number between two limits.
+// NAME: Wwise::Random_InRangeFloat
 
 extern "C" __declspec(dllimport) int __cdecl rand();
 

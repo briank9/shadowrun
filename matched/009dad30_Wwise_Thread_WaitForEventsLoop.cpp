@@ -2,6 +2,8 @@
 // FUNCTION: 009dad30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Thread function of an input device: passes on to its waiting loop and returns 1 or 0.
+// NAME: Wwise::IOThread_WaitForWork
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForMultipleObjects(unsigned long n, const void* const* handles, int bAll, unsigned long ms);
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void Pump(); int pad_4; void* h1; void* h2; int pad[3]; unsigned long timeout; void* h0; };
 struct HS { void* h[3]; __forceinline HS(void* a, void* b, void* c) { h[0] = a; h[1] = b; h[2] = c; } };

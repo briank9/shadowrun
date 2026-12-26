@@ -1,5 +1,7 @@
 // STATUS: MATCH (static noinline Quat_Set in same file for esi register ABI)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the quaternion of a rotation matrix and brings it to length 1.
+// NAME: hkQuaternion_setAndNormalize
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

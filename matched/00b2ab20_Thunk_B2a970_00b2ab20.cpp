@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves and scales points so that their box becomes a unit box, and gives out the factors for the way back.
+// NAME: hkGeomHull_NormalizePoints
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;

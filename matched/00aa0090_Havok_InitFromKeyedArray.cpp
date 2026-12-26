@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Prepares the change from Havok 4.0.0-b1: a table of all objects and the list of motions.
+// NAME: hkVersion_MotionContext_ctor
 struct Pair {
     unsigned key, value;
 };

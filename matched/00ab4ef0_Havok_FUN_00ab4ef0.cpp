@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the 2-bit state of a motor in the working memory of a chain.
+// NAME: hkPoweredChain_ClearMotorState_00ab4ef0
 struct A190 { char p[0x1c]; int r; };
 struct B190 { char p[0x1c]; char* tab; };
 struct Obj190 {

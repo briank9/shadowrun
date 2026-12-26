@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a body out of the list of a physics system: gives the reference back and puts the last entry in its place.
+// NAME: hkPhysicsSystem_removeRigidBody
 struct Elem { void Release(); };
 struct ArrayObj {
   char pad_0[8];

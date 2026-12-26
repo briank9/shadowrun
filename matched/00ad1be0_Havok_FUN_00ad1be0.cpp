@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Picks one of two islands: the one with a number, the first when both or none have one.
+// NAME: hkIsland_PickRegistered_00ad1be0
 // register-ABI static (eax/ecx args); the in-file caller Use_00ad1be0 gives it the register convention.
 struct Slot_00ad1be0 { char pad_0[0x20]; unsigned short id; };
 

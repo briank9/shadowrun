@@ -1,5 +1,7 @@
 // FUNCTION: 00a6b470
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Asks all filters of the list whether two bodies may touch each other; all must agree.
+// NAME: hkCollisionFilterList_isCollisionEnabled_00a6b470
 
 struct hkBool {
     char m_bool;

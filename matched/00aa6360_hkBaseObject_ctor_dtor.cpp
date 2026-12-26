@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the world: takes out all phantoms, bodies and islands and frees all its parts.
+// NAME: hkWorld_dtor
 // hkWorld::~hkWorld (Havok 4.5 hkpWorld destructor): removes phantoms/entities/islands, releases the
 // world's sub-objects, frees small blocks on the hkThreadMemory free lists, then the member hkArray dtors.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

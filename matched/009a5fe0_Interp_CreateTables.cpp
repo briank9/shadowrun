@@ -1,6 +1,8 @@
 // FUNCTION: 009a5fe0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the memory pool "Interpolation Table" and the tables for the curve shapes; three of them only when asked for.
+// NAME: Wwise::CurveTables_Create
 
 typedef unsigned short wchar_t;
 

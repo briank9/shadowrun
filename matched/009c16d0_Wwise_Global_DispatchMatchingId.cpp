@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes the settings of an environment effect follow the game parameters given in the list of the environment manager.
+// NAME: Wwise::Environment_SubscribeEffect
 
 struct DispatchMgr {
     int Call9a5a20(void* a1, int f04, int f0c, int f08, int f18, int f10, int f14, int z1, int z2);

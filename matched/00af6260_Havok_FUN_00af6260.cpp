@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills the record with the functions for shapes with a search tree.
+// NAME: hkBvTreeAgent3_initAgentFunctions
 extern char Vtbl_00af4fd0[];
 extern char Vtbl_00af5a70[];
 extern char Vtbl_00af4fb0[];

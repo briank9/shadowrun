@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the constraint from a point in each body and a path.
+// NAME: hkPointToPathConstraintData_setInBodySpace
 // hkPointToPathConstraintData::setInBodySpace-style: swap refcounted path, identity transforms, set pivots (x87)
 
 struct hkVector4 {

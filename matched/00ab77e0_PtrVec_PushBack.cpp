@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a phantom to a physics system and takes a reference to it.
+// NAME: hkPhysicsSystem_addPhantom
 void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 struct Ref {
     void IncrementIfFlagged();

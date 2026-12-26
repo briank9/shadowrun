@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Replaces the block of a contact by one of half the size when it is at most half full.
+// NAME: hkContactAtom_OptimizeCapacity
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long g_tlsIdx;
 struct Block {

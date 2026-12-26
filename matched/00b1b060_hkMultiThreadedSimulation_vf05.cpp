@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b1b060
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH
+// DOES: [Physics] Runs a step and, at the end of a frame, tells all listeners of the world.
+// NAME: hkContinuousSimulation_stepBegin
 
 #include <intrin.h>
 

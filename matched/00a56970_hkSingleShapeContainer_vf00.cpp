@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a container for one shape and gives the reference to the shape back.
+// NAME: hkSingleShapeContainer_dtor_00a56970
 struct RefObj {
     virtual void dtor(int flags);
     short m_memSizeAndFlags;

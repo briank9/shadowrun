@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: friction while turning around an axis.
+// NAME: hkGenericConstraintData_BuildAngFriction
 struct Vector { float x, y, z, w; };
 struct Entry { float a, b; };
 struct Params { Vector vectors[11]; char pad[8]; int count; };

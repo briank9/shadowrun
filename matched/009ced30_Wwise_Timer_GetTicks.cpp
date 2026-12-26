@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes the present clock value for a plug-in, to measure its computing time.
+// NAME: Wwise::PluginStats_StartTimer
 extern "C" __declspec(dllimport) void __stdcall QueryPerformanceCounter(void* lpCriticalSection);
 
 struct TimerItem {

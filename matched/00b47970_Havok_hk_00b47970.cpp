@@ -1,6 +1,8 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), second parameter is the caller's header buffer
 // FUNCTION: 0x00b47970
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Files] Reads the 0x40-byte head of a Havok file and checks its two marks.
+// NAME: hkBinaryPackfileReader_loadFileHeader
 #include <string.h>
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

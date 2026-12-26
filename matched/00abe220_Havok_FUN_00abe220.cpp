@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the base class of actions with a user value.
+// NAME: hkAction_ctor_00abe220
 extern char g_vt_fe96a8[];
 struct S { void* vf; short pad_4; unsigned short s6; int a8; int ac; int b10; int b14; S* Set(int v); };
 // FUNCTION: 00abe220

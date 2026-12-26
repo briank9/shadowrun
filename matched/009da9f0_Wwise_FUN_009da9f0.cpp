@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Picks the most urgent stream and carries out its transfer, when there is one (function DeviceBlocking_ExecuteStream).
+// NAME: Wwise::DeviceBlocking_ExecuteTask_009da9f0
 struct Obj {
     void* GetData(int* outSize);
     void Process(void* data, int size);

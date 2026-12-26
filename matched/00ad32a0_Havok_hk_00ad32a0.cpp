@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constraint atom: notes the speeds of both bodies in global values before the constraint is worked out (kind 0x17).
+// NAME: hkSoftContactModifier_SaveVelocities
 extern float g_bufA[8];
 extern float g_bufB[8];
 

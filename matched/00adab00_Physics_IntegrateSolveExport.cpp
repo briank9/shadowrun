@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Work for a thread of the simulation: solves a whole island and hands the writing back of the results on.
+// NAME: hkMt_SolveIslandJob
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

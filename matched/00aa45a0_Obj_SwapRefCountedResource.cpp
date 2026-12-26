@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the object that looks after the memory limit of the world; the old one is given back.
+// NAME: hkWorld_setMemoryWatchDog
 struct Resource {
     virtual ~Resource();
     virtual void vf01();

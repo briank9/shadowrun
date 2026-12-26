@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks a finished hull against its points, in their first size or scaled to a unit box.
+// NAME: hkGeomConvexHullBuilder_checkResult
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;
 

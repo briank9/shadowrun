@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells all listeners that the world is being destroyed.
+// NAME: hkWorldCallbackUtil_fireWorldDeleted
 struct Ow;
 struct Ev { int a, b, c; void* o; };
 struct Ls { virtual void q0(); virtual void N(Ow*); };

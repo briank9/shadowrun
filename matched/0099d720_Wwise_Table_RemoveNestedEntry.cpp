@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a state out of its state group and gives it up; returns 0xf when the group does not have it.
+// NAME: Wwise::StateGroup_RemoveState
 
 struct InnerObj {
     virtual void V0();

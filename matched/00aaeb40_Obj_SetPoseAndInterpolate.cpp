@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sets the position of a phantom and enters its new box in the search structure.
+// NAME: hkShapePhantom_setPosition
 struct __declspec(align(16)) Xform { float t[4]; float q[4]; };
 struct Vec4 { float x, y, z, w; void Set(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
 struct Anim {

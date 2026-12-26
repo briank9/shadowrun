@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: thiscall with 3 args; bit-31 early exit, else virtual slot 2 with 5 args)
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00a628a0
 struct Rec { int f0; int f4; int f8; };
 
 struct Pool {

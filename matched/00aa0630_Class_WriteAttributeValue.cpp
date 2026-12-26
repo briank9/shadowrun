@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Moves the pointer to an inner shape into the new container part.
+// NAME: hkVersion_CopyAsSingleShapeContainer
 struct hkVariant { void *object; const void *type; };
 struct hkClassMemberAccessor {
   void *address;

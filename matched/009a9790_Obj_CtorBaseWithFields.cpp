@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a sound action: base part with the id, no target yet, and the kind of the action.
+// NAME: Wwise::Action_ctor
 struct Base {
     virtual void v0();
     int pad[3];

@@ -1,6 +1,8 @@
 // COMPILER: RTM
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the contact point, direction and depth from the nearest triangle of the polytope.
+// NAME: hkPenetration_GetContact
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setNeg4(const hkVector4& v) {

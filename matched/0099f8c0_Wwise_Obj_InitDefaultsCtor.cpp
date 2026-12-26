@@ -1,6 +1,8 @@
 // FUNCTION: 0x0099f8c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the fade manager: clears its lists and sets the memory pool to "none".
+// NAME: Wwise::TransitionMgr_ctor
 
 struct Obj {
     virtual void v0();

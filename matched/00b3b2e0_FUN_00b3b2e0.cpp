@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Joins a new corner to all open edges with new triangles (second kind; returns 2 when an edge is missing).
+// NAME: hkPolytope_AddConeB
 // retry2_2195: stock 00b3abf0 helpers (loop mul4, lengthInverse3 ternary, fixed operator= v[2] copy), J_(&a) on dot3 x leaf, nrm x/y/z self-assigns after normalize3.
 #include <math.h>
 #pragma intrinsic(sqrt)

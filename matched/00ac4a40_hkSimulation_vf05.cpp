@@ -1,3 +1,5 @@
+// DOES: [Physics] Moves the time of the simulation on and tells the listeners when the end of the frame is reached.
+// NAME: hkSimulation_advanceTime
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: MATCH - old hacks removed, natural source form

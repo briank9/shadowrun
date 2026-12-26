@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Gives out the middle of the box around a convex shape.
+// NAME: hkConvexShape_getCentre
 extern int g_identity[];
 struct __declspec(align(16)) V4 { float x, y, z, w; };
 struct Aabb { V4 m_min, m_max; };

@@ -1,6 +1,8 @@
 // FUNCTION: 009ca6b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through the orders up to a given group and starts, resumes or pauses together the voices that belong to the same moment, once all of them have their data.
+// NAME: Wwise::LEngine_StartReadyVoices
 
 struct JobSub {
     void FlushPendingChunks();

@@ -1,3 +1,5 @@
+// DOES: [Network] Reads two 24-bit signed numbers from a message into the player update (offsets 0x278 and 0x27c).
+// NAME: sr::PlayerUpdate::ReadNumbers
 // FUNCTION: 00984a90
 struct Stream {
     void Write(void* p, int bits);

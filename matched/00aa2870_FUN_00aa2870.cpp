@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Sets the smallest values of a row to zero: a given share of them, found by sorting the amounts (Probably: to pack animations better).
+// NAME: Wavelet_DropSmallValues_00aa2870
 #include <math.h>
 #include <float.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

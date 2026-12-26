@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C01)
+// DOES: [Containers] Frees the memory of the array at offset 0x50 of an object unless it is not its own.
+// NAME: hkArray_FreeMember_00ad5030
 // hkArray<T>::releaseMemory for a 0x4-byte T (array at this+0x50): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

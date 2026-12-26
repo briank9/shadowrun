@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Keeps an order for the world for later, with references to the objects it needs; guarded by a critical section.
+// NAME: hkWorldOperationQueue_queueOperation
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern unsigned long g_hkThreadMemoryTls;

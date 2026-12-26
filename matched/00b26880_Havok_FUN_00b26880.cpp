@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Two entries begin or stop to overlap: checks the other axes, then lists the pair or changes the list of a marker.
+// NAME: hk3AxisSweep_ChangeOverlap_00b26880
 struct Pair { int a; int b; };
 
 template<class T> struct hkArray {

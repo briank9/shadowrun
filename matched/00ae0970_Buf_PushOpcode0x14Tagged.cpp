@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: adds friction for an axis (command 20; which of the two kinds is a guess).
+// NAME: hkConstraintConstructionKit_setAngularFriction_00ae0970
 // hkpConstraintConstructionKit-style: command 0x14 + axis, hkVector4(x,0,0,0) parameter, scheme info update
 struct hkArrayUtil {
     static void __cdecl _reserveMore(void* array, int elemSize);   // 0xa4dc60

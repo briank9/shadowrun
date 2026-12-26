@@ -1,5 +1,7 @@
 // STATUS: MATCH (m_inertiaAndMassInv.set(1/i(0,0), 1/i(1,1), 1/i(2,2), m_inertiaAndMassInv(3)) directly; a named invMass local or getMassInv() gives 56.6%)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the inertia of a body from the three values on the diagonal.
+// NAME: hkBoxMotion_setInertiaLocal
 // hkpBoxMotion::setInertiaLocal (00abfa10)
 typedef float hkReal;
 typedef float hkSimdReal;

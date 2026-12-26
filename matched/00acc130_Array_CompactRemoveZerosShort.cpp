@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes all empty entries out of an array with 2-byte size.
+// NAME: hkSmallArray_RemoveNulls
 struct Array {
     void** data;
     unsigned short size;

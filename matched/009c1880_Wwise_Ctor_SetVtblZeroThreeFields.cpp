@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c1880
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a sound action that acts on playing sounds: base part, and an empty list of exceptions.
+// NAME: Wwise::ActionActive_BaseCtor
 
 struct Base {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Forgets the stored nearest directions of all agents in a track and calls the function for it of each kind.
+// NAME: hkAgent1nMachine_InvalidateTim
 // FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 // FUNCTION: 0x00af6640
 struct Chunk {

@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the name of every memory pool of the sound engine to a listener of the monitor.
 // FUNCTION: 0x0098dcb0
 
 #include <malloc.h>

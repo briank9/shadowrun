@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Tells the solver how much data the constraint needs: that of the wrapped constraint, with its own bridge atom.
+// NAME: hkBreakableConstraintData_getConstraintInfo
 // FUNCTION: 00abf290
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

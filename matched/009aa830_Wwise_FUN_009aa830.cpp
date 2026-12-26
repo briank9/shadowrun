@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /hotpatch
+// DOES: [Containers] Finds a value in an array and returns its address, or null.
+// NAME: AkArray_FindValue_009aa830
 struct WPtrVec {
   char pad_0[4];
   int* first;

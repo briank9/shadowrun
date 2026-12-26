@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks an island as one that should fall asleep, guarded for several threads.
+// NAME: hkWorldOperationUtil_markIslandInactiveMt
 struct Pool;
 void __cdecl Havok_Grow_a4dc60(void* arr, int n);
 struct HMgr { void F(); };   // 0x60a190

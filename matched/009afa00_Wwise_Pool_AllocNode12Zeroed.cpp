@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds an empty entry at the end of a list and returns the place for its data, or null.
 namespace AK {
 namespace MemoryMgr {
 void* Malloc(long in_poolId, unsigned long in_uSize);

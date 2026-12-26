@@ -1,6 +1,8 @@
 // FUNCTION: 0x009b4e60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls the same notice function with one value for all children (virtual function at 0x50).
+// NAME: Wwise::Bus_NotifyChildrenOneValueB
 
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,5 +1,7 @@
 // COMPILER: RTM
 // STATUS: MATCH
+// DOES: [Physics] Takes an order of the solver from the queue: copies it and, by its kind, leaves the rest of the work in the queue.
+// NAME: hkJobQueueUtils_popIntegrateJob
 // Havok hkpJobQueueUtils::popIntegrateJob-style: copy jobIn to jobOut, then split the job by sub type.
 struct hkpSimulationIsland;
 template<class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };

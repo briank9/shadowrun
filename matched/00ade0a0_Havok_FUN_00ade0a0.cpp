@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Returns a stored whole number times a fixed factor.
+// NAME: IntToScaledFloat_00ade0a0
 struct H00ade0a0 {
   char pad0[4];
   unsigned short count;

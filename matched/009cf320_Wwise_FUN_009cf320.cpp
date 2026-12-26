@@ -1,6 +1,8 @@
 // FUNCTION: 0x009cf320
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out start values and steps for gliding from two old to two new volumes.
+// NAME: Wwise::RampStereo_ctor_009cf320
 
 struct Src {
     float f0;

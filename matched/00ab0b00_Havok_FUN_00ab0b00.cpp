@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Fills the atoms of a stiff spring constraint: both points at zero and length 0.
+// NAME: hkStiffSpringConstraintData_InitAtoms_00ab0b00
 struct CfgBase {
   char pad_4[2];
   unsigned short w6;

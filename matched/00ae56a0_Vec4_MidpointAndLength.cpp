@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the smallest ball around two points.
+// NAME: hkGeometryUtil_SphereFrom2Points
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

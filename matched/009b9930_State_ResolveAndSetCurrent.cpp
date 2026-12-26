@@ -1,5 +1,7 @@
 // FUNCTION: 009b9930
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a sound object an effect: frees the settings of the old one and creates and fills those of the new one; not allowed for sounds with the effect worked in already.
+// NAME: Wwise::Node_SetEffect
 // COMPILER: 1310
 
 struct Allocator;

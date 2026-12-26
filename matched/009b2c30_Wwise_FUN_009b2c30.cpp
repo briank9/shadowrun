@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Tells whether two keys, each a number and a switch, are equal.
+// NAME: KeyWithFlag_Equals_009b2c30
 // FUNCTION: 0x009b2c30
 
 struct WwiseKey_009b2c30 {

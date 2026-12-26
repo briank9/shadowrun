@@ -1,5 +1,7 @@
 // STATUS: MATCH (timer string literal texts are guesses; addresses are masked)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Work for a thread of the simulation: runs the agents of one block of contact pairs and hands their changes on.
+// NAME: hkMt_AgentSectorJob
 #include <intrin.h>
 typedef unsigned int hkUint32;
 typedef short hkInt16;

@@ -1,6 +1,8 @@
 // FUNCTION: 00a9faf0
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkEntity: puts the motion, which was an object of its own, into the body.
+// NAME: hkVersion_Entity_Motion
 
 struct Pair {
     int a, b;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Calls a network function with the socket and marks put together from the third value; returns whether the result was not 0.
+// NAME: hkBsdSocket_listenSelect_00a51630
 int __stdcall Havok_Probe4(int a, int b, int c, int d);
 struct H { char pad_0[0x20]; int f; bool Test(int p1, int p2, int p3); };
 

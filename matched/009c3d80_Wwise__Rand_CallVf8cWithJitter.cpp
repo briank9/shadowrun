@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the volume of a sound for all game objects, with the random part, the curve and the fade time of the action.
+// NAME: Wwise::ActionSetVolume_ExecuteOnAll
 // COMPILER: 1310
 // FUNCTION: 009c3d80
 extern "C" __declspec(dllimport) int __cdecl rand();

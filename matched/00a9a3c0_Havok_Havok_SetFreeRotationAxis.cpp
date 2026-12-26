@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00a99ee0)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that leaves one axis free for turning.
+// NAME: hkVersion_SetAng
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN (cached) and its "axisIndex" byte.
 // Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

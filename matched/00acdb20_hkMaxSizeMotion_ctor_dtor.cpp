@@ -3,6 +3,7 @@
 // NAME: hkMaxSizeMotion::ctor_dtor
 // SIZE: 964
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Changes the motion object of a body between a fixed or keyframed and a moving one; the moving one is kept in store.
 // hkRigidBodyMotionUtil: swaps the motion object of a rigid body (body of hkRigidBody::setMotionType).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls_0195b754;

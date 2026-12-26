@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b5cf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one more playing sound on a bus and the ones above; when the limit is passed, the least important sound is stopped. The first sound starts the lowering of other buses. Returns whether the sound may play.
+// NAME: Wwise::Bus_IncrementPlayCount_009b5cf0
 
 extern unsigned char __cdecl KillOldestFn(void* p0, int a1, unsigned int a2);
 

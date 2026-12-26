@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Sets a quaternion from an axis and an angle.
+// NAME: hkQuaternion_setAxisAngle
 #include <math.h>
 struct Vec4 {
   float x, y, z;

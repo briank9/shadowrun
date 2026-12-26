@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the memory of an unloaded bank. For the common start bank it also removes all buses, states and environment settings that came with it.
+// NAME: Wwise::BankSlot_FreeMemory
 // FUNCTION: 00998bd0
 
 extern "C" {

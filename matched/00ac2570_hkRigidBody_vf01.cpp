@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ac2570
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports a body with its motion, listeners and further parts to the memory statistics.
+// NAME: hkEntity_calcStatistics
 struct hkVtableWriter {
     virtual void vf00();
     virtual void vf01(const char* name, int type, const void* obj);

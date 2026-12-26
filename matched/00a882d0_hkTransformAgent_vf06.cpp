@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Ends the agent: ends the agent of the inner shape and destroys itself.
+// NAME: hkTransformAgent_cleanup
 // FUNCTION: 00a882d0
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2();

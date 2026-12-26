@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a waiting action: tells the monitor, takes it off its action object, gives up its playing id and frees the memory.
+// NAME: Wwise::AudioMgr_DestroyPendingAction_00990030
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

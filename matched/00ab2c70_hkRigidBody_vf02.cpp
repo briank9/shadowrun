@@ -1,5 +1,7 @@
 // STATUS: MATCH - hkpRigidBody::setShape; the callee 00ab27e0 is repeated as a static helper of the same file
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body another shape and works out its size anew; while the world is locked the order is kept for later.
+// NAME: hkRigidBody_setShape
 __declspec(align(16)) struct hkVector4 { float x, y, z, w; };
 struct hkReferencedObject {
   virtual ~hkReferencedObject();

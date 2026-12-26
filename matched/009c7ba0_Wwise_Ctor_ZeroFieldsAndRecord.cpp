@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a part of a voice: sets its vtable and clears its fields.
+// NAME: Wwise::VoiceNode_ctor
 struct Su { Su(); int x[5]; };
 struct __declspec(novtable) B { virtual void v(); int a, b; B() : a(0), b(0) {} };
 struct M { int c; Su s; M() : c(0) {} };

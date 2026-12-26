@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sorts the collected contact points by distance.
+// NAME: hkAllCdPointCollector_sortHits
 // FUNCTION: 00a6daf0
 struct hkBool {
     char m_bool;

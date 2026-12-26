@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the address of the main object of a Havok file: from the place in its head, or the start of the section "__data__".
+// NAME: hkBinaryPackfileReader_getContentsPointer_00b46f00
 typedef void (__thiscall *VFn2)(void* self, int a, int b);
 typedef void (__thiscall *VFn1)(void* self, unsigned int a);
 typedef unsigned int (__thiscall *VFnStr)(void* self, const char* s, int z);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the direction of the line in which two planes meet, pointing to the inner side of a third plane.
+// NAME: hkGeometryUtil_CalcEdgeDirection
 struct hkQuadReal { float v[4]; };
 class hkVector4 {
 public:

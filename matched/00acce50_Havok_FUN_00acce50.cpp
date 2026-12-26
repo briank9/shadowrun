@@ -1,4 +1,6 @@
 // STATUS: MATCH (if/else both masked, then mask again)
+// DOES: [Physics] Returns one of the two 7-bit numbers packed in an entry, by whether its count matches the given one.
+// NAME: hkPackedIndex_Get_00acce50
 struct Tb {
   char pad_0[0xa];
   unsigned short e[1];

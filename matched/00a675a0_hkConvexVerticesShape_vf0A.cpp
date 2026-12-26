@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the first corner point of the shape.
+// NAME: hkConvexVerticesShape_getFirstVertex
 struct hkConvexVerticesShape {
     unsigned char m_pad[0x40];
     float* m_data;

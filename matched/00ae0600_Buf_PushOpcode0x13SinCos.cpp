@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Building a free constraint: limits the twist between two axes; stores the sines of the angles (command 19).
+// NAME: hkConstraintConstructionKit_setTwistLimit
 #include <math.h>
 struct hkArrayUtil {
     static void _reserveMore(void* arr, int elemSize);

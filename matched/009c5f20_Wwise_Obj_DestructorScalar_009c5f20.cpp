@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the base part of a container and frees its memory if asked to.
+// NAME: Wwise::ContainerBase_DeletingDestructor
 // Wwise::Dtor_ResetVtblReleaseBufferA: scalar deleting destructor of a 0xac-byte class with two vptrs (0, 0x1c):
 // own vptrs, out-of-line base dtor, sized class operator delete (cdecl free(p, size)).
 void AkFree(void* p, unsigned int size);

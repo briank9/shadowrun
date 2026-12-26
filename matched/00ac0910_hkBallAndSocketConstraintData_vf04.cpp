@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Tells how much working memory the ball joint needs: 3 solver results in 0x18 bytes, or none.
+// NAME: hkBallAndSocketConstraintData_getRuntimeInfo
 // hkWheelConstraintData::vf04: getRuntimeInfo: with wantRuntime 0x18 bytes / 3 solver results, otherwise none.
 struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 struct RuntimeInfo {

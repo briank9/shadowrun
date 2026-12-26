@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkDefaultConvexListFilter: sets its vtable and one reference.
+// NAME: hkDefaultConvexListFilter_ctor_00aab410
 extern char g_ref_0_0;
 struct S {
     void* f_0;

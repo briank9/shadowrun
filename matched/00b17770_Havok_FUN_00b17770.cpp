@@ -1,5 +1,7 @@
 // STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Goes through all agents of a track without doing anything (Probably: a check of the debug version).
+// NAME: hkAgentNnTrack_Walk_00b17770
 struct Block {
     int m_lastSize;
     unsigned char** m_blocks;

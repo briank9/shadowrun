@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: sets an axis for movement in world space (command 5).
+// NAME: hkConstraintConstructionKit_setLinearDofWorld
 void __cdecl Buffer_GrowDoubleCopy(void* self, int elemSize);   // 0xa4dc60
 
 struct Vec4 { float x, y, z, w; };

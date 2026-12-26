@@ -1,5 +1,7 @@
 // STATUS: MATCH (c.y = c.y self-assign no-code knob + verbatim Havok _setRotatedInverseDir)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the normal between an edge of one box and an edge of the other, in both spaces.
+// NAME: hkBoxBoxCollisionDetection_calcEdgeInfo_00b04e30
 typedef float hkReal;
 
 struct hkVector4 {

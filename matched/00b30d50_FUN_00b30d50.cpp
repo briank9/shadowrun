@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the angle to every neighbour of a corner and sorts the neighbours by it.
+// NAME: hkGeomHull_CollectNeighbourAngles
 struct Vert { float v[4]; };
 struct Edge { unsigned short vert; unsigned short twin; unsigned short next; unsigned short pad; };
 struct Face { unsigned short f0; unsigned short edge; };

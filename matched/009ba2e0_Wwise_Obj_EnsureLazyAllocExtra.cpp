@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a sound object has its record for the values of sound states; returns whether there is one.
+// NAME: Wwise::Node_GetOrCreateStateValues
 
 extern int g_poolId;
 void* __cdecl operator new(unsigned int size, int poolId);

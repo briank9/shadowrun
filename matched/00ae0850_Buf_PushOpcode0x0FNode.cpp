@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: adds a motor that turns around an axis (command 15).
+// NAME: hkConstraintConstructionKit_setAngularMotor
 // hkpConstraintConstructionKit::setAngularMotor: command 0xf + axis, hkVector4(motorIndex,0,0,0), motor list
 struct hkArrayUtil {
     static void __cdecl _reserveMore(void* array, int elemSize);   // 0xa4dc60

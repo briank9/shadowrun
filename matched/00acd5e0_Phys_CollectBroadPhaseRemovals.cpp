@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects all constraints of a body and takes them out of the solver lists, with references kept.
+// NAME: hkWorldOperationUtil_collectConstraints
 struct hkReferencedObject {
     void* vt;
     unsigned short m_memSizeAndFlags;

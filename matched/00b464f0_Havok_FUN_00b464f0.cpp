@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I21)
+// DOES: [Memory] Gets room for a number of entries from the stack memory of the Havok thread memory.
+// NAME: HkStack_Alloc_00b464f0
 // hkThreadMemory stack allocation of n 0x60-byte elements (E15 with other element sizes).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

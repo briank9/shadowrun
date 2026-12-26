@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Constructor of the limits of a hinge: free axis 0, from -pi to pi, full strength.
+// NAME: hkHingeLimitsData_ctor_00abae80
 struct hkVector4 {
     float x, y, z, w;
     __forceinline float& operator()(int i) { return (&x)[i]; }

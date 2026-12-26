@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Creates a list with room for n pointers and gets a block of memory for each.
+// NAME: hkMtPagedArray_Create_00add190
 // FUNCTION: 0x00add190
 extern char g_0195b754[];
 typedef unsigned long DWORD;

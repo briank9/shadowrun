@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes the first node out of a queue and puts it back into the reserve; returns 1, or 2 when the queue is empty.
+// NAME: AkQueue_RemoveFirst_009903d0
 struct Node { Node* next; };
 struct Pool {
     Node* head; Node* tail; Node* freeList; int count;

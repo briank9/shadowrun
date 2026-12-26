@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a constraint between two bodies from its data and priority; takes references to all of them.
+// NAME: hkConstraintInstance_ctor
 struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} void Ad() { if (sz) ++rc; } };
 struct En { void Ad(); };
 enum Pr { A };

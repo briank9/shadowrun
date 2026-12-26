@@ -3,6 +3,8 @@
 // 16-bit mask locals (mb, nb = ~mb & 0xe as unsigned short) give the byte-op chain `or al,dl; ... not al; and al,0xe; shl al,4` (00afcca0 lesson)
 // Havok box-box feature code helper (x87, no SSE2).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the feature number for an edge of one box against an edge of the other and checks the contact there.
+// NAME: hkBoxBoxCollisionDetection_calcEdgeEdge
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   float& operator()(int i) { return (&x)[i]; }

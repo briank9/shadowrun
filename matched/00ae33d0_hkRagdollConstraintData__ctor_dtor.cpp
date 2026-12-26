@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ae33d0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the data of a ragdoll joint with its usual limits and without motors.
+// NAME: hkRagdollConstraintData_ctor
 
 struct hkVector4 {
     float x, y, z, w;

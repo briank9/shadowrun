@@ -1,5 +1,7 @@
 // FUNCTION: 00aaded0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Frees the memory of the lists of the phantom that are empty.
+// NAME: hkSimpleShapePhantom_deallocateInternalArrays
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

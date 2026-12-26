@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Takes each of the four parts from one or the other of two vectors, by the bits of a mask.
+// NAME: hkVector4_select4_00a5e340
 struct V4s {
     float v[4];
     void Select(const float* a, const float* b, const unsigned& mask);

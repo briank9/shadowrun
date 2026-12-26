@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses a playing instance, with its fade and its path, unless it is stopping or paused already; the order goes to the mixer unless told otherwise.
+// NAME: Wwise::PBI_PauseNow
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);

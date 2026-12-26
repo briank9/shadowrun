@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] For converting older Havok files: lists every object with its class and passes on only pointers that are new.
+// NAME: PackfileObjectsCollector_vf01
 // Havok packfile writer: PackfileObjectsCollector (anonymous namespace) vf01. Records the object, marks it done,
 // then walks the pending pointer list: null or already-seen targets are dropped (removeAtAndCopy), others get
 // their class looked up, are marked and handed on to the collector routine.

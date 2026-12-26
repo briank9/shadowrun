@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the polytope of the overlap search: four corners and their triangles.
+// NAME: hkPolytope_ctorTetrahedron
 struct hkVector4 {
     float x, y, z, w;
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }

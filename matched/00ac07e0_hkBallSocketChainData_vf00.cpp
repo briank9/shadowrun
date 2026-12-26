@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a hkBallSocketChainData and frees its memory if asked to.
+// NAME: hkBallSocketChainData_DeletingDestructor_00ac07e0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a stream: creates its lock and sets its marks.
+// NAME: Wwise::StreamTask_ctor
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 struct Obj {
     char pad[0x38];

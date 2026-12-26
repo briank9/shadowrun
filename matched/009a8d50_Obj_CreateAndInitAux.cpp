@@ -2,6 +2,8 @@
 // Wwise::Obj_CreateAndInitAux
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that plays a sound and goes on with others, and enters it into the table of actions.
+// NAME: Wwise::PlayAndContinue_Create
 
 extern int g_poolId;
 

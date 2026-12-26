@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds an action to an island.
+// NAME: hkSimulationIsland_addAction
 // Vec_AppendPointerAndLink
 struct Node { char pad_0[0xc]; void* owner_c; };
 struct Vec { Node** data; int count; unsigned flags; };

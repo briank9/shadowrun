@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives a ring-shaped queue of 128-byte entries more room and puts its entries in order.
+// NAME: hkQueue_setCapacity
 // hkQueue<T>::setCapacity (sizeof(T) == 0x80)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

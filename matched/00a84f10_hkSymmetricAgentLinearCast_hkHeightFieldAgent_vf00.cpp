@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the swapped form of a hkHeightFieldAgent and frees its memory if asked to.
+// NAME: hkSymmetricAgentLinearCast_hkHeightFieldAgent_DeletingDestructor_00a84f10
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

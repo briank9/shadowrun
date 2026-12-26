@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FUNCTION: 00a4f3c0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Core] Destroys a buffered writer: writes the rest out, gives the writer behind it back and frees its own buffer.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long); extern unsigned long g_tls;
 struct Mem { virtual void v0(); virtual void freeChunk(void* p); static __forceinline Mem& get() { return *(Mem*)TlsGetValue(g_tls); } };
 struct Ref { virtual ~Ref(); unsigned short m_mem; short m_ref; __forceinline void removeReference() { if (m_mem != 0) { --m_ref; if (m_ref == 0) delete this; } } };

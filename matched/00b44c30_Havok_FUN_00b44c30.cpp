@@ -1,5 +1,7 @@
 // STATUS: MATCH (ref-form on f0 store (b.w store stays ahead of fst))
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Stores two vectors and sets four following factors to 1.
+// NAME: hkVector4Pair_Init_00b44c30
 struct V4 { int x, y, z, w; };
 struct Mat {
     V4 a;

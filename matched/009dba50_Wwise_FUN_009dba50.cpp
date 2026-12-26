@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills the record that tells the monitor about a stream (id, priority, size, buffered bytes and bytes transferred since the last time).
+// NAME: Wwise::AutoStream_GetInfo_009dba50
 struct Out {
     int f0;
     int f4;

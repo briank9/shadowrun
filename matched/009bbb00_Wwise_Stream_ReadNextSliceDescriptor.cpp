@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives out where the sound data comes from: kind, address or file, size and format; for a plug-in source its id.
+// NAME: Wwise::PBI_GetMediaInfo
 
 struct Desc {
     unsigned long f00;

@@ -2,6 +2,8 @@
 // FUNCTION: 009e3470
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Removes the constant part of a signal, sample by sample.
+// NAME: Wwise::DCFilter_Process_009e3470
 
 struct DCFilter {
     int pad;

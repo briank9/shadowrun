@@ -1,6 +1,8 @@
 // FUNCTION: 0x00acbb60
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Reports the contact points of the manager and their numbers to the memory statistics.
+// NAME: hkSimpleConstraintContactMgr_calcStatistics
 typedef unsigned short WORD;
 
 struct hkStatisticsCollector {

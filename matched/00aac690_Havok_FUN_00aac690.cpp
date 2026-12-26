@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E07)
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00aac690
 // release an hkArray<4-byte T>'s buffer through this object's own virtual slot 2 (thiscall, ecx kept):
 // Free(a, b, data, size * 4, capacity * 4) unless the array does not own its storage (DONT_DEALLOCATE bit).
 struct Arr { int* data; int size; int cap; };

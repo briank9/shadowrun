@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a point by a matrix with rotation and position.
+// NAME: hkVector4_setTransformedPos_00a53600
 // FUNCTION: 00a53600
 // Vec4::SetTransformedPos (x87): this = m * p, w = 0 (twin of 00b3bfa0)
 struct Vec4 {

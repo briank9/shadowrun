@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a body that its shape has changed.
+// NAME: hkEntityCallbackUtil_fireEntityShapeSet
 struct Listener {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(void* obj);

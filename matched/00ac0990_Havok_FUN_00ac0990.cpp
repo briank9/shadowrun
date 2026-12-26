@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of the data of a ball joint with both points at zero.
+// NAME: hkBallAndSocketConstraintData_ctor_00ac0990
 // FUNCTION: 0x00ac0990
 struct CfgBase {
     void* vt;

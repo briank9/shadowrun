@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the solver how much data the constraint needs: that of the wrapped constraint, with its own bridge atom.
+// NAME: hkMalleableConstraintData_getConstraintInfo
 // FUNCTION: 00ab8e50
 struct Info_ab8e50 {
     char pad[0x10];

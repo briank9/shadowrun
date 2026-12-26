@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /MT
+// DOES: [Reflection] For loading older Havok files, class hkbCharacterData: copies a pointer to its new name and tells the tracker about it.
+// NAME: hkVersion_CharacterData_Pointer
 extern char g_a[]; extern char g_b[];
 struct hkObjA9 {
     int pad0;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns a point into 2-byte numbers within the borders of the search structure.
+// NAME: hk3AxisSweep_convertToUint16WithClip
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 struct hkQuadReal { float v[4]; };

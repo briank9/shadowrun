@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Starts the path of all playing instances of a sound anew.
+// NAME: Wwise::SoundBase_ResetInstancePaths_009c4dc0
 struct Node {
     char pad_0[0x10];
     Node* f10;

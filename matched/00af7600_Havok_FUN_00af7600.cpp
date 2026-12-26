@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Asks the filter about one agent of a track; a pair that is no longer wanted gets its agent destroyed. Returns the next entry.
+// NAME: hkAgent1nMachine_UpdateFilterEntry_00af7600
 struct hkBool { char m_bool; hkBool(bool); hkBool(const hkBool&); operator bool() const { return m_bool != 0; } };
 struct Filter { virtual hkBool isCollisionEnabled(const void* in, int a, int b, int c, int key) const;
   __forceinline bool enabled(const void* in, const int& a, const int& b, const int& c, int key) const { return isCollisionEnabled(in, a, b, c, key); }

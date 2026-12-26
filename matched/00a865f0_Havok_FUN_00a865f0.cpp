@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Passes nine values on to another function (the source holds only this call).
+// NAME: hkConvexListAgent_CallHelper_00a865f0
 // Havok_FUN_00a865f0 (00a865f0)
 struct Obj {
   virtual void vf00();

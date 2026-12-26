@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: holds the turning around two axes, so that only one is left free.
+// NAME: hkGenericConstraintData_BuildAng2
 struct V4 {
   float x, y, z, w;
   inline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

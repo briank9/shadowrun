@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Gives an array of 16-byte entries more room and moves its entries over; returns whether there was enough memory.
 // FUNCTION: 0099cbd0
 
 namespace AK {

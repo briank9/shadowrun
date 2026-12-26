@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the corner numbers of one contact point entry to another.
+// NAME: hkGskManifold_CopyCorners_00b0c220
 struct Obj { unsigned char lo; unsigned char hi; };
 void Copy(Obj* o, unsigned a, unsigned b) {
   char* base = (char*)o;

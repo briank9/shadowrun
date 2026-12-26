@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Turns a value over into another range by the sign of a second one (Probably: an angle of a full turn).
+// NAME: hkGeomHull_WrapAngle_00b2a5d0
 // Havok x87 float helper: a < 0 -> C1 - b; else b <= 0 -> C2 - b; else b. Constants are extern const doubles.
 extern const double g_hk_b2a5d0_c1;
 extern const double g_hk_b2a5d0_c2;

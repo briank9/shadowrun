@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the contact point: from the shape of which one corner is in use, or a worked out one.
+// NAME: hkGsk_getContactPointB_00b15340
 struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Obj {
   int c0;

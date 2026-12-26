@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a561e0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Passes a ray on to the height field of the inner shape.
+// NAME: hkTriSampledHeightFieldBvTreeShape_castRay
 struct Inner2 {
   virtual void v0(); virtual void v1(); virtual void v2();
   virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();

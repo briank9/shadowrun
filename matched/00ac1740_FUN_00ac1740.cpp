@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a hkAabbPhantom that was loaded from a file: base part and empty lists.
+// NAME: hkAabbPhantom_ctorFinish_00ac1740
 extern "C" char VT_00ac1740[];
 struct O_00ac1740 {
   char pad_0[4];

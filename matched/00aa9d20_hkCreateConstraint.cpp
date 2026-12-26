@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a constraint between two bodies from its data and adds it to the world.
+// NAME: hkWorld_createAndAddConstraintInstance
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the parts of the shape of a body, by its type, that something has changed (purpose not certain).
+// NAME: hkRigidBody_UpdateShapeListeners_00ab3760
 struct Listener {
   virtual void v0();
   virtual void Notify();

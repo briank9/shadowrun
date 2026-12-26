@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes room for one more contact point; a full block is replaced by one of twice the size (at most 256).
+// NAME: hkContactAtom_ExpandOne
 // Havok::hk_00adec80 (00adec80)
 // FILLER: the two arms of the (int)dst > 0 test hold only _ReadWriteBarrier(); they add no code and give dst its register.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

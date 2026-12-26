@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Checks a limited hinge: both rotations are proper ones, and a switched on motor exists.
+// NAME: hkLimitedHingeConstraintData_isValid
 // FUNCTION: 00abaa20
 struct hkBool { char m_bool; hkBool() {} inline hkBool(bool b) : m_bool(b) {} inline operator bool() const { return m_bool != 0; } };
 extern "C" float g_eps;

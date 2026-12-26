@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a03b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the fades of both lists on to the given time.
+// NAME: Wwise::TransitionMgr_Update
 
 struct Slot { int a, b, c; };
 struct Obj {

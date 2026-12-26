@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099a8e0
 // STATUS: MATCH
+// DOES: [Audio] Makes a setting of the effect on the main bus follow a game parameter, under the lock of the mixer.
+// NAME: Wwise::Bus_SubscribeMasterEffectParam
 extern void w_EnterCriticalSection();
 extern void w_LeaveCriticalSection();
 extern int Getter_ActiveCueValue();

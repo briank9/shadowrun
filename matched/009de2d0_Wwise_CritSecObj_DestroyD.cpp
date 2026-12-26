@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a stream object with its two locks.
+// NAME: Wwise::StdStreamDeferred_dtor
 // FUNCTION: 009de2d0
 // COMPILER: 1310
 struct CS { char c[0x18]; }; extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CS*);

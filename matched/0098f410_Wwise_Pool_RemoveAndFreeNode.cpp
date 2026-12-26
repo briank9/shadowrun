@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes the entry with a given value from a list; the node goes back to the reserve or is freed.
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops a child of a switch container, given by its id, for a game object: removes its waiting actions, then stops it at once or lets it end by itself.
+// NAME: Wwise::SwitchCntr_StopNode
 // FUNCTION: 0x009afd40
 
 struct GameObj;

@@ -1,6 +1,7 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a 2-byte value at the end of a list and returns its place, or null.
 
 void* __cdecl AK_Malloc(long pool, unsigned int size);
 

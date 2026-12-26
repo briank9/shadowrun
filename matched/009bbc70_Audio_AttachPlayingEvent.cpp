@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes copies of the plug-in settings of a sound, of its source and of its effect, so that a playing instance can change them by itself.
+// NAME: Wwise::PBI_CloneEffectParams
 // FUNCTION: 0x009bbc70
 
 #include <stddef.h>

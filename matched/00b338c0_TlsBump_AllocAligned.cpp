@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00a3f380)
+// DOES: [Containers] Constructor of a working array of 2-byte entries in the stack memory of the thread.
+// NAME: hkLocalArray_ctorShorts
 struct Pool {
     virtual void f0();
     virtual void f1();

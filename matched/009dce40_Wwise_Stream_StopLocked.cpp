@@ -1,6 +1,8 @@
 // FUNCTION: 0x009dce40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops a stream that fills its buffers by itself.
+// NAME: Wwise::AutoStream_Stop
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

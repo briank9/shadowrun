@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Tells whether a buffered reader still has data in its buffer or behind it.
+// NAME: hkBufferedStreamReader_isOk
 struct hkBool { unsigned char m_bool; hkBool(bool b) { m_bool = b; } };
 struct Stream { virtual void v0(); virtual void v1(); virtual hkBool isOk(); };
 struct hkBufferedStreamReader {

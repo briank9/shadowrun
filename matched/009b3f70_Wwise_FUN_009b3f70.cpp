@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting of the effect on this bus or on the main bus.
+// NAME: Wwise::Bus_SetEffectParam_009b3f70
 extern char* g_9b3f70;
 int F1_9b3f70(int a, int b, int c);
 int F2_9b3f70(int a, int b, int c, int d);

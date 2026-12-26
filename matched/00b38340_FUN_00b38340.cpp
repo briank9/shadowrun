@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds a fourth corner to the simplex in a direction; tells when it is too near.
+// NAME: hkPenetration_AddFourthVertex_00b38340
 struct __declspec(align(16)) Result {
     float vectors[4][4];
 };

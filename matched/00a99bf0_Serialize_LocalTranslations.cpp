@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that holds the places of a constraint in both bodies as points.
+// NAME: hkVersion_SetLocalTranslations
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_SET_LOCAL_TRANSLATIONS (cached) and its
 // translationA/translationB vectors. Static function: variant in esi, translationB in edi, translationA on the stack.
 struct hkVariant { void* obj; const void* klass; };

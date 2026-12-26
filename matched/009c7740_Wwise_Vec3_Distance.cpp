@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the distance between two points.
 #include <math.h>
 struct Vec3 { float x, y, z; };
 // FUNCTION: 009c7740

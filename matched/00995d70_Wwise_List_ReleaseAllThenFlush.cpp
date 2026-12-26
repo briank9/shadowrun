@@ -1,6 +1,8 @@
 // FUNCTION: 0x00995d70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the lists of all playing ids, then the list of ids itself.
+// NAME: Wwise::PlayingMgr_Term
 
 struct Item {
     void Term();

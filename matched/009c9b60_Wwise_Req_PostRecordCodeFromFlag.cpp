@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts an order (kind 0 or 1 by the second value) for a playing instance into the list of the mixer; returns 1, or 2 when it is full.
+// NAME: Wwise::LEngine_QueueStop
 struct Rec { int a; unsigned b; int c; int d; int e; };
 extern int g_val;
 struct Pool { int AllocCopy(Rec* r); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns a counter and raises it by one, guarded by a critical section.
+// NAME: hkMultiThreadedSimulation_GetNextThreadNumber
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
 struct LockObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a listener to a phantom.
+// NAME: hkPhantom_addPhantomListener
 struct Vec {
     int* data;
     unsigned int count;

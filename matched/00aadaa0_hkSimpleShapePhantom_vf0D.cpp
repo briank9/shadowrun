@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Looks for the closest points between the phantom and all bodies near it.
+// NAME: hkSimpleShapePhantom_getClosestPoints
 typedef void (__cdecl *DispatchFn)(void* a, void* b, void* c, void* d);
 struct Entry {
     DispatchFn fn;

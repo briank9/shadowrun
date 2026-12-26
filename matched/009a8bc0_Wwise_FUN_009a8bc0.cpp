@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a pointer refer to the same continuation list as another one and counts the references of both.
+// NAME: Wwise::ContinuationPtr_Assign_009a8bc0
 struct Ref {
     void AddRef();
     void Release();

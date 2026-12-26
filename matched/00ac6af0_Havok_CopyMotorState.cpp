@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the settings of the solver for a step: time step, strength, damping and the values worked out from them.
+// NAME: hkSolverInfo_FillStep
 struct Motor {
     int pad;
     float start, end;

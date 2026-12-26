@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks the collision filter again for a phantom and a body near it, and enters or removes the overlap.
+// NAME: hkWorld_updateFilterOnSinglePhantom
 // Havok hkpWorld.cpp static helper: re-run the collision filter for one phantom / collidable pair and
 // add/remove the overlap on the phantom (and on the other phantom if the collidable belongs to one).
 // Register convention (edi = phantom, esi = collidable, filter on the stack) comes from plain cl because

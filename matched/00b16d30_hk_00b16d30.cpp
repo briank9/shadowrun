@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b16d30
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Prepares the way of a moving box through a Mopp tree and starts the search.
+// NAME: hkMoppAabbCast_startQuery
 extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int);
 extern unsigned char DAT_01986183;
 template<class T> inline T J_(T x){ return x ? x : x; }

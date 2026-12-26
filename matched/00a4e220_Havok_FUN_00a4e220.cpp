@@ -1,4 +1,6 @@
 // STATUS: MATCH (return bool* out with for loop over s[i] != 0 matches prologue and loop layout)
+// DOES: [Text] Tells whether a text object begins with a given text.
+// NAME: hkString_beginsWith_00a4e220
 struct HStr {
   const char* data;
   // FUNCTION: 00a4e220

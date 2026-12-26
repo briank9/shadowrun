@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Closes the stream of a source and frees its markers.
+// NAME: Wwise::SourceStream_StopStream
 
 extern long g_pool;
 int __cdecl AK_Free(long pool, void* p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Destroys a hkStiffSpringChainData and frees its memory if asked to.
+// NAME: hkStiffSpringChainData_DeletingDestructor_00ab1740
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 

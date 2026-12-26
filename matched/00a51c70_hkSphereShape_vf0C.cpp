@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (40/40 bytes) agent=g7
 // FUNCTION: 0x00a51c70
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the corner points of a sphere: all of them are its middle, zero.
+// NAME: hkSphereShape_convertVertexIdsToVertices
 struct Vec4 {
     float x, y, z, w;
 };

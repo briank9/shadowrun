@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // FUNCTION: 00aa14d0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Reflection] For loading older Havok files, class hkMeshBinding: turns the single bone mapping into a list with one entry.
+// NAME: hkVersion_MeshBinding_Mappings_00aa14d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory;
 struct hkMemory { void* allocate(int size, int type); };

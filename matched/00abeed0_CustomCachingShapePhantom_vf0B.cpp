@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Frees the memory of the lists of the phantom that are empty.
+// NAME: hkCachingShapePhantom_deallocateInternalArrays
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned);
 extern unsigned slot;
 struct Heap { void Deallocate(void *, int, int); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Takes three directions out of a matrix.
+// NAME: hkGeometryUtil_ExtractAxes
 struct hkBool {
     char m_bool;
     hkBool() {}

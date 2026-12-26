@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b23d00
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a sorted list of borders for each of the three axes from a number of boxes.
+// NAME: hk3AxisSweep_CollectSortedEndPoints
 
 struct Endpoint {
     unsigned short value;

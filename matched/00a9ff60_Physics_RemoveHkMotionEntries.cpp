@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Moves all objects whose class is derived from hkMotion to a list of their own.
+// NAME: hkVersion_CollectMotions
 // Moves every (object, class) entry whose class derives from "hkMotion" from src into this->m_motions.
 struct hkClass {
   const char* getName() const;          // 0xa4c2c0

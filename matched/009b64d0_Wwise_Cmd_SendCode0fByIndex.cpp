@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the setting with the number 15 (0xf) in the positioning of a sound object and tells the playing sounds; returns 2 when it has no positioning.
+// NAME: Wwise::Node_SetPositioningParam15
 struct Inner {
     int SetByte(unsigned char val);
 };

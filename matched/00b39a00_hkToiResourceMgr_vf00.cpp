@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkToiResourceMgr and frees its memory if asked to.
+// NAME: hkToiResourceMgr_DeletingDestructor_00b39a00
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

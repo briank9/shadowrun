@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares a playing instance: enters it at its playing id, copies the effect settings, links the game parameters and gets its 3D position.
+// NAME: Wwise::PBI_Init
 // FUNCTION: 009bd4d0
 
 extern "C" {

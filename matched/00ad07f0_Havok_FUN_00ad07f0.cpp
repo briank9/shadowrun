@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the sizes of a constraint away from a sum and from the sums of its island.
+// NAME: hkConstraintInfo_RemoveAndUpdateIsland_00ad07f0
 struct Sub { char pad[0x14]; unsigned short s14, s16, s18; };
 struct Ctx { char pad[0x28]; Sub* sub; };
 struct Delta { int p0; int a; int b; int c; };

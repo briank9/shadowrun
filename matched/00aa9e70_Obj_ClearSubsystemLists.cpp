@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds all bodies, actions, constraints and phantoms of a physics system to the world.
+// NAME: hkWorld_addPhysicsSystem
 // hkpWorld::addPhysicsSystem (stock Havok source).
 struct hkpEntity;
 struct hkpRigidBody;

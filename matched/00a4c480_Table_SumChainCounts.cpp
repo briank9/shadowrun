@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Adds up the number of members of a class and all its parents.
+// NAME: hkClass_getNumMembers
 struct Chain {
   char pad_0[4];
   Chain* next;

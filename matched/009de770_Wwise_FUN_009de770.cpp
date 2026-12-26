@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Gives a gliding value a new goal: works out the direction and the number of steps.
+// NAME: Wwise::Ramp_SetTarget_009de770
 extern "C" double __cdecl fabs(double x);
 #pragma intrinsic(fabs)
 

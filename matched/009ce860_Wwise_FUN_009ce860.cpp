@@ -1,6 +1,8 @@
 // FUNCTION: 009ce860
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the mixing buffer of a bus.
+// NAME: Wwise::Bus_ClearMixBuffer_009ce860
 
 #include <string.h>
 

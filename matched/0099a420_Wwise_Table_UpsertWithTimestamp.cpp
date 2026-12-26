@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the playing position of a sound, with the present time; a different owner than before is refused (returns 2).
+// NAME: Wwise::PositionRepository_Update
 // FUNCTION: 0099a420
 
 struct CRITICAL_SECTION {

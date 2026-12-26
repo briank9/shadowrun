@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Fills the record of a new contact point for the listeners.
+// NAME: hkContactPointAddedEvent_ctor_00aca490
 // FUNCTION: 00aca490
 struct S {
   int a0;

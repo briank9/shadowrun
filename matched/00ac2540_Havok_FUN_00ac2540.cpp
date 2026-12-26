@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the first value of a constraint of a body by its number: first those it leads, then the others.
+// NAME: hkEntity_getConstraintValue_00ac2540
 struct Tab48 {
   char pad_0[0x6c];
   char* entries;                                       // +0x6c, 48-byte entries

@@ -1,6 +1,8 @@
 // FUNCTION: 009bb870
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the sound monitor what happened to a playing instance (code and one more value), with the ids of its sound and game object.
+// NAME: Wwise::PBI_Notify_009bb870
 
 struct S16 {
     int a, b, c, d;

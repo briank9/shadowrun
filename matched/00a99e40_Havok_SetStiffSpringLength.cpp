@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom of the kind stiff spring with its length.
+// NAME: hkVersion_SetStiffSpring
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_STIFF_SPRING (enum value looked up once
 // and cached) and its "length" member. Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

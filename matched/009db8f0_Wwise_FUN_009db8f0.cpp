@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a copy of the name of a stream; returns 0x34 when there is no memory.
+// NAME: Wwise::Stream_SetName_009db8f0
 
 extern long g_poolId;
 

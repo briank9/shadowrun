@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Puts new objects in the place of two old ones and gives the old ones back.
+// NAME: hkRefPtrPair_Replace
 struct Object {
     virtual ~Object();
     unsigned short size;

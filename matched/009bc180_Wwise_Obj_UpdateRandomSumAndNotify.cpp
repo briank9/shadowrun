@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the first delay or offset with its random part and, the first time, starts the path of a playing sound.
+// NAME: Wwise::PBI_StartPath
 struct CRITICAL_SECTION { char pad[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* cs);

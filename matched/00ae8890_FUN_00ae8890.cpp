@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Looks for all triangles on the inner side of a number of planes with a Mopp tree.
+// NAME: hkMoppKDop_queryPlanes_00ae8890
 #include <math.h>
 
 struct Matrix;

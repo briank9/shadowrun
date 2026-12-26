@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d5420
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the vtables of a small two-part sound object.
+// NAME: Wwise::EffectContext_BaseCtor_009d5420
 
 struct Base1 {
     virtual void v0();

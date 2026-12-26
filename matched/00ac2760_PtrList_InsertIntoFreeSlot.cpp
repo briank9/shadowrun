@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a listener for waking and sleeping to a body, in a free place when there is one.
+// NAME: hkEntity_addActivationListener
 struct Vector;
 extern void grow(Vector*, int);
 struct Vector {

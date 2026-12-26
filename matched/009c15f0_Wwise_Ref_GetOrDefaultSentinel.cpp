@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c15f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives out the effect of the attached sound object, or an empty one (id -1).
+// NAME: Wwise::NodePtr_GetEffect
 
 struct Sentinel {
     int a;

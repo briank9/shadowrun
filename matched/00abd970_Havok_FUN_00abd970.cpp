@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkFakeRigidBodyDeactivator that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkFakeRigidBodyDeactivator_ctorFinish_00abd970
 extern char g_ref_0_0;
 struct S {
     void* f_0;

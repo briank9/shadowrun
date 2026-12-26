@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a stream to the list of an input device and gives it a number; returns 1, or 2 without memory.
+// NAME: Wwise::Device_AddStream
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

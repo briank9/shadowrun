@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees all parts of the second reverb effect and the effect itself.
+// NAME: Wwise::LiteReverb_Term
 // FUNCTION: 009f7860
 
 struct Alloc009f7860 {

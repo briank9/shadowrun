@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches off the callback of all bank orders with a given key: in the list of waiting orders and in the one that runs.
+// NAME: Wwise::BankMgr_CancelCallback
 // FUNCTION: 00997da0
 struct CRITICAL_SECTION {
     void* DebugInfo;

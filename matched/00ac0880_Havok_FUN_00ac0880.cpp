@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Transforms two points by a pair of transforms and stores them as the points of the joint in both bodies.
+// NAME: hkBallAndSocketConstraintData_setInWorldSpace_00ac0880
 struct Tgt80 {
   int d;
   __declspec(noinline) void Put(int a, int b);

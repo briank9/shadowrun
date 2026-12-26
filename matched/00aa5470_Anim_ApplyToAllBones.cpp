@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collects all constraints of the world.
+// NAME: hkWorld_CollectConstraints
 struct Output { void* ptr; };
 struct Bone;
 struct Animation {

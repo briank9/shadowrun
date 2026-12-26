@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the used bytes of a 0x200-byte block of agents: all of it, except for the last one.
+// NAME: hkAgentTrack_GetSectorSize
 struct Lookup {
     int value;
     int pad_4;

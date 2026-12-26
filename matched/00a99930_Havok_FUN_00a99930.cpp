@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkCharacterProxyCinfo: takes the old character radius as the sensitivity for the contact angle.
+// NAME: hkVersion_CharacterProxyCinfo_Contact
 struct Node { char* base; void* cls; };
 struct hkBool { char m_bool; };
 struct Accessor {

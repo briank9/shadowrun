@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4662)
+// DOES: [Reflection] Returns a stored name, else the name of the object at offset 0xc, else 0.
+// NAME: hkClassMember_GetTypeName_00aa0150
 // thiscall: returns field +4 when set, else tail-calls the object at +0xc (returns 0 when that is null).
 struct Child { void* Destroy(); };
 struct H {

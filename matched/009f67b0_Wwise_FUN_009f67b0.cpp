@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates settings for the equalizer with memory from the given allocator; all three bands are marked as changed.
+// NAME: Wwise::EQParams_Create_009f67b0
 extern char g_vt_9f67_a[];
 extern char g_vt_9f67_b[];
 struct Pool9f67 { virtual void* Alloc(int n); };

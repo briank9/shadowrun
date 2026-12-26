@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the entry with a given key in a hash table with 31 lists; returns the address of its data, or null.
+// NAME: AkHashList_Find_00993930
 struct Node860 {
     Node860* next;
     unsigned key;

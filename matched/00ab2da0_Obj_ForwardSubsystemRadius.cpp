@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a value on to the motion of a body and works out the size of its shape anew.
+// NAME: hkRigidBody_updateCachedShapeInfo_00ab2da0
 typedef void (__thiscall *Slot10Fn)(void* self, int a);
 
 // FUNCTION: 00ab2da0

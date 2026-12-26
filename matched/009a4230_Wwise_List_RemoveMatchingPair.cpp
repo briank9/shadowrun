@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes the list entry with a given key and value; returns 1, or 2 when there is none.
 namespace Wwise {
 
 struct Node {

@@ -2,6 +2,7 @@
 // NAME: hkMultiSphereTriangleAgent::vf06
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends the agent: takes its up to 8 contact points back from the contact manager and destroys itself.
 struct Mgr {
     void** vtbl;
     void vf04(unsigned short k, void* p) {

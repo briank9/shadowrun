@@ -1,5 +1,7 @@
 // STATUS: MATCH (real Havok FPU bodies: _setRotatedInverseDir, setMul4, _setRotatedDir=_setMul3 forceinline, add4)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body a turning push.
+// NAME: hkBoxMotion_applyAngularImpulse
 // hkpBoxMotion::applyAngularImpulse (00abffc0, filed as hkThinBoxMotion::vf13), real Havok 5.1 FPU bodies
 typedef float hkReal;
 typedef float hkSimdReal;

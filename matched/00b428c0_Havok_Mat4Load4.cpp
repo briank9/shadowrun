@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Sets a 4x4 matrix from four vectors.
+// NAME: hkMatrix4_setCols_00b428c0
 struct Mat4x4 {
     float m[16];
     void Load4(const float* a, const float* b, const float* c, const float* d);

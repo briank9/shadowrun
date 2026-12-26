@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the priority of a constraint, also in the entry of the solver.
+// NAME: hkConstraintInstance_setPriority
 struct FlagChild {
     char pad_0[0x13];
     unsigned char flag13;

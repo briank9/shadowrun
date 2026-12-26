@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Turns a box step by step to make it as small as possible around a set of points.
+// NAME: hkGeometryUtil_MinimizeObb
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

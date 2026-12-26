@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: holds the turning around all three axes.
+// NAME: hkGenericConstraintData_BuildAng3
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

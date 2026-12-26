@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Splits all active islands that are marked for a check, when splitting is switched on.
+// NAME: hkWorldOperationUtil_splitSimulationIslands
 struct Child_ad0090 { char pad[0x27]; unsigned char m_27; };
 struct Parent_ad0090 {
     char pad[0x28]; Child_ad0090** m_children; int m_count;

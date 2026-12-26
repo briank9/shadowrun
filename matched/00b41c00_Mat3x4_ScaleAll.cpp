@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies a matrix by a factor.
+// NAME: hkMatrix3_mulScalar
 struct Vec4 {
     float x, y, z, w;
     void Scale(float f) {

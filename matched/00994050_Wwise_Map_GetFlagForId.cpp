@@ -1,6 +1,8 @@
 // FUNCTION: 0x00994050
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the switch stored for an id in a list; yes when there is no entry or the list is not in use.
+// NAME: Wwise::Environment_IsObjectAllowed_00994050
 
 struct Node {
     Node* next;

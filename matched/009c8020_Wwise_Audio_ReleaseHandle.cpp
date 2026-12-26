@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a voice with its parts and frees its memory.
+// NAME: Wwise::LEngine_DestroyVoice
 namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
 extern long g_poolId;
 struct Sub {

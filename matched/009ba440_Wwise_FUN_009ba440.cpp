@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Returns the difference between the end and the start of an array.
+// NAME: AkArray_CountBytes_009ba440
 struct Elem {
     char pad[28];
 };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells something that follows a game parameter about a new value, in the way its kind asks for: a general notice, the new value of an effect setting, or an update of the layers.
+// NAME: Wwise::RTPCMgr_NotifySubscriber_009a49b0
 struct Inner_9a49b0 {
     virtual void setParam(unsigned short, float*, int); // +0x00
     virtual void v1(); virtual void v2(); virtual void v3();

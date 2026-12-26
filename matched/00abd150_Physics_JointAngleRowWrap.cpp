@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: limits the angle around an axis and keeps it from jumping by a full turn.
+// NAME: hkGenericConstraintData_BuildAngLimit
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

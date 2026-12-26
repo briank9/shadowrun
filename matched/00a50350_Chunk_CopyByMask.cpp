@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Copies the value that belongs to one bit from a packed block: a byte with bits for the values that exist, then these values; returns 1 when it is missing.
+// NAME: hkCustomAttributes_CopyByMask_00a50350
 extern void Copy(void*, const void*, unsigned);
 struct Chunk {
     char reserved[8];

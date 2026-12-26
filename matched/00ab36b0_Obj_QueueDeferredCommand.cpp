@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body and gives its motion two vectors (Probably: a push and its point); while the world is locked the order is kept for later.
+// NAME: hkRigidBody_applyPointImpulseQueued
 // hkRigidBody-style deferred call: if the world has critical operations locked, queue a world operation
 // (type 0x1b) carrying two hkVector4s; otherwise activate() and forward to the motion's virtual.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

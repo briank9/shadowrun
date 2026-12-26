@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H14)
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00a5fe40
 // Havok writer: if the array owns its storage, this->v2(a, b, data, size * 32, capacity * 32) (virtual on this:
 // ecx untouched).
 struct Arr { void* data; int size; int cap; };

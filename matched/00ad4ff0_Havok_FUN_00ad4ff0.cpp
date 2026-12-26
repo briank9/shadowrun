@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Clears the working block of an island for the solver.
+// NAME: hkSolverJob_InitInfo_00ad4ff0
 struct S {
     char pad_0[0xc];
     int f_c;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Works out an angle from two sides with a short approximation.
+// NAME: hkMath_atan2fApproximation
 #include <math.h>
 
 extern const double g_double_00feb010;   // 0.0935228168964386 (3fb7f11c80000000)

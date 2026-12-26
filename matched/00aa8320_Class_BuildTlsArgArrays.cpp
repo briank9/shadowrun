@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Takes a number of phantoms out of the world in one go; while the world is locked the order is kept for later.
+// NAME: hkWorld_removePhantomBatch
 // Havok hkpWorld::removePhantomBatch: queue while locked, else gather broadphase handles in an hkLocalArray,
 // fire callbacks, remove from the broadphase in one batch, then drop the phantoms from m_phantoms.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

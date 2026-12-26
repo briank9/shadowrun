@@ -1,6 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), 8-byte key by value: the hash reads the parameter, the loop a copy
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Finds the entry with a given pair of keys in a hash table with 31 lists; returns the address of its value, or null.
 struct PairKey9a { unsigned int k1, k2; };
 struct PairNode9a { PairNode9a* pNext; PairKey9a key; int val; };
 struct PairHash9a {

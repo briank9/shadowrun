@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks a body and its island as not at rest, unless the world is just working with several threads.
+// NAME: hkEntity_activateIfNeeded
 struct Owner {
     char pad[0x28];
     unsigned char low : 2;

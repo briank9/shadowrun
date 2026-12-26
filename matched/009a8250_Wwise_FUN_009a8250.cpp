@@ -1,7 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one reference to a sound event less; at zero it is taken out of the table and destroyed. Returns the number of references left.
 // FUNCTION: 009a8250
-// NAME: Wwise_FUN_009a8250
+// NAME: Wwise::Event_Release_009a8250
 
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Wakes a sleeping body: wakes its island and everything that touches it and resets the values for falling asleep.
+// NAME: hkEntity_activate
 struct Phase { unsigned char v; };
 struct Body {
   char pad_0[0x1ac];

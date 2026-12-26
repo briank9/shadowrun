@@ -1,6 +1,8 @@
 // STATUS: MATCH (placement new + flip)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty continuation list, or returns null when the memory runs out.
+// NAME: Wwise::ContinuationList_Create
 void* __cdecl AkMalloc(unsigned int size, int pool);
 extern int g_pool;
 inline void* operator new(unsigned int, void* p) { return p; }

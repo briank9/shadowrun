@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Animation] Returns the model space transforms of a pose for writing and marks the local space of every bone as out of date.
+// NAME: hkaPose_writeAccessPoseModelSpace_00a43320
 struct Hk43320 {
     void* vptr;           // +0x00
     char pad_4[0x10 - 0x4];

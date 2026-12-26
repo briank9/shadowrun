@@ -1,5 +1,7 @@
 // FUNCTION: 00a87b70 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the swapped form of a hkListAgent and frees its memory if asked to.
+// NAME: hkSymmetricAgentLinearCast_hkListAgent_DeletingDestructor_00a87b70
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

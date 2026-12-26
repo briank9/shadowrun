@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends the agent: takes all its contact points back from the contact manager and destroys itself.
+// NAME: hkGskfAgent_cleanup
 extern "C" void __cdecl Slots_ReleaseAllEntries(void* a, void* b, void* c);
 struct hkPredGskfAgent {
     virtual void vf00(int flag);

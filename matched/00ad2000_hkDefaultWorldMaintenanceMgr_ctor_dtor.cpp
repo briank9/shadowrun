@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy /EHsc x87 base m_refCount(1))
 // FUNCTION: 00ad2000
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the object that looks after a world, with its two time limits 33 and 63.
+// NAME: hkDefaultWorldMaintenanceMgr_ctor
 struct hkRefObj_00ad2000 {
     virtual ~hkRefObj_00ad2000();
     unsigned short m_memSizeAndFlags;

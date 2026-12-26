@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports the box phantom and its list of near bodies to the memory statistics.
+// NAME: hkAabbPhantom_calcStatistics
 struct Collector {
     virtual void vf0();
     virtual void Begin(const char*, int, const void*);

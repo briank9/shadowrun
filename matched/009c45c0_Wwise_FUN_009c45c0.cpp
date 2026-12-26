@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out a pause action (codes 0x2010 to 0x2041): for one sound, for all, or for all but the exceptions; waiting actions are paused as well.
+// NAME: Wwise::ActionPause_Execute_009c45c0
 struct Obj; struct Lists { int Filter(int id, Obj* o, bool b); int FilterAll(Obj* o, void* l, bool b); };
 extern Lists* g_lists;
 struct Par { char pad[0x34]; Obj* obj; };

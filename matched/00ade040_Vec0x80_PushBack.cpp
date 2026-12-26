@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts a 128-byte entry at the front of a queue.
+// NAME: hkQueue_enqueueInFront
 struct Entry { int data[32]; };
 
 struct Queue {

@@ -1,6 +1,7 @@
 // FUNCTION: 0x009d8f40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Checks the number of a memory pool; returns 1, or 0xe when it is not in use.
 
 struct Pool {
     int active;

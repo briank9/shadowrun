@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds the first node of the reserve at the start of a list and returns the place for its data.
+// NAME: AkList_AddFreeNodeFirst_0099af90
 struct P99 {
   void** head;
   void** tail;

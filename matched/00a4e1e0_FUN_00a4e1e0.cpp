@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Text] Finds the last such character between two places of a text object; returns its place or -1.
+// NAME: hkString_lastIndexOf_00a4e1e0
 // FUNCTION: 00a4e1e0
 struct hkStr {
     const char* data;

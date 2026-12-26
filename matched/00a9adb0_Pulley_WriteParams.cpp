@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Fills the constraint atom of a pulley: two fixed points, rope length and ratio.
+// NAME: hkVersion_SetPulley
 struct hkVector4 { float x, y, z, w; };
 struct hkClass;
 struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };  // 0xa511c0

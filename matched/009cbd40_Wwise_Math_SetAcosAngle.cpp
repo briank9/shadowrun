@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how far a direction lies outside the sound cone, from 0 at the inner to 1 at the outer angle.
+// NAME: Wwise::Cone_GetShare
 extern "C" double acos(double x);
 
 namespace Wwise {

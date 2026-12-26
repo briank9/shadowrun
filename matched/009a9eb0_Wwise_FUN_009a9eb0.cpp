@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a sound source play a file given by name: frees the old data, then stores a copy of the name and the numbers of the source.
+// NAME: Wwise::Source_SetFileName_009a9eb0
 // FUNCTION: 0x009a9eb0
 
 extern long g_DefaultPoolId;

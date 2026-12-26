@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Reads a transform from 16 numbers, column after column.
+// NAME: hkTransform_set4x4ColumnMajor
 struct Vector {
     float x, y, z, w;
     void setXYZ(const Vector& v) {

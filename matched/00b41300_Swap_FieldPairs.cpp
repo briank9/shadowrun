@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a matrix over its diagonal in place.
+// NAME: hkMatrix3_transpose
 // FUNCTION: 00b41300
 struct Pairs {
     char pad_0[4];

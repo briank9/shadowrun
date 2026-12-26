@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H12)
+// DOES: [Physics] Constructor of a hkConvexListShape (type 0x11) that was loaded from a file.
+// NAME: hkConvexListShape_ctorFinish_00a6b3e0
 // Havok shape ctor: hkReferencedObject (refcount 1) + a second polymorphic base at +0x14 (its inline ctor's
 // vptr store survives), then the type/member store in the body. The int argument is unused.
 struct hkBaseObject { virtual ~hkBaseObject() {} };

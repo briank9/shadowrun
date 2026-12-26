@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Tells the solver how much data a powered chain needs: 0x534 bytes and 6 results for each part.
+// NAME: hkPoweredChainData_getConstraintInfo
 struct BuildInfo {
     int f00;
     int f04;

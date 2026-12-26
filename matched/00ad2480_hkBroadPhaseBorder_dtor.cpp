@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the border of the world and gives its six box phantoms back.
+// NAME: hkBroadPhaseBorder_dtor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

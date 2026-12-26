@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes all empty entries out of a list.
+// NAME: hkArray_RemoveNullsA
 struct IntVec {
     int* data;
     int count;

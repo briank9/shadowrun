@@ -1,7 +1,8 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), file-static function (in, out), real hkVector4 copy and allocateStack helper
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the exact test of two moving shapes: gets memory for their points and joins their radii and masses.
 // FUNCTION: 00b11eb0
-// NAME: Havok_FUN_00b11eb0
+// NAME: hk4dGsk_InitPair_00b11eb0
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsIdx; // 0x0195b754

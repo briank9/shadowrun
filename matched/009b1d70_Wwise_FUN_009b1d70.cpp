@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Passes a new switch value on to the container when its switch group is set (called through a second base class).
+// NAME: Wwise::SwitchCntr_OnSwitchChanged_009b1d70
 // FUNCTION: 009b1d70
 struct Wwise_Sub9b1d70 {
     void Target(int a, int b);

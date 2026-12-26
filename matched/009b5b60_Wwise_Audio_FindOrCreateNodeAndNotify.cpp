@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lowers this bus because another one is playing: finds or adds the entry for that bus and starts the fade.
+// NAME: Wwise::Bus_DuckBy
 namespace Wwise {
 
 void Notify(int id, int a, int b);

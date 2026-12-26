@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G03)
+// DOES: [Containers] Removes the entry of an iterator from a list and returns an iterator for the next entry.
+// NAME: AkList_EraseReturnNext_0099baf0
 // Wwise: thiscall returning an 8-byte struct (user copy ctor -> hidden pointer); ecx passes through to G, which is
 // why the arg pointer lives in edx: v = p->next; G(p, q); return R(v, q).
 struct Node { Node* next; };

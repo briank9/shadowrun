@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Building a free constraint: limits an angle around an axis between two values (command 17).
+// NAME: hkConstraintConstructionKit_setTwistOrAngularLimit
 struct hkArrayUtil {
     static void _reserveMore(void* arr, int elemSize);
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the entry of a capsule/triangle agent: no contact points, and values of the triangle worked out in advance.
+// NAME: hkCapsuleTriangleAgent3_create
 struct Mid25 { void* first; };
 struct Holder25 { int pad0; Mid25* mid; };
 struct Rec25 { unsigned short s0; unsigned char b2; };

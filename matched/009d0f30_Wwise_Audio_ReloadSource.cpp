@@ -1,6 +1,8 @@
 // FUNCTION: 009d0f30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the effect of the main bus: ends the old one, then creates and starts the new one with its settings and memory.
+// NAME: Wwise::FinalMix_SetEffect
 
 struct IAkAlloc;
 extern IAkAlloc g_AkAlloc;

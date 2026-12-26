@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the wanted rotation of the motors from a relative rotation and the axes of the joint.
+// NAME: hkRagdollConstraintData_setTargetFromRelativeFrame
 namespace AK {
 struct PoolMgr {
   int DestroyPool(long a, void* p);

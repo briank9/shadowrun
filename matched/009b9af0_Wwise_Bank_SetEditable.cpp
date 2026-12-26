@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores whether the effect is already worked into the sound file; if so, an effect that is there is removed and the monitor told.
+// NAME: Wwise::Node_SetEffectRendered
 extern const char g_str1[];
 extern const char g_str2[];
 void __cdecl AkLog(const char* a, const char* b);

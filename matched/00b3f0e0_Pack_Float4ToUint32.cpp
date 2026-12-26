@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Packs four values from -1 to 1 into the four bytes of a number.
+// NAME: hkVector4_packQuaternionIntoInt32
 // Pack_Float4ToUint32: scale 4 floats, add the float->int magic bias, read the bits back and pack (x87).
 extern const double g_double_00feb008;   // 116.36363220214844 (405d1745c0000000)
 struct __declspec(align(16)) V4 { float v[4]; };

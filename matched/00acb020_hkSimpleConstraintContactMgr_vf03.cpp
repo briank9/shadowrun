@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reserves room for a number of contact points; returns 1 when there would be more than 254.
+// NAME: hkSimpleConstraintContactMgr_reserveContactPoints
 struct Sub {
     int pad;
     unsigned short count;

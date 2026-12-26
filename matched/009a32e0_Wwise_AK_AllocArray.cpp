@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Finds the entry with a given pair of keys in a hash table with 31 lists, or adds a new one; returns the place of its value.
 // FUNCTION: 009a32e0
 namespace AK {
 namespace MemoryMgr {

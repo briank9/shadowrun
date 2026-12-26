@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares the entry of an agent for shapes with a search tree: an empty track of agents.
+// NAME: hkBvTreeAgent3_create
 void __cdecl Mem_AllocTlsSlot(unsigned int* p);     // 0xaf68b0
 
 // FUNCTION: 00af4fd0

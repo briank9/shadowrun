@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Goes through all commands of a Mopp tree and collects every triangle.
+// NAME: hkMoppFindAll_queryRecursive
 // Havok MOPP virtual machine: recursive walk of the MOPP code collecting every terminal (primitive key) into an hkArray.
 // Notes: the scratch-register rotation (ecx/edx in PROPERTY16/32 + setProperty, eax/edx in the error block) came from ONE
 // join on the PROPERTY8 value (J_ on commands[-1]); TERM32 needs the split hi/c3/c4 form with two joins to keep

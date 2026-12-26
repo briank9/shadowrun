@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the transform of a body at a time within its movement.
+// NAME: hkSweptTransform_approxTransformAt_00b420c0
 // Havok hkSweptTransform::approxTransformAt(time, transformOut): interpolates the rotation (normalised lerp of the
 // two quaternions) and the centre of mass, then shifts by the rotated local centre of mass.
 typedef float hkReal;

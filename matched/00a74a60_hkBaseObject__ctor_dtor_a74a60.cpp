@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a74a60
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a collision agent with a list: frees the memory of its array.
+// NAME: hkListAgentBase_dtor_00a74a60
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

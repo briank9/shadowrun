@@ -1,6 +1,8 @@
 // FUNCTION: 0x009cd480
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a part of a voice and frees its memory if asked to.
+// NAME: Wwise::VoiceMix_DeletingDestructorB
 
 struct Base {
     virtual ~Base() {}

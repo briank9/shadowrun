@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Looks for all triangles that a moving box touches, with a Mopp tree.
+// NAME: hkMoppAabbCast_queryAabbCast
 struct __declspec(align(16)) PhysState {
     char pad[0xd0];
     void Init_ResetPhysicsState(void);

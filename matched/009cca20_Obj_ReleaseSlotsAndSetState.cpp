@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses all steps of a running voice; a voice that is not running is stopped instead and the monitor told (0x3f7).
+// NAME: Wwise::Voice_Pause
 // FUNCTION: 0x009cca20
 
 enum AKRESULT {

@@ -3,6 +3,7 @@
 // SIZE: 125
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the shape, the agents and the properties of an object of the world to the memory statistics.
 
 struct hkSerializer {
     virtual void vf0();

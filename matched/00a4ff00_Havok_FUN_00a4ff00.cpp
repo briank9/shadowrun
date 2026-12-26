@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkSocket::WriterAdapter: sets its vtable and one reference.
+// NAME: hkSocket_WriterAdapter_ctor_00a4ff00
 extern char g_ref_0_0;
 struct S {
     void* f_0;

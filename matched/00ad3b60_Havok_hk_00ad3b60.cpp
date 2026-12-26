@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Creates a speed entry in the solver for every body, with a first one for fixed bodies.
+// NAME: hkSolver_buildAccumulators
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;

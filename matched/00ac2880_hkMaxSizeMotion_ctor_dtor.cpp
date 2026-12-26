@@ -1,6 +1,8 @@
 // FUNCTION: 0x00ac2880
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the largest kind of motion, which leaves room to change to any other one.
+// NAME: hkMaxSizeMotion_ctor
 
 struct hkArray {
     void* m_data;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /MD
+// DOES: [Math] Fills all four parts of a vector with one part of another.
+// NAME: hkVector4_setBroadcast_00a56840
 // Thiscall: loads a[i] (x87) and stores it into all four floats of this.
 struct Vec4Fill {
     float x, y, z, w;

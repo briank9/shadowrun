@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Looks for overlaps between the phantom and all bodies near it, until the collector has enough.
+// NAME: hkSimpleShapePhantom_getPenetrations
 // FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkCdBody { struct Shape { char pad[0xc]; int m_type; }* m_shape; };

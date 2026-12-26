@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves all agents of a track to the end of another: fills its last block first and then takes over the full blocks.
+// NAME: hkAgentNnMachine_AppendTrack
 // Havok block stream: move the pending 0x80-byte items of a block list into the destination.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemorySlot;

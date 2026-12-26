@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks the four running fades of a sound object (volume, pitch, LFE, low-pass) as finished and forgets them.
+// NAME: Wwise::Node_EndStateFades
 
 struct TransMgr {
     void Remove(void* p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: limits the angle between two axes.
+// NAME: hkGenericConstraintData_BuildConeLimit
 #include <math.h>
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
 struct __declspec(align(16)) hkVector4 {

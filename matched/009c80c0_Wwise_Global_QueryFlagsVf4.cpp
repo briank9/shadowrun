@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c80c0
 // STATUS: MATCH
+// DOES: [Audio] Starts the sound output with a stored setting.
+// NAME: Wwise::LEngine_StartSink
 
 struct IObj {
     virtual void V0();

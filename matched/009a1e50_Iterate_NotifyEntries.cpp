@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the numbers of all game objects to a list: those of the hash table and those of the second list.
+// NAME: Wwise::RegistryMgr_CollectObjects
 struct Node { Node* next; int val; };
 struct Target { void Notify(int); };
 struct S {

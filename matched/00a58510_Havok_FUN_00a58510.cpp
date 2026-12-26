@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // derived ctor over a polymorphic base (base ctor, then zeros via ref-form stores) plus a second vptr at +0x10
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a hkStorageMeshShape, a mesh that keeps its own data: empty lists.
+// NAME: hkStorageMeshShape_ctor_00a58510
 struct B1 { B1(float f, int x); virtual void b(); char pad_4[0xc]; };
 struct __declspec(novtable) S3 { virtual void s(); };
 struct D2 : B1, S3 {

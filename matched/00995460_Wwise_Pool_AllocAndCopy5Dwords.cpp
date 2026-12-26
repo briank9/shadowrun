@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a copy of a 20-byte entry at the end of an array and returns it, or null.
 struct Five {
     int a, b, c, d, e;
 };

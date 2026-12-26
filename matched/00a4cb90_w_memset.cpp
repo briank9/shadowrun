@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Empties a table with 8-byte keys but keeps its memory.
+// NAME: hkPointerMap64_Clear
 extern "C" void* memset(void* d, int c, unsigned n);
 
 struct WBuf {

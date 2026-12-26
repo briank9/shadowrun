@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Appends an entry of 32 bytes to a list.
+// NAME: hkArray_PushBack32_00b2a3b0
 struct Ent { int a; int b; int c; int pad; float x; float y; float z; float w; };
 struct Vec { Ent* data; int count; void PushCopy(const Ent* s); };
 

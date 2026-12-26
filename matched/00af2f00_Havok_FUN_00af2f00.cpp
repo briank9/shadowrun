@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes a contact point from the list of a box/box agent.
+// NAME: hkBoxBoxAgent3_removePoint
 struct Ent2f { unsigned short key; unsigned short v; };
 struct Tab2f {
     char p0[2];

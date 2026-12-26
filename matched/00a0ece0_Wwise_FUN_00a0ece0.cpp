@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Constructor of the settings of the tone generator as a copy of others, with a lock of its own.
+// NAME: Wwise::ToneGeneratorParams_CopyCtor_00a0ece0
 struct CS2 { unsigned d[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitCS_00a0ece0(CS2* p);
 struct Base0 {

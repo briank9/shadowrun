@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the settings for a world with their usual values: gravity -9.8, 500 meters in each direction, 4 solver rounds.
+// NAME: hkWorldCinfo_ctor
 // 00aaede0  hkWorldCinfo::ctor_dtor
 // SIZE: 343
 

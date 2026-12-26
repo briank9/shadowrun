@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells whether an entry of a random container may be chosen now: it must not be on the list of recently played ones, and, depending on the mode, not played already.
+// NAME: Wwise::RanSeqCntr_CanPlay_009ab9e0
 
 struct Target {
     bool Check1(int a2);

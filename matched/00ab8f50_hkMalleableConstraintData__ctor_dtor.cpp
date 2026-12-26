@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ab8f50
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Constructor of a hkMalleableConstraintData that was loaded from a file: sets the vtable and connects its bridge atom to it.
+// NAME: hkMalleableConstraintData_ctorFinish_00ab8f50
 struct Child {
     int pad0;
     int pad1;

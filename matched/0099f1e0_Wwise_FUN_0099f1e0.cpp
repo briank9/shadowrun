@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a value at the end of an array; returns its place, or null when the room is used up.
+// NAME: AkArray_AddValueNoGrow_0099f1e0
 struct Arr {
     unsigned int cap;
     int* begin;

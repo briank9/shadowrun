@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Copies a number of 48-byte entries, last one first.
+// NAME: Copy48Backwards_00adf760
 struct E48adf { int v[12]; };
 
 // FUNCTION: 00adf760

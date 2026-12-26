@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, shape classes with one inner shape: moves the pointer to it into the new container part.
+// NAME: hkVersion_ChildShape_ToContainer_00aa06a0
 // register-arg static callee (eax/ecx/esi + 2 stack) is a same-file static noinline helper
 struct hkClass;
 extern hkClass g_cls_fcb228;

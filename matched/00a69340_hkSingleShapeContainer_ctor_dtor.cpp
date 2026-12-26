@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a hkConvexTransformShape: another convex shape with a transform.
+// NAME: hkConvexTransformShape_ctor
 // FUNCTION: 00a69340
 struct hkRef { virtual ~hkRef(); unsigned short m_mem; unsigned short m_rc; hkRef() : m_rc(1) {} void addReference() { if (m_mem != 0) ++m_rc; } };
 struct hkShape : hkRef { int m_user; int m_type; hkShape(int t) : m_user(0), m_type(t) {} };

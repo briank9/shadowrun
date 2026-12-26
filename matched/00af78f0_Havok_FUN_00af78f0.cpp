@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Makes room for n entries at a place in the middle of an array.
+// NAME: hkArray_InsertSpace_00af78f0
 void __cdecl hkArrayUtil_Reserve_00a4dbe0(void* array, int reqElem, int sizeElem);
 
 struct Arr4 {

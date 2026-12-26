@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether a point sees a triangle and narrows the range of distances; 4 when no clear answer is left.
+// NAME: hkPolytopeFace_classifyPoint
 struct hkQuadReal { float v[4]; };
 class hkVector4 {
 public:

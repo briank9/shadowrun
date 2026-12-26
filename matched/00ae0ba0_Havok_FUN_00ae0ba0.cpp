@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Building a free constraint: goes back to the strength before (command 23).
+// NAME: hkConstraintConstructionKit_restoreStrengths_00ae0ba0
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 struct hkArray {
   enum { CAPACITY_MASK = 0x3fffffff };

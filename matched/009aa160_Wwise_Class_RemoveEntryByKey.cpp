@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds an entry by its key in the list of the object and removes it, under the lock of the bank loader.
+// NAME: Wwise::Event_RemoveActionsOfBank
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

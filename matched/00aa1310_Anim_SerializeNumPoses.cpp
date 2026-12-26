@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkDeltaCompressedAnimation: copies the number of poses and the block size in their new size, then the common part.
+// NAME: hkVersion_DeltaAnimation_Counts
 // Havok versioning update: copies int16 numberOfPoses/blockSize into the new int32 members, then calls the
 // parent update (Anim_CopyHeaderFields).
 struct Node { char* base; void* cls; };

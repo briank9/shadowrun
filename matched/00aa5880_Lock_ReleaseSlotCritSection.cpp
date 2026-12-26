@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks an entry as free and leaves its critical section.
+// NAME: hkMultiThreadLock_Leave
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
 struct Inner {

@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c7ce0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills the settings for the sound output with the usual values: the window in front, 4 buffers, 16 MB and 832 KB of memory.
+// NAME: Wwise::PlatformSettings_SetDefaults
 
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
 extern "C" void* __cdecl memset(void* dst, int val, unsigned int count);

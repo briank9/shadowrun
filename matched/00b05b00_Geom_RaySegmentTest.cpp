@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells over which part of a triangle a point lies: the bits of its edges, 14 for the inside.
+// NAME: hkGsk_testTriangle
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {

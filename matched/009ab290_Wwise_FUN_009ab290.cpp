@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Constructor of a sound: base part with the id, and an empty source.
+// NAME: Wwise::Sound_ctor_009ab290
 void __stdcall Wwise_FUN_9c4ac0(int);
 extern char Wwise_vt_f635f8[];
 extern char Wwise_vt_f635f4[];

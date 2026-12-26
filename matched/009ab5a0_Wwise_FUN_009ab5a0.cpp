@@ -1,6 +1,8 @@
 // FUNCTION: 009ab5a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a sound with its source; when that fails, tells the monitor.
+// NAME: Wwise::Sound_Play_009ab5a0
 
 struct ParamObj {
     unsigned char pad[0xd0];

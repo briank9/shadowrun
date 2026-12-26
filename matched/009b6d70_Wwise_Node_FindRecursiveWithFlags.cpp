@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells whether the sound object, one above it or one of their buses has the given id; used to find sounds that count for the same play limit.
+// NAME: Wwise::Node_IsLimitedBy
 
 struct Bus {
     bool WalkParents(int id);

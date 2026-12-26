@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a point by scale, rotation as a quaternion, and position (second copy).
+// NAME: hkVector4_setTransformedPosQsB
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

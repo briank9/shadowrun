@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a volume as a whole number of tenths, rounded.
+// NAME: Wwise::TenthsValue_Set
 extern "C" __declspec(dllimport) double __cdecl floor(double x);
 extern "C" __declspec(dllimport) double __cdecl ceil(double x);
 

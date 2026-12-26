@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a convex hull: copies and sorts the points, joins equal ones and tries until the result is right.
+// NAME: hkGeomHull_Build
 struct hkBool {
     char m_bool;
     hkBool() {}

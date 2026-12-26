@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Splits an island at once in the thread that solves it.
+// NAME: hkMt_SplitIslandNow
 struct PtrArray {
     void** data; int size; unsigned cap;
     PtrArray() : data(0), size(0), cap(0x80000000) {}

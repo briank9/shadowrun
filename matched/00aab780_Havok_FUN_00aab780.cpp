@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes one lock off the world and, after the last one, carries out all kept orders.
+// NAME: hkWorld_unlockAndAttemptToExecutePendingOperations_00aab780
 struct Child78 { void Dispose(); };
 
 struct Ref80 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkPoweredRagdollConstraintData: turns the old values into the new list of atoms, with the three motors.
+// NAME: hkVersion_PoweredRagdoll_ToAtoms
 // Havok versioning: old ragdoll constraint -> new atoms layout (ragdollMotors, angFriction).
 struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };      // 0xa511c0
 struct hkClassMember { const hkClassEnum& getEnumType() const; };                  // 0xa50050

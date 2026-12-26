@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells how many of two numbers are smaller than a third.
+// NAME: CountBelow2_00b1ecd0
 static int HelperEcd0(unsigned short s, unsigned short a, unsigned short c) {
     unsigned int d1 = (unsigned int)a - (unsigned int)c;
     unsigned int d2 = (unsigned int)s - (unsigned int)c;

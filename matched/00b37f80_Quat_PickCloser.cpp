@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Starts the simplex with its second corner: of the corners in both directions the one further away.
+// NAME: hkPenetration_AddSecondVertex_00b37f80
 // Quat_PickCloser: support vertices along +dir and -dir (dir = *m68), keeps the one whose position is
 // closer / farther from the dir point (squared length compare), via Select.
 struct __declspec(align(16)) hkVector4 {

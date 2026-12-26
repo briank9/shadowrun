@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the transform of a shape and its rotation as a quaternion.
+// NAME: hkTransformShape_setTransform
 // Thiscall: forwards the argument to the member at +0x30, then passes that member's address to the member at +0x20.
 struct Inner { void Fn1(int a); };
 struct Other {

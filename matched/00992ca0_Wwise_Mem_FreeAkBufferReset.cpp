@@ -1,6 +1,7 @@
 // FUNCTION: 0x00992ca0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the memory of a buffer and clears its address and size.
 
 extern int g_pool;
 int FreeMem(int, void*);

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a random number between two limits.
+// NAME: Wwise::Random_FloatInRange_00a0e0f0
 // FUNCTION: 0x00a0e0f0
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);

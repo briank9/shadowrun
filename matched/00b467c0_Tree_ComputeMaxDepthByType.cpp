@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Works out on which step of bytes a class member must begin under given rules.
+// NAME: hkStructureLayout_getMemberAlignment
 // Havok: recursive alignment/size query over an hkClassMember type (struct -> max over members).
 struct hkClass;
 struct hkClassMember {

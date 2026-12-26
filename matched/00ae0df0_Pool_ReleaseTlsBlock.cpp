@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array and leaves it empty.
+// NAME: hkArray_ClearAndDeallocate_00ae0df0
 // Buffer_ResetToEmptyFlag: hkArray<T>::clearAndDeallocate() (sizeof(T) == 4): release the buffer through
 // hkThreadMemory (class 0x15), clear data/size, keep the top two flag bits and mark DONT_DEALLOCATE.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

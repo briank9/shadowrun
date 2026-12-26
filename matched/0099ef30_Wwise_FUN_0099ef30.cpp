@@ -1,6 +1,8 @@
 // FUNCTION: 0x0099ef30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an array entry by putting the last one in its place.
+// NAME: AkArray_EraseSwap_0099ef30
 
 struct Iter {
     int* p;

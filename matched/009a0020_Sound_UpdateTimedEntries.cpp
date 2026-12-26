@@ -1,5 +1,7 @@
 // FUNCTION: 009a0020
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves all fades of a list on to the given time by their state (start, pause, resume, run) and destroys the finished ones.
+// NAME: Wwise::TransitionMgr_UpdateList
 // COMPILER: 1310
 
 namespace AK {

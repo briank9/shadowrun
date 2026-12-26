@@ -1,5 +1,7 @@
 // STATUS: MATCH (real Havok FPU bodies: addMul4 local scalar, setCross, _setRotatedInverseDir, setMul4, _setRotatedDir=_setMul3 forceinline, add4)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body a push at a point: changes its speed and its turning.
+// NAME: hkBoxMotion_applyPointImpulse
 // hkpBoxMotion::applyPointImpulse (00abfdd0, filed as hkThinBoxMotion::vf12), real Havok 5.1 FPU bodies
 typedef float hkReal;
 typedef float hkSimdReal;

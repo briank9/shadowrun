@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the list and the hash table of the registered game objects, with memory from the pool "Lists".
+// NAME: Wwise::RegistryMgr_Init
 extern int g_pool;
 struct Sub1 { char pad[0x20]; int Init(int, int, int); };
 struct Sub2 { int Init(int); };

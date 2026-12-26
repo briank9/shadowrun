@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Enters the new box of a body in the search structure and handles new and lost pairs; while the world is locked the order is kept for later.
+// NAME: hkWorldOperationUtil_updateEntityBP
 // Recompute the entity broadphase bounds and dispatch changes to overlapping pairs.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

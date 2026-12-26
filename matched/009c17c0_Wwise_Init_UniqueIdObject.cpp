@@ -1,6 +1,8 @@
 // STATUS: MATCH (novtable base ctor)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of an object with an id and one reference; without an id it gets a new unique one.
+// NAME: Wwise::IndexItem_ctor
 struct IdGen {
     unsigned int Next();
 };

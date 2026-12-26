@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Destroys a linked list: empties it, frees the nodes that lie outside the prepared block, then the block itself.
 // FUNCTION: 00998ab0
 namespace AK {
 namespace MemoryMgr {

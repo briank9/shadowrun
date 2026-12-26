@@ -1,5 +1,7 @@
 // FUNCTION: 00acadc0
 // STATUS: MATCH
+// DOES: [Physics] Creates a reporting contact manager for two bodies.
+// NAME: hkReportContactMgr_Factory_createContactMgr
 
 extern char g_00fe9bcc[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

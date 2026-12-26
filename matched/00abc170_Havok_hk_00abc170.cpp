@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the list of commands of a freely built constraint and builds the rows for the solver: points, axes, limits, friction and motors.
+// NAME: hkGenericConstraintData_BuildFromScheme
 
 struct hkRotation;
 struct hkTransform;

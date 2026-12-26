@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, classes hkCylinderShape and hkShape: copies the user value.
+// NAME: hkVersion_CopyUserData
 struct Node { char* base; void* cls; };
 struct hkBool { char m_bool; };
 struct Accessor {

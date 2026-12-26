@@ -1,3 +1,5 @@
+// DOES: [Physics] Lets the memory watch dog free memory when Havok uses more than its limit, with time measurement.
+// NAME: hkWorldMemoryWatchDog_FreeIfNeeded_00aabca0
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings

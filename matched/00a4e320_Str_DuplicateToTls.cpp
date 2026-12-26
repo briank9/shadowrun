@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Makes a copy of a text in new memory.
+// NAME: hkString_strDup
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 extern unsigned long g_heapSlot;
 extern "C" unsigned __cdecl strlen(const char*);

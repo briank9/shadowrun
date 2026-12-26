@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Works out 1 / square root of the four parts of a vector.
+// NAME: hkVector4_setSqrtInverse4_00af8af0
 #include <math.h>
 struct Vec4 {
     float x, y, z, w;

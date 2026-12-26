@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Applies a force at a point of a body for a time.
+// NAME: hkBoxMotion_applyForceAtPoint
 // hkThinBoxMotion::vf14 (00abfd00)
 __declspec(align(16)) struct Vec4 { float x, y, z, w; };
 struct hkThinBoxMotion {

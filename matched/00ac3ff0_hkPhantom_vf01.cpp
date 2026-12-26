@@ -1,6 +1,8 @@
 // FUNCTION: 0x00ac3ff0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Reports the common part and the listeners of a phantom to the memory statistics.
+// NAME: hkPhantom_calcStatistics
 struct hkStatisticsCollector {
     virtual void v0();
     virtual void beginObject(const char* name, int type, const void* obj);

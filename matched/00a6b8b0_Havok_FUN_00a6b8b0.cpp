@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of an empty list of collision filters.
+// NAME: hkCollisionFilterList_ctor_00a6b8b0
 struct RO { virtual ~RO(); unsigned short sz; short rc; RO() : rc(1) {} };
 struct I0 { virtual void f0(); };
 struct I1 { virtual void f1(); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a body that was loaded from a file: sets the vtable of its motion by the stored kind.
+// NAME: hkEntity_ctorFinish
 // hkEntity finish constructor: rebuilds the vtables of an entity that was loaded in place; the motion class is chosen by its type byte.
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }

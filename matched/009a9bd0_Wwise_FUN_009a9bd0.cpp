@@ -1,5 +1,7 @@
 // FUNCTION: 009a9bd0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the settings of an effect or sound plug-in the first time, changes one setting, and passes it on to all sounds that use it.
+// NAME: Wwise::SourceFx_SetParam_009a9bd0
 // COMPILER: 1310
 
 struct Allocator;

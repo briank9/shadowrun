@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the search of a Mopp tree with a number of planes: stores the planes and starts with the box of the whole tree.
+// NAME: hkMoppKDop_queryPlanes_00aeec00
 #include <math.h>
 
 struct Matrix;

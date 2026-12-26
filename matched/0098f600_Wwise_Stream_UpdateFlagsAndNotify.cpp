@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a listener off the sound monitor and works out anew which kinds of messages are still wanted; stops measuring the streams when nobody needs that any more.
+// NAME: Wwise::Monitor_RemoveListener
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

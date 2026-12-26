@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out a number of indices from a number of triangles and the kind of list: 3 for each, n + 2 for strips, 2n + 1 for kind 2.
+// NAME: TriangleIndexSizeB_00a597d0
 // The caller is in this file so cl gives the static callee the register convention (input in eax, base in ecx).
 // FUNCTION: 00a597d0
 static __declspec(noinline) int FUN_00a597d0(int a, int b) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a body that it was taken out of the world, and has all its constraints and actions leave the world too.
+// NAME: hkEntityCallbackUtil_fireEntityRemoved
 // Obj_ShutdownChildren (Wwise): tell children to detach from the object, until each list is empty.
 struct Obj;
 struct Child {

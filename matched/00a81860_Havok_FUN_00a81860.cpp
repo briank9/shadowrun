@@ -1,5 +1,7 @@
 // STATUS: MATCH (single polymorphic Base81 with member init list + opaque Sub81 ctor)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the agent for two boxes, with an empty list of contact points.
+// NAME: hkBoxBoxAgent_ctor_00a81860
 struct Sub81 {
   int s;
   Sub81();

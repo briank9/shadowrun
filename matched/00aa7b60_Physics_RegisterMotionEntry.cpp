@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Adds an action to the world and joins the islands of its bodies; while the world is locked the order is kept for later.
+// NAME: hkWorld_addAction
 // Havok hkpWorld::addAction(hkpAction*).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

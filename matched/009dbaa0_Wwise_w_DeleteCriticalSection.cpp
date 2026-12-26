@@ -1,6 +1,8 @@
 // FUNCTION: 0x009dbaa0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys an object with a lock.
+// NAME: Wwise::Lock_dtor
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 struct Lock {

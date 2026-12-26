@@ -1,3 +1,5 @@
+// DOES: [Physics] Runs all agents of a track with contact pairs, with time measurement.
+// NAME: hkMultiThreadedSimulation_ProcessTrack_00ac6be0
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: MATCH - old hacks removed, natural source form

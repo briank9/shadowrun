@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Compares a box of a Mopp tree with a number of planes: outside, fully inside or partly (second kind of search).
+// NAME: hkMoppKDop_TestBoxTopological
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal m_quad[4];

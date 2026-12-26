@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a block of Mopp code and frees its memory if asked to.
+// NAME: hkMoppCode_DeletingDestructor
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

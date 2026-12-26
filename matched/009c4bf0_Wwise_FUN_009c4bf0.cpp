@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting of the positioning in all playing instances of a sound, for one game object or for all but those on a list.
+// NAME: Wwise::SoundBase_SetPositioningParam_009c4bf0
 // FUNCTION: 009c4bf0
 struct IdArray {
     unsigned long m_uReserved;

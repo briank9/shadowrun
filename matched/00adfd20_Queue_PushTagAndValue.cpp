@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: holds the movement along an axis (command 6).
+// NAME: hkConstraintConstructionKit_constrainLinearDof
 struct Array {
   unsigned* data;
   int size;

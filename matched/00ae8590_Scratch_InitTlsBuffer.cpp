@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Constructor of a working array in the stack memory of the thread.
+// NAME: hkLocalArray_ctor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_threadMemoryTls;
 struct ThreadMemory {

@@ -1,6 +1,8 @@
 // STATUS: MATCH (out-of-line member)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves all running sound paths on to the given time.
+// NAME: Wwise::PathMgr_UpdateAll
 struct Item {
     int f0;
     int type;

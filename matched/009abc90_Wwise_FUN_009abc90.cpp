@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an array entry and moves the later ones forward.
+// NAME: AkArray_EraseKeepOrder_009abc90
 struct Elem { int a, b; };
 struct Iter { Elem* item; };
 struct Vec {

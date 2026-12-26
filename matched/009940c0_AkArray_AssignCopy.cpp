@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Replaces the points of a curve (12 bytes each) by a copy of the given ones and stores how it is scaled.
+// NAME: Wwise::Curve_Set
 // FUNCTION: 0x009940c0
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Constructor of a text object from a text (passes on to the real one).
+// NAME: hkString_ctor_00a50900
 // Havok_FUN_00a50900 (00a50900)
 extern "C" int __cdecl f_a4e000(const char* s);
 extern "C" void* __cdecl f_a4e450(int n);

@@ -1,6 +1,8 @@
 // FUNCTION: 009cd4f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the volumes of all speakers for the next frame of a voice, for the direct sound and the environments, keeps the last ones for a smooth change and tells whether the voice is silent.
+// NAME: Wwise::VoiceMix_ComputeVolumes
 
 extern "C" float __cdecl Audio_DbToLinear(float in_fDb);
 extern "C" void __cdecl Audio_ComputeNearestDistance(float in_fParam, void* in_pListener, void* out_pWet, void* out_pDry, float* out_pfDist);

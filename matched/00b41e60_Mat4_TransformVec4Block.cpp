@@ -1,5 +1,7 @@
 // STATUS: MATCH - hkMatrix3::setMulInverse: transpose into a local, then the inlined rotatePoints of 00b41c70
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies a matrix with a turned over one.
+// NAME: hkMatrix3_setMulInverse
 // hkVector4Util::setMul(aTb, bTc, aTcOut) = rotatePoints(aTb, &bTc.col0, 3, &out.col0) (Havok 5.1 FPU)
 typedef float hkReal;
 struct hkMatrix3;

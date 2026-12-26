@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the simulation that handles exact hits: an own resource manager and room for the hits the world allows.
+// NAME: hkContinuousSimulation_ctor
 // hkContinuousSimulation::ctor_dtor (00b1af80)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,6 +1,8 @@
 // FUNCTION: 0x009bb570 ??0WwiseObj@@QAE@H@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a game object with the given number and one reference.
+// NAME: Wwise::GameObject_ctor
 
 struct SubObj {
     int a;

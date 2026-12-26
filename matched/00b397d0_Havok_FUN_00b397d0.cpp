@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills the working block of the overlap search: transform, radius, shapes and places for the results.
+// NAME: hkPenetration_setup
 static inline void V(float& p, float v) { (&p)[0] = v; (&p)[1] = v; (&p)[2] = v; (&p)[3] = v; }
 struct Obj {
     char pad0[0x40];

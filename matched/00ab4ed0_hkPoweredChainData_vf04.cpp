@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells how much working memory a powered chain needs: 6 solver results for each part, motor results and a mark for each.
+// NAME: hkPoweredChainData_getRuntimeInfo
 // hkpPoweredChainData::getRuntimeInfo: 6 solver results per constraint; runtime = bools (rounded to 4) + solver results.
 struct hkBool { char m_bool; };
 struct RuntimeInfo { int m_sizeOfExternalRuntime; int m_numSolverResults; };

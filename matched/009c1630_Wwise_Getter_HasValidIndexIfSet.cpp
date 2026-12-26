@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c1630
 // STATUS: MATCH
+// DOES: [Audio] Tells whether the attached bus has an effect; no without one.
+// NAME: Wwise::NodePtr_HasEffect
 
 struct Inner {
     bool Check();

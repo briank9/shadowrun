@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares the working block of a thread: world, simulation, number of the thread and the settings of the solver.
+// NAME: hkMtThreadStructure_Init
 struct Words { int w[16]; };
 struct Body {
   char pad0[0x68]; Words* src;

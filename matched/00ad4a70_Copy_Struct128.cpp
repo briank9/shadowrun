@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies the 128-byte speed entry of a body.
+// NAME: hkVelocityAccumulator_Assign
 struct S128 {
     char a;
     char b;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Stores a number of planes in groups of four, with a second copy of their absolute values.
+// NAME: hkMoppKDop_SetPlanes
 #include <math.h>
 
 struct Matrix;

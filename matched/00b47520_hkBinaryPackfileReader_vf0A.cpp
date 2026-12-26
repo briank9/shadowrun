@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Files] Loads a Havok file that lies in memory as a whole, without copying: checks its head and corrects all addresses in place.
+// NAME: hkBinaryPackfileReader_loadEntireFileInplace
 typedef int hkInt32;
 typedef unsigned char hkUint8;
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };

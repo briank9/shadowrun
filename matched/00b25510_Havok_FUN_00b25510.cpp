@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether two entries of the search structure lie apart, compared by their places.
+// NAME: hkBpNode_disjointAllAxes
 struct Unl6894_B16 {
     unsigned short a0;
     unsigned short p2;

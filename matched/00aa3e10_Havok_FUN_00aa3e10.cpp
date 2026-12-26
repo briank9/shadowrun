@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkNullContactMgr: sets its vtable and one reference.
+// NAME: hkNullContactMgr_ctor_00aa3e10
 extern char g_ref_0_0;
 struct S {
     void* f_0;

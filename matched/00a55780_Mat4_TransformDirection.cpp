@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a direction by the inverse rotation of a matrix.
+// NAME: hkVector4_setTransformedInverseDir
 struct Matrix { float m[3][4]; };
 struct Vector {
     float x, y, z, w;

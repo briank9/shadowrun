@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the name of a memory pool to the sound monitor.
+// NAME: Wwise::Monitor_PostPoolName
 // FUNCTION: 0x0098eef0
 
 typedef unsigned short wchar_t;

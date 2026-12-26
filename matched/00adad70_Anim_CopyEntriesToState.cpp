@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: Tn is a no-code value join; it only keeps the load of the entry pointer above the count test.
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies the bodies of an order to the working block of a thread.
+// NAME: hkMt_CopyJobBodies
 struct Anim { short type; };
 struct hkBool { char v; hkBool(bool b) : v(b) {} };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Completes a chain of stiff springs loaded from a file: vtable, empty list and the bridge atom that points to itself.
+// NAME: hkStiffSpringChainData_FinishLoaded_00ab0dd0
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern char g_vt_fe9058[];

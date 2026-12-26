@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Puts a number on a stack of the error reporter (Probably: the number of the section that later messages belong to).
+// NAME: hkDefaultError_PushSectionId_00a4c120
 // HavokError::PushBack: hkArray<int> (at +0x14) pushBack: grow by the cdecl hkArrayUtil::_reserveMore when full.
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 struct hkArray {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Calls the function for a filter change of all agents of a body whose kind has one.
+// NAME: hkWorldAgentUtil_updateFilterOfEntity_00ad1ec0
 typedef void (__cdecl *EntryFn)(char* e, void* p, char* a, char* b, void* ctx, int extra);
 
 struct Entry_ad1ec0 {

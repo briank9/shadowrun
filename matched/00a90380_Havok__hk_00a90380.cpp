@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Enters a factory for contact managers for one quality class against all 8 others, in both directions.
+// NAME: hkCollisionDispatcher_initContactMgrFactory
 // FUNCTION: 00a90380 ?hk_00a90380@Grid@@QAEXPAURef@@H@Z
 struct Ref {
     virtual void deletingDtor(int flag);

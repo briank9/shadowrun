@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH
+// DOES: [Physics] Order for sorting: by a number of the object that both entries point to, then by address.
+// NAME: hkCompare_ConstraintOwners_00b19430
 #include <intrin.h>
 struct Elem { char pad_0[0x98]; unsigned int key; };
 struct Pool { char pad_0[4]; Elem* arr[5]; char pad_1[2]; unsigned char idx; };

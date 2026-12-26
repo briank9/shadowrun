@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies a normal and works out the distance along it.
+// NAME: hkGsk_copyPlaneAndDistance_00b06180
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
     float dot(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }

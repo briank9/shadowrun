@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a listener to a body, in a free place when there is one.
+// NAME: hkEntity_addEntityListener
 struct Vector;
 extern void grow(Vector*, int);
 struct Vector {

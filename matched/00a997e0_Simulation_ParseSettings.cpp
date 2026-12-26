@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkWorldCinfo: maps the old kinds of simulation to the new ones and takes over whether frames and physics steps go together.
+// NAME: hkVersion_WorldCinfo_SimulationType
 // Havok versioning helper: maps old simulationType to the new enum and
 // frameMarkerPsiSnap from synchronizeFrameAndPhysicsTime.
 struct hkVariant { void* obj; const void* klass; };

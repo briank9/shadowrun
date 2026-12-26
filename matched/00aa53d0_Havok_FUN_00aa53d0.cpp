@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects the sleeping and then the active bodies of the world and notes whether there were any.
+// NAME: hkWorld_CollectBodiesOfWorld_00aa53d0
 // register-arg static: esi/edi inputs; callees return hkBool by hidden pointer
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } void operator=(hkBool o) { m_bool = o.m_bool; } };
 struct A;

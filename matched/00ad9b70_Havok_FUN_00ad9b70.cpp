@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Appends three values to a buffer inside an object (16 bytes).
+// NAME: hkMtCommandBuffer_Push3_00ad9b70
 // FUNCTION: 00ad9b70
 struct Buf5341 {
     int off;

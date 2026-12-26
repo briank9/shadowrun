@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (97/97b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a5d030
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Gives out the middle of the shape: its corner plus half its size.
+// NAME: hkPackedConvexVerticesShape_getCentre
 struct __declspec(align(16)) Vec4_a5d030 { float x, y, z, w; };
 struct hkPackedConvexVerticesShape {
     char pad[0x20];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Looks a 4-byte key up in a table and returns its place, or the size of the table when it is missing.
+// NAME: hkPointerMap32_Find
 // FUNCTION: 00a4cd00
 struct HashTable {
     unsigned* slots;

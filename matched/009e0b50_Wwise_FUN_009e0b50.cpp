@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over all five settings of the delay effect from a block; returns 0x1f without one.
+// NAME: Wwise::DelayParams_SetBlock_009e0b50
 struct Param {
     int f0;
     int f4;

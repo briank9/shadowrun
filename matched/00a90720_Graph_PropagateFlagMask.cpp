@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes the bits for shape types on along the table of base types: a type gets those of its base, and so do all types built on it.
+// NAME: hkCollisionDispatcher_InheritTypeMask
 struct Edge {
     int to, from;
 };

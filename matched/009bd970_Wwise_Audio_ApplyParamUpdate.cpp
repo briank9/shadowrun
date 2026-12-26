@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a change of volume, pitch, LFE volume or low-pass to the values of a playing sound.
+// NAME: Wwise::PBI_ApplyParamChange
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);

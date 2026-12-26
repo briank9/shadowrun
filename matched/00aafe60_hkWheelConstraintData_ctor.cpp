@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 439/439 bytes)
 // FUNCTION: 0x00aafe60
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a wheel constraint: all directions at rest and the usual limits of the suspension.
+// NAME: hkWheelConstraintData_ctor
 
 struct hkVector4 {
     float x, y, z, w;

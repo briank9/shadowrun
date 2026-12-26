@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the smallest ball around a set of points.
+// NAME: hkGeometryUtil_createMinBoundingSphere
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

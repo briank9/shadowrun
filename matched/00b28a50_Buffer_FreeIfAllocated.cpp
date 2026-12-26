@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array of 2-byte entries unless that memory is not its own.
+// NAME: hkArray_FreeShorts_00b28a50
 struct HeapSys {
     void Free(void* p, unsigned size, int tag);
 };

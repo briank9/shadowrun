@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Compares a box of a Mopp tree with a number of planes: outside, fully inside or partly.
+// NAME: hkMoppKDop_TestBox
 struct Matrix;
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

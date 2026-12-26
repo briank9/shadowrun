@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Receives the present value of a fade (volume, pitch, low-pass or LFE), stores it and, at the end, forgets the fade; then passes the change on.
+// NAME: Wwise::Node_OnStateFadeValue_009b9ea0
 
 struct ParamBlock {
     unsigned long pad0;

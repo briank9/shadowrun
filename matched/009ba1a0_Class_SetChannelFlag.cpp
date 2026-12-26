@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a value of the sound object follow a game parameter and marks that; for a bus effect it is passed to another function.
+// NAME: Wwise::Node_RegisterGameValue
 // FUNCTION: 0x009ba1a0
 
 struct GlobalMgr {

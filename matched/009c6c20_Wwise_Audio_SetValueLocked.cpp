@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c6c20
 // STATUS: MATCH
+// DOES: [Audio] Stores the value at offset 0x68 and works out the ends of the path again, under the lock of the 3D settings.
+// NAME: Wwise::Positioning_SetPathPoints
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

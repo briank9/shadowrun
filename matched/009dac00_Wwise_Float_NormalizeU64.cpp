@@ -1,6 +1,7 @@
 // FUNCTION: 0x009dac00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the milliseconds from a stored start time to a given clock value.
 
 extern float g_freq;
 struct Timer {

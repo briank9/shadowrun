@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes entries from a list until it is empty.
 extern "C" int __cdecl AK_MemoryMgr_Free(int poolId, void* ptr);
 struct Node24 { Node24* pNext; int pad[5]; };
 struct AkList2_24 {

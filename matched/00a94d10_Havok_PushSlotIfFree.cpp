@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a pair of corner numbers to the list of up to 8 contact points; returns its place, or -1 when it is full or the pair is there already.
+// NAME: hkGskManifold_addPoint
 struct Flag { char value; };
 struct List {
     int slots[8];

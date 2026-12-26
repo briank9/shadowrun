@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Enters a body in the search structure and handles the new pairs.
+// NAME: hkWorldOperationUtil_addEntityBP
 // Havok: add an entity to the broadphase (shape AABB with half tolerance), then dispatch the new pairs.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

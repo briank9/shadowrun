@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Constructor of a network connection: connects its reader and writer to itself and starts the network once.
+// NAME: hkSocket_ctor
 struct RO { virtual ~RO(); unsigned short sz; short rc; RO() : rc(1) {} };
 struct So;
 struct Rd : RO { So* s; Rd() : s(0) {} virtual void v(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects all actions of the active and the sleeping islands of the world.
+// NAME: hkWorld_CollectActions
 template <class T> struct hkArray {
     T* m_data;
     int m_size;

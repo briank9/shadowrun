@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends an atom that changes a constraint to its chain and adds its needs to the sizes for the solver.
+// NAME: hkWorldConstraintUtil_addModifier_00adf1f0
 // FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 struct Node {
     unsigned short type;        // +0

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /fp:fast
+// DOES: [Audio] Turns clock ticks into milliseconds.
+// NAME: Wwise::Timer_ToMilliseconds_009a7160
 extern float g_Wwise_195aec0;
 struct S {
     __int64 f_0;

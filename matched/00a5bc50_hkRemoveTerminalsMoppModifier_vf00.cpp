@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a hkRemoveTerminalsMoppModifier and frees its memory if asked to.
+// NAME: hkRemoveTerminalsMoppModifier_DeletingDestructor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;
 struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); char p0[0x34]; int m34; char p1[0x18]; void* m50; int m54; };

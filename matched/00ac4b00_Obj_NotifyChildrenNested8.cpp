@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Has all actions of the active islands do their work with the present step.
+// NAME: hkSimulation_applyActions
 struct Context;
 struct Child {
   virtual void v00();

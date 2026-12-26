@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty table with 8-byte keys in given memory.
+// NAME: hkPointerMap64_ctorBuffer_00a4c910
 // FUNCTION: 00a4c910
 void* __cdecl memset(void* dst, int c, unsigned int n);
 

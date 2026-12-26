@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Tells whether an 8-byte key is in a table.
+// NAME: hkPointerMap64_HasKey_00a4d830
 struct Cmp4d830 {
   int pad[2];
   int f8;

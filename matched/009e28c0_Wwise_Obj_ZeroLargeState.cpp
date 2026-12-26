@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Clears all fields of a group of 8 echo filters.
+// NAME: Wwise::ReverbCombs8_ctor
 // FUNCTION: 009e28c0
 
 struct LargeState {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Goes through a class, the classes of its members and its parents, each once, and changes members of type 0x14 with subtype 2 to type 0x1d.
+// NAME: hkClass_FixEnumMembersRecursive
 // Havok versioning: walk a class, its member struct classes and its parents once (visited map) and turn every
 // member of type 0x14 / subtype 2 into type 0x1d / subtype 0.
 struct hkClass;

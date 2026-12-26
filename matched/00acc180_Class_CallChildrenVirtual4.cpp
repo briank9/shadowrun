@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells all listeners of a body that it was added to the world.
+// NAME: hkEntityCallbackUtil_fireEntityAdded
 struct Child {
     virtual void vf0(void);
     virtual void vf1(void* p);

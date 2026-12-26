@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkDeltaCompressedSkeletalAnimation: fills the new description of the packed values and the block size.
+// NAME: hkVersion_DeltaAnimation_Format
 typedef signed char hkInt8;
 typedef int hkInt32;
 

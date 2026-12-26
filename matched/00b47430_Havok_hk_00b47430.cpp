@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Files] Turns the stored references between sections of a loaded Havok file into real addresses.
+// NAME: hkBinaryPackfileReader_fixupGlobalReferences
 // FUNCTION: 00b47430
 struct Fixup {
     int offset;

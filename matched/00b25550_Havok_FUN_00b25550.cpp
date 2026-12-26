@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: thiscall, OR of four 16-bit differences, mask 0x8000)
+// DOES: [Physics] Tells whether two entries of the search structure lie apart along two axes.
+// NAME: hkBpNode_disjointTwoAxes
 struct Box16 {
     char pad_0[2];
     unsigned short h2;

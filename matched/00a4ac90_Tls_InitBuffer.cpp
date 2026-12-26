@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the empty time measurement record of this thread.
+// NAME: hkMonitorStream_InitThread
 #include <windows.h>
 
 extern "C" void* Mem_Alloc14(unsigned int);

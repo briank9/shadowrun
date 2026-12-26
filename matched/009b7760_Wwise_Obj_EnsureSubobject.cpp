@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a playing sound its own copy of the positioning settings, with the values that follow game parameters worked out.
+// NAME: Wwise::Node_CopyPositioning
 // FUNCTION: 009b7760
 extern long g_poolId;
 void* __cdecl AkMalloc(unsigned long uSize, long poolId);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkBallSocketChainData: fills the bridge atom of the new layout.
+// NAME: hkVersion_BallSocketChain_ToAtoms
 struct hkClassMember;
 struct hkClass {
   int getNumMembers() const;                                                       // 0xa4c480

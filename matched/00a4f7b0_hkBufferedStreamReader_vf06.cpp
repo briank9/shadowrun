@@ -1,4 +1,6 @@
 // STATUS: MATCH (int return (n > m_18) emits mov eax, edx)
+// DOES: [Core] Notes the present place in the buffer to come back to it later; returns whether the wanted number of bytes is larger than the buffer.
+// NAME: hkBufferedStreamReader_setMark
 // FUNCTION: 0x00a4f7b0
 struct hkBufferedStreamReader {
   char pad[0x10];

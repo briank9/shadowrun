@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Reports that a contact at a time within the step really happens.
+// NAME: hkReportContactMgr_confirmToi
 // FUNCTION: 00acac10 ?vf10@hkReportContactMgr@@UAEXPAUPair@@MPBX@Z
 struct Body {
     int pad00[2];

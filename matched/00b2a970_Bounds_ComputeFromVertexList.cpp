@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a list of points.
+// NAME: hkGeomHull_CalcBounds
 struct hkVector4 {
   float x, y, z, w;
   __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

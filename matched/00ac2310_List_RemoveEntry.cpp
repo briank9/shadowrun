@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the entry of a listener in the list of a body (the place is taken out later).
+// NAME: hkEntity_removeActivationListener_00ac2310
 struct List {
     char pad[0x1d0];
     void** entries;

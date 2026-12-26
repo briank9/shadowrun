@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Exchanges two vectors.
+// NAME: hkVector4_Swap_00b0b510
 
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;

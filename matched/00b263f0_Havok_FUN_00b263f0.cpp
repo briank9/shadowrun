@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets room for a number of 16-byte entries from the stack memory of the thread.
+// NAME: HkStack_AllocVectors_00b263f0
 // Havok-style per-thread bump allocator: TlsGetValue(g_tls) gives the thread heap; allocate (n+1)*16 bytes from its
 // cursor (+0x20) if it fits below the end (+0x2c); otherwise the heap's virtual slot 5 handles the request.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

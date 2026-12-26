@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d54a0
 // STATUS: MATCH
+// DOES: [Audio] Constructor of a source for PCM data in memory: base part, all places zero.
+// NAME: Wwise::SourcePCM_ctor
 
 struct Base {
     unsigned char pad[0x20];

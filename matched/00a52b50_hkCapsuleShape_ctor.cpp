@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a capsule shape (type 7) from its two end points and its radius.
 struct RO { virtual void v0(); unsigned short sz; short rc; RO() : rc(1) {} };
 struct V4 { float x, y, z, w; V4(const V4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
 struct Sh : RO { int ud; int ty; Sh(int t) : ud(0), ty(t) {} };

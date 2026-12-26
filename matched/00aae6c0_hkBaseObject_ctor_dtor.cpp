@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys an object of the world: frees its properties and gives the reference to its shape back.
+// NAME: hkWorldObject_dtor
 extern "C" unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

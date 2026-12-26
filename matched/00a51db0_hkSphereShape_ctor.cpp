@@ -1,5 +1,7 @@
 // STATUS: pending
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Constructor of a sphere shape (type 3) with a radius.
+// NAME: hkSphereShape_ctor
 // FUNCTION: 00a51db0
 extern void* hkSphereShape_vftable;
 struct hkSphereShape {

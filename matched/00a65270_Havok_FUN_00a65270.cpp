@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00a628a0)
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00a65270
 struct Rec { int f0; int f4; int f8; };
 
 struct Pool {

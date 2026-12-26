@@ -1,3 +1,5 @@
+// DOES: [Network] Resets the send state of one client for a position update and frees the buffers kept for that client.
+// NAME: sr::CollidablePositionUpdate::ResetClient
 // FUNCTION: 00981c50
 struct Elem20 {
     unsigned char pad[0x20];

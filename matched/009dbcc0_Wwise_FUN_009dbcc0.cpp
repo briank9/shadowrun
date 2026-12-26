@@ -1,5 +1,7 @@
 // FUNCTION: 009dbcc0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks a stream as to be destroyed; it goes at once unless a transfer is still running.
+// NAME: Wwise::StdStream_RequestDestroy_009dbcc0
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

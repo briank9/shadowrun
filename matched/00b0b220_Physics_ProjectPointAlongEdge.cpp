@@ -2,6 +2,8 @@
 // Physics_ProjectPointAlongEdge: Havok GSK closest point: run GSK on the cached simplex, then output the
 // separating normal (w = distance) and the closest point on B in world space.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the nearest point, direction and distance of two convex shapes from the stored corners and stores the new ones.
+// NAME: hkGskUtil_getClosestPoint
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Destroys a reader for a memory block and frees the block when it is its own.
+// NAME: hkMemoryStreamReader_dtor
 // FUNCTION: 00a4f010
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;

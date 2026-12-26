@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a hkLimitedForceConstraintMotor as a copy of another one: kind, smallest and largest force.
+// NAME: hkLimitedForceConstraintMotor_ctorCopy_00ab06f0
 // Derived ctor from a source record: base sets vptr, word 1 and a byte; derived sets its vptr and two floats (x87 copies).
 struct S { char pad[8]; unsigned char b8; float f0c; float f10; };
 struct B1 {

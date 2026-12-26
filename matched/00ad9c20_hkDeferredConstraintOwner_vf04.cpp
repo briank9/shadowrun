@@ -1,4 +1,6 @@
 // STATUS: MATCH (if a->m_p byte|=flags else m_mask|=flags)
+// DOES: [Physics] Adds marks to a constraint that is known already, or keeps them for the new one.
+// NAME: hkDeferredConstraintOwner_addCallbackRequest
 // FUNCTION: 00ad9c20
 struct Sub_00ad9c20 {
     unsigned char m_pad[0x12];

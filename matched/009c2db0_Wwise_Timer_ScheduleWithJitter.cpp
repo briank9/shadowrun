@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the low-pass filter of a sound for all game objects, with the random part, the curve and the fade time of the action.
+// NAME: Wwise::ActionSetLowPass_ExecuteOnAll
 // FUNCTION: 009c2db0
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Rg { int base; int mn; int mx;

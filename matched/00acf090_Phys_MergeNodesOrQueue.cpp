@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Joins the islands of two bodies, or keeps the order for later while the world is locked.
+// NAME: hkWorldOperationUtil_mergeIslands
 struct Node {
     char reserved[0x90];
     void* group;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out all values of a playing sound anew from its sound object, stores them and marks them as valid.
+// NAME: Wwise::PBI_CalcParameters
 namespace Wwise {
 
 struct Data4 {

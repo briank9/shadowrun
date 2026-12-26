@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Reads a bone pose from 16 numbers by splitting them into position, rotation and scale; tells whether that was possible.
+// NAME: hkQsTransform_set4x4ColumnMajor
 // FUN_00b3e920: runs a decomposition helper into a 16-aligned local result, copies its 3x4 float block to this,
 // returns (hkBool, via hidden pointer) whether the result's failure flag at +0x31 is clear. x87 copies.
 struct hkBool {

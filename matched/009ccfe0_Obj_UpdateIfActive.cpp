@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reports the play position of the present source of a voice, unless the voice is stopped.
+// NAME: Wwise::Voice_UpdatePlayPosition
 struct Sub { void fn(void* p); };
 struct Elem { char pad[0xc]; Sub* sub; };
 struct Slot { Elem* elem; char pad[0x14]; };

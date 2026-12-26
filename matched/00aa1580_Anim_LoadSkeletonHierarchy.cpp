@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkSkeleton: copies the parent numbers and collects the start transforms of the bones into the reference pose.
+// NAME: hkVersion_Skeleton_Update
 // Havok versioning: hkaSkeleton "hierarchy"->"parentIndices", bones[i].initialTransform -> referencePose[i].
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

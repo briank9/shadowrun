@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Checks all active islands and marks those that may fall asleep.
+// NAME: hkDefaultWorldMaintenanceMgr_markIslandsForDeactivation
 struct hkBool { char b; hkBool() {} operator bool() const { return b != 0; } };
 struct Entry { hkBool Check(void* p); };
 extern "C" void _ReadWriteBarrier();

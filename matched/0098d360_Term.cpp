@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Shuts the sound engine down: stops its thread, then destroys all its parts.
+// NAME: Wwise::SoundEngine_Term
 // FUNCTION: 0x0098d360
 
 #include <stddef.h>

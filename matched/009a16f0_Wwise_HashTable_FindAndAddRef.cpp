@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds a registered game object by its number and counts one more reference to it; null when it is unknown.
+// NAME: Wwise::RegistryMgr_FindAndAddRef
 // FUNCTION: 009a16f0
 struct Item {
     char pad[0xd4];

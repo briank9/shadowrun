@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates all parts of the sound engine one after the other (index of sounds, states, banks, fades and so on); returns whether it worked.
+// NAME: Wwise::SoundEngine_InitSubsystems
 // FUNCTION: 0x0098cef0
 
 #include <stddef.h>

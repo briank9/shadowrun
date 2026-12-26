@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00a9fce0)
+// DOES: [Reflection] Tells whether a class or one of its parents has a given name.
+// NAME: hkClass_IsOrDerivesFrom_00a978a0
 struct hkBoolA { char v; hkBoolA() {} hkBoolA(bool b) : v(b) {} };
 struct Acc {
     unsigned ReadFirstDword();

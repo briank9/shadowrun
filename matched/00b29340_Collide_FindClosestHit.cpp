@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Goes along the edge between two planes and finds the nearest corner that another plane cuts.
+// NAME: hkGeometryUtil_FindNextVertex
 #include <math.h>
 
 struct hkBool {

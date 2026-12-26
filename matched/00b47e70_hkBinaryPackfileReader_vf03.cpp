@@ -1,5 +1,7 @@
 // STATUS: 100.0% MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Returns the main object of a Havok file, completed, when its class is the expected one.
+// NAME: hkBinaryPackfileReader_getContentsWithRegistry
 // FUNCTION: 00b47e70
 int __cdecl strCmp_00b47e70(const char* a, const char* b);
 struct Header_00b47e70 {

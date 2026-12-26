@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret 0x14), thiscall twin of 00af1cd0 with body, shape and collector
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sends a ray through a Mopp tree and hands every hit to a collector.
+// NAME: hkMoppRay_queryRayWithCollector
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {

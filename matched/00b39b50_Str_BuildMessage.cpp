@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Tells whether all points of two lists lie inside all planes, with a tolerance.
+// NAME: hkGeomHull_ArePointsInside
 // Havok: are all vertices of two arrays inside the given planes (dist < tolerance)?
 template<class T> __forceinline T KJ_(T x) { return x ? x : x; }
 typedef float hkReal;

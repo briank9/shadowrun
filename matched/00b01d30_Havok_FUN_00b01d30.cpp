@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes a contact point from the list of two boxes and tells the contact manager.
+// NAME: hkBoxBoxCollisionDetection_removePoint_00b01d30
 struct Iface01d30 {
     virtual void f0();
     virtual void f1();

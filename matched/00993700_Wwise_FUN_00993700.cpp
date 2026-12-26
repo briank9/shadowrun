@@ -2,6 +2,8 @@
 // ADDRESS: 0x00993700
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the id of a plain text in the name table of a bank.
+// NAME: Wwise::StringTable_FindName
 
 struct S_00993700 {
     void* lookup(unsigned int hash, const char* s);

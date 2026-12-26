@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Hands out two bits (2 and 3) of the byte at +0x28 of the object at +0x90 of a body (its island), or 0 without one.
+// NAME: hkEntity_GetIslandBits_00ac23b0
 // static register-ABI helper: 1-byte non-POD struct returned by value -> hidden sret pointer in eax, object in ecx
 struct Sub {
   char pad_0[0x28];

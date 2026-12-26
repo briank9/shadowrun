@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Searches the first time within the step at which any point of a moving shape reaches the other: drops points that stay away and searches exactly for the others.
+// NAME: hk4dGsk_CalcToi
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

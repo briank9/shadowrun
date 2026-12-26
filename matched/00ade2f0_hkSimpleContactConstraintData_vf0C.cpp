@@ -2,6 +2,8 @@
 // FILLER: the "m_data ? m_data : 0" in getData is a no-code knob; it only changes which register the first load uses.
 // FUNCTION: 00ade2f0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Runs all atoms in front of the contact that change it, after the contact was worked out.
+// NAME: hkSimpleContactConstraintData_applyModifiersAtEnd
 
 struct NodeADE {
     unsigned short m_type;

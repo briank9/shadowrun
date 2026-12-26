@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy /Oi
 // FUNCTION: 0x00a11230
 // STATUS: MATCH
+// DOES: [Math] Returns the decimal logarithm of a number.
+// NAME: Math_Log10_00a11230
 
 extern "C" double __cdecl log10(double);
 #pragma intrinsic(log10)

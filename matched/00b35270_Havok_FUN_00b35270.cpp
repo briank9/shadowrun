@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Exchanges a pair of numbers of a list for new ones and gives out the old ones.
+// NAME: hkMoppObb_SwapRange_00b35270
 struct P8 { float x; float y; };
 struct FP { float* p; };
 // FUNCTION: 00b35270 ?Swap@@YAXPAUP8@@HPAMMMUFP@@@Z

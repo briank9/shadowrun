@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ joins on bodyB->shape and bodyA->shape args: two round-robin shifts)
+// DOES: [Physics] Looks for a closed row of edges around two hulls among those found, so that they can be joined.
+// NAME: hkGeomHull_FindClosedLoop
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
 
 struct hkBool {

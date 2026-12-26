@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Copies the 20 numbers that hold the movement of a body during a step.
+// NAME: SweptTransform_Assign
 struct Vec20 {
     float v[20];
     Vec20& operator=(const Vec20& other);

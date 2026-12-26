@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to virtual function 5 of the agent object behind the bridge and returns the given place.
+// NAME: hkAgent3Bridge_cleanup_00a96760
 struct IfaceV {
   virtual void s0();
   virtual void s1();

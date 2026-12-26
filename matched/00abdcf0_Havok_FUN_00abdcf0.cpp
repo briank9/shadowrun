@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the other one of the two bodies of a constraint.
+// NAME: hkConstraintInstance_getOther_00abdcf0
 struct S {
     char pad_0[0x14];
     unsigned f_14;

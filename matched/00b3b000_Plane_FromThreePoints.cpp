@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out a plane from three points; returns 1 when they lie in one line.
+// NAME: hkPlane_setFromPoints_00b3b000
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

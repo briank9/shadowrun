@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ab7640
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a hkPointToPathConstraintData and frees its memory if asked to.
+// NAME: hkPointToPathConstraintData_DeletingDestructor_00ab7640
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

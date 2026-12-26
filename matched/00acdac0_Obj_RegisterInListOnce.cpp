@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks an island as one that should stay awake and enters it in the list of changed islands.
+// NAME: hkWorldOperationUtil_markIslandActive
 struct Object {
     char pad[0x22];
     unsigned short index;

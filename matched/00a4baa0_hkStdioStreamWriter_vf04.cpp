@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Writes everything still in the buffer of a file out.
+// NAME: hkStdioStreamWriter_flush
 extern "C" __declspec(dllimport) int __cdecl fflush(void* stream);
 struct hkStdioStreamWriter {
     void* vftable;

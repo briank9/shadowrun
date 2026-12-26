@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Mixes a buffer into a bus, by the kind of its channels (one, two, or several); too short buffers are filled with zeros first.
+// NAME: Wwise::Bus_MixBuffer
 // FUNCTION: 009ce9f0
 
 struct Entry {

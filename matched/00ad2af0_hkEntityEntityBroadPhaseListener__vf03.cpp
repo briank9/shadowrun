@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ad2af0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Finds and destroys the agent of a pair of bodies that are no longer near.
+// NAME: hkEntityEntityBroadPhaseListener_removeCollisionPair
 struct Pair {
     char* a;
     char* b;

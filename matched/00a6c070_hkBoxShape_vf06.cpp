@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around the box shape at a transform.
+// NAME: hkBoxShape_getAabb
 extern "C" void __cdecl hk_00a56a80(void* a, void* halfExtents, float radius, void* out);
 struct hkBoxShape {
     unsigned char m_pad[0x10];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Takes a block out of the list of loaded memory and frees it.
+// NAME: hkPackfileData_RemoveAndFree_00b47b60
 extern unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 

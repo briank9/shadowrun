@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for a sphere and a box, without a contact point.
+// NAME: hkSphereBoxAgent_ctor_00a7c220
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct Vo_00a7c220 {
   virtual void Dummy();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Finds a 2-byte number in a list; returns its place or -1.
+// NAME: hkShortArray_IndexOf_00b25630
 // Havok linear search of a 16-bit id array: index of the first match, or -1.
 struct HvIdList {
     unsigned short* ids;

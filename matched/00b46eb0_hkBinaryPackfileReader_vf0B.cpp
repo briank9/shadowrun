@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Files] Finds a section of a Havok file by name; returns its number or -1.
+// NAME: hkBinaryPackfileReader_getSectionIndex
 int __cdecl Str_CompareOrdinal(const char* a, const char* b);
 struct Header {
   char pad[0x14];

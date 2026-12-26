@@ -1,6 +1,8 @@
 // FUNCTION: 0x0099f9d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user of a fade less; when nobody is left and it is not to be kept, it is marked as finished (state 6).
+// NAME: Wwise::TransitionMgr_RemoveUser
 
 struct Timer {
     char pad[0x34];

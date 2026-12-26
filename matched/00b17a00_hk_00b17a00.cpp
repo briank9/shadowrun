@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates the agent for a pair of bodies by the kinds of their shapes and enters it in the track and in the lists of both bodies.
+// NAME: hkAgentNnMachine_CreateAgent
 typedef float hkReal;
 typedef unsigned char hkUchar;
 typedef unsigned short hkUint16;

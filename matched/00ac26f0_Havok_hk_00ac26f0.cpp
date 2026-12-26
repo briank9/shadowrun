@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00ac2760)
+// DOES: [Physics] Adds a listener for contacts to a body, in a free place when there is one.
+// NAME: hkEntity_addCollisionListener
 struct Vector;
 extern void grow(Vector*, int);
 struct Vector {

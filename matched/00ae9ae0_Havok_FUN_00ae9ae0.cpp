@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Appends the number of a triangle to the list of results.
+// NAME: hkMoppCollector_AddKey_00ae9ae0
 struct Vec { int* data; int count; unsigned cap; };
 void Vec_Grow(Vec* v, int n);
 

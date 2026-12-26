@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes four values on to all children that are playing (virtual function at 0x44).
+// NAME: Wwise::ParentNode_PassFourValuesA
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

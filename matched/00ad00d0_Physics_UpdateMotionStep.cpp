@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Changes the kind of motion of a body in the world: moves its agents, actions and constraints to the right islands and asks the collision filter again if wanted.
+// NAME: hkWorldOperationUtil_setRigidBodyMotionType
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

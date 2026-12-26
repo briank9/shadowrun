@@ -1,6 +1,8 @@
 // FUNCTION: 009bc460
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes one setting of the positioning of a playing sound, by its number, under the lock of the 3D settings.
+// NAME: Wwise::PBI_SetPositioningParam
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Skips a number of samples: fetches a buffer, gives out how many samples were in it, and gives it back unused.
+// NAME: Wwise::VoiceNode_SkipFrames
 
 struct AudioBuf {
     void* pData;

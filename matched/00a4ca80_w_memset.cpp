@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty table with 8-byte keys in given memory.
+// NAME: hkPointerMap64_ctorBufferB
 extern "C" void* Mem_Set(void*, int, unsigned int);
 
 struct w_Pool {

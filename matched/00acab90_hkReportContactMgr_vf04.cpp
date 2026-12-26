@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Reports the end of a contact point.
+// NAME: hkReportContactMgr_removeContactPoint
 struct Body {
     char pad0[0x1d4];
     short m_1d4;

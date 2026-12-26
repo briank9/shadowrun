@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Corrects the stored corner numbers of a contact pair when one shape was replaced.
+// NAME: hkGskManifold_SwapFix_00af3470
 struct PairState { unsigned short w[4]; unsigned char b8; unsigned char b9; };
 __forceinline void Flip(unsigned short* p) { *p = (unsigned short)((1 - ((*p >> 7) & 1)) << 4); }
 // FUNCTION: 00af3470

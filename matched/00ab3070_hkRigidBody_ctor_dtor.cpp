@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Constructor of a body from its settings: collision values, motion, mass, inertia, friction, allowed depth and the way it falls asleep.
+// NAME: hkRigidBody_ctor
 
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 { hkReal x, y, z, w; };

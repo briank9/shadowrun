@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Math] Works out the reverse of a quaternion: turns the signs of the first three values.
+// NAME: hkQuaternion_setInverse_00b3d410
 // Thiscall-style copy with negation (x87): dst[0..2] = -src[0..2]; the dead dst[3] = -src[3] store is then overwritten by
 // dst[3] = src[3] (the temp is read before the stores and written last).
 #include <intrin.h>

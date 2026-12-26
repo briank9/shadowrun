@@ -4,6 +4,7 @@
 // NAME: Havok::hk_00b1a510
 // SIZE: 956
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] For handling a hit within the step: moves the bodies as a trial, collects the constraints that are broken by it and adds the bodies they hold.
 // Time-of-impact solver: collects the constraints violated by the current motion and the entities they activate.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls_0195b754;

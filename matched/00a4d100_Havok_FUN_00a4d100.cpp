@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives out the value stored under an 8-byte key; returns 0, or 1 when it is missing.
+// NAME: hkPointerMap64_Get_00a4d100
 struct Pair { int v0, v1; };
 struct Tbl_a4d100 {
     Pair* base;

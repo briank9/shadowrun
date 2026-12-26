@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out a contact point between two corners when they are near enough.
+// NAME: hkGskManifold_CalcPointPoint_00b0d200
 struct Vec4 { float x, y, z, w; };
 struct Edge { int pad0; unsigned char i0; unsigned char i1; };
 struct Shape {

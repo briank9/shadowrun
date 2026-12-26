@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkSpringDamperConstraintMotor loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkSpringDamperConstraintMotor_FinishLoaded_00ab19e0
 extern char g_ref_0;
 struct T {
     void* f_0;

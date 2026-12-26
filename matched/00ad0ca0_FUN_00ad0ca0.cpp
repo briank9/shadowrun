@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Constructor of a working buffer with a number of bytes in the stack memory of the thread.
+// NAME: HkStackBuffer_ctorBytes_00ad0ca0
 extern void* g_heap_00ad0ca0;
 __declspec(dllimport) struct Heap_00ad0ca0* __stdcall HeapAcquire_00ad0ca0(void* g);
 struct Heap_00ad0ca0 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: I54)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Order for sorting: the smaller number comes first.
+// NAME: hkGeomHull_LessByValue_00b2a910
 // Havok sort comparator `return a.f < b.f;` returning hkBool (user ctor -> hidden pointer), x87 compare.
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 struct T { char pad[0x4]; float f; };

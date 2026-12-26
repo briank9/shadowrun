@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b1f9b0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] After several objects were removed: closes the gaps in a sorted axis and enters the new places.
+// NAME: hkBpAxis_removeDeletedEndPoints
 
 extern char g_01164164[];
 struct Elem4 {

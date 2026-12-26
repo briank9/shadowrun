@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009da4c0
 // STATUS: MATCH
+// DOES: [Audio] Prepares a stream that waits for its transfers: base part, then an event object; returns 1, or 2 on failure.
+// NAME: Wwise::StdStreamBlocking_Init
 extern "C" __declspec(dllimport) void* __stdcall CreateEventW(void*, int, int, const unsigned short*);
 struct Voice {
     char pad[0x40];

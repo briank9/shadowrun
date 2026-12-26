@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c20c0
 // STATUS: MATCH
+// DOES: [Audio] Reads a switch from bank data, then the list of exceptions.
+// NAME: Wwise::ActionBypass_ReadValues_009c20c0
 
 struct Obj {
     unsigned char pad[0x2c];

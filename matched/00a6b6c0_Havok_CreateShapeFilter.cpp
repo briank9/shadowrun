@@ -1,5 +1,7 @@
 // STATUS: MATCH (zero arg is a 4-byte struct passed by value (hkFinishLoadedObjectFlag-style))
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Creates an empty hkCollisionFilterList on the stack and returns its vtable, for the class table.
+// NAME: hkCollisionFilterList_GetVtable
 struct Flag { int v; };
 struct hkShapeCollectionFilter {
   int field_0;

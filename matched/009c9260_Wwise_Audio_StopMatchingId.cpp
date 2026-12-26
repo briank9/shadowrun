@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks the effect of the bus with a given id as stopped, so that it starts anew.
+// NAME: Wwise::LEngine_ResetBusEffect
 struct Sub {
     void Stop();
 };

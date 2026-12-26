@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a83410
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Ends the agent: takes all its contact points back from the contact manager and destroys itself.
+// NAME: hkHeightFieldAgent_cleanup
 
 struct Shape {
     virtual void vf00();

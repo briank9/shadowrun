@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a sound object with children: frees the list, then the base part.
+// NAME: Wwise::ParentNode_dtor_009b4ef0
 namespace AK {
 namespace MemoryMgr {
 int __cdecl Free(long in_poolId, void* in_pMemAddress);

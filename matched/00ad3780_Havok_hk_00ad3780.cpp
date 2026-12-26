@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (50/50 bytes) agent=g7
 // FUNCTION: 0x00ad3780
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Completes the scheme of a freely built constraint after loading: works out its sizes for the solver from its commands.
+// NAME: hkGenericConstraintScheme_ctorFinish
 extern "C" void __cdecl hk_00adf990(void* p, void* self);
 struct Obj_ad3780 {
     int m_0;

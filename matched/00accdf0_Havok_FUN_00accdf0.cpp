@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds the sizes of a constraint to a sum with 2-byte values.
+// NAME: hkSolverSizes_Add_00accdf0
 // 16-bit box-like accumulator: add a source record's fields into this.
 struct Src { int pad0; int a4; unsigned short w8; unsigned short pad1; int ac; };
 struct Acc16 { char pad[0x14]; unsigned short w14; unsigned short w16; unsigned short w18;

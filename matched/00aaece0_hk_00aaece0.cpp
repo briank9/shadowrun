@@ -1,6 +1,8 @@
 // FUNCTION: 0x00aaece0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Chooses strength, damping and number of rounds of the solver from nine kinds (2, 4 or 8 rounds, each soft, medium or hard).
+// NAME: hkWorldCinfo_setupSolverInfo
 struct hkSolverParams {
     char m_pad[0x74];
     float m_74;

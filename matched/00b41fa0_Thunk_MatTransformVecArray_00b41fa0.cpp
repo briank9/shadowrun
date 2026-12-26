@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies a matrix with another in place.
+// NAME: hkMatrix3_setMulEq
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void set(const Vec4& v) {

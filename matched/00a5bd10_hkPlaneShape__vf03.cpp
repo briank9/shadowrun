@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a5bd10
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Tests a ray against a plane and passes a hit to a collector with the normal in world space.
+// NAME: hkPlaneShape_castRayWithCollector_00a5bd10
 struct hkBool { char m_bool; __forceinline operator bool() const { return m_bool != 0; } };
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; void setRotatedDir(const void* t, const hkVector4& v); };
 struct Body { int pad[2]; void* xform; };

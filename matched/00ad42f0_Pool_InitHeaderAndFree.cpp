@@ -2,6 +2,8 @@
 // Havok: builds a 16-aligned local info struct (holding an hkArray at +0x50), calls 0xad3a70 with it,
 // then the local's hkArray dtor releases its buffer through hkThreadMemory (class 0x15).
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Solves an island with a working block of its own (the source holds only a call).
+// NAME: hkSolver_solveIslandOnce
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

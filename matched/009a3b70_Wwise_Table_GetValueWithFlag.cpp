@@ -2,6 +2,8 @@
 // FUNCTION: 009a3b70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the value of a game parameter for a game object, else the common value; also gives out whether it was the object's own.
+// NAME: Wwise::RTPCMgr_GetValue
 struct Key { int a, b; Key(int x, int y) : a(x), b(y) {} };
 struct Map { int* Find(Key k); int* Find2(int a, int b); };
 struct Table { int pad00; Map m_map; bool Get(int k1, int k2, int& out, bool& flag); };

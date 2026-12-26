@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the number of small spheres that stand for a triangle: three, or six when it is thickened.
+// NAME: hkTriangleShape_getNumCollisionSpheres
 // FUNCTION: 00a538d0
 struct hkTriangleShape {
     unsigned char pad0[0x17];

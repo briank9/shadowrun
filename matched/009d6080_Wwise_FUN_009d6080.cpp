@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Constructor of a source for sound from a file: base part, all places zero, no stream yet.
+// NAME: Wwise::SourceStream_ctor_009d6080
 struct Base0 { virtual void b(); char pad[0x20]; Base0(int a) throw(); };
 struct Der : Base0 {
   Der(int a);

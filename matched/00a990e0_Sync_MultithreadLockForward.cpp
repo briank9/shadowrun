@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkWorldObject: resets the lock inside the object.
+// NAME: hkVersion_WorldObject_Lock
 // The game was built with LTCG and the callee ignores its first argument, so the original old-variant
 // (built from two oldLock.object() calls) lost its stores and its own stack slot; reproduced in plain cl with
 // discarded calls and an uninitialised temporary in the shared temp slot.

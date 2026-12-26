@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (39/39 bytes) agent=g7
 // FUNCTION: 0x00ad25d0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Handles a body that touches one of the six walls: passes it on to the function for bodies that leave the world.
+// NAME: hkBroadPhaseBorder_collidableAddedCallback
 struct Info {
     char pad0[0x10];
     signed char offset;

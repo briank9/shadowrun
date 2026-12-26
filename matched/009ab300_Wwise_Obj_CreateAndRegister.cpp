@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound with the given id and enters it into the table of sounds, or returns null.
+// NAME: Wwise::Sound_Create
 extern "C" void* __cdecl AkAlloc(unsigned int size, long poolId);
 extern long g_poolId;
 extern void* g_vtbl0;

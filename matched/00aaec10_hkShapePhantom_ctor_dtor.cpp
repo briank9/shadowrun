@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Constructor of a hkShapePhantom from a shape and a transform.
+// NAME: hkShapePhantom_ctor
 typedef signed char hkInt8;
 template<class T> struct hkArray { T* d; int n; unsigned cap; hkArray() : d(0), n(0), cap(0x80000000) {} ~hkArray(); };
 struct Hd { hkInt8 owner, type; };

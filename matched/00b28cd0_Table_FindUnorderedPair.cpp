@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds a pair in a list, in any order of its values; returns its place or -1.
+// NAME: hkPairArray_IndexOfAnyOrder_00b28cd0
 struct Pair { int a; int b; char pad[0x18]; };
 struct Table {
     Pair* data;

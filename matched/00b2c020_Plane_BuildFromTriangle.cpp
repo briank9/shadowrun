@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the plane through an edge and an axis and appends it to a list; a too small one is left out.
+// NAME: hkGeomHull_AddPlaneOfEdge
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;

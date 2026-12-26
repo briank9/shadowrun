@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves the writing place in a file; returns whether that failed.
+// NAME: hkStdioStreamWriter_seek
 extern "C" __declspec(dllimport) int fseek(void* f, long off, int whence);
 struct WFile {
     char pad_00[8];

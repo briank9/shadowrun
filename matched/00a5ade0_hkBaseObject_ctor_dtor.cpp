@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the stored data of a part of a mesh that consists of shapes: frees its arrays.
+// NAME: hkStorageExtendedMeshShape_ShapeSubpartStorage_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

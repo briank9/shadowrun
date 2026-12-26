@@ -1,5 +1,7 @@
 // STATUS: MATCH - unneeded memory barrier removed
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Constructor of the base part of an object of the world that was loaded from a file.
+// NAME: hkWorldObject_ctorFinish
 #include <intrin.h>
 extern "C" void* vt_worldObj[];
 struct Inner {

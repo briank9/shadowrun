@@ -1,6 +1,8 @@
 // STATUS: MATCH (inline Base dtor)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the record of what a random container has played: frees the lists of bits, then the base part.
+// NAME: Wwise::RandomInfo_dtor
 namespace AK { namespace MemoryMgr { void Free(int pool, void* p); } }
 extern int g_pool;
 struct Inner {

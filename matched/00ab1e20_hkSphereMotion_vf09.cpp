@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok hkReal a = [1.0f/]m_inertiaAndMassInv(0); setDiagonal(a,a,a); zero-vector setZero + __forceinline hkVector4 operator=)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the inverse inertia of a body with a ball inertia, in world space.
+// NAME: hkSphereMotion_getInertiaInvWorld
 // hkpSphereMotion::getInertiaInvWorld (00ab1e20)
 typedef float hkReal;
 typedef float hkSimdReal;

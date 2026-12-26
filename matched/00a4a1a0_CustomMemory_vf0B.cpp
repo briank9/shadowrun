@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Works out how much memory a request really takes: rounded up to 16 plus 16 for large ones, plus 8 for small ones.
 struct CustomMemory {
   virtual int vf0B(int n);
 };

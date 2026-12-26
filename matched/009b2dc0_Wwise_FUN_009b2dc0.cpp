@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the LFE volume of a bus; when the value is in use, the change is passed on first.
+// NAME: Wwise::Bus_SetLFEVolume_009b2dc0
 struct Sub {
     short vol;
     void Fn(float a);

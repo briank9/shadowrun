@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how long an ADPCM sound with its repetitions is, in milliseconds; 0 for an endless one.
+// NAME: Wwise::SourceADPCM_GetDuration_009d5f40
 
 struct FormatInfo {
     char pad[0x20];

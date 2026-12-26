@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After a body was moved: updates its box, its place in the search structure and its contacts; while the world is locked the order is kept for later.
+// NAME: hkEntity_updateCachedAabbAndRecollide
 struct hkBool {
   char m_bool;
   hkBool() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH (declare i = 0 before the p pointer (ecx freed by mov eax,ecx first))
+// DOES: [Physics] Forbids two sets of collision groups (as bits) to touch each other.
+// NAME: hkGroupFilter_disableCollisionsUsingBitfield
 struct Bitset {
   char pad_0[0x34];
   unsigned words[32];                                  // +0x34

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c2090
 // STATUS: MATCH
+// DOES: [Audio] Destroys a play action and frees its memory if asked to.
+// NAME: Wwise::ActionPlay_DeletingDestructor
 
 struct Base {
     virtual ~Base();

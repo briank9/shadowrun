@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the source of a voice by the kind of sound data: plug-in, PCM or ADPCM, each from memory or from a file, or a registered format.
+// NAME: Wwise::VoiceSource_Create
 // FUNCTION: 009d34e0
 
 void* operator new(unsigned int size, long pool);

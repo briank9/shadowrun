@@ -1,4 +1,6 @@
 // STATUS: MATCH (extern vtable symbol instead of literal vptr)
+// DOES: [Core] Creates the placeholder object for the list of global single objects.
+// NAME: hkDummySingleton_Create_00a4b010
 extern char g_hk_vt_fca6fc;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern "C" __declspec(dllimport) void* __stdcall Hk_ImportGetPool(void*);

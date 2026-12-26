@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a94b0
 // STATUS: MATCH
+// DOES: [Audio] Returns a random whole number between two limits.
+// NAME: Wwise::Random_InRange
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Range { int lo; int hi; };
 int Random_PickInRange(Range* r) {

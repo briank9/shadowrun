@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares the entry of a box/box agent with an empty list of contact points.
+// NAME: hkBoxBoxAgent3_create
 // Cdecl: if the third argument is non-null, calls its (thiscall, no-arg) reset helper, then returns the argument plus 0x40.
 struct Pool {
   void Reset();

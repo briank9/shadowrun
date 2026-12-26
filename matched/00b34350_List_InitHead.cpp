@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of an empty hull.
+// NAME: hkGeomHull_ctor
 void hkArrayUtil_reserve(void* array, int count, int stride);
 
 struct Entry {

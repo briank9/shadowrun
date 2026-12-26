@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (58/58 bytes) agent=g7
 // FUNCTION: 0x00abc0e0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a hkGenericConstraintData that was loaded from a file.
+// NAME: hkGenericConstraintData_ctorFinish
 struct hkBase_abc0e0 {
     virtual ~hkBase_abc0e0();
     short m_4;

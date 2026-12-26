@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Frees the memory of an array of 8-byte entries and leaves it empty.
+// NAME: hkArray_ClearAndDeallocate8
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

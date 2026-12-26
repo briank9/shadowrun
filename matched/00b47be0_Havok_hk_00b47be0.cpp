@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// DOES: [Files] Completes all objects of a loaded Havok file by calling the function for their class.
+// NAME: hkBinaryPackfileReader_finishLoadedObjects
 // hkBinaryPackfileReader: registers a finish/vtable object for every loaded object in the packfile's pointer map:
 // before versioning straight from the virtual fixups of each section, afterwards from the tracker's pointer map.
 struct hkPointerMap {

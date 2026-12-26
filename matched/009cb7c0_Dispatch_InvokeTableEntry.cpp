@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the source object for a sound format, for memory or for a file; an unknown format is reported to the monitor (0x3fb).
+// NAME: Wwise::PluginTable_CreateCodecSource
 // FUNCTION: 0x009cb7c0
 
 typedef void* (*CreateFn)(void*);

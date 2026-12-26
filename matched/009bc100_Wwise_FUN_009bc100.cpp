@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes a node out of a linked list.
+// NAME: List_RemoveNode_009bc100
 struct Node {
     char pad[0x10];
     Node* next;

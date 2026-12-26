@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim inlined hkVector4Util::transformPoints with vu_hdr2 class shapes)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the direction and distance between a capsule and a triangle: the nearest of up to three points.
+// NAME: hkCapsuleTriangleAgent3_sepNormal
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

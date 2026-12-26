@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Math] Works out several dot products at once.
+// NAME: hkVector4_dotSeveral_00af8b60
 struct Vec3 {
     float x, y, z;
 };

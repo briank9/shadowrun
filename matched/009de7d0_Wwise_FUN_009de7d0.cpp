@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Moves a gliding value one step on and returns it; at the end it is exactly the goal.
+// NAME: Wwise::Ramp_Tick_009de7d0
 struct Ramp {
     int pad0;
     volatile float step;

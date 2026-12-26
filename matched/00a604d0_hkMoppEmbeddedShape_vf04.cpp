@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a604d0
 // FLAGS: /O2 /Gy /EHs-c- /MT
+// DOES: [Physics] Returns the filter value of a triangle: takes its material number from the piece of the code and looks it up in a table; 0 without a table.
+// NAME: hkMoppEmbeddedShape_getCollisionFilterInfo
 struct hkMoppEmbeddedShape {
     char pad0[0x8];
     unsigned char* m_code;

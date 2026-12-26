@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), (numBones, parents, count)
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Constructor of the control that drives the bodies of a ragdoll, from a list of bodies.
+// NAME: hkaRagdollRigidBodyController_ctorBodies_00b44520
 // hkaPose-like ctor: three hkArrays, the first set to one identity hkQsTransform, then init from the skeleton.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
 

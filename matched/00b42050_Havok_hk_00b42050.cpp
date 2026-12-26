@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b42050
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Starts a movement at rest: same position and rotation for start and end.
+// NAME: hkSweptTransform_init_00b42050
 struct Vec4 {
     float x, y, z, w;
 };

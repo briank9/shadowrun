@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a file by its id as a stream that fills its buffers by itself, with speed and priority (0 to 100); errors go to the monitor.
+// NAME: Wwise::StreamMgr_CreateAutoById
 // FUNCTION: 009d9ae0
 
 extern void __cdecl LogError(int code);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out (a - offset + b) times a factor.
+// NAME: hkScale_Apply_00b3f4d0
 struct Hk {
     char pad_0[0xc];
     float c;             // +0xc

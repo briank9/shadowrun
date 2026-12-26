@@ -1,6 +1,7 @@
 // FUNCTION: 0x009c5070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Clears the bit with the given number in a list of bits.
 
 struct Bitset {
     char pad[0x34];

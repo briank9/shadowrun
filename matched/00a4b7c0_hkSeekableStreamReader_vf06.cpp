@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Asks another virtual function for a value, stores it at offset 8 and tells whether it was -1 (Probably: notes the present position to come back to it).
+// NAME: hkSeekableStreamReader_vf06_00a4b7c0
 // FUNCTION: 00a4b7c0
 struct hkSeekableStreamReader {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

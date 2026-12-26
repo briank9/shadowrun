@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a87d50
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Constructor of the agent for a shape against a list of shapes, with exchanged bodies.
+// NAME: hkSymmetricListAgent_ctor_00a87d50
 
 struct hkArray {
     void* m_data;

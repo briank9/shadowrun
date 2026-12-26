@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether a point lies inside a box face and works out its distance to the face.
+// NAME: hkBoxBoxCollisionDetection_isInsideFace_00b01d70
 #include <math.h>
 
 

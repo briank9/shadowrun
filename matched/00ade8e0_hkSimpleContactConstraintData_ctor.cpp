@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FUNCTION: 00ade8e0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Constructor of the data of a contact constraint: a place for one point and its sizes.
 struct Ref { virtual ~Ref(); unsigned short m_mem; unsigned short m_ref; __forceinline Ref() : m_ref(1) {} };
 struct Data : Ref { int m_userData; __forceinline Data() : m_userData(0) {} };
 struct Atom { char pad[0x10]; unsigned short m_type, m_size; int f[7]; __forceinline void init() { m_type = 0; m_size = 3; for (int i = 0; i < 7; i++) f[i] = 0; } static Atom* __cdecl alloc(int n); unsigned short size2() const { return *(unsigned short*)((char*)this + 2); } };

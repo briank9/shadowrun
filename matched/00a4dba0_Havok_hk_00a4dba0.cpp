@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Makes a table with 4-byte keys large enough for a number of entries (three places for each).
+// NAME: hkPointerMap32_Reserve
 struct hkArrayBase {
     void reallocWithTls(int cap);
     void growCapacity(int n);

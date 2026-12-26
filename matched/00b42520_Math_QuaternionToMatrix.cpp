@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the rotation matrix of a quaternion.
+// NAME: hkRotation_setFromQuaternion
 // Havok hkRotation::set(const hkQuaternion&)
 struct hkVector4 {
     float x, y, z, w;

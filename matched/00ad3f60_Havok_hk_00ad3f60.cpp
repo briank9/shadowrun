@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ad3f60
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Moves a number of bodies by a step, each from its entry in the solver.
+// NAME: hkSolver_IntegrateBodiesOneByOne
 struct Sub {
     char pad[9];
     unsigned char flag;

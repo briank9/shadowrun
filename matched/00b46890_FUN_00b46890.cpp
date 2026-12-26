@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Works out the places of all members of a class under given rules; classes it uses come first.
+// NAME: hkStructureLayout_computeClassLayout
 // Havok structure layout. Visit referenced classes before laying out the inheritance chain.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tlsThreadMemory;

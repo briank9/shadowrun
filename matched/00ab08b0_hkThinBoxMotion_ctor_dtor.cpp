@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the motion of a body with a thin box inertia (kind 8).
+// NAME: hkThinBoxMotion_ctor
 struct hkMotion_base {
     hkMotion_base(int a, int b);
     virtual ~hkMotion_base();

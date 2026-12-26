@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Building a free constraint: limits the angle to an axis to a cone; stores its cosine (command 18).
+// NAME: hkConstraintConstructionKit_setConeLimit
 #include <math.h>
 struct hkArrayUtil {
     static void _reserveMore(void* arr, int elemSize);

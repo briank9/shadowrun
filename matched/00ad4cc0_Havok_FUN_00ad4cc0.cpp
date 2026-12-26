@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Rounds a number in place and writes a mark in its lowest byte.
+// NAME: hkJacobianHeader_SetTag_00ad4cc0
 extern const double g_ad4cc0_d;
 
 // FUNCTION: 00ad4cc0

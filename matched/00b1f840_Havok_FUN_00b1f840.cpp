@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Appends a pair of objects to a list of overlapping pairs.
+// NAME: hk3AxisSweep_AddPair_00b1f840
 struct Ent { int a; int b; };
 struct Arr { Ent* data; int count; unsigned cap; };
 struct Src { char pad[0xc]; int v; };

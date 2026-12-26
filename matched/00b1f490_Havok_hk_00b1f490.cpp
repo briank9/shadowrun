@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b1f490
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Marks all objects that overlap an object along the x axis.
+// NAME: hk3AxisSweep_setBitsBasedOnXInterval
 // Havok hkp3AxisSweep::setBitsBasedOnXInterval
 
 typedef unsigned short BpInt;

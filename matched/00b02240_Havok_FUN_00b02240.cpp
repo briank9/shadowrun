@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes a contact point between a corner and a face of two boxes in world space.
 // FUNCTION: 00b02240
-// NAME: Havok_FUN_00b02240
+// NAME: hkBoxBoxCollisionDetection_outputFaceContact_00b02240
 
 struct Vec4 {
     float x, y, z, w;

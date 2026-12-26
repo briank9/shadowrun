@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells whether a stream wants to be served now, from its marks and those of its device.
+// NAME: Wwise::AutoStream_NeedsData_009dabb0
 struct Inner { char pad[0x84]; unsigned char f_84; };
 struct S {
     char pad0[0x68];

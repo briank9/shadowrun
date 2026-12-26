@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Runs a number of agents one after the other (the source holds only a call).
+// NAME: hkAgentNnMachine_ProcessTrack_00b17dd0
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

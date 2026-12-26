@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Compares the angle between two directions with a limit of the given table row; mode 0 tests for below it, others for above it.
+// NAME: TriangleWelding_TestDot_00a552a0
 struct Vec3 {
     float x, y, z;
 };

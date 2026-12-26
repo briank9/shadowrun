@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes the first node out of a linked list; returns 1, or 2 when it is empty.
 struct Node { int pad; Node* next; };
 struct List {
     Node* head; Node* tail; int count;

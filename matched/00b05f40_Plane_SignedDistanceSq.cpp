@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the distance of a point to a plane.
+// NAME: hkGsk_planeDistance_00b05f40
 #include <math.h>
 #pragma intrinsic(fabs)
 struct __declspec(align(16)) Vector {

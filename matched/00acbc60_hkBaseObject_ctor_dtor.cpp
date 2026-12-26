@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destroys the contact manager: takes its constraint out of the world when it still holds contact points.
+// NAME: hkSimpleConstraintContactMgr_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 struct hkThreadMemory { void deallocateChunk(void* p, int nbytes, int cls);   // 0x00a49ce0

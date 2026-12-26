@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Mutes a sound object, for one game object or for all, with a fade, and tells the monitor (message 0x64).
+// NAME: Wwise::Node_Mute
 
 void __cdecl Log1(int code, int id, int objId, int a4, int a5, int a6);
 void __cdecl Log2(int code, int id, int objId);

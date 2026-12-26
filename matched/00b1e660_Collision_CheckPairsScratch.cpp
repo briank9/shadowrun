@@ -1,5 +1,7 @@
 // STATUS: MATCH (J_(input.quality->continuous) identity join)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the contacts of a number of bodies in an island anew, each pair only once.
+// NAME: hkContinuousSimulation_recollideEntitiesOnce
 #include <string.h>
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

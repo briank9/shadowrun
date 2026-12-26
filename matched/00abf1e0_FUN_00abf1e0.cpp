@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a hkCachingShapePhantom that was loaded from a file: base part and empty lists.
+// NAME: hkCachingShapePhantom_ctorFinish_00abf1e0
 extern "C" char VT_00abf1e0[];
 struct O_00abf1e0 {
   char pad_0[4];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that holds the directions of a constraint in both bodies as rotations.
+// NAME: hkVersion_SetLocalRotations
 // Havok versioning helper: sets "type" to TYPE_SET_LOCAL_ROTATIONS (cached) and copies rotationA/rotationB.
 struct hkVariant { void* obj; const void* klass; };
 struct hkRotation { float m[12]; };

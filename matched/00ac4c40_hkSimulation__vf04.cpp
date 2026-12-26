@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // NAME: hkSimulation::vf04
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Looks for contacts between all bodies of the active islands and tells the listeners; checks whether the memory is enough.
 // hkpSimulation::stepDeltaTime-style step (Havok 4.5): collide, out-of-memory check, post-collide callbacks.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

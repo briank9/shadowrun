@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Containers] Frees the memory of an array with 2-byte size and capacity and leaves it empty.
+// NAME: hkSmallArray_ClearAndDeallocate_00ac3780
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

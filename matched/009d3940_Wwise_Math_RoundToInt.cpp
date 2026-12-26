@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d3940
 // STATUS: MATCH
+// DOES: [Math] Rounds a number to the nearest whole one.
 
 #include <xmmintrin.h>
 

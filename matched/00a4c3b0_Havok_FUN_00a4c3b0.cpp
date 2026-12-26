@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the 12-byte entry with the given number, where the entries of the parents come first (Probably: the enums of a class).
+// NAME: hkClass_getEnum_00a4c3b0
 struct Tbl {
   char pad_0[4];
   Tbl* next;

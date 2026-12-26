@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkTransform-style setMulEq: copy *this (int memberwise copy ctor), float operator= into t, then this->setMul(t, b) (0xb3cf00).
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies a transform with another in place.
+// NAME: hkTransform_setMulEq
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   __forceinline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

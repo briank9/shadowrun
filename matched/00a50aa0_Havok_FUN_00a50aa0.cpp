@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00a50a80)
+// DOES: [Core] Writes one byte to the stream of an archive.
+// NAME: hkOArchive_WriteRaw8_00a50aa0
 struct StreamObj {
     virtual void Slot0();
     virtual void Slot1();

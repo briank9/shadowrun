@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Frees all buffers of the limiter and the effect itself.
+// NAME: Wwise::PeakLimiter_Term
 // FUNCTION: 00a12260
 
 struct Allocator {

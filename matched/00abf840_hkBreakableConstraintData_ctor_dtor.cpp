@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Creates an empty hkBreakableConstraintData on the stack and returns its vtable, for the class table.
+// NAME: hkBreakableConstraintData_GetVtable_00abf840
 struct RefBase {
     unsigned short flags;
     unsigned short ref;

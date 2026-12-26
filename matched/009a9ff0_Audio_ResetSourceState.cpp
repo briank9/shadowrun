@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a sound source play data in memory: frees the old data and stores address, size and format.
+// NAME: Wwise::Source_SetMemory
 // FUNCTION: 009a9ff0
 
 extern long g_DefaultPoolId;

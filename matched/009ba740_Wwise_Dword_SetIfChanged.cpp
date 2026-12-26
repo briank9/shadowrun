@@ -1,6 +1,8 @@
 // FUNCTION: 0x009ba740
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the value at offset 0xc in the state record of a sound object and tells whether it has changed.
+// NAME: Wwise::Node_SetStatePitch
 
 struct Extra {
     int f0, f4, f8, fc;

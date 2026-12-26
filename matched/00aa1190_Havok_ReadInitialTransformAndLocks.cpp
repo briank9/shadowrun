@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkBone: clears the start transform of the old bone and copies whether the position is locked.
+// NAME: hkVersion_Bone_LockTranslation
 // Havok versioning helper: zeroes the new initialTransform rotation and copies lockTranslation.
 struct Node { char* base; void* cls; };
 struct hkBool {

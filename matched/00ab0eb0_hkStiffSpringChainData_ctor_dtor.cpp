@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Creates an empty hkStiffSpringChainData on the stack and returns its vtable, for the class table.
+// NAME: hkStiffSpringChainData_GetVtable
 typedef unsigned short U16;
 struct Flag { };
 struct Ref { virtual void v0(); U16 mem, cnt; Ref(Flag) : cnt(1) {} Ref() : cnt(1) {} };

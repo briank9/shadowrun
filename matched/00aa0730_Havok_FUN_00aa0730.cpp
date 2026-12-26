@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Fills in the missing class of the named objects of a list from a table of objects and classes.
+// NAME: hkVersion_FixVariantClasses_00aa0730
 // FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of elems.
 // FUNCTION: 00aa0730
 extern "C" void _ReadWriteBarrier();

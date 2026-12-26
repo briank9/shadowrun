@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies a transform with the reverse of another.
+// NAME: hkTransform_setMulMulInverse
 struct Xform {
     int d[16];
     void ComputeNegatedRotation(unsigned int a);

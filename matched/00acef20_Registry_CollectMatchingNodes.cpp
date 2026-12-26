@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Collects the actions of a body that hold no other movable body and takes them off the island.
+// NAME: hkWorldOperationUtil_collectActionsOfFixed
 // hkpWorldOperationUtil-style: collect the entity's actions whose other entities are all fixed (or the entity itself),
 // detach them from the entity's island and queue the island as dirty in the world.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

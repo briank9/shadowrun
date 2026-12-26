@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of a chain of ball joints with its usual strength and damping.
+// NAME: hkBallSocketChainData_ctor_00ac0230
 struct Vt { virtual ~Vt(); };
 struct NonPolyRef : Vt {
     unsigned short m_memSizeAndFlags;

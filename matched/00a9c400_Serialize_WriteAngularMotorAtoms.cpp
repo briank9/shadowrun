@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkPoweredHingeConstraintData: turns the old values into the new list of atoms, with the motor.
+// NAME: hkVersion_PoweredHinge_ToAtoms
 // Havok versioning: old limited-hinge constraint -> new atoms layout (angMotor, angFriction, angLimit).
 struct hkClassMember;
 struct hkClass;

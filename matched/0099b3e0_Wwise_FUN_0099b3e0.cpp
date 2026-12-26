@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through a list under the lock of the playing instances and passes three values to the handlers of the entries with a given key; returns 1 when none was there.
+// NAME: Wwise::Renderer_InvokeByKey_0099b3e0
 struct CRITICAL_SECTION { char pad[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* cs);

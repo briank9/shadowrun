@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkBvTreeShape: moves the pointer to the inner shape into the new container part.
+// NAME: hkVersion_BvTreeShape_ToContainer_00aa06d0
 // register-arg static callee (eax/ecx/esi + 2 stack) is a same-file static noinline helper
 struct hkClass;
 extern hkClass g_cls_fe0a04;

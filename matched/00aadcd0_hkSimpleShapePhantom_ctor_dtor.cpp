@@ -1,6 +1,7 @@
 // STATUS: MATCH (/O2 /Gy, hkArray member ctor)
 // FUNCTION: 00aadcd0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a phantom from a shape, a transform and a filter value.
 struct hkArray {
     void* m_data;
     int m_size;

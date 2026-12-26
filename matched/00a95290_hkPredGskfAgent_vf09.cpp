@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the stored time of the agent after a jump: a time equal to the old one becomes the new one, all others are forgotten.
+// NAME: hkGskBaseAgent_warpTime
 struct hkPredGskfAgent {
     unsigned char m_pad[0x18];
     float m_f18;

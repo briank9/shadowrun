@@ -1,5 +1,7 @@
 // STATUS: MATCH (real Havok FPU addMul4 with local scalar copy: m_linearVelocity.addMul4(getMassInv(), imp))
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives a body a push through its middle: changes its speed by the push times 1 / mass.
+// NAME: hkMotion_applyLinearImpulse
 // hkpMotion::applyLinearImpulse (00aa39c0), real Havok 5.1 FPU bodies
 typedef float hkReal;
 typedef float hkSimdReal;

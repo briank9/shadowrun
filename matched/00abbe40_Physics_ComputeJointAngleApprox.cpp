@@ -1,5 +1,7 @@
 // STATUS: MATCH (J_ identity joins on both indices[] loads)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the angle between the two bodies around an axis.
+// NAME: hkGenericConstraintData_CalcAngle
 struct Vec4 {
     float x, y, z, w;
     __forceinline float dot(const Vec4& v) const {

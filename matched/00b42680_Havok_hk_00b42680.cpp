@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkRotation::isOrthonormal (Havok FPU build, x87): column lengths ~1, col0 x col1 equals3 col2. hkBool by value (sret).
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Tells whether a matrix is a proper rotation within a tolerance.
+// NAME: hkRotation_isOrthonormal
 #include <math.h>
 
 typedef float hkReal;

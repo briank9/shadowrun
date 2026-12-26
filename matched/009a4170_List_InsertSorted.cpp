@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds an entry to a list at the right place by its key, smallest first; returns 1, or an error when there is no room.
 // FUNCTION: 0x009a4170
 
 enum AKRESULT {

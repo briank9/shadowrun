@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the data of every open stream to a listener of the sound monitor.
 // FUNCTION: 0098dd50
 // NAME: Wwise::Audio_EnumerateStreams
 

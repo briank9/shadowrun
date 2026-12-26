@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty hkRigidBody on the stack and returns its vtable, for the class table.
+// NAME: hkRigidBody_GetVtable
 // FUNCTION: 00ab27b0
 extern int g_class_00ab27b0;
 struct Tag { int v; Tag(int x) : v(x) {} };

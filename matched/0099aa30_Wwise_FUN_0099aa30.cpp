@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a setting of the effect on an environment bus, under the lock of the mixer.
+// NAME: Wwise::Environment_SetEffectParam
 void EnterLock();
 void LeaveLock();
 struct Target {

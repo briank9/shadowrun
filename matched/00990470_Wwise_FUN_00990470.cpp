@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells the sound monitor that a waiting action was dropped (code 13) and gives up its playing id.
+// NAME: Wwise::AudioMgr_DropPendingAction_00990470
 struct Set470 { char pad[0x28]; int f28; };
 struct Eng470 { int Sub(int a); };
 extern Eng470* DAT_0195ae54;

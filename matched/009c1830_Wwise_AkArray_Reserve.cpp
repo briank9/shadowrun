@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Gets the memory for an array of 4-byte entries; returns 1, or 2 when there is not enough.
 // Wwise AkArray::Reserve(n): allocate 4*n bytes from the default pool when n != 0.
 namespace AK { namespace MemoryMgr { void* Malloc(int poolId, unsigned long size); } }
 extern int g_DefaultPoolId;                            // DAT_01106dd4

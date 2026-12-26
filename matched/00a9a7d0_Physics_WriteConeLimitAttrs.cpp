@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that limits the swing to a cone.
+// NAME: hkVersion_SetConeLimit
 // Havok versioning helper: sets "type" to TYPE_CONE_LIMIT (cached), "isEnabled", "twistAxisInA", "refAxisInB", "angleMeasurementMode", "minAngle",
 // "maxAngle" and "angularLimitsTauFactor". Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

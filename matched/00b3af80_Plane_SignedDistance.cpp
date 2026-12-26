@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the signed distance of a point to a plane given by a point and a normal.
+// NAME: hkPlane_signedDistance_00b3af80
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 };

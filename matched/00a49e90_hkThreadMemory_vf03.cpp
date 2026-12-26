@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gives back all blocks that the thread has kept for later use, for all 17 sizes.
+// NAME: hkThreadMemory_releaseCachedMemory
 struct FreeList {
     int m_pad;
     int m_num;

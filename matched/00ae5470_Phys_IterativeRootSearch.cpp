@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Looks for the smallest box around a set of points from several starts.
+// NAME: hkGeometryUtil_SearchObb
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

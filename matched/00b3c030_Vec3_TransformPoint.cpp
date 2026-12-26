@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a point backwards by a rotation and position.
+// NAME: hkVector4_setTransformedInversePos
 // Vec3_TransformPoint: this = m^T * (p - m.translation) (inverse of a rigid 4x4 transform), w = 0. x87 code.
 struct Vec4 {
   float x, y, z, w;

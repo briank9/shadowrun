@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the action of a chain of constraints; keeps a pointer to the chain.
+// NAME: hkConstraintChainInstanceAction_ctor_00abe250
 extern char g_vt_00abe250[];
 struct Rec28 {
   int a0;                                              // +0x00 (vptr)

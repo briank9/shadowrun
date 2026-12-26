@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /MD
+// DOES: [Text] Makes a copy of at most a number of characters of a text in new memory.
+// NAME: hkString_strNdup_00a4e370
 // FUNCTION: 00a4e370
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 extern unsigned long g_heapSlot;

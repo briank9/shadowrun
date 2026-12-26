@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b3df40
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Math] Works out four dot products at once.
+// NAME: hkVector4_dot4Several_00b3df40
 
 struct Vec4 {
     float x, y, z, w;

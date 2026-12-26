@@ -1,4 +1,6 @@
 // STATUS: MATCH (statement order w16 = nr before w14 += 0x40)
+// DOES: [Physics] Takes up to 0x40 bodies from an order; tells whether more are left.
+// NAME: hkIntegrateJob_popGravity_00add9e0
 // thiscall with two out/in pointers: copies table[idx] into out->+4; if the count at +0x16 exceeds 0x40,
 // moves 0x40 units from it to +0x14 and returns 1.
 struct Out_00add9e0 {

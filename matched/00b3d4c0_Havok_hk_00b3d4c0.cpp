@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Math] Tells whether a quaternion is a proper rotation: all values are real numbers and the length is 1.
+// NAME: hkQuaternion_isOk
 #include <math.h>
 
 struct hkBool {

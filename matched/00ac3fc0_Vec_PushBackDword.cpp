@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a listener for near bodies to a phantom.
+// NAME: hkPhantom_addPhantomOverlapListener
 struct Vec {
     int* data;
     unsigned int count;

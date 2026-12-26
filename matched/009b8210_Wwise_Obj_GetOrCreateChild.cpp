@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a sound object has its record of random ranges; returns whether there is one.
+// NAME: Wwise::Node_GetOrCreateRanges
 extern "C" void* __cdecl AkAlloc(unsigned int size, long poolId);
 extern long g_poolId;
 extern void* g_vtbl;

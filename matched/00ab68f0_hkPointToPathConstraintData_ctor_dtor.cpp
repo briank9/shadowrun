@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty hkPointToPathConstraintData on the stack and returns its vtable, for the class table.
+// NAME: hkPointToPathConstraintData_GetVtable
 struct Sub {
     void init(int p);
 };

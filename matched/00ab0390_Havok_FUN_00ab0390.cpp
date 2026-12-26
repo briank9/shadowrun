@@ -1,5 +1,7 @@
 // FUNCTION: 00ab0390
 // FLAGS: /O2 /Gy
+// DOES: [Math] Constructor of a transform from a rotation and a position.
+// NAME: hkTransform_ctor_00ab0390
 
 struct Mat3x4 {
     float m[12];

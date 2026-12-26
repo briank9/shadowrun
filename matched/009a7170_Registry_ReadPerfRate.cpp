@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads from the registry how often the monitor gets performance numbers (milliseconds), and writes the present value there when it is missing.
+// NAME: Wwise::Monitor_ReadInterval
 // FUNCTION: 0x009a7170
 
 extern "C" {

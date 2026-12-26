@@ -1,6 +1,8 @@
 // FUNCTION: 0x0099bd40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a pair of values to the end of a global list (0x1106e90); returns 1, or 2 when there is no room.
+// NAME: Wwise::Renderer_AddCommandPair
 
 struct Node { int a, b; };
 struct Pool {

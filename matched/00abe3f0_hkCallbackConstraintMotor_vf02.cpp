@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, operator new via TlsGetValue)
 // FUNCTION: 00abe3f0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a copy of a motor that asks a function for its forces.
+// NAME: hkCallbackConstraintMotor_clone
 extern "C" unsigned long g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct hkThreadMemory {

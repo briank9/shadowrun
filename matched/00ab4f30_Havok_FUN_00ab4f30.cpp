@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the 2-bit state of a motor in the working memory of a chain to 2.
+// NAME: hkPoweredChain_SetMotorState2_00ab4f30
 struct A190 { char p[0x1c]; int r; };
 struct B190 { char p[0x1c]; char* tab; };
 struct Obj190 {

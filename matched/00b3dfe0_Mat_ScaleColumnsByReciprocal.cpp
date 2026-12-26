@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Math] After blending: divides the poses of several bones by their weights and brings the rotations back to length 1.
+// NAME: hkQsTransform_fastRenormalizeBatch
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

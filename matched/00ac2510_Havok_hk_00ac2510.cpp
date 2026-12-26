@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns a constraint of a body by its number: first those it leads, then the others.
+// NAME: hkEntity_getConstraint
 struct Elem {
     void* m_ptr;
     unsigned char m_pad[0x2c];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells how much working memory a chain of stiff springs needs: 8 bytes for each part, or none.
+// NAME: hkStiffSpringChainData_getRuntimeInfo
 struct Out { int size; int count; };
 struct hkStiffSpringChainData {
     char pad[0x1c];

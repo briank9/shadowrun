@@ -1,6 +1,8 @@
 // FUNCTION: 0x00ac8260
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Carries out a time step with several threads: the first one starts it and lets the others go, all of them work, and the first one finishes it.
+// NAME: hkMultiThreadedSimulation_stepDeltaTime
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCS);
 

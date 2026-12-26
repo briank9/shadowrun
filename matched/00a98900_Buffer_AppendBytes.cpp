@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Appends a data block to a growing buffer, rounded up to 4 bytes, and stores its place in a class member (for packing old animations).
+// NAME: hkVersion_AppendBytes
 struct Source {
     const void** get();
 };

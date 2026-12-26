@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Clears the contact point with the given number.
+// NAME: hkGskfAgent_removePoint
 struct E { unsigned char a, b; short id; int c; };
 struct O { char p[0x32]; unsigned char n; char q; E m[1]; void F(short id); };
 // FUNCTION: 00a94e40

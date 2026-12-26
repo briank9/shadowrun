@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d8d20
 // STATUS: MATCH
+// DOES: [Audio] Stores the name of a memory pool and tells the sound monitor.
 
 struct Pool {
     unsigned char pad[0x48];

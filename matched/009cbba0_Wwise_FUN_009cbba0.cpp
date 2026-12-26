@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Audio] Gives out the distance scale of a listener; returns 0x1f for a number above 7.
+// NAME: Wwise::Listeners_GetScalingFactor_009cbba0
 extern float g_wwise_one;
 extern char g_wwise_tab[];
 

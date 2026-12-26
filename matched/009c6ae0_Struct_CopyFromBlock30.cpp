@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Copies the positioning settings of a sound object and refers to its curve instead of copying it.
+// NAME: Wwise::Positioning_CopyFrom
 struct Block { int d[0x1e]; };
 struct Src { int f_0; Block blk; int f_7c; };
 struct Dst {

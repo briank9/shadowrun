@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a49f30
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gets a block that starts at a multiple of the given number; size, class and shift are kept in 16 bytes in front of it.
 struct hkThreadMemory {
     int Alloc_FreeSized(int total, int align);
     void* vf00(int a, int b, int align);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the bodies and joints of a ragdoll to the world, if they are in none; asks the filters again if wanted.
+// NAME: hkaRagdollInstance_addToWorld
 struct Entity { char pad_0[8]; void* world; };
 struct Constraint;
 struct World {

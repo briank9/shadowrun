@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of entries of a byte array and fills new ones with a given value; at least doubles the room when it grows.
+// NAME: hkArray_SetSizeFill_00a49730
 struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); };
 struct hkArrayC {
   char* m_data;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Merges the sorted old and new borders of an axis and enters their new places.
+// NAME: hkBpAxis_mergeEndPoints
 // hkp3AxisSweep::hkpBpAxis merge step: merges the sorted old end points (copied to a scratch buffer) with the
 // sorted new end points behind them, and writes every moved end point's index back into its node.
 typedef unsigned short BpInt;

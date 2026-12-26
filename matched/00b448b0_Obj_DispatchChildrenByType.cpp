@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Switches the motors of all joints of a ragdoll on.
+// NAME: hkaRagdollPoweredConstraintController_startMotors
 struct Item;
 struct Flag {
   char value;

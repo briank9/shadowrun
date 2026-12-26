@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a semaphore with a start value and an upper limit.
+// NAME: hkSemaphore_ctor
 __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* sec, long init, long max, const char* name);
 struct SemHolder {
     void* handle_0;

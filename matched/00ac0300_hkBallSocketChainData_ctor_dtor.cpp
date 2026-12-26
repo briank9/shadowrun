@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Completes a hkBallSocketChainData loaded from a file: runs its loading constructor in place; null is allowed.
+// NAME: hkBallSocketChainData_FinishLoaded_00ac0300
 struct hkRefBase_00ac0300 {
     short pad_4;
     short m_6;

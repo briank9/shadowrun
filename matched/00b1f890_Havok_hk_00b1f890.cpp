@@ -1,5 +1,7 @@
 // FUNCTION: 00b1f890
 // STATUS: MATCH
+// DOES: [Physics] Two boxes begin to overlap: adds the pair to the list, or enters the object in the list of a marker.
+// NAME: hk3AxisSweep_beginOverlap
 
 extern "C" void __cdecl growDoubleCopy(void* arr, int elemSize);
 

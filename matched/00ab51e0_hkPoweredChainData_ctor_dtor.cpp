@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Completes a hkPoweredChainData loaded from a file: runs its loading constructor in place; null is allowed.
+// NAME: hkPoweredChainData_FinishLoaded_00ab51e0
 struct hkRefBase_00ab51e0 {
     short pad_4;
     short m_6;

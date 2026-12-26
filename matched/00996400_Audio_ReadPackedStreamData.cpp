@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the 2 by 2 environment curves from a bank: switch, scaling and points.
+// NAME: Wwise::BankMgr_ReadEnvironmentSettings
 // FUNCTION: 0x00996400
 
 #include <stddef.h>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: adds a motor along an axis (command 14).
+// NAME: hkConstraintConstructionKit_setLinearMotor
 // hkpConstraintConstructionKit::setLinearMotor: command 0xe + axis, hkVector4(motorIndex,0,0,0), motor list
 struct hkArrayUtil {
     static void __cdecl _reserveMore(void* array, int elemSize);   // 0xa4dc60

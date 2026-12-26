@@ -1,5 +1,7 @@
 // STATUS: MATCH (FLAGS /O2 /Gy instead of /O1 (no /arch:SSE2))
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Switches the motor of a limited hinge on (and its friction off) or the other way round, and clears the stored solver results.
+// NAME: hkLimitedHingeConstraintData_setMotorActive
 // Obj_SetFlagAndClearBuf
 struct Buf4 { float f[4]; };
 struct Link { char pad_0[0x1c]; Buf4* buf_1c; };

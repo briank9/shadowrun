@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes an atom of a given kind that changes a constraint out of its chain and lowers the sizes for the solver.
+// NAME: hkWorldConstraintUtil_removeModifier
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsIdx;                     // 0x195b754
 struct hkThreadMemory { void deallocateChunk(void* p, int size, int cl); };   // 0xa49ce0

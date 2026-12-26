@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the usual contact manager for two bodies: an own contact constraint whose priority comes from the quality classes of the bodies.
+// NAME: hkSimpleConstraintContactMgr_ctor
 // hkSimpleConstraintContactMgr::ctor_dtor (00acbbd0)
 struct Data {
   char pad[4];

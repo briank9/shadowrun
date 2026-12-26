@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Removes a contact point from a list: the last one takes its place, and the corner numbers move up.
+// NAME: hkGskManifold_removePoint_00b0eb20
 struct Entry { int a, b; };
 struct Table {
     unsigned char first, second, count;

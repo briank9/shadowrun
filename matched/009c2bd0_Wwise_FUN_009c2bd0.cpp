@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the state group and the state of the action from bank data.
+// NAME: Wwise::ActionSetState_ReadValues_009c2bd0
 struct Reader2_9c2bd0 {
   char pad_0[0x24];
   unsigned int f24;

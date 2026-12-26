@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees four buffers of the object and the parameter blocks in its two lists, then the lists.
+// NAME: Wwise::EnvironmentMgr_FreeEffects_009a6f60
 // FUNCTION: 009a6f60
 
 namespace AK {

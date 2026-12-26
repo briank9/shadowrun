@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that changes the pitch (codes 0x8000 and 0x9000), or returns null.
+// NAME: Wwise::ActionSetPitch_Create
 
 extern int g_poolId;
 void* __cdecl operator new(unsigned int size, int poolId);

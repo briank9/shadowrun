@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Changes a rotation to the shortest one that turns a given axis the same way.
+// NAME: hkQuaternion_decomposeTwistAxis_00b3daf0
 // COMPILER: RTM
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)

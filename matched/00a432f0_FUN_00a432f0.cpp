@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the local transforms of a pose for writing and marks the model space of every bone as out of date.
+// NAME: hkaPose_writeAccessPoseLocalSpace_00a432f0
 // FUNCTION: 00a432f0
 struct Hdr { char pad_0[0x10]; int count; };
 struct Obj {

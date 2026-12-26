@@ -1,6 +1,8 @@
 // FUNCTION: 00ada7e0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Physics] Work for a thread of the simulation: applies gravity to the bodies of an island (StAppGrav MT).
+// NAME: hkMt_ApplyGravityJob
 
 #include <intrin.h>
 

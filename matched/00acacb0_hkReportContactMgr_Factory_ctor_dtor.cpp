@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the factory for reporting contact managers; keeps the world.
+// NAME: hkReportContactMgr_Factory_ctor
 struct hkReferencedObject_f {
     unsigned short memSize;
     unsigned short refCount;

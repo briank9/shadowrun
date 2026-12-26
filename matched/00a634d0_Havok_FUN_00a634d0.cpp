@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Allows two sets of collision groups (as bits) to touch each other, in a table of 32 groups.
+// NAME: GroupTable_EnableGroups_00a634d0
 struct Bits {
     char pad_0[0x34];
     unsigned m[32];

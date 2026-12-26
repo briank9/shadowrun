@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Applies a turning force to a body for a time.
+// NAME: hkBoxMotion_applyTorque
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the memory of the tone generator, its three filters and the object itself.
+// NAME: Wwise::ToneGenerator_Term_00a0e7a0
 namespace Wwise {
 
 struct Allocator {

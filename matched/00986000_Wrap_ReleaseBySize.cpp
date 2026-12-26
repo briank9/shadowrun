@@ -1,5 +1,7 @@
 // FUNCTION: 00986000
 // FLAGS: /O2 /Gy
+// DOES: [Text] Passes the characters and the length of a text on to a function that is imported by number; used when a queued item is uploaded.
+// NAME: Text_PassToExports_00986000
 struct StdStr {
     void* pad0;
     union { char buf[16]; char* ptr; } u;

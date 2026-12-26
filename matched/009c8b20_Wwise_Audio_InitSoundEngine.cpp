@@ -1,6 +1,8 @@
 // FUNCTION: 009c8b20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts the mixer: takes over the settings, creates the memory pools, opens the sound output (or a silent one), the last mixing step and the list of buses.
+// NAME: Wwise::LEngine_Init
 
 struct AkPlatformInitSettings {
     unsigned long f0;

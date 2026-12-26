@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a hkVelocityConstraintMotor as a copy of another one.
+// NAME: hkVelocityConstraintMotor_ctorCopy_00ab0850
 struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} };
 struct M1 : RO { signed char t; virtual void v(); };
 struct M2 : M1 { float a, b; virtual void v(); };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores up to four sound environments with their strengths for a game object; the rest is marked as empty. More than four are refused.
+// NAME: Wwise::GameObject_SetEnvironments
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)

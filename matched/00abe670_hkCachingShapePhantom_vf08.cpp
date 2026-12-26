@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00abe670
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Takes a body off the list of those near the phantom, ends its stored agent and tells the listeners.
+// NAME: hkCachingShapePhantom_removeOverlappingCollidable
 
 struct hkBool {
     char m_bool;

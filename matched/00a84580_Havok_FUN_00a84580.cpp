@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of entries of an array of 2-byte values and fills new ones with a given value.
+// NAME: hkArray_SetSizeFillShort_00a84580
 struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); };
 struct hkArray {
   short* m_data;

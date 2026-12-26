@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Looks for the first edge that joins two separate hulls: goes from corner to corner as long as one lies further outside.
+// NAME: hkGeomHull_FindBridge
 extern const double g_double_00feaaa8;   // 1.0000000116860974e-07 (3e7ad7f2a0000000)
 struct __declspec(align(16)) Vec {
   float x, y, z, w;

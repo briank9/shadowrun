@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Fills the description of a class (name, parent, sizes, interfaces, enums, members and defaults); the fourth value is not used.
+// NAME: hkClass_ctor
 struct O {
   int f[9];
   O* Set(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10);

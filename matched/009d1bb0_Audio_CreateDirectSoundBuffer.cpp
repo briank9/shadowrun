@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the DirectSound buffer for 2 or 6 channels and fills it with silence.
+// NAME: Wwise::SinkDirectSound_CreateBuffer
 // FUNCTION: 009d1bb0 ?Init@Sink@@QAEHABH@Z
 #include <string.h>
 typedef unsigned long DWORD; typedef unsigned short WORD;

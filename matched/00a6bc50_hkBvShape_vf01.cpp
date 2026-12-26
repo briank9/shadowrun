@@ -1,6 +1,8 @@
 // STATUS: pending
 // FUNCTION: 00a6bc50
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Reports the shape and its bounding shape to the memory statistics.
+// NAME: hkBvShape_calcStatistics
 extern const char g_name[];
 extern const char g_child[];
 struct hkStatisticsCollector {

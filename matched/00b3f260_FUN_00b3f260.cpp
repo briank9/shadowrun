@@ -1,5 +1,7 @@
 // STATUS: MATCH (plain integer steps; the left shift is masked in place and the inverse mask variable is reused for the value, no volatile)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a number into a whole number by rounding down, with integer steps only.
+// NAME: hkMath_floorToInt_00b3f260
 
 // FUNCTION: 00b3f260
 int FUN_00b3f260(float r)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Tells whether this class is in the chain of parents that starts at a given class.
+// NAME: hkClass_isSuperClass_00a4c310
 struct Node5940 { int pad_0; Node5940* next; };
 struct Key5940 {
   void Find(bool* out, Node5940* head);

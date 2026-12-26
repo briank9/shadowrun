@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Gets a buffer for a transfer from the memory of the device.
+// NAME: Wwise::AutoStream_AllocBuffer_009db9d0
 namespace AK { namespace MemoryMgr { void* Malloc(long poolId, unsigned long size); } }
 
 struct WInner { char pad_0[0x74]; long pool_74; };

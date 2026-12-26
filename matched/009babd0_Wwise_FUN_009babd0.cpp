@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a curve by which a setting of the effect follows a game parameter, instead of an older one for the same setting, and passes it on; returns 2 without memory.
+// NAME: Wwise::Node_AddEffectCurve_009babd0
 // FUNCTION: 009babd0
 
 struct SubObj {

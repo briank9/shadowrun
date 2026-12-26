@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Asks for the corners along a direction and against it and keeps the one further away from a point.
+// NAME: hkPenetration_GetExtremeOfTwo
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }

@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Containers] Gives an array of 0x30-byte entries with 2-byte size more room, at least twice as much.
+// NAME: hkSmallArray_ReserveMember_00adf730
 extern void __cdecl Havok_ArrReserve(void* arr, int cap, int elemSize);
 
 struct HkArr {

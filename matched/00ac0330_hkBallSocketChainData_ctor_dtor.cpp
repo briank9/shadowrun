@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ac0330
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Creates an empty hkBallSocketChainData on the stack and returns its vtable, for the class table.
+// NAME: hkBallSocketChainData_GetVtable
 extern void* g_vt_fe97bc;
 struct Sub {
     int f0;

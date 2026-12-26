@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound action of the kind given by its code (stop, pause, resume, play, mute, pitch, volume, state, switch and so on).
+// NAME: Wwise::Action_Create
 // FUNCTION: 009a9260
 
 void* fn_9a8530(unsigned long code);

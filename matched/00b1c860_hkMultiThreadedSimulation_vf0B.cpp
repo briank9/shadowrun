@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Moves a number of bodies again for this step and works out their contacts anew; while the world is locked the order is kept for later.
+// NAME: hkContinuousSimulation_reintegrateAndRecollide
 struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} };
 struct hkEntity;
 struct __declspec(align(16)) hkStepInfo {

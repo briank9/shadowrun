@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkbStateMachineStateInfo: sets the events for entering and leaving to none (-1).
+// NAME: hkVersion_StateMachineStateInfo_Events
 
 struct hkField {
     void* m_00;

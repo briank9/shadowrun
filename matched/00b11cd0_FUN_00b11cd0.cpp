@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%) (double)(t.r.c2.x * qx) forces fld c2.x first without float spill, keeping x87 operands in register order
 // Static Havok helper with register args (eax=bTc, esi=bTa, edi=outN); Caller() only gives the register convention.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the nearest point and direction of two convex shapes from their transforms, in world space.
+// NAME: hkGsk_getClosestInWorld_00b11cd0
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

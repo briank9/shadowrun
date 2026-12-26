@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a path made of straight pieces: open, with a smoothing of 0.01.
+// NAME: hkLinearParametricCurve_ctor_00aba050
 struct Ar { void* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} };
 struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} };
 struct V4 { float x, y, z, w; void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };

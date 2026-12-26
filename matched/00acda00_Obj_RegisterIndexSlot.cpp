@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Marks an island as one that should fall asleep and enters it in the list of changed islands.
+// NAME: hkWorldOperationUtil_markIslandInactive
 void Grow(void*, int);
 struct Item {
     char pad[0x22];

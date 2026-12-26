@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts the bodies of a ragdoll at a pose given relative to a place in the world and stops them.
+// NAME: hkaRagdollInstance_setPoseModelSpace
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 typedef float hkReal;

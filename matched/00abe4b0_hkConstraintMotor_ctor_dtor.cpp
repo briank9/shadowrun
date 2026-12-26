@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a hkCallbackConstraintMotor as a copy of another one.
+// NAME: hkCallbackConstraintMotor_ctorCopy
 #include <intrin.h>
 extern "C" void* vt_base[];
 extern "C" void* vt_limited[];

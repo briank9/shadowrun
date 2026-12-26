@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the vtable of an uncompressed animation after loading and marks it as referenced once.
+// NAME: hkInterleavedSkeletalAnimation_ctorFinish_00a40770
 extern char g_ref_0_0;
 struct S {
     void* f_0;

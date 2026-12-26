@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Stores a value under an 8-byte key; the table doubles in size when it is half full.
+// NAME: hkPointerMap64_Insert
 struct HashTable {
   unsigned __int64* entries;
   int count;

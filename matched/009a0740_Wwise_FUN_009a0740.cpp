@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Moves an iterator on to the next entry of a hash table with 31 lists.
+// NAME: AkHashList_Next_009a0740
 struct Node {
     Node* next;
 };

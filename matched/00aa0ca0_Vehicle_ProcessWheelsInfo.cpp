@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkVehicleInstance: changes the data of all wheels.
+// NAME: hkVersion_VehicleInstance_Wheels
 // Havok versioning helper (hkpVehicleInstance wheelsInfo): clear new contactBody pointers.
 struct hkClass { int getObjectSize() const; };                                       // 0xa4c5a0
 struct hkVariant { void* m_object; const hkClass* m_class; };

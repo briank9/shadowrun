@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Changes the setting with the number 23 (0x17) in the positioning of a sound object and tells the playing sounds; returns 2 when it has no positioning.
+// NAME: Wwise::Node_SetPositioningParam23
 // Wwise::Cmd_SendCode21Dispatch: if the handler at +0x7c exists, let it process the id, post command 0x17 for it
 // and return the handler's result; AK_Fail (2) otherwise.
 struct Handler { int Process(int id); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a constraint to a physics system and takes a reference to it.
+// NAME: hkPhysicsSystem_addConstraint
 // Vector_PushBackRefPtr: __thiscall member with one arg (ret 4). Bumps the refcount of the pushed object when its
 // short at +4 is set, grows the element buffer (cdecl helper, 4-byte elements) when count == capacity & 0x3fffffff,
 // stores the pointer and increments the count.

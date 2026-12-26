@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Finds the first entry of a sorted axis that is not below a value.
+// NAME: hkBpAxis_LowerBound
 struct Entry {
     unsigned short key;
     unsigned short value;

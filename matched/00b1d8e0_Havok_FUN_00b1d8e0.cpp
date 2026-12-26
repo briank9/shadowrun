@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Shared] Copies a record field by field.
+// NAME: CopyRecord_00b1d8e0
 struct S64 {
     float f0; int i4; int i8; float f0c; int i10, i14, i18; int pad_1c;
     float f20, f24, f28, f2c, f30, f34, f38, f3c;

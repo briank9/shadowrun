@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the pitch of a sound for all game objects, with the random part, the curve and the fade time of the action.
+// NAME: Wwise::ActionSetPitch_ExecuteOnAll
 // FUNCTION: 009c3860
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Mod { int mn; int mx;

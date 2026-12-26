@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkRootLevelContainerNamedVariant: stores the class name of each object, which older files lack.
+// NAME: hkVersion_NamedVariant_ClassName
 // Serialize_ReadClassAndVariant: Havok versioning update function: copy the old object's variant class name into the
 // new object's "className" string (hkString::strDup, registered with the update tracker).
 struct hkClass { const char* getName() const; };            // 0xa4c2c0

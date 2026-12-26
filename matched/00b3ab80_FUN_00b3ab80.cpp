@@ -1,5 +1,7 @@
 // STATUS: MATCH (the test result is a local that is then stored in the node)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Starts at a triangle and removes all triangles that a new corner can see.
+// NAME: hkPolytope_FindVisibleFaces
 // Starts the walk from one node with the full distance range; Walk (00b3a3f0) goes on when the point is inside.
 struct hkVector4 { float v[4]; };
 struct Link;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an array entry by putting the last one in its place.
+// NAME: AkArray_EraseSwap_009bd210
 struct Item12 {
     int a;
     int b;

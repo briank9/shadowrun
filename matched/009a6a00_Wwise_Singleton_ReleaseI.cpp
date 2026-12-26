@@ -1,6 +1,8 @@
 // FUNCTION: 0x009a6a00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the global object at 0x195af1c, if there is one, and frees its memory.
+// NAME: Wwise::Index_DestroySingleton
 
 namespace AK {
 namespace MemoryMgr {

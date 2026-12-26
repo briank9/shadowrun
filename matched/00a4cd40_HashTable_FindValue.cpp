@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value stored under a 4-byte key, or a given other value when it is missing.
+// NAME: hkPointerMap32_GetWithDefault
 struct HT {
   unsigned* keys;
   int pad;

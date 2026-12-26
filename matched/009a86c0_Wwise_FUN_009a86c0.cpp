@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies a block of data with its length.
+// NAME: CountedBlock_Copy_009a86c0
 #include <string.h>
 struct Buf {
     unsigned int len;

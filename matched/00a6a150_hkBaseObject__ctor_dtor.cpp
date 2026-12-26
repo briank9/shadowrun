@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Destroys a hkConvexPieceMeshShape and gives both references back.
+// NAME: hkConvexPieceMeshShape_dtor
 struct hkReferencedObject {
   virtual void vf00(int flags);
   unsigned short m_memSizeAndFlags;

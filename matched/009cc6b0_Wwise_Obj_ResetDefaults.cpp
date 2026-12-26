@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the mixing values of a voice to their start: volumes zero, two empty low-pass filters, no environments.
+// NAME: Wwise::VoiceMix_Init
 // FUNCTION: 009cc6b0
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a body out of the world with its constraints and actions and tells the listeners; while the world is locked the order is kept for later.
+// NAME: hkWorld_removeEntity
 // hkpWorld::removeEntity: queue the operation while critical operations are locked, otherwise remove the
 // entity (broadphase, callbacks, simulation island), release it and execute pending operations.
 struct hkBool {

@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Physics] Applies a force through the middle of a body for a time.
+// NAME: hkBoxMotion_applyForce
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 struct hkThinBoxMotion {
     char pad[0xdc];

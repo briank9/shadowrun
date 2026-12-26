@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the setting with the number 37 (0x25) in the positioning of a sound object and tells the playing sounds; returns 2 when it has no positioning.
+// NAME: Wwise::Node_SetPositioningParam37
 struct Inner {
     int SetByte(unsigned char val);
 };

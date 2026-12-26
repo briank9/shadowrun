@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a spring motor as a copy of another one.
+// NAME: hkSpringDamperConstraintMotor_ctorCopy_00ab1bc0
 extern char g_vt_fe8ef4[];
 extern char g_vt_fe8f04[];
 extern char g_vt_fe91c0[];

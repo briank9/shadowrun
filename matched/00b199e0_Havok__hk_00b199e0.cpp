@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Writes the speeds of a number of bodies to their entries for the solver.
+// NAME: hkToiSolver_CopyVelocities
 // FUNCTION: 00b199e0 ?hk_00b199e0@@YAXPAUOutBase@@PAUArr@@@Z
 struct Vec4 {
     float x, y, z, w;

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00aabd30
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Core] Destroys a critical section, takes it out of the global list of all of them and frees its memory if asked to.
+// NAME: hkCriticalSection_dtorGlobalList
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

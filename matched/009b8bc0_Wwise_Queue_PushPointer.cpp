@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a layer to the list of a sound object and works its values out anew; returns 1, or 0x34 without memory.
+// NAME: Wwise::Node_AddLayer
 // FUNCTION: 009b8bc0
 struct Array {
     unsigned long m_uReserved; // +0x00

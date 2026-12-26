@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d5fe0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a source for PCM data in memory and frees its memory if asked to.
+// NAME: Wwise::SourcePCM_DeletingDestructor
 
 struct Base {
     virtual ~Base();

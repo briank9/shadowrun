@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the effect of the main bus off the list of things that follow a game parameter, under the lock of the mixer.
+// NAME: Wwise::Bus_UnsubscribeMasterEffectParams
 void Lock();
 void* GetObj();
 void Unlock();

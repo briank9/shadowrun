@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the transform of a body from its rotation and the position of its middle.
+// NAME: hkSweptTransformUtil_calcTransAtT_00ad91b0
 // Xform_ComputeOffset: out.setRotation(q); out.t = t - R * v  (Havok x87 code)
 
 struct __declspec(align(16)) hkVector4 {

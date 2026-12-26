@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a hkConvexTranslateShape: another convex shape, moved by a vector.
+// NAME: hkConvexTranslateShape_ctor
 struct hkReferencedObject {
     virtual ~hkReferencedObject() throw() {}
     void addReference() {

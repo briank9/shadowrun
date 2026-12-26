@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a body out of its island and destroys the island when it is empty.
+// NAME: hkWorldOperationUtil_removeEntitySI
 struct Item;
 struct Pool {
     virtual void* ScalarDelete(unsigned flags);

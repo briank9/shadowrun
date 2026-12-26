@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the settings of the delay effect to their usual values, or takes them from a given block.
+// NAME: Wwise::DelayParams_Init_009e0ad0
 // FUNCTION: 009e0ad0
 extern float g_009e0ad0_f1;
 extern float g_009e0ad0_f2;

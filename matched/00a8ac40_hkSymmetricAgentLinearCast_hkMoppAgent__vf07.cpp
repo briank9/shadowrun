@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Same work as the hkMoppAgent does, with the two bodies exchanged.
+// NAME: hkSymmetricMoppAgent_vf07_00a8ac40
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf07: forward to the base member with the bodies swapped.
 struct hkCdBody; struct hkCollisionInput; struct hkCdPointCollector;
 struct Base {

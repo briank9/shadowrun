@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Shared] Copies a record field by field.
+// NAME: CopyRecord_00b15950
 struct Record {
     float a, b, c, d, e, f, g, h, i;
     int j;

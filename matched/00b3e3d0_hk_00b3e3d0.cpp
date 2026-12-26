@@ -1,6 +1,8 @@
 // STATUS: pending
 // FUNCTION: 00b3e3d0
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Math] Sets a bone pose from a transform; the scale becomes 1.
+// NAME: hkQsTransform_setFromTransform
 struct Mat {
     char pad00[0x30];
     float t[4];

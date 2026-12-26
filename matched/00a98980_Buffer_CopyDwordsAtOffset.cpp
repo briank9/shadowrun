@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Appends the entries of an array member to a growing buffer, rounded up to 4 bytes, and stores its place in another member (for packing old animations).
+// NAME: hkVersion_AppendArray_00a98980
 struct Blob { const void* data; int size; };
 struct Source { Blob* GetData(); };
 struct Offsets { int* At(int); };

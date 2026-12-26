@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Goes through all islands of the world and calls an empty function for each (Probably: a check of the debug version).
+// NAME: hkWorld_CheckIslands_00acd190
 // Havok_FUN_00acd190 (00acd190)
 struct Child {
   void f_ad0fc0();

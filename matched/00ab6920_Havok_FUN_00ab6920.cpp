@@ -2,6 +2,8 @@
 // FUNCTION: 00ab6920
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the constraint that leads a point along a path: no path, no friction, both transforms at rest.
+// NAME: hkPointToPathConstraintData_ctor
 struct Vec4 {
     float x, y, z, w;
     __forceinline void setZero4() {

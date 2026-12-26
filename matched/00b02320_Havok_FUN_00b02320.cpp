@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes a contact point of two boxes in world space from a normal and distance.
+// NAME: hkBoxBoxCollisionDetection_outputContact_00b02320
 // Havok 4.5 contact output for a feature pair (sister of 00b02240, which takes the normal from a table): stock FPU hkVector4 forms.
 typedef float hkReal;
 // NOTE: J_ emits no code; it only fixes the x87 operand and load order.

@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok setDiagonal(1.0f/m(i)) + zero-vector setZero, __forceinline hkVector4 operator=)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the inertia of a body with a box inertia, in world space.
+// NAME: hkBoxMotion_getInertiaWorld
 // hkpBoxMotion::getInertiaWorld (00abfbf0)
 typedef float hkReal;
 typedef float hkSimdReal;

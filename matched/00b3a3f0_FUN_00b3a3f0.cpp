@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes a triangle that a new corner can see and goes on with its neighbours; counts the open edges.
+// NAME: hkPolytope_RemoveVisibleFaces
 struct hkVector4 { float v[4]; };
 struct Link;
 struct Owner { char pad[0x30]; Link* link; };

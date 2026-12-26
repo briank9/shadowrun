@@ -1,4 +1,6 @@
 // STATUS: MATCH (if m_flag tail-call else cdecl sub_00af6640)
+// DOES: [Physics] Forgets the stored times of the agent: its own in the simple state, else those of all stored agents.
+// NAME: hkConvexListAgent_invalidateTim
 // FUNCTION: 00a85210
 extern "C" void __cdecl sub_00af6640(void* p, void* a);
 struct hkConvexListAgent {

@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the three memory pools of the sound engine.
 namespace AK {
 namespace MemoryMgr {
 int __cdecl DestroyPool(long in_poolId);

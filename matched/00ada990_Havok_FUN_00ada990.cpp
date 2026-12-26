@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Work for a thread of the simulation: takes the results of a solver round into the speeds of the bodies (StIntVel MT).
+// NAME: hkMt_IntegrateVelocitiesJob
 // FUNCTION: 00ada990
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

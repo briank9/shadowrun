@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ccf70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the playing instance of the present source of a voice, or 0.
+// NAME: Wwise::Voice_GetPlayingInstance
 struct Inner { int pad[3]; int val; };
 struct Entry {
     Inner* ptr;

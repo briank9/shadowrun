@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts a number of 4-byte entries in an array.
+// NAME: hkArray_InsertAt4
 // Havok hkArray<T>::insertAt(index, const T* p, numtoinsert), 4-byte T.
 struct hkArrayUtil {
     static void _reserve(void* array, int numElem, int sizeElem);

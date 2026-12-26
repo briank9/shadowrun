@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a point to a path and stores the length of the path up to it.
+// NAME: hkLinearParametricCurve_addPoint
 #include <math.h>
 
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };

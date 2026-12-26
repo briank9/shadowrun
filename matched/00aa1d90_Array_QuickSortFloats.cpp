@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Sorts numbers in rising order (quicksort).
+// NAME: Sort_QuickFloats
 struct Less { int x; bool operator()(float a, float b) const { return a < b; } };
 // FUNCTION: 00aa1d90
 void Array_QuickSortFloats(float* a, int lo, int hi, Less cmp)

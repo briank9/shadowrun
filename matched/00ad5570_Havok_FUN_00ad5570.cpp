@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores a number in the upper 7-bit part of a packed 2-byte entry.
+// NAME: hkDeactivationIndex_Init_00ad5570
 // FUNCTION: 00ad5570
 struct Tab5341 {
     char pad_0[0xa];

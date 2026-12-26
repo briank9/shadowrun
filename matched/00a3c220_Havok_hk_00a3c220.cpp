@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Gives out address and size of one piece of the compressed data, both widened to multiples of 16 bytes.
+// NAME: hkWaveletSkeletalAnimation_getDataChunk
 struct OutInfo { unsigned int m_ptr; int m_size; unsigned char m_offset; };
 struct hk_00a3c220 { char m_pad00[0x44]; int m_offsets; int m_count; int m_data; int m_totalSize; char* m_base;
   int* offsets() const { return (int*)(m_base + m_offsets); }

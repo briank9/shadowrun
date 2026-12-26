@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Core] Checks the licence key of Havok (CLIENT.PhAn.FASA_Shadowrun_HavokComplete) against its table and stores the result in a global value.
+// NAME: HavokComplete_CheckKeycode
 // FUNCTION: 0x00aa2b40
 
 #include <iso646.h>

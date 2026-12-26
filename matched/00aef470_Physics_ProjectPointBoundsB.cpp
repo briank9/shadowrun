@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the search of a Mopp tree with a ball: works out its place in the units of the tree and starts with the whole box.
+// NAME: hkMoppSphere_startQuery
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void setZero4() { x = y = z = w = 0.0f; }

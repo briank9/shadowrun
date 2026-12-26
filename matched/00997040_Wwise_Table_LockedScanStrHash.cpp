@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks a wide name up in the name tables of all loaded banks, under the lock; returns the id, or -1.
+// NAME: Wwise::BankMgr_GetIdFromName
 // FUNCTION: 00997040
 
 struct CRITICAL_SECTION {

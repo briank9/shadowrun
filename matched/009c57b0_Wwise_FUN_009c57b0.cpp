@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells whether a sound is in the play list of a container.
+// NAME: Wwise::Playlist_Contains_009c57b0
 struct Pair {
     int key;
     int val;

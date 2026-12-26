@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Constructor of the settings of the equalizer as a copy of others; all three bands are marked as changed.
+// NAME: Wwise::EQParams_CopyCtor_009f66b0
 // Ctor from a const pointer to a derived record: base vptr, an imported call on the base's member at +4, derived vptr,
 // a 16-dword array copy from the source (+0x1c, rep movsd), then three bytes +0x5c..+0x5e = 1.
 __declspec(dllimport) void __stdcall Imp_9f66b0(void* p);

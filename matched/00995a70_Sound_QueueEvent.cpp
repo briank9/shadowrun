@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a record for a new playing id: a list of its sounds, the event, the game object and the callback.
+// NAME: Wwise::PlayingMgr_AddPlayingId
 // FUNCTION: 0x00995a70
 
 enum AKRESULT {

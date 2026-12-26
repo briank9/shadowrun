@@ -1,6 +1,8 @@
 // FUNCTION: 0x009b7280 ??1Derived@@UAE@XZ
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the parts of a sound object: its lists and the base part.
+// NAME: Wwise::ParameterNode_dtor
 
 extern int g_poolId;
 extern void FreeMem(int poolId, void* p);

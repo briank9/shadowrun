@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Copies a number of bytes; just calls memcpy.
 #include <string.h>
 #pragma intrinsic(memcpy)
 // FUNCTION: 0098af00

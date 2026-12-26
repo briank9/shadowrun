@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the constraint from the transforms of both bodies, a point, a path and the place of the path.
+// NAME: hkPointToPathConstraintData_setInWorldSpace
 // hkpPointToPathConstraintData::setInWorldSpace
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

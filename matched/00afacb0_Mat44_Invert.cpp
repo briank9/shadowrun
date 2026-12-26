@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds a matrix and normal from the corners of a triangle.
+// NAME: hkCollideTriangleUtil_calcTrianglePlanesB_00afacb0
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

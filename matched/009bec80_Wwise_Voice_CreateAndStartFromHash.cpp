@@ -1,6 +1,8 @@
 // FUNCTION: 009bec80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends a playing instance with others behind it: when a next sound is planned, an action for it is made and put into the queue at the right time; then all references are given up.
+// NAME: Wwise::ContinuousPBI_dtor
 
 extern long g_DefaultPoolId;
 extern void* AkAlloc(unsigned long uSize, long lPoolId);

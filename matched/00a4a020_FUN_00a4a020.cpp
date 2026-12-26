@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Finds the number of the free list for a block size, from a table for small and one for large sizes.
+// NAME: hkThreadMemory_GetSizeClass_00a4a020
 struct Table4a02 {
   char pad_0[0x104];
   signed char small[0x200];                            // +0x104

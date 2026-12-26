@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Works out a position between start and end of a movement.
+// NAME: hkSweptTransform_lerp2_00ad5750
 // FILLER: J_(x) = x ? x : x is a no-code knob; it fixes the operand order of the first and last row.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Takes up to 0x10 blocks from an order; tells whether more are left.
+// NAME: hkIntegrateJob_popSolveExport_00adda90
 struct Out {
     int f00;
     void* f04;

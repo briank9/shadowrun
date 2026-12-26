@@ -1,6 +1,8 @@
 // FUNCTION: 0x00992f10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Closes the stream of a bank file and clears its fields.
+// NAME: Wwise::BankReader_Close
 
 struct Handle {
     virtual void Release();

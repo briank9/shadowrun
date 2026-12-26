@@ -2,6 +2,7 @@
 // FUNCTION: 00ac0bc0
 // NAME: Havok::hk_00ac0bc0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sends a ray through all bodies near the box phantom and reports hits to a collector.
 
 #include <intrin.h>
 template<class T> inline T J_(T x) { return x ? x : x; }

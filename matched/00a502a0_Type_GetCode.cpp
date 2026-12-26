@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the size of one value of the subtype of a class member: from a table, for structures from their class, or -1 for the type 0x18.
+// NAME: hkClassMember_GetArrayElementSize_00a502a0
 // FUNCTION: 00a502a0
 struct TypeInner { int Get(); };
 struct Type {

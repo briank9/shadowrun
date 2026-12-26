@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a copy of the phantom with its properties and listeners.
+// NAME: hkSimpleShapePhantom_clone
 // FUNCTION: 00aadd60 ?vf09@hkSimpleShapePhantom@@QAEPAXXZ
 
 typedef unsigned long DWORD;

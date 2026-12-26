@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a part to a powered chain: the points in both bodies, the wanted rotation and its three motors.
+// NAME: hkPoweredChainData_addConstraintInfoInBodySpace
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 
 struct hkVector4 {

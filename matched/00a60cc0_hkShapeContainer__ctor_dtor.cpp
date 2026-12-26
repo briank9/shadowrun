@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a60cc0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Constructor of a shape of type 0xb with Mopp code; after loading it takes address and size of the code from the code object.
+// NAME: hkMoppEmbeddedShape_ctorFinish
 struct hkVector4 { float x, y, z, w; __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; } };
 struct FinishFlag { int m_finishing; };
 struct Arr { void* d; int s, c; __forceinline Arr() : d(0), s(0), c(0x80000000) {} };

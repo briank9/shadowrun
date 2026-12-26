@@ -1,6 +1,8 @@
 // FUNCTION: 0x00994360
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the points of one of the 2 by 2 environment curves.
+// NAME: Wwise::Environment_SetCurve
 
 struct Elem {
     int a, b, c;

@@ -1,6 +1,8 @@
 // FUNCTION: 0x009b4c20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a message on to all children that are playing, if wanted only to those without a value of their own.
+// NAME: Wwise::Bus_NotifyPlayingChildrenA
 
 struct Param {
     int f00;

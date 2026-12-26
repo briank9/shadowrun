@@ -1,6 +1,7 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Prepares an empty hash table with 31 lists and remembers its memory pool.
 
 struct HashList {
     long m_MemPoolId;

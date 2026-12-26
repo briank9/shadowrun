@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the addresses of five tables in global variables, when the mixer is started.
+// NAME: Wwise::Audio_SelectTables
 extern char g_t0[];
 extern char g_t1[];
 extern char g_t2[];

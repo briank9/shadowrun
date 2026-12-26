@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes all constraints, actions, bodies and phantoms of a physics system out of the world.
+// NAME: hkWorld_removePhysicsSystem
 // Havok hkpWorld::removePhysicsSystem-style: remove a system's entities/actions/rigid bodies/phantoms from the world.
 struct hkBool {
   char m_bool;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Copies a matrix times a factor.
+// NAME: hkMatrix3_setMulScalar
 struct Vec4 {
   float x, y, z, w;
   void setMul(float scale, const Vec4 &v) {

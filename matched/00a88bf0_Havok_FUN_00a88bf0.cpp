@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns a function for two shape types (at 0x9a0 in the table of agents).
+// NAME: hkCollisionDispatcher_getFunctionC_00a88bf0
 // Havok thiscall Get(a, b): index byte at this+0x194+a*32+b, then int table entry idx*5 at this+0x9a0.
 // FUNCTION: 00a88bf0
 struct Hv00a88bf0 {

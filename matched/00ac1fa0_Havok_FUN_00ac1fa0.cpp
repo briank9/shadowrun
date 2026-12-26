@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_ returns its value unchanged and makes no code of its own: J_(this) only keeps the stores of the base part before the member constructor.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Constructor of a collision part from shape, transform and type, with an empty list of agents.
+// NAME: hkLinkedCollidable_ctor_00ac1fa0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Sub {
     int m_0;

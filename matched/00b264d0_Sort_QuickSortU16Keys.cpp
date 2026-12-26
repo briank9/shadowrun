@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sorts the borders of an axis by their value (quicksort).
+// NAME: hkSort_QuickEndPoints_00b264d0
 struct Entry {
     unsigned short key;
     unsigned short value;

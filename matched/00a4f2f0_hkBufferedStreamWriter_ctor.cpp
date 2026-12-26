@@ -1,5 +1,6 @@
 // FUNCTION: 00a4f2f0 ??0hkBufferedStreamWriter@@QAE@PAXHUhkBool@@@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Core] Constructor of a writer into a memory buffer; on request the last byte stays as an end mark.
 
 struct hkBool {
     char m_bool;

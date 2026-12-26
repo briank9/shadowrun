@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Runs all atoms in front of the contact that change it, before the contact is worked out.
+// NAME: hkSimpleContactConstraintData_applyModifiersAtStart
 // FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Atom {

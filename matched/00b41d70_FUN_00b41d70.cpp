@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMatrix3::setMul(a, b), inlined rotatePoints (Havok 5.1 FPU)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two 3x3 matrices.
+// NAME: hkMatrix3_setMul_00b41d70
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

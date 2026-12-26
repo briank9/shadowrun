@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the vtable of a delta-compressed animation after loading and marks it as referenced once.
+// NAME: hkDeltaCompressedSkeletalAnimation_ctorFinish_00a41900
 extern char g_ref_0_0;
 struct S {
     void* f_0;

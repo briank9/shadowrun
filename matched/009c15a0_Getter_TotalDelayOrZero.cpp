@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns the LFE volume of the attached bus, or a fixed value without one.
+// NAME: Wwise::NodePtr_GetLFEVolume
 struct Sub { float GetTotalDelay(); };
 struct S {
     Sub* sub;

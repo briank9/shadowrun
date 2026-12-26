@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: a motor that turns around an axis; counts full turns.
+// NAME: hkGenericConstraintData_BuildAngMotor
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }

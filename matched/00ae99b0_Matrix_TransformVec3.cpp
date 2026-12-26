@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a vector by a matrix.
+// NAME: hkVector4_setMul3
 // Havok FPU hkVector4::_setMul3(const hkMatrix3&, const hkVector4&)
 typedef float hkReal;
 struct hkVector4 {

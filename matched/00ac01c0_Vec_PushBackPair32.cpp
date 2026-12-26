@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a part to the chain: the points in both bodies.
+// NAME: hkBallSocketChainData_addConstraintInfoInBodySpace
 struct Vec {
     float x, y, z, w;
     void operator=(const Vec& v) {

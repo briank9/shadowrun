@@ -1,5 +1,7 @@
 // STATUS: MATCH (ref-form keeps the dead b8=0 store)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a motor that asks a given function for its forces (kind 4, forces up to 1000000).
+// NAME: hkCallbackConstraintMotor_ctor_00abe3b0
 extern char g_vt_00abe3b0[];
 struct RecB {
   int a0;

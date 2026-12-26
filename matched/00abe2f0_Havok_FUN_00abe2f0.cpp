@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkConstraintChainInstance that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkConstraintChainInstance_ctorFinish_00abe2f0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

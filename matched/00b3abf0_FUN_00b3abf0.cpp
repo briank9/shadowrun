@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Joins a new corner to all open edges with new triangles.
+// NAME: hkPolytope_AddCone
 // retry2_2299: dot3 z term fixed (was v[1]*a(2)); MATCH via nrm self-assigns (x before normalize3, y,z after), J_(&a) on dot3 y leaf, and `int res = 0;` (fixed tail this/start reload order).
 #include <math.h>
 #pragma intrinsic(sqrt)

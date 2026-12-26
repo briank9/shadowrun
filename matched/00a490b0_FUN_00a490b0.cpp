@@ -2,6 +2,8 @@
 // FILLER: the if/else with two _ReadWriteBarrier() emits no code; it only raises the register priority of found
 // FUNCTION: 00a490b0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Animation] Makes the list of bones from a bone up to one of its parents and tells whether that parent was found.
+// NAME: Skeleton_GetBoneChain_00a490b0
 struct hkBool { char m; __forceinline hkBool() {} __forceinline hkBool(bool b) { m = (char)b; } __forceinline hkBool& operator=(bool b) { m = (char)b; return *this; } };
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

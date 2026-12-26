@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkLimitedHingeConstraintData: turns the old values into the new list of atoms.
+// NAME: hkVersion_LimitedHinge_ToAtoms
 struct hkClassMember;
 struct hkClass {
   int getNumMembers() const;                                                       // 0xa4c480

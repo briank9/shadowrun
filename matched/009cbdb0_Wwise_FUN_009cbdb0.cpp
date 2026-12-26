@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out from the distance between a sound and a listener a share between 0 and 1; returns 0x1f for a listener number above 7.
+// NAME: Wwise::Listeners_GetDistanceShare_009cbdb0
 extern char g_wwise_tbl;
 float Wwise_Helper1(const void* row, void* sub);
 float Wwise_Helper2(int a, int b, int c, float d, float e);

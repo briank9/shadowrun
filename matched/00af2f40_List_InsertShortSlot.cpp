@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters the number of a new contact point in the first free place of a box/box agent.
+// NAME: hkBoxBoxAgent3_commitPotential
 // FUNCTION: 00af2f40
 void List_InsertShortSlot(int unused, unsigned char* o, short v) {
     int i = 0;

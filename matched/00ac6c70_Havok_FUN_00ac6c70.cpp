@@ -1,6 +1,7 @@
 // STATUS: MATCH
-// NAME: Havok_FUN_00ac6c70
+// NAME: hkMultiThreadedSimulation_IntegrateIsland_00ac6c70
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves the bodies of an island, a single one on a short way, and has the island checked for falling asleep.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

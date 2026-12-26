@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkWaveletSkeletalAnimation: copies the number of bits of the packed values in its new size.
+// NAME: hkVersion_WaveletAnimation_BitWidth
 typedef signed char hkInt8;
 typedef int hkInt32;
 

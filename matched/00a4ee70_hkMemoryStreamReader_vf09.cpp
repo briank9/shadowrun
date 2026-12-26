@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Moves the reading place in a memory block, from the start, the present place or the end; returns 1 when it had to be kept within the block.
+// NAME: hkMemoryStreamReader_seek
 // FUNCTION: 00a4ee70
 // COMPILER: RTM
 struct R { char pad[0xc]; int m_pos; int m_len; int seek(int offset, int mode); };

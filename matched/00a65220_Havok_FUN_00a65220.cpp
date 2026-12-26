@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a65220
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Reports an array of 0x38-byte entries to the memory statistics, but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00a65220
 struct Arr {
     void* data;
     int size;

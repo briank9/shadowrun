@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkbCharacterSetup: changes the bone information of the animation and the ragdoll skeleton.
+// NAME: hkVersion_CharacterSetup_BoneInfo
 struct Pair { int first, second; };
 struct Child {
     int fields[2];

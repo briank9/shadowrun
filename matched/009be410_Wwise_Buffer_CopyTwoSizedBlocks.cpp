@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies two lists with a common length and leaves out the empty entries at the end.
+// NAME: Wwise::PlayHistory_Copy
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Goes through a list of places (in the high 3 bytes of each entry), stores the byte found there in the entry and sets it to zero.
+// NAME: MoppPatch_SaveAndClear_00a5b860
 // FUNCTION: 00a5b860
 struct Owner { char pad_0[0x20]; unsigned char* base; };
 struct Table {

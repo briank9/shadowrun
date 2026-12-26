@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok setDiagonal(m_inertiaAndMassInv(0..2)) + setZero via zero vector, __forceinline user operator= on hkVector4)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives out the inverse inertia of a body with a box inertia, in its own space.
+// NAME: hkBoxMotion_getInertiaInvLocal
 // hkpBoxMotion::getInertiaInvLocal (00abfa70)
 typedef float hkReal;
 typedef float hkSimdReal;

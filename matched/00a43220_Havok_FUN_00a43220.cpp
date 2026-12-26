@@ -1,4 +1,6 @@
 // STATUS: MATCH (store 0x29 before 0x28 via volatile)
+// DOES: [Animation] Marks all bones of a pose as not set (3) and neither the local nor the model space as up to date.
+// NAME: hkaPose_SetNonInitialized_00a43220
 struct Pool { char pad_0[0x10]; int count; };
 struct Obj {
     Pool* pool;                 // +0

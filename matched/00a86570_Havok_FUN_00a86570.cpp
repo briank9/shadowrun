@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of an object that stores one value and an empty place (class not certain, from its place: a helper of the convex list agent).
+// NAME: hkConvexListAgentContactMgr_ctor_00a86570
 struct Base00a86570 { short pad; short w; int d; Base00a86570(); };
 struct Obj00a86570 : Base00a86570 {
     virtual void Vf0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the position of a body and updates its place in the world.
+// NAME: hkRigidBody_setPosition
 extern "C" void __cdecl Sim_DispatchGuardedStep(void* self);
 struct Sub {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

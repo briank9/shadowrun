@@ -1,6 +1,8 @@
 // FUNCTION: 009d8e70 ?Find@@YAPAUSlot@@PAUPool@@HPAH@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the longest run of free blocks in a memory pool.
+// NAME: AkBlockPool_FindLargestRun
 struct Slot { int run, pad; };
 struct CS { char p[0x24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);

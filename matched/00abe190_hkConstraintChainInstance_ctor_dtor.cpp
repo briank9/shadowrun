@@ -3,6 +3,7 @@
 // SIZE: 125
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destroys a chain and gives the references to its bodies and its action back.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls_0195b754;

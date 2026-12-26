@@ -1,6 +1,7 @@
 // FUNCTION: 0x00993810
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Puts a node into a hash table with 31 lists.
 
 struct Node {
     Node* next;

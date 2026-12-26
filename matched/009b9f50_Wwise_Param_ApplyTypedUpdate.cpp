@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Applies the new value of a game parameter to a value of the sound object: works out the difference to the old value and passes it on.
+// NAME: Wwise::Node_SetParamFromGameValue
 // FUNCTION: 009b9f50
 
 struct RTPCMgr009b9f50 {

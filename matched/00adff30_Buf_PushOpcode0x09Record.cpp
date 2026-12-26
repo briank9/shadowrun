@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: sets the axes for turning in the second body (command 9).
+// NAME: hkConstraintConstructionKit_setAngularBasisB
 // hkpConstraintConstructionKit::setAngularBasisB: command 9 + three basis columns
 void Buffer_GrowDoubleCopy(void* arr, int elemSize);   // 0xa4dc60 hkArrayUtil::_reserveMore
 

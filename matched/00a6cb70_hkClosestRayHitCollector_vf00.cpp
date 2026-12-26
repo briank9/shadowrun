@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Keeps a hit of a ray when it is nearer than the best one so far: normal, share of the way, shape keys and body.
+// NAME: hkClosestRayHitCollector_addRayHit
 struct Nd { int q[3]; Nd* pa; const Nd* Rt() const { const Nd* n = this; while (n->pa) n = n->pa; return n; } };
 struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Ht { V4 n; float f; int id; };

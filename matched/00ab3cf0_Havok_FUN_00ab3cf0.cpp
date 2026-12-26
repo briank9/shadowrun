@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkKeyframedRigidMotion: sets its vtable and one reference.
+// NAME: hkKeyframedRigidMotion_ctor_00ab3cf0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

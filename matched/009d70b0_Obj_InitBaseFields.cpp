@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d70b0 ??0Derived@@QAE@H@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of a source for ADPCM data; only its vtable differs from the base class.
+// NAME: Wwise::SourceADPCM_ctor
 
 struct Base {
     virtual void v00();

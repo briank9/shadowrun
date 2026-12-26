@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: holds two points together with three rows for the solver.
+// NAME: hkGenericConstraintData_BuildBallSocket
 // hkGenericConstraintData ball-socket command: three linear rows (axes X, Y, Z) between pivotA/pivotB.
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

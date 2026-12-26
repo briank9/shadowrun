@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the output of a bus for a number of channels: normal volume, no effect, and a buffer of 4096 bytes for each channel.
+// NAME: Wwise::Bus_InitMixBuffer
 // FUNCTION: 009ce780
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);

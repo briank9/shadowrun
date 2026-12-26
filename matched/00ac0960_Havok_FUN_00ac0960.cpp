@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkBallAndSocketConstraintData loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkBallAndSocketConstraintData_FinishLoaded_00ac0960
 extern char g_ref_0;
 struct T {
     void* f_0;

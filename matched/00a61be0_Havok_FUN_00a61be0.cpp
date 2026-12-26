@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkMoppBvTreeShape loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkMoppBvTreeShape_FinishLoaded_00a61be0
 extern char g_ref_0;
 extern char g_ref_10;
 struct T {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom for friction while turning.
+// NAME: hkVersion_SetAngFriction
 // Havok versioning helper: sets "type" to TYPE_ANG_FRICTION (cached), "isEnabled", "firstFrictionAxis",
 // "numFrictionAxes" and "maxFrictionTorque". Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009cccf0
 // STATUS: MATCH
+// DOES: [Audio] Constructor of a step of a voice that converts the sample format.
+// NAME: Wwise::ConvertNode_ctor
 
 struct Sub {
     Sub();

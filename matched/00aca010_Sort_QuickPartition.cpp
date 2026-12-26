@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sorts entries with a compare function (quicksort).
+// NAME: hkSort_Quick_00aca010
 struct hkBool {
   char m_bool;
   hkBool(bool b) { m_bool = (char)b; }

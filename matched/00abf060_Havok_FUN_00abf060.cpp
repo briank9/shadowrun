@@ -1,6 +1,8 @@
 // STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 0x00abf060
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports an array to the memory statistics (address, used and reserved bytes), but only when the array owns its memory.
+// NAME: hkStatistics_AddArray_00abf060
 struct Arr_abf060 {
     void* m_data;
     int m_size;

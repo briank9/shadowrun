@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the distance of two bodies at a time within the step.
+// NAME: hk4dGsk_CalcSeparationAtTime_00b115d0
 typedef float hkReal;
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

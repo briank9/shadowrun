@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Writes a mixed frame into the DirectSound buffer.
+// NAME: Wwise::SinkDirectSound_WriteFrame
 // FUNCTION: 009d2510
 
 #include <string.h>

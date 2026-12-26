@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkMaxSizeMotion: sets its vtable and one reference.
+// NAME: hkMaxSizeMotion_ctor_00ab3d40
 extern char g_ref_0_0;
 struct S {
     void* f_0;

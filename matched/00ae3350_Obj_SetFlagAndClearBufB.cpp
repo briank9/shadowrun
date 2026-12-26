@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Switches the motors of a ragdoll joint on (and the friction off) or the other way round, and clears the stored solver results.
+// NAME: hkRagdollConstraintData_setMotorsActive
 struct Buffer {
     float values[12];
 };

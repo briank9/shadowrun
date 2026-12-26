@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, motion classes: turns an old motion object into the new layout (kind, place, mass, inertia, speeds).
+// NAME: hkVersion_Motion_Update
 // Havok versioning patch: hkMotion old layout -> new layout (type enum, motionState, inertia/mass vectors).
 class hkClassEnum;
 class hkClassMember {

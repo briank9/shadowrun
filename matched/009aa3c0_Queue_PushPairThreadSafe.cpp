@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a pair of numbers to the list of the object, under the lock of the bank loader; returns 1, or 2 without memory.
+// NAME: Wwise::Source_AddMedia
 // FUNCTION: 009aa3c0
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

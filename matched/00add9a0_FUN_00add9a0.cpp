@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes one island from an order; tells whether more are left.
+// NAME: hkSplitIslandJob_pop_00add9a0
 struct Out {
     int a0;
     int v;

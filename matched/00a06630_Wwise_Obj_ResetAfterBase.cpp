@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a06630
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Clears the echo filters and the memory of the room reverb effect.
+// NAME: Wwise::RoomReverb_Reset
 
 struct Sub {
     void Clear();

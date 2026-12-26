@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a number of 4-byte entries with a value.
+// NAME: FillDwords_00adeae0
 // FUNCTION: 00adeae0
 #include <intrin.h>
 #pragma intrinsic(__stosd)

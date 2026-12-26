@@ -1,6 +1,8 @@
 // FUNCTION: 00ae3ca0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the lists that tell which triangles form convex pieces of a mesh.
+// NAME: hkConvexPieceStreamData_dtor
 
 extern char g_00f2011c[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

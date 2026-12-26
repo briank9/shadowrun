@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a playing instance to the list of all instances, under the lock, and starts it, paused if wanted.
+// NAME: Wwise::Renderer_StartInstance
 // FUNCTION: 0099b1e0
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

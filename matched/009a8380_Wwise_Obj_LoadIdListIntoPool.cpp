@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the list of action ids of a sound event from a bank and links the actions.
+// NAME: Wwise::Event_ReadActions
 // FUNCTION: 009a8380
 
 namespace AK {

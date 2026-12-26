@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Building a free constraint: sets an axis for movement in the second body (command 4).
+// NAME: hkConstraintConstructionKit_setLinearDofB
 extern "C" void __cdecl Buffer_GrowDoubleCopy(void* buf, int elemSize);
 
 struct Vec4 {

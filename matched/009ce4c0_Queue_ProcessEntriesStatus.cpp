@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Asks both sources of a voice for their first data and creates the steps for them; returns 0x3f while one has to wait, 2 on failure.
+// NAME: Wwise::Voice_PrepareSources
 // FUNCTION: 0x009ce4c0
 
 #include <string.h>

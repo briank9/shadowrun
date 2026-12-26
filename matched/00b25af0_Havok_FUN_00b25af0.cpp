@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the place of a border in an entry, by axis and lower or upper border.
+// NAME: hkBpNode_setPlace_00b25af0
 // FUNCTION: 00b25af0
 extern unsigned g_hk_tab_b25af0[];
 struct hkTabSet {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Stores a number of vectors from a given place of an array on.
+// NAME: hkVectorArray_SetRange_00abbf40
 struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Obj {
     char pad[0x28];

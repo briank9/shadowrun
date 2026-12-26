@@ -1,5 +1,6 @@
 // FUNCTION: 00a63180
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a list of shapes and gives the references to all of them back.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

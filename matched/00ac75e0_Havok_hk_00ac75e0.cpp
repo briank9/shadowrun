@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Puts the bodies in every pair of a list in a fixed order and sorts the list, so that the result does not depend on the threads.
+// NAME: hkMultiThreadedSimulation_SortPairs
 // FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Pair_ac75e0 {

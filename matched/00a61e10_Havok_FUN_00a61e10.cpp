@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkMoppBvTreeShape that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkMoppBvTreeShape_ctorFinish_00a61e10
 extern char g_ref_0_0;
 extern char g_ref_10_1;
 struct S {

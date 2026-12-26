@@ -1,5 +1,7 @@
 // FUNCTION: 0x00adcce0
 // STATUS: MATCH (100.0%)
+// DOES: [Containers] Constructor of a working array of 8-byte entries in the stack memory of the thread.
+// NAME: hkLocalArray_ctor8B
 extern unsigned int g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

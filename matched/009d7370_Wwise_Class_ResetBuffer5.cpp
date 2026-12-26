@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends a plug-in source: frees its buffer, the plug-in and the object the plug-in had as its surroundings.
+// NAME: Wwise::SourcePlugin_Term
 
 namespace AK {
 namespace MemoryMgr {

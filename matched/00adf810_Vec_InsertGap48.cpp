@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Inserts a number of 48-byte entries in an array with 2-byte size.
+// NAME: hkSmallArray_InsertAt48
 // hkSmallArray<T>::insertAt(index, p, numtoinsert) for a 48-byte element (16-bit size / capacity|flags).
 struct Elem48 { int d[12]; };
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int elemSize); };   // 0xbd9550

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a collision filter to the list and takes a reference to it.
+// NAME: hkCollisionFilterList_addFilter
 struct Item { char pad_0[4]; unsigned short a; unsigned short b; };
 struct Arr { void** data; unsigned int count; };
 void __cdecl Havok_ArrGrow(Arr* arr, unsigned int n);

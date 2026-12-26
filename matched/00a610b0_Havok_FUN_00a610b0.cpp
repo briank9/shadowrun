@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns the out pointer)
+// DOES: [Containers] Tells whether the value at offset 4 of one entry is smaller than that of another (for sorting).
+// NAME: hkCompare_LessAtOffset4_00a610b0
 struct Unl4764A { int pad0; unsigned m4; };
 struct Unl4764B { int pad0; unsigned m4; };
 

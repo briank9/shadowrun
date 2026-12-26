@@ -1,6 +1,8 @@
 // FUNCTION: 009d2890
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops the pitch step of a voice: gives its input buffer back and clears its state, unless told to keep it, then stops the step before it.
+// NAME: Wwise::PitchNode_Stop_009d2890
 
 struct Callback {
     virtual void V0();

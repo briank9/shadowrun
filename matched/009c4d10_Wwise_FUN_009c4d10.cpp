@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a setting of the effect in all playing instances of a sound off the list of things that follow a game parameter.
+// NAME: Wwise::SoundBase_UnsubscribeEffectParam_009c4d10
 struct Node {
     char pad[0x10];
     Node* next;

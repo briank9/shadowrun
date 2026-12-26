@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends a 20-byte entry to an array.
+// NAME: hkArray_PushBack20
 struct Entry {
     int a, b, c, d, e;
     Entry& operator=(const Entry& other) {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Copies the state of a collision query: pointers, two values and further parts.
+// NAME: hkCollisionInput_Assign_00a86380
 struct V4 { float x, y, z, w; __forceinline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Q { int x, y, z, w; };
 struct CP { V4 a, b; };

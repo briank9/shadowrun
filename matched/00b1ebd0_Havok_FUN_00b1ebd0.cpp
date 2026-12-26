@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the place of the upper border along an axis in an entry of the search structure.
+// NAME: hkBpNode_getMax
 struct Pick {
   char pad_0[4];
   char* Slot(int a);

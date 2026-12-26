@@ -1,6 +1,8 @@
 // FUNCTION: 009a5cd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a switch group follow a game parameter: stores the parameter and the curve that gives the switch for each value.
+// NAME: Wwise::RTPCMgr_AddSwitchCurve
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

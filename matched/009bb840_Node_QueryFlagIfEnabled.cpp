@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Tells whether a playing instance belongs to the sound object or bus with the given id, for its play limit.
+// NAME: Wwise::PBI_IsLimitedBy
 struct Sub { bool Query(int a, int b, int c); };
 struct S {
     char pad[0x60];

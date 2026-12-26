@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the list of objects in a bank and hands each one to the function for its kind (action, event, state, sound, containers, bus and so on).
+// NAME: Wwise::BankMgr_ReadObjects
 // FUNCTION: 0x00998cf0
 
 struct ChunkHdr {

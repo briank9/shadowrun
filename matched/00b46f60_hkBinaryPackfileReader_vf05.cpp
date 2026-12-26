@@ -1,4 +1,6 @@
 // STATUS: MATCH (if m_obj return m_38 else vf0C(m_20, m_24))
+// DOES: [Files] Returns the class name of the main object of a Havok file.
+// NAME: hkBinaryPackfileReader_getContentsClassName
 // FUNCTION: 00b46f60
 struct Inner_00b46f60 {
     unsigned char pad[0x20];

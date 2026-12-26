@@ -1,5 +1,7 @@
 // FUNCTION: 00a96ea0
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkbHandIkModifier: copies one vector to both entries of a pair (Probably: for the two hands).
+// NAME: hkVersion_HandIkModifier_Vector
 
 struct hkVariantRef {
     int a;

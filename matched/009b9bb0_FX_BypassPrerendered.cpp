@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect of a sound object off or on, for one game object or for all, and tells the mixer and the monitor; not possible when it is worked into the file.
+// NAME: Wwise::Node_BypassEffect
 // FUNCTION: 0x009b9bb0
 
 enum AKRESULT {

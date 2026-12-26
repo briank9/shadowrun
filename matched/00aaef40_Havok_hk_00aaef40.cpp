@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sets the size of the world as a cube around the origin.
+// NAME: hkWorldCinfo_setBroadPhaseWorldSize
 struct Box {
     char pad[0x30];
     float minV[4];

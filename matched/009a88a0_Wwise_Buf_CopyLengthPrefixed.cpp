@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a88a0
 // STATUS: MATCH
+// DOES: [Audio] Copies two blocks of data that share one length.
 #include <string.h>
 struct Src {
     unsigned int len;

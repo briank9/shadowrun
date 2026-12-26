@@ -3,6 +3,7 @@
 // SIZE: 88
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes three values on to all children that are playing, if wanted only to those without a value of their own.
 
 struct Listener {
     virtual void vf00();

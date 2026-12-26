@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c9230
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect off or on for the environment bus with a given id.
+// NAME: Wwise::LEngine_BypassEnvironmentEffect
 
 struct Item {
     char pad[0x70];

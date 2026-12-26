@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Turns the axle of a wheel constraint around the steering axis by an angle.
+// NAME: hkWheelConstraintData_setSteeringAngle
 #include <math.h>
 #pragma intrinsic(sqrt, sin)
 typedef float hkReal;

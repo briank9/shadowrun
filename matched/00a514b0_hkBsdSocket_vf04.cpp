@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Network] Receives bytes from a network connection; it is closed after an error, unless there is only nothing to receive yet.
+// NAME: hkBsdSocket_read
 // FUNCTION: 00a514b0
 extern "C" int __stdcall sockRecv(int s, void* buf, int len, int flags);
 extern "C" int __stdcall getSockErr();

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b2c80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Rounds a number to the nearest whole one but does not use the result.
+// NAME: Float_RoundUnused_009b2c80
 
 extern "C" __declspec(dllimport) void __cdecl Imp_Low(double v);
 extern "C" __declspec(dllimport) void __cdecl Imp_High(double v);

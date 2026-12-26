@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over the settings of the room reverb effect from a block, under the lock; returns 0x1f without one.
+// NAME: Wwise::RoomReverbParams_SetBlock_00a06cd0
 struct Param {
     int a;
     int b;

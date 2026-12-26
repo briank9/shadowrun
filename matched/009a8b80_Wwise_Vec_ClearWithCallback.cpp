@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a8b80
 // STATUS: MATCH
+// DOES: [Audio] Destroys all entries of an array of continuation entries and sets its length to zero.
 
 struct Elem {
     unsigned char pad[0x14];

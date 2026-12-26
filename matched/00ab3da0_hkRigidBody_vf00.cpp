@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Destroys a hkRigidBody and frees its memory if asked to.
+// NAME: hkRigidBody_DeletingDestructor_00ab3da0
 // FUNCTION: 00ab3da0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

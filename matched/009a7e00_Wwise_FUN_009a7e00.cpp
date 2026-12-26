@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Audio] Constructor of a sound event: base part with the id, and an empty list of actions.
+// NAME: Wwise::Event_ctor_009a7e00
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

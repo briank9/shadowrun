@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out a hull step with working memory of its own and frees that.
+// NAME: hkGeomHull_BuildAndRelease_00b2fed0
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long memoryTls;
 struct ThreadMemory {

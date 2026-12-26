@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00b43a50
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// DOES: [Animation] Constructor of a ragdoll: keeps bodies, joints and the skeleton, with references.
+// NAME: hkaRagdollInstance_ctor
 // 00b43a50  hkRagdollInstance::ctor_dtor
 // SIZE: 387
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: J18)
+// DOES: [Physics] Takes the next 0x2000 bytes of solver data from an order; tells whether more are left.
+// NAME: hkSolveExportJob_pop_00addd60
 // Havok shape-key iterator step: output shape = table[type], then key += 0x2000 while below the end key; returns 1/0.
 struct Tbl { void** shapes; };
 struct Out { int pad0; void* shape; int pad8[3]; unsigned key; };

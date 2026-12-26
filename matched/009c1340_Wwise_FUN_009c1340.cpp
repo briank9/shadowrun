@@ -1,6 +1,8 @@
 // FUNCTION: 009c1340
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a percentage into a level through its decibels, times 3 and rounded: -96 for 0 or less, 1 from 100 on.
+// NAME: PercentToLevel_009c1340
 
 #include <math.h>
 #pragma intrinsic(log10)

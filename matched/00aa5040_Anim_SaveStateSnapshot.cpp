@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the present settings of the world (gravity, size, solver and so on) into a block of settings.
+// NAME: hkWorld_getCinfo
 typedef unsigned char Byte;
 struct Vec4 {
     float x, y, z, w;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Stores 1 divided by each of the four parts of a vector.
+// NAME: hkVector4_setReciprocal4_00a5e270
 struct V4r { float x, y, z, w; __declspec(noinline) void Recip(const V4r* s); };
 
 // FUNCTION: 00a5e270

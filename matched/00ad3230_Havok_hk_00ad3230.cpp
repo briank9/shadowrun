@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (86/86b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00ad3230
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constraint atom that changes the mass: scales the inverse mass and inertia of both bodies before the constraint is worked out.
+// NAME: hkMassChangerModifier_applyAtStart
 struct Mat_ad3230 {
     char pad[0x30];
     float m_30;

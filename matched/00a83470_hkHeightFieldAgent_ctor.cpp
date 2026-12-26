@@ -1,5 +1,6 @@
 // FUNCTION: 00a83470
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Constructor of the agent for a height field: one free contact point for each sphere that stands for the other shape.
 
 extern void hkArrayUtil_reserve(void* arr, int newCap, int elemSize);
 

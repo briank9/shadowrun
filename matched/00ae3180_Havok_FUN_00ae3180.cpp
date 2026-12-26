@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies the 12 numbers of the wanted rotation of the motors.
+// NAME: hkRagdollConstraintData_getTargetFrame_00ae3180
 struct M12_ae3180 {
     float v[12];
 };

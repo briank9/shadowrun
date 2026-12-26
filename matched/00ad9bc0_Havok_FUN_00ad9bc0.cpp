@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of the object that keeps changes to constraints for later: a buffer of 0x400 bytes.
+// NAME: hkDeferredConstraintOwner_ctor_00ad9bc0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

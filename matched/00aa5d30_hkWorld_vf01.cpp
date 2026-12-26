@@ -3,6 +3,7 @@
 // NAME: hkWorld::vf01
 // SIZE: 1221
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the world with its islands, phantoms and further parts to the memory statistics.
 // hkWorld::calcContentStatistics (stock Havok).
 struct hkStatisticsCollector {
     virtual void v0();

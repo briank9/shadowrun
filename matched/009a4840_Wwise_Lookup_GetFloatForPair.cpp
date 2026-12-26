@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the curves of a subscriber for one kind of value and returns their sum for a game object, or 0.
+// NAME: Wwise::RTPCMgr_GetCurveSum
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

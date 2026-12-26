@@ -1,6 +1,8 @@
 // FUNCTION: 0x00abd830
 // 00abd830  hkFixedRigidMotion::vf1A
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Copies the place of a body that never moves; its speeds are given out as zero.
+// NAME: hkFixedRigidMotion_getMotionStateAndVelocities
 
 struct hkMotionState {
     void copyTo(const hkMotionState* src);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
+// DOES: [Audio] Mixes two samples: the first times one factor plus the second times another.
+// NAME: Wwise::Mix_AddDryWet_009e35f0
 // Wwise: *out = self->x * a + *out * b (out pointer in eax, a/b on the stack, plain ret).
 struct Vf_009e35f0 { float x; };
 // FUNCTION: 009e35f0

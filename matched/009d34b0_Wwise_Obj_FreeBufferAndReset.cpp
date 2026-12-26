@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d34b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the buffer of the step, clears a field and returns 1.
+// NAME: Wwise::ConvertNode_Term
 
 extern int g_pool;
 int FreeMem(int, void*);

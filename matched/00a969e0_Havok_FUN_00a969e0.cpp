@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets a bit in a list of 32-bit words.
+// NAME: hkBitField_SetBit_00a969e0
 template<class T> inline T J_(T x) { return x ? x : x; }
 struct BitSet {
   unsigned* words;

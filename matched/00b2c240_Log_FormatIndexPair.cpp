@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes the numbers of a list to a text and throws it away (left over from the debug version).
+// NAME: hkGeomHull_FormatEdges_00b2c240
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsIndex;
 struct ThreadMemory {

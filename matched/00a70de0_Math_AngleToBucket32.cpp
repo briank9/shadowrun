@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Math_AngleToBucket32: angle (from a Havok helper, -pi..pi) -> one of 32 buckets. x87 code (no SSE2).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the angle between two triangles at an edge and turns it into a number from 0 to 31.
+// NAME: hkWelding_calcEdgeSnap
 struct hkVector4;
 float AngleHelper(const hkVector4* v, int* a, void* b);   // 0x00a70c40
 

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns how many bytes a message to the sound monitor has, by its type.
+// NAME: Wwise::Monitor_GetMessageSize
 // FUNCTION: 0x0098da80
 
 struct ChunkData {

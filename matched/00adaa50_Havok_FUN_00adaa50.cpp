@@ -1,6 +1,8 @@
 // FUNCTION: 0x00adaa50
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH
+// DOES: [Physics] Work for a thread of the simulation: writes the results of the solver back to the constraints (StExport MT).
+// NAME: hkMt_ExportResultsJob
 
 #include <intrin.h>
 

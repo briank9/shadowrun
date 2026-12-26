@@ -1,5 +1,7 @@
 // STATUS: MATCH (hkProcessCollisionOutput filled in place; swept transform reached through a motion-state pointer)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Works out the contacts of a body anew up to a time, for all pairs of enough quality.
+// NAME: hkContinuousSimulation_recollideEntity
 // hkContinuousSimulation: re-collide all agents of one entity up to a TOI time.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 { hkReal x, y, z, w; };

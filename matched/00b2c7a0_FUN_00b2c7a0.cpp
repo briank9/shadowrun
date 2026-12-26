@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] While joining two hulls: lists the next edges to turn to, from both hulls, that have nearly the same angle.
+// NAME: hkGeomHull_CollectMergeEvents
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 
 template<class T> struct hkArray {

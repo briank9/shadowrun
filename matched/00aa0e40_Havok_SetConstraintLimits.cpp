@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkRagdollConstraintData: turns limits that were stored as cosine and sine into angles.
+// NAME: hkVersion_Ragdoll_Angles
 // Havok versioning patch (ragdoll constraint): if anglesAreNotStoredInHavok30Format exists and is false,
 // convert coneMinAngle (acos) and planeMax/MinAngle (asin) and set the flag.
 class hkBool {

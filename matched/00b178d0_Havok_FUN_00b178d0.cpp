@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Takes the last agent off a track; an empty block is given back.
+// NAME: hkAgentNnTrack_PopLast
 
 struct hkMem {
     void Dealloc(void* p, int size, int tag);

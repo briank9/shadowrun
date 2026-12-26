@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the two volumes of a playing sound from its values, the two fades and the list of mute factors.
+// NAME: Wwise::PBI_ComputeVolumes
 // FUNCTION: 009bc850
 
 struct Entry {

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /hotpatch /Gy
+// DOES: [Text] Builds a text by a format in a buffer of limited size and always ends it; returns an error when it did not fit.
 extern "C" int __cdecl _vsnprintf(char*, unsigned, const char*, char*);
 
 // FUNCTION: 00a128d0

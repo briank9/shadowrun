@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00994f70
 // STATUS: MATCH
+// DOES: [Audio] Makes a pointer refer to another continuation list and gives the old one up.
 
 struct Sub {
     void Release();

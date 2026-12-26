@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkMalleableConstraintData: fills the bridge atom of the new layout.
+// NAME: hkVersion_MalleableConstraint_ToAtoms
 struct hkClassMember;
 struct hkClass {
     int getNumMembers() const;

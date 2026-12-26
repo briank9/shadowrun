@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Work for a thread of the simulation: runs one round of the solver over a part of the constraints (StSolve MT).
+// NAME: hkMt_SolveConstraintsJob
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

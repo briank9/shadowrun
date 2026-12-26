@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Finds the first sound object on the way up that has its own positioning and returns the place of its path record, or null.
+// NAME: Wwise::Node_GetPathState
 struct Node {
     char pad0[0x10];
     Node* parent;

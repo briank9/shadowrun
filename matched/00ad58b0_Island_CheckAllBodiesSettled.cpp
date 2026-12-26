@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether all bodies of an island move so little that they may fall asleep.
+// NAME: hkRigidMotionUtil_AreBodiesSettled
 struct Body {
     char pad_0[0xa];
     unsigned char a;      // 0xa

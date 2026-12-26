@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkConstraintData: sets its vtable and one reference.
+// NAME: hkConstraintData_ctor_00ab02a0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

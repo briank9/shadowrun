@@ -1,6 +1,8 @@
 // FUNCTION: 0x009aab80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a change on to the attached object, or, when the state is in use, tells the state manager that it has changed.
+// NAME: Wwise::State_NotifyChange_009aab80
 
 struct Child {
     virtual void v0();

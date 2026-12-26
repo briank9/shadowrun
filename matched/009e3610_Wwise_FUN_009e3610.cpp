@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Removes the constant part of the two channels of a sample pair.
+// NAME: Wwise::DCFilter_ProcessStereo_009e3610
 struct FilterState { float x1; float y1; };
 extern const float g_fCoef;
 

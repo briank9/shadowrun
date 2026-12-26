@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the settings of the silence source to 1 second without random part, or takes them from a given block.
+// NAME: Wwise::SilenceParams_Init_00a10c30
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual int v4(void* a, int n);

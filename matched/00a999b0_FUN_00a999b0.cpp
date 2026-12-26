@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Works out an offset for the atoms part of the new constraint data (the source holds only a call).
+// NAME: hkVersion_GetAtomsOffset_00a999b0
 struct Value { int GetField8(); };
 struct Entry { int key; int GetKey() const { return key; } Value* GetField4(); };
 struct Table {

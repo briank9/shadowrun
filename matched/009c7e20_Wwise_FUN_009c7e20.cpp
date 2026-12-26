@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the memory pools of the mixer.
+// NAME: Wwise::LEngine_DestroyPools_009c7e20
 extern "C" bool __cdecl IsInitialized_009d8d00();
 extern "C" long __cdecl DestroyPool_009d9660(long id);
 extern long g_pool_1106f90, g_pool_1106f94, g_pool_1106f8c;

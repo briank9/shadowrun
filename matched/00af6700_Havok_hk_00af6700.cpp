@@ -1,5 +1,7 @@
 // STATUS: MATCH - solver-constraint dispatch loop, case 0 and case 1 written last
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes the stored times of all agents in a track after a jump in time.
+// NAME: hkAgent1nMachine_WarpTime
 // SIZE: 304
 typedef unsigned char u8;
 struct Cmd { u8 m_type; u8 m_op; u8 m_pad; u8 m_size; int pad[2]; float m_val; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of the data of a hinge with both transforms at rest.
+// NAME: hkHingeConstraintData_ctor_00abbbc0
 // FUNCTION: 00abbbc0
 struct V4 { float x, y, z, w; inline void zero() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; } inline void setAll(float a) { x = a; y = a; z = a; w = a; } };
 struct Mat4x4 {

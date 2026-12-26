@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the normal of a triangle and the normals of its three edges with values worked out in advance.
+// NAME: hkCollideTriangleUtil_calcTrianglePlanes_00af9340
 typedef float hkReal;
 struct hkSimdReal {
     hkReal m_real;

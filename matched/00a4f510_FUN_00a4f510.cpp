@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reads one byte from a stream; returns it, or -1 at the end.
+// NAME: hkStreamReader_ReadByte_00a4f510
 // FUNCTION: 00a4f510
 typedef int (__thiscall *GetFn)(void* self, char* out, int x);
 struct HkQ {

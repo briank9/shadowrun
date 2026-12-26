@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Tells whether a vector has nearly the length 1.
+// NAME: hkGeometryUtil_IsUnitLength
 #include <math.h>
 
 namespace hkMath {

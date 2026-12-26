@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After a contact point was removed: lowers all numbers above it by one in the list of numbers.
+// NAME: hkContactPointIds_ShiftDown
 struct hk_00adea10_Obj {
     unsigned char* m_data;
     int m_size;

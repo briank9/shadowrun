@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the difference between two rotations as a turning vector, for a pair of bodies.
+// NAME: hkPoweredChainData_EstimateAngles
 struct hkSimdReal { float r; hkSimdReal(float v) : r(v) {} operator float() const { return r; } };
 struct hkVector4 {
   float v[4];

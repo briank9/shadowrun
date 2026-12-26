@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes an action out of the list of a physics system: gives the reference back and puts the last entry in its place.
+// NAME: hkPhysicsSystem_removeAction
 struct Elem {
     virtual void Release(int flags);
     short f4;

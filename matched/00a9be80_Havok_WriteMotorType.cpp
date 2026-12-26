@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkConstraintMotor: sets the kind of the motor by the name of its class.
+// NAME: hkVersion_ConstraintMotor_Type
 // Havok versioning helper: sets a constraint motor's "type" enum from the old object's class.
 struct hkClass;
 struct hkBool { char b; hkBool(bool v) : b(v) {} hkBool(const hkBool& o) : b(o.b) {} operator bool() const { return b != 0; } };

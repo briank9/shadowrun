@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Allows two collision groups to touch each other.
+// NAME: hkGroupFilter_enableCollisionsBetween
 struct AdjGraph {
   char pad_0[0x34];
   unsigned bits_34[1];

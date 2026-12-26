@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the contact listeners of the world about the present contact points.
+// NAME: hkWorldCallbackUtil_fireContactProcess
 struct Listener {
     virtual void nv00(); virtual void nv01(); virtual void vf00();
     virtual void Notify(void*);

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an action on to all children of a container, if wanted only to those without a bus of their own; stops at the first failure.
+// NAME: Wwise::ParentNode_ExecuteActionOnChildren
 
 struct DispatchParam {
     int type;

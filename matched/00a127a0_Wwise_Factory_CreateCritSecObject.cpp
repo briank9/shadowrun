@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a127a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a copy of the settings of the limiter with a lock of its own.
+// NAME: Wwise::PeakLimiterParams_Clone
 
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Alloc { virtual void* Allocate(unsigned int sz); };

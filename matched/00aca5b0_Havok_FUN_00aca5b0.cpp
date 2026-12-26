@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Fills a record of eight values for the listeners.
+// NAME: hkCollisionEvent_ctorEight_00aca5b0
 struct S8aca {
     int f0;
     int f4;

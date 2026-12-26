@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a51360
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Core] Takes bytes into the CRC-32 check number.
+// NAME: hkCrc32StreamWriter_write
 
 unsigned int __cdecl hk_00a512e0(unsigned int b);
 

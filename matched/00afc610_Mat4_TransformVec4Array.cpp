@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok 5.1 hkVector4Util::mul4xyz1Points on hkTransform, vu_hdr2 class shapes)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a number of points by a matrix with position.
+// NAME: hkVector4_transformPointsB_00afc610
 // hkVector4Util::mul4xyz1Points (Havok 5.1 FPU), verbatim
 typedef float hkReal;
 struct hkMatrix3;

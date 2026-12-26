@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out where a body is at a given time between the last two steps.
+// NAME: hkMotion_approxTransformAt
 struct AnimSub {
     void SlerpTransformPose(float t, int idx);
 };

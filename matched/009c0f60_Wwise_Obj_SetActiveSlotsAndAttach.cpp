@@ -2,6 +2,8 @@
 // FUNCTION: 009c0f60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a layer to its container, or takes it off with 0: detaches all sounds of the layer, then attaches them to the new one.
+// NAME: Wwise::Layer_SetOwner
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj; struct Target { void Remove(Obj* o); }; struct Sub { int Attach(Obj* o); };

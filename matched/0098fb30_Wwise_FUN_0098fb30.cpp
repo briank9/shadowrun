@@ -1,6 +1,8 @@
 // FUNCTION: 0x0098fb30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a record of the sound engine: calls a function of a part, destroys another part and frees the memory.
+// NAME: Wwise::AudioMgr_DestroyRecord_0098fb30
 
 extern int g_pool;
 int FreeMem(int, void*);

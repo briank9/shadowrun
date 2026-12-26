@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the memory pools of the mixer, with the sizes from the settings.
+// NAME: Wwise::LEngine_CreatePools
 // FUNCTION: 009c7d30
 
 extern int g_poolA; // 0x1106f8c

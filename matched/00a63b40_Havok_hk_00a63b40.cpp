@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Widens a box by transformed corners of a triangle.
+// NAME: MeshTriangle_AddToAabbB
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

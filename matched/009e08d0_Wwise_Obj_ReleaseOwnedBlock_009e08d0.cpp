@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the memory of the delay effect and the effect itself.
+// NAME: Wwise::Delay_Term
 struct Alloc {
     virtual void v0();
     virtual void Free(void* p);

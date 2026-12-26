@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the base part of a search structure and gives the object it holds back.
+// NAME: hkBroadPhase_dtor
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
 };

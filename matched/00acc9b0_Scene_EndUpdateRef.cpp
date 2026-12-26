@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the listeners of the world and of all its bodies that an island was woken.
+// NAME: hkWorldCallbackUtil_fireIslandActivated
 // hkWorldCallbackUtil::fireIslandActivated-style: world listeners, then per-entity listeners.
 
 template <class T> struct hkArray {

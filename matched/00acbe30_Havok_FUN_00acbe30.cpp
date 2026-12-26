@@ -1,3 +1,5 @@
+// DOES: [Physics] Returns the properties of the contact point with a given number.
+// NAME: hkContactAtom_GetProperties_00acbe30
 // FUNCTION: 00acbe30
 struct Base {
     char pad_0[6];

@@ -1,5 +1,7 @@
 // STATUS: MATCH (real Havok FPU addMul4 body: `hkReal r = hkReal(rs);` local copy of the scalar fixes the x87 dead-value pop order in the early-return branch)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the point of a line segment nearest to a point; returns 8 for the start, 4 for the end and 0 for a point between.
+// NAME: hkCollideTriangleUtil_closestPointOnSegment
 typedef float hkReal;
 typedef float hkSimdReal;
 struct __declspec(align(16)) hkVector4 {

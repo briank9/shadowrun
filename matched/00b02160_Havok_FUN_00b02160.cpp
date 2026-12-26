@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NAME: Havok_FUN_00b02160
+// DOES: [Physics] Works out a corner of a box from its number and moves it to the space of the other box.
+// NAME: hkBoxBoxCollisionDetection_calcCorner_00b02160
 typedef float hkReal;
 
 struct hkVector4 {

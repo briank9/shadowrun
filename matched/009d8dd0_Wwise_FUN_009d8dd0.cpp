@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the smallest run of free blocks that is large enough, joins neighbouring free runs on the way, and marks its blocks as used.
+// NAME: AkBlockPool_FindBestFit_009d8dd0
 // FUNCTION: 0x009d8dd0
 
 struct BlockEntry {

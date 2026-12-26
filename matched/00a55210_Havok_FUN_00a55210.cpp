@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Physics] Puts the angle between two directions into one of five classes, with the limits of the given table row.
+// NAME: TriangleWelding_ClassifyDot_00a55210
 struct Entry { float f0, f4, f8, fc, f10, f14; };
 extern Entry g_table[];
 

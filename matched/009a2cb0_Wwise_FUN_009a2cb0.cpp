@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes a node out of a hash table and frees its memory.
+// NAME: AkHashList_RemoveItem_009a2cb0
 namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
 struct Node {
     Node* next;

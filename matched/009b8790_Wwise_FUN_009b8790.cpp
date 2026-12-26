@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the low-pass filter of a sound object and its random range; when the value is in use, the change is passed on first.
+// NAME: Wwise::Node_SetLowPassWithRange_009b8790
 // FUNCTION: 009b8790
 
 struct Obj80 {

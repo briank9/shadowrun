@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Gives the oldest buffer of a stream back and moves the place on by its size.
+// NAME: Wwise::AutoStream_ReleaseBufferAndAdvance_009ddba0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct Mgr {

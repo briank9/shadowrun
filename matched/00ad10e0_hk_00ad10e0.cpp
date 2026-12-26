@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks in fixed time spans whether all bodies of an island hardly move, so that it may fall asleep.
+// NAME: hkSimulationIsland_shouldDeactivate
 struct hkBool {
     char m_bool;
     hkBool() {}

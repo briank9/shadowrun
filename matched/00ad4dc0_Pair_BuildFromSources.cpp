@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Fills the query for one constraint with its two bodies and builds the data for the solver.
+// NAME: hkSolver_buildJacobianElement
 struct Body {
     char pad0[0x64];
     unsigned int off64;

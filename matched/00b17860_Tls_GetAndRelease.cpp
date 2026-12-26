@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies an agent to the end of a track and enters its new address in the lists of both bodies.
+// NAME: hkAgentNnTrack_CopyAgentTo_00b17860
 // The caller reproduces the internal register convention of 00b17ce0.
 struct Owner { char pad[0x24]; struct Slot { void* p; int x; }* slots; };
 struct Rec {

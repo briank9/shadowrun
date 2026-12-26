@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Wakes an island: moves it to the active ones, prepares its bodies and agents for the present time and tells the listeners.
+// NAME: hkWorldOperationUtil_internalActivateIsland
 // Havok hkpWorldOperationUtil::internalActivateIsland(hkpWorld*, hkpSimulationIsland*).
 void hkArrayUtil_reserveMore(void* array, int elemSize);   // 0xa4dc60
 

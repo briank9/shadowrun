@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders another sound state (order type 3); group and state are given by name.
 // FUNCTION: 0x0098d6c0
 
 typedef unsigned short wchar_t;

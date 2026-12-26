@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives memory of an array back when it is more than twice as large as needed.
+// NAME: hkArray_ReduceWhenSparse_00b19250
 struct Vec8 {
   char pad_0[4];
   int count_4;

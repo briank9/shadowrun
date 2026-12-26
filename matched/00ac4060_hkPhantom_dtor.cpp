@@ -1,5 +1,7 @@
 // FUNCTION: 00ac4060
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys a phantom: tells its listeners and frees its lists.
+// NAME: hkPhantom_dtor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

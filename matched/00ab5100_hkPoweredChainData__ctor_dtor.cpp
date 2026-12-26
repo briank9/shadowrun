@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ab5100
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Constructor of a hkPoweredChainData that was loaded from a file: sets the vtable and connects its bridge atom to it.
+// NAME: hkPoweredChainData_ctorFinish
 struct Child {
     int pad0;
     int pad1;

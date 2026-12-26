@@ -1,5 +1,7 @@
 // STATUS: MATCH 00a5e2b0
 // FLAGS: /O2 /Gy
+// DOES: [Math] Compares two vectors part by part and gives out a bit for each part that is smaller.
+// NAME: hkVector4_compareLessThan4_00a5e2b0
 // BATCH: fresh_0386
 // FUNCTION: 00a5e2b0
 struct Cmp_00a5e2b0 {

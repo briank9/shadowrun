@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Corrects the contact normal at two edges of a triangle.
+// NAME: TriangleEdge_CorrectNormal
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

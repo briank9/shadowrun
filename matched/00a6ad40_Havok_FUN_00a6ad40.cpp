@@ -2,6 +2,8 @@
 // COMPILER: RTM
 // FUNCTION: 00a6ad40
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Takes over a list of convex shapes: the radius of the first one, and a reference to each.
+// NAME: hkConvexListShape_setShapes
 struct hkShape { int vt; unsigned short m_mem; short m_ref; int m_pad[2]; float m_radius; __forceinline void addReference() const { if (m_mem != 0) ++const_cast<hkShape*>(this)->m_ref; } };
 void hkReserve(void* arr, int n, int sz);
 template <class T> struct hkArray { T* m_data; int m_size; int m_cap; __forceinline T& operator[](int i) { return m_data[i]; }

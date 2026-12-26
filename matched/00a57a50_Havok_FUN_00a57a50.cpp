@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch, unlisted batch)
+// DOES: [Physics] Constructor of a height field shape with a given type.
+// NAME: hkHeightFieldShape_ctorType_00a57a50
 extern char g_vt_fcd1c4;
 
 struct S {

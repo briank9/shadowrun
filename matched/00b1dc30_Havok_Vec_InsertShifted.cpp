@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00b1dc30
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Containers] Inserts a number of 4-byte entries in an array.
+// NAME: hkArray_InsertAt4B
 
 struct hkArrayInt;
 extern "C" void __cdecl hkArray_reserve(hkArrayInt* arr, int n, int elemSize);

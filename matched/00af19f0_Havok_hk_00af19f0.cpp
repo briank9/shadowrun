@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sends a ray through a Mopp tree, tests the shapes on its way and keeps the nearest hit.
+// NAME: hkMoppRay_queryRay
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {

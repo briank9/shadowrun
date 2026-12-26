@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells how to treat a list of convex shapes: 1 (as single shapes) when the other shape also counts as type 19, else 0.
+// NAME: hkDefaultConvexListFilter_getConvexListCollisionType
 // FUNCTION: 00a65420
 struct hkpShape { void* vt; int ref; int ud; int m_type; };
 struct hkpCdBody { hkpShape* m_shape; };

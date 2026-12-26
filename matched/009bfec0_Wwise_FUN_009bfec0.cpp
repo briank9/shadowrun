@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Compares two pointer objects: 1 when both refer to the same thing, 2 for different or half empty ones, 3 when the own pointer is empty.
+// NAME: Pointer_Compare_009bfec0
 // FUNCTION: 0x009bfec0
 
 struct Other_009bfec0 { int pad[4]; void* m_p; };

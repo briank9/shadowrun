@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Collects all phantoms of the world.
+// NAME: hkWorld_CollectPhantoms
 struct PtrVec { void PushBack(void* p); };
 struct Pair { char pad_0[0x14]; void* used[6]; };
 struct Anim {

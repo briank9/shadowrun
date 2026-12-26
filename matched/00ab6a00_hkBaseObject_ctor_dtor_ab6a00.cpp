@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the constraint and gives the reference to its path back.
+// NAME: hkPointToPathConstraintData_dtor
 struct RefObj {
     virtual void dtor(int flags);
     short m_memSizeAndFlags;

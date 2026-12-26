@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an entry for a global single object (place of its pointer and create function) and puts it at the start of the list.
+// NAME: hkSingletonNode_Register_00a4af50
 struct LinkNode {
     int a;
     LinkNode* next;

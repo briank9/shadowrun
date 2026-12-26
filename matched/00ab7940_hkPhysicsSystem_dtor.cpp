@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ab7940
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destroys a physics system and gives the references to everything in it back.
+// NAME: hkPhysicsSystem_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIndex;
 

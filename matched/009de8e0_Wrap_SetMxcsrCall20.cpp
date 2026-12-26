@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Runs the chosen function of the delay effect, with the processor set to treat extremely small numbers as zero.
+// NAME: Wwise::Delay_Execute
 #include <xmmintrin.h>
 struct S {
     char pad[0x20];

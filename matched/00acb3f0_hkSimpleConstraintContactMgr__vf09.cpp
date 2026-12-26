@@ -1,5 +1,7 @@
 // FUNCTION: 0x00acb3f0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Returns the properties (friction, bounce and so on) of the contact point with a given number.
+// NAME: hkSimpleConstraintContactMgr_getContactPointProperties
 struct Header {
   char pad[6];
   unsigned short m_count;

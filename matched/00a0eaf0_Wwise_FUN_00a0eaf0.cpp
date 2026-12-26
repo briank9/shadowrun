@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes one setting of the tone generator by its number, under the lock.
+// NAME: Wwise::ToneGeneratorParams_SetParam_00a0eaf0
 // FUNCTION: 0x00a0eaf0
 
 #include <stddef.h>

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the settings of the limiter to their usual values, or takes them from a given block.
+// NAME: Wwise::PeakLimiterParams_Init_00a12550
 // FUNCTION: 00a12550
 struct Effect {
     virtual void v00();

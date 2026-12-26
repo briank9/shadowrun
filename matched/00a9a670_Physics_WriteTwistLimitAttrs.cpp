@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that limits the twist.
+// NAME: hkVersion_SetTwistLimit
 // Havok versioning helper: sets "type" to TYPE_TWIST_LIMIT (cached), "isEnabled", "twistAxis", "refAxis", "minAngle",
 // "maxAngle" and "angularLimitsTauFactor". Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

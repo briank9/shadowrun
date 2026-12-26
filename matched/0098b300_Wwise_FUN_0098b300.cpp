@@ -1,6 +1,8 @@
 // FUNCTION: 0x0098b300
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders a new position for a sound object (order type 7), with the number of the listener.
+// NAME: Wwise::SoundEngine_SetPosition
 
 struct AkSoundPosition {
     float v[9];

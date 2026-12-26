@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a plug-in source and frees its memory if asked to.
+// NAME: Wwise::SourcePlugin_DeletingDestructor
 void FreeSized(void* p, unsigned int sz);
 extern void* g_vtbl1;
 extern void* g_vtbl2;

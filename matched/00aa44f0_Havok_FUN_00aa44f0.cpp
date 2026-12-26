@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls the virtual function 15 of the simulation of the world.
+// NAME: hkWorld_CallSimulation15_00aa44f0
 struct Inner {
     virtual void v0();
     virtual void v1();

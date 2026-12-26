@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: per-site mul4 copies with pointer-join/Pad leaf forms, J_(&v)->lengthSquared3() on both vectors and two dummy refs fix the x87 fld st0/fmul [m] operand form (staged sinks).
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Keeps the speeds of a body below its limits for moving and turning.
+// NAME: hkSweptTransformUtil_clipVelocities
 // hkSweptTransformUtil::_clipVelocities (Havok 4.5; hkSweptTransformUtil.inl)
 #include <math.h>
 typedef float hkReal;

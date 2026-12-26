@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the last atom that changes a constraint, or 0 without one.
+// NAME: hkWorldConstraintUtil_findLastModifier_00adf1c0
 struct Node1c0 {
     unsigned short kind;
     char pad_2[0x12];

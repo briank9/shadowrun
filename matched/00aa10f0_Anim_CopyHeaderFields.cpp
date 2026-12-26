@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, animation classes: copies length, annotations and number of tracks to their new names.
+// NAME: hkVersion_Animation_Header
 // Anim_CopyHeaderFields (Havok versioning): renames two members (period->duration,
 // animationTracks->annotationTracks) via the copy helper at 0xb4d3a0, then copies the int16
 // numberOfBoneTracks into the int32 numberOfTracks when both members exist.

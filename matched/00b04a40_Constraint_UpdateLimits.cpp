@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the normal, sign and reference point for a face of the first box (the old label names limits).
+// NAME: hkBoxBoxCollisionDetection_calcFaceInfoA_00b04a40
 typedef float hkReal;
 struct hkSimdReal { hkReal r; __forceinline hkSimdReal(hkReal v) : r(v) {} __forceinline operator hkReal() const { return r; } };
 

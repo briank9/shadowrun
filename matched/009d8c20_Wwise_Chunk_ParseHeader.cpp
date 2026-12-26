@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the ADPCM decoder: checks the format, keeps a copy and chooses the function for one or two channels.
+// NAME: Wwise::ImaAdpcm_Init
 // FUNCTION: 009d8c20
 // COMPILER: 1310
 unsigned short __cdecl Audio_ComputeBufferSize(unsigned short channels, unsigned short sampleRate);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: no-code join J_(x) = x ? x : x on the extent in opcode 0x20-0x22 fixes the lea operand order
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the commands of a Mopp tree with a place and a size in whole numbers: skips branches outside and collects the triangles inside.
+// NAME: hkMoppSphere_queryRecursiveInt_00af1e20
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

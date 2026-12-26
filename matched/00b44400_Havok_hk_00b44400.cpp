@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Drives the bodies of a ragdoll towards a pose by their speeds.
+// NAME: hkaRagdollRigidBodyController_driveToPose
 struct Vec3 {
     float x, y, z, w;
 };

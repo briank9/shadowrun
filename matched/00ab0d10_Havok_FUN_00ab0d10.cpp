@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a part to the chain: the points in both bodies and the length of the spring.
+// NAME: hkStiffSpringChainData_addConstraintInfoInBodySpace
 // FUNCTION: 00ab0d10
 struct Vec { float x, y, z, w; };
 struct Elem { Vec a; Vec b; float c; char pad[0xc]; };

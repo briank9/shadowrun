@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Havok hkVector4Util::rotatePoints-style (x87 build): local hkMatrix3 copy + forceinline _setRotatedDir.
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a number of vectors by a rotation matrix.
+// NAME: hkVector4Util_rotatePoints
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

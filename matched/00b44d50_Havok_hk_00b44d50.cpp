@@ -1,6 +1,8 @@
 // STATUS: MATCH - lengthSquared3 through by-value X()/Y()/Z() getters turns the inlined mul4 z term into fld st(0); fmul [z]
 // FUNCTION: 00b44d50
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Shortens a vector to a largest length.
+// NAME: hkVector4_clampLength_00b44d50
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 static __forceinline float hkSqrt(float r) { return (float)sqrt(r); }

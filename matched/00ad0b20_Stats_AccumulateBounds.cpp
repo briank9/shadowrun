@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds the sizes of a constraint to a sum and to the sums of its island.
+// NAME: hkConstraintInfo_AddAndUpdateIsland
 struct Bounds {
   char pad[20];
   unsigned short x, y, z;

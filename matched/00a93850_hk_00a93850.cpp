@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Looks for overlaps with the inner shape through the function table of the dispatcher, with time measurement.
+// NAME: hkBvAgent_getPenetrationsInner
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);

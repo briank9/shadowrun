@@ -2,6 +2,8 @@
 // Wwise_FUN_009b2ea0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the low-pass filter of a bus; when the value is in use, the change is passed on first.
+// NAME: Wwise::Bus_SetLowPass_009b2ea0
 
 struct Obj {
     unsigned char pad[0x56];

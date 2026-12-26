@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls a callback at once, or keeps it for later while the world is locked.
+// NAME: hkWorld_queueCallback
 struct Callback {
     virtual void f0();
     virtual void f1();

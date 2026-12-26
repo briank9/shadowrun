@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks the collision filter again for a phantom and everything near it; while the world is locked the order is kept for later.
+// NAME: hkWorld_updateCollisionFilterOnPhantom
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <intrin.h>

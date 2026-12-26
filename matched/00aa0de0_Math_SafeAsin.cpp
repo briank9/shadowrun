@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the arc sine of a number; numbers beyond 1 or -1 count as 1 or -1.
+// NAME: Math_SafeAsin
 #include <math.h>
 
 // FUNCTION: 00aa0de0

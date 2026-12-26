@@ -1,5 +1,7 @@
 // FUNCTION: 009d4720
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the pitch (from -2400 to 2400, 1200 per octave): works out the new reading speed and glides there over one frame.
+// NAME: Wwise::Resampler_SetPitch
 // COMPILER: 1310
 
 #include <math.h>

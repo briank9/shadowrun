@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Joins two records of sizes for the solver: the largest of the first value, sums of the others.
+// NAME: hkConstraintInfo_Merge_00ad0870
 struct Unl6894_BB {
     int a;
     int b;

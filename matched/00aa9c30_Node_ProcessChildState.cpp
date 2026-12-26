@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a constraint to the world, with its own action when it has one; while the world is locked the order is kept for later.
+// NAME: hkWorld_addConstraint
 // Havok hkpWorld add-style op: queue while locked (op type 8), else run now and return the callee's result.
 struct hkBool {
   char m_bool;

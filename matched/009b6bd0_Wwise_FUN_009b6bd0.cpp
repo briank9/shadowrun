@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the link of a setting to a game parameter; for all objects, the fixed value of the setting goes to the playing sounds again.
+// NAME: Wwise::Node_UnregisterPositioningParam_009b6bd0
 // FUNCTION: 0x009b6bd0
 
 #include <stddef.h>

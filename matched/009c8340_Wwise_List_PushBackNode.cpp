@@ -1,6 +1,7 @@
 // FUNCTION: 0x009c8340
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds a node at the end of a linked list.
 
 struct Node {
     int data;

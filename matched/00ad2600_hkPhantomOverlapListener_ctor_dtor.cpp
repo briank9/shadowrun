@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: SP1
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Constructor of the border of the world: puts six thin box phantoms around it and listens for bodies that touch them.
+// NAME: hkBroadPhaseBorder_ctor
 #include <new>
 
 extern "C" {

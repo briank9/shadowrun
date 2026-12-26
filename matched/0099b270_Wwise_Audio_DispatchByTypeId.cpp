@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops, pauses or resumes all playing instances of a sound, for one game object or for all.
+// NAME: Wwise::Renderer_StopPauseResume
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

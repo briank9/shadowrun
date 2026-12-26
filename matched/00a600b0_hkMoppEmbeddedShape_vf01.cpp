@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a600b0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Reports the shape and its Mopp code to the memory statistics.
+// NAME: hkMoppEmbeddedShape_calcStatistics
 struct Collector {
     virtual void v0();
     virtual void begin(const char* name, int type, const void* self);

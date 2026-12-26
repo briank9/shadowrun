@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Adds a free entry for a key to a guarded list, unless it is there already.
+// NAME: hkMultiThreadLock_AddEntry
 struct CritSec { void CriticalSection_LockWithTrace(); };   // 0x0060a190
 
 struct Entry { int key; int v; short w; };

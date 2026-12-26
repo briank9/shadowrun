@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Writes the planes of the present place in a Mopp tree with the triangle number to the list of results.
+// NAME: hkMoppKDopGeometries_StoreResult
 struct LogRec104 { unsigned int d[0x1a]; };
 
 struct LogOwner {

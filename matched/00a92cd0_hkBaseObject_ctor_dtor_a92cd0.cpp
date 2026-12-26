@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a collision agent with a list: frees the memory of its array.
+// NAME: hkAgentWithArray_dtor_00a92cd0
 struct MemMgr {
     void deallocateChunk(void* p, int size, int cls);
 };

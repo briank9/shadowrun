@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes an array entry by putting the last one in its place.
+// NAME: hkArray_RemoveAtSwap
 // FUNCTION: 00abeff0
 struct Ent {
   int a;

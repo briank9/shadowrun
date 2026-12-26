@@ -1,6 +1,8 @@
 // FUNCTION: 00aa4ef0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH
+// DOES: [Physics] Has the simulation do its movement part and lets the memory watch dog free memory when Havok uses too much.
+// NAME: hkWorld_IntegrateAndCheckMemory_00aa4ef0
 
 #include <intrin.h>
 

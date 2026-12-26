@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that plays a sound and enters it into the table of actions.
+// NAME: Wwise::ActionPlay_Create
 inline void* operator new(unsigned, void* p) throw() { return p; }
 void* Am(unsigned, int);
 extern int g_p;

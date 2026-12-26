@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders another choice for a switch of a sound object (order type 4); group and switch are given by name.
 // FUNCTION: 0x0098d620
 
 typedef unsigned short wchar_t;

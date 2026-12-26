@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a bus: its lists, then the base part.
+// NAME: Wwise::Bus_dtor_009b4650
 namespace AK {
 namespace MemoryMgr {
 int __cdecl Free(long in_poolId, void* in_pMemAddress);

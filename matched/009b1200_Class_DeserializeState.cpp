@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a switch container from bank data: the common settings, the switch or state group, the first choice, the list of sounds for each switch value and the settings of each child.
+// NAME: Wwise::SwitchCntr_ReadValues
 // FUNCTION: 0x009b1200
 
 #include <stddef.h>

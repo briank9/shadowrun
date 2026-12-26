@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of an array of bytes and leaves it empty.
+// NAME: hkArray_ClearAndDeallocateBytes
 struct Arena {
     void Free(void*, int count, int tag);
 };

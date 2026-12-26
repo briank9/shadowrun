@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a body to the world: gives it a number, puts it in an island and the search structure and tells the listeners; while the world is locked the order is kept for later.
+// NAME: hkWorld_addEntity
 // hkpWorld::addEntity: queue while locked, else assign uid, add to simulation island, fire callbacks.
 struct hkpEntity;
 struct AddEntityOp {

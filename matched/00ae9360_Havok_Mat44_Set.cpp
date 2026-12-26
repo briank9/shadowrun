@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Fills a matrix with four vectors, turned so that equal parts lie together.
+// NAME: hkMatrix4_setRows
 struct Mat44 {
   float m[16];
   void Set(const float* a, const float* b, const float* c, const float* d);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the convex hull of a set of points as triangles.
+// NAME: hkGeometryUtil_createConvexGeometryNoPlanes
 struct Pool { void freeBlock(void*, int, int); };
 extern unsigned g_tlsIndex;
 extern "C" __declspec(dllimport) Pool* __stdcall TlsGetValue(unsigned);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that holds a movement along one axis softly, with strength and damping.
+// NAME: hkVersion_SetLinSoft
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN_SOFT (cached), its "axisIndex" byte
 // and two real members (tau, damping). Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

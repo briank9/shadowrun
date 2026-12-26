@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells all listeners of a phantom that a body has come near it or left it.
+// NAME: hkPhantom_fireOverlapListeners
 struct Ls { virtual void a(); virtual void N(void*); };
 struct List { Ls** d; int n; Ls*& operator[](int i) { return d[i]; } };
 struct Cx { void* s; void* a; bool b; };

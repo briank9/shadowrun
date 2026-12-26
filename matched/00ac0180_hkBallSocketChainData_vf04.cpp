@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells how much working memory a chain of ball joints needs: 3 solver results for each part, or none.
+// NAME: hkBallSocketChainData_getRuntimeInfo
 struct OutPair {
     int m_a;
     int m_b;

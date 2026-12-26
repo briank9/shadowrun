@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sets the inverse inertia of a body from the three values on the diagonal.
+// NAME: hkBoxMotion_setInertiaInvLocal
 struct Vec4 {
     float x, y, z, w;
 };

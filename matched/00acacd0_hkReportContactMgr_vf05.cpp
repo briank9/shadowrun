@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00acacd0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Reports the present contact points to the listeners, but only every few steps as set for the bodies.
+// NAME: hkReportContactMgr_processContact
 struct Collidable { char pad_0[0x10]; signed char m_ownerOffset; };
 struct Entity { char pad_0[0x6a]; unsigned short m_processDelay; char pad_6c[0x168]; short m_numCallbacks; };
 struct ContactPoint { char pad[0x30]; };

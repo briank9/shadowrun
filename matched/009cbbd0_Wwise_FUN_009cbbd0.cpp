@@ -1,6 +1,8 @@
 // FUNCTION: 009cbbd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the distance scale of a listener as its inverse; zero and listener numbers above 7 are refused.
+// NAME: Wwise::Listeners_SetScalingFactor_009cbbd0
 
 struct ListenerData {
     unsigned char pad0[0x58];

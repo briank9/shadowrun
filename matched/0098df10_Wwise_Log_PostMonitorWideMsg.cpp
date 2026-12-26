@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Joins two texts and sends the result to the sound monitor; "Error" when they are too long together.
 
 extern "C" {
     __declspec(dllimport) unsigned int __cdecl wcslen(const unsigned short*);

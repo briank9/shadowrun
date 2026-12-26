@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Bends a value between -96.3 and 96.3 along a logarithmic curve; the ends and zero stay the same.
+// NAME: Decibel_BendCurve_009c13d0
 // FUNCTION: 009c13d0
 
 extern "C" double __cdecl log10(double);

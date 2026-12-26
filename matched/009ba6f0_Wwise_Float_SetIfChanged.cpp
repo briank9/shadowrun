@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the value at offset 4 in the state record of a sound object and tells whether it has changed.
+// NAME: Wwise::Node_SetStateVolume
 struct Sub {
     char pad_0[0x4];
     float f04;

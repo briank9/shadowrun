@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Finds a character in a text, or returns null.
+// NAME: FindChar_00aa2b10
 // register-arg static (s in eax, int c on stack): same-file static noinline + dummy caller; char param would go in a register too
 // FUNCTION: 00aa2b10 ?Havok_FUN_00aa2b10@@YAPBDPBDH@Z
 __declspec(noinline) static const char* Havok_FUN_00aa2b10(const char* s, int ci)

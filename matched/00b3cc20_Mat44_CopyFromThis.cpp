@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Writes a transform as 16 numbers, column after column.
+// NAME: hkTransform_get4x4ColumnMajor
 struct Vec {
     float x, y, z, w;
 };

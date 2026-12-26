@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds a pair in a list; returns its place or -1.
+// NAME: hkPairArray_IndexOf_00b28d40
 // Thiscall: linear search of count (+4) entries of 8 bytes (key, value) at the array pointer (+0) for a pair equal to *p;
 // returns the index or -1.
 struct Pair28d40 { int a; int b; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sends a line through a Mopp tree without a shape (Probably for a search that only collects triangles).
+// NAME: hkMoppRay_queryLine_00af1cd0
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {

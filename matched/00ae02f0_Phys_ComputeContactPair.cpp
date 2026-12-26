@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Building a free constraint: sets the points in both bodies from one point in world space.
+// NAME: hkConstraintConstructionKit_setPivotsHelper
 struct __declspec(align(16)) Vector {
     float x, y, z, w;
     void Transform(const void*, const Vector&);

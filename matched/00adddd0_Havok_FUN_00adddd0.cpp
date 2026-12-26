@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills an order of the kind 14 from the previous one.
+// NAME: hkIntegrateJob_ctorKind14_00adddd0
 struct Src28 {
   char p0[2];
   unsigned short w2;

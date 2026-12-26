@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the object that a source plug-in gets as its surroundings: keeps two values.
+// NAME: Wwise::SourceContext_ctor
 struct __declspec(novtable) B1 { virtual void v1() = 0; };
 struct B2 { virtual void v2() {} };
 struct D : B1, B2 {

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009daa30
 // STATUS: MATCH
+// DOES: [Audio] Destroys a stream object with its lock.
+// NAME: Wwise::StdStream_dtorB
 
 struct Base1 {
     virtual ~Base1();

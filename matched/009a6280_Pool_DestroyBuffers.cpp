@@ -1,5 +1,7 @@
 // FUNCTION: 009a6280
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the tables for the curve shapes and their memory pool.
+// NAME: Wwise::CurveTables_Destroy
 // COMPILER: 1310
 
 namespace AK {

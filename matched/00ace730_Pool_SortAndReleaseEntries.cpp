@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Handles all changed islands in a fixed order: removes empty entries and wakes them or lets them fall asleep.
+// NAME: hkWorldOperationUtil_cleanupDirtyIslands
 void Buffer_ReallocWithCopy(void* arr, int cap, int elemSize);   // 0x00a4dbe0
 void Sort_QuickWithCompare(void* data, int lo, int hi, int (*cmp)(const void*, const void*));   // 0x00ac84d0
 int Entry_Compare(const void*, const void*);   // 0x00acd280

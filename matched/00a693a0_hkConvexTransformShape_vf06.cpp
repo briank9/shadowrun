@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a693a0
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Gives out the box around the inner shape with both transforms.
+// NAME: hkConvexTransformShape_getAabb
 __declspec(align(16)) struct hkTransform_a693a0 {
   char data[0x40];
   void setMul(const hkTransform_a693a0& a, const hkTransform_a693a0& b);

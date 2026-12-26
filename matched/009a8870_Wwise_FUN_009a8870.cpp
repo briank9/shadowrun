@@ -1,4 +1,6 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// DOES: [Audio] Writes a length and a block of data of that length to the given place.
+// NAME: CountedBlock_Write_009a8870
 // COMPILER: 1310
 #include <string.h>
 #pragma intrinsic(memcpy)

@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that changes the volume (codes 0xa000 and 0xb000), or returns null.
+// NAME: Wwise::ActionSetVolume_Create
 
 extern int g_poolId;
 void* __cdecl operator new(unsigned int size, int poolId);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Returns the number of the contact point that a position in the data belongs to, or -1.
+// NAME: hkSimpleConstraintContactMgr_FindIndex_00acb0a0
 struct Tbl {
     char pad0[0xc];
     unsigned char* bytes;

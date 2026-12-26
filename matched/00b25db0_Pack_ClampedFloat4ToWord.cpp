@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Turns a vector into four whole numbers in the units of the search structure.
+// NAME: hk3AxisSweep_convertVector
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 struct hkQuadReal { float v[4]; };

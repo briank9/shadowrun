@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Starts the motion state of a body: position, rotation and an object radius of 1.
+// NAME: hkMotionState_initMotionState
 struct Quat { float x, y, z, w; };
 struct Sub {
     void init(const Quat* q, void* v);

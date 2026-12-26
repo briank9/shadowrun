@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Completes a chain of stiff springs loaded from a file: vtable, empty list and the bridge atom that points to itself.
+// NAME: hkStiffSpringChainData_FinishLoaded_00ab0e60
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;

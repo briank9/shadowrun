@@ -1,6 +1,8 @@
 // FUNCTION: 0x009b4700
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes all children out of the list, one after the other.
+// NAME: Wwise::ParentNode_RemoveAllChildren_009b4700
 
 struct Entry {
     int id;

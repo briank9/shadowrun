@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the direction from an edge of the simplex to a point and drops corners not needed.
+// NAME: hkGsk_reduceToEdge_00b070f0
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub3(const hkVector4& a, const hkVector4& b) {

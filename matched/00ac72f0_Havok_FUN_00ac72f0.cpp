@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Compares two pairs of bodies by the numbers of their bodies, for sorting.
+// NAME: hkBroadPhasePair_CompareUid_00ac72f0
 static char* Rel5(const char* p) { return (char*)p + *(const signed char*)(p + 5); }
 static int KeyOf(const char* x) {
     const char* b = (x[0x18] == 1) ? x + *(const signed char*)(x + 0x10) : 0;

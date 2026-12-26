@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an array entry by putting the last one in its place.
+// NAME: AkArray_EraseSwap_0099d1e0
 struct Elem { int a, b; };
 struct Iter { Elem* item; };
 struct Vec {

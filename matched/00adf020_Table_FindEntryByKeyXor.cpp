@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the constraint between two bodies, or returns 0.
+// NAME: hkWorldConstraintUtil_getConstraint
 struct Link {
     void *value;
     unsigned a, b;

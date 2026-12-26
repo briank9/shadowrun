@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a phantom out of the world and tells the listeners; while the world is locked the order is kept for later.
+// NAME: hkWorld_removePhantom
 // Havok hkpWorld::removePhantom: queue while locked, else fire callbacks, remove from BP and m_phantoms, release.
 struct hkWorldOperation {
   struct BaseOperation { unsigned char m_type; BaseOperation(unsigned char t) : m_type(t) {} };

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Shuts the mixer down: frees all buses, voices and buffers, stops the output and destroys the memory pools.
+// NAME: Wwise::LEngine_Term
 // FUNCTION: 0x009ca110
 
 #include <stddef.h>

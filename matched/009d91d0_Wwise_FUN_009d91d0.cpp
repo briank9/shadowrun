@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009d91d0
 // STATUS: MATCH
+// DOES: [Audio] Works out how full a memory pool is, from its used and its total size, under the lock.
+// NAME: AK_MemoryMgr_GetUsedPercent_009d91d0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern char* g_pool9;

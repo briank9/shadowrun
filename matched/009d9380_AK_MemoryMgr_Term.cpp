@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Shuts the memory manager of the sound engine down: destroys all pools and their locks and frees the table.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 extern "C" void __cdecl free(void* p);
 

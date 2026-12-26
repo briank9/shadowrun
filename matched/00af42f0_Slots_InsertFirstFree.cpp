@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters the number of a new contact point in the first free place of an agent.
+// NAME: hkPredGskAgent3_commitPotential
 struct Slots {
     char pad_0[0xe];
     unsigned char count;

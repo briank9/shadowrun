@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ad2030
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Looks after the world once a step: splits islands, sets the time back when it has grown too large, and checks which islands may fall asleep.
+// NAME: hkDefaultWorldMaintenanceMgr_performMaintenance
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 

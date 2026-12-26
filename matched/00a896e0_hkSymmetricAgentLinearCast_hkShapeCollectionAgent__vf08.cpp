@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a896e0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Has all agents of the parts of a collection forget their stored times.
+// NAME: hkShapeCollectionAgent_invalidateTim
 struct Agent {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a body to a chain; the first two also become the bodies of the constraint itself.
+// NAME: hkConstraintChainInstance_addEntity
 struct Entry { void addReference(); };
 struct Array;
 extern void Buffer_GrowDoubleCopy(Array*, int);

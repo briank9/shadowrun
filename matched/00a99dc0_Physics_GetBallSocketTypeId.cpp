@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom of the kind ball and socket.
+// NAME: hkVersion_SetBallSocket
 struct hkVariant { void* obj; const void* klass; };
 struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };      // 0xa511c0
 struct hkClassMember { const hkClassEnum& getEnumType() const; };                  // 0xa50050

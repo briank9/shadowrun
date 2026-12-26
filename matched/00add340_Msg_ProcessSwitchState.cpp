@@ -2,6 +2,8 @@
 // NOTE: job queue finishIntegrateJob (names partly guessed); the goto only picks which copy of the "return 0" exit is used, and Fill3 is
 // a second copy of Fill that the linker folded with it
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Handles the end of an order of the solver: when all parts of a stage are done, it creates the order for the next stage.
+// NAME: hkJobQueueUtils_finishIntegrateJob
 typedef unsigned short hkUint16;
 inline void* operator new(unsigned int, void* p) { return p; }
 enum JobStatus { GOT_NEW_JOB = 0, NO_JOB = 1 };

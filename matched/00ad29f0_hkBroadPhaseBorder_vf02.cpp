@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of a hkBroadPhaseBorder called through another base class: moves the pointer back to the start of the object and goes on to the real one.
+// NAME: hkBroadPhaseBorder_dtorThunk_00ad29f0
 // MI adjustor thunk: deleting-dtor slot of the secondary base at +0xc (`sub ecx,0xc; jmp` 00ad2a30).
 class hkReferencedObject {
 public:

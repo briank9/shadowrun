@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the weights of the three corners of a triangle for the point nearest to a given one.
+// NAME: hkCollideTriangleUtil_calcBarycentricCoordinates
 struct __declspec(align(16)) Vec {
     float x, y, z, w;
     __forceinline void Sub(const Vec& a, const Vec& b) {

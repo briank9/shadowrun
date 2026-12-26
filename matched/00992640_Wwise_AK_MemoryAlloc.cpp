@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets the memory of a buffer from a pool and sets its start, reading, writing and end places.
+// NAME: Wwise::Buffer_Alloc_00992640
 namespace AK { namespace MemoryMgr { void* Malloc(long pool, unsigned long size); } }
 struct Buf {
     char* volatile m0;

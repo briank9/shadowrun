@@ -1,6 +1,8 @@
 // STATUS: MATCH (extern char g_fca2e4[] + (unsigned short)((signed char)(v & 0x10)) >> 4)
 // FUNCTION: 0x00a99260
 // FLAGS: /O2 /Gy /EHs-c- /MT
+// DOES: [Reflection] For loading older Havok files, class hkbBlendingTransition: takes bit 4 of the old flags as the new flags.
+// NAME: hkVersion_BlendingTransition_Flags
 extern char g_fca2e4[];
 struct hkObjA9 {
     int pad0;

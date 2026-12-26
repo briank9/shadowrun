@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a hkSimpleWorldRayCaster and frees its memory if asked to.
+// NAME: hkSimpleWorldRayCaster_DeletingDestructor_00aab730
 // FUNCTION: 00aab730
 void Wrap_FreeWithAllocator(void* p);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Ends the agent: takes back its contact points or destroys its stored agents, by its state, and then destroys itself.
+// NAME: hkConvexListAgent_cleanup
 void __cdecl FnA(void* p, int c, int a);
 void __cdecl FnB(void* p, int d, int c, int a);
 struct hkConvexListAgent {

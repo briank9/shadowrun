@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a new game object to its first values: no environments, nothing in the way, normal volume.
+// NAME: Wwise::GameObject_Init
 // FUNCTION: 009bb4a0
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00af9190
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Works out values of a triangle in advance: 1 / length of its edges and of its normal.
+// NAME: hkCollideTriangleUtil_setupPointTriangleDistanceCache
 #include <math.h>
 typedef float hkReal;
 struct hkMath {

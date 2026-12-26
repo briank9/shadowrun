@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkSphereRepShape that was loaded from a file: only sets what the file does not hold (vtable, reference count).
+// NAME: hkSphereRepShape_ctorFinish_00a52240
 extern char g_ref_0_0;
 struct S {
     void* f_0;

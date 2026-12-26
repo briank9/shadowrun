@@ -1,4 +1,6 @@
 // STATUS: MATCH (Buffer* b = &inner->buf taken first, cap read through b)
+// DOES: [Physics] Building a free constraint: takes the axes of the first body itself for turning (command 10).
+// NAME: hkConstraintConstructionKit_setAngularBasisABodyFrame
 struct Buffer {
   int* data;
   int count;

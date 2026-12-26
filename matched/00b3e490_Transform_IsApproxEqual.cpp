@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkQsTransform::isApproximatelyEqual (Havok FPU build, x87)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Tells whether two bone poses are equal within a tolerance.
+// NAME: hkQsTransform_isApproximatelyEqual
 #include <math.h>
 
 namespace hkMath {

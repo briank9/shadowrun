@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Appends a corner pair (difference and both points) to the simplex.
+// NAME: hkPenetration_AddVertex_00b376c0
 struct Vec4 {
   float x, y, z, w;
   Vec4 &operator=(const Vec4 &v) {

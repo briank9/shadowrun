@@ -1,6 +1,8 @@
 // FUNCTION: 0x009de890
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills the memory of the delay effect with zeros.
+// NAME: Wwise::Delay_Reset_009de890
 
 extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Tells the playing instance that the source is gone, then frees the source.
+// NAME: Wwise::VoiceSource_Destroy
 struct Sub { void Call(int a); };
 struct S {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

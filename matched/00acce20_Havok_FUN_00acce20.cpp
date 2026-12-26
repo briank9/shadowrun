@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the sizes of a constraint away from a sum with 2-byte values.
+// NAME: hkSolverSizes_Sub_00acce20
 // 16-bit box-like accumulator: subtract a source record's fields into this.
 struct Src { int pad0; int a4; unsigned short w8; unsigned short pad1; int ac; };
 struct Acc16 { char pad[0x14]; unsigned short w14; unsigned short w16; unsigned short w18;

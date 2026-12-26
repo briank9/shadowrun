@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] For converting older Havok files: notes all pointers of an object and brings the classes it points to up to date.
+// NAME: PackfilePointersMapListener_vf01
 struct hkBool { char m_bool; };
 
 struct Entry { int* obj; void* ptr; };

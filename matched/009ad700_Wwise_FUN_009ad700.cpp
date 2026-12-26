@@ -1,6 +1,8 @@
 // FUNCTION: 009ad700
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses the next sound of a random or sequence container that plays on by itself, keeps count of the repetitions and the record of what was played, for all objects together or for each one.
+// NAME: Wwise::RanSeqCntr_GetNextToPlayContinuous_009ad700
 
 struct CAkRegisteredObj;
 struct CAkAudioNode;

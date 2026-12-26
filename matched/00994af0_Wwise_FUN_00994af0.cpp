@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Containers] Adds the first node of the reserve at the end of a list and returns the place for its data.
+// NAME: AkList_AddFreeNodeLast_00994af0
 struct Q994af0 {
     int a0;               // +0x00
     int b4;               // +0x04

@@ -1,3 +1,5 @@
+// DOES: [Physics] Has the simulation do its collision part and lets the memory watch dog free memory when Havok uses too much.
+// NAME: hkWorld_CollideAndCheckMemory_00aa4e40
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: MATCH - old hacks removed, natural source form

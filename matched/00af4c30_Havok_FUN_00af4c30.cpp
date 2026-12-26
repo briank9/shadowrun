@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F26)
+// DOES: [Physics] Destroys all agents that a list agent holds for its parts.
+// NAME: hkListAgent3_destroy
 // cdecl forwarder to a cdecl function, arguments reordered / constants added.
 int Callee_00af7690(int, int, int, int);
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 00b1ae20
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Checks the results of the solver for contacts that are still broken and lists them.
+// NAME: hkToiSolver_CheckViolations
 // SIZE: 344
 
 struct hkBool {

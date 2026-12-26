@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a play action another fade: signs the action off from the old one and on to the new one (first of its two fades).
+// NAME: Wwise::PlayAndContinue_SetPauseFade
 
 struct Mgr {
     void Remove(void* handle, void* owner);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Counts from the bit masks of all bones how many position, rotation and scale values are stored.
+// NAME: Animation_CountStoredTracks_00a44e50
 struct Counts {
     char pad[0x18];
     int a;

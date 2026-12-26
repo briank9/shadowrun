@@ -1,6 +1,7 @@
 // FUNCTION: 00a6c590
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a box shape (type 6) from its half size and radius; keeps the smallest half size as the fourth part.
 
 struct Vec4 {
     float x, y, z, w;

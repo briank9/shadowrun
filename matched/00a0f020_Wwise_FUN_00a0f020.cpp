@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 0x00a0f020
 // STATUS: MATCH
+// DOES: [Audio] Keeps a frequency between 20 and just below an upper limit (offset 0x2c).
+// NAME: Wwise::ToneGenerator_ClampFrequency_00a0f020
 
 struct Obj {
     unsigned char pad[0x2c];

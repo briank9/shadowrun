@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a switch at offset 0x88, but only while the marks at offset 0x5c are not set.
+// NAME: Wwise::Bus_SetFlag88_009b6360
 // FUNCTION: 0x009b6360
 
 struct WwiseFlag_009b6360 {

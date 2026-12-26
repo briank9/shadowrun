@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok 5.1 hkVector4Util::rotateInversePoints; hkMatrix3 user copy ctor via hkVector4 operator= -> fld/fstp copy; same header as 00a53710)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a number of vectors by the inverse of a rotation.
+// NAME: hkVector4Util_rotateInversePoints
 // hkVector4Util::rotateInversePoints (Havok 5.1 FPU), verbatim
 typedef float hkReal;
 struct hkMatrix3;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Handles a new pair of near bodies: between different islands it is kept for later, else an agent is created.
+// NAME: hkMtEntityEntityBroadPhaseListener_addCollisionPair
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };  // 0xa4dc60
 inline void* operator new(unsigned int, void* p) { return p; }
 template <class T> struct hkArray {

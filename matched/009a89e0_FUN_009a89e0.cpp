@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates a pointer that refers to the same continuation list as another one and counts the reference.
+// NAME: Wwise::ContinuationPtr_ctor_009a89e0
 struct Inner_009a89e0 { void Run(); };
 struct Holder_009a89e0 {
     Inner_009a89e0* f0;

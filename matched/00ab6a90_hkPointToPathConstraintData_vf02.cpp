@@ -1,4 +1,6 @@
 // STATUS: MATCH (return hkBool(m_a != 0 && m_b != 0))
+// DOES: [Physics] Tells whether the constraint has a path and a further value that must not be 0.
+// NAME: hkPointToPathConstraintData_isValid
 // FUNCTION: 00ab6a90
 struct hkBool {
     unsigned char m_bool;

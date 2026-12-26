@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Gives out two differences of vectors, scaled by the fourth part of one of them (use not known).
+// NAME: hkVelocityAccumulator_GetScaled_00ae0fc0
 struct V4 { float x, y, z, w; };
 struct Xf {
     char pad_0[0x40];

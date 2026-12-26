@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkBvShape loaded from a file: sets its vtables and one reference; null is allowed.
+// NAME: hkBvShape_FinishLoaded_00a6bd20
 extern char g_ref_0;
 extern char g_ref_14;
 struct T {

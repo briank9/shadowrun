@@ -1,5 +1,7 @@
 // FUNCTION: 00b20ce0
 // STATUS: MATCH
+// DOES: [Physics] Reports the lists of the search structure to the memory statistics.
+// NAME: hk3AxisSweep_calcContentStatistics
 struct hkStatisticsCollector {
     virtual void pad0() = 0;
     virtual void beginObject(const char* name, int type, const void* object) = 0;

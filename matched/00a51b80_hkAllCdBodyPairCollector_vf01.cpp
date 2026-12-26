@@ -1,5 +1,7 @@
 // FUNCTION: 00a51b80
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Adds a pair of touching bodies with their shape numbers to a list.
+// NAME: hkAllCdBodyPairCollector_addCdBodyPair
 
 struct hkCdBody {
     void* m_shape;

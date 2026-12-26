@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the stream manager, clears the global pointer to it and frees its memory if asked to.
+// NAME: Wwise::StreamMgr_DeletingDestructor_009da1c0
 extern char g_vt_f6584c[];
 extern char g_vt_f6583c[];
 extern char g_vt_f65838[];

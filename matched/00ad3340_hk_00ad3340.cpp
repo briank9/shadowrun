@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00ad3340
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constraint atom: after a constraint was worked out, blends the speeds of both bodies with the noted ones by a factor (kind 0x17).
+// NAME: hkSoftContactModifier_BlendVelocities
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;

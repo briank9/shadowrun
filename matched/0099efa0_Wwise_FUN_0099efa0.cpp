@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Containers] Returns a new place at the end of an array, or null when the room is used up.
+// NAME: AkArray_AddLastNoGrow_0099efa0
 struct Vec99efa0 {
     unsigned int cap;
     int* begin;

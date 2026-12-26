@@ -1,3 +1,5 @@
+// DOES: [Audio] Creates an empty 20-byte entry of a continuation list.
+// NAME: Wwise::ContinuationItem_ctor
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: 55.2%

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Fills a table with the objects of a list and their classes.
+// NAME: hkVersion_BuildClassTable
 struct PairList {
     int* data;
     int count;

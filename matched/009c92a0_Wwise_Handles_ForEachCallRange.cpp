@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Marks the effects of all buses and of the last mixing step as stopped, so that they start anew.
+// NAME: Wwise::LEngine_ResetAllBusEffects
 struct Sub {
     void Stop();
 };

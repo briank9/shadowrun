@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a voice for a new playing instance; when that instance has a voice already, only its next source is added.
+// NAME: Wwise::LEngine_AddVoice
 // FUNCTION: 009ca4a0
 
 struct SrcObj {

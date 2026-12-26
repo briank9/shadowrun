@@ -1,5 +1,7 @@
 // FUNCTION: 00a4ad20
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Gives the time measurement of this thread a buffer of another size; the old one is freed when it was its own.
+// NAME: hkMonitorStream_Resize_00a4ad20
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Turns off the own positioning of a sound object: gives up its path and frees the settings.
+// NAME: Wwise::Node_FreePositioning
 namespace AK {
 namespace MemoryMgr {
 int __cdecl Free(long in_poolId, void* in_pMemAddress);

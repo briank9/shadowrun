@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009ce920
 // STATUS: MATCH
+// DOES: [Audio] Switches the effect of a bus off or on and notes it, if there is an effect.
+// NAME: Wwise::Bus_SetEffectBypass
 
 struct Sub {
     void Set(unsigned char v);

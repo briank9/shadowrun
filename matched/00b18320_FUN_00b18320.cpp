@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys an agent: calls the function of its kind, takes it out of the lists of both bodies and out of the track.
+// NAME: hkAgentNnMachine_DestroyAgent
 // Havok hkAgentNnMachine_DestroyAgent-style: agent3 destroy func, unlink from both collidables' entry arrays, free entry.
 struct Entry;
 struct Collidable;

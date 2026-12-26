@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the next free corner of the polytope and clears its mark.
+// NAME: hkPolytope_NewVertex_00b397b0
 struct Elem397b0 { char pad_0[0x30]; unsigned f30; char pad_34[0xc]; };
 struct Pool397b0 {
     char pad_0[8];

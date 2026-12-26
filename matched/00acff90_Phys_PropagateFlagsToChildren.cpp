@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Splits an island whose bodies are no longer connected into several ones.
+// NAME: hkWorldOperationUtil_splitSimulationIsland
 void Buffer_GrowDoubleCopy(void* arr, int elemSize);   // 0x00a4dc60
 
 struct Entry;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Writes the shape keys from the outermost shape down to the one that was hit into a list that ends with -1.
+// NAME: hkShapeKeyPath_Collect
 // FUNCTION: 00a72010
 struct Node {
     int pad0;

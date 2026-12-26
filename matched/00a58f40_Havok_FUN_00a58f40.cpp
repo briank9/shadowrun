@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a number of 2-byte values.
+// NAME: CopyShorts_00a58f40
 // FUNCTION: 00a58f40
 void FUN_00a58f40(unsigned short* dst, unsigned short* src, int n) {
   if (n > 0) {

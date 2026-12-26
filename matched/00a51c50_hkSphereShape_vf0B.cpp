@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Returns the middle of a sphere: zero.
+// NAME: hkSphereShape_getCentre
 // hkSphereShape::vf0B: zero the output hkVector4.
 struct hkVector4 { float x, y, z, w; };
 struct hkSphereShape {

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Packs the format of sound data into two values: sample rate, channels, bits per sample, block size and two more marks.
+// NAME: Wwise::MediaFormat_Set
 struct Packed {
     int m_id;
     unsigned int m_bits;

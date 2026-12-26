@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a10d80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the silence source, frees its memory through the given allocator and clears a field.
+// NAME: Wwise::Silence_Term
 
 struct Other;
 struct Obj {

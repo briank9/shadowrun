@@ -1,5 +1,7 @@
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Shared] Copies a record field by field.
+// NAME: CopyRecord_00b1d590
 
 struct Block32_b1d590 {
     int d[8];

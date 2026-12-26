@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Fills the record with the functions for a box against a box.
+// NAME: hkBoxBoxAgent3_initAgentFunctions
 extern char g_af3380_v0, g_af3380_v4, g_af3380_v8, g_af3380_vc, g_af3380_v10, g_af3380_v14, g_af3380_v28;
 struct Obj3380 {
     void* p0; void* p4; void* p8; void* pc; void* p10; void* p14;

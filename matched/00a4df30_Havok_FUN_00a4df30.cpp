@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Text] Compares at most a number of characters of two texts without regard to capitals.
+// NAME: hkString_strNcasecmp_00a4df30
 inline char Lower(char c) {
     if (c >= 65 && c <= 90) return c + 32;
     return c;

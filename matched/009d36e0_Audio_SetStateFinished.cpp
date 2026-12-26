@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Marks a source as paused (state 3) and tells its playing instance, the first time.
+// NAME: Wwise::VoiceSource_NotifyPaused
 struct Sub { int Finish(); };
 struct S {
     int f_0;

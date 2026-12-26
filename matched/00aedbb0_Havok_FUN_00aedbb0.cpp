@@ -3,6 +3,8 @@
 // NOTE: 24-bit reads of the left child and the first one of cases 0x29-0x2b go through the inline helper R24 (ecx/edx order); leftOff also holds the high split byte (stack slot order)
 // NOTE: no-code knobs: J_, the unused 'const float& zN' references in testR, identical test and lsq copies per call site
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the commands of a Mopp tree with a ball, second kind of search: makes the boxes smaller, tests them and collects the triangles inside.
+// NAME: hkMoppSphere_queryRecursiveTopological_00aedbb0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;

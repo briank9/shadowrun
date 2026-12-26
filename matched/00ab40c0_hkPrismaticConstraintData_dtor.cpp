@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the data of a sliding constraint and gives its motor back.
+// NAME: hkPrismaticConstraintData_dtor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes three values on to another function of the shape (the source holds only this call).
+// NAME: hkConvexVerticesShape_CallHelper_00a68830
 // Havok_FUN_00a68830 (00a68830)
 struct Elem { char pad[0x30]; };
 struct hkArray {

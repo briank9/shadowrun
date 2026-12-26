@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E04)
+// DOES: [Shared] Copies a record field by field.
+// NAME: CopyRecord_00b2a090
 // user copy ctor copying 7 field(s) member by member in the init list (x87 fld/fstp for float/double).
 struct S {
     int f_0;

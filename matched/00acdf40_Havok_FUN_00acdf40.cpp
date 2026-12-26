@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// DOES: [Physics] Joins small or special groups of a split island to the first one.
+// NAME: hkIslandSplit_JoinSlowGroups_00acdf40
 // Havok island splitting: every group of the union-find that holds an entity with a deactivation class <= 5 is
 // folded into group 0, all other groups get a new index of their own; then the groups are merged with that map.
 // Static helper of its .cpp file: the dummy caller at the end is needed, an external function allocates differently.

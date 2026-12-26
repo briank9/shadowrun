@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00aa10a0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkWorldCinfo: sets the speed below which contacts count as resting to the largest number.
+// NAME: hkVersion_WorldCinfo_RestingVelocity_00aa10a0
 extern float g_val_aa10a0;
 struct Iter_aa10a0 {
   int a, b;

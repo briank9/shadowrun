@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Builds the data for calling an agent.
+// NAME: hkAgentData_Build_00b177c0
 struct Pose { float v[16]; };
 void Pose_Interp(const void* in, float t, Pose* out);
 struct Two { int a, b; };

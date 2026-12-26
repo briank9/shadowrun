@@ -3,6 +3,8 @@
 // NOTE: the 24-bit reads of the left child and of cases 0x29-0x2b go through the inline helper R24; written out in place they swap ecx/edx
 // NOTE: J_ on local.m_offset is a no-code knob taken from 00aeb6e0; the identical test and lsq copies per call site only steer the x87 operand order
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the commands of a Mopp tree with a ball: makes the boxes smaller, tests them and collects the triangles inside.
+// NAME: hkMoppSphere_queryRecursive
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;

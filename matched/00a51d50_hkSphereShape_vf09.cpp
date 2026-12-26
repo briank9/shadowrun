@@ -1,6 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00a51d50
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Physics] Gives out the one sphere of the shape: middle zero and its radius.
+// NAME: hkSphereShape_getCollisionSpheres
 struct __declspec(align(16)) Mat {
     float m[12];
 };

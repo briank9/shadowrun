@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the sound thread to end, waits up to 10 seconds for it and closes its handles.
+// NAME: Wwise::AudioThread_Stop
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives a phantom another shape: takes it out of the search structure, changes the shape and enters it again; while the world is locked the order is kept for later.
+// NAME: hkShapePhantom_setShape
 // Havok hkpShapePhantom::setShape-style virtual (slot 2): queues a SetWorldObjectShape operation when
 // the world's critical operations are locked, otherwise swaps the collidable's shape under the lock.
 struct hkpShape {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Work for a thread of the simulation: moves the bodies of an island by a step (StIntMotion).
+// NAME: hkMt_IntegrateMotionJob
 // FUNCTION: 00ada6c0
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

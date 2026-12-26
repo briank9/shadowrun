@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of an empty constraint with a priority.
+// NAME: hkConstraintInstance_ctorPriority
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;

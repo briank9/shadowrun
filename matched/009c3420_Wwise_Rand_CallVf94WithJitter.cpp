@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the LFE volume of a sound for one game object, with the random part, the curve and the fade time of the action.
+// NAME: Wwise::ActionSetLFE_ExecuteOnObject
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 

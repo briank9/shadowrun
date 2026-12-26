@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Looks for the main containers in a list of objects and fills in the missing classes of their entries.
+// NAME: hkVersion_FixRootContainers_00aa07e0
 struct Cls; extern const Cls g_f2f480;
 struct Obj { const Cls* getClass() const; };
 struct E { int id; Obj* o; };

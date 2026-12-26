@@ -1,5 +1,7 @@
 // STATUS: MATCH (4-byte mask struct returned via hidden pointer)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Compares two vectors part by part and gives out a bit for each smaller part.
+// NAME: hkVector4_compareLess4_00b01a90
 // FUNCTION: 00b01a90
 struct Mask4 { unsigned m; };
 struct Vec4 {

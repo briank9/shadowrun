@@ -1,6 +1,7 @@
 // FUNCTION: 0x0098b8d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Orders the sound engine to forget all game objects (order type 6 with the number -1).
 
 struct Msg {
     unsigned short f0;

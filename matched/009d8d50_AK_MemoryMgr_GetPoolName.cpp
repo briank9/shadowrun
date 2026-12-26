@@ -2,6 +2,7 @@
 // FUNCTION: 0x009d8d50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the name of a memory pool, or null when the pool is not in use.
 
 struct Pool {
     int active;

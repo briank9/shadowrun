@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports an array with 2-byte entries to the memory statistics, but only when it owns its memory.
+// NAME: hkStatistics_AddArrayOfShorts_00b26290
 struct Unl6894_C3 {
     int x;
     int y;

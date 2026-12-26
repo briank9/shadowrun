@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Simple way to find the direction in which two convex shapes overlap least: tries six fixed directions.
+// NAME: hkPenetration_calcSimple_00b3b620
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

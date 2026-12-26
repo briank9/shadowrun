@@ -1,5 +1,7 @@
 // STATUS: MATCH (ternary d == 0.0f)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Stores start and end time, the length between them and 1 divided by it.
+// NAME: hkStepInfo_ctor_00aaafc0
 struct Span4 {
   float x, y, z, w;
   void Init(float a, float b);

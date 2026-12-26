@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (51/51 bytes) agent=g7
 // FUNCTION: 0x00a80e40
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Ends the agent: takes its contact point back from the contact manager and destroys itself.
+// NAME: hkSphereSphereAgent_cleanup
 struct Manager_a80e40 {
     virtual void v0();
     virtual void v1();

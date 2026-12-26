@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that limits the angle around one axis.
+// NAME: hkVersion_SetAngLimit
 // Havok versioning helper: sets "type" to TYPE_ANG_LIMIT (cached), "isEnabled", "limitAxis", "minAngle",
 // "maxAngle" and "angularLimitsTauFactor". Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

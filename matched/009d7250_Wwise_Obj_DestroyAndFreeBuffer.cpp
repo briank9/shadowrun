@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a source for ADPCM sound from a file: frees its buffer, closes its stream and frees its memory if asked to.
+// NAME: Wwise::SourceStreamADPCM_DeletingDestructor
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one reference to a layer less; at zero it is taken out of the table and destroyed. Returns the number of references left.
+// NAME: Wwise::Layer_Release_009c0b30
 // FUNCTION: 009c0b30
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

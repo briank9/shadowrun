@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a step of a voice and frees its memory if asked to.
+// NAME: Wwise::ConvertNode_DeletingDestructor
 void FreeObj(void* p, unsigned int sz);
 struct Inner {
     ~Inner();

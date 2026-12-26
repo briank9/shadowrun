@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls the function for a changed filter of the agent of a pair, when its kind has one.
+// NAME: hkAgentNnMachine_UpdateFilterOfAgent
 struct Pair {
     unsigned char type;
     unsigned char index;

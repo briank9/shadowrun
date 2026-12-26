@@ -1,3 +1,5 @@
+// DOES: [Runtime] Throws a COM error with a result code and its error information.
+// NAME: _com_raise_error
 // FUNCTION: 0098a500
 struct ComErr {
     virtual void v0();

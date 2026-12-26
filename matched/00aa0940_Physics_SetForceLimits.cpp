@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkPositionConstraintMotor: the old largest force also gives the smallest one, with the opposite sign.
+// NAME: hkVersion_PositionMotor_Forces
 // Havok versioning helper: new minForce = -old maxForce, new maxForce = old maxForce.
 struct hkVariant { void* obj; const void* klass; };
 struct hkBool { char v; operator bool() const { return v != 0; } };

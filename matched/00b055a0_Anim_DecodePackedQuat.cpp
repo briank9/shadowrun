@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Compares the present rotation between two boxes with a packed stored one, to see whether the stored contact points may stay.
+// NAME: hkBoxBoxManifold_checkRotation_00b055a0
 struct hkBool {
   char m_bool;
   hkBool(bool b) { m_bool = (char)b; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00aadca0)
+// DOES: [Physics] Creates an empty hkAabbPhantom on the stack and returns its vtable, for the class table.
+// NAME: hkAabbPhantom_GetVtable_00ac12a0
 // FUNCTION: 00ac12a0
 extern int g_class_00ac12a0;
 struct Tag { int v; Tag(int x) : v(x) {} };

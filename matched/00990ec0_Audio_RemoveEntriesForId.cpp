@@ -1,6 +1,8 @@
 // FUNCTION: 00990ec0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all waiting and paused actions with a given playing id and tells the monitor.
+// NAME: Wwise::AudioMgr_RemoveActionsOfPlayingId
 
 namespace AK {
 namespace MemoryMgr {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the size of a shape from its box and the largest distance of the box from its middle.
+// NAME: hkRigidBody_ComputeExtents
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

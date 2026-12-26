@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes one point of the sound path (place and time), under the lock of the 3D settings; returns 0x1f for a point that does not exist.
+// NAME: Wwise::Positioning_SetPathPoint
 // FUNCTION: 0x009c6d60
 
 extern "C" {

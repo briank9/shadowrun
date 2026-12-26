@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads settings of a sound object from bank data: two 2-byte values, the play limit and several switches.
+// NAME: Wwise::Node_ReadPlaybackSettings
 // FUNCTION: 0x009b7a60
 
 template<class T>

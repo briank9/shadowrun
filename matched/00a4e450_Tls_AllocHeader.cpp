@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Gets memory for a text object: a head with length, room (at least 51 characters) and count of further owners, then the characters.
+// NAME: hkString_AllocData
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tlsIdx_a4e450;
 

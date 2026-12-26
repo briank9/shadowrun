@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Copies the first byte of every entry of an array member to the entries of another one, whose entries may differ in size.
+// NAME: hkVersion_CopyByteOfArray_00a98ca0
 struct Info { int getStride() const; }; struct Arr { char* data; int size; };
 struct Obj { const Info* getInfo() const; Arr* getArr(); };
 // FUNCTION: 00a98ca0 ?Copy@@YAXAAUObj@@0@Z

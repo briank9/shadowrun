@@ -1,5 +1,7 @@
 // FUNCTION: 00990150
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the sound monitor what happens to an action (delayed, paused, stopped and so on), with the data of the action.
+// NAME: Wwise::Monitor_NotifyAction
 // COMPILER: 1310
 
 struct Args9 {

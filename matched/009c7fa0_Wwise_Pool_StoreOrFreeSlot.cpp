@@ -1,6 +1,8 @@
 // FUNCTION: 0x009c7fa0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a buffer back: keeps one for each size for later use, else frees it.
+// NAME: Wwise::LEngine_ReleaseBuffer
 
 extern void* g_slots[];
 extern int g_pool;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /arch:SSE2
+// DOES: [Audio] Creates a silence source with memory from the given allocator, or returns null.
+// NAME: Wwise::Silence_Create_00a11170
 extern char g_vt_a11170[];
 struct Pool11170 { virtual void* Alloc(int n); };
 struct Ob11170 { void* vt; int m4; int m8; float f0c; unsigned short w10; unsigned short w12; float f14; int m18; int m1c; };

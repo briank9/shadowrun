@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the entry of an agent for two convex shapes: starts the stored nearest corners (a triangle has a shorter way) and an empty list of points.
+// NAME: hkPredGskAgent3_create
 // FUNCTION: 0x00af43f0
 struct Shape { char pad[0xc]; int type; };
 struct Body { Shape* shape; };

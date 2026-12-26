@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Runs a step of the simulation and stores the result when it was not a success (the source is a piece of the function).
 // NAME: Havok::hk_00b19cd0
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

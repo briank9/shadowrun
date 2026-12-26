@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Destroys a path with its lists of points and lengths.
+// NAME: hkLinearParametricCurve_dtor
 struct hkThreadMemory {
     void __thiscall deallocateChunk(void* p, int nbytes, int type);
 };

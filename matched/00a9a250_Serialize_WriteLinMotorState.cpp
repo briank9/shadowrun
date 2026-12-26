@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom for a motor along one axis.
+// NAME: hkVersion_SetLinMotor
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN_MOTOR (cached), then isEnabled,
 // motorAxis, two offsets, targetPosition and the motor pointer. Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

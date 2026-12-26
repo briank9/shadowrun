@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds a sound object by its id and makes it a child of this one, if that is allowed; else returns why not.
+// NAME: Wwise::ParentNode_AddChildById
 // FUNCTION: 009b4740
 
 struct HostObj;

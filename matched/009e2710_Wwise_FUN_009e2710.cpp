@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the settings of the reverb effect as a copy of others, with a lock of its own.
+// NAME: Wwise::ReverbParams_CopyCtor_009e2710
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 struct Base {
     virtual void v0();

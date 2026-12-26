@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Updates the search structure and the contacts of a number of bodies with a step of its own.
+// NAME: hkSimulation_reintegrateBroadPhaseAndCollide
 __declspec(align(16)) struct Vec4 {
     int x, y, z, w;
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the normal, sign and reference point for a face of the second box.
+// NAME: hkBoxBoxCollisionDetection_calcFaceInfoB_00b04c30
 // Sister of 00b04a40 (Constraint_UpdateLimits): column instead of row, plane normal at +0, local point at +0x10.
 typedef float hkReal;
 struct hkSimdReal { hkReal r; __forceinline hkSimdReal(hkReal v) : r(v) {} __forceinline operator hkReal() const { return r; } };

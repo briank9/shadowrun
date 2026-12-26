@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: J_ (x ? x : x) on the inner loop count is a no-code knob that keeps the n > 0 test of the inner loop.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks a convex hull: all points lie inside and every edge belongs to exactly two triangles.
+// NAME: hkGeomHull_IsValid
 struct hkBool {
     char m_bool;
     __forceinline hkBool() {}

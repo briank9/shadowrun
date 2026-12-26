@@ -1,6 +1,8 @@
 // FUNCTION: 00999110
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the general settings from a bank: the volume limit, the groups of sound states with their fade times, and the switches that follow a game parameter.
+// NAME: Wwise::BankMgr_ReadGlobalSettings
 
 #include <math.h>
 

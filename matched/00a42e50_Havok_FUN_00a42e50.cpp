@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the vtable of the movement data of an animation after loading and marks it as referenced once.
+// NAME: hkDefaultAnimatedReferenceFrame_ctorFinish_00a42e50
 extern char g_ref_0_0;
 struct S {
     void* f_0;

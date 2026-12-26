@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a68ad0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Returns how far the moved shape reaches in a direction.
+// NAME: hkConvexTranslateShape_getMaximumProjection
 struct hkShape_a68ad0 {
   virtual void v0();
   virtual void v1();

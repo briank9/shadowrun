@@ -1,5 +1,7 @@
 // FUNCTION: 00b1ac40
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Sets a number of bodies back to the time of a hit and lists those that were not listed yet.
+// NAME: hkToiSolver_BackstepBodies
 
 extern void hkArrayUtil_reserveMore(void* arr, int elemSize);
 

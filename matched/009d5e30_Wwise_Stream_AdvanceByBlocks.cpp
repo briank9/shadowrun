@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the place in an ADPCM sound forward by whole blocks without playing, with loops; gives out how many samples were skipped.
+// NAME: Wwise::SourceADPCM_SkipFrames
 // FUNCTION: 009d5e30
 
 namespace Wwise {

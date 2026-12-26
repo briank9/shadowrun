@@ -1,6 +1,8 @@
 // FUNCTION: 0x009d0b00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect of the main bus off or on and notes it, if there is an effect.
+// NAME: Wwise::FinalMix_SetEffectBypass
 
 struct Child {
     void SetFlag(unsigned char b);

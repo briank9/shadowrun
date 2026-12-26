@@ -2,6 +2,8 @@
 // COMPILER: RTM
 // FILLER: _ReadWriteBarrier() is a no-code knob: it keeps the cases of the switch apart.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Goes through all atoms in front of a constraint that change it and collects their marks and sizes.
+// NAME: hkConstraintAtom_CollectModifierInfo
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Ctx { int pad0; int cost; };

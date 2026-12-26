@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns a buffer of the given number of 4096-byte pages: the one kept from before or a new one.
+// NAME: Wwise::LEngine_GetBuffer
 extern long g_poolId;
 extern void* g_pages[];
 namespace AK { namespace MemoryMgr {

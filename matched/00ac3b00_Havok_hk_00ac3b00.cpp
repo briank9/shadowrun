@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Calls a function for every agent of a body that has contact points.
+// NAME: hkEntity_ForEachContactAgent
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long i);
 extern unsigned long g_tls;
 struct Mem { void Free(void* p, int n, int k); };

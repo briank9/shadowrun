@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: no-code joins J_(x) = x ? x : x in readU24 fix the eax/edx order of the 24-bit reads in opcode 0x29-0x2b
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Goes through the commands of a Mopp tree with a turned box and stops at the first triangle inside.
+// NAME: hkMoppEarlyExitObb_queryRecursive
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

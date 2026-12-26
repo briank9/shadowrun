@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Reflection] Returns the address of the member that an access points to (the first value of the object); only passes the call on.
+// NAME: hkClassMemberAccessor_GetAddress_00a987f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

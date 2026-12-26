@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters a constraint in an island and joins the islands of its two bodies when they differ.
+// NAME: hkWorld_AddConstraintToIsland
 struct Entity;
 struct hkArrayBase;
 void hkArray_reserveMore(hkArrayBase* a, int elemSize);

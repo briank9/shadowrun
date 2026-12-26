@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the box around the shape at a transform from its stored middle and half size.
+// NAME: hkMoppEmbeddedShape_getAabb
 // FUNCTION: 00a60780
 extern "C" void __cdecl hkMopp_vf06_helper(void* a1, void* p20, void* p30, float a2, void* a3);
 struct hkMoppEmbeddedShape {

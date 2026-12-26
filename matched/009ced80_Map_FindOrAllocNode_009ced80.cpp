@@ -1,6 +1,8 @@
 // FUNCTION: 0x009ced80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one more running copy of a plug-in (global list 0x1106ddc).
+// NAME: Wwise::PluginStats_CountUp
 
 struct Value {
     int pad[6];

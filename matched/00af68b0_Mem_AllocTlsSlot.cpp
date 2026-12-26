@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty track of agents: one block of memory with an end mark.
+// NAME: hkAgent1nMachine_Create
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00aa2810
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Wavelet transform of a row of numbers: splits it in two halves again and again and applies the two steps to them.
+// NAME: Wavelet_Transform
 extern void __cdecl hk_00aa1e60(float* dst, float* src, unsigned int n);
 extern void __cdecl hk_00aa1bc0(float c, float* a, float* b, unsigned int n);
 extern void __cdecl hk_00aa1c90(float c, float* a, float* b, unsigned int n);

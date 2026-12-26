@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears the marks of all triangles and corners of a polytope.
+// NAME: hkPolytope_ClearMarks
 struct Arrays {
   char pad_0[8];
   int n8;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes back a request that has not started yet.
+// NAME: Wwise::StdStream_Cancel_009dc0a0
 extern "C" __declspec(dllimport) void __stdcall Wx_Lock(void* p);
 extern "C" __declspec(dllimport) void __stdcall Wx_Unlock(void* p);
 struct Wx {

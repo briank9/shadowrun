@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a hkNullContactMgrFactory and frees its memory if asked to.
+// NAME: hkNullContactMgrFactory_DeletingDestructor_00aab1a0
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

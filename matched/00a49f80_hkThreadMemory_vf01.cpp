@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gives an aligned block back: reads size, class and shift from the 16 bytes in front of it.
 struct H { unsigned magic; int size, align, off; };
 void __stdcall Fr(void* p, int n, int al);
 struct M { void Fr2(void* p, int n, int al); void F(void* p); };

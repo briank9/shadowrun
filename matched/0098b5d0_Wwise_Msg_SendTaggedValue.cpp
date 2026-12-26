@@ -1,6 +1,7 @@
 // FUNCTION: 0x0098b5d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts an order of type 16 with one value into the queue of the sound engine.
 
 struct Msg {
     unsigned short f0;

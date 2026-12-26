@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a part of a voice (184 bytes) and frees its memory if asked to.
+// NAME: Wwise::VoiceMix_DeletingDestructor
 void FreeSized(void* p, unsigned int sz);
 extern void* g_vtbl;
 struct Sub { void Dtor(); };

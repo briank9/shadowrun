@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Transforms a point backwards by position, rotation as a quaternion, and scale.
+// NAME: hkVector4_setTransformedInversePosQs_00b3c430
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

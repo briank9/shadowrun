@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Completes a hkStorageSampledHeightFieldShape loaded from a file: sets its vtable, type and one reference; null is allowed.
+// NAME: hkStorageSampledHeightFieldShape_FinishLoaded
 extern char g_ref_0;
 struct T {
     void* f_0;

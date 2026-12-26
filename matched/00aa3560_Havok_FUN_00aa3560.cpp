@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Animation] Packs a row of numbers: the first ones as full 4-byte values, the others with a few bits each between the smallest and the largest.
+// NAME: Quantization_PackFloats
 typedef float hkReal; typedef unsigned char hkUint8; typedef unsigned int hkUint32;
 template<class T> __forceinline T hkMin2(T a, T b) { return a < b ? a : b; }
 struct FloatPacker {

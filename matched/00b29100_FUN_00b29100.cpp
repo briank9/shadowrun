@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds both ends of the edge between two planes, cut by all other planes.
+// NAME: hkGeometryUtil_FindEdgeEndpoints
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     void setSubMul4(const hkVector4& a, const hkVector4& b, float s) {

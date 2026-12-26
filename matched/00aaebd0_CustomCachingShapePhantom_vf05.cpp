@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the box around the phantom, with half of the tolerance of the world.
+// NAME: hkShapePhantom_calcAabb
 struct IObj {
     virtual void v0(void);
     virtual void v1(void);

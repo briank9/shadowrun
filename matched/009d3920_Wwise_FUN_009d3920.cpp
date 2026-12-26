@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Gives the vector unit of the processor its stored way of rounding back.
+// NAME: Cpu_RestoreRounding_009d3920
 #include <xmmintrin.h>
 extern unsigned int g_roundMode;
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a setting of the effect on this bus, or on the main bus, follow a game parameter.
+// NAME: Wwise::Bus_RegisterEffectParam_009b3e10
 // FUNCTION: 0x009b3e10
 
 extern void __cdecl FreeDefault_009b3e10(void*);

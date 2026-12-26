@@ -3,6 +3,7 @@
 // SIZE: 125
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Network] Starts the network functions of Windows once and reports an error.
 
 #include <windows.h>
 

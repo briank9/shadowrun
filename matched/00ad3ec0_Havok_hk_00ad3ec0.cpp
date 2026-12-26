@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells whether the solver buffers have room for the data of a number of constraints.
+// NAME: hkSolver_HasRoomForConstraints
 struct hkBool {
     char m_bool;
     __forceinline hkBool(bool b) : m_bool(b) {}

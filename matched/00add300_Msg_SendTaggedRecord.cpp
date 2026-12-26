@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Puts further orders in the queue after an island was solved.
+// NAME: hkJobQueueUtils_AddExportJobs
 struct Src {
     short s0;
     short s2;

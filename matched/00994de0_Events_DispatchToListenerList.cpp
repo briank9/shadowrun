@@ -1,5 +1,7 @@
 // FUNCTION: 00994de0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the program that a marker in a sound was reached (callback kind 2) and informs the monitor.
+// NAME: Wwise::PlayingMgr_NotifyMarker
 // COMPILER: 1310
 
 struct Arg {

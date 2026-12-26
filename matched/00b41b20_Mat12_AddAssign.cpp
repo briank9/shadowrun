@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Adds a matrix to another.
+// NAME: hkMatrix3_add
 struct Row {
     float x, y, z, w;
     void Add(const Row &v) {

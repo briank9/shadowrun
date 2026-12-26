@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009aa720
 // STATUS: MATCH
+// DOES: [Audio] Destroys the base part of a sound object (sets the vtable 0x00f63530).
+// NAME: Wwise::SoundObject_dtor_009aa720
 
 struct Base {
     virtual ~Base();

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Sets the bit with the given number in a list of bits.
 struct S {
     char pad[0x30];
     unsigned char* buf;

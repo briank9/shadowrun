@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Creates an empty hkMalleableConstraintData on the stack and returns its vtable, for the class table.
+// NAME: hkMalleableConstraintData_GetVtable_00ab8ff0
 struct RefBase {
     unsigned short flags;
     unsigned short ref;

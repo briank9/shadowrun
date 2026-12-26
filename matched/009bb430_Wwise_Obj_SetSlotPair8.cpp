@@ -1,6 +1,8 @@
 // STATUS: MATCH (early return >= 8)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores how much something blocks the sound of a game object for one of 8 listeners (two values).
+// NAME: Wwise::GameObject_SetObstruction
 struct Obj {
     char pad[0x90];
     float a[8];

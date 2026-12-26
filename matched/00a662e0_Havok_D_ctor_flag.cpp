@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /QIfist
+// DOES: [Physics] Constructor of a hkCylinderShape (type 4) loaded from a file; works out once how numbers are rounded to whole ones.
+// NAME: hkCylinderShape_ctorFinish
 extern float g_eps;
 static __declspec(noinline) float FindFirstRoundedStep() {
   float x = 0.0f; int r;

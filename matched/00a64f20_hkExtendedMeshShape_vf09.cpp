@@ -1,5 +1,7 @@
 // FUNCTION: 00a64f20
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Adds a part made of shapes to an extended mesh: copies its list and takes a reference to each shape.
+// NAME: hkExtendedMeshShape_addShapesSubpart
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

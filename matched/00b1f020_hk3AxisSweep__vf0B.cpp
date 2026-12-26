@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b1f020
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT /fp:precise
 // STATUS: MATCH
+// DOES: [Physics] Returns the lower corner and the size of the space that the search structure covers.
+// NAME: hk3AxisSweep_getExtents_00b1f020
 
 struct Vec4 {
     float x, y, z, w;

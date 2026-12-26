@@ -1,6 +1,8 @@
 // STATUS: MATCH hkQuaternion::estimateAngleTo, real Havok 5.1 FPU source (angleOut.add4(angleOut) = the fadd st0,st doubling)
 // FUNCTION: 00b44ad0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// DOES: [Math] Works out nearly the turning that leads from one rotation to another.
+// NAME: hkQuaternion_estimateAngleTo
 // 00b44ad0  Havok::hk_00b44ad0
 // SIZE: 337
 typedef float hkReal;

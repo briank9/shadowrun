@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Works out the numbers of the low-pass filter for a setting from 0 to 100; at nearly 0 the filter is left out.
+// NAME: Wwise::LowPass_ComputeCoefficients
 // FUNCTION: 0x009d48f0
 
 #include <math.h>

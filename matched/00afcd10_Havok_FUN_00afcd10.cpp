@@ -1,5 +1,7 @@
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Math] Finds the largest of three numbers; gives out its place and a bit for it.
+// NAME: MaxAxis3_00afcd10
 // FUNCTION: 00afcd10 ?Pick@@YAIPBMPAH@Z
 static __declspec(noinline) unsigned Pick(const float* v, int* out) {
   int idx; unsigned bit;

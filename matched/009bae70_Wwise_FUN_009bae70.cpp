@@ -1,6 +1,8 @@
 // FUNCTION: 009bae70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the sound state that counts now for a sound object: its own settings for the present state of the group or the common ones; null when there are none.
+// NAME: Wwise::Node_GetState_009bae70
 struct Val { void* pObj; unsigned int f4; unsigned char f8; };
 struct Entry { unsigned int key; Val item; };
 struct Mgr { void* Get(unsigned int id); };

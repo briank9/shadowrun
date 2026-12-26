@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies an order and adds the island it belongs to; nothing is left in the queue.
+// NAME: hkIntegrateJob_popIsland_00add970
 struct Tbl_add970 { int* p; };
 struct Big_add970 {
     int d[32];

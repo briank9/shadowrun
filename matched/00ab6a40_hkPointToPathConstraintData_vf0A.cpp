@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the solver how much data the constraint needs: 0x180 bytes.
+// NAME: hkPointToPathConstraintData_getConstraintInfo
 struct Info_ab6a40 {
     int f0; int f4; int f8; int fC; void* f10; int f14;
 };

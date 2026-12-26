@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00a99f80)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Fills a constraint atom that limits the movement along one axis.
+// NAME: hkVersion_SetLinLimit
 // Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN_SOFT (cached), its "axisIndex" byte
 // and two real members (tau, damping). Static function: the variant comes in esi.
 struct hkVariant { void* obj; const void* klass; };

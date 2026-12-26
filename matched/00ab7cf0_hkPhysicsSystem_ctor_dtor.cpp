@@ -3,6 +3,7 @@
 // NAME: hkPhysicsSystem::ctor_dtor
 // SIZE: 1162
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a copy of a physics system with copies of all bodies, phantoms, constraints and actions, connected to each other as before.
 // hkPhysicsSystem::clone (stock Havok).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls_0195b754;

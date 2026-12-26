@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns a 2-bit state of the island of a body, or 0 without an island (Probably: whether it is asleep).
+// NAME: hkEntity_isDeactivated_00ac23d0
 struct PhaseSub {
   char pad_0[0x28];
   unsigned char bits;   // +0x28

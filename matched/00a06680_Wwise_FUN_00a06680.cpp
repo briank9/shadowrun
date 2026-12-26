@@ -1,5 +1,7 @@
 // FUNCTION: 00a06680
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Runs the room reverb effect: takes over two changed settings, then calls the chosen function, with the processor set to treat extremely small numbers as zero.
+// NAME: Wwise::RoomReverb_Execute_00a06680
 // COMPILER: 1310
 
 #include <xmmintrin.h>

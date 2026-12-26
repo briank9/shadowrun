@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Last stage of an island for several threads: puts new islands from a split into the world, updates the sums and frees the working block.
+// NAME: hkIntegrateJob_popFinish
 #include <windows.h>
 extern DWORD DAT_0195b754;
 void Buffer_GrowDoubleCopy(void* arr, int elemSize);

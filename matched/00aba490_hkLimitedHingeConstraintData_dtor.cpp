@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys the data of a limited hinge and gives its motor back.
+// NAME: hkLimitedHingeConstraintData_dtor
 
 struct hkBaseObject {
     virtual ~hkBaseObject() {}

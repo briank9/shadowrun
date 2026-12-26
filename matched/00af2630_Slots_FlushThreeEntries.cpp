@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives all contact points of a capsule/triangle agent back to the contact manager.
+// NAME: hkCapsuleTriangleAgent3_cleanup
 typedef void (__thiscall *VFn)(void* self, unsigned short a, int b);
 
 // FUNCTION: 00af2630

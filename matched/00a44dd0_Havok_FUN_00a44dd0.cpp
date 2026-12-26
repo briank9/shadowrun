@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Clears three bits (0x1c) in the marks of all bones.
+// NAME: BoneFlags_ClearMarks_00a44dd0
 // FUNCTION: 00a44dd0
 struct Pool5336 {
     char pad_0[0x1c];

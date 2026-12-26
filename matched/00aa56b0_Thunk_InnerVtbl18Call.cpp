@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Has a pair of values worked out at the present time with an empty time step (Probably: refreshes the collision agents of a pair).
+// NAME: hkWorld_UpdateActionOfPair
 struct __declspec(align(16)) Step {
     float start, end, delta, inverse;
     Step(float a, float b) : start(a), end(b), delta(b - a)

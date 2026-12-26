@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Copies points to a list of vectors when needed and builds their convex hull.
+// NAME: hkGeometryUtil_BuildHull
 // Havok: repack strided vertices into a 16-byte hkVector4 array (unless already aligned 16-stride), then submit.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

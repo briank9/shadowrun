@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Frees the memory of one section of a loaded Havok file.
+// NAME: hkBinaryPackfileReader_unloadSection
 struct Elem;
 struct Heap { void RemoveAndFreePtr(Elem* p); };   // thiscall, callee pops 4
 struct ArrayObj {

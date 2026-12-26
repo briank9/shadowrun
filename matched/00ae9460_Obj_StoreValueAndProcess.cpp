@@ -1,3 +1,5 @@
+// DOES: [Physics] Keeps the place for the results and collects all triangles of a Mopp tree.
+// NAME: hkMoppFindAll_Run
 // FUNCTION: 00ae9460
 struct Pair { int a, b; };
 struct Src {

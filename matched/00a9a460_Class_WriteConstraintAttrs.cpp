@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Fills a constraint atom for turning with two axis values.
+// NAME: hkVersion_SetAngOneConstrainedAxis_00a9a460
 struct Key { int a; int b; };
 struct Data { short* Short(int i); char* Char(int i); };
 struct Res2 { void Find(); };

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the speed of the high-resolution clock, keeps it as ticks per millisecond and clears the time measurement values.
+// NAME: Wwise::Timer_InitFrequency
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* lpFrequency);
 
 namespace Wwise {

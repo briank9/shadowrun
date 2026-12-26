@@ -2,6 +2,8 @@
 // ADDRESS: 0x009a7cf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Puts a node into a hash table with 31 lists.
+// NAME: AkHashList_InsertNode_009a7cf0
 
 struct Node {
     int pad[2];

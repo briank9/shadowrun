@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // NAME: hkSimulation::vf03
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Moves all bodies of the active islands by a time step; stops with a mark when the solver would need more memory than there is.
 // hkpSimulation::integrate(hkReal physicsDeltaTime) (Havok 4.5)
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

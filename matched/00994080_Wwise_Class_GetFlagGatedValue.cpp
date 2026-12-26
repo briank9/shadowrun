@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps b in its register.
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts a value through one of the 2 by 2 environment curves; gives a fixed default when that curve is off.
+// NAME: Wwise::Environment_ConvertDistance
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens DirectSound for a window, creates the primary buffer and checks what the sound card can do.
+// NAME: Wwise::SinkDirectSound_Init
 // FUNCTION: 009d23d0
 
 #include <string.h>

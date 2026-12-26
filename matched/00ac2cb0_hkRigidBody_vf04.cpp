@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%)
 // FUNCTION: 0x00ac2cb0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Frees the memory of all lists of a body that are empty.
+// NAME: hkEntity_deallocateInternalArrays
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIdx; // 0x195b754

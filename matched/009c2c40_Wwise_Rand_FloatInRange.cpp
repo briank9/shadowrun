@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a base value plus a random number between two limits.
+// NAME: Wwise::RandomizedFloat_Get
 extern "C" __declspec(dllimport) int __cdecl rand();
 
 struct Range {

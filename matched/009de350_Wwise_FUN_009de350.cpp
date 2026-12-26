@@ -1,6 +1,8 @@
 // STATUS: MATCH (unsigned end-begin > 1)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes an array entry by putting the last one in its place.
+// NAME: AkArray_EraseSwap_009de350
 struct Vec {
     int f0;
     int* begin;

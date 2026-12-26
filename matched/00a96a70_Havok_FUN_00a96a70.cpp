@@ -1,6 +1,8 @@
 // FUNCTION: 00a96a70
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] For loading older Havok files, class hkbBlenderGenerator: puts two former yes/no values into bits of one flags value.
+// NAME: hkVersion_BlenderGenerator_Flags
 
 struct TypeInfo;
 extern TypeInfo g_tiOut, g_tiIn1, g_tiIn2;

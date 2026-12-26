@@ -3,6 +3,7 @@
 // SIZE: 126
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Math] Turns a vector by a rotation matrix (one of the forms: forwards or backwards).
 
 struct hkVector4 {
     float x, y, z, w;

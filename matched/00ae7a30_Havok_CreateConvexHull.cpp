@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the convex hull of a set of points as triangles and as planes, with time measurement.
+// NAME: hkGeometryUtil_createConvexGeometry
 // hkGeometryUtility::createConvexGeometry: timer list "CreateConvex"/"Hull", build hull, "planes" split, tolerances, end.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

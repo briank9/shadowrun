@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts all children of a layer container with the same values; stops at the first failure.
+// NAME: Wwise::LayerCntr_Play_009b2000
 // FUNCTION: 009b2000
 struct Child {
     virtual void v00();

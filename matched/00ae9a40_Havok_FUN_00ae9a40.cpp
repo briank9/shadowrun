@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Transforms a point by a matrix with position.
+// NAME: hkVector4_setTransformedPos4_00ae9a40
 // Havok x87 hkVector4::_setMul3 with translation column (affine transform)
 typedef float hkReal;
 struct hkVector4 {

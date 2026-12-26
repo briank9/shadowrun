@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Removes all equal entries from a range of 4-byte values.
+// NAME: stl_remove_00af7670
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

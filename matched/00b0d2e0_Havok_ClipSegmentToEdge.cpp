@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out a contact point between a corner and an edge.
+// NAME: hkGskManifold_CalcPointEdge_00b0d2e0
 __forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {

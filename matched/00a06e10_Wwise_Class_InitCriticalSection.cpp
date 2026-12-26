@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a copy of the settings of the room reverb effect, with a lock of its own.
+// NAME: Wwise::RoomReverbParams_Clone
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCS);
 extern void* g_base_vtbl;
 extern void* g_derived_vtbl;

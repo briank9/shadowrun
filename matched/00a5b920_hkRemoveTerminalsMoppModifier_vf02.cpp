@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a place of the Mopp code to the list of those to change.
+// NAME: hkRemoveTerminalsMoppModifier_addTerminalRemoveInfo
 inline void* operator new(unsigned, void* p) { return p; }
 // hkArray<T*>::pushBack(e) on a member array at +0x18: grow via hkArrayUtil::_reserveMore when full.
 struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); };

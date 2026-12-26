@@ -1,5 +1,7 @@
 // FUNCTION: 009e0bb0
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Changes one of the five settings of the delay effect by its number, under the lock.
+// NAME: Wwise::DelayParams_SetParam_009e0bb0
 // COMPILER: 1310
 
 struct FxParams {

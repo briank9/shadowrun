@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Appends a 4-byte value to the array of an object.
+// NAME: hkArray_PushBackDword
 struct Vec {
     int* data;
     unsigned int count;

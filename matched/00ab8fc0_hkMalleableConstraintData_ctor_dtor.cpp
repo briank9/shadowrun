@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Completes a hkMalleableConstraintData loaded from a file: runs its loading constructor in place; null is allowed.
+// NAME: hkMalleableConstraintData_FinishLoaded_00ab8fc0
 struct hkRefBase_00ab8fc0 {
     short pad_4;
     short m_6;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Constructor of a hkSampledHeightFieldShape: sets its vtable, type and one reference.
+// NAME: hkSampledHeightFieldShape_ctor_00a57ad0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

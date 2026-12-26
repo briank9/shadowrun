@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Enters a number in the first free place of the list of contact numbers, or at its end; returns the place.
+// NAME: hkContactPointIds_Add
 extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
 struct hkArrayChar {

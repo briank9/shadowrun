@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets a ragdoll joint from the transforms of both bodies, a point, the axis for twisting and a second axis.
+// NAME: hkRagdollConstraintData_setInWorldSpace
 #include <math.h>
 typedef float hkReal;
 

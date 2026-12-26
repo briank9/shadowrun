@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Animation] Reads the pose of a ragdoll from its bodies: one entry with position, rotation and scale for each.
+// NAME: hkaRagdollInstance_getPoseWorldSpace_00b432f0
 struct Inner {
   void init(void* p);
 };

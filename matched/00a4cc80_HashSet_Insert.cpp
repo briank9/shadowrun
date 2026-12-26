@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Stores a value under a 4-byte key; the table doubles in size when it is half full.
+// NAME: hkPointerMap32_Insert
 struct Hash {
     unsigned *keys;
     int size, mask;

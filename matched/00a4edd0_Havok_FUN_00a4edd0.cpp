@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Text] Destroys a text object: gives up its memory, which the last owner frees.
+// NAME: hkString_dtor_00a4edd0
 // Ref-counted buffer release: drop the count of the header behind this->data; at zero, free through the global allocator (tag 0x14).
 extern "C" __declspec(dllimport) void* __stdcall Alloc_Get_198b184(void* g);
 extern void* g_alloc_src_195b754;

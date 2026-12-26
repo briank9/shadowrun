@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Freely built constraint, one command: a motor along an axis.
+// NAME: hkGenericConstraintData_BuildLinMotor
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

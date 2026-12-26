@@ -1,5 +1,7 @@
 // STATUS: MATCH (hkBool members; the record helper takes a hkBool by value)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Handles a triangle found in a Mopp tree: notes each number once and, when one is wanted, only that one.
+// NAME: hkMoppKDopGeometries_addTerminal
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } hkBool& operator=(bool e) { m_bool = (char)e; return *this; } operator bool() const { return m_bool != 0; } };
 void hkArrayUtil_reserveMore(void* self, int n);
 struct hkArray {

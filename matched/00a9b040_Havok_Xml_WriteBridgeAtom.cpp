@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00a9afd0)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] For loading older Havok files, class hkBreakableConstraintData: fills the bridge atom of the new layout.
+// NAME: hkVersion_BreakableConstraint_ToAtoms
 struct hkClassMember;
 struct hkClass {
   int getNumMembers() const;                                                       // 0xa4c480

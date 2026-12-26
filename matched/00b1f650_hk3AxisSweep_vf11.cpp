@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out a number of bytes: 24 for every ordinary object plus 0x24.
+// NAME: hk3AxisSweep_vf11Size_00b1f650
 // FUNCTION: 00b1f650
 struct hk3AxisSweep {
     char pad0[0x74];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Searches the time at which a point reaches the wanted distance, in up to ten steps.
+// NAME: hk4dGsk_SearchToiOfPoint
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

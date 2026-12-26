@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Changes class names in loaded data by a table of old and new names, also for the entries of the main container.
+// NAME: hkVersion_RenameClasses
 struct hkClass {
   const char* getName() const;
   int getObjectSize() const;

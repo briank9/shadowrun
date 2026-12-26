@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the vtable of a wavelet-compressed animation after loading and marks it as referenced once.
+// NAME: hkWaveletSkeletalAnimation_ctorFinish_00a3d2a0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Maps a pose of one skeleton onto another: gets both poses as model space or local transforms and calls the mapping function.
+// NAME: hkSkeletonMapper_mapPose
 struct Obj2 { int* getA(); };
 struct Obj3 { int* getB(); int* getC(); };
 extern void __cdecl hk_00a3d7a0(int p1, int a, int b, int c, int p4);

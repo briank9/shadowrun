@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMatrix3 product out = aTb * bTc, inlined rotatePoints; header as in matched 00c1ba80
 // FLAGS: /O2 /Gy
+// DOES: [Math] Multiplies two 3x3 matrices.
+// NAME: hkMatrix3_setMul_00b41c70
 // hkVector4Util::setMul(aTb, bTc, aTcOut) = rotatePoints(aTb, &bTc.col0, 3, &out.col0) (Havok 5.1 FPU)
 typedef float hkReal;
 struct hkMatrix3;

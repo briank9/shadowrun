@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts the bodies of a ragdoll at a pose and stops them.
+// NAME: hkaRagdollInstance_setPoseWorldSpace
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Transform { Vec4 t; Vec4 r; Vec4 s; };
 

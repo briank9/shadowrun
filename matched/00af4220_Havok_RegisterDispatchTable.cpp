@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters the functions for a cylinder against any convex shape in the table of the collision dispatcher, in both orders.
+// NAME: hkPredGskCylinderAgent3_registerAgent3
 typedef void (*Func)();
 
 struct __declspec(align(16)) DispatchFuncs {

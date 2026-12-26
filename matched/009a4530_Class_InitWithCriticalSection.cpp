@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Constructor of the object that keeps the game parameters and switches: empties its lists and tables and creates its locks.
+// NAME: Wwise::RTPCMgr_ctor
 // FUNCTION: 0x009a4530
 
 extern "C" {

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Tells whether a 4-byte key is in a table.
+// NAME: hkPointerMap32_HasKey
 // FUNCTION: 00a4d630
 struct BoolRes { bool v; };
 struct HashTable {

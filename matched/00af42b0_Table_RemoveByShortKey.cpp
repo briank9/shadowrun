@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes the contact point with a given number from the list of an agent.
+// NAME: hkPredGskAgent3_removePoint
 struct E { short a, b, c, k; };
 struct T { short p; unsigned char n; };
 struct Ow { char p[0xc]; T t; };

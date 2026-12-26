@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes the border off the world when the world is destroyed and gives up its reference.
+// NAME: hkBroadPhaseBorder_worldDeletedCallback
 struct L;
 struct Wo { void Rm(L* l); };
 struct RO { virtual ~RO(); unsigned short sz; short rc; inline void Rem() { if (sz) { if (--rc == 0) delete this; } } };

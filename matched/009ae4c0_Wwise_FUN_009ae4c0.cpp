@@ -1,6 +1,8 @@
 // FUNCTION: 009ae4c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes the call on with all its nine values and an additional 1.
+// NAME: Wwise::SwitchCntr_Play_009ae4c0
 
 struct AudioNode {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

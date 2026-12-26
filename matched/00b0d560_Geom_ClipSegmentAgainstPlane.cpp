@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out a contact point between a corner and a face.
+// NAME: hkGskManifold_CalcPointFace_00b0d560
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void setSub3(const Vec4& a, const Vec4& b) {

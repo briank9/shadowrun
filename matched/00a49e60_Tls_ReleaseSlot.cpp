@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys the memory object of the thread and clears the pointer to it.
+// NAME: hkThreadMemory_ReleaseInstance
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long, void*);
 extern unsigned long g_tlsSlot;                     // 0x0195b754

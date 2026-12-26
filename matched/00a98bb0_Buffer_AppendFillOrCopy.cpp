@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Appends a byte array to a growing buffer when it has the wanted size, else the same number of a fill value, and stores its place (for packing old animations).
+// NAME: hkVersion_AppendArrayOrFill
 // Buffer_AppendFillOrCopy (Havok): grow a byte hkArray by size rounded up to 4, then copy the source block
 // (if its size matches) or fill with a byte value at the given offset; record the offset; return the rounded size.
 struct hkArrayBase {

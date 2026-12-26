@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds an empty 24-byte entry at the end of an array, with more room when needed; returns it, or null.
 // FUNCTION: 009c0860
 // COMPILER: 1310
 inline void* operator new(unsigned int, void* p) { return p; }

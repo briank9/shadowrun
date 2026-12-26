@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Splits a rotation matrix without position into a bone pose.
+// NAME: hkQsTransform_setFromRotation_00b43230
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4() {}

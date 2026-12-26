@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Returns the address 32 bytes behind the argument. What lies there is not known.
+// NAME: Ptr_Add20_00ac45a0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the solver how much data a chain of ball joints needs: 0x134 bytes and 3 results for each part.
+// NAME: hkBallSocketChainData_getConstraintInfo
 struct Out { int m0, m4, m8, mc, m10, m14; };
 struct hkBallSocketChainData {
     char pad[0xc]; char m_c[0x10]; int m_count;

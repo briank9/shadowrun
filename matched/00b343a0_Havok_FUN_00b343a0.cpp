@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Marks all edges that hang together with a first one, over the neighbours of the triangles.
+// NAME: hkGeomHull_MarkConnected
 // Havok: flood-fill (mark) every half-edge face reachable through twins, using an hkInplaceArray<Edge*,1024> stack.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // 0x195b754

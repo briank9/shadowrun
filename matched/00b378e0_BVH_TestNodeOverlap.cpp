@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Grows the polytope of the overlap search by a corner; tells when the corner is near enough or there is no room left.
+// NAME: hkPenetration_ExpandPolytope
 
 struct hkVector4Comparison {
     enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14, MASK_XYZW = 15 };

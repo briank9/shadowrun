@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a hkNullCollisionFilter, the filter that lets everything through: sets its five vtables.
+// NAME: hkNullCollisionFilter_ctorFinish
 extern "C" char VT_0f30afc[], VT_0f30af0[], VT_0f30b14[], VT_0f30b08[], VT_0fcd4cc[], VT_0fcd4c0[], VT_0fcd4b4[], VT_0fcd4a8[], VT_0fcd49c[];
 struct A5 { A5* Ctor(int unused); };
 // FUNCTION: 00a5e9e0

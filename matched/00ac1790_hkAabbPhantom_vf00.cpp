@@ -1,5 +1,7 @@
 // FUNCTION: 0x00ac1790
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a hkAabbPhantom and frees its memory if asked to.
+// NAME: hkAabbPhantom_DeletingDestructor_00ac1790
 extern void* g_vtbl;
 extern unsigned int g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00ac9190
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destroys the list of kept orders with its critical section and its arrays.
+// NAME: hkWorldOperationQueue_dtor
 extern "C" {
     __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1,5 +1,7 @@
 // FUNCTION: 0x00aae970
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a hkSimpleShapePhantom and frees its memory if asked to.
+// NAME: hkSimpleShapePhantom_DeletingDestructor_00aae970
 extern void* g_vtbl;
 extern unsigned int g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);

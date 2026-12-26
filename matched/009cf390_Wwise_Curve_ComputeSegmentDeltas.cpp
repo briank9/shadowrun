@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out start values and steps for gliding from six old to six new volumes over one frame.
+// NAME: Wwise::RampSix_ctor
 
 struct CurveIn {
     float a[6];

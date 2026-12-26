@@ -2,6 +2,8 @@
 // Wwise::Obj_CreateAndInit140
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a switch container with the given id and prepares its lists, or returns null.
+// NAME: Wwise::SwitchCntr_Create
 
 extern int g_poolId;
 void* __cdecl AkMalloc(unsigned int size, int poolId);

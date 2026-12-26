@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] For loading older Havok files, class hkStiffSpringConstraintData: turns the old values into the new list of atoms.
+// NAME: hkVersion_StiffSpring_ToAtoms
 // Havok versioning: old stiff-spring/ball-socket style constraint -> new atoms layout. Copies pivotInA/pivotInB into
 // atoms.pivots (local translations) and springLength into atoms.spring.
 struct hkClassMember;

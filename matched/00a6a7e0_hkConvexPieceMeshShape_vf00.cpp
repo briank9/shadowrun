@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of a hkConvexPieceMeshShape called through its second base class: moves the pointer back to the start of the object and goes on to the real one.
 // hkConvexPieceMeshShape multiple-inheritance adjustor thunk: the deleting-dtor slot of the secondary base at +0x10
 // is `sub ecx,0x10; jmp hkConvexPieceMeshShape scalar deleting dtor` (00a6a880).
 class hkReferencedObject {

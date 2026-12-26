@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound event with the given id, or returns null.
+// NAME: Wwise::Event_Create
 extern long g_poolId;
 void* __cdecl AkAlloc(unsigned int size, long poolId);
 

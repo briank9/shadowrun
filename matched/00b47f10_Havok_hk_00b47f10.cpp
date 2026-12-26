@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Files] Reads one section of a Havok file to memory and corrects the addresses inside it.
+// NAME: hkBinaryPackfileReader_loadSectionNoSeek
 // hkBinaryPackfileReader::loadSection(hkStreamReader*, int sectionIndex, void* buf)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

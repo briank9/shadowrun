@@ -1,5 +1,7 @@
 // FUNCTION: 00ae1f00
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the limits of a ragdoll joint: twist up to 30 degrees, no cone yet, and almost no room for the planes.
+// NAME: hkRagdollLimitsData_ctor_00ae1f00
 struct Vec4 {
     float v[4];
     void setZero() {

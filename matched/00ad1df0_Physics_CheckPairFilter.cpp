@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys an agent and takes it out of the island that holds it, which is marked for a check.
+// NAME: hkWorldAgentUtil_removeAgent
 // Havok: put a new agent entry into the right simulation island (merging the two entities' islands unless one
 // of them is fixed, motion type 7), mark the islands dirty, add the entry and notify the dispatcher.
 struct hkpSimulationIsland {

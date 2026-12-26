@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds a body to the list of those near the box phantom, unless a listener refuses.
+// NAME: hkAabbPhantom_addOverlappingCollidable
 extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
 struct hkArray {

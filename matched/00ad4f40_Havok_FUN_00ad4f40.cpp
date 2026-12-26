@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D06)
+// DOES: [Memory] Moves the top of the stack memory of the Havok thread memory; when it falls back to the start of a block, the block is given up.
+// NAME: HkStack_SetTop_00ad4f40
 // hkThreadMemory setter: store the value at +0x20, and when it equals the field at +0x28 call virtual slot 6.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

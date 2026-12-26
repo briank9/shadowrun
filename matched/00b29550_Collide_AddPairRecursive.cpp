@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Follows the edges of a body made of planes from corner to corner and collects all corners; calls itself for the new edges.
+// NAME: hkGeometryUtil_TraceEdges
 struct hkBool {
     char value;
     hkBool(bool b) : value(b) {}

@@ -1,6 +1,8 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills a list with the values of all voices on all buses, such as ids, volume and state, for the sound monitor.
+// NAME: Wwise::Monitor_CollectVoices
 // FUNCTION: 0x009c8e40
 
 #include <stddef.h>

@@ -1,3 +1,5 @@
+// DOES: [Physics] Looks for all triangles in a turned box with a Mopp tree.
+// NAME: hkMoppObb_queryObb
 // FUNCTION: 00ae8800
 struct __declspec(align(16)) Bounds {
     int d[16];

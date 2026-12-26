@@ -1,5 +1,7 @@
 // STATUS: MATCH (J_(input.m_collisionQualityInfo->m_useContinuousPhysics) store-rhs join, sister of 00b1e660)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out near pairs and contacts of a number of bodies for a time span, each pair only once.
+// NAME: hkContinuousSimulation_collideEntitiesNarrowPhaseContinuous
 // Havok hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // 0x195b754

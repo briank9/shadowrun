@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Reflection] For loading older Havok files, class hkBallAndSocketConstraintData: turns the old values into the new list of atoms.
+// NAME: hkVersion_BallAndSocket_ToAtoms
 
 struct hkClassMember;
 struct hkClass {

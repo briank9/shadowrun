@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (39/39 bytes) agent=g7
 // FUNCTION: 0x00a5e940
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a collision filter that lets everything through (sets the vtables of its base classes).
+// NAME: hkNullCollisionFilter_dtor
 struct hkBaseObject {
     int pad;
     virtual ~hkBaseObject();

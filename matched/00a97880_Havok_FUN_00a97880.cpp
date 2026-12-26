@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Passes two stored values and a given one on to a lookup and returns the given place (purpose not known).
+// NAME: hkClassMember_GetEnumClass_00a97880
 // FUNCTION: 00a97880
 struct hkPool;
 struct hkOwner {

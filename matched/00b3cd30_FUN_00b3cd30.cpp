@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkTransform::isApproximatelyEqual (Havok FPU build, x87)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Tells whether two transforms are equal within a tolerance.
+// NAME: hkTransform_isApproximatelyEqual
 #include <math.h>
 
 namespace hkMath {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Text] Compares two texts without regard to capitals.
+// NAME: hkString_strCasecmp
 inline char Lower(char c) {
     if (c >= 65 && c <= 90) return c + 32;
     return c;

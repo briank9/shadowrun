@@ -1,4 +1,6 @@
 // STATUS: MATCH (by-value hkBool return m_size != m_pos + 1)
+// DOES: [Core] Tells whether a reader for a memory block is not past the end.
+// NAME: hkMemoryStreamReader_isOk
 // FUNCTION: 00a4ee00
 struct hkBool { unsigned char m_bool; };
 struct hkMemoryStreamReader {

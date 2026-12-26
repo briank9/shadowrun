@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the vtables of the base classes when a shape with a shape container is destroyed.
+// NAME: ShapeContainer_dtor_00a55f80
 extern char vt1_00a55f80[];
 extern char vt2_00a55f80[];
 struct Base2 { void* vp; };

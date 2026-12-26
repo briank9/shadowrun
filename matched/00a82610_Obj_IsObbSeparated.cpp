@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns the out pointer)
+// DOES: [Physics] Tells whether two boxes are apart: runs the test of the separating axes and returns true when no overlap is found.
+// NAME: hkBoxBoxManifold_IsSeparated
 // FUNCTION: 00a82610
 struct Obj {
   char pad_0[0x80];

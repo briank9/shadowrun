@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Fills the constraint atom for the three motors of a ragdoll joint.
+// NAME: hkVersion_SetRagdollMotor
 struct hkClass;
 struct hkQsTransform { float t[4]; float r[4]; float s[4]; };
 struct hkConstraintMotor;

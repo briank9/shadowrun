@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Takes up to 0x40 bodies from an order; tells whether more, or a following stage (10), are left.
+// NAME: hkIntegrateJob_popIntegrateMotion_00adda40
 struct Out {
   int f00;
   void* f04;

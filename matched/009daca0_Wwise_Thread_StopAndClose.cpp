@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the thread of an input device: signals its stop event, waits up to 3 seconds, stops it by force if needed, and closes all handles.
+// NAME: Wwise::IOThread_Term
 extern "C" {
 __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);

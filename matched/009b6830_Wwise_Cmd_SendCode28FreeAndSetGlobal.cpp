@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the stored path of a sound object, changes the setting with the number 40 (0x28) in its positioning and tells the playing sounds.
+// NAME: Wwise::Node_SetPathMode
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

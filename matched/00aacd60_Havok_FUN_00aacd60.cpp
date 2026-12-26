@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Gives an object without a number (0xffff) the next one and appends it to a list.
+// NAME: hkWorld_RegisterIsland_00aacd60
 void Grow(void*, int);
 struct Item {
     char pad[0x22];

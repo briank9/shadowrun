@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the data of a contact constraint without an owner: a place for one point.
+// NAME: hkSimpleContactConstraintData_ctorEmpty
 
 struct Atom {
     unsigned short m_00;

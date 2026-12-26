@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts the movement of a sound along a path that is not running yet, at the place noted by the user, and notes the next place.
+// NAME: Wwise::PathMgr_StartPath
 namespace Wwise {
 
 struct GlobalCtx {

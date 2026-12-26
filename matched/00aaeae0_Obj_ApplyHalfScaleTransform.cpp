@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets the transform of a phantom and enters its new box in the search structure.
+// NAME: hkShapePhantom_setTransform
 struct Matrix {
     float m[16];
     void Copy(const Matrix&);

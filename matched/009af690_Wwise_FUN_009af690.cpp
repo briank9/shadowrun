@@ -1,6 +1,8 @@
 // FUNCTION: 009af690
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a sound out of the list that belongs to a switch value; returns 0x1f for the id -1, else 1.
+// NAME: Wwise::SwitchCntr_RemoveNodeFromSwitch_009af690
 
 struct IdArr {
     int pad;
