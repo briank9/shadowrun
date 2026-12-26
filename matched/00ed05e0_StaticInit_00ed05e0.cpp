@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMoppBvTreeShape as it was in version 3.3.0-b2 of the library, at 01978594: size not given, derived from hkBvTreeShape, 1 member (code).
+// NAME: HavokClass_Init_hkMoppBvTreeShape_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

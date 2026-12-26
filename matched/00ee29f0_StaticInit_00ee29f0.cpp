@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConstraintChainInstanceAction as it was in version 4.5.0-r1 of the library, at 01985e00: size 28 bytes, derived from hkAction, 1 member (constraintInstance).
+// NAME: HavokClass_Init_hkConstraintChainInstanceAction_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

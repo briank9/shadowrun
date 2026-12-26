@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkContactPointMaterial as it was in version 3.3.0-a2 of the library, at 0197c818: size not given, 4 members (userData, friction, restitution, flags), 1 enum (FlagEnum).
+// NAME: HavokClass_Init_hkContactPointMaterial_330a2
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

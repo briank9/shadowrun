@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkInterleavedAnimation as it was in version 3.0.0 of the library, at 01982f50: size not given, derived from hkSkeletalAnimation, 1 member (poses).
+// NAME: HavokClass_Init_hkInterleavedAnimation_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkTyremarkPoint as it was in version 4.0.0-b1 of the library, at 01974e98: size not given, 2 members (pointLeft, pointRight).
+// NAME: HavokClass_Init_hkTyremarkPoint_400b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPositionConstraintMotor as it was in version 3.3.0-r1 of the library, at 01976854: size not given, derived from hkLimitedForceConstraintMotor, 4 members (tau, damping, proportionalRecoveryVelocity, constantRecoveryVelocity).
+// NAME: HavokClass_Init_hkPositionConstraintMotor_330r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkStrongestMotor as it was in version 3.0.0 of the library, at 01984078: size not given, derived from hkMotorController, 2 members (targetPosition, maxForce).
+// NAME: HavokClass_Init_hkStrongestMotor_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

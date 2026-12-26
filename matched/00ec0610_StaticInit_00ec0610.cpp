@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbRigidBodyRagdollModifier as it was in version 4.0.0-r1 of the library, at 0196c9fc: size not given, derived from hkbModifier, 10 members (controlDataPalette, bodyIndexToPaletteIndex, fixLegs, feedback, addRagdollToWorld, removeRagdollFromWorld and 4 more).
+// NAME: HavokClass_Init_hkbRigidBodyRagdollModifier_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

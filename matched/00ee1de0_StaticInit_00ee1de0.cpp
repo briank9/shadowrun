@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAngFrictionConstraintAtom as it was in version 4.5.0-r1 of the library, at 01985548: size 12 bytes, derived from hkConstraintAtom, 4 members (isEnabled, firstFrictionAxis, numFrictionAxes, maxFrictionTorque).
+// NAME: HavokClass_Init_hkAngFrictionConstraintAtom_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

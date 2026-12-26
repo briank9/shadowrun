@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbStateMachine as it was in version 4.0.0-b1 of the library, at 01972a98: size not given, derived from hkbGenerator, 14 members (enterStartStateOnBegin, startState, eventToSendWhenStateOrTransitionChanges, states, globalTransitions, synchronizedStateMachines and 8 more).
+// NAME: HavokClass_Init_hkbStateMachine_400b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

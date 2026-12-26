@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxScene as it was in version 3.0.0 of the library, at 019834a8: size not given, 11 members (modeller, asset, sceneLength, rootNode, cameras, lights and 5 more).
+// NAME: HavokClass_Init_hkxScene_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

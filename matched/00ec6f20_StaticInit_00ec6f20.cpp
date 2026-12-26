@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSpatialRigidBodyDeactivator as it was in version 4.0.0-b2 of the library, at 019716e8: size not given, derived from hkRigidBodyDeactivator, 7 members (highFrequencySample, lowFrequencySample, radiusSqrd, minHighFrequencyTranslation, minHighFrequencyRotation, minLowFrequencyTranslation and 1 more).
+// NAME: HavokClass_Init_hkSpatialRigidBodyDeactivator_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

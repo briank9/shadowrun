@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit copy)
+// DOES: [Startup] Completes the member table of the Havok class hkClassMember (library version 3.0.0): member "subtype" has the enum Type (30 values: TYPE_VOID, TYPE_BOOL, TYPE_CHAR and 27 more); member "type" has the enum Type (30 values: TYPE_VOID, TYPE_BOOL, TYPE_CHAR and 27 more).
+// NAME: HavokClass_InitEnums_hkClassMember_300
 extern int g_src;
 struct Row {
     const char* name;

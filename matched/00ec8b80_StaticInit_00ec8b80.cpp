@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkReferencedObject as it was in version 4.0.0-b1 of the library, at 01972bb8: size not given, derived from hkBaseObject, 2 members (memSizeAndFlags, referenceCount).
+// NAME: HavokClass_Init_hkReferencedObject_400b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

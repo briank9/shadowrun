@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbBlenderGenerator as it was in version 4.0.0-b2 of the library, at 0196f768: size not given, derived from hkbGenerator, 5 members (referencePoseWeightThreshold, autoComputeSecondGeneratorWeight, sync, children, childDurations).
+// NAME: HavokClass_Init_hkbBlenderGenerator_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

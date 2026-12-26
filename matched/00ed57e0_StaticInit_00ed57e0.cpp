@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleDefaultSuspension as it was in version 3.3.0-b1 of the library, at 0197c20c: size not given, derived from hkVehicleSuspension, 1 member (wheelSpringParams).
+// NAME: HavokClass_Init_hkVehicleDefaultSuspension_330b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

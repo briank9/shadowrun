@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkHingeConstraintData as it was in version 3.3.0-b2 of the library, at 01978a38: size not given, derived from hkConstraintData, 2 members (basisA, basisB).
+// NAME: HavokClass_Init_hkHingeConstraintData_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

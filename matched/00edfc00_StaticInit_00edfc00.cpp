@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSampledHeightFieldBase as it was in version 3.0.0 of the library, at 01983afc: size not given, derived from hkHeightFieldShape, 8 members (xRes, zRes, triangleFlip, heightCenter, intToFloatScale, floatToIntScale and 2 more).
+// NAME: HavokClass_Init_hkSampledHeightFieldBase_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

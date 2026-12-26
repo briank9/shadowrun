@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSetLocalRotationsConstraintAtom as it was in version 4.5.0-r1 of the library, at 019853e0: size 112 bytes, derived from hkConstraintAtom, 2 members (rotationA, rotationB).
+// NAME: HavokClass_Init_hkSetLocalRotationsConstraintAtom_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

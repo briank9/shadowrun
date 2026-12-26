@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWorldMemoryWatchDog as it was in version 3.2.0 of the library, at 01980520: size not given, derived from hkReferencedObject, 1 member (memoryLimit).
+// NAME: HavokClass_Init_hkWorldMemoryWatchDog_320
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

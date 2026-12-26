@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRagdollLimitsDataConstraintBasisB as it was in version 3.3.0-b2 of the library, at 019794a0: size not given, 2 members (planeAxis, twistAxis).
+// NAME: HavokClass_Init_hkRagdollLimitsDataConstraintBasisB_330b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

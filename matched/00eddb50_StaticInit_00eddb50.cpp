@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVelocityConstraintMotor as it was in version 3.1.0 of the library, at 019822cc: size not given, derived from hkConstraintMotor, 4 members (tau, velocityTarget, maxPosForce, maxNegForce).
+// NAME: HavokClass_Init_hkVelocityConstraintMotor_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

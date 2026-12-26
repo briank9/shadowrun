@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPointToPathConstraintData as it was in version 3.1.0 of the library, at 01982068: size not given, derived from hkConstraintData, 4 members (path, maxFrictionForce, angularConstrainedDOF, transform_OS_KS), 1 enum (OrientationConstraintType).
+// NAME: HavokClass_Init_hkPointToPathConstraintData_310
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

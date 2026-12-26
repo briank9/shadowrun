@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAnimationTrack as it was in version 3.0.0 of the library, at 01982ec0: size not given, 2 members (name, annotations).
+// NAME: HavokClass_Init_hkAnimationTrack_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

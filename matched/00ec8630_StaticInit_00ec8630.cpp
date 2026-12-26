@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbReferencePoseGenerator as it was in version 4.0.0-b1 of the library, at 019727ec: size not given, derived from hkbGenerator, 1 member (skeleton).
+// NAME: HavokClass_Init_hkbReferencePoseGenerator_400b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

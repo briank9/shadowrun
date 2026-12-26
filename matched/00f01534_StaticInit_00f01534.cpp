@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Os
+// DOES: [Startup] Clean-up at the end of the program: empties the six fixed default values (20 bytes each) of the menu library in front of 01988838, from the last to the first.
+// NAME: XuiDefaults_Cleanup_019887c0
 extern char g_01988838[];
 struct Elem_f01534 { char pad[0x14]; };
 void __stdcall Dtor_b86215(Elem_f01534* p);

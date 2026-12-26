@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkHeightFieldShape as it was in version 3.0.0 of the library, at 0198394c: size not given, derived from hkShape, no members of its own.
+// NAME: HavokClass_Init_hkHeightFieldShape_300
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

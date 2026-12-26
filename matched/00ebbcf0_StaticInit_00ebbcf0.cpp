@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSkeletonMapper as it was in version 4.0.2-r1 of the library, at 01969468: size not given, derived from hkReferencedObject, 1 member (mapping), 1 enum (ConstraintSource).
+// NAME: HavokClass_Init_hkSkeletonMapper_402r1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPlaneShape as it was in version 3.3.0-b2 of the library, at 01978648: size not given, derived from hkHeightFieldShape, 3 members (plane, aabbCenter, aabbHalfExtents).
+// NAME: HavokClass_Init_hkPlaneShape_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

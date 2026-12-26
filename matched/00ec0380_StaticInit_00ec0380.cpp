@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbFootIkModifier as it was in version 4.0.0-r1 of the library, at 0196c828: size not given, derived from hkbModifier, 17 members (maxFootHeightMS, minFootHeightMS, onOffGain, ascendingGain, standAscendingGain, descendingGain and 11 more).
+// NAME: HavokClass_Init_hkbFootIkModifier_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

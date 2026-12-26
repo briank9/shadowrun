@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkProperty as it was in version 4.0.0-b2 of the library, at 01971004: size not given, 3 members (key, alignmentPadding, value).
+// NAME: HavokClass_Init_hkProperty_400b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleSuspensionSuspensionWheelParameters as it was in version 4.5.0-r1 of the library, at 01986d38: size 48 bytes, 3 members (hardpointCs, directionCs, length).
+// NAME: HavokClass_Init_hkVehicleSuspensionSuspensionWheelParameters_450r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

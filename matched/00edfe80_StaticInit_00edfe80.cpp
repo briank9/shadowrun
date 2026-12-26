@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVelocityAccumulator as it was in version 3.0.0 of the library, at 01983cd0: size not given, 1 member (type), 1 enum (hkAccumulatorType).
+// NAME: HavokClass_Init_hkVelocityAccumulator_300
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

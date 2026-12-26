@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxAnimatedQuaternion as it was in version 3.3.0-r1 of the library, at 01975510: size not given, 1 member (quaternions).
+// NAME: HavokClass_Init_hkxAnimatedQuaternion_330r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit copy)
+// DOES: [Startup] Completes the member table of the Havok class hkWorldCinfo (library version 3.0.0): member "contactPointGeneration" has the enum ContactPointGeneration (3 values: CONTACT_POINT_ACCEPT_ALWAYS, CONTACT_POINT_REJECT_DUBIOUS, CONTACT_POINT_REJECT_MANY); member "simulationType" has the enum SimulationType (5 values: SIMULATION_TYPE_INVALID, SIMULATION_TYPE_DISCRETE, SIMULATION_TYPE_ASYNCHRONOUS and 2 more).
+// NAME: HavokClass_InitEnums_hkWorldCinfo_300
 struct Row {
     const char* name;
     int unused;

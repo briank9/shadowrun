@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkLimitedHingeConstraintData as it was in version 4.5.0-r1 of the library, at 019859a4: size 224 bytes, derived from hkConstraintData, 1 member (atoms).
+// NAME: HavokClass_Init_hkLimitedHingeConstraintData_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

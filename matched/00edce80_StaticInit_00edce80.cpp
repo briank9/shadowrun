@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCylinderShape as it was in version 3.1.0 of the library, at 01981960: size not given, derived from hkConvexShape, 5 members (cylRadius, vertexA, vertexB, perpendicular1, perpendicular2), 1 enum (VertexIdEncoding).
+// NAME: HavokClass_Init_hkCylinderShape_310
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

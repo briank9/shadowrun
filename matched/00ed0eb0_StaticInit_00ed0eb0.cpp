@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWheelConstraintDataConstraintBasisA as it was in version 3.3.0-b2 of the library, at 01978c0c: size not given, 2 members (pivot, axle).
+// NAME: HavokClass_Init_hkWheelConstraintDataConstraintBasisA_330b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

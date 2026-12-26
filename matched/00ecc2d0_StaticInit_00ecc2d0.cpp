@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMotionState as it was in version 3.3.0-r1 of the library, at 0197545c: size not given, 8 members (transform, sweptTransform, deltaAngle, objectRadius, maxLinearVelocity, maxAngularVelocity and 2 more).
+// NAME: HavokClass_Init_hkMotionState_330r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

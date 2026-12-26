@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleDefaultAnalogDriverInput as it was in version 4.0.0-r1 of the library, at 0196eff4: size not given, derived from hkVehicleDriverInput, 4 members (slopeChangePointX, initialSlope, deadZone, autoReverse).
+// NAME: HavokClass_Init_hkVehicleDefaultAnalogDriverInput_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWaveletSkeletalAnimation as it was in version 3.3.0-a2 of the library, at 0197c4dc: size not given, derived from hkSkeletalAnimation, 7 members (numberOfPoses, blockSize, qFormat, quantizedData, staticMask, staticDOFs and 1 more).
+// NAME: HavokClass_Init_hkWaveletSkeletalAnimation_330a2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

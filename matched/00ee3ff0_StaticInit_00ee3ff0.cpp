@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkDashpotAction as it was in version 4.5.0-r1 of the library, at 01986c20: size 96 bytes, derived from hkBinaryAction, 4 members (point, strength, damping, impulse).
+// NAME: HavokClass_Init_hkDashpotAction_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxVertexP4N4T4B4C1T2 as it was in version 4.0.0-b2 of the library, at 019701f4: size not given, 8 members (position, normal, tangent, binormal, diffuse, u and 2 more).
+// NAME: HavokClass_Init_hkxVertexP4N4T4B4C1T2_400b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

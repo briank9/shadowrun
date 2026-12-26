@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCapsuleShape as it was in version 3.1.0 of the library, at 0198181c: size not given, derived from hkConvexShape, 2 members (vertexA, vertexB).
+// NAME: HavokClass_Init_hkCapsuleShape_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

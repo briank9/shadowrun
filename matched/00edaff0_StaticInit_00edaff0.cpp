@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBoxMotion as it was in version 3.2.0 of the library, at 019802bc: size not given, derived from hkRigidMotion, 1 member (inertiaAndMassInv).
+// NAME: HavokClass_Init_hkBoxMotion_320
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

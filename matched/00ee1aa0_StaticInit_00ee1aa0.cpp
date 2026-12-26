@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConstraintAtom as it was in version 4.5.0-r1 of the library, at 019852e4: size 2 bytes, 1 member (type), 2 enums (AtomType, CallbackRequest).
+// NAME: HavokClass_Init_hkConstraintAtom_450r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

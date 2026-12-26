@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkClassEnum as it was in version 3.1.0 of the library, at 01981138: size not given, 2 members (name, items).
+// NAME: HavokClass_Init_hkClassEnum_310
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

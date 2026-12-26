@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPackfileSectionHeader as it was in version 3.3.0-a2 of the library, at 0197cd4c: size not given, 9 members (sectionTag, nullByte, absoluteDataStart, localFixupsOffset, globalFixupsOffset, virtualFixupsOffset and 3 more).
+// NAME: HavokClass_Init_hkPackfileSectionHeader_330a2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

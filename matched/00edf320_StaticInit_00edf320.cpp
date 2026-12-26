@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBoneAttachment as it was in version 3.0.0 of the library, at 01983460: size not given, 4 members (skeleton, boneIndex, parentWorld, attachment).
+// NAME: HavokClass_Init_hkBoneAttachment_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

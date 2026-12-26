@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Startup] Clean-up at the end of the program: destroys the global sr::SrLiveConnection at 019430d0, the connection of this machine to LIVE.
+// NAME: SrLiveConnection_Cleanup
 extern char g_f4739c[];
 // FUNCTION: 00f010f0
 struct GInit10f0 {

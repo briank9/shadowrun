@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSphere as it was in version 3.1.0 of the library, at 01981210: size not given, 1 member (pos).
+// NAME: HavokClass_Init_hkSphere_310
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

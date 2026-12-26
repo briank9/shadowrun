@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAnnotationTrackAnnotation as it was in version 4.0.2-r1 of the library, at 01969300: size not given, 2 members (time, text).
+// NAME: HavokClass_Init_hkAnnotationTrackAnnotation_402r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

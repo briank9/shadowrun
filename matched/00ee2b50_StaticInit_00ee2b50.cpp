@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Fills the Havok type record of the class hkStiffSpringChainData at 01985efc: name, two functions (probably to complete a loaded object and to clean it up) and vtable.
+// NAME: HavokTypeInfo_Init_hkStiffSpringChainData
 int __cdecl Make_ab0eb0();
 void __cdecl Fn_ab0e60();
 void __cdecl Fn_ab0c80();

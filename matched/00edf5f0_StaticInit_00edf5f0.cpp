@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkGroupFilter as it was in version 3.0.0 of the library, at 0198367c: size not given, derived from hkCollisionFilter, 2 members (nextFreeSystemGroup, collisionLookupTable).
+// NAME: HavokClass_Init_hkGroupFilter_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

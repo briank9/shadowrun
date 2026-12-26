@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkFastMeshShape as it was in version 3.0.0 of the library, at 01983928: size not given, derived from hkMeshShape, no members of its own.
+// NAME: HavokClass_Init_hkFastMeshShape_300
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

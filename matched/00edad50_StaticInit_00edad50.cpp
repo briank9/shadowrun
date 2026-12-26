@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkGenericConstraintDataScheme as it was in version 3.2.0 of the library, at 019800c4: size not given, 5 members (info, data, commands, modifiers, motors).
+// NAME: HavokClass_Init_hkGenericConstraintDataScheme_320
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

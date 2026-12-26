@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleRaycastWheelCollide as it was in version 3.2.0 of the library, at 01980d90: size not given, derived from hkVehicleWheelCollide, 3 members (wheelCollisionFilterInfo, phantom, rejectRayChassisListener).
+// NAME: HavokClass_Init_hkVehicleRaycastWheelCollide_320
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

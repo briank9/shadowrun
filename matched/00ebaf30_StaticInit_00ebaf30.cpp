@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRagdollConstraintData as it was in version 4.0.3-r1 of the library, at 01968a24: size not given, derived from hkConstraintData, 1 member (atoms), 1 enum (MotorIndex).
+// NAME: HavokClass_Init_hkRagdollConstraintData_403r1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConstrainedSystemFilter as it was in version 3.1.0 of the library, at 0198286c: size not given, derived from hkCollisionFilter, 1 member (otherFilter).
+// NAME: HavokClass_Init_hkConstrainedSystemFilter_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

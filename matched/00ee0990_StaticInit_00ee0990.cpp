@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkKeyframedRigidMotion as it was in version 3.0.0 of the library, at 019844f8: size not given, derived from hkRigidMotion, 1 member (savedMotion).
+// NAME: HavokClass_Init_hkKeyframedRigidMotion_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

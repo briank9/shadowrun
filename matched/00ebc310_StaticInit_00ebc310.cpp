@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbPoseMatchingModifier as it was in version 4.0.2-r1 of the library, at 019698e8: size not given, derived from hkbModifier, 17 members (hysteresis, blendSpeed, playbackSpeed, doneEventLeadTime, mode, annotationName and 11 more), 1 enum (ModePMAM).
+// NAME: HavokClass_Init_hkbPoseMatchingModifier_402r1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

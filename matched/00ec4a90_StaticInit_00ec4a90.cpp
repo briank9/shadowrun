@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkClass as it was in version 4.0.0-b2 of the library, at 0196fc30: size not given, 7 members (name, parent, objectSize, numImplementedInterfaces, declaredEnums, declaredMembers and 1 more), 1 enum (SignatureFlags).
+// NAME: HavokClass_Init_hkClass_400b2
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

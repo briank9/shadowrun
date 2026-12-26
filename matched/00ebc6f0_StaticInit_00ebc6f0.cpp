@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbVariableSetTarget as it was in version 4.0.2-r1 of the library, at 01969bb8: size not given, 4 members (object, memberName, arrayIndex, memberIndex).
+// NAME: HavokClass_Init_hkbVariableSetTarget_402r1
 extern char e_0[];
 extern char e_7[];
 extern char e_9[];

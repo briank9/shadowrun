@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkHingeConstraintDataAtoms as it was in version 4.0.0-r1 of the library, at 0196e10c: size not given, 3 members (transforms, 2dAng, ballSocket), 1 enum (Axis).
+// NAME: HavokClass_Init_hkHingeConstraintDataAtoms_400r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

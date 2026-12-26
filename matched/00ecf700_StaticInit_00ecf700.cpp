@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkContactPoint as it was in version 3.3.0-b2 of the library, at 01977ac0: size not given, 2 members (position, separatingNormal).
+// NAME: HavokClass_Init_hkContactPoint_330b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

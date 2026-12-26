@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleDefaultEngine as it was in version 4.5.0-r1 of the library, at 01987170: size 48 bytes, derived from hkVehicleEngine, 10 members (minRPM, optRPM, maxRPM, maxTorque, torqueFactorAtMinRPM, torqueFactorAtMaxRPM and 4 more).
+// NAME: HavokClass_Init_hkVehicleDefaultEngine_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

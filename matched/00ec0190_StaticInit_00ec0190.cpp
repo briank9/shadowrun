@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbGenerator as it was in version 4.0.0-r1 of the library, at 0196c6c0: size not given, derived from hkbNode, no members of its own.
+// NAME: HavokClass_Init_hkbGenerator_400r1
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

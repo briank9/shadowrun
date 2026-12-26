@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbHandIkModifier as it was in version 4.0.0-r1 of the library, at 0196c894: size not given, derived from hkbModifier, 9 members (previousReachPointWS, previousNormalWS, radarLocationRS, elbowAxisLS, backHandNormalInHandSpace, reachReferenceBoneIdx and 3 more).
+// NAME: HavokClass_Init_hkbHandIkModifier_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

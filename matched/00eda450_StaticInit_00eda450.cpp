@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSimpleMeshShapeTriangle as it was in version 3.2.0 of the library, at 0197fa28: size not given, 3 members (a, b, c).
+// NAME: HavokClass_Init_hkSimpleMeshShapeTriangle_320
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

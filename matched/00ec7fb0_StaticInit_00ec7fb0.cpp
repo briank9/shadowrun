@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAnimationContainer as it was in version 4.0.0-b1 of the library, at 01972324: size not given, 5 members (skeletons, animations, bindings, attachments, skins).
+// NAME: HavokClass_Init_hkAnimationContainer_400b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

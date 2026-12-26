@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbLookAtModifier as it was in version 4.0.0-b2 of the library, at 0196f8d0: size not given, derived from hkbModifier, 11 members (targetGain, lookAtGain, lookAtLimit, targetWS, lookUp, lookUpAngle and 5 more).
+// NAME: HavokClass_Init_hkbLookAtModifier_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

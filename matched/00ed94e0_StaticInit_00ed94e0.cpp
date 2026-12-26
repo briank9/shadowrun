@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSweptTransform as it was in version 3.2.0 of the library, at 0197eee8: size not given, 5 members (centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal).
+// NAME: HavokClass_Init_hkSweptTransform_320
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

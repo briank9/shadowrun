@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRejectRayChassisListener as it was in version 3.1.0 of the library, at 01982e0c: size not given, derived from hkReferencedObject, 1 interface, 1 member (chassis).
+// NAME: HavokClass_Init_hkRejectRayChassisListener_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

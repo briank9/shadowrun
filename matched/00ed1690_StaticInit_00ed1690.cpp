@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCachingShapePhantom as it was in version 3.3.0-b2 of the library, at 019791f4: size not given, derived from hkShapePhantom, 1 member (collisionDetails).
+// NAME: HavokClass_Init_hkCachingShapePhantom_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

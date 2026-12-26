@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbCharacterBoneInfo as it was in version 4.0.2-r1 of the library, at 019695d0: size not given, 11 members (clavicleIndex, shoulderIndex, elbowIndex, wristIndex, hipIndex, kneeIndex and 5 more), 1 enum (WhichLimb).
+// NAME: HavokClass_Init_hkbCharacterBoneInfo_402r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

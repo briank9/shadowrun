@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWheelConstraintData as it was in version 3.0.0 of the library, at 019842dc: size not given, derived from hkConstraintData, 6 members (basisA, basisB, suspensionMinLimit, suspensionMaxLimit, suspensionStrength, suspensionDamping).
+// NAME: HavokClass_Init_hkWheelConstraintData_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

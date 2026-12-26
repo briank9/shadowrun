@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbNode as it was in version 4.0.0-b1 of the library, at 01972a2c: size not given, derived from hkReferencedObject, 1 member (name).
+// NAME: HavokClass_Init_hkbNode_400b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

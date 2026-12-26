@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSerializedDisplayMarker as it was in version 4.0.0-b2 of the library, at 01971da8: size not given, derived from hkReferencedObject, 1 member (transform).
+// NAME: HavokClass_Init_hkSerializedDisplayMarker_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

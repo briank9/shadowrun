@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConvexShape as it was in version 3.1.0 of the library, at 01981864: size not given, derived from hkSphereRepShape, 1 member (radius).
+// NAME: HavokClass_Init_hkConvexShape_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

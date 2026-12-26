@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleDefaultBrakeWheelBrakingProperties as it was in version 3.3.0-r1 of the library, at 01977274: size not given, 3 members (maxBreakingTorque, minPedalInputToBlock, isConnectedToHandbrake).
+// NAME: HavokClass_Init_hkVehicleDefaultBrakeWheelBrakingProperties_330r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

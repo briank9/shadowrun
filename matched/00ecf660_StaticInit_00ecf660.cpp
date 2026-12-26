@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMonitorStreamStringMap as it was in version 3.3.0-b2 of the library, at 01977a54: size not given, 1 member (map).
+// NAME: HavokClass_Init_hkMonitorStreamStringMap_330b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

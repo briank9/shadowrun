@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBoxShape as it was in version 3.2.0 of the library, at 0197f65c: size not given, derived from hkConvexShape, 1 member (halfExtents).
+// NAME: HavokClass_Init_hkBoxShape_320
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

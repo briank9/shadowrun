@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSpringDamperConstraintMotor as it was in version 4.0.0-r1 of the library, at 0196e5b0: size not given, derived from hkLimitedForceConstraintMotor, 2 members (springConstant, springDamping).
+// NAME: HavokClass_Init_hkSpringDamperConstraintMotor_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

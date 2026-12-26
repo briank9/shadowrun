@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxAttribute as it was in version 3.3.0-r1 of the library, at 01975558: size not given, 2 members (name, value), 1 enum (Hint).
+// NAME: HavokClass_Init_hkxAttribute_330r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

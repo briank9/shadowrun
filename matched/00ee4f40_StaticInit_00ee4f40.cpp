@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /arch:SSE
+// DOES: [Startup] Sets the two global vectors at 01988f50 and 01988f5c to (0, 0, 0); the characters use the first one.
+// NAME: VectorZeroPair_Init_01988f50
 // FUNCTION: 0x00ee4f40
 
 struct Vec3 {

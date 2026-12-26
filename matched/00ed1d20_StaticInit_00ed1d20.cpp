@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPoweredChainMapper as it was in version 3.3.0-b2 of the library, at 019796bc: size not given, derived from hkReferencedObject, 3 members (links, targets, chains).
+// NAME: HavokClass_Init_hkPoweredChainMapper_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

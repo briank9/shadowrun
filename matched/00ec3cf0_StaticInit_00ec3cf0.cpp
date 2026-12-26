@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkTyremarksWheel as it was in version 4.0.0-r1 of the library, at 0196f234: size not given, derived from hkReferencedObject, 3 members (currentPosition, numPoints, tyremarkPoints).
+// NAME: HavokClass_Init_hkTyremarksWheel_400r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

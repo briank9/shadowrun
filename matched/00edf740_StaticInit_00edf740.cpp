@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBvShape as it was in version 3.0.0 of the library, at 01983778: size not given, derived from hkShape, 2 members (boundingVolumeShape, childShape).
+// NAME: HavokClass_Init_hkBvShape_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

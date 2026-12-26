@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkClassMember (not in the lists by library version), at 019897b4: size 20 bytes, 8 members (name, class, enum, type, subtype, cArraySize and 2 more), 3 enums (Type, Flags, Range).
+// NAME: HavokClass_Init_hkClassMember_00ee5f90
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

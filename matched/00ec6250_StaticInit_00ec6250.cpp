@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConeLimitConstraintAtom as it was in version 4.0.0-b2 of the library, at 01970d7c: size not given, derived from hkConstraintAtom, 7 members (isEnabled, twistAxisInA, refAxisInB, angleMeasurementMode, minAngle, maxAngle and 1 more), 1 enum (MeasurementMode).
+// NAME: HavokClass_Init_hkConeLimitConstraintAtom_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

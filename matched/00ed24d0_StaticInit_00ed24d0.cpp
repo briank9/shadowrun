@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleDefaultVelocityDamper as it was in version 3.3.0-b2 of the library, at 01979c80: size not given, derived from hkVehicleVelocityDamper, 3 members (normalSpinDamping, collisionSpinDamping, collisionThreshold).
+// NAME: HavokClass_Init_hkVehicleDefaultVelocityDamper_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

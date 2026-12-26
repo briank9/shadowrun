@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkStorageMeshShapeSubpartStorage as it was in version 4.0.0-b1 of the library, at 019739ec: size not given, derived from hkReferencedObject, 6 members (vertices, indices16, indices32, materialIndices, materials, materialIndices16).
+// NAME: HavokClass_Init_hkStorageMeshShapeSubpartStorage_400b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

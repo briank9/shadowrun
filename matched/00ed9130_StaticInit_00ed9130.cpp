@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAnimatedReferenceFrame as it was in version 3.2.0 of the library, at 0197ec3c: size not given, derived from hkReferencedObject, no members of its own.
+// NAME: HavokClass_Init_hkAnimatedReferenceFrame_320
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

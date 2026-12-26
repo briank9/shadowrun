@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConvexListShape as it was in version 3.0.0 of the library, at 0198382c: size not given, derived from hkListShape, 1 member (minDistanceToUseConvexHullForGetClosestPoints).
+// NAME: HavokClass_Init_hkConvexListShape_300
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxMesh as it was in version 3.0.0 of the library, at 019832f8: size not given, 1 member (sections).
+// NAME: HavokClass_Init_hkxMesh_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

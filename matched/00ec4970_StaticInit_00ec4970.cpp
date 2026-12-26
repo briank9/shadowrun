@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbBlendingTransition as it was in version 4.0.0-b2 of the library, at 0196fb58: size not given, derived from hkbTransition, 2 members (duration, flags), 1 enum (FlagsBT).
+// NAME: HavokClass_Init_hkbBlendingTransition_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

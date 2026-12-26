@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleInstance as it was in version 4.0.0-b2 of the library, at 01971ea4: size not given, derived from hkUnaryAction, 25 members (data, driverInput, steering, engine, transmission, brake and 19 more).
+// NAME: HavokClass_Init_hkVehicleInstance_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkLimitedHingeConstraintDataConstraintBasisA as it was in version 3.0.0 of the library, at 01983fa0: size not given, 4 members (pivot, axle, perpToAxle1, perpToAxle2).
+// NAME: HavokClass_Init_hkLimitedHingeConstraintDataConstraintBasisA_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

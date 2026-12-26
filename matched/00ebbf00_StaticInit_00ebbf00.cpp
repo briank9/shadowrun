@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbCharacterSetup as it was in version 4.0.2-r1 of the library, at 019695f4: size not given, 11 members (animationSkeleton, animationBoneInfo, modelUpMS, modelForwardMS, modelRightMS, attributeDefaults and 5 more).
+// NAME: HavokClass_Init_hkbCharacterSetup_402r1
 extern char e_0[];
 extern char e_7[];
 extern char e_9[];

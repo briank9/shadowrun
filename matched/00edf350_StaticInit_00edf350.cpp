@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSkeleton as it was in version 3.0.0 of the library, at 01983484: size not given, 2 members (hierarchy, bones).
+// NAME: HavokClass_Init_hkSkeleton_300
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Clean-up at the end of the program: lets go of the shared text at 011e18b0 and frees it after its last user; the scene manager, the loading screen and the start of the menus use it.
+// NAME: SharedText_Cleanup_011e18b0
 // StaticInit: string release of another global (same shape as 00f00d30)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

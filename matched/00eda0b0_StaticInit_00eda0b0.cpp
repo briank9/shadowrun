@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConvexTransformShape as it was in version 3.2.0 of the library, at 0197f77c: size not given, derived from hkConvexShape, 2 members (childShape, transform).
+// NAME: HavokClass_Init_hkConvexTransformShape_320
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

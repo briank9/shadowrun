@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbEvent as it was in version 4.0.2-r1 of the library, at 01969618: size not given, 2 members (id, payload), 1 enum (SystemEventIds).
+// NAME: HavokClass_Init_hkbEvent_402r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

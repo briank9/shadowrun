@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxSparselyAnimatedInt as it was in version 3.2.0 of the library, at 0197f02c: size not given, 2 members (ints, times).
+// NAME: HavokClass_Init_hkxSparselyAnimatedInt_320
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

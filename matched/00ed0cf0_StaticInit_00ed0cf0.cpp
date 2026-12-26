@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkLinearParametricCurve as it was in version 3.3.0-b2 of the library, at 01978ac8: size not given, derived from hkParametricCurve, 5 members (smoothingFactor, closedLoop, dirNotParallelToTangentAlongWholePath, points, distance).
+// NAME: HavokClass_Init_hkLinearParametricCurve_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

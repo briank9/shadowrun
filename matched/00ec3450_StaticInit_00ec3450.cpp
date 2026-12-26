@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCharacterProxyCinfo as it was in version 4.0.0-r1 of the library, at 0196ebbc: size not given, 19 members (position, velocity, dynamicFriction, staticFriction, keepContactTolerance, up and 13 more).
+// NAME: HavokClass_Init_hkCharacterProxyCinfo_400r1
 extern char e_0[];
 extern char e_7[];
 extern char e_9[];

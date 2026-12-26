@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWorldCinfo as it was in version 3.0.0 of the library, at 01984684: size not given, derived from hkReferencedObject, 23 members (gravity, broadPhaseQuerySize, broadPhaseWorldAabb, collisionTolerance, collisionFilter, expectedMaxLinearVelocity and 17 more), 3 enums (SolverType, SimulationType, ContactPointGeneration).
+// NAME: HavokClass_Init_hkWorldCinfo_300
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

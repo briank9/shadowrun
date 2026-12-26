@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWorldObject as it was in version 3.2.0 of the library, at 019804fc: size not given, derived from hkReferencedObject, 5 members (world, userData, name, collidable, properties), 1 enum (BroadPhaseType).
+// NAME: HavokClass_Init_hkWorldObject_320
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

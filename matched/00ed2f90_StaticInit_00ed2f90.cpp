@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxMaterialTextureStage as it was in version 3.3.0-b1 of the library, at 0197a43c: size not given, 2 members (texture, usageHint).
+// NAME: HavokClass_Init_hkxMaterialTextureStage_330b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

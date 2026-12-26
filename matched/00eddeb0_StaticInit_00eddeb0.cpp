@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPhantom as it was in version 3.1.0 of the library, at 01982554: size not given, derived from hkWorldObject, 2 members (overlapListeners, phantomListeners).
+// NAME: HavokClass_Init_hkPhantom_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

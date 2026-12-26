@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkAngularDashpotAction as it was in version 3.1.0 of the library, at 01982794: size not given, derived from hkBinaryAction, 3 members (rotation, strength, damping).
+// NAME: HavokClass_Init_hkAngularDashpotAction_310
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

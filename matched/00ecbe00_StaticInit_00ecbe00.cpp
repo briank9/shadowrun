@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWaveletSkeletalAnimationQuantizationFormat as it was in version 3.3.0-r1 of the library, at 019750d8: size not given, 4 members (bitWidth, preserved, offset, scale).
+// NAME: HavokClass_Init_hkWaveletSkeletalAnimationQuantizationFormat_330r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

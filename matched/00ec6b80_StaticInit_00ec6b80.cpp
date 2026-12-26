@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPoweredChainData as it was in version 4.0.0-b2 of the library, at 0197143c: size not given, derived from hkConstraintChainData, 9 members (atoms, infos, tau, damping, cfmLinAdd, cfmLinMul and 3 more).
+// NAME: HavokClass_Init_hkPoweredChainData_400b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

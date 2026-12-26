@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCdBody as it was in version 3.1.0 of the library, at 019815dc: size not given, 4 members (shape, shapeKey, motion, parent).
+// NAME: HavokClass_Init_hkCdBody_310
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

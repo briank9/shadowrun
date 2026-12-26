@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPrismaticConstraintDataConstraintBasisA as it was in version 3.3.0-a2 of the library, at 0197d8b0: size not given, 3 members (pivot, shaft, BtoAoffsetRotation).
+// NAME: HavokClass_Init_hkPrismaticConstraintDataConstraintBasisA_330a2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

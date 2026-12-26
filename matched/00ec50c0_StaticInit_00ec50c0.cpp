@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxMaterial as it was in version 4.0.0-b2 of the library, at 0197008c: size not given, 8 members (name, stages, diffuseColor, ambientColor, specularColor, emissiveColor and 2 more), 1 enum (TextureType).
+// NAME: HavokClass_Init_hkxMaterial_400b2
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

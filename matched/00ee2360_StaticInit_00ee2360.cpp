@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMaterial as it was in version 4.5.0-r1 of the library, at 0198595c: size 12 bytes, 3 members (responseType, friction, restitution), 1 enum (ResponseType).
+// NAME: HavokClass_Init_hkMaterial_450r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

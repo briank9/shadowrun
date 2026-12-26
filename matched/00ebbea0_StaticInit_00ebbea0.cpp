@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbBehavior as it was in version 4.0.2-r1 of the library, at 019695ac: size not given, 5 members (rootGenerator, variableSet, isClone, activeNodes, activeNodeToIndexMap).
+// NAME: HavokClass_Init_hkbBehavior_402r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

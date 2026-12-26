@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkConstraintInstance as it was in version 3.3.0-r1 of the library, at 019762d8: size not given, derived from hkReferencedObject, 8 members (owner, data, entities, priority, wantRuntime, name and 2 more), 3 enums (ConstraintPriority, Type, AddReferences).
+// NAME: HavokClass_Init_hkConstraintInstance_330r1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRigidMotion as it was in version 3.3.0-b2 of the library, at 0197911c: size not given, derived from hkMotion, 7 members (motionState, massInv, particleMinInertiaDiagInv, linearDamping, angularDamping, linearVelocity and 1 more).
+// NAME: HavokClass_Init_hkRigidMotion_330b2
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

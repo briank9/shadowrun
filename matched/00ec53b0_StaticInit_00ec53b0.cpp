@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxSkinBinding as it was in version 4.0.0-b2 of the library, at 019702a8: size not given, 4 members (mesh, mapping, bindPose, initSkinTransform).
+// NAME: HavokClass_Init_hkxSkinBinding_400b2
 extern char e_0[];
 extern char e_7[];
 struct hkClass {
