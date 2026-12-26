@@ -1,4 +1,4 @@
-// STATUS: 99.5% mono room reverb Execute; size exact, about 34 instructions differ: operand order in the low-pass tail loop and the registers of the wet and output gain in the final mix
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteMono
@@ -61,10 +61,7 @@ struct MonoVerbRamp {
 };
 
 static __forceinline void RemoveDenormal(float& f) {
-    float fVal = f;
-    fVal += g_fAntiDenormal;
-    fVal -= g_fAntiDenormal;
-    f = fVal;
+    f = (f + g_fAntiDenormal) - g_fAntiDenormal;
 }
 
 struct MonoVerbLowPass {
@@ -76,9 +73,9 @@ struct MonoVerbLowPass {
         float fSR = (float)m_uSampleRate;
         if (fCutoff < fSR * 0.5f) {
             float fTmp = 1.0f - (fCutoff * 2.0f) / fSR;
-            float fSq = fTmp * fTmp;
-            m_fB0 = 1.0f - fSq;
-            m_fA1 = fSq;
+            fTmp *= fTmp;
+            m_fB0 = 1.0f - fTmp;
+            m_fA1 = fTmp;
             RemoveDenormal(m_fB0);
             RemoveDenormal(m_fA1);
         } else {
@@ -92,11 +89,10 @@ struct MonoVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-                        float a = fA1 * fMem;
-                        float f = a + fB0 * *pBuf;
-                        *pBuf = f;
-                        fMem = *pBuf;
-                        ++pBuf;
+            float f = fA1 * fMem + fB0 * *pBuf;
+            *pBuf = f;
+            fMem = *pBuf;
+            ++pBuf;
         }
         m_fMem = fMem;
     }
@@ -263,9 +259,7 @@ struct MonoVerbTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
-                unsigned long uLeft = uFrames - uDone;
-                uRun = (uAvail < uLeft ? uAvail : uLeft);
+                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -379,13 +373,10 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
         __m128 vWet = _mm_load1_ps(&fWet);
         __m128 vGain = _mm_load1_ps(&fGain);
         for (; uVec != 0; --uVec) {
-            __m128 vW = *(__m128*)pWet;
-            __m128 vD = _mm_mul_ps(_mm_load_ps(pIO), vDry);
-            vW = _mm_mul_ps(vW, vWet);
-            vW = _mm_add_ps(vD, vW);
-            vW = _mm_mul_ps(vW, vGain);
-            _mm_store_ps(pIO, vW);
-            pWet += 4; pIO += 4;
+            __m128 vW = _mm_mul_ps(_mm_load_ps(pWet), vWet);
+            pWet += 4;
+            _mm_store_ps(pIO, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(pIO), vDry)), vGain));
+            pIO += 4;
         }
         for (; uRest != 0; --uRest) {
             float fS = *pIO * fDry * fGain;

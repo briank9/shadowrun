@@ -1,4 +1,4 @@
-// STATUS: 97.2% partial (cl 13.10 /arch:SSE; only the loop over combs 1-7 differs: operand order in the first unrolled copy and the tail loops, and two reload orders)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE; size exact, 3 instructions differ: eax and ecx swapped in the reload of this and the index before m_pCombStart[c + 8] is read)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -49,26 +49,25 @@ struct StereoCombTank {
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uAvail = pEnd - pC;
-        unsigned long uRun = uAvail;
-        unsigned long i;
-        if (uFrames <= uAvail) uRun = uFrames;
+        unsigned long uRun = pEnd - pC;
+        if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pOut = *pC = f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pOut = *pC = f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
-            for (i = 0; i < uRun; ++i) {
+            unsigned long uRun2 = pEnd - pC;
+            if (uRun2 >= uFrames - uRun) uRun2 = uFrames - uRun;
+            for (unsigned long i = 0; i < uRun2; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pOut = *pC = f;
                 ++pOut; ++pIn; ++pC;
@@ -76,39 +75,39 @@ struct StereoCombTank {
             m_pCombCur[c] = pC;
         }
     }
-    __forceinline void CombAdd(unsigned long c, float* pIn, float* pOut, unsigned long uFrames) {
+    __forceinline void CombAdd(float* pIn, float* pOut, unsigned long c, unsigned long uFrames) {
+        float f;
         float fIn = m_fCombIn[c];
-        float* pC = m_pCombCur[c];
-        float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uRun = pEnd - pC;
-        unsigned long i;
+        float* pC = m_pCombCur[c];
+        unsigned long uRun = m_pCombEnd[c] - m_pCombCur[c];
+        float* pEnd = m_pCombEnd[c];
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
+                float fA = *pIn * fIn;
                 float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+                f = fA + fFb * fY;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
+                float fA = *pIn * fIn;
                 float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+                f = fA + fFb * fY;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
+                float fA = *pIn * fIn;
                 float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+                f = fA + fFb * fY;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
@@ -147,7 +146,9 @@ struct StereoCombTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
+                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+                unsigned long uLeft = uFrames - uDone;
+                uRun = (uAvail < uLeft ? uAvail : uLeft);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -173,8 +174,8 @@ void StereoCombTank::Process(float* pIn, float* pOutL, float* pOutR, unsigned lo
     CombFirst(0, pIn, pOutL, uFrames);
     CombFirst(8, pIn, pOutR, uFrames);
     for (unsigned long c = 1; c < 8; ++c) {
-        CombAdd(c, pIn, pOutL, uFrames);
-        CombAdd(c + 8, pIn, pOutR, uFrames);
+        CombAdd(pIn, pOutL, c, uFrames);
+        CombAdd(pIn, pOutR, c + 8, uFrames);
     }
     if (!bSkipPrefetch) {
         unsigned long uBytes = m_uBlock * 2 * sizeof(float);

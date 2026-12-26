@@ -5044,3 +5044,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - Names (Dec 25): a class or function name must stand for ONE address in the whole project. After copying a twin, rename the callee classes that now stand for another function: class name + address (`Receiver4f0930`), or `Name_<8 digit address>` for a method or function. Run refcheck.py on your new MATCH; it must show no suspects for your address.
 - `mulsd` roles wrong in a whole inlined cross product and nothing in it helps: the numbers of its temporaries wrap at 1024 (key 64 * number mod 65536). Writing EARLIER vector helpers (copy, add, subtract) as loops moves the numbers without changing code there; one loop alone did nothing, two crossed the wrap (008cc4e0, 93.4 to 98.1%).
 - `lea eax,[a+b]` and then `movsx edx,ax`: the sum is held in a 16-bit variable and cast to short; an int sum adds a `movsx` first (00bb2518).
+- cl 13.10 (Wwise), 009dd460 and 00a07020 (both MATCH, no filler):
+  - Two callee-saved registers swapped because one pointer's priority is 1 too high: use a real iterator struct (`Begin()/End()`, `++it`) instead of a raw pointer; its hidden statements lower the priority of everything alive across the loop.
+  - `push reg` before the `jne` instead of after it, with a lock destructor on both paths: that arm has its own `return x;`.
+  - Two 4-byte slots swapped, one of them a spilled lock pointer with one reference too many: write `++it` in each arm instead of one shared `++it` after the if.
+  - xmm registers rotated by one in a vector mix loop: `vW = load(p) * vWet; p += 4;` before vW is used.
+  - Tail loop wants `coef * [p]` with coef first: no named product. `x *= x` instead of a second local moves the symbol numbers. Denormal removal is one expression, `f = (f + k) - k`.
+  - Wrong base in a strength-reduced loop: cl takes the array that the inline helper reads second. Early slot swap: declare `i` in each `for`, not once for all (009e64e0).
