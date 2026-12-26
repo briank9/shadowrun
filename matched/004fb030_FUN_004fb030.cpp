@@ -1,6 +1,6 @@
-// STATUS: 97.4% Same frame and 6267 bytes. Left: xmm registers of the first edge test radius (rows 864 to 883) and one load order before it.
+// STATUS: 98.0% Same frame and 6267 bytes, 26 rows. Left: operand order of the first three edge tests (rows 864 to 977, 1019, 1166 to 1177) and one load order (829): the extents need symbol numbers between minors.x, |u.y|, |u.z| and the other minors and absolute values.
 // DOES: [Math] Separating axis test of two oriented boxes: 0 when they overlap, else 1 to 15 for the first separating axis (3 + 3 face normals, 9 edge cross products).
-// NOTE: The five J_() joins only steer operand order; without them (and with the same scopes) the file scores 95.4%.
+// NOTE: The three J_() joins only steer operand order; without them the file scores 95.4%.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -72,6 +72,85 @@ __forceinline void Compose(Matrix4x3& out, const Matrix4x3& a, const Matrix4x3& 
     out.m[3].z = b.m[3].x * a.m[0].z + b.m[3].y * a.m[1].z + b.m[3].z * a.m[2].z + a.m[3].z;
 }
 
+// The nine edge cross products, with the second box expressed in the frame of the first.
+static __forceinline int TestEdges(const Matrix4x3& relative, float ax, float ay, float az, float bx, float by, float bz)
+{
+    float radius;
+    float offset;
+    Matrix4x3 minors;
+    Matrix4x3 absolute;
+    const Vec3& u = relative.m[0];
+    const Vec3& v = relative.m[1];
+    const Vec3& w = relative.m[2];
+    const Vec3& t = relative.m[3];
+
+    // Absolute minors, and the absolute components of the relative axes in bRot.
+    minors.m[1].x = fabsf(u.y * w.z - u.z * w.y);
+    minors.m[2].x = fabsf(u.y * v.z - u.z * v.y);
+    absolute.m[0].y = fabsf(u.y);
+    absolute.m[0].z = fabsf(u.z);
+    radius = ay * absolute.m[0].z + az * absolute.m[0].y
+           + by * minors.m[2].x + bz * minors.m[1].x;
+    offset = u.y * t.z - u.z * t.y;
+    if (offset > radius || offset < -radius) return 7;
+
+    minors.m[0].x = fabsf(v.y * w.z - v.z * w.y);
+    absolute.m[1].y = fabsf(v.y);
+    absolute.m[1].z = fabsf(v.z);
+    radius = ay * absolute.m[1].z + az * absolute.m[1].y
+           + bx * minors.m[2].x + bz * minors.m[0].x;
+    offset = v.y * t.z - v.z * t.y;
+    if (offset > radius || offset < -radius) return 8;
+
+    absolute.m[2].y = fabsf(w.y);
+    absolute.m[2].z = fabsf(w.z);
+    radius = ay * absolute.m[2].z + az * absolute.m[2].y
+           + bx * minors.m[1].x + by * minors.m[0].x;
+    offset = w.y * t.z - w.z * t.y;
+    if (offset > radius || offset < -radius) return 9;
+
+    minors.m[2].y = fabsf(u.z * v.x - u.x * v.z);
+    minors.m[1].y = fabsf(u.x * w.z - u.z * w.x);
+    absolute.m[0].x = fabsf(u.x);
+    radius = ax * absolute.m[0].z + az * absolute.m[0].x
+           + by * minors.m[2].y + bz * minors.m[1].y;
+    offset = u.z * t.x - u.x * t.z;
+    if (offset > radius || offset < -radius) return 10;
+
+    minors.m[0].y = fabsf(v.z * w.x - v.x * w.z);
+    absolute.m[1].x = fabsf(v.x);
+    radius = ax * absolute.m[1].z + az * absolute.m[1].x
+           + bx * minors.m[2].y + bz * minors.m[0].y;
+    offset = v.z * t.x - v.x * t.z;
+    if (offset > radius || offset < -radius) return 11;
+
+    absolute.m[2].x = fabsf(w.x);
+    radius = ax * absolute.m[2].z + az * absolute.m[2].x
+           + bx * minors.m[1].y + by * minors.m[0].y;
+    offset = w.z * t.x - w.x * t.z;
+    if (offset > radius || offset < -radius) return 12;
+
+    minors.m[2].z = fabsf(u.x * v.y - u.y * v.x);
+    minors.m[1].z = fabsf(u.x * w.y - u.y * w.x);
+    radius = ax * absolute.m[0].y + ay * absolute.m[0].x
+           + by * minors.m[2].z + bz * minors.m[1].z;
+    offset = u.x * t.y - u.y * t.x;
+    if (offset > radius || offset < -radius) return 13;
+
+    minors.m[0].z = fabsf(v.x * w.y - v.y * w.x);
+    radius = ax * absolute.m[1].y + ay * absolute.m[1].x
+           + bx * minors.m[2].z + bz * minors.m[0].z;
+    offset = v.x * t.y - v.y * t.x;
+    if (offset > radius || offset < -radius) return 14;
+
+    radius = ax * absolute.m[2].y + ay * absolute.m[2].x
+           + bx * minors.m[1].z + by * minors.m[0].z;
+    offset = w.x * t.y - w.y * t.x;
+    if (offset > radius || offset < -radius) return 15;
+
+    return 0;
+}
+
 // Zero means overlap. A positive result identifies the first separating axis.
 // FUNCTION: 004fb030
 int Box::SeparatingAxis(const Box& b) const
@@ -141,75 +220,5 @@ int Box::SeparatingAxis(const Box& b) const
     Mat34_InvertRigid(&inv, &aRot);
     Compose(relative, inv, bRot);
     }
-    Matrix4x3 minors;
-    const Vec3& u = relative.m[0];
-    const Vec3& v = relative.m[1];
-    const Vec3& w = relative.m[2];
-    const Vec3& t = relative.m[3];
-
-    // Absolute minors, and the absolute components of the relative axes in bRot.
-    minors.m[1].x = fabsf(u.y * w.z - u.z * w.y);
-    minors.m[2].x = fabsf(u.y * v.z - u.z * v.y);
-    bRot.m[0].y = fabsf(u.y);
-    bRot.m[0].z = fabsf(u.z);
-    radius = ay * bRot.m[0].z + az * bRot.m[0].y
-           + by * minors.m[2].x + bz * minors.m[1].x;
-    offset = u.y * t.z - u.z * t.y;
-    if (offset > radius || offset < -radius) return 7;
-
-    minors.m[0].x = fabsf(v.y * w.z - v.z * w.y);
-    bRot.m[1].y = fabsf(v.y);
-    bRot.m[1].z = fabsf(v.z);
-    radius = ay * bRot.m[1].z + az * bRot.m[1].y
-           + bx * minors.m[2].x + bz * minors.m[0].x;
-    offset = v.y * t.z - v.z * t.y;
-    if (offset > radius || offset < -radius) return 8;
-
-    bRot.m[2].y = fabsf(w.y);
-    bRot.m[2].z = fabsf(w.z);
-    radius = ay * bRot.m[2].z + az * bRot.m[2].y
-           + bx * minors.m[1].x + by * minors.m[0].x;
-    offset = w.y * t.z - w.z * t.y;
-    if (offset > radius || offset < -radius) return 9;
-
-    minors.m[2].y = fabsf(u.z * v.x - u.x * v.z);
-    minors.m[1].y = fabsf(u.x * w.z - u.z * w.x);
-    bRot.m[0].x = fabsf(u.x);
-    radius = ax * bRot.m[0].z + az * bRot.m[0].x
-           + by * minors.m[2].y + bz * minors.m[1].y;
-    offset = u.z * t.x - u.x * t.z;
-    if (offset > radius || offset < -radius) return 10;
-
-    minors.m[0].y = fabsf(v.z * w.x - v.x * w.z);
-    bRot.m[1].x = fabsf(v.x);
-    radius = ax * bRot.m[1].z + az * bRot.m[1].x
-           + bx * minors.m[2].y + bz * minors.m[0].y;
-    offset = v.z * t.x - v.x * t.z;
-    if (offset > radius || offset < -radius) return 11;
-
-    bRot.m[2].x = fabsf(w.x);
-    radius = ax * bRot.m[2].z + az * bRot.m[2].x
-           + bx * minors.m[1].y + by * minors.m[0].y;
-    offset = w.z * t.x - w.x * t.z;
-    if (offset > radius || offset < -radius) return 12;
-
-    minors.m[2].z = J_(fabsf(u.x * v.y - u.y * v.x));
-    minors.m[1].z = fabsf(u.x * w.y - u.y * w.x);
-    radius = ax * bRot.m[0].y + ay * bRot.m[0].x
-           + by * minors.m[2].z + bz * minors.m[1].z;
-    offset = u.x * t.y - u.y * t.x;
-    if (offset > radius || offset < -radius) return 13;
-
-    minors.m[0].z = J_(fabsf(v.x * w.y - v.y * w.x));
-    radius = ax * bRot.m[1].y + ay * bRot.m[1].x
-           + bx * minors.m[2].z + bz * minors.m[0].z;
-    offset = v.x * t.y - v.y * t.x;
-    if (offset > radius || offset < -radius) return 14;
-
-    radius = ax * bRot.m[2].y + ay * bRot.m[2].x
-           + bx * minors.m[1].z + by * minors.m[0].z;
-    offset = w.x * t.y - w.y * t.x;
-    if (offset > radius || offset < -radius) return 15;
-
-    return 0;
+    return TestEdges(relative, ax, ay, az, bx, by, bz);
 }

@@ -1,6 +1,6 @@
-// STATUS: MATCH copy cp[0]=cp[3] written BEFORE the m_numContactPoints-- (was 97.6%: n load scheduled after the copy loads)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-// FLAGS: /O2 /Gy
+// STATUS: MATCH - no filler; `end` is declared before `k` in the last loop
+// DOES: [Physics] Adds a contact point to a contact manifold: when it is full it drops one point and closes the gaps in the vertex table, then stores the new point with the indices of its vertices, adding vertices that are not in the table yet.
+// FLAGS: /O2 /Gy /GS-
 // Havok hkGskManifold_addPoint: inserts a new GSK contact point into the manifold (drops one if full).
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -55,7 +55,7 @@ struct hkpContactMgr {
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
-    void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
 };
 
 struct PackPrim {
@@ -74,46 +74,46 @@ struct PackHeader {
 
 static __declspec(noinline) void Pack_CompactIndexTable(PackHeader* h)
 {
-    union { hkVector4 v; char c[16]; } usedU;
-    usedU.v.setZero4();
-#define used usedU.c
+    // vertex indices are stored times 16
+    __declspec(align(16)) char used[16];
+    ((hkVector4*)&used[0])->setZero4();
     unsigned remap[16];
 
-    for (unsigned i = 0; i < h->numPrims; i++) {
-        PackPrim& p = h->prims[i];
-        int n = p.n0 + p.n1;
-        used[p.idx[0] >> 4] = 1;
-        used[p.idx[1] >> 4] = 1;
+    for (unsigned p = 0; p < h->numPrims; p++) {
+        PackPrim& prim = h->prims[p];
+        int n = prim.n0 + prim.n1;
+        used[prim.idx[0] >> 4] = 1;
+        used[prim.idx[1] >> 4] = 1;
         if (n >= 3)
-            used[p.idx[2] >> 4] = 1;
+            used[prim.idx[2] >> 4] = 1;
         if (n == 4)
-            used[p.idx[3] >> 4] = 1;
+            used[prim.idx[3] >> 4] = 1;
     }
 
-    short* slots = (short*)&h->prims[h->numPrims];
+    unsigned short* slots = (unsigned short*)&h->prims[h->numPrims];
     int total = h->first + h->num;
+    int i = 0;
     int j = 0;
-    unsigned off = 0;
-    for (int i = 0; i < total; i++) {
-        remap[i] = off;
+    unsigned offset = 0;
+    for (; i < total; i++) {
+        remap[i] = offset;
         if (used[i]) {
             slots[j] = slots[i];
             j++;
-            off += 16;
+            offset += 16;
         }
     }
 
     h->first = (unsigned char)(remap[h->first] >> 4);
     h->num = (unsigned char)(j - h->first);
 
-    for (unsigned i = 0; i < h->numPrims; i++) {
-        PackPrim& p = h->prims[i];
-        p.idx[0] = (unsigned char)remap[p.idx[0] >> 4];
-        p.idx[1] = (unsigned char)remap[p.idx[1] >> 4];
-        p.idx[2] = (unsigned char)remap[p.idx[2] >> 4];
-        p.idx[3] = (unsigned char)remap[p.idx[3] >> 4];
+    for (unsigned p = 0; p < h->numPrims; p++) {
+        PackPrim& prim = h->prims[p];
+        prim.idx[0] = (unsigned char)remap[prim.idx[0] >> 4];
+        prim.idx[1] = (unsigned char)remap[prim.idx[1] >> 4];
+        prim.idx[2] = (unsigned char)remap[prim.idx[2] >> 4];
+        prim.idx[3] = (unsigned char)remap[prim.idx[3] >> 4];
     }
-    h->pad = (unsigned char)(h->pad << (h->num & 7));
 }
 
 static __declspec(noinline) int hkGskManifold_calcPointToDrop(const hkpProcessCdPoint* points)
@@ -204,8 +204,8 @@ foundA:
     }
     for (int i = 0; i < newCache->m_dimB; i++) {
         hkUint16 v = newCache->m_vertices[newCache->m_dimA + i];
-        int k = manifold.m_numVertsA;
         int end = manifold.m_numVertsA + manifold.m_numVertsB;
+        int k = manifold.m_numVertsA;
         for (; k < end; k++) {
             if (vertexIds[k] == v)
                 goto foundB;
@@ -213,7 +213,7 @@ foundA:
         vertexIds[k] = v;
         manifold.m_numVertsB++;
 foundB:
-        cp.m_vert[newCache->m_dimA + i] = J_((hkUint8)(k << 4));
+        cp.m_vert[newCache->m_dimA + i] = (hkUint8)(k << 4);
     }
     return status;
 }

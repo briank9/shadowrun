@@ -5278,3 +5278,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One name in one file must stand for ONE address. Before handing in, compare the addresses of all references with the same name (`info.py`): zero and epsilon constants, two heaps, two `Get`/`Release` functions, and two stores in swapped order are the usual mistakes.
   - Two element types that are both called `E`, or two globals that are both called `g_src`: give them different names.
   - StaticInit files with stores at +8 and +0x18: rows of a property table `{name, 0, value, type, id}`, 0x14 bytes each; write the rows with their real strings from the exe (see 00ea9950).
+- 00b10f50 (still MATCH, filler line and J_ gone), 004fb030 97.4% to 98.0% (26 rows), 008d1820 21.6% to 32.2% (exact length and frame):
+  - Frame or length a few bytes off, as if an 8 to 16 byte local were missing: try `__declspec(align(16))` on the matrix struct before inventing temporaries (008d1820).
+  - Extra or missing `mov [esp+N],reg` pairs around an inlined id setter: by-value or const-reference parameters at each setter level decide the number of stored copies (008d1820).
+  - The other side of the real-body lesson: values kept in xmm4-7 across a call where the original reloads them mean that the original did NOT see the callee's body; keep it extern (004fb030).
+  - Swapped registers at a loop end that needed a J_: try the declaration order of the loop limit and the counter first (00b10f50).

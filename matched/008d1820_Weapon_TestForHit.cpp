@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (21.6% by bytes, was 46.2%, but 235 wrong rows instead of 842, 11 apart from registers and offsets; frame 0x478 as in the original since HandleEntry is 8-byte aligned); left: the first two reads of gun use ebx instead of scratch registers (one more edge with a load is missing), the first ray stores the owner id twice instead of once
+// STATUS: PARTIAL (32.2% by bytes, 204 wrong rows, 81 apart from stack offsets; length 9067 and frame 0x478 as in the original since Mat34 is 16-byte aligned); left: first ray lacks one copy of the owner id, first two reads of gun, order of equal stack slots
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -60,7 +60,7 @@ struct Vec3 {
         }
     }
 };
-struct Mat34 {
+struct __declspec(align(16)) Mat34 {
     Vec3 r0, r1, r2, pos;
     Mat34() {}
     __forceinline Vec3& Row(int i) { return (&r0)[i]; }
@@ -219,7 +219,7 @@ struct Object : ObjectBase {
     char pad_404[0x44c - 0x404];
     Handle h44c;
     Bone* GetBone(int i) const { return bones[i]; }
-    const Id8& GetOwnerId() const { return id350; }
+    Id8 GetOwnerId() const { return id350; }
     Id8 OwnerId() const { return id350; }
     bool CanMiss(Object*);                                         // 8dc7e0
     void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
@@ -238,10 +238,10 @@ struct __declspec(align(16)) RayCast {
     TeamId team;                                                   // 48
     int pad_4c[(0xd0 - 0x4c) / 4];
     RayCast(int mask, int part, const Vec4* from, const Vec4* to); // 60ba20
-    __forceinline void SetId(const Id8& i) { ignore = i; }
+    __forceinline void SetId(Id8 i) { ignore = i; }
     __forceinline void SetTeam(const TeamId& u) { team = u; }
-    __forceinline void SetIgnore(Id8 id, const TeamId& t) { SetId(id); SetTeam(t); }
-    __forceinline void SetIgnore(Id8 id) { TeamId none(0xfc); SetIgnore(id, none); }
+    __forceinline void SetIgnore(const Id8& id, const TeamId& t) { SetId(id); SetTeam(t); }
+    __forceinline void SetIgnore(const Id8& id) { TeamId none(0xfc); SetId(id); SetTeam(none); }
     ~RayCast();                                                    // 60bae0
     void GetPoint(Vec3*);                                          // 60bbb0
     Object* GetObject();                                           // 60bdf0
