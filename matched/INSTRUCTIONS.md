@@ -5223,3 +5223,13 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Vector copy constructor or `operator=` with an odd operand order after it: x written through `(*this)[0]`, y and z by name (00865100, 006af7e0).
   - An object loses its register in a loop: `bool busy = x->GetState(); if (busy && ...)` raises the priority of x. `now` reloaded from the stack after a time check: use the 64-bit difference `now.v - start.v` (008935f0).
   - Do not add an out-of-line helper call that the original does not have, not even to hold a stack slot: it is filler.
+- 00aea4c0 (63.9% to MATCH, 4,636 bytes, no filler), 00b12630 50.5% to 68.8% (exact length, 36 rows), 00bee170 235 rows (36 with slots masked), 00b16ee0 105 rows:
+  - Unrelated short-lived locals share a slot in the original but not in ours: they are ONE reused variable, so their reference counts add up. Run slots.py, then merge locals (00aea4c0, 00b12630).
+  - `fld r; fld st(0); fmul [a]` for x but `fld [a+4]; fmul st, st(1)` for y, z, w: an inline helper that takes the scalar as an argument and copies it (`const float r = rs;`) (00b12630).
+  - A parent walk that re-reads `[edx+c]` through the body: a static inline that loops on its own parameter, `rootOf(const Body* b) { while (b->parent) b = b->parent; return b; }` (00b12630).
+  - Body B's motion loaded before body A's in a register-argument call: both motions in a small array `{ {B}, {A} }` (00b12630).
+  - `movzx ecx` and `movzx edx` swapped in `(p[0] << 8) + p[1]`: choose per read between a value helper, a signed helper and the written-out form (00aea4c0).
+- 0096c5f0, 0096ba50, 00507d60, 004c4340 (no gain, leads in hard_xmm72/notes.md):
+  - An element misses its register by a small priority gap: read a few elements of the rival's product through another accessor (`a[i][j]` against `a.m[i][j]`). z loaded before the `movq` of xy: the struct is passed by value to an inline helper.
+  - Wrong operand order only in the first inlined copy: its field numbers are handed out around the locals of the last inlined call, so vary that call (004c4340).
+  - Never run two batches of the same function at once: they share object names and give false hits.

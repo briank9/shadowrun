@@ -1,4 +1,4 @@
-// STATUS: 27.1% by bytes, 88 wrong rows (before: 28.1% and 102 rows; registers and slots hidden 23 against 40); left: original keeps bodyA in a stack slot, numContactPoints in edi and result in edx in the tail; 1628 vs 1637 bytes
+// STATUS: 27.4% by bytes, 105 wrong rows (before: 27.1% and 111); left: the original keeps result in edx up to the end, so numContactPoints goes to edi and bodyA to a stack slot; 1626 vs 1637 bytes
 // DOES: [Physics] Runs the GSK closest point test of two convex shapes and updates their contact manifold: keeps, adds or removes contact points and writes them to the output.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -63,7 +63,14 @@ namespace hkVector4Util {
   }
 }
 
-
+// a value that takes a full line on the SPU
+template <class V> struct hkPadSpu {
+  V m_storage;
+  __forceinline void operator=(V v) { m_storage = v; }
+  __forceinline operator V() const { return m_storage; }
+  __forceinline V operator->() const { return m_storage; }
+  __forceinline V val() const { return m_storage; }
+};
 struct hkpConvexShape;
 struct hkpShape {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -103,9 +110,12 @@ struct hkpProcessCollisionOutput {
   struct ContactRef { hkpProcessCdPoint* m_contactPoint; hkpAgentEntry* m_agentEntry; void* m_agentData; };
   struct PotentialInfo { ContactRef* m_firstFreePotentialContact; hkpProcessCdPoint** m_firstFreeRepresentativeContact; };
   hkpProcessCdPoint* m_firstFreeContactPoint;
+  __forceinline hkpProcessCdPoint* reserveContactPoints(int n = 1) { return m_firstFreeContactPoint; }
+  __forceinline void commitContactPoints(int n = 1) { m_firstFreeContactPoint = m_firstFreeContactPoint + n; }
+  __forceinline void abortContactPoints(int n = 1) { m_firstFreeContactPoint = m_firstFreeContactPoint - n; }
   hkpConstraintOwner* m_constraintOwner;
   int m_8[0xc16];
-  PotentialInfo* m_potentialContacts;                                      // 0x3060
+  hkPadSpu<PotentialInfo*>  m_potentialContacts;                                      // 0x3060
 };
 struct hkpContactMgr {
   virtual void v0(); virtual void v1();
@@ -127,7 +137,7 @@ struct hkpGskManifold {
   struct ContactPoint { hkUchar m_dimA, m_dimB; hkUint16 m_id; unsigned m_allVerts; };
   hkUchar m_numVertsA, m_numVertsB, m_numContactPoints, m_pad;
   ContactPoint m_contactPoints[4];
-  __forceinline hkpVertexId* getVertexIds() { return (hkpVertexId*)(&m_contactPoints[m_numContactPoints]); }
+  __forceinline hkpVertexId* getVertexIds() const { return (hkpVertexId*)(&m_contactPoints[m_numContactPoints]); }
 };
 struct hkpGskManifoldWork {
   hkVector4 m_vertices[16];
@@ -159,8 +169,8 @@ static __forceinline void hkGskManifold_init(hkpGskManifold& manifold, const hkV
   work.m_keepContact = keepContact;
   const hkpConvexShape* shapeA = static_cast<const hkpConvexShape*>(bodyA.getShape());
   const hkpConvexShape* shapeB = static_cast<const hkpConvexShape*>(bodyB.getShape());
-  work.m_radiusA = shapeA->getRadius();
   work.m_radiusB = shapeB->getRadius();
+  work.m_radiusA = shapeA->getRadius();
   hkReal radiusSum = work.m_radiusA + work.m_keepContact + work.m_radiusB;
   work.m_radiusSumSqrd = radiusSum * radiusSum;
   work.m_separatingNormal = separatingNormal;
@@ -209,7 +219,6 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
     if (weld == 1)
       entry->m_flag5 = 1;
   }
-
   int pointExists = hkGskManifold_doesPointExistAndResort(manifold, gskCache); hkpProcessCdPoint* cpArray = result.m_firstFreeContactPoint;
   if (manifold.m_numContactPoints > pointExists)
   {
@@ -223,7 +232,7 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
   if (pointExists != 0)
   {
     newPoint->m_contactPointId = manifold.m_contactPoints[0].m_id;
-    result.m_firstFreeContactPoint++;
+    result.commitContactPoints(1);
   }
   else
   {
@@ -234,12 +243,12 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
       createDist = q.m_createContact;
     if (separatingNormal.w < createDist)
     {
-      int status = hkGskManifold_addPoint(manifold, input.bodyA(), input.bodyB(), *input.m_input, result, gskCache, newPoint, cpArray, input.contactMgr(), 0);
+      hkpContactMgr* am = input.contactMgr(); const hkpCdBody& aA = input.bodyA(); int status = hkGskManifold_addPoint(manifold, aA, input.bodyB(), *input.m_input, result, gskCache, newPoint, cpArray, am, 0);
       if (status == ADD_CREATE_NEW_ID)
       {
         if (newPoint->m_contactPointId != 0xffff)
         {
-          result.m_firstFreeContactPoint++;
+          result.commitContactPoints(1);
         }
         else if (result.m_potentialContacts)
         {
@@ -249,7 +258,7 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
             ref.m_contactPoint = newPoint;
             ref.m_agentEntry = entry;
             ref.m_agentData = agentData;
-            result.m_firstFreeContactPoint++;
+            result.commitContactPoints(1);
           }
           else
           {
@@ -258,7 +267,7 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
         }
         else
         {
-          const hkpCdBody& bodyA = input.bodyA(); const hkpCdBody& bodyB = input.bodyB(); const hkpProcessCollisionInput& pin = *input.m_input; hkpContactMgr* mgr = input.contactMgr();
+          const hkpCdBody& bodyB = input.bodyB(); const hkpCdBody& bodyA = input.bodyA(); const hkpProcessCollisionInput& pin = *input.m_input; hkpContactMgr* mgr = input.contactMgr();
           int id = mgr->addContactPoint(bodyA, bodyB, pin, result, &gskCache, *newPoint);
           newPoint->m_contactPointId = id;
           if (id == 0xffff)
@@ -270,7 +279,7 @@ REJECT:
           else
           {
             manifold.m_contactPoints[0].m_id = (hkUint16)id;
-            result.m_firstFreeContactPoint++;
+            result.commitContactPoints(1);
           }
         }
       }
@@ -280,7 +289,7 @@ REJECT:
       }
       else if (status == ADD_REPLACE)
       {
-        result.m_firstFreeContactPoint--;
+        result.abortContactPoints(1);
         newPoint = cpArray;
       }
       else
@@ -290,5 +299,5 @@ REJECT:
     }
   }
 
-  if (result.m_potentialContacts && result.m_firstFreeContactPoint > newPoint) { *result.m_potentialContacts->m_firstFreeRepresentativeContact = newPoint; result.m_potentialContacts->m_firstFreeRepresentativeContact++; }
+  if (result.m_potentialContacts && newPoint < result.m_firstFreeContactPoint) { *result.m_potentialContacts->m_firstFreeRepresentativeContact = newPoint; result.m_potentialContacts->m_firstFreeRepresentativeContact++; }
 }
