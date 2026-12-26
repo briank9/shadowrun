@@ -1,4 +1,4 @@
-// STATUS: 81.5% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 53 wrong rows with stack slots masked, before 101; 81.5% by bytes, before 42.0%; left: registers of the buffer pointer around the tail, order in the all-pass prefetch, third tap product, first low-pass, mix loop)
+// STATUS: 88.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 35 wrong rows with stack slots masked and alignment padding ignored; left: buffer pointer register around the tail and the DC filter, first and second low-pass operand order, register of the frame count at the end)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -153,7 +153,7 @@ struct MonoReverbTank {
                 float fY = (fX - fD) * fG + pC[0];
                 pC[0] = fX;
                 pC[1] = fY;
-                *pBuf++ = fY;
+                *pBuf++ = pC[1];
                 pC += 2;
             }
             m_pAllPassCur[c] = pC;
@@ -166,7 +166,7 @@ struct MonoReverbTank {
                     float fY = (fX - fD) * fG + pC[0];
                     pC[0] = fX;
                     pC[1] = fY;
-                    *pBuf++ = fY;
+                    *pBuf++ = pC[1];
                     pC += 2;
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
@@ -352,7 +352,7 @@ struct MonoReverbDiffuser {
                 float a1 = *p[1] * c[0];
                 float a2 = *p[2] * c[1];
                 float a3 = *p[3] * c[2];
-                t[1] = *p[4] * c[3];
+                t[1] = c[3] * *p[4];
                 float f = a1 + a2 + a3 + t[1] + t[0];
                 p[0]++;
                 p[1]++;
@@ -375,7 +375,7 @@ struct MonoReverbDiffuser {
                     float a1 = *p[1] * c[0];
                     float a2 = *p[2] * c[1];
                     float a3 = *p[3] * c[2];
-                    t[1] = *p[4] * c[3];
+                    t[1] = c[3] * *p[4];
                     float f = a1 + a2 + a3 + t[1] + t[0];
                     p[0]++;
                     p[1]++;
@@ -473,15 +473,16 @@ struct MonoReverbFX {
 // FUNCTION: 009e7930
 int MonoReverbFX::Execute10(MonoReverbBuffer* pBuffer, bool bEOF) {
     m_pMono->Prefetch(m_pMono->m_uSampleRate);
-    m_OutputRamp.SetTarget(m_pParams->GetOutputGain());
+    float fOutputTarget = m_pParams->GetOutputGain();
+    m_OutputRamp.SetTarget(fOutputTarget);
     m_FrontRamp.SetTarget(m_pParams->GetFrontGain());
     float fRearGainTarget = m_pParams->GetRearGain();
     m_RearRamp.SetTarget(fRearGainTarget);
     float fCutoffTarget = m_pParams->GetCutoff();
     m_CutoffRamp.SetTarget(fCutoffTarget);
     unsigned long uValid = pBuffer->uValidFrames;
-    unsigned long uFrames = uValid;
     float* pBuf = pBuffer->ppData[0];
+    unsigned long uFrames = uValid;
     int eResult = 0x2d;
     if (bEOF) {
         float fDecay = m_pParams->GetDecayTime();

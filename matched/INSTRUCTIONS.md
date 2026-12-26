@@ -5072,3 +5072,6 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x87 reloads after a call come in rising number of the values: a local reference to the config struct moves its tolerance above the zero constant (00b2e2f0).
   - A `this`-like pointer reloaded from `[ebp+8]` instead of kept in edi through a loop body: nest `if (!x) { ... }` instead of a leading `if (x) goto next;`. `and ecx,eax; test cx,cx`: `const hkUint16 bits = tbl[i]; if (!hkUint16(mask & bits))` (00b038d0).
   - To tell a numbering effect from wrong text: test pads at several places and count the wrong rows per region; a region that never reaches 0 needs other text. Pads are for diagnosis only.
+- cl 13.10, reverb code (009e7930 81.5 to 88.1%): coefficient loaded first (`movss x,[c]; mulss x,[p]`): write `c[3] * *p[4]`, coefficient on the left. `[ebx+ecx+4]` against `[ecx+ebx+4]`: read the stored value back elsewhere (`*pBuf++ = pC[1]` instead of a named value).
+- A higher byte score can mean worse code when only the length lines up: compare the wrong rows with stack slots masked as well, and keep the version with fewer wrong rows. A `jmp` plus padding into a loop where the original has a plain reload at the loop head is a real difference, not padding (009e99e0).
+- For shift tests: a local that is only declared gets no symbol number, it needs an initialiser.
