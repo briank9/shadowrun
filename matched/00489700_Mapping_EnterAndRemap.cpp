@@ -1,11 +1,12 @@
-// STATUS: 90.6% (was 80.4%), exact length; left: scratch registers before the append/alloc branch (original: data in eax, flags in edx, block in ecx) and in the copy at the end
-// NOTE: the text pointer is read through a getter and the flags argument is an int, both found from the code; volatile on the block pointer and on the block flags is a no-code knob that forces the reloads.
+// STATUS: MATCH
 // DOES: [Memory] Under the owner's lock, rewinds a stream, reports data over 0xff0000 bytes, then appends it to the existing block or allocates a new one, and copies the block's flags, position and size into the mapping.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
 
 int Debug_Report(const wchar_t* fmt, ...);                         // 0x4811c0
+
+#define REPORT_ERROR(fmt, a, b) do { if (Debug_Report(fmt, a, b)) __debugbreak(); } while (0)
 
 struct ScopedLock {
   _CRITICAL_SECTION* cs;
@@ -28,16 +29,15 @@ struct Block {
   int d18;          // 0x18
   int d1c;          // 0x1c
   char pad20[0x10];
-  volatile int d30; // 0x30
-  int Pos() const { return d18; }
+  int d30; // 0x30
   const char* Text() const { return (const char*)this + 0x36; }
 };
 
 struct Owner {
   char pad0[0x144];
   _CRITICAL_SECTION cs;
-  Block* Alloc(int a, int b, const char* name, int data, unsigned size, int flags); // 0x4875a0
-  void Append(Block* blk, int data, unsigned size, int flags);                       // 0x484660
+  Block* Alloc(__int64 key, const char* name, int data, unsigned size, int flags); // 0x4875a0
+  void Append(volatile Block* blk, int data, unsigned size, int flags);                       // 0x484660
 };
 
 struct Mapping {
@@ -47,13 +47,13 @@ struct Mapping {
   int pad14;
   int d18;          // 0x18
   int pad1c;
-  int a20;          // 0x20
-  int a24;          // 0x24
+  __int64 key;      // 0x20
   const char* name; // 0x28
-  Block* volatile blk; // 0x2c
+  volatile Block* blk; // 0x2c
   unsigned id : 16; // 0x30
   unsigned gen : 16;
   Owner* owner;     // 0x34
+  __int64 Key() const { return key; }
   const char* Name() const { return name; }
   void EnterAndRemap(Stream* s);
 };
@@ -68,20 +68,16 @@ void Mapping::EnterAndRemap(Stream* s)
   s->pos = -20;
   unsigned size = s->size;
   if (size > 0xff0000) {
-    if (Debug_Report(L"%S is bigger than %d", Name(), 0xff0000))
-      __debugbreak();
+    REPORT_ERROR(L"%S is bigger than %d", Name(), 0xff0000);
   }
-  Block* cur = blk;
-  if (cur) {
+  if (volatile Block* cur = blk) {
     o->Append(cur, data, size, id);
   } else {
-    Block* b = o->Alloc(a20, a24, Name(), data, size, id);
+    Block* b = o->Alloc(Key(), name, data, size, id);
     blk = b;
     name = b->Text();
   }
   id = blk->d30;
-  int v = blk->Pos();
-  c10 = v;
-  c0c = v;
+  c0c = c10 = blk->d18;
   d18 = blk->d1c;
 }

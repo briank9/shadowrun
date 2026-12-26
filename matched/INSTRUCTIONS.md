@@ -5129,3 +5129,11 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `mov r,[data]; add r,diff; [r+dst]` with diff and dst exchanged: the two temporaries must lie on both sides of a multiple of 1024. Copying a 64-bit member as two halves gives +12; the score drops until the wrap is passed, so follow the numbers (0055f3c0).
   - Scratch registers one or two steps off after an if/else: write the common last statement or call in both arms; cl merges the tails but the picks stay used (006c38b0).
   - That moves the stack slot of the value: put it and its neighbour into one 8-byte struct (006c38b0).
+- 00787c40, 00489700, 0042d010, 00a62150: all MATCH without filler; 00aa98b0 99.0%, 00a5c9e0 95.2%:
+  - Block behind the final `ret` that jumps back: the same condition is tested twice, `if (c) {A1} else {B} if (c) {A2} tail` (00aa98b0, 0042d010; there it must be one `bool` local).
+  - A register looks taken but nothing uses it, next to a pushed constant 0: the 0 is the high half of a 64-bit local or argument (00787c40).
+  - Tie between stack slots, or a local that must stay in memory: `memset(&x, 0, sizeof(x))` instead of `x = 0` (00787c40).
+  - Value should get eax but has one reload too many: report/break macro as `do { } while (0)` inside the outer `if`. Two argument loads split around another load: one 64-bit value from a getter (00489700).
+  - A pointer sits in edx outside a loop and is reloaded into esi for the calls: permute the parameters of the static helper, copy the order from a matched twin's caller (00a62150).
+  - Float member stored before a vector's scale loads: set `v.w = 0` first, the rest later. Missing `fld/fstp` pair in a transpose tail: separate output pointer with `o += 4`. Loop pointer `lea` too early: declare it inside `if (num > 0) { }` (00a5c9e0).
+  - Operand order in later float products: one extra named value, or one fewer, before the expression turns it (008f55a0).

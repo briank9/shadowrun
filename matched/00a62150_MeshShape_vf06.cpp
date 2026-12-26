@@ -1,4 +1,4 @@
-// STATUS: 33.0% (12 masked / 51 rows; before 15/58 with a filler, now none) hkMeshShape::getAabb in the form of the matched getChildShape 00a62400; left: out is in edx outside and esi inside the triangle loop, ours keeps it in esi all the way
+// STATUS: MATCH
 // DOES: [Havok] Gives the box of a mesh shape in world space: scales and transforms the corners of all triangles of all its parts and adds the tolerance.
 // FLAGS: /O2 /Gy
 typedef float hkReal; typedef unsigned short hkUint16; typedef unsigned hkUint32;
@@ -17,7 +17,7 @@ struct __declspec(align(16)) hkVector4 {
 struct hkAabb { hkVector4 m_min, m_max; __forceinline void setEmpty() { m_min.set(3.40282e+38f, 3.40282e+38f, 3.40282e+38f, 0.0f); m_max.set(-3.40282e+38f, -3.40282e+38f, -3.40282e+38f, 0.0f); } __forceinline void includePoint(const hkVector4& p) { m_min.setMin4(m_min, p); m_max.setMax4(m_max, p); }
   __forceinline void expandBy(hkReal r) { hkVector4 t; t.setAll(r); m_min.sub4(t); m_max.add4(t); } };
 struct TP { const hkTransform* p;  };
-static __declspec(noinline) void F(const hkVector4& a, const hkVector4& b, hkAabb& aabb, TP t)
+static __declspec(noinline) void F(const hkVector4& a, hkAabb& aabb, const hkVector4& b, TP t)
 {
   hkVector4 v; v.setMul4(b, a);
   hkVector4 w; w.setTransformedPos(*t.p, v);
@@ -59,7 +59,7 @@ void hkMeshShape::getAabb(const hkTransform& localToWorld, hkReal tolerance, hkA
         const hkUint32* tri = hkAddByteOffsetConst<hkUint32>(part.m_indexBase, part.m_indexStriding * t);
         v0 = VERTEX(0); v1 = VERTEX(1); v2 = VERTEX(2);
       }
-      F(*v0, m_scaling, out, q); F(*v1, m_scaling, out, q); F(*v2, m_scaling, out, q);
+      F(*v0, out, m_scaling, q); F(*v1, out, m_scaling, q); F(*v2, out, m_scaling, q);
     }
   }
   hkVector4 tol4; tol4.setAll(tolerance + m_radius); out.m_min.sub4(tol4); out.m_max.add4(tol4);

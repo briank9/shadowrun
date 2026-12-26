@@ -1,12 +1,9 @@
-// STATUS: 83.4% block layout: the original has one common tail and jumps back to it from the agents branch
+// STATUS: 99.0% every instruction is right, only 9 stack offsets differ: cl counts the time stamp local 3 times in the original (2 stack references here), which is what Havok's inline asm timer gives
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Runs the collision filter again on the whole world: either body by body for all islands and phantoms, or by walking the collision agents and removing the pairs that the filter now disables. If the world is locked the request is queued instead.
 // NAME: hkpWorld::updateCollisionFilterOnWorld
-// NOTE: the tail (end of the update block and the Et timer) is written twice only to get the block order close to the original; the original has it once. No-code knobs: J_() (x ? x : x), _ReadWriteBarrier(), if (0) ExtUse(), and an if/else with equal arms in the first timer helper.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
-void ExtUse(void*);
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
@@ -14,7 +11,7 @@ struct TimerCommand {
     const char* name;
     unsigned time;
     int pad;
-    __forceinline void setTime() { unsigned lo; if (0) ExtUse(&lo); _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
+    __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = *(volatile unsigned*)&lo; }
 };
 struct MonitorStream {
     int pad0;
@@ -30,15 +27,6 @@ __forceinline void TimerCmd(const char* n) {
         h->name = n;
         h->setTime();
         s.cur = (char*)(h + 1);
-    }
-}
-__forceinline void TimerCmd1(const char* n) {
-    MonitorStream& s = MonitorStream::getInstance();
-    TimerCommand* h = (TimerCommand*)s.cur;
-    if (h < (TimerCommand*)s.end) {
-        h->name = n;
-        unsigned lo; if (0) ExtUse(&lo); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); lo = r; if ((int)&s > 0) { _ReadWriteBarrier(); h->time = lo; } else { _ReadWriteBarrier(); h->time = lo; }
-        s.cur = (char*)(h + 1); if (r > (unsigned)&s) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
     }
 }
 extern unsigned long g_tlsThreadMemory;
@@ -160,9 +148,9 @@ void hkpWorld::updateCollisionFilterOnWorld(int mode, int collectionMode) {
         return;
     }
     blockPending = true;
-    TimerCmd1("TtUpdateFilterOnWorld");
-if (mode == 0) {
-    {        for (int i = 0; i < active.getSize(); ++i) {
+    TimerCmd("TtUpdateFilterOnWorld");
+    if (mode == 0) {
+        for (int i = 0; i < active.getSize(); ++i) {
             hkArray<hkpEntity*>& entities = active[i]->entities;
             for (int j = 0; j < entities.getSize(); ++j)
                 updateCollisionFilterOnEntity(entities[j], 0, collectionMode);
@@ -172,17 +160,14 @@ if (mode == 0) {
             for (int j = 0; j < entities.getSize(); ++j)
                 updateCollisionFilterOnEntity(entities[j], 0, collectionMode);
         }
-        for (int i = 0; i < phantoms.getSize(); ++i)
-            updateCollisionFilterOnPhantom(J_(phantoms.m_data)[i], collectionMode);
-    }
-finishUpdate(); _ReadWriteBarrier(); TimerCmd("Et"); _ReadWriteBarrier(); 
-return; }
-    {        ++lockCount;
+    } else {
+        ++lockCount;
         Islands* lists[] = { &active, &inactive };
         for (int k = 0; k < 2; ++k) {
-            Islands& islands = *lists[k];
             hkInplaceArray<hkpAgentEntry*, 32> toRemove;
-            for (int i = 0; i < islands.getSize(); ++i) {
+            int i = 0;
+            Islands& islands = *lists[k];
+            for (; i < islands.getSize(); ++i) {
                 hkpSimulationIsland* island = islands[i];
                 toRemove.m_size = 0;
                 for (int j = 0; j < island->sectors.getSize(); ) {
@@ -211,6 +196,11 @@ return; }
             }
         }
         --lockCount;
-finishUpdate(); TimerCmd("Et"); 
-return;    }
+    }
+    if (mode == 0) {
+        for (int i = 0; i < phantoms.getSize(); ++i)
+            updateCollisionFilterOnPhantom(phantoms[i], collectionMode);
+    }
+    finishUpdate();
+    TimerCmd("Et");
 }

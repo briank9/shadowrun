@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (62.5%) - logic complete, right length and frame; only 16 instructions differ (was 22): the slots of yawD, last and lastHit rotate, and the operand order of two float expressions
+// STATUS: PARTIAL (62.7%) - logic complete, right length and frame, every instruction right; only the stack slots of yawD, last, pitchD and lastHit rotate (9 instructions)
 // NOTE: the operand order depends on whether a field is read from the local (hit.) or through the reference (hr.), so the mix below is deliberate.
 // FILLER: __declspec(noalias) on FindTarget (0x8f5450): its body is not in this file, and a hidden body makes cl reload the hit fields.
 // FUNCTION: 008f55a0
@@ -121,27 +121,20 @@ extern Flags* g_flags;              // 0x193f658
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-template<class T> __forceinline T* Resolve(volatile HandleEntry* p, const volatile unsigned& h, volatile HandleEntry& e) {
-    void* o = p->obj; unsigned t = p->tag;
-    e.obj = o;
-    unsigned hh = h;
-    e.tag = t;
-    unsigned __int64 a = e.tag;
-    unsigned __int64 b = hh;
-    if (a == b) return (T*)e.obj;
-    return 0;
-}
-
-template<class T> __forceinline void ResolveTo(T* volatile& out, volatile HandleEntry* p, const volatile unsigned& h, volatile HandleEntry& e) {
-    void* o = p->obj; unsigned t = p->tag;
-    e.obj = o;
-    unsigned hh = h;
-    e.tag = t;
-    unsigned __int64 a = e.tag;
-    unsigned __int64 b = hh;
-    if (a == b) out = (T*)e.obj;
-    else out = 0;
-}
+// A macro on the caller's local, not a function with a reference: the address of `he` must not be taken,
+// or cl orders the pushes of the second Eval differently (its stack slot is shared with nr2b).
+#define RESOLVE_HANDLE(T, out, id) \
+    { \
+        volatile HandleEntry* p = &g_HandleTable[(id) & 0xffff]; \
+        void* obj = p->obj; \
+        unsigned tag = p->tag; \
+        he.obj = obj; \
+        unsigned want = (id); \
+        he.tag = tag; \
+        unsigned __int64 a = he.tag; \
+        unsigned __int64 b = want; \
+        if (a == b) out = (T*)he.obj; else out = 0; \
+    }
 
 struct WStr {
     wchar_t* s;
@@ -363,8 +356,10 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
     bool& clear = (bool&)m_106;
     clear = true;
     Entity* last = 0;
-    Obj1* o1 = Resolve<Obj1>(&g_HandleTable[h & 0xffff], h, he);
-    Obj2* o2 = Resolve<Obj2>(&g_HandleTable[o1->h2e0 & 0xffff], o1->h2e0, he);
+    Obj1* o1;
+    RESOLVE_HANDLE(Obj1, o1, h)
+    Obj2* o2;
+    RESOLVE_HANDLE(Obj2, o2, o1->h2e0)
     outAngles->x = angles->x;
     outAngles->y = angles->y;
     float one = 1.0f;
@@ -513,7 +508,8 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                         b->PushPositionHistory(b->h1c.Get(), outAngles);
                                     Xform xf;
                                     Xform* mm = xf.Reset(outAngles);
-                                    MulMV(dir, mm->m, GetFwdDefault());
+                                    const Vec3& fwd = GetFwdDefault();
+                                    MulMV(dir, mm->m, fwd);
                                     hit.closest.x = (float)(dir.x * hit.t + pos.x);
                                     hit.closest.y = (float)(dir.y * hit.t + pos.y);
                                     hr.closest.z = (float)(dir.z * hr.t + pos.z);
@@ -536,15 +532,16 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                     float t; t = (float)((dist - nr1) / (nr1b - nr1));
                                     kk = (float)((1.0 - t) * nr1 + t * 0.0);
                                 }
-                                float wgt = (float)(((float)(kk * s1)) * blend);
-                                if (wgt < 0.0f)
-                                    wgt = 0.0f;
-                                else if (wgt > 1.0f)
-                                    wgt = 1.0f;
-                                Vec3 p; p.SetMulAdd(hit.dir, wgt, hit.closest);
-                                Vec3 d2 = p - pos;
-                                float inv = (float)(1.0 / (d2.LenInl()));
-                                dir.x = d2.x * inv; dir.y = inv * d2.y; dir.z = d2.z * inv;
+                                blend = (float)(((float)(kk * s1)) * blend);
+                                if (blend < 0.0f)
+                                    blend = 0.0f;
+                                else if (blend > 1.0f)
+                                    blend = 1.0f;
+                                Vec3 p; p.SetMulAdd(hit.dir, blend, hit.closest);
+                                Vec3 d2; d2.x = p[0] - pos[0]; d2[1] = p[1] - pos[1]; d2[2] = p[2] - pos[2];   // by index: decides the operand order
+                                float len = d2.LenInl();
+                                float inv = (float)(1.0 / len);
+                                dir.x = d2.x * inv; dir.y = d2.y * inv; dir.z = d2.z * inv;
                             }
                         }
                     }

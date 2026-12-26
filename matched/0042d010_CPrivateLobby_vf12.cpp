@@ -1,4 +1,4 @@
-// STATUS: 88.1% Inactive mode block precedes cleanup. Register choices differ for dynamic_cast and PostCommand.
+// STATUS: MATCH
 // DOES: [Menus] Updates the private lobby screen: switches the button set and focus when the lobby state changes, and posts the name of a ready player once the session is up.
 void Network_EnterLock();          // 0x631550
 void Network_CheckLockHoldTime();  // 0x631560
@@ -135,9 +135,16 @@ void CPrivateLobby::vf12()
     }
     LockGuard lock;
     if (g_session.state == 7) {
-        if (g_session.ModeOk()) {
+        bool active = g_session.ModeOk();
+        if (active) {
             if (g_63ef && f3517e && !g_63f3)
                 Wrap_ErrCode3();
+        } else if (!f351a2 && !g_session.pending) {
+            f351a2 = 1;
+            if (g_63ef)
+                PostCommand2(xuiScene, 0x35);
+        }
+        if (active) {
             if (f351a2) {
                 f351a2 = 0;
                 WString name;
@@ -157,10 +164,6 @@ void CPrivateLobby::vf12()
                 if (!name.IsBlankWide())
                     PostCommand(xuiScene, 0x36, 0, &name);
             }
-        } else if (!f351a2 && !g_session.pending) {
-            f351a2 = 1;
-            if (g_63ef)
-                PostCommand2(xuiScene, 0x35);
         }
     }
 }

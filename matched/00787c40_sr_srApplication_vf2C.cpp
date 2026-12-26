@@ -1,6 +1,6 @@
-// STATUS: 84.2% 30 of 228 rows differ (was 62): the match info pair sits in ebp and m in edi, the original has them the other way round
+// STATUS: MATCH
 // DOES: [Network] Fills a member record with its name, address and the current match info; without a match it only stores the address.
-// FILLER: the dead call Debug_Print(&mode) keeps mode in memory (stack slot and the test of mode)
+#include <string.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -27,14 +27,7 @@ struct WString {
 WString String_AssignFromUtf8(const NString& src);   // 0x469880
 
 struct Addr8 { char d[8]; };
-struct Pair8 {
-    Addr8 a; short c;
-    Pair8() {}
-    Pair8(const Addr8& i, short p) : a(i), c(p) {}
-    void Set(const Addr8& i, short p) { a = i; c = p; }
-    void SetV(Addr8 i, short p) { a = i; c = p; }
-};
-inline Pair8 MakePair(const Addr8& i, short p) { Pair8 r; r.a = i; r.c = p; return r; }
+struct Pair8 { Addr8 a; short c; };
 extern Pair8 g_pair1940c3c;
 
 struct Member {
@@ -42,12 +35,11 @@ struct Member {
     WString name;
     Pair8 p6c;
     short pad76;
-    int i78;
-    int i7c;
+    unsigned __int64 id78;
     char b80, b81, b82, b83, b84;
     char b85;
     char b86;
-    void Set(char a, char b, WString s, Pair8 q, int i1, int i2,
+    void Set(char a, char b, WString s, Pair8 q, unsigned __int64 i1,
              char c0, char c1, char c2, char c3, char c4);   // 0x787510
 };
 
@@ -57,8 +49,7 @@ Lazy* Singleton_GetLazy();   // 0x632250
 struct Checksum { short XorFourShorts(); };   // 0x679e10
 extern Checksum* g_checksum;
 
-struct Pair2 { int a, b; };
-void Debug_Print(void*);
+struct Pair2 { unsigned a, b; };
 struct SubObj { char pad[0x20]; Pair2 f20; };
 struct ByteHolder { bool GetByte12DC(); };   // 0x68ce30
 struct StateObj { unsigned char IsReadyOrFinished(); };   // 0x69e480
@@ -98,7 +89,7 @@ struct Slots {
 };
 extern Slots* g_slots;
 
-static __forceinline void Gather(short id, unsigned char& mode, unsigned char& ready, Pair2& ip,
+static __forceinline void Gather(short id, unsigned char& mode, unsigned char& ready, unsigned __int64& i1,
     unsigned char& c0, unsigned char& c1, unsigned char& c2, unsigned char& c3, unsigned char& c4, WString& name)
 {
     Session* s = &g_sessObj;
@@ -110,7 +101,7 @@ static __forceinline void Gather(short id, unsigned char& mode, unsigned char& r
             ready = g_state->IsReadyOrFinished();
         else
             ready = s->GetFlagAF8();
-        ip = o->f20;
+        { Pair2 t = o->f20; i1 = t.a; }
         int total = w->fc8;
         c0 = (unsigned char)total;
         int first = w->HandleTable_ResolveIndexed(0)->f54;
@@ -146,9 +137,9 @@ struct srApplication {
 bool srApplication::vf2C(short id, Member* m)
 {
     bool handled = false;
-    unsigned char mode = 0;
+    unsigned char mode; memset(&mode, 0, sizeof(mode));
     unsigned char ready = 0;
-    Pair2 ip; ip.a = 0;
+    unsigned __int64 i1 = 0;
     unsigned char c0 = 0;
     unsigned char c1 = 0;
     unsigned char c2 = 0;
@@ -157,10 +148,9 @@ bool srApplication::vf2C(short id, Member* m)
     WString name = String_AssignFromUtf8(NString(Singleton_GetLazy()->name));
     Pair8 q = g_pair1940c3c;
     if (m) {
-        Gather(id, mode, ready, ip, c0, c1, c2, c3, c4, name);
-        if (false) Debug_Print(&mode);
+        Gather(id, mode, ready, i1, c0, c1, c2, c3, c4, name);
         if (mode) {
-            m->Set(ready, mode, name, q, ip.a, 0, c0, c1, c2, c3, c4);
+            m->Set(ready, mode, name, q, i1, c0, c1, c2, c3, c4);
         } else {
             m->b86 = 0;
             m->b85 = 0;
