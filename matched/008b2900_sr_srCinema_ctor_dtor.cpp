@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys a cut scene: deletes all its camera shots, lets go of its two objects and destroys the tree of shots.
+// NAME: sr::srCinema::~srCinema
 // NOTE: the member set is a real std::set (erase 0x8b2370)
 // FILLER: IteratorState& it = state keeps the iterator state in memory (its stores vanish without it)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD

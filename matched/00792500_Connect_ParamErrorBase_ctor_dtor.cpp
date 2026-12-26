@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the textures of a HUD entry that belong to the present language and keeps a counted handle to each of them.
+// NAME: HudTextures::LoadForLanguage
 // push_back 0x792380 defined in-file as __declspec(noinline) with a body that only reads the Handle: cl mod/ref keeps h in esi across the call (no LTCG needed)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
