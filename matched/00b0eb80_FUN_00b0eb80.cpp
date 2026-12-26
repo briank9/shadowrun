@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (99.1% of the bytes, 47 insndiff rows incl. the 19 jump-table/data rows, was 71.7% and 60), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t; left: case 6 lengthSquared x/y order and interpolate y, case 10 first interpolate y/z and second y, case 13 n.dot3(diff) sum order, mov edx/ebx after the removePoint call, compaction pad form
+// STATUS: PARTIAL (99.2% of the bytes, 36 insndiff rows incl. the 19 jump-table/data rows, was 47), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t, point-point names r2 = m_radiusSumSqrd; left: case 6 setCross second product order and interpolate x, case 10 one fmul [ecx+0xc] slot, case 13 n.dot3(diff) sum order, mov edx/ebx after the removePoint call. Any further used local (float or int, anywhere, even in the tail) breaks it
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -106,7 +106,8 @@ static __forceinline hkResult hkGsk_pointPoint(const hkpGskManifoldWork& work, c
     const hkVector4& b = V(work, cp.m_vert[1]);
     hkVector4 d; d.setSub4(a, b);
     hkReal dist2 = d.lengthSquared3();
-    if (dist2 > work.m_radiusSumSqrd)
+    const hkReal r2 = work.m_radiusSumSqrd;
+    if (dist2 > r2)
         return hkRes(1);
     diff = d;
     normal = work.m_masterNormal;
