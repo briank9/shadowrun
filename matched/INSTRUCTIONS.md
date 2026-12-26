@@ -5327,3 +5327,6 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Second comb run with `sub`, `cmp`, `cmovae`: `uRun = uFrames - uRun; if (uRun >= (unsigned long)(pEnd - pC)) uRun = pEnd - pC;`. First clamp `cmp edi,[uFrames]; jne`: `uRun = (uAvail < uFrames ? uAvail : uFrames); if (uFrames == uRun)` (009f8040).
   - Wrong registers in an inlined helper: try its parameter order and the order of its first locals before changing the body (45 to 9 rows, 009f8040).
   - cl 13.10: byte score and wrong rows can disagree strongly, because one early length shift moves every jump. Climb on both together.
+- 00c1bb70 (10 rows) and 00b038d0 (27 rows) unchanged, exact symbol targets are in hard_x8775/notes.md, also for 00c19c40 (18 rows):
+  - x87 operands swapped at several reads of one vector: name the vector with a `const` reference that is really used; unused declarations add no numbers (00c19c40).
+  - Only the x product of `a*b` through two pointers is swapped, y/z/w are right: the first operand's symbol number must be 0 mod 8. Swapping the arguments flips all four and is the wrong fix (00b038d0).
