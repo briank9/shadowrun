@@ -1,4 +1,4 @@
-// STATUS: 72.8% filler removed (Dec 23 rule): was 71.8% with a _ReadWriteBarrier and a volatile read in LimRound. Rewritten; the original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: x87 float magic round after fsub of an extern float 0.5; a double magic forces an aligned ebp frame here). Left: tail-block registers (lookahead in edi), stack slot offsets
+// STATUS: 75.1% filler removed (Dec 23 rule): no _ReadWriteBarrier (the bq version had one; was 75.1% with it too). Arg order (pBuf, pParams, bTail); tail block as ternary; ring writeback without a named ref; fIn = fabsf(fIn). The original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: volatile read of the float = the asm fld [mem], x87 float magic round after fsub of an extern float 0.5, index read as the low byte; without the volatile read 73.9%; a double magic forces an aligned ebp frame here). Left: tail-block registers (uOld/uMax swapped, RMW sub), stack slot offsets (the two exponent/mantissa bit temps get separate slots)
 // NAME: Wwise::CAkPeakLimiterFX::ProcessSeparate
 // DOES: [Audio] Peak limiter for each channel on its own: delays the channel by the look-ahead length, tracks its peak with a hold time, turns the dB overshoot above the threshold (fast log approximation) into a smoothed gain reduction and applies it.
 // FUNCTION: 00a115b0
@@ -9,7 +9,7 @@
 extern float g_fDbToLinTable[];     // 00f66ce0
 
 extern const float g_fLimHalf;
-static __forceinline int LimRound(const float& f) { float t = (float)(((double)f - g_fLimHalf) + 12582912.0f); return *(int*)&t - 0x4b400000; }
+static __forceinline int LimRound(const float& f) { float t = (float)(((double)*(volatile float*)&f - g_fLimHalf) + 12582912.0f); return *(unsigned char*)&t; }
 
 static __forceinline float LimMantissa(float f) { unsigned int u = *(unsigned int*)&f | 0x3f800000; return *(float*)&u; }
 static __forceinline unsigned int LimExponent(float f) { return (*(unsigned int*)&f >> 23) & 0xff; }
@@ -60,10 +60,10 @@ struct CAkPeakLimiterFX {
     float m_fAttackCoef;            // +0x48
     bool m_bFirstExecute;           // +0x4c
 
-    int ProcessSeparate(LimParams* pParams, LimBuffer* pBuf, bool bTail);
+    int ProcessSeparate(LimBuffer* pBuf, LimParams* pParams, bool bTail);
 };
 
-int CAkPeakLimiterFX::ProcessSeparate(LimParams* pParams, LimBuffer* pBuf, bool bTail) {
+int CAkPeakLimiterFX::ProcessSeparate(LimBuffer* pBuf, LimParams* pParams, bool bTail) {
     float fThreshold = pParams->fThreshold;
     float fSlope = 1.0f / pParams->fRatio - 1.0f;
     float fAttack = m_fAttackCoef;
@@ -72,14 +72,14 @@ int CAkPeakLimiterFX::ProcessSeparate(LimParams* pParams, LimBuffer* pBuf, bool 
         m_fReleaseCoef = expf(-2.2f / (m_uSampleRate * pParams->fRelease));
     }
     float fRelease = m_fReleaseCoef;
-    unsigned int uLookAhead = m_uLookAhead;
     int eResult = 45;
+    unsigned int uLookAhead = m_uLookAhead;
     if (bTail && pBuf->uValidFrames < pBuf->uMaxFrames) {
         unsigned int uOld = pBuf->uValidFrames;
         unsigned int uNew = m_uTailRemain + uOld;
-        if (uNew >= pBuf->uMaxFrames) uNew = pBuf->uMaxFrames;
-        pBuf->uValidFrames = uNew;
-        if ((m_uTailRemain -= uNew - uOld) == 0) eResult = 17;
+        pBuf->uValidFrames = uNew >= pBuf->uMaxFrames ? pBuf->uMaxFrames : uNew;
+        m_uTailRemain -= pBuf->uValidFrames - uOld;
+        if (m_uTailRemain == 0) eResult = 17;
     } else {
         m_uTailRemain = uLookAhead;
     }
@@ -112,12 +112,12 @@ int CAkPeakLimiterFX::ProcessSeparate(LimParams* pParams, LimBuffer* pBuf, bool 
                 float fIn = *pIn;
                 float fDelayed = *pRingCur;
                 *pRingCur++ = fIn;
-                float fAbs = fabsf(fIn);
-                if (uHold != 0 && !(fAbs > fPeak)) {
+                fIn = fabsf(fIn);
+                if (uHold != 0 && !(fIn > fPeak)) {
                     --uHold;
                 } else {
                     uHold = uLookAhead;
-                    fPeak = fAbs;
+                    fPeak = fIn;
                 }
                 float fDb = LimFastDb(fPeak) - fThreshold;
                 float fOver = 0.0f;
@@ -143,10 +143,9 @@ int CAkPeakLimiterFX::ProcessSeparate(LimParams* pParams, LimBuffer* pBuf, bool 
         m_pState[c].fGainDb = fGainDb;
         m_pState[c].fPeak = fPeak;
         m_pState[c].uHold = uHold;
-        LimRing& rRing = m_pRing[c];
-        rRing.pCur = pRingCur;
-        rRing.pEnd = pRingEnd;
-        rRing.pStart = pRingStart;
+        m_pRing[c].pCur = pRingCur;
+        m_pRing[c].pEnd = pRingEnd;
+        m_pRing[c].pStart = pRingStart;
     }
     return eResult;
 }

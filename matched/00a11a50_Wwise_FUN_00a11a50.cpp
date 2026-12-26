@@ -1,4 +1,4 @@
-// STATUS: 18.6% filler removed (Dec 23 rule): was 44.9% with J_() joins on fPeak, the channel pointer and fMax plus a _ReadWriteBarrier in LimRound; both gone. The original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: volatile read of the float, fsub of an extern float 0.5 + x87 double magic; without the volatile read 4.6%). Left: this=edi/pCur=ecx registers, stack slots, cmovb chunk clamp
+// STATUS: 18.7% filler removed (Dec 23 rule): no J_() joins (on fPeak, the channel pointer, fMax) and no _ReadWriteBarrier; with them it was 45.0%. Arg order is (pBuf, pParams, bTail) as in the original ([esp+0x94]=buffer). The original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: volatile read of the float = the asm fld [mem], fsub of an extern float 0.5 + x87 double magic; without the volatile read 4.6%). Left: this=edi/pCur=ecx registers, uChannels/pCur/uDone register rotation (orig ebp/ecx/ebx), stack slots, cmovb chunk clamp, loop-head alignment
 // NAME: Wwise::CAkPeakLimiterFX::ProcessLinked
 // DOES: [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel.
 // FUNCTION: 00a11a50
@@ -51,10 +51,10 @@ struct CAkPeakLimiterFX {
     float m_fAttackCoef;            // +0x48
     bool m_bFirstExecute;           // +0x4c
 
-    int ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bTail);
+    int ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bTail);
 };
 
-int CAkPeakLimiterFX::ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bTail) {
+int CAkPeakLimiterFX::ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bTail) {
     float fThreshold = pParams->fThreshold;
     float fAttack = m_fAttackCoef;
     float fSlope = 1.0f / pParams->fRatio - 1.0f;
