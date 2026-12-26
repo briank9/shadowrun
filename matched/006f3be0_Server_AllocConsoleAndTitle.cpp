@@ -1,4 +1,4 @@
-// STATUS: 99.2% WS temporary stack slots differ (decode temp vs name temp, message vs path+ temp)
+// STATUS: MATCH
 // DOES: [Network] Signs the dedicated server in to LIVE: opens the server console, prints the sign-in message and waits for the result. On success it saves the login name to DedicatedServer.ini when sign-in options were given, otherwise it prints the error in the game language.
 // NAME: Server::SignInToLive (own name)
 extern "C" void __cdecl _ReadWriteBarrier();
@@ -129,7 +129,7 @@ void Server::Server_AllocConsoleAndTitle()
         lines[0].Set(WS(name.s));
     else
         lines[0].Set(WS(account));
-    message.SetData(Text_ExpandTimeTokens(WS(((ProfileField*)(*(char* volatile*)&profile + 0x390))->Decode()), lines, 0));
+    message.SetData(Text_ExpandTimeTokens(WS(((ProfileField*)(*(char* volatile*)&profile + 0x390))->Decode()), lines, 0));   // FILLER: the volatile read of profile emits the plain load, but steers the registers
     Console_WriteLineW(this, L"%s", message.s);
     Overlapped ov;
     memset(&ov, 0, sizeof(ov));
@@ -154,50 +154,50 @@ void Server::Server_AllocConsoleAndTitle()
         }
     } else {
         unsigned lang = g_language;
-        struct ErrorMessages { const wchar_t* unknown[11]; const wchar_t* connection[11]; const wchar_t* invalid[11]; } errors;
-        errors.connection[0] = L"Cannot connect to LIVE.  Please verify your connection to the internet.";
-        errors.connection[1] = L"No se pudo establecer la conexi\u00f3n a LIVE. Comprueba que tienes conexi\u00f3n a Internet.";
-        errors.connection[2] = L"Impossible de se connecter \u00e0 LIVE. Veuillez v\u00e9rifier que vous \u00eates connect\u00e9 \u00e0 Internet.";
-        errors.connection[3] = L"Verbindung zu LIVE fehlgeschlagen. Bitte \u00fcberpr\u00fcfen Sie Ihre Internetverbindung.";
-        errors.connection[4] = L"Impossibile connettersi a LIVE.  Verifica la connessione a Internet.";
-        errors.connection[5] = L"You must be signed in to a profile to earn achievements.";
-        errors.connection[6] = L"LIVE \u306b\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093\u3002\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u306b\u63a5\u7d9a\u3055\u308c\u3066\u3044\u308b\u304b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044";
-        errors.connection[7] = L"LIVE\uc5d0 \uc5f0\uacb0\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc778\ud130\ub137 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc2ed\uc2dc\uc624.";
-        errors.connection[8] = L"\u65e0\u6cd5\u8fde\u63a5\u81f3 LIVE\u3002 \u8bf7\u68c0\u67e5\u4e92\u8054\u7f51\u8fde\u63a5\u662f\u5426\u6b63\u5e38\u3002";
-        errors.connection[9] = L"\u7121\u6cd5\u9023\u7dda\u5230 LIVE\u3002\u8acb\u78ba\u8a8d\u6709\u9023\u7dda\u5230\u7db2\u969b\u7db2\u8def\u3002";
-        errors.connection[10] = L"No se pudo establecer la conexi\u00f3n a LIVE. Comprueba que tienes conexi\u00f3n a Internet.";
-        errors.invalid[0] = L"The username and/or password is invalid.";
-        errors.invalid[1] = L"El nombre de usuario o la contrase\u00f1a no son v\u00e1lidos. ";
-        errors.invalid[2] = L"Le nom d\u2019utilisateur et/ou le mot de passe sont invalides. ";
-        errors.invalid[3] = L"Benutzername und/oder Passwort ung\u00fcltig.";
-        errors.invalid[4] = L"Username e/o password non corretti.  ";
-        errors.invalid[5] = L"You must be signed in to a profile to earn achievements.";
-        errors.invalid[6] = L"\u7121\u52b9\u306a\u30e6\u30fc\u30b6\u30fc\u540d\u307e\u305f\u306f\u30d1\u30b9\u30ef\u30fc\u30c9\u3067\u3059";
-        errors.invalid[7] = L"\uc0ac\uc6a9\uc790 \uc774\ub984 \ubc0f/\ub610\ub294 \uc554\ud638\uac00 \uc798\ubabb\ub418\uc5c8\uc2b5\ub2c8\ub2e4.";
-        errors.invalid[8] = L"\u7528\u6237\u540d\u548c/\u6216\u5bc6\u7801\u65e0\u6548\u3002";
-        errors.invalid[9] = L"\u4f7f\u7528\u8005\u540d\u7a31\u548c (\u6216) \u5bc6\u78bc\u7121\u6548\u3002";
-        errors.invalid[10] = L"El nombre de usuario o la contrase\u00f1a no son v\u00e1lidos. ";
-        errors.unknown[0] = L"Unknown error with LIVE.";
-        errors.unknown[1] = L"Error desconocido con LIVE.";
-        errors.unknown[2] = L"Erreur inconnue avec LIVE.";
-        errors.unknown[3] = L"Unbekannter LIVE-Fehler.";
-        errors.unknown[4] = L"Errore sconosciuto su LIVE.";
-        errors.unknown[5] = L"You must be signed in to a profile to earn achievements.";
-        errors.unknown[6] = L"LIVE \u3067\u539f\u56e0\u4e0d\u660e\u306e\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f";
-        errors.unknown[7] = L"LIVE\uc5d0\uc11c \uc54c \uc218 \uc5c6\ub294 \uc624\ub958.";
-        errors.unknown[8] = L"\u8fde\u63a5 LIVE \u65f6\u53d1\u751f\u672a\u77e5\u9519\u8bef\u3002";
-        errors.unknown[9] = L"LIVE \u6709\u4e0d\u660e\u7684\u932f\u8aa4\u3002";
-        errors.unknown[10] = L"Error desconocido con LIVE.";
+        const wchar_t* unknown[11]; const wchar_t* connection[11]; const wchar_t* invalid[11];
+        connection[0] = L"Cannot connect to LIVE.  Please verify your connection to the internet.";
+        connection[1] = L"No se pudo establecer la conexi\u00f3n a LIVE. Comprueba que tienes conexi\u00f3n a Internet.";
+        connection[2] = L"Impossible de se connecter \u00e0 LIVE. Veuillez v\u00e9rifier que vous \u00eates connect\u00e9 \u00e0 Internet.";
+        connection[3] = L"Verbindung zu LIVE fehlgeschlagen. Bitte \u00fcberpr\u00fcfen Sie Ihre Internetverbindung.";
+        connection[4] = L"Impossibile connettersi a LIVE.  Verifica la connessione a Internet.";
+        connection[5] = L"You must be signed in to a profile to earn achievements.";
+        connection[6] = L"LIVE \u306b\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093\u3002\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u306b\u63a5\u7d9a\u3055\u308c\u3066\u3044\u308b\u304b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044";
+        connection[7] = L"LIVE\uc5d0 \uc5f0\uacb0\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc778\ud130\ub137 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc2ed\uc2dc\uc624.";
+        connection[8] = L"\u65e0\u6cd5\u8fde\u63a5\u81f3 LIVE\u3002 \u8bf7\u68c0\u67e5\u4e92\u8054\u7f51\u8fde\u63a5\u662f\u5426\u6b63\u5e38\u3002";
+        connection[9] = L"\u7121\u6cd5\u9023\u7dda\u5230 LIVE\u3002\u8acb\u78ba\u8a8d\u6709\u9023\u7dda\u5230\u7db2\u969b\u7db2\u8def\u3002";
+        connection[10] = L"No se pudo establecer la conexi\u00f3n a LIVE. Comprueba que tienes conexi\u00f3n a Internet.";
+        invalid[0] = L"The username and/or password is invalid.";
+        invalid[1] = L"El nombre de usuario o la contrase\u00f1a no son v\u00e1lidos. ";
+        invalid[2] = L"Le nom d\u2019utilisateur et/ou le mot de passe sont invalides. ";
+        invalid[3] = L"Benutzername und/oder Passwort ung\u00fcltig.";
+        invalid[4] = L"Username e/o password non corretti.  ";
+        invalid[5] = L"You must be signed in to a profile to earn achievements.";
+        invalid[6] = L"\u7121\u52b9\u306a\u30e6\u30fc\u30b6\u30fc\u540d\u307e\u305f\u306f\u30d1\u30b9\u30ef\u30fc\u30c9\u3067\u3059";
+        invalid[7] = L"\uc0ac\uc6a9\uc790 \uc774\ub984 \ubc0f/\ub610\ub294 \uc554\ud638\uac00 \uc798\ubabb\ub418\uc5c8\uc2b5\ub2c8\ub2e4.";
+        invalid[8] = L"\u7528\u6237\u540d\u548c/\u6216\u5bc6\u7801\u65e0\u6548\u3002";
+        invalid[9] = L"\u4f7f\u7528\u8005\u540d\u7a31\u548c (\u6216) \u5bc6\u78bc\u7121\u6548\u3002";
+        invalid[10] = L"El nombre de usuario o la contrase\u00f1a no son v\u00e1lidos. ";
+        unknown[0] = L"Unknown error with LIVE.";
+        unknown[1] = L"Error desconocido con LIVE.";
+        unknown[2] = L"Erreur inconnue avec LIVE.";
+        unknown[3] = L"Unbekannter LIVE-Fehler.";
+        unknown[4] = L"Errore sconosciuto su LIVE.";
+        unknown[5] = L"You must be signed in to a profile to earn achievements.";
+        unknown[6] = L"LIVE \u3067\u539f\u56e0\u4e0d\u660e\u306e\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f";
+        unknown[7] = L"LIVE\uc5d0\uc11c \uc54c \uc218 \uc5c6\ub294 \uc624\ub958.";
+        unknown[8] = L"\u8fde\u63a5 LIVE \u65f6\u53d1\u751f\u672a\u77e5\u9519\u8bef\u3002";
+        unknown[9] = L"LIVE \u6709\u4e0d\u660e\u7684\u932f\u8aa4\u3002";
+        unknown[10] = L"Error desconocido con LIVE.";
         switch (error) {
         case 0x80151000:
-            Console_WriteLineW(this, L"%s (%d)", errors.connection[lang], error);
+            Console_WriteLineW(this, L"%s (%d)", connection[lang], error);
             break;
         case 0x80151006:
         case 0x80151103:
-            Console_WriteLineW(this, L"%s (%d)", errors.invalid[lang], error);
+            Console_WriteLineW(this, L"%s (%d)", invalid[lang], error);
             break;
         default:
-            Console_WriteLineW(this, L"%s (%d)", errors.unknown[lang], error);
+            Console_WriteLineW(this, L"%s (%d)", unknown[lang], error);
             break;
         }
         SetState(12);

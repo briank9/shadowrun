@@ -1,4 +1,4 @@
-// STATUS: 99.3% first notice block: ref-form pin on m->a in MakeNoticeIdFirst fixes the store order; its zero/vtable still use ecx/eax (original ebp, then reloads config). Opaque zero there too swaps ebx/ebp (hit/config) in the whole function
+// STATUS: MATCH
 // DOES: [Combat] Applies a hit to a VTV object: subtracts the hit amount from its stored value, clamps it to a minimum and sends messages about the hit to the object and to the source of the hit.
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, float*);
@@ -48,28 +48,22 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
 
+struct Vals { int a, b; };
 struct Msg {
-    int pad0, type, a, b;
+    int pad0, type;
+    union { struct { int a, b; }; Vals values; };
     unsigned short id;
 };
 extern Msg* g_msg;                                // 0x1279278
 extern void* g_msgTarget;                         // 0x1279268
-// Inlined copy of 0x8dbe60 (original store order: type, a, b, id).
+// Inlined copy of 0x8dbe60; the two values are copied as one struct (as in 0086e480).
 __forceinline Msg* MakeNotice(unsigned short id, int a = 0, int b = 0) {
     Msg* m = g_msg;
+    m->a = 0; m->b = 0;            // FILLER: two dropped stores (same as in 0086e480); they keep hit in ebx and the zero of the notice in ebp (a guess, the original line is unknown)
     m->type = 0x1e;
-    m->a = a;
-    m->b = b;
+    Vals values = { a, b };
+    m->values = values;
     m->id = id;
-    return m;
-}
-// Same message, id stored before a/b; only used at the first site.
-__forceinline Msg* MakeNoticeIdFirst(unsigned short id, int a = 0, int b = 0) {
-    Msg* m = g_msg;
-    m->type = 0x1e;
-    m->id = id;
-    { int& q = m->a; q = a; }
-    m->b = b;
     return m;
 }
 
@@ -227,7 +221,7 @@ bool VTV::vf6F(Settings* config, Hit* hit) {
                     OnLimit();
                     if (source) {
                         if (Receiver* r = source->receiver.Get())
-                            r->Send(MakeNoticeIdFirst(id));
+                            r->Send(MakeNotice(id));
                     }
                 }
             } else if (!AtLimit(config)) {
@@ -244,7 +238,7 @@ bool VTV::vf6F(Settings* config, Hit* hit) {
                     OnLimit();
                     if (source) {
                         if (Receiver* r = source->receiver.Get()) {
-                            // always 0 (r is non-null here); cl folds it late, which puts the zero in ebp
+                            // FILLER: always 0 (r is non-null here); cl folds it late, which puts the zero in ebp
                             int zero = (int)((unsigned)r & (unsigned)-(int)(r == 0));
                             r->Send(MakeNotice(id, zero, zero));
                         }

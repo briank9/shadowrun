@@ -1,4 +1,4 @@
-// STATUS: 98.1% same size (9708) and frame; left: 58 differing rows: xmm roles in products 2 to 5 of the first light turn, the x component of the tint mix, two pushes and the negated normal before BuildFrame
+// STATUS: 99.9% same size (9708) and frame; left: 2 rows: lea of the result address and the push before it swapped in the call of Color_Apply (scheduler tie)
 // DOES: [Lights] Picks the lighting for one object for this frame: light probe harmonics, the model's own rig lights turned towards the camera, and the strongest nearby lights
 // NAME: LightManager::UpdateObjectLighting (guess from what it does; the file name is a guess too)
 #include <math.h>
@@ -24,6 +24,7 @@ struct Vec3 {
     Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
     Vec3 operator-() const { return Vec3(-x, -y, -z); }
+    __forceinline void Scale(float f) { x = f * x; y = f * y; z = f * z; }
     float Length() const;                                           // 0x4db9f0
     static const Vec3& Default();                                   // 0x53d3b0
     Vec3& LerpAngles(const Vec3& a, const Vec3& b, float t);        // 0x6fc300
@@ -34,20 +35,22 @@ struct __declspec(align(16)) Vec4 {
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     Vec4 operator*(float f) const { return Vec4(x * f, y * f, z * f, w * f); }
-    __forceinline void Lerp(const Vec4& a, const Vec4& b, float t) { float u = 1.0 - t; x = a.x * u + b.x * t; y = a.y * u + b.y * t; z = a.z * u + b.z * t; w = a.w * u + b.w * t; }
     Vec4 operator*(const Vec4& o) const { return Vec4(x * o.x, y * o.y, z * o.z, w * o.w); }
     Vec4 operator+(const Vec4& o) const { return Vec4(x + o.x, y + o.y, z + o.z, w + o.w); }
     Vec4& operator/=(float g) { float f = 1.0 / g; x = x * f; y = y * f; z = z * f; w = w * f;  return *this; }
     Vec4& operator*=(const Vec4& o) { x = x * o.x; y = y * o.y; z = z * o.z; w = w * o.w; return *this; }
+    __forceinline void Neg3() { x = -x; y = -y; z = -z; }
     Vec4* CopyFrom(const Vec4* s);                                  // 0x51fc10
     static const Vec4& Zero();                                      // 0x6ebae0
     static const Vec4& Default();                                   // 0x6fcda0
 };
+__forceinline Vec4 LerpV(const Vec4& a, const Vec4& b, float t) { float u = 1.0 - t; return Vec4(a.x * u + b.x * t, a.y * u + b.y * t, a.z * u + b.z * t, a.w * u + b.w * t); }
 inline Vec3 Euler(const Vec4& v) { return Vec3(v.x, -v.y, 0.0f); }
 struct Mat3 { float m[3][3]; __forceinline Vec3 Row(int i) const { return Vec3(m[i][0], m[i][1], m[i][2]); } };
 struct Mat34 { float m[12]; };
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
+    __forceinline void Scale3(float f) { x = f * x; y = f * y; z = f * z; }
     Quat() {}
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
@@ -57,6 +60,8 @@ struct __declspec(align(16)) Quat {
     Quat& NormalizeOrIdentity(float tol);                           // 0x609820
     Quat& Inverse(const Quat& q);                                   // 0x47c660
     Quat& operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+    __forceinline void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    __forceinline void Negate() { Set(-x, -y, -z, -w); }
     __forceinline void Positive() {
         if (w < 0.0f) { x = -x; y = -y; z = -z; w = -w; }
     }
@@ -116,6 +121,7 @@ inline Vec3 Normalized(const Vec3& v) { float inv = 1.0 / sqrtf(v.x * v.x + v.y 
 NI Quat* Quat::FromVectors(const Vec3& a, const Vec3& b) { return Quat_FromUnitVectors(this, Normalized(a), Normalized(b)); }
 struct __declspec(align(16)) Matrix44 {
     float m[4][4];
+    __forceinline void Set(float a00, float a01, float a02, float a03, float a10, float a11, float a12, float a13, float a20, float a21, float a22, float a23, float a30, float a31, float a32, float a33) { m[0][0] = a00; m[0][1] = a01; m[0][2] = a02; m[0][3] = a03; m[1][0] = a10; m[1][1] = a11; m[1][2] = a12; m[1][3] = a13; m[2][0] = a20; m[2][1] = a21; m[2][2] = a22; m[2][3] = a23; m[3][0] = a30; m[3][1] = a31; m[3][2] = a32; m[3][3] = a33; }
 };
 extern "C" {
 Matrix44* __stdcall D3DXMatrixMultiply(Matrix44*, const Matrix44*, const Matrix44*);
@@ -194,6 +200,9 @@ struct HandleM { unsigned h; struct Model* Get(); };  // 0x6fd750
 struct HandleT { unsigned h; struct Lookup* Get(); }; // 0x6fd830
 struct HandleO { unsigned h; struct Target* Get(); }; // 0x4807b0
 
+__forceinline float SmoothStep(float a, float b, float t) { t = (t - a) / (b - a); if (t < 0.0f) t = 0.0f; else if (t > 1.0f) t = 1.0f; return t * 3.0 * t - t * 2.0 * t * t; }
+__forceinline float Mx(const float& a, const float& b) { return a > b ? a : b; }
+__forceinline float Bl(float b, float c) { return (float)((c + b) * 0.5 + Mx(c, b) * 0.5); }
 struct Setup {                                        // lighting rig block of a model
     Vec4 angles0;                                     // 0
     Vec4 color0;                                      // 10
@@ -245,6 +254,7 @@ struct Target {
 struct Matrix3x4 {
     __forceinline void Ident() { float zero = g_zero, one = g_one; m[0][0] = one; m[1][0] = one; m[2][0] = one; m[0][1] = zero; m[0][2] = zero; m[0][3] = zero; m[1][1] = zero; m[1][2] = zero; m[1][3] = zero; m[2][1] = zero; m[2][2] = zero; m[2][3] = zero; }
     float m[3][4];
+    __forceinline void SetF() { float zero = g_zero, one = g_one; float* m = this->m[0]; m[0] = one; m[1] = zero; m[2] = zero; m[3] = zero; m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero; m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero; }
     void SetIdentity() {
         float zero = g_zero, one = g_one;
         m[0][0] = one; m[0][1] = zero; m[0][2] = zero; m[0][3] = zero;
@@ -261,7 +271,9 @@ struct Elem {
     __declspec(noinline) void SetVec4(const Vec4* v) { f180[0] = v->x; f180[1] = v->y; f180[2] = v->z; f180[3] = v->w; } // 0x555630
 };
 
-NI void Matrix3x4::BuildFrame(const Vec3& v, int i, int j, int k) { m[i][0] = v.x; m[j][1] = v.y; m[k][2] = v.z; }
+// Stand-in, not the real body (that one is 005294e0). cl looks at which xmm registers it uses: with two of them the
+// negated normal before the call is right; the real body moves other rows.
+NI void Matrix3x4::BuildFrame(const Vec3& v, int i, int j, int k) { m[i][0] = v.x * v.x; m[j][1] = v.y; m[k][2] = v.z; }
 struct ElemId { int id; Elem* Lookup(); };            // 0x555b70
 struct LightId { unsigned v; __declspec(noinline) float Weight() { return ((v >> 20) & 0x3ff) / 1023.0; } };       // 0x6fb9f0
 struct View {
@@ -296,6 +308,7 @@ struct Scene {                                        // param 1
     char pad22c[0x2c0 - 0x22c];
     bool on, off;                                     // 2c0
     int item, item2, alt, key, pad2d4, p0, p1;        // 2c4..2dc
+    __forceinline void SetMode() { view->dc = item != -1 && key == -1 && !off; view->dd = key != -1; view->de = view->dc || view->dd; view->df = !view->de && !view->dd; view->e0 = false; }
 };
 struct Consts {                                       // param 3
     int pad0;
@@ -326,6 +339,7 @@ struct Probe {                                        // 0xf0 bytes
     char paddc[0xc];
     bool dirty;                                       // e8
     char pade9[7];
+    __forceinline void SetCell(int r) { dirty = false; if (r != cur) { prev = cur; cur = r; } }
     bool Test(int n) const { return (flags >> n) & 1; }
     int Count(int);                                   // 0x7a5f50
     unsigned At(int i);                               // 0x7a6680
@@ -372,11 +386,7 @@ struct Manager {
 // FUNCTION: 00701f40
 bool Manager::Update(Scene* s, Target* obj, Consts* k)
 {
-    s->view->dc = s->item != -1 && s->key == -1 && !s->off;
-    s->view->dd = s->key != -1;
-    s->view->de = s->view->dc || s->view->dd;
-    s->view->df = !s->view->de && !s->view->dd;
-    s->view->e0 = false;
+    s->SetMode();
     if (s->view->dc) {
         Vec4 base;
         GetItemRect(s->item, &base);
@@ -419,40 +429,8 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                 int cell = e->cell;
                 if (cell != -1 && k->f4) {
                     float* table = tbl;
-                    Matrix44 m1;
-                    m1.m[0][0] = 0.5f;
-                    m1.m[0][1] = 0.0f;
-                    m1.m[0][2] = 0.0f;
-                    m1.m[0][3] = 0.0f;
-                    m1.m[1][0] = 0.0f;
-                    m1.m[1][1] = -0.5f;
-                    m1.m[1][2] = 0.0f;
-                    m1.m[1][3] = 0.0f;
-                    m1.m[2][0] = 0.0f;
-                    m1.m[2][1] = 0.0f;
-                    m1.m[2][2] = 1.0f;
-                    m1.m[2][3] = 0.0f;
-                    m1.m[3][0] = 0.5 / (float)g_cells + 0.5;
-                    m1.m[3][1] = 0.5 / (float)g_cells + 0.5;
-                    m1.m[3][2] = 0.0f;
-                    m1.m[3][3] = 1.0f;
-                    Matrix44 m2;
-                    m2.m[0][0] = 0.125f;
-                    m2.m[0][1] = 0.0f;
-                    m2.m[0][2] = 0.0f;
-                    m2.m[0][3] = 0.0f;
-                    m2.m[1][0] = 0.0f;
-                    m2.m[1][1] = 1.0f;
-                    m2.m[1][2] = 0.0f;
-                    m2.m[1][3] = 0.0f;
-                    m2.m[2][0] = 0.0f;
-                    m2.m[2][1] = 0.0f;
-                    m2.m[2][2] = 1.0f;
-                    m2.m[2][3] = 0.0f;
-                    m2.m[3][0] = (float)cell * 0.125;
-                    m2.m[3][1] = 0.0f;
-                    m2.m[3][2] = 0.0f;
-                    m2.m[3][3] = 1.0f;
+                    Matrix44 m1; m1.Set(0.5f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.5 / (float)g_cells + 0.5, 0.5 / (float)g_cells + 0.5, 0.0f, 1.0f);
+                    Matrix44 m2; m2.Set(0.125f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, (float)cell * 0.125, 0.0f, 0.0f, 1.0f);
                     Matrix44 out;
                     D3DXMatrixMultiply(&out, &mats[cell], &m1);
                     D3DXMatrixMultiply(&out, &out, &m2);
@@ -466,12 +444,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                 }
                 if (s->view->df && look) {
                     if (e->dirty) {
-                        int r = look->Evaluate(e->curve, e->sh[0], &e->light, 0);
-                        e->dirty = false;
-                        if (r != e->cur) {
-                            e->prev = e->cur;
-                            e->cur = r;
-                        }
+                        e->SetCell(look->Evaluate(e->curve, e->sh[0], &e->light, 0));
                     }
                     D3DXSHAdd(s->view->sh[0], 3, s->view->sh[0], e->sh[0]);
                     D3DXSHAdd(s->view->sh[1], 3, s->view->sh[1], e->sh[1]);
@@ -486,9 +459,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                     LightV li(e->light);
                     Elem* el = s->view->id10.Lookup();
                     if (el) {
-                        li.dir.x = -li.dir.x;
-                        li.dir.y = -li.dir.y;
-                        li.dir.z = -li.dir.z;
+                        li.dir.Neg3();
                         if (li.color.w > 1.0f) {
                             li.color /= li.color.w;
                         }
@@ -504,21 +475,8 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         scale *= li.color;
                         Vec4 col = offset + scale;
                         el->SetVec4(&col);
-                        float zero = g_zero, one = g_one;
-                        float* m = el->m90;
-                        m[0] = one;
-                        m[1] = zero;
-                        m[2] = zero;
-                        m[3] = zero;
-                        m[4] = one;
-                        m[5] = zero;
-                        m[6] = zero;
-                        m[7] = zero;
-                        m[8] = one;
-                        m[9] = zero;
-                        m[10] = zero;
-                        m[11] = zero;
-                        ((Matrix3x4*)m)->BuildFrame(*(Vec3*)&li.dir, 2, 1, 0);
+                        Matrix3x4* m = (Matrix3x4*)el->m90; m->SetF();
+                        m->BuildFrame(*(Vec3*)&li.dir, 2, 1, 0);
                         s->view->PushBack(el, 1.0f);
                         Vec3 d(-li.dir.x, -li.dir.y, -li.dir.z);
                         float sh[3][9];
@@ -545,23 +503,17 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                             len = 0.0f;
                         }
                         else {
-                            float inv = 1.0 / len;
-                            dir.x = inv * dir.x;
-                            dir.y = inv * dir.y;
-                            dir.z = inv * dir.z;
+                            float inv = 1.0 / len; dir.Scale(inv);
                         }
                         float t = s->lodScale * len;
-                        t = (t - set->dist0) / (set->dist1 - set->dist0);
-                        if (t < 0.0f) t = 0.0f;
-                        else if (t > 1.0f) t = 1.0f;
-                        t = t * 3.0 * t - t * 2.0 * t * t;
+                        t = SmoothStep(set->dist0, set->dist1, t);
                         Quat fwd(0.0f, 0.0f, -1.0f, 0.0f);
                         Quat fromDir, toDir, cam, invCam, sun, invSun, sun2, invSun2;
                         Vec3 a0, a1; a0.x = set->angles0.x; a1.x = set->angles1.x;
                         a0.y = -set->angles0.y; a0.z = 0.0f; a1.y = -set->angles1.y; a1.z = 0.0f;
                         Vec3 angles;
                         angles.LerpAngles(a0, a1, t);
-                        Vec4 base; base.Lerp(set->color0, set->color1, t);
+                        Vec4 base = LerpV(set->color0, set->color1, t);
                         Vec3 angles2 = Euler(set->angles2);
                         fromDir.FromVectors(dir, s->rot.Row(2));
                         cam.FromMatrix(s->rot);
@@ -575,19 +527,19 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         invCam.Inverse(cam);
                         invSun.Inverse(sun);
                         invSun2.Inverse(sun2);
-                        fromDir.Positive();
-                        toDir.Positive();
-                        cam.Positive();
-                        invCam.Positive();
-                        sun.Positive();
-                        invSun.Positive();
-                        sun2.Positive();
-                        invSun2.Positive();
+                        if (fromDir.w < 0.0f) fromDir.Negate();
+                        if (toDir.w < 0.0f) toDir.Negate();
+                        if (cam.w < 0.0f) cam.Negate();
+                        if (invCam.w < 0.0f) invCam.Negate();
+                        if (sun.w < 0.0f) sun.Negate();
+                        if (invSun.w < 0.0f) invSun.Negate();
+                        if (sun2.w < 0.0f) sun2.Negate();
+                        if (invSun2.w < 0.0f) invSun2.Negate();
                         Vec3 n1;
                         {
                             Quat r; r.SetTurn(invSun, fwd, sun); r.SetTurn(invCam, r, cam);
                             if (!far_) { r.SetTurn(toDir, r, fromDir); }
-float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
+                            float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;
                             n1.x = inv * r.x;
                             n1.y = inv * r.y;
@@ -595,26 +547,27 @@ float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                         }
                         float shp[7][4];
                         SH_BuildBandCoefficients(shp[0], e->sh[0], Vec4::Default());
-                        Vec4 col = Color_Apply(shp[0], n1);
-                        col = col * set->tint;
-                        col.x = (base.x + col.x) * 0.5 + (col.x > base.x ? col.x : base.x) * 0.5;
-                        col.y = (col.y > base.y ? col.y : base.y) * 0.5 + (base.y + col.y) * 0.5;
-                        col.z = (base.z + col.z) * 0.5 + (col.z > base.z ? col.z : base.z) * 0.5;
+                        Vec4 raw = Color_Apply(shp[0], n1);
+                        Vec4 col = raw * set->tint;
+                        col.x = Bl(base.x, col.x);
+                        col.y = Bl(base.y, col.y);
+                        col.z = Bl(base.z, col.z);
                         el2->SetVec4(&col);
                         {
                             Matrix3x4& f = *(Matrix3x4*)el2->m90; f.Ident(); f.BuildFrame(-n1, 2, 1, 0);
                         }
                         s->view->PushBack(el2, 1.0f);
                         {
-                            Quat h, r;
+                            Quat r, h;
                             h.Mul(invSun2, fwd); r.Mul(h, sun2);
                             h.Mul(invCam, r); r.Mul(h, cam);
                             if (!far_) { h.Mul(toDir, r); r.Mul(h, fromDir); }
-float l = sqrtf(r.y * r.y + r.x * r.x + r.z * r.z);
+                            float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;
-                            s->view->f20 = inv * r.x;
-                            s->view->f24 = inv * r.y;
-                            s->view->f28 = inv * r.z;
+                            r.Scale3(inv);
+                            s->view->f20 = r.x;
+                            s->view->f24 = r.y;
+                            s->view->f28 = r.z;
                         }
                         s->view->f2c = set->f98;
                         s->view->v30.CopyFrom(&set->v70);

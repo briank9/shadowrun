@@ -5170,3 +5170,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Stores into an OVERLAPPED come before a later member load, the original has them after: declare the struct inside the else block (004dd040).
   - A mask expression slides behind the sign computation: reuse the variable the mask is built from for the sign. Two registers swapped around a mask and its complement: write `~m1` at each use (00b3f340).
   - A constant kept in a register for a single store: the source stores it twice and the first store is removed late. An immediate store jumps ahead of one that waits for a register: write it through a named reference (00656750).
+- 006f3be0 (MATCH), 008e7790 (MATCH, labelled filler), 00701f40 (9,708 bytes, 98.1% to 99.95%, 2 rows left):
+  - Constant 0 gets the wrong register and needs int stores that vanish after register allocation: zero the fields first, then store the values as one 8-byte struct copy (008e7790, 0086e480).
+  - Stack slot order that no reference count explains: check the number of slots; a struct of equal arrays may be separate locals (006f3be0).
+  - Quaternion products with swapped operands: name `w` in the function text (`if (q.w < 0.0f) q.Negate();`) and keep x, y, z inside inline helpers. `cvtss2sd` of the inverse before the previous store in a normalize: scale in place, then copy (00701f40).
+  - `base + col` in the wrong order: multiply into a new variable, and build `base` from a function that returns by value (00701f40).
+  - Wrong xmm registers just before a call: cl looks at which xmm registers the callee body in the same file uses, so stand-in bodies matter (00701f40).
