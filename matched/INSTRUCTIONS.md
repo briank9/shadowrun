@@ -5065,3 +5065,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `xor ebx,ebx` for the high half of a 64-bit handle check although a zero is already in esi: read the handle into a local for the table index and read the member again for the check (00897f20).
   - A register fix that adds a local can flip `x*x + y*y` far away: remove one local in an inlined helper (00897f20).
   - `fld v1; fmul [m]` roles wrong in one of two rotations that share a helper: name the output pointer in the wrapper and in the loop helper (00ae23c0).
+- Havok, x87 (00b15a80 and 00b2e2f0 MATCH without filler, 00b038d0 64 to 87%):
+  - Big-endian 4-byte read (`movzx b1,b2,b3; shl 8; add; movzx b4; shl 0x10; shl b3,8; add; add`): `offset = (c[1]<<24)+(c[2]<<16); c += 2; offset += (c[1]<<8)+c[2];` (00b15a80).
+  - One swapped component in a shared mul4: a used named reference for that component (`float& last = d(3); last = s * last;`), and remove one reference elsewhere to cancel the shift (00b15a80).
+  - One swapped product in a cross or dot: set the input vectors component by component in the function text, not through a helper; that gives y and z low numbers (00b2e2f0).
+  - x87 reloads after a call come in rising number of the values: a local reference to the config struct moves its tolerance above the zero constant (00b2e2f0).
+  - A `this`-like pointer reloaded from `[ebp+8]` instead of kept in edi through a loop body: nest `if (!x) { ... }` instead of a leading `if (x) goto next;`. `and ecx,eax; test cx,cx`: `const hkUint16 bits = tbl[i]; if (!hkUint16(mask & bits))` (00b038d0).
+  - To tell a numbering effect from wrong text: test pads at several places and count the wrong rows per region; a region that never reaches 0 needs other text. Pads are for diagnosis only.

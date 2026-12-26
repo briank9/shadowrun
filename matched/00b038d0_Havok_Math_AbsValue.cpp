@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (46 of 1476 rows left, 4461 of 4459 bytes; was 73 rows), all stack slots right, the first 877 rows exact; left: mask test and manifold register in the second loop, x87 operand order in tryToAddPoint (64.1% by bytes, 68.0% before: 2 bytes too long now, which shifts the rest)
+// STATUS: PARTIAL (27 of 1476 rows left, 4455 of 4459 bytes; was 46 rows), all stack slots right, everything exact except x87 operand order (x component of the corner point in the second loop: getVertexOfA, first pointA transform, the two getContact forms); it is a pure numbering effect, about 100 more compiler symbols are needed before the second loop
 // DOES: [Physics] After a face contact between two boxes, tries the seven neighbouring corners of each box and adds those that touch the other box as contact points.
 // FLAGS: /O2 /Gy
 // NOTE: built from the two sibling functions 00b02bd0 and 00b03200, inlined one after the other; one vector class for all places; helper split and names are ours.
@@ -220,15 +220,15 @@ __forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& 
 {
     for (int i = 0; i < 7; i++)
     {
-        const hkUint16& bits = g_vertexMasks[i]; if (hkUint16(mask & bits)) goto next;
+        const hkUint16 bits = g_vertexMasks[i]; if (!hkUint16(mask & bits)) {
         hkpFeatureContactPoint fcp = fcpIn;
         const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
         if (manifold.findInManifold(fcp)) goto next;
         Contact contact;
         hkReal sgn = getVertexOfA(contact, fcp, idB);
         hkVector4 a = contact.pointB; for (int k = 0; k < 3; k++) a(k) = hkFabs(a(k));
-        if (a(0) < m_extB(0) && a(1) < m_extB(1) && a(2) < m_extB(2)) { const int f = contact.featureA; contact.distance = contact.pointB(f - 4) * -sgn - m_radiusB(f - 4);  if (contact.distance >= tolerance - 1.1920928955078125e-7) tryToAddPoint(manifold, contact, fcp); }
-    next:;
+        if (a(0) < m_extB(0) && a(1) < m_extB(1) && a(2) < m_extB(2)) { contact.distance = contact.pointB(contact.featureA - 4) * -sgn - m_radiusB(contact.featureA - 4);  if (contact.distance >= tolerance - 1.1920928955078125e-7) tryToAddPoint(manifold, contact, fcp); }
+    } next:;
     }
 }
 __forceinline hkUint8 makeId(const hkVector4& n, hkReal sign) { const int m = n.lessZero4() & 0xe; return (hkUint8)((m << 4) | ((*(const hkUint32*)&sign >> 28) & 8)); }

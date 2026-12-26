@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (99.3%, 15 wrong rows; was 97.6%, 46 rows), exact length, no filler; left: register choice of the 32-bit key read (0x53) with the this-load after it, one x87 operand order in the scale of the radius
+// STATUS: MATCH
 // DOES: [Physics] Follows a moving box (AABB cast) through the compact MOPP bounding tree of a collision mesh, cutting its path at each split, and reports the triangles that the box may hit.
 // NAME: hkMoppAabbCastVirtualMachine::queryAabbOnTree (class from the source path in its error message; method name is a guess)
 // FLAGS: /O2 /Gy /GS-
@@ -15,7 +15,7 @@ struct __declspec(align(16)) hkVector4 {
     inline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     inline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     inline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-    inline void mul4(hkSimdReal rs) { float s = float(rs); hkVector4& d = *this; d(0) = s * d(0); d(1) = s * d(1); d(2) = s * d(2); d(3) = s * d(3); }
+    inline void mul4(hkSimdReal rs) { float s = float(rs); hkVector4& d = *this; d(0) = s * d(0); d(1) = s * d(1); d(2) = s * d(2); float& last = d(3); last = s * last; }
     inline void setMul4(hkSimdReal rs, const hkVector4& a) { float r = float(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
 };
 
@@ -140,8 +140,8 @@ struct MoppLongRayVM {
 
 // Big-endian operands of the bytecode.
 __forceinline int R16(const unsigned char* p) { return (p[0] << 8) + p[1]; }
-__forceinline unsigned int R32(const unsigned char* p) { return (R16(p) << 16) + R16(p + 2); }
 __forceinline int R24(const unsigned char* p) { return (R16(p) << 8) + p[2]; }
+
 
 // FUNCTION: 00b15a80
 void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* commands, QueryFloat* fQuery, int chunkId)
@@ -401,7 +401,7 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
             continue;
         case 1: case 2: case 3: case 4: {
             hkVector4 off;
-            { float& q = off.x; q = float(commands[1]); }
+            off.x = float(commands[1]);
             off.y = float(commands[2]);
             off.z = float(commands[3]);
             off.w = 0.0f;
@@ -489,7 +489,10 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
             offset = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
             goto terminal;
         case 0x53:
-            offset = R32(commands + 1);
+            // read in two halves; the pointer step between them is what gives the original order of the sum
+            offset = (commands[1] << 24) + (commands[2] << 16);
+            commands += 2;
+            offset += (commands[1] << 8) + commands[2];
             goto terminal;
         case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
         case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
