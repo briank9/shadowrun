@@ -1,4 +1,4 @@
-// STATUS: 99.3% partial (cl 13.10 /arch:SSE, no filler; exact length; 4 wrong rows with stack slots masked, 52 with them: slots +0x20/+0x24 exchanged, one reload pair at the first comb loop, one store/test pair before the scalar mix loop)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE, no filler; exact length; 2 wrong rows, stack slots included: one pair of reloads after the first delay line, 0x9f8721)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -99,8 +99,7 @@ struct RampMonoTank {
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = m_pCombEnd[c] - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pIn;
@@ -520,14 +519,13 @@ int RampMonoFX::ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF) {
         __m128 vOutput = _mm_load1_ps(&fOutput);
         __m128 vEarly = _mm_load1_ps(&fEarly);
         __m128 vLate = _mm_load1_ps(&fLate);
-        float* pOut = pBuf;
         for (; uVec != 0; --uVec) {
-            _mm_store_ps(pOut, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_load_ps(pLate), vLate), _mm_mul_ps(_mm_load_ps(pEarly), vEarly)), vWet), _mm_mul_ps(_mm_load_ps(pOut), vDry)), vOutput));
-            pOut += 4; pEarly += 4; pLate += 4;
+            _mm_store_ps(pBuf, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_load_ps(pLate), vLate), _mm_mul_ps(_mm_load_ps(pEarly), vEarly)), vWet), _mm_mul_ps(_mm_load_ps(pBuf), vDry)), vOutput));
+            pBuf += 4; pEarly += 4; pLate += 4;
         }
-        pBuf = pOut;
         for (; uRest != 0; --uRest) {
-            *pBuf = ((*pLate * fLate + *pEarly * fEarly) * fWet + *pBuf * fDry) * fOutput;
+            float fOut = ((*pLate * fLate + *pEarly * fEarly) * fWet + *pBuf * fDry) * fOutput;
+            *pBuf = fOut;
             ++pBuf; ++pEarly; ++pLate;
         }
     }

@@ -1,4 +1,4 @@
-// STATUS: 91.8% partial (cl 13.10 /arch:SSE, no filler; 32 insndiff rows, all stack slots right; left: 20 rows load form of the fourth low-pass, 2 index orders in the comb loops, 2 reload orders, one load in the final mix)
+// STATUS: 98.9% partial (cl 13.10 /arch:SSE, no filler; 12 wrong rows, all stack slots right; left: 4 reload orders in the delay lines, diffuser and comb loop, 2 index orders in the comb loops, one load in the final mix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -76,25 +76,29 @@ struct StereoReverbTank {
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            unsigned long uRun2 = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
-            for (unsigned long i = 0; i < uRun2; ++i) {
+            unsigned long uLeft = uFrames - uRun;
+            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -144,14 +148,15 @@ struct StereoReverbTank {
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
         float* pEnd = m_pAllPassEnd[c];
-        unsigned long uRun = (unsigned long)(pEnd - pC) >> 1;
+        unsigned long uRun = (unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) >> 1;
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
+                float fG = 0.7f;
                 float fX = *pBuf;
-                float fY = fX - pC[1];
-                fY *= 0.7f;
-                fY += pC[0];
+                float fD0 = pC[0];
+                float fD1 = pC[1];
+                float fY = (fX - fD1) * fG + fD0;
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = pC[1];
@@ -161,10 +166,11 @@ struct StereoReverbTank {
         } else {
             for (unsigned long uDone = 0; uDone < uFrames; ) {
                 for (unsigned long i = 0; i < uRun; ++i) {
+                    float fG = 0.7f;
                     float fX = *pBuf;
-                    float fY = fX - pC[1];
-                    fY *= 0.7f;
-                    fY += pC[0];
+                    float fD0 = pC[0];
+                    float fD1 = pC[1];
+                    float fY = (fX - fD1) * fG + fD0;
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = pC[1];
@@ -174,7 +180,7 @@ struct StereoReverbTank {
                 uDone += uRun;
                 unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
                 unsigned long uLeft = uFrames - uDone;
-                uRun = (uAvail < uLeft ? uAvail : uLeft);
+                uRun = (uAvail < uLeft ? uAvail : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -208,7 +214,7 @@ struct StereoReverbTank {
         if (!bLast) {
             uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 8; ++i) {
-                const char* p = (const char*)m_pAllPassCur[i] + uBytes;
+                const char* p = (const char*)(m_pAllPassCur[i] + m_uBlock * 2);
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
                 PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
             }
@@ -223,9 +229,10 @@ struct StereoReverbTank {
 extern float g_fAntiDenormal; // 0xf65dec, 1e-18f
 
 static __forceinline void RemoveDenormal(float& f) {
-    float fVal = f + g_fAntiDenormal;
-    fVal -= g_fAntiDenormal;
-    f = fVal;
+    float fIn = f;
+    float fSum = fIn + g_fAntiDenormal;
+    float fOut = fSum - g_fAntiDenormal;
+    f = fOut;
 }
 
 struct StereoReverbLowPass {
@@ -234,18 +241,21 @@ struct StereoReverbLowPass {
     float m_fB0;                 // +0x08
     float m_fA1;                 // +0x0c
     __forceinline void SetCutoff(float fCutoff) {
-        float fSR = (float)m_uSampleRate;
-        if (fCutoff < fSR * 0.5f) {
-            float fRatio = (fCutoff * 2.0f) / fSR;
+        float fHalf = (float)m_uSampleRate * 0.5f;
+        if (fCutoff < fHalf) {
+            float fRatio = (fCutoff * 2.0f) / (float)m_uSampleRate;
             float fTmp = 1.0f - fRatio;
-            fTmp *= fTmp;
-            m_fB0 = 1.0f - fTmp;
-            m_fA1 = fTmp;
+            float fSq = fTmp * fTmp;
+            float fB = 1.0f - fSq;
+            m_fB0 = fB;
+            m_fA1 = fSq;
             RemoveDenormal(m_fB0);
             RemoveDenormal(m_fA1);
         } else {
-            m_fB0 = 1.0f;
-            m_fA1 = 0.0f;
+            float fOne = 1.0f;
+            float fZero = 0.0f;
+            m_fB0 = fOne;
+            m_fA1 = fZero;
         }
     }
     __forceinline void Process(float* pBuf, unsigned long uNumFrames) {
@@ -254,12 +264,12 @@ struct StereoReverbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uNumFrames;
         while (pBuf < pEnd) {
-            float f = *pBuf;
-            f *= fB0;
-            fMem *= fA1;
-            f = f + fMem;
-            *pBuf++ = f;
-            fMem = f;
+            float fX = *pBuf;
+            float fA = fX * fB0;
+            float fB = fMem * fA1;
+            fB += fA;
+            *pBuf++ = fB;
+            fMem = fB;
         }
         m_fMem = fMem;
     }
@@ -296,7 +306,7 @@ struct StereoReverbDelayLine {
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(pEnd - p);
+        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
         unsigned long uBlock;
         unsigned long uDone;
         if (uRem < uFrames) {
@@ -359,8 +369,10 @@ struct StereoReverbDiffuser {
                 float a1 = *p[1] * c[0];
                 float a2 = *p[2] * c[1];
                 float a3 = *p[3] * c[2];
+                float f = a1 + a2 + a3;
                 t[1] = c[3] * *p[4];
-                float f = a1 + a2 + a3 + t[1] + t[0];
+                f += t[1];
+                f += t[0];
                 p[0]++;
                 p[1]++;
                 p[2]++;
@@ -383,8 +395,10 @@ struct StereoReverbDiffuser {
                         float a1 = *p[1] * c[0];
                         float a2 = *p[2] * c[1];
                         float a3 = *p[3] * c[2];
+                        float f = a1 + a2 + a3;
                         t[1] = c[3] * *p[4];
-                        float f = a1 + a2 + a3 + t[1] + t[0];
+                        f += t[1];
+                        f += t[0];
                         p[0]++;
                         p[1]++;
                         p[2]++;
@@ -419,11 +433,10 @@ struct StereoReverbRamp {
     unsigned long m_uNumSteps;  // +0x14
     __forceinline void SetTarget(float fTarget) {
         m_fTarget = fTarget;
-        float fDiff = fTarget - m_fCurrent;
         m_uStep = 0;
-        float fAbs = fabsf(fDiff);
+        float fAbs = fabsf(m_fTarget - m_fCurrent);
         m_uNumSteps = (unsigned long)(fAbs / m_fRate);
-        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
+        m_fInc = ((m_fTarget - m_fCurrent) > 0.0f) ? m_fRate : -m_fRate;
     }
     __forceinline float Tick() {
         if (m_uStep >= m_uNumSteps) {
@@ -574,8 +587,9 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
             for (; uRest != 0; --uRest) {
                 float fL = *pLateL * fLate;
                 ++pLateL;
-                float fR = *pLateR * fLate;
+                float fR = *pLateR;
                 ++pLateR;
+                fR *= fLate;
                 *pBufL = (fR * fSame + fL * fCross + *pEarlyL * fEarly) * fOutput;
                 ++pBufL; ++pEarlyL;
                 *pBufR = (fL * fSame + fR * fCross + *pEarlyR * fEarly) * fOutput;

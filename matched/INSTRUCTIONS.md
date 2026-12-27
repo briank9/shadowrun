@@ -5484,3 +5484,11 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Address temporaries do not step evenly between the calls: do not base a proof on equal steps (00bf3cb0).
   - Number search that works for small steps: measure the shift of every single option around one text, add the shifts up, trace only the best predictions, start again from the best real result (mod.py, lin.py, l2.py, l5.py in hard_fin125). It fails when a change moves components into the other group.
   - A search that is stuck on rows can go on by bytes with a row limit (0096ba50).
+- 009f8040 99.9% (one reload pair left), 009e99e0 98.9% (12 wrong rows left, from 91.8%), 006ae9b0 unchanged (hard_fin123). For all Wwise reverbs:
+  - A filter that loads its product the wrong way round: not the loop text but the name numbers. Trace the number of fB0, search on it directly, score only the forms that hit the target (ga9z.py, ga9k.py, h16/m1.py in hard_fin123).
+  - Low-pass body that fits: `fX = *pBuf; fA = fX*fB0; fB = fMem*fA1; fB += fA; *pBuf++ = fB; fMem = fB;`; fB0 before fA1 in the header.
+  - More early temporaries without other code: read members again (`m_pEnd - m_pCur` in the delay head, `m_pCombEnd[c] - m_pCombCur[c]`, `m_fTarget - m_fCurrent` in SetTarget).
+  - Mix loops with `pBuf` itself as loop variable, comb run length from the members read again (009f8040).
+  - Index order `[ecx+edx+..]` in the comb and all-pass stores: read the stored value again, `*pC = f; *pOut = *pC;` and `*pBuf++ = pC[1];`, together.
+  - Product order wrong in one of two CombFirst calls: `uLeft = uFrames - uRun; uRun = (pEnd - pC < uLeft ? pEnd - pC : uLeft);`.
+  - A load from an inlined accessor (`Data()[i]`) stays in the loop, one written directly is moved in front of it (006ae9b0).
