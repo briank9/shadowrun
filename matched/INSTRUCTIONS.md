@@ -5498,3 +5498,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Function results passed straight into the call, so that the temporaries share a stack slot, and a named pointer for the object (00616c70, instead of `J_`).
   - The order of two operands can depend on the number of inlined locals: a helper that returns hkBool, or a named result in a helper (00616100 00616200 00616310).
   - Reusing the parameter, `limit /= length;` (00615450 006155f0). A gap in the stack frame shows an aligned type (00616ea0).
+- MATCH 009e7930 (Wwise 7.1 reverb, 8,364 bytes, no filler); 00a014d0 99.8% (from 91.5%), 009f07d0 180 wrong rows (from 216, lcs.py) (hard_fin122):
+  - Low-pass operand order in both unrolled loops: `float fX = *pBuf; float fA = fX * fB0; float fB = fMem * fA1; float f = fA + fB; *pBuf++ = f; fMem = f;` (009e7930; other reverbs need the form of 009e99e0).
+  - RemoveDenormal with `movaps xmm4,xmm1; addss xmm4,[mem]` or swapped loads: each call goes wrong at one absolute name number, so shift the count. 009e7930: `f = f + g - g;` in one statement, SetCutoff without fHalf. 00a014d0: `float fSum = f + g; float fVal = fSum - g; f = fVal;`, SetCutoff without fHalf and fRatio.
+  - Move numbers without changing code: `x < A ? A : x` with A written out twice, a named value written out again in the arm that is taken, `++p; ++p;` for `p += 2`. They count in blocks of 32, so a single one often shows nothing.
+  - Two stack slots for one spilled value in two blocks: declare the local in each block (009e7930, `uBytes`).
+  - Locals of the main function are numbered before all inlined helpers: a new one there cannot shift only the helpers after it.
+  - insndiff.py can lose its place in the largest functions (009f07d0: 770 rows shown, 180 real): use matched/scratch/lcs.py there.

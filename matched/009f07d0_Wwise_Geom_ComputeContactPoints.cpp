@@ -1,4 +1,4 @@
-// STATUS: 26.7% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 252 wrong rows with stack slots masked and alignment padding ignored, before 414; left: place of one stored zero and n in a register in the seven ring/tap channels, comb and all-pass operand orders, part of the mix)
+// STATUS: 26.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 205 wrong rows with stack slots masked, before 252; left: ring choice at the head, registers in the seven channels, operand orders in the comb banks)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -188,28 +188,28 @@ struct StereoCombTank {
         float fFb = m_fCombFeedback[c];
         float* pEnd = m_pCombEnd[c];
         unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - pC) < uFrames ? (unsigned long)(m_pCombEnd[c] - pC) : uFrames);
-        if (uFrames == uRun) {
+        if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
             unsigned long uAvail = pEnd - pC;
-            unsigned long uRun2 = (uAvail < uLeft ? uAvail : uLeft);
+            unsigned long uRun2 = (uAvail < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
             for (unsigned long i = 0; i < uRun2; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
         }
@@ -287,8 +287,7 @@ struct StereoCombTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                uRun = (unsigned long)(pEnd - pC) >> 1;
-                if (uRun >= uFrames - uDone) uRun = uFrames - uDone;
+                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -388,8 +387,10 @@ struct DelayFilter {
         float* p[5];
         unsigned long i;
         for (i = 0; i < 5; i++) {
-            p[i] = m_pTap[i];
             c[i] = g_fTapGain[i];
+        }
+        for (i = 0; i < 5; i++) {
+            p[i] = m_pTap[i];
         }
         unsigned long uRem;
         if (m_uRem > uFrames) {
@@ -445,8 +446,7 @@ struct DelayFilter {
                     if (i == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = uFrames - uDone;
-                uRem = m_uRem;
-                if (uRem >= uLeft) uRem = uLeft;
+                uRem = m_uRem < uLeft ? m_uRem : uLeft;
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
