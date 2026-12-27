@@ -5442,3 +5442,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Linear jacobian operands in the wrong order: `const hkVector4& jl = j.lin;` in both the velocity and the impulse helper (00bf35d0).
   - x, y, z loaded again in the wrong order after an inlined sqrt call: it follows a count of declarations (period 64), not the operand numbers. Test with 0 to 63 unused externs (diagnosis only), then find used names (00a9e7f0).
   - Two of your own jobs that share file names mix up their scores: put a lock in the run script.
+- MATCH 00bee170 (3,242 bytes, RTM, no filler); 00b0c370 still MATCH, now without filler; 00b0d7c0 50.2% to 75.0% (6 real rows left, all in case 10; 4 bytes too long); 00c18080 unchanged:
+  - Mass or scale copy loaded before `a.x`, then x, y, z times the copy and w times the original value: `const hkReal r = rs;`, the x/y/z lines with `r`, the last line `w = rs * a.w` (00bee170).
+  - One index operand pair off in a loop over columns: name the index and take a pointer to the first vector, `const int col = offset + c; const hkVector4* angC = &angular[col].angularA;`, then `angC[0]`, `angC[1]` (00bee170).
+  - Products written as x/y/z/w lines get early temp numbers, products inside a `for` loop late ones; this decides operand order further down (00bee170).
+  - Search method when the best form is stuck: take the forms that have the hard block right, even if they score much worse, and evolve them as their own pool (00bee170 from 13 rows to 0, 00b0d7c0 from 64 to 9). Clean up afterwards: remove leftovers of the search that the match does not need.
+  - `const` on a local changes nothing (00c18080); an older note said it takes one number away.
