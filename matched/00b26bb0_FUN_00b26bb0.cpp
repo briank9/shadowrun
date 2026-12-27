@@ -1,11 +1,11 @@
-// STATUS: 92.1% same size; left: the node pointer of the last loop is based at 0x24 in the original (0x1c here), one load order before that loop
+// STATUS: 98.0% same size; left: the x87 operand order of one multiply (scale times x in the first quantize), one load order before the yz finds, the registers of the third bit test
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::queryAabbSub
 // DOES: [Physics] Collects every collision broad phase object whose bounds overlap a given box, as handle pairs or as raw nodes.
 // The box is quantized as in 00b1fc70, the x interval becomes a bit field (as in 00b1f490) and the nodes are tested four bits at a time (as in 00b26970).
 // SEEN: compiled with SP1 like the rest of the class (the old RTM tag was wrong). Open: the x87 stack order of the four-way minimum,
-// the start offset of the node pointer in the last loop (0x24 in the original, 0x1c here).
+// the start offset of the node pointer in the last loop (solved: written out per bit with a named handle, as in 00b26970, the base is 0x24).
 // CORRECTION: it is RTM after all. With RTM the plain setMin4/setMax4 class code of 00b1fc70 gives the x87 clamp exactly.
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -149,15 +149,6 @@ __forceinline void hkp3AxisSweep::convertAabb(const hkAabb& aabb, hkAabbUint32& 
 }
 __forceinline void flipBit(hkUint32* bitField, int index) { int w = index >> 5; bitField[w] ^= 1 << (index & 0x1f); }
 __forceinline void clearBit(hkUint32* bitField, int index) { int w = index >> 5; bitField[w] &= ~(1 << (index & 0x1f)); }
-__forceinline hkpBroadPhaseHandlePair hkpMk(hkpBroadPhaseHandle* a, hkpBroadPhaseHandle* b) { hkpBroadPhaseHandlePair p; p.m_a = a; p.m_b = b; return p; }
-__forceinline void collect(const hkpBpNode* node, hkpBroadPhaseHandle* key, const hkpBpBounds& query, int nodesOnly, hkArray<hkpBroadPhaseHandlePair>* pairs, hkArray<const hkpBpNode*>* nodesOut)
-{
-    if (node->yzDisjoint(query)) return;
-    hkpBroadPhaseHandle* h = node->m_handle;
-    if ((hkUint32)h & 1) return;
-    if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); pairs->pushBackUnchecked(hkpMk(key, h)); }
-    else nodesOut->pushBackUnchecked(node);
-}
 // FUNCTION: 00b26bb0
 void hkp3AxisSweep::queryAabbSub(const hkAabb& aabb, int nodesOnly, hkArray<hkpBroadPhaseHandlePair>* pairs, hkArray<const hkpBpNode*>* nodesOut) const
 {
@@ -192,7 +183,11 @@ void hkp3AxisSweep::queryAabbSub(const hkAabb& aabb, int nodesOnly, hkArray<hkpB
         const hkpBpNode* nodes = m_nodes.begin(); const hkUint32* bits = bitField; const hkUint32* end = bits + (m_nodes.getSize() >> 5) + 1; for (; bits < end; nodes += 32, bits++)
         {
             hkUint32 mask = *bits; const hkpBpNode* cur = nodes;
-            for (; mask; cur += 4, mask >>= 4) { if (mask & 15) { if (mask & 1) collect(cur, key, query, nodesOnly, pairs, nodesOut); if (mask & 2) collect(cur + 1, key, query, nodesOnly, pairs, nodesOut); if (mask & 4) collect(cur + 2, key, query, nodesOnly, pairs, nodesOut); if (mask & 8) collect(cur + 3, key, query, nodesOnly, pairs, nodesOut); } }
+            for (; mask; cur += 4, mask >>= 4) { if (mask & 15) {
+                if (mask & 1) { if (!cur[0].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[0].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[0]); } } }
+                if (mask & 2) { if (!cur[1].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[1].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[1]); } } }
+                if (mask & 4) { if (!cur[2].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[2].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[2]); } } }
+                if (mask & 8) { if (!cur[3].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[3].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[3]); } } } } }
         }
     }
     hkDeallocateStack(bitField);
