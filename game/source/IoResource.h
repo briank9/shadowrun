@@ -13,8 +13,8 @@ public:
     virtual ~Resource();                                               // 0x00489820  closes the file
 
     virtual void Vf01();                                               // 0x004899b0
-    virtual void ReadBytes(void* data, int size);                      // 0x0048fbc0
-    virtual void WriteBytes(const void* data, int size);               // 0x0048fda0
+    virtual Stream* ReadBytes(void* data, int size);                      // 0x0048fbc0
+    virtual Stream* WriteBytes(const void* data, int size);               // 0x0048fda0
 
 private:
     int m_unknown04[7];                                                // +0x04

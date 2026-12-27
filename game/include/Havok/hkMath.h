@@ -37,6 +37,7 @@ public:
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     // INLINE: 00609b30 ??RhkVector4@@QAEAAMH@Z
     float& operator()(int i) { return (&x)[i]; }
+    const float& operator()(int i) const { return (&x)[i]; }
     // INLINE: 0060e1a0 ?Set@hkVector4@@QAEXMMMM@Z
     void Set(float a, float b, float c, float d = 0.0f) { x = a; y = b; z = c; w = d; }
     void SetZero() { x = y = z = w = 0.0f; }
@@ -47,6 +48,39 @@ public:
         y = v.y + y;
         z = v.z + z;
         w = v.w + w;
+    }
+    // Part by part.
+    // INLINE: 00614c00 ?Multiply@hkVector4@@QAEXABV1@@Z
+    void Multiply(const hkVector4& v)
+    {
+        x *= v(0);
+        y *= v(1);
+        z *= v(2);
+        w *= v(3);
+    }
+    hkVector4 operator*(const hkVector4& v) const
+    {
+        hkVector4 product;
+        product = *this;
+        product.Multiply(v);
+        return product;
+    }
+    // INLINE: 00614c80 ?Multiply@hkVector4@@QAEXM@Z
+    void Multiply(float factor)
+    {
+        x *= factor;
+        y *= factor;
+        z *= factor;
+        w *= factor;
+    }
+    // Turns x, y and z round, w stays as it is.
+    // INLINE: 00614cf0 ?SetNegated3@hkVector4@@QAEXABV1@@Z
+    void SetNegated3(const hkVector4& v)
+    {
+        x = -v.x;
+        y = -v.y;
+        z = -v.z;
+        w = v.w;
     }
     void SetDifference(const hkVector4& a, const hkVector4& b)
     {
@@ -81,6 +115,7 @@ public:
         z = a.z > b.z ? a.z : b.z;
         w = a.w > b.w ? a.w : b.w;
     }
+    float LengthSquared3() const { return x * x + y * y + z * z; }
     // The length without w.
     // INLINE: 0060b500 ?Length3@hkVector4@@QBEMXZ
     float Length3() const { return hkMath::Sqrt(x * x + y * y + z * z); }
@@ -121,6 +156,14 @@ public:
         m_columns[0] = a;
         m_columns[1] = b;
         m_columns[2] = c;
+    }
+
+    // INLINE: 00614df0 ?GetColumns@hkMatrix3@@QBEXAAVhkVector4@@00@Z
+    void GetColumns(hkVector4& a, hkVector4& b, hkVector4& c) const
+    {
+        a = m_columns[0];
+        b = m_columns[1];
+        c = m_columns[2];
     }
 
     void SetIdentity()

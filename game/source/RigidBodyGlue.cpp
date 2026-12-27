@@ -1,0 +1,475 @@
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// RigidBodyGlue.cpp - the name is ours, the exe does not give the original one away.
+// The physics body of an object that has just one. The functions are at 0x00614b10-0x0061770a in the exe.
+// Not here yet, because they look up handles in a table (see ObjectHandle.h): DriveToObject 0x00615b30, AddToWorld 0x00615ee0 and
+// OnContactAdded 0x00616410. Nobody calls 0x00614b80 (empty) and 0x00614bf0 (sets two numbers to 0), so nothing shows what they are.
+// 0x00614d90 is a second copy of hkMatrix3::SetColumns (0x00609be0), perhaps the one of another matrix class.
+#include "RigidBodyGlue.h"
+#include "AdeptEntityManager.h"
+#include "Collidable.h"
+#include "ErrorList.h"
+#include "GameClock.h"
+#include "Havok.h"
+#include "ShapeNote.h"
+#include "World.h"
+
+namespace Havok
+{
+ClassData*                 RigidBodyGlue::s_class;
+static CollisionListener*  s_collisionListener;                        // 0x01279f4c  one for all bodies
+static ActivationListener* s_activationListener;                       // 0x01279f50
+
+static const unsigned short s_versions[] = { 0, 2, 3, 4 };             // 0x00f3096c
+
+// FUNCTION: 00614b30 ?UnregisterClass@RigidBodyGlue@Havok@@SAXXZ
+void RigidBodyGlue::UnregisterClass()
+{
+    delete s_activationListener;
+    s_activationListener = 0;
+    delete s_collisionListener;
+    s_collisionListener = 0;
+    delete s_class;
+    s_class = 0;
+}
+
+inline void RigidBodyGlue::UpdateFilter(World* world)
+{
+    if (world && m_body && IsInWorld())
+        world->GetHavokWorld()->UpdateCollisionFilterOnEntity((hkEntity*)m_body->GetCollidable().GetOwner(), 0, 1);
+}
+
+// FUNCTION: 00615100 ?SetFilterGroup@RigidBodyGlue@Havok@@UAEXPAVWorld@2@G@Z
+void RigidBodyGlue::SetFilterGroup(World* world, unsigned short group)
+{
+    Glue::SetFilterGroup(world, group);
+    UpdateFilter(world);
+}
+
+// FUNCTION: 00615150 ?SetFilterLayer@RigidBodyGlue@Havok@@UAEXPAVWorld@2@I@Z
+void RigidBodyGlue::SetFilterLayer(World* world, unsigned layer)
+{
+    Glue::SetFilterLayer(world, layer);
+    UpdateFilter(world);
+}
+
+// FUNCTION: 006151a0 ?SetFilter@RigidBodyGlue@Havok@@UAEXPAVWorld@2@IG@Z
+void RigidBodyGlue::SetFilter(World* world, unsigned layer, unsigned short group)
+{
+    Glue::SetFilter(world, layer, group);
+    UpdateFilter(world);
+}
+
+// FUNCTION: 006151f0 ?RemoveFromWorld@RigidBodyGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
+void RigidBodyGlue::RemoveFromWorld(World* world, Collidable* object)
+{
+    Glue::RemoveFromWorld(world, object);
+    hkRigidBody* body = GetBody();
+    if (WantsContacts())
+    {
+        body->RemoveCollisionListener(s_collisionListener);
+        body->RemoveActivationListener(s_activationListener);
+    }
+    world->GetHavokWorld()->RemoveEntity(body);
+    m_usedContacts.m_bits = 0;
+}
+
+// FUNCTION: 00615250 ?GetVelocities@RigidBodyGlue@Havok@@UAEXAAUVec3@@0@Z
+void RigidBodyGlue::GetVelocities(Vec3& velocity, Vec3& spin)
+{
+    const hkRigidBody* body = GetBody();
+    hkVector4 linear, angular;
+    linear = body->GetLinearVelocity();
+    angular = body->GetAngularVelocity();
+    Convert(velocity, linear);
+    Convert(spin, angular);
+}
+
+// FUNCTION: 006152f0 ?SetVelocities@RigidBodyGlue@Havok@@UAEXABUVec3@@0@Z
+void RigidBodyGlue::SetVelocities(const Vec3& velocity, const Vec3& spin)
+{
+    hkRigidBody* body = GetBody();
+    hkVector4 linear, angular;
+    Convert(linear, velocity);
+    Convert(angular, spin);
+    body->SetLinearVelocity(linear);
+    body->SetAngularVelocity(angular);
+    body->Activate();
+}
+
+// FUNCTION: 00615360 ?ScaleVelocity@RigidBodyGlue@Havok@@UAEXABUVec3@@@Z
+void RigidBodyGlue::ScaleVelocity(const Vec3& factors)
+{
+    hkRigidBody* body = GetBody();
+    hkVector4 scale;
+    Convert(scale, factors);
+    hkVector4 velocity = body->GetLinearVelocity() * scale;
+    body->SetLinearVelocity(velocity);
+    body->Activate();
+}
+
+// FUNCTION: 00615450 ?AddVelocity@RigidBodyGlue@Havok@@UAEXABUVec3@@M@Z
+void RigidBodyGlue::AddVelocity(const Vec3& velocity, float limit)
+{
+    Vec3 linear, angular;
+    GetVelocities(linear, angular);
+    float factor = g_gameClock->GetFrameFactor();
+    linear.x = velocity.x * factor + linear.x;
+    linear.y = velocity.y * factor + linear.y;
+    linear.z = velocity.z * factor + linear.z;
+    float length = linear.Length();
+    if (length > limit)
+    {
+        limit /= length;
+        linear *= limit;
+    }
+    hkRigidBody* body = GetBody();
+    hkVector4 newVelocity;
+    Convert(newVelocity, linear);
+    body->SetLinearVelocity(newVelocity);
+    body->Activate();
+}
+
+// FUNCTION: 006155f0 ?AddSpin@RigidBodyGlue@Havok@@UAEXABUVec3@@M@Z
+void RigidBodyGlue::AddSpin(const Vec3& spin, float limit)
+{
+    Vec3 linear, angular;
+    GetVelocities(linear, angular);
+    float factor = g_gameClock->GetFrameFactor();
+    angular.x = spin.x * factor + angular.x;
+    angular.y = spin.y * factor + angular.y;
+    angular.z = spin.z * factor + angular.z;
+    float length = angular.Length();
+    if (length > limit)
+    {
+        limit /= length;
+        angular *= limit;
+    }
+    hkRigidBody* body = GetBody();
+    hkVector4 newSpin;
+    Convert(newSpin, angular);
+    body->SetAngularVelocity(newSpin);
+    body->Activate();
+}
+
+// FUNCTION: 00615790 ?OnContactRemoved@RigidBodyGlue@Havok@@UAEXAAUhkContactPointRemovedEvent@@@Z
+void RigidBodyGlue::OnContactRemoved(hkContactPointRemovedEvent& event)
+{
+    unsigned short number = event.m_contactPointId;
+    if (number == kNoContact)
+        return;
+    unsigned used = m_usedContacts.m_bits;
+    for (int i = 0; used; ++i, used >>= 1)
+    {
+        if ((used & 1) && number == m_contacts[i].m_number)
+        {
+            EndContact(i);
+            return;
+        }
+    }
+}
+
+// A body with the quality "fixed" can never move.
+// FUNCTION: 006157e0 ?SetFixed@RigidBodyGlue@Havok@@UAEX_N@Z
+void RigidBodyGlue::SetFixed(bool isFixed)
+{
+    if (GetBody()->GetCollidable().GetQualityType() != hkRigidBodyCinfo::kQualityFixed)
+    {
+        if (isFixed)
+            GetBody()->SetMotionType(hkRigidBodyCinfo::kMotionKeyframed, hkWorld::kActivate, 0);
+        else
+            GetBody()->SetMotionType(hkRigidBodyCinfo::kMotionDynamic, hkWorld::kActivate, 0);
+    }
+    m_isStatic = true;
+}
+
+// FUNCTION: 00615820 ?MakeFixed@RigidBodyGlue@Havok@@UAEXXZ
+void RigidBodyGlue::MakeFixed()
+{
+    GetBody()->SetMotionType(hkRigidBodyCinfo::kMotionFixed, hkWorld::kActivate, 0);
+    m_isStatic = true;
+}
+
+// FUNCTION: 00615840 ?IsOnGround@RigidBodyGlue@Havok@@UAE_NXZ
+bool RigidBodyGlue::IsOnGround()
+{
+    // 0.7: the ground may be as steep as 45 degrees.
+    unsigned used = m_usedContacts.m_bits;
+    for (int i = 0; used; ++i, used >>= 1)
+        if (used & 1)
+        {
+            const Contact& contact = m_contacts[i];
+            if (contact.m_normal.y > 0.7f && !contact.m_isWithRagDoll)
+                return true;
+        }
+    return false;
+}
+
+// FUNCTION: 00615c40 ?ReadBack@RigidBodyGlue@Havok@@UAEXPAVCollidable@2@@Z
+void RigidBodyGlue::ReadBack(Collidable* object)
+{
+    hkTransform transform;
+    GetBody()->GetMotion().ApproximateTransformAt(g_physicsWorld->GetHavokWorld()->GetCurrentTime(), transform);
+    Matrix4x3 placement;
+    Convert(placement, transform);
+    placement.Orthonormalize();
+    bool isResting = object->GetWaitState() == 0;
+    object->SetTransform(placement);
+    if (isResting)
+    {
+        object->SetWaitState(1);
+        g_entityManager->AddWaitingObject(object);
+    }
+    if (HasContacts())
+    {
+        object->ShowHitEffect(m_usedContacts, m_contacts);
+        int i = 0;
+        unsigned used = m_usedContacts.m_bits;
+        for (; used; ++i, used >>= 1)
+        {
+            if (used & 1)
+                m_contacts[i].m_showsEffect = false;
+            if (m_contacts[i].m_isToi && (used & 1))
+                EndContact(i);
+        }
+    }
+}
+
+// FUNCTION: 00616060 ?SetTransform@RigidBodyGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
+void RigidBodyGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
+{
+    if (!keepBody)
+    {
+        hkTransform place;
+        Convert(place, transform);
+        hkRigidBody* body = GetBody();
+        body->SetTransform(place);
+        hkVector4 linear, angular;
+        Convert(linear, velocity);
+        Convert(angular, spin);
+        body->SetLinearVelocity(linear);
+        body->SetAngularVelocity(angular);
+        body->Activate();
+    }
+}
+
+// Whether the body knows the game object that it belongs to.
+static inline hkBool BelongsToObject(const hkRigidBody* body) { return body->HasProperty(kPropertyObject); }
+
+// FUNCTION: 00616100 ?ApplyImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@HM@Z
+void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, int, float)
+{
+    hkRigidBody* body = GetBody();
+    if (BelongsToObject(body))
+    {
+        hkVector4 linear;
+        Convert(linear, impulse);
+        linear.Multiply(g_gameClock->GetFrameFactor());
+        body->ApplyLinearImpulse(linear);
+        body->Activate();
+    }
+}
+
+// FUNCTION: 00616200 ?ApplyImpulseAtPoint@RigidBodyGlue@Havok@@UAEXABUVec3@@U3@HM@Z
+void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, float)
+{
+    hkRigidBody* body = GetBody();
+    if (BelongsToObject(body))
+    {
+        hkVector4 linear, place;
+        Convert(linear, impulse);
+        Convert(place, point);
+        linear.Multiply(g_gameClock->GetFrameFactor());
+        body->ApplyPointImpulse(linear, place);
+        body->Activate();
+    }
+}
+
+// FUNCTION: 00616310 ?ApplyAngularImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@HM@Z
+void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, int, float)
+{
+    hkRigidBody* body = GetBody();
+    if (BelongsToObject(body))
+    {
+        hkVector4 angular;
+        Convert(angular, impulse);
+        angular.Multiply(g_gameClock->GetFrameFactor());
+        body->ApplyAngularImpulse(angular);
+        body->Activate();
+    }
+}
+
+static inline float Mix(float a, float b, float t) { return (float)((1.0 - t) * a + t * b); }
+
+// FUNCTION: 00616a10 ?EndContact@RigidBodyGlue@Havok@@UAEXH@Z
+void RigidBodyGlue::EndContact(int i)
+{
+    m_contacts[i].m_number = kNoContact;
+    m_usedContacts.m_bits &= ~(1 << i);
+    if (!m_changesBounce)
+        return;
+    if (!(m_contacts[i].m_normal.y > 0.7f) && !m_contacts[i].m_isWithRagDoll)
+        return;
+    hkRigidBody* body = GetBody();
+    hkVector4 velocity;
+    velocity = body->GetLinearVelocity();
+    float lengthSquared = velocity.LengthSquared3();
+    if (lengthSquared > 0.0f)
+    {
+        float speed = sqrtf(lengthSquared) * m_bounceFactor;
+        Vec3 direction;
+        Convert(direction, velocity);
+        Angles angles(direction);
+        Angles up(Vec3(0.0f, 1.0f, 0.0f));
+        const float& pitch = Mix(angles.pitch, up.pitch, m_bounceUp);
+        Matrix3x3 rotation;
+        float zero = g_zero;
+        rotation.z.x = zero;
+        rotation.z.y = zero;
+        rotation.z.z = g_one;
+        rotation.SetFromAngles(Angles(pitch, angles.yaw, 0.0f));
+        Vec3 newVelocity = rotation.z * speed;
+        velocity.Set(newVelocity.x, newVelocity.y, newVelocity.z);
+        body->GetMotion().SetLinearVelocity(velocity);
+    }
+}
+
+// FUNCTION: 00616c50 ?IsMovedByGame@RigidBodyGlue@Havok@@UAE_NXZ
+bool RigidBodyGlue::IsMovedByGame()
+{
+    hkRigidBody* body = GetBody();
+    if (body->GetMotion().GetType() == hkRigidBodyCinfo::kMotionKeyframed)
+        return true;
+    if (body->GetMotion().GetType() == hkRigidBodyCinfo::kMotionFixed)
+        return true;
+    return false;
+}
+
+// The three columns of the inertia and the center of mass stand in the file as a matrix of the game.
+// FUNCTION: 00616c70 ?SaveRigidBody@Havok@@YAXPAVStream@IO@@PBVhkRigidBody@@@Z
+void SaveRigidBody(IO::Stream* stream, const hkRigidBody* body)
+{
+    hkRigidBodyCinfo info;
+    body->GetCinfo(info);
+    IO::Write(IO::Write(IO::Write(stream, info.m_mass), info.m_linearDamping), info.m_angularDamping);
+    IO::Write(IO::Write(IO::Write(stream, info.m_friction), info.m_restitution), Havok_MotionTypeToFile(info.m_motionType));
+    IO::Write(IO::Write(IO::Write(stream, info.m_maxLinearVelocity), info.m_maxAngularVelocity), info.m_allowedPenetrationDepth);
+    const hkCollidable& collidable = body->GetCollidable();
+    IO::Write(stream, Havok_QualityTypeToFile(collidable.GetQualityType()));
+    IO::Write(stream, hkGroupFilter::GetLayer(collidable.GetCollisionFilterInfo()));
+    if (collidable.GetShape())
+    {
+        const ShapeNote* note = Havok_GetShapeNote(collidable.GetShape());
+        IO::Write(stream, note->GetId());
+    }
+    else
+        IO::Write(stream, g_noResource);
+    Matrix4x3 inertia;
+    hkVector4 a, b, c;
+    info.m_inertiaTensor.GetColumns(a, b, c);
+    inertia.x = Vec3(a.x, a.y, a.z);
+    inertia.y = Vec3(b.x, b.y, b.z);
+    inertia.z = Vec3(c.x, c.y, c.z);
+    inertia.position = Vec3(info.m_centerOfMass.x, info.m_centerOfMass.y, info.m_centerOfMass.z);
+    stream->WriteBytes(&inertia, sizeof(inertia));
+}
+
+// FUNCTION: 00616ea0 ?LoadRigidBody@Havok@@YAPAVhkRigidBody@@GPAVStream@IO@@PAVErrorList@@@Z
+hkRigidBody* LoadRigidBody(unsigned short group, IO::Stream* stream, ErrorList*)
+{
+    hkRigidBodyCinfo info;
+    IO::Read(IO::Read(IO::Read(stream, info.m_mass), info.m_linearDamping), info.m_angularDamping);
+    IO::Read(IO::Read(stream, info.m_friction), info.m_restitution);
+    int motionType;
+    IO::Read(stream, motionType);
+    info.m_motionType = (hkRigidBodyCinfo::MotionType)Havok_MotionTypeFromFile(motionType);
+    IO::Read(IO::Read(IO::Read(stream, info.m_maxLinearVelocity), info.m_maxAngularVelocity), info.m_allowedPenetrationDepth);
+    int qualityType;
+    IO::Read(stream, qualityType);
+    info.m_qualityType = (hkRigidBodyCinfo::QualityType)Havok_QualityTypeFromFile(qualityType);
+    unsigned layer;
+    IO::Read(stream, layer);
+    info.m_collisionFilterInfo = (group << 16) | layer;
+    ResourceId id;
+    IO::Read(stream, id);
+    if (id != g_noResource)
+        info.m_shape = Havok_GetShape(id, true, false);
+    Matrix4x3 inertia;
+    stream->ReadBytes(&inertia, sizeof(inertia));
+    hkVector4 a, b, c;
+    a.Set(inertia.x.x, inertia.x.y, inertia.x.z);
+    b.Set(inertia.y.x, inertia.y.y, inertia.y.z);
+    c.Set(inertia.z.x, inertia.z.y, inertia.z.z);
+    info.m_inertiaTensor.SetColumns(a, b, c);
+    info.m_centerOfMass.x = inertia.position.x;
+    info.m_centerOfMass.y = inertia.position.y;
+    info.m_centerOfMass.z = inertia.position.z;
+    if (info.m_qualityType == hkRigidBodyCinfo::kQualityFixed)
+        info.m_motionType = hkRigidBodyCinfo::kMotionFixed;
+    return new hkRigidBody(info);
+}
+
+// FUNCTION: 00617240 ??0RigidBodyGlue@Havok@@QAE@PAVClassData@@@Z
+RigidBodyGlue::RigidBodyGlue(ClassData* classData) : Glue(classData)
+{
+    m_minContactSpeed = 3.0f;
+    m_maxContactSpeed = 40.0f;
+    m_minContactInterval = 0.1f;
+    m_isStatic = false;
+    m_usedContacts.m_bits = 0;
+    m_lastContactTime = 0.0f;
+    m_contacts.Resize(kMaxContacts);
+    m_unknown24 = 0.0f;
+    m_bounceFactor = 1.0f;
+    m_bounceUp = 0.0f;
+    m_changesBounce = false;
+}
+
+// FUNCTION: 00617390 ??_GRigidBodyGlue@Havok@@UAEPAXI@Z
+
+// FUNCTION: 006173d0 ?Load@RigidBodyGlue@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
+void RigidBodyGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
+{
+    Glue::Load(stream, ClassKey(key, s_class), errors);
+    if (errors->HasErrors())
+        return;
+    IO::Read(stream, m_isStatic);
+    IO::Read(stream, m_minContactSpeed);
+    IO::Read(stream, m_minContactInterval);
+    if (key.IsFromVersion(3))
+        IO::Read(stream, m_maxContactSpeed);
+    if (key.IsFromVersion(4))
+    {
+        IO::Read(stream, m_bounceFactor);
+        IO::Read(stream, m_bounceUp);
+    }
+    if (m_bounceFactor != 1.0f || m_bounceUp != 0.0f)
+        m_changesBounce = true;
+    m_body = LoadRigidBody(0, stream, errors);
+}
+
+// FUNCTION: 006174c0 ?Save@RigidBodyGlue@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void RigidBodyGlue::Save(IO::Stream* stream, ErrorList* errors)
+{
+    Glue::Save(stream, errors);
+    if (errors->HasErrors())
+        return;
+    IO::Write(stream, m_isStatic);
+    IO::Write(stream, m_minContactSpeed);
+    IO::Write(stream, m_minContactInterval);
+    IO::Write(stream, m_maxContactSpeed);
+    IO::Write(stream, m_bounceFactor);
+    IO::Write(stream, m_bounceUp);
+    SaveRigidBody(stream, GetBody());
+}
+
+// FUNCTION: 00617550 ?Create@RigidBodyGlue@Havok@@SAPAXW4HandlePool@@@Z
+void* RigidBodyGlue::Create(HandlePool pool) { return new (pool) RigidBodyGlue(s_class); }
+
+// FUNCTION: 00617580 ?RegisterClass@RigidBodyGlue@Havok@@SAXXZ
+void RigidBodyGlue::RegisterClass()
+{
+    s_class = new NodeClassData(L"Havok::RigidBodyGlue", Glue::s_class, kClassGroupHavok, 25, 4, s_versions, Create);
+    s_collisionListener = new CollisionListener;
+    s_activationListener = new ActivationListener;
+}
+}

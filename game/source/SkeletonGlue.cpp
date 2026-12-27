@@ -193,8 +193,8 @@ void SkeletonGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     }
 }
 
-// FUNCTION: 00614910 ?SetTransform@SkeletonGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1H@Z
-void SkeletonGlue::SetTransform(const Matrix4x3& transform, const Vec3&, const Vec3&, int)
+// FUNCTION: 00614910 ?SetTransform@SkeletonGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
+void SkeletonGlue::SetTransform(const Matrix4x3& transform, const Vec3&, const Vec3&, bool)
 {
     MoveBodies(transform, false, 0.0f);
 }

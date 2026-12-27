@@ -34,7 +34,7 @@ public:
     virtual void ReadBack(Collidable* object);
     virtual void AddToWorld(World* world, Collidable* object);         // 0x006138a0, not in SkeletonGlue.cpp yet
     virtual void RemoveFromWorld(World* world, Collidable* object);
-    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options);
+    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody);
     virtual void GetVelocities(Vec3& velocity, Vec3& spin);
     // The bodies of a skeleton do not react to these.
     // INLINE: 006145e0 ?SetVelocities@SkeletonGlue@Havok@@UAEXABUVec3@@0@Z
@@ -53,18 +53,18 @@ public:
     virtual void ApplyImpulseAtPoint(const Vec3&, Vec3, int, float) {}
     // INLINE: 00614650 ?IsOnGround@SkeletonGlue@Havok@@UAE_NXZ
     virtual bool IsOnGround() { return false; }
-    // INLINE: 00614660 ?Vf1F@SkeletonGlue@Havok@@UAEXXZ
-    virtual void Vf1F() {}
+    // INLINE: 00614660 ?MakeFixed@SkeletonGlue@Havok@@UAEXXZ
+    virtual void MakeFixed() {}
     // INLINE: 00614670 ?SetFixed@SkeletonGlue@Havok@@UAEX_N@Z
     virtual void SetFixed(bool) {}
-    // INLINE: 00614680 ?OnContactAdded@SkeletonGlue@Havok@@UAEXPBX@Z
-    virtual void OnContactAdded(const void*) {}
-    // INLINE: 00614690 ?Vf23@SkeletonGlue@Havok@@UAEXPBX@Z
-    virtual void Vf23(const void*) {}
-    // INLINE: 006146a0 ?OnContactRemoved@SkeletonGlue@Havok@@UAEXPBX@Z
-    virtual void OnContactRemoved(const void*) {}
-    // INLINE: 006146b0 ?OnContactsProcessed@SkeletonGlue@Havok@@UAEXPBX@Z
-    virtual void OnContactsProcessed(const void*) {}
+    // INLINE: 00614680 ?OnContactAdded@SkeletonGlue@Havok@@UAEXAAUhkContactPointAddedEvent@@@Z
+    virtual void OnContactAdded(hkContactPointAddedEvent&) {}
+    // INLINE: 00614690 ?OnContactConfirmed@SkeletonGlue@Havok@@UAEXAAUhkContactPointConfirmedEvent@@@Z
+    virtual void OnContactConfirmed(hkContactPointConfirmedEvent&) {}
+    // INLINE: 006146a0 ?OnContactRemoved@SkeletonGlue@Havok@@UAEXAAUhkContactPointRemovedEvent@@@Z
+    virtual void OnContactRemoved(hkContactPointRemovedEvent&) {}
+    // INLINE: 006146b0 ?OnContactsProcessed@SkeletonGlue@Havok@@UAEXAAUhkContactProcessEvent@@@Z
+    virtual void OnContactsProcessed(hkContactProcessEvent&) {}
 
     // Gives a joint the place of its body, then does the same for all joints below it.
     virtual void ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElement* element, Adept::JointElement* joint);

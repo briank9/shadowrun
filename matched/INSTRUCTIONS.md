@@ -5493,3 +5493,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Product order wrong in one of two CombFirst calls: `uLeft = uFrames - uRun; uRun = (pEnd - pC < uLeft ? pEnd - pC : uLeft);`.
   - A load from an inlined accessor (`Data()[i]`) stays in the loop, one written directly is moved in front of it (006ae9b0).
 - From SkeletonGlue.cpp (game/): matrix products match without mixed accessors when every element is written `m[row][column]`, in the inverse too; `c = a * b` by value and `Multiply(c, a, b)` into a reference give different code, so pick the right one of the two first (00613b00 00612c70). A mix of `m[1][0]` and `m.y.x` found by search is a sign that something else is wrong. A bone or index number in a local of its own can change the load order of the whole product. See Matrix4x3 in game/source/GameMath.h. An argument built in place on the stack (`mov ecx, esp`) can be an implicit conversion of an int.
+- From RigidBodyGlue.cpp (game/), forms that replaced tricks:
+  - A member read a second time although the register still holds it: a small struct passed by value (00615c40, instead of a barrier).
+  - Function results passed straight into the call, so that the temporaries share a stack slot, and a named pointer for the object (00616c70, instead of `J_`).
+  - The order of two operands can depend on the number of inlined locals: a helper that returns hkBool, or a named result in a helper (00616100 00616200 00616310).
+  - Reusing the parameter, `limit /= length;` (00615450 006155f0). A gap in the stack frame shows an aligned type (00616ea0).

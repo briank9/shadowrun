@@ -6,6 +6,10 @@
 struct Matrix4x3;
 struct Vec3;
 class hkWorldObject;
+struct hkContactPointAddedEvent;
+struct hkContactPointConfirmedEvent;
+struct hkContactPointRemovedEvent;
+struct hkContactProcessEvent;
 
 namespace Havok
 {
@@ -31,7 +35,8 @@ public:
     virtual void ReadBack(Collidable* object) = 0;                     // moves the object to where the physics has put its bodies
     virtual void AddToWorld(World* world, Collidable* object);         // 0x00619b90
     virtual void RemoveFromWorld(World* world, Collidable* object);    // 0x00618a80
-    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options) = 0;
+    // keepBody: only the object moves; a rigid body does nothing then. The name is a guess.
+    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody) = 0;
     virtual void GetVelocities(Vec3& velocity, Vec3& spin) = 0;
     virtual void SetVelocities(const Vec3& velocity, const Vec3& spin) = 0;
     virtual void ScaleVelocity(const Vec3& factors) = 0;
@@ -41,15 +46,15 @@ public:
     virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2) = 0;
     virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2) = 0;
     virtual bool IsOnGround() = 0;
-    virtual void Vf1F() = 0;
+    virtual void MakeFixed() = 0;                                      // the name is a guess, nobody seems to call it
     // INLINE: 006146c0 ?SetObject@Glue@Havok@@UAEXPBVCollidable@2@@Z
     virtual void SetObject(const Collidable* object) { m_object = object; }
     virtual void SetFixed(bool isFixed) = 0;
-    // What the four functions get is not known here.
-    virtual void OnContactAdded(const void* event) = 0;
-    virtual void Vf23(const void* event) = 0;
-    virtual void OnContactRemoved(const void* event) = 0;
-    virtual void OnContactsProcessed(const void* event) = 0;
+    // What Havok reports about the bodies.
+    virtual void OnContactAdded(hkContactPointAddedEvent& event) = 0;
+    virtual void OnContactConfirmed(hkContactPointConfirmedEvent& event) = 0;
+    virtual void OnContactRemoved(hkContactPointRemovedEvent& event) = 0;
+    virtual void OnContactsProcessed(hkContactProcessEvent& event) = 0;
 
     static void RegisterClass();                                       // 0x00619dd0
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
@@ -59,6 +64,7 @@ public:
     const ObjectHandle<Collidable>& GetObjectHandle() const { return m_object; }
     // INLINE: 00610b80 ?SetWantsContacts@Glue@Havok@@QAEX_N@Z
     void SetWantsContacts(bool wantsContacts) { m_wantsContacts = wantsContacts; }
+    bool WantsContacts() const { return m_wantsContacts; }
     // INLINE: 00610b90 ?IsInWorld@Glue@Havok@@QBE_NXZ
     bool IsInWorld() const { return m_isInWorld; }
     // INLINE: 00610ba0 ?SetInWorld@Glue@Havok@@QAEX_N@Z
@@ -85,16 +91,7 @@ private:
     bool m_wantsContacts;                                              // +0x1e  set for objects with a hit effect; the name is a guess
     bool m_isInWorld;                                                  // +0x1f
 };
-
-class RigidBodyGlue : public Glue
-{
-public:
-    static void RegisterClass();                                       // 0x00617580
-
-    static ClassData* s_class;                                         // 0x01279f54
-    // +0x20 is a bool that goes with a motion of the kind "fixed"; the rest of the class is not here yet.
-};
 }
 
 // The numbers of the values that the game attaches to a physics object.
-enum { kPropertyObject = 0, kPropertyCharacterGlue = 1, kPropertyBone = 2 };
+enum { kPropertyObject = 0, kPropertyCharacterGlue = 1, kPropertyBone = 2, kPropertyRagDoll = 5 };

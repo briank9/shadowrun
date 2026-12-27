@@ -6,6 +6,7 @@
 #include "CollidableModel.h"
 #include "CustomMemory.h"
 #include "GameAssert.h"
+#include "RigidBodyGlue.h"
 #include "SkeletonGlue.h"
 #include "HavokError.h"
 #include "World.h"
@@ -33,7 +34,6 @@ namespace Havok
         static void UnregisterClass();                                 // 0x0061acf0
     };
 }
-void Havok_ReleaseRigidBodyGlobals();                                  // 0x00614b30  the class of the rigid bodies and two more objects
 void Havok_ReleaseGlueGlobals();                                       // 0x00619fd0  two objects, one is the table of loaded shapes
 
 extern void* g_physicsBlockHeap;                                       // 0x01279f30
@@ -541,7 +541,7 @@ int Havok_Shutdown()
         Havok::RagDoll::UnregisterClass();
         Havok::CharacterPhantomGlue::UnregisterClass();
         Havok::SkeletonGlue::UnregisterClass();
-        Havok_ReleaseRigidBodyGlobals();
+        Havok::RigidBodyGlue::UnregisterClass();
         Havok_ReleaseGlueGlobals();
 
         g_freeUnusedChain = s_nextFreeUnused;

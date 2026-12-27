@@ -6,6 +6,7 @@
 class ErrorList;
 namespace IO { class Stream; }
 struct Matrix4x3;
+struct Vec3;
 
 namespace Adept
 {
@@ -14,8 +15,8 @@ class EntityModel;
 class RootJointElement;
 
 // The names come from the functions in matched/. Arguments and results are only filled in where the files here need them:
-// Load, Save, Activate to Release, Delete, Condemn, IsMovable to StartLoading, MoveTo, Vf2C to ApplyPlacementMarks and
-// SetState. Elsewhere "void" and "()" are placeholders.
+// Load, Save, Activate to Release, Delete, Condemn, IsMovable to StartLoading, SetTransform, MoveTo, Vf2C to
+// ApplyPlacementMarks, GetVelocity, GetSpin and SetState. Elsewhere "void" and "()" are placeholders.
 // Everything that can get messages. The addresses are those of Entity.
 class Receiver
 {
@@ -70,8 +71,8 @@ public:
     virtual void AddEntity();                                          // 0x0052c1f0
     virtual void RemoveEntity();                                       // 0x0052b060
     virtual void GetTransform();                                       // 0x0052b0e0
-    virtual void SetTransform();                                       // 0x0052b1a0
-    virtual void MoveTo(const Matrix4x3& transform, int options);      // 0x0052b290
+    virtual void SetTransform(const Matrix4x3& transform);             // 0x0052b1a0
+    virtual void MoveTo(const Matrix4x3& transform, bool keepBody);    // 0x0052b290
     virtual void GetCell();                                            // 0x00529db0
     virtual void IsLoose();                                            // 0x0052b3d0
     virtual void FindSector();                                         // 0x0052b320
@@ -101,8 +102,8 @@ public:
     virtual void Vf3F();                                               // 0x0052bdf0
     virtual void Vf40();                                               // 0x0052be00
     virtual void Vf41();                                               // 0x0052be10
-    virtual void Vf42();                                               // 0x0052bec0
-    virtual void Vf43();                                               // 0x0052bed0
+    virtual const Vec3& GetVelocity();                                 // 0x0052bec0
+    virtual const Vec3& GetSpin();                                     // 0x0052bed0
     virtual void Vf44();                                               // 0x0052bee0
     virtual void Vf45();                                               // 0x0052bf00
     virtual void Vf46();                                               // 0x0052bf10
@@ -115,6 +116,10 @@ public:
     // The object belongs to a physics glue; the name is a guess.
     // INLINE: 00612640 ?IsInPhysics@Entity@Adept@@QBEIXZ
     unsigned IsInPhysics() const { return (m_flags >> 8) & 1; }
+    // Whether the world waits for the object to come to rest, 0: no. The names are a guess.
+    unsigned GetWaitState() const { return (m_flags >> 24) & 7; }
+    // INLINE: 006150a0 ?SetWaitState@Entity@Adept@@QAEXI@Z
+    void SetWaitState(unsigned state) { m_flags = (m_flags & ~(7 << 24)) | (state << 24); }
     RootJointElement* GetElement() const { return m_element.Get(); }
 
     // Writes what Load reads, for an object that is made from the given settings.

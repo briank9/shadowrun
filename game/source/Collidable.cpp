@@ -55,7 +55,7 @@ Adept::Cell* Collidable::EnterCell(void* unknown, Adept::Cell* cell, int options
         Matrix4x3 transform;
         transform.position = m_position->GetAt(time);
         transform.SetRotation(m_rotation->GetAt(time));
-        MoveTo(transform, 0);
+        MoveTo(transform, false);
     }
     return Adept::Entity::EnterCell(unknown, cell, options);
 }
@@ -72,10 +72,10 @@ Collidable::Collidable(ClassData* classData) : Adept::Entity(classData)
 // FUNCTION: 00610f20 ?IsMovedByNetwork@Collidable@Havok@@UAE_NXZ
 bool Collidable::IsMovedByNetwork() { return m_isMovedByNetwork; }
 
-// FUNCTION: 00610f30 ?MoveTo@Collidable@Havok@@UAEXABUMatrix4x3@@H@Z
-void Collidable::MoveTo(const Matrix4x3& transform, int options)
+// FUNCTION: 00610f30 ?MoveTo@Collidable@Havok@@UAEXABUMatrix4x3@@_N@Z
+void Collidable::MoveTo(const Matrix4x3& transform, bool keepBody)
 {
-    MoveToWithVelocity(transform, Vec3::NullVector(), Vec3::NullVector(), options);
+    MoveToWithVelocity(transform, Vec3::NullVector(), Vec3::NullVector(), keepBody);
 }
 
 // FUNCTION: 00610fb0 ?ChangeHitMaterial@Collidable@Havok@@UAE_NAAUMaterialId@@@Z

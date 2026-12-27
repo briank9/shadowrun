@@ -23,6 +23,18 @@ struct Vec3
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 
+    // INLINE: 00614d30 ?Dot@Vec3@@QBEMABU1@@Z
+    float Dot(const Vec3& v) const { return v.y * y + v.x * x + v.z * z; }
+    // INLINE: 00614d60 ?LengthSquared@Vec3@@QBEMXZ
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float Length() const { return sqrtf(x * x + y * y + z * z); }
+    Vec3& operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
+    void SetCross(const Vec3& a, const Vec3& b)
+    {
+        x = a.y * b.z - a.z * b.y;
+        y = a.z * b.x - a.x * b.z;
+        z = a.x * b.y - a.y * b.x;
+    }
     void Normalize()
     {
         float scale = 1.0f / sqrtf(x * x + y * y + z * z);
@@ -41,7 +53,20 @@ struct Vec3
         static const Vec3 null(g_zero, g_zero, g_zero);                // 0x012779a8
         return null;
     }
+    // And two more, which do not take the zero from a variable. The names say where the exe uses them.
+    static const Vec3& NoDirection()
+    {
+        static const Vec3 zero(0.0f, 0.0f, 0.0f);                      // 0x01279318
+        return zero;
+    }
+    static const Vec3& Origin()
+    {
+        static const Vec3 zero(0.0f, 0.0f, 0.0f);                      // 0x01279040
+        return zero;
+    }
 };
+
+inline Vec3 operator*(const Vec3& v, float factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
 
 struct Matrix4x3;
 
@@ -126,6 +151,13 @@ struct __declspec(align(16)) Matrix4x3
         z = Vec3(g_zero, g_zero, g_one);
         position = Vec3(g_zero, g_zero, g_zero);
     }
+    // Takes out what the rounding of many steps has done to the axes.
+    void Orthonormalize()
+    {
+        x.Normalize();
+        y.Normalize();
+        z.SetCross(x, y);
+    }
     void SetRotation(const Quaternion& q)
     {
         float two = g_two;
@@ -200,6 +232,27 @@ inline Matrix4x3 Inverse(const Matrix4x3& in)
     Invert(out, in);
     return out;
 }
+
+// A direction as angles, up or down first, then to the side.
+struct Angles
+{
+    Angles() {}
+    Angles(float a, float b, float c) : pitch(a), yaw(b), roll(c) {}
+    explicit Angles(const Vec3& direction) { SetFromDirection(direction); }
+
+    // Puts the length of the vector into roll.
+    Angles& SetFromDirection(const Vec3& direction);                   // 0x00598270
+
+    float pitch, yaw, roll;
+};
+
+// Three axes.
+struct __declspec(align(16)) Matrix3x3
+{
+    Vec3 x, y, z;
+
+    Matrix3x3& SetFromAngles(const Angles& angles);                    // 0x004f11a0
+};
 
 struct Box
 {

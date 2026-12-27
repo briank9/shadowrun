@@ -11,35 +11,54 @@ class Stream
 public:
     virtual ~Stream();
     virtual void Vf01(); virtual void Vf02(); virtual void Vf03(); virtual void Vf04(); virtual void Vf05();
-    virtual void ReadBytes(void* data, int size) = 0;
-    virtual void WriteBytes(const void* data, int size) = 0;
+    // Both return the stream.
+    virtual Stream* ReadBytes(void* data, int size) = 0;
+    virtual Stream* WriteBytes(const void* data, int size) = 0;
 };
 
 // The exe has two sets of these, one that calls the stream and one around it. Which copy belongs to which type of four
-// bytes cannot be seen, and all the names are ours.
-// INLINE: 0060e130 ?ReadValue@IO@@YAXPAVStream@1@AAUBox@@@Z
-inline void ReadValue(Stream* stream, Box& value) { stream->ReadBytes(&value, sizeof(value)); }
-// INLINE: 0060e150 ?WriteValue@IO@@YAXPAVStream@1@ABUBox@@@Z
-inline void WriteValue(Stream* stream, const Box& value) { stream->WriteBytes(&value, sizeof(value)); }
-// INLINE: 0060e540 ?ReadValue@IO@@YAXPAVStream@1@AAI@Z
-inline void ReadValue(Stream* stream, unsigned& value) { stream->ReadBytes(&value, sizeof(value)); }
-// INLINE: 0060e560 ?WriteValue@IO@@YAXPAVStream@1@ABI@Z
-inline void WriteValue(Stream* stream, const unsigned& value) { stream->WriteBytes(&value, sizeof(value)); }
+// bytes cannot be seen, and all the names are ours. All of them return the stream, so that several values fit in one line.
+// INLINE: 0060e130 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAUBox@@@Z
+inline Stream* ReadValue(Stream* stream, Box& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 0060e150 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABUBox@@@Z
+inline Stream* WriteValue(Stream* stream, const Box& value) { return stream->WriteBytes(&value, sizeof(value)); }
+// INLINE: 0060e540 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAI@Z
+inline Stream* ReadValue(Stream* stream, unsigned& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 0060e560 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABI@Z
+inline Stream* WriteValue(Stream* stream, const unsigned& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
-inline void ReadValue(Stream* stream, int& value) { stream->ReadBytes(&value, sizeof(value)); }
-inline void WriteValue(Stream* stream, const int& value) { stream->WriteBytes(&value, sizeof(value)); }
+inline Stream* ReadValue(Stream* stream, bool& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const bool& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
-inline void ReadValue(Stream* stream, ResourceId& value) { stream->ReadBytes(&value, sizeof(value)); }
-inline void WriteValue(Stream* stream, const ResourceId& value) { stream->WriteBytes(&value, sizeof(value)); }
+// Four copies stand in RigidBodyGlue.cpp; that two of them are for int is a guess.
+// INLINE: 00615020 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAM@Z
+inline Stream* ReadValue(Stream* stream, float& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 00615040 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABM@Z
+inline Stream* WriteValue(Stream* stream, const float& value) { return stream->WriteBytes(&value, sizeof(value)); }
+// INLINE: 00615060 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAH@Z
+inline Stream* ReadValue(Stream* stream, int& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 00615080 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABH@Z
+inline Stream* WriteValue(Stream* stream, const int& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
-// INLINE: 0060eb30 ??$Read@I@IO@@YAXPAVStream@0@AAI@Z
-// INLINE: 0060eb70 ??$Read@UBox@@@IO@@YAXPAVStream@0@AAUBox@@@Z
-// INSTANTIATE: template void IO::Read<unsigned>(IO::Stream*, unsigned&);
-// INSTANTIATE: template void IO::Read<Box>(IO::Stream*, Box&);
-template <class T> inline void Read(Stream* stream, T& value) { ReadValue(stream, value); }
-// INLINE: 0060eb10 ??$Write@I@IO@@YAXPAVStream@0@ABI@Z
-// INLINE: 0060eb50 ??$Write@UBox@@@IO@@YAXPAVStream@0@ABUBox@@@Z
-// INSTANTIATE: template void IO::Write<unsigned>(IO::Stream*, const unsigned&);
-// INSTANTIATE: template void IO::Write<Box>(IO::Stream*, const Box&);
-template <class T> inline void Write(Stream* stream, const T& value) { WriteValue(stream, value); }
+inline Stream* ReadValue(Stream* stream, ResourceId& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const ResourceId& value) { return stream->WriteBytes(&value, sizeof(value)); }
+
+// INLINE: 0060eb30 ??$Read@I@IO@@YAPAVStream@0@PAV10@AAI@Z
+// INLINE: 0060eb70 ??$Read@UBox@@@IO@@YAPAVStream@0@PAV10@AAUBox@@@Z
+// INSTANTIATE: template IO::Stream* IO::Read<unsigned>(IO::Stream*, unsigned&);
+// INSTANTIATE: template IO::Stream* IO::Read<Box>(IO::Stream*, Box&);
+// INLINE: 00615910 ??$Read@M@IO@@YAPAVStream@0@PAV10@AAM@Z
+// INLINE: 00615930 ??$Read@H@IO@@YAPAVStream@0@PAV10@AAH@Z
+// INSTANTIATE: template IO::Stream* IO::Read<float>(IO::Stream*, float&);
+// INSTANTIATE: template IO::Stream* IO::Read<int>(IO::Stream*, int&);
+template <class T> inline Stream* Read(Stream* stream, T& value) { return ReadValue(stream, value); }
+// INLINE: 0060eb10 ??$Write@I@IO@@YAPAVStream@0@PAV10@ABI@Z
+// INLINE: 0060eb50 ??$Write@UBox@@@IO@@YAPAVStream@0@PAV10@ABUBox@@@Z
+// INSTANTIATE: template IO::Stream* IO::Write<unsigned>(IO::Stream*, const unsigned&);
+// INSTANTIATE: template IO::Stream* IO::Write<Box>(IO::Stream*, const Box&);
+// INLINE: 006158d0 ??$Write@M@IO@@YAPAVStream@0@PAV10@ABM@Z
+// INLINE: 006158f0 ??$Write@H@IO@@YAPAVStream@0@PAV10@ABH@Z
+// INSTANTIATE: template IO::Stream* IO::Write<float>(IO::Stream*, const float&);
+// INSTANTIATE: template IO::Stream* IO::Write<int>(IO::Stream*, const int&);
+template <class T> inline Stream* Write(Stream* stream, const T& value) { return WriteValue(stream, value); }
 }

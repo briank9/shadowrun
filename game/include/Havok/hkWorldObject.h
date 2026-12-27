@@ -4,6 +4,9 @@
 #include "Havok/hkArray.h"
 #include "Havok/hkCollidable.h"
 
+class hkCollisionListener;
+class hkEntityActivationListener;
+
 struct hkPropertyValue
 {
     // INLINE: 0060b760 ??0hkPropertyValue@@QAE@XZ
@@ -76,11 +79,34 @@ public:
     const hkVector4& GetLinearVelocity() const { return m_linearVelocity; }
     // INLINE: 00612610 ?GetAngularVelocity@hkMotion@@QBEABVhkVector4@@XZ
     const hkVector4& GetAngularVelocity() const { return m_angularVelocity; }
+    signed char GetType() const { return m_type; }
     // Where the body is at a time between the last two steps.
     void ApproximateTransformAt(float time, hkTransform& out);         // 0x00aa3940
 
+    // The addresses are those of a keyframed motion. "()" stands for arguments that are not filled in.
+    virtual void SetMass();                                            // 0x00ab8b00
+    virtual void SetInverseMass();                                     // 0x00ab8b10
+    virtual void GetInertiaLocal();                                    // 0x00ab8ca0
+    virtual void GetInertiaWorld();                                    // 0x00ab8ce0
+    virtual void SetInertiaLocal();                                    // 0x00ab8b20
+    virtual void SetInverseInertiaLocal();                             // 0x00ab8b30
+    virtual void GetInverseInertiaLocal();                             // 0x00ab8d20
+    virtual void GetInverseInertiaWorld();                             // 0x00ab8d60
+    virtual void SetCenterOfMassInLocal();                             // 0x00aa3850
+    virtual void SetPosition();                                        // 0x00aa3870
+    virtual void SetRotation();                                        // 0x00aa3890
+    virtual void SetPositionAndRotation();                             // 0x00aa38b0
+    virtual void SetTransform();                                       // 0x00aa38d0
+    virtual void SetLinearVelocity(const hkVector4& velocity);         // 0x00aa3960
+    virtual void SetAngularVelocity(const hkVector4& velocity);        // 0x00aa3990
+    // Such a motion does not react to these three.
+    virtual void ApplyLinearImpulse(const hkVector4& impulse);         // 0x00ab8b40
+    virtual void ApplyPointImpulse(const hkVector4& impulse, const hkVector4& point);   // 0x00ab8b50
+    virtual void ApplyAngularImpulse(const hkVector4& impulse);        // 0x00ab8b60
+
 private:
-    char      m_unknown08[0xd8];                                       // +0x08
+    signed char m_type;                                                // +0x08  see hkRigidBodyCinfo::MotionType
+    char      m_unknown09[0xd7];                                       // +0x09
     hkVector4 m_linearVelocity;                                        // +0xe0
     hkVector4 m_angularVelocity;                                       // +0xf0
 };
@@ -108,11 +134,23 @@ public:
     // INLINE: 00612620 ?GetAngularVelocity@hkEntity@@QBEABVhkVector4@@XZ
     const hkVector4& GetAngularVelocity() const { return m_motion.GetAngularVelocity(); }
     hkMotion& GetMotion() { return m_motion; }
+    // Wakes the body up.
+    void Activate();                                                   // 0x00ac27d0
+    // Everybody who wants to know about the contacts of the body, and about its falling asleep and waking up.
+    void AddCollisionListener(hkCollisionListener* listener);          // 0x00ac2760
+    void RemoveCollisionListener(hkCollisionListener* listener);       // 0x00ac2310
+    void AddActivationListener(hkEntityActivationListener* listener);  // 0x00ac26f0
+    void RemoveActivationListener(hkEntityActivationListener* listener);   // 0x00ac22b0
+    // How many steps lie between two reports about the contacts that are there.
+    // INLINE: 00614ec0 ?SetProcessContactDelay@hkEntity@@QAEXG@Z
+    void SetProcessContactDelay(unsigned short steps) { m_processContactDelay = steps; }
 
 private:
     enum { kMemoryClass = 0x2b };
 
-    char     m_unknown58[0x48];                                        // +0x58
+    char           m_unknown58[0x12];                                  // +0x58
+    unsigned short m_processContactDelay;                              // +0x6a
+    char           m_unknown6C[0x34];                                  // +0x6c
     hkMotion m_motion;                                                 // +0xa0
     char     m_unknown1A0[0x60];                                       // +0x1a0  room for bigger kinds of motion
 };

@@ -15,6 +15,7 @@ namespace Havok
 class CollidableModel;
 class Glue;
 struct Contact;
+struct ContactMask;
 
 class Collidable : public Adept::Entity
 {
@@ -40,16 +41,16 @@ public:
     virtual bool IsMovable();
     virtual void SwitchOff();
     virtual void StartLoading();
-    virtual void MoveTo(const Matrix4x3& transform, int options);
+    virtual void MoveTo(const Matrix4x3& transform, bool keepBody);
     // INLINE: 00610ae0 ?Vf2C@Collidable@Havok@@UAEXH@Z
     virtual void Vf2C(int unknown) { Adept::Entity::Vf2C(unknown); }
     virtual Adept::Cell* EnterCell(void* unknown, Adept::Cell* cell, int options);
 
     // Shows the effect of the strongest contact. Bit i of the mask: contact i is a new one.
-    virtual void ShowHitEffect(unsigned mask, const Array<Contact>& contacts);   // 0x00611860, not in Collidable.cpp yet
+    virtual void ShowHitEffect(ContactMask used, const Array<Contact>& contacts); // 0x00611860, not in Collidable.cpp yet
     virtual void SetFixed(bool isFixed);                               // 0x006117c0, not in Collidable.cpp yet
     virtual bool IsMovedByNetwork();                                   // the name is a guess
-    virtual void MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options);   // 0x00611340, not in Collidable.cpp yet
+    virtual void MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody);   // 0x00611340, not in Collidable.cpp yet
     // Lets the object replace its material. Returns whether it did.
     virtual bool ChangeHitMaterial(MaterialId& material);
     // These go on to the glue. They are not in Collidable.cpp yet either.

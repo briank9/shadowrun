@@ -19,11 +19,25 @@ private:
     unsigned m_type;                                                   // +0x0c
 };
 
+struct hkCollidable;
+
 // A shape at a place.
 class hkCdBody
 {
 public:
+    // INLINE: 00614e70 ?GetShape@hkCdBody@@QBEPBVhkShape@@XZ
     const hkShape* GetShape() const { return m_shape; }
+    // INLINE: 00614ea0 ?GetShapeKey@hkCdBody@@QBEIXZ
+    unsigned GetShapeKey() const { return m_shapeKey; }
+    // The body that all this belongs to, for a part of a shape.
+    // INLINE: 00614e80 ?GetRootCollidable@hkCdBody@@QBEPBUhkCollidable@@XZ
+    const hkCollidable* GetRootCollidable() const
+    {
+        const hkCdBody* body = this;
+        while (body->m_parent)
+            body = body->m_parent;
+        return (const hkCollidable*)body;
+    }
     const hkTransform& GetTransform() const { return *(const hkTransform*)m_motion; }
     // INLINE: 0060b5d0 ?GetMotion@hkCdBody@@QBEPBXXZ
     const void* GetMotion() const { return m_motion; }
@@ -48,7 +62,7 @@ struct hkTypedBroadPhaseHandle
     unsigned    m_id;                                                  // +0x00
     signed char m_type;                                                // +0x04
     signed char m_ownerOffset;                                         // +0x05
-    short       m_qualityType;                                         // +0x06
+    unsigned short m_qualityType;                                      // +0x06
     unsigned    m_collisionFilterInfo;                                 // +0x08
 };
 
@@ -58,6 +72,8 @@ struct hkCollidable : public hkCdBody
 
     void* GetOwner() const { return (char*)this + m_ownerOffset; }
     int GetType() const { return m_broadPhaseHandle.m_type; }
+    // INLINE: 00614eb0 ?GetQualityType@hkCollidable@@QBEHXZ
+    int GetQualityType() const { return m_broadPhaseHandle.m_qualityType; }
     // INLINE: 0060b5e0 ?GetCollisionFilterInfo@hkCollidable@@QBEIXZ
     unsigned GetCollisionFilterInfo() const { return m_broadPhaseHandle.m_collisionFilterInfo; }
     // INLINE: 006125a0 ?SetCollisionFilterInfo@hkCollidable@@QAEXI@Z

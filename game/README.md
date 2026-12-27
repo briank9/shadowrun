@@ -15,6 +15,8 @@
 | headers of `Collidable.cpp` | 20 more inline functions | all match |
 | `source/SkeletonGlue.cpp` | 16 (class `SkeletonGlue`: ties the joints of a skeleton to one physics body each) | all match; left out: 0x00612970, 0x00612a30, 0x00612af0, 0x00613580, 0x006148b0 (they need the volatile handle table), 0x006138a0 (matches only with a barrier trick), and 2 tiny functions nobody can place: 0x00612420, 0x00612480 |
 | headers of `SkeletonGlue.cpp` | 54 more inline functions | all match |
+| `source/RigidBodyGlue.cpp` | 29 (class `RigidBodyGlue`: ties an object to its one physics body; speeds, impulses, contacts, loading and saving a body) | all match; left out: 0x00615b30, 0x00615ee0, 0x00616410 (they need the volatile handle table), 2 tiny functions nobody can place: 0x00614b80, 0x00614bf0, and 0x00614d90, a second copy of `hkMatrix3::SetColumns` |
+| headers of `RigidBodyGlue.cpp` | 55 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -34,4 +36,6 @@
 - The exception cleanup code (`Unwind@...`) names the class behind small destructors and `operator delete`.
 - Small functions that nobody calls are often inline functions of a header, and they show how a class is built.
 - When only the order of a few loads in a long calculation is wrong, look at how the result is handed back: `Matrix4x3 c = a * b;` and `Multiply(c, a, b);` give different code, and so do `m[1][0]` and `m.y.x`. Use one way for the whole calculation; mixing them until it matches is a sign that something else is wrong.
+- When a value is read from memory again although the register still holds it, it may be a small struct that is passed by value (the used contacts of `RigidBodyGlue`); no barrier is needed.
+- A gap in the stack frame shows the alignment of a local: 8 for a `__int64`, 16 for a matrix.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

@@ -18,6 +18,9 @@ public:
     // Turns the key that a file holds for a class into the one for a base class of it.
     ClassKey(const ClassKey& key, const ClassData* classData);         // 0x0048dec0
 
+    // For values that older files do not hold.
+    bool IsFromVersion(unsigned version) const { return (m_value & 0xfff00000) >= version << 20; }
+
 private:
     unsigned m_value;
 };
