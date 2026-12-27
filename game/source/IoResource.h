@@ -14,12 +14,10 @@ public:
 
     int GetPackage() const { return m_package; }
 
-    virtual void Vf01();                                               // 0x004899b0
-    virtual Stream* ReadBytes(void* data, int size);                      // 0x0048fbc0
-    virtual Stream* WriteBytes(const void* data, int size);               // 0x0048fda0
+    virtual const ResourceId& GetResourceId() const;                   // 0x004899b0
 
 private:
-    int m_unknown18[2];                                                // +0x18
+    int m_unknown1C;                                                   // +0x1c
     int m_unknown20[5];                                                // +0x20
     int m_package;                                                     // +0x34  the name is a guess
 };

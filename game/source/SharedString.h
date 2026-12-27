@@ -1,14 +1,24 @@
 // A text whose copies share one buffer; a counter in front of the text counts them. One byte for each character.
 #pragma once
 
+#include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
 #include "GameMemory.h"
 #include "SharedWString.h"
 
+extern HeapReference g_textHeapReference;                              // 0x0118f424
+
 class SharedString
 {
 public:
+    SharedString() : m_text(0) {}
     SharedString(const char* text);                                    // 0x00467360
+    SharedString(const SharedString& other) : m_text(other.m_text)
+    {
+        if (m_text)
+            InterlockedIncrement(GetCounter());
+    }
     ~SharedString()
     {
         if (m_text && InterlockedDecrement(GetCounter()) == 0)
@@ -17,17 +27,78 @@ public:
             Mem_FreeOrRelease(counter, g_gameHeap);
         }
     }
+    SharedString& operator=(const char* text);                         // 0x00467930
+    // The exe has a copy at 0x00438c00.
+    SharedString& operator=(const SharedString& other)
+    {
+        if (m_text && InterlockedDecrement(GetCounter()) == 0)
+        {
+            long* counter = GetCounter();
+            Mem_FreeOrRelease(counter, g_gameHeap);
+        }
+        m_text = other.m_text;
+        if (m_text)
+            InterlockedIncrement(GetCounter());
+        return *this;
+    }
+
     const char* GetText() const { return m_text; }
+    char* GetBuffer() { return m_text; }
+    unsigned GetLength() const
+    {
+        unsigned length = 0;
+        if (m_text)
+            length = strnlen(m_text, 0x7fffffff);
+        return length;
+    }
+    // Makes room for a text of the given length, the old text is gone.
+    // 0x004118c0
+    void Allocate(unsigned length)
+    {
+        if (m_text && InterlockedDecrement(GetCounter()) == 0)
+        {
+            long* counter = GetCounter();
+            Mem_FreeOrRelease(counter, g_gameHeap);
+        }
+        if (length == 0)
+        {
+            m_text = 0;
+            return;
+        }
+        m_text = new (g_textHeapReference) char[length + 5];
+        *(long*)m_text = 1;
+        m_text += 4;
+        m_text[length] = 0;
+    }
     // The part with the given number; the separators stand between the parts.
     SharedString GetPart(int number, const char* separators) const;    // 0x00469ab0
     void ToLower();                                                    // 0x00468fd0
     void Append(const char* text);                                     // 0x0045cc40
+    // Whether there is nothing but spaces and tabs.
+    bool IsBlank() const;                                              // 0x00466df0
+    // Cuts the name of the file off a path.
+    void TrimToFolder();                                               // 0x00469260
 
 private:
     long* GetCounter() const { return (long*)m_text - 1; }
 
     char* m_text;
 };
+
+// Works like printf. 0x004123b0
+inline void Format(SharedString& out, const char* format, ...)
+{
+    va_list arguments;
+    va_start(arguments, format);
+    int size = _vscprintf(format, arguments) + 1;
+    out.Allocate(size);
+    _vsnprintf_s(out.GetBuffer(), size, size, format, arguments);
+    va_end(arguments);
+}
+
+// The plain texts of the game are UTF-8.
+SharedString  ToUtf8(const SharedWString& text);                       // 0x00469760
+SharedWString FromUtf8(const SharedString& text);                      // 0x00469880
 
 // 0 is a text of its own, not the same as an empty one. 0x00447a60
 inline bool operator!=(const SharedString& a, const char* b)

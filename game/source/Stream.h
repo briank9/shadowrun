@@ -6,17 +6,84 @@
 #include "ResourceId.h"
 
 template <class T> class Array;
+class SharedString;
+class SharedWString;
 
 namespace IO
 {
 class Stream
 {
 public:
-    virtual ~Stream();
-    virtual void Vf01(); virtual void Vf02(); virtual void Vf03(); virtual void Vf04(); virtual void Vf05();
+    // The place is where reading or writing begins.
+    Stream(void* data, int size, int place);                           // 0x0048f5c0
+    // For a stream that gets its memory later.
+    explicit Stream(int size)
+    {
+        m_data = 0;
+        m_furthest = 0;
+        m_size = size;
+        m_current = 0;
+        m_usedBits = 0;
+        m_bits = 0;
+    }
+    // INLINE: 00484c20 ??1Stream@IO@@UAE@XZ
+    // INLINE: 00484ca0 ??_GStream@IO@@UAEPAXI@Z
+    virtual ~Stream() {}
+
+    // The resource that the data comes from, if it is one.
+    virtual const ResourceId& GetResourceId() const;
+    // INLINE: 00484c30 ?GetRemaining@Stream@IO@@UBEIXZ
+    virtual unsigned GetRemaining() const { return m_size - (m_current - m_data); }
+    // INLINE: 00484c40 ?Seek@Stream@IO@@UAEXI@Z
+    virtual void Seek(unsigned place)
+    {
+        m_current = m_data + place;
+        if (m_current > m_furthest)
+            m_furthest = m_current;
+    }
+    // Makes room for more bytes, if the stream can grow. The name comes from what DynamicStream does.
+    // ORIGINAL BUG: this one looks turned around, it says yes when no more than the given number of bytes is left. The only
+    // caller in Stream.cpp does not look at the result.
+    // INLINE: 00484c60 ?Reserve@Stream@IO@@UAE_NI@Z
+    virtual bool Reserve(unsigned size) { return GetRemaining() <= size; }
+    // INLINE: 00484c80 ?StepBack@Stream@IO@@UAEPAV12@H@Z
+    virtual Stream* StepBack(int size)
+    {
+        m_current -= size;
+        if (m_current > m_furthest)
+            m_furthest = m_current;
+        return this;
+    }
     // Both return the stream.
-    virtual Stream* ReadBytes(void* data, int size) = 0;
-    virtual Stream* WriteBytes(const void* data, int size) = 0;
+    virtual Stream* ReadBytes(void* data, int size);
+    virtual Stream* WriteBytes(const void* data, int size);
+    // The same for values whose bytes stand in the other order in the stream. A value has up to 16 bytes.
+    virtual Stream* ReadSwapped(void* data, unsigned size, unsigned valueSize);
+    virtual Stream* WriteSwapped(const void* data, unsigned size, unsigned valueSize);
+    // Return whether there was one left.
+    virtual bool ReadWideCharacter(wchar_t* character);
+    virtual bool ReadCharacter(char* character);
+    // Reads up to the end of the line and leaves out the line break. Returns false at the end of the stream and when the
+    // line is too long.
+    virtual bool ReadLine(wchar_t** line, unsigned maxLength, bool isWide);
+
+    // Single bits, the lowest bit of each byte first. WriteLastBits must come after the last bit that is written,
+    // EndReadBits after the last one that is read.
+    void WriteLastBits();
+    void EndReadBits();
+    Stream* ReadBit(unsigned char& bit);
+    Stream* WriteBit(const unsigned char& bit);
+    Stream* WriteBits(const void* data, int size, unsigned numBits);
+    Stream* ReadBits(void* data, int size, unsigned numBits);
+    Stream* ReadBits(void* data, unsigned numBits);                    // 0x0048fe10, not in Stream.cpp yet
+    // A value of 32 bits of which only the lower ones stand in the stream.
+    Stream* ReadLowBits(unsigned& value, unsigned numBits);
+    Stream* WriteLowBits(const unsigned& value, unsigned numBits);
+    // Numbers between two limits, packed into the given number of bits.
+    Stream* ReadPacked(int& value, int min, int max, int numBits);
+    Stream* WritePacked(const int& value, int min, int max, int numBits);
+    Stream* ReadPacked(float& value, float min, float max, int numBits);
+    Stream* WritePacked(const float& value, float min, float max, int numBits);
 
     // For a file that is in memory as a whole.
     char* GetCurrent() const { return m_current; }
@@ -27,10 +94,34 @@ public:
             m_furthest = m_current;
     }
 
-private:
-    int   m_unknown04[3];                                              // +0x04
-    char* m_current;                                                   // +0x10
-    char* m_furthest;                                                  // +0x14
+    // Writes the text and a line break, without a zero at the end.
+    void WriteLine(const SharedWString& line, int unknown);
+
+protected:
+    void AddBit(int bit)
+    {
+        if (m_usedBits == kNoBits)
+        {
+            m_usedBits = 0;
+            m_bits = 0;
+        }
+        m_bits |= bit << m_usedBits;
+        if (++m_usedBits > 7)
+        {
+            WriteBytes(&m_bits, 1);
+            m_bits = 0;
+            m_usedBits = 0;
+        }
+    }
+
+    enum { kNoBits = -20u };                                           // for m_usedBits: no byte has been read
+
+    unsigned      m_usedBits;                                          // +0x04  how many bits of m_bits are used
+    unsigned char m_bits;                                              // +0x08  the byte whose bits are read or written
+    char*         m_data;                                              // +0x0c
+    char*         m_current;                                           // +0x10
+    char*         m_furthest;                                          // +0x14
+    int           m_size;                                              // +0x18
 };
 
 // The exe has two sets of these, one that calls the stream and one around it. Which copy belongs to which type of four
@@ -76,6 +167,12 @@ Stream* ReadValue(Stream* stream, Array<ResourceId>& value);           // 0x004e
 Stream* WriteValue(Stream* stream, const Array<ResourceId>& value);    // 0x004e7530
 Stream* ReadValue(Stream* stream, Array<int>& value);                  // 0x004b8a10
 Stream* WriteValue(Stream* stream, const Array<int>& value);           // 0x004b8ad0
+
+// A text: first its length, then its characters. They stand in Stream.cpp.
+Stream* ReadValue(Stream* stream, SharedString& value);                // 0x00490350
+Stream* WriteValue(Stream* stream, const SharedString& value);         // 0x004903a0
+Stream* ReadValue(Stream* stream, SharedWString& value);               // 0x00490460
+Stream* WriteValue(Stream* stream, const SharedWString& value);        // 0x004904b0
 
 // INLINE: 0060eb30 ??$Read@I@IO@@YAPAVStream@0@PAV10@AAI@Z
 // INLINE: 0060eb70 ??$Read@UBox@@@IO@@YAPAVStream@0@PAV10@AAUBox@@@Z

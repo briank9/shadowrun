@@ -48,6 +48,12 @@
 | `source/DyconetMessages.cpp` | 5 (signing up the 21 kinds of messages and 4 kinds of changes between the machines of a session, and reading and writing the large ones). In the exe this is the first part of the source file of `DyconetConnection`, the name of the file is ours | all match; left out: about 300 functions of `DyconetConnection` and its helpers in the same range, they belong to the next files |
 | headers of `LocalUser.cpp` and `DyconetMessages.cpp` | 479 more inline functions, most of them of the messages (`DyconetMessages.h`, `ReplicationMessages.h`), the changes (`NetTransaction.h`) and their templates | all match; left out: 0x004d4cd0 (the exe calls where cl inlines), 0x0063cf20, 0x0063cf40 (nobody can place them) |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
+| `source/Stream.cpp` | 35 (classes `IO::Stream` and `IO::DynamicStream`: bytes, single bits, packed numbers, lines of text) | all match; left out: 0x0048fe10 |
+| `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
+| `source/BufferedFile.cpp` | 11 (class `IO::BufferedFile`) | all match |
+| `source/ClientUser.cpp` | 26 (class `IO::ClientUser`: answers and questions of Source Depot) | all match |
+| `source/Thread.cpp` | 8 (class `Generic::Thread`) | all match; left out: 0x0047ab40 (needs a `volatile` stop flag) |
+| headers of these five files | 58 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -113,3 +119,8 @@
 - When many functions are 100% but only differ in addresses, compare the addresses too: all functions of one template class must use the same `s_instance`, and every virtual function must stand in the vtable of its class.
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
+- A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.
+- `static` for a pointer changes the order of loads and stores: cl knows that nobody else has its address. If a store comes too late or a load too early, try the variable without `static` (0x0048d0b0, 0x0048d430).
+- 0x0060ddf0 in `RayCaster.cpp` changes with every declaration in the headers in front of it. Try the order of the includes before its text.
+- `new char[n]` does not become inline, `operator new(n)` does (0x00497510).
+- Two variables in scopes of their own instead of one make two places on the stack (0x004977f0).
