@@ -1,6 +1,11 @@
-// The memory interface that Havok 4.5 asks the game to provide.
+// The memory interface that Havok 4.5 asks the game to provide, and the memory of one thread.
 // Written from the exe: vtable 0xf2f20c and the code that calls through it.
 #pragma once
+
+#include "Havok/hkThreadLocalData.h"
+
+extern void* (__cdecl* g_alignedMalloc)(unsigned int size, unsigned int alignment);   // 0x0110ecbc  _aligned_malloc
+extern void  (__cdecl* g_alignedFree)(void* block);                                   // 0x0110ecc0  _aligned_free
 
 class hkMemory
 {
@@ -25,17 +30,56 @@ public:
     virtual void  Vf0F(int) = 0;
     virtual void  Vf10(int) = 0;
 
+    // INLINE: 00609b20 ?GetInstance@hkMemory@@SAAAV1@XZ
+    static hkMemory& GetInstance() { return *s_instance; }
+
 private:
     char m_unknown04[0x28];                                            // +0x04
+
+    static hkMemory* s_instance;                                       // 0x0195b8e4
 };
 
 // Every thread has its own small-block memory, kept in a TLS slot.
 class hkThreadMemory
 {
 public:
+    // INLINE: 00609950 ??2hkThreadMemory@@SAPAXI@Z
+    static void* operator new(unsigned int size) { return g_alignedMalloc(size, 16); }
+    // FUNCTION: 00609970 ??3hkThreadMemory@@SAXPAX@Z
+    static void operator delete(void* block) { g_alignedFree(block); }
+
+    hkThreadMemory(hkMemory* memory, int maxFreeBlocks);               // 0x00a498b0  maxFreeBlocks: kept per size
+    virtual void* AllocateAligned(int alignment, int size, int tag);
+    virtual void  FreeAligned(void* block);
+    virtual void  SetStackArea(void* stack, int size);
+    virtual void  FreeKeptBlocks();
+    virtual ~hkThreadMemory();
+
     void* AllocateChunk(int size, int tag);                            // 0x00a49c70
     void  FreeChunk(void* chunk, int size, int tag);                   // 0x00a49ce0
+    void* Allocate(int size, int tag);                                 // 0x00a49ed0  remembers the size in front of the block
+    void  Free(void* block);                                           // 0x00a49f00
 
-    static hkThreadMemory& GetInstance();
+    static __forceinline hkThreadMemory& GetInstance();
+
+private:
+    char m_unknown04[0x32c];                                           // +0x04
 };
-extern unsigned long g_hkThreadMemoryTls;                              // 0x0195b754
+extern hkThreadLocalData<hkThreadMemory*> g_hkThreadMemory;            // 0x0195b754
+
+__forceinline hkThreadMemory& hkThreadMemory::GetInstance() { return *g_hkThreadMemory.GetData(); }
+
+// INLINE: 0060abf0 ??$hkAllocate@D@@YAPADHH@Z
+template <class T>
+inline T* hkAllocate(int count, int tag)
+{
+    return (T*)hkThreadMemory::GetInstance().Allocate(count * sizeof(T), tag);
+}
+
+// INLINE: 0060ac10 ??$hkDeallocate@D@@YAXPAD@Z
+template <class T>
+inline void hkDeallocate(T* block)
+{
+    hkThreadMemory& memory = hkThreadMemory::GetInstance();
+    memory.Free(block);
+}
