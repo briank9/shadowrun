@@ -1,4 +1,4 @@
-// STATUS: 71.1% Left: compiler aligns the inner climb/leftmost loops instead of the two tree-loop tops, slot pair 24/2c swapped, alternate weapon slot not kept in edi, register order in the first block
+// STATUS: 85.3% Left: the compiler aligns the inner climb/leftmost loops instead of the two tree-loop tops; b1e9's true block is not out of line (orig: zero in edi, true block inside the alternate-slot Resolve; the && form gives fewer wrong rows, 8052 B), alternate slot not kept in edi, NodeList -1 in ebx stored after count, register order in the first block. scratch hard_1738_w6.cpp (Byte cur + Slot ctor, FlagBit(2), && form) has the fewest wrong rows (130) but is 8048 B
 // DOES: [AI] Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position.
 #define _SECURE_SCL 0
 #include <vector>
@@ -220,6 +220,15 @@ struct Obj {
         return bits.f;
     }
 };
+__declspec(noinline) Cursor Obj::SecondTree() {
+    Cursor c;
+    c.cur = 0;
+    c.end = 0;
+    c.tree = this;
+    c.cur = At<Node*>(4)->left;
+    c.end = At<Node*>(4);
+    return c;
+}
 struct SettingsI {
     virtual void d0();
     virtual void d1();
@@ -534,7 +543,8 @@ void srAIEntity::vf01()
         classes[entry->Kind()] = entry->At<Handle>(0x1c).Resolve();
         int newStatus = obj->Lookup(entry->Kind());
         status[entry->Kind()] = newStatus;
-        amount[entry->Kind()] = obj->Query(entry->Kind());
+        float q = obj->Query(entry->Kind());
+        amount[entry->Kind()] = q;
         if (i204 > 0 && entry->Kind() == 3 && status[entry->Kind()] == 0 &&
                 f358 - entry->Value() < i204)
             status[entry->Kind()] = 1;
@@ -546,7 +556,8 @@ void srAIEntity::vf01()
     obj->Call<void>(0x2b0, &f1f0);
     b405 = false;
     b406 = false;
-    b1e9 = obj->At<bool>(0x988) && !obj->At<Handle>(0x318).Resolve();
+    if (!obj->At<bool>(0x988)) b1e9 = false;
+    else b1e9 = !obj->At<Handle>(0x318).Resolve();
     action = obj->Classify(0);
     b17d = b17c;
     b17c = obj->Idle();
