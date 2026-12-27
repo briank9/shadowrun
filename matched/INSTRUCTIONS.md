@@ -5471,3 +5471,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `mov ecx,[i]; ror dword ptr [v],cl` with the counter also stored to memory: none of 76 rotate forms in plain C++ gives a rotate in memory, so probably inline assembly in the original (004b5ca0). Not allowed without a decision by the maintainer.
   - `mov eax,[f]; sar eax,1; add eax,1FC00000h; mov [r],eax` with eax kept free around it: probably an assembly helper as well (007ad6c0, 00889d20). Same rule.
   - To test such a suspicion, put the same small helper into every place in the exe with that constant, in your own folder. One helper that fits them all says more than one match.
+- 00508340 better (18 rows, 10 of them real, from 29), 004c4340 and 00ad43a0 unchanged (hard_fin129):
+  - A block that ends in a success/failure test and uses arrays of `this`: try it as an inline MEMBER function defined before the function. It fixed all loads of the first tangent in one step (00508340).
+  - `movaps xB,xA; cvtps2pd xB,xB` instead of `cvtps2pd xB,xA`: probably the same float reached through two expressions, a local copy `p0.y` and a second read `list[i].y` (00508340, not proven by a match yet).
+  - cl unrolls simple loops with 8 rounds completely, so inner loops that go 4 at a time were written by hand (004c4340).

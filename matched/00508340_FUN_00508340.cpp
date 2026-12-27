@@ -1,4 +1,4 @@
-// STATUS: 53.2% by bytes, about 21 wrong rows, 6 bytes short; frame, slots, constants and the matrix product are right. Left: the y of the first triangle edge, operand order and registers of the first tangent loads
+// STATUS: 52.4% by bytes, 10 wrong rows, 3 bytes short. Left: base and index order in two addresses of the Append calls, and the y of the first triangle edge
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -27,7 +27,7 @@ struct Vec3 {
     float Dot(const Vec3& v) const { float r = x*v.x + y*v.y + z*v.z; return r; }
     void SetCross(const Vec3& a, const Vec3& v) { x = v.z*a.y - v.y*a.z; y = v.x*a.z - v.z*a.x; z = v.y*a.x - v.x*a.y; }
     Vec3 Cross(const Vec3& v) const {
-        const Vec3& u = *this; Vec3 r(u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]); return r;
+        const Vec3& u = *this; Vec3 r; r.SetCross(u, v); return r;
     }
     void Scale(float s) { x *= s; y *= s; z *= s; }
     float Magnitude() const { return sqrtf(x*x + y*y + z*z); }
@@ -135,8 +135,9 @@ __forceinline void ToFrame2(Vec2& uv, const float& x, const float& y, const Deca
 }
 // Position on the plane of the decal, 0..1 inside it
 __forceinline void Project(float& x, float& y, Vec3 delta, const Vec3& u, const Vec3& v, float invW, float invH) {
-    x = u.Dot(delta) * invW + 0.5f;
-    y = v.Dot(delta) * invH + 0.5f;
+    float a = u.Dot(delta); float b = v.Dot(delta);
+    x = a * invW + 0.5f;
+    y = b * invH + 0.5f;
 }
 __forceinline void ToDecal(float& x, float& y, const Vec3& point, const Vec3& center,
                            const Vec3& u, const Vec3& v, float invW, float invH) {
@@ -180,9 +181,21 @@ struct DecalManager {
     char pad[0xfc];
     Buffer<Vec3> clipped, scratch;
     int Clip(const ClipPlane&, int, Buffer<Vec3>&, Buffer<Vec3>&); // 0x507d60
+    bool DecalTangent(Vec3& tangent, int i, float& x, float& y, const Vec3& center, const Vec3& u, const Vec3& v, float invW, float invH, const DecalFrame& frame);
     bool FUN_00508340(Decal*, float, const Mat3&, Buffer<DecalVertex>&, Buffer<Vec3>&);
 };
 
+// Texture direction of the clipped triangle that starts at vertex i
+__forceinline bool DecalManager::DecalTangent(Vec3& tangent, int i, float& x, float& y, const Vec3& center, const Vec3& u, const Vec3& v, float invW, float invH, const DecalFrame& frame) {
+    Vec2 uv[3];
+    const Vec3* pts = clipped.first;
+    for (int k = 0; k < 3; ++k) {
+        Vec3 delta(clipped[i + k][0] - center[0], clipped[i + k][1] - center[1], clipped[i + k][2] - center[2]);
+        Project(x, y, delta, u, v, invW, invH);
+        ToFrame2(uv[k], x, y, frame);
+    }
+    return ComputeTangent(tangent, pts[i], pts[i+1], pts[i+2], uv);
+}
 // FUNCTION: 00508340
 // DOES: [Rendering] Builds the mesh of a decal: turns it by a random angle, keeps the level triangles that face it, clips them against the six sides of its box, picks a random picture frame and writes the vertices with texture position and tangent.
 // NAME: Adept::DecalManager::BuildDecalMesh (own name)
@@ -286,21 +299,14 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
             v.Normalize();
 
             if (area >= 0.0001f) {
-                Vec2 uv[3];
-                Vec3* tri = &clipped[i];
-                for (int k = 0; k < 3; ++k) {
-                    Vec3 delta(clipped[i + k][0] - center[0], clipped[i + k][1] - center[1], clipped[i + k][2] - center[2]);
-                    Project(x, y, delta, u, v, invW, invH);
-                    ToFrame2(uv[k], x, y, frame);
-                }
-                if (ComputeTangent(tangent, tri[0], tri[1], tri[2], uv)) goto haveTangent;
+                if (DecalTangent(tangent, i, x, y, center, u, v, invW, invH, frame)) goto haveTangent;
             }
-            tangent.x = 1; tangent.y = 0; tangent.z = 0;
+            tangent = Vec3(1, 0, 0);
             haveTangent:;
         }
         DecalVertex vertex;
         vertex.pos = clipped[i];
-        vertex.normal = normal;
+        vertex.normal.Set(normal[0], normal[1], normal[2]);
         vertex.tangent = tangent;
         float x, y;
         vertex.color = decal->color;
