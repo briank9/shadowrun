@@ -1,4 +1,4 @@
-// STATUS: 95.5% partial (cl 13.10 /arch:SSE, no filler; exact length; 19 wrong rows with stack slots masked, before 153; left: set-up order in the all-pass prefetch, two register reload orders, load form of copies 3 and 4 in the unrolled comb loops, one compare order in the mix)
+// STATUS: 99.3% partial (cl 13.10 /arch:SSE, no filler; exact length; 4 wrong rows with stack slots masked, 52 with them: slots +0x20/+0x24 exchanged, one reload pair at the first comb loop, one store/test pair before the scalar mix loop)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -25,13 +25,13 @@ struct IRampMonoParams {
     float m_fOutputDb;      // +0x3c
 
     __forceinline float GetMix() { Lock(); float f = m_fMix; Unlock(); return f; }
-    __forceinline float GetGain20() { Lock(); float f = m_fGainDb20; Unlock(); return powf(10.0f, f * 0.05f); }
+    __forceinline float GetGain20() { Lock(); float f = m_fGainDb20; Unlock(); f *= 0.05f; return powf(10.0f, f); }
     float GetGain24(); // 009f68c0
     __forceinline float GetDelay28() { Lock(); float f = m_fDelay28; Unlock(); return f; }
     __forceinline float GetDelay2c() { Lock(); float f = m_fDelay2c; Unlock(); return f; }
     __forceinline float GetDecayTime() { Lock(); float f = m_fDecayTime; Unlock(); return f; }
     __forceinline float GetCutoff() { Lock(); float f = m_fCutoff; Unlock(); return f; }
-    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return powf(10.0f, f * 0.05f); }
+    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); f *= 0.05f; return powf(10.0f, f); }
 };
 
 static __forceinline void PrefetchRing(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
@@ -104,33 +104,30 @@ struct RampMonoTank {
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fY = *pC;
+                float f = fX * fIn + fFb * fY;
                 *pC = f;
-                float fO = *pOut;
-                fO += f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fY = *pC;
+                float f = fX * fIn + fFb * fY;
                 *pC = f;
-                float fO = *pOut;
-                fO += f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fY = *pC;
+                float f = fX * fIn + fFb * fY;
                 *pC = f;
-                float fO = *pOut;
-                fO += f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -178,9 +175,8 @@ struct RampMonoTank {
         unsigned long uB = uFrames * 4;
         for (i = 0; i < 8; ++i)
             PrefetchRing((const char*)m_pCombStart[i], (const char*)m_pCombCur[i], (const char*)m_pCombEnd[i], uB);
-        unsigned long uB2 = uFrames * 8;
         for (i = 0; i < 4; ++i)
-            PrefetchRing((const char*)m_pAllPassStart[i], (const char*)m_pAllPassCur[i], (const char*)m_pAllPassEnd[i], uB2);
+            PrefetchRing((const char*)m_pAllPassStart[i], (const char*)m_pAllPassCur[i], (const char*)m_pAllPassEnd[i], m_uSampleRate * 8);
     }
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames, bool bLast) {
         unsigned long i;
@@ -194,7 +190,7 @@ struct RampMonoTank {
             }
         }
         CombFirst(pIn, uFrames, pOut, 0);
-        for (i = 1; i < 8; ++i) CombAdd(i, pIn, pOut, uFrames);
+        for (unsigned long c = 1; c < 8; ++c) CombAdd(c, pIn, pOut, uFrames);
         if (!bLast) {
             for (i = 0; i < 4; ++i) {
                 p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
@@ -337,6 +333,7 @@ struct RampMonoDiffuser {
         for (i = 0; i < 5; i++) c[i] = g_ERGainsRamp.g[i];
         for (i = 0; i < 5; i++) p[i] = m_pTap[i];
         unsigned long uRem;
+        float a1;
         if (m_uRemain > uFrames) {
             unsigned long uCount = uFrames;
             do {
@@ -344,7 +341,7 @@ struct RampMonoDiffuser {
                 t[0] = *p[0] * c[4];
                 float fIn = *pIn++;
                 *p[0] = fIn;
-                float a1 = *p[1] * c[0];
+                a1 = *p[1] * c[0];
                 float a2 = *p[2] * c[1];
                 float a3 = c[2] * *p[3];
                 t[1] = *p[4] * c[3];
@@ -367,7 +364,7 @@ struct RampMonoDiffuser {
                     t[0] = *p[0] * c[4];
                     float fIn = *pIn++;
                     *p[0] = fIn;
-                    float a1 = *p[1] * c[0];
+                    a1 = *p[1] * c[0];
                     float a2 = *p[2] * c[1];
                     float a3 = c[2] * *p[3];
                     t[1] = *p[4] * c[3];

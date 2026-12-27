@@ -5385,3 +5385,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - pOutR kept in eax through the SSE and scalar loops: the scalar loop also works on pOutR, `pBufR = pOutR` comes after it (76 to 30 rows in the mix). uValid and uFrames in one slot: a single variable, `uFrames += uTail`. Mono sum loads right before left: declare the pointers out, right, left (009fa290).
   - Handle load reused from a register in a second look-up (`mov eax,esi`): no volatile read of the entry in between, and the second look-up as an inline member of the handle (0088aaf0).
   - cl 2005: `int j;` at the top of the function shifts later symbol numbers by -1, one used named reference in an inline helper by +2 (004c4340).
+- 009f8040 99.3% (exact length, 4 rows plus one slot pair) and 009e99e0 35.2% to 81.5% (54 rows, all slots right); 00c1bb70 unchanged (10 rows):
+  - Two slot pairs swapped everywhere: look for one value in the wrong slot. In 009e99e0 `pEnd - pC` and the final minimum sat in separate slots: ternary with the subtraction written twice.
+  - `movaps x,reg; mulss x,[mem]` against `movss x,[mem]; mulss x,reg` in unrolled copies (cl 13.10): decided by the temporary's number mod 4; each computed expression before the loop shifts it, and the shifts add up (009f8040, 009e99e0).
+  - Low-pass operand order: symbol number of the filter locals; add or remove one used local in the inline function just before, e.g. `fTmp *= fTmp` in SetCutoff (009e99e0, 27 rows).
+  - A byte-count slot swapped with a loop counter: advance the typed pointer by elements, not by a shared byte variable (009e99e0). `uDone = 0` at its declaration in the delay line lined up the later code (35% to 81%).
+  - CombAdd: own counter `for (c = 1; c < 8; ++c)`, fX/fY locals; one shared `float a1` for both diffuser loops (009f8040).
