@@ -5391,3 +5391,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Low-pass operand order: symbol number of the filter locals; add or remove one used local in the inline function just before, e.g. `fTmp *= fTmp` in SetCutoff (009e99e0, 27 rows).
   - A byte-count slot swapped with a loop counter: advance the typed pointer by elements, not by a shared byte variable (009e99e0). `uDone = 0` at its declaration in the delay line lined up the later code (35% to 81%).
   - CombAdd: own counter `for (c = 1; c < 8; ++c)`, fX/fY locals; one shared `float a1` for both diffuser loops (009f8040).
+- 00bf3cb0 11.6% to 98.0% (exact length, 29 rows, almost all x87 operand order), 00bf06c0 66 to 46 rows (score 10.6%, 192 bytes too long), 00b13700 11.4% (124 rows masked):
+  - A separate `rows+0` address in a walking loop: fetch the pointer again with `schema->getRows()`, do not copy `rows` (00bf3cb0).
+  - A damping or `tau * f40` factor loaded in the wrong order: `mul4(hkSimdReal s) { const hkReal r = s; ... }` with the real class by value, an empty hkVector4 constructor, setSub4 through pointers (00bf3cb0).
+  - Strength-reduced pointers in the wrong order before a loop: name the index first, `const int r = 3 * i;` (00bf3cb0).
+  - Vertex loop with x in a scratch slot: copy the matrix column by column, read x into an earlier scratch variable, pass y and z by value; sum the x row as c1, c0, c2 and the y and z rows in natural order (00b13700, in hard_fin105/keep_137_101.cpp, a better base that is not installed).
+  - When a spelling search stalls: choose parents from a wider pool and flip more spellings per step (00bf3cb0, 35 to 29 rows).

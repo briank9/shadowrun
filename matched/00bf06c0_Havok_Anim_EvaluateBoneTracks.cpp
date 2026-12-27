@@ -1,4 +1,4 @@
-// STATUS: 11.2% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, 1775 of 1782 instructions, 66 insndiff rows left (byte score is low because the frame is 0x134 instead of 0x124): x87 operand orders that follow the symbol numbers, order of the three exit copies
+// STATUS: 10.6% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, 46 insndiff rows left (was 66); the byte score is low because the frame is 0x134 instead of 0x124. Left: x87 operand orders that follow the symbol numbers, order of the three exit copies
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkSimpleContactConstraintDataBuildJacobian
@@ -20,6 +20,7 @@ struct hkSimdReal {
 };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline hkVector4() {}
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
@@ -30,20 +31,19 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
     __forceinline void mul4(hkReal s) { const hkReal r = s; (*this)(0) *= r; (*this)(1) *= r; (*this)(2) *= r; (*this)(3) *= r; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4(const hkVector4& a) { (*this)(0) *= a.x; (*this)(1) *= a.y; (*this)(2) *= a.z; (*this)(3) *= a.w; }
     __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { const hkReal r = s; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const hkReal nx = a(1) * b(2) - a(2) * b(1);
-        const hkReal ny = a(2) * b(0) - a(0) * b(2);
-        const hkReal nz = a(0) * b(1) - a(1) * b(0);
+        const hkReal nx = a(1) * b(2) - a.z * b.y;
+        const hkReal ny = a(2) * b(0) - a.x * b.z;
+        const hkReal nz = a(0) * b(1) - a.y * b.x;
         set(nx, ny, nz, 0.0f);
     }
-    __forceinline hkReal getSimdAt(int i) const { return (&x)[i]; }
-    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
+    __forceinline const hkReal& getSimdAt(int i) const { return (&x)[i]; }
+    __forceinline hkReal horizontalAdd3() const { return z + (x + y); }
     __forceinline hkReal horizontalAdd4() const { return x + y + z + w; }
-    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
-    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
     __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
     __forceinline hkReal lengthInverse3() const { const hkReal l2 = lengthSquared3(); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
@@ -53,9 +53,9 @@ struct __declspec(align(16)) hkVector4 {
 };
 struct hkMatrix3 { hkVector4 c0, c1, c2; };
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& r, const hkVector4& v) {
-    const hkReal vx = v.x;
-    const hkReal vy = v.y;
-    const hkReal vz = v.z;
+    hkReal vx = v.x;
+    hkReal vy = v.y;
+    hkReal vz = v.z;
     x = r.c0.x * vx + r.c1.x * vy + r.c2.x * vz;
     y = r.c0.y * vx + r.c1.y * vy + r.c2.y * vz;
     z = r.c0.z * vx + r.c1.z * vy + r.c2.z * vz;
