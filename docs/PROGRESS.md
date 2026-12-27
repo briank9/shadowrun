@@ -69,7 +69,7 @@ _As of 2026-12-27 06:26 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | BumJamas2 | - | 120 |
-| briank9 | 26: hard_012, hard_013, hard_027, hard_1266, hard_1269, hard_1441, hard_1457, hard_1492, hard_1541, hard_1542, hard_1735, hard_1744 ... | 0 |
+| briank9 | 27: hard_012, hard_013, hard_027, hard_1266, hard_1269, hard_1441, hard_1457, hard_1492, hard_1541, hard_1542, hard_1591, hard_1735 ... | 0 |
 | Steve | - | 3 |
 
 ## Latest matches
