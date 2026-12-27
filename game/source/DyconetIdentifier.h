@@ -5,6 +5,7 @@
 
 namespace Netlib
 {
+
 // Names a machine for as long as it takes part in sessions: a random number.
 class DyconetConnectionIdentifier : public Nonce, public Moniker
 {
@@ -23,6 +24,17 @@ public:
         m_text[0] = 0;
         return *this;
     }
+    // INLINE: 004eaed0 ??8DyconetConnectionIdentifier@Netlib@@QBE_NABV01@@Z
+    bool operator==(const DyconetConnectionIdentifier& other) const
+    {
+        const Nonce* value = &other;
+        return m_value == value->m_value;
+    }
+    void Randomize()
+    {
+        Nonce::Randomize();
+        m_text[0] = 0;
+    }
     // INLINE: 0063c270 ?Clear@DyconetConnectionIdentifier@Netlib@@QAEXXZ
     void Clear()
     {
@@ -37,6 +49,9 @@ class DyconetConnectionIndex : public bintOf<unsigned long, unsigned long, 5>, p
 public:
     enum { kMax = 32 };
 
+    DyconetConnectionIndex() {}
+    explicit DyconetConnectionIndex(unsigned long value) : bintOf<unsigned long, unsigned long, 5>(value) {}
+
     virtual void BuildText();                                          // 0x0048fb30
 
     // Without the text.
@@ -44,9 +59,29 @@ public:
     DyconetConnectionIndex& operator=(const DyconetConnectionIndex& other)
     {
         const bintOf<unsigned long, unsigned long, 5>* value = &other;
-        bintOf<unsigned long, unsigned long, 5>::operator=(value->m_value);
+        bintOf<unsigned long, unsigned long, 5>::operator=(*value);
         m_text[0] = 0;
         return *this;
+    }
+    DyconetConnectionIndex operator=(unsigned long value)
+    {
+        bintOf<unsigned long, unsigned long, 5>::operator=(value);
+        DyconetConnectionIndex result(value);
+        m_text[0] = 0;
+        return result;
+    }
+    // INLINE: 00645ff0 ??EDyconetConnectionIndex@Netlib@@QAE?AV01@XZ
+    DyconetConnectionIndex operator++()
+    {
+        bintOf<unsigned long, unsigned long, 5>::operator++();
+        m_text[0] = 0;
+        return *this;
+    }
+    // INLINE: 0063ea40 ??8DyconetConnectionIndex@Netlib@@QBE_NABV01@@Z
+    bool operator==(const DyconetConnectionIndex& other) const
+    {
+        const bintOf<unsigned long, unsigned long, 5>* value = &other;
+        return m_value == value->m_value;
     }
 };
 
@@ -56,6 +91,7 @@ class PortAddress : public Moniker
 public:
     // INLINE: 0063eae0 ??0PortAddress@Netlib@@QAE@XZ
     PortAddress() {}
+    PortAddress(PortNumber port, IpAddressNumber address) : m_port(port), m_address(address) {}
     virtual void BuildText();                                          // 0x00652be0
 
     PortNumber      m_port;                                            // +0x44

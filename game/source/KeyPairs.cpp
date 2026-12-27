@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // KeyPairs.cpp - the keys with which machines of one session talk to each other.
 // The class names are those of the exe, the name of the file is ours.
-// Not here yet, because our compiler makes other code of them: TranslateWithoutPort 0x0063a0a0, Add 0x0063a4c0 and Remove 0x0063a8c0.
+// Not here: Remove (0x0063a8c0); our compiler gives two variables each other's place on the stack.
 // CHECKED ELSEWHERE: 00633a20
 // The functions are at 0x006397d0-0x0063ad65 in the exe; the inline ones are in KeyPairs.h, NetMap.h, Bitstream.h and NetworkAddress.h.
 #include "KeyPairs.h"
@@ -93,6 +93,19 @@ bool KeyPairs::TranslateAddress(const NetworkAddress& address, const KeyPart<8>&
     return isKnown;
 }
 
+// FUNCTION: 0063a0a0 ?TranslateWithoutPort@KeyPairs@Netlib@@QAE_NABVNetworkTrunkPortAddress@2@ABU?$KeyPart@$07@2@AAVTrunkPortAddress@2@@Z
+bool KeyPairs::TranslateWithoutPort(const NetworkTrunkPortAddress& address, const KeyPart<8>& session, TrunkPortAddress& result)
+{
+    IpAddressNumber ip;
+    bool isKnown = TranslateAddress(address.GetAddress(), session, ip);
+    if (isKnown)
+    {
+        result.SetAddress(ip);
+        result.SetTrunk(address.GetTrunk());
+    }
+    return isKnown;
+}
+
 // FUNCTION: 0063a100 ?Translate@KeyPairs@Netlib@@QAE_NABVNetworkTrunkPortAddress@2@ABU?$KeyPart@$07@2@AAVTrunkPortAddress@2@@Z
 bool KeyPairs::Translate(const NetworkTrunkPortAddress& address, const KeyPart<8>& session, TrunkPortAddress& result)
 {
@@ -132,6 +145,39 @@ bool KeyPairs::IsKnown(const KeyPart<8>& id)
 KeyPairs::KeyPairs()
 {
     m_isStarted = false;
+}
+
+// FUNCTION: 0063a4c0 ?Add@KeyPairs@Netlib@@AAE_NAAVKeyPair@2@_N@Z
+bool KeyPairs::Add(KeyPair& pair, bool registers)
+{
+    m_lock.Enter();
+    Map<KeyPart<8>, KeyPairEntry>::Iterator place = m_pairs.Find(pair.m_id);
+    if (place == m_pairs.End())
+    {
+        bool isAdded = true;
+        if (registers)
+        {
+            int result = XNetRegisterKey((const LiveSessionId*)pair.m_id.m_data, (const LiveSessionKey*)pair.m_key.m_data);
+            isAdded = result == 0;
+            if (isAdded)
+                NETLIB_LOG(1, "keys", (source, "XNetRegisterKey %s", pair.GetText()))
+            else
+                NETLIB_LOG(3, "keys", (source, "XNetRegisterKey %s failed with result:%d", pair.GetText(), result))
+        }
+        if (isAdded)
+        {
+            m_pairs[pair.m_id] = KeyPairEntry(registers, 1, pair);
+            NETLIB_LOG(1, "keys", (source, "AddRegisteredKeyPair %s", pair.GetText()))
+        }
+        m_lock.Leave();
+        return isAdded;
+    }
+    bool isRegistered = place.GetValue().m_isRegistered;
+    int numUses = place.GetValue().m_numUses + 1;
+    m_pairs[pair.m_id] = KeyPairEntry(isRegistered, numUses, pair);
+    NETLIB_LOG(1, "keys", (source, "AddRegisteredKeyPair %s, new ref count %u", pair.GetText(), numUses))
+    m_lock.Leave();
+    return true;
 }
 
 // FUNCTION: 0063aca0 ?Register@KeyPairs@Netlib@@QAEXAAVKeyPair@2@@Z

@@ -23,8 +23,6 @@ bool F002(void* session, void* unknown, int kind, int user, bool unknown1, bool 
 namespace Netlib
 {
 // Inside the function like all others in the exe; as static variables they change two registers.
-extern LogSource* g_startReportFailedLog;                              // 0x0153b688
-extern LogSource* g_deleteFailedLog;                                   // 0x0153b784
 
 // FUNCTION: 00633b20 ?StartupGameSessions@Netlib@@YAXXZ
 void StartupGameSessions()
@@ -187,7 +185,7 @@ void GameSession::UpdateStartReport(bool wait)
     int result = m_startReportTask.GetResult();
     if (result != 0)
     {
-        NETLIB_LOG_TO(g_startReportFailedLog, 3, "GameSession", (source, "XSessionStart failed with error= %08x, extended error= %08x", result, m_startReportTask.GetExtendedError()))
+        NETLIB_LOG(3, "GameSession", (source, "XSessionStart failed with error= %08x, extended error= %08x", result, m_startReportTask.GetExtendedError()))
         NETLIB_LOG(1, "GameSession", (source, "report period over"))
         m_isReporting = false;
     }
@@ -545,7 +543,7 @@ void GameSession::Delete()
         unsigned long result = XSessionDelete(m_session, m_deleteTask.Begin());
         if (result != LiveRequest::kPending)
         {
-            NETLIB_LOG_TO(g_deleteFailedLog, 3, "GameSession", (source, "XSessionDelete failed with error= %08x, extended error = %08x", result, m_deleteTask.GetExtendedError()))
+            NETLIB_LOG(3, "GameSession", (source, "XSessionDelete failed with error= %08x, extended error = %08x", result, m_deleteTask.GetExtendedError()))
             m_deleteTask.Reset();
         }
     }

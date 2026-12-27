@@ -94,6 +94,8 @@ public:
 class DyconetMessengerMessage : public MessengerMessage
 {
 public:
+    // Brings the message to the connection with the keys of m_session, if this machine has it.
+    template <class T, void (DyconetConnection::*kHandler)(T&)> void Forward(T& message); // in DyconetHive.cpp
     // INLINE: 0063ef10 ??0DyconetMessengerMessage@Netlib@@QAE@PAVAbstractMessageClass@1@@Z
     DyconetMessengerMessage(AbstractMessageClass* messageClass) : MessengerMessage(messageClass) {}
     // INLINE: 0063ee80 ??0DyconetMessengerMessage@Netlib@@QAE@PAVAbstractMessageClass@1@ABU?$KeyPart@$07@1@@Z

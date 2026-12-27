@@ -3,6 +3,7 @@
 
 #include "Bitstream.h"
 #include "LiveApi.h"
+#include "NetMemory.h"
 
 namespace Netlib
 {
@@ -17,6 +18,16 @@ public:
     bool IsUnset() const { return m_isUnset; }
     // INLINE: 006397f0 ?IsLocal@NetworkAddress@Netlib@@QBE_NXZ
     bool IsLocal() const { return m_isLocal; }
+    // INLINE: 0063c470 ??8NetworkAddress@Netlib@@QBE_NABV01@@Z
+    bool operator==(const NetworkAddress& other) const
+    {
+        bool isEqual;
+        if (m_isUnset)
+            isEqual = other.m_isUnset;
+        else
+            isEqual = MemoryCompare(m_address.m_macAddress, other.m_address.m_macAddress, 6) == 0;
+        return isEqual;
+    }
     // INLINE: 0042ece0 ??4NetworkAddress@Netlib@@QAEAAV01@ABV01@@Z
     NetworkAddress& operator=(const NetworkAddress& other)
     {
@@ -57,8 +68,12 @@ struct TrunkIndex
     // INLINE: 0063ae10 ?GetValue@TrunkIndex@Netlib@@QBEIXZ
     unsigned GetValue() const { return m_value; }
     bool IsNone() const { return m_value >= kNone; }
+    // INLINE: 0063dc20 ?GetText@TrunkIndex@Netlib@@QBEPBDXZ
+    const char* GetText() const { return s_texts[m_value]; }
 
     unsigned m_value;
+
+    static const char* s_texts[];                                      // 0x010f5594
 };
 // INLINE: 0062f790 ?Write@Bitstream@Netlib@@QAEXABUTrunkIndex@2@@Z
 __declspec(noinline) inline void Bitstream::Write(const TrunkIndex& trunk) { WriteBits(*(const unsigned long*)&trunk.m_value, 3); }
@@ -98,6 +113,11 @@ public:
         m_text[0] = 0;
     }
 
+    // INLINE: 0063ec50 ??8NetworkTrunkPortAddress@Netlib@@QBE_NABV01@@Z
+    bool operator==(const NetworkTrunkPortAddress& other) const
+    {
+        return m_address == other.m_address && m_trunk.m_value == other.m_trunk.m_value && m_port.m_value == other.m_port.m_value;
+    }
     // INLINE: 0063ae30 ?IsUnset@NetworkTrunkPortAddress@Netlib@@QBE_NXZ
     bool IsUnset() const { return m_address.IsUnset() || m_trunk.IsNone() || m_port.IsUnset(); }
     // INLINE: 00639800 ?GetAddress@NetworkTrunkPortAddress@Netlib@@QBEABVNetworkAddress@2@XZ
@@ -139,6 +159,25 @@ public:
     void SetAddress(IpAddressNumber address)
     {
         m_address = address;
+        m_text[0] = 0;
+    }
+
+    TrunkPortAddress() {}
+    // INLINE: 0063d420 ??0TrunkPortAddress@Netlib@@QAE@ABV01@@Z
+    // INLINE: 00641040 ??4TrunkPortAddress@Netlib@@QAEAAV01@ABV01@@Z
+    TrunkPortAddress& operator=(const TrunkPortAddress& other)
+    {
+        m_text[0] = 0;
+        m_trunk = other.m_trunk;
+        m_address = other.m_address;
+        m_port = other.m_port;
+        return *this;
+    }
+    // Forgets only the trunk.
+    // INLINE: 0063eb00 ?Clear@TrunkPortAddress@Netlib@@QAEXXZ
+    void Clear()
+    {
+        m_trunk.Clear();
         m_text[0] = 0;
     }
 

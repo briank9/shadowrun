@@ -103,14 +103,14 @@ public:
     DyconetJoinRequestMessage(AbstractMessageClass* messageClass) : DyconetMessengerMessage(messageClass), m_joinKind((JoinKind)2) {}
     // INLINE: 00646580 ??0DyconetJoinRequestMessage@Netlib@@QAE@ABU?$KeyPart@$07@1@ABVUserIdentifier@1@ABVDyconetConnectionIdentifier@1@ABW4JoinKind@1@ABVString@1@ABVNetworkTrunkPortAddress@1@K2@Z
     DyconetJoinRequestMessage(const KeyPart<8>& session, const UserIdentifier& user, const DyconetConnectionIdentifier& client,
-        const JoinKind& joinKind, const String& name, const NetworkTrunkPortAddress& address, unsigned long unknown1DC,
-        const DyconetConnectionIdentifier& unknown1E0)
+        const JoinKind& joinKind, const String& name, const NetworkTrunkPortAddress& address, unsigned long numSlots,
+        const DyconetConnectionIdentifier& reservation)
         : DyconetMessengerMessage(Class::Get(), session), m_user(user), m_client(client), m_joinKind((JoinKind)2), m_address(address)
     {
         m_joinKind = joinKind;
         m_name = name;
-        m_unknown1DC = unknown1DC;
-        m_unknown1E0 = unknown1E0;
+        m_numSlots = numSlots;
+        m_reservation = reservation;
     }
     // INLINE: 0063c990 ??1DyconetJoinRequestMessage@Netlib@@QAE@XZ
     // INLINE: 00643a00 ??_GDyconetJoinRequestMessage@Netlib@@QAEPAXI@Z
@@ -127,8 +127,8 @@ public:
         packet.Transfer(m_joinKind);
         packet.Transfer(m_name);
         packet.Transfer(m_address);
-        packet.TransferBits<unsigned long&>(m_unknown1DC, 4);
-        packet.TransferOptional(m_unknown1E0);
+        packet.TransferBits<unsigned long&>(m_numSlots, 4);
+        packet.TransferOptional(m_reservation);
     }
 
     // INLINE: 0063c8e0 ?GetUser@DyconetJoinRequestMessage@Netlib@@QBEABVUserIdentifier@2@XZ
@@ -141,10 +141,10 @@ public:
     const String& GetMachineName() const { return m_name; }
     // INLINE: 0063c920 ?GetAddress@DyconetJoinRequestMessage@Netlib@@QBEABVNetworkTrunkPortAddress@2@XZ
     const NetworkTrunkPortAddress& GetAddress() const { return m_address; }
-    // INLINE: 0063c930 ?GetUnknown1DC@DyconetJoinRequestMessage@Netlib@@QBEKXZ
-    unsigned long GetUnknown1DC() const { return m_unknown1DC; }
-    // INLINE: 0063c940 ?GetUnknown1E0@DyconetJoinRequestMessage@Netlib@@QBEABVDyconetConnectionIdentifier@2@XZ
-    const DyconetConnectionIdentifier& GetUnknown1E0() const { return m_unknown1E0; }
+    // INLINE: 0063c930 ?GetNumSlots@DyconetJoinRequestMessage@Netlib@@QBEKXZ
+    unsigned long GetNumSlots() const { return m_numSlots; }
+    // INLINE: 0063c940 ?GetReservation@DyconetJoinRequestMessage@Netlib@@QBEABVDyconetConnectionIdentifier@2@XZ
+    const DyconetConnectionIdentifier& GetReservation() const { return m_reservation; }
 
     // INLINE: 006439c0 ??2DyconetJoinRequestMessage@Netlib@@SAPAXI@Z
     static void* operator new(unsigned size) { return Allocate(size, kMemoryDyconetJoinRequestMessage); }
@@ -156,8 +156,8 @@ public:
     JoinKind                    m_joinKind;                            // +0x118
     String                      m_name;                                // +0x11c
     NetworkTrunkPortAddress     m_address;                             // +0x124
-    unsigned long               m_unknown1DC;                          // +0x1dc
-    DyconetConnectionIdentifier m_unknown1E0;                          // +0x1e0
+    unsigned long               m_numSlots;                          // +0x1dc
+    DyconetConnectionIdentifier m_reservation;                          // +0x1e0
 };
 
 // A machine tells that it leaves.

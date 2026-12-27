@@ -102,10 +102,14 @@ class ReplicationMessage : public PipeMessage
 public:
     typedef PipeMessageClass<ReplicationMessage> Class;
 
+    // INLINE: 0064de50 ??0ReplicationMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
     ReplicationMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe), m_unknown10(true) {}
     virtual void Serialize(Bitstream& stream);                         // 0x00658f00
     virtual void Handle();                                             // 0x006587a0
-    virtual void Release();                                            // 0x00652af0
+    // INLINE: 00652af0 ?Release@ReplicationMessage@Netlib@@UAEXXZ
+    virtual void Release() { delete this; }
+    // INLINE: 0064dea0 ??1ReplicationMessage@Netlib@@QAE@XZ
+    // INLINE: 00651250 ??_GReplicationMessage@Netlib@@QAEPAXI@Z
 
     // INLINE: 006437b0 ??2ReplicationMessage@Netlib@@SAPAXI@Z
     static void* operator new(unsigned size) { return Allocate(size, kMemoryReplicationMessage); }

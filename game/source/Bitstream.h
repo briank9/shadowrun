@@ -24,9 +24,29 @@ public:
         m_value = value;
         return *this;
     }
+    bintOf& operator=(const bintOf& other)
+    {
+        m_value = other.m_value;
+        return *this;
+    }
 
     void Clear() { m_value = GetUnset(); }
     T GetValue() const { return (T)m_value; }
+    // INLINE: 0063db90 ??E?$bintOf@KK$04@Netlib@@QAE?AV01@XZ
+    // INSTANTIATE: template Netlib::bintOf<unsigned long, unsigned long, 5> Netlib::bintOf<unsigned long, unsigned long, 5>::operator++();
+    bintOf operator++()
+    {
+        m_value = (GetValue() + 1) & (((Storage)1 << kNumBits) - 1);
+        return bintOf(GetValue());
+    }
+    bintOf operator++(int)
+    {
+        bintOf old(*this);
+        ++m_value;
+        m_value &= ((Storage)1 << kNumBits) - 1;
+        return old;
+    }
+    bool operator!=(const bintOf& other) const { return m_value != other.m_value; }
     // INLINE: 0063ae20 ?IsUnset@?$bintOf@GK$0BA@@Netlib@@QBE_NXZ
     // INSTANTIATE: template bool Netlib::bintOf<unsigned short, unsigned long, 16>::IsUnset() const;
     bool IsUnset() const { return m_value == GetUnset(); }
@@ -44,6 +64,8 @@ typedef bintOf<unsigned long, unsigned __int64, 32> IpAddressNumber;   // what t
 // INSTANTIATE: template Netlib::bintOf<unsigned char, unsigned long, 8>::bintOf();
 typedef bintOf<unsigned short, unsigned long, 16>   PortNumber;
 typedef bintOf<unsigned char, unsigned long, 8>     MessageNumber;
+// INLINE: 0063db20 ??9?$bintOf@_K_K$0CA@@Netlib@@QBE_NABV01@@Z
+// INSTANTIATE: template bool Netlib::bintOf<unsigned __int64, unsigned __int64, 32>::operator!=(const Netlib::bintOf<unsigned __int64, unsigned __int64, 32>&) const;
 typedef bintOf<unsigned __int64, unsigned __int64, 32> PacketTime;     // a time in milliseconds, as it stands in a message
 
 // A random number that names something for a while.
@@ -130,6 +152,11 @@ public:
 class UserIndex : public bintOf<unsigned long, unsigned long, 5>, public Moniker
 {
 public:
+    bool operator==(const UserIndex& other) const
+    {
+        const bintOf<unsigned long, unsigned long, 5>* value = &other;
+        return m_value == value->m_value;
+    }
     virtual void BuildText();                                          // 0x004d4070
 };
 

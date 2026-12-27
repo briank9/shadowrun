@@ -11,6 +11,7 @@ class NetDuration
 public:
     // INLINE: 0062fa80 ??0NetDuration@Netlib@@QAE@K@Z
     explicit NetDuration(unsigned long milliseconds) : m_value(milliseconds) {}
+    NetDuration() {}
 
     unsigned long GetMilliseconds() const { return (unsigned long)m_value; }
 
@@ -29,6 +30,8 @@ public:
         m_value = other.m_value;
         return *this;
     }
+    // Only right when the sum is less than 49 days.
+    void Add(const NetTime& other) { *(unsigned long*)&m_value += (unsigned long)other.m_value; }
     void SetNow() { m_value = timeGetTime(); }
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }
@@ -39,9 +42,12 @@ public:
 // INSTANTIATE: Netlib::NetDuration (*g_useTimeDifference)(const Netlib::NetTime&, const Netlib::NetTime&) = &Netlib::operator-;
 inline NetDuration operator-(const NetTime& a, const NetTime& b)
 {
-    return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value);
+    NetDuration d;
+    d.m_value = (a.m_value - b.m_value) & 0xffffffff;
+    return d;
 }
 
+NetTime GetDate();                                                     // 0x0066a3b0  seconds since 1970, not milliseconds
 NetTime GetNow();                                                      // 0x006325a0  since the computer was started
 NetTime GetTimeSinceStartup();                                         // 0x006325c0  with the exact clock, since the library was started
 NetTime GetSessionTime();                                              // 0x00632630  the same on all machines of a session

@@ -14,6 +14,7 @@
 namespace Netlib
 {
 class DyconetHive;
+class DyconetHiveState;
 class Transaction;
 
 typedef bintOf<unsigned __int64, unsigned __int64, 32> TransactionNumber;
@@ -54,8 +55,9 @@ public:
     // INLINE: 004d3360 ??1Transaction@Netlib@@UAE@XZ
     // INLINE: 004d3fc0 ??_GTransaction@Netlib@@UAEPAXI@Z
     virtual ~Transaction() {}
+    void Release() { delete this; }
     virtual void Serialize(Bitstream& stream);                         // 0x00658c30  the number of the kind and that of the change
-    virtual void Apply(DyconetHive* hive) = 0;
+    virtual void Apply(DyconetHiveState* state) = 0;
     // After the change was made.
     // INLINE: 004d3370 ?OnApplied@Transaction@Netlib@@UAEXPAVDyconetHive@2@@Z
     virtual void OnApplied(DyconetHive* hive) {}
@@ -118,7 +120,7 @@ public:
     // INLINE: 006405a0 ??_GInitializeDyconetHiveTransaction@Netlib@@UAEPAXI@Z
     // INLINE: 00640540 ?Serialize@InitializeDyconetHiveTransaction@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream) { Transaction::Serialize(stream); }
-    virtual void Apply(DyconetHive* hive);                             // 0x00659490
+    virtual void Apply(DyconetHiveState* state);                       // 0x00659490
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594a0
 
     // INLINE: 00640560 ??2InitializeDyconetHiveTransaction@Netlib@@SAPAXI@Z
@@ -142,6 +144,9 @@ public:
 
     // INLINE: 006405d0 ?SetSource@DyconetHiveTransaction@Netlib@@QAEXABVNetworkTrunkPortAddress@2@@Z
     void SetSource(const NetworkTrunkPortAddress& source) { m_source = source; }
+
+    // INLINE: 0063cd70 ?GetSource@DyconetHiveTransaction@Netlib@@QBEABVNetworkTrunkPortAddress@2@XZ
+    const NetworkTrunkPortAddress& GetSource() const { return m_source; }
 
     NetworkTrunkPortAddress m_source;                                  // +0x18
 };
@@ -174,9 +179,11 @@ struct ConnectionTransactionKind
 
 struct BandwidthTestState
 {
-    enum Value { kNone = 3 };
+    enum Value { kOff, kReady, kTesting, kNone };
 
     BandwidthTestState() : m_value(kNone) {}
+    BandwidthTestState(Value value) : m_value(value) {}
+    bool operator==(const BandwidthTestState& other) const { return m_value == other.m_value; }
 
     Value m_value;
 };
@@ -192,7 +199,7 @@ public:
     // INLINE: 00640680 ??1DyconetClientTransaction@Netlib@@UAE@XZ
     // INLINE: 00640790 ??_GDyconetClientTransaction@Netlib@@UAEPAXI@Z
     virtual void Serialize(Bitstream& stream);                         // 0x00646a80
-    virtual void Apply(DyconetHive* hive);                             // 0x0065b790
+    virtual void Apply(DyconetHiveState* state);                       // 0x0065b790
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594c0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x006594f0
     // The state of the bandwidth test of a machine.
@@ -212,6 +219,27 @@ public:
     static void* operator new(unsigned size) { return Allocate(size, kMemoryDyconetClientTransaction); }
     // INLINE: 00640770 ??3DyconetClientTransaction@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryDyconetClientTransaction); }
+
+    // INLINE: 0063cd80 ?GetKind@DyconetClientTransaction@Netlib@@QBEABUClientTransactionKind@2@XZ
+    const ClientTransactionKind& GetKind() const { return m_kind; }
+    // INLINE: 0063cd90 ?GetClient@DyconetClientTransaction@Netlib@@QBEABVDyconetConnectionIndex@2@XZ
+    const DyconetConnectionIndex& GetClient() const { return m_client; }
+    // INLINE: 0063cda0 ?GetTime@DyconetClientTransaction@Netlib@@QBEABVNetTime@2@XZ
+    const NetTime& GetTime() const { return m_time; }
+    // INLINE: 0063cdb0 ?GetNumTests@DyconetClientTransaction@Netlib@@QBEKXZ
+    unsigned long GetNumTests() const { return m_numTests; }
+    // INLINE: 0063cdc0 ?GetEstimate@DyconetClientTransaction@Netlib@@QBEKXZ
+    unsigned long GetEstimate() const { return m_estimate; }
+    // INLINE: 0063cdd0 ?GetConnectivity@DyconetClientTransaction@Netlib@@QBEKXZ
+    unsigned long GetConnectivity() const { return m_connectivity; }
+    // INLINE: 0063cde0 ?GetBandwidth@DyconetClientTransaction@Netlib@@QBE?AV?$bintOf@_K_K$0CA@@2@XZ
+    PacketTime GetBandwidth() const { return m_bandwidth; }
+    // INLINE: 0063ce00 ?GetLatency@DyconetClientTransaction@Netlib@@QBE?AV?$bintOf@_K_K$0CA@@2@XZ
+    PacketTime GetLatency() const { return m_latency; }
+    // INLINE: 0063ce20 ?GetNatType@DyconetClientTransaction@Netlib@@QBEABUClientNatType@2@XZ
+    const ClientNatType& GetNatType() const { return m_natType; }
+    // INLINE: 0063ce30 ?GetReliability@DyconetClientTransaction@Netlib@@QBEMXZ
+    float GetReliability() const { return m_reliability; }
 
     ClientTransactionKind  m_kind;                                     // +0xd0
     DyconetConnectionIndex m_client;                                   // +0xd4
@@ -239,7 +267,7 @@ public:
     // INLINE: 006408e0 ??1DyconetConnectionTransaction@Netlib@@UAE@XZ
     // INLINE: 00640a30 ??_GDyconetConnectionTransaction@Netlib@@UAEPAXI@Z
     virtual void Serialize(Bitstream& stream);                         // 0x00646e20
-    virtual void Apply(DyconetHive* hive);                             // 0x0065b780
+    virtual void Apply(DyconetHiveState* state);                       // 0x0065b780
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594b0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x006594e0
 
@@ -319,7 +347,7 @@ public:
     UserTransaction() : DyconetHiveTransaction(Class::Get()), m_natKind((NatKind)4), m_name(UserName::kEmpty) {}
     // INLINE: 004d4d80 ??_GUserTransaction@Netlib@@UAEPAXI@Z
     virtual void Serialize(Bitstream& stream);
-    virtual void Apply(DyconetHive* hive);                             // 0x0065b7a0
+    virtual void Apply(DyconetHiveState* state);                       // 0x0065b7a0
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594d0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x00659500
 
@@ -345,6 +373,13 @@ public:
     static void* operator new(unsigned size) { return Allocate(size, kMemoryUserTransaction); }
     // INLINE: 004d4010 ??3UserTransaction@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryUserTransaction); }
+
+    // INLINE: 0063ce80 ?GetKind@UserTransaction@Netlib@@QBEABUUserTransactionKind@2@XZ
+    const UserTransactionKind& GetKind() const { return m_kind; }
+    // INLINE: 0063ce90 ?GetUser@UserTransaction@Netlib@@QBEABVUserIdentifier@2@XZ
+    const UserIdentifier& GetUser() const { return m_user; }
+    // INLINE: 0063cea0 ?GetClient@UserTransaction@Netlib@@QBEABVDyconetConnectionIndex@2@XZ
+    const DyconetConnectionIndex& GetClient() const { return m_client; }
 
     UserTransactionKind    m_kind;                                     // +0xd0
     UserIdentifier         m_user;                                     // +0xd8

@@ -34,19 +34,25 @@
 | `source/UserManager.cpp` | 16 (network library: the players who are signed in on this machine; from here on the names of the files are ours) | all match; left out: 0x00630400, 0x00630c70 |
 | `source/Nonce.cpp` | 1 (`Nonce::Randomize`, in a file of its own because the exe calls it where cl would inline it) | matches |
 | `source/UserManagerSignIn.cpp` | 1 (`UserManager::UpdateSignIn`, in a file of its own because cl packs its locals tighter next to the functions that it calls) | matches |
-| `source/NetworkManager.cpp` | 28 (class `NetworkManager`: start and end of the network library, connections, keep alive, packets) | all match; left out: 0x00631360 |
+| `source/NetworkManager.cpp` | 30 (class `NetworkManager`: start and end of the network library, connections, keep alive, packets) | all match; left out: 0x00631360 |
 | `source/LiveLibrary.cpp` | 9 (class `LiveLibrary`: start and end of Games for Windows - LIVE) | all match |
 | `source/NetLog.cpp` | 26 (class `Logger` and the categories of the log) | all match |
 | `source/NetMemory.cpp` | 4 (copying, filling and comparing memory) | all match |
 | `source/NotificationManager.cpp`, `source/NetList.cpp` | 22 (class `NotificationManager`: hands out the notices of LIVE; the larger functions of all lists) | all match; left out: 0x006370c0 |
 | `source/GameSession.cpp` | 38 (class `GameSession`: a match at LIVE: creating, joining, starting and ending it, its players) | all match; left out: 0x00636250 |
 | `source/LiveConnection.cpp`, `source/LiveConnectionUser.cpp` | 18 (class `LiveConnection`: the state of the connection to LIVE, invitations, what friends see of a player) | all match |
-| `source/KeyPairs.cpp` | 23 (class `KeyPairs`: the keys of the sessions, the map that holds them, and a pair of keys in a message) | all match; left out: 0x0063a0a0, 0x0063a4c0, 0x0063a8c0 |
+| `source/KeyPairs.cpp` | 25 (class `KeyPairs`: the keys of the sessions, the map that holds them, and a pair of keys in a message) | all match; left out: 0x0063a8c0 (two stack places swapped) |
 | `source/NetworkAddress.cpp` | 8 (the addresses of machines as texts and in messages) | all match; left out: 0x0063ad70 (nobody can place it) |
 | headers of these four files | 143 more inline functions | all match |
 | `source/LocalUser.cpp` | 9 (class `LocalUser`: a player at this machine: his place, his name and what LIVE is told about him) | all match |
 | `source/DyconetMessages.cpp` | 5 (signing up the 21 kinds of messages and 4 kinds of changes between the machines of a session, and reading and writing the large ones). In the exe this is the first part of the source file of `DyconetConnection`, the name of the file is ours | all match; left out: about 300 functions of `DyconetConnection` and its helpers in the same range, they belong to the next files |
 | headers of `LocalUser.cpp` and `DyconetMessages.cpp` | 479 more inline functions, most of them of the messages (`DyconetMessages.h`, `ReplicationMessages.h`), the changes (`NetTransaction.h`) and their templates | all match; left out: 0x004d4cd0 (the exe calls where cl inlines), 0x0063cf20, 0x0063cf40 (nobody can place them) |
+| `source/DyconetConnection.cpp` | 66 (class `DyconetConnection`: the connection to the other machines of a match or a party: joining, leaving, the clock of the session, handing messages to the right place, who passes voices on). In the exe all `Dyconet*.cpp` files are one large file, the names of the files are ours | all match; left out: 0x00641d70 (two registers the other way round) |
+| `source/DyconetMembership.cpp` | 20 (what the authority does for the others: places, joining, leaving, boots, the best next authority, the changes that others ask for) | all match; left out: 0x0064a9e0 |
+| `source/DyconetBandwidth.cpp` | 5 (how much the authority sends, and the test of it) | all match; left out: 0x0064b600, 0x0064f5d0 |
+| `source/DyconetMigration.cpp` | 9 (the authority changes to another machine) | all match |
+| `source/DyconetUpdate.cpp` | 1 (`Update`, 6,181 bytes: what the connection does each time) | matches |
+| `source/DyconetHive.cpp` | 34 (hands messages to the connection they are for, list of the connections, lists of changes) | all match; left out: 0x00646030 (order of two instructions) |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 | `source/Stream.cpp` | 35 (classes `IO::Stream` and `IO::DynamicStream`: bytes, single bits, packed numbers, lines of text) | all match; left out: 0x0048fe10 |
 | `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
@@ -193,6 +199,14 @@
 - Vectors of `Action*` and of `Condition*` give the same code. Which copy belongs to which cannot be seen, so these copies are left out.
 - A `Vec3` without a written copy constructor would fit the vectors of `Place`, but it breaks `CharacterPhantomGlue.cpp` and others.
 - The bytes do not show a wrong global variable. `verify_copy.sh` does ("across files", "two names"): `Condition_OnScreen::WatchObject` used `g_gameHeapReference` where the exe takes `g_gameHeap`; a plain `new` is right.
+- The log macro's `static` pointer is `volatile`: cl then keeps dead stores of stack temporaries in the functions with log lines. It made `NETLIB_LOG_TO` unnecessary and solved many functions at once.
+- Whether cl can see the body of a function matters even when it calls it. `SetState` visible: `HandleJoinResponse` 98.7% to 100%. `Hive::DiscardTransactions` visible: the end of `Update`. The body of the list's `PushBack` visible (`NetListCode.h`): `Initialize` 99.8% to 100%. Such functions stand in `DyconetConnectionInline.h`; files that must not see them include `DyconetConnection.h` only.
+- Time difference: `(a.m_value - b.m_value) & 0xffffffff` with a named result. The difference of the two low halves gives the same bytes in small functions but other registers in large ones (`Update` 62% to 96%).
+- `GetTimeInState()` as a call that cl inlines, with the time given by value, is not the same as writing the difference out.
+- The order in which a small object is filled shows in the exe: `PortAddress address; address.m_address = ...; address.m_port = ...;` and the other way round and the constructor are three different codes, all three are in `Update`.
+- A named local object instead of an unnamed one in an assignment changes its place on the stack (`GetMacAddress` 98.8% to 100%).
+- A loop whose body ends in `return false` after two `continue`s is not turned around; a function that returns `double` compares with 8-byte constants.
+- A member function template with a member pointer (`Forward<Message, &DyconetConnection::HandleX>`) gives the 29-byte helpers that nobody calls.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

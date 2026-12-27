@@ -177,6 +177,28 @@ public:
     void SetTestData(const Bitstream* data);
     void SetTestsEnabled(bool isEnabled);
 
+    // INLINE: 0063c4a0 ?HasLastPlayer@GameSession@Netlib@@QBE_NXZ
+    bool HasLastPlayer() const { return m_hasLastPlayer; }
+    // INLINE: 0063c4b0 ?WasLastPlayerAdded@GameSession@Netlib@@QBE_NXZ
+    bool WasLastPlayerAdded() const { return m_wasLastPlayerAdded; }
+    // INLINE: 0063c4c0 ?SetHasLastPlayer@GameSession@Netlib@@QAEX_N@Z
+    void SetHasLastPlayer(bool hasLastPlayer) { m_hasLastPlayer = hasLastPlayer; }
+    const UserIdentifier& GetLastPlayer() const { return m_lastPlayer; }
+    // INLINE: 0063c4d0 ?IsMigrating@GameSession@Netlib@@QBEHXZ
+    int IsMigrating() const { return m_migrateSoon || m_migrateTask.IsActive(); }
+    // INLINE: 0063c4f0 ?CloseSoon@GameSession@Netlib@@QAEXXZ
+    void CloseSoon() { m_closeSoon = true; }
+    // INLINE: 0063c500 ?IsCreated@GameSession@Netlib@@QBE_NXZ
+    bool IsCreated() const { return m_isCreated; }
+    // INLINE: 0063c510 ?HasFailed@GameSession@Netlib@@QBE_NXZ
+    bool HasFailed() const { return m_hasFailed; }
+    // INLINE: 0063c520 ?GetKey@GameSession@Netlib@@QBEABVKeyPair@2@XZ
+    const KeyPair& GetKey() const { return m_key; }
+    // INLINE: 0063c530 ?GetHostUser@GameSession@Netlib@@QBEABVUserIdentifier@2@XZ
+    const UserIdentifier& GetHostUser() const { return m_hostUser; }
+    // INLINE: 0063c540 ?GetFlags@GameSession@Netlib@@QBEKXZ
+    unsigned long GetFlags() const { return m_flags; }
+
 private:
     // Flags of LIVE; what they stand for is a guess.
     enum { kNoInvitations = 0x100, kNoJoining = 0x200 };

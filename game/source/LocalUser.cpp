@@ -15,8 +15,6 @@ int GetContextId(int context);                                         // 0x0077
 
 namespace Netlib
 {
-extern LogSource* g_userCreatedLog;                                    // 0x0153cde0
-extern LogSource* g_skillNotReadLog;                                   // 0x0153ce8c
 
 // FUNCTION: 0063b2b0 ?SetProperty@LocalUser@Netlib@@QAEXHK@Z
 void LocalUser::SetProperty(int property, unsigned long value)
@@ -43,7 +41,7 @@ LocalUser::LocalUser(const LocalUserIndex& index, const UserIdentifier& user, co
     : m_user(user), m_name(name), m_index(index), m_skillTable(skillTable)
 {
     s_users[index.GetValue()] = this;
-    NETLIB_LOG_TO(g_userCreatedLog, 1, "local-user", (source, "created %s %s %S", m_index.GetText(), m_user.GetText(), name.m_text))
+    NETLIB_LOG(1, "local-user", (source, "created %s %s %S", m_index.GetText(), m_user.GetText(), name.m_text))
     for (int i = 0; i < kNumProperties; ++i)
         m_properties[i].Set(i, GetPropertyId(i), GetPropertyStartValue(i));
     m_hasNewProperties = true;
@@ -157,7 +155,7 @@ void LocalUser::Update()
             {
                 m_skillTask.Reset();
                 Memory::Get()->Free(m_statistics, kMemoryUserStatistics);
-                NETLIB_LOG_TO(g_skillNotReadLog, 1, "local-user", (source, "unable to read local user skill, XUserReadStats returned 0x%x", result))
+                NETLIB_LOG(1, "local-user", (source, "unable to read local user skill, XUserReadStats returned 0x%x", result))
             }
         }
     }

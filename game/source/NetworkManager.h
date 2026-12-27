@@ -49,6 +49,8 @@ private:
 class Trunk
 {
 public:
+    enum { kGame = 0 };
+
     Trunk();                                                           // 0x006671a0
     ~Trunk();                                                          // 0x00667020
     // INLINE: 00630e60 ?Init@Trunk@Netlib@@QAEXHPAVSprocket@2@@Z
@@ -59,13 +61,20 @@ public:
     }
     // INLINE: 00630e70 ?IsOpen@Trunk@Netlib@@QBE_NXZ
     bool IsOpen() const { return m_isOpen; }
+    const TrunkIndex& GetNumber() const { return m_number; }
+    const PortNumber& GetPort() const { return m_port; }
+    // INLINE: 0063ed40 ?GetKindText@Trunk@Netlib@@QBEPBDXZ
+    const char* GetKindText() const { return m_number.m_value == kGame ? "game" : "party"; }
     void SendPackets();                                                // 0x00667280
     static void ReadPacket(Packet* packet);                            // 0x00667610
+    void SetConnection(DyconetConnection* connection);                 // 0x00667200
+    void Close();                                                      // 0x00667220
 
 private:
     Sprocket* m_sprocket;                                              // +0x00000
-    int       m_number;                                                // +0x00004
-    int       m_unknown00008[(0xab010 - 8) / 4];                       // +0x00008
+    TrunkIndex m_number;                                               // +0x00004
+    PortNumber m_port;                                                 // +0x00008
+    int       m_unknown0000C[(0xab010 - 12) / 4];                      // +0x0000c
     bool      m_isOpen;                                                // +0xab010
     int       m_unknownAB014[3];                                       // +0xab014
 };
@@ -99,8 +108,9 @@ public:
 
     NetworkAddress& GetLocalAddress();
     const MacAddress& GetMacAddress();                                 // 0x00631360
-    // INLINE: 00631000 ?GetPlatformKind@NetworkManager@Netlib@@SAAAUPlatformKind@2@XZ
-    static PlatformKind& GetPlatformKind() { return s_instance.m_platformKind; }
+    // INLINE: 0063ed60 ?GetTrunk@NetworkManager@Netlib@@QAEAAVTrunk@2@ABH@Z
+    Trunk& GetTrunk(const int& number) { return m_trunks[number]; }
+    static PlatformKind& GetPlatformKind();
     // 0 in the local network, 1 at LIVE, 3 alone.
     bool CanStartSession(const int& kind);
 

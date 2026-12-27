@@ -6,12 +6,16 @@
 #include "Bitstream.h"
 #include "KeyPair.h"
 #include "NetMemory.h"
+#include "NetSearchList.h"
 #include "NetTime.h"
 
 namespace Netlib
 {
+class DyconetConnection;
 class Sprocket;
 class AbstractMessageClass;
+class MessengerMessage;
+class PortAddress;
 
 class Packet : public Bitstream {};
 
@@ -59,23 +63,8 @@ private:
     int m_unknown00[8];
 };
 
-// A connection to the other machines of a match or a party.
-class DyconetConnection
-{
-public:
-    bool IsJoined() const { return m_state == kJoined; }
-    NetTime GetSessionTime() const;                                    // 0x00641480
-    void SendKeepAlive(unsigned long milliseconds);                    // 0x0064da90
-
-private:
-    enum { kJoined = 7 };
-
-    int m_unknown00[26];                                               // +0x00
-    int m_state;                                                       // +0x68
-};
-
 // All connections of this machine.
-class DyconetMemberCollection
+class DyconetMemberCollection : public SearchList<DyconetConnection*>
 {
 public:
     DyconetMemberCollection();                                         // 0x0064df90
@@ -83,6 +72,8 @@ public:
     // INSTANTIATE: void DeleteDyconetMemberCollection(Netlib::DyconetMemberCollection* object) { delete object; }
     ~DyconetMemberCollection();                                        // 0x0064dfb0
     void Update();                                                     // 0x00647050
+    // The one with those keys, unless this machine has left it. 0 when there is none.
+    DyconetConnection* FindSession(const KeyPart<8>& session);         // 0x00646fd0
     // INLINE: 00630eb0 ?Get@DyconetMemberCollection@Netlib@@SAPAV12@XZ
     static DyconetMemberCollection* Get() { return s_instance; }
 
@@ -94,8 +85,6 @@ public:
 private:
     // The constructor stores the object here.
     static DyconetMemberCollection* s_instance;                        // 0x0153ceb4
-
-    int m_unknown00[7];
 };
 
 // Takes messages out of packets and lets them act.
@@ -105,6 +94,7 @@ public:
     void Init(Sprocket* directed, Sprocket* broadcast);                // 0x0065f670
     void Clear();                                                      // 0x0065f4b0
     void ReadPacket(Packet* packet);                                   // 0x0065f690
+    bool Send(MessengerMessage& message, const PortAddress& address);  // 0x0065fc30
     // INLINE: 00630e50 ?Get@Messenger@Netlib@@SAAAV12@XZ
     static Messenger& Get() { return s_instance; }
 
@@ -114,6 +104,13 @@ private:
     int m_unknown00[4];
 };
 
+struct BandwidthResults
+{
+    NetTime GetBestTime() const;                                       // 0x0065f090
+
+    unsigned m_numResults;                                             // +0x00
+};
+
 // The host lets one machine after the other test how much it can send.
 class BandwidthTester
 {
@@ -121,11 +118,20 @@ public:
     void OnPortsOpen();                                                // 0x0065ee30  empty
     void OnPortsClosed();                                              // 0x0065ee40  empty
     void Service();                                                    // 0x0065f100
+    void AddResult(unsigned good, unsigned bad);                       // 0x0065f320  in bits per second
+    unsigned long GetEstimate() const;                                 // 0x0065ee60  the middle one of the results
+    // INLINE: 0063cbc0 ?GetBestTime@BandwidthTester@Netlib@@QBE?AVNetTime@2@XZ
+    NetTime GetBestTime() const { return m_results.GetBestTime(); }
+    // INLINE: 0063cbe0 ?GetNumResults@BandwidthTester@Netlib@@QBEIXZ
+    unsigned GetNumResults() const { return m_results.m_numResults; }
     // INLINE: 00630e40 ?Get@BandwidthTester@Netlib@@SAAAV12@XZ
     static BandwidthTester& Get() { return s_instance; }
 
 private:
     static BandwidthTester s_instance;                                 // 0x0153df20
+
+    int              m_unknown00[2];                                   // +0x00
+    BandwidthResults m_results;                                        // +0x08
 };
 
 // The files of the users on LIVE.
@@ -156,16 +162,32 @@ private:
     static MachineStorage s_instance;                                  // 0x010fc768
 };
 
+// How well a bandwidth has worked.
+struct BandwidthReport
+{
+    NetTime  m_date;                                                   // +0x00
+    unsigned m_bandwidth;                                              // +0x08  in bits per second
+    bool     m_isSuccess;                                              // +0x0c
+};
+
 // The results of earlier bandwidth tests.
 class BandwidthHistory
 {
 public:
     void Update();                                                     // 0x006622e0
+    // INLINE: 0063ceb0 ?IsEnabled@BandwidthHistory@Netlib@@QBE_NXZ
+    bool IsEnabled() const { return m_isEnabled; }
+    unsigned GetTarget() const;                                        // 0x00661b20  in bits per second
+    unsigned GetNextTarget() const;                                    // 0x00661b30
+    bool IsNextTargetSafe() const;                                     // 0x00661ea0
+    void AddReport(const BandwidthReport& report);                     // 0x00662330
     // INLINE: 00630ef0 ?Get@BandwidthHistory@Netlib@@SAAAV12@XZ
     static BandwidthHistory& Get() { return s_instance; }
 
 private:
     static BandwidthHistory s_instance;                                // 0x0153e260
+
+    bool m_isEnabled;                                                  // +0x00
 };
 
 // The notes about matches that this machine has hosted.
@@ -216,6 +238,7 @@ private:
 class StatisticsWriter
 {
 public:
+    void Update();                                                     // 0x006681e0  asks LIVE for the skill of the players
     void Start(void* session);                                         // 0x00667dc0
     void Finish();                                                     // 0x00668740
     bool IsIdle() const;                                               // 0x00667f10

@@ -16,7 +16,6 @@
 namespace Netlib
 {
 // Inside the function like all others in the exe; as a static variable it changes one register.
-extern LogSource* g_signInLog;                                         // 0x01279fec
 
 // Compares the users of Windows with those noted here.
 // FUNCTION: 00630900 ?UpdateSignIn@UserManager@Netlib@@QAEXXZ
@@ -59,7 +58,7 @@ void UserManager::UpdateSignIn()
                 mbstowcs_s(&converted, wideName, UserName::kSize, name, length + 1);
                 wideName[length] = 0;
                 UserName userName(wideName);
-                NETLIB_LOG_TO(g_signInLog, 1, "network:status",
+                NETLIB_LOG(1, "network:status",
                               (source, "signing in user index=%d, identifier=%s, gamertag=%S", i, user.GetText(), userName.m_text))
                 SignIn(signedIn = i, state, user, userName, false);
             }

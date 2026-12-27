@@ -40,6 +40,7 @@ public:
     Map() : m_first(0, &m_last), m_last(&m_first, 0), m_size(0) {}
     ~Map() { Clear(); }
 
+    unsigned GetSize() const { return m_size; }
     Iterator Begin() { return Iterator(m_first.m_next); }
     Iterator End() { return Iterator(&m_last); }
     Iterator Erase(Iterator where)

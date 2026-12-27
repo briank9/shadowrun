@@ -1,14 +1,16 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // NetworkManager.cpp - the name is ours, the exe does not give the original one away.
 // Starts, serves and ends the network library, and owns its two ports.
-// Not here: GetMacAddress (0x00631360); the place of one variable on the stack is still wrong.
 // The functions are at 0x00630d00-0x00632f80 in the exe; up to 0x00630f3f they are inline functions of the headers.
 #include <stdlib.h>
 #include <string.h>
 #include "KeyPairs.h"
+#include "DyconetConnection.h"
 #include "NetworkManager.h"
 #include "LiveConnection.h"
 #include "NetLog.h"
+#include "NetListInline.h"
+#include "NetSearchListInline.h"
 #include "NetServices.h"
 #include "UserManager.h"
 
@@ -34,8 +36,6 @@ extern TimedLock     g_networkLock;                                    // 0x0127
 extern __int64       g_startCounter;                                   // 0x01279ff0
 extern PortNumber    g_defaultPort;                                    // 0x010f55f8
 // Inside the function like all others in the exe; as static variables they change two registers.
-extern LogSource*    g_serviceLog;                                     // 0x0153b368
-extern LogSource*    g_keepAliveLog;                                   // 0x0153b354
 extern MessageNumber g_trunkMessage;                                   // 0x010f5600  the first byte of a packet for a trunk
 
 // FUNCTION: 00630f40 ??1NetworkManager@Netlib@@QAE@XZ
@@ -52,6 +52,12 @@ void NetworkManager::ShutdownLibraries()
     g_liveLibrary.Stop();
     m_machineName.Clear();
     m_isStarted = false;
+}
+
+// FUNCTION: 00631000 ?GetPlatformKind@NetworkManager@Netlib@@SAAAUPlatformKind@2@XZ
+PlatformKind& NetworkManager::GetPlatformKind()
+{
+    return s_instance.m_platformKind;
 }
 
 // FUNCTION: 00631010 ?GetLocalAddress@NetworkManager@Netlib@@QAEAAVNetworkAddress@2@XZ
@@ -77,6 +83,28 @@ NetworkAddress& NetworkManager::GetLocalAddress()
         }
     }
     return m_localAddress;
+}
+
+// FUNCTION: 00631360 ?GetMacAddress@NetworkManager@Netlib@@QAEABVMacAddress@2@XZ
+const MacAddress& NetworkManager::GetMacAddress()
+{
+    if (m_macAddress.IsUnset())
+    {
+        NETLIB_LOG(1, "network:status", (source, "aquiring local network address..."))
+        LiveAddress address;
+        if (XNetGetTitleXnAddr(&address) != 0)
+        {
+            MacAddress macAddress(6, address.m_macAddress);
+            m_macAddress = macAddress;
+        }
+        if (!m_macAddress.IsUnset())
+        {
+            String text;
+            m_macAddress.AppendTo(text);
+            NETLIB_LOG(1, "network:status", (source, "local mac address= %s", text.GetText()))
+        }
+    }
+    return m_macAddress;
 }
 
 // FUNCTION: 00631550 ?LockNetwork@Netlib@@YAXXZ
@@ -531,7 +559,7 @@ void NetworkManager::Service()
         NetDuration time = now - last;
         if (time.GetMilliseconds() > kTooLong)
         {
-            NETLIB_LOG_TO(g_serviceLog, 2, "network:status", (source, "network service interval has been too long (%d ms)", time.GetMilliseconds()))
+            NETLIB_LOG(2, "network:status", (source, "network service interval has been too long (%d ms)", time.GetMilliseconds()))
             NetTime start = m_keepAlive.m_start;
             bool isWaiting = false;
             if (!start.IsUnset())
@@ -540,7 +568,7 @@ void NetworkManager::Service()
                 isWaiting = waited.GetMilliseconds() < m_keepAlive.m_time && m_keepAlive.m_time - waited.GetMilliseconds() != 0;
             }
             if (!isWaiting)
-                NETLIB_LOG_TO(g_keepAliveLog, 2, "network:status", (source, "went too long (%ums) without a service and without an active keep alive", time))
+                NETLIB_LOG(2, "network:status", (source, "went too long (%ums) without a service and without an active keep alive", time))
         }
     }
     m_lastService = now;

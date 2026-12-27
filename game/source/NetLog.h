@@ -99,25 +99,21 @@ private:
 }
 
 // Writes a line. The source is made when the line is written for the first time.
+// The pointer is volatile, because another thread can reach the same line at the same time and set it first; it is read again under the
+// lock for that reason. It also makes cl keep variables that nobody reads in the functions around the log lines.
 #define NETLIB_LOG(level, category, arguments)                         \
     {                                                                  \
-        static Netlib::LogSource* s_source;                            \
-        NETLIB_LOG_TO(s_source, level, category, arguments)            \
-    }
-
-// The same with a pointer from outside.
-#define NETLIB_LOG_TO(pointer, level, category, arguments)             \
-    {                                                                  \
-        Netlib::LogSource* source = pointer;                           \
+        static Netlib::LogSource* volatile s_source;                   \
+        Netlib::LogSource* source = s_source;                          \
         if (!source)                                                   \
         {                                                              \
             Netlib::Logger::Get()->Lock();                             \
-            source = pointer;                                          \
+            source = s_source;                                         \
             if (!source)                                               \
             {                                                          \
                 static Netlib::LogSource s_theSource(level, category); \
                 source = &s_theSource;                                 \
-                pointer = source;                                      \
+                s_source = source;                                     \
             }                                                          \
             Netlib::Logger::Get()->Unlock();                           \
         }                                                              \
