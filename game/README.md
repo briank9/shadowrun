@@ -52,7 +52,7 @@
 | `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
 | `source/BufferedFile.cpp` | 11 (class `IO::BufferedFile`) | all match |
 | `source/ClientUser.cpp` | 26 (class `IO::ClientUser`: answers and questions of Source Depot) | all match |
-| `source/Thread.cpp` | 8 (class `Generic::Thread`) | all match; left out: 0x0047ab40 (needs a `volatile` stop flag) |
+| `source/Thread.cpp` | 9 (class `Generic::Thread`) | all match |
 | headers of these five files | 58 more inline functions | all match |
 
 **Rules**
@@ -118,6 +118,7 @@
 - `value.m_value` and `value.GetValue()` as arguments of the log can give different places on the stack.
 - When many functions are 100% but only differ in addresses, compare the addresses too: all functions of one template class must use the same `s_instance`, and every virtual function must stand in the vtable of its class.
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
+- `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.
 - `static` for a pointer changes the order of loads and stores: cl knows that nobody else has its address. If a store comes too late or a load too early, try the variable without `static` (0x0048d0b0, 0x0048d430).

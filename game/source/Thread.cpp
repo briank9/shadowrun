@@ -67,6 +67,25 @@ unsigned long __stdcall Thread::Main(void* argument)
 // FUNCTION: 0047ab30 ?Run@Thread@Generic@@UAEHXZ
 int Thread::Run() { return 0; }
 
+// For the first thread, which runs already: it also makes the list of the threads.
+// FUNCTION: 0047ab40 ??0Thread@Generic@@QAE@PBDK@Z
+Thread::Thread(const char* name, unsigned long id)
+{
+    m_handle = 0;
+    m_id = id;
+    m_mustStop = 0;
+    m_unknown08 = 0;
+    m_name = name;
+    m_isInList = true;
+    g_threadLock = new (g_lockHeapReference) Lock;
+    g_numThreads = 1;
+    g_threadSlot = TlsAlloc();
+    TlsSetValue(g_threadSlot, this);
+    g_threads[0] = this;
+    m_handle = OpenThread(2, 0, id);
+    SetThreadName(id, name);
+}
+
 // FUNCTION: 0047ac30 ?Start@Thread@Generic@@QAEPAXKHHP6GKPAX@Z@Z
 void* Thread::Start(unsigned long processor, int priority, int isBoostDisabled, Function function)
 {
