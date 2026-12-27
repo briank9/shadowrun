@@ -1,4 +1,4 @@
-// STATUS: 82.2% exact frame, 4 bytes too long, 64 rows differ (100 with stack slots; 36 are jump table data and unnamed addresses); left: x87 operand order (one factor pair of the edge cross product, the B direction and B vertex transform, last normalize), scratch registers at two places near the end
+// STATUS: 82.2% exact frame, 4 bytes too long, 64 rows differ (84 with stack slots; 36 are jump table data and unnamed addresses); left: x87 operand order (one factor pair of the edge cross product, the B direction and B vertex transform, last normalize), scratch registers at two places near the end
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest features of two convex shapes (GJK): reduces the current point sets to the nearest vertex, edge or face, asks each shape for a new supporting vertex until nothing changes, and returns the separating normal with the distance in w.
 // NOTE: one copy of every vector helper serves all places. In _setTransformedPos the reference to *this comes after the three component loads; that order gives the registers of the B vertex transform.
@@ -20,8 +20,8 @@ __declspec(align(16)) struct hkVector4 {
     __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v) ;
     __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
     __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline void setCrossDirect(const hkVector4& a, const hkVector4& b) { x = a(1) * b(2) - a(2) * b(1); y = a(2) * b(0) - a(0) * b(2); z = a(0) * b(1) - a(1) * b(0); w = 0.0f; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); x = nx; y = ny; z = nz; w = 0.0f; }
+    __forceinline void setCrossDirect(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); x = nx; y = ny; z = nz; w = 0.0f; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
     __forceinline float lengthSquared3() const { return dot3(*this); }
@@ -29,7 +29,7 @@ __declspec(align(16)) struct hkVector4 {
     __forceinline hkReal lengthInverse3() const { hkReal l2 = x * x + y * y + z * z; return l2 != 0.0f ? hkMath::sqrtInverse(l2) : 0.0f; }
     __forceinline void normalize3() { const hkReal r = lengthInverse3(); x *= r; y *= r; z *= r; w *= r; }
   __forceinline hkVector4() {}
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v(1); z = v(2); w = v(3); }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
@@ -38,25 +38,25 @@ struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
   __forceinline hkMatrix3() {}
   __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
-  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
-  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
-  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+  __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
   hkRotation m_rotation;
   hkVector4 m_translation;
-  inline hkTransform() {}
-  inline const hkRotation& getRotation() const { return m_rotation; }
+  __forceinline hkTransform() {}
+  __forceinline const hkRotation& getRotation() const { return m_rotation; }
   __forceinline hkTransform(const hkTransform& t) {
     const hkVector4 r0 = t.m_rotation.m_col0; const hkVector4 r1 = t.m_rotation.m_col1; const hkVector4 r2 = t.m_rotation.m_col2; const hkVector4 r3 = t.m_translation;
     m_rotation.getColumn(0) = r0; m_rotation.getColumn(1) = r1; m_rotation.getColumn(2) = r2; m_translation = r3;
   }
-  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
-  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
-  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+  __forceinline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  __forceinline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) { hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; hkVector4& d = *this; d.x = t.m_rotation.m_col0.x * v0 + t.m_rotation.m_col1.x * v1 + t.m_rotation.m_col2.x * v2 + t.m_translation.x; d.y = t.m_rotation.m_col0.y * v0 + t.m_rotation.m_col1.y * v1 + t.m_rotation.m_col2.y * v2 + t.m_translation.y; d.z = t.m_rotation.m_col0.z * v0 + t.m_rotation.m_col1.z * v1 + t.m_rotation.m_col2.z * v2 + t.m_translation.z; d.w = 0; }
 __forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);  (*this)(0) = t(0, 0) * v0 + t(1, 0) * v1 + t(2, 0) * v2; (*this)(1) = t(0, 1) * v0 + t(1, 1) * v1 + t(2, 1) * v2; (*this)(2) = t(0, 2) * v0 + t(1, 2) * v1 + t(2, 2) * v2; (*this)(3) = 0; }

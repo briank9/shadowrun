@@ -5457,3 +5457,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - The ring form of 009fd1f0 does not carry over to 009ec730 alone: test such changes in combination.
   - insndiff.py can lose its place in long files and report far too many rows (009ec730: 911 instead of about 154): matched/scratch/lcs.py counts with a true shortest edit script.
 - Wwise rounding, 13 matches (allowed by the maintainer on Dec 27, docs/INLINE_ASM.md): `fld; fsub 0.5; fistp dword` comes only from inline assembly; cl 13.10 writes `fistp qword` in all 57 forms tried and refuses /QIfist with /arch:SSE. Use exactly the helper text in tools/match/asmrule.py. 32 Microsoft runtime functions, linker stubs and data pieces are out of the total: docs/NOT_GAME_CODE.md, do not work on them.
+- 00c1f810 99.4% (exact length, 14 rows with slots, 7 swapped load pairs), 00b09ac0 82.2% (84 rows with slots, was 100); 00507d60 unchanged:
+  - Many x87 operand swaps in a large Havok function: take the member bodies from matched out-of-line siblings of the same class before trying spellings (00c1f810 from 00bdcaa0, 00bdcb90, 00bdcd20, 00bdceb0). It made 00b09ac0 worse: test it.
+  - Only the x row of an add or subtract has its operands swapped: x through `(0)` and the other components by name in the helper (00c1f810).
+  - Order of the `xor` and stores before a loop: compiler-made loop counters are set in the order of their last use in the code, latest first; a counter variable of your own is set before the count test (00507d60).
+  - `fld [w.imp]; fmul [w.inv]` in the n loop: `const hkReal* inv = w.m_maxImpulseInv; f = w.m_fwdImpulse * inv[0];` (00c1f810).

@@ -1,8 +1,8 @@
-// STATUS: 99.3% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 19 of 1735 rows differ, all of them operand orders of x87 loads
+// STATUS: 99.4% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 14 of 1735 rows differ (7 swapped pairs), all of them operand orders of x87 loads
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Applies the friction of the two axles of a vehicle: forward and side impulses, friction circle, slip and skid values
-// NOTE: RTM; the neighbour 00c1f260 needs RTM too. No filler
+// NOTE: RTM; the neighbour 00c1f260 needs RTM too. No filler. The jacobian member bodies follow the matched out-of-line copies 00bdcaa0, 00bdcb90, 00bdcd20 and 00bdceb0
 // NOTE: left: which of two factors or summands is loaded first. That depends only on cl's internal symbol numbers, so on how the small vector helpers are spelled
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -10,48 +10,47 @@
 typedef float hkReal;
 
 struct hkSimdReal {
-    hkReal r;
-    __forceinline hkSimdReal(hkReal f) : r(f) {}
-    __forceinline hkSimdReal(const hkSimdReal& o) : r(o.r) {}
-    __forceinline operator hkReal() const { return r; }
+    hkReal m_real;
+    __forceinline hkSimdReal() {}
+    __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+    __forceinline operator hkReal() const { return m_real; }
 };
 
 struct hkMatrix3;
 
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
-    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    __forceinline hkVector4& operator=(const hkVector4& v) { (*this)(0) = v(0); (*this)(1) = v(1); (*this)(2) = v(2); (*this)(3) = v(3); return *this; }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = b.x * a.x; y = b.y * a.y; z = b.z * a.z; w = b.w * a.w; }
-    __forceinline void setMul4(const hkSimdReal& r, const hkVector4& a) { x = a.x * hkReal(r); y = a.y * hkReal(r); z = a.z * hkReal(r); w = a.w * hkReal(r); }
-    __forceinline void setMul3(const hkVector4& a, const hkVector4& b) { x = b.x * a.x; y = b.y * a.y; z = b.z * a.z; w = b.w * a.w; }
-    __forceinline void setMul3(hkSimdReal s, const hkVector4& b) { x = hkReal(s) * b.x; y = hkReal(s) * b.y; z = hkReal(s) * b.z; }
-    __forceinline void setMul(const hkVector4& a, hkSimdReal r) { x = a.x * hkReal(r); y = a.y * hkReal(r); z = a.z * hkReal(r); w = a.w * hkReal(r); }
-    __forceinline void mul3(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
-    __forceinline void setAdd3(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); }
-    __forceinline void add3(const hkVector4& a) { (*this)(0) = (*this)(0) + a(0); (*this)(1) = (*this)(1) + a(1); (*this)(2) = (*this)(2) + a(2); }
-    __forceinline void sub3(const hkVector4& a) { (*this)(0) = (*this)(0) - a(0); (*this)(1) = (*this)(1) - a(1); (*this)(2) = (*this)(2) - a(2); }
+    __forceinline const hkSimdReal& getSimdAt(int i) const { return (const hkSimdReal&)(&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& b) { const hkReal r = hkReal(s); x = r * b.x; y = r * b.y; z = r * b.z; w = r * b.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+    __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setSub3v(const hkVector4& a, const hkVector4& b) { const hkReal nx = a.x - b.x; const hkReal ny = a.y - b.y; const hkReal nz = a.z - b.z; x = nx; y = ny; z = nz; }
-    __forceinline void setCrossA(const hkVector4& v1, const hkVector4& v2) { const hkReal ax = v1.x; x = v1.y * v2(2) - v1.z * v2(1); y = v1.z * v2(0) - ax * v2(2); z = ax * v2(1) - v1.y * v2(0); w = 0.0f; }
-    __forceinline void setCrossB(const hkVector4& v1, const hkVector4& v2) {  x = v1(1) * v2.z - v1(2) * v2.y; y = v1(2) * v2.x - v2.z * v1(0); z = v1(0) * v2.y - v1(1) * v2.x; w = 0.0f; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) { x = v1(1) * v2(2) - v1(2) * v2(1); y = v1(2) * v2(0) - v1(0) * v2(2); z = v1(0) * v2(1) - v1(1) * v2(0); w = 0.0f; }
     __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
-    __forceinline hkReal horizontalAdd3() const { return (*this)(0) + (*this)(1) + (*this)(2); }
-    __forceinline hkReal horizontalAdd4() const { return x + y + z + w; }
+    __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
+    __forceinline hkSimdReal horizontalAdd4() const { return (*this)(0) + (*this)(1) + (*this)(2) + (*this)(3); }
 };
 
 struct hkMatrix3 {
     hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkVector4& getColumn(int c) const { return (&m_col0)[c]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
 {
-    const hkReal v0 = v.x, v1 = v.y, v2 = v.z; x = v0 * r.m_col0(0) + v1 * r.m_col1(0) + v2 * r.m_col2(0); y = v0 * r.m_col0(1) + v1 * r.m_col1(1) + v2 * r.m_col2(1); z = v0 * r.m_col0(2) + v1 * r.m_col1(2) + v2 * r.m_col2(2); w = 0.0f;
+    const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& t = *this; t(0) = r(0, 0) * v0 + r(0, 1) * v1 + r(0, 2) * v2; t(1) = r(1, 0) * v0 + r(1, 1) * v1 + r(1, 2) * v2; t(2) = r(2, 0) * v0 + r(2, 1) * v1 + r(2, 2) * v2; t(3) = 0.0f;
 }
 
 namespace hkMath {
-    __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
+    __forceinline hkReal fabs(const hkReal r) { return hkReal(::fabs(double(r))); }
     __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
     template <class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
     template <class T> __forceinline T max2(T a, T b) { if (a > b) return a; return b; }
@@ -68,6 +67,8 @@ struct hkpVelocityAccumulator {
     hkVector4 m_invMasses;          // 0x30
     hkVector4 m_pos;                // 0x40
     hkMatrix3 m_coreFromWorldMatrix; // 0x50
+    __forceinline const hkVector4& getCenterOfMassInWorld() const { return m_pos; }
+    __forceinline const hkMatrix3& getCoreFromWorldMatrix() const { return m_coreFromWorldMatrix; }
 };
 
 struct hkpVehicleStepInfo {
@@ -139,27 +140,17 @@ struct hk1Lin2AngJacobian {
 
     __forceinline void setup(const hkVector4& pos, const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b)
     {
-        hkVector4 r0;
-        r0.setSub3v(pos, a.m_pos);
-        hkVector4 r1;
-        r1.setSub3v(pos, b.m_pos);
-        { hkVector4 c; c.setCrossA(r0, dir);
-            if (a.m_matrixIsIdentity) m_angular[0] = c; else m_angular[0]._setMul3(a.m_coreFromWorldMatrix, c); }
-        { hkVector4 c; c.setCrossB(dir, r1);
-            if (b.m_matrixIsIdentity) m_angular[1] = c; else m_angular[1]._setMul3(b.m_coreFromWorldMatrix, c); }
-    }
-
-    __forceinline void setupB(const hkVector4& pos, const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b)
-    {
         m_linear0 = dir;
+        const hkVector4& cA = a.getCenterOfMassInWorld();
         hkVector4 r0;
-        r0.setSub3v(pos, a.m_pos);
+        r0.setSub4(pos, cA);
+        const hkVector4& cB = b.getCenterOfMassInWorld();
         hkVector4 r1;
-        r1.setSub3v(pos, b.m_pos);
-        { hkVector4 c; c.setCrossA(r0, dir);
-            if (a.m_matrixIsIdentity) m_angular[0] = c; else m_angular[0]._setMul3(a.m_coreFromWorldMatrix, c); }
-        { hkVector4 c; c.setCrossB(dir, r1);
-            if (b.m_matrixIsIdentity) m_angular[1] = c; else m_angular[1]._setMul3(b.m_coreFromWorldMatrix, c); }
+        r1.setSub4(pos, cB);
+        { hkVector4 c; c.setCross(r0, dir);
+            if (a.m_matrixIsIdentity) m_angular[0] = c; else m_angular[0]._setMul3(a.getCoreFromWorldMatrix(), c); }
+        { hkVector4 c; c.setCross(dir, r1);
+            if (b.m_matrixIsIdentity) m_angular[1] = c; else m_angular[1]._setMul3(b.getCoreFromWorldMatrix(), c); }
     }
 
     __forceinline void setDiag(hkReal d) { m_angular[1].w = d; m_angular[0].w = 1.0f / d; }
@@ -168,85 +159,67 @@ struct hk1Lin2AngJacobian {
 
     __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
     {
-        const hkVector4& a0 = m_angular[0];
-        const hkVector4& a1 = m_angular[1];
-        hkVector4 d0;
-        d0.setMul3(a0, a0);
-        hkVector4 d1;
-        d1.setMul3(a1, a1);
-        d0.setMul3(d0, a.m_invMasses);
-        d1.setMul3(d1, b.m_invMasses);
-        d0.add3(d1);
-        d0.w = b.m_invMasses.w + a.m_invMasses.w;
-        return d0.horizontalAdd4();
+        const hkVector4& j0 = m_angular[0];
+        const hkVector4& j1 = m_angular[1];
+        hkVector4 a0; a0.setMul4(j0, j0);
+        hkVector4 a1; a1.setMul4(j1, j1);
+        a0.mul4(a.m_invMasses);
+        a1.mul4(b.m_invMasses);
+        a0.add4(a1);
+        a0.w = a.m_invMasses.w + b.m_invMasses.w;
+        return a0.horizontalAdd4();
     }
 
-    __forceinline hkReal getRelativeVelocity(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
+    __forceinline hkSimdReal getRelativeVelocity(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
     {
-        hkVector4 d;
-        d.setSub4(a.m_linearVel, b.m_linearVel);
-        hkVector4 t1;
-        t1.setMul3(a.m_angularVel, m_angular[0]);
-        hkVector4 t2;
-        t2.setMul3(m_angular[1], b.m_angularVel);
-        d.mul3(m_linear0);
-        t1.setAdd3(t1, t2);
-        t1.add3(d);
+        hkVector4 d; d.setSub4(a.m_linearVel, b.m_linearVel);
+        hkVector4 t1; t1.setMul4(a.m_angularVel, m_angular[0]);
+        hkVector4 t2; t2.setMul4(m_angular[1], b.m_angularVel);
+        d.mul4(m_linear0);
+        t1.add4(t2);
+        t1.add4(d);
         return t1.horizontalAdd3();
     }
 
     __forceinline hkReal getNonDiagSameObjects(const hkpVelocityAccumulator& bA, const hkpVelocityAccumulator& bB, const hk1Lin2AngJacobian& o) const
     {
-        hkVector4 lin;
-        lin.setMul3(m_linear0, o.m_linear0);
-        hkVector4 angA;
-        angA.setMul3(m_angular[0], o.m_angular[0]);
-        hkVector4 angB;
-        angB.setMul3(m_angular[1], o.m_angular[1]);
-        const hkSimdReal& mA = bA.m_invMasses.w;
-        const hkSimdReal& mB = bB.m_invMasses.w;
-        hkVector4 tA;
-        tA.setMul3(mA, lin);
-        hkVector4 tB;
-        tB.setMul3(mB, lin);
-        angA.mul3(bA.m_invMasses);
-        angB.mul3(bB.m_invMasses);
-        tA.setAdd3(tB, tA);
-        angA.setAdd3(angB, angA);
-        angA.add3(tA);
-        return angA.horizontalAdd3();
+        hkVector4 lin; lin.setMul4(m_linear0, o.m_linear0);
+        hkVector4 a0; a0.setMul4(m_angular[0], o.m_angular[0]);
+        hkVector4 a1; a1.setMul4(m_angular[1], o.m_angular[1]);
+        const hkSimdReal& mA = bA.m_invMasses.getSimdAt(3);
+        const hkSimdReal& mB = bB.m_invMasses.getSimdAt(3);
+        hkVector4 linA; linA.setMul4(mA, lin);
+        hkVector4 linB; linB.setMul4(mB, lin);
+        a0.mul4(bA.m_invMasses);
+        a1.mul4(bB.m_invMasses);
+        linA.add4(linB);
+        a0.add4(a1);
+        a0.add4(linA);
+        return a0.horizontalAdd3();
     }
 
     __forceinline hkReal getNonDiagDifferentObjects(const hkpVelocityAccumulator& b, const hk1Lin2AngJacobian& o) const
     {
-        hkVector4 lin;
-        lin.setMul3(m_linear0, o.m_linear0);
-        hkVector4 ang;
-        ang.setMul3(m_angular[0], o.m_angular[0]);
-        hkSimdReal m = b.m_invMasses.w;
-        hkVector4 t;
-        t.setMul3(m, lin);
-        ang.mul3(b.m_invMasses);
-        ang.setAdd3(t, ang);
-        return ang.horizontalAdd3();
+        hkVector4 lin; lin.setMul4(m_linear0, o.m_linear0);
+        hkVector4 a0; a0.setMul4(m_angular[0], o.m_angular[0]);
+        hkVector4 linA; linA.setMul4(b.m_invMasses.getSimdAt(3), lin);
+        a0.mul4(b.m_invMasses);
+        a0.add4(linA);
+        return a0.horizontalAdd3();
     }
 
     __forceinline void applyImpulse(hkSimdReal t, hkpVelocityAccumulator& A, hkpVelocityAccumulator& B) const
     {
-        hkVector4 ia;
-        ia.setMul(A.m_invMasses, t);
-        hkVector4 ib;
-        ib.setMul(B.m_invMasses, t);
-        hkVector4 da;
-        da.setMul4(ia.w, m_linear0);
-        hkVector4 db;
-        db.setMul4(ib.w, m_linear0);
-        A.m_linearVel.add3(da);
-        B.m_linearVel.sub3(db);
-        ia.mul3(m_angular[0]);
-        ib.mul3(m_angular[1]);
-        A.m_angularVel.add3(ia);
-        B.m_angularVel.add3(ib);
+        hkVector4 ia; ia.setMul4(t, A.m_invMasses);
+        hkVector4 ib; ib.setMul4(t, B.m_invMasses);
+        hkVector4 da; da.setMul4(ia.getSimdAt(3), m_linear0);
+        hkVector4 db; db.setMul4(ib.getSimdAt(3), m_linear0);
+        A.m_linearVel.add3clobberW(da);
+        B.m_linearVel.sub3clobberW(db);
+        ia.mul4(m_angular[0]);
+        ib.mul4(m_angular[1]);
+        A.m_angularVel.add3clobberW(ia);
+        B.m_angularVel.add3clobberW(ib);
     }
 };
 
@@ -335,19 +308,17 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
             const hkVector4& pos = axle.m_contactPointWs;
             const hkVector4& fwdDir = axle.m_forwardDirWs;
             const hkVector4& normal = axle.m_constraintNormalWs;
-            w.m_fwd.m_linear0 = fwdDir;
             w.m_fwd.setup(pos, fwdDir, chassis, ground);
             {
-                hkReal diag = w.m_fwd.getDiag(chassis, ground) + HK_REAL_EPSILON;
-                w.m_fwd.setDiag(diag);
+                w.m_fwd.setDiag(w.m_fwd.getDiag(chassis, ground) + HK_REAL_EPSILON);
                 w.m_fwdMass = descr.m_axleDescr[i].m_wheelSurfaceInertiaInv + w.m_fwd.diag();
                 w.m_fwdInvMass = 1.0f / w.m_fwdMass;
             }
-            w.m_side.setupB(pos, normal, chassis, ground);
+            w.m_side.setup(pos, normal, chassis, ground);
             {
                 w.m_side.setDiag(w.m_side.getDiag(chassis, ground) + HK_REAL_EPSILON);
-                w.m_sideInvDiag = w.m_side.invDiag();
-                w.m_sideDiag = w.m_side.diag();
+                w.m_sideInvDiag = w.m_side.m_angular[0].w;
+                w.m_sideDiag = w.m_side.m_angular[1].w;
             }
             const hkReal fwdRel = w.m_fwd.getRelativeVelocity(chassisLast, *axle.m_groundObjectAtLastIntegration);
             const hkReal sideRel = w.m_side.getRelativeVelocity(chassisLast, *axle.m_groundObjectAtLastIntegration);
@@ -374,7 +345,7 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
 
     {
         for (int i = 0; i < 2; i++) {
-            hkReal imp = status.m_axis[i].m_delayed_forward_impulse;
+            const hkReal imp = status.m_axis[i].m_delayed_forward_impulse;
             if (imp != 0.0f)
                 work[i].m_fwd.applyImpulse(imp, chassis, *params.m_axleParams[i].m_groundObject);
         }
@@ -473,8 +444,10 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
     }
     hkReal n[2];
     for (int i = 0; i < 2; i++) {
-        hkReal f = work[i].m_fwdImpulse * work[i].m_maxImpulseInv[0];
-        hkReal s = work[i].m_sideImpulse * work[i].m_maxImpulseInv[1];
+        const AxleWork& w = work[i];
+        const hkReal* inv = w.m_maxImpulseInv;
+        hkReal f = w.m_fwdImpulse * inv[0];
+        hkReal s = w.m_sideImpulse * inv[1];
         n[i] = f * f + s * s;
     }
 
@@ -517,8 +490,9 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
     for (int i = 0; i < 2; i++) status.m_axis[i].m_side_force = work[i].m_sideImpulse * stepInfo.m_invDeltaTime;
 
     for (int i = 0; i < 2; i++) {
-        AxleWork& w = work[i];
-        w.m_side.applyImpulse(w.m_sideImpulse, chassis, *params.m_axleParams[i].m_groundObject);
+        const AxleWork& w = work[i];
+        hkpVelocityAccumulator& ground = *params.m_axleParams[i].m_groundObject;
+        w.m_side.applyImpulse(w.m_sideImpulse, chassis, ground);
     }
     }
 }
