@@ -5415,3 +5415,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `fld [p]; fadd local` against the reverse: wrong only when p's number is 0 mod 8; one used named local more or less fixes it (00b69fb0).
   - A product pair whose order and registers disagree: the original keys are equal there; equal keys flip at every sort, and registers follow the sort before the last one (0096c5f0).
   - Tool trap: `len(rows or [0]*9999)` sorts a form with 0 wrong rows last and hides a match. Use `9999 if rows is None else len(rows)`.
+- MATCH 00c1bb70 (1,862 bytes, no filler, SP1); 006ae9b0 33 to 14 rows, all slots right (score 25.7%, one 2-byte load missing); 00508340 unchanged:
+  - Only x87 operand orders wrong: do not climb on rows alone. Tabulate the number shift of each spelling, add up to the target, then search only options with small shifts. Text later in the function can tune the temporaries' numbers too (00c1bb70).
+  - One early temporary short: a used, named const reference to a scalar parameter gives +1 and changes nothing else, `const hkReal& e = eps; det += e*e*e;`. Orders in a run of `add4` calls off by one level: a named reference to the input of the `setMul` before it (00c1bb70).
+  - Temporary handle reloaded after a call and kept in its own slot: look for a leftover `volatile` on an unrelated struct (here the allocator descriptor); it acts as a barrier (006ae9b0).
+  - Unwind code calls the array element's destructor for a temporary: temporary and element are the same class. Same list pointer read twice, count then data: a span object built in the loop, `Span l(p->list->data, p->list->count)` (006ae9b0).

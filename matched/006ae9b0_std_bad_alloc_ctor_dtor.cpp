@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (24.2% by bytes because the frame is 4 bytes too large; 33 wrong rows without stack offsets, was 87) left: the handle value has its own slot next to the handle, the view loop reads list and positions again in the original
+// STATUS: PARTIAL (25.7% by bytes because one 2-byte load is missing; 14 wrong rows, stack offsets included, was 78) left: the view loop loads positions again on every turn in the original (and once before it, unused)
 // DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
 // NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -6,7 +6,7 @@
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* g_heap;     // 0x011e86d8
-struct AllocDesc { void* volatile h; };
+struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;  // 0x011e86e0
 
 __forceinline void* operator new[](unsigned int n, AllocDesc& d) {
@@ -42,7 +42,6 @@ struct ErrorLog {
   ErrorLog() { count = 0; Reset(); }
   void Reset();     // 0x48e5b0
   void Report();    // 0x48e5a0
-  __forceinline bool HasErrors() const { return count > 0; }
   virtual ~ErrorLog() throw() {}
 };
 
@@ -58,54 +57,33 @@ __forceinline TestNode* ResolvePre(HandleEntry* p, unsigned h) {
   if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
 }
-__forceinline TestNode* ResolveQ(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+__forceinline TestNode* ResolveRef(volatile HandleEntry* q, const unsigned& h) {
   TestNode* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  unsigned hh = h; e.obj = o; e.tag = t;
+  unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t;
   if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
 }
 __forceinline TestNode* ResolveMid(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
   if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
 }
-__forceinline TestNode* ResolveD(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  TestNode* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t; unsigned hh = h;
-  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
-  return 0;
-}
-struct TempRef {
-  unsigned h;
-  __forceinline TempRef(TestNode* n) {
-    unsigned v = n ? n->handle : 0;
-    if (n) InterlockedIncrement(&n->rc);
-    h = v;
-  }
-  __forceinline ~TempRef() {
-    TestNode* n = ResolveD(&g_HandleTable[h & 0xffff], h);
-    if (n && InterlockedDecrement(&n->rc) == 0) n->Destroy();
-  }
-};
 struct NodeRef {
   unsigned h;
+  __forceinline NodeRef(TestNode* n) {
+    h = n ? n->handle : 0;
+    if (n) InterlockedIncrement(&n->rc);
+  }
+  ~NodeRef() {                                       // 0x6accc0
+    TestNode* n = ResolveRef(&g_HandleTable[h & 0xffff], h);
+    if (n && InterlockedDecrement(&n->rc) == 0) n->Destroy();
+  }
   NodeRef() throw();                                         // 0x6acdb0
-  ~NodeRef();                                        // 0x6accc0
   void Assign(TestNode* n);                          // 0x47c770
   __forceinline NodeRef& operator=(const NodeRef& rhs) {
     Assign(ResolvePre(&g_HandleTable[rhs.h & 0xffff], rhs.h));
-    return *this;
-  }
-  __forceinline NodeRef& operator=(const TempRef& rhs) {
-    unsigned slot = rhs.h & 0xffff;
-    Assign(ResolveQ(&g_HandleTable[slot], rhs.h));
     return *this;
   }
 };
@@ -130,12 +108,11 @@ template<class T> struct Array {
     capacity = n;
   }
 };
-
 template<class T> struct Vec {
   int count;
   int reserved;
   Array<T> arr;
-  __forceinline int Append(const TempRef& ref) {
+  __forceinline int Append(const NodeRef& ref) {
     int i = count;
     int n = i + 1;
     if (n > reserved) reserved = n;
@@ -160,9 +137,7 @@ struct Matrix {
   void Copy(const Matrix& src);                     // 0x514b80
 };
 struct Params { float time, blend; char data[56]; };
-struct ViewList { Vec3* positions; int count;
-};
-struct Pair { int a, b; };
+struct ViewList { Vec3* positions; int count; };
 struct Context {
   Matrix* transform;
   void* data;
@@ -170,7 +145,7 @@ struct Context {
   Vec3 velocity;
   Params* params;
   float elapsed;
-  Pair pad20[2];
+  int pad20[4];
   int flags;
 };
 #define V4(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3();
@@ -223,10 +198,12 @@ struct Component {
   void SpawnChildren(Context* ctx);
 };
 
-__forceinline float DistanceTo(const ViewList* list, int i, const Vec3& point) {
-  const Vec3* positions = list->positions;
-  return (positions[i] - point).LengthSquared();
-}
+struct PointSpan {
+  const Vec3* points;
+  int count;
+  PointSpan(const Vec3* p, int n) : points(p), count(n) {}
+  const Vec3& operator[](int i) const { return points[i]; }
+};
 // FUNCTION: 006ae9b0
 void Component::SpawnChildren(Context* ctx)
 {
@@ -241,9 +218,9 @@ void Component::SpawnChildren(Context* ctx)
     Event* event = node->event;
     if (event->time > elapsed) break;
     bool visible = false;
-    const ViewList* views = ctx->views;
-    for (int i = 0; i < views->count; ++i) {
-      float d = DistanceTo(views, i, world.position);
+    for (int i = 0; i < ctx->views->count; ++i) {
+      PointSpan viewers(ctx->views->positions, ctx->views->count);
+      float d = (viewers[i] - world.position).LengthSquared();
       float dd = g_distanceOverride >= 0.0f ? g_distanceOverride : d;
       if (dd >= event->minDistSq && dd <= event->maxDistSq) { visible = true; break; }
     }
@@ -263,7 +240,7 @@ void Component::SpawnChildren(Context* ctx)
       log.Report();
       if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
     }
-    children.Append(TempRef((TestNode*)child));
+    children.Append(NodeRef((TestNode*)child));
     child->owner = owner;
     current = Next(current);
     child->local.Copy(event->transform);
@@ -281,7 +258,7 @@ void Component::SpawnChildren(Context* ctx)
     args.views = ctx->views;
     args.velocity = ctx->velocity;
     args.params = &copy;
-    args.elapsed = 0;
+    args.elapsed = 0.0f;
     args.flags = 0;
     child->Start(&args);
   }
