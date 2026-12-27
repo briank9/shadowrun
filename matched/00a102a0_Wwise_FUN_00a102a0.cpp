@@ -1,4 +1,4 @@
-// STATUS: 91.6% filler removed (Dec 23 rule): was 93.0% with a _ReadWriteBarrier in ToneRound. The original rounds the phase step with an inline-asm fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, filter 2/3 operand order, env*sample register roles
+// STATUS: 93.1% exact length (1313 B), with the approved Wwise rounding helper RoundSub (docs/INLINE_ASM.md); no filler. Gain applied as g * (s * e) (mulss straight from memory), ReadTable result and first filter output in named t/t1. Left: filter 1 sum order (x1*b1/x2*b2, y1*a1/y2*a2), filter 3 factor order, Tick in xmm3 instead of xmm1
 // NAME: Wwise::ToneSource::WaveSweepLog
 // DOES: [Audio] Renders the test tone for a table wave with a logarithmic frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a102a0
@@ -61,8 +61,28 @@ struct ToneRamp {
     }
 };
 
-extern const float g_fToneHalf;
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; return *(int*)&t; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 struct ToneSource {
     void* m_vtbl;
@@ -165,19 +185,20 @@ void ToneSource::WaveSweepLog(float* pBuf, unsigned int uFrames) {
             if (bDown) fFreq = sqrtf(fPos) * m_fSweepK + fStart;
             else fFreq = m_fSweepK * (fPos * fPos) + fStart;
             m_fPhaseInc = (fFreq * 512.0f) / m_fOverSampleRate;
-            unsigned int uInt = ToneRound(m_fPhaseInc);
+            unsigned int uInt = RoundSub(m_fPhaseInc);
             float fFracInc = m_fPhaseInc - (float)uInt;
             float s;
             int k = 4;
             do {
-                s = ReadTable(uInt, fFracInc);
-                s = m_Filters[0].Process(s);
-                s = m_Filters[1].Process(s);
-                s = m_Filters[2].Process(s);
+                float t = ReadTable(uInt, fFracInc);
+                ToneBiquad* f = m_Filters;
+                float t1 = f[0].Process(t);
+                s = f[1].Process(t1);
+                s = f[2].Process(s);
             } while (--k);
             float e = ProcessEnv();
-            s *= e;
-            *pBuf++ = s * m_GainRamp.Tick();
+            float g = m_GainRamp.Tick();
+            *pBuf++ = g * (s * e);
             if (++m_uSamplePos >= m_uIterSamples) {
                 m_uSamplePos = 0;
                 m_uEnvStage = 0;

@@ -1,4 +1,4 @@
-// STATUS: 68.2% filler removed (Dec 23 rule): was 88.1% with a _ReadWriteBarrier in ToneRound; now exact length (1206 B) with a named ox1 in Process and kOverSample/1.0f. the original rounds the phase step with an inline-asm fstp/fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, one stack slot, fFracInc + m_fFrac order, filter 1/2 operand order
+// STATUS: 79.9% exact length (1206 B), with the approved Wwise rounding helper RoundSub (docs/INLINE_ASM.md); no filler. Phase step via a named fFreq. Left: fFracInc + m_fFrac operand order in ReadTable (and the xmm0/xmm1 roles that follow from it), filter 1-3 operand order, env*sample registers; all move with the number of locals (one local fewer: 25 instructions differ but 1 byte too long)
 // NAME: Wwise::ToneSource::WaveSweepLin
 // DOES: [Audio] Renders the test tone for a table wave with a linear frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0fde0
@@ -27,11 +27,10 @@ struct ToneBiquad {
     float b0, b1, b2, a1, a2;
     float x1, x2, y1, y2;
     __forceinline float Process(float in) {
-        float ox1 = x1;
-        float fb = b0 * in + b1 * ox1 + b2 * x2;
+        float fb = b0 * in + b1 * x1 + b2 * x2;
         float fa = a1 * y1 + a2 * y2;
         float y = fb - fa;
-        x2 = ox1; x1 = in;
+        x2 = x1; x1 = in;
         y2 = y1; y1 = y;
         return y;
     }
@@ -63,8 +62,28 @@ struct ToneRamp {
     }
 };
 
-extern const float g_fToneHalf;
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; return *(int*)&t; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 struct ToneSource {
     void* m_vtbl;
@@ -157,8 +176,9 @@ void ToneSource::WaveSweepLin(float* pBuf, unsigned int uFrames) {
     if (uFrames != 0) {
         unsigned int n = uFrames;
         do {
-            m_fPhaseInc = (((float)(m_uSamplePos * kOverSample) * m_fSweepK + fStart) * kTableSize) / m_fOverSampleRate;
-            unsigned int uInt = ToneRound(m_fPhaseInc);
+            float fFreq = (float)(m_uSamplePos * kOverSample) * m_fSweepK + fStart;
+            m_fPhaseInc = (fFreq * kTableSize) / m_fOverSampleRate;
+            unsigned int uInt = RoundSub(m_fPhaseInc);
             float fFracInc = m_fPhaseInc - (float)uInt;
             float s;
             int k = kOverSample;
