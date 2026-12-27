@@ -5611,3 +5611,12 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A lea that comes after the stores: naming the row pointer after the stores does not keep it, cl folds it into base + index (00bf5d30, open).
   - `while (a && b) x = 2;` moves the constant return block behind the assignment in cl 13.10, but adds a jmp (009ab6a0, open).
 - Tool: `python3 -I tools/match/nightsearch.py --hours 8 [address ...]` tries natural rewordings of near misses without an agent (`--genes <address>` shows them, `--report` the results). It never changes matched/; read the text in matched/scratch/night/results/ before you install it, a full match is the only proof. Test: of 7 matched functions broken by three rewordings each it brought 4 back to 100% in a minute each.
+- PRs #2761-#2764 (BumJamas2): MATCH 00a0f070 (approved RoundSub), 00a115b0 86.4%, 00ad43a0 52.5 -> 99.0%, 00c0c220 22.5% (instructions 39 -> 74%), 00b44e90 80.0%:
+  - `x = p; p += n;` two bytes too short: `char* old = p; p = addByte(p, n); x = old;` (00ad43a0, everything after it lines up again).
+  - After the real rounding helper is in, drop the forms tuned around the old stand-in and start from the plain code of a matching sister (00a0f070).
+  - Declaring a small struct and assigning it later adds a hidden return temp and grows the frame; initialize it in the declaration (00c0c220: `SchemaType ty = Schema_GetType(p + S); p += S;`).
+  - A named `const T& md = jm->m` on a sub-struct moves the base pointer of cl's strength reduction, `jm->m.m_hi` does not (00c0c220).
+  - A case with an exit of its own: `goto` to a label before the outer loop keeps cl from merging it, but cl may then move the block (00c0c220, 00c11850).
+  - `call _CIsqrt` in the exe: `hkReal(::sqrt(double(x)))`; `::sqrt(float)` picks the float overload (00c11850 only).
+  - Two operands swapped in an inlined transform: bind the parent as `const T&` instead of a pointer, and the other local as a pointer (00b44e90).
+  - A `const unsigned short&` parameter delays the load: `mov cx,[mem]` instead of `movzx` (00b99f33).

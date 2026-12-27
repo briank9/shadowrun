@@ -6,7 +6,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
-| Wwise float to int rounding (`RoundSub`) | 13 listed below, plus 5 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
+| Wwise float to int rounding (`RoundSub`) | 14 listed below, plus 4 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
 Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -159,7 +159,7 @@ static __forceinline int RoundSub(float r)
 #endif
 ```
 
-**Changing the audio later:** the assembly is only there so that the bytes match the exe. Compiled with `/DPLAIN_CPP`, all 13 files are plain C++ without any assembly. The C++ version gives the same result for every float that fits into an int (tested on 2026-12-27 with all 2,650,800,118 of them, normal rounding mode). It also works in 64-bit builds. New files that use `RoundSub` copy both versions as shown here.
+**Changing the audio later:** the assembly is only there so that the bytes match the exe. Compiled with `/DPLAIN_CPP`, all 14 files are plain C++ without any assembly. The C++ version gives the same result for every float that fits into an int (tested on 2026-12-27 with all 2,650,800,118 of them, normal rounding mode). It also works in 64-bit builds. New files that use `RoundSub` copy both versions as shown here.
 
 | Address | Function | Bytes | What it does |
 |---|---|---|---|
@@ -175,6 +175,7 @@ static __forceinline int RoundSub(float r)
 | 00a06520 | `Wwise::Audio_DbToLinearB` | 169 | [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps. |
 | 00a06ef0 | `Wwise_FUN_00a06ef0` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
 | 00a0f050 | `Wwise_FUN_00a0f050` | 19 | [Audio] Rounds a float minus 0.5 to the nearest whole number with the FPU (an out-of-line copy of the rounding helper). |
+| 00a0f070 | `Wwise::ToneSource::SineFixed` | 674 | [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp. |
 | 00a11240 | `Wwise_FUN_00a11240` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
 
-Also allowed since 2026-12-27, not finished yet: 00a0f070, 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). Each one moves into the table above when it matches.
+Also allowed since 2026-12-27, not finished yet: 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). Each one moves into the table above when it matches.
