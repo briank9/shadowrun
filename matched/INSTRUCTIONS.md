@@ -5467,3 +5467,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Normalise sums in the wrong order: `Quat r0 = Normalized(d0); o0 = r0;` (004c4340).
   - `fld [n.z]; fld [a.x]; fmulp` instead of `fld [a.x]; fmul [n.z]`: the larger key is loaded first, and a component read through a temp has its own threshold: trace each component separately (00b13700).
   - All later regions break when a function is split into an inline helper: that can still be the right structure. Check the traced numbers before dropping it (00b13700).
+- 007ad6c0, 004b5ca0, 00c1f810 unchanged (hard_fin128):
+  - `mov ecx,[i]; ror dword ptr [v],cl` with the counter also stored to memory: none of 76 rotate forms in plain C++ gives a rotate in memory, so probably inline assembly in the original (004b5ca0). Not allowed without a decision by the maintainer.
+  - `mov eax,[f]; sar eax,1; add eax,1FC00000h; mov [r],eax` with eax kept free around it: probably an assembly helper as well (007ad6c0, 00889d20). Same rule.
+  - To test such a suspicion, put the same small helper into every place in the exe with that constant, in your own folder. One helper that fits them all says more than one match.
