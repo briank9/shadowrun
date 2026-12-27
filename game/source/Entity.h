@@ -116,6 +116,10 @@ public:
     // The object belongs to a physics glue; the name is a guess.
     // INLINE: 00612640 ?IsInPhysics@Entity@Adept@@QBEIXZ
     unsigned IsInPhysics() const { return (m_flags >> 8) & 1; }
+    // INLINE: 00618690 ?SetInPhysics@Entity@Adept@@QAEXXZ
+    void SetInPhysics() { m_flags |= 0x100; }
+    // INLINE: 006186a0 ?ClearInPhysics@Entity@Adept@@QAEXXZ
+    void ClearInPhysics() { m_flags &= ~0x100; }
     // Whether the world waits for the object to come to rest, 0: no. The names are a guess.
     unsigned GetWaitState() const { return (m_flags >> 24) & 7; }
     // INLINE: 006150a0 ?SetWaitState@Entity@Adept@@QAEXI@Z

@@ -14,8 +14,17 @@ struct HeapReference
 };
 extern void*         g_gameHeap;                                       // 0x011e86d8
 extern void*         g_classDataHeap;                                  // 0x012768f0
+extern void*         g_containerHeap;                                  // 0x011e86e4  for the containers of the C++ library
+extern HeapReference g_glueHeapReference;                              // 0x01279f28  the name says who uses it so far
 extern HeapReference g_gameHeapReference;                              // 0x011e86e0  the same heap, for new
 
 void* operator new[](unsigned int size, HeapReference& heap);          // 0x00402a00  throws when there is no memory
+inline void* operator new(unsigned int size, HeapReference& heap)
+{
+    void* block = Mem_AllocWithTlsHeap(size, heap.m_heap);
+    if (block == 0)
+        throw std::bad_alloc();
+    return block;
+}
 inline void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 inline void operator delete[](void* block) { Mem_FreeOrRelease(block, g_gameHeap); }   // the exe has a copy at 0x00402a60

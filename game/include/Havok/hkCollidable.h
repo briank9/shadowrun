@@ -1,20 +1,55 @@
 // The part of a physics object that takes part in collisions.
 #pragma once
 
+#include "Havok/hkEnum.h"
 #include "Havok/hkRayCast.h"
 #include "Havok/hkReferencedObject.h"
+
+class hkShapeContainer;
 
 class hkShape : public hkReferencedObject
 {
 public:
-    virtual void Vf02();
+    // Some kinds are only groups: a shape can also be treated as one of those (see hkCollisionDispatcher).
+    enum Type
+    {
+        kTypeCollection = 2,                                           // has parts with keys of their own
+        kTypeList = 10,
+        kTypeMultiSphere = 16,
+        kTypeConvexList = 17,
+        kTypeBvTree = 19,                                              // helps to find the parts of the shape inside
+        kTypeMopp = 27,                                                // wraps the shape that has the triangles
+        kTypeTransform = 28,                                           // another shape at another place
+    };
+
+    hkShape(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_type(0) {}
+    virtual float GetMaximumProjection(const hkVector4& direction) const;
     virtual void CastRayWithCollector(const hkShapeRayCastInput& input, const hkCdBody& body, hkRayHitCollector& collector) const;
+    virtual const hkShapeContainer* GetContainer() const { return 0; }
+    // For the small processors of another machine; -1: does not run there.
+    // INLINE: 00618060 ?CalcSizeForSpu@hkShape@@UBEHH@Z
+    virtual int CalcSizeForSpu(int) const { return -1; }
+    virtual void GetAabb(const hkTransform& transform, float tolerance, hkAabb& out) const = 0;
+    virtual hkBool CastRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const = 0;
 
-    enum { kTypeMopp = 0x1b };                                         // wraps the shape that has the triangles
+    // The memory functions of all shapes.
+    // INLINE: 00618000 ??2hkShape@@SAPAXIPAX@Z
+    static void* operator new(unsigned int, void* place) { return place; }
+    // INLINE: 00618010 ??3hkShape@@SAXPAX0@Z
+    static void operator delete(void*, void*) {}
+    // INLINE: 00618080 ??3hkShape@@SAXPAX@Z
+    static void operator delete(void* object)
+    {
+        hkThreadMemory& memory = hkThreadMemory::GetInstance();
+        memory.FreeChunk(object, ((hkReferencedObject*)object)->GetMemorySize(), kMemoryClass);
+    }
 
+    // INLINE: 00617770 ?GetType@hkShape@@QBEIXZ
     unsigned GetType() const { return m_type; }
 
 private:
+    enum { kMemoryClass = 0x25 };
+
     void*    m_userData;                                               // +0x08
     unsigned m_type;                                                   // +0x0c
 };
@@ -31,13 +66,14 @@ public:
     unsigned GetShapeKey() const { return m_shapeKey; }
     // The body that all this belongs to, for a part of a shape.
     // INLINE: 00614e80 ?GetRootCollidable@hkCdBody@@QBEPBUhkCollidable@@XZ
-    const hkCollidable* GetRootCollidable() const
+    __forceinline const hkCollidable* GetRootCollidable() const
     {
         const hkCdBody* body = this;
         while (body->m_parent)
             body = body->m_parent;
         return (const hkCollidable*)body;
     }
+    const hkCdBody* GetParent() const { return m_parent; }
     const hkTransform& GetTransform() const { return *(const hkTransform*)m_motion; }
     // INLINE: 0060b5d0 ?GetMotion@hkCdBody@@QBEPBXXZ
     const void* GetMotion() const { return m_motion; }

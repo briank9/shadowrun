@@ -29,7 +29,24 @@ public:
 class hkError : public hkSingleton<hkError>                            // s_instance: 0x0195b8f4
 {
 public:
+    // INLINE: 0060abb0 ??2hkError@@SAPAXI@Z
+    static void* operator new(unsigned int size)
+    {
+        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
+        object->SetMemorySize(size);
+        return object;
+    }
+    // INLINE: 0060a270 ??3hkError@@SAXPAX@Z
+    static void operator delete(void* object)
+    {
+        hkThreadMemory& memory = hkThreadMemory::GetInstance();
+        memory.FreeChunk(object, ((hkReferencedObject*)object)->GetMemorySize(), kMemoryClass);
+    }
+
     virtual int Message(int level, unsigned id, const char* text, const char* file, int line) = 0;
+
+private:
+    enum { kMemoryClass = 0x16 };
 };
 
 #define HK_WARN(id, line, message)                                                \

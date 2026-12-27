@@ -1,7 +1,7 @@
 // The links between game objects and their physics bodies.
 #pragma once
 
-#include "ClassData.h"
+#include "Node.h"
 
 struct Matrix4x3;
 struct Vec3;
@@ -18,23 +18,20 @@ class World;
 
 // The names come from the functions of RigidBodyGlue and SkeletonGlue in matched/. "()" stands for unknown arguments.
 // The class has no virtual functions behind OnContactsProcessed: RigidBodyGlue and SkeletonGlue go on in different ways.
-class Glue
+class __declspec(novtable) Glue : public Node
 {
 public:
-    Glue(ClassData* classData);                                        // 0x006189d0
-    virtual ~Glue();                                                   // 0x006182c0
-    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00618a00
-    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00618a50
-    virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C();
-    virtual void Vf0D();
-    virtual void SetFilterGroup(World* world, unsigned short group);   // 0x006186f0
-    virtual void SetFilterLayer(World* world, unsigned layer);         // 0x00618710
-    virtual void SetFilter(World* world, unsigned layer, unsigned short group);   // 0x00618730
+    Glue(ClassData* classData);
+    virtual ~Glue();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void SetFilterGroup(World* world, unsigned short group);
+    virtual void SetFilterLayer(World* world, unsigned layer);
+    virtual void SetFilter(World* world, unsigned layer, unsigned short group);
     virtual void DriveToObject(Collidable* object, float time) = 0;    // gives the bodies the speed that brings them to the object
     virtual void ReadBack(Collidable* object) = 0;                     // moves the object to where the physics has put its bodies
-    virtual void AddToWorld(World* world, Collidable* object);         // 0x00619b90
-    virtual void RemoveFromWorld(World* world, Collidable* object);    // 0x00618a80
+    virtual void AddToWorld(World* world, Collidable* object);         // 0x00619b90, not in Glue.cpp yet
+    virtual void RemoveFromWorld(World* world, Collidable* object);
     // keepBody: only the object moves; a rigid body does nothing then. The name is a guess.
     virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody) = 0;
     virtual void GetVelocities(Vec3& velocity, Vec3& spin) = 0;
@@ -56,9 +53,14 @@ public:
     virtual void OnContactRemoved(hkContactPointRemovedEvent& event) = 0;
     virtual void OnContactsProcessed(hkContactProcessEvent& event) = 0;
 
-    static void RegisterClass();                                       // 0x00619dd0
-    bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
-    unsigned GetHandle() const { return m_handle; }
+    static void RegisterClass();
+    static void UnregisterClass();
+
+    // For the two lists of the world: the object is updated before or after each step.
+    void StartUpdateBeforeStep();
+    void StopUpdateBeforeStep();
+    void StartUpdateAfterStep();
+    void StopUpdateAfterStep();
 
     // INLINE: 00610b70 ?GetObjectHandle@Glue@Havok@@QBEABV?$ObjectHandle@VCollidable@Havok@@@@XZ
     const ObjectHandle<Collidable>& GetObjectHandle() const { return m_object; }
@@ -70,11 +72,12 @@ public:
     // INLINE: 00610ba0 ?SetInWorld@Glue@Havok@@QAEX_N@Z
     void SetInWorld(bool isInWorld) { m_isInWorld = isInWorld; }
 
-    static ClassData* s_class;                                         // 0x01279fb4
+    // INLINE: 00618670 ?IsUpdatedBeforeStep@Glue@Havok@@QBE_NXZ
+    bool IsUpdatedBeforeStep() const { return m_isUpdatedBeforeStep; }
+    // INLINE: 00618680 ?IsUpdatedAfterStep@Glue@Havok@@QBE_NXZ
+    bool IsUpdatedAfterStep() const { return m_isUpdatedAfterStep; }
 
-private:
-    unsigned                 m_handle;                                 // +0x04
-    ClassData*               m_class;                                  // +0x08
+    static ClassData* s_class;                                         // 0x01279fb4
 
 protected:
     unsigned                 m_filterLayer;                            // +0x0c  the two parts of the filter number of the bodies

@@ -57,6 +57,9 @@ public:
     void AddUpdateAfterStep(const Adept::Entity* object, Glue* glue);
     void RemoveUpdateAfterStep(const Adept::Entity* object, Glue* glue);
 
+    ObjectList<Adept::Entity>& GetUpdateBeforeStep() { return m_updateBeforeStep; }
+    ObjectList<Adept::Entity>& GetUpdateAfterStep() { return m_updateAfterStep; }
+
     hkWorld* GetHavokWorld() const { return m_hkWorld; }
     MultiReadLock& GetLock() { return m_lock; }
 

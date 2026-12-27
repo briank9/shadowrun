@@ -2,28 +2,31 @@
 #pragma once
 
 #include "Havok/hkMemory.h"
+#include "Havok/hkTypeInfo.h"
+
+class hkStatisticsCollector;
 
 class hkBaseObject
 {
 public:
+    // INLINE: 00617740 ??0hkBaseObject@@QAE@XZ
+    hkBaseObject() {}
     virtual ~hkBaseObject() {}
 };
 
+// INLINE: 00617b60 ??_GhkReferencedObject@@UAEPAXI@Z
 class hkReferencedObject : public hkBaseObject
 {
 public:
+    // INLINE: 00617750 ??0hkReferencedObject@@QAE@XZ
     hkReferencedObject() : m_referenceCount(1) {}
+    hkReferencedObject(hkFinishLoadedObjectFlag) : m_referenceCount(1) {}
     virtual ~hkReferencedObject() {}
-    virtual void Vf01();                                               // 0x00617760
+    // INLINE: 00617760 ?CalcStatistics@hkReferencedObject@@UBEXPAVhkStatisticsCollector@@@Z
+    virtual void CalcStatistics(hkStatisticsCollector*) const {}
 
-    // INLINE: 0060abb0 ??2hkReferencedObject@@SAPAXI@Z
-    static void* operator new(unsigned int size)
-    {
-        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
-        object->m_memorySize = (unsigned short)size;
-        return object;
-    }
-    // INLINE: 0060a270 ??3hkReferencedObject@@SAXPAX@Z
+    // Every group of classes has memory functions of its own; the number at the end is for Havok's statistics.
+    // INLINE: 00617b40 ??3hkReferencedObject@@SAXPAX@Z
     static void operator delete(void* object)
     {
         hkThreadMemory& memory = hkThreadMemory::GetInstance();
@@ -51,7 +54,7 @@ public:
     unsigned short GetMemorySize() const { return m_memorySize; }
 
 private:
-    enum { kMemoryClass = 0x16 };
+    enum { kMemoryClass = 0x13 };
 
     unsigned short m_memorySize;                                       // +0x04
     short          m_referenceCount;                                   // +0x06

@@ -17,6 +17,10 @@
 | headers of `SkeletonGlue.cpp` | 54 more inline functions | all match |
 | `source/RigidBodyGlue.cpp` | 29 (class `RigidBodyGlue`: ties an object to its one physics body; speeds, impulses, contacts, loading and saving a body) | all match; left out: 0x00615b30, 0x00615ee0, 0x00616410 (they need the volatile handle table), 2 tiny functions nobody can place: 0x00614b80, 0x00614bf0, and 0x00614d90, a second copy of `hkMatrix3::SetColumns` |
 | headers of `RigidBodyGlue.cpp` | 55 more inline functions | all match |
+| `source/CollisionFilter.cpp` | 8 (class `CollisionFilter`: what can touch what, and what Havok needs to load one from a file) | all match |
+| `source/MeshShape.cpp` | 5 (class `MeshShape`: a mesh shape of Havok with the materials of the game, only the parts that load it from a file) | all match |
+| `source/Glue.cpp` | 20 (class `Glue`, the base of all links between game objects and physics bodies, and the table of the physics shapes that were loaded from files) | all match; left out: 0x00619b90 (needs the volatile handle table), and 14 tiny functions (empty or returning their object) nobody can place |
+| headers of these three | 146 more inline functions, 66 of them the `std::map` of the loaded shapes | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -37,5 +41,10 @@
 - Small functions that nobody calls are often inline functions of a header, and they show how a class is built.
 - When only the order of a few loads in a long calculation is wrong, look at how the result is handed back: `Matrix4x3 c = a * b;` and `Multiply(c, a, b);` give different code, and so do `m[1][0]` and `m.y.x`. Use one way for the whole calculation; mixing them until it matches is a sign that something else is wrong.
 - When a value is read from memory again although the register still holds it, it may be a small struct that is passed by value (the used contacts of `RigidBodyGlue`); no barrier is needed.
+- When the exe reads a global later than cl does here, the global may not be `static`: cl knows that nobody else has the address of a static one and reads it early.
+- `new` without any cleanup state in the exception table means that no `operator delete` fits to it: a `new` with an argument of its own, such as a heap (`new (g_glueHeapReference) LoadedShapeTable`).
+- A constructor that sets no vtable belongs to a class with `__declspec(novtable)`.
+- A whole `std::map` can be checked at once: one `INSTANTIATE` line writes all its functions, and most of them name their address by their code.
+- cl walks through a loop with several ways out as in the exe when each way jumps to the end (`goto`), not when it breaks out (`CollisionFilter::IsCollisionEnabled`).
 - A gap in the stack frame shows the alignment of a local: 8 for a `__int64`, 16 for a matrix.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

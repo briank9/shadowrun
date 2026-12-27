@@ -1,0 +1,268 @@
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// Glue.cpp - the name is ours, the exe does not give the original one away.
+// What all links between game objects and their physics bodies have in common, and the table of the physics shapes that
+// were loaded from files. The functions are at 0x00618250-0x0061a2dc in the exe.
+// Not here yet, because it looks up a handle in a table (see ObjectHandle.h): AddToWorld 0x00619b90.
+#include "Glue.h"
+#include "Collidable.h"
+#include "ErrorList.h"
+#include "LoadedShapes.h"
+#include "Stream.h"
+#include "World.h"
+#include "Havok/hkListShape.h"
+#include "Havok/hkWorldObject.h"
+
+namespace Havok
+{
+ClassData*               Glue::s_class;
+LoadedShapeTable*        g_loadedShapes;
+
+static const unsigned short s_versions[] = { 0, 1 };                   // 0x00f30c20
+
+// FUNCTION: 006182c0 ??1Glue@Havok@@UAE@XZ
+Glue::~Glue()
+{
+    if (m_body)
+        m_body->RemoveReference();
+}
+
+// FUNCTION: 006186f0 ?SetFilterGroup@Glue@Havok@@UAEXPAVWorld@2@G@Z
+void Glue::SetFilterGroup(World*, unsigned short group)
+{
+    m_filterGroup = group;
+    if (m_body)
+        m_body->GetCollidable().SetCollisionFilterInfo((group << 16) | m_filterLayer);
+}
+
+// FUNCTION: 00618710 ?SetFilterLayer@Glue@Havok@@UAEXPAVWorld@2@I@Z
+void Glue::SetFilterLayer(World*, unsigned layer)
+{
+    m_filterLayer = layer;
+    if (m_body)
+        m_body->GetCollidable().SetCollisionFilterInfo((m_filterGroup << 16) | layer);
+}
+
+// FUNCTION: 00618730 ?SetFilter@Glue@Havok@@UAEXPAVWorld@2@IG@Z
+void Glue::SetFilter(World*, unsigned layer, unsigned short group)
+{
+    m_filterGroup = group;
+    m_filterLayer = layer;
+    if (m_body)
+        m_body->GetCollidable().SetCollisionFilterInfo((group << 16) | layer);
+}
+
+// FUNCTION: 006189d0 ??0Glue@Havok@@QAE@PAVClassData@@@Z
+Glue::Glue(ClassData* classData) : Node(classData)
+{
+    m_body = 0;
+    m_wantsContacts = false;
+    m_isUpdatedBeforeStep = false;
+    m_isInWorld = false;
+    m_isUpdatedAfterStep = true;
+}
+
+// FUNCTION: 00618a00 ?Load@Glue@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
+void Glue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
+{
+    Node::Load(stream, ClassKey(key, s_class), errors);
+    if (!errors->HasErrors())
+        IO::Read(stream, m_wantsContacts);
+}
+
+// FUNCTION: 00618a50 ?Save@Glue@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void Glue::Save(IO::Stream* stream, ErrorList* errors)
+{
+    Node::Save(stream, errors);
+    if (!errors->HasErrors())
+        IO::Write(stream, m_wantsContacts);
+}
+
+// FUNCTION: 00618a80 ?RemoveFromWorld@Glue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
+void Glue::RemoveFromWorld(World* world, Collidable* object)
+{
+    m_object = 0;
+    if (m_body)
+        m_body->RemoveProperty(kPropertyObject);
+    object->ClearInPhysics();
+    if (m_isUpdatedBeforeStep)
+        world->GetUpdateBeforeStep() -= object;
+    if (m_isUpdatedAfterStep)
+        world->GetUpdateAfterStep() -= object;
+}
+
+// FUNCTION: 00618ae0 ?StopUpdateBeforeStep@Glue@Havok@@QAEXXZ
+void Glue::StopUpdateBeforeStep()
+{
+    if (m_isUpdatedBeforeStep)
+    {
+        if (m_isInWorld)
+        {
+            World* world = g_physicsWorld;
+            world->GetUpdateBeforeStep() -= m_object.Get();
+        }
+        m_isUpdatedBeforeStep = false;
+    }
+}
+
+// FUNCTION: 00618b20 ?StopUpdateAfterStep@Glue@Havok@@QAEXXZ
+void Glue::StopUpdateAfterStep()
+{
+    if (m_isUpdatedAfterStep)
+    {
+        if (m_isInWorld)
+        {
+            World* world = g_physicsWorld;
+            world->GetUpdateAfterStep() -= m_object.Get();
+        }
+        m_isUpdatedAfterStep = false;
+    }
+}
+
+// FUNCTION: 00619c70 ?StartUpdateBeforeStep@Glue@Havok@@QAEXXZ
+void Glue::StartUpdateBeforeStep()
+{
+    if (!m_isUpdatedBeforeStep)
+    {
+        if (m_isInWorld)
+        {
+            World* world = g_physicsWorld;
+            world->GetUpdateBeforeStep() += m_object.Get();
+        }
+        m_isUpdatedBeforeStep = true;
+    }
+}
+
+// FUNCTION: 00619cb0 ?StartUpdateAfterStep@Glue@Havok@@QAEXXZ
+void Glue::StartUpdateAfterStep()
+{
+    if (!m_isUpdatedAfterStep)
+    {
+        if (m_isInWorld)
+        {
+            World* world = g_physicsWorld;
+            world->GetUpdateAfterStep() += m_object.Get();
+        }
+        m_isUpdatedAfterStep = true;
+    }
+}
+
+// FUNCTION: 00619dd0 ?RegisterClass@Glue@Havok@@SAXXZ
+void Glue::RegisterClass()
+{
+    s_class = new NodeClassData(L"Havok::Glue", Node::s_class, kClassGroupHavok, 23, 1, s_versions, 0);
+    g_loadedShapes = new (g_glueHeapReference) LoadedShapeTable;
+}
+
+// FUNCTION: 00619fd0 ?UnregisterClass@Glue@Havok@@SAXXZ
+void Glue::UnregisterClass()
+{
+    delete s_class;
+    s_class = 0;
+    delete g_loadedShapes;
+    g_loadedShapes = 0;
+}
+
+// FUNCTION: 00619280 ??0Iterator@LoadedShapeTable@Havok@@QAE@AAV12@ABUResourceId@@@Z
+LoadedShapeTable::Iterator::Iterator(LoadedShapeTable& table, const ResourceId& id)
+{
+    m_table = &table;
+    EnterCriticalSection(table.m_section);
+    m_position = table.m_shapes.find(id);
+}
+}
+
+// FUNCTION: 00618b60 ?FreeShapeNotes@@YAXPAVhkShape@@@Z
+static void FreeShapeNotes(hkShape* shape)
+{
+    Havok_FreeShapeNote(shape);
+    if (shape->GetType() == hkShape::kTypeList)
+    {
+        hkListShape* list = static_cast<hkListShape*>(shape);
+        for (int i = 0; i < list->GetNumChildShapes(); ++i)
+            FreeShapeNotes(list->GetChild(i));
+    }
+    else if (shape->GetType() == hkShape::kTypeTransform)
+        FreeShapeNotes(static_cast<hkTransformShape*>(shape)->GetChild());
+}
+
+// FUNCTION: 00619570 ?Havok_ReleaseShape@@YAXPAVhkShape@@@Z
+void Havok_ReleaseShape(hkShape* shape)
+{
+    ResourceId id = Havok_GetShapeNote(shape)->GetId();
+    Havok::LoadedShapeTable::Iterator i(*Havok::g_loadedShapes, id);
+    Havok::LoadedShape* loaded = (*i).second;
+    if (loaded->GetUserCount() == 1)
+    {
+        FreeShapeNotes(loaded->m_shape);
+        i.Erase();
+        loaded->m_shape->RemoveReference();
+        if (loaded->m_data)
+            loaded->m_data->RemoveReference();
+        loaded->RemoveUser();
+    }
+    else
+        loaded->RemoveUser();
+}
+
+// FUNCTION: 00619690 ?Havok_FreeUnusedShapes@@YAXH@Z
+void Havok_FreeUnusedShapes(int package)
+{
+    Havok::LoadedShapeTable::Iterator i(*Havok::g_loadedShapes);
+    while (!i.IsAtEnd())
+    {
+        Havok::LoadedShape* loaded = (*i).second;
+        if (loaded->GetUserCount() > 1)
+            ++i;
+        else if (loaded->m_file && loaded->m_file->GetPackage() != package)
+            ++i;
+        else
+        {
+            Havok_GetShapeNote(loaded->m_shape);
+            FreeShapeNotes(loaded->m_shape);
+            i.Erase();
+            loaded->m_shape->RemoveReference();
+            if (loaded->m_data)
+                loaded->m_data->RemoveReference();
+            loaded->RemoveUser();
+        }
+    }
+}
+
+// FUNCTION: 0061a050 ?Havok_RegisterShape@@YAXABUResourceId@@PAVhkShape@@@Z
+void Havok_RegisterShape(const ResourceId& id, hkShape* shape)
+{
+    Havok::LoadedShape* loaded = new Havok::LoadedShape(shape, 0);
+    Havok::g_loadedShapes->Set(id, loaded);
+    loaded->m_shape->AddReference();
+    loaded->AddUser();
+    ShapeNote* note = Havok_NeedShapeNote(shape);
+    note->SetId(id);
+}
+
+// FUNCTION: 0061a110 ?Havok_GetShape@@YAPAVhkShape@@ABUResourceId@@_N1@Z
+hkShape* Havok_GetShape(const ResourceId& id, bool load, bool addReference)
+{
+    {
+        Havok::LoadedShapeTable::Iterator i(*Havok::g_loadedShapes, id);
+        if (!i.IsAtEnd())
+        {
+            Havok::LoadedShape* loaded = (*i).second;
+            Havok_GetShapeNote(loaded->m_shape);
+            if (addReference)
+                loaded->AddUser();
+            return loaded->m_shape;
+        }
+    }
+    if (!load)
+        return 0;
+    IO::Resource* file = new IO::Resource(id, 1, 1);
+    ErrorList errors;
+    Havok::LoadedShape* loaded = Havok_LoadShapeFile(file, &errors);
+    Havok::g_loadedShapes->Set(id, loaded);
+    ShapeNote* note = Havok_NeedShapeNote(loaded->m_shape);
+    note->SetFileId(id);
+    loaded->SetFile(file);
+    loaded->m_shape->AddReference();
+    loaded->AddUser();
+    return loaded->m_shape;
+}

@@ -2,11 +2,14 @@
 #pragma once
 
 #include "Havok/hkMemory.h"
+#include "Havok/hkTypeInfo.h"
 
 template <class T>
 class hkArray
 {
 public:
+    // For an array in an object that was loaded from a file.
+    hkArray(hkFinishLoadedObjectFlag) {}
     // Works on memory of somebody else, which is not freed.
     // INLINE: 0060b220 ??0?$hkArray@UhkWorldRayCastOutput@@@@QAE@PAUhkWorldRayCastOutput@@HH@Z
     hkArray(T* data, int size, int capacity) : m_data(data), m_size(size), m_capacityAndFlags(capacity | kDontFree) {}
@@ -15,9 +18,7 @@ public:
 
     // INLINE: 0060b240 ??A?$hkArray@UhkWorldRayCastOutput@@@@QAEAAUhkWorldRayCastOutput@@H@Z
     T& operator[](int i) { return m_data[i]; }
-    // INLINE: 0060b850 ??A?$hkArray@UhkProperty@@@@QBEABUhkProperty@@H@Z
     const T& operator[](int i) const { return m_data[i]; }
-    // INLINE: 0060b860 ?GetSize@?$hkArray@UhkProperty@@@@QBEHXZ
     // INLINE: 0060da40 ?GetSize@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ
     int GetSize() const { return m_size; }
     // INLINE: 0060b280 ?GetCapacity@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ

@@ -5,7 +5,9 @@ struct ResourceId
 {
     // INLINE: 00612440 ??0ResourceId@@QAE@XZ
     ResourceId() : m_low(0), m_high(0) {}
+    ResourceId(const ResourceId& other) : m_value(other.m_value) {}
     bool operator!=(const ResourceId& other) const { return m_value != other.m_value; }
+    bool operator<(const ResourceId& other) const { return m_value < other.m_value; }
 
     union
     {

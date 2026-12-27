@@ -155,4 +155,6 @@ private:
     char     m_unknown1A0[0x60];                                       // +0x1a0  room for bigger kinds of motion
 };
 
+// INLINE: 0060b850 ??A?$hkArray@UhkProperty@@@@QBEABUhkProperty@@H@Z
+// INLINE: 0060b860 ?GetSize@?$hkArray@UhkProperty@@@@QBEHXZ
 // INSTANTIATE: template class hkArray<hkProperty>;

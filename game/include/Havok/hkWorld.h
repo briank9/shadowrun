@@ -35,8 +35,8 @@ public:
     hkEnum<SimulationType>  m_simulationType;                          // +0xb5
     int                     m_unknownB8[6];                            // +0xb8
 };
-// INLINE: 0060e0b0 ??4?$hkEnum@W4BorderBehaviour@hkWorldCinfo@@@@QAEXW4BorderBehaviour@hkWorldCinfo@@@Z
-// INLINE: 0060e0c0 ??4?$hkEnum@W4SimulationType@hkWorldCinfo@@@@QAEXW4SimulationType@hkWorldCinfo@@@Z
+// INLINE: 0060e0b0 ??4?$hkEnum@W4BorderBehaviour@hkWorldCinfo@@C@@QAEXW4BorderBehaviour@hkWorldCinfo@@@Z
+// INLINE: 0060e0c0 ??4?$hkEnum@W4SimulationType@hkWorldCinfo@@C@@QAEXW4SimulationType@hkWorldCinfo@@@Z
 // INSTANTIATE: template class hkEnum<hkWorldCinfo::BorderBehaviour>;
 // INSTANTIATE: template class hkEnum<hkWorldCinfo::SimulationType>;
 

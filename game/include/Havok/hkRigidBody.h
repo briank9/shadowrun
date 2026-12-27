@@ -36,11 +36,11 @@ public:
     signed char        m_unknownB2;                                    // +0xb2
     hkEnum<QualityType> m_qualityType;                                 // +0xb3
 };
-// INLINE: 00612430 ??4?$hkEnum@W4MotionType@hkRigidBodyCinfo@@@@QAEXW4MotionType@hkRigidBodyCinfo@@@Z
-// INLINE: 00614bd0 ??B?$hkEnum@W4MotionType@hkRigidBodyCinfo@@@@QBE?AW4MotionType@hkRigidBodyCinfo@@XZ
+// INLINE: 00612430 ??4?$hkEnum@W4MotionType@hkRigidBodyCinfo@@C@@QAEXW4MotionType@hkRigidBodyCinfo@@@Z
+// INLINE: 00614bd0 ??B?$hkEnum@W4MotionType@hkRigidBodyCinfo@@C@@QBE?AW4MotionType@hkRigidBodyCinfo@@XZ
 // INSTANTIATE: template class hkEnum<hkRigidBodyCinfo::MotionType>;
-// INLINE: 00614be0 ??4?$hkEnum@W4QualityType@hkRigidBodyCinfo@@@@QAEXW4QualityType@hkRigidBodyCinfo@@@Z
-// INLINE: 00615880 ??8?$hkEnum@W4QualityType@hkRigidBodyCinfo@@@@QBE?AVhkBool@@W4QualityType@hkRigidBodyCinfo@@@Z
+// INLINE: 00614be0 ??4?$hkEnum@W4QualityType@hkRigidBodyCinfo@@C@@QAEXW4QualityType@hkRigidBodyCinfo@@@Z
+// INLINE: 00615880 ??8?$hkEnum@W4QualityType@hkRigidBodyCinfo@@C@@QBE?AVhkBool@@W4QualityType@hkRigidBodyCinfo@@@Z
 // INSTANTIATE: template class hkEnum<hkRigidBodyCinfo::QualityType>;
 
 class hkRigidBody : public hkEntity

@@ -12,13 +12,16 @@ public:
     Resource(const ResourceId& id, int unknown1, int unknown2);        // 0x00489c90
     virtual ~Resource();                                               // 0x00489820  closes the file
 
+    int GetPackage() const { return m_package; }
+
     virtual void Vf01();                                               // 0x004899b0
     virtual Stream* ReadBytes(void* data, int size);                      // 0x0048fbc0
     virtual Stream* WriteBytes(const void* data, int size);               // 0x0048fda0
 
 private:
     int m_unknown04[7];                                                // +0x04
-    int m_unknown20[6];                                                // +0x20
+    int m_unknown20[5];                                                // +0x20
+    int m_package;                                                     // +0x34  the name is a guess
 };
 
 struct LoadRequest

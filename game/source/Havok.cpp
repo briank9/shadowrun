@@ -9,6 +9,7 @@
 #include "RigidBodyGlue.h"
 #include "SkeletonGlue.h"
 #include "HavokError.h"
+#include "ShapeNote.h"
 #include "World.h"
 #include "WorldModel.h"
 #include "Havok/hkBaseSystem.h"
@@ -17,8 +18,6 @@ extern "C" __declspec(dllimport) void  __stdcall InitializeCriticalSection(void*
 extern "C" __declspec(dllimport) void  __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void* __stdcall EncodePointer(void* pointer);
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* pointer);
-
-void Havok_FreeUnusedShapes(int package);                              // 0x00619690
 
 // The other classes that Havok.cpp registers. Only what is needed here, until they have headers of their own.
 namespace Havok
@@ -34,7 +33,6 @@ namespace Havok
         static void UnregisterClass();                                 // 0x0061acf0
     };
 }
-void Havok_ReleaseGlueGlobals();                                       // 0x00619fd0  two objects, one is the table of loaded shapes
 
 extern void* g_physicsBlockHeap;                                       // 0x01279f30
 
@@ -542,7 +540,7 @@ int Havok_Shutdown()
         Havok::CharacterPhantomGlue::UnregisterClass();
         Havok::SkeletonGlue::UnregisterClass();
         Havok::RigidBodyGlue::UnregisterClass();
-        Havok_ReleaseGlueGlobals();
+        Havok::Glue::UnregisterClass();
 
         g_freeUnusedChain = s_nextFreeUnused;
         DeleteCriticalSection(s_threadLock);

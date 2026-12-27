@@ -6,7 +6,6 @@
 #include "Havok/hkCollisionListener.h"
 #include "Havok/hkRigidBody.h"
 
-extern void* g_listenerHeap;                                           // 0x01279f28  the name says what this file takes from it
 
 namespace Havok
 {
@@ -87,7 +86,7 @@ class CollisionListener : public hkCollisionListener
 public:
     static void* operator new(unsigned int size)
     {
-        void* block = Mem_AllocWithTlsHeap(size, g_listenerHeap);
+        void* block = Mem_AllocWithTlsHeap(size, g_glueHeapReference.m_heap);
         if (block == 0)
             throw std::bad_alloc();
         return block;
@@ -108,7 +107,7 @@ class ActivationListener : public hkEntityActivationListener
 public:
     static void* operator new(unsigned int size)
     {
-        void* block = Mem_AllocWithTlsHeap(size, g_listenerHeap);
+        void* block = Mem_AllocWithTlsHeap(size, g_glueHeapReference.m_heap);
         if (block == 0)
             throw std::bad_alloc();
         return block;

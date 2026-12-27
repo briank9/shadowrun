@@ -24,7 +24,7 @@ public:
     const_pointer address(const_reference value) const { return &value; }
     pointer allocate(size_type count)
     {
-        void* block = Mem_AllocWithTlsHeap(count * sizeof(T), g_gameHeap);
+        void* block = Mem_AllocWithTlsHeap(count * sizeof(T), g_containerHeap);
         if (block == 0)
             throw std::bad_alloc();
         return (pointer)block;
