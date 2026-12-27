@@ -1,6 +1,7 @@
 // The notification manager of the network library: hands out the notices of LIVE to those who have asked for them.
 
 #include "LiveApi.h"
+#include "NetListInline.h"
 #include "NetLog.h"
 #include "NotificationManager.h"
 

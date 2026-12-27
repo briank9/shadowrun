@@ -1,9 +1,10 @@
 // The parts of the network library that NetworkManager starts, updates and ends, as far as it knows them.
-// The names LiveConnection and DyconetConnection are those of the exe; Messenger, Random and DyconetMemberCollection come from
+// The name DyconetConnection is that of the exe; Messenger, Random and DyconetMemberCollection come from
 // the names of the memory; the others are guesses.
 #pragma once
 
 #include "Bitstream.h"
+#include "KeyPair.h"
 #include "NetMemory.h"
 #include "NetTime.h"
 
@@ -92,29 +93,6 @@ private:
     static DyconetMemberCollection* s_instance;                        // 0x0153ceb4
 
     int m_unknown00[7];
-};
-
-// The connection of this machine to LIVE.
-class LiveConnection
-{
-public:
-    void Startup(void* window);                                        // 0x006394d0
-    void Shutdown();                                                   // 0x006395a0
-    void Update();                                                     // 0x00638400
-    void OnPortsOpen();                                                // 0x006379d0  empty
-    void OnPortsClosed();                                              // 0x006379e0  empty
-    void Service();                                                    // 0x006379f0  empty
-    // INLINE: 00630ec0 ?IsConnected@LiveConnection@Netlib@@QBE_NXZ
-    bool IsConnected() const { return m_state == kConnected; }
-    static LiveConnection* Get() { return s_instance; }
-
-private:
-    enum { kConnected = 9 };
-
-    static LiveConnection* s_instance;                                 // 0x0153cb1c
-
-    int m_unknown00[5];                                                // +0x00
-    int m_state;                                                       // +0x14
 };
 
 // Takes messages out of packets and lets them act.
@@ -212,18 +190,42 @@ private:
     static UnknownService s_instance;                                  // 0x0153ef88
 };
 
-// The keys of the sessions that this machine knows.
-class KeyPairs
+// Answers the machines that test how good the connection to a session would be.
+class QosListener
 {
 public:
-    void Startup();                                                    // 0x006399c0
-    void Shutdown();                                                   // 0x006399d0
-    void OnPortsOpen();                                                // 0x006399e0  empty
-    void OnPortsClosed();                                              // 0x006399f0  empty
-    static KeyPairs& Get() { return s_instance; }
+    void Start(const KeyPart<8>& session);                             // 0x00668dd0
+    void Stop();                                                       // 0x006689c0
+    void SetEnabled(bool isEnabled);                                   // 0x00668800
+    void SetData(const Bitstream* data);                               // 0x00668b50
+    // INLINE: 00633b00 ?IsActive@QosListener@Netlib@@QBE_NXZ
+    bool IsActive() const { return m_isActive; }
+    // INLINE: 00633b10 ?Get@QosListener@Netlib@@SAAAV12@XZ
+    static QosListener& Get() { return s_instance; }
 
 private:
-    static KeyPairs s_instance;                                        // 0x0153cc80
+    static QosListener s_instance;                                     // 0x010fc8e0
+
+    bool m_isActive;                                                   // +0x00
+};
+
+// Sends the results of a match to LIVE.
+class StatisticsWriter
+{
+public:
+    void Start(void* session);                                         // 0x00667dc0
+    void Finish();                                                     // 0x00668740
+    bool IsIdle() const;                                               // 0x00667f10
+    void AddScore(const UserIdentifier& user, unsigned team, unsigned score); // 0x006680d0
+    // INLINE: 00633ae0 ?IsActive@StatisticsWriter@Netlib@@QBE_NXZ
+    bool IsActive() const { return m_isActive; }
+    // INLINE: 00633af0 ?Get@StatisticsWriter@Netlib@@SAAAV12@XZ
+    static StatisticsWriter& Get() { return s_instance; }
+
+private:
+    static StatisticsWriter s_instance;                                // 0x01540600
+
+    bool m_isActive;                                                   // +0x00
 };
 
 void RegisterMessageClasses();                                         // 0x00647080
@@ -231,8 +233,8 @@ void UnregisterMessageClasses();                                       // 0x0064
 void UnknownStartup();                                                 // 0x00663340  both empty
 void UnknownShutdown();                                                // 0x00663350
 
-// The sessions at LIVE.
-void StartupGameSessions();                                            // 0x00633b20  empty
-void UpdateGameSessions();                                             // 0x00636b40
-void ShutdownGameSessions();                                           // 0x00636b00
+// The sessions at LIVE (GameSession.cpp).
+void StartupGameSessions();
+void UpdateGameSessions();
+void ShutdownGameSessions();
 }

@@ -11,7 +11,9 @@ enum NotificationId
     kNotifyGuide = 9,
     kNotifySignInChanged = 10,
     kNotifyUpdateAvailable = 0x15,                                     // the last two are guesses
-    kNotifyInstallUpdate = 0x16
+    kNotifyInstallUpdate = 0x16,
+    kNotifyConnectionChanged = 0x2000001,
+    kNotifyInvitationAccepted = 0x2000002
 };
 
 typedef void (*NotificationFunction)(void* context, int id, int number, int value);
@@ -40,7 +42,7 @@ struct NotificationEntry
 };
 
 // The functions of the two lists that callers contain themselves.
-// INLINE: 00636c90 ?GetSize@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QBEHXZ
+// INLINE: 00636c90 ?GetSize@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QBEIXZ
 // INLINE: 00636ca0 ??DIterator@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QBEAAPAUNotificationRegistration@2@XZ
 // INLINE: 00636cb0 ??9Iterator@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QBE_NABV012@@Z
 // INLINE: 00636cd0 ??DIterator@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QBEAAPAUNotificationEntry@2@XZ
@@ -65,10 +67,6 @@ struct NotificationEntry
 // INLINE: 00636eb0 ?End@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAE?AVIterator@12@XZ
 // INLINE: 00636ec0 ??EIterator@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAE?AV012@XZ
 // INLINE: 00636ed0 ??EIterator@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAE?AV012@XZ
-// INLINE: 00636f40 ?Erase@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
-// INLINE: 00636f80 ?Clear@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAEXXZ
-// INLINE: 00637030 ?Erase@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
-// INLINE: 00637070 ?Clear@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAEXXZ
 // INLINE: 00637260 ??1?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAE@XZ
 // INSTANTIATE: template class Netlib::List<Netlib::NotificationRegistration*>;
 // INSTANTIATE: template class Netlib::List<Netlib::NotificationEntry*>;

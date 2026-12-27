@@ -10,49 +10,20 @@
 #include "NetServices.h"
 #include "NetString.h"
 #include "NetTime.h"
+#include "NetworkAddress.h"
 
 namespace Netlib
 {
 
-
-
-
-// The address of a machine in the local network and at LIVE.
-class NetworkAddress : public Moniker
+// Not certain: what kind of computer this is. It is always 1 here and goes to the others with the data of a session.
+struct PlatformKind
 {
-public:
-    NetworkAddress() { Clear(); }
-    virtual void BuildText();                                          // 0x0063ad80
+    // INLINE: 006316c0 ??0PlatformKind@Netlib@@QAE@XZ
+    PlatformKind() : m_value(kPlatformUnknown) {}
+    // INLINE: 006316d0 ??0PlatformKind@Netlib@@QAE@H@Z
+    PlatformKind(int value) : m_value(value) {}
 
-    // INLINE: 00630e30 ?IsUnset@NetworkAddress@Netlib@@QBE_NXZ
-    bool IsUnset() const { return m_isUnset; }
-    void Clear()
-    {
-        m_isUnset = true;
-        m_text[0] = 0;
-    }
-    void Set(const LiveAddress& address)
-    {
-        m_isUnset = false;
-        m_unknown45 = false;
-        m_address = address;
-        m_text[0] = 0;
-    }
-
-    bool        m_isUnset;                                             // +0x44
-    bool        m_unknown45;                                           // +0x45
-    LiveAddress m_address;                                             // +0x46
-};
-
-// How well machines behind a router can reach each other.
-struct NatType
-{
-    // INLINE: 006316c0 ??0NatType@Netlib@@QAE@XZ
-    NatType() : m_value(kNatUnknown) {}
-    // INLINE: 006316d0 ??0NatType@Netlib@@QAE@H@Z
-    NatType(int value) : m_value(value) {}
-
-    enum { kNatFirst = 1, kNatUnknown = 2 };
+    enum { kPlatformWindows = 1, kPlatformUnknown = 2 };
     int m_value;
 };
 
@@ -128,8 +99,8 @@ public:
 
     NetworkAddress& GetLocalAddress();
     const MacAddress& GetMacAddress();                                 // 0x00631360
-    // INLINE: 00631000 ?GetNatType@NetworkManager@Netlib@@SAAAUNatType@2@XZ
-    static NatType& GetNatType() { return s_instance.m_natType; }
+    // INLINE: 00631000 ?GetPlatformKind@NetworkManager@Netlib@@SAAAUPlatformKind@2@XZ
+    static PlatformKind& GetPlatformKind() { return s_instance.m_platformKind; }
     // 0 in the local network, 1 at LIVE, 3 alone.
     bool CanStartSession(const int& kind);
 
@@ -151,7 +122,7 @@ public:
     LiveAddress        m_lastAddress;                                  // +0x00000c
     NetworkAddress     m_localAddress;                                 // +0x000030
     MacAddress         m_macAddress;                                   // +0x00009c
-    NatType            m_natType;                                      // +0x0000a8
+    PlatformKind       m_platformKind;                                 // +0x0000a8
     String             m_machineName;                                  // +0x0000ac
     int                m_unknownB4;                                    // +0x0000b4
     Sprocket           m_broadcastSprocket;                            // +0x0000b8  for all machines in the local network
@@ -169,7 +140,7 @@ void BuildMachineName();                                               // 0x0063
 
 void WatchService();                                                   // 0x006329f0  another thread calls it
 void TestBitstream();                                                  // 0x00631e70
-void Startup(bool unknown, void* window, bool noAutoSignIn);           // 0x006328a0
+void Startup(bool unknown, int unknownLimit, bool noAutoSignIn);       // 0x006328a0
 void Shutdown();                                                       // 0x00632e20
 void Update();                                                         // 0x006318a0
 }

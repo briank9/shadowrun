@@ -4,6 +4,8 @@
 
 #include <string.h>
 
+struct LiveAddress;
+
 namespace Netlib
 {
 // A number that takes only so many bits in a message. The highest bit of the memory alone means that it is not set.
@@ -16,7 +18,10 @@ public:
     bintOf() : m_value(GetUnset()) {}
     bintOf(T value) : m_value(value) {}
 
+    void Clear() { m_value = GetUnset(); }
     T GetValue() const { return (T)m_value; }
+    // INLINE: 0063ae20 ?IsUnset@?$bintOf@GK$0BA@@Netlib@@QBE_NXZ
+    // INSTANTIATE: template bool Netlib::bintOf<unsigned short, unsigned long, 16>::IsUnset() const;
     bool IsUnset() const { return m_value == GetUnset(); }
 
     Storage m_value;
@@ -26,6 +31,8 @@ public:
 typedef bintOf<unsigned long, unsigned __int64, 32> IpAddressNumber;   // what they hold is a guess
 // INLINE: 00631660 ??0?$bintOf@GK$0BA@@Netlib@@QAE@XZ
 // INSTANTIATE: template Netlib::bintOf<unsigned short, unsigned long, 16>::bintOf();
+// INLINE: 00637b00 ?Clear@?$bintOf@GK$0BA@@Netlib@@QAEXXZ
+// INSTANTIATE: template void Netlib::bintOf<unsigned short, unsigned long, 16>::Clear();
 // INLINE: 00631770 ??0?$bintOf@EK$07@Netlib@@QAE@XZ
 // INSTANTIATE: template Netlib::bintOf<unsigned char, unsigned long, 8>::bintOf();
 typedef bintOf<unsigned short, unsigned long, 16>   PortNumber;
@@ -48,6 +55,7 @@ public:
     void Randomize();                                                  // 0x0062f9b0
     // INLINE: 0062fcd0 ?Clear@Nonce@Netlib@@QAEXXZ
     void Clear() { m_value = kUnset; }
+    bool IsUnset() const { return m_value == kUnset; }
     int operator==(const Nonce& other) const { return m_value == other.m_value; }
     // INLINE: 0062fcb0 ??9Nonce@Netlib@@QBEHABV01@@Z
     int operator!=(const Nonce& other) const { return m_value != other.m_value; }
@@ -96,6 +104,12 @@ public:
         m_value = value->m_value;
         m_text[0] = 0;
     }
+    // The number of somebody at LIVE.
+    void SetNumber(unsigned __int64 value)
+    {
+        m_value = value;
+        UpdateText();
+    }
     // INLINE: 0062fd40 ?Clear@UserIdentifier@Netlib@@QAEXXZ
     void Clear() { Nonce::Clear(); }
     int IsEqual(const Nonce* value) const { return m_value == value->m_value; }
@@ -140,10 +154,15 @@ public:
 // Kinds that take 2 or 3 bits. What they hold is a guess from the messages in which they stand.
 enum UnknownKind {};
 enum NatKind {};
-enum PortKind {};
 enum JoinKind {};
 enum AdvertisedKind {};
 enum ClientState {};
+
+template <int kNumBytes> struct KeyPart;
+class KeyPair;
+struct TrunkIndex;
+class NetworkAddress;
+class NetworkTrunkPortAddress;
 
 class Bitstream
 {
@@ -236,7 +255,7 @@ public:
     // INLINE: 0062ecf0 ??$Write@_K_K$0CA@@Bitstream@Netlib@@QAEXABV?$bintOf@_K_K$0CA@@1@@Z
     // INLINE: 0062ed00 ??$Write@_K_K$0DP@@Bitstream@Netlib@@QAEXABV?$bintOf@_K_K$0DP@@1@@Z
     template <class T, class Storage, int kNumBits>
-    void Write(const bintOf<T, Storage, kNumBits>& number) { WriteBits(number.m_value, kNumBits); }
+    __declspec(noinline) void Write(const bintOf<T, Storage, kNumBits>& number) { WriteBits(number.m_value, kNumBits); }
     // INLINE: 0062ed10 ??$Read@KK$01@Bitstream@Netlib@@QAEXAAV?$bintOf@KK$01@1@@Z
     // INLINE: 0062ed30 ??$Read@KK$02@Bitstream@Netlib@@QAEXAAV?$bintOf@KK$02@1@@Z
     // INLINE: 0062ed50 ??$Read@KK$03@Bitstream@Netlib@@QAEXAAV?$bintOf@KK$03@1@@Z
@@ -270,7 +289,7 @@ public:
     // INLINE: 0062f0d0 ??$Read@_K_K$0CA@@Bitstream@Netlib@@QAEXAAV?$bintOf@_K_K$0CA@@1@@Z
     // INLINE: 0062f0f0 ??$Read@_K_K$0DP@@Bitstream@Netlib@@QAEXAAV?$bintOf@_K_K$0DP@@1@@Z
     template <class T, class Storage, int kNumBits>
-    void Read(bintOf<T, Storage, kNumBits>& number)
+    __declspec(noinline) void Read(bintOf<T, Storage, kNumBits>& number)
     {
         number.m_value = 0;
         ReadBits(number.m_value, kNumBits);
@@ -334,7 +353,6 @@ public:
     // INSTANTIATE: template void Netlib::Bitstream::Peek(Netlib::MessageNumber&);
 
     // INLINE: 0062f770 ??$WriteKind@W4NatKind@Netlib@@$02@Bitstream@Netlib@@QAEXABW4NatKind@1@@Z
-    // INLINE: 0062f790 ??$WriteKind@W4PortKind@Netlib@@$02@Bitstream@Netlib@@QAEXABW4PortKind@1@@Z
     // INLINE: 0062fa00 ??$WriteKind@W4UnknownKind@Netlib@@$01@Bitstream@Netlib@@QAEXABW4UnknownKind@1@@Z
     // INLINE: 0062fa20 ??$WriteKind@W4AdvertisedKind@Netlib@@$01@Bitstream@Netlib@@QAEXABW4AdvertisedKind@1@@Z
     // INLINE: 0062fa40 ??$WriteKind@W4JoinKind@Netlib@@$02@Bitstream@Netlib@@QAEXABW4JoinKind@1@@Z
@@ -342,7 +360,6 @@ public:
     template <class T, int kNumBits>
     void WriteKind(const T& kind) { WriteBits(*(const unsigned long*)&kind, kNumBits); }
     // INLINE: 0062f780 ??$ReadKind@W4NatKind@Netlib@@$02@Bitstream@Netlib@@QAEXAAW4NatKind@1@@Z
-    // INLINE: 0062f7a0 ??$ReadKind@W4PortKind@Netlib@@$02@Bitstream@Netlib@@QAEXAAW4PortKind@1@@Z
     // INLINE: 0062fa10 ??$ReadKind@W4UnknownKind@Netlib@@$01@Bitstream@Netlib@@QAEXAAW4UnknownKind@1@@Z
     // INLINE: 0062fa30 ??$ReadKind@W4AdvertisedKind@Netlib@@$01@Bitstream@Netlib@@QAEXAAW4AdvertisedKind@1@@Z
     // INLINE: 0062fa50 ??$ReadKind@W4JoinKind@Netlib@@$02@Bitstream@Netlib@@QAEXAAW4JoinKind@1@@Z
@@ -350,7 +367,7 @@ public:
     template <class T, int kNumBits>
     void ReadKind(T& kind) { ReadBits(*(unsigned long*)&kind, kNumBits); }
     // INSTANTIATE: #define KIND(T, n) template void Netlib::Bitstream::WriteKind<Netlib::T, n>(const Netlib::T&); template void Netlib::Bitstream::ReadKind<Netlib::T, n>(Netlib::T&);
-    // INSTANTIATE: KIND(NatKind, 3) KIND(PortKind, 3) KIND(UnknownKind, 2) KIND(AdvertisedKind, 2) KIND(JoinKind, 3) KIND(ClientState, 2)
+    // INSTANTIATE: KIND(NatKind, 3) KIND(UnknownKind, 2) KIND(AdvertisedKind, 2) KIND(JoinKind, 3) KIND(ClientState, 2)
 
     // INLINE: 0062f950 ?Write@Bitstream@Netlib@@QAEXABVUserIndex@2@@Z
     void Write(const UserIndex& index) { WriteBits(index.m_value, 5); }
@@ -385,6 +402,33 @@ public:
             ++data;
         }
     }
+    // INLINE: 00639be0 ??$WriteArray@$07@Bitstream@Netlib@@QAEXAAY07$$CBE@Z
+    // INLINE: 00639cc0 ??$WriteArray@$0BA@@Bitstream@Netlib@@QAEXAAY0BA@$$CBE@Z
+    // INSTANTIATE: template void Netlib::Bitstream::WriteArray<8>(const unsigned char (&)[8]); template void Netlib::Bitstream::WriteArray<16>(const unsigned char (&)[16]);
+    template <int kNumBytes>
+    void WriteArray(const unsigned char (&data)[kNumBytes]) { WriteBytes(data, kNumBytes); }
+    // INLINE: 00639c10 ??$ReadArray@$07@Bitstream@Netlib@@QAEXAAY07E@Z
+    // INLINE: 00639cf0 ??$ReadArray@$0BA@@Bitstream@Netlib@@QAEXAAY0BA@E@Z
+    // INSTANTIATE: template void Netlib::Bitstream::ReadArray<8>(unsigned char (&)[8]); template void Netlib::Bitstream::ReadArray<16>(unsigned char (&)[16]);
+    template <int kNumBytes>
+    void ReadArray(unsigned char (&data)[kNumBytes]) { ReadBytes(data, kNumBytes); }
+
+    // The keys of a session, in KeyPairs.h. The mark that a part is unset is not written.
+    template <int kNumBytes> void Write(const KeyPart<kNumBytes>& part);
+    template <int kNumBytes> void Read(KeyPart<kNumBytes>& part);
+    void Write(const KeyPair& pair);
+    void Read(KeyPair& pair);
+
+    // The addresses, in NetworkAddress.h and NetworkAddress.cpp. The mark that one is unset is not written.
+    void Write(const TrunkIndex& trunk);
+    void Read(TrunkIndex& trunk);
+    void Write(const LiveAddress& address);
+    void Read(LiveAddress& address);
+    void Write(const NetworkAddress& address);
+    void Read(NetworkAddress& address);
+    void Write(const NetworkTrunkPortAddress& address);
+    void Read(NetworkTrunkPortAddress& address);
+
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z
     template <int kNumBytes>

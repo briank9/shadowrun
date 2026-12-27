@@ -6,6 +6,8 @@ namespace Netlib
 class TimedLock
 {
 public:
+    TimedLock();                                                       // 0x006586f0
+    ~TimedLock();                                                      // 0x006586d0
     void Enter();                                                      // 0x00658720
     void Leave();                                                      // 0x006586e0
     unsigned long GetTimeHeld() const;                                 // 0x00658760  in milliseconds
@@ -15,6 +17,7 @@ public:
 private:
     int      m_unknown00[12];                                          // +0x00
     unsigned m_depth;                                                  // +0x30
+    __int64  m_enterTime;                                              // +0x38
 };
 
 void LockNetwork();                                                    // 0x00631550

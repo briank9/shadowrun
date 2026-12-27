@@ -5,7 +5,9 @@
 // The functions are at 0x00630d00-0x00632f80 in the exe; up to 0x00630f3f they are inline functions of the headers.
 #include <stdlib.h>
 #include <string.h>
+#include "KeyPairs.h"
 #include "NetworkManager.h"
+#include "LiveConnection.h"
 #include "NetLog.h"
 #include "NetServices.h"
 #include "UserManager.h"
@@ -290,7 +292,7 @@ void NetworkManager::StartupLibraries(bool unknown, bool noAutoSignIn)
     XWSAStartup(kWinsockVersion, &data);
     XNetSetSystemLinkPort(XSocketHTONS(kLanPort));
     XOnlineStartup();
-    m_natType = NatType::kNatFirst;
+    m_platformKind = PlatformKind::kPlatformWindows;
     m_isStarted = true;
 }
 
@@ -459,8 +461,8 @@ NetDuration operator-(const NetTime& a, const NetTime& b)
     return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value);
 }
 
-// FUNCTION: 006328a0 ?Startup@Netlib@@YAX_NPAX0@Z
-void Startup(bool unknown, void* window, bool noAutoSignIn)
+// FUNCTION: 006328a0 ?Startup@Netlib@@YAX_NH0@Z
+void Startup(bool unknown, int unknownLimit, bool noAutoSignIn)
 {
     NetworkLockHolder lock;
     NetworkManager::s_isStarting = true;
@@ -473,7 +475,7 @@ void Startup(bool unknown, void* window, bool noAutoSignIn)
     NetworkManager::s_instance.StartupLibraries(unknown, noAutoSignIn);
     UnknownStartup();
     KeyPairs::Get().Startup();
-    LiveConnection::Get()->Startup(window);
+    LiveConnection::Get()->Startup(unknownLimit);
     UserStorageManager::Get().Startup();
     MachineStorage::Get().Startup();
     StartupGameSessions();

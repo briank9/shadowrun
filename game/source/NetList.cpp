@@ -1,12 +1,45 @@
-// The lists of the network library: List::PushBack for each type of list.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// The lists of the network library: the functions that callers do not always contain, for each type of list.
 
+#include "GameSession.h"
+#include "LiveConnection.h"
 #include "NetListCode.h"
 #include "NotificationManager.h"
 
 namespace Netlib
 {
+// FUNCTION: 00634db0 ?Erase@?$List@PAUPlayerRequest@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<PlayerRequest*>::Iterator List<PlayerRequest*>::Erase(Iterator);
+// FUNCTION: 00635a30 ?PushBack@?$List@PAUPlayerRequest@Netlib@@@Netlib@@QAEXABQAUPlayerRequest@2@@Z
+template void List<PlayerRequest*>::PushBack(PlayerRequest* const&);
+// FUNCTION: 00635a90 ?Clear@?$List@PAUPlayerRequest@Netlib@@@Netlib@@QAEXXZ
+template void List<PlayerRequest*>::Clear();
+// FUNCTION: 00635e80 ?Find@?$SearchList@PAUPlayerRequest@Netlib@@@Netlib@@QAE?AVIterator@?$List@PAUPlayerRequest@Netlib@@@2@ABQAUPlayerRequest@2@@Z
+template List<PlayerRequest*>::Iterator SearchList<PlayerRequest*>::Find(PlayerRequest* const&);
 // FUNCTION: 00636ee0 ?PushBack@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAEXABQAUNotificationRegistration@2@@Z
 template void List<NotificationRegistration*>::PushBack(NotificationRegistration* const&);
+// FUNCTION: 00636f40 ?Erase@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<NotificationRegistration*>::Iterator List<NotificationRegistration*>::Erase(Iterator);
+// FUNCTION: 00636f80 ?Clear@?$List@PAUNotificationRegistration@Netlib@@@Netlib@@QAEXXZ
+template void List<NotificationRegistration*>::Clear();
 // FUNCTION: 00636fd0 ?PushBack@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAEXABQAUNotificationEntry@2@@Z
 template void List<NotificationEntry*>::PushBack(NotificationEntry* const&);
+// FUNCTION: 00637030 ?Erase@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<NotificationEntry*>::Iterator List<NotificationEntry*>::Erase(Iterator);
+// FUNCTION: 00637070 ?Clear@?$List@PAUNotificationEntry@Netlib@@@Netlib@@QAEXXZ
+template void List<NotificationEntry*>::Clear();
+// FUNCTION: 006380d0 ?PushBack@?$List@UUserContext@Netlib@@@Netlib@@QAEXABUUserContext@2@@Z
+template void List<UserContext>::PushBack(const UserContext&);
+// FUNCTION: 00638130 ?Erase@?$List@UUserContext@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<UserContext>::Iterator List<UserContext>::Erase(Iterator);
+// FUNCTION: 00638170 ?Clear@?$List@UUserContext@Netlib@@@Netlib@@QAEXXZ
+template void List<UserContext>::Clear();
+// FUNCTION: 006381c0 ?Erase@?$List@UUserProperty@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<UserProperty>::Iterator List<UserProperty>::Erase(Iterator);
+// FUNCTION: 00638200 ?Clear@?$List@UUserProperty@Netlib@@@Netlib@@QAEXXZ
+template void List<UserProperty>::Clear();
+// FUNCTION: 006390d0 ?PushBack@?$List@UUserProperty@Netlib@@@Netlib@@QAEXABUUserProperty@2@@Z
+template void List<UserProperty>::PushBack(const UserProperty&);
+// FUNCTION: 00639130 ?Find@?$SearchList@UUserProperty@Netlib@@@Netlib@@QAE?AVIterator@?$List@UUserProperty@Netlib@@@2@ABUUserProperty@2@@Z
+template List<UserProperty>::Iterator SearchList<UserProperty>::Find(const UserProperty&);
 }

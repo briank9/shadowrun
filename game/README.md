@@ -38,7 +38,12 @@
 | `source/LiveLibrary.cpp` | 9 (class `LiveLibrary`: start and end of Games for Windows - LIVE) | all match |
 | `source/NetLog.cpp` | 26 (class `Logger` and the categories of the log) | all match |
 | `source/NetMemory.cpp` | 4 (copying, filling and comparing memory) | all match |
-| `source/NotificationManager.cpp`, `source/NetList.cpp` | 7 (class `NotificationManager`: hands out the notices of LIVE; adding to its lists) | all match; left out: 0x006370c0 |
+| `source/NotificationManager.cpp`, `source/NetList.cpp` | 22 (class `NotificationManager`: hands out the notices of LIVE; the larger functions of all lists) | all match; left out: 0x006370c0 |
+| `source/GameSession.cpp` | 38 (class `GameSession`: a match at LIVE: creating, joining, starting and ending it, its players) | all match; left out: 0x00636250 |
+| `source/LiveConnection.cpp`, `source/LiveConnectionUser.cpp` | 18 (class `LiveConnection`: the state of the connection to LIVE, invitations, what friends see of a player) | all match |
+| `source/KeyPairs.cpp` | 21 (class `KeyPairs`: the keys of the sessions, and the map that holds them) | all match; left out: 0x0063a0a0, 0x0063a4c0, 0x0063a8c0 |
+| `source/NetworkAddress.cpp` | 8 (the addresses of machines as texts and in messages) | all match; left out: 0x0063ad70 (nobody can place it) |
+| headers of these four files | 143 more inline functions | all match |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 
 **Rules**
@@ -85,5 +90,14 @@
 - An iterator for the end that is made before the loop (`end = list.End()`) keeps the address in a register; `list.End()` in the condition works it out again each time.
 - `while` instead of `for`, or a named reference to a member (`NetTime& start = m_keepAlive.m_start;`), can decide the order of stores and whether cl inlines a small function further down.
 - The lines of the log are a macro with a `static` pointer. Where the registers differ, the pointer was a global (`NETLIB_LOG_TO`).
+- Whether cl knows the body of a function that gets the address of a local decides the stack places in both directions: with the body, variables of different blocks and arguments share a place, without it each has its own. So the larger functions of the templates stand in headers of their own (`NetListInline.h`, `NetSearchListInline.h`, `NetMapCode.h`), included only where the exe shows shared places.
+- `NotificationManager::Unregister` (0x00637540) swaps two loads when its headers declare more functions, even unused ones. New functions of LIVE therefore go into `LiveApiKeys.h`, not into `LiveApi.h`.
+- `if (place == End()) return false; return true;` gives `setne al` alone; `return place != End();` puts an `xor eax, eax` in front of it.
+- `bool isEqual; if (...) isEqual = ...; else isEqual = ...; return isEqual;` gives `sete al` where two returns give `neg/sbb/add`. A small range check that returns `bool` instead of `int` gives `test al, al`.
+- `jbe` instead of `jle` in a loop over a list means that its size is unsigned.
+- A value that is returned by `operator=` and used at once (`Register(m_key = m_ownKey)`) explains what looks like a barrier.
+- An empty value with a name (`Value empty; Insert(key, empty);`) instead of a temporary, or a named struct instead of an unnamed one, can bring the right frame and the check of the stack (`Map::operator[]`, `KeyPair::BuildText`).
+- Copy constructors and assignments that cl writes itself match without any trick. Leave them out of the class before you try to write them by hand.
+- Structs of LIVE with 64-bit numbers and no gap at the end need `#pragma pack(push, 4)`. A function of a DLL that is loaded late (`delayload`) is declared without `dllimport`.
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

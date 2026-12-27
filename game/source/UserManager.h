@@ -23,8 +23,8 @@ struct LocalUserIndex
     unsigned GetValue() const { return m_value; }
 
     // The test for negative numbers never helps, but it makes cl forget what it knows about the value.
-    // INLINE: 006316a0 ?IsNobody@LocalUserIndex@Netlib@@QBEHXZ
-    int IsNobody() const { return m_value < 0 || m_value >= kNobody; }
+    // INLINE: 006316a0 ?IsNobody@LocalUserIndex@Netlib@@QBE_NXZ
+    bool IsNobody() const { return m_value < 0 || m_value >= kNobody; }
     // INLINE: 00631690 ??ELocalUserIndex@Netlib@@QAE?AU01@XZ
     LocalUserIndex operator++()
     {
@@ -69,6 +69,7 @@ public:
     virtual ~LocalUser();
     void Update();                                                     // 0x0063ba60
     const wchar_t* GetName() const { return m_name.m_text; }
+    void OnScoresWritten();                                            // 0x0063b2f0
 
     static LocalUser* Get(const LocalUserIndex& index) { return s_users[index.GetValue()]; }
     static LocalUser* s_users[LocalUserIndex::kNumUsers];              // 0x0153cdc0

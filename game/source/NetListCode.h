@@ -1,7 +1,8 @@
-// The one function of List that the callers never contain themselves. Only the files that make it for a type include this.
+// The functions of the lists that callers never contain themselves. Only NetList.cpp, which makes them for each type, includes this.
 #pragma once
 
-#include "NetList.h"
+#include "NetListInline.h"
+#include "NetSearchListInline.h"
 
 namespace Netlib
 {

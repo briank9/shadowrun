@@ -38,31 +38,18 @@ public:
     List() : m_first(0, &m_last), m_last(&m_first, 0), m_size(0) {}
     ~List() { Clear(); }
 
-    int GetSize() const { return m_size; }
+    unsigned GetSize() const { return m_size; }
     Iterator Begin() { return Iterator(m_first.m_next); }
     Iterator End() { return Iterator(&m_last); }
 
     void PushBack(const T& value);                                     // in NetListCode.h
-    Iterator Erase(Iterator where)
-    {
-        Element* element = where.m_element;
-        Element* previous = element->m_previous;
-        Element* next = element->m_next;
-        previous->m_next = next;
-        next->m_previous = previous;
-        delete element;
-        --m_size;
-        return Iterator(next);
-    }
-    void Clear()
-    {
-        for (Iterator element = Begin(); element != End();)
-            element = Erase(element);
-    }
+    // In NetListInline.h. Callers of the lists of LiveConnection must not know the code: it changes their places on the stack.
+    Iterator Erase(Iterator where);
+    void Clear();
 
 private:
     Element m_first;                                                   // +0x00  both ends are elements without a value
     Element m_last;                                                    // +0x0c
-    int     m_size;                                                    // +0x18
+    int      m_size;                                                   // +0x18
 };
 }
