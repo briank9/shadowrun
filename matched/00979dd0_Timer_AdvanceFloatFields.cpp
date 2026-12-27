@@ -1,4 +1,4 @@
-// STATUS: 97.9% Camera update, same size. Left: eye sits 4 bytes too high because the two flag bytes share a dword (this alone is most of the rest), one add with swapped registers in the orbit case, a.x loaded too early in one inlined point transform
+// STATUS: 98.1% Camera update, same size. The two blend flags are one local struct { bool pos, angles; } (pos stays in bl), so blendAngles no longer shares a dword with lookAt: lookAt and eye now sit where the original has them. Left: the original keeps blendAngles in a 4-byte slot just below aim (aim and the slot after it are 4 bytes off), one add with swapped registers in the orbit case, a.x loaded too early in one inlined point transform
 // DOES: [Camera] Updates a scripted camera each frame: advances its value tracks, works out position and look-at target from objects, offsets or an animation, blends the angles and writes the camera transform.
 // NAME: Camera_Update
 // The return at 0097ae48 is followed by alignment and a 5-entry jump table at 0097ae4c.
@@ -263,26 +263,26 @@ void Camera::AdvanceFloatFields()
         Euler prior;
         prior.FromMatrix(world);
         prior.Wrap();
-        bool blendPos = false, blendAngles = false;
+        struct { bool pos, angles; } blend = { false, false };
         {
         Vec3 current;
         Quat q2;
         if (smooth) {
             anim->Sample(eye,angles);
-            blendPos = true;
-            blendAngles = true;
-            if (eye.Near(previous,Vec3(0.01f,0.01f,0.01f))) blendPos = false;
+            blend.pos = true;
+            blend.angles = true;
+            if (eye.Near(previous,Vec3(0.01f,0.01f,0.01f))) blend.pos = false;
             if (Abs(angles.y-prior.y) <= 0.01f && Abs(angles.x-prior.x) <= 0.01f &&
                 FloatNear(angles.z,prior.z,0.01f))
-                blendAngles = false;
+                blend.angles = false;
         }
         anim->Advance(dt,wrap);
         anim->GetTransform(current,q2);
         angles.FromQuat(q2);
         eye = current;
         }
-        if (blendPos) eye.Lerp(eye,previous,0.95f);
-        if (blendAngles) {
+        if (blend.pos) eye.Lerp(eye,previous,0.95f);
+        if (blend.angles) {
             Euler now = angles;
             angles.LerpWrapped(now,prior,0.95f);
         }
