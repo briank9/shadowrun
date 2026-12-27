@@ -1,15 +1,16 @@
 // RayCaster.cpp - the name is ours, the exe does not give the original one away.
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
-#include "World.h"
-#include "Havok.h"
-#include "Havok/hkWorldObject.h"
-#include "RayCaster.h"
-#include "CollisionFilter.h"
 #include "Havok/hkWorld.h"
-#include "Glue.h"
+#include "Havok.h"
+#include "RayCaster.h"
+#include "SkeletonGlue.h"
+#include "Havok/hkRigidBody.h"
 #include "AdeptWorldRayCaster.h"
+#include "World.h"
 #include "Collidable.h"
+#include "CollisionFilter.h"
+#include "Havok/hkWorldObject.h"
 
 namespace Havok
 {
@@ -283,7 +284,7 @@ float AdeptWorldRayCaster::AddBroadPhaseHandle(const hkTypedBroadPhaseHandle* ha
                 hkPropertyValue value = phantom->GetProperty(kPropertyCharacterGlue);
                 if (((Glue*)value.GetPointer())->IsA(CharacterPhantomGlue::s_class))
                 {
-                    ((Glue*)value.GetPointer())->CastRay(*collidable, m_shapeInput, ray, collector);
+                    ((CharacterPhantomGlue*)value.GetPointer())->CastRay(*collidable, m_shapeInput, ray, collector);
                     done = true;
                 }
             }

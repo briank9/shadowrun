@@ -5,51 +5,51 @@
 
 struct Matrix4x3;
 struct Vec3;
-struct hkCollidable;
-struct hkShapeRayCastInput;
-class hkRayHitCollector;
+class hkWorldObject;
 
 namespace Havok
 {
 class Collidable;
 class World;
-struct Ray;
 
 // The names come from the functions of RigidBodyGlue and SkeletonGlue in matched/. "()" stands for unknown arguments.
+// The class has no virtual functions behind OnContactsProcessed: RigidBodyGlue and SkeletonGlue go on in different ways.
 class Glue
 {
 public:
-    virtual ~Glue();
-    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
-    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    Glue(ClassData* classData);                                        // 0x006189d0
+    virtual ~Glue();                                                   // 0x006182c0
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00618a00
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00618a50
     virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
     virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C();
     virtual void Vf0D();
-    virtual void SetFilterGroup();
-    virtual void SetFilterLayer();
-    virtual void SetFilter();
-    virtual void DriveToObject();                                      // gives the bodies the speed that brings them to the object
-    virtual void Vf12();
-    virtual void AddToWorld(World* world, Collidable* object);
-    virtual void RemoveFromWorld(World* world, Collidable* object);
-    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options);
-    virtual void GetVelocities(Vec3& velocity, Vec3& spin);
-    virtual void SetVelocities();
-    virtual void ScaleVelocity(const Vec3& factors);
-    virtual void AddVelocity(const Vec3& velocity, float limit);
-    virtual void AddSpin(const Vec3& spin, float limit);
-    virtual void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);
-    virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2);
-    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2);
-    virtual void IsOnGround();
-    virtual void Vf1F();
-    virtual void SetObject(Collidable* object);
-    virtual void SetFixed(bool isFixed);
-    virtual void Vf22(); virtual void Vf23();
-    virtual void OnContactRemoved();
-    virtual void Vf25(); virtual void Vf26();
-    // Tests a ray against the bodies of this object. SkeletonGlue has the first real one.
-    virtual void CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector);
+    virtual void SetFilterGroup(World* world, unsigned short group);   // 0x006186f0
+    virtual void SetFilterLayer(World* world, unsigned layer);         // 0x00618710
+    virtual void SetFilter(World* world, unsigned layer, unsigned short group);   // 0x00618730
+    virtual void DriveToObject(Collidable* object, float time) = 0;    // gives the bodies the speed that brings them to the object
+    virtual void ReadBack(Collidable* object) = 0;                     // moves the object to where the physics has put its bodies
+    virtual void AddToWorld(World* world, Collidable* object);         // 0x00619b90
+    virtual void RemoveFromWorld(World* world, Collidable* object);    // 0x00618a80
+    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options) = 0;
+    virtual void GetVelocities(Vec3& velocity, Vec3& spin) = 0;
+    virtual void SetVelocities(const Vec3& velocity, const Vec3& spin) = 0;
+    virtual void ScaleVelocity(const Vec3& factors) = 0;
+    virtual void AddVelocity(const Vec3& velocity, float limit) = 0;
+    virtual void AddSpin(const Vec3& spin, float limit) = 0;
+    virtual void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2) = 0;
+    virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2) = 0;
+    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2) = 0;
+    virtual bool IsOnGround() = 0;
+    virtual void Vf1F() = 0;
+    // INLINE: 006146c0 ?SetObject@Glue@Havok@@UAEXPBVCollidable@2@@Z
+    virtual void SetObject(const Collidable* object) { m_object = object; }
+    virtual void SetFixed(bool isFixed) = 0;
+    // What the four functions get is not known here.
+    virtual void OnContactAdded(const void* event) = 0;
+    virtual void Vf23(const void* event) = 0;
+    virtual void OnContactRemoved(const void* event) = 0;
+    virtual void OnContactsProcessed(const void* event) = 0;
 
     static void RegisterClass();                                       // 0x00619dd0
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
@@ -63,16 +63,18 @@ public:
     bool IsInWorld() const { return m_isInWorld; }
     // INLINE: 00610ba0 ?SetInWorld@Glue@Havok@@QAEX_N@Z
     void SetInWorld(bool isInWorld) { m_isInWorld = isInWorld; }
-    bool GetUnknown20() const { return m_unknown20; }
 
     static ClassData* s_class;                                         // 0x01279fb4
 
 private:
     unsigned                 m_handle;                                 // +0x04
     ClassData*               m_class;                                  // +0x08
-    int                      m_unknown0C[2];                           // +0x0c
+
+protected:
+    unsigned                 m_filterLayer;                            // +0x0c  the two parts of the filter number of the bodies
+    unsigned short           m_filterGroup;                            // +0x10
     ObjectHandle<Collidable> m_object;                                 // +0x14
-    void*                    m_unknown18;                              // +0x18  the body of a RigidBodyGlue
+    hkWorldObject*           m_body;                                   // +0x18  of a RigidBodyGlue or a CharacterPhantomGlue
 
 public:
     // Whether the object is in the two lists of the world with the same names. World keeps them up to date.
@@ -82,7 +84,6 @@ public:
 private:
     bool m_wantsContacts;                                              // +0x1e  set for objects with a hit effect; the name is a guess
     bool m_isInWorld;                                                  // +0x1f
-    bool m_unknown20;                                                  // +0x20  set together with another kind of motion
 };
 
 class RigidBodyGlue : public Glue
@@ -91,22 +92,7 @@ public:
     static void RegisterClass();                                       // 0x00617580
 
     static ClassData* s_class;                                         // 0x01279f54
-};
-
-class SkeletonGlue : public Glue
-{
-public:
-    static void RegisterClass();                                       // 0x00614a10
-    static void UnregisterClass();                                     // 0x00612400
-};
-
-class CharacterPhantomGlue : public SkeletonGlue
-{
-public:
-    static void RegisterClass();                                       // 0x0062dbf0
-    static void UnregisterClass();                                     // 0x006282d0
-
-    static ClassData* s_class;                                         // 0x01279fc4
+    // +0x20 is a bool that goes with a motion of the kind "fixed"; the rest of the class is not here yet.
 };
 }
 

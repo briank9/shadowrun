@@ -26,6 +26,9 @@ inline void ReadValue(Stream* stream, unsigned& value) { stream->ReadBytes(&valu
 // INLINE: 0060e560 ?WriteValue@IO@@YAXPAVStream@1@ABI@Z
 inline void WriteValue(Stream* stream, const unsigned& value) { stream->WriteBytes(&value, sizeof(value)); }
 
+inline void ReadValue(Stream* stream, int& value) { stream->ReadBytes(&value, sizeof(value)); }
+inline void WriteValue(Stream* stream, const int& value) { stream->WriteBytes(&value, sizeof(value)); }
+
 inline void ReadValue(Stream* stream, ResourceId& value) { stream->ReadBytes(&value, sizeof(value)); }
 inline void WriteValue(Stream* stream, const ResourceId& value) { stream->WriteBytes(&value, sizeof(value)); }
 

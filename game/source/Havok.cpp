@@ -6,7 +6,7 @@
 #include "CollidableModel.h"
 #include "CustomMemory.h"
 #include "GameAssert.h"
-#include "Glue.h"
+#include "SkeletonGlue.h"
 #include "HavokError.h"
 #include "World.h"
 #include "WorldModel.h"

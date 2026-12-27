@@ -50,6 +50,7 @@ struct __declspec(align(16)) Quaternion
     float x, y, z, w;
 
     Quaternion() {}
+    explicit Quaternion(const Matrix4x3& matrix) { SetFromMatrix(matrix); }
     Quaternion(const Quaternion& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
     Quaternion& operator=(const Quaternion& q) { x = q.x; y = q.y; z = q.z; w = q.w; return *this; }
 
@@ -103,15 +104,27 @@ struct __declspec(align(16)) Quaternion
     }
 };
 
-// Three axes and a place.
-struct Matrix4x3
+// Three axes and a place. A point is a row that stands in front of the matrix: local * parent.
+// INLINE: 006124a0 ??0Matrix4x3@@QAE@ABU0@@Z
+// INLINE: 00612530 ??4Matrix4x3@@QAEAAU0@ABU0@@Z
+struct __declspec(align(16)) Matrix4x3
 {
     Vec3 x, y, z, position;
+
+    const float* operator[](int row) const { return &(&x)[row].x; }
+    float* operator[](int row) { return &(&x)[row].x; }
 
     void Set(const Quaternion& q, const Vec3& place)
     {
         position = place;
         SetRotation(q);
+    }
+    void SetIdentity()
+    {
+        x = Vec3(g_one, g_zero, g_zero);
+        y = Vec3(g_zero, g_one, g_zero);
+        z = Vec3(g_zero, g_zero, g_one);
+        position = Vec3(g_zero, g_zero, g_zero);
     }
     void SetRotation(const Quaternion& q)
     {
@@ -137,6 +150,56 @@ struct Matrix4x3
         z.z = ww - xx - yy + zz;
     }
 };
+
+// First a, then b. Which matrix goes into which register depends on the way its numbers are reached: a[row][column]
+// everywhere matches, a.x.y does not.
+inline void Multiply(Matrix4x3& out, const Matrix4x3& a, const Matrix4x3& b)
+{
+    out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+    out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b[3][1];
+    out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
+}
+inline Matrix4x3 operator*(const Matrix4x3& a, const Matrix4x3& b)
+{
+    Matrix4x3 out;
+    Multiply(out, a, b);
+    return out;
+}
+
+// The inverse of a matrix without scale. 0x004cdf60, see the INLINE line in SkeletonGlue.cpp.
+inline Matrix4x3& Invert(Matrix4x3& out, const Matrix4x3& in)
+{
+    out[0][0] = in[0][0];
+    out[0][1] = in[1][0];
+    out[0][2] = in[2][0];
+    out[1][0] = in[0][1];
+    out[1][1] = in[1][1];
+    out[1][2] = in[2][1];
+    out[2][0] = in[0][2];
+    out[2][1] = in[1][2];
+    out[2][2] = in[2][2];
+    out[3][0] = -in[3][0] * in[0][0] - in[3][1] * in[0][1] - in[3][2] * in[0][2];
+    out[3][1] = -in[3][0] * in[1][0] - in[3][1] * in[1][1] - in[3][2] * in[1][2];
+    out[3][2] = -in[3][0] * in[2][0] - in[2][1] * in[3][1] - in[2][2] * in[3][2];
+    return out;
+}
+
+// The same with the result as return value.
+inline Matrix4x3 Inverse(const Matrix4x3& in)
+{
+    Matrix4x3 out;
+    Invert(out, in);
+    return out;
+}
 
 struct Box
 {

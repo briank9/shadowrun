@@ -35,11 +35,37 @@ public:
     }
     static void operator delete(void* block);                          // 0x00401217
 
+    // versions[i]: the first version of the class that is i versions ahead of its base class.
+    ClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version, const unsigned short* versions);   // 0x00488db0
     virtual ~ClassData();
     bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
 
 private:
-    char m_unknown04[0x24];                                            // +0x04
+    SharedWString         m_name;                                      // +0x04
+    unsigned              m_id;                                        // +0x08  version, group and number
+    ClassData*            m_firstDerived;                              // +0x0c
+    ClassData*            m_nextSibling;                               // +0x10
+    ClassData*            m_baseClass;                                 // +0x14
+    const unsigned short* m_versions;                                  // +0x18
+    int                   m_depth;                                     // +0x1c  0 for a class without a base class
+};
+
+// A class whose objects can be made by number. The full name is Connect::NodeClassData.
+class NodeClassData : public ClassData
+{
+public:
+    typedef void* (*CreateFunction)(HandlePool pool);
+
+    NodeClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
+                  const unsigned short* versions, CreateFunction create)
+        : ClassData(name, baseClass, group, number, version, versions)
+    {
+        m_create = create;
+    }
+    virtual ~NodeClassData();                                          // the vtable is at 0x00f1b234
+
+private:
+    CreateFunction m_create;                                           // +0x20
 };
 
 // Makes an object from a file and loads it. 0 when the file does not hold an object of the class or one derived from it.
@@ -50,20 +76,19 @@ enum { kClassGroupAdept = 8, kClassGroupHavok = 9 };
 
 namespace Adept
 {
-// Three more classes lie between ClassData and this one: Connect::NodeClassData, ReceiverClassData, ComponentClassData.
+// Two more classes lie between NodeClassData and this one: ReceiverClassData, ComponentClassData.
 class EntityClassData : public ClassData
 {
 public:
     typedef Entity* (*CreateFunction)(HandlePool pool);
     typedef Entity* (*CreateAtFunction)(HandleIndex index);
 
-    // versions[i]: the first version of the class that is i versions ahead of its base class.
     EntityClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
                     const unsigned short* versions, int unknown7, int unknown8, CreateFunction create, CreateAtFunction createAt);   // 0x0052f170
     virtual ~EntityClassData();
 
 private:
-    char m_unknown28[0x28];                                            // +0x28
+    char m_unknown20[0x30];                                            // +0x20
 };
 
 // Two more classes lie in between: Connect::NodeClassData and ComponentModelClassData.
@@ -76,5 +101,8 @@ public:
     EntityModelClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
                          const unsigned short* versions, CreateFunction create, ClassData* entityClass);   // 0x0052f2a0
     virtual ~EntityModelClassData();
+
+private:
+    char m_unknown20[8];                                               // +0x20
 };
 }

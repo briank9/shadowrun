@@ -112,6 +112,11 @@ public:
     virtual void Vf4A();                                               // 0x0052be30
     virtual void Vf4B();                                               // 0x0052be40
 
+    // The object belongs to a physics glue; the name is a guess.
+    // INLINE: 00612640 ?IsInPhysics@Entity@Adept@@QBEIXZ
+    unsigned IsInPhysics() const { return (m_flags >> 8) & 1; }
+    RootJointElement* GetElement() const { return m_element.Get(); }
+
     // Writes what Load reads, for an object that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
 

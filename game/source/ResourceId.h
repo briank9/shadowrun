@@ -3,6 +3,7 @@
 
 struct ResourceId
 {
+    // INLINE: 00612440 ??0ResourceId@@QAE@XZ
     ResourceId() : m_low(0), m_high(0) {}
     bool operator!=(const ResourceId& other) const { return m_low != other.m_low || m_high != other.m_high; }
 

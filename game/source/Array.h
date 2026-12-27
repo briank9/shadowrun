@@ -47,6 +47,35 @@ public:
         m_size = size;
     }
 
+    // Keeps not more than the given number of entries.
+    __forceinline void Resize(int size, int numToKeep)
+    {
+        if (size != m_size)
+        {
+            if (size > 0)
+            {
+                T* data = new (g_gameHeapReference) T[size];
+                if (m_data)
+                {
+                    int i = numToKeep < m_size ? numToKeep : m_size;
+                    while (i)
+                    {
+                        --i;
+                        data[i] = m_data[i];
+                    }
+                    delete[] m_data;
+                }
+                m_data = data;
+            }
+            else
+            {
+                delete[] m_data;
+                m_data = 0;
+            }
+            m_size = size;
+        }
+    }
+
 private:
     T*  m_data;                                                        // +0x00
     int m_size;                                                        // +0x04

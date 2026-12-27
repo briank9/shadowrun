@@ -7,6 +7,7 @@
 #include "World.h"
 #include "AdeptWorldRayCaster.h"
 #include "CharacterPhantomCollector.h"
+#include "Collidable.h"
 #include "ErrorList.h"
 #include "Glue.h"
 #include "Havok.h"

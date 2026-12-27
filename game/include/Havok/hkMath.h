@@ -96,9 +96,15 @@ public:
     float x, y, z, w;
 };
 
+class hkMatrix3;
+
 class hkQuaternion
 {
 public:
+    hkQuaternion() {}
+    // INLINE: 006124f0 ??0hkQuaternion@@QAE@ABVhkMatrix3@@@Z
+    explicit hkQuaternion(const hkMatrix3& rotation) { SetFromRotation(rotation); }
+    void SetFromRotation(const hkMatrix3& rotation);                   // 0x00b3d6e0
     void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
 
     float x, y, z, w;
@@ -139,6 +145,10 @@ public:
         m_rotation.SetIdentity();
         m_translation.SetZero();
     }
+    // INLINE: 00612510 ?GetTranslation@hkTransform@@QBEABVhkVector4@@XZ
+    const hkVector4& GetTranslation() const { return m_translation; }
+    // INLINE: 00612520 ?GetRotation@hkTransform@@QBEABVhkMatrix3@@XZ
+    const hkMatrix3& GetRotation() const { return m_rotation; }
 
     hkMatrix3 m_rotation;                                              // +0x00
     hkVector4 m_translation;                                           // +0x30

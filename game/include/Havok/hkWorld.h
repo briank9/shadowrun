@@ -3,23 +3,12 @@
 
 #include "Havok/hkBroadPhase.h"
 #include "Havok/hkCollisionFilter.h"
+#include "Havok/hkEnum.h"
 #include "Havok/hkMath.h"
 
 class hkCollisionDispatcher;
+class hkEntity;
 class hkPhantom;
-
-// An enum that takes one byte.
-template <class E>
-class hkEnum
-{
-public:
-    // INLINE: 0060e0b0 ??4?$hkEnum@W4BorderBehaviour@hkWorldCinfo@@@@QAEXW4BorderBehaviour@hkWorldCinfo@@@Z
-    // INLINE: 0060e0c0 ??4?$hkEnum@W4SimulationType@hkWorldCinfo@@@@QAEXW4SimulationType@hkWorldCinfo@@@Z
-    void operator=(E value) { m_value = (signed char)value; }
-
-private:
-    signed char m_value;
-};
 
 // Everything that has to be known before a world can be made.
 // INLINE: 0060e4e0 ??1hkWorldCinfo@@UAE@XZ
@@ -46,6 +35,8 @@ public:
     hkEnum<SimulationType>  m_simulationType;                          // +0xb5
     int                     m_unknownB8[6];                            // +0xb8
 };
+// INLINE: 0060e0b0 ??4?$hkEnum@W4BorderBehaviour@hkWorldCinfo@@@@QAEXW4BorderBehaviour@hkWorldCinfo@@@Z
+// INLINE: 0060e0c0 ??4?$hkEnum@W4SimulationType@hkWorldCinfo@@@@QAEXW4SimulationType@hkWorldCinfo@@@Z
 // INSTANTIATE: template class hkEnum<hkWorldCinfo::BorderBehaviour>;
 // INSTANTIATE: template class hkEnum<hkWorldCinfo::SimulationType>;
 
@@ -89,6 +80,9 @@ public:
     void ProcessStep(const int& threadToken);                          // 0x00aa44c0
     void EndStep();                                                    // 0x00aa4fa0
 
+    enum Activation { kDoNotActivate = 0, kActivate = 1 };             // the names are a guess
+    hkEntity* AddEntity(hkEntity* entity, Activation activation);      // 0x00aa47b0
+    hkBool RemoveEntity(hkEntity* entity);                             // 0x00aa48d0
     void AddPhantom(hkPhantom* phantom);                               // 0x00aa5950
     void RemovePhantom(hkPhantom* phantom);                            // 0x00aa4990
 

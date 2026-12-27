@@ -13,6 +13,8 @@
 | headers of `World.cpp` | 65 more inline functions | all match |
 | `source/Collidable.cpp` | 17 (class `Collidable`, the base of all objects with physics: loading, moving, in and out of the physics world) | all match; left out: 16 functions that need the volatile handle table (listed at the top of the file), 0x006110d0 (needs the `WorldWriteLock` that no source gives yet), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
 | headers of `Collidable.cpp` | 20 more inline functions | all match |
+| `source/SkeletonGlue.cpp` | 16 (class `SkeletonGlue`: ties the joints of a skeleton to one physics body each) | all match; left out: 0x00612970, 0x00612a30, 0x00612af0, 0x00613580, 0x006148b0 (they need the volatile handle table), 0x006138a0 (matches only with a barrier trick), and 2 tiny functions nobody can place: 0x00612420, 0x00612480 |
+| headers of `SkeletonGlue.cpp` | 54 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -31,4 +33,5 @@
 - Start with the globals: a block of data that only neighbouring functions use shows where a file begins and ends.
 - The exception cleanup code (`Unwind@...`) names the class behind small destructors and `operator delete`.
 - Small functions that nobody calls are often inline functions of a header, and they show how a class is built.
+- When only the order of a few loads in a long calculation is wrong, look at how the result is handed back: `Matrix4x3 c = a * b;` and `Multiply(c, a, b);` give different code, and so do `m[1][0]` and `m.y.x`. Use one way for the whole calculation; mixing them until it matches is a sign that something else is wrong.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
