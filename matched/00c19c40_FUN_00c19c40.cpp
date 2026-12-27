@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.5%, 7084 of 7084 bytes, all jump targets and stack slots equal, no filler; left: 14 rows, x87 operand order (before 16); notes in matched/scratch/hard_fin120/notes.md and matched/scratch/hard_x8775/notes.md
+// STATUS: MATCH 100% (7084 of 7084 bytes); no filler (every local is used; some values are named or folded only to get the operand order right); notes in matched/scratch/hard_fin124/notes.md
 // DOES: [Physics] Walks the list of constraint records after a solver step and writes, for every constraint row, the impulse that was applied and the velocity error that is left for the next step.
 // FLAGS: /O2 /Gy
 
@@ -9,7 +9,7 @@ struct __declspec(align(16)) hkVector4 {
 __forceinline float& operator()(int i) { return (&x)[i]; } __forceinline const float& operator()(int i) const { return (&x)[i]; }
 __forceinline float& at(int i) { return (*this)(i); } __forceinline const float& at(int i) const { return (*this)(i); }
 __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { this->at(0) = a.x - b.at(0); this->at(1) = a.y - b.at(1); this->at(2) = a.z - b.at(2); this->at(3) = a.w - b.at(3); }
+__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.x - b(0); y = a.y - b(1); z = a.z - b(2); (*this)(3) = a.w - b(3); }
 __forceinline void mul4(const hkVector4& a) { this->at(0) *= a(0); this->at(1) *= a(1); this->at(2) *= a(2); this->at(3) *= a(3); }
 __forceinline void add4(const hkVector4& a) { (&x)[0] = (&a.x)[0] + (&x)[0]; (&x)[1] = (&a.x)[1] + (&x)[1]; (&x)[2] = (&a.x)[2] + (&x)[2]; (&x)[3] = (&a.x)[3] + (&x)[3]; }
 __forceinline void sub4(const hkVector4& a) { (*this)(0) -= a(0); (*this)(1) -= a(1); (*this)(2) -= a(2); (*this)(3) -= a(3); }
@@ -62,9 +62,28 @@ struct Jac1D {
         ang0.add4(lin);
         return ang0.horizontalAdd3();
     }
-    // the same sum with the velocities named first; the call sites differ only in the order of the float loads
-    __forceinline hkReal getVelNamedJ(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel; 
+    // the variants below compute the same sum; they differ only in which vectors are named first
+    __forceinline hkReal getVelAllNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel;
+        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 lin; lin.setSub4(va, vb);
+        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
+        lin.setMul4(lin, m_linear0);
+        ang0.add4(ang1);
+        ang0.add4(lin);
+        return ang0.horizontalAdd3();
+    }
+    __forceinline hkReal getVelAngNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& wa = a.m_angularVel; hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 lin; lin.setSub4(a.m_linearVel, b.m_linearVel);
+        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
+        lin.setMul4(m_linear0, lin);
+        ang0.add4(ang1);
+        ang0.add4(lin);
+        return ang0.horizontalAdd3();
+    }
+    __forceinline hkReal getVelAllNamedJ(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel;
         hkVector4 ang0; ang0.setMul4(m_angular0, wa);
         hkVector4 lin; lin.setSub4(va, vb);
         const hkVector4& j1 = m_angular1; hkVector4 ang1; ang1.setMul4(j1, wb);
@@ -73,22 +92,11 @@ struct Jac1D {
         ang0.add4(lin);
         return ang0.horizontalAdd3();
     }
-    __forceinline hkReal getVelAngNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& wb = b.m_angularVel; const hkVector4& wa = a.m_angularVel; 
-        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+    __forceinline hkReal getVelMul(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
         hkVector4 lin; lin.setSub4(a.m_linearVel, b.m_linearVel);
-        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
-        lin.setMul4(lin, m_linear0);
-        ang0.add4(ang1);
-        ang0.add4(lin);
-        return ang0.horizontalAdd3();
-    }
-    __forceinline hkReal getVelNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel; 
-        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
-        hkVector4 lin; lin.setSub4(va, vb);
-        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
-        lin.setMul4(lin, m_linear0);
+        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
+        const hkVector4& jl = m_linear0; lin.mul4(jl);
         ang0.add4(ang1);
         ang0.add4(lin);
         return ang0.horizontalAdd3();
@@ -101,15 +109,15 @@ struct JacAng {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
+        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel;
         hkVector4 ang0; ang0.setMul4(m_angular0, wa);
         hkVector4 ang1; ang1.setMul4(wb, m_angular1);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
-    __forceinline hkReal getVelInOrder(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        hkVector4 ang0; ang0.setMul4(a.m_angularVel, m_angular0);
-        const hkVector4& wb = b.m_angularVel; hkVector4 ang1; ang1.setMul4(wb, m_angular1);
+    __forceinline hkReal getVelAngNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& wa = a.m_angularVel; hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 ang1; ang1.setMul4(b.m_angularVel, m_angular1);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
@@ -123,10 +131,10 @@ struct Jac2Lin {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
-        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
-        const hkVector4& rb8 = m_linear0; hkVector4 lin0; lin0.setMul4(a.m_linearVel, rb8);
-        const hkVector4& rb9 = b.m_linearVel; hkVector4 lin1; lin1.setMul4(m_linear1, rb9);
+        const hkVector4& wa = a.m_angularVel; const hkVector4& j0 = m_angular0; hkVector4 ang0; ang0.setMul4(j0, wa);
+        const hkVector4& wb = b.m_angularVel; hkVector4 ang1; ang1.setMul4(m_angular1, wb);
+        const hkVector4& k0 = m_linear0; hkVector4 lin0; lin0.setMul4(k0, a.m_linearVel);
+        hkVector4 lin1; lin1.setMul4(m_linear1, b.m_linearVel);
         ang0.add4(ang1);
         lin0.setSub4(lin0, lin1);
         ang0.add4(lin0);
@@ -158,6 +166,19 @@ static __forceinline hkReal linError(const hkpVelocityAccumulator& a, const hkpV
     hkReal rv = ang0.horizontalAdd3() * invSteps;
     return rhs - rv;
 }
+static __forceinline hkReal linErrorNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, const Jac1D* j, hkReal dt, hkReal invSteps) {
+    const hkVector4& lin0 = j->m_linear0;
+    const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel;
+    hkVector4 ang0; ang0.setMul4(j->m_angular0, wa);
+    hkVector4 lin; lin.setSub4(va, vb);
+    hkVector4 ang1; ang1.setMul4(j->m_angular1, wb);
+    lin.mul4(lin0);
+    ang0.add4(ang1);
+    ang0.add4(lin);
+    hkReal rhs = lin0.w * dt;
+    hkReal rv = ang0.horizontalAdd3() * invSteps;
+    return rhs - rv;
+}
 static __forceinline const char* skipElements(const hkReal*& imp, const char* p) {
     for (;;) {
         const char t = p[0];
@@ -177,9 +198,9 @@ void hkSolverExportImpulsesAndRhs(const hkpSolverInfo& info, const hkReal* impul
     const hkReal damp = info.m_damping * info.m_deltaTime;
     const hkReal invSteps = hkReal(info.m_numSteps) * info.m_deltaTime;
     const hkReal dt = info.m_deltaTime;
-    hkpVelocityAccumulator tmpAcc;
     const hkpVelocityAccumulator* accA;
     const hkpVelocityAccumulator* accB;
+    hkpVelocityAccumulator tmpAcc;
     char* out;
     int stride;
     const Jac1D* j; const JacAng* ja;
@@ -188,7 +209,7 @@ void hkSolverExportImpulsesAndRhs(const hkpSolverInfo& info, const hkReal* impul
 
 header:
     {
-        out = *(char* const*)(s + 8); stride = (unsigned char)s[1]; initBodies(s, accums, accA, accB);
+        char* const o = *(char* const*)(s + 8); out = o; const int st = (unsigned char)s[1]; stride = st; initBodies(s, accums, accA, accB);
         s += 0x10;
         if (out == 0) {
             if (s[0] > 4) s = skipElements(imp, s);
@@ -198,7 +219,8 @@ header:
 
     for (;;) {
 
-        const unsigned char type = (unsigned char)s[0]; switch (s[0]) {
+        const unsigned char type = (unsigned char)s[0];
+        switch (s[0]) {
         case 0:
             return;
         case 1:
@@ -210,21 +232,21 @@ header:
         case 17:
         case 18:
             {
+                hkpSolverElemTemp* e = (hkpSolverElemTemp*)out;
                 const Jac1D* jac = (const Jac1D*)s;
                 s += 0x70;
-                hkReal rv0 = jac[0].getVelNamed(*accA, *accB);
+                hkReal rv0 = jac[0].getVelAllNamed(*accA, *accB);
                 hkReal rhs0 = jac[0].m_linear0.w * tau;
                 hkReal rv1 = jac[1].getVel(*accA, *accB);
                 hkReal rhs1 = jac[1].m_linear0.w * tau;
-                hkpSolverElemTemp* e = (hkpSolverElemTemp*)out;
-                e->m_impulse = imp[0];
-                rv0 = rv0 * invSteps;
-                e->m_rhs = rhs0 - rv0;
+                const hkReal imp0 = imp[0]; e->m_impulse = imp0;
+                const hkReal v0 = rv0 * invSteps;
+                const hkReal r0 = rhs0 - v0; e->m_rhs = r0;
                 out += stride;
                 e = (hkpSolverElemTemp*)out;
-                e->m_impulse = imp[1];
-                rv1 = rv1 * invSteps;
-                e->m_rhs = rhs1 - rv1;
+                const hkReal imp1 = imp[1]; e->m_impulse = imp1;
+                const hkReal v1 = rv1 * invSteps;
+                const hkReal r1 = rhs1 - v1; e->m_rhs = r1;
                 out += stride;
                 imp += 2;
             }
@@ -259,8 +281,8 @@ header:
             s += 0x40;
             next = imp + g_numImpulses[(signed char)type];
         do1DS: {
-            hkReal r = linError(*accA, *accB, j, tau, invSteps);
-            ((hkpSolverElemTemp*)out)->m_impulse = imp[0];
+            hkReal r = linErrorNamed(*accA, *accB, j, tau, invSteps);
+            const hkReal imp0 = imp[0]; ((hkpSolverElemTemp*)out)->m_impulse = imp0;
             ((hkpSolverElemTemp*)out)->m_rhs = r * scale;
             out += stride; imp = next; break; }
         case 11:
@@ -292,7 +314,7 @@ header:
             s += 0x30;
             next = imp + g_numImpulses[(signed char)type];
         doAngS: {
-            hkReal rv = ja->getVelInOrder(*accA, *accB);
+            hkReal rv = ja->getVelAngNamed(*accA, *accB);
             hkReal rhs = ja->m_angular1.w;
             ((hkpSolverElemTemp*)out)->m_impulse = imp[0];
             hkReal r = rhs * dt - rv * invSteps;
@@ -322,7 +344,7 @@ header:
                 s += 0x70;
                 hkReal rv0 = jac[0].getVelAngNamed(*accA, *accB);
                 hkReal rhs0 = jac[0].m_linear0.w * damp;
-                hkReal rv1 = jac[1].getVelNamedJ(*accA, *accB);
+                hkReal rv1 = jac[1].getVelAllNamedJ(*accA, *accB);
                 hkReal rhs1 = jac[1].m_linear0.w * damp;
                 hkReal* o = *(hkReal* const*)(base + 0x68);
                 hkReal imp1 = imp[1];
@@ -332,8 +354,8 @@ header:
                 o[1] = scale * r0;
                 o[2] = imp1;
                 rv1 = rv1 * invSteps;
-                hkReal r1 = rhs1 - rv1;
-                r1 = scale * r1; o[3] = r1; imp += 3;
+                rhs1 = rhs1 - rv1;
+                o[3] = scale * rhs1; imp += 3;
 
             }
             break;
@@ -344,8 +366,8 @@ header:
 
                 hkReal* o = *(hkReal* const*)(s + 0x8c);
                 s += 0x90;
-                hkReal rv0 = jac[0].getVel(*accA, *accB);
-                hkReal rv1 = jac[1].getVel(*accA, *accB);
+                hkReal rv0 = jac[0].getVelMul(*accA, *accB);
+                hkReal rv1 = jac[1].getVelAngNamed(*accA, *accB);
                 hkReal rhs1 = jac[1].m_linear0.w * damp;
                 // third row: two angular vectors only
                 hkVector4 ang0; ang0.setMul4(accA->m_angularVel, jac[2].m_linear0);
@@ -355,16 +377,16 @@ header:
                 hkReal rhs2 = ((const JacAng*)&jac[2])[0].m_angular1.w;
                 hkReal rhs0; rhs0 = jac[0].m_linear0.w; rhs0 = rhs0 * damp;
                 rv0 = rv0 * invSteps;
-                hkReal r0 = rhs0 - rv0;
-                r0 = r0 * scale;
+                rhs0 = rhs0 - rv0;
+                rhs0 = rhs0 * scale;
                 imp += 4;
                 hkReal imp1 = imp[-3];
                 o[0] = imp[-4];
-                o[1] = r0;
+                o[1] = rhs0;
                 o[2] = imp1;
                 rv1 = rv1 * invSteps;
-                hkReal r1 = rhs1 - rv1;
-                o[3] = r1 * scale;
+                rhs1 = rhs1 - rv1;
+                o[3] = rhs1 * scale;
                 o[4] = imp[-2];
                 hkReal r2 = rhs2 * damp - rv2 * invSteps;
                 r2 = r2 * scale;
@@ -401,10 +423,9 @@ header:
                         const hkpVelocityAccumulator& b = *(const hkpVelocityAccumulator*)((char*)accums + offs[i + 1]);
                         hkReal rv = jac->getVel(a, b);
                         hkReal rhs = jac->m_linear0.w * dt;
-                        hkpSolverElemTemp* e = (hkpSolverElemTemp*)out;
-                        e->m_impulse = imp[0];
+                        ((hkpSolverElemTemp*)out)->m_impulse = imp[0];
                         rv = rv * invSteps;
-                        e->m_rhs = rhs - rv;
+                        ((hkpSolverElemTemp*)out)->m_rhs = rhs - rv;
                         out += stride;
                         imp++;
                         jac++;
@@ -426,10 +447,9 @@ header:
                         const hkpVelocityAccumulator& b = *(const hkpVelocityAccumulator*)((char*)accums + offs[i + 1]);
                         hkReal rv = jac->getVel(a, b);
                         hkReal rhs = jac->m_linear0.w * dt;
-                        hkpSolverElemTemp* e = (hkpSolverElemTemp*)out;
-                        e->m_impulse = imp[0];
+                        ((hkpSolverElemTemp*)out)->m_impulse = imp[0];
                         rv = rv * invSteps;
-                        e->m_rhs = rhs - rv;
+                        ((hkpSolverElemTemp*)out)->m_rhs = rhs - rv;
                         out += stride;
                         imp++;
                         jac++;
@@ -442,35 +462,34 @@ header:
             break;
         case 26:
             {
-                for (int i = 0; i < *(const unsigned short*)(s + 4); i++) (*(char* const*)(s + 8))[i] = s[*(const unsigned short*)(s + 4) * 0x4f4 + i * 0x40 + 0x44];
+                int i; for (i = 0; i < *(const unsigned short*)(s + 4); i++) (*(char* const*)(s + 8))[i] = s[*(const unsigned short*)(s + 4) * 0x4f4 + i * 0x40 + 0x44];
                 const JacAng* jac2 = (const JacAng*)(s + *(const unsigned short*)(s + 4) * 0x90 + 0x20);
                 if (out != 0) {
                     const int* offs = (const int*)(s + *(const unsigned short*)(s + 4) * 0x4f0 + 0x40);
                     const Jac1D* jac = (const Jac1D*)(s + 0x20);
-                    for (int i = 0; i < *(const unsigned short*)(s + 4); i++) {
-                        const char* const base = (const char*)accums;
-                        const hkpVelocityAccumulator* a = (const hkpVelocityAccumulator*)(base + offs[i]);
-                        const hkpVelocityAccumulator* b = (const hkpVelocityAccumulator*)(base + offs[i + 1]);
+                    for (i = 0; i < *(const unsigned short*)(s + 4); i++) {
+                        const hkpVelocityAccumulator* a = (const hkpVelocityAccumulator*)((const char*)accums + offs[i]);
+                        const hkpVelocityAccumulator* b = (const hkpVelocityAccumulator*)((const char*)accums + offs[i + 1]);
                         hkpSolverElemTemp* e2 = (hkpSolverElemTemp*)out + 3;
                         for (int j = 0; j < 3; j++) {
                             hkReal r = linError(*a, *b, &jac[j], dt, invSteps);
                             ((hkpSolverElemTemp*)out)->m_impulse = imp[j];
                             ((hkpSolverElemTemp*)out)->m_rhs = r;
-                            hkReal rv2 = jac2[j].getVel(*a, *b);
-                            hkReal rhs2 = dt * jac2[j].m_angular1.w - rv2 * invSteps;
+                            r = jac2[j].getVel(*a, *b);
+                            r = dt * jac2[j].m_angular1.w - r * invSteps;
                             e2[j].m_impulse = imp[3 + j];
-                            e2[j].m_rhs = rhs2;
+                            e2[j].m_rhs = r;
                             const LimitRecord* lr = (const LimitRecord*)(s + *(const unsigned short*)(s + 4) * 0x4f4 + i * 0x40 + 0x44);
                             if (lr->m_flags.get((unsigned char)j) == 3) {
-                                const hkReal q = lr->m_lim[j].m_max / jac2[j].m_angular0.w;
-                                hkReal l = q * info.m_deltaTime / lr->m_lim[j].m_maxForce * 1.5;
-                                rhs2 = Max_Float(rhs2, l);
-                                e2[j].m_rhs = rhs2;
+                                hkReal l = lr->m_lim[j].m_max / jac2[j].m_angular0.w;
+                                l = l * info.m_deltaTime / lr->m_lim[j].m_maxForce * 1.5;
+                                r = Max_Float(r, l);
+                                e2[j].m_rhs = r;
                             }
                             if (lr->m_flags.get((unsigned char)j) == 1) {
-                                const hkReal q = lr->m_lim[j].m_min / jac2[j].m_angular0.w;
-                                hkReal l = q * info.m_deltaTime / lr->m_lim[j].m_maxForce * 1.5;
-                                e2[j].m_rhs = Math_MinFloat(rhs2, l);
+                                hkReal l = lr->m_lim[j].m_min / jac2[j].m_angular0.w;
+                                l = l * info.m_deltaTime / lr->m_lim[j].m_maxForce * 1.5;
+                                e2[j].m_rhs = Math_MinFloat(r, l);
                             }
                         }
                         out += stride * 6;

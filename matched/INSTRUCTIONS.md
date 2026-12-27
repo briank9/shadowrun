@@ -5555,3 +5555,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Reload pair in the wrong order at a ring loop: it depends on how often cl split the live ranges, not on the number of names (4,440 simulated insertions moved no pair, 00a014d0).
   - Channel calls with `m_pBuf[i]`: pass them directly; a named pointer per channel changes the registers of the whole block (00a014d0).
   - `fld` order after an inlined sqrt call follows the declarations before that point inside the function; declarations at the top of the file did not give it (00a9e7f0).
+- MATCH 00c19c40 (Havok friction solver, 7,084 bytes, no filler), 00bf06c0 99.9% (one operand pair left) (hard_fin124):
+  - Only operand orders wrong: names are numbered by first use, so each used local is an exact +1; `rhs = rhs - rv` instead of a new variable is -1 (00c19c40).
+  - One edit fixes pair A and the opposite edit fixes pair B: cross both with the statement orders of the helper between them, not only with more +1/-1 edits (00bf06c0).
+  - First inverse mass against `t0` in the wrong order: name `const hkVector4& imA = a.m_invMasses` before `t0` (00bf06c0).
+  - Component against name in the wrong order: `setSub4` with some components as `.x` and some as `(i)` changes the temp counts (00c19c40).
+  - Frame too large: a value reused with a new meaning must be a second variable. Exit copies with the innermost block first: `for(;;)` with `break` instead of `goto`. Extra `fstp`/`fld` pair: the local should be `const` (00bf06c0).
+  - Method: compile all spellings of one helper and look only at rows gone and new; rebase the number model on the trace of the best version.

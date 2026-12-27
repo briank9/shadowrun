@@ -1,4 +1,4 @@
-// STATUS: 99.7% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, exact length (6265 bytes), frame and all stack slots right; 6 rows left: 3 x87 operand orders (cB rotation, sumMasses, getDiag) that follow the symbol numbers
+// STATUS: 99.9% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, exact length (6265 bytes), frame and all stack slots right; 2 rows left: 1 x87 operand order (x part of the last product in the first getNonDiag) that follows the symbol numbers
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkSimpleContactConstraintDataBuildJacobian
@@ -35,7 +35,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(const hkReal& s, const hkVector4& a) { const hkReal r = s; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const hkReal nx = a.y * b(2) - a(2) * b(1);
+        const hkReal nx = a.y * b.z - a(2) * b(1);
         const hkReal ny = a.z * b(0) - a(0) * b.z;
         const hkReal nz = a(0) * b(1) - a(1) * b(0);
         x = nx; y = ny; z = nz; w = 0.0f;
@@ -60,10 +60,9 @@ struct hkMatrix3 {
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& r, const hkVector4& v) {
     hkReal v0 = v.x;
     hkReal v1 = v.y;
-    hkReal v2 = v.z;
-    x = r(0, 0) * v0 + r(0, 1) * v1 + r(0, 2) * v2;
-    y = r(1, 0) * v0 + r(1, 1) * v1 + r(1, 2) * v2;
-    z = r(2, 0) * v0 + r(2, 1) * v1 + r(2, 2) * v2;
+    x = r(0, 0) * v0 + r(0, 1) * v1 + r(0, 2) * v.z;
+    y = r(1, 0) * v0 + r(1, 1) * v1 + r(1, 2) * v.z;
+    z = r(2, 0) * v0 + r(2, 1) * v1 + r(2, 2) * v.z;
     w = 0;
 }
 struct hkTransformTable { hkVector4 m_col[4]; };
@@ -119,7 +118,8 @@ struct hkpJacobianSchema {
     __forceinline void setType(int type) { m_typeAndLinear = hkReal(m_typeAndLinear + 1.1920928955078125e-7); *(unsigned char*)this = (unsigned char)type; }
 };
 __forceinline void rotateDir(hkVector4& o, const hkpVelocityAccumulator& b, const hkVector4& v) {
-    if (b.m_matrixIsIdentity) o.set(v.x, v.y, v.z, 0.0f);
+    const bool isIdentity = b.m_matrixIsIdentity;
+    if (isIdentity) o.set(v.x, v.y, v.z, 0.0f);
     else { const hkMatrix3& m = b.m_coreFromWorld; o.setRotatedDir(m, v); }
 }
 struct hkpJacobianHeaderSchema {
@@ -140,16 +140,17 @@ struct hk1Lin2AngJacobian {
         hkVector4& angA = m_angular[0];
         rotateDir(angA, a, cA);
         hkVector4 cB; cB.setCross(dir, rB);
-        hkVector4& angB = m_angular[1];
-        rotateDir(angB, b, cB);
+        rotateDir(m_angular[1], b, cB);
     }
     __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& imA = a.m_invMasses;
         hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
         hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
-        t0.mul4(a.m_invMasses);
-        t1.mul4(b.m_invMasses);
+        const hkVector4& imB = b.m_invMasses;
+        t0.mul4(imA);
+        t1.mul4(imB);
         t0.add4(t1);
-        t0.w = a.m_invMasses.w + b.m_invMasses.w;
+        t0.w = imA.w + imB.w;
         return t0.horizontalAdd4();
     }
     static __forceinline hkReal sumMasses(const hkVector4& lin, hkVector4& a0, hkVector4& a1, const hkVector4& invA, const hkVector4& invB) {
@@ -182,8 +183,10 @@ struct hk2AngJacobian {
     __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
         hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
         hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
-        t0.mul4(a.m_invMasses);
-        t1.mul4(b.m_invMasses);
+        const hkVector4& invMassA = a.m_invMasses;
+        t0.mul4(invMassA);
+        const hkVector4& invMassB = b.m_invMasses;
+        t1.mul4(invMassB);
         t0.add4(t1);
         const hkReal diag = t0.horizontalAdd3();
         return diag;
@@ -195,7 +198,8 @@ struct hkp3dFrictionSchema { hk1Lin2AngJacobian m_jac[2]; hk2AngJacobian m_angul
 __forceinline void buildLinear(hk1Lin2AngJacobian* jac, const hkVector4& dir, const hkVector4& pos, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, const hkpConstraintQueryIn& in) {
     const hkReal virtMass = in.m_virtMassFactor;
     jac->setLinear(dir, pos, a, b);
-    const hkReal diag = hkReal(jac->getDiag(a, b) + 1.1920928955078125e-7);
+    const double eps = 1.1920928955078125e-7;
+    const hkReal diag = hkReal(jac->getDiag(a, b) + eps);
     jac->m_angular[1].w = diag;
     const hkReal effMass = virtMass / diag;
     jac->m_angular[0].w = effMass;
@@ -283,7 +287,8 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
         const hkReal len2 = centerNormal.lengthSquared3();
         const hkReal inv2 = invNumPoints * invNumPoints;
         if (len2 * inv2 > 0.9998999834060669) {
-            centerNormal = atom->getContactPoints()->m_separatingNormal;
+            const hkVector4& firstNormal = atom->getContactPoints()->m_separatingNormal;
+            centerNormal = firstNormal;
         } else if (len2 > 0.10000000149011612) {
             centerNormal.normalize3();
         } else {
@@ -315,19 +320,17 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
                 perp.setCross(perp2, centerNormal);
             }
         }
-        perp.normalize3();
+        { const hkReal s = perp.lengthInverse3(); perp.mul4(s); }
         perp2.setCross(centerNormal, perp);
         centerPos.mul4(invNumPoints);
         hkp2dFrictionSchema* fs = (hkp2dFrictionSchema*)schema;
         buildLinear(&fs->m_jac[0], perp2, centerPos, a, b, in);
         const hkReal frictionRhs = in.m_frictionRhsFactor;
-        const hkReal rhs1 = info.m_data[2] * frictionRhs;
-        fs->m_jac[0].m_linear0.w = rhs1;
+        fs->m_jac[0].m_linear0.w = info.m_data[2] * frictionRhs;
         buildLinear(&fs->m_jac[1], perp, centerPos, a, b, in);
         hkp3dFrictionSchema* f3 = (hkp3dFrictionSchema*)schema;
-        const hkReal rhs2 = info.m_data[4] * in.m_frictionRhsFactor;
-        fs->m_jac[1].m_linear0.w = rhs2;
-        const hkReal offDiag = invert2x2Of(a, b, fs->m_jac, in.m_virtMassFactor, 1.0f);
+        fs->m_jac[1].m_linear0.w = info.m_data[4] * in.m_frictionRhsFactor;
+        const hkReal vmf = in.m_virtMassFactor; const hkReal offDiag = invert2x2Of(a, b, fs->m_jac, vmf, 1.0f);
         hkReal* rhs = &info.m_data[1];
         const hkReal maxFriction = in.m_maxFrictionFactor;
         const hkReal maxForce = maxFriction * impulse;
@@ -346,8 +349,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
                 ang->setAngulars(centerNormal, a, b);
                 hkReal diag = ang->getDiag(a, b);
                 diag = hkReal(diag + 1.1920928955078125e-7);
-                const hkReal invDiag = virtMass / diag;
-                ang->m_angular[0].w = invDiag;
+                ang->m_angular[0].w = virtMass / diag;
                 const hkReal angularRhs = info.m_data[6] * in.m_frictionRhsFactor;
                 ((hkp3dFrictionSchema*)fs)->m_angular.m_angular[1].w = angularRhs;
                 ang->m_angular[0].w *= invRadius;
@@ -373,8 +375,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
                         cp++;
                     } while (--i >= 0);
                 }
-                const hkReal averageRadius = invNumPoints * info.m_data[0];
-                info.m_data[0] = averageRadius;
+                info.m_data[0] = invNumPoints * info.m_data[0];
                 if (info.m_data[0] < 1e-6f) break;
                 info.m_flags &= ~4;
             }
