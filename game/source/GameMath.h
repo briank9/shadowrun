@@ -19,8 +19,22 @@ struct Vec3
     float x, y, z;
 
     Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+
+    void Normalize()
+    {
+        float scale = 1.0f / sqrtf(x * x + y * y + z * z);
+        x *= scale;
+        y *= scale;
+        z *= scale;
+    }
+    static const Vec3& Zero()
+    {
+        static const Vec3 zero(g_zero, g_zero, g_zero);                // 0x012779f8
+        return zero;
+    }
 };
 
 struct Matrix4x3;

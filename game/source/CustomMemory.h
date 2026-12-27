@@ -2,12 +2,11 @@
 // Small requests go to the memory of the calling thread. Large blocks are kept in a table and used again.
 #pragma once
 
+#include "GameMemory.h"
 #include "Havok/hkBool.h"
 #include "Havok/hkCriticalSection.h"
 #include "Havok/hkMemory.h"
 
-void* __stdcall Mem_AllocWithTlsHeap(int size, void* heap);            // 0x004665d0
-void  __stdcall Mem_FreeOrRelease(void* block, void* heap);             // 0x00466680
 extern void* g_physicsHeap;                                            // 0x01279f2c
 
 class CustomMemory : public hkMemory
@@ -15,7 +14,7 @@ class CustomMemory : public hkMemory
 public:
     // INLINE: 00609af0 ??2CustomMemory@@SAPAXI@Z
     static void* operator new(unsigned int size) { return g_alignedMalloc(size, 16); }
-    // FUNCTION: 00609b10 ??3CustomMemory@@SAXPAX@Z
+    // INLINE: 00609b10 ??3CustomMemory@@SAXPAX@Z
     static void operator delete(void* block) { g_alignedFree(block); }
 
     CustomMemory();

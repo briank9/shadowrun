@@ -4,6 +4,7 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
 // INSTANTIATE: template class hkThreadLocalData<int>;
+// INSTANTIATE: class hkMonitorStream;
 // INSTANTIATE: template class hkThreadLocalData<hkMonitorStream*>;
 template <class T>
 class hkThreadLocalData

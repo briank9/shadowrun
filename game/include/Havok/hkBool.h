@@ -11,7 +11,7 @@ public:
     // INLINE: 00609d10 ??8hkBool@@QBE?AV0@_N@Z
     hkBool operator==(bool b) const { return m_bool == (int)b; }
     bool operator!() const { return m_bool == 0; }
-    operator bool() const { return m_bool == 1; }
+    operator bool() const { return m_bool != 0; }
 
 private:
     char m_bool;

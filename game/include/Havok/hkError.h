@@ -17,7 +17,7 @@ private:
 };
 
 // Writes into a buffer of the caller.
-// FUNCTION: 00609dc0 ??1hkErrStream@@UAE@XZ
+// INLINE: 00609dc0 ??1hkErrStream@@UAE@XZ
 class hkErrStream : public hkOstream
 {
 public:
@@ -25,7 +25,7 @@ public:
 };
 
 // INLINE: 00609dd0 ?GetInstance@?$hkSingleton@VhkError@@@@SAAAVhkError@@XZ
-// FUNCTION: 0060a0b0 ?ReplaceInstance@?$hkSingleton@VhkError@@@@SAXPAVhkError@@@Z
+// INLINE: 0060a0b0 ?ReplaceInstance@?$hkSingleton@VhkError@@@@SAXPAVhkError@@@Z
 class hkError : public hkSingleton<hkError>                            // s_instance: 0x0195b8f4
 {
 public:

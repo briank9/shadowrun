@@ -55,14 +55,14 @@ private:
 class hkCriticalSection : public hkCriticalSectionListEntry
 {
 public:
-    // FUNCTION: 00609a40 ??0hkCriticalSection@@QAE@H@Z
+    // INLINE: 00609a40 ??0hkCriticalSection@@QAE@H@Z
     hkCriticalSection(int spinCount)
         : hkCriticalSectionListEntry(spinCount)
     {
         InitializeCriticalSectionAndSpinCount(m_section, spinCount);
         m_owner = kNoOwner;
     }
-    // FUNCTION: 00609aa0 ??1hkCriticalSection@@QAE@XZ
+    // INLINE: 00609aa0 ??1hkCriticalSection@@QAE@XZ
     ~hkCriticalSection() { DeleteCriticalSection(m_section); }
 
     void Enter();                                                      // 0x0060a190  measures the time of waiting with hkMonitorStream
@@ -86,7 +86,7 @@ class hkCriticalSectionLock
 public:
     // INLINE: 0060a250 ??0hkCriticalSectionLock@@QAE@PAVhkCriticalSection@@@Z
     hkCriticalSectionLock(hkCriticalSection* section) { m_section = section; section->Enter(); }
-    // FUNCTION: 00609d60 ??1hkCriticalSectionLock@@QAE@XZ
+    // INLINE: 00609d60 ??1hkCriticalSectionLock@@QAE@XZ
     ~hkCriticalSectionLock() { m_section->Leave(); }
 
 private:

@@ -1,7 +1,18 @@
 // Vectors, rotations, matrices and boxes of Havok. All of them are made of rows of four floats.
 #pragma once
 
-class hkVector4
+#include <math.h>
+
+class hkTransform;
+
+class hkMath
+{
+public:
+    // INLINE: 0060b2e0 ?Sqrt@hkMath@@SAMM@Z
+    static float Sqrt(float value) { return sqrtf(value); }
+};
+
+class __declspec(align(16)) hkVector4
 {
 public:
     // INLINE: 00609b60 ??4hkVector4@@QAEXABV0@@Z
@@ -9,6 +20,44 @@ public:
     // INLINE: 00609b30 ??RhkVector4@@QAEAAMH@Z
     float& operator()(int i) { return (&x)[i]; }
     void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    void SetDifference(const hkVector4& a, const hkVector4& b)
+    {
+        x = a.x - b.x;
+        y = a.y - b.y;
+        z = a.z - b.z;
+        w = a.w - b.w;
+    }
+    // A point between a (t = 0) and b (t = 1).
+    // INLINE: 0060b300 ?SetInterpolated@hkVector4@@QAEXABV1@0M@Z
+    void SetInterpolated(const hkVector4& a, const hkVector4& b, float t)
+    {
+        float s = 1.0f - t;
+        x = a.x * s + b.x * t;
+        y = a.y * s + b.y * t;
+        z = a.z * s + b.z * t;
+        w = a.w * s + b.w * t;
+    }
+    // INLINE: 0060b3e0 ?SetMin@hkVector4@@QAEXABV1@0@Z
+    void SetMin(const hkVector4& a, const hkVector4& b)
+    {
+        x = a.x < b.x ? a.x : b.x;
+        y = a.y < b.y ? a.y : b.y;
+        z = a.z < b.z ? a.z : b.z;
+        w = a.w < b.w ? a.w : b.w;
+    }
+    // INLINE: 0060b470 ?SetMax@hkVector4@@QAEXABV1@0@Z
+    void SetMax(const hkVector4& a, const hkVector4& b)
+    {
+        x = a.x > b.x ? a.x : b.x;
+        y = a.y > b.y ? a.y : b.y;
+        z = a.z > b.z ? a.z : b.z;
+        w = a.w > b.w ? a.w : b.w;
+    }
+    // The length without w.
+    // INLINE: 0060b500 ?Length3@hkVector4@@QBEMXZ
+    float Length3() const { return hkMath::Sqrt(x * x + y * y + z * z); }
+    // Moves a point from the world into the space of the transform.
+    void SetTransformedInverse(const hkTransform& transform, const hkVector4& point);
 
     float x, y, z, w;
 };
@@ -44,6 +93,19 @@ public:
     hkMatrix3 m_rotation;                                              // +0x00
     hkVector4 m_translation;                                           // +0x30
 };
+
+// INLINE: 0060c5b0 ?SetTransformedInverse@hkVector4@@QAEXABVhkTransform@@ABV1@@Z
+inline void hkVector4::SetTransformedInverse(const hkTransform& transform, const hkVector4& point)
+{
+    const hkVector4* columns = transform.m_rotation.m_columns;
+    float dx = point.x - transform.m_translation.x;
+    float dy = point.y - transform.m_translation.y;
+    float dz = point.z - transform.m_translation.z;
+    x = columns[0].x * dx + columns[0].y * dy + columns[0].z * dz;
+    y = columns[1].x * dx + columns[1].y * dy + columns[1].z * dz;
+    z = columns[2].x * dx + columns[2].y * dy + columns[2].z * dz;
+    w = 0.0f;
+}
 
 // Place, rotation and scale.
 class hkQsTransform

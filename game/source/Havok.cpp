@@ -2,8 +2,11 @@
 // The game's side of the Havok physics engine: start and end, the memory manager and the translation between the types
 // of the game and of Havok. The functions are at 0x006094c0-0x0060b1d5 in the exe.
 #include "Havok.h"
+#include "Collidable.h"
 #include "CustomMemory.h"
+#include "Glue.h"
 #include "HavokError.h"
+#include "World.h"
 #include "Havok/hkBaseSystem.h"
 
 extern "C" __declspec(dllimport) void  __stdcall InitializeCriticalSection(void* section);
@@ -14,26 +17,12 @@ extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* pointer);
 int   __cdecl   Assert_Message(const wchar_t* message);                // 0x004811c0, always returns 0 in this version
 void Havok_FreeUnusedShapes(int package);                              // 0x00619690
 
-// The classes that Havok.cpp registers. Only what is needed here, until they have headers of their own.
+// The other classes that Havok.cpp registers. Only what is needed here, until they have headers of their own.
 namespace Havok
 {
-    struct Glue
-    {
-        static void RegisterClass();                                   // 0x00619dd0
-    };
     struct RigidBodyGlue
     {
         static void RegisterClass();                                   // 0x00617580
-    };
-    struct SkeletonGlue
-    {
-        static void RegisterClass();                                   // 0x00614a10
-        static void UnregisterClass();                                 // 0x00612400
-    };
-    struct CharacterPhantomGlue
-    {
-        static void RegisterClass();                                   // 0x0062dbf0
-        static void UnregisterClass();                                 // 0x006282d0
     };
     struct RagDoll
     {
@@ -44,26 +33,6 @@ namespace Havok
     {
         static void RegisterClass();                                   // 0x0061ae90
         static void UnregisterClass();                                 // 0x0061acf0
-    };
-    struct World
-    {
-        static void RegisterClass();                                   // 0x00610770
-        static void UnregisterClass();                                 // 0x0060e020
-        struct Model
-        {
-            static void RegisterClass();                               // 0x00610980
-            static void UnregisterClass();                             // 0x00610870
-        };
-    };
-    struct Collidable
-    {
-        static void RegisterClass();                                   // 0x00611f90
-        static void UnregisterClass();                                 // 0x00610a80
-        struct Model
-        {
-            static void RegisterClass();                               // 0x0061aae0
-            static void UnregisterClass();                             // 0x0061a850
-        };
     };
 }
 void Havok_ReleaseRigidBodyGlobals();                                  // 0x00614b30  the class of the rigid bodies and two more objects
@@ -278,8 +247,7 @@ void* CustomMemory::AllocateChunk(int size, int tag)
     for (int i = 0; i < m_numBigBlocks; ++i)
     {
         BigBlock* b = &m_bigBlocks[i];
-        bool available = b->m_free;
-        if (available && b->m_size >= size && (!best || b->m_size < best->m_size))
+        if (b->m_free == true && b->m_size >= size && (!best || b->m_size < best->m_size))
             best = b;
     }
     if (best)

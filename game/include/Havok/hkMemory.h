@@ -45,7 +45,7 @@ class hkThreadMemory
 public:
     // INLINE: 00609950 ??2hkThreadMemory@@SAPAXI@Z
     static void* operator new(unsigned int size) { return g_alignedMalloc(size, 16); }
-    // FUNCTION: 00609970 ??3hkThreadMemory@@SAXPAX@Z
+    // INLINE: 00609970 ??3hkThreadMemory@@SAXPAX@Z
     static void operator delete(void* block) { g_alignedFree(block); }
 
     hkThreadMemory(hkMemory* memory, int maxFreeBlocks);               // 0x00a498b0  maxFreeBlocks: kept per size
@@ -54,6 +54,30 @@ public:
     virtual void  SetStackArea(void* stack, int size);
     virtual void  FreeKeptBlocks();
     virtual ~hkThreadMemory();
+    virtual void* OnStackOverflow(int size);
+    virtual void  OnStackUnderflow(void* block);
+
+    // Memory that is given back in reverse order.
+    // INLINE: 0060b290 ?AllocateStack@hkThreadMemory@@QAEPAXH@Z
+    void* AllocateStack(int size)
+    {
+        int rounded = (size + 16) & ~15;
+        char* block = m_stackCurrent;
+        char* next = block + rounded;
+        if (next <= m_stackEnd)
+        {
+            m_stackCurrent = next;
+            return block;
+        }
+        return OnStackOverflow(rounded);
+    }
+    // INLINE: 0060b2c0 ?FreeStack@hkThreadMemory@@QAEXPAX@Z
+    void FreeStack(void* block)
+    {
+        m_stackCurrent = (char*)block;
+        if (block == m_stackBase)
+            OnStackUnderflow(block);
+    }
 
     void* AllocateChunk(int size, int tag);                            // 0x00a49c70
     void  FreeChunk(void* chunk, int size, int tag);                   // 0x00a49ce0
@@ -63,13 +87,19 @@ public:
     static __forceinline hkThreadMemory& GetInstance();
 
 private:
-    char m_unknown04[0x32c];                                           // +0x04
+    char  m_unknown04[0x1c];                                           // +0x04
+    char* m_stackCurrent;                                              // +0x20
+    void* m_stackPrevious;                                             // +0x24
+    char* m_stackBase;                                                 // +0x28
+    char* m_stackEnd;                                                  // +0x2c
+    char  m_unknown30[0x300];                                          // +0x30
 };
 extern hkThreadLocalData<hkThreadMemory*> g_hkThreadMemory;            // 0x0195b754
 
 __forceinline hkThreadMemory& hkThreadMemory::GetInstance() { return *g_hkThreadMemory.GetData(); }
 
 // INLINE: 0060abf0 ??$hkAllocate@D@@YAPADHH@Z
+// INSTANTIATE: template char* hkAllocate<char>(int, int);
 template <class T>
 inline T* hkAllocate(int count, int tag)
 {
@@ -77,6 +107,7 @@ inline T* hkAllocate(int count, int tag)
 }
 
 // INLINE: 0060ac10 ??$hkDeallocate@D@@YAXPAD@Z
+// INSTANTIATE: template void hkDeallocate<char>(char*);
 template <class T>
 inline void hkDeallocate(T* block)
 {

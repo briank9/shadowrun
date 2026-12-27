@@ -1,0 +1,315 @@
+// RayCaster.cpp - the name is ours, the exe does not give the original one away.
+// The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
+// 0x0060b1e0-0x0060dffd in the exe.
+#include "RayCaster.h"
+#include "AdeptWorldRayCaster.h"
+#include "Collidable.h"
+#include "CollisionFilter.h"
+#include "Glue.h"
+#include "Havok.h"
+#include "World.h"
+#include "Havok/hkWorld.h"
+#include "Havok/hkWorldObject.h"
+
+namespace Havok
+{
+static inline MaterialId GetMaterial(const hkWorldRayCastOutput& hit)
+{
+    const hkCollidable* collidable = hit.m_rootCollidable;
+    const hkShape* shape = collidable->GetShape();
+    int depth = 0;
+    if (shape->GetType() == hkShape::kTypeMopp)
+        depth = 1;
+    MaterialId material = Havok_GetMaterial(shape, hit.m_shapeKeys, depth);
+    Collidable* object = Havok_GetObject(collidable);
+    if (object)
+        object->ChangeHitMaterial(material);
+    return material;
+}
+
+// FUNCTION: 0060ba20 ??0RayCaster@Havok@@QAE@GGABVhkVector4@@0@Z
+RayCaster::RayCaster(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to)
+    : BaseRayCaster(layer, group, from, to)
+    , m_collector(this)
+{
+}
+
+// FUNCTION: 0060bae0 ??1RayCaster@Havok@@UAE@XZ
+// FUNCTION: 0060d100 ??_GRayCaster@Havok@@UAEPAXI@Z
+RayCaster::~RayCaster() {}
+
+// FUNCTION: 0060ba90 ?GetCollector@RayCaster@Havok@@UAEPAVhkRayHitCollector@@XZ
+hkRayHitCollector* RayCaster::GetCollector() { return &m_collector; }
+
+// FUNCTION: 0060baa0 ?Reset@RayCaster@Havok@@UAEXXZ
+void RayCaster::Reset() { m_collector.Reset(); }
+
+// FUNCTION: 0060bad0 ?HasHit@RayCaster@Havok@@UBE_NXZ
+bool RayCaster::HasHit() const { return m_collector.GetHit().m_rootCollidable != 0; }
+
+// FUNCTION: 0060baf0 ?GetHitDistance@RayCaster@Havok@@QBEMXZ
+float RayCaster::GetHitDistance() const
+{
+    hkVector4 way;
+    way.SetDifference(m_ray.m_to, m_ray.m_from);
+    return way.Length3() * GetHitFraction();
+}
+
+// FUNCTION: 0060bba0 ?GetHitFraction@RayCaster@Havok@@QBEMXZ
+float RayCaster::GetHitFraction() const { return m_collector.GetHit().m_hitFraction; }
+
+// FUNCTION: 0060bbb0 ?GetHitPoint@RayCaster@Havok@@UBEXAAUVec3@@@Z
+void RayCaster::GetHitPoint(Vec3& point) const
+{
+    hkVector4 place;
+    place.SetInterpolated(m_ray.m_from, m_ray.m_to, GetHitFraction());
+    Convert(point, place);
+}
+
+// FUNCTION: 0060bca0 ?GetHitNormal@RayCaster@Havok@@QBEXAAUVec3@@@Z
+void RayCaster::GetHitNormal(Vec3& normal) const
+{
+    Convert(normal, m_collector.GetHit().m_normal);
+    normal.Normalize();
+}
+
+// The velocity is read but not used: the result is always 0.
+// FUNCTION: 0060bd50 ?GetHitVelocity@RayCaster@Havok@@QBE?AUVec3@@XZ
+Vec3 RayCaster::GetHitVelocity() const
+{
+    const hkRigidBody* body = hkGetRigidBody(m_collector.GetHit().m_rootCollidable);
+    if (body)
+    {
+        Vec3 velocity;
+        Convert(velocity, body->GetLinearVelocity());
+    }
+    return Vec3::Zero();
+}
+
+// FUNCTION: 0060bde0 ?GetHitShape@RayCaster@Havok@@QBEPBVhkShape@@XZ
+const hkShape* RayCaster::GetHitShape() const { return m_collector.GetHit().m_rootCollidable->GetShape(); }
+
+// FUNCTION: 0060bdf0 ?GetHitObject@RayCaster@Havok@@QBEPAUCollidable@2@XZ
+Collidable* RayCaster::GetHitObject() const { return Havok_GetObject(m_collector.GetHit().m_rootCollidable); }
+
+// FUNCTION: 0060be00 ?GetHitWorldObject@RayCaster@Havok@@QBEPAVhkWorldObject@@XZ
+hkWorldObject* RayCaster::GetHitWorldObject() const
+{
+    return (hkWorldObject*)m_collector.GetHit().m_rootCollidable->GetOwner();
+}
+
+// FUNCTION: 0060d130 ?GetHitMaterial@RayCaster@Havok@@QBE?AUMaterialId@@XZ
+MaterialId RayCaster::GetHitMaterial() const { return GetMaterial(m_collector.GetHit()); }
+
+// FUNCTION: 0060be10 ?GetHitDistance@RayCasterAllHits@Havok@@QBEMH@Z
+float RayCasterAllHits::GetHitDistance(int hit) const
+{
+    hkVector4 way;
+    way.SetDifference(m_ray.m_to, m_ray.m_from);
+    return way.Length3() * m_collector.GetHits()[hit].m_hitFraction;
+}
+
+// FUNCTION: 0060bed0 ?GetHitPoint@RayCasterAllHits@Havok@@QBEXHAAUVec3@@@Z
+void RayCasterAllHits::GetHitPoint(int hit, Vec3& point) const
+{
+    hkVector4 place;
+    float fraction = m_collector.GetHits()[hit].m_hitFraction;
+    place.SetInterpolated(m_ray.m_from, m_ray.m_to, fraction);
+    Convert(point, place);
+}
+
+// FUNCTION: 0060bfd0 ?GetHitNormal@RayCasterAllHits@Havok@@QBEXHAAUVec3@@@Z
+void RayCasterAllHits::GetHitNormal(int hit, Vec3& normal) const
+{
+    Convert(normal, m_collector.GetHits()[hit].m_normal);
+    normal.Normalize();
+}
+
+// Always 0, like RayCaster::GetHitVelocity.
+// FUNCTION: 0060c090 ?GetHitVelocity@RayCasterAllHits@Havok@@QBE?AUVec3@@H@Z
+Vec3 RayCasterAllHits::GetHitVelocity(int hit) const
+{
+    const hkRigidBody* body = hkGetRigidBody(m_collector.GetHits()[hit].m_rootCollidable);
+    if (body)
+    {
+        Vec3 velocity;
+        Convert(velocity, body->GetLinearVelocity());
+    }
+    return Vec3::Zero();
+}
+
+// FUNCTION: 0060c130 ?GetHitObject@RayCasterAllHits@Havok@@QBEPAUCollidable@2@H@Z
+Collidable* RayCasterAllHits::GetHitObject(int hit) const
+{
+    return Havok_GetObject(m_collector.GetHits()[hit].m_rootCollidable);
+}
+
+// FUNCTION: 0060c150 ?GetHitCollidable@RayCasterAllHits@Havok@@QBEPBUhkCollidable@@H@Z
+const hkCollidable* RayCasterAllHits::GetHitCollidable(int hit) const
+{
+    return m_collector.GetHits()[hit].m_rootCollidable;
+}
+
+// FUNCTION: 0060c170 ?GetHitWorldObject@RayCasterAllHits@Havok@@QBEPAVhkWorldObject@@H@Z
+hkWorldObject* RayCasterAllHits::GetHitWorldObject(int hit) const
+{
+    return (hkWorldObject*)m_collector.GetHits()[hit].m_rootCollidable->GetOwner();
+}
+
+// FUNCTION: 0060d180 ?GetHitMaterial@RayCasterAllHits@Havok@@QBE?AUMaterialId@@H@Z
+MaterialId RayCasterAllHits::GetHitMaterial(int hit) const { return GetMaterial(m_collector.GetHits()[hit]); }
+
+// FUNCTION: 0060d9e0 ??0RayCasterAllHits@Havok@@QAE@GGABVhkVector4@@0@Z
+RayCasterAllHits::RayCasterAllHits(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to)
+    : BaseRayCaster(layer, group, from, to)
+    , m_collector(this)
+{
+}
+
+// FUNCTION: 0060db70 ??1RayCasterAllHits@Havok@@UAE@XZ
+// FUNCTION: 0060dc40 ??_GRayCasterAllHits@Havok@@UAEPAXI@Z
+RayCasterAllHits::~RayCasterAllHits() {}
+
+// FUNCTION: 0060da30 ?GetCollector@RayCasterAllHits@Havok@@UAEPAVhkRayHitCollector@@XZ
+hkRayHitCollector* RayCasterAllHits::GetCollector() { return &m_collector; }
+
+// FUNCTION: 0060da50 ?HasHit@RayCasterAllHits@Havok@@UBE_NXZ
+bool RayCasterAllHits::HasHit() const { return m_collector.GetHits().GetSize() > 0; }
+
+// FUNCTION: 0060da60 ?Reset@RayCasterAllHits@Havok@@UAEXXZ
+void RayCasterAllHits::Reset() { m_collector.Reset(); }
+
+// FUNCTION: 0060da80 ?GetHitPoint@RayCasterAllHits@Havok@@UBEXAAUVec3@@@Z
+void RayCasterAllHits::GetHitPoint(Vec3& point) const
+{
+    hkVector4 place;
+    place.SetInterpolated(m_ray.m_from, m_ray.m_to, m_collector.GetHits()[0].m_hitFraction);
+    Convert(point, place);
+}
+
+// FUNCTION: 0060d640 ??0BaseGroupRayCaster@Havok@@QAE@H@Z
+BaseGroupRayCaster::BaseGroupRayCaster(int numRays)
+{
+    m_numRays = numRays;
+    m_rays.Resize(numRays);
+}
+
+// FUNCTION: 0060c190 ?SetFilter@BaseGroupRayCaster@Havok@@QAEXHGG@Z
+void BaseGroupRayCaster::SetFilter(int ray, unsigned short layer, unsigned short group)
+{
+    m_rays[ray].m_useShapeFilter = true;
+    m_rays[ray].m_filterInfo = (group << 16) | layer;
+}
+
+// FUNCTION: 0060c1c0 ?SetRay@BaseGroupRayCaster@Havok@@QAEXHABUVec3@@0@Z
+void BaseGroupRayCaster::SetRay(int ray, const Vec3& from, const Vec3& to)
+{
+    Convert(m_rays[ray].m_from, from);
+    Convert(m_rays[ray].m_to, to);
+}
+
+// FUNCTION: 0060c200 ?SetRay@BaseGroupRayCaster@Havok@@QAEXHABVhkVector4@@0@Z
+void BaseGroupRayCaster::SetRay(int ray, const hkVector4& from, const hkVector4& to)
+{
+    m_rays[ray].m_from = from;
+    m_rays[ray].m_to = to;
+}
+
+// FUNCTION: 0060c250 ?SetStopEvent@BaseGroupRayCaster@Havok@@QAEXHUResourceId@@UTeamId@@@Z
+void BaseGroupRayCaster::SetStopEvent(int ray, ResourceId event, TeamId team)
+{
+    m_rays.GetData()[ray].m_stopEvent = event;
+    m_rays.GetData()[ray].m_team = team;
+}
+
+// FUNCTION: 0060ddf0 ??0GroupRayCaster@Havok@@QAE@H@Z
+GroupRayCaster::GroupRayCaster(int numRays)
+    : BaseGroupRayCaster(numRays)
+{
+    int count = m_numRays;
+    m_collectors.Resize(count);
+    for (int i = 0; i < m_numRays; ++i)
+        m_collectors[i].m_caster = this;
+}
+
+// FUNCTION: 0060dfe0 ??_GGroupRayCaster@Havok@@UAEPAXI@Z
+
+// FUNCTION: 0060dfc0 ?GetCollectorStride@GroupRayCaster@Havok@@UBEHXZ
+int GroupRayCaster::GetCollectorStride() const { return sizeof(ClosestHitGroupCollector); }
+
+// FUNCTION: 0060dfd0 ?GetCollectors@GroupRayCaster@Havok@@UAEPAVhkRayHitCollector@@XZ
+hkRayHitCollector* GroupRayCaster::GetCollectors() { return m_collectors.GetData(); }
+
+// FUNCTION: 0060c280 ?HasHit@GroupRayCaster@Havok@@QBE_NH@Z
+bool GroupRayCaster::HasHit(int ray) const { return m_collectors[ray].GetHit().m_rootCollidable != 0; }
+
+// FUNCTION: 0060c2a0 ?GetHitFraction@GroupRayCaster@Havok@@QBEMH@Z
+float GroupRayCaster::GetHitFraction(int ray) const { return m_collectors[ray].GetHit().m_hitFraction; }
+
+// FUNCTION: 0060c3d0 ?GetHitNormal@GroupRayCaster@Havok@@QBEXHAAUVec3@@@Z
+void GroupRayCaster::GetHitNormal(int ray, Vec3& normal) const
+{
+    Convert(normal, m_collectors[ray].GetHit().m_normal);
+    normal.Normalize();
+}
+
+// FUNCTION: 0060c490 ?GetHitObject@GroupRayCaster@Havok@@QBEPAUCollidable@2@H@Z
+Collidable* GroupRayCaster::GetHitObject(int ray) const
+{
+    const hkCollidable* collidable = m_collectors[ray].GetHit().m_rootCollidable;
+    return Havok_GetObject(collidable);
+}
+
+// FUNCTION: 0060d1e0 ?GetHitMaterial@GroupRayCaster@Havok@@QBE?AUMaterialId@@H@Z
+MaterialId GroupRayCaster::GetHitMaterial(int ray) const { return GetMaterial(m_collectors[ray].GetHit()); }
+
+// The version of hkWorldRayCaster with two changes: characters test the ray themselves, and all other bodies are taken
+// where they are now, between two steps of the physics.
+// FUNCTION: 0060c850 ?AddBroadPhaseHandle@AdeptWorldRayCaster@Havok@@UAEMPBUhkTypedBroadPhaseHandle@@H@Z
+float AdeptWorldRayCaster::AddBroadPhaseHandle(const hkTypedBroadPhaseHandle* handle, int rayIndex)
+{
+    const hkCollidable* collidable = (const hkCollidable*)handle->GetOwner();
+    hkRayHitCollector& collector = *hkAddByteOffset(m_collectors, rayIndex * m_collectorStride);
+    bool done = false;
+    const Ray& ray = ((const Ray*)m_input)[rayIndex];
+    const CollisionFilter* filter = static_cast<const CollisionFilter*>(m_filter);
+    if (filter->IsRayEnabled(ray, *collidable))
+    {
+        if (collidable->GetType() == hkCollidable::kTypePhantom)
+        {
+            const hkWorldObject* phantom = (const hkWorldObject*)collidable->GetOwner();
+            if (phantom->HasProperty(kPropertyCharacterGlue))
+            {
+                hkPropertyValue value = phantom->GetProperty(kPropertyCharacterGlue);
+                if (((Glue*)value.GetPointer())->IsA(CharacterPhantomGlue::s_class))
+                {
+                    ((Glue*)value.GetPointer())->CastRay(*collidable, m_shapeInput, ray, collector);
+                    done = true;
+                }
+            }
+        }
+        const hkShape* shape = collidable->GetShape();
+        if (shape && !done)
+        {
+            hkTransform transform;
+            hkRigidBody* body = hkGetRigidBody(collidable);
+            if (body)
+                body->GetMotion().ApproximateTransformAt(g_physicsWorld->GetHavokWorld()->GetCurrentTime(), transform);
+            else
+                transform = collidable->GetTransform();
+            m_shapeInput.m_from.SetTransformedInverse(transform, ray.m_from);
+            m_shapeInput.m_to.SetTransformedInverse(transform, ray.m_to);
+            m_shapeInput.m_filterInfo = ray.m_filterInfo;
+            shape->CastRayWithCollector(m_shapeInput, *collidable, collector);
+        }
+    }
+    return collector.m_earlyOutHitFraction;
+}
+}
+
+// INSTANTIATE: template class Array<Havok::Ray>;
+// INSTANTIATE: template class Array<Havok::ClosestHitGroupCollector>;
+// INSTANTIATE: template class hkArray<hkProperty>;
+// INSTANTIATE: template class hkArray<hkWorldRayCastOutput>;
+// INSTANTIATE: template class hkInplaceArray<hkWorldRayCastOutput, 8>;
+// INSTANTIATE: template hkRayHitCollector* hkAddByteOffset<hkRayHitCollector>(hkRayHitCollector*, int);

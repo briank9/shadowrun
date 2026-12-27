@@ -4,12 +4,15 @@
 
 | File | Functions | State |
 |---|---|---|
-| `source/Havok.cpp` | 48 (start and end of the physics engine, class `CustomMemory`, translation between game and Havok types) | all match |
-| headers of `Havok.cpp` | 33 more, inline functions (`// INLINE:` lines) | all match |
+| `source/Havok.cpp` | 41 (start and end of the physics engine, class `CustomMemory`, translation between game and Havok types) | all match |
+| headers of `Havok.cpp` | 40 more, inline functions (`// INLINE:` lines) | all match |
+| `source/RayCaster.cpp` | 45 (the rays of the game: classes `RayCaster`, `RayCasterAllHits`, `GroupRayCaster`; what a ray can hit) | all match; left out: 0x0060c2c0, 0x0060cc00, 0x0060cd10 |
+| headers of `RayCaster.cpp` | 88 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
 - `// INLINE: <address> <symbol>` marks an inline function of a header that the exe also holds as a copy of its own. cl writes no code for it here, because it is inlined everywhere. `check_game.py` checks these in a second compile; a template also needs a line `// INSTANTIATE: template class X<int>;`.
+- Headers only use `// INLINE:`, never `// FUNCTION:`: a `FUNCTION` line in a header fails in every .cpp for which cl writes no code for that function. The `INSTANTIATE` line of a template stands next to its `INLINE` lines, or in the .cpp that uses the type.
 - One class, one definition, in one header. One name, one address.
 - Names say what a thing does. Members start with `m_`; what nobody understands yet is `m_unknownXX` with its offset, or `VfXX` for a virtual function.
 - An original file name is used when the exe gives it away (here: the warnings name `.\Havok.cpp`).
