@@ -1,0 +1,1 @@
+00a0fde0	79.9	1800	~400	1310 /O2 /Gy /arch:SSE	68.2->79.9 installed: RoundSub + named fFreq for the phase step (exact length 1206 B), no filler. Left: fFracInc+m_fFrac order in ReadTable and the xmm0/xmm1 roles after it, filter operand order, tail registers; all number-driven (one local fewer = 25 insns differ at 1207 B)
