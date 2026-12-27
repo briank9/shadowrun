@@ -5550,3 +5550,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Comb add that reads its result back: `float f = *pIn; *pC = f * fIn + fFb * *pC; f = *pC; *pOut += f;` (009fa290).
   - Tap minimum with the difference written twice: `uRem = m_uRemain < uFrames - uDone ? m_uRemain : uFrames - uDone;`; tap index: `m_uIndex = ++i; if (m_uIndex == 5) m_uIndex = 0;` (009fa290).
   - Wrong rows can be counted in several ways (own script, lcs.py, insndiff.py): always name the tool, and never compare numbers of two tools.
+- 00a014d0, 009f07d0, 00a9e7f0 unchanged (hard_fin136):
+  - A matched relative is a judge: change one helper there and see whether it still matches. When only wordings with the same number of names keep the match, that helper is settled and the fault lies outside it (009f8040 as judge for 00a014d0).
+  - Reload pair in the wrong order at a ring loop: it depends on how often cl split the live ranges, not on the number of names (4,440 simulated insertions moved no pair, 00a014d0).
+  - Channel calls with `m_pBuf[i]`: pass them directly; a named pointer per channel changes the registers of the whole block (00a014d0).
+  - `fld` order after an inlined sqrt call follows the declarations before that point inside the function; declarations at the top of the file did not give it (00a9e7f0).
