@@ -5582,3 +5582,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `b.z*a.x - b.x*a.z` in the wrong order: x of a, b and d must be numbered below their y and z (mod 2048); writing x by index in `set()` helps (00b09ac0).
   - `fld [a]; fmul [b]`: the larger sort key goes first, for products and sums; a subtraction is not sorted. Key formulas in matched/scratch/hard_fin134/m9.py.
   - Shift tables are good for ruling things out, but stop adding up beyond a few changes. At the end keep one pool of forms per wrong place, even if the rest is worse, and cross the pools (00b09ac0).
+- 004c4340 99.5% (from 99.2%), 00b13700 and 00ad43a0 unchanged (hard_fin139):
+  - Operand order wrong in the first block of a function with several loops: spell the later loops by component; that moves the numbers of the first block without changing the code of the loops (004c4340).
+  - Order wrong across repeated quaternion blocks: put the products and `d.Normalize()` directly into the loop body instead of a four-at-once inline function (004c4340).
+  - cl numbers inline code by depth: first all calls in the main function, then the calls inside those. A call added after a loop still shifts that loop (00b13700).
+  - Search first on traced numbers, limited to spellings whose code is already right, then on compiled rows; numbers alone led to wrong code (004c4340).
+  - tmany4.py can put the numbers one row off; use matched/scratch/hard_fin139/qq/tmany5.py.
