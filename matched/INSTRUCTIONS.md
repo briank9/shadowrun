@@ -5605,3 +5605,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Operand order wrong only from one inlined use onward: that use may have had a helper of its own; one parameter less moves the later numbers by 1 (00bf06c0: the contact pair has its own 2x2 inverse).
   - Low-pass `float f = *pBuf; fMem *= fA1; f = f * fB0; f += fMem;` turns 4 rows but is one byte shorter (009fd1f0).
   - Naming `bLast` or the first buffer pointer in the block loop, or one helper per channel, costs 200 or more rows (009fd1f0).
+- 00bf5d30 95.0 -> 95.6%, 009ab6a0 96.9% and 006ae9b0 25.7% unchanged (hard_fin144):
+  - Only the add order of an inlined vector helper is wrong: vary the spelling per lane (`b(0)` or `b.x`), the accessor (`getX()`) and a walking pointer; each moves the later compiler numbers without changing code (00bf5d30). Picked by score, no proof of the original spelling.
+  - `fld [mem]; fadd [stack]` order differs between unrolled j = 0, 1, 2: a direct `pA->m_v.add3(t)` shares one address temp for all j, a named `T& va` gives each j its own (00bf5d30).
+  - A lea that comes after the stores: naming the row pointer after the stores does not keep it, cl folds it into base + index (00bf5d30, open).
+  - `while (a && b) x = 2;` moves the constant return block behind the assignment in cl 13.10, but adds a jmp (009ab6a0, open).
