@@ -20,6 +20,7 @@ private:
     int        m_userCount;                                            // +0x0c  the name is a guess
     ResourceId m_id;                                                   // +0x10  of the file that it came from
     char       m_unknown18[0x14];                                      // +0x18  two lists of requests that wait for it
+protected:
     char       m_unknown2C[0x14];                                      // +0x2c
 };
 }

@@ -5,6 +5,7 @@
 class GameClock
 {
 public:
+    double GetExactTime() const { return m_time; }
     float GetTime() const { return (float)m_time; }
     // Values per picture were chosen for a game with 30 pictures per second. This makes them fit the real speed.
     float GetFrameFactor() const

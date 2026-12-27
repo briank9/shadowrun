@@ -8,6 +8,7 @@ namespace IO { class Stream; }
 struct Matrix4x3;
 struct Vec3;
 
+namespace gaia { class AI; }
 namespace Adept
 {
 class Cell;
@@ -29,7 +30,7 @@ public:
     virtual void Restart();                                            // 0x0052b8f0
     virtual void Vf06();                                               // 0x0046b8e0
     virtual void Release();                                            // 0x00529d80
-    virtual void Vf08();                                               // 0x0046b900
+    virtual const SharedWString* GetName();                            // 0x0046b900  0 for most objects
     virtual void Vf09();                                               // 0x0046b910
     virtual void Vf0A();                                               // 0x0046b920
     virtual void Vf0B();                                               // 0x0046b930
@@ -42,10 +43,15 @@ public:
     virtual void Vf12();                                               // 0x004f0f70
 
     unsigned GetHandle() const { return m_handle; }
+    const SharedWString& GetClassName() const { return m_class->GetName(); }
+    bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
+    // The same for a class that is known beforehand; the exe has a copy for many classes.
+    template <class T> bool IsA() const { return m_class->IsDerivedFrom(T::s_class); }
 
 private:
-    unsigned m_handle;                                                 // +0x04  the number that an ObjectHandle keeps
-    int      m_unknown08[5];                                           // +0x08
+    unsigned   m_handle;                                               // +0x04  the number that an ObjectHandle keeps
+    ClassData* m_class;                                                // +0x08
+    int        m_unknown0C[4];                                         // +0x0c
 };
 
 // The class Component lies between the two.
@@ -74,7 +80,7 @@ public:
     virtual void SetTransform(const Matrix4x3& transform);             // 0x0052b1a0
     virtual void MoveTo(const Matrix4x3& transform, bool keepBody);    // 0x0052b290
     virtual void GetCell();                                            // 0x00529db0
-    virtual void IsLoose();                                            // 0x0052b3d0
+    virtual bool IsLoose();                                            // 0x0052b3d0
     virtual void FindSector();                                         // 0x0052b320
     virtual void Vf29();                                               // 0x0052bda0
     virtual void Vf2A();                                               // 0x0052bdb0
@@ -108,8 +114,8 @@ public:
     virtual void Vf45();                                               // 0x0052bf00
     virtual void Vf46();                                               // 0x0052bf10
     virtual void Vf47();                                               // 0x0052bf20
-    virtual void Vf48();                                               // 0x0052be20
-    virtual void Vf49();                                               // 0x0052bf30
+    virtual float Vf48();                                              // 0x0052be20
+    virtual const Matrix4x3& Vf49(int unknown);                        // 0x0052bf30  the place of a part, 0 for the main one
     virtual void Vf4A();                                               // 0x0052be30
     virtual void Vf4B();                                               // 0x0052be40
 
@@ -125,6 +131,7 @@ public:
     // INLINE: 006150a0 ?SetWaitState@Entity@Adept@@QAEXI@Z
     void SetWaitState(unsigned state) { m_flags = (m_flags & ~(7 << 24)) | (state << 24); }
     RootJointElement* GetElement() const { return m_element.Get(); }
+    const ObjectHandle<gaia::AI>& GetAI() const { return m_ai; }
 
     // Writes what Load reads, for an object that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
@@ -152,6 +159,7 @@ protected:
     ObjectHandle<RootJointElement> m_element;                          // +0x60  what is drawn
 
 private:
-    int                            m_unknown64[9];                     // +0x64
+    int                            m_unknown64[8];                     // +0x64
+    ObjectHandle<gaia::AI>         m_ai;                               // +0x84  the AI of a character
 };
 }

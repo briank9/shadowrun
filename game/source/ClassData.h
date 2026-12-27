@@ -81,7 +81,7 @@ private:
 void* CreateFromStream(IO::Stream* stream, ErrorList* errors, HandlePool pool, const ClassData* classData);   // 0x0046dfc0
 
 // How the classes are numbered: every part of the engine has a group of its own.
-enum { kClassGroupAdept = 8, kClassGroupHavok = 9 };
+enum { kClassGroupAdept = 8, kClassGroupHavok = 9, kClassGroupGaia = 10 };
 
 namespace Adept
 {

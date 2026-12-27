@@ -76,6 +76,33 @@
 | `source/Image.cpp` | 9 (PixelStorm: moved by the colours of a picture) | all match |
 | `source/Flocking.cpp` | 9 (PixelStorm: moves like a swarm) | all match |
 | headers of the PixelStorm files | 34 more inline functions | all match |
+| `source/ElementalElement.cpp`, `ElementalChild.cpp`, `ElementalInstance.cpp`, `ElementalGroup.cpp`, `ElementalList.cpp` | 69 (namespace `Elemental`, the graphics library: things in the world, their places, parents, children and visibility) | all match; left out: 0x005446d0, 0x00544ce0, 0x00565c60 |
+| `source/ElementalAtom.cpp`, `ElementalAtomList.cpp`, `ElementalLOD.cpp`, `ElementalPrimitive.cpp` | 42 (what can be drawn: the base, lists, versions for distances, single shapes with a material) | all match; left out: 0x00571ab0, 0x00577a00 |
+| `source/ElementalIndexedPrimitive.cpp`, `ElementalPatchPrimitive.cpp`, `ElementalProgressiveIndexedPrimitive.cpp`, `ElementalSortedPrimitive.cpp`, `ElementalFramePrimitive.cpp`, `ElementalScrollFramePrimitive.cpp` | 64 (the kinds of shapes) | all match; left out: 0x005750d0, 0x00576710, 0x00576b20, 0x00576f10 |
+| `source/State_nullLower.cpp` | 8 (an AI behaviour that does nothing, for the lower body) and 1 inline function in its header | all match |
+| `source/State_nullUpper.cpp` | 8 (an AI behaviour that does nothing, for the upper body) and 1 inline function in its header | all match |
+| `source/Action_Encounter.cpp` | 16 (script action: orders to an encounter) and 7 inline functions in its header | all match |
+| `source/Action_Migrate.cpp` | 13 (script action: moves AI groups to another group) and 3 inline functions in its header | all match |
+| `source/Action_Alignment.cpp` | 9 (script action: how teams stand to each other) and 11 inline functions in its header | all match |
+| `source/Action_Console.cpp` | 9 (script action: a console command) and 3 inline functions in its header | all match |
+| `source/Action_AI.cpp` | 9 (script action: orders to the AI) and 7 inline functions in its header | all match |
+| `source/Action_Misc.cpp` | 9 (script action: several small orders) and 7 inline functions in its header | all match |
+| `source/Action_Delay.cpp` | 13 (script action: waits for a time or a condition) and 9 inline functions in its header | all match |
+| `source/Action_Counter.cpp` | 9 (script action: changes a number) and 7 inline functions in its header | all match |
+| `source/Action_Trigger.cpp` | 9 (script action: switches a trigger) and 2 inline functions in its header | all match |
+| `source/Action_Timer.cpp` | 9 (script action: starts and stops a timer) and 7 inline functions in its header | all match |
+| `source/Condition_Exist.cpp` | 9 (script condition: objects exist) and 2 inline functions in its header | all match |
+| `source/Condition_Threat.cpp` | 9 (script condition: the AI has noticed an opponent) and 6 inline functions in its header | all match |
+| `source/Condition_Counter.cpp` | 12 (script condition: compares two numbers) and 6 inline functions in its header | all match |
+| `source/Condition_IsNear.cpp` | 13 (script condition: objects are near each other) and 18 inline functions in its header | all match |
+| `source/Condition_OnScreen.cpp` | 16 (script condition: objects are in view) and 17 inline functions in its header | all match; left out: 0x005af4c0 (matches only with vector types of its own) |
+| `source/Condition_IsWithin.cpp` | 13 (script condition: objects are in an area) and 18 inline functions in its header | all match |
+| `source/Action.cpp` | 14 (class `Action`, the base of all script actions) and 9 inline functions in its header | all match |
+| `source/Condition.cpp` | 13 (class `Condition`, the base of all script conditions) and 10 inline functions in its header | all match |
+| `source/CinemaTrigger.cpp` | 12 (class `CinemaTrigger`: actions at fixed times) and 12 inline functions in its header | all match |
+| `source/Trigger.cpp` | 40 (classes `Trigger` and `TriggerList`: conditions and the actions that follow) and 15 inline functions in its header | all match; left out: 0x005b6890 (`TriggerList::MoveTo`: takes nodes out of an `ObjectList` while walking) |
+| `source/State.cpp` | 14 (class `State`, the base of all AI behaviours) and 12 inline functions in its header | all match |
+| `source/AdeptMission.h` | 2 inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -148,6 +175,24 @@
 - For vector code the kind of function matters: a member of the vector and a free function with the same body give different code. So does a copy constructor written as an initializer list or as assignments, and a class of its own or one derived from Vec3 (Flocking, Seeker, TurnAxis).
 - A `const float` local instead of the literal changed the code (Collider, 0.999999f).
 - Looking up a handle inline: HandleTable.h. volatile on the members of the table entry, the handle read once more into a local, the comparison in 64 bits. The function around it must be __forceinline, or cl calls it.
+- `and esp, -10h` in a function without an aligned local that you can see: a class of the game is `__declspec(align(16))`, here Vec4. Assigning `Vec4(a, b, c, d)` leaves only the alignment behind.
+- Products of floats with swapped registers: build the vector with its constructor (`Vec4 v(x, y, z, 1.0f)`) instead of one member after the other, or write the sum out instead of calling LengthSquared. Both changed only the registers.
+- An array filled by a loop and five separate members give different store orders in a constructor.
+- `test al, al` behind a call although the function sets the whole eax: `return a && b && c` of type bool compiles to mov eax, 1.
+- An INLINE line for a member of a class that is not a template belongs into a header whose files really call it. In ObjectList.h it failed in eight other files.
+- Handles: `ObjectHandle::LookUp()` is for places where the exe holds the look-up itself, `Get()` for places where it calls the copy for the type. `Action::CollectObjects` has both. When `Get()` gets a visible body, `Collidable.cpp` breaks.
+- The look-up only matches when the copy of the entry has the type of the table, with its volatile fields. A table of volatile 64-bit numbers gives other code (1.9% to 9%). Filling the copy field by field, with the handle read in between, fits every place tried; a constructor for the copy leaves `State::SetOwner` at 90.7%.
+- `SharedWString(const wchar_t*)` is itself the function at 0x00467320, not an inline one around it: `Trigger::Save` hands on the pointer that it returns.
+- `ErrorList()` is inline (`TriggerList::Load`), and the exe also has a copy of its own.
+- The list loop is `while (T* object = i.Get()) { ++i; ... }`. The iterator needs no `align(8)`.
+- A getter that returns a reference (`GetClassName`, `GetOwner`) decides when an address is computed.
+- `const Matrix4x3& place = object->GetTransform();` as a variable of its own gives the offsets 0x24, 0x28, 0x2c; without it the exe's code would hold an `add`.
+- `GetTarget()` in a variable or in the call decides the order of the pushes.
+- Assignments in the body of a constructor clear an `ObjectHandle` twice, as the exe does.
+- Headers of the project stand before `<vector>`, because `GameMemory.h` sets `_SECURE_SCL`.
+- Vectors of `Action*` and of `Condition*` give the same code. Which copy belongs to which cannot be seen, so these copies are left out.
+- A `Vec3` without a written copy constructor would fit the vectors of `Place`, but it breaks `CharacterPhantomGlue.cpp` and others.
+- The bytes do not show a wrong global variable. `verify_copy.sh` does ("across files", "two names"): `Condition_OnScreen::WatchObject` used `g_gameHeapReference` where the exe takes `g_gameHeap`; a plain `new` is right.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

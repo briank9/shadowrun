@@ -1,0 +1,321 @@
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// ElementalIndexedPrimitive.cpp - the name is ours, the exe does not give the original one away.
+// Shapes made of triangles. The functions are at 0x00576220-0x005777f3 in the exe. Not here:
+//   0x00576710  the constructor: two stores are still in another order
+//   0x00576b20  Draw: matches only when the copy of the handle entry is read once as if it were not volatile
+//   0x00576f10  makes one index buffer from several strips of triangles: not converted yet
+#include "ElementalIndexedPrimitive.h"
+#include "DirectXBuffers.h"
+#include "ElementalElement.h"
+#include "ElementalRequests.h"
+#include "ElementalShader.h"
+#include "ElementalShaderBall.h"
+#include "ElementalSnapshot.h"
+#include "ElementalStyle.h"
+#include "ErrorList.h"
+#include "Stream.h"
+
+namespace Elemental
+{
+NodeClassData* IndexedPrimitive::s_class;
+
+static const unsigned short s_versions[] = { 0, 4, 5, 6, 7, 14 };      // 0x00f29704
+
+// FUNCTION: 00576220 ?UnregisterClass@IndexedPrimitive@Elemental@@SAXXZ
+void IndexedPrimitive::UnregisterClass()
+{
+    delete s_class;
+    s_class = 0;
+}
+
+// FUNCTION: 00576250 ?AddParameters@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
+bool IndexedPrimitive::AddParameters(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
+{
+    if (!Primitive::AddParameters(snapshot, command, outer))
+        return false;
+    if (m_hasBones > 0 && !AddBoneMatrices(snapshot, command, outer))
+        return false;
+    if (m_hasBlendShapes && !AddBlendShapeWeights(snapshot, command, outer))
+        return false;
+    return true;
+}
+
+// FUNCTION: 005763d0 ?CreateVertexBuffers@IndexedPrimitive@Elemental@@KAHPAUFinishedRequest@IO@@@Z
+int IndexedPrimitive::CreateVertexBuffers(IO::FinishedRequest* request)
+{
+    IO::Stream* stream = request->m_request->m_stream;
+    IndexedPrimitive* primitive = (IndexedPrimitive*)request->m_request->m_context;
+    for (int i = 0; i < primitive->m_vertexStreams.GetSize(); ++i)
+    {
+        VertexStream& part = primitive->m_vertexStreams[i];
+        DirectX::StaticVB* buffer = DirectX::StaticVB::CreateEmpty(primitive->m_numVertices, part.m_vertexSize);
+        buffer->Load(stream, 8, true);
+        part.m_buffer = buffer;
+    }
+    request->Release();
+    return 0;
+}
+
+// FUNCTION: 00576440 ?CreateIndexBuffer@IndexedPrimitive@Elemental@@KAHPAUFinishedRequest@IO@@@Z
+int IndexedPrimitive::CreateIndexBuffer(IO::FinishedRequest* request)
+{
+    IO::LoadRequest* load = request->m_request;
+    IndexedPrimitive* primitive = (IndexedPrimitive*)load->m_context;
+    primitive->m_indexBuffer = DirectX::StaticIB::Load(load->m_stream, &primitive->m_firstIndex, &primitive->m_numIndicesInBuffer, 8, 1);
+    request->Release();
+    return 0;
+}
+
+// FUNCTION: 00576480 ?SetVertexBuffers@IndexedPrimitive@Elemental@@IAE_NPBVVertexDeclaration@2@@Z
+bool IndexedPrimitive::SetVertexBuffers(const VertexDeclaration* declaration)
+{
+    int count = m_vertexStreams.GetSize();
+    int slot = 0;
+    bool areAllThere = true;
+    unsigned kind = declaration->GetStreamKind(0);
+    while (kind != VertexDeclaration::kNoStream)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            VertexStream* part = &m_vertexStreams[i];
+            if (part->m_kind == kind)
+            {
+                DirectX::StaticVB* buffer = part->m_buffer;
+                if (!buffer)
+                    areAllThere = false;
+                else
+                    DirectX::g_device->SetVertexBuffer(slot, buffer->m_buffer, buffer->m_vertexSize);
+                break;
+            }
+        }
+        kind = declaration->GetStreamKind(slot + 1);
+        ++slot;
+    }
+    return areAllThere;
+}
+
+// FUNCTION: 00576510 ?GetMemory@IndexedPrimitive@Elemental@@UAEHPAH0@Z
+int IndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
+{
+    int vertexSize = 0;
+    for (int i = 0; i < m_vertexStreams.GetSize(); ++i)
+    {
+        DirectX::StaticVB* buffer = m_vertexStreams[i].m_buffer;
+        if (buffer)
+            vertexSize += buffer->m_vertexSize;
+    }
+    int vertexMemory = m_numVertices * vertexSize;
+    int indexMemory = m_numIndicesInBuffer * 2;
+    if (numVertices)
+        *numVertices += m_numVertices;
+    if (numIndices)
+        *numIndices += m_numIndicesInBuffer;
+    return vertexMemory + indexMemory;
+}
+
+// FUNCTION: 00576790 ?Save@IndexedPrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void IndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
+{
+    Primitive::Save(stream, errors);
+    if (errors->HasErrors())
+        return;
+    stream->WriteBytes(&m_numIndices, sizeof(m_numIndices));
+    IO::WriteValue(stream, m_vertexStreams.GetSize());
+    for (int i = 0; i < m_vertexStreams.GetSize(); ++i)
+    {
+        stream->WriteBytes(&m_vertexStreams[i].m_kind, sizeof(m_vertexStreams[i].m_kind));
+        // Of the buffer, not of the shape.
+        unsigned short numVertices = (unsigned short)m_vertexStreams[i].m_buffer->m_size;
+        stream->WriteBytes(&numVertices, sizeof(numVertices));
+        unsigned char vertexSize = m_vertexStreams[i].m_buffer->m_vertexSize;
+        stream->WriteBytes(&vertexSize, sizeof(vertexSize));
+    }
+    stream->WriteBytes(&m_vertexFile, sizeof(m_vertexFile));
+    if (m_indexBuffer)
+    {
+        IO::WriteValue(stream, 1);
+        m_indexBuffer->Save(stream, m_firstIndex, m_numIndicesInBuffer);
+    }
+    else
+        IO::WriteValue(stream, 0);
+    stream->WriteBytes(&m_hasBones, sizeof(m_hasBones));
+    if (m_hasBones > 0)
+    {
+        int count = m_bones.GetSize();
+        stream->WriteBytes(&count, sizeof(count));
+        for (int i = 0; i < count; ++i)
+            stream->WriteBytes(&m_bones[i], sizeof(int));
+    }
+    stream->WriteBytes(&m_hasBlendShapes, sizeof(m_hasBlendShapes));
+    if (m_hasBlendShapes)
+    {
+        int count = m_blendShapes.GetSize();
+        stream->WriteBytes(&count, sizeof(count));
+        for (int i = 0; i < count; ++i)
+            stream->WriteBytes(&m_blendShapes[i], sizeof(int));
+    }
+}
+
+// FUNCTION: 00576980 ??1IndexedPrimitive@Elemental@@UAE@XZ
+IndexedPrimitive::~IndexedPrimitive()
+{
+    for (int i = 0; i < m_vertexStreams.GetSize(); ++i)
+    {
+        DirectX::StaticVB* buffer = m_vertexStreams[i].m_buffer;
+        if (buffer)
+            buffer->Release();
+    }
+    if (m_indexBuffer)
+        m_indexBuffer->Release();
+}
+
+// FUNCTION: 00576af0 ?Create@IndexedPrimitive@Elemental@@SAPAXW4HandlePool@@@Z
+void* IndexedPrimitive::Create(HandlePool pool) { return new (pool) IndexedPrimitive(s_class); }
+
+// FUNCTION: 00576c90 ?DrawNow@IndexedPrimitive@Elemental@@IAEXPAVSnapshot@2@PAVDrawCommand@2@HPAVStaticIB@DirectX@@W4PrimitiveType@2@GGGG@Z
+void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int pass, DirectX::StaticIB* indexBuffer, PrimitiveType type,
+                               unsigned short firstVertex, unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices)
+{
+    int unknown1;
+    int unknown2 = StartPass(command, pass, &unknown1);
+    VertexDeclaration* declaration = command->m_shaderBall->m_shader.Get()->m_vertexDeclaration.Get();
+    DirectX::g_device->SetVertexLayout(declaration->m_layout);
+    SetVertexBuffers(declaration);
+    DirectX::g_device->SetIndexBuffer(indexBuffer->m_buffer, firstVertex);
+    DrawTriangles(snapshot, unknown1, command, unknown2, pass, type, firstVertex, numVertices, firstIndex, numIndices);
+}
+
+// FUNCTION: 00576db0 ?DrawStep@IndexedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
+void IndexedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+{
+    DrawNow(snapshot, command, pass, m_indexBuffer, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
+}
+
+// FUNCTION: 00576e00 ?AddShapeStatistics@IndexedPrimitive@Elemental@@UAEXPAUShapeStatistics@2@@Z
+void IndexedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
+{
+    statistics->m_numVertices += m_numVertices;
+    statistics->m_numIndices += m_numIndices;
+    ShaderBall* shaderBall = m_shaderBall.Get();
+    if (shaderBall)
+    {
+        Shader* shader = shaderBall->m_shader.GetByCall();
+        if (shader)
+            shader->AddShapeStatistics(statistics);
+    }
+}
+
+// FUNCTION: 00576e80 ?AddBoneMatrices@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
+bool IndexedPrimitive::AddBoneMatrices(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
+{
+    Parameter* parameter = outer->Find(snapshot, kBoneMatrices);
+    if (parameter)
+    {
+        Matrix4x3* all;
+        parameter->GetAddress(snapshot, &all);
+        Matrix4x3* used;
+        if (command->AddBoneMatrices(snapshot, 0, &used, m_bones.GetSize()))
+        {
+            for (int i = 0; i < m_bones.GetSize(); ++i)
+                used[i].CopyFrom(all[m_bones[i]]);
+            return true;
+        }
+    }
+    return false;
+}
+
+// FUNCTION: 00577080 ?RegisterClass@IndexedPrimitive@Elemental@@SAXXZ
+void IndexedPrimitive::RegisterClass()
+{
+    s_class = new NodeClassData(L"Elemental::IndexedPrimitive", Primitive::s_class, kClassGroupElemental, 10, 16, s_versions, Create);
+}
+
+// FUNCTION: 005771b0 ?AddBlendShapeWeights@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
+bool IndexedPrimitive::AddBlendShapeWeights(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
+{
+    enum { kMaxWeights = 8 };
+
+    Array<Vec4> used(kMaxWeights / 4);
+    used[0] = used[1] = Vec4::NoWeights();
+    Parameter* parameter = outer->Find(snapshot, kBlendShapeWeights);
+    if (parameter)
+    {
+        float* all;
+        parameter->GetAddress(snapshot, &all);
+        for (int i = 0; i < m_blendShapes.GetSize(); ++i)
+        {
+            if (i >= kMaxWeights)
+                break;
+            (&used[0].x)[i] = all[m_blendShapes[i]];
+        }
+    }
+    if (!command->AddVectors(snapshot, kBlendShapeWeights, &used, -1))
+        return false;
+    return true;
+}
+
+// FUNCTION: 00577350 ?Load@IndexedPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
+void IndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
+{
+    unsigned short numVertices;
+    unsigned char vertexSize;
+    int numStreams, numBones, numBlendShapes, number, hasIndexBuffer;
+
+    Primitive::Load(stream, ClassKey(key, s_class), errors);
+    if (errors->HasErrors())
+        return;
+    stream->ReadBytes(&m_numIndices, sizeof(m_numIndices));
+
+    stream->ReadBytes(&numStreams, sizeof(numStreams));
+    m_vertexStreams.Resize(numStreams);
+    for (int i = 0; i < numStreams; ++i)
+    {
+        unsigned short* kind = &m_vertexStreams[i].m_kind;
+        stream->ReadBytes(kind, sizeof(*kind));
+        stream->ReadBytes(&numVertices, sizeof(numVertices));
+        stream->ReadBytes(&vertexSize, sizeof(vertexSize));
+        m_vertexStreams[i].m_buffer = 0;
+        m_vertexStreams[i].m_vertexSize = vertexSize;
+        if (i == 0)
+        {
+            m_numVertices = numVertices;
+            m_firstVertex = 0;
+        }
+    }
+    stream->ReadBytes(&m_vertexFile, sizeof(m_vertexFile));
+
+    RequestQueue* requests;
+    {
+        RequestReference request = IO::NewRequest(-80, CreateVertexBuffers, this, 0, 0);
+        IO::StartRequest(m_vertexFile, request);
+        requests = GetRequests();
+        if (request.m_request)
+        {
+            number = request.m_request->m_number;
+            requests->Add(number);
+        }
+    }
+    IO::LoadShared(m_shaderBallId, 0, this, &m_shaderBall, OnShaderBallLoaded, requests);
+
+    stream->ReadBytes(&hasIndexBuffer, sizeof(hasIndexBuffer));
+    if (hasIndexBuffer)
+        m_indexBuffer = DirectX::StaticIB::Load(stream, &m_firstIndex, &m_numIndicesInBuffer, 8, 1);
+
+    stream->ReadBytes(&m_hasBones, sizeof(m_hasBones));
+    if (m_hasBones > 0)
+    {
+        stream->ReadBytes(&numBones, sizeof(numBones));
+        m_bones.Resize(numBones);
+        for (int i = 0; i < numBones; ++i)
+            stream->ReadBytes(&m_bones[i], sizeof(int));
+    }
+    stream->ReadBytes(&m_hasBlendShapes, sizeof(m_hasBlendShapes));
+    if (m_hasBlendShapes)
+    {
+        stream->ReadBytes(&numBlendShapes, sizeof(numBlendShapes));
+        m_blendShapes.Resize(numBlendShapes);
+        for (int i = 0; i < numBlendShapes; ++i)
+            stream->ReadBytes(&m_blendShapes[i], sizeof(int));
+    }
+}
+}

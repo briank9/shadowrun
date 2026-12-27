@@ -8,10 +8,12 @@
 class ErrorList
 {
 public:
-    ErrorList();                                                       // 0x00485b10
+    // The exe has one of its own at 0x00485b10.
+    ErrorList() : m_count(0) { Reset(); }
     virtual ~ErrorList() {}
     bool HasErrors() const { return m_count > 0; }
     void Add(const SharedWString& text);                               // 0x0048f120
+    void Reset();                                                      // 0x0048e5b0
     void Print();                                                      // 0x0048e5a0, empty in this version
 
 private:

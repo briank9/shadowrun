@@ -2,7 +2,7 @@
 #pragma once
 
 #include "Function.h"
-#include "Vec4.h"
+#include "Color.h"
 
 namespace PixelStorm
 {
@@ -22,9 +22,9 @@ public:
 
     Function* GetChannel(int channel) const;
     // For the values see Function::Evaluate.
-    Vec4 Evaluate(const float* values) const;
+    Color Evaluate(const float* values) const;
     // The other parts of the colour are 0.
-    Vec4 EvaluateChannel(const float* values, unsigned channel) const;
+    Color EvaluateChannel(const float* values, unsigned channel) const;
 
     static PixyClassData* s_class;                                     // 0x01942bd0
 

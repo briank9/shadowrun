@@ -4,14 +4,14 @@
 #include <string.h>
 #include "GameMemory.h"
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* value);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
 class SharedWString
 {
 public:
     SharedWString() : m_text(0) {}
-    SharedWString(const wchar_t* text) { Create(text); }
+    SharedWString(const wchar_t* text);                                // 0x00467320
     SharedWString(const SharedWString& other) : m_text(other.m_text)
     {
         if (m_text)
@@ -27,6 +27,7 @@ public:
         }
     }
     SharedWString& operator=(const wchar_t* text);                     // 0x00467860
+    // The exe has one of its own at 0x004012a8.
     SharedWString& operator=(const SharedWString& other)
     {
         if (m_text && InterlockedDecrement(GetCounter()) == 0)
@@ -56,13 +57,23 @@ public:
     void TrimToFolder();                                               // 0x00469210
     void TrimToFileName();                                             // 0x004692b0
     void ReplaceBackslashes();                                         // 0x0046a030  by slashes
+    SharedWString& operator+=(const wchar_t* text);                    // 0x004010fa
+    int IndexOf(wchar_t character) const;                              // 0x00586360  -1 when it is not there
+    // For changes in place with GetBuffer.
+    void MakeOwnCopy()
+    {
+        if (*GetCounter() > 1)
+            *this = m_text;
+    }
+    void TrimEnd();                                                    // 0x00469030  without the spaces at the end
+    bool IsBlank() const;                                              // 0x00466dc0  empty, or only spaces and tabs
 
 private:
-    void Create(const wchar_t* text);                                  // 0x00467320
     long* GetCounter() const { return (long*)((char*)m_text - 4); }
 
     wchar_t* m_text;
 };
+SharedWString operator+(const SharedWString& a, const SharedWString& b);   // 0x00455500
 bool operator!=(const SharedWString& a, const wchar_t* b);             // 0x00429800
 // Works like printf.
 void Format(SharedWString& out, const wchar_t* format, ...);           // 0x00412400

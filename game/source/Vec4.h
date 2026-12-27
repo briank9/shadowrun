@@ -1,17 +1,39 @@
-// Four numbers: a colour with its opacity, or a vector.
+// Four numbers: a point with a radius, a color or whatever a shader wants.
 #pragma once
 
-struct Vec4
+#include "GameMath.h"
+
+struct __declspec(align(16)) Vec4
 {
+    float x, y, z, w;
+
     Vec4() {}
-    Vec4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-    Vec4(const Vec4& other) : x(other.x), y(other.y), z(other.z), w(other.w) {}
-    // INLINE: 006ebae0 ?Zero@Vec4@@SAABU1@XZ
-    static const Vec4& Zero()
+    // INLINE: 00544410 ??0Vec4@@QAE@MMMM@Z
+    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+
+    // The exe has several of these with the same value, each with a variable of its own. The names say where it uses them.
+    // INLINE: 00544a50 ?NoBall@Vec4@@SAABU1@XZ
+    static const Vec4& NoBall()
     {
-        static const Vec4 zero(0.0f, 0.0f, 0.0f, 0.0f);                // 0x01942be0
+        static const Vec4 zero(0.0f, 0.0f, 0.0f, 0.0f);                // 0x012799d0
         return zero;
     }
-
-    float x, y, z, w;
+    // INLINE: 00576580 ?NoWeights@Vec4@@SAABU1@XZ
+    static const Vec4& NoWeights()
+    {
+        static const Vec4 zero(0.0f, 0.0f, 0.0f, 0.0f);                // 0x01279bc0
+        return zero;
+    }
+    static const Vec4& ZeroPoint()
+    {
+        static const Vec4 zero(g_zero, g_zero, g_zero, g_zero);        // 0x01279a90
+        return zero;
+    }
+    // INLINE: 00564c50 ?One@Vec4@@SAABU1@XZ
+    static const Vec4& One()
+    {
+        static const Vec4 one(g_one, g_one, g_one, g_one);             // 0x01279b20
+        return one;
+    }
 };

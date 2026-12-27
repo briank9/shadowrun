@@ -64,7 +64,7 @@ void SkeletonGlue::ReadBack(Collidable*)
         Matrix4x3 identity;
         identity.SetIdentity();
         ReadBackJoint(identity, element, element);
-        element->UpdateTransforms(-1);
+        element->UpdatePlaces(-1);
     }
 }
 
@@ -88,7 +88,7 @@ void SkeletonGlue::ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElemen
         if (index != 0)
             element->SetJointLocalPlacement(index, local);
         else
-            element->SetLocalPlacement(local);
+            element->SetLocalPlace(local);
     }
     Matrix4x3 world;
     Multiply(world, local, parent);
@@ -132,7 +132,7 @@ void SkeletonGlue::MoveBodies(const Matrix4x3& root, bool withSpeed, float time)
     Adept::RootJointElement* element = m_object.Get()->GetElement();
     // From where the root is to where it has to be.
     Matrix4x3 inverse;
-    Invert(inverse, element->GetWorldPlacement());
+    Invert(inverse, element->GetWorldPlace());
     Matrix4x3 change = inverse * root;
     float invTime = 0.0f;
     if (withSpeed)

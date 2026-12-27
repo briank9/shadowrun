@@ -1,0 +1,222 @@
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// Condition_IsWithin.cpp - the name is ours, the exe does not give the original one away.
+// Script condition: objects are inside or outside an area.
+// The functions are at 0x005b0920-0x005b21bd in the exe.
+#include "Condition_IsWithin.h"
+#include "AI.h"
+#include "AreaOfOperation.h"
+#include "Collidable.h"
+#include "ErrorList.h"
+#include "GameClock.h"
+#include "Glue.h"
+
+namespace gaia
+{
+Adept::ReceiverClassData* Condition_IsWithin::s_class;
+
+static unsigned short s_versions[] = { 0, 2, 3, 4 };                   // 0x010f3c60
+
+// FUNCTION: 005b0920 ?UnregisterClass@Condition_IsWithin@gaia@@SAXXZ
+void Condition_IsWithin::UnregisterClass()
+{
+    delete s_class;
+    s_class = 0;
+}
+
+// FUNCTION: 005b0d40 ?Load@Condition_IsWithin@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
+void Condition_IsWithin::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
+{
+    Condition::Load(stream, ClassKey(key, s_class), errors);
+    if (!errors->HasErrors())
+    {
+        IO::Read(stream, m_isOneEnough);
+        IO::Read(stream, m_shouldBeInside);
+        IO::Read(stream, m_area);
+        if (key.IsFromVersion(2))
+            IO::Read(stream, m_countsOnlyActive);
+        if (key.IsFromVersion(3))
+            IO::Read(stream, m_countsOutside);
+        if (key.IsFromVersion(4))
+            IO::Read(stream, m_unknown6D);
+    }
+}
+
+// FUNCTION: 005b0e10 ?Save@Condition_IsWithin@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void Condition_IsWithin::Save(IO::Stream* stream, ErrorList* errors)
+{
+    Condition::Save(stream, errors);
+    if (!errors->HasErrors())
+    {
+        IO::Write(stream, m_isOneEnough);
+        IO::Write(stream, m_shouldBeInside);
+        IO::Write(stream, m_area);
+        IO::Write(stream, m_countsOnlyActive);
+        IO::Write(stream, m_countsOutside);
+        IO::Write(stream, m_unknown6D);
+    }
+}
+
+// FUNCTION: 005b1360 ??1Condition_IsWithin@gaia@@UAE@XZ
+// FUNCTION: 005b14b0 ??_GCondition_IsWithin@gaia@@UAEPAXI@Z
+Condition_IsWithin::~Condition_IsWithin() {}
+
+// FUNCTION: 005b1870 ??0Condition_IsWithin@gaia@@QAE@PAVClassData@@@Z
+Condition_IsWithin::Condition_IsWithin(ClassData* classData) : Condition(classData)
+{
+    m_isOneEnough = true;
+    m_shouldBeInside = true;
+    m_wasInside = false;
+    m_countsOnlyActive = false;
+    m_countsOutside = false;
+    m_unknown6D = false;
+}
+
+// FUNCTION: 005b1920 ?SetActive@Condition_IsWithin@gaia@@UAEX_N@Z
+void Condition_IsWithin::SetActive(bool isActive)
+{
+    m_hits = 0;
+    if (m_action)
+        return;
+    if (isActive)
+    {
+        m_trigger->AddActiveCondition(this);
+        m_places.clear();
+    }
+    else
+        m_trigger->RemoveActiveCondition(this);
+}
+
+// FUNCTION: 005b1990 ?CheckObjects@Condition_IsWithin@gaia@@AAE_NXZ
+bool Condition_IsWithin::CheckObjects()
+{
+    m_lastCheckTime = g_gameClock->GetExactTime();
+    const ObjectHandle<AI>& owner = m_trigger->GetOwner();
+    bool result = false;
+    bool isDecided = false;
+    AreaOfOperation* area = (AreaOfOperation*)m_area.GetObject(owner.LookUp());
+    m_isOneEnough = true;
+    for (Places::iterator i = m_places.begin(); i != m_places.end(); ++i)
+    {
+        Adept::Entity* object = (Adept::Entity*)i->m_object.LookUp();
+        if (object)
+        {
+            bool isInside = area->Contains(i->m_position, 0.0f);
+            if (m_unknown6D && isInside && object->IsA(Havok::Collidable::s_class) && object->Vf48() > 3.0f)
+                isInside = false;
+            if (isInside == !m_countsOutside)
+            {
+                m_trigger->AddCause(object);
+                if (m_isOneEnough && !isDecided)
+                {
+                    result = true;
+                    isDecided = true;
+                }
+            }
+            else if (!m_isOneEnough && !isDecided)
+            {
+                result = false;
+                isDecided = true;
+            }
+        }
+    }
+    m_places.clear();
+    return result;
+}
+
+// FUNCTION: 005b1bb0 ?Create@Condition_IsWithin@gaia@@SAPAXW4HandlePool@@@Z
+void* Condition_IsWithin::Create(HandlePool pool) { return new (pool) Condition_IsWithin(s_class); }
+
+// FUNCTION: 005b1c50 ?RegisterClass@Condition_IsWithin@gaia@@SAXXZ
+void Condition_IsWithin::RegisterClass()
+{
+    s_class =
+        new Adept::ReceiverClassData(L"gaia::Condition_IsWithin", Condition::s_class, kClassGroupGaia, 4, 4, s_versions, Create, 0, 0);
+}
+
+// FUNCTION: 005b1d50 ?NoteCharacters@Condition_IsWithin@gaia@@AAEXXZ
+void Condition_IsWithin::NoteCharacters()
+{
+    ObjectList<AI> characters;
+    CollectCharacters(characters);
+    m_places.clear();
+    if (characters.GetCount() == 0)
+        return;
+    m_places.reserve(characters.GetCount());
+    ObjectList<AI>::Iterator i(characters);
+    while (AI* character = i.Get())
+    {
+        ++i;
+        const Matrix4x3& transform = character->GetTransform();
+        m_places.push_back(Place(transform.position, character));
+    }
+}
+
+// FUNCTION: 005b1eb0 ?NoteObjects@Condition_IsWithin@gaia@@AAEXXZ
+void Condition_IsWithin::NoteObjects()
+{
+    ObjectList<Adept::Entity> objects;
+    CollectObjects(objects);
+    m_places.clear();
+    if (objects.GetCount() == 0)
+        return;
+    m_places.reserve(objects.GetCount());
+    ObjectList<Adept::Entity>::Iterator i(objects);
+    while (Adept::Entity* object = i.Get())
+    {
+        ++i;
+        if (m_countsOnlyActive)
+        {
+            AI* ai = object->GetAI().LookUp();
+            if (ai && ai->Vf4A())
+            {
+                const Matrix4x3& transform = object->Vf49(0);
+                m_places.push_back(Place(transform.position, object));
+            }
+        }
+        else
+        {
+            const Matrix4x3& transform = object->Vf49(0);
+            m_places.push_back(Place(transform.position, object));
+        }
+    }
+}
+
+// The condition is met only when three checks in a row have fitted.
+// FUNCTION: 005b20d0 ?FinishStep@Condition_IsWithin@gaia@@UAEXXZ
+void Condition_IsWithin::FinishStep()
+{
+    if (!m_trigger->IsActive())
+        return;
+    if (m_checkInterval + m_lastCheckTime > g_gameClock->GetExactTime())
+        return;
+    switch (GetTargetKind())
+    {
+    case kValueObject:
+    case kValuePlayers:
+    case kValueLocalPlayers:
+    case kValuePlayerGroup:
+    case kValueHumanPlayers:
+        NoteObjects();
+        break;
+    default:
+        NoteCharacters();
+        break;
+    }
+    m_trigger->ForgetCauses();
+    bool isInside = CheckObjects();
+    if (!m_shouldBeInside && !isInside && m_wasInside)
+        m_hits++;
+    else if (m_shouldBeInside && isInside)
+        m_hits++;
+    else
+        m_hits = 0;
+    if (m_hits >= 3)
+    {
+        m_hits = 3;
+        m_isMet = true;
+    }
+    else
+        m_isMet = false;
+    m_wasInside = isInside;
+}
+}

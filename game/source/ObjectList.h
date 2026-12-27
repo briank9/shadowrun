@@ -11,6 +11,9 @@ public:
     ~ObjectListBase();                                                 // 0x00480fc0
 
     void RemoveObject(const void* object);                             // 0x00bbb720
+    int GetCount();                                                    // 0x004808c0  without the objects that are gone
+    void* GetObjectAt(int index);                                      // 0x00480a20  0 when there are not so many
+    void Clear();                                                      // 0x00480b10
     void ReleaseAll();                                                 // 0x00481030
 
     // Stands on an object that still exists, or behind the last one.
@@ -21,6 +24,7 @@ public:
         Iterator& First();                                             // 0x00480c70
         Iterator& Next();                                              // 0x00480d20
         void* GetObject();                                             // 0x00480de0  0 at the end
+        int GetCount() { return m_list->GetCount(); }                  // of the whole list
 
     private:
         ObjectListBase* m_list;                                        // +0x00
@@ -60,6 +64,8 @@ public:
         RemoveObject(object);
         return *this;
     }
+
+    T* GetAt(int index) { return (T*)GetObjectAt(index); }
 
     class Iterator : public ObjectListBase::Iterator
     {

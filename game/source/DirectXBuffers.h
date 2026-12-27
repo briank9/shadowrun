@@ -1,0 +1,85 @@
+// Buffers on the graphics card. The names of the classes come from the exe. Only what the files here use; the merge should
+// join it with the real headers.
+#pragma once
+
+#include "GameMemory.h"
+
+namespace IO { class Stream; }
+
+union SLIST_HEADER;
+extern "C" __declspec(dllimport) void* __stdcall InterlockedPushEntrySList(SLIST_HEADER* list, void* entry);
+
+namespace DirectX
+{
+class StaticBuffer;
+
+// Buffers that nobody uses any more. The thread that draws deletes them.
+struct UnusedBuffer
+{
+    void*         m_next;
+    StaticBuffer* m_buffer;
+};
+extern SLIST_HEADER g_unusedBuffers;                                   // 0x01279670
+
+class StaticBuffer
+{
+public:
+    virtual ~StaticBuffer();
+
+    void Release()
+    {
+        if (--m_userCount == 0)
+        {
+            UnusedBuffer* entry = new UnusedBuffer;
+            entry->m_buffer = this;
+            InterlockedPushEntrySList(&g_unusedBuffers, entry);
+        }
+    }
+
+    void* m_buffer;                                                    // +0x04  the object of Direct3D
+    int   m_userCount;                                                 // +0x08
+    int   m_size;                                                      // +0x0c
+};
+
+// Corner points.
+class StaticVB : public StaticBuffer
+{
+public:
+    static StaticVB* CreateEmpty(unsigned numVertices, unsigned vertexSize);   // 0x00538cd0
+    void Load(IO::Stream* stream, unsigned unknown1, bool unknown2);   // 0x00538a50
+
+    unsigned char m_vertexSize;                                        // +0x10
+};
+
+// The numbers of corner points, three for each triangle.
+class StaticIB : public StaticBuffer
+{
+public:
+    static StaticIB* Load(IO::Stream* stream, unsigned short* first, unsigned short* count, int unknown1, int unknown2);   // 0x005369d0
+    void Save(IO::Stream* stream, unsigned short first, unsigned short count);   // 0x00536ae0
+};
+
+// The graphics card. Only what the files here use; names are ours.
+class Device
+{
+public:
+    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03(); virtual void Vf04();
+    virtual void Vf05(); virtual void Vf06(); virtual void Vf07(); virtual void Vf08(); virtual void Vf09();
+    virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E();
+    virtual void Vf0F(); virtual void Vf10(); virtual void Vf11(); virtual void Vf12(); virtual void Vf13();
+    virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17(); virtual void Vf18();
+    virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B(); virtual void Vf1C(); virtual void Vf1D();
+    virtual void Vf1E(); virtual void Vf1F(); virtual void Vf20(); virtual void Vf21(); virtual void Vf22();
+    virtual void Vf23(); virtual void SetIndexBuffer(void* buffer, int firstVertex);          // +0x90
+    virtual void Vf25(); virtual void SetVertexBuffer(int slot, void* buffer, int vertexSize); virtual void Vf27();
+    virtual void Vf28(); virtual void Vf29(); virtual void Vf2A(); virtual void Vf2B(); virtual void Vf2C();
+    virtual void Vf2D(); virtual void Vf2E(); virtual void Vf2F(); virtual void Vf30(); virtual void Vf31();
+    virtual void Vf32(); virtual void Vf33(); virtual void Vf34(); virtual void Vf35(); virtual void Vf36();
+    virtual void Vf37(); virtual void Vf38(); virtual void Vf39(); virtual void Vf3A(); virtual void Vf3B();
+    virtual void Vf3C(); virtual void Vf3D(); virtual void Vf3E(); virtual void Vf3F(); virtual void Vf40();
+    virtual void Vf41(); virtual void Vf42(); virtual void Vf43(); virtual void Vf44(); virtual void Vf45();
+    virtual void Vf46(); virtual void Vf47(); virtual void Vf48(); virtual void Vf49(); virtual void Vf4A();
+    virtual void SetVertexLayout(int layout);                            // +0x12c, the name is a guess
+};
+extern Device* g_device;                                               // 0x0127967c
+}

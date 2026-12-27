@@ -1,0 +1,58 @@
+// References that keep an object alive: the last one that goes deletes it. Like ObjectHandle they hold the number of the
+// object in the global table.
+#pragma once
+
+#include "HandleTable.h"
+#include "Node.h"
+#include "SharedWString.h"
+
+// What Cachable and Element have in common.
+struct CountedNode : public Node
+{
+    long m_userCount;                                                  // +0x0c
+};
+
+// Names and split are ours. The bodies look into the table of the handles.
+class NodeReferenceBase
+{
+public:
+    NodeReferenceBase() : m_value(0) {}
+    ~NodeReferenceBase();                                              // 0x00402cf0
+
+    __forceinline void Clear()
+    {
+        CountedNode* object = (CountedNode*)FindObject(m_value);
+        if (object && InterlockedDecrement(&object->m_userCount) == 0)
+            object->Node::Vf07();
+        m_value = 0;
+    }
+    NodeReferenceBase& Assign(Node* object);                           // 0x0047c770
+    NodeReferenceBase& Assign(const NodeReferenceBase& other);         // 0x0049b540
+
+protected:
+    unsigned m_value;
+};
+
+template <class T>
+class NodeReference : public NodeReferenceBase
+{
+public:
+    NodeReference() {}
+    ~NodeReference() {}
+
+    // 0 when it is empty. The exe has a copy for each type, but mostly it is built into the function that calls it.
+    T* Get() const { return (T*)FindObject(m_value); }
+    // The same as one of these copies. The original surely has only one function and leaves the choice to cl.
+    T* GetByCall() const;
+
+    NodeReference& operator=(T* object)
+    {
+        Assign(object);
+        return *this;
+    }
+    NodeReference& operator=(const NodeReference& other)
+    {
+        Assign(other);
+        return *this;
+    }
+};

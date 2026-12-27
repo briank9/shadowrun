@@ -106,6 +106,7 @@ struct __declspec(align(16)) Quaternion
     float x, y, z, w;
 
     Quaternion() {}
+    Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     explicit Quaternion(const Matrix4x3& matrix) { SetFromMatrix(matrix); }
     Quaternion(const Quaternion& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
     Quaternion& operator=(const Quaternion& q) { x = q.x; y = q.y; z = q.z; w = q.w; return *this; }
@@ -170,6 +171,7 @@ struct __declspec(align(16)) Matrix4x3
     const float* operator[](int row) const { return &(&x)[row].x; }
     float* operator[](int row) { return &(&x)[row].x; }
 
+    Matrix4x3& CopyFrom(const Matrix4x3& matrix);                      // 0x00514b80  the name is ours
     void Set(const Quaternion& q, const Vec3& place)
     {
         position = place;

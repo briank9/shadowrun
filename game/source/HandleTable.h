@@ -16,9 +16,9 @@ __forceinline void* FindObject(const unsigned& handle)
     HandleEntry* place = &g_handleTable[handle & 0xffff];
     void* object = place->m_object;
     unsigned current = place->m_handle;
-    unsigned wanted = handle;
     HandleEntry entry;
     entry.m_object = object;
+    unsigned wanted = handle;                                          // this order fits all functions that were tried
     entry.m_handle = current;
     unsigned __int64 a = entry.m_handle;
     unsigned __int64 b = wanted;

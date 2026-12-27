@@ -629,7 +629,7 @@ void RagDoll::MoveTo(float x, float y, float z)
     m_wasMoved = true;
     if (m_isActive)
     {
-        Matrix4x3 transform = m_glue->GetObjectHandle().Get()->GetElement()->GetLocalPlacement();
+        Matrix4x3 transform = m_glue->GetObjectHandle().Get()->GetElement()->GetLocalPlace();
         transform.position = Vec3(x, y, z);
         SetPose(transform, Vec3::Zero(), Vec3::Zero(), false, 0);
     }

@@ -6,17 +6,11 @@
 #include "GameMath.h"
 #include "MaterialId.h"
 #include "ResourceId.h"
+#include "TeamId.h"
 #include "Havok/hkRayCast.h"
 
 class hkShape;
 class hkWorldObject;
-
-struct TeamId
-{
-    TeamId(unsigned value);                                            // 0x004e8df0
-
-    unsigned m_value;
-};
 
 namespace Havok
 {

@@ -58,10 +58,10 @@ ColorFunction::~ColorFunction()
     m_tableCopy = 0;
 }
 
-// FUNCTION: 006eb9b0 ?Evaluate@ColorFunction@PixelStorm@@QBE?AUVec4@@PBM@Z
-Vec4 ColorFunction::Evaluate(const float* values) const
+// FUNCTION: 006eb9b0 ?Evaluate@ColorFunction@PixelStorm@@QBE?AUColor@@PBM@Z
+Color ColorFunction::Evaluate(const float* values) const
 {
-    Vec4 color;
+    Color color;
     if (m_useTable == 0)
     {
         float red = m_red->Evaluate(values);
@@ -137,19 +137,19 @@ void ColorFunction::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
-// FUNCTION: 006ebea0 ?EvaluateChannel@ColorFunction@PixelStorm@@QBE?AUVec4@@PBMI@Z
-Vec4 ColorFunction::EvaluateChannel(const float* values, unsigned channel) const
+// FUNCTION: 006ebea0 ?EvaluateChannel@ColorFunction@PixelStorm@@QBE?AUColor@@PBMI@Z
+Color ColorFunction::EvaluateChannel(const float* values, unsigned channel) const
 {
     switch (channel)
     {
-    case kRed: return Vec4(m_red->Evaluate(values), 0.0f, 0.0f, 0.0f);
-    case kGreen: return Vec4(0.0f, m_green->Evaluate(values), 0.0f, 0.0f);
-    case kBlue: return Vec4(0.0f, 0.0f, m_blue->Evaluate(values), 0.0f);
-    case kAlpha: return Vec4(0.0f, 0.0f, 0.0f, m_alpha->Evaluate(values));
+    case kRed: return Color(m_red->Evaluate(values), 0.0f, 0.0f, 0.0f);
+    case kGreen: return Color(0.0f, m_green->Evaluate(values), 0.0f, 0.0f);
+    case kBlue: return Color(0.0f, 0.0f, m_blue->Evaluate(values), 0.0f);
+    case kAlpha: return Color(0.0f, 0.0f, 0.0f, m_alpha->Evaluate(values));
     default:
         if (Assert_BadValue(L"Bad Color ID"))
             __debugbreak();
-        return Vec4::Zero();
+        return Color::Zero();
     }
 }
 }

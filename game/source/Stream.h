@@ -5,6 +5,7 @@
 #include "MaterialId.h"
 #include "ResourceId.h"
 
+class SharedWString;
 template <class T> class Array;
 class SharedString;
 class SharedWString;
@@ -146,6 +147,8 @@ inline Stream* WriteValue(Stream* stream, const unsigned short& value) { return 
 inline Stream* ReadValue(Stream* stream, float& value) { return stream->ReadBytes(&value, sizeof(value)); }
 // INLINE: 00615040 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABM@Z
 inline Stream* WriteValue(Stream* stream, const float& value) { return stream->WriteBytes(&value, sizeof(value)); }
+inline Stream* ReadValue(Stream* stream, double& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const double& value) { return stream->WriteBytes(&value, sizeof(value)); }
 // INLINE: 00615060 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAH@Z
 inline Stream* ReadValue(Stream* stream, int& value) { return stream->ReadBytes(&value, sizeof(value)); }
 // INLINE: 00615080 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABH@Z
@@ -162,6 +165,10 @@ inline Stream* WriteValue(Stream* stream, const Vec3& value) { return stream->Wr
 inline Stream* ReadValue(Stream* stream, MaterialId& value) { return stream->ReadBytes(&value, sizeof(value)); }
 // INLINE: 0061a8c0 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABUMaterialId@@@Z
 inline Stream* WriteValue(Stream* stream, const MaterialId& value) { return stream->WriteBytes(&value, sizeof(value)); }
+
+// First the length of the text, then its characters.
+Stream* ReadValue(Stream* stream, SharedWString& value);               // 0x00490460
+Stream* WriteValue(Stream* stream, const SharedWString& value);        // 0x004904b0
 
 // A list: first the number of its entries, then the entries.
 Stream* ReadValue(Stream* stream, Array<ResourceId>& value);           // 0x004e6750

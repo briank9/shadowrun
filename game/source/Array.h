@@ -8,6 +8,7 @@ class Array
 {
 public:
     Array() : m_data(0), m_size(0) {}
+    explicit Array(int size) : m_data(0), m_size(0) { SetSize(size); }
     ~Array()
     {
         if (m_data)
