@@ -1,6 +1,6 @@
-// STATUS: 14.1% cases as in sister 00bf6bb0, outer loops and integration rewritten; frame 0xd64 right; 1,811 of 5,733 rows differ (was 3,762), 556 of them more than x87 operand order
+// STATUS: 17.1% frame 0xd64 right; sink 1,491 rows differ (was 1,560). Ported from 00c11850 (hard_1746_w3): setMul4/setMul3 scalar by const ref, sqrt(double(x)) for the original's _CIsqrt calls; plus case 15 as for(;;) with `signed char t = schemas[0x30]`, gravity add via addL, default `__debugbreak(); goto L_endMicro;` (case 4 exact, int3 falls into the micro-step end as in the original)
 // DOES: [Physics] Havok constraint solver with a start check: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
-// left: case 15/16 block sits inside the second pair copy in the original, order of x87 loads, compare through the pointer returned by hkGetSchemaType (cmp [eax])
+// left: layout of the 17/15/20 group: original is copy 1, copy 2 head (both>0 path), case 15, copy 2 rest, case 20; this file gives copy 1, copy 2, case 20 head, case 15, case 20 rest (goto L_c20 pulls case 20's head up). Drafts: matched/scratch/hard_1754_p5.cpp (16.4%, 1,358 rows, copy 2 after case 15), hard_1754_p3.cpp (14.7%, 1,237 rows); x87 load order; case 6 loop gets padding the original lacks; integration (case 0 group) 30 bytes long
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -24,8 +24,8 @@ __declspec(align(16)) struct hkVector4 {
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline hkSimdReal horizontalAdd3() const { return y + x + z; }
-    __forceinline void setMul4(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
-    __forceinline void setMul3(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
+    __forceinline void setMul4(const hkVector4& a, const hkReal& s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
+    __forceinline void setMul3(const hkVector4& a, const hkReal& s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
     __forceinline void mul3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
     __forceinline void setAdd3(const hkVector4& a, const hkVector4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
     __forceinline void add3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; }
@@ -379,7 +379,7 @@ int Havok_Img_BlendPixelRows(const SolverInfo* info, const signed char* schemasI
             do {
                 a->m_sumLin.setZero4();
                 a->m_sumAng.setZero4();
-                a->m_lin.add4(grav);
+                a->m_lin.addL(grav);
                 a++;
             } while (a->m_type == 0 && a < accEnd);
             continue;
@@ -438,7 +438,7 @@ switch (*schemas) {
                     break;
                 case 15:
                 case 16:
-                    do {
+                    for (;;) {
                         const Jac* j = (const Jac*)schemas;
                         hkReal r = getRelVel(j, mA, mB);
                         if (!(r < 0.0f)) {
@@ -446,8 +446,10 @@ switch (*schemas) {
                             applyImpulse(imp, j, mA, mB, tmp);
                         }
                         tmp += g_elemTempSize[*schemas];
+                        signed char t = schemas[0x30];
                         schemas += 0x30;
-                    } while (*schemas == 0xf);
+                        if (t != 0xf) break;
+                    }
                     break;
                 case 20:
                 L_c20: {
@@ -462,7 +464,7 @@ switch (*schemas) {
                     hkReal len2 = imp0 * imp0 + imp1 * imp1 + imp2 * imp2;
                     hkReal max2 = f->m_max * f->m_max;
                     if (len2 > max2) {
-                        hkReal inv = 1.0f / hkReal(::sqrt(len2));
+                        hkReal inv = 1.0f / hkReal(::sqrt(double(len2)));
                         hkReal s = inv * f->m_max;
                         imp0 = s * imp0;
                         imp1 = s * imp1;
@@ -492,7 +494,7 @@ switch (*schemas) {
                     hkReal len2 = imp0 * imp0 + imp1 * imp1;
                     if (len2 > max2) {
                         hkReal ratio = max2 / len2;
-                        hkReal s = hkReal(::sqrt(ratio));
+                        hkReal s = hkReal(::sqrt(double(ratio)));
                         imp0 = s * imp0;
                         imp1 = s * imp1;
                         tmp[2] = s;
@@ -732,7 +734,7 @@ switch (*schemas) {
                 case 23:
                 default:
                     __debugbreak();
-                    break;
+                    goto L_endMicro;
 }
             }
 L_endMicro:
