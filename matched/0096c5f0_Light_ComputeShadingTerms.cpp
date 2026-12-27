@@ -1,4 +1,4 @@
-// STATUS: 97.1% same length, frame and calls; left: 17 rows of operand order: one term of the first product (event 262), two sums in the second product (622, 665); the second SetRotation has its own indexed wording
+// STATUS: 97.1% same length, frame and calls; left: 16 rows of operand order: one term of the first product (event 262), two sums in the second product (622, 665); the second SetRotation has its own indexed wording
 // DOES: [Animation] Turns one bone so its axis points along a given direction, then gives a second bone a rotation halfway between that bone and a reference bone.
 // NAME: Skeleton_AlignBoneAndBlendTwist
 // The mixed accessors in the two products only steer cl's operand order; the math is plain matrix * matrix.
@@ -160,8 +160,9 @@ void Light_ComputeShadingTerms(Skeleton* skeleton, int ref, int axis, int bone, 
         Matrix r;
         {
             Quat b, a;
-            const Matrix& reference = skeleton->world[ref];
-            pose = skeleton->world[bone];
+            const Matrix* world = skeleton->world;
+            const Matrix& reference = world[ref];
+            pose = world[bone];
             a.FromMatrix(reference);
             b.FromMatrix(pose);
             q.Slerp(a, b, 0.5f);

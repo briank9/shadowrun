@@ -1,4 +1,4 @@
-// STATUS: 99.9% partial (cl 13.10 /arch:SSE, no filler; exact length; 2 wrong rows, stack slots included: one pair of reloads after the first delay line, 0x9f8721)
+// STATUS: MATCH 100% (cl 13.10 /arch:SSE, no filler)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -357,7 +357,7 @@ struct RampMonoDiffuser {
             unsigned long uDone = 0;
             uRem = m_uRemain;
             while (uDone < uFrames) {
-                unsigned long uCount = uRem;
+                i = uRem;
                 do {
                     float t[2];
                     t[0] = *p[0] * c[4];
@@ -374,7 +374,7 @@ struct RampMonoDiffuser {
                     p[3]++;
                     p[4]++;
                     *pOut++ = f;
-                } while (--uCount);
+                } while (--i);
                 uDone += uRem;
                 m_uRemain -= uRem;
                 if (m_uRemain == 0) {
@@ -385,7 +385,9 @@ struct RampMonoDiffuser {
                     m_uIndex = i;
                     if (i == 5) m_uIndex = 0;
                 }
-                uRem = m_uRemain < uFrames - uDone ? m_uRemain : uFrames - uDone;
+                unsigned long uLeft = uFrames - uDone;
+                uRem = m_uRemain;
+                if (uRem >= uLeft) uRem = uLeft;
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];

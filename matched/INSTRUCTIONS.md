@@ -5523,3 +5523,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - edi and ebx (remaining count and n) swapped in every inlined ring and tap pair: read `uRem = m_pEnd - m_pCur` before `p` and `pEnd` in the ring header (009f07d0). It does not carry over to 00a014d0 (440 rows more there): test the header order for each function.
   - Tap loop `if (uFrames > 0) do { .. } while (uFrames > uDone);`: only the bottom test decides `cmp n,[uDone]; ja` against `cmp [uDone],n; jb`, the entry test only moves later numbers (009f07d0).
   - A matched out-of-line copy of an inlined helper is a check of its wording that compiles in seconds: ring 009e4f30, taps 009e50b0.
+- MATCH 009f8040 (Wwise 7.1 reverb with ramps, 8,784 bytes, no filler); 0096c5f0 one row better, 009e99e0 unchanged (hard_fin132):
+  - Loop counter stays in the register of a variable that exists already: count that one down, `i = uRem; do { .. } while (--i);`, no new count local (009f8040).
+  - Minimum with a member loaded again into the result: `uLeft = uFrames - uDone; uRem = m_uRemain; if (uRem >= uLeft) uRem = uLeft;`, no `?:` (009f8040).
+  - `lea edx,[index+base]` for `&array[i]`: the array pointer in a local first, `const Matrix* world = skeleton->world;` (0096c5f0).
+  - An index sum `[ebx+ecx+4]` in the wrong order can depend on the number of late temporaries: writing to memory and reading back adds many without new names. The shifts add up: measure each one and combine (009e99e0).
+  - A cost function that masks `[esp+N]` hides which element is loaded: always count with slots, too (0096c5f0).
