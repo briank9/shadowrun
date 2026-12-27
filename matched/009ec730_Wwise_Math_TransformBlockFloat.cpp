@@ -1,4 +1,4 @@
-// STATUS: 76.1% partial (cl 13.10 /arch:SSE; no filler; 159 wrong rows with stack slots masked and alignment padding ignored, before 175; left: ring store of uDone and block size, operand orders in the added combs)
+// STATUS: 78.2% partial (cl 13.10 /arch:SSE; no filler; 137 wrong rows with stack slots masked, before 154; left: the first 200 rows, block size n kept in a register instead of the stack in the first delay block, operand orders in the added combs)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -144,7 +144,8 @@ static __forceinline void PrefetchRing(const char* pStart, const char* p, const 
 }
 
 static __forceinline void PrefetchNext(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
+    unsigned long uSize = uBytes;
+    if (uSize >= 0x400) uSize = 0x400;
     unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
     for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
     if (uFirst < uSize) {
@@ -312,10 +313,11 @@ struct StereoCombTank {
                 PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
             }
         }
-        for (i = 0; i < 4; ++i) {
+        i = 0;
+        do {
             AllPass(pOutL, uFrames, i);
             AllPass(pOutR, uFrames, i + 4);
-        }
+        } while (++i < 4);
     }
 };
 
@@ -327,13 +329,14 @@ struct RingBuf {
     float* m_pCur;   // 0x08
     float* m_pEnd;   // 0x0c
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
-        float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(pEnd - p);
+        unsigned long uRem = (unsigned long)(pEnd - m_pCur);
+        float* p = m_pCur;
         unsigned long uBlock;
-        unsigned long uDone = 0;
+        unsigned long uDone;
         if (uRem < uFrames) {
             uBlock = uRem;
+            uDone = 0;
         } else {
             unsigned long n = uFrames;
             do {
@@ -371,8 +374,10 @@ struct DelayFilter {
         float* p[5];
         unsigned long i;
         for (i = 0; i < 5; i++) {
-            p[i] = m_pTap[i];
             c[i] = g_fTapGain[i];
+        }
+        for (i = 0; i < 5; i++) {
+            p[i] = m_pTap[i];
         }
         unsigned long uRem;
         if (m_uRem > uFrames) {
@@ -398,7 +403,7 @@ struct DelayFilter {
         } else {
             unsigned long uDone = 0;
             uRem = m_uRem;
-            while (uDone < uFrames) {
+            while (uFrames > uDone) {
                 unsigned long uCount = uRem;
                 do {
                     float t[2];

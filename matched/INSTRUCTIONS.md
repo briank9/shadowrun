@@ -5511,3 +5511,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Several x87 pairs wrong at once: work out which number each needs, one common shift can explain most of them (00c18080).
   - Evolution stuck at the installed text: start a separate pool from a more natural text, even if it is much worse at first (46 to 20 rows, 00bf5d30). Keep helper bodies uniform: mixed spellings per lane meet single targets and ruin the rest (00c18080).
 - From CollisionFilter.cpp, MeshShape.cpp and Glue.cpp (game/): a global that the exe reads later than ours may not be `static` (0061a050); `new` without a cleanup state in the exception table has an argument of its own, such as a heap; a constructor that sets no vtable belongs to a `__declspec(novtable)` class; in a loop with several ways out each way may jump to one end (00617e20).
+- 009fa290 99.9% (17 wrong rows), 009ec730 137 rows (from 154), 009fd1f0 168 rows (from 200) (hard_fin127):
+  - Unrolled comb or all-pass copies with the wrong operand order, one late temp off: write the channel loop as do-while: `c = 1; do { Add(L, c); d = c + 8; Add(R, d); } while (++c < 8);` (009fd1f0), `i = 0; do { AllPass(L, i); AllPass(R, i + 4); } while (++i < 4);` (009ec730).
+  - All comb operands shifted by one block of 32 names: tap tail as `uRem = m_uRem; if (uRem >= uLeft) uRem = uLeft;` instead of `?:` (009fd1f0).
+  - `mov [uDone],0` after the `jae` in the ring: `uDone = 0` inside the `if`, not at the declaration. With the header `p = m_pCur; pEnd = m_pEnd; uRem = ..` it makes the first 450 (009ec730) and 1000 rows (009fd1f0) exact.
+  - `fX = *p; fB = fMem*fA1; f = fB0*fX; f += fB;` is the only low-pass body that fits the operand order in 009fa290.

@@ -1,4 +1,4 @@
-// STATUS: 99.1% partial (cl 13.10 /arch:SSE, no filler; same size, 12128 bytes; 20 wrong rows with stack slots masked, before 79; left: index order of four loads and five stores, five reload pairs, one sum in the low-pass)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE; no filler; 12128 bytes, all stack slots right; about 17 wrong rows: 4 comb/low-pass index sums [base+index] swapped, 3 pairs of reloads in the other order)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -69,31 +69,28 @@ struct RampStereoTank {
         float fIn = m_fCombIn[c];
         float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
-        unsigned long i;
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
         if (uRun == uFrames) {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            unsigned long uLeft = uFrames - uRun;
-            unsigned long uAvail = pEnd - pC;
-            uRun = (uAvail < uLeft ? uAvail : uLeft);
-            for (i = 0; i < uRun; ++i) {
+            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -134,8 +131,7 @@ struct RampStereoTank {
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
         float* pEnd = m_pAllPassEnd[c];
-        unsigned long uRun = (unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) >> 1;
-        uRun = (uFrames <= uRun ? uFrames : uRun);
+        unsigned long uRun = ((unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) / 2 < uFrames ? (unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) / 2 : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fG = 0.7f;
@@ -195,7 +191,7 @@ struct RampStereoTank {
         if (!bLast) {
             unsigned long uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 8; ++i) {
-                p = (const char*)(m_pAllPassCur[i] + m_uBlock * 2);
+                p = (const char*)(m_pAllPassCur[i]) + uBytes;
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
                 PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
             }
@@ -284,7 +280,7 @@ struct RampStereoDelayLine {
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
+        unsigned long uRem = (unsigned long)(pEnd - p);
         unsigned long uBlock;
         unsigned long uDone;
         if (uRem < uFrames) {
@@ -519,7 +515,7 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
                     pL += 4; pR += 4; pOut += 4;
                 }
                 for (i = n & 3; i != 0; --i) {
-                    *pOut++ = (*pL++ + *pR++) * 0.35355338f;
+                    *pOut++ = (*pL++ + *pR++) * fMonoGain;
                 }
             }
             m_DC.Process(m_apBlocks[1], n);
