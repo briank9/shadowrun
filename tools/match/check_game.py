@@ -5,13 +5,14 @@
 
 The files use shared headers. The compile job only gets one file, so the project's own #include "..." lines are pasted in
 first (searched next to the file, then in the include folder beside its source folder, so a copy of game/ works too). Everything else is check.py: every `// FUNCTION: <address> <symbol>`
-line is compared byte for byte. Exit code 1 if any function is not a 100% match.
+line is compared byte for byte, and constcheck.py compares the numbers and texts. Exit code 1 if anything is wrong.
 
 `// INLINE: <address> <symbol>` lines are checked too. The exe holds a copy of many inline functions that were inlined everywhere;
 cl leaves those out. So there is a second compile, in which the classes are marked __declspec(dllexport) and every
 `// INSTANTIATE: <declaration>` line is switched on, which makes cl write them all. The sources stay as they are.
 """
-import glob, os, re, sys, tempfile
+import glob, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from check import check                                                 # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE)); INC = os.path.join(ROOT, 'game', 'include')
@@ -41,19 +42,30 @@ def inline_version(t):
         out.append(l); prev = l
     return ''.join(out + ['\n'] + more)
 
+def constants(t):
+    """Numbers and texts that the code reads from data: a byte compare cannot see them, constcheck.py can."""
+    p = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'constcheck.py'), t], capture_output=True, text=True)
+    l = [x for x in p.stdout.splitlines() if x.startswith('CONST')]
+    return l or ([] if p.returncode == 0 else [f'CONST check failed for {os.path.basename(t)}: ' + (p.stdout + p.stderr)[-300:]])
+
 def main():
     a = sys.argv[1:]; keep = None
     if '--keep' in a: i = a.index('--keep'); keep = a[i + 1]; del a[i:i + 2]
-    bad = n = 0; seen = set()
-    for f in a or sorted(glob.glob(os.path.join(ROOT, 'game', 'source', '**', '*.cpp'), recursive=True)):
+    bad = n = wrong = 0; seen = set()
+    files = a or sorted(glob.glob(os.path.join(ROOT, 'game', 'source', '**', '*.cpp'), recursive=True))
+    def one(f):
         with tempfile.TemporaryDirectory(prefix='srgame') as d:
             t = keep or os.path.join(d, os.path.basename(f)); flat = flatten(os.path.abspath(f), set()); open(t, 'w').write(flat)
-            r = check(t, quiet=True)
+            r = check(t, quiet=True); c = constants(t)
             if '// INLINE:' in flat:
                 t = os.path.join(d, 'inline_' + os.path.basename(f)); open(t, 'w').write(inline_version(flat))
-                r += check(t, quiet=True)
+                r += check(t, quiet=True); c += constants(t)
+        return r, c
+    if keep and len(files) != 1: sys.exit('--keep needs exactly one file')
+    for r, c in ThreadPoolExecutor(3).map(one, files):                      # three at a time: the compiler VM is shared
         for va, name, sym, sc, ol, el in r:
             n += 1; bad += sc != 100.0; seen.add(va)
             print(f"{'MATCH' if sc == 100.0 else 'DIFF '} {va:08x} {min(sc, 99.9) if sc != 100.0 else sc:.1f}%  {ol}/{el} bytes  {sym}")
-    print(f'{n - bad} of {n} functions match' + (f' ({len(seen)} different ones; header functions are checked with every file)' if len(seen) != n else '')); sys.exit(bool(bad))
+        for l in c: wrong += 1; print(l)
+    print(f'{n - bad} of {n} functions match' + (f' ({len(seen)} different ones; header functions are checked with every file)' if len(seen) != n else '')); print(f'{wrong} wrong constants or texts' if wrong else 'constants and texts OK'); sys.exit(bool(bad or wrong))
 main()
