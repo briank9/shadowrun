@@ -1,4 +1,4 @@
-// STATUS: 70.4% left: SSE registers in the matrix product (the original keeps the two loaded values of the left row in xmm5/xmm6), and the string slots are 4 bytes too high (a 4-byte temporary is missing)
+// STATUS: 73.3% stack slots and all non-SSE code identical; left: SSE register choice in the matrix product (the original keeps left row 3 x/y in registers across all three columns and row 0 x/y only for columns 0 and 1)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -59,19 +59,19 @@ struct __declspec(align(16)) Matrix {
 };
 __forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right)
 {
-    const float& x = left.m[3][0]; const float& y = left.m[3][1]; const float& z = left.m[3][2];
-    product.m[0][0] = left.m[0][0] * right.m[0][0] + left.m[0][1] * right.m[1][0] + left.m[0][2] * right.m[2][0];
+    const float& b = left.m[0][1];
+    product.m[0][0] = left.m[0][0] * right.m[0][0] + b * right.m[1][0] + left.m[0][2] * right.m[2][0];
     product.m[1][0] = left.m[1][0] * right.m[0][0] + left.m[1][1] * right.m[1][0] + left.m[1][2] * right.m[2][0];
     product.m[2][0] = left.m[2][0] * right.m[0][0] + left.m[2][1] * right.m[1][0] + left.m[2][2] * right.m[2][0];
-    product.m[3][0] = x * right.m[0][0] + y * right.m[1][0] + z * right.m[2][0] + right.m[3][0];
-    product.m[0][1] = left.m[0][0] * right.m[0][1] + left.m[0][1] * right.m[1][1] + left.m[0][2] * right.m[2][1];
+    product.m[3][0] = left.m[3][0] * right.m[0][0] + left.m[3][1] * right.m[1][0] + left.m[3][2] * right.m[2][0] + right.m[3][0];
+    product.m[0][1] = left.m[0][0] * right.m[0][1] + b * right.m[1][1] + left.m[0][2] * right.m[2][1];
     product.m[1][1] = left.m[1][0] * right.m[0][1] + left.m[1][1] * right.m[1][1] + left.m[1][2] * right.m[2][1];
     product.m[2][1] = left.m[2][0] * right.m[0][1] + left.m[2][1] * right.m[1][1] + left.m[2][2] * right.m[2][1];
-    product.m[3][1] = x * right.m[0][1] + y * right.m[1][1] + z * right.m[2][1] + right.m[3][1];
-    product.m[0][2] = left.m[0][0] * right.m[0][2] + left.m[0][1] * right.m[1][2] + left.m[0][2] * right.m[2][2];
+    product.m[3][1] = left.m[3][0] * right.m[0][1] + left.m[3][1] * right.m[1][1] + left.m[3][2] * right.m[2][1] + right.m[3][1];
+    product.m[0][2] = left.m[0][0] * right.m[0][2] + b * right.m[1][2] + left.m[0][2] * right.m[2][2];
     product.m[1][2] = left.m[1][0] * right.m[0][2] + left.m[1][1] * right.m[1][2] + left.m[1][2] * right.m[2][2];
     product.m[2][2] = left.m[2][0] * right.m[0][2] + left.m[2][1] * right.m[1][2] + left.m[2][2] * right.m[2][2];
-    product.m[3][2] = x * right.m[0][2] + y * right.m[1][2] + z * right.m[2][2] + right.m[3][2];
+    product.m[3][2] = left.m[3][0] * right.m[0][2] + left.m[3][1] * right.m[1][2] + left.m[3][2] * right.m[2][2] + right.m[3][2];
 }
 
 struct Actor;
@@ -184,17 +184,17 @@ void Action_Animation::vf33()
             }
         }
     } else {
-        Actor* actor = 0;
         if (GetType() == 1) {
-            actor = GetActor();
+            Actor* actor = GetActor();
+            if (actor) Dispatch(actor, animation, 0);
         } else if (GetType() == 2) {
             Actor* a = GetActor();
             if (!a->IsBlocked()) {
                 Link* link = a->GetLink();
-                actor = link->actor.Get();
+                Actor* actor = link->actor.Get();
+                if (actor) Dispatch(actor, animation, 0);
             }
         }
-        if (actor) Dispatch(actor, animation, 0);
     }
     done = true;
 }
