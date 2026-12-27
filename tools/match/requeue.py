@@ -16,6 +16,8 @@ import progress
 os.chdir(ROOT)
 HARD = 'matched/batches/hard.tsv'
 BLOCKED = re.compile(r'hkToIntFast|inline[- ]asm|float to int rounding', re.I)
+# Wwise functions that round with the RoundSub block of asmrule.py; the maintainer allowed it for them on 2026-12-27 (docs/INLINE_ASM.md)
+ROUNDSUB = {'00a0f070', '00a115b0', '00a102a0', '00a0fde0', '00a11a50'}
 
 def rows(p):
     with open(p, errors='replace', newline='') as f:
@@ -55,7 +57,7 @@ def main():
         if a in path and os.path.exists(path[a]):
             m = re.search(r'// STATUS:(.*)', open(path[a], errors='replace').read(4000))
             note = re.sub(r'^[^%]*%\W*', '', m[1]).strip() if m else ''
-        if BLOCKED.search(note):
+        if BLOCKED.search(note) and a not in ROUNDSUB:
             blocked.append((a, note)); continue
         before = max(sc[:-1]) if len(sc) > 1 else None
         up = before is not None and best[a] > before + 0.05
