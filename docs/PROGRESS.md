@@ -70,7 +70,7 @@ _As of 2026-12-27 22:02 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | BumJamas2 | 4: hard_1746, hard_1771, hard_1810, hard_1812 | 134 |
 | briank9 | 19: hard_012, hard_013, hard_1441, hard_1442, hard_1542, hard_1693, hard_1707, hard_1735, hard_1744, hard_1745, hard_1751, hard_1753 ... | 0 |
-| Steve | 5: hard_1813, hard_2033, hard_2034, hard_2035, hard_2036 | 2 |
+| Steve | 6: hard_1813, hard_2033, hard_2034, hard_2035, hard_2036, hard_2037 | 2 |
 
 ## Latest matches
 
