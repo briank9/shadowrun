@@ -5397,3 +5397,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Strength-reduced pointers in the wrong order before a loop: name the index first, `const int r = 3 * i;` (00bf3cb0).
   - Vertex loop with x in a scratch slot: copy the matrix column by column, read x into an earlier scratch variable, pass y and z by value; sum the x row as c1, c0, c2 and the y and z rows in natural order (00b13700, in hard_fin105/keep_137_101.cpp, a better base that is not installed).
   - When a spelling search stalls: choose parents from a wider pool and flip more spellings per step (00bf3cb0, 35 to 29 rows).
+- MATCH 00b2eb10 (4,598 bytes, no filler, SP1); 00b038d0 and 00889d20 unchanged; RTM against SP1 is settled for all three (00b038d0 is SP1, 00889d20 gives the same bytes under both):
+  - RTM and SP1 gave the same bytes in these functions unless a loop is completely unrolled; RTM then adds many qword spills. A quick test, then move on (00b2eb10, 00b038d0).
+  - Float temps in the wrong slots while every instruction is right: it is the order of the sums. Shift the symbol numbers with const-reference getters and `(i)` accessors (+32 each), and make up for each extra named local by dropping another (00b2eb10).
+  - Sign bit OR-ed into a float in memory: `hkUint32& bits = *(hkUint32*)&sign; bits |= ...` (00b038d0, 00b03200). Element accessor as `getColumn(c)(r)` or `m_rotation(r, c)`: +128 to +256 symbols.
+  - To find where symbols are missing: call an inlined empty helper with N unused constants at different places (diagnosis only, never in a file). All locals of one helper are numbered at its entry, so a pad inside the same body does not separate two places.
