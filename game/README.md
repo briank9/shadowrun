@@ -11,6 +11,8 @@
 | `source/World.cpp` | 25 (class `World`: loading the physics world, sending rays through it, the lists of objects that are updated with each step, loading and saving phantoms) | all match; left out: 0x0060ec10, 0x0060f9a0, 0x00610100 (they need the volatile handle table), 0x0060e5b0, and 6 tiny functions nobody can place |
 | `source/WorldModel.cpp` | 8 (class `WorldModel`, the settings of a world) | all match; left out: the empty 0x00610890 |
 | headers of `World.cpp` | 65 more inline functions | all match |
+| `source/Collidable.cpp` | 17 (class `Collidable`, the base of all objects with physics: loading, moving, in and out of the physics world) | all match; left out: 16 functions that need the volatile handle table (listed at the top of the file), 0x006110d0 (needs the `WorldWriteLock` that no source gives yet), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
+| headers of `Collidable.cpp` | 20 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.

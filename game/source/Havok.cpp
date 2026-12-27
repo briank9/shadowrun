@@ -3,7 +3,9 @@
 // of the game and of Havok. The functions are at 0x006094c0-0x0060b1d5 in the exe.
 #include "Havok.h"
 #include "Collidable.h"
+#include "CollidableModel.h"
 #include "CustomMemory.h"
+#include "GameAssert.h"
 #include "Glue.h"
 #include "HavokError.h"
 #include "World.h"
@@ -15,16 +17,11 @@ extern "C" __declspec(dllimport) void  __stdcall EnterCriticalSection(void* sect
 extern "C" __declspec(dllimport) void* __stdcall EncodePointer(void* pointer);
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* pointer);
 
-int   __cdecl   Assert_Message(const wchar_t* message);                // 0x004811c0, always returns 0 in this version
 void Havok_FreeUnusedShapes(int package);                              // 0x00619690
 
 // The other classes that Havok.cpp registers. Only what is needed here, until they have headers of their own.
 namespace Havok
 {
-    struct RigidBodyGlue
-    {
-        static void RegisterClass();                                   // 0x00617580
-    };
     struct RagDoll
     {
         static void RegisterClass();                                   // 0x00620610
@@ -490,7 +487,7 @@ int Havok_Init(int stackSize)
         Havok::World::RegisterClass();
         Havok::Collidable::RegisterClass();
         Havok::WorldModel::RegisterClass();
-        Havok::Collidable::Model::RegisterClass();
+        Havok::CollidableModel::RegisterClass();
 
         s_memory = new CustomMemory;
         s_mainThreadMemory = new hkThreadMemory(s_memory, 16);
@@ -536,7 +533,7 @@ int Havok_Shutdown()
         delete s_mainThreadMemory;
         Mem_FreeOrRelease(s_bigBlockMemory, g_physicsBlockHeap);
 
-        Havok::Collidable::Model::UnregisterClass();
+        Havok::CollidableModel::UnregisterClass();
         Havok::WorldModel::UnregisterClass();
         Havok::Collidable::UnregisterClass();
         Havok::World::UnregisterClass();

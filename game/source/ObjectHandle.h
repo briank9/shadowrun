@@ -19,8 +19,18 @@ template <class T>
 class ObjectHandle
 {
 public:
-    T* Get() const;                                                    // 0x004eb140 for Adept::Cell; 0 when the object is gone
-    ObjectHandle& operator=(const T* object) { m_value = object->GetHandle(); return *this; }
+    ObjectHandle() : m_value(0) {}
+    // 0 when the object is gone. 0x004eb140 for Adept::Cell, 0x004ce200 for Adept::RootJointElement, 0x005bb620 for
+    // Havok::Glue, 0x005bb690 for Havok::CollidableModel, 0x005bf270 for Havok::Collidable
+    T* Get() const;
+    ObjectHandle& operator=(const T* object)
+    {
+        if (object)
+            m_value = object->GetHandle();
+        else
+            m_value = 0;
+        return *this;
+    }
 
 private:
     unsigned m_value;

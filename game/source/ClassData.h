@@ -7,6 +7,8 @@
 #include "SharedWString.h"
 
 class ClassData;
+class ErrorList;
+namespace IO { class Stream; }
 namespace Adept { class Entity; class EntityModel; }
 
 // The number of a class together with its version (the upper 12 bits).
@@ -39,6 +41,9 @@ public:
 private:
     char m_unknown04[0x24];                                            // +0x04
 };
+
+// Makes an object from a file and loads it. 0 when the file does not hold an object of the class or one derived from it.
+void* CreateFromStream(IO::Stream* stream, ErrorList* errors, HandlePool pool, const ClassData* classData);   // 0x0046dfc0
 
 // How the classes are numbered: every part of the engine has a group of its own.
 enum { kClassGroupAdept = 8, kClassGroupHavok = 9 };

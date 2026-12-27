@@ -1,15 +1,15 @@
 // RayCaster.cpp - the name is ours, the exe does not give the original one away.
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
+#include "World.h"
 #include "Havok.h"
+#include "Havok/hkWorldObject.h"
 #include "RayCaster.h"
+#include "CollisionFilter.h"
+#include "Havok/hkWorld.h"
+#include "Glue.h"
 #include "AdeptWorldRayCaster.h"
 #include "Collidable.h"
-#include "CollisionFilter.h"
-#include "Glue.h"
-#include "World.h"
-#include "Havok/hkWorld.h"
-#include "Havok/hkWorldObject.h"
 
 namespace Havok
 {
@@ -89,7 +89,7 @@ Vec3 RayCaster::GetHitVelocity() const
 // FUNCTION: 0060bde0 ?GetHitShape@RayCaster@Havok@@QBEPBVhkShape@@XZ
 const hkShape* RayCaster::GetHitShape() const { return m_collector.GetHit().m_rootCollidable->GetShape(); }
 
-// FUNCTION: 0060bdf0 ?GetHitObject@RayCaster@Havok@@QBEPAUCollidable@2@XZ
+// FUNCTION: 0060bdf0 ?GetHitObject@RayCaster@Havok@@QBEPAVCollidable@2@XZ
 Collidable* RayCaster::GetHitObject() const { return Havok_GetObject(m_collector.GetHit().m_rootCollidable); }
 
 // FUNCTION: 0060be00 ?GetHitWorldObject@RayCaster@Havok@@QBEPAVhkWorldObject@@XZ
@@ -138,7 +138,7 @@ Vec3 RayCasterAllHits::GetHitVelocity(int hit) const
     return Vec3::Zero();
 }
 
-// FUNCTION: 0060c130 ?GetHitObject@RayCasterAllHits@Havok@@QBEPAUCollidable@2@H@Z
+// FUNCTION: 0060c130 ?GetHitObject@RayCasterAllHits@Havok@@QBEPAVCollidable@2@H@Z
 Collidable* RayCasterAllHits::GetHitObject(int hit) const
 {
     return Havok_GetObject(m_collector.GetHits()[hit].m_rootCollidable);
@@ -253,7 +253,7 @@ void GroupRayCaster::GetHitNormal(int ray, Vec3& normal) const
     normal.Normalize();
 }
 
-// FUNCTION: 0060c490 ?GetHitObject@GroupRayCaster@Havok@@QBEPAUCollidable@2@H@Z
+// FUNCTION: 0060c490 ?GetHitObject@GroupRayCaster@Havok@@QBEPAVCollidable@2@H@Z
 Collidable* GroupRayCaster::GetHitObject(int ray) const
 {
     const hkCollidable* collidable = m_collectors[ray].GetHit().m_rootCollidable;

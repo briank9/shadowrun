@@ -3,52 +3,106 @@
 
 #include "ClassData.h"
 
+struct Matrix4x3;
+struct Vec3;
 struct hkCollidable;
 struct hkShapeRayCastInput;
 class hkRayHitCollector;
 
-
 namespace Havok
 {
+class Collidable;
+class World;
 struct Ray;
 
-struct Glue
+// The names come from the functions of RigidBodyGlue and SkeletonGlue in matched/. "()" stands for unknown arguments.
+class Glue
 {
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B();
-    virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
-    virtual void Vf10(); virtual void Vf11(); virtual void Vf12(); virtual void Vf13();
-    virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17();
-    virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
-    virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24(); virtual void Vf25(); virtual void Vf26();
+public:
+    virtual ~Glue();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
+    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C();
+    virtual void Vf0D();
+    virtual void SetFilterGroup();
+    virtual void SetFilterLayer();
+    virtual void SetFilter();
+    virtual void DriveToObject();                                      // gives the bodies the speed that brings them to the object
+    virtual void Vf12();
+    virtual void AddToWorld(World* world, Collidable* object);
+    virtual void RemoveFromWorld(World* world, Collidable* object);
+    virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int options);
+    virtual void GetVelocities(Vec3& velocity, Vec3& spin);
+    virtual void SetVelocities();
+    virtual void ScaleVelocity(const Vec3& factors);
+    virtual void AddVelocity(const Vec3& velocity, float limit);
+    virtual void AddSpin(const Vec3& spin, float limit);
+    virtual void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);
+    virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2);
+    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2);
+    virtual void IsOnGround();
+    virtual void Vf1F();
+    virtual void SetObject(Collidable* object);
+    virtual void SetFixed(bool isFixed);
+    virtual void Vf22(); virtual void Vf23();
+    virtual void OnContactRemoved();
+    virtual void Vf25(); virtual void Vf26();
     // Tests a ray against the bodies of this object. SkeletonGlue has the first real one.
     virtual void CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector);
 
     static void RegisterClass();                                       // 0x00619dd0
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
+    unsigned GetHandle() const { return m_handle; }
+
+    // INLINE: 00610b70 ?GetObjectHandle@Glue@Havok@@QBEABV?$ObjectHandle@VCollidable@Havok@@@@XZ
+    const ObjectHandle<Collidable>& GetObjectHandle() const { return m_object; }
+    // INLINE: 00610b80 ?SetWantsContacts@Glue@Havok@@QAEX_N@Z
+    void SetWantsContacts(bool wantsContacts) { m_wantsContacts = wantsContacts; }
+    // INLINE: 00610b90 ?IsInWorld@Glue@Havok@@QBE_NXZ
+    bool IsInWorld() const { return m_isInWorld; }
+    // INLINE: 00610ba0 ?SetInWorld@Glue@Havok@@QAEX_N@Z
+    void SetInWorld(bool isInWorld) { m_isInWorld = isInWorld; }
+    bool GetUnknown20() const { return m_unknown20; }
+
+    static ClassData* s_class;                                         // 0x01279fb4
 
 private:
-    int        m_unknown04;                                            // +0x04
-    ClassData* m_class;                                                // +0x08
-    char       m_unknown0C[0x10];                                      // +0x0c
+    unsigned                 m_handle;                                 // +0x04
+    ClassData*               m_class;                                  // +0x08
+    int                      m_unknown0C[2];                           // +0x0c
+    ObjectHandle<Collidable> m_object;                                 // +0x14
+    void*                    m_unknown18;                              // +0x18  the body of a RigidBodyGlue
 
 public:
     // Whether the object is in the two lists of the world with the same names. World keeps them up to date.
     bool m_isUpdatedAfterStep;                                         // +0x1c
     bool m_isUpdatedBeforeStep;                                        // +0x1d
+
+private:
+    bool m_wantsContacts;                                              // +0x1e  set for objects with a hit effect; the name is a guess
+    bool m_isInWorld;                                                  // +0x1f
+    bool m_unknown20;                                                  // +0x20  set together with another kind of motion
 };
 
-struct SkeletonGlue : public Glue
+class RigidBodyGlue : public Glue
 {
+public:
+    static void RegisterClass();                                       // 0x00617580
+
+    static ClassData* s_class;                                         // 0x01279f54
+};
+
+class SkeletonGlue : public Glue
+{
+public:
     static void RegisterClass();                                       // 0x00614a10
     static void UnregisterClass();                                     // 0x00612400
 };
 
-struct CharacterPhantomGlue : public SkeletonGlue
+class CharacterPhantomGlue : public SkeletonGlue
 {
+public:
     static void RegisterClass();                                       // 0x0062dbf0
     static void UnregisterClass();                                     // 0x006282d0
 

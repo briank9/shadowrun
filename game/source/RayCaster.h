@@ -20,7 +20,7 @@ struct TeamId
 
 namespace Havok
 {
-struct Collidable;
+class Collidable;
 
 // INLINE: 0060d280 ??4Ray@Havok@@QAEAAU01@ABU01@@Z
 struct Ray : public hkWorldRayCastInput
@@ -193,5 +193,14 @@ private:
 };
 }
 
+// Which copy belongs to which type cannot be seen where the entries have no part in the code.
+// INLINE: 0060b200 ??0?$Array@VClosestHitGroupCollector@Havok@@@@QAE@XZ
+// INLINE: 0060b210 ??0?$Array@URay@Havok@@@@QAE@XZ
+// INLINE: 00585140 ??1?$Array@URay@Havok@@@@QAE@XZ
+// INLINE: 00585160 ??1?$Array@VClosestHitGroupCollector@Havok@@@@QAE@XZ
+// INLINE: 005851b0 ??A?$Array@URay@Havok@@@@QAEAAURay@Havok@@H@Z
+// INLINE: 0060b1f0 ??A?$Array@VClosestHitGroupCollector@Havok@@@@QAEAAVClosestHitGroupCollector@Havok@@H@Z
+// INLINE: 0060d4b0 ?Resize@?$Array@URay@Havok@@@@QAEXH@Z
+// INLINE: 0060dc70 ?Resize@?$Array@VClosestHitGroupCollector@Havok@@@@QAEXH@Z
 // INSTANTIATE: template class Array<Havok::Ray>;
 // INSTANTIATE: template class Array<Havok::ClosestHitGroupCollector>;

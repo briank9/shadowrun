@@ -5,11 +5,17 @@
 
 class ErrorList;
 namespace IO { class Stream; }
+struct Matrix4x3;
 
 namespace Adept
 {
-// The names come from the functions in matched/. Except for Load, Save and SetState the arguments and results are not
-// filled in: "void" and "()" are placeholders there.
+class Cell;
+class EntityModel;
+class RootJointElement;
+
+// The names come from the functions in matched/. Arguments and results are only filled in where the files here need them:
+// Load, Save, Activate to Release, Delete, Condemn, IsMovable to StartLoading, MoveTo, Vf2C to ApplyPlacementMarks and
+// SetState. Elsewhere "void" and "()" are placeholders.
 // Everything that can get messages. The addresses are those of Entity.
 class Receiver
 {
@@ -52,7 +58,7 @@ public:
     virtual void Condemn();                                            // 0x0052c130
     virtual void Vf16();                                               // 0x0052bd30
     virtual void Vf17();                                               // 0x0052bd40
-    virtual void Vf18();                                               // 0x0052bd50
+    virtual bool IsMovable();                                          // 0x0052bd50  the name is a guess
     virtual void Vf19();                                               // 0x0052bd60
     virtual void SwitchOn();                                           // 0x00529e50
     virtual void SwitchOff();                                          // 0x00529e90
@@ -65,16 +71,17 @@ public:
     virtual void RemoveEntity();                                       // 0x0052b060
     virtual void GetTransform();                                       // 0x0052b0e0
     virtual void SetTransform();                                       // 0x0052b1a0
-    virtual void MoveTo();                                             // 0x0052b290
+    virtual void MoveTo(const Matrix4x3& transform, int options);      // 0x0052b290
     virtual void GetCell();                                            // 0x00529db0
     virtual void IsLoose();                                            // 0x0052b3d0
     virtual void FindSector();                                         // 0x0052b320
     virtual void Vf29();                                               // 0x0052bda0
     virtual void Vf2A();                                               // 0x0052bdb0
     virtual void Vf2B();                                               // 0x00529420
-    virtual void Vf2C();                                               // 0x00529fa0
-    virtual void EnterCell();                                          // 0x00529fb0
-    virtual void ApplyPlacementMarks();                                // 0x0052b430
+    virtual void Vf2C(int unknown);                                    // 0x00529fa0
+    // Both return the cell in which the object stands then.
+    virtual Cell* EnterCell(void* unknown, Cell* cell, int options);   // 0x00529fb0
+    virtual Cell* ApplyPlacementMarks(Cell* cell, int options);        // 0x0052b430
     virtual void Vf2F();                                               // 0x0052bdc0
     virtual void Vf30();                                               // 0x0052bdd0
     virtual void Vf31();                                               // 0x00529440
@@ -105,10 +112,32 @@ public:
     virtual void Vf4A();                                               // 0x0052be30
     virtual void Vf4B();                                               // 0x0052be40
 
+    // Writes what Load reads, for an object that is made from the given settings.
+    static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
+
     static EntityClassData* s_class;                                   // 0x01279618
 
+protected:
+    enum { kOptionApplyMarks = 0x10 };                                 // for EnterCell
+
+    // The object is not drawn; the name is a guess.
+    bool HasNoElement() const { return (m_flags >> 19) & 1; }
+
+    ObjectHandle<EntityModel>      m_model;                            // +0x1c  the settings of its kind
+
 private:
-    int     m_unknown1C;                                               // +0x1c
-    __int64 m_unknown20[13];                                           // +0x20
+    __int64                        m_unknown20;                        // +0x20
+
+protected:
+    unsigned                       m_flags;                            // +0x28
+
+private:
+    int                            m_unknown2C[13];                    // +0x2c
+
+protected:
+    ObjectHandle<RootJointElement> m_element;                          // +0x60  what is drawn
+
+private:
+    int                            m_unknown64[9];                     // +0x64
 };
 }

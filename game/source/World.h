@@ -16,8 +16,8 @@ namespace Havok
 {
 class BaseGroupRayCaster;
 class BaseRayCaster;
-struct Collidable;
-struct Glue;
+class Collidable;
+class Glue;
 struct ShapeProbe;
 
 // The world of the game with the physics world of Havok inside.

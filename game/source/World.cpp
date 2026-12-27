@@ -144,14 +144,14 @@ void World::SetMainCell(Adept::Cell* cell)
     }
 }
 
-// FUNCTION: 0060efc0 ?RemoveUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAUGlue@2@@Z
+// FUNCTION: 0060efc0 ?RemoveUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::RemoveUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
 {
     m_updateBeforeStep -= object;
     glue->m_isUpdatedBeforeStep = false;
 }
 
-// FUNCTION: 0060efe0 ?RemoveUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAUGlue@2@@Z
+// FUNCTION: 0060efe0 ?RemoveUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::RemoveUpdateAfterStep(const Adept::Entity* object, Glue* glue)
 {
     m_updateAfterStep -= object;
@@ -188,7 +188,7 @@ void World::CastRaysFromSinglePoint(BaseGroupRayCaster& caster)
     hkThreadMemory::GetInstance().FreeStack(cache);
 }
 
-// FUNCTION: 0060f420 ?CastRayClosest@World@Havok@@QAE_NGGABUVec3@@0PAU3@PAPAUCollidable@2@1PAHPAUMaterialId@@@Z
+// FUNCTION: 0060f420 ?CastRayClosest@World@Havok@@QAE_NGGABUVec3@@0PAU3@PAPAVCollidable@2@1PAHPAUMaterialId@@@Z
 bool World::CastRayClosest(unsigned short layer, unsigned short group, const Vec3& from, const Vec3& to, Vec3* point,
                            Collidable** object, Vec3* normal, int* bone, MaterialId* material)
 {
@@ -298,14 +298,14 @@ World::World(ClassData* classData)
     m_unknown160 = 0;
 }
 
-// FUNCTION: 00610650 ?AddUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAUGlue@2@@Z
+// FUNCTION: 00610650 ?AddUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::AddUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
 {
     m_updateBeforeStep += object;
     glue->m_isUpdatedBeforeStep = true;
 }
 
-// FUNCTION: 006106b0 ?AddUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAUGlue@2@@Z
+// FUNCTION: 006106b0 ?AddUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::AddUpdateAfterStep(const Adept::Entity* object, Glue* glue)
 {
     m_updateAfterStep += object;

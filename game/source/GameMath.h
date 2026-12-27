@@ -35,6 +35,12 @@ struct Vec3
         static const Vec3 zero(g_zero, g_zero, g_zero);                // 0x012779f8
         return zero;
     }
+    // The exe has two of these with the same value, each with a variable of its own; this name is ours.
+    static const Vec3& NullVector()
+    {
+        static const Vec3 null(g_zero, g_zero, g_zero);                // 0x012779a8
+        return null;
+    }
 };
 
 struct Matrix4x3;
@@ -105,6 +111,10 @@ struct Matrix4x3
     void Set(const Quaternion& q, const Vec3& place)
     {
         position = place;
+        SetRotation(q);
+    }
+    void SetRotation(const Quaternion& q)
+    {
         float two = g_two;
         float xy = q.x * q.y;
         float zy = q.z * q.y;

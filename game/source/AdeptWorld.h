@@ -19,8 +19,8 @@ public:
     virtual void AddEntity();                                          // 0x004f3450
     virtual void RemoveEntity();                                       // 0x004f1920
     virtual void Vf2B();                                               // 0x004f13f0
-    virtual void Vf2C();                                               // 0x004f1be0
-    virtual void ApplyPlacementMarks();                                // 0x004f18a0
+    virtual void Vf2C(int unknown);                                    // 0x004f1be0
+    virtual Cell* ApplyPlacementMarks(Cell* cell, int options);        // 0x004f18a0
     virtual void Vf3D();                                               // 0x004f34c0
     virtual void SaveState();                                          // 0x004f3720
     virtual void PrepareForLoadState();                                // 0x004f3920
