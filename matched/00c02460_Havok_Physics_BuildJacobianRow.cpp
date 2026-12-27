@@ -1,7 +1,7 @@
-// STATUS: 17.8% all schema cases as in sister 00bf6bb0; frame 0xcc4 right; 839 of 4,891 rows differ (was 3,266), 94 of them more than x87 operand order
+// STATUS: 19.9% frame 0xcc4 right; 774 of 4,962 rows differ by sink (was 834; insndiff 3,884 -> 1,307), no filler. Ported from sister 00c0c220: next type as `const SchemaTypeEnum next = hkGetSchemaType(p); schemas += N; if (next.m_v != N) break;`, case 15 as for(;;) with `signed char t = schemas[0x30]`, case 17 exit `goto L_next2` to a label before for(;;), the 0x11 test after case 15 removed, setMul4/setMulF scalar by const reference
 // DOES: [Physics] Runs one Havok solver step over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies; step number and first/later micro step are parameters.
-// NOTE: the test for 0x11 before L_pair2 is not in the original (it goes back to the switch); without it the second pair copy lands in the wrong place, so the real source is still unknown there.
-// left: order of x87 loads, compare through the pointer returned by hkGetSchemaType (cmp [eax]), placement of the second pair copy
+// NOTE: the original places case 20 between the case 15 loop and the second pair copy (pair2 after case 20); ours lets case 15 fall into pair2. Writing `break;` after the loop or moving L_pair2 behind case 20 makes it worse (1,100+ rows).
+// left: block order of case 15 / case 20 / pair2 and a few later blocks, x87 operand order, compare through the pointer returned by hkGetSchemaType (cmp [eax], comes with `int ty = ...` but that grows the frame to 0xcd4)
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -17,14 +17,14 @@ __declspec(align(16)) struct hkVector4 {
     void addI(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; p[3] += q[3]; }
     void addL(const hkVector4& a) { hkReal ax = a.x, ay = a.y, az = a.z, aw = a.w; x += ax; y += ay; z += az; w += aw; }
     void addR(const hkVector4& a) { x = a.x + x; y = a.y + y; z = a.z + z; w = a.w + w; }
-    void setMulF(const hkVector4& a, hkReal s) { x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s; }
+    void setMulF(const hkVector4& a, const hkReal& s) { x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s; }
     void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     hkSimdReal horizontalAdd3() const { return y + x + z; }
-    void setMul4(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
+    void setMul4(const hkVector4& a, const hkReal& s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
     void setMul3(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
     void mul3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
     void setAdd3(const hkVector4& a, const hkVector4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
@@ -312,6 +312,7 @@ L_header:
     }
 L_next:
     schemas += 0x10;
+L_next2:
     for (;;) {
         switch (*schemas) {
         case 0:
@@ -326,10 +327,10 @@ L_next:
             tmp += 2;
             schemas += 0x70;
             if (*schemas == 0x11) goto L_pair2;
-            break;
+            goto L_next2;
         case 15:
         case 16:
-            do {
+            for (;;) {
                 const Jac* j = (const Jac*)schemas;
                 hkReal r = getRelVel(j, mA, mB);
                 if (!(r < 0.0f)) {
@@ -337,9 +338,10 @@ L_next:
                     applyImpulse(imp, j, mA, mB, tmp);
                 }
                 tmp += g_elemTempSize[*schemas];
+                signed char t = schemas[0x30];
                 schemas += 0x30;
-            } while (*schemas == 0xf);
-            if (*schemas != 0x11) break;   // NOTE: not in the original
+                if (t != 0xf) break;
+            }
         L_pair2:
             solvePair(schemas, mA, mB, tmp);
             tmp += 2;
@@ -417,9 +419,9 @@ L_next:
                 }
                 applyImpulseA(imp, &f->j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x30);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x30);
                 schemas += 0x30;
-                if (next != 13) break;
+                if (next.m_v != 13) break;
             } while (1);
             }
             break;
@@ -438,9 +440,9 @@ L_next:
                     }
                 }
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x30);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x30);
                 schemas += 0x30;
-                if (next != 12) break;
+                if (next.m_v != 12) break;
             } while (1);
             }
             break;
@@ -463,9 +465,9 @@ L_next:
                 }
                 applyImpulseA(imp, &f->j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x40);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x40);
                 schemas += 0x40;
-                if (next != 14) break;
+                if (next.m_v != 14) break;
             } while (1);
             }
             break;
@@ -476,9 +478,9 @@ L_next:
                 hkReal imp = getRelVelA(j, mA, mB) * j->angA.w;
                 applyImpulseA(imp, j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x20);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x20);
                 schemas += 0x20;
-                if (next != 11) break;
+                if (next.m_v != 11) break;
             } while (1);
             }
             break;
@@ -489,9 +491,9 @@ L_next:
                 hkReal imp = getRelVel(j, mA, mB) * j->angA.w;
                 applyImpulse(imp, j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x30);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x30);
                 schemas += 0x30;
-                if (next != 5) break;
+                if (next.m_v != 5) break;
             } while (1);
             }
             break;
@@ -502,9 +504,9 @@ L_next:
                 hkReal imp = getStabilizedRelVel(info, &f->j, mA, mB, f->j.lin.w, f->m_tau, f->m_damping) * f->j.angA.w;
                 applyImpulse(imp, &f->j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x40);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x40);
                 schemas += 0x40;
-                if (next != 6) break;
+                if (next.m_v != 6) break;
             } while (1);
             }
             break;
@@ -523,9 +525,9 @@ L_next:
                 }
                 applyImpulse(imp, &f->j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x40);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x40);
                 schemas += 0x40;
-                if (next != 8) break;
+                if (next.m_v != 8) break;
             } while (1);
             }
             break;
@@ -545,9 +547,9 @@ L_next:
                     applyImpulse(hi, &f->j, mA, mB, tmp);
                 }
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x40);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x40);
                 schemas += 0x40;
-                if (next != 7) break;
+                if (next.m_v != 7) break;
             } while (1);
             }
             break;
@@ -570,9 +572,9 @@ L_next:
                 }
                 applyImpulse(imp, &f->j, mA, mB, tmp);
                 tmp += hkGetNumElemTemps(schemas);
-                const SchemaTypeEnum& next = hkGetSchemaType(schemas + 0x50);
+                const SchemaTypeEnum next = hkGetSchemaType(schemas + 0x50);
                 schemas += 0x50;
-                if (next != 9) break;
+                if (next.m_v != 9) break;
             } while (1);
             }
             break;
