@@ -1,0 +1,1 @@
+00a41d60	99.7	1200	7	/O2 /Gy /GS- /EHs-c-	unchanged: up.x*trans.x pair never flipped in 121 variants: compare direction of both while loops and of allowTurning, dot3 receiver/argument forms, dedicated dot3/setMul4 with operator() accessors (no effect at all), order of the reference and vector declarations (moves other rows only), cross argument forms

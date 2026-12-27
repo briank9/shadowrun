@@ -1,0 +1,1 @@
+00bef750	99.8	1500	9	/O2 /Gy	unchanged: a reversed loop test (3 > k, k != 3, or 3 > j) fixes the angA.z pair but swaps three later pairs (a.setMul4E z, both diag lines); none of 255 test-form combinations of the j/k/c/r loops and 128 z/diag forms fix all four; setMul4 z accessors, mul4 forms, lk/lj pointer and loop forms, A/B and mA/mB order no effect
