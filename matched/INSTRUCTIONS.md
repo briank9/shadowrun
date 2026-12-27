@@ -5420,3 +5420,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One early temporary short: a used, named const reference to a scalar parameter gives +1 and changes nothing else, `const hkReal& e = eps; det += e*e*e;`. Orders in a run of `add4` calls off by one level: a named reference to the input of the `setMul` before it (00c1bb70).
   - Temporary handle reloaded after a call and kept in its own slot: look for a leftover `volatile` on an unrelated struct (here the allocator descriptor); it acts as a barrier (006ae9b0).
   - Unwind code calls the array element's destructor for a temporary: temporary and element are the same class. Same list pointer read twice, count then data: a span object built in the loop, `Span l(p->list->data, p->list->count)` (006ae9b0).
+- 00a014d0 33.5% to 91.5% (146 rows masked), 009f07d0 14.3% to 26.7% (252 rows masked, 1 byte short), both without filler; 009e7930 unchanged (13 rows):
+  - Tap index kept in a register through `[ecx+0x38]` and all tap channels off: `i = m_uIdx; p[i] = m_pBufBase; m_uRem = m_uStep[i]; i++;` with the shared `i`, no local `idx` (00a014d0, 009f07d0; try it in 009fd1f0).
+  - Mono sum with the output pointer in eax, `mov ecx,eax` for the first input and inputs 3 to 6 in memory: declare `pOut` first, then s6 down to s0 (00a014d0). As `[ebx+eax]`, `[ecx+eax]`, `[eax]`: plain pointers declared s0, s1, s3, s5, s6, s2, s4, not the index form (009f07d0).
+  - Operands swapped in the combs because one name is missing before them: name a constant that is really used, e.g. `const unsigned long uMax = 0x400;` in the prefetch helper (00a014d0).
+  - `for (n = uFrames; n != 0; --n)` in the ring copy helps 009fd1f0 and hurts 009f07d0: test per file.
+  - Low-pass of 009e7930 by calculation: body `fX = *pBuf; fA = fX * fB0; fB = fMem * fA1; f = fA + fB;`, both calls numbered only 10 apart, fB0 of call 1 at about 1486 (now 1275).
