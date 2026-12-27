@@ -5601,3 +5601,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One x87 pair wrong in only one of several inlined calls: give that call its own helper copy to FIND the cause, but do not install the duplicate helper; it is no evidence of the original source (00c18080, rows 765/767).
   - Shared case tails reached by `goto`: keep the gotos, cl does not merge written-out copies (00c18080).
   - `[eax+A]` against `[eax]` in a raw row list can be a relocation, not a fault (00b09ac0, 00c18080).
+- MATCH 00bf06c0 (Havok contact constraint, 6,265 bytes, no filler); 009fa290 and 009fd1f0 unchanged (hard_fin140):
+  - Operand order wrong only from one inlined use onward: that use may have had a helper of its own; one parameter less moves the later numbers by 1 (00bf06c0: the contact pair has its own 2x2 inverse).
+  - Low-pass `float f = *pBuf; fMem *= fA1; f = f * fB0; f += fMem;` turns 4 rows but is one byte shorter (009fd1f0).
+  - Naming `bLast` or the first buffer pointer in the block loop, or one helper per channel, costs 200 or more rows (009fd1f0).
