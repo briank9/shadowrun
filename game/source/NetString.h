@@ -1,0 +1,92 @@
+// A text of the network library. An empty one needs no memory of its own.
+#pragma once
+
+#include <stdio.h>
+#include "Bitstream.h"
+
+namespace Netlib
+{
+class String
+{
+public:
+    // INLINE: 00630d50 ??0String@Netlib@@QAE@XZ
+    String() : m_length(0)
+    {
+        m_empty = 0;
+        m_text = (char*)&m_empty;
+    }
+    ~String();                                                         // 0x0065eb00
+    void Clear();                                                      // 0x0065ebe0
+    // INLINE: 00630d70 ?GetLength@String@Netlib@@QBEHXZ
+    int GetLength() const { return m_length; }
+    bool IsEmpty() const { return m_length == 0; }
+    // INLINE: 00630d80 ?GetText@String@Netlib@@QBEPBDXZ
+    const char* GetText() const { return m_text; }
+
+private:
+    unsigned short m_length;                                           // +0x00
+    unsigned short m_empty;                                            // +0x02
+    char*          m_text;                                             // +0x04
+};
+void Format(String& out, const char* format, ...);                     // 0x0065ed60  works like printf
+
+// The hardware address of a network card. Eight bytes, although six are used.
+class MacAddress : public ByteBlock<8>
+{
+public:
+    MacAddress() {}
+    MacAddress(int size, const void* data) : ByteBlock<8>(size, data) {}
+    // INLINE: 0062f910 ?AppendTo@MacAddress@Netlib@@QBEXAAVString@2@@Z
+    void AppendTo(String& out) const
+    {
+        Format(out, "%02X:%02X:%02X:%02X:%02X:%02X:%02X:%02X", m_data[0], m_data[1], m_data[2], m_data[3], m_data[4], m_data[5],
+               m_data[6], m_data[7]);
+    }
+};
+
+extern IpAddressNumber g_defaultIpAddress;                             // 0x01279fd0
+
+// The address of a machine as one number.
+class IpAddress : public IpAddressNumber
+{
+public:
+    IpAddress() {}
+    // INLINE: 0062fc70 ??0IpAddress@Netlib@@QAE@PBD@Z
+    explicit IpAddress(const char* text) { Parse(text); }
+    // Reads a text like "127.0.0.1". Any other text stands for the default address.
+    // INLINE: 0062fb80 ?Parse@IpAddress@Netlib@@QAEAAV12@PBD@Z
+    IpAddress& Parse(const char* text)
+    {
+        m_value = g_defaultIpAddress.GetValue();
+        unsigned a, b, c, d;
+        if (sscanf_s(text, "%d.%d.%d.%d", &a, &b, &c, &d) == 4)
+            m_value = (((a << 8 | b) << 8 | c) << 8) | d;
+        return *this;
+    }
+};
+
+// A number of 128 bits, in the text form of Windows.
+struct Guid
+{
+    // INLINE: 0062f810 ?Parse@Guid@Netlib@@QAEAAU12@PBD@Z
+    Guid& Parse(const char* text)
+    {
+        unsigned __int64 a = 0, b = 0, c = 0, d = 0, e = 0;
+        if (sscanf_s(text, "{%I64X-%I64X-%I64X-%I64X-%I64X}", &a, &b, &c, &d, &e) == 5)
+        {
+            m_low = (((a << 16) | b) << 16) | c;
+            m_high = (d << 48) | e;
+        }
+        return *this;
+    }
+    // INLINE: 0062f8c0 ?AppendTo@Guid@Netlib@@QBEXAAVString@2@@Z
+    void AppendTo(String& out) const
+    {
+        Format(out, "{%I64X-%I64X-%I64X-%I64X-%I64X}", m_low >> 32, (m_low >> 16) & 0xffff, m_low & 0xffff, (m_high >> 48) & 0xffff,
+               m_high & 0xffffffffffffui64);
+    }
+
+    unsigned __int64 m_low;                                            // +0x00
+    unsigned __int64 m_high;                                           // +0x08
+};
+}

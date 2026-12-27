@@ -10,6 +10,9 @@ line is compared byte for byte, and constcheck.py compares the numbers and texts
 `// INLINE: <address> <symbol>` lines are checked too. The exe holds a copy of many inline functions that were inlined everywhere;
 cl leaves those out. So there is a second compile, in which the classes are marked __declspec(dllexport) and every
 `// INSTANTIATE: <declaration>` line is switched on, which makes cl write them all. The sources stay as they are.
+
+`// CHECKED ELSEWHERE: <address> ...` in a .cpp file: inline functions of its headers that the file does not use, and that come out
+differently in this second compile because the file holds a function they call. They are listed as SKIP and must match in another file.
 """
 import glob, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +34,10 @@ def flatten(path, seen, inc=None):
         elif not re.match(r'\s*#\s*pragma\s+once', l): out.append(l)
     return ''.join(out)
 
+def elsewhere(t): return [va for l in re.findall(r'^// CHECKED ELSEWHERE:(.*)', t, re.M) for va in re.findall(r'\b[0-9a-f]{8}\b', l)]
+
 def inline_version(t):
+    for va in elsewhere(t): t = t.replace(f'// INLINE: {va} ', f'// I: {va} ')
     t = t.replace('// FUNCTION:', '// F:').replace('// INLINE:', '// FUNCTION:')
     out, more, prev = [], [], ''
     for l in t.splitlines(True):
@@ -60,6 +66,7 @@ def main():
             if '// INLINE:' in flat:
                 t = os.path.join(d, 'inline_' + os.path.basename(f)); open(t, 'w').write(inline_version(flat))
                 r += check(t, quiet=True); c += constants(t)
+        for va in elsewhere(flat): print(f'SKIP  {va}  not used in {os.path.basename(f)}, must match in another file')
         return r, c
     if keep and len(files) != 1: sys.exit('--keep needs exactly one file')
     for r, c in ThreadPoolExecutor(3).map(one, files):                      # three at a time: the compiler VM is shared

@@ -31,6 +31,15 @@
 | `source/ShapeNote.cpp` | 13 (class `ShapeNote`: what the game notes down about a physics shape) | all match; left out: 0x0062de90 (returns its object, nobody can place it) |
 | `source/CollisionListener.cpp` | 6 (classes `CollisionListener` and `ActivationListener`: hand on what Havok reports about contacts and about bodies that fall asleep or wake up) | all match |
 | headers of these three | 82 more inline functions, most of them of the character states | all match |
+| `source/UserManager.cpp` | 16 (network library: the players who are signed in on this machine; from here on the names of the files are ours) | all match; left out: 0x00630400, 0x00630c70 |
+| `source/Nonce.cpp` | 1 (`Nonce::Randomize`, in a file of its own because the exe calls it where cl would inline it) | matches |
+| `source/UserManagerSignIn.cpp` | 1 (`UserManager::UpdateSignIn`, in a file of its own because cl packs its locals tighter next to the functions that it calls) | matches |
+| `source/NetworkManager.cpp` | 29 (class `NetworkManager`: start and end of the network library, connections, keep alive, packets) | all match; left out: 0x00631360 |
+| `source/LiveLibrary.cpp` | 9 (class `LiveLibrary`: start and end of Games for Windows - LIVE) | all match |
+| `source/NetLog.cpp` | 26 (class `Logger` and the categories of the log) | all match |
+| `source/NetMemory.cpp` | 4 (copying, filling and comparing memory) | all match |
+| `source/NotificationManager.cpp`, `source/NetList.cpp` | 7 (class `NotificationManager`: hands out the notices of LIVE; adding to its lists) | all match; left out: 0x006370c0 |
+| headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -69,5 +78,12 @@
 - When cl calls a small helper that the exe has inlined, in a function that is otherwise the same, the original probably had it as `__forceinline` (`hkVector4::Dot3`): one word took `BadgerCharacterStateOnGround::Update` from 12% to 99.9%.
 - In a sum of products the order of the loads follows which vector comes first (`a.Dot3(b)` or `b.Dot3(a)`), and whether a vector is used directly or through a local reference.
 - A stack frame that is a bit too large in a function that calls the same helper twice: the helper may have been written out there. Temporaries of an inlined helper do not share their place with those of the function (`CharacterPhantomGlue::OnContactAdded`).
+- A pointless check on an unsigned value (`m_value < 0 || m_value >= kCount`) writes no code, but cl then reads the member again. It explains many rereads that looked like `volatile` (`UserManager`). Use it only as a real range check in a getter, once, where the class has a range; put in just to move registers it is filler and not allowed.
+- No `#pragma auto_inline`: when the exe calls a small function that cl would inline, move the function to a file of its own (`Nonce.cpp`). `__declspec(noinline)` only on a template or inline member that the exe calls everywhere (`Bitstream::Peek`).
+- cl packs the locals whose address is taken when it knows the called function from the same file. When the frame of the exe is larger and the call is right, the called function belongs in another file (`NetListCode.h`, `UserManagerSignIn.cpp`).
+- A named local, an unnamed temporary and a local of an inlined helper get different places on the stack: temporaries and locals of helpers may move into the places of the arguments. One variable declared before the loop and another one after it brought `NotificationManager::Register` from 96.5% to 100%.
+- An iterator for the end that is made before the loop (`end = list.End()`) keeps the address in a register; `list.End()` in the condition works it out again each time.
+- `while` instead of `for`, or a named reference to a member (`NetTime& start = m_keepAlive.m_start;`), can decide the order of stores and whether cl inlines a small function further down.
+- The lines of the log are a macro with a `static` pointer. Where the registers differ, the pointer was a global (`NETLIB_LOG_TO`).
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
