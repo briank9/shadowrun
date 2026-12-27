@@ -1,0 +1,1 @@
+00b28f10	99.2	4900	~19000 (sink)	/O2 /Gy	rewritten as stock hkpPlaneEquationUtil::findTriPlaneIntersectionPoint (hkArray, hkMatrix3 m, IntersectionPoint, hkResult), no filler (old unused idx[] gone); named float absDet = fabs(det) and inv = 1/det fix 3 cross pairs and mul4; left: c1 nz a.x*b.y order, no pad count (main, setCross, operator[], getColumn) fixes it
