@@ -5597,3 +5597,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Only later operand pairs swapped: plain accessors (`getAngular(i)`, `getLinear()`, `getAxle(i)`, `getInvMasses()`) shift later numbers and leave the code alone (00c1f810).
   - Rows around the diagonal wrong: `diag()` returns by value (00c1f810). Damping read directly from the schema, without a local (00bf3cb0).
   - Swapped operands in the free-memory compare: write it with `>` (00b1cd70). Compiler flags do not explain swapped pairs.
+- 00c18080 99.0%, 00b09ac0 99.1%, 009f07d0 unchanged (hard_fin142):
+  - One x87 pair wrong in only one of several inlined calls: give that call its own helper copy to FIND the cause, but do not install the duplicate helper; it is no evidence of the original source (00c18080, rows 765/767).
+  - Shared case tails reached by `goto`: keep the gotos, cl does not merge written-out copies (00c18080).
+  - `[eax+A]` against `[eax]` in a raw row list can be a relocation, not a fault (00b09ac0, 00c18080).
