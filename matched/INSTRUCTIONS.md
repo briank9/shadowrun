@@ -5626,3 +5626,12 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `mulss reg,[mem]` instead of a reload: `float g = ramp.Tick(); *p++ = g * (s * e);` (00a102a0).
   - Two bool locals that share a dword with another local: one `struct { bool pos, angles; }` moves them out; type, order and scope do not (00979dd0).
   - A value that lives in an argument slot may be the function's own parameter, assigned again (00969950, case 9).
+- PRs #2767-#2770 (BumJamas2): MATCH 004ffb60 (91.1 -> 100%); 009553e0 85.3%, 00b26bb0 98.0%, 00b28f10 99.2%, 00bfc200 17.1%:
+  - Values hoisted out of a loop, and named copies that give the wrong registers: give the called function its real body as `__declspec(noinline)` (from its own matched file), so cl knows that it does not write the arguments, and read the members directly in the loop (004ffb60).
+  - A cursor that is stored on every pass of a loop: the function that fills it through a hidden return pointer needs its real body in the file (009553e0, 71 -> 82.5%).
+  - Value first, then the index: `float q = f(); a[k()] = q;` (009553e0).
+  - `shr edx,2; test dl,1` instead of `test al,4`: an inline `FlagBit(n)` that returns `(flags >> n) & 1` (009553e0).
+  - Copy the loop shape of a matched sister, its named locals included, before anything else (00b26bb0, 92.1 -> 98.0%).
+  - `v.x = v.x` is not always free: compare the length with and without it.
+  - A default case that is `int3` and runs on: `default: __debugbreak(); goto L_end;` (00bfc200).
+  - A `goto` target that is reached only by gotos is moved up whole behind the jump; one with another way in only up to its first `jmp` (00bfc200).
