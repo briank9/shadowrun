@@ -1,4 +1,4 @@
-// STATUS: 81.5% partial (cl 13.10 /arch:SSE, no filler; 54 wrong rows, all stack slots right; left: 20 rows load form of the fourth low-pass, 4 index orders in the comb loops, 6 reload orders, five stores of uDone = 0 a few rows early, alignment pads)
+// STATUS: 91.8% partial (cl 13.10 /arch:SSE, no filler; 32 insndiff rows, all stack slots right; left: 20 rows load form of the fourth low-pass, 2 index orders in the comb loops, 2 reload orders, one load in the final mix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -223,8 +223,7 @@ struct StereoReverbTank {
 extern float g_fAntiDenormal; // 0xf65dec, 1e-18f
 
 static __forceinline void RemoveDenormal(float& f) {
-    float fVal = f;
-    fVal += g_fAntiDenormal;
+    float fVal = f + g_fAntiDenormal;
     fVal -= g_fAntiDenormal;
     f = fVal;
 }
@@ -299,9 +298,10 @@ struct StereoReverbDelayLine {
         float* pEnd = m_pEnd;
         unsigned long uRem = (unsigned long)(pEnd - p);
         unsigned long uBlock;
-        unsigned long uDone = 0;
+        unsigned long uDone;
         if (uRem < uFrames) {
             uBlock = uRem;
+            uDone = 0;
         } else {
             unsigned long n = uFrames;
             do {
@@ -322,8 +322,7 @@ struct StereoReverbDelayLine {
             if (p == pEnd) p = m_pStart;
             uDone += uRem;
             uRem = (unsigned long)(pEnd - p);
-            uBlock = uRem;
-            if (uRem >= uFrames - uDone) uBlock = uFrames - uDone;
+            uBlock = (uRem < uFrames - uDone) ? uRem : uFrames - uDone;
         }
         m_pCur = p;
     }
@@ -399,13 +398,11 @@ struct StereoReverbDiffuser {
                         i = m_uIndex;
                         p[i] = m_pBuf;
                         m_uRemain = m_uDiff[i];
-                        i++;
-                        m_uIndex = i;
-                        if (i == 5) m_uIndex = 0;
+                        m_uIndex = ++i;
+                        if (m_uIndex == 5) m_uIndex = 0;
                     }
                     unsigned long uLeft = uFrames - uDone;
-                    uRem = m_uRemain;
-                    if (uRem >= uLeft) uRem = uLeft;
+                    uRem = m_uRemain < uLeft ? m_uRemain : uLeft;
                 } while (uDone < uFrames);
             }
         }
@@ -503,8 +500,7 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
             m_uTailRemaining = (unsigned long)((fDelayA + fDelayB + fDecay) * m_uSampleRate);
             m_fPrevTailDecay = fDecay;
         }
-        unsigned long uTail = m_uTailRemaining;
-        if (uTail >= pBuffer->uMaxFrames - uValid) uTail = pBuffer->uMaxFrames - uValid;
+        unsigned long uTail = (m_uTailRemaining < pBuffer->uMaxFrames - uValid ? m_uTailRemaining : pBuffer->uMaxFrames - uValid);
         memset(pBufL + uFrames, 0, uTail * sizeof(float));
         memset(pBufR + uFrames, 0, uTail * sizeof(float));
         uFrames += uTail;
@@ -512,7 +508,7 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
     unsigned long uLeft = uFrames;
-    if (uLeft > 0) {
+    if (uLeft != 0) {
         float fMonoGain = 0.35355338f;
         __m128 vMonoGain = _mm_load1_ps(&fMonoGain);
         do {

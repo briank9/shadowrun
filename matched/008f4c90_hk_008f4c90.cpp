@@ -1,12 +1,12 @@
-// STATUS: PARTIAL, 12 wrong rows (was 28), all scratch registers around the shared push of &ray; every stack slot is right since HandleEntry is 8-byte aligned
+// STATUS: PARTIAL, 3 wrong rows (was 12): the zero of the 64-bit handle compare for actor->prop is made in eax instead of ebx
 // FUNCTION: 008f4c90
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
 // their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Vec3::Length has a visible, not inlined body on purpose: a hidden callee makes cl treat the candidate as escaped.
-// NOTE: left: cl hands out scratch registers in turn (edx, eax, ecx), and moves the push up only if both arms get the same one.
-// The first arm must use two more scratch values that leave no code (a probe with two extra copies there gives the push and the later eax, ecx).
+// NOTE: both arms of the ray test are written out in full; cl merges their ends. The world pointer named in ONE arm and the named flag give
+// the scratch registers and the ebx/edi choice of the original (origin must win its register before the list position is loaded again).
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 struct Vec3 {
@@ -178,7 +178,14 @@ c.rayPoint.SetAddMul(origin, dir, c.distance);c.perp.SetSub(c.point, c.rayPoint)
         if (!(c.angle < c.distance * range)) continue;
 
         Hull* hull = self->hull.Ptr();
-Vec4 from, end; Vec4_FromVec3(&from, &origin); Vec4_FromVec3(&end, &c.point); ClosestHitCollector ray(2, hull->Id(), from, end);if (self->needsHit != 0) { if (!g_world->CastRay(&ray)) goto next; if (ray.HitActor() != c.source) goto next; } else { if (g_world->CastRay(&ray) && ray.HitActor() != c.source) goto next; } out->push_back(c); next: ;
+Vec4 from, end; Vec4_FromVec3(&from, &origin); Vec4_FromVec3(&end, &c.point); ClosestHitCollector ray(2, hull->Id(), from, end);
+        const int need = self->needsHit;
+        if (need != 0) { // must be seen: the ray has to end on the target
+            if (g_world->CastRay(&ray) && ray.HitActor() == c.source) out->push_back(c);
+        } else {         // a free line of sight is fine too
+            PhysicsWorld* world = g_world;
+            if (!world->CastRay(&ray) || ray.HitActor() == c.source) out->push_back(c);
+        }
     }
 }
 }

@@ -5426,3 +5426,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Operands swapped in the combs because one name is missing before them: name a constant that is really used, e.g. `const unsigned long uMax = 0x400;` in the prefetch helper (00a014d0).
   - `for (n = uFrames; n != 0; --n)` in the ring copy helps 009fd1f0 and hurts 009f07d0: test per file.
   - Low-pass of 009e7930 by calculation: body `fX = *pBuf; fA = fX * fB0; fB = fMem * fA1; f = fA + fB;`, both calls numbered only 10 apart, fB0 of call 1 at about 1486 (now 1275).
+- 009e99e0 81.5% to 91.8% (32 rows, 20 of them the fourth low-pass), 008f4c90 93.5% to 99.6% (exact length, 3 rows), no filler added; 009f8040 unchanged (8 rows, 56 with slots):
+  - `lea`/`push` hoisted above a `je` that leads to two calls: two full arms with the same end; cl merges them after register choice. Name the pointer in one arm (008f4c90).
+  - ebx and edi exchanged (SP1): compare the priorities; one more used, named load in a block that uses the value can tip it, `const int need = self->needsHit;` (008f4c90). An extra zero in a callee-saved register: look for one more use of a zero in a neighbouring block; a volatile probe store finds the block (diagnosis only).
+  - Early `mov [uDone],0` or another reload order: set uDone inside the if and use a ternary for uBlock. `mov edx,ebx; cmovae edx,eax`: macro-style minimum with the member read twice. `je` where you get `jbe`: write `!= 0`. Ring index: `m_uIndex = ++i; if (m_uIndex == 5) m_uIndex = 0;` (009e99e0).
+  - cl 13.10: a named local in the outer function usually adds one to the name position, but measure it; the right remainder is not enough, the pack boundary must fit too (009e99e0).
