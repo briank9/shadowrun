@@ -1,4 +1,4 @@
-// STATUS: 52.4% by bytes, 10 wrong rows, 3 bytes short. Left: base and index order in two addresses of the Append calls, and the y of the first triangle edge
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -117,7 +117,7 @@ template<class T> struct Buffer {
     int allocator;
     T *first, *last, *end;
     int extra[2];
-    unsigned Size() const { return !first ? 0 : unsigned(last - first); }
+    unsigned Size() const { if (!first) return 0; return unsigned(last - first); }
     T& operator[](int i) { return first[i]; }
     const T& operator[](int i) const { return first[i]; }
     void Resize(unsigned count, T value);
@@ -134,14 +134,14 @@ __forceinline void ToFrame2(Vec2& uv, const float& x, const float& y, const Deca
     uv.v = Saturate(uv.v);
 }
 // Position on the plane of the decal, 0..1 inside it
-__forceinline void Project(float& x, float& y, Vec3 delta, const Vec3& u, const Vec3& v, float invW, float invH) {
+__forceinline void Project(float& x, float& y, const Vec3& delta, const Vec3& u, const Vec3& v, float invW, float invH) {
     float a = u.Dot(delta); float b = v.Dot(delta);
     x = a * invW + 0.5f;
     y = b * invH + 0.5f;
 }
 __forceinline void ToDecal(float& x, float& y, const Vec3& point, const Vec3& center,
                            const Vec3& u, const Vec3& v, float invW, float invH) {
-    Vec3 delta(point[0] - center.x, point[1] - center.y, point[2] - center.z);
+    Vec3 delta = point - center;
     x = u.Dot(delta) * invW + 0.5f;
     y = v.Dot(delta) * invH + 0.5f;
 }
@@ -236,18 +236,17 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
         Buffer<Vec3>& input = clipped;
         input.Resize(0, Vec3());
         n = 0;
-        int j = 0;
-        for (int i = 0; i < count; ++i, j += 3) {
-            Vec3* p = source.first + j;
-            Vec3 p0, p1, p2; p0 = source.first[j]; p1 = p[1]; p2 = p[2];
+        for (int i = 0; i < count; ++i) {
+            Vec3* p = source.first + 3 * i;
+            Vec3 p0, p1, p2; p0 = source.first[3 * i]; p1 = p[1]; p2 = p[2];
             Vec3 a = p0 - p1, b = p0 - p2;
-            Vec3 normal = a.Cross(b);
+            Vec3 normal; normal.SetCross(a, b);
             if (!normal.Near(Vec3::Zero(), Vec3::Epsilon())) {
-                float len = normal.Magnitude(); normal.Scale(1.0f / len);
+                normal.Scale(1.0f / normal.Magnitude());
                 if (axes.m[1].Dot(normal) > -0.707f) {
-                    input.Append(source.first[j]);
-                    input.Append(source.first[j+1]);
-                    input.Append(source.first[j+2]);
+                    input.Append(source.first[3 * i]);
+                    input.Append(source.first[3 * i + 1]);
+                    input.Append(source.first[3 * i + 2]);
                     ++n;
                 }
             }
@@ -279,11 +278,12 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
     for (int i = 0; i < vertexCount; ++i) {
         if (i % 3 == 0) {
             Vec3* list = clipped.first;
+            const Vec3& corner = list[i];
             Vec3 p0, p1, p2;
-            p0 = list[i]; p1 = list[i+1];
+            p1 = list[i+1]; p0.Set(corner.x, corner.y, corner.z);
             Vec3 a = p1 - p0;
             p2 = list[i+2];
-            Vec3 b = p2 - p0;
+            Vec3 b = p2 - corner;
             normal.SetCross(a, b);
             float area = normal.Magnitude(); area *= 0.5f;
             if (normal.NearEqual(Vec3::GetZero(), Vec3(1.0e-6f, 1.0e-6f, 1.0e-6f)) || area < 0.0001f) {
@@ -307,11 +307,12 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
         DecalVertex vertex;
         vertex.pos = clipped[i];
         vertex.normal.Set(normal[0], normal[1], normal[2]);
-        vertex.tangent = tangent;
+        vertex.tangent.Set(tangent.x, tangent.y, tangent.z);
         float x, y;
         vertex.color = decal->color;
         const Vec3* __restrict pr = &clipped[i];
-        ToDecal(x, y, *pr, center, u, v, invW, invH);
+        const Vec3& point = *pr;
+        ToDecal(x, y, point, center, u, v, invW, invH);
         ToFrame(vertex.uv, x, y, frame);
         vertices.Append(vertex);
     }

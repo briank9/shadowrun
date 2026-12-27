@@ -5536,3 +5536,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - The shifts of single options nearly add up: measure each once, search combinations offline, compile only the best 32 (00c1f810).
   - A hole in the frame that nothing uses: a local whose references were all removed after cl counted them; `limit <= used ? 0 : limit - used` leaves such a slot, `limit > used ? limit - used : 0` does not (00b1cd70).
   - Checked all unfinished functions with it (Dec 27). A target that is one row off is mostly just a swapped pair at the target. Clearly different targets, so probably a wrong block or condition: 007b6a20 (row 504), 008befb0 (row 121), 008f7160 (rows 804 and 2432), 00a6ecb0 (84 jumps), 00bfc200 (rows 261, 267, 1693), 00c02460 (row 1903), 00c0c220 (row 2640), 00a0f640, 00a11a50 (row 110), 00987d80 (row 177), 0090f600 (rows 364 and 1665). Whoever has these: start there.
+- MATCH 00508340 (decal mesh, 5,602 bytes) and 00507d60 Frustum_ClipPolygon (1,495 bytes), no filler; 004fb030 and 008f4c90 unchanged (hard_fin130):
+  - `movaps xB,xA; cvtps2pd xB,xB` where xB held `p1.y`: the second edge reads the vertex again through a reference, `b = p2 - corner` (00508340, proven now).
+  - Order inside `lea [base+index+N]`: write `3*i` without a local of its own, `SetCross` into a declared normal, `Scale(1/Magnitude())` (00508340).
+  - Same helper inlined twice, only one arm has a wrong product order: change how the components are read, not the formula. `v.x`, `v[0]` (reference), `v(0)` (value) and `n.x` through a local reference all count differently; a change in the sibling helper inlined earlier shifts the later one, too (00507d60).
+  - A copied vertex that loads [+8] first: inline helper that takes the vertex by value (00507d60). Order of counters before a loop: a named `int at = n * 3;` puts the base first (00507d60).
+  - Two counters that always count the same can both be real: without the second one 47 bytes are missing (00507d60).
+  - Rank forms by the number of independent wrong groups, not by total rows: the form one step before the match had 22 wrong rows (00507d60).
