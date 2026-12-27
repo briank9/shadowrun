@@ -1,4 +1,4 @@
-// STATUS: 99.0% exact length (5482), frame, calls, flow and stack slots equal, no filler; 18 rows left, all the order of the two operands of an x87 add or multiply (cl symbol numbers)
+// STATUS: 99.4% exact length (5482), frame, calls, flow and stack slots equal; 12 rows left = 6 pairs of x87 operands loaded in the other order (one in the velocity errors, one in the rotation, four in the impulses)
 // FLAGS: /O2 /Gy
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
@@ -6,7 +6,7 @@ typedef float hkReal;
 struct hkSimdReal {
   hkReal m_real;
   __forceinline hkSimdReal() {}
-  __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+  __forceinline hkSimdReal(const hkReal& r) : m_real(r) {}
   __forceinline operator hkReal() const { return m_real; }
 };
 struct __declspec(align(16)) hkVector4 {
@@ -22,10 +22,12 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
   __forceinline void mul4(hkSimdReal rs) { const hkReal s = rs; x *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; }
   __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
   __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
-  __forceinline void mul3clobberW(const hkVector4& a) { x *= a.x; y *= a.y; (*this)(2) *= a(2); }
+  __forceinline void mul3clobberW(const hkVector4& a) { (*this)(0) *= a(0); y *= a.y; (*this)(2) *= a(2); }
   __forceinline void setZero4() { x = y = z = w = 0; }
+  __forceinline hkReal getW() const { return w; }
   __forceinline hkSimdReal horizontalAdd3() const { return (*this)(0) + (*this)(1) + (*this)(2); }
   __forceinline void _setMul3(const struct hkMatrix3& m, const hkVector4& v);
   __forceinline void _setRotatedDir(const struct hkMatrix3& m, const hkVector4& v) { _setMul3(m, v); }
@@ -49,9 +51,9 @@ struct ChainSchema {
 };
 __forceinline void hkVector4::_setMul3(const hkMatrix3& m, const hkVector4& v) {
   hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z;
-  (*this)(0) = m.col1(0) * v1 + m.col0(0) * v0 + m.col2(0) * v2;
-  (*this)(1) = m.col1(1) * v1 + m.col0(1) * v0 + m.col2(1) * v2;
-  (*this)(2) = m.col1(2) * v1 + m.col0(2) * v0 + m.col2(2) * v2;
+  (*this)(0) = m.col1.x * v1 + m.col0.x * v0 + m.col2.x * v2;
+  (*this)(1) = m.col1.y * v1 + m.col0.y * v0 + m.col2.y * v2;
+  (*this)(2) = m.col1.z * v1 + m.col0.z * v0 + m.col2.z * v2;
   (*this)(3) = 0.0f;
 }
 static __forceinline void velocity(const Jac& j, const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out) {
@@ -71,16 +73,18 @@ static __forceinline hkReal calcRhs(const SolverInfo* info, const ChainSchema& s
   hkVector4 sum; sum.setAdd4(vel0, vel1);
   return tau * jac.lin.w - hkReal(sum.horizontalAdd3());
 }
-static __forceinline void applyImpulse(const hkReal s, const Jac& j, Body* ba, Body* bb, float& acc)
+static __forceinline void applyImpulse(const hkReal s, const Jac& j, Body* ba, Body* bb, float* acc)
 {
-  hkVector4& linA = ba->lin; hkVector4& linB = bb->lin;
-  const hkVector4& imA = ba->invMass; const hkVector4& imB = bb->invMass;
-  hkVector4 ta; ta.setMul4(s, imA); hkVector4 tb; tb.setMul4(s, imB);
-  hkVector4 la; la.setMul4(ta(3), j.lin); hkVector4 lb; lb.setMul4(tb(3), j.lin);
-  linA.add3clobberW(la); linB.sub3clobberW(lb);
-  ta.mul3clobberW(j.angA); tb.mul3clobberW(j.angB);
-  ba->ang.add3clobberW(ta); bb->ang.add3clobberW(tb);
-  acc += s;
+  hkVector4& angA = ba->ang; hkVector4& angB = bb->ang;
+  hkVector4 ta; ta.setMul4(s, ba->invMass); hkVector4 tb; tb.setMul4(s, bb->invMass);
+  const hkVector4& jl = j.lin;
+  const hkVector4& ja = j.angA;
+  const hkVector4& jb = j.angB;
+  hkVector4 la; la.setMul3clobberW(ta.getW(), jl); hkVector4 lb; lb.setMul3clobberW(tb.getW(), jl);
+  ba->lin.add3clobberW(la); bb->lin.sub3clobberW(lb);
+  ta.mul3clobberW(ja); tb.mul3clobberW(jb);
+  angA.add3clobberW(ta); angB.add3clobberW(tb);
+  *acc += s;
 }
 // FUNCTION: 00bf3cb0
 void solveBallSocketChain(const SolverInfo& info, void* unused, char* accumulators, ChainSchema* schema, float* results)
@@ -106,18 +110,18 @@ void solveBallSocketChain(const SolverInfo& info, void* unused, char* accumulato
     rows++;
   }
   rows = schema->getRows();
-  hkVector4 impulse; impulse.setZero4();
+  hkVector4 impulse, u; impulse.setZero4();
   for (int i = n - 1; i >= 0; i--)
   {
     const int r = 3 * i;
     const Rows& row = rows[i];
     Body* a = (Body*)(accumulators + offsets[i]);
     Body* b = (Body*)(accumulators + offsets[i + 1]);
-    hkVector4 u; u._setRotatedDir(tri[i].upper, impulse);
-    const hkVector4& vi = v[i];
-    impulse.setSub4(vi, u);
-    applyImpulse(impulse(0), row.row[0], a, b, results[r]);
-    applyImpulse(impulse(1), row.row[1], a, b, results[r + 1]);
-    applyImpulse(impulse(2), row.row[2], a, b, results[r + 2]);
+    const Tri& t = tri[i];
+    u._setRotatedDir(t.upper, impulse);
+    impulse.setSub4(v[i], u);
+    applyImpulse(impulse(0), row.row[0], a, b, &results[r]);
+    applyImpulse(impulse(1), row.row[1], a, b, &results[r + 1]);
+    applyImpulse(impulse(2), row.row[2], a, b, &results[r + 2]);
   }
 }
