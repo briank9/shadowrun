@@ -1,4 +1,4 @@
-// STATUS: 87.1% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/the double temporaries, SSE2 register roles in the translation times rotation product
+// STATUS: 87.6% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/the double temporaries and x87 rounding temps, SSE2 register roles in the translation times rotation product and in the z term of Scale
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -65,7 +65,7 @@ void SetViewTransform(View*, const Mat3x4*);       // 0xbd3130
 void UpdateView(View*);                          // 0xbd3150
 
 // Distance at which the object fills the narrower frustum side.
-__forceinline float FitDistance(float l, float r, float t, float b, float n, float size) {
+__forceinline float FitDistance(float l, float r, float t, float b, float n, const float& size) {
     if ((double)t - b < (double)r - l) return n * size / ((double)t - b);
     return n * size / ((double)r - l);
 }
