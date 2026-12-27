@@ -1,4 +1,4 @@
-// STATUS: 99.9% partial (cl 13.10 /arch:SSE; no filler; same size, 12128 bytes; 6 wrong rows, before 17: three pairs of reloads in the other order at rows 715, 808 and 1438)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE; no filler; same size, 12128 bytes; 6 wrong rows, before 12 (lcs.py: 11, before 17): three pairs of reloads in the other order at rows 715, 808 and 1438)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>

@@ -5543,3 +5543,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A copied vertex that loads [+8] first: inline helper that takes the vertex by value (00507d60). Order of counters before a loop: a named `int at = n * 3;` puts the base first (00507d60).
   - Two counters that always count the same can both be real: without the second one 47 bytes are missing (00507d60).
   - Rank forms by the number of independent wrong groups, not by total rows: the form one step before the match had 22 wrong rows (00507d60).
+- 009fd1f0 89.3% (from 79.4%, size exact now), 009fa290 11 wrong rows by lcs.py (from 17), 009ec730 unchanged (hard_fin135):
+  - First try the saved wording lists of older folders on a sister function, one at a time: that gave the +9.9 points in 009fd1f0, a new search gave nothing.
+  - Low-pass that keeps the stored value: `*pBuf = f; fMem = *pBuf++;`. Prefetch limit: `uSize = uBytes; if (uSize >= 0x400) uSize = 0x400;`. Vector loops: `Mono(n >> 2)`, `uVec` declared after it, `uRest = n - uVec * 4` (009fd1f0).
+  - All-pass output: `*pBuf++ = fY;` in 009fd1f0, `*pBuf++ = pC[1];` in 009fa290. Try both.
+  - Comb add that reads its result back: `float f = *pIn; *pC = f * fIn + fFb * *pC; f = *pC; *pOut += f;` (009fa290).
+  - Tap minimum with the difference written twice: `uRem = m_uRemain < uFrames - uDone ? m_uRemain : uFrames - uDone;`; tap index: `m_uIndex = ++i; if (m_uIndex == 5) m_uIndex = 0;` (009fa290).
+  - Wrong rows can be counted in several ways (own script, lcs.py, insndiff.py): always name the tool, and never compare numbers of two tools.

@@ -1,4 +1,4 @@
-// STATUS: 79.4% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 168 wrong rows with stack slots masked, before 200 (that older text had 85.5% by bytes); all comb filters right; left: where the block count is subtracted from the rest (first delay block), low-pass operand orders, mix registers)
+// STATUS: 89.3% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact; 151 wrong rows with stack slots masked, before 168; all comb filters right; left: where the block count is subtracted from the rest (first delay block; one jump lands one row off because of it), low-pass operand orders, mix registers)
 // NAME: RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -104,8 +104,8 @@ struct LowPass {
             float fB = fMem * fA1;
             float f = fB0 * fX;
             f += fB;
-            *pBuf++ = f;
-            fMem = f;
+            *pBuf = f;
+            fMem = *pBuf++;
         }
         m_fMem = fMem;
     }
@@ -158,8 +158,8 @@ static __forceinline void PrefetchNext(const char* pStart, const char* p, const 
 }
 
 static __forceinline void PrefetchPass(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    const unsigned long uMax = 0x400;
-    unsigned long uSize = (uBytes < uMax ? uBytes : uMax);
+    unsigned long uSize = uBytes;
+    if (uSize >= 0x400) uSize = 0x400;
     unsigned long uRem = pEnd - p;
     unsigned long uFirst = (uRem < uSize ? uRem : uSize);
     for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
@@ -273,7 +273,7 @@ struct StereoCombTank {
                 float fY = (fX - fD) * fG + pC[0];
                 pC[0] = fX;
                 pC[1] = fY;
-                *pBuf++ = pC[1];
+                *pBuf++ = fY;
                 pC += 2;
             }
             m_pAllPassCur[c] = pC;
@@ -286,7 +286,7 @@ struct StereoCombTank {
                     float fY = (fX - fD) * fG + pC[0];
                     pC[0] = fX;
                     pC[1] = fY;
-                    *pBuf++ = pC[1];
+                    *pBuf++ = fY;
                     pC += 2;
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
@@ -562,8 +562,7 @@ long RampRoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
             m_pRing1[4].Process(p5, m_pBuf[8], n);
             m_pTaps[4].Process(m_pBuf[8], m_pBuf[8], n);
             m_pRing2[4].Process(m_pBuf[8], m_pBuf[9], n);
-            unsigned long uVec = n >> 2;
-            Mono(uVec);
+            Mono(n >> 2);
             uLeft -= n;
             m_DC.Process(m_pBuf[1], n);
             m_pTank->Process(m_pBuf[1], m_pBuf[3], m_pBuf[5], n, uLeft == 0);
@@ -586,7 +585,8 @@ long RampRoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
             float fWB = (1.0f - fWidth) * 0.5f;
             float fWA = fWidth * 0.5f;
             fWA += 0.5f;
-            unsigned long uRest = n - (n >> 2) * 4;
+            unsigned long uVec = n >> 2;
+            unsigned long uRest = n - uVec * 4;
             float* e0 = m_pBuf[0];
             float* e1 = m_pBuf[2];
             float* e2 = m_pBuf[4];
