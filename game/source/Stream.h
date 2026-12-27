@@ -87,6 +87,7 @@ public:
 
     // For a file that is in memory as a whole.
     char* GetCurrent() const { return m_current; }
+    int   GetPosition() const { return m_current - m_data; }
     void Skip(int size)
     {
         m_current += size;

@@ -15,11 +15,13 @@ namespace Adept { class Entity; class EntityModel; }
 class ClassKey
 {
 public:
+    ClassKey() {}                                                      // for one that is read from a file
     // Turns the key that a file holds for a class into the one for a base class of it.
     ClassKey(const ClassKey& key, const ClassData* classData);         // 0x0048dec0
 
     // For values that older files do not hold.
     bool IsFromVersion(unsigned version) const { return (m_value & 0xfff00000) >= version << 20; }
+    unsigned GetValue() const { return m_value; }
 
 private:
     unsigned m_value;
@@ -42,7 +44,10 @@ public:
     ClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version, const unsigned short* versions);   // 0x00488db0
     virtual ~ClassData();
     bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
+    static ClassData* s_class;                                         // 0x0126e4c4  the root of all classes
     const unsigned& GetId() const { return m_id; }
+    const SharedWString& GetName() const { return m_name; }
+    ClassData* Find(const ClassKey& key) const;                        // 0x00488d50  0 when there is no such class
 
 private:
     SharedWString         m_name;                                      // +0x04

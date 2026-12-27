@@ -6,7 +6,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-void* Mem_Alloc(unsigned size);                                        // 0x00440f00
 
 static char s_bufferedLine[2049];                                              // 0x01277120  the size is not known
 
@@ -145,7 +144,7 @@ Stream* BufferedFile::WriteBytes(const void* data, int size)
                 newCapacity = 0x100;
             else
                 newCapacity = needed * 2;
-            char* buffer = (char*)Mem_Alloc(newCapacity);
+            char* buffer = (char*)operator new(newCapacity);
             if (!buffer)
                 return this;
             memcpy(buffer, m_buffer, place - m_bufferPlace);

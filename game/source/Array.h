@@ -18,6 +18,7 @@ public:
     const T& operator[](int i) const { return m_data[i]; }
     T* GetData() { return m_data; }
     int GetSize() const { return m_size; }
+    int GetNumBytes() const { return m_size * sizeof(T); }
 
     // Keeps the entries that fit.
     __forceinline void Resize(int size)
@@ -45,6 +46,54 @@ public:
             m_data = 0;
         }
         m_size = size;
+    }
+
+    // Does not keep anything.
+    __forceinline void SetSize(int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            if (m_data)
+                delete[] m_data;
+            m_size = size;
+            m_data = new (g_gameHeapReference) T[size];
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+    }
+
+    // ORIGINAL BUG: SetSize leaves the old size when the new one is 0, so the loop here writes through a null pointer.
+    __forceinline void Assign(const T* data, int size)
+    {
+        SetSize(size);
+        for (int i = 0; i < m_size; ++i)
+            m_data[i] = data[i];
+    }
+
+    __forceinline void CopyFrom(const Array* other)
+    {
+        int size = other->m_size;
+        if (size > 0)
+        {
+            Assign(other->m_data, size);
+        }
+        else if (m_data)
+        {
+            delete[] m_data;
+            m_size = 0;
+            m_data = 0;
+        }
+    }
+    __forceinline Array& operator=(const Array& other)
+    {
+        if (this != &other)
+            CopyFrom(&other);
+        return *this;
     }
 
     // Keeps not more than the given number of entries.

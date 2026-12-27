@@ -9,8 +9,8 @@
 #include "Havok/hkRigidBody.h"
 #include "Havok/hkWorld.h"
 #include "Havok/hkWorldObject.h"
-#include "RayCaster.h"
 #include "ShapeNote.h"
+#include "RayCaster.h"
 #include "World.h"
 
 namespace Havok

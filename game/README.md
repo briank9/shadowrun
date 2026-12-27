@@ -54,6 +54,28 @@
 | `source/ClientUser.cpp` | 26 (class `IO::ClientUser`: answers and questions of Source Depot) | all match |
 | `source/Thread.cpp` | 9 (class `Generic::Thread`) | all match |
 | headers of these five files | 58 more inline functions | all match |
+| `source/Pixy.cpp` | 11 (PixelStorm: base class of the small objects that describe an effect) | all match |
+| `source/PixyClassData.cpp` | 1 (PixelStorm: destructor of their class entry) | all match |
+| `source/Curve.cpp` | 6 (PixelStorm: base class of the curves) | all match |
+| `source/RandomCurve.cpp` | 20 (PixelStorm: random and two-value curve) | all match |
+| `source/ConstantCurve.cpp` | 10 (PixelStorm: constant curve) | all match |
+| `source/SplineCurve.cpp` | 10 (PixelStorm: cubic curve) | all match |
+| `source/KeyedCurve.cpp` | 14 (PixelStorm: curve of line segments) | all match |
+| `source/Function.cpp` | 10 (PixelStorm: up to four curves added or multiplied) | all match |
+| `source/ColorFunction.cpp` | 11 (PixelStorm: colour over time) | all match |
+| `source/Module.cpp` | 6 (PixelStorm: base class of the parts of an effect) | all match |
+| `source/Physics.cpp` | 10 (PixelStorm: base class of the ways particles move) | all match |
+| `source/Drift.cpp` | 9 (PixelStorm: along the velocity) | all match |
+| `source/Drag.cpp` | 9 (PixelStorm: slowed down by the air) | all match |
+| `source/Accelerated.cpp` | 9 (PixelStorm: speeding up) | all match |
+| `source/Offset.cpp` | 9 (PixelStorm: on a line through the start) | all match |
+| `source/Wiggler.cpp` | 9 (PixelStorm: trembling) | all match |
+| `source/Ballistic.cpp` | 9 (PixelStorm: speeding up and drag together) | all match |
+| `source/Collider.cpp` | 10 (PixelStorm: hits walls, leaves decals) | all match |
+| `source/Seeker.cpp` | 9 (PixelStorm: flies to the target) | all match |
+| `source/Image.cpp` | 9 (PixelStorm: moved by the colours of a picture) | all match |
+| `source/Flocking.cpp` | 9 (PixelStorm: moves like a swarm) | all match |
+| headers of the PixelStorm files | 34 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -118,6 +140,14 @@
 - `value.m_value` and `value.GetValue()` as arguments of the log can give different places on the stack.
 - When many functions are 100% but only differ in addresses, compare the addresses too: all functions of one template class must use the same `s_instance`, and every virtual function must stand in the vtable of its class.
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
+- A member function that cl calls, but whose use of registers its caller must not know: inline member in the header, not a definition in the .cpp (KeyedCurve::FindSegment).
+- The reverse: a long function that is only called can still have to be visible. Collider::MoveParticle got a wrong stack frame (57%) until the body of DirectionFrame::TurnAxis (0x005294e0) stood in the header.
+- Locals declared before a call of the base class decide whether the temporary ClassKey takes the place of a parameter (Function::Load).
+- Named locals for call arguments fix the order in which they are worked out (KeyedCurve::ScaleAndOffset). One variable used in a loop and behind it shares its stack slot.
+- A compiler-written operator= that leaves a member of the base class alone: give the base an operator= that returns *this (Pixy).
+- For vector code the kind of function matters: a member of the vector and a free function with the same body give different code. So does a copy constructor written as an initializer list or as assignments, and a class of its own or one derived from Vec3 (Flocking, Seeker, TurnAxis).
+- A `const float` local instead of the literal changed the code (Collider, 0.999999f).
+- Looking up a handle inline: HandleTable.h. volatile on the members of the table entry, the handle read once more into a local, the comparison in 64 bits. The function around it must be __forceinline, or cl calls it.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.
