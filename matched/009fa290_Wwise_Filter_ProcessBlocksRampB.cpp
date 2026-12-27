@@ -1,4 +1,4 @@
-// STATUS: 46.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 44 bytes short; 393 wrong rows with stack slots masked, before 625 by the same count; left: first comb registers and clamps, ring counters, one-pole operand order, first two early-reflection copies, mix set-up)
+// STATUS: 84.0% partial (cl 13.10 /arch:SSE, no filler; 12107 of 12128 bytes; 79 wrong rows with stack slots masked, before 385 by the same count; left: operand order in the four low-pass loops, a few register reload orders)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -25,40 +25,18 @@ struct IRampStereoParams {
     float m_fOutputDb;      // +0x3c
 
     __forceinline float GetMix() { Lock(); float f = m_fMix; Unlock(); return f; }
-    __forceinline float GetGain20() { Lock(); float f = m_fGainDb20; Unlock(); return (float)pow(10.0, (double)(f * 0.05f)); }
+    __forceinline float GetGain20() { Lock(); float f = m_fGainDb20; Unlock(); return powf(10.0f, f * 0.05f); }
     float GetGain24(); // 009f68c0
     __forceinline float GetDelay28() { Lock(); float f = m_fDelay28; Unlock(); return f; }
     __forceinline float GetDelay2c() { Lock(); float f = m_fDelay2c; Unlock(); return f; }
     __forceinline float GetDecayTime() { Lock(); float f = m_fDecayTime; Unlock(); return f; }
     __forceinline float GetWidth() { Lock(); float f = m_fStereoWidth; Unlock(); return f; }
     __forceinline float GetCutoff() { Lock(); float f = m_fCutoff; Unlock(); return f; }
-    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return (float)pow(10.0, (double)(f * 0.05f)); }
+    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return powf(10.0f, f * 0.05f); }
 };
 
 static __forceinline void PrefetchRing(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
     unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
-    unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
-    for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    if (uFirst < uSize) {
-        unsigned long uWrap = pEnd - pStart;
-        unsigned long uSecond = (uWrap < uSize - uFirst ? uWrap : uSize - uFirst);
-        for (unsigned long i = 0; i < uSecond; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    }
-}
-
-static __forceinline void PrefetchNext(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
-    unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
-    for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    if (uFirst < uSize) {
-        unsigned long uSecond = ((unsigned long)(pEnd - pStart) < uSize - uFirst ? (unsigned long)(pEnd - pStart) : uSize - uFirst);
-        for (unsigned long i = 0; i < uSecond; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    }
-}
-
-static __forceinline void PrefetchPass(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = uBytes;
-    if (uSize >= 0x400) uSize = 0x400;
     unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
     for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
     if (uFirst < uSize) {
@@ -86,14 +64,13 @@ struct RampStereoTank {
     float* m_pAllPassEnd[8];  // +0x1d8
     float* m_pAllPassCur[8];  // +0x1f8
 
-    __forceinline void CombFirst(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
-        float* pEnd = m_pCombEnd[c];
-        float fIn = m_fCombIn[c];
+    __forceinline void CombFirst(unsigned long uFrames, float* pIn, float* pOut, unsigned long c) {
         float* pC = m_pCombCur[c];
+        float fIn = m_fCombIn[c];
+        float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uAvail = pEnd - pC;
-        unsigned long uRun = (uAvail < uFrames ? uAvail : uFrames);
-        if (uFrames == uRun) {
+        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
+        if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
@@ -108,8 +85,9 @@ struct RampStereoTank {
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
-            for (unsigned long i = 0; i < uRun; ++i) {
+            unsigned long uAvail = pEnd - pC;
+            unsigned long uRun2 = (uAvail < uLeft ? uAvail : uLeft);
+            for (unsigned long i = 0; i < uRun2; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
@@ -117,38 +95,37 @@ struct RampStereoTank {
             m_pCombCur[c] = pC;
         }
     }
-    __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
+    __forceinline void CombAdd(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
         float fIn = m_fCombIn[c];
-        float* pC = m_pCombCur[c];
         float fFb = m_fCombFeedback[c];
+        float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = pEnd - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
+        unsigned long i;
         if (uRun == uFrames) {
-            for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+            for (i = 0; i < uRun; ++i) {
+                float fX = *pIn;
+                float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                float fO = *pOut + f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+            for (i = 0; i < uRun; ++i) {
+                float fX = *pIn;
+                float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                float fO = *pOut + f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            unsigned long uRun2 = pEnd - pC;
-            if (uRun2 >= uFrames - uRun) uRun2 = uFrames - uRun;
-            for (unsigned long i = 0; i < uRun2; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
+            for (i = 0; i < uRun; ++i) {
+                float fX = *pIn;
+                float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                float fO = *pOut + f;
-                *pOut = fO;
+                *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -199,28 +176,27 @@ struct RampStereoTank {
     }
     __forceinline void Process(float* pIn, float* pOutL, float* pOutR, unsigned long uFrames, bool bLast) {
         unsigned long i;
-        unsigned long uBytes;
         const char* p;
         if (!bLast) {
-            uBytes = m_uBlock * sizeof(float);
+            unsigned long uBytes = m_uBlock * sizeof(float);
             for (i = 0; i < 16; ++i) {
                 p = (const char*)m_pCombCur[i] + uBytes;
                 if (p >= (const char*)m_pCombEnd[i]) p = (const char*)m_pCombStart[i];
-                PrefetchNext((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
+                PrefetchRing((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
             }
         }
-        CombFirst(pIn, uFrames, pOutL, 0);
-        CombFirst(pIn, uFrames, pOutR, 8);
+        CombFirst(uFrames, pIn, pOutL, 0);
+        CombFirst(uFrames, pIn, pOutR, 8);
         for (i = 1; i < 8; ++i) {
-            CombAdd(pIn, pOutL, uFrames, i);
-            CombAdd(pIn, pOutR, uFrames, i + 8);
+            CombAdd(pIn, uFrames, pOutL, i);
+            CombAdd(pIn, uFrames, pOutR, i + 8);
         }
         if (!bLast) {
-            uBytes = m_uBlock * 2 * sizeof(float);
+            unsigned long uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 8; ++i) {
                 p = (const char*)m_pAllPassCur[i] + uBytes;
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
-                PrefetchPass((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
+                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
             }
         }
         for (i = 0; i < 4; ++i) {
@@ -265,10 +241,7 @@ struct RampStereoLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uNumFrames;
         while (pBuf < pEnd) {
-            float f = *pBuf;
-            f *= fB0;
-            fMem *= fA1;
-            f = f + fMem;
+            float f = fB0 * *pBuf + fA1 * fMem;
             *pBuf++ = f;
             fMem = f;
         }
@@ -334,8 +307,7 @@ struct RampStereoDelayLine {
             if (p == pEnd) p = m_pStart;
             uDone += uRem;
             uRem = (unsigned long)(pEnd - p);
-            uBlock = uRem;
-            if (uRem >= uFrames - uDone) uBlock = uFrames - uDone;
+            uBlock = (uRem < uFrames - uDone) ? uRem : uFrames - uDone;
         }
         m_pCur = p;
     }
@@ -506,8 +478,7 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
     m_CutoffRamp.SetTarget(m_pParams->GetCutoff());
     float* pBufL = pBuffer->ppData[0];
     float* pBufR = pBuffer->ppData[1];
-    unsigned long uValid = pBuffer->uValidFrames;
-    unsigned long uFrames;
+    unsigned long uFrames = pBuffer->uValidFrames;
     int eResult = 0x2d;
     if (bEOF) {
         float fDecay = m_pParams->GetDecayTime();
@@ -517,22 +488,19 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
             m_uTailRemaining = (unsigned long)((fDelayA + fDelayB + fDecay) * m_uSampleRate);
             m_fPrevTailDecay = fDecay;
         }
-        unsigned long uTail = (m_uTailRemaining < pBuffer->uMaxFrames - uValid ? m_uTailRemaining : pBuffer->uMaxFrames - uValid);
-        memset(pBufL + uValid, 0, uTail * sizeof(float));
-        memset(pBufR + uValid, 0, uTail * sizeof(float));
-        uFrames = uValid + uTail;
+        unsigned long uTail = (m_uTailRemaining < pBuffer->uMaxFrames - uFrames ? m_uTailRemaining : pBuffer->uMaxFrames - uFrames);
+        memset(pBufL + uFrames, 0, uTail * sizeof(float));
+        memset(pBufR + uFrames, 0, uTail * sizeof(float));
+        uFrames += uTail;
         m_uTailRemaining -= uTail;
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
-     else {
-        uFrames = uValid;
-    }unsigned long uLeft = uFrames;
+    unsigned long uLeft = uFrames;
     if (uLeft != 0) {
         float fMonoGain = 0.35355338f;
         __m128 vMonoGain = _mm_load1_ps(&fMonoGain);
         do {
-            unsigned long n = uLeft;
-            if (n >= 32) n = 32;
+            unsigned long n = (uLeft < 32 ? uLeft : 32);
             uLeft -= n;
             m_pDelaysA[0].Process(pBufL, m_apBlocks[0], n);
             m_pDiffusers[0].Process(m_apBlocks[0], m_apBlocks[0], n);
@@ -542,8 +510,8 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
             m_pDelaysB[1].Process(m_apBlocks[2], m_apBlocks[3], n);
             {
                 float* pOut = m_apBlocks[1];
-                float* pL = m_apBlocks[1];
                 float* pR = m_apBlocks[3];
+                float* pL = m_apBlocks[1];
                 unsigned long i;
                 for (i = n >> 2; i != 0; --i) {
                     _mm_store_ps(pOut, _mm_mul_ps(_mm_add_ps(_mm_load_ps(pR), _mm_load_ps(pL)), vMonoGain));
@@ -577,9 +545,9 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
             unsigned long uVec = n >> 2;
             unsigned long uRest = n - uVec * 4;
             float* pLateL = m_apBlocks[3];
+            float* pEarlyR = m_apBlocks[2];
             float* pLateR = m_apBlocks[4];
             float* pEarlyL = m_apBlocks[0];
-            float* pEarlyR = m_apBlocks[2];
             __m128 vDry = _mm_load1_ps(&fDry);
             __m128 vWet = _mm_load1_ps(&fWet);
             __m128 vOutput = _mm_load1_ps(&fOutput);
@@ -598,7 +566,6 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
                 _mm_store_ps(pOutR, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(vCross, vR), _mm_mul_ps(vSame, vL)), _mm_mul_ps(_mm_load_ps(pEarlyR), vEarly)), vWet), _mm_mul_ps(_mm_load_ps(pOutR), vDry)), vOutput));
                 pOutR += 4; pEarlyR += 4;
             }
-            pBufR = pOutR;
             for (; uRest != 0; --uRest) {
                 float fL = *pLateL * fLate;
                 ++pLateL;
@@ -606,9 +573,10 @@ int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {
                 ++pLateR;
                 *pBufL = ((*pEarlyL * fEarly + (fR * fSame + fL * fCross)) * fWet + *pBufL * fDry) * fOutput;
                 ++pBufL; ++pEarlyL;
-                *pBufR = ((*pEarlyR * fEarly + (fL * fSame + fR * fCross)) * fWet + *pBufR * fDry) * fOutput;
-                ++pBufR; ++pEarlyR;
+                *pOutR = ((*pEarlyR * fEarly + (fL * fSame + fR * fCross)) * fWet + *pOutR * fDry) * fOutput;
+                ++pEarlyR; ++pOutR;
             }
+            pBufR = pOutR;
         } while (uLeft != 0);
     }
     pBuffer->uValidFrames = uFrames;

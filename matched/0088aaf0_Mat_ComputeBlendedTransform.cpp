@@ -1,6 +1,6 @@
-// STATUS: 94.4% Same length, frame and structure, 51 wrong rows. Left: operand order of three sums in the bone chain product, two in the last product, the first column of the first product.
+// STATUS: PARTIAL 95.7%, exact length (6499 bytes), 47 wrong rows, no filler. Left: operand order of three sums in the bone chain product, two in the last product, the first column of the first product.
 // DOES: [Animation] Computes the transform that lines up a target attachment site with a source site on the owner's pose, and sets it on the primary and secondary nodes.
-// NOTE: Found by search, not evidence of the original source: which element accessor (G, A, M, [][]) each operand uses, and FILLER in R4() (branches with identical arms, kept from the older version). They only steer registers and operand order. With one plain Resolve() for all handle look-ups everything but one instruction of the opening is right too (the second look-up of the first site takes its index from a register).
+// NOTE: Found by search, not evidence of the original source: which element accessor (G, A, M, [][], named rows) each operand uses. They only steer operand order.
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -48,43 +48,43 @@ __declspec(align(16)) struct Mat43 {
 __forceinline Mat43 Mul(const Mat43& a, const Mat43& b) {
   Mat43 r;
     { const float b0 = b.M(0)[0]; const float b1 = b.M(1)[0]; const float b2 = b.M(2)[0];
-    r.M(0).x = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).x = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).x = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).x = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
+    r.r[0][0] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][0] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][0] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[0] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
     }
     { const float b0 = b.M(0)[1]; const float b1 = b.M(1)[1]; const float b2 = b.M(2)[1];
-    r.M(0).y = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).y = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).y = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).y = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
+    r.r[0][1] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][1] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][1] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[1] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
     }
     { const float b0 = b.M(0)[2]; const float b1 = b.M(1)[2]; const float b2 = b.M(2)[2];
-    r.M(0).z = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).z = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).z = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).z = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
+    r.r[0][2] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][2] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][2] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[2] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
     }
   return r;
 }
 __forceinline void MulTo(Mat43& r, const Mat43& a, const Mat43& b) {
     { const float b0 = b.M(0)[0]; const float b1 = b.M(1)[0]; const float b2 = b.M(2)[0];
-    r.M(0).x = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).x = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).x = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).x = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
+    r.r[0][0] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][0] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][0] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[0] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
     }
     { const float b0 = b.M(0)[1]; const float b1 = b.M(1)[1]; const float b2 = b.M(2)[1];
-    r.M(0).y = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).y = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).y = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).y = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
+    r.r[0][1] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][1] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][1] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[1] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
     }
     { const float b0 = b.M(0)[2]; const float b1 = b.M(1)[2]; const float b2 = b.M(2)[2];
-    r.M(0).z = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
-    r.M(1).z = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
-    r.M(2).z = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
-    r.M(3).z = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
+    r.r[0][2] = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.r[1][2] = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.r[2][2] = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.t[2] = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
     }
 }
 __forceinline Mat43& Mat43::operator*=(const Mat43& b) {
@@ -104,56 +104,39 @@ __forceinline Mat43& Mat43::operator*=(const Mat43& b) {
     return *this;
 }
 __forceinline void Mul4T(Mat43& r, Mat43& a, const Mat43& b) {
+    Vec3& r0_ = r.r[0];
+    Vec3& r1_ = r.r[1];
+    Vec3& r2_ = r.r[2];
+    Vec3& r3_ = r.t;
   { Mat43 s(a);
     const Vec3& p = s.t;
     a.M(3)[0] = -p.x * s.r[0].x - p.y * s.r[0].y - p.z * s.r[0].z;
     a.M(3)[1] = -p.x * s.r[1].x - p.y * s.r[1].y - p.z * s.r[1].z;
     a.M(3)[2] = -p.x * s.r[2].x - p.y * s.r[2].y - p.z * s.r[2].z;
   }
-    r.r[0].x = a.A(0, 0) * b.G(0, 0) + a.A(1, 0) * b.G(1, 0) + a.A(2, 0) * b.G(2, 0);
-    r.r[1].x = a.A(0, 1) * b.G(0, 0) + a.A(1, 1) * b.G(1, 0) + a.A(2, 1) * b.G(2, 0);
-    r.r[2].x = a.A(0, 2) * b.G(0, 0) + a.A(1, 2) * b.G(1, 0) + a.A(2, 2) * b.G(2, 0);
-    r.t.x = a.A(3, 0) * b.G(0, 0) + a.A(3, 1) * b.G(1, 0) + a.A(3, 2) * b.G(2, 0) + b.G(3, 0);
-    r.r[0].y = a.A(0, 0) * b.G(0, 1) + a.A(1, 0) * b.G(1, 1) + a.A(2, 0) * b.G(2, 1);
-    r.r[1].y = a.A(0, 1) * b.G(0, 1) + a.A(1, 1) * b.G(1, 1) + a.A(2, 1) * b.G(2, 1);
-    r.r[2].y = a.A(0, 2) * b.G(0, 1) + a.A(1, 2) * b.G(1, 1) + a.A(2, 2) * b.G(2, 1);
-    r.t.y = a.A(3, 0) * b.G(0, 1) + a.A(3, 1) * b.G(1, 1) + a.A(3, 2) * b.G(2, 1) + b.G(3, 1);
-    r.r[0].z = a.A(0, 0) * b.G(0, 2) + a.A(1, 0) * b.G(1, 2) + a.A(2, 0) * b.G(2, 2);
-    r.r[1].z = a.A(0, 1) * b.G(0, 2) + a.A(1, 1) * b.G(1, 2) + a.A(2, 1) * b.G(2, 2);
-    r.r[2].z = a.A(0, 2) * b.G(0, 2) + a.A(1, 2) * b.G(1, 2) + a.A(2, 2) * b.G(2, 2);
-    r.t.z = a.A(3, 0) * b.G(0, 2) + a.A(3, 1) * b.G(1, 2) + a.A(3, 2) * b.G(2, 2) + b.G(3, 2);
+    r0_[0] = a.A(0, 0) * b.G(0, 0) + a.A(1, 0) * b.G(1, 0) + a.A(2, 0) * b.G(2, 0);
+    r1_[0] = a.A(0, 1) * b.G(0, 0) + a.A(1, 1) * b.G(1, 0) + a.A(2, 1) * b.G(2, 0);
+    r2_[0] = a.A(0, 2) * b.G(0, 0) + a.A(1, 2) * b.G(1, 0) + a.A(2, 2) * b.G(2, 0);
+    r3_[0] = a.A(3, 0) * b.G(0, 0) + a.A(3, 1) * b.G(1, 0) + a.A(3, 2) * b.G(2, 0) + b.G(3, 0);
+    r0_[1] = a.A(0, 0) * b.G(0, 1) + a.A(1, 0) * b.G(1, 1) + a.A(2, 0) * b.G(2, 1);
+    r1_[1] = a.A(0, 1) * b.G(0, 1) + a.A(1, 1) * b.G(1, 1) + a.A(2, 1) * b.G(2, 1);
+    r2_[1] = a.A(0, 2) * b.G(0, 1) + a.A(1, 2) * b.G(1, 1) + a.A(2, 2) * b.G(2, 1);
+    r3_[1] = a.A(3, 0) * b.G(0, 1) + a.A(3, 1) * b.G(1, 1) + a.A(3, 2) * b.G(2, 1) + b.G(3, 1);
+    r0_[2] = a.A(0, 0) * b.G(0, 2) + a.A(1, 0) * b.G(1, 2) + a.A(2, 0) * b.G(2, 2);
+    r1_[2] = a.A(0, 1) * b.G(0, 2) + a.A(1, 1) * b.G(1, 2) + a.A(2, 1) * b.G(2, 2);
+    r2_[2] = a.A(0, 2) * b.G(0, 2) + a.A(1, 2) * b.G(1, 2) + a.A(2, 2) * b.G(2, 2);
+    r3_[2] = a.A(3, 0) * b.G(0, 2) + a.A(3, 1) * b.G(1, 2) + a.A(3, 2) * b.G(2, 2) + b.G(3, 2);
 }
 __declspec(noalias) void Mat34_InvertRigid(Mat43* out, const Mat43* in);   // 0x4cdf60
 
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+__forceinline void* Resolve(volatile HandleEntry* p, const unsigned& h) {
+  void* o = p->obj; unsigned t = p->tag;
+  volatile HandleEntry e; e.obj = o; e.tag = t; unsigned hh = h;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = hh;
+  return (a == b) ? ((HandleEntry&)e).obj : 0;
 }
-__forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-__forceinline void* ResolveOut(HandleEntry* p, const unsigned& h, unsigned& hh) {
-  volatile HandleEntry* q = p; void* o = q->obj; unsigned t = q->tag; volatile HandleEntry e;
-  e.obj = o; hh = h; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh;
-  if (a == b) return e.obj; return 0; }
-__forceinline void* R4(unsigned ix, const unsigned& h) { volatile HandleEntry* q; if ((int)ix > 0) q = &g_HandleTable[ix & 0xffff]; else q = &g_HandleTable[ix & 0xffff]; volatile HandleEntry e; void* o = q->obj; unsigned t; volatile unsigned* p = &q->tag; t = *p; unsigned hh = h; e.obj = ((unsigned short)ix == (ix & 0xffff)) ? o : o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; void* r; if (a == b) r = e.obj; else r = 0; return r; }
 struct TypeNode { bool IsAncestorOf(TypeNode* other); };   // 0x488ca0
 extern TypeNode* g_01279334;
 extern TypeNode* g_01279328;
@@ -177,7 +160,7 @@ struct Site {
   Mat43* GetWorld(Mat43* out);                         // 0x528510
   Node* GetNode();                                     // 0x528970
 };
-struct SiteHandle { unsigned h; Site* Get(); Site* GetSlot(); };   // 0x6a4fd0, 0x7ab8f0
+struct SiteHandle { unsigned h; Site* Get(); Site* GetSlot(); __forceinline Site* Lookup() const; };   // 0x6a4fd0, 0x7ab8f0
 struct Owner {
   char pad_0[0x710];
   Vec3 pos;                                            // +0x710
@@ -206,20 +189,19 @@ struct TransformController {
   void Mat_ComputeBlendedTransform(Input* input);
 };
 
+__forceinline Site* SiteHandle::Lookup() const { return (Site*)Resolve(&g_HandleTable[h & 0xffff], h); }
 // FUNCTION: 0088aaf0
 void TransformController::Mat_ComputeBlendedTransform(Input* input)
 {
-  
-  Owner* owner = (Owner*)ResolveMid(&g_HandleTable[input->owner.h & 0xffff], input->owner.h);
-  Site* second = (Site*)ResolveMid(&g_HandleTable[input->second.h & 0xffff], input->second.h);
+  Owner* owner = (Owner*)Resolve(&g_HandleTable[input->owner.h & 0xffff], input->owner.h);
+  Site* second = (Site*)Resolve(&g_HandleTable[input->second.h & 0xffff], input->second.h);
   Site* source;
-  struct { unsigned v; } fh;
   Site* target;
-  if (((Site*)ResolveOut(&g_HandleTable[input->first.h & 0xffff], input->first.h, fh.v))->weight == 0.0f && second->weight == 1.0f) {
+  if (((Site*)Resolve(&g_HandleTable[input->first.h & 0xffff], input->first.h))->weight == 0.0f && second->weight == 1.0f) {
     source = input->second.GetSlot();
     target = (owner->alternate ? &altA : &siteA)->Get();
   } else {
-    source = (Site*)R4(fh.v, input->first.h);
+    source = input->first.Lookup();
     target = (owner->alternate ? &altB : &siteB)->Get();
   }
   if (!target || !source) return;
@@ -250,13 +232,13 @@ void TransformController::Mat_ComputeBlendedTransform(Input* input)
     if (!parent->type->IsAncestorOf(g_01279334)) break;
     if (parent->type->IsAncestorOf(g_01279328)) break;
     chain *= node->local;
-    node = (Node*)ResolvePre(&g_HandleTable[node->parent.h & 0xffff], node->parent.h);
+    node = (Node*)Resolve(&g_HandleTable[h->h & 0xffff], h->h);
     h = &node->parent;
-    parent = (Node*)ResolveMid(&g_HandleTable[h->h & 0xffff], h->h);
+    parent = (Node*)Resolve(&g_HandleTable[h->h & 0xffff], h->h);
   }
    Mul4T(result, chain, transform);
   }
-  
+
   if (firstNode) firstNode->SetMatrix(&result);
   if (secondNode) secondNode->SetMatrix(&result);
 }

@@ -5380,3 +5380,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - The min macro with the subtraction twice belongs after the header of the comb helper. In 009e7930 it works only in CombAdd, in CombFirst it makes 343 rows: test it per helper.
   - `cmp avail,left; cmovb left,avail`: `uRun = (uAvail < uLeft ? uAvail : uLeft);` (009fd1f0, second clamp of CombFirst). `movaps xmm0,xmm6; mulss xmm0,[p]` in the taps: coefficient first, `c[0] * *p[1]`.
   - `mov [uDone],0` after `test n,n`: uDone declared without a value and set in the ring's `if` after uBlock; in 009fd1f0 it needs the ring clamp as one ternary and the `c * *p` tap order as well.
+- 009fa290 46.1% to 84.0% (79 rows, 66 of them in the four low-pass loops); 0088aaf0 95.7% (47 rows, old filler gone); 004c4340 unchanged:
+  - Two registers for the comb run length: the min macro in both CombFirst and CombAdd (009fa290). Loop pointer bias `lea edi,[ecx+0xb4]` instead of +0x74 or +0x174: run length written as `m_pCombEnd[c] - m_pCombCur[c]`, header order in, fb, end, run, cur.
+  - pOutR kept in eax through the SSE and scalar loops: the scalar loop also works on pOutR, `pBufR = pOutR` comes after it (76 to 30 rows in the mix). uValid and uFrames in one slot: a single variable, `uFrames += uTail`. Mono sum loads right before left: declare the pointers out, right, left (009fa290).
+  - Handle load reused from a register in a second look-up (`mov eax,esi`): no volatile read of the entry in between, and the second look-up as an inline member of the handle (0088aaf0).
+  - cl 2005: `int j;` at the top of the function shifts later symbol numbers by -1, one used named reference in an inline helper by +2 (004c4340).
