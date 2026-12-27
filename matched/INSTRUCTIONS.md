@@ -5562,3 +5562,17 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Component against name in the wrong order: `setSub4` with some components as `.x` and some as `(i)` changes the temp counts (00c19c40).
   - Frame too large: a value reused with a new meaning must be a second variable. Exit copies with the innermost block first: `for(;;)` with `break` instead of `goto`. Extra `fstp`/`fld` pair: the local should be `const` (00bf06c0).
   - Method: compile all spellings of one helper and look only at rows gone and new; rebase the number model on the trace of the best version.
+
+## LESSONS FROM CONTRIBUTOR PRs #2757-#2760 (Dec 27, 2026; BumJamas2)
+- Findings can help only together: case 15 as `for(;;)` and the `goto` of case 17 each made the rows worse, together 800 became 700 (00c02460).
+- Type fetch before the advance: `const SchemaTypeEnum next = hkGetSchemaType(p); schemas += N; if (next.m_v != N) ...`. Scalars by `const hkReal&` help for setMul4 and setMulF there, but the right set differs per sister (00c02460, 00bf6bb0).
+- `cmp byte [eax],N` comes only when the type goes straight into an int; each site then gets its own temporary and the frame grows (00c02460).
+- A parameter by `const float&` instead of by value delays the member load to the place where it is used (007c1570).
+- `cvtss2sd xmm,[slot]` on float outputs right after a call: the body of the called function was visible in the original source file (007b6a20).
+- Any form that puts `node = 0` before the loop guard lets cl use that zero register in `cmp [mem],edx`, which swaps registers in the whole function (004fe1f0).
+- cl counts slot references before it merges equal tails: the same call written in each arm instead of once behind them gives the shared argument slot more references and moves it (0082d860).
+- One used `const float& b = left.m[0][1];` took a matrix product from 140 to 105 wrong rows (0082d860).
+- The loop test form (`k < 3`, `3 > k`, `k != 3`) renumbers the address temporaries and can swap x87 operand pairs anywhere, also behind the loop (00bef750).
+- When a function is already close, its compare directions are usually right: 1,023 combinations of flips all made 00875820 worse.
+- `b == a` in a 64-bit handle compare swaps the operands of both `cmp` (008f4c90).
+- cl's own list of stack slots: `cl2005.py <src> -o x.obj -- /O2 ... /FAs /Fa<path>.cod` prints every local and `$T` temporary with its offset.
