@@ -1,0 +1,1 @@
+008201b0	91.2	1500	120	default	unchanged: push edi after the Max guard; ~120 variants: static const/assign/by-value Max, ctor body, free/nested/!= operator==, named dest/max refs at 4 places and through later uses (dest ref puts push right but lea edi lands in the guard block and x is read via [edi], 603 B), Lookup/evading wrappers, function-scope static in vf32 at 5 places

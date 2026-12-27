@@ -1,6 +1,7 @@
-// STATUS: 96.8% left: x87 operand order of one product in each cross product and of one in mul4; depends on the number of local symbols
+// STATUS: 99.2% left: x87 operand order of one product (a.x*b.y) in the second cross product
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Convex hull helper: computes the point where three planes meet and stores it with the three plane numbers, the first two sorted; returns 1 when the planes have no single common point.
+// NAME: hkpPlaneEquationUtil::findTriPlaneIntersectionPoint
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -61,22 +62,33 @@ __forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const h
   t(2) = r(0,2) * v0 + r(1,2) * v1 + r(2,2) * v2;
   t(3) = 0;
 }
-struct VertArray { hkVector4* m_data; int m_size; int m_capacity; __forceinline hkVector4& operator[](int i) { return m_data[i]; } __forceinline const hkVector4& operator[](int i) const { return m_data[i]; } };
-__forceinline void cross(hkVector4& d, const VertArray& planes, int i, int j) { d.setCross(planes[i], planes[j]); }
+
+template<class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+  __forceinline T& operator[](int i) { return m_data[i]; } __forceinline const T& operator[](int i) const { return m_data[i]; } };
 template<class T> __forceinline void hkSwap(T& a, T& b) { T t = a; a = b; b = t; }
-struct PlaneVertex { hkVector4 m_pos; int m_planes[3]; __forceinline void sort() { if (m_planes[0] > m_planes[1]) hkSwap(m_planes[0], m_planes[1]); } };
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct IntersectionPoint { hkVector4 m_location; int m_planeA; int m_planeB; int m_planeC;
+  __forceinline void sort() { if (m_planeA > m_planeB) hkSwap(m_planeA, m_planeB); } };
 // FUNCTION: 00b28f10
-int Geom_RayTriangleIntersect(const VertArray& planes, int ia, int ib, int ic, PlaneVertex& out)
+hkResult Geom_RayTriangleIntersect(const hkArray<hkVector4>& planeEquations, int planeAIndex, int planeBIndex, int planeCIndex, IntersectionPoint& intersectionPointOut)
 {
-  const int idx[3] = { ia, ib, ic };
-  hkVector4 r_[3]; hkMatrix3& r = *(hkMatrix3*)r_;
-  { hkVector4& d = r.getColumn(0); d.setCross(planes[ib], planes[ic]); }
-  { hkVector4& d = r.getColumn(1); d.setCross(planes[ic], planes[ia]); }
-  cross(r.getColumn(2), planes, ia, ib);
-  hkReal det = planes[ia].dot3(r.getColumn(0));
-  if (hkMath::fabs(det) < 1.1920929e-07f) return 1;
-  hkVector4 d; d(0) = -planes[ia](3); d(1) = -planes[ib](3); d(2) = -planes[ic](3);
-  hkReal inv = 1.0f / det; out.m_pos._setMul3(r, d); out.m_pos.mul4(inv); out.m_planes[0] = ia; out.m_planes[1] = ib; out.m_planes[2] = ic;
-  out.sort();
-  return 0;
+  hkMatrix3 m;
+  m.getColumn(0).setCross(planeEquations[planeBIndex], planeEquations[planeCIndex]);
+  m.getColumn(1).setCross(planeEquations[planeCIndex], planeEquations[planeAIndex]);
+  m.getColumn(2).setCross(planeEquations[planeAIndex], planeEquations[planeBIndex]);
+  hkReal determinant = planeEquations[planeAIndex].dot3(m.getColumn(0));
+  hkReal absDet = hkMath::fabs(determinant);
+  if (absDet < 1.1920929e-07f) return HK_FAILURE;
+  hkVector4 d;
+  d(0) = -planeEquations[planeAIndex](3);
+  d(1) = -planeEquations[planeBIndex](3);
+  d(2) = -planeEquations[planeCIndex](3);
+  hkReal inv = 1.0f / determinant;
+  intersectionPointOut.m_location._setMul3(m, d);
+  intersectionPointOut.m_location.mul4(inv);
+  intersectionPointOut.m_planeA = planeAIndex;
+  intersectionPointOut.m_planeB = planeBIndex;
+  intersectionPointOut.m_planeC = planeCIndex;
+  intersectionPointOut.sort();
+  return HK_SUCCESS;
 }
