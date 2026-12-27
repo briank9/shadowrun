@@ -5462,3 +5462,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Only the x row of an add or subtract has its operands swapped: x through `(0)` and the other components by name in the helper (00c1f810).
   - Order of the `xor` and stores before a loop: compiler-made loop counters are set in the order of their last use in the code, latest first; a counter variable of your own is set before the count test (00507d60).
   - `fld [w.imp]; fmul [w.inv]` in the n loop: `const hkReal* inv = w.m_maxImpulseInv; f = w.m_fwdImpulse * inv[0];` (00c1f810).
+- MATCH 0088aaf0 Mat_ComputeBlendedTransform (6,499 bytes, no filler); 004c4340 and 00b13700 unchanged, but with exact number targets in hard_fin121/notes.md:
+  - Sums or products flipped in only some copies of an inlined product: one plain, uniform product everywhere, then shift the numbers. Each used, named reference in the main function moves later numbers by +1, an extra inline level (`MulBy(a,b){ a *= b; }`) moves them further (0088aaf0).
+  - Normalise sums in the wrong order: `Quat r0 = Normalized(d0); o0 = r0;` (004c4340).
+  - `fld [n.z]; fld [a.x]; fmulp` instead of `fld [a.x]; fmul [n.z]`: the larger key is loaded first, and a component read through a temp has its own threshold: trace each component separately (00b13700).
+  - All later regions break when a function is split into an inline helper: that can still be the right structure. Check the traced numbers before dropping it (00b13700).
