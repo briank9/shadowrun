@@ -5620,3 +5620,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `call _CIsqrt` in the exe: `hkReal(::sqrt(double(x)))`; `::sqrt(float)` picks the float overload (00c11850 only).
   - Two operands swapped in an inlined transform: bind the parent as `const T&` instead of a pointer, and the other local as a pointer (00b44e90).
   - A `const unsigned short&` parameter delays the load: `mov cx,[mem]` instead of `movzx` (00b99f33).
+- PRs #2765, #2766 (BumJamas2): 00a102a0 93.1%, 00a0fde0 79.9% (approved RoundSub), 00979dd0 98.1%, 00a11a50 and four others unchanged:
+  - Exact length first: find the first place where the length differs. In 00a102a0 two places (+4 and -1 bytes) were worth 18 points.
+  - cl 13.10: the operand order in the inlined filters follows the number of named locals of the outer function, in steps of 8 (00a102a0, 00a0fde0).
+  - `mulss reg,[mem]` instead of a reload: `float g = ramp.Tick(); *p++ = g * (s * e);` (00a102a0).
+  - Two bool locals that share a dword with another local: one `struct { bool pos, angles; }` moves them out; type, order and scope do not (00979dd0).
+  - A value that lives in an argument slot may be the function's own parameter, assigned again (00969950, case 9).
