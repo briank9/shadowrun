@@ -5529,3 +5529,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `lea edx,[index+base]` for `&array[i]`: the array pointer in a local first, `const Matrix* world = skeleton->world;` (0096c5f0).
   - An index sum `[ebx+ecx+4]` in the wrong order can depend on the number of late temporaries: writing to memory and reading back adds many without new names. The shifts add up: measure each one and combine (009e99e0).
   - A cost function that masks `[esp+N]` hides which element is loaded: always count with slots, too (0096c5f0).
+- 00b1cd70 98.3% (from 57.8%: two real logic errors), 00c1f810 99.7%, 00bf3cb0 unchanged (hard_fin131):
+  - check.py and insndiff.py do NOT show jumps that go to a different place, and such a jump can hide a wrong block structure. Run `python3 -I matched/scratch/jumps.py <address>` on every unfinished function first (also works when the lengths differ).
+  - `jne` past a later block: that block belongs inside the `if`. Second half of a condition jumps away while the first half jumps into the body: `a != b || c == 0` (00b1cd70).
+  - Two operands swapped in only one component of a vector helper: their symbol numbers lie on both sides of a step of 2048. Shift the count of symbols before it, do not rewrite the helper (00c1f810).
+  - The shifts of single options nearly add up: measure each once, search combinations offline, compile only the best 32 (00c1f810).
+  - A hole in the frame that nothing uses: a local whose references were all removed after cl counted them; `limit <= used ? 0 : limit - used` leaves such a slot, `limit > used ? limit - used : 0` does not (00b1cd70).

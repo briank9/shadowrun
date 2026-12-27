@@ -1,4 +1,4 @@
-// STATUS: 99.4% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 14 of 1735 rows differ (7 swapped pairs), all of them operand orders of x87 loads
+// STATUS: 99.7% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 10 of 1735 rows differ (5 swapped pairs), all of them operand orders of x87 loads
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Applies the friction of the two axles of a vehicle: forward and side impulses, friction circle, slip and skid values
@@ -27,7 +27,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void setMul4(const hkSimdReal& s, const hkVector4& b) { const hkReal r = hkReal(s); x = r * b.x; y = r * b.y; z = r * b.z; w = r * b.w; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a(0); y *= a(1); z *= a(2); w *= a(3); }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
     __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
@@ -46,7 +46,7 @@ struct hkMatrix3 {
 
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
 {
-    const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& t = *this; t(0) = r(0, 0) * v0 + r(0, 1) * v1 + r(0, 2) * v2; t(1) = r(1, 0) * v0 + r(1, 1) * v1 + r(1, 2) * v2; t(2) = r(2, 0) * v0 + r(2, 1) * v1 + r(2, 2) * v2; t(3) = 0.0f;
+    const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& t = *this; t(0) = r.m_col0(0) * v0 + r.m_col1(0) * v1 + r.m_col2(0) * v2; t(1) = r.m_col0(1) * v0 + r.m_col1(1) * v1 + r.m_col2(1) * v2; t(2) = r.m_col0(2) * v0 + r.m_col1(2) * v1 + r.m_col2(2) * v2; t(3) = 0.0f;
 }
 
 namespace hkMath {
@@ -173,7 +173,7 @@ struct hk1Lin2AngJacobian {
     __forceinline hkSimdReal getRelativeVelocity(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
     {
         hkVector4 d; d.setSub4(a.m_linearVel, b.m_linearVel);
-        hkVector4 t1; t1.setMul4(a.m_angularVel, m_angular[0]);
+        hkVector4 t1; t1.setMul4(m_angular[0], a.m_angularVel);
         hkVector4 t2; t2.setMul4(m_angular[1], b.m_angularVel);
         d.mul4(m_linear0);
         t1.add4(t2);
