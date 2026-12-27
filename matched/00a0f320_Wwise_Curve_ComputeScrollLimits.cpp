@@ -1,4 +1,4 @@
-// STATUS: 60.3% (open: the float to int rounding, see NOTE, and the scheduling around it)
+// STATUS: 73.7% with the approved Wwise rounding helper (docs/INLINE_ASM.md), no filler; left: 797 of 799 bytes; the order of loads around the frequency clamp and the envelope
 // DOES: [Audio] Tone generator with a linear frequency sweep and an envelope: reads the random offsets and the gain from the parameter node, sets up the gain ramp, clamps start and stop frequency, then renders the samples from a 512 entry wave table.
 // FUNCTION: 00a0f320
 // COMPILER: 1310
@@ -6,8 +6,28 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// NOTE: the original rounds with fistp, which cl 13.10 with /arch:SSE only emits from inline assembly; the helper below uses the magic number addition with the same rounding (nearest) instead.
-static __forceinline int RoundSub(float f) { union { double f; int i; } u; u.f = (double)(f - 0.5f) + 6755399441055744.0; return u.i; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 struct IToneGenParams {
     virtual void v0() = 0;
@@ -103,7 +123,7 @@ void ToneGen::ProcessSweep(float* out_pBuf, unsigned int in_uFrames) {
         m_uTableIdx &= 0x1ff;
 
         if (m_uEnvCur >= m_uEnvDur[m_uEnvStage]) {
-            m_uEnvStage++; m_uEnvCur = 0;
+            m_uEnvCur = 0; m_uEnvStage++;
         }
         m_fEnvGain += m_fEnvInc[m_uEnvStage];
         m_uEnvCur++;

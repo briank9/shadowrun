@@ -1,13 +1,33 @@
-// STATUS: 31.4% (the rest: float to int rounding, see NOTE, and the registers that depend on it)
-// NOTE: the original rounds the phase step on the x87 stack with inline assembly (fld, fsub, fistp dword); /d2QIfist rounds with fistp qword, also in the ramp length, where the original calls the float to int function.
+// STATUS: 57.3% with the approved Wwise rounding helper (docs/INLINE_ASM.md), no filler; left: 877 of 879 bytes; registers and order around the sweep and the envelope
 // DOES: [Audio] Tone generator, frequency sweep: reads a wave table with a phase step that moves from the start to the stop frequency, applies the envelope and the ramped gain, and writes the samples.
 // FUNCTION: 00a0f640
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE /d2QIfist
+// FLAGS: /O2 /Gy /arch:SSE
 
 #include <math.h>
 
-static __forceinline int Floor(float x) { int i; i = (int)(x - 0.5f); return i; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 struct IToneGenParams {
     virtual void v0();
@@ -118,7 +138,7 @@ void CAkToneGen::ProcessSweep(float* out_pfBuf, unsigned long in_uNumFrames) {
         }
         float fInc = (fFreq * 512.0f) / (float)m_uSampleRate;
         m_fPhaseInc = fInc;
-        unsigned long iStep = Floor(m_fPhaseInc);
+        unsigned long iStep = RoundSub(m_fPhaseInc);
 
         unsigned long uIdx = m_uTableIdx;
         float* pTbl = m_pWaveTable;

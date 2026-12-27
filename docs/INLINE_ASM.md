@@ -6,7 +6,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
-| Wwise float to int rounding (`RoundSub`) | 14 listed below, plus 4 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
+| Wwise float to int rounding (`RoundSub`) | 14 listed below, plus 7 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
 Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -178,4 +178,4 @@ static __forceinline int RoundSub(float r)
 | 00a0f070 | `Wwise::ToneSource::SineFixed` | 674 | [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp. |
 | 00a11240 | `Wwise_FUN_00a11240` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
 
-Also allowed since 2026-12-27, not finished yet: 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). Each one moves into the table above when it matches.
+Also allowed since 2026-12-27, not finished yet: 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). The same goes for 00a0f320, 00a0f640 and 00a0f9b0. Each one moves into the table above when it matches. All of them stay in the hard queue, in case somebody finds a form in pure C++.

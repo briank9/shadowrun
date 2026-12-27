@@ -17,7 +17,7 @@ os.chdir(ROOT)
 HARD = 'matched/batches/hard.tsv'
 BLOCKED = re.compile(r'hkToIntFast|inline[- ]asm|float to int rounding', re.I)
 # Wwise functions that round with the RoundSub block of asmrule.py; the maintainer allowed it for them on 2026-12-27 (docs/INLINE_ASM.md)
-ROUNDSUB = {'00a0f070', '00a115b0', '00a102a0', '00a0fde0', '00a11a50'}
+ROUNDSUB = {'00a0f070', '00a115b0', '00a102a0', '00a0fde0', '00a11a50', '00a0f320', '00a0f640', '00a0f9b0'}
 
 def rows(p):
     with open(p, errors='replace', newline='') as f:
