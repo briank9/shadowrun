@@ -357,13 +357,14 @@ def targets():
             p = l.split('\t')
             if len(p) > 1: C.setdefault(p[1], []).append(p[0])
     skip = os.path.join(OUT, 'skip.txt'); no = set(re.findall(r'\b[0-9a-f]{8}\b', open(skip).read())) if os.path.exists(skip) else set()
-    out = []; seen = set()
-    for r in csv.DictReader(open(os.path.join(ROOT, 'matched', 'status.tsv'), errors='replace'), delimiter='\t'):
+    out = []; R = list(csv.DictReader(open(os.path.join(ROOT, 'matched', 'status.tsv'), errors='replace'), delimiter='\t'))
+    seen = {r['address'] for r in R if r['score'] == '100.0'}               # another file for the address matches already
+    for r in R:
         a = r['address']; f = os.path.join(ROOT, r['file'])
         if r['score'] == '100.0' or a in no or not os.path.exists(f): continue
         t = open(f, errors='replace').read(); B = C.get(a, [])
         m = re.search(r'// STATUS:\s*(.*)', t); s = float(r['score'] or 0); n = int(r['bytes'] or 0)
-        if m and m[1].startswith('MATCH') or asmrule.kind(t) or n < 40 or s < 50 or a in seen or any(b in held for b in B) or B and last.get(B[-1]) not in (None, '', ours, 'briank10'): continue
+        if m and m[1].startswith('MATCH') or 'OLD VERSION' in t[:300] or asmrule.kind(t) or n < 40 or s < 50 or a in seen or any(b in held for b in B) or B and last.get(B[-1]) not in (None, '', ours, 'briank10'): continue
         q = re.search(r'(\d+(?:\.\d+)?)%', m[1]) if m else None
         seen.add(a); out.append((n * (100 - max(s, float(q[1]) if q else 0)) / 100, int(a, 16), f, s, n))
     return sorted(out)
