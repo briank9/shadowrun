@@ -33,6 +33,12 @@ public:
     virtual hkBool CastRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const = 0;
 
     // The memory functions of all shapes.
+    static void* operator new(unsigned int size)
+    {
+        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
+        object->SetMemorySize(size);
+        return object;
+    }
     // INLINE: 00618000 ??2hkShape@@SAPAXIPAX@Z
     static void* operator new(unsigned int, void* place) { return place; }
     // INLINE: 00618010 ??3hkShape@@SAXPAX0@Z
@@ -110,6 +116,8 @@ struct hkCollidable : public hkCdBody
     int GetType() const { return m_broadPhaseHandle.m_type; }
     // INLINE: 00614eb0 ?GetQualityType@hkCollidable@@QBEHXZ
     int GetQualityType() const { return m_broadPhaseHandle.m_qualityType; }
+    // INLINE: 0061c760 ?SetQualityType@hkCollidable@@QAEXG@Z
+    void SetQualityType(unsigned short type) { m_broadPhaseHandle.m_qualityType = type; }
     // INLINE: 0060b5e0 ?GetCollisionFilterInfo@hkCollidable@@QBEIXZ
     unsigned GetCollisionFilterInfo() const { return m_broadPhaseHandle.m_collisionFilterInfo; }
     // INLINE: 006125a0 ?SetCollisionFilterInfo@hkCollidable@@QAEXI@Z

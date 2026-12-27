@@ -61,6 +61,7 @@ public:
     ObjectList<Adept::Entity>& GetUpdateAfterStep() { return m_updateAfterStep; }
 
     hkWorld* GetHavokWorld() const { return m_hkWorld; }
+    // INLINE: 0061c920 ?GetLock@World@Havok@@QAEAAVMultiReadLock@@XZ
     MultiReadLock& GetLock() { return m_lock; }
 
     static Adept::EntityClassData* s_class;                            // 0x01279f3c

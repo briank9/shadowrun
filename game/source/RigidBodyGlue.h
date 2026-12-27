@@ -101,6 +101,7 @@ public:
     virtual void OnContactRemoved(hkContactPointRemovedEvent& event);  // 0x0062e7d0
     virtual void OnContactsProcessed(hkContactProcessEvent& event);    // 0x0062e830
 };
+extern CollisionListener* g_collisionListener;                          // 0x01279f4c  one for all bodies
 
 class ActivationListener : public hkEntityActivationListener
 {

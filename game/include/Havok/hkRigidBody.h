@@ -10,7 +10,7 @@ class hkRigidBodyCinfo
 {
 public:
     enum MotionType { kMotionDynamic = 1, kMotionKeyframed = 6, kMotionFixed = 7 };   // keyframed: the game moves the body; the names are a guess
-    enum QualityType { kQualityFixed = 1 };                            // see Havok_QualityTypeToName
+    enum QualityType { kQualityFixed = 1, kQualityKeyframed = 2, kQualityMoving = 4 };   // see Havok_QualityTypeToName
 
     hkRigidBodyCinfo();                                                // 0x00ac2090
 
@@ -51,6 +51,7 @@ public:
     void SetPosition(const hkVector4& position);                       // 0x00ab3530
     void SetRotation(const hkQuaternion& rotation);                    // 0x00ab3560
     void SetTransform(const hkTransform& transform);                   // 0x00ab35c0
+    void SetInverseInertiaLocal(const hkMatrix3& inverse);             // 0x00ab2770
     void GetCinfo(hkRigidBodyCinfo& info) const;                       // 0x00ab3270
     void SetMotionType(hkRigidBodyCinfo::MotionType type, hkWorld::Activation activation, int filterUpdate);   // 0x00ab2c00
 

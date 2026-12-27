@@ -34,6 +34,7 @@ class hkCdPointCollector
 {
 public:
     hkCdPointCollector() { Reset(); }
+    // INLINE: 0061c7b0 ??1hkCdPointCollector@@UAE@XZ
     virtual ~hkCdPointCollector() {}
     virtual void AddCdPoint(const hkRootCdPoint& point) = 0;           // the argument is a guess
     void Reset() { m_earlyOutDistance = hkMaxReal; }
@@ -66,4 +67,34 @@ protected:
     enum { kMemoryList = 12 };                                         // for blocks of 321 to 512 bytes
 
     hkInplaceArray<hkRootCdPoint, 8> m_hits;                           // +0x10
+};
+
+// Keeps only the nearest point.
+// INLINE: 0061da10 ??_GhkClosestCdPointCollector@@UAEPAXI@Z
+class hkClosestCdPointCollector : public hkCdPointCollector
+{
+public:
+    // INLINE: 0061d9a0 ??0hkClosestCdPointCollector@@QAE@XZ
+    hkClosestCdPointCollector() { Reset(); }
+    virtual ~hkClosestCdPointCollector() {}
+    virtual void AddCdPoint(const hkRootCdPoint& point);               // 0x00a6e3d0
+    // INLINE: 0061c790 ?Reset@hkClosestCdPointCollector@@QAEXXZ
+    void Reset()
+    {
+        m_hit.m_collidableA = 0;
+        m_hit.m_normal.w = hkMaxReal;
+        hkCdPointCollector::Reset();
+    }
+    // INLINE: 0061c7c0 ?HasHit@hkClosestCdPointCollector@@QBE?AVhkBool@@XZ
+    hkBool HasHit() const { return m_hit.m_collidableA != 0; }
+    // INLINE: 0061c7d0 ?GetHit@hkClosestCdPointCollector@@QBEABUhkRootCdPoint@@XZ
+    const hkRootCdPoint& GetHit() const { return m_hit; }
+
+    // INLINE: 0061d9d0 ??3hkClosestCdPointCollector@@SAXPAX@Z
+    static void operator delete(void* block) { hkThreadMemory::GetInstance().FreeChunkOfList(block, kMemoryList); }
+
+private:
+    enum { kMemoryList = 5 };                                          // for blocks of 49 to 64 bytes
+
+    hkRootCdPoint m_hit;                                               // +0x10
 };

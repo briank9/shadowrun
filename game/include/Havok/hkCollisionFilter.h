@@ -126,6 +126,10 @@ public:
     static unsigned GetLayer(unsigned filterInfo) { return filterInfo & 0x1f; }
     // INLINE: 00612630 ?GetSystemGroup@hkGroupFilter@@SAII@Z
     static unsigned GetSystemGroup(unsigned filterInfo) { return filterInfo >> 16; }
+    static unsigned MakeFilterInfo(unsigned layer, unsigned systemGroup, unsigned part, unsigned ignoredPart)
+    {
+        return (((((systemGroup << 6) | ignoredPart) << 5) | part) << 5) | layer;
+    }
     // INLINE: 0060b7c0 ?IsCollisionEnabled@hkGroupFilter@@QBE?AVhkBool@@II@Z
     __forceinline hkBool IsCollisionEnabled(unsigned infoA, unsigned infoB) const
     {

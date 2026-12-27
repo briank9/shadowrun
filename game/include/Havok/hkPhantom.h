@@ -44,6 +44,18 @@ private:
     char   m_unknown90[0x10];                                          // +0x90
 };
 
+// Notices what touches a shape, and keeps what it has found out about each pair for the next time.
+class hkCachingShapePhantom : public hkPhantom
+{
+public:
+    hkCachingShapePhantom(const hkShape* shape, const hkTransform& transform, unsigned filterInfo);   // 0x00abec80
+    virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06();
+    virtual void Vf07(); virtual void Vf08(); virtual void Vf09();
+
+private:
+    char m_unknown70[0xd0];                                            // +0x70
+};
+
 // Notices what touches a shape.
 class hkSimpleShapePhantom : public hkPhantom
 {

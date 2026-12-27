@@ -68,6 +68,15 @@ struct Vec3
 
 inline Vec3 operator*(const Vec3& v, float factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
 
+// t: 0 for a, 1 for b.
+inline void Interpolate(Vec3& out, const Vec3& a, const Vec3& b, float t)
+{
+    float s = g_one - t;
+    out.x = a.x * s + b.x * t;
+    out.y = a.y * s + b.y * t;
+    out.z = a.z * s + b.z * t;
+}
+
 struct Matrix4x3;
 
 struct __declspec(align(16)) Quaternion

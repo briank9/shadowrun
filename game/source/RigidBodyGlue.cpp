@@ -15,8 +15,8 @@
 
 namespace Havok
 {
+CollisionListener*         g_collisionListener;
 ClassData*                 RigidBodyGlue::s_class;
-static CollisionListener*  s_collisionListener;                        // 0x01279f4c  one for all bodies
 static ActivationListener* s_activationListener;                       // 0x01279f50
 
 static const unsigned short s_versions[] = { 0, 2, 3, 4 };             // 0x00f3096c
@@ -26,8 +26,8 @@ void RigidBodyGlue::UnregisterClass()
 {
     delete s_activationListener;
     s_activationListener = 0;
-    delete s_collisionListener;
-    s_collisionListener = 0;
+    delete g_collisionListener;
+    g_collisionListener = 0;
     delete s_class;
     s_class = 0;
 }
@@ -66,7 +66,7 @@ void RigidBodyGlue::RemoveFromWorld(World* world, Collidable* object)
     hkRigidBody* body = GetBody();
     if (WantsContacts())
     {
-        body->RemoveCollisionListener(s_collisionListener);
+        body->RemoveCollisionListener(g_collisionListener);
         body->RemoveActivationListener(s_activationListener);
     }
     world->GetHavokWorld()->RemoveEntity(body);
@@ -469,7 +469,7 @@ void* RigidBodyGlue::Create(HandlePool pool) { return new (pool) RigidBodyGlue(s
 void RigidBodyGlue::RegisterClass()
 {
     s_class = new NodeClassData(L"Havok::RigidBodyGlue", Glue::s_class, kClassGroupHavok, 25, 4, s_versions, Create);
-    s_collisionListener = new CollisionListener;
+    g_collisionListener = new CollisionListener;
     s_activationListener = new ActivationListener;
 }
 }

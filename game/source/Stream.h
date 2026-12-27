@@ -17,6 +17,20 @@ public:
     // Both return the stream.
     virtual Stream* ReadBytes(void* data, int size) = 0;
     virtual Stream* WriteBytes(const void* data, int size) = 0;
+
+    // For a file that is in memory as a whole.
+    const char* GetCurrent() const { return m_current; }
+    void Skip(int size)
+    {
+        m_current += size;
+        if (m_current > m_furthest)
+            m_furthest = m_current;
+    }
+
+private:
+    int   m_unknown04[3];                                              // +0x04
+    char* m_current;                                                   // +0x10
+    char* m_furthest;                                                  // +0x14
 };
 
 // The exe has two sets of these, one that calls the stream and one around it. Which copy belongs to which type of four
@@ -58,6 +72,8 @@ inline Stream* WriteValue(Stream* stream, const MaterialId& value) { return stre
 // A list: first the number of its entries, then the entries.
 Stream* ReadValue(Stream* stream, Array<ResourceId>& value);           // 0x004e6750
 Stream* WriteValue(Stream* stream, const Array<ResourceId>& value);    // 0x004e7530
+Stream* ReadValue(Stream* stream, Array<int>& value);                  // 0x004b8a10
+Stream* WriteValue(Stream* stream, const Array<int>& value);           // 0x004b8ad0
 
 // INLINE: 0060eb30 ??$Read@I@IO@@YAPAVStream@0@PAV10@AAI@Z
 // INLINE: 0060eb70 ??$Read@UBox@@@IO@@YAPAVStream@0@PAV10@AAUBox@@@Z

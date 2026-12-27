@@ -85,6 +85,7 @@ public:
     hkBool RemoveEntity(hkEntity* entity);                             // 0x00aa48d0
     // Asks the collision filter again about everything near the body.
     void UpdateCollisionFilterOnEntity(hkEntity* entity, int fullCheck, int includeShapes);   // 0x00aa6d70  what the numbers say is a guess
+    void UpdateCollisionFilterOnPhantom(hkPhantom* phantom, int fullCheck);   // 0x00aa6b30
     void AddPhantom(hkPhantom* phantom);                               // 0x00aa5950
     void RemovePhantom(hkPhantom* phantom);                            // 0x00aa4990
 

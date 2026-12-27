@@ -19,7 +19,7 @@ public:
     virtual Stream* WriteBytes(const void* data, int size);               // 0x0048fda0
 
 private:
-    int m_unknown04[7];                                                // +0x04
+    int m_unknown18[2];                                                // +0x18
     int m_unknown20[5];                                                // +0x20
     int m_package;                                                     // +0x34  the name is a guess
 };

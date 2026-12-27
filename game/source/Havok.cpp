@@ -7,6 +7,7 @@
 #include "CustomMemory.h"
 #include "GameAssert.h"
 #include "HKFootIKData.h"
+#include "RagDoll.h"
 #include "RigidBodyGlue.h"
 #include "SkeletonGlue.h"
 #include "HavokError.h"
@@ -19,16 +20,6 @@ extern "C" __declspec(dllimport) void  __stdcall InitializeCriticalSection(void*
 extern "C" __declspec(dllimport) void  __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void* __stdcall EncodePointer(void* pointer);
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* pointer);
-
-// The other classes that Havok.cpp registers. Only what is needed here, until they have headers of their own.
-namespace Havok
-{
-    struct RagDoll
-    {
-        static void RegisterClass();                                   // 0x00620610
-        static void UnregisterClass();                                 // 0x0061b200
-    };
-}
 
 extern void* g_physicsBlockHeap;                                       // 0x01279f30
 
@@ -401,19 +392,19 @@ void Convert(hkVector4& out, const Vec3& in)
 // FUNCTION: 0060a000 ?Convert@@YAXAAUQuaternion@@ABVhkQuaternion@@@Z
 void Convert(Quaternion& out, const hkQuaternion& in)
 {
-    out.x = in.x;
-    out.y = in.y;
-    out.z = in.z;
-    out.w = in.w;
+    out.x = in.m_vector.x;
+    out.y = in.m_vector.y;
+    out.z = in.m_vector.z;
+    out.w = in.m_vector.w;
 }
 
 // FUNCTION: 0060a020 ?Convert@@YAXAAVhkQuaternion@@ABUQuaternion@@@Z
 void Convert(hkQuaternion& out, const Quaternion& in)
 {
-    out.x = in.x;
-    out.y = in.y;
-    out.z = in.z;
-    out.w = in.w;
+    out.m_vector.x = in.x;
+    out.m_vector.y = in.y;
+    out.m_vector.z = in.z;
+    out.m_vector.w = in.w;
 }
 
 // FUNCTION: 0060a040 ?Convert@@YAXAAUBox@@ABVhkAabb@@@Z

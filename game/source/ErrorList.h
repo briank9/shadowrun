@@ -18,3 +18,6 @@ private:
     int                  m_count;                                      // +0x0c
     char                 m_unknown10[0x6608];                          // +0x10
 };
+
+// Adds a text to the list. The format is that of printf.
+void AddError(ErrorList* errors, const wchar_t* format, ...);          // 0x0048f100

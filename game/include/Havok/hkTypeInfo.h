@@ -31,6 +31,7 @@ class hkClass
 public:
     hkClass(const char* name, const hkClass* baseClass, int size, const hkClass** interfaces, int numInterfaces, const void* enums,
             int numEnums, const hkClassMember* members, int numMembers, const void* defaults);   // 0x00a4c270
+    const char* GetName() const;                                       // 0x00a4c2c0
 
 private:
     char m_unknown00[0x24];                                            // +0x00

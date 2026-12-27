@@ -25,6 +25,8 @@
 | `source/CollidableModel.cpp` | 9 (class `CollidableModel`: the settings of a kind of object with physics) | all match; left out: the empty 0x0061a870 |
 | `source/HKFootIKData.cpp` | 6 (class `HKFootIKData`: the settings for placing the feet of a character on the ground) | all match |
 | headers of these three | 24 more inline functions | all match |
+| `source/RagDoll.cpp` | 20 (class `RagDoll`: the physics of a character that falls: loading, bodies, impulses, joints, the filters of the bodies) | all match; not finished: 10 big functions are still to come, 6 match only with a trick (both listed at the top of the file); also left out: 0x0061bcd0, 0x0061cce0, and tiny functions that are copies of others or that nobody can place |
+| headers of `RagDoll.cpp` | 149 more inline functions, most of them Havok's (vectors, matrices, arrays, writing files, joints) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -55,4 +57,7 @@
 - When a call goes to a function that only jumps on, that function stands in a .cpp file, not in a header: cl would have inlined it (`Collidable::SaveNew`).
 - The `INLINE` lines of a template belong next to its `INSTANTIATE` line, not in the header of the template: otherwise they fail in every file that uses the template for another type.
 - A gap in the stack frame shows the alignment of a local: 8 for a `__int64`, 16 for a matrix.
+- A float member that is set in a loop may need a direct assignment: an inline `SetX(float)` makes a copy of the value, which moves a register far behind the loop (`RagDoll::SetJointStrength`).
+- Write `hkPropertyValue(x)` out in a call when the exe pushes both halves of the value; without it cl builds the value in memory first.
+- An array of 5 or more `char` in a local object makes cl put a check of the stack into the function.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

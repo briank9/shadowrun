@@ -6,6 +6,7 @@
 
 class hkCollisionListener;
 class hkEntityActivationListener;
+class hkWorld;
 
 struct hkPropertyValue
 {
@@ -38,7 +39,10 @@ struct hkProperty
 class hkWorldObject : public hkReferencedObject
 {
 public:
+    // INLINE: 0061c810 ?GetWorld@hkWorldObject@@QBEPAVhkWorld@@XZ
+    hkWorld* GetWorld() const { return m_world; }                      // 0 while the object is not in a world
     void RemoveReference();                                            // 0x00ac1820  does the same as the one of the base class
+    // INLINE: 0061c870 ?GetCollidable@hkWorldObject@@QBEABUhkCollidable@@XZ
     const hkCollidable& GetCollidable() const { return m_collidable; }
     // INLINE: 00612600 ?GetCollidable@hkWorldObject@@QAEAAUhkCollidable@@XZ
     hkCollidable& GetCollidable() { return m_collidable; }
@@ -65,11 +69,30 @@ public:
     }
 
 private:
-    void*               m_world;                                       // +0x08
+    hkWorld*            m_world;                                       // +0x08
     void*               m_userData;                                    // +0x0c
     hkCollidable        m_collidable;                                  // +0x10
     char                m_unknown30[0x1c];                             // +0x30
     hkArray<hkProperty> m_properties;                                  // +0x4c
+};
+
+// How a body reacts to contacts.
+class hkMaterial
+{
+public:
+    // INLINE: 0061c820 ?GetFriction@hkMaterial@@QBEMXZ
+    float GetFriction() const { return m_friction; }
+    // INLINE: 0061c840 ?SetFriction@hkMaterial@@QAEXM@Z
+    void SetFriction(float friction) { m_friction = friction; }
+    // INLINE: 0061c830 ?GetRestitution@hkMaterial@@QBEMXZ
+    float GetRestitution() const { return m_restitution; }
+    // INLINE: 0061c850 ?SetRestitution@hkMaterial@@QAEXM@Z
+    void SetRestitution(float restitution) { m_restitution = restitution; }
+
+private:
+    int   m_unknown00;                                                 // +0x00
+    float m_friction;                                                  // +0x04
+    float m_restitution;                                               // +0x08  how much it bounces
 };
 
 class hkMotion : public hkReferencedObject
@@ -80,6 +103,8 @@ public:
     // INLINE: 00612610 ?GetAngularVelocity@hkMotion@@QBEABVhkVector4@@XZ
     const hkVector4& GetAngularVelocity() const { return m_angularVelocity; }
     signed char GetType() const { return m_type; }
+    // INLINE: 0061c8a0 ?GetTransform@hkMotion@@QBEABVhkTransform@@XZ
+    const hkTransform& GetTransform() const { return m_transform; }
     // Where the body is at a time between the last two steps.
     void ApproximateTransformAt(float time, hkTransform& out);         // 0x00aa3940
 
@@ -90,7 +115,7 @@ public:
     virtual void GetInertiaWorld();                                    // 0x00ab8ce0
     virtual void SetInertiaLocal();                                    // 0x00ab8b20
     virtual void SetInverseInertiaLocal();                             // 0x00ab8b30
-    virtual void GetInverseInertiaLocal();                             // 0x00ab8d20
+    virtual void GetInverseInertiaLocal(hkMatrix3& inverse) const;     // 0x00ab8d20
     virtual void GetInverseInertiaWorld();                             // 0x00ab8d60
     virtual void SetCenterOfMassInLocal();                             // 0x00aa3850
     virtual void SetPosition();                                        // 0x00aa3870
@@ -106,7 +131,8 @@ public:
 
 private:
     signed char m_type;                                                // +0x08  see hkRigidBodyCinfo::MotionType
-    char      m_unknown09[0xd7];                                       // +0x09
+    hkTransform m_transform;                                           // +0x10
+    char      m_unknown50[0x90];                                       // +0x50
     hkVector4 m_linearVelocity;                                        // +0xe0
     hkVector4 m_angularVelocity;                                       // +0xf0
 };
@@ -134,6 +160,12 @@ public:
     // INLINE: 00612620 ?GetAngularVelocity@hkEntity@@QBEABVhkVector4@@XZ
     const hkVector4& GetAngularVelocity() const { return m_motion.GetAngularVelocity(); }
     hkMotion& GetMotion() { return m_motion; }
+    // INLINE: 0061c940 ?GetTransform@hkEntity@@QBEABVhkTransform@@XZ
+    const hkTransform& GetTransform() const { return m_motion.GetTransform(); }
+    // INLINE: 0061c8b0 ?GetMaterial@hkEntity@@QAEAAVhkMaterial@@XZ
+    hkMaterial& GetMaterial() { return m_material; }
+    // INLINE: 0061c900 ?GetInverseInertiaLocal@hkEntity@@QBEXAAVhkMatrix3@@@Z
+    void GetInverseInertiaLocal(hkMatrix3& inverse) const { m_motion.GetInverseInertiaLocal(inverse); }
     // Wakes the body up.
     void Activate();                                                   // 0x00ac27d0
     // Everybody who wants to know about the contacts of the body, and about its falling asleep and waking up.
@@ -148,7 +180,8 @@ public:
 private:
     enum { kMemoryClass = 0x2b };
 
-    char           m_unknown58[0x12];                                  // +0x58
+    hkMaterial     m_material;                                         // +0x58
+    char           m_unknown64[6];                                     // +0x64
     unsigned short m_processContactDelay;                              // +0x6a
     char           m_unknown6C[0x34];                                  // +0x6c
     hkMotion m_motion;                                                 // +0xa0
