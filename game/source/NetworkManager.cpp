@@ -455,12 +455,6 @@ void NetworkManager::ReadPackets()
     }
 }
 
-// FUNCTION: 00632880 ??GNetlib@@YA?AVNetDuration@0@ABVNetTime@0@0@Z
-NetDuration operator-(const NetTime& a, const NetTime& b)
-{
-    return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value);
-}
-
 // FUNCTION: 006328a0 ?Startup@Netlib@@YAX_NH0@Z
 void Startup(bool unknown, int unknownLimit, bool noAutoSignIn)
 {

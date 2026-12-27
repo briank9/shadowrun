@@ -112,16 +112,4 @@ template <int kNumBytes> inline void Bitstream::Read(KeyPart<kNumBytes>& part)
     ReadArray(part.m_data);
 }
 
-// INLINE: 00639da0 ?Write@Bitstream@Netlib@@QAEXABVKeyPair@2@@Z
-inline void Bitstream::Write(const KeyPair& pair)
-{
-    Write(pair.m_key);
-    Write(pair.m_id);
-}
-// INLINE: 00639dd0 ?Read@Bitstream@Netlib@@QAEXAAVKeyPair@2@@Z
-inline void Bitstream::Read(KeyPair& pair)
-{
-    Read(pair.m_key);
-    Read(pair.m_id);
-}
 }

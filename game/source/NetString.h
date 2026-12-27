@@ -15,8 +15,12 @@ public:
         m_empty = 0;
         m_text = (char*)&m_empty;
     }
+    // INLINE: 0063c280 ??0String@Netlib@@QAE@PBDG@Z
+    String(const char* text, unsigned short maxLength) : m_empty(0) { Set(text, maxLength); }
     ~String();                                                         // 0x0065eb00
     void Clear();                                                      // 0x0065ebe0
+    String& Set(const char* text, unsigned short maxLength);           // 0x0065ec20
+    String& operator=(const String& other);                            // 0x0065ec70
     // INLINE: 00630d70 ?GetLength@String@Netlib@@QBEHXZ
     int GetLength() const { return m_length; }
     bool IsEmpty() const { return m_length == 0; }

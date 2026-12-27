@@ -167,4 +167,17 @@ bool KeyPairs::Create(KeyPair& pair)
     m_lock.Leave();
     return isOk;
 }
+
+// FUNCTION: 00639da0 ?Write@Bitstream@Netlib@@QAEXABVKeyPair@2@@Z
+void Bitstream::Write(const KeyPair& pair)
+{
+    Write(pair.m_key);
+    Write(pair.m_id);
+}
+// FUNCTION: 00639dd0 ?Read@Bitstream@Netlib@@QAEXAAVKeyPair@2@@Z
+void Bitstream::Read(KeyPair& pair)
+{
+    Read(pair.m_key);
+    Read(pair.m_id);
+}
 }

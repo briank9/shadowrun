@@ -17,6 +17,13 @@ public:
 
     bintOf() : m_value(GetUnset()) {}
     bintOf(T value) : m_value(value) {}
+    // INLINE: 0063b310 ??4?$bintOf@KK$0CA@@Netlib@@QAEAAV01@K@Z
+    // INSTANTIATE: template Netlib::bintOf<unsigned long, unsigned long, 32>& Netlib::bintOf<unsigned long, unsigned long, 32>::operator=(unsigned long);
+    bintOf& operator=(T value)
+    {
+        m_value = value;
+        return *this;
+    }
 
     void Clear() { m_value = GetUnset(); }
     T GetValue() const { return (T)m_value; }
@@ -37,6 +44,7 @@ typedef bintOf<unsigned long, unsigned __int64, 32> IpAddressNumber;   // what t
 // INSTANTIATE: template Netlib::bintOf<unsigned char, unsigned long, 8>::bintOf();
 typedef bintOf<unsigned short, unsigned long, 16>   PortNumber;
 typedef bintOf<unsigned char, unsigned long, 8>     MessageNumber;
+typedef bintOf<unsigned __int64, unsigned __int64, 32> PacketTime;     // a time in milliseconds, as it stands in a message
 
 // A random number that names something for a while.
 class Nonce
@@ -104,6 +112,7 @@ public:
         m_value = value->m_value;
         m_text[0] = 0;
     }
+    unsigned __int64 GetNumber() const { return m_value; }
     // The number of somebody at LIVE.
     void SetNumber(unsigned __int64 value)
     {
@@ -156,10 +165,34 @@ enum UnknownKind {};
 enum NatKind {};
 enum JoinKind {};
 enum AdvertisedKind {};
-enum ClientState {};
+
+// How strictly the router of a machine shuts others out, as the machines tell each other. LiveConnection has a type of its own for it.
+struct ClientNatType
+{
+    enum Value { kNone = 3 };
+
+    // INLINE: 0063e5e0 ??0ClientNatType@Netlib@@QAE@XZ
+    ClientNatType() : m_value(kNone) {}
+    // INLINE: 0063e5f0 ??8ClientNatType@Netlib@@QBE_NABU01@@Z
+    bool operator==(const ClientNatType& other) const { return m_value == other.m_value; }
+
+    Value m_value;
+};
+
+// Kinds of the messages and changes, in DyconetMessages.h and NetTransaction.h.
+struct BootReason;
+struct JoinResult;
+struct TransferResult;
+struct ClientTransactionKind;
+struct ConnectionTransactionKind;
+struct BandwidthTestState;
+class String;
+class NetTime;
 
 template <int kNumBytes> struct KeyPart;
 class KeyPair;
+class DyconetConnectionIdentifier;
+class DyconetConnectionIndex;
 struct TrunkIndex;
 class NetworkAddress;
 class NetworkTrunkPortAddress;
@@ -352,35 +385,45 @@ public:
     // INSTANTIATE: template void Netlib::Bitstream::Read(Netlib::MessageNumber&);
     // INSTANTIATE: template void Netlib::Bitstream::Peek(Netlib::MessageNumber&);
 
-    // INLINE: 0062f770 ??$WriteKind@W4NatKind@Netlib@@$02@Bitstream@Netlib@@QAEXABW4NatKind@1@@Z
-    // INLINE: 0062fa00 ??$WriteKind@W4UnknownKind@Netlib@@$01@Bitstream@Netlib@@QAEXABW4UnknownKind@1@@Z
-    // INLINE: 0062fa20 ??$WriteKind@W4AdvertisedKind@Netlib@@$01@Bitstream@Netlib@@QAEXABW4AdvertisedKind@1@@Z
-    // INLINE: 0062fa40 ??$WriteKind@W4JoinKind@Netlib@@$02@Bitstream@Netlib@@QAEXABW4JoinKind@1@@Z
-    // INLINE: 0062fa60 ??$WriteKind@W4ClientState@Netlib@@$01@Bitstream@Netlib@@QAEXABW4ClientState@1@@Z
-    template <class T, int kNumBits>
-    void WriteKind(const T& kind) { WriteBits(*(const unsigned long*)&kind, kNumBits); }
-    // INLINE: 0062f780 ??$ReadKind@W4NatKind@Netlib@@$02@Bitstream@Netlib@@QAEXAAW4NatKind@1@@Z
-    // INLINE: 0062fa10 ??$ReadKind@W4UnknownKind@Netlib@@$01@Bitstream@Netlib@@QAEXAAW4UnknownKind@1@@Z
-    // INLINE: 0062fa30 ??$ReadKind@W4AdvertisedKind@Netlib@@$01@Bitstream@Netlib@@QAEXAAW4AdvertisedKind@1@@Z
-    // INLINE: 0062fa50 ??$ReadKind@W4JoinKind@Netlib@@$02@Bitstream@Netlib@@QAEXAAW4JoinKind@1@@Z
-    // INLINE: 0062fa70 ??$ReadKind@W4ClientState@Netlib@@$01@Bitstream@Netlib@@QAEXAAW4ClientState@1@@Z
-    template <class T, int kNumBits>
-    void ReadKind(T& kind) { ReadBits(*(unsigned long*)&kind, kNumBits); }
-    // INSTANTIATE: #define KIND(T, n) template void Netlib::Bitstream::WriteKind<Netlib::T, n>(const Netlib::T&); template void Netlib::Bitstream::ReadKind<Netlib::T, n>(Netlib::T&);
-    // INSTANTIATE: KIND(NatKind, 3) KIND(UnknownKind, 2) KIND(AdvertisedKind, 2) KIND(JoinKind, 3) KIND(ClientState, 2)
+    // INLINE: 0062f770 ?Write@Bitstream@Netlib@@QAEXABW4NatKind@2@@Z
+    __declspec(noinline) void Write(const NatKind& kind) { WriteBits(*(const unsigned long*)&kind, 3); }
+    // INLINE: 0062f780 ?Read@Bitstream@Netlib@@QAEXAAW4NatKind@2@@Z
+    __declspec(noinline) void Read(NatKind& kind) { ReadBits(*(unsigned long*)&kind, 3); }
+    // INLINE: 0062fa00 ?Write@Bitstream@Netlib@@QAEXABW4UnknownKind@2@@Z
+    void Write(const UnknownKind& kind) { WriteBits(*(const unsigned long*)&kind, 2); }
+    // INLINE: 0062fa10 ?Read@Bitstream@Netlib@@QAEXAAW4UnknownKind@2@@Z
+    void Read(UnknownKind& kind) { ReadBits(*(unsigned long*)&kind, 2); }
+    // INLINE: 0062fa20 ?Write@Bitstream@Netlib@@QAEXABW4AdvertisedKind@2@@Z
+    void Write(const AdvertisedKind& kind) { WriteBits(*(const unsigned long*)&kind, 2); }
+    // INLINE: 0062fa30 ?Read@Bitstream@Netlib@@QAEXAAW4AdvertisedKind@2@@Z
+    void Read(AdvertisedKind& kind) { ReadBits(*(unsigned long*)&kind, 2); }
+    // INLINE: 0062fa40 ?Write@Bitstream@Netlib@@QAEXABW4JoinKind@2@@Z
+    __declspec(noinline) void Write(const JoinKind& kind) { WriteBits(*(const unsigned long*)&kind, 3); }
+    // INLINE: 0062fa50 ?Read@Bitstream@Netlib@@QAEXAAW4JoinKind@2@@Z
+    __declspec(noinline) void Read(JoinKind& kind) { ReadBits(*(unsigned long*)&kind, 3); }
+    // INLINE: 0062fa60 ?Write@Bitstream@Netlib@@QAEXABUClientNatType@2@@Z
+    __declspec(noinline) void Write(const ClientNatType& type) { WriteBits(*(const unsigned long*)&type.m_value, 2); }
+    // INLINE: 0062fa70 ?Read@Bitstream@Netlib@@QAEXAAUClientNatType@2@@Z
+    __declspec(noinline) void Read(ClientNatType& type) { ReadBits(*(unsigned long*)&type.m_value, 2); }
 
     // INLINE: 0062f950 ?Write@Bitstream@Netlib@@QAEXABVUserIndex@2@@Z
     void Write(const UserIndex& index) { WriteBits(index.m_value, 5); }
     // INLINE: 0062f970 ?Read@Bitstream@Netlib@@QAEXAAVUserIndex@2@@Z
     void Read(UserIndex& index) { ReadBits(index.m_value, 5); }
     // INLINE: 0062f990 ?Write@Bitstream@Netlib@@QAEXABVUserIdentifier@2@@Z
-    void Write(const UserIdentifier& user) { Write(user.m_value); }
+    __declspec(noinline) void Write(const UserIdentifier& user) { Write(user.m_value); }
     // INLINE: 0062f9a0 ?Read@Bitstream@Netlib@@QAEXAAVUserIdentifier@2@@Z
-    void Read(UserIdentifier& user) { Read(user.m_value); }
+    __declspec(noinline) void Read(UserIdentifier& user) { Read(user.m_value); }
     // INLINE: 0062f9e0 ?Write@Bitstream@Netlib@@QAEXABVNonce@2@@Z
-    void Write(const Nonce& nonce) { Write(nonce.m_value); }
+    __declspec(noinline) void Write(const Nonce& nonce) { Write(nonce.m_value); }
     // INLINE: 0062f9f0 ?Read@Bitstream@Netlib@@QAEXAAVNonce@2@@Z
-    void Read(Nonce& nonce) { Read(nonce.m_value); }
+    __declspec(noinline) void Read(Nonce& nonce) { Read(nonce.m_value); }
+
+    // How the machines of a session are named, in DyconetIdentifier.h.
+    void Write(const DyconetConnectionIdentifier& identifier);
+    void Read(DyconetConnectionIdentifier& identifier);
+    void Write(const DyconetConnectionIndex& index);
+    void Read(DyconetConnectionIndex& index);
 
     // INLINE: 0062fac0 ?WriteBytes@Bitstream@Netlib@@QAEXPBEI@Z
     void WriteBytes(const unsigned char* data, unsigned size)
@@ -413,11 +456,30 @@ public:
     template <int kNumBytes>
     void ReadArray(unsigned char (&data)[kNumBytes]) { ReadBytes(data, kNumBytes); }
 
+    void Write(const float& value);                                    // 0x0065d920
+    void Read(float& value);                                           // 0x0065d930
+    void Write(const String& text);                                    // 0x0065ecb0
+    void Read(String& text);                                           // 0x0065ecf0
+    void Write(const NetTime& time);                                   // 0x0066a2e0
+    void Read(NetTime& time);                                          // 0x0066a2f0
+    void Write(const BootReason& reason);
+    void Read(BootReason& reason);
+    void Write(const JoinResult& result);
+    void Read(JoinResult& result);
+    void Write(const TransferResult& result);
+    void Read(TransferResult& result);
+    void Write(const ClientTransactionKind& kind);                     // 0x00659310
+    void Read(ClientTransactionKind& kind);                            // 0x00659320
+    void Write(const ConnectionTransactionKind& kind);                 // 0x006592f0
+    void Read(ConnectionTransactionKind& kind);                        // 0x00659300
+    void Write(const BandwidthTestState& state);                       // 0x0065edd0
+    void Read(BandwidthTestState& state);                              // 0x0065ede0
+
     // The keys of a session, in KeyPairs.h. The mark that a part is unset is not written.
     template <int kNumBytes> void Write(const KeyPart<kNumBytes>& part);
     template <int kNumBytes> void Read(KeyPart<kNumBytes>& part);
-    void Write(const KeyPair& pair);
-    void Read(KeyPair& pair);
+    void Write(const KeyPair& pair);                                   // 0x00639da0
+    void Read(KeyPair& pair);                                          // 0x00639dd0
 
     // The addresses, in NetworkAddress.h and NetworkAddress.cpp. The mark that one is unset is not written.
     void Write(const TrunkIndex& trunk);
@@ -481,16 +543,47 @@ public:
             WriteBits(value, numBits);
     }
 
+    // The same for a value that is often unset: then only one bit is written.
+    template <class T>
+    void ReadOptional(T& value)
+    {
+        bool isUnset;
+        Read(isUnset);
+        if (!isUnset)
+            Read(value);
+    }
+    template <class T>
+    void WriteOptional(const T& value)
+    {
+        bool isUnset = value.IsUnset();
+        Write(isUnset);
+        if (!isUnset)
+            Write(value);
+    }
+    template <class T>
+    void TransferOptional(T& value)
+    {
+        if (m_mode == kReading)
+            ReadOptional(value);
+        else
+            WriteOptional(value);
+    }
+
     // INLINE: 00630e00 ?GetSize@Bitstream@Netlib@@QBEIXZ
     unsigned GetSize() const { return m_size; }
     // INLINE: 00630e10 ?GetPosition@Bitstream@Netlib@@QBEIXZ
     unsigned GetPosition() const { return m_position; }
+    // INLINE: 00643900 ?IsBroken@Bitstream@Netlib@@QBE_NXZ
+    bool IsBroken() const { return m_isBroken; }
 
     Mode           m_mode;                                             // +0x04
     unsigned char* m_data;                                             // +0x08
     int            m_unknown0C[2];                                     // +0x0c
     unsigned       m_position;                                         // +0x14  both count bits
     unsigned       m_size;                                             // +0x18
-    int            m_unknown1C[7];                                     // +0x1c
+    int            m_unknown1C[5];                                     // +0x1c
+    bool           m_unknown30;                                        // +0x30
+    bool           m_isBroken;                                         // +0x31  a guess: a message that was read from such a packet is thrown away
+    int            m_unknown34;                                        // +0x34
 };
 }

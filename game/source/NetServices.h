@@ -11,6 +11,7 @@
 namespace Netlib
 {
 class Sprocket;
+class AbstractMessageClass;
 
 class Packet : public Bitstream {};
 
@@ -46,6 +47,8 @@ public:
     // INSTANTIATE: void DeleteMessageCollection(Netlib::MessageCollection* object) { delete object; }
     ~MessageCollection();                                              // 0x00667ce0
     static MessageCollection* Get();                                   // 0x006678f0
+    void Add(AbstractMessageClass* messageClass);                      // 0x00667b70  gives it a number
+    void Remove(AbstractMessageClass* messageClass);                   // 0x00667d00
 
     // INLINE: 00631780 ??2MessageCollection@Netlib@@SAPAXI@Z
     static void* operator new(unsigned size) { return Allocate(size, kMemoryMessageCollection); }

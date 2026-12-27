@@ -34,16 +34,19 @@
 | `source/UserManager.cpp` | 16 (network library: the players who are signed in on this machine; from here on the names of the files are ours) | all match; left out: 0x00630400, 0x00630c70 |
 | `source/Nonce.cpp` | 1 (`Nonce::Randomize`, in a file of its own because the exe calls it where cl would inline it) | matches |
 | `source/UserManagerSignIn.cpp` | 1 (`UserManager::UpdateSignIn`, in a file of its own because cl packs its locals tighter next to the functions that it calls) | matches |
-| `source/NetworkManager.cpp` | 29 (class `NetworkManager`: start and end of the network library, connections, keep alive, packets) | all match; left out: 0x00631360 |
+| `source/NetworkManager.cpp` | 28 (class `NetworkManager`: start and end of the network library, connections, keep alive, packets) | all match; left out: 0x00631360 |
 | `source/LiveLibrary.cpp` | 9 (class `LiveLibrary`: start and end of Games for Windows - LIVE) | all match |
 | `source/NetLog.cpp` | 26 (class `Logger` and the categories of the log) | all match |
 | `source/NetMemory.cpp` | 4 (copying, filling and comparing memory) | all match |
 | `source/NotificationManager.cpp`, `source/NetList.cpp` | 22 (class `NotificationManager`: hands out the notices of LIVE; the larger functions of all lists) | all match; left out: 0x006370c0 |
 | `source/GameSession.cpp` | 38 (class `GameSession`: a match at LIVE: creating, joining, starting and ending it, its players) | all match; left out: 0x00636250 |
 | `source/LiveConnection.cpp`, `source/LiveConnectionUser.cpp` | 18 (class `LiveConnection`: the state of the connection to LIVE, invitations, what friends see of a player) | all match |
-| `source/KeyPairs.cpp` | 21 (class `KeyPairs`: the keys of the sessions, and the map that holds them) | all match; left out: 0x0063a0a0, 0x0063a4c0, 0x0063a8c0 |
+| `source/KeyPairs.cpp` | 23 (class `KeyPairs`: the keys of the sessions, the map that holds them, and a pair of keys in a message) | all match; left out: 0x0063a0a0, 0x0063a4c0, 0x0063a8c0 |
 | `source/NetworkAddress.cpp` | 8 (the addresses of machines as texts and in messages) | all match; left out: 0x0063ad70 (nobody can place it) |
 | headers of these four files | 143 more inline functions | all match |
+| `source/LocalUser.cpp` | 9 (class `LocalUser`: a player at this machine: his place, his name and what LIVE is told about him) | all match |
+| `source/DyconetMessages.cpp` | 5 (signing up the 21 kinds of messages and 4 kinds of changes between the machines of a session, and reading and writing the large ones). In the exe this is the first part of the source file of `DyconetConnection`, the name of the file is ours | all match; left out: about 300 functions of `DyconetConnection` and its helpers in the same range, they belong to the next files |
+| headers of `LocalUser.cpp` and `DyconetMessages.cpp` | 479 more inline functions, most of them of the messages (`DyconetMessages.h`, `ReplicationMessages.h`), the changes (`NetTransaction.h`) and their templates | all match; left out: 0x004d4cd0 (the exe calls where cl inlines), 0x0063cf20, 0x0063cf40 (nobody can place them) |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 
 **Rules**
@@ -91,7 +94,7 @@
 - `while` instead of `for`, or a named reference to a member (`NetTime& start = m_keepAlive.m_start;`), can decide the order of stores and whether cl inlines a small function further down.
 - The lines of the log are a macro with a `static` pointer. Where the registers differ, the pointer was a global (`NETLIB_LOG_TO`).
 - Whether cl knows the body of a function that gets the address of a local decides the stack places in both directions: with the body, variables of different blocks and arguments share a place, without it each has its own. So the larger functions of the templates stand in headers of their own (`NetListInline.h`, `NetSearchListInline.h`, `NetMapCode.h`), included only where the exe shows shared places.
-- `NotificationManager::Unregister` (0x00637540) swaps two loads when its headers declare more functions, even unused ones. New functions of LIVE therefore go into `LiveApiKeys.h`, not into `LiveApi.h`.
+- `NotificationManager::Unregister` (0x00637540) swaps two loads when its headers declare more functions, even unused ones. New functions of LIVE therefore go into `LiveApiKeys.h`, not into `LiveApi.h`. New numbers in `NetMemory.h` do the same, so those of the messages are in `NetMessageMemory.h`.
 - `if (place == End()) return false; return true;` gives `setne al` alone; `return place != End();` puts an `xor eax, eax` in front of it.
 - `bool isEqual; if (...) isEqual = ...; else isEqual = ...; return isEqual;` gives `sete al` where two returns give `neg/sbb/add`. A small range check that returns `bool` instead of `int` gives `test al, al`.
 - `jbe` instead of `jle` in a loop over a list means that its size is unsigned.
@@ -99,5 +102,14 @@
 - An empty value with a name (`Value empty; Insert(key, empty);`) instead of a temporary, or a named struct instead of an unnamed one, can bring the right frame and the check of the stack (`Map::operator[]`, `KeyPair::BuildText`).
 - Copy constructors and assignments that cl writes itself match without any trick. Leave them out of the class before you try to write them by hand.
 - Structs of LIVE with 64-bit numbers and no gap at the end need `#pragma pack(push, 4)`. A function of a DLL that is loaded late (`delayload`) is declared without `dllimport`.
+- How a small number class is assigned changes the registers around it: with an `operator=` of its own (`bintOf`, `NetTime`) instead of `m_value = other.m_value` the last two functions of `DyconetMessages.h` went from 96% to 100%.
+- A null check in front of a copy (`test eax, eax; je; add eax, 48h`) is a pointer to a class that is turned into a pointer to its second base class: `const Nonce* value = &other;`. A reference has no such check.
+- `double` values: `a ? b : c` copies through `fld`/`fstp`, `if`/`else` through `movsd`.
+- The inline functions of a struct that stands inside a class are not checked. Put the struct next to the class.
+- An inline function that belongs to no class gets its copy with an `INSTANTIATE` line that stores its address in a function pointer.
+- An inline function that other files call and never inline is better placed in the .cpp (`Bitstream::Write(const KeyPair&)`).
+- A destructor that stores only the vtable of the base class was written by cl: leave it out of the class.
+- `value.m_value` and `value.GetValue()` as arguments of the log can give different places on the stack.
+- When many functions are 100% but only differ in addresses, compare the addresses too: all functions of one template class must use the same `s_instance`, and every virtual function must stand in the vtable of its class.
 - `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

@@ -23,13 +23,24 @@ class NetTime : public bintOf<unsigned __int64, unsigned __int64, 63>
 public:
     NetTime() {}
     explicit NetTime(unsigned long milliseconds) : bintOf<unsigned __int64, unsigned __int64, 63>(milliseconds) {}
+    unsigned long GetMilliseconds() const { return (unsigned long)m_value; }
+    NetTime& operator=(const NetTime& other)
+    {
+        m_value = other.m_value;
+        return *this;
+    }
     void SetNow() { m_value = timeGetTime(); }
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }
 };
 
 // Only right when less than 49 days are between the two.
-NetDuration operator-(const NetTime& a, const NetTime& b);             // 0x00632880
+// INLINE: 00632880 ??GNetlib@@YA?AVNetDuration@0@ABVNetTime@0@0@Z
+// INSTANTIATE: Netlib::NetDuration (*g_useTimeDifference)(const Netlib::NetTime&, const Netlib::NetTime&) = &Netlib::operator-;
+inline NetDuration operator-(const NetTime& a, const NetTime& b)
+{
+    return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value);
+}
 
 NetTime GetNow();                                                      // 0x006325a0  since the computer was started
 NetTime GetTimeSinceStartup();                                         // 0x006325c0  with the exact clock, since the library was started

@@ -4,7 +4,7 @@
 namespace Netlib
 {
 // The names are those of the exe (table at 0x010f5658). One comma is missing there, so all names after the 11th stand one place
-// too early: "netlib-random" is entry 15, but belongs to 16.
+// too early: "netlib-random" is entry 15, but belongs to 16. The numbers of the messages are in NetMessageMemory.h.
 enum MemoryUse
 {
     kMemoryBitstream = 0x9,
@@ -16,6 +16,7 @@ enum MemoryUse
     kMemoryListElement = 0x18,
     kMemoryDyconetMemberCollection = 0x1e,
     kMemoryMapElement = 0x37,
+    kMemoryUserStatistics = 0x4e,
     kMemoryLogCategory = 0x52,
     kMemoryCriticalSection = 0x64,
     kMemoryJoinLeaveRequest = 0x67,
@@ -46,8 +47,8 @@ private:
     static Memory* s_instance;                                         // 0x0153caa8
 };
 
-inline void* Allocate(unsigned size, MemoryUse use) { return Memory::Get()->Allocate(size, use); }
-inline void Free(void* block, MemoryUse use) { Memory::Get()->Free(block, use); }
+inline void* Allocate(unsigned size, int use) { return Memory::Get()->Allocate(size, use); }
+inline void Free(void* block, int use) { Memory::Get()->Free(block, use); }
 
 // Plain functions around those of the C library.
 void MemoryCopy(void* to, const void* from, unsigned size);            // 0x00636b70

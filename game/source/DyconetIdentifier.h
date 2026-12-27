@@ -1,0 +1,73 @@
+// How the machines of a session are named. The class names are those of the exe.
+#pragma once
+
+#include "Bitstream.h"
+
+namespace Netlib
+{
+// Names a machine for as long as it takes part in sessions: a random number.
+class DyconetConnectionIdentifier : public Nonce, public Moniker
+{
+public:
+    DyconetConnectionIdentifier() {}
+    // INLINE: 0063c240 ??0DyconetConnectionIdentifier@Netlib@@QAE@_N@Z
+    explicit DyconetConnectionIdentifier(bool random) : Nonce(random) {}
+    // INLINE: 0063c950 ??0DyconetConnectionIdentifier@Netlib@@QAE@ABV01@@Z
+    virtual void BuildText();                                          // 0x0042df30
+
+    // Without the text.
+    DyconetConnectionIdentifier& operator=(const DyconetConnectionIdentifier& other)
+    {
+        const Nonce* value = &other;
+        m_value = value->m_value;
+        m_text[0] = 0;
+        return *this;
+    }
+    // INLINE: 0063c270 ?Clear@DyconetConnectionIdentifier@Netlib@@QAEXXZ
+    void Clear()
+    {
+        Nonce::Clear();
+        m_text[0] = 0;
+    }
+};
+
+// The number of a machine in its session.
+class DyconetConnectionIndex : public bintOf<unsigned long, unsigned long, 5>, public Moniker
+{
+public:
+    enum { kMax = 32 };
+
+    virtual void BuildText();                                          // 0x0048fb30
+
+    // Without the text.
+    // INLINE: 004d4e60 ??4DyconetConnectionIndex@Netlib@@QAEAAV01@ABV01@@Z
+    DyconetConnectionIndex& operator=(const DyconetConnectionIndex& other)
+    {
+        const bintOf<unsigned long, unsigned long, 5>* value = &other;
+        bintOf<unsigned long, unsigned long, 5>::operator=(value->m_value);
+        m_text[0] = 0;
+        return *this;
+    }
+};
+
+// The address of a machine as an IP address and a port.
+class PortAddress : public Moniker
+{
+public:
+    // INLINE: 0063eae0 ??0PortAddress@Netlib@@QAE@XZ
+    PortAddress() {}
+    virtual void BuildText();                                          // 0x00652be0
+
+    PortNumber      m_port;                                            // +0x44
+    IpAddressNumber m_address;                                         // +0x48
+};
+
+// INLINE: 0063cf60 ?Write@Bitstream@Netlib@@QAEXABVDyconetConnectionIdentifier@2@@Z
+inline void Bitstream::Write(const DyconetConnectionIdentifier& identifier) { Write(*static_cast<const Nonce*>(&identifier)); }
+// INLINE: 0063cf80 ?Read@Bitstream@Netlib@@QAEXAAVDyconetConnectionIdentifier@2@@Z
+inline void Bitstream::Read(DyconetConnectionIdentifier& identifier) { Read(*static_cast<Nonce*>(&identifier)); }
+// INLINE: 0063cfa0 ?Write@Bitstream@Netlib@@QAEXABVDyconetConnectionIndex@2@@Z
+inline void Bitstream::Write(const DyconetConnectionIndex& index) { Write(*static_cast<const bintOf<unsigned long, unsigned long, 5>*>(&index)); }
+// INLINE: 0063cfc0 ?Read@Bitstream@Netlib@@QAEXAAVDyconetConnectionIndex@2@@Z
+inline void Bitstream::Read(DyconetConnectionIndex& index) { Read(*static_cast<bintOf<unsigned long, unsigned long, 5>*>(&index)); }
+}

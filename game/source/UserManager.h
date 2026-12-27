@@ -1,84 +1,14 @@
-// The players who are signed in on this machine. The names LocalUser and UserIdentifier are those of the exe, UserManager is a guess.
+// The players who are signed in on this machine. The name UserManager is a guess.
 #pragma once
 
-#include <stdlib.h>
-#include <string.h>
-#include <wchar.h>
 #include "Bitstream.h"
 #include "LiveApi.h"
+#include "LocalUser.h"
 #include "NetLock.h"
 #include "NetMemory.h"
 
 namespace Netlib
 {
-// The number of a controller or place on this machine, 0 to 3; 4 stands for nobody.
-struct LocalUserIndex
-{
-    enum { kNumUsers = 4, kNobody = 4 };
-
-    LocalUserIndex() {}
-    // INLINE: 0062fb60 ??0LocalUserIndex@Netlib@@QAE@I@Z
-    LocalUserIndex(unsigned value) : m_value(value) {}
-    // INLINE: 006316b0 ?GetValue@LocalUserIndex@Netlib@@QBEIXZ
-    unsigned GetValue() const { return m_value; }
-
-    // The test for negative numbers never helps, but it makes cl forget what it knows about the value.
-    // INLINE: 006316a0 ?IsNobody@LocalUserIndex@Netlib@@QBE_NXZ
-    bool IsNobody() const { return m_value < 0 || m_value >= kNobody; }
-    // INLINE: 00631690 ??ELocalUserIndex@Netlib@@QAE?AU01@XZ
-    LocalUserIndex operator++()
-    {
-        ++m_value;
-        return *this;
-    }
-    bool IsUser() const { return !IsNobody(); }
-    // INLINE: 00631670 ??8LocalUserIndex@Netlib@@QBE_NABU01@@Z
-    bool operator==(const LocalUserIndex& other) const { return m_value == other.m_value; }
-    bool operator!=(const LocalUserIndex& other) const { return m_value != other.m_value; }
-
-    unsigned m_value;
-};
-
-// Two functions of the C library that find out the size of the buffer.
-// INLINE: 0062fec0 ??$wcsncpy_s@$0CA@@@YAHAAY0CA@_WPB_WI@Z
-// INSTANTIATE: template errno_t __cdecl wcsncpy_s<32>(wchar_t (&)[32], const wchar_t*, size_t);
-// INLINE: 0062fee0 ??$mbstowcs_s@$0CA@@@YAHPAIAAY0CA@_WPBDI@Z
-// INSTANTIATE: template errno_t __cdecl mbstowcs_s<32>(size_t*, wchar_t (&)[32], const char*, size_t);
-
-// The name of a player.
-struct UserName
-{
-    enum { kSize = 32 };
-
-    UserName() {}
-    // INLINE: 0062ff00 ??0UserName@Netlib@@QAE@PB_W@Z
-    explicit UserName(const wchar_t* text)
-    {
-        memset(m_text, 0, sizeof(m_text));
-        wcsncpy_s(m_text, text, kSize - 1);
-        m_text[kSize - 1] = 0;
-    }
-
-    wchar_t m_text[kSize];
-};
-
-// A player on this machine who takes part.
-class LocalUser
-{
-public:
-    virtual ~LocalUser();
-    void Update();                                                     // 0x0063ba60
-    const wchar_t* GetName() const { return m_name.m_text; }
-    void OnScoresWritten();                                            // 0x0063b2f0
-
-    static LocalUser* Get(const LocalUserIndex& index) { return s_users[index.GetValue()]; }
-    static LocalUser* s_users[LocalUserIndex::kNumUsers];              // 0x0153cdc0
-
-private:
-    int      m_unknown04[21];                                          // +0x04
-    UserName m_name;                                                   // +0x58
-};
-
 // Makes the player object for somebody who is signed in.
 void CreateLocalUser(const LocalUserIndex& index, const UserIdentifier& user, const UserName& name);   // 0x0077bba0
 
