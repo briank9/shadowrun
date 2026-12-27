@@ -4,6 +4,15 @@
 // FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 00a06ef0 ?dBToLin@@YAMM@Z
 extern const float g_dBToLin[]; // 0xf66a88
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
 static const float g_fHalf = 0.5f;
 static __forceinline int RoundSub(float r)
 {
@@ -16,6 +25,7 @@ static __forceinline int RoundSub(float r)
     }
     return i;
 }
+#endif
 float __cdecl dBToLin(float db) {
     if (db <= -96.3f) return 0.0f;
     if (db >= 0.0f) return 1.0f;

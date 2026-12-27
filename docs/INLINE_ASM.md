@@ -135,6 +135,15 @@ __forceinline int hkToIntFast(float r)
 Wwise (the audio library) looks up decibel values in a table and rounds with `fld; fsub 0.5; fistp dword`. Tested on 2026-12-27: 57 ways to write the conversion with every fast-rounding setting of cl 13.10 (3077 and 4035) give only the 64-bit `fistp qword`, and the compiler refuses `/QIfist` together with `/arch:SSE`, which these functions use. With this helper all 13 match:
 
 ```cpp
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
 static const float g_fHalf = 0.5f;
 static __forceinline int RoundSub(float r)
 {
@@ -147,7 +156,10 @@ static __forceinline int RoundSub(float r)
     }
     return i;
 }
+#endif
 ```
+
+**Changing the audio later:** the assembly is only there so that the bytes match the exe. Compiled with `/DPLAIN_CPP`, all 13 files are plain C++ without any assembly. The C++ version gives the same result for every float that fits into an int (tested on 2026-12-27 with all 2,650,800,118 of them, normal rounding mode). It also works in 64-bit builds. New files that use `RoundSub` copy both versions as shown here.
 
 | Address | Function | Bytes | What it does |
 |---|---|---|---|

@@ -39,6 +39,8 @@ The float to int rounding of Wwise (the audio library; any function name; nothin
         return i;
     }
 
+Put the plain C++ version of docs/INLINE_ASM.md (`#ifdef PLAIN_CPP`) in front of it, so that builds that need not match have no assembly.
+
 Files with nothing but these blocks are scored normally, but listed separately in docs/havok_timer_matches.tsv. They stay
 out of the main number. docs/INLINE_ASM.md explains every use.
 """
