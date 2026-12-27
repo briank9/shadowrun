@@ -1,8 +1,8 @@
-// STATUS: 98.3%, exact length (2060 bytes), all instructions and jump targets match, 37 rows differ and all are stack slots; the timer assembly is Havok's own
+// STATUS: 99.1%, exact length (2060 bytes), all instructions and jump targets match, 19 rows differ and all are stack slots; the timer assembly is Havok's own
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Handles one time-of-impact event in continuous simulation: solves the bodies involved, removes the events that became invalid, then collides the moved bodies again to find new events.
 // NAME: hkpContinuousSimulation::simulateToi (Havok 5.1 name, inferred)
-// NOTE: no filler. Left: `states` must end before recollide() and share the slot of collideStep, and the original has one more 8 byte object at esp+0x40 that no instruction uses
+// NOTE: no filler. Left: `states` must end before recollide() and share the slot of collideStep, and the original has 8 more bytes at esp+0x40 (one object or two spilled values) that no instruction uses
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 typedef float hkReal;
@@ -138,7 +138,7 @@ struct hkMemory {
   int m_reserved;                                      // +0x14
   char pad_18[0x10];
   int m_allocated;                                     // +0x28
-  __forceinline int available() const { int used = m_reserved + m_allocated; return m_criticalMemoryLimit <= used ? 0 : m_criticalMemoryLimit - used; }
+  __forceinline int available() const { int used = m_reserved + m_allocated; return m_criticalMemoryLimit > used ? m_criticalMemoryLimit - used : 0; }
 };
 extern hkMemory* g_memory;                             // 0x195b8e4
 struct hkpEntity;
@@ -275,7 +275,7 @@ struct hkpToiResources {
 };
 typedef hkArray<hkpEntity*> EntityArray;
 typedef hkArray<hkpToiEvent> ToiEventArray;
-struct StateArray { hkUint8* m_data; __forceinline StateArray(hkUint8* p) : m_data(p) {} __forceinline hkUint8& operator[](int i) { return m_data[i]; } };
+struct StateArray { hkUint8* m_data; int m_debugSize;  /* only set in debug builds, as in hkLocalBuffer */ __forceinline StateArray(hkUint8* p) : m_data(p) {} __forceinline hkUint8& operator[](int i) { return m_data[i]; } };
 struct hkpToiResourceMgr {
   virtual void v00(); virtual void v04();
   virtual int beginToiAndSetupResources(const hkpToiEvent& event, const ToiEventArray& others, hkpToiResources& res);   // +8
