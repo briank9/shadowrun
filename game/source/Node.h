@@ -21,6 +21,8 @@ public:
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
     // The exe has a copy for many classes. That it is a template of this class is a guess.
     template <class T> bool IsA() const { return m_class->IsDerivedFrom(T::s_class); }
+    // The same as Save with the length of the data in front, so that a reader can pass over it.
+    void SaveWithLength(IO::Stream* stream, ErrorList* errors);        // 0x0046e150
     unsigned GetHandle() const { return m_handle; }
 
     static ClassData* s_class;                                         // 0x01268cf0

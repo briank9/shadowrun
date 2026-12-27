@@ -27,6 +27,8 @@ private:
     char m_unknown58[0x18];                                            // +0x58
 };
 
+inline hkPhantom* hkGetPhantom(const hkCollidable& collidable) { return (hkPhantom*)collidable.GetOwner(); }
+
 // Notices what is near a box.
 class hkAabbPhantom : public hkPhantom
 {

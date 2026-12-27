@@ -56,9 +56,9 @@ public:
     virtual void ScaleVelocity(const Vec3& factors);                   // 0x00611420
     virtual void AddVelocity(const Vec3& velocity, float limit);       // 0x00611480
     virtual void AddSpin(const Vec3& spin, float limit);               // 0x006114e0
-    virtual void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);   // 0x00611540
-    virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2);   // 0x00611640
-    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2);   // 0x006115b0
+    virtual void ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit);   // 0x00611540
+    virtual void ApplyAngularImpulse(const Vec3& impulse, bool hasLimit, float limit);   // 0x00611640
+    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit);   // 0x006115b0
     virtual void SetGlue(Glue* glue);                                  // 0x006112a0
 
     // Not in Collidable.cpp yet.

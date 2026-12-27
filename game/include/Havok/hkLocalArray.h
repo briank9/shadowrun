@@ -22,7 +22,8 @@ public:
     T* GetData() { return m_data; }
 
 private:
-    T* m_data;                                                         // +0x00
+    T*  m_data;                                                        // +0x00
+    int m_unknown04;                                                   // +0x04  never set
 };
 
 template <class T>

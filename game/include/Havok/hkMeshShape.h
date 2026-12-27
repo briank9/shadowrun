@@ -20,8 +20,13 @@ public:
     virtual unsigned GetCollisionFilterInfo(unsigned key) const;       // 0x00a61fc0
     virtual const hkShape* GetChildShape(unsigned key, char* buffer) const;   // 0x00a62400
 
+    // The part of the mesh that a triangle belongs to.
+    unsigned GetSubpart(unsigned key) const { return key >> (32 - m_numSubpartBits); }
+
 private:
-    __declspec(align(16)) char m_unknown20[0x40];                      // +0x20
+    __declspec(align(16)) char m_unknown20[0x10];                      // +0x20
+    int  m_numSubpartBits;                                             // +0x30  the highest bits of a key hold the number of the part
+    char m_unknown34[0x2c];                                            // +0x34
 };
 
 // Keeps the corners and triangles itself.

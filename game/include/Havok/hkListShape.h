@@ -22,6 +22,17 @@ private:
     hkArray<Child> m_children;                                         // +0x18
 };
 
+// Helps to find the parts of the shape inside. The part at +0x10 is a container with one shape.
+class hkMoppShape : public hkShape
+{
+public:
+    hkShape* GetChild() const { return m_child; }
+
+private:
+    void*    m_containerVtable;                                        // +0x10  of the container
+    hkShape* m_child;                                                  // +0x14
+};
+
 // Puts another shape at another place. The part at +0x10 is a container with one shape.
 class hkTransformShape : public hkShape
 {

@@ -1,6 +1,7 @@
 // The mesh shape of the game: Havok's, with the materials of the game.
 #pragma once
 
+#include "MaterialId.h"
 #include "Havok/hkMeshShape.h"
 
 // INLINE: 00618130 ??_GMeshShape@@UAEPAXI@Z
@@ -12,6 +13,9 @@ public:
     MeshShape(hkFinishLoadedObjectFlag flag) : hkStorageMeshShape(flag), m_adeptMaterials(flag) {}
     // INLINE: 006180a0 ??1MeshShape@@UAE@XZ
     virtual ~MeshShape() {}
+
+    // Each part of the mesh has one material.
+    MaterialId GetMaterial(unsigned subpart) const { return MaterialId::FromValue(m_adeptMaterials[subpart]); }
 
 private:
     // INLINE: 00618020 ??0?$hkArray@I@@QAE@VhkFinishLoadedObjectFlag@@@Z

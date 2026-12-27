@@ -3,6 +3,7 @@
 // of the game and of Havok. The functions are at 0x006094c0-0x0060b1d5 in the exe.
 #include "Havok.h"
 #include "Collidable.h"
+#include "CharacterPhantomGlue.h"
 #include "CollidableModel.h"
 #include "CustomMemory.h"
 #include "GameAssert.h"

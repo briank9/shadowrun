@@ -17,6 +17,7 @@ public:
         kTypeList = 10,
         kTypeMultiSphere = 16,
         kTypeConvexList = 17,
+        kTypeMesh = 18,                                                // made of triangles
         kTypeBvTree = 19,                                              // helps to find the parts of the shape inside
         kTypeMopp = 27,                                                // wraps the shape that has the triangles
         kTypeTransform = 28,                                           // another shape at another place
@@ -52,6 +53,11 @@ public:
 
     // INLINE: 00617770 ?GetType@hkShape@@QBEIXZ
     unsigned GetType() const { return m_type; }
+    // Whatever the game attaches to the shape: here always a ShapeNote.
+    // INLINE: 0062dea0 ?GetUserData@hkShape@@QBEPAXXZ
+    void* GetUserData() const { return m_userData; }
+    // INLINE: 0062deb0 ?SetUserData@hkShape@@QAEXPAX@Z
+    void SetUserData(void* data) { m_userData = data; }
 
 private:
     enum { kMemoryClass = 0x25 };

@@ -7,6 +7,7 @@
 #include "Collidable.h"
 #include "ErrorList.h"
 #include "LoadedShapes.h"
+#include "ShapeNote.h"
 #include "Stream.h"
 #include "World.h"
 #include "Havok/hkListShape.h"

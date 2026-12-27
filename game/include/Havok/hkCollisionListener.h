@@ -50,8 +50,13 @@ struct hkManifoldPointAddedEvent : public hkContactPointAddedEvent
     unsigned short m_contactPointId;                                   // +0x30
 };
 
-// A contact is used for the first time. Not looked at yet.
-struct hkContactPointConfirmedEvent;
+// A contact is used for the first time.
+struct hkContactPointConfirmedEvent
+{
+    const hkCollidable* m_collidableA;                                 // +0x00  the types of the first two are a guess
+    const hkCollidable* m_collidableB;                                 // +0x04
+    hkEntity*           m_listenerOwner;                               // +0x08
+};
 
 // A contact ends.
 struct hkContactPointRemovedEvent
@@ -63,8 +68,30 @@ struct hkContactPointRemovedEvent
     hkEntity*      m_listenerOwner;                                    // +0x10
 };
 
-// All contacts of two bodies in one step. Not looked at yet.
-struct hkContactProcessEvent;
+// A contact in the work space of one step.
+struct hkProcessCdPoint
+{
+    hkContactPoint m_contact;                                          // +0x00
+    unsigned       m_contactPointId;                                   // +0x20
+    int            m_unknown24[3];                                     // +0x24
+};
+struct hkProcessCollisionData
+{
+    // INLINE: 0062d300 ?GetNumContactPoints@hkProcessCollisionData@@QBEHXZ
+    int GetNumContactPoints() const { return m_end - m_contactPoints; }
+
+    hkProcessCdPoint* m_end;                                           // +0x00  behind the last contact
+    __declspec(align(16)) hkProcessCdPoint m_contactPoints[256];       // +0x10  how many fit in is a guess
+};
+
+// All contacts of two bodies in one step.
+struct hkContactProcessEvent
+{
+    const hkCollidable*     m_collidableA;                             // +0x00  the types of the first two are a guess
+    const hkCollidable*     m_collidableB;                             // +0x04
+    hkEntity*               m_listenerOwner;                           // +0x08
+    hkProcessCollisionData* m_collisionData;                           // +0x0c
+};
 
 // INLINE: 00614b10 ??0hkCollisionListener@@QAE@XZ
 class hkCollisionListener

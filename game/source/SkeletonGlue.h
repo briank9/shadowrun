@@ -45,12 +45,12 @@ public:
     virtual void AddVelocity(const Vec3&, float) {}
     // INLINE: 00614610 ?AddSpin@SkeletonGlue@Havok@@UAEXABUVec3@@M@Z
     virtual void AddSpin(const Vec3&, float) {}
-    // INLINE: 00614620 ?ApplyImpulse@SkeletonGlue@Havok@@UAEXABUVec3@@HM@Z
-    virtual void ApplyImpulse(const Vec3&, int, float) {}
-    // INLINE: 00614630 ?ApplyAngularImpulse@SkeletonGlue@Havok@@UAEXABUVec3@@HM@Z
-    virtual void ApplyAngularImpulse(const Vec3&, int, float) {}
-    // INLINE: 00614640 ?ApplyImpulseAtPoint@SkeletonGlue@Havok@@UAEXABUVec3@@U3@HM@Z
-    virtual void ApplyImpulseAtPoint(const Vec3&, Vec3, int, float) {}
+    // INLINE: 00614620 ?ApplyImpulse@SkeletonGlue@Havok@@UAEXABUVec3@@_NM@Z
+    virtual void ApplyImpulse(const Vec3&, bool, float) {}
+    // INLINE: 00614630 ?ApplyAngularImpulse@SkeletonGlue@Havok@@UAEXABUVec3@@_NM@Z
+    virtual void ApplyAngularImpulse(const Vec3&, bool, float) {}
+    // INLINE: 00614640 ?ApplyImpulseAtPoint@SkeletonGlue@Havok@@UAEXABUVec3@@U3@_NM@Z
+    virtual void ApplyImpulseAtPoint(const Vec3&, Vec3, bool, float) {}
     // INLINE: 00614650 ?IsOnGround@SkeletonGlue@Havok@@UAE_NXZ
     virtual bool IsOnGround() { return false; }
     // INLINE: 00614660 ?MakeFixed@SkeletonGlue@Havok@@UAEXXZ
@@ -84,15 +84,6 @@ private:
     bool                         m_isPartOfPhysics;                    // +0x20  the bodies are in the world of Havok and not only there for rays; the name is a guess
     KeyedList<hkRigidBody*, int> m_bodies;                             // +0x24  the key is the number of the bone
     bool                         m_unknown3C;                          // +0x3c
-};
-
-class CharacterPhantomGlue : public SkeletonGlue
-{
-public:
-    static void RegisterClass();                                       // 0x0062dbf0
-    static void UnregisterClass();                                     // 0x006282d0
-
-    static ClassData* s_class;                                         // 0x01279fc4
 };
 }
 

@@ -41,6 +41,7 @@ class hkWorldObject : public hkReferencedObject
 public:
     // INLINE: 0061c810 ?GetWorld@hkWorldObject@@QBEPAVhkWorld@@XZ
     hkWorld* GetWorld() const { return m_world; }                      // 0 while the object is not in a world
+    void AddReference();                                               // 0x00ac1810  the same
     void RemoveReference();                                            // 0x00ac1820  does the same as the one of the base class
     // INLINE: 0061c870 ?GetCollidable@hkWorldObject@@QBEABUhkCollidable@@XZ
     const hkCollidable& GetCollidable() const { return m_collidable; }

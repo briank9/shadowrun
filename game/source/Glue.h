@@ -39,9 +39,9 @@ public:
     virtual void ScaleVelocity(const Vec3& factors) = 0;
     virtual void AddVelocity(const Vec3& velocity, float limit) = 0;
     virtual void AddSpin(const Vec3& spin, float limit) = 0;
-    virtual void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2) = 0;
-    virtual void ApplyAngularImpulse(const Vec3& impulse, int unknown, float unknown2) = 0;
-    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2) = 0;
+    virtual void ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit) = 0;
+    virtual void ApplyAngularImpulse(const Vec3& impulse, bool hasLimit, float limit) = 0;
+    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit) = 0;
     virtual bool IsOnGround() = 0;
     virtual void MakeFixed() = 0;                                      // the name is a guess, nobody seems to call it
     // INLINE: 006146c0 ?SetObject@Glue@Havok@@UAEXPBVCollidable@2@@Z
@@ -99,4 +99,12 @@ private:
 }
 
 // The numbers of the values that the game attaches to a physics object.
-enum { kPropertyObject = 0, kPropertyCharacterGlue = 1, kPropertyBone = 2, kPropertyRagDoll = 5 };
+enum
+{
+    kPropertyObject = 0,
+    kPropertyCharacterGlue = 1,
+    kPropertyBone = 2,
+    kPropertyUnknown3 = 3,                                             // on the phantom of a character: its glue once more
+    kPropertyIgnoredByCharacters = 4,
+    kPropertyRagDoll = 5
+};

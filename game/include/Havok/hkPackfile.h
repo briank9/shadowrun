@@ -42,6 +42,8 @@ public:
     virtual ~hkBinaryPackfileReader();                                 // 0x00b48200
     virtual hkReferencedObject* DoGetPackfileData();
     void LoadEntireFile(hkStreamReader* stream);                       // 0x00b48290
+    // Leaves the objects where the file is.
+    void LoadEntireFileInPlace(void* data, int size);                  // 0x00b47520
 
 private:
     int m_unknown04[0x1d];                                             // +0x04
@@ -88,5 +90,6 @@ public:
     // The next object of the class behind the given one; 0 for the first.
     void* FindObjectByType(const char* className, const void* previous) const;   // 0x00b499f0
 };
+extern const hkClass hkShapeClass;                                     // 0x0195b9fc
 extern const hkClass hkRootLevelContainerClass;                        // 0x019868dc
 extern const hkClass hkRagdollInstanceClass;                           // 0x01986264

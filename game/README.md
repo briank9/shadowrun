@@ -27,6 +27,10 @@
 | headers of these three | 24 more inline functions | all match |
 | `source/RagDoll.cpp` | 22 (class `RagDoll`: the physics of a character that falls: loading, finding the bones, bodies, impulses, joints, the filters of the bodies) | all match; left out: 0x0061e1f0, 0x0061e9c0, 0x00621cd0, 0x006226b0 (they need the volatile handle table), 0x0061cce0, 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0 (match only with a trick), 0x00624010, 0x006253e0 (close, but not all variables stand in the right place on the stack), 0x00626b60 (no match anywhere yet), and tiny functions that are copies of others or that nobody can place |
 | headers of `RagDoll.cpp` | 158 more inline functions, most of them Havok's (vectors, matrices, arrays, writing files, joints) | all match |
+| `source/CharacterPhantomGlue.cpp` | 37 (class `CharacterPhantomGlue`: ties a character to its phantom, the shape with which it moves; the states on the ground, in the air, jumping and at the grapple; what its rays can hit) | all match; left out: 0x00628ca0, 0x0062d960, 0x0062dcf0 (they need the volatile handle table), 0x00629a00 (two loads swapped), 0x0062baa0 (moving while climbing, not close), 0x0062a1a0 (`CalculateMovement`, only matches with a trick so far), and 7 tiny functions nobody can place, listed at the top of the file |
+| `source/ShapeNote.cpp` | 13 (class `ShapeNote`: what the game notes down about a physics shape) | all match; left out: 0x0062de90 (returns its object, nobody can place it) |
+| `source/CollisionListener.cpp` | 6 (classes `CollisionListener` and `ActivationListener`: hand on what Havok reports about contacts and about bodies that fall asleep or wake up) | all match |
+| headers of these three | 82 more inline functions, most of them of the character states | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -62,4 +66,8 @@
 - Which small helpers cl inlines in a big function and which it calls is decided by its own budget. Plain `inline` functions give the mix of the exe by themselves; a call that is missing or too much often means that a helper is missing or written out by hand (`RagDoll::MapBones`, with `==`, `!=` and `operator new[]` as inline functions).
 - A vector helper that takes a `float` and copies it to a local first (`float factor = value;`) and one that uses the argument directly give the same code alone, but another order of the loads when they are inlined into a long calculation. One form has to fit all users: check the whole of game/ after each change of `hkMath.h`.
 - An array of 5 or more `char` in a local object makes cl put a check of the stack into the function.
+- When cl calls a small helper that the exe has inlined, in a function that is otherwise the same, the original probably had it as `__forceinline` (`hkVector4::Dot3`): one word took `BadgerCharacterStateOnGround::Update` from 12% to 99.9%.
+- In a sum of products the order of the loads follows which vector comes first (`a.Dot3(b)` or `b.Dot3(a)`), and whether a vector is used directly or through a local reference.
+- A stack frame that is a bit too large in a function that calls the same helper twice: the helper may have been written out there. Temporaries of an inlined helper do not share their place with those of the function (`CharacterPhantomGlue::OnContactAdded`).
+- `<map>` must be included after `GameMemory.h`, which switches off the checks of the standard library.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

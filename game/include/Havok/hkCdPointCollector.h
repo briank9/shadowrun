@@ -9,7 +9,16 @@ class hkCdBody;
 
 const float hkMaxReal = 3.40282e+38f;
 
-// Where two objects touch.
+// Where two shapes touch, while Havok still looks for contacts. The bodies may be parts of a bigger shape.
+struct hkCdPoint
+{
+    hkVector4       m_position;                                        // +0x00
+    hkVector4       m_normal;                                          // +0x10  w: the distance
+    const hkCdBody* m_bodyA;                                           // +0x20
+    const hkCdBody* m_bodyB;                                           // +0x24
+};
+
+// The same with the two objects themselves.
 struct hkRootCdPoint
 {
     hkVector4           m_position;                                    // +0x00
@@ -36,7 +45,7 @@ public:
     hkCdPointCollector() { Reset(); }
     // INLINE: 0061c7b0 ??1hkCdPointCollector@@UAE@XZ
     virtual ~hkCdPointCollector() {}
-    virtual void AddCdPoint(const hkRootCdPoint& point) = 0;           // the argument is a guess
+    virtual void AddCdPoint(const hkCdPoint& point) = 0;
     void Reset() { m_earlyOutDistance = hkMaxReal; }
 
 protected:
@@ -52,7 +61,7 @@ public:
     hkAllCdPointCollector() { Reset(); }
     // INLINE: 00610040 ??1hkAllCdPointCollector@@UAE@XZ
     virtual ~hkAllCdPointCollector() {}
-    virtual void AddCdPoint(const hkRootCdPoint& point);               // 0x00a6da40
+    virtual void AddCdPoint(const hkCdPoint& point);               // 0x00a6da40
     // INLINE: 0060eba0 ?Reset@hkAllCdPointCollector@@QAEXXZ
     void Reset()
     {
@@ -77,7 +86,7 @@ public:
     // INLINE: 0061d9a0 ??0hkClosestCdPointCollector@@QAE@XZ
     hkClosestCdPointCollector() { Reset(); }
     virtual ~hkClosestCdPointCollector() {}
-    virtual void AddCdPoint(const hkRootCdPoint& point);               // 0x00a6e3d0
+    virtual void AddCdPoint(const hkCdPoint& point);               // 0x00a6e3d0
     // INLINE: 0061c790 ?Reset@hkClosestCdPointCollector@@QAEXXZ
     void Reset()
     {

@@ -252,8 +252,8 @@ void RigidBodyGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocit
     }
 }
 
-// FUNCTION: 00616100 ?ApplyImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@HM@Z
-void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, int, float)
+// FUNCTION: 00616100 ?ApplyImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@_NM@Z
+void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, bool, float)
 {
     hkRigidBody* body = GetBody();
     if (body->HasProperty(kPropertyObject))
@@ -266,8 +266,8 @@ void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, int, float)
     }
 }
 
-// FUNCTION: 00616200 ?ApplyImpulseAtPoint@RigidBodyGlue@Havok@@UAEXABUVec3@@U3@HM@Z
-void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, float)
+// FUNCTION: 00616200 ?ApplyImpulseAtPoint@RigidBodyGlue@Havok@@UAEXABUVec3@@U3@_NM@Z
+void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool, float)
 {
     hkRigidBody* body = GetBody();
     if (body->HasProperty(kPropertyObject))
@@ -281,8 +281,8 @@ void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, fl
     }
 }
 
-// FUNCTION: 00616310 ?ApplyAngularImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@HM@Z
-void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, int, float)
+// FUNCTION: 00616310 ?ApplyAngularImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@_NM@Z
+void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, bool, float)
 {
     hkRigidBody* body = GetBody();
     if (body->HasProperty(kPropertyObject))

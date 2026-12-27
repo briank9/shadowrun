@@ -72,8 +72,10 @@ public:
     // The middle between the lowest and the highest body of the trunk.
     void GetCenter(Vec3& out) const;
     void MoveTo(float x, float y, float z);
-    void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int unknown, int unknown2);   // 0x006226b0, not in RagDoll.cpp yet
+    void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody, int unknown);   // 0x006226b0, not in RagDoll.cpp yet
 
+    // Brings the bodies to the pose of the animation, in the way that belongs to the state. transform: the place of the character.
+    void FollowAnimation(const Matrix4x3& transform, Collidable* object, float deltaTime);   // 0x00626b60, not in RagDoll.cpp yet
     // Moves the trunk along the path that comes over the network.
     void FollowTrack(PositionTrack& track, double time, float deltaTime);   // 0x006253e0, not in RagDoll.cpp yet
 
@@ -82,8 +84,8 @@ public:
 
     // These work on the trunk.
     void AddVelocity(const Vec3& velocity, float limit);
-    void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);
-    void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2);
+    void ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit);
+    void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit);
 
     // Both from 0 to 1: how strong the motors of the joints are, and how much friction the joints have.
     void SetJointStrength(float strength, float friction);            

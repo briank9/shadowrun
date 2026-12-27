@@ -159,6 +159,15 @@ public:
         z += factor * v.z;
         w += factor * v.w;
     }
+    // INLINE: 00628440 ?SetSumWithProduct@hkVector4@@QAEXABV1@0M@Z
+    void SetSumWithProduct(const hkVector4& v, const hkVector4& a, float value)
+    {
+        float factor = value;
+        x = v.x + factor * a.x;
+        y = v.y + factor * a.y;
+        z = v.z + factor * a.z;
+        w = v.w + factor * a.w;
+    }
     // INLINE: 0061b8a0 ?AddProduct@hkVector4@@QAEXABV1@0@Z
     void AddProduct(const hkVector4& a, const hkVector4& b)
     {
@@ -242,7 +251,7 @@ public:
         z = a.z > b.z ? a.z : b.z;
         w = a.w > b.w ? a.w : b.w;
     }
-    float Dot3(const hkVector4& v) const { return (x * v.x) + (y * v.y) + (z * v.z); }
+    __forceinline float Dot3(const hkVector4& v) const { return (x * v.x) + (y * v.y) + (z * v.z); }
     // INLINE: 0061bb90 ?Dot4@hkVector4@@QBEMABV1@@Z
     float Dot4(const hkVector4& v) const { return (x * v.x) + (y * v.y) + (z * v.z) + (w * v.w); }
     float LengthSquared3() const { return x * x + y * y + z * z; }
@@ -264,6 +273,13 @@ public:
     }
     // INLINE: 0061bcd0 ?Normalize3@hkVector4@@QAEXXZ
     void Normalize3() { Multiply(InverseLength3()); }
+    // INLINE: 006284e0 ?NormalizeWithLength3@hkVector4@@QAEMXZ
+    float NormalizeWithLength3()
+    {
+        float length = hkMath::Sqrt(Dot3(*this));
+        Multiply(1.0f / length);
+        return length;
+    }
     // INLINE: 0061bd90 ?Normalize4@hkVector4@@QAEXXZ
     void Normalize4() { Multiply(InverseLength4()); }
     // INLINE: 0060e250 ?CompareLessEqual@hkVector4@@QBE?AVhkVector4Comparison@@ABV1@@Z
@@ -275,6 +291,7 @@ public:
     void SetRotated(const hkQuaternion& rotation, const hkVector4& direction);
     void SetRotated(const hkMatrix3& rotation, const hkVector4& direction);
     void SetProduct(const hkMatrix3& matrix, const hkVector4& v);
+    void SetRotatedDirection(const hkMatrix3& rotation, const hkVector4& direction);   // 0x00b3c0c0
     // Moves a point from the world into the space of the transform.
     void SetTransformedInverse(const hkTransform& transform, const hkVector4& point);
 

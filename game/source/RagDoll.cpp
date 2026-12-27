@@ -191,8 +191,8 @@ void RagDoll::MakeBodyKeyframed(hkRigidBody* body)
     }
 }
 
-// FUNCTION: 0061fc80 ?ApplyImpulse@RagDoll@Havok@@QAEXABUVec3@@HM@Z
-void RagDoll::ApplyImpulse(const Vec3& impulse, int, float)
+// FUNCTION: 0061fc80 ?ApplyImpulse@RagDoll@Havok@@QAEXABUVec3@@_NM@Z
+void RagDoll::ApplyImpulse(const Vec3& impulse, bool, float)
 {
     int trunk[kNumTrunkBodies] = { m_root, m_torso2, m_torso3, m_torso4 };
     for (int i = 0; i < kNumTrunkBodies; ++i)
@@ -237,8 +237,8 @@ void RagDoll::AddVelocity(const Vec3& velocity, float limit)
 }
 
 // A strong impulse goes to the middle of each body.
-// FUNCTION: 0061fd90 ?ApplyImpulseAtPoint@RagDoll@Havok@@QAEXABUVec3@@U3@HM@Z
-void RagDoll::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2)
+// FUNCTION: 0061fd90 ?ApplyImpulseAtPoint@RagDoll@Havok@@QAEXABUVec3@@U3@_NM@Z
+void RagDoll::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit)
 {
     int trunk[kNumTrunkBodies] = { m_root, m_torso2, m_torso3, m_torso4 };
     hkVector4 hkImpulse;
@@ -246,7 +246,7 @@ void RagDoll::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, 
     hkImpulse.Multiply(m_impulseFactor);
     if (hkImpulse.LengthSquared3() > 200.0f)
     {
-        ApplyImpulse(impulse, unknown, unknown2);
+        ApplyImpulse(impulse, hasLimit, limit);
         return;
     }
     for (int i = 0; i < kNumTrunkBodies; ++i)
@@ -315,7 +315,7 @@ void RagDoll::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     if (key.IsFromVersion(3))
         IO::Read(stream, m_keyframedLayer);
     for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
-        Havok_LoadShapeNote(stream, m_ragdoll->GetBody(i)->GetCollidable().GetShape(), errors);
+        Havok_LoadShapeNote(stream, (hkShape*)m_ragdoll->GetBody(i)->GetCollidable().GetShape(), errors);
     if (key.IsFromVersion(1))
     {
         IO::Read(stream, m_filterParts);
@@ -631,7 +631,7 @@ void RagDoll::MoveTo(float x, float y, float z)
     {
         Matrix4x3 transform = m_glue->GetObjectHandle().Get()->GetElement()->GetLocalPlacement();
         transform.position = Vec3(x, y, z);
-        SetPose(transform, Vec3::Zero(), Vec3::Zero(), 0, 0);
+        SetPose(transform, Vec3::Zero(), Vec3::Zero(), false, 0);
     }
 }
 

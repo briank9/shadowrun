@@ -35,9 +35,9 @@ public:
     virtual void AddVelocity(const Vec3& velocity, float limit);
     virtual void AddSpin(const Vec3& spin, float limit);
     // The impulses only reach bodies that belong to a game object.
-    virtual void ApplyImpulse(const Vec3& impulse, int, float);
-    virtual void ApplyAngularImpulse(const Vec3& impulse, int, float);
-    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, float);
+    virtual void ApplyImpulse(const Vec3& impulse, bool, float);
+    virtual void ApplyAngularImpulse(const Vec3& impulse, bool, float);
+    virtual void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool, float);
     virtual bool IsOnGround();
     virtual void MakeFixed();
     virtual void SetFixed(bool isFixed);
@@ -96,10 +96,10 @@ public:
     CollisionListener() {}
     // INLINE: 006150d0 ??1CollisionListener@Havok@@UAE@XZ
     // INLINE: 00615aa0 ??_GCollisionListener@Havok@@UAEPAXI@Z
-    virtual void OnContactAdded(hkContactPointAddedEvent& event);      // 0x0062e710
-    virtual void OnContactConfirmed(hkContactPointConfirmedEvent& event);   // 0x0062e770
-    virtual void OnContactRemoved(hkContactPointRemovedEvent& event);  // 0x0062e7d0
-    virtual void OnContactsProcessed(hkContactProcessEvent& event);    // 0x0062e830
+    virtual void OnContactAdded(hkContactPointAddedEvent& event);
+    virtual void OnContactConfirmed(hkContactPointConfirmedEvent& event);
+    virtual void OnContactRemoved(hkContactPointRemovedEvent& event);
+    virtual void OnContactsProcessed(hkContactProcessEvent& event);
 };
 extern CollisionListener* g_collisionListener;                          // 0x01279f4c  one for all bodies
 
@@ -118,8 +118,8 @@ public:
     ActivationListener() {}
     // INLINE: 006150f0 ??1ActivationListener@Havok@@UAE@XZ
     // INLINE: 00615ad0 ??_GActivationListener@Havok@@UAEPAXI@Z
-    virtual void OnDeactivated(hkEntity* entity);                      // 0x0062e880
-    virtual void OnActivated(hkEntity* entity);                        // 0x0062e8b0
+    virtual void OnDeactivated(hkEntity* entity);
+    virtual void OnActivated(hkEntity* entity);
 };
 
 // Bodies in the files of a level. "group" is the number that keeps a body from touching its own object.

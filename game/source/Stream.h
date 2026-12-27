@@ -19,7 +19,7 @@ public:
     virtual Stream* WriteBytes(const void* data, int size) = 0;
 
     // For a file that is in memory as a whole.
-    const char* GetCurrent() const { return m_current; }
+    char* GetCurrent() const { return m_current; }
     void Skip(int size)
     {
         m_current += size;
@@ -46,6 +46,8 @@ inline Stream* WriteValue(Stream* stream, const unsigned& value) { return stream
 
 inline Stream* ReadValue(Stream* stream, bool& value) { return stream->ReadBytes(&value, sizeof(value)); }
 inline Stream* WriteValue(Stream* stream, const bool& value) { return stream->WriteBytes(&value, sizeof(value)); }
+inline Stream* ReadValue(Stream* stream, unsigned short& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const unsigned short& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
 // Four copies stand in RigidBodyGlue.cpp; that two of them are for int is a guess.
 // INLINE: 00615020 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAM@Z

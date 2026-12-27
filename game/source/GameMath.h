@@ -14,6 +14,8 @@ inline float AbsoluteValue(float value)
     return *(float*)&bits;
 }
 
+// 0.0001 is the limit.
+inline bool IsNearZero(float value) { return fabsf(value) <= g_epsilon; }
 
 struct Vec3
 {
@@ -29,6 +31,12 @@ struct Vec3
     // INLINE: 00614d60 ?LengthSquared@Vec3@@QBEMXZ
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
+    void AddProduct(float factor, const Vec3& v)
+    {
+        x += factor * v.x;
+        y += factor * v.y;
+        z += factor * v.z;
+    }
     Vec3& operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
     void SetCross(const Vec3& a, const Vec3& b)
     {

@@ -60,6 +60,8 @@ public:
     ObjectList<Adept::Entity>& GetUpdateBeforeStep() { return m_updateBeforeStep; }
     ObjectList<Adept::Entity>& GetUpdateAfterStep() { return m_updateAfterStep; }
 
+    ObjectList<Adept::Entity>& GetCharacters() { return m_characters; }
+
     hkWorld* GetHavokWorld() const { return m_hkWorld; }
     // INLINE: 0061c920 ?GetLock@World@Havok@@QAEAAVMultiReadLock@@XZ
     MultiReadLock& GetLock() { return m_lock; }
@@ -79,7 +81,7 @@ private:
 
 // Phantoms in the files of a level. "group" is the number that keeps a phantom from touching its own object.
 void                  SaveShapePhantom(IO::Stream& stream, const hkSimpleShapePhantom& phantom);
-hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream);
+hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream, ErrorList* errors);
 void                  SaveBoxPhantom(IO::Stream* stream, const hkAabbPhantom& phantom);
 hkAabbPhantom*        LoadBoxPhantom(unsigned short group, IO::Stream* stream);
 }

@@ -42,6 +42,7 @@ public:
     ClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version, const unsigned short* versions);   // 0x00488db0
     virtual ~ClassData();
     bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
+    const unsigned& GetId() const { return m_id; }
 
 private:
     SharedWString         m_name;                                      // +0x04

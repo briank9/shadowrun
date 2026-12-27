@@ -248,8 +248,8 @@ void SaveShapePhantom(IO::Stream& stream, const hkSimpleShapePhantom& phantom)
         IO::Write(&stream, g_noResource);
 }
 
-// FUNCTION: 0060f610 ?LoadShapePhantom@Havok@@YAPAVhkSimpleShapePhantom@@GPAVStream@IO@@@Z
-hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream)
+// FUNCTION: 0060f610 ?LoadShapePhantom@Havok@@YAPAVhkSimpleShapePhantom@@GPAVStream@IO@@PAVErrorList@@@Z
+hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream, ErrorList*)
 {
     unsigned layer;
     IO::Read(stream, layer);
