@@ -1,4 +1,4 @@
-// STATUS: 26.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 205 wrong rows with stack slots masked, before 252; left: ring choice at the head, registers in the seven channels, operand orders in the comb banks)
+// STATUS: 29.0% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 146 wrong rows by lcs.py, before 180; left: ring header at the head, tap loop test `cmp [uDone],n`, tap products of channel 7, operand orders in the comb banks)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -343,13 +343,14 @@ struct RingBuf {
     float* m_pCur;   // 0x08
     float* m_pEnd;   // 0x0c
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
+        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(pEnd - p);
-        unsigned long uDone = 0;
         unsigned long uBlock;
+        unsigned long uDone;
         if (uRem < uFrames) {
             uBlock = uRem;
+            uDone = 0;
         } else {
             unsigned long n = uFrames;
             do {
@@ -403,7 +404,7 @@ struct DelayFilter {
                 float a1 = *p[1] * c[0];
                 float a2 = *p[2] * c[1];
                 float a3 = *p[3] * c[2];
-                t[1] = *p[4] * c[3];
+                t[1] = c[3] * *p[4];
                 float f = a1 + a2 + a3 + t[1] + t[0];
                 p[0]++;
                 p[1]++;
@@ -416,7 +417,7 @@ struct DelayFilter {
         } else {
             unsigned long uDone = 0;
             uRem = m_uRem;
-            while (uDone < uFrames) {
+            if (uFrames > 0) do {
                 unsigned long uCount = uRem;
                 do {
                     float t[2];
@@ -426,7 +427,7 @@ struct DelayFilter {
                     float a1 = *p[1] * c[0];
                     float a2 = *p[2] * c[1];
                     float a3 = *p[3] * c[2];
-                    t[1] = *p[4] * c[3];
+                    t[1] = c[3] * *p[4];
                     float f = a1 + a2 + a3 + t[1] + t[0];
                     p[0]++;
                     p[1]++;
@@ -447,7 +448,7 @@ struct DelayFilter {
                 }
                 unsigned long uLeft = uFrames - uDone;
                 uRem = m_uRem < uLeft ? m_uRem : uLeft;
-            }
+            } while (uFrames > uDone);
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
     }
@@ -526,8 +527,6 @@ long RoomVerb71::Execute71(AkBuf* pBuf, bool bEOF) {
         unsigned long uLeft = uFrames;
         float fScale = 0.10101525f;
         __m128 vScale = _mm_load1_ps(&fScale);
-        float fZero = 0.0f;
-        __m128 vZero = _mm_load1_ps(&fZero);
         do {
             unsigned long n;
             if (uLeft >= 32) n = 32;
@@ -601,6 +600,8 @@ long RoomVerb71::Execute71(AkBuf* pBuf, bool bEOF) {
             __m128 vLevel = _mm_load1_ps(&fLevel);
             __m128 vWB = _mm_load1_ps(&fWB);
             __m128 vWA = _mm_load1_ps(&fWA);
+            float fZero = 0.0f;
+            __m128 vZero = _mm_load1_ps(&fZero);
             if (uVec != 0) {
                 float fCtr = 0.0f;
                 __m128 vCtr = _mm_load1_ps(&fCtr);
