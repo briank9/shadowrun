@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (98.0%, 7 wrong rows, exact length, stack slots exact; before 98.2%, 25 rows); no filler. Left: the last commit uses eax instead of edx for result, and the replace arm keeps cpArray in ecx instead of reading it again.
+// STATUS: MATCH
 // DOES: [Physics] Runs the GSK closest point test of two convex shapes and updates their contact manifold: keeps, adds or removes contact points and writes them to the output.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -252,23 +252,15 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
         }
         else
         {
-          hkpProcessCdPoint* addedPoint;   // the new point, or the start of the array when it was rejected
           if (result.m_potentialContacts)
           {
-            if (input.contactMgr()->reserveContactPoints(1) == 0)
-            {
-              hkpProcessCollisionOutput::ContactRef* ref = result.m_potentialContacts->m_firstFreePotentialContact;
-              result.m_potentialContacts->m_firstFreePotentialContact = ref + 1;
-              ref->m_contactPoint = newPoint;
-              ref->m_agentEntry = entry;
-              ref->m_agentData = agentData;
-              result.commitContactPoints(1);
-              addedPoint = newPoint;
-            }
-            else
-            {
+            if (input.contactMgr()->reserveContactPoints(1) != 0)
               goto REJECT;
-            }
+            hkpProcessCollisionOutput::ContactRef* ref = result.m_potentialContacts->m_firstFreePotentialContact;
+            result.m_potentialContacts->m_firstFreePotentialContact = ref + 1;
+            ref->m_contactPoint = newPoint;
+            ref->m_agentEntry = entry;
+            ref->m_agentData = agentData;
           }
           else
           {
@@ -281,29 +273,26 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
             {
 REJECT:
               hkGskManifold_removePoint(manifold, 0);
-              addedPoint = cpArray;
+              goto USE_FIRST;
             }
-            else
-            {
-              manifold.m_contactPoints[0].m_id = (hkUint16)id;
-              result.commitContactPoints(1);
-              addedPoint = newPoint;
-            }
+            manifold.m_contactPoints[0].m_id = (hkUint16)id;
           }
-          newPoint = addedPoint;
+          result.commitContactPoints(1);
         }
       }
       else if (status == ADD_REJECT)
       {
+USE_FIRST:
+        newPoint = cpArray;
+      }
+      else if (status == ADD_REPLACE)
+      {
+        result.abortContactPoints(1);
         newPoint = cpArray;
       }
       else
       {
-        newPoint = cpArray;
-        if (status == ADD_REPLACE)
-          result.abortContactPoints(1);
-        else
-          newPoint = cpArray + status;
+        newPoint = cpArray + status;
       }
     }
   }

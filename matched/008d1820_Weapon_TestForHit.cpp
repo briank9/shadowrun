@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (99.98% by bytes, 2 wrong rows; length, frame and all slots right); left: operand order of z in the first normalize of dir (mulsd at 0x930)
+// STATUS: MATCH
+// NOTE: found by calculation, not evidence of the original text: in the first normalize of `dir`, `dir[0]` / `dir[2]` next to `dir.y` gives y a lower symbol number than `inv` and z a higher one.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -48,16 +49,6 @@ struct Vec3 {
     Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
     Vec3& operator*=(float s) { float* p = &x; for (int i = 0; i < 3; ++i) p[i] *= s; return *this; }
     __declspec(noinline) float Length() const { return sqrtf(x * x + y * y + z * z); } // 4a9050
-    __forceinline void Normalize() {
-        float len = Length();
-        if (len <= kEpsilon) {
-            x = 0;
-            y = -1;
-            z = 0;
-        } else {
-            Sc((float)(1.0 / len));
-        }
-    }
 };
 struct __declspec(align(16)) Mat34 {
     Vec3 r0, r1, r2, pos;
@@ -489,7 +480,15 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
                 if (!locked || same) {
                     if (!(gunId == g_nullId)) {
                         Vec3 dir = to - from;
-                        dir.Normalize();
+                        float len = dir.Length();
+                        if (len <= kEpsilon) {
+                            dir[0] = 0;
+                            dir.y = -1;
+                            dir[2] = 0;
+                        } else {
+                            const float inv = 1.0f / len;
+                            dir.Sc(inv);
+                        }
                         if (locked) surface = lockSurface;
                         if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
                         HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
