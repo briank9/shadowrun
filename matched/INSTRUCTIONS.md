@@ -5402,3 +5402,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Float temps in the wrong slots while every instruction is right: it is the order of the sums. Shift the symbol numbers with const-reference getters and `(i)` accessors (+32 each), and make up for each extra named local by dropping another (00b2eb10).
   - Sign bit OR-ed into a float in memory: `hkUint32& bits = *(hkUint32*)&sign; bits |= ...` (00b038d0, 00b03200). Element accessor as `getColumn(c)(r)` or `m_rotation(r, c)`: +128 to +256 symbols.
   - To find where symbols are missing: call an inlined empty helper with N unused constants at different places (diagnosis only, never in a file). All locals of one helper are numbered at its entry, so a pad inside the same body does not separate two places.
+- 00c1f810 15.2% to 99.3% (exact length and frame, 19 rows, all x87 operand order, no filler); 00ad43a0 and 00b1cd70 unchanged:
+  - Frame too big and arrays that do not share slots: put the late array in its own `{}` block that runs to the end of the function (448 to 254 rows).
+  - Reciprocal computed once but slots and registers off everywhere: write `x *= (hkReal)(1.0f / n[i])` twice, no named local (254 to 125 rows).
+  - Two identical unrolled calls with stack slots in mixed order: one `for (i < 2)` loop, not two written-out calls.
+  - x87 operand order wrong only for .x while .y and .z are right: a symbol number issue; `v(i)` against `v.x` in a helper shifts the numbers. Helpers that are never called do not shift them.
+  - Search stuck at a minimum: tabulate how each spelling shifts the numbers, pick combinations that repair one stubborn row even if the total gets worse, and search again from there (80, 33, 21, 19 rows; hard_fin102/nt.py, ev8.py).
+  - Before running a tool from another agent's folder, change its output paths to your own folder: it can overwrite that agent's files.
