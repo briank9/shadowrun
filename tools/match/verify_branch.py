@@ -119,7 +119,7 @@ def main():
             print(f'{tag:>7} {addr} {path}{note}')
     if asm_files:
         print('\nINLINE ASSEMBLY in', ', '.join(os.path.basename(p) for p in asm_files))
-        print('The only assembly allowed is the Havok timer, and it has to be written exactly like this')
+        print('Only the pieces in tools/match/asmrule.py and docs/INLINE_ASM.md are allowed, written exactly like there. The Havok timer:')
         print('(any variable name; not on one line, not inside a macro):\n')
         print('    // INLINE ASM: Havok timer\n    __asm {\n        rdtsc\n        mov dword ptr [ticks], eax\n    }\n')
         print('If this is the Havok timer, change it to that form and check again. Anything else has to be written in C++.')

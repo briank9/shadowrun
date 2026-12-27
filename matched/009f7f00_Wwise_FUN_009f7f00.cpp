@@ -1,11 +1,21 @@
-// STATUS: 52.5% (everything but the float to int rounding, see NOTE)
-// NOTE: the original adds and rounds on the x87 stack with inline assembly (fld, fsub, fistp dword); /d2QIfist only makes cl 13.10 round to nearest with cvtss2si, so the result is the same but the instructions are not.
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
 // DOES: [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up).
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE /d2QIfist
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 009f7f00 ?dBToLin@@YAMM@Z
 extern const float g_dBToLin[]; // 0xf66590
-static __forceinline unsigned int RoundSub(float f) { int i; i = (int)(f - 0.5f); return i; }
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
 float __cdecl dBToLin(float db) {
     if (db <= -96.3f) return 0.0f;
     if (db >= 0.0f) return 1.0f;

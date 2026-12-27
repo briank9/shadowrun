@@ -6,6 +6,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
+| Wwise float to int rounding (`RoundSub`) | 13 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
 Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -128,3 +129,38 @@ __forceinline int hkToIntFast(float r)
 | 00b374d0 | `Havok::hk_00b374d0` | 414 | [Physics] Tests whether anything in a compressed collision tree (MOPP) overlaps a box: converts the box to grid cells, runs the tree query and reports to the callback on a hit |
 | 00b3ec30 | `Vec4_ScaledSum` | 197 | [Havok] Adds two vectors, multiplies the sum by a scale vector and rounds the four results to integers (float to fixed point conversion) |
 | 00b3efd0 | `Havok::FUN_00b3efd0` | 265 | [Havok] Measures how the FPU rounds a float to an integer: halves the range between 10 and 11 until it finds the point where the result becomes 11, and returns the distance of that point from 11 |
+
+## Wwise float to int rounding
+
+Wwise (the audio library) looks up decibel values in a table and rounds with `fld; fsub 0.5; fistp dword`. Tested on 2026-12-27: 57 ways to write the conversion with every fast-rounding setting of cl 13.10 (3077 and 4035) give only the 64-bit `fistp qword`, and the compiler refuses `/QIfist` together with `/arch:SSE`, which these functions use. With this helper all 13 match:
+
+```cpp
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+```
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 009c7950 | `Wwise::Audio_DbToLinear` | 126 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 009e0df0 | `Wwise_FUN_009e0df0` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 009e0e70 | `Wwise::Audio_DbToLinear` | 169 | [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps. |
+| 009e0f20 | `Wwise::Audio_DbToLinear` | 169 | [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps. |
+| 009e3160 | `Wwise_FUN_009e3160` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 009f67f0 | `Wwise_FUN_009f67f0` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 009f68c0 | `Wwise::Audio_DbToLinearCurve` | 169 | [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps. |
+| 009f7f00 | `Wwise_FUN_009f7f00` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 00a06440 | `Wwise_FUN_00a06440` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 00a06520 | `Wwise::Audio_DbToLinearB` | 169 | [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps. |
+| 00a06ef0 | `Wwise_FUN_00a06ef0` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 00a0f050 | `Wwise_FUN_00a0f050` | 19 | [Audio] Rounds a float minus 0.5 to the nearest whole number with the FPU (an out-of-line copy of the rounding helper). |
+| 00a11240 | `Wwise_FUN_00a11240` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |

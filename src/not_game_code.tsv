@@ -1,0 +1,33 @@
+address	size	kind	source	name
+0098873e	10	linker	delay-load stub made by the linker	DelayLoad_?IsLicensed@@YA_NXZ
+00988748	17	linker	delay-load stub made by the linker	Thunk_DelayLoadHelper
+0098875f	10	linker	delay-load stub made by the linker	DelayLoad_?F001@@YAPAXPAUHWND__@@PB_W1KPAX22@Z
+0098876f	10	linker	delay-load stub made by the linker	DelayLoad_?IsDebugged@@YA_NXZ
+0098877f	10	linker	delay-load stub made by the linker	DelayLoad_?F003@@YA_NPAX000@Z
+0098878f	10	linker	delay-load stub made by the linker	DelayLoad_?F004@@YAXPAX00@Z
+0098879f	10	linker	delay-load stub made by the linker	DelayLoad_?F002@@YA_NPAX0HH_N1100@Z
+0098921c	15	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, secchk.obj	__security_check_cookie
+009892c8	75	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ehvecdtr.obj	`eh_vector_destructor_iterator'
+00989313	24	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ehvecdtr.obj	Unwind_ArrayCleanup
+00989350	43	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, chkstk.obj	__alloca_probe
+00989724	77	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ehvecctr.obj	`eh_vector_constructor_iterator'
+00989771	24	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ehveccvb.obj	Unwind_ArrayCleanup
+00989860	31	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, llshl.obj	__allshl
+009898a0	22	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, alloca16.obj	__alloca_probe_16
+009898b6	22	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, alloca16.obj	__alloca_probe_8
+00989960	31	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ullshr.obj	__aullshr
+009899c0	28	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ftol2.obj	Math_RoundDoubleToInt64
+009899f6	117	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ftol2.obj	Math_RoundToInt64
+00989ac0	117	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ullrem.obj	__aullrem
+00989b50	33	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, llshr.obj	__allshr
+00989ba0	104	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, ulldiv.obj	__aulldiv
+00989c10	170	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, lldiv.obj	__alldiv
+00989d20	260	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, gs_report.obj	___report_gsfailure
+00989e2c	69	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, sehprolg4.obj	__SEH_prolog4
+00989e71	20	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, sehprolg4.obj	__SEH_epilog4
+0098a1c0	80	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, cpu_disp.obj	Stub_ReturnOne
+0098a210	96	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, cpu_disp.obj	__get_sse2_info
+00b73817	14	data	part of a data table, not a function	FUN_00b73817
+00b73897	14	data	part of a data table, not a function	FUN_00b73897
+00bd80c0	52	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, llmul.obj	__allmul
+00bd8100	178	runtime	Microsoft Visual C++ 2005 runtime, msvcrt.lib, llrem.obj	__allrem

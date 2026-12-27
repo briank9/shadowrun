@@ -31,10 +31,15 @@ GENERATED = ('Unwind@', 'Catch@', 'Catch_All@', 'XLIVE.DLL::')   # EH funclets c
 def in_scope(name):
     return not name.startswith(GENERATED)
 
+# Microsoft runtime code, linker stubs and data: listed and explained in docs/NOT_GAME_CODE.md
+NOT_GAME = {r['address'].lower() for r in csv.DictReader(open(os.path.join(ROOT, 'src/not_game_code.tsv')), delimiter='\t')}
+
 _PE = None
 def is_thunk(r):
-    """linker-made stubs, not source code: 5-byte `jmp rel32` (ILT thunk) and 6-byte `jmp [IAT]` (import stub)"""
+    """not source code of the game: 5-byte `jmp rel32` (ILT thunk), 6-byte `jmp [IAT]` (import stub), and the functions in
+    src/not_game_code.tsv"""
     global _PE
+    if r['address'].lower() in NOT_GAME: return True
     if r['size'] not in ('5', '6'): return False
     if _PE is None:
         from pecoff import PE
@@ -152,7 +157,7 @@ def main():
     write_readme(pf, pb, nf, tf, nb, tb, len(near), nt, ntb)
     print(f'matched {nf}/{tf} functions ({pf:.2f}%), {nb:,}/{tb:,} bytes ({pb:.2f}%); {len(near)} at 90-99.9%')
     if nt:
-        print(f'not counted: {nt} more functions ({ntb:,} bytes) match with Havok\'s own timer assembly')
+        print(f'not counted: {nt} more functions ({ntb:,} bytes) match with Havok\'s or Wwise\'s own assembly (docs/INLINE_ASM.md)')
     try:
         import dashboard; dashboard.main()
     except Exception as e:                      # the dashboard must never break the progress run
@@ -293,7 +298,7 @@ def write_svg(pf, pb, nf, tf, nb, tb, near=0, nt=0, ntb=0):
         o.append(neon_bar(x, 152, 384, 12, pct, grad))
     if nt:
         o.append(f'<text x="30" y="185" class="dim" font-size="11" letter-spacing=".5"><tspan fill="{C["amber"]}">+{nt}</tspan> more functions '
-                 f'({ntb:,} B) match using Havok&#8217;s own timer assembly, not counted above</text>')
+                 f'({ntb:,} B) match using Havok&#8217;s and Wwise&#8217;s own assembly, not counted above</text>')
     # stat tiles
     tiles = [('NEAR 90-99.9%', f'{near:,}', C['amber'], 'fn almost there'),
              ('PACE', f'{rate:,.0f}' if rate else '--', C['lime'], 'fn / hour (24h)'),
@@ -343,7 +348,7 @@ def write_readme(pf, pb, nf, tf, nb, tb, near, nt=0, ntb=0):
     badges = ' '.join([badge('functions', f'{pf:.2f}%', '8eb5de'), badge('code bytes', f'{pb:.2f}%', 'e0662a'),
                        badge('near', f'{near:,} at 90-99.9%', 'f0a83a'), badge('compilers', 'VS2005 + VS.NET 2003', '828cb4'),
                        badge('match', '100% or nothing', '5cc24a')])
-    extra = (f'<b>+{nt}</b> more functions ({ntb:,} bytes) match using Havok\'s own two-instruction timer or rounding assembly; they are '
+    extra = (f'<b>+{nt}</b> more functions ({ntb:,} bytes) match using Havok\'s or Wwise\'s own small timer and rounding assembly; they are '
              f'<a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>\n') if nt else ''
     block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
