@@ -1,4 +1,4 @@
-// STATUS: 99.9% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, exact length (6265 bytes), frame and all stack slots right; 2 rows left: 1 x87 operand order (x part of the last product in the first getNonDiag) that follows the symbol numbers
+// STATUS: MATCH hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler (6265 bytes)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkSimpleContactConstraintDataBuildJacobian
@@ -214,6 +214,18 @@ __forceinline hkReal invert2x2Of(const hkpVelocityAccumulator& mA, const hkpVelo
     jac[1].m_angular[1].w = d0 * inv;
     return -nd * inv;
 }
+// Same inverse for two joined contact points: the coupling is reduced a little so that the 2x2 matrix stays invertible.
+__forceinline hkReal invertPair(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, hk1Lin2AngJacobian* jac, hkReal num) {
+    const hkReal scale = 0.99f;
+    hkReal nd = jac[1].getNonDiag(mA, mB, jac[0]);
+    hkReal d0 = jac[0].m_angular[1].w;
+    hkReal d1 = jac[1].m_angular[1].w;
+    nd = nd * scale;
+    num = num / (d1 * d0 - nd * nd);
+    jac[0].m_angular[1].w = num * d1;
+    jac[1].m_angular[1].w = d0 * num;
+    return -nd * num;
+}
 // FUNCTION: 00bf06c0
 extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConstraintAtom* atom, const hkpConstraintQueryIn& in, hkBool writeHeaderSchema, hkpConstraintQueryOut& out)
 {
@@ -270,7 +282,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
         } else {
             hkpJacobianPairContactSchema* pair = (hkpJacobianPairContactSchema*)(schema - sizeof(hk1Lin2AngJacobian));
             hk1Lin2AngJacobian* pairJac = pair->m_jac;
-            const hkReal pairOffDiag = invert2x2Of(a, b, pairJac, in.m_virtMassFactor, 0.99f);
+            const hkReal pairOffDiag = invertPair(a, b, pairJac, in.m_virtMassFactor);
             pair->m_offDiag = pairOffDiag;
             const int pairType = prevType + type + 0x11;
             ((hkpJacobianSchema*)pair)->setType(pairType);

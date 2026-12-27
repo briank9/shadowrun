@@ -1,4 +1,4 @@
-// STATUS: 98.9% partial (cl 13.10 /arch:SSE, no filler; 12 wrong rows, all stack slots right; left: 4 reload orders in the delay lines, diffuser and comb loop, 2 index orders in the comb loops, one load in the final mix)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE, no filler; exact length; 6 wrong rows: 2 reload orders at rows 1056 and 1640, 2 index orders at rows 2033 and 2107)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -148,8 +148,7 @@ struct StereoReverbTank {
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
         float* pEnd = m_pAllPassEnd[c];
-        unsigned long uRun = (unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) >> 1;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) >> 1 < uFrames ? (unsigned long)(m_pAllPassEnd[c] - m_pAllPassCur[c]) >> 1 : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fG = 0.7f;
@@ -306,7 +305,7 @@ struct StereoReverbDelayLine {
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
+        unsigned long uRem = (unsigned long)(pEnd - p);
         unsigned long uBlock;
         unsigned long uDone;
         if (uRem < uFrames) {
@@ -332,7 +331,7 @@ struct StereoReverbDelayLine {
             if (p == pEnd) p = m_pStart;
             uDone += uRem;
             uRem = (unsigned long)(pEnd - p);
-            uBlock = (uRem < uFrames - uDone) ? uRem : uFrames - uDone;
+            uBlock = uRem < uFrames - uDone ? uRem : uFrames - uDone;
         }
         m_pCur = p;
     }
@@ -501,9 +500,9 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
     m_WidthRamp.SetTarget(m_pParams->GetWidth());
     m_CutoffRamp.SetTarget(m_pParams->GetCutoff());
     float* pBufL = pBuffer->ppData[0];
-    float* pBufR = pBuffer->ppData[1];
     unsigned long uValid = pBuffer->uValidFrames;
     unsigned long uFrames = uValid;
+    float* pBufR = pBuffer->ppData[1];
     int eResult = 0x2d;
     if (bEOF) {
         float fDecay = m_pParams->GetDecayTime();
@@ -563,8 +562,7 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
             float fCross = (1.0f - fWidth) * 0.5f;
             float fSame = fWidth * 0.5f;
             fSame += 0.5f;
-            unsigned long uVec = n >> 2;
-            unsigned long uRest = n - uVec * 4;
+            unsigned long uRest = n - (n >> 2) * 4;
             float* pEarlyL = m_apBlocks[0];
             float* pEarlyR = m_apBlocks[1];
             float* pLateL = m_apBlocks[2];
@@ -574,7 +572,7 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
             __m128 vLate = _mm_load1_ps(&fLate);
             __m128 vCross = _mm_load1_ps(&fCross);
             __m128 vSame = _mm_load1_ps(&fSame);
-            for (; uVec != 0; --uVec) {
+            for (unsigned long i = n >> 2; i != 0; --i) {
                 __m128 vL = _mm_mul_ps(vLate, _mm_load_ps(pLateL));
                 pLateL += 4;
                 __m128 vR = _mm_mul_ps(vLate, _mm_load_ps(pLateR));
