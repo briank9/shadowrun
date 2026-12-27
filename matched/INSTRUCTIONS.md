@@ -5576,3 +5576,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - When a function is already close, its compare directions are usually right: 1,023 combinations of flips all made 00875820 worse.
 - `b == a` in a 64-bit handle compare swaps the operands of both `cmp` (008f4c90).
 - cl's own list of stack slots: `cl2005.py <src> -o x.obj -- /O2 ... /FAs /Fa<path>.cod` prints every local and `$T` temporary with its offset.
+- 00b09ac0 99.1% (from 82.2% this morning), 00c18080 unchanged at 99.0% (hard_fin134):
+  - Several number conditions unmet at once: make all helpers uniform first, then vary (00b0d7c0, 00b09ac0).
+  - Address temps of one matrix must move against each other: spell single reads differently (`r(1,1)`, `r.getColumn(1).y`, `r.m_col2(0)`); changing the whole helper moves them all together (00b09ac0).
+  - `b.z*a.x - b.x*a.z` in the wrong order: x of a, b and d must be numbered below their y and z (mod 2048); writing x by index in `set()` helps (00b09ac0).
+  - `fld [a]; fmul [b]`: the larger sort key goes first, for products and sums; a subtraction is not sorted. Key formulas in matched/scratch/hard_fin134/m9.py.
+  - Shift tables are good for ruling things out, but stop adding up beyond a few changes. At the end keep one pool of forms per wrong place, even if the rest is worse, and cross the pools (00b09ac0).

@@ -1,4 +1,4 @@
-// STATUS: 98.8% exact size and frame, no filler; left: x87 operand order at about 11 places (e1/e2 dot v0, one product of the edge cross, cross x d, the B direction and B vertex transform, last normalize), they follow the symbol numbers
+// STATUS: 99.1% exact size and frame, no filler; left: x87 operand order at 8 places (e1/e2 dot v0, one product of both edge crosses, the y row of the B direction, three places of the B vertex transform) and one lea operand order, they follow the symbol numbers
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest features of two convex shapes (GJK): reduces the current point sets to the nearest vertex, edge or face, asks each shape for a new supporting vertex until nothing changes, and returns the separating normal with the distance in w.
 // NOTE: one copy of every vector helper serves all places. In _setTransformedPos the reference to *this comes after the three component loads; that order gives the registers of the B vertex transform.
@@ -21,19 +21,19 @@ __declspec(align(16)) struct hkVector4 {
     __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
     __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.x - b.x; y = a(1) - b(1); z = a.z - b.z; }
     __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b.z; const hkReal nz = a.x * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a(3) - b(3); }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b.z; const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b(3); }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
     __forceinline float lengthSquared3() const { return dot3(*this); }
     __forceinline void _setRotatedInverseDir(const hkRotation& r, const hkVector4& v);
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = x * x + y * y + z * z; return l2 != 0.0f ? hkMath::sqrtInverse(l2) : 0.0f; }
-    __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 != 0.0f ? hkMath::sqrtInverse(l2) : 0.0f; }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
   __forceinline hkVector4() {}
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { (*this)(0) = a; y = b; z = c; w = d; }
 };
 struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
@@ -60,7 +60,7 @@ struct hkTransform {
   __forceinline const hkReal operator()(int r, int c) const { return getColumn(c)(r); }
 };
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& d = *this; d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2 + t(0, 3); d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2 + t(1, 3); d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2 + t(2, 3); d(3) = 0; }
-__forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& d = *this; d(0) = r(0, 0) * v0 + r(1, 0) * v1 + r(2, 0) * v2; d(1) = r(0, 1) * v0 + r(1, 1) * v1 + r(2, 1) * v2; d(2) = r(0, 2) * v0 + r(1, 2) * v1 + r(2, 2) * v2; d(3) = 0; }
+__forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const hkVector4& v) { const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& d = *this; d(0) = r(0, 0) * v0 + r(1, 0) * v1 + r(2, 0) * v2; d(1) = r(0, 1) * v0 + r.getColumn(1).y * v1 + r(2, 1) * v2; d(2) = r.m_col2(0) * v0 + r(1, 2) * v1 + r(2, 2) * v2; d(3) = 0; }
 
 __forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
 {
@@ -255,11 +255,11 @@ struct hkGsk {
 
 static __forceinline  void Geom_ComputeEdgeNormal(hkVector4* edge, const hkVector4& p, int* count, int side, hkVector4& normal) {
     hkVector4 d, b, a;
-    d.setSub3(edge[1], edge[0]);
-    b.setSub3(edge[1], p);
-    a.setSub3(edge[0], p);
-    hkReal da = d.dot3(a);
-    hkReal db = d.dot3(b);
+    d.setSub4(edge[1], edge[0]);
+    b.setSub4(edge[1], p);
+    a.setSub4(edge[0], p);
+    hkReal da = d.x * a.x + d(1) * a(1) + d(2) * a(2);
+    hkReal db = d.x * b.x + d(1) * b(1) + d(2) * b(2);
     int sb = db < 0.0f ? 8 : 0;
     int sa = da < 0.0f ? 8 : 0;
     if (sb != sa) {
@@ -309,7 +309,7 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
                 int r = Math_ClosestPointsSegments(&m_a[0], &dA, &m_b[0], &dB, m_segOut);
                 if (r == 0) {
                     m_normal.setCross(dA, dB);
-                    hkVector4 d; d.setSub3(m_a[0], m_b[0]);
+                    hkVector4 d; d.setSub4(m_a[0], m_b[0]);
                     if (d.dot3(m_normal) < 0.0f) m_normal.setNeg4(m_normal);
                     goto Lfound;
                 }
@@ -410,7 +410,7 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
     Ldone:
         hkReal lenSq = m_normal.lengthSquared3();
         m_changed |= m_dimA + m_dimB - oldSum;
-        hkVector4 d; d.setSub3(m_a[0], m_b[0]);
+        hkVector4 d; d.setSub4(m_a[0], m_b[0]);
         hkReal dist = d.dot3(m_normal);
         if (degenerate) goto Lfallback;
         {
@@ -421,8 +421,8 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
                 hkVector4 dir; dir.setNeg4(m_normal);
                 shapeA->getSupportingVertex(dir, m_a[m_dimA]);
                 const int n = m_dimA;
-                const hkVector4& nv = m_a[n];
-                hkVector4 q; q.setSub3(m_a[n], m_a[0]);
+                const hkVector4* a = m_a; const hkVector4& nv = a[n];
+                hkVector4 q; q.setSub3(nv, m_a[0]);
                 hkReal s = q.dot3(dir);
                 s = s * hkMath::fabs(s);
                 if (s > thresh) {
@@ -461,13 +461,13 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
                 shapeA->getSupportingVertex(dir, m_a[m_dimA]);
                 const int n = m_dimA;
                 const hkVector4& nv = m_a[n];
-                hkVector4 q; q.setSub3(m_a[n], m_a[0]);
+                hkVector4 q; q.setSub3(nv, m_a[0]);
                 hkReal s = q.dot3(dir);
                 s = s * hkMath::fabs(s);
                 if (s > thresh) {
                     switch (n) {
                     case 3: { hkVector4 q2; q2.setSub3(nv, m_a[2]); hkReal sq2 = q2.dot3(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto Lfinal; }
-                    case 2: { hkVector4 q1; q1.setSub3(nv, m_a[1]); hkReal sq1 = q1.dot3(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto Lfinal; }
+                    case 2: { hkVector4 q1; q1.setSub3(m_a[n], m_a[1]); hkReal sq1 = q1.dot3(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto Lfinal; }
                     }
                     m_dimA = n + 1;
                     m_changed = 1;
@@ -489,7 +489,7 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
         break;
     }
 Lfinal:
-    hkVector4 d; d.setSub3(m_a[0], m_b[0]);
+    hkVector4 d; d.setSub4(m_a[0], m_b[0]);
     m_normal.normalize3();
     out = m_normal;
     hkReal dist = m_normal.dot3(d);
