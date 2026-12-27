@@ -5588,3 +5588,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - cl numbers inline code by depth: first all calls in the main function, then the calls inside those. A call added after a loop still shifts that loop (00b13700).
   - Search first on traced numbers, limited to spellings whose code is already right, then on compiled rows; numbers alone led to wrong code (004c4340).
   - tmany4.py can put the numbers one row off; use matched/scratch/hard_fin139/qq/tmany5.py.
+- 004c4340, 00ad43a0, 00b13700 unchanged (hard_fin143):
+  - Before you shift the numbers of one loop by nesting, test it with pads at depth 1 and depth 2; if both act the same, only the total counts (00b13700).
+  - Several operand orders wrong in repeated blocks: write down the wanted order per block first, they can be independent problems (004c4340).
+  - `schemasEnd = bufferEnd - maxSchema` in the last arm gives the exact length but is wrong logic, because `bufferEnd` has changed there (00ad43a0).
