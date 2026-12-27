@@ -1,4 +1,4 @@
-// STATUS: 79.7% (2293/2287 bytes), 39 instruction rows differ; left: one product in the last rotation helper copy, setMul operand order.
+// STATUS: 80.0% (2293/2287 bytes), 31 instruction rows differ; base pose bound as a reference and the control as a pointer fix the translation add in setMul; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the first dot3, the scale product, two products of setInterpolate4, and the x product of the dot addMul4 in the last rotation helper copy (the 6 extra bytes start there).
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Works out a target position and rotation for each physics body of a skeleton from its local pose, blending toward where the parent body really is.
 // FUNCTION: 00b44e90 ?BuildTargets@@YAXPBUhkQsTransform@@ABUBodySet@@PBUControl@@ABU1@PAUTarget@@@Z
@@ -89,16 +89,16 @@ static __declspec(noinline) void BuildTargets(const hkQsTransform* locals, const
 {
     for (int i = 0; i < set.count; ++i) {
         int parent = set.parents[i];
-        const hkQsTransform* base = parent >= 0 ? &targets[parent].world : &root;
+        const hkQsTransform& base = parent >= 0 ? targets[parent].world : root;
 
         // Keep the unblended world pose for descendants.
         Target& target = targets[i];
-        target.world.setMul(*base, locals[i]);
+        target.world.setMul(base, locals[i]);
         hkQuaternion rotation = target.world.rotation;
         hkVector4 position = target.world.translation;
 
-        const Control& control = set.controlIndices ? controls[set.controlIndices[i]] : controls[0];
-        hkReal gain = control.hierarchyGain;
+        const Control* control = set.controlIndices ? &controls[set.controlIndices[i]] : &controls[0];
+        hkReal gain = control->hierarchyGain;
         if (gain > 0.0f && parent >= 0) {
             // Rebuild this target from the actual parent pose at unit scale.
             const RigidBody* __restrict body = set.bodies[parent];
