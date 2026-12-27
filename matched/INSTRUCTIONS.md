@@ -5610,3 +5610,4 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `fld [mem]; fadd [stack]` order differs between unrolled j = 0, 1, 2: a direct `pA->m_v.add3(t)` shares one address temp for all j, a named `T& va` gives each j its own (00bf5d30).
   - A lea that comes after the stores: naming the row pointer after the stores does not keep it, cl folds it into base + index (00bf5d30, open).
   - `while (a && b) x = 2;` moves the constant return block behind the assignment in cl 13.10, but adds a jmp (009ab6a0, open).
+- Tool: `python3 -I tools/match/nightsearch.py --hours 8 [address ...]` tries natural rewordings of near misses without an agent (`--genes <address>` shows them, `--report` the results). It never changes matched/; read the text in matched/scratch/night/results/ before you install it, a full match is the only proof. Test: of 7 matched functions broken by three rewordings each it brought 4 back to 100% in a minute each.
