@@ -25,7 +25,7 @@
 - No filler and no code of the Havok SDK: the headers here are written from the exe and hold only what the game uses.
 - The files in `matched/` stay. They are what the progress number counts.
 
-**Check:** `python3 -I tools/match/check_game.py` compiles every file here and compares each function with the exe.
+**Check:** `python3 -I tools/match/check_game.py` compiles every file here and compares each function with the exe, and also the numbers and texts that the code reads from data.
 
 **Finding out what belongs in a file**
 - Start with the globals: a block of data that only neighbouring functions use shows where a file begins and ends.
