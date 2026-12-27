@@ -1,4 +1,4 @@
-// STATUS: 74.5% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 194 wrong rows with stack slots masked and alignment padding ignored, before 250; left: ring counters, comb and low-pass operand orders, a few registers in the mix)
+// STATUS: 75.2% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 175 wrong rows with stack slots masked and alignment padding ignored, before 189; left: ring counters, comb and low-pass operand orders, a few registers in the mix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -176,8 +176,7 @@ struct StereoCombTank {
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = pEnd - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
@@ -207,9 +206,8 @@ struct StereoCombTank {
         float fIn = m_fCombIn[c];
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
-        unsigned long uRun = m_pCombEnd[c] - m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
@@ -384,7 +382,7 @@ struct DelayFilter {
                 float fIn = *pIn++;
                 *p[0] = fIn;
                 float a1 = c[0] * *p[1];
-                float a2 = *p[2] * c[1];
+                float a2 = c[1] * *p[2];
                 float a3 = *p[3] * c[2];
                 t[1] = *p[4] * c[3];
                 float f = a1 + a2 + a3 + t[1] + t[0];
@@ -407,7 +405,7 @@ struct DelayFilter {
                     float fIn = *pIn++;
                     *p[0] = fIn;
                     float a1 = c[0] * *p[1];
-                    float a2 = *p[2] * c[1];
+                    float a2 = c[1] * *p[2];
                     float a3 = *p[3] * c[2];
                     t[1] = *p[4] * c[3];
                     float f = a1 + a2 + a3 + t[1] + t[0];

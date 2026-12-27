@@ -5376,3 +5376,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `mov edx,[ebp+x]` before a duplicated tail such as `add [edx],30` while eax and ecx look free: the statement stands once after the if/else and cl copies it into both arms (00b16ee0).
   - A spilled variable behaves as if it had one reference fewer than the loads you can see: `goto` into the arm that already holds the assignment (00b16ee0).
   - Cross product with the z factor before x in the y term: edge code in the function body, not in an inline helper; x by name and y, z by index in the dots (00b09ac0, that region only). A named reference to a reference parameter keeps the parameter's number.
+- 009e7930 92.1% (13 rows, only the two inlined low-pass loops left), 009ec730 75.2% (175 rows), 009fd1f0 14.1% to 46.1% (393 rows):
+  - The min macro with the subtraction twice belongs after the header of the comb helper. In 009e7930 it works only in CombAdd, in CombFirst it makes 343 rows: test it per helper.
+  - `cmp avail,left; cmovb left,avail`: `uRun = (uAvail < uLeft ? uAvail : uLeft);` (009fd1f0, second clamp of CombFirst). `movaps xmm0,xmm6; mulss xmm0,[p]` in the taps: coefficient first, `c[0] * *p[1]`.
+  - `mov [uDone],0` after `test n,n`: uDone declared without a value and set in the ring's `if` after uBlock; in 009fd1f0 it needs the ring clamp as one ternary and the `c * *p` tap order as well.
