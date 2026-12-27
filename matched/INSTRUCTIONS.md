@@ -5409,3 +5409,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x87 operand order wrong only for .x while .y and .z are right: a symbol number issue; `v(i)` against `v.x` in a helper shifts the numbers. Helpers that are never called do not shift them.
   - Search stuck at a minimum: tabulate how each spelling shifts the numbers, pick combinations that repair one stubborn row even if the total gets worse, and search again from there (80, 33, 21, 19 rows; hard_fin102/nt.py, ev8.py).
   - Before running a tool from another agent's folder, change its output paths to your own folder: it can overwrite that agent's files.
+- MATCH 00b69fb0 hkVehicleInstance::applyAction (8,062 bytes, RTM, no filler; it contains the allowed Havok timer assembly, so it is listed separately); 0096c5f0 97.1% (27 rows with slots); 004fb030 unchanged (6,800 forms):
+  - Several rows need number shifts: measure the exact temp number each row needs, then how far each harmless change moves it, and add up small steps instead of looking for one change. Seen in 00b69fb0: naming a value used once +1 or +2; removing the name of a value used twice +10; removing a named reference -2; inline setter for a struct copy +18; `int` instead of `bool` as an inline helper's return type about -32.
+  - `[eax+edx]` against `[edx+eax]`: the pointer has key 0x10008 + 0x4000 * (tv mod 4), an index temp 0x10000 + 64 * (n mod 1024); the larger key comes first (00b69fb0).
+  - `fld [p]; fadd local` against the reverse: wrong only when p's number is 0 mod 8; one used named local more or less fixes it (00b69fb0).
+  - A product pair whose order and registers disagree: the original keys are equal there; equal keys flip at every sort, and registers follow the sort before the last one (0096c5f0).
+  - Tool trap: `len(rows or [0]*9999)` sorts a form with 0 wrong rows last and hides a match. Use `9999 if rows is None else len(rows)`.

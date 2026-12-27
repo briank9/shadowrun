@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: 99.9% full translation of Havok 4.5 applyAction, no filler, exact length and frame; left: 4 rows of operand order (address of m_wheelsInfo[w_it].m_suspensionDirectionWs, m_extraTorqueFactor * m_mainSteeringAngle)
+// STATUS: MATCH full translation of Havok 4.5 applyAction, no filler
 // DOES: [Physics] Runs one simulation step of a vehicle: wheel contacts, steering, engine, gears, brakes, suspension, air drag and tire friction.
 // NAME: hkpVehicleInstance::applyAction
 // FLAGS: /O2 /Gy /GS-
@@ -28,7 +28,7 @@ struct TimeMark {
 struct TimeLog {
     char* begin; TimeMark* pos; char* cap; TimeMark* limit;
     static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_hkMonitorTls); }
-    __forceinline bool HasRoom() { return pos < limit; }
+    __forceinline int HasRoom() { return pos < limit; }
 };
 #define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = log.pos; m->label = LABEL; m->Stamp(); log.pos = m + 1; } }
 
@@ -703,7 +703,8 @@ void hkVehicleInstance::applyAction(const hkStepInfo& stepInfo)
       }
 
       const hkReal torque = transmissionInfo.m_wheelsTransmittedTorque[w_it] + wheelBreakingInfo.m_brakingTorque[w_it];
-      const hkReal forwardForce = torque / m_data->m_wheelParams[w_it].m_radius;
+      const hkReal radius = m_data->m_wheelParams[w_it].m_radius;
+      const hkReal forwardForce = torque / radius;
 
       hkVector4 forwardDirWs;
       forwardDirWs.setCross(cd.m_contactPoint.m_separatingNormal, wheel_info.m_spinAxisWs);
@@ -744,7 +745,7 @@ void hkVehicleInstance::applyAction(const hkStepInfo& stepInfo)
 
       hkRigidBody* ground = groundBody[i];
       axle_params.m_groundObject = &groundAccum[i];
-      axle_params.m_groundObjectAtLastIntegration = &groundAccum[i];
+      axle_params.m_groundObjectAtLastIntegration = axle_params.m_groundObject;
       if (!ground) {
         groundAccum[i].setFixed();
       } else if (ground->getMotionType() == 7) {
@@ -784,8 +785,9 @@ void hkVehicleInstance::applyAction(const hkStepInfo& stepInfo)
     angVel.setMul4(invDt2, ms.m_deltaAngle);
 
     frictionParams.m_chassis.m_invMasses = m_data->m_chassisFrictionInertiaInvDiag;
-    frictionParams.m_chassisAtLastIntegration = frictionParams.m_chassis;
-    frictionParams.m_chassisAtLastIntegration.m_angularVel.setRotatedDir(frictionParams.m_chassis.m_coreFromWorldMatrix, angVel);
+    const hkVelocityAccumulator& chassisAccum = frictionParams.m_chassis;
+    frictionParams.m_chassisAtLastIntegration = chassisAccum;
+    frictionParams.m_chassisAtLastIntegration.m_angularVel.setRotatedDir(chassisAccum.m_coreFromWorldMatrix, angVel);
     frictionParams.m_chassisAtLastIntegration.m_linearVel = linVel;
   }
 
@@ -857,7 +859,8 @@ void hkVehicleInstance::applyAction(const hkStepInfo& stepInfo)
           hkVector4 groundVel = frictionParams.m_axleParams[axle].m_groundObject->m_linearVel;
           linVel = fv - groundVel.dot3(forwardDirWs);
         }
-        wheel_info.m_spinVelocity = linVel / m_data->m_wheelParams[w_it].m_radius;
+        const hkReal radius = m_data->m_wheelParams[w_it].m_radius;
+        wheel_info.m_spinVelocity = linVel / radius;
         const hkReal deltaAngle = wheel_info.m_spinVelocity * deltaTime;
         wheel_info.m_spinAngle += deltaAngle;
       } else {

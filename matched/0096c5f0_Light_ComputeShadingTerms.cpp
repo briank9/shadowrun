@@ -1,4 +1,4 @@
-// STATUS: 96.5% same length, frame and calls; left: 19 rows of operand order: last component of the second normalize, one term of the first product, two sums in the second product; the second SetRotation has its own indexed wording
+// STATUS: 97.1% same length, frame and calls; left: 17 rows of operand order: one term of the first product (event 262), two sums in the second product (622, 665); the second SetRotation has its own indexed wording
 // DOES: [Animation] Turns one bone so its axis points along a given direction, then gives a second bone a rotation halfway between that bone and a reference bone.
 // NAME: Skeleton_AlignBoneAndBlendTwist
 // The mixed accessors in the two products only steer cl's operand order; the math is plain matrix * matrix.
@@ -22,6 +22,7 @@ struct Vec3 {
     void Scale(const Vec3& v, float s) { x = v.x * s; y = v.y * s; z = v.z * s; }
     Vec3& operator*=(const float& s) { x *= s; y *= s; z *= s; return *this; }
     float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+    void Set3(float a, float b, float c, float s) { x = a * s; y = b * s; z = c * s; }
     void SetNormalized(const Vec3& v) { const float length = v.Length(); const float s = 1.0f / length; x = v.X() * s; y = v.y * s; z = v.Z() * s; }
 };
 struct Matrix;
@@ -47,11 +48,11 @@ struct __declspec(align(16)) Matrix {
         { float& e = m[0].x; e = a.m[0].x * b.Row(0).x + a.m[0].y * b.m[1][0] + a.m[0][2] * b.m[2].x; }
         { float& e = m[1].x; e = a.m[1].x * b.Row(0).x + a.At(1, 1) * b.Get(1, 0) + a.m[1][2] * b.Get(2, 0); }
         { float& e = m[2].x; e = a.m[2].x * b.Row(0).x + a.m[2].y * b.m[1][0] + a.m[2][2] * b.m[2].x; }
-        { float& e = m[0].y; e = a.Row(0).x * b[0].y + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.At(2, 1); }
-        { float& e = m[1].y; e = a.Row(1).x * b[0].y + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1]; }
+        { float& e = m[0].y; e = a.m[0][0] * b[0].y + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.At(2, 1); }
+        { float& e = m[1].y; e = a.m[1].x * b[0].y + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1]; }
         { float& e = m[2].y; e = a[2].x * b[0].y + a.Get(2, 1) * b.m[1][1] + a.m[2][2] * b.m[2][1]; }
         { float& e = m[0].z; e = b.m[0][2] * a.m[0][0] + b.m[1][2] * a(0, 1) + b.Row(2).z * a[0].z; }
-        { float& e = m[1].z; e = b.Row(0).z * a.m[1][0] + b.m[1][2] * a(1, 1) + b.m[2][2] * a[1].z; }
+        { float& e = m[1].z; e = b.Row(0).z * a.m[1].x + b.m[1][2] * a(1, 1) + b.m[2][2] * a[1].z; }
         { float& e = m[2].z; e = b.Row(0).z * a.m[2][0] + b.m[1].z * a(2, 1) + b(2, 2) * a[2].z; }
     }
     __forceinline void SetProductTransposed(const Matrix& a, const Matrix& b) {
@@ -144,7 +145,9 @@ void Light_ComputeShadingTerms(Skeleton* skeleton, int ref, int axis, int bone, 
         const Matrix& bind = skeleton->Bind(axis);
         Vec3 bindAxis = bind.Rotate(up);
         Vec3 to, from;
-        to.SetNormalized(input.m[1]); from.SetNormalized(bindAxis);
+        to.SetNormalized(input.m[1]);
+        const float length = (float)sqrt(bindAxis.x * bindAxis.x + bindAxis.y * bindAxis.y + bindAxis.z * bindAxis.z);
+        from.Set3(bindAxis.x, bindAxis.y, bindAxis.z, 1.0f / length);
         q.FromUnitVectors(from, to);
         r.SetRotation(q);
         pose.SetProduct(input, r);

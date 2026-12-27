@@ -4,7 +4,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 
 | Kind | Files | State |
 |---|---|---|
-| Havok timer (`rdtsc`) | 54 listed below, plus 2 unfinished files | allowed, rule in `tools/match/asmrule.py` |
+| Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 17 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
@@ -22,7 +22,7 @@ __asm {
 }
 ```
 
-### Full matches (53)
+### Full matches (54)
 
 | Address | Function | Bytes | What it does |
 |---|---|---|---|
@@ -78,6 +78,7 @@ __asm {
 | 00b5a910 | `Havok::hk_00b5a910` | 4,124 | [Physics] Moves a character for one step: casts its shape along the last move, turns the contacts into surface planes, runs the movement solver, pushes touched bodies and moves the character to the result |
 | 00b5ba00 | `Havok::hk_00b5ba00` | 2,259 | [Physics] Finds whether a character controller stands on something, slides or has no support along a direction, and averages the normal and velocity of the surfaces that hold it |
 | 00b5c2e0 | `Havok::Perf_CheckRdtscSupport` | 1,547 | [Physics] Checks what a character is standing on: runs the movement solver with a small downward speed and averages the normals and speeds of the surfaces it touches |
+| 00b69fb0 | `hkVehicleInstance::vf02` | 8,062 | [Physics] Runs one simulation step of a vehicle: wheel contacts, steering, engine, gears, brakes, suspension, air drag and tire friction. |
 | 00bd8470 | `Havok::Physics_JointSolverProfileStep` | 2,072 | [Animation] Bends a two-joint limb such as a leg so that its end reaches a target: sets the middle joint from the triangle of bone lengths, then turns the first joint to point the limb at the target |
 
 ### Not finished (3)
@@ -87,7 +88,6 @@ __asm {
 | 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.5% |
 | 00a6ecb0 | `Havok::hk_00a6ecb0` | 23.3% (also needs the rounding) |
 | 00b1cd70 | `hkMultiThreadedSimulation::vf0E` | 57.8% |
-| 00b69fb0 | `hkVehicleInstance::vf02` | 99.9% |
 
 ## Havok float to int rounding
 
