@@ -1,4 +1,4 @@
-// STATUS: 90.7% (ToneRound subtracts an extern const float half) filler removed (Dec 23 rule): was 88.7% with a _ReadWriteBarrier and a volatile read in ToneRound. The original rounds the phase step with an inline-asm fld/fsub/fistp (not allowed here); stand-in: x87 magic round
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
 // NAME: Wwise::ToneSource::SineFixed
 // DOES: [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0f070
@@ -59,8 +59,28 @@ struct ToneRamp {
     }
 };
 
-extern const float g_fToneHalf;
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; return *(int*)&t; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 struct ToneSource {
     void* m_vtbl;
@@ -147,7 +167,7 @@ void ToneSource::SineFixed(float* pBuf, unsigned int uFrames) {
     if (fStart < 20.0f) fStart = 20.0f;
     else if (fStart >= m_fMaxFreq) fStart = m_fMaxFreq - 1.0f;
     m_fPhaseInc = (fStart * 512.0f) / (float)m_uSampleRate;
-    unsigned int uInt = ToneRound(m_fPhaseInc);
+    unsigned int uInt = RoundSub(m_fPhaseInc);
     float fFracInc = m_fPhaseInc - (float)uInt;
     if (uFrames != 0) {
         unsigned int n = uFrames;

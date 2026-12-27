@@ -1,0 +1,1 @@
+00a115b0	86.4	1500	3	/O2 cl13.10	75.1 -> 86.4%, exact length, with the approved RoundSub helper; left: frame 0x40 vs 0x3c (the two float->bits temps in LimMantissa/LimExponent get separate slots, orig reuses [esp+0x1c]; a union changed nothing) and the tail block RMW add [this+0x3c] vs load/sub/store

@@ -1,4 +1,4 @@
-// STATUS: 75.1% filler removed (Dec 23 rule): no _ReadWriteBarrier (the bq version had one; was 75.1% with it too). Arg order (pBuf, pParams, bTail); tail block as ternary; ring writeback without a named ref; fIn = fabsf(fIn). The original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: volatile read of the float = the asm fld [mem], x87 float magic round after fsub of an extern float 0.5, index read as the low byte; without the volatile read 73.9%; a double magic forces an aligned ebp frame here). Left: tail-block registers (uOld/uMax swapped, RMW sub), stack slot offsets (the two exponent/mantissa bit temps get separate slots)
+// STATUS: 86.4% exact length, with the approved Wwise rounding helper RoundSub (docs/INLINE_ASM.md). Rounding identical; frame 0x40 vs 0x3c because the two float->bits temps in LimMantissa/LimExponent get separate slots (original reuses [esp+0x1c]); tail block registers (uOld/uMax swapped, ours RMW add vs original load/sub/store)
 // NAME: Wwise::CAkPeakLimiterFX::ProcessSeparate
 // DOES: [Audio] Peak limiter for each channel on its own: delays the channel by the look-ahead length, tracks its peak with a hold time, turns the dB overshoot above the threshold (fast log approximation) into a smoothed gain reduction and applies it.
 // FUNCTION: 00a115b0
@@ -8,8 +8,28 @@
 
 extern float g_fDbToLinTable[];     // 00f66ce0
 
-extern const float g_fLimHalf;
-static __forceinline int LimRound(const float& f) { float t = (float)(((double)*(volatile float*)&f - g_fLimHalf) + 12582912.0f); return *(unsigned char*)&t; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 static __forceinline float LimMantissa(float f) { unsigned int u = *(unsigned int*)&f | 0x3f800000; return *(float*)&u; }
 static __forceinline unsigned int LimExponent(float f) { return (*(unsigned int*)&f >> 23) & 0xff; }
@@ -132,7 +152,7 @@ int CAkPeakLimiterFX::ProcessSeparate(LimBuffer* pBuf, LimParams* pParams, bool 
                     fGain = 1.0f;
                 } else {
                     float fIdx = fTarget + 97.0f;
-                    unsigned int uIdx = LimRound(fIdx);
+                    unsigned int uIdx = RoundSub(fIdx);
                     float fFrac = fIdx - (float)uIdx;
                     fGain = (1.0f - fFrac) * g_fDbToLinTable[uIdx] + fFrac * g_fDbToLinTable[uIdx + 1];
                 }
