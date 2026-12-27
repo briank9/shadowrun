@@ -5592,3 +5592,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Before you shift the numbers of one loop by nesting, test it with pads at depth 1 and depth 2; if both act the same, only the total counts (00b13700).
   - Several operand orders wrong in repeated blocks: write down the wanted order per block first, they can be independent problems (004c4340).
   - `schemasEnd = bufferEnd - maxSchema` in the last arm gives the exact length but is wrong logic, because `bufferEnd` has changed there (00ad43a0).
+- 00b1cd70 99.1%, 00c1f810 99.7% and 00bf3cb0 99.4% unchanged (hard_fin138):
+  - Exact length but swapped x87 loads in Havok code: write the vector helpers uniformly with x, y, z, w by name, `hkSimdReal` as a typedef of `hkReal` (00c1f810 and 00bf3cb0 get the exact length at once that way).
+  - Only later operand pairs swapped: plain accessors (`getAngular(i)`, `getLinear()`, `getAxle(i)`, `getInvMasses()`) shift later numbers and leave the code alone (00c1f810).
+  - Rows around the diagonal wrong: `diag()` returns by value (00c1f810). Damping read directly from the schema, without a local (00bf3cb0).
+  - Swapped operands in the free-memory compare: write it with `>` (00b1cd70). Compiler flags do not explain swapped pairs.
