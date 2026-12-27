@@ -5505,3 +5505,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Two stack slots for one spilled value in two blocks: declare the local in each block (009e7930, `uBytes`).
   - Locals of the main function are numbered before all inlined helpers: a new one there cannot shift only the helpers after it.
   - insndiff.py can lose its place in the largest functions (009f07d0: 770 rows shown, 180 real): use matched/scratch/lcs.py there.
+- 00b0d7c0 99.9% (one load left, from 75.0%), 00bf5d30 95.0%, 00c18080 unchanged with exact number conditions (hard_fin126):
+  - Scalars passed to small Havok helpers: try a real `hkSimdReal` class as the argument type (`setMul4(const hkSimdReal& s, ...)`, impulses by value) before odd spellings. It moves the numbers by hundreds at exact length (00bf5d30 00c18080).
+  - Loads of x, y, z in `x*x + y*y + z*z` that are loaded again: decided by an early sort with the key 96 * number mod 65536, not by the spelling. Sum of two products in the wrong order: compare 32 * (sum of both numbers) mod 65536. Shift the names, do not rewrite the expression (00b0d7c0).
+  - Several x87 pairs wrong at once: work out which number each needs, one common shift can explain most of them (00c18080).
+  - Evolution stuck at the installed text: start a separate pool from a more natural text, even if it is much worse at first (46 to 20 rows, 00bf5d30). Keep helper bodies uniform: mixed spellings per lane meet single targets and ruin the rest (00c18080).
