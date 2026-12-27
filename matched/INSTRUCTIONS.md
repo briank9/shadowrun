@@ -5436,3 +5436,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x velocity first, y and z jacobian first at offset 0 of the row, then velocity first throughout in the second product: the products are written in the case itself with (velocity, jacobian) arguments, not in a helper that takes the row pointer (00c19c40).
   - Velocity first in all y and z lines of one call only: the 2048 wrap lies between the velocity and jacobian numbers of that call. One used local shifts all inline temporaries by one; only the helper forms move call sites against each other (00c19c40).
   - e and hr in swapped registers and the error block at the end: one reference to a constant 0 too many. Spelling one `hr < 0` test differently flips both, but costs a row itself, so it shows the cause and is not the answer (00b99f33).
+- 00bf3cb0 98.0% to 99.0% (exact length, 18 rows, all x87 operand order), 00bf35d0 still MATCH and now without its 8 fillers; 00bf5d30 and 00a9e7f0 unchanged:
+  - Operand orders wrong in many inlined Havok helpers at once: first write all helpers in one plain, uniform way with `hkSimdReal` as a class by value, then vary them (00bf3cb0, 00bf35d0).
+  - `[reg+N]` operands of an inlined matrix * vector all in the wrong class: drop `hkVector4& d = *this` and write `(*this)(i) =` (00bf3cb0). `sub edx,0x90` in the wrong place at the end of a backward loop: name the row reference and `3 * i` at the top of the loop.
+  - Linear jacobian operands in the wrong order: `const hkVector4& jl = j.lin;` in both the velocity and the impulse helper (00bf35d0).
+  - x, y, z loaded again in the wrong order after an inlined sqrt call: it follows a count of declarations (period 64), not the operand numbers. Test with 0 to 63 unused externs (diagnosis only), then find used names (00a9e7f0).
+  - Two of your own jobs that share file names mix up their scores: put a lock in the run script.
