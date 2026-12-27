@@ -1,4 +1,4 @@
-// STATUS: 52.5% by bytes, 8 wrong rows (before: 44.1% and 71), exact length, no filler; left: schemasEnd is copied from p in the original (lea eax; mov edi,eax) and not the other way round, one load of extraSize, operand order of one lea (symbol number)
+// STATUS: 99.0% by bytes, 6 wrong rows (before: 52.5% and 8), exact length, no filler; `char* old = p; p += extraSize; extraSchemas = old;` gave the 2 bytes that line the rest up; left: schemasEnd is copied from p in the original (lea eax; mov edi,eax) and not the other way round (p-first at both sites moves resultsSize into edi and spills schemasEnd), the extraSize add (orig: mov edx,[esp+30]; mov [esp+24],eax; add eax,edx; a char*& helper gives that but reshuffles the stack slots), operand order of one lea (symbol number)
 // DOES: [Physics] Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result.
 // FLAGS: /O2 /Gy /GS-
 typedef float hkReal;
@@ -220,8 +220,9 @@ allocateResults:
         p = schemasEnd;
         goto allocateResults;
       }
-      extraSchemas = p;
+      char* old = p;
       p = addByte(p, extraSize);
+      extraSchemas = old;
       goto allocateResults;
     } else {
       p = (char*)hkThreadMemory::getInstance().allocateStack(resultsSize);
