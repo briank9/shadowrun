@@ -1,0 +1,1 @@
+004ffb60	100.0	1500	17	/O2 /Gy /EHsc /arch:SSE2	improved from 91.1%: MATCH. Visible __declspec(noinline) body of the callee PointInSlot (0x4fc990, from the matched 004fc990_Geom_PointInTetra.cpp) plus reading a.x..b.z directly in the loop (cl hoists them itself) and 1.0 as extern const float g_one; no filler; constcheck OK
