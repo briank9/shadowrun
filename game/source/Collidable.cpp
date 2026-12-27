@@ -34,6 +34,9 @@ void Collidable::UnregisterClass()
     s_class = 0;
 }
 
+// FUNCTION: 00610ab0 ?SaveNew@Collidable@Havok@@SAXPAVStream@IO@@PBVEntityModel@Adept@@@Z
+void Collidable::SaveNew(IO::Stream* stream, const Adept::EntityModel* model) { Adept::Entity::SaveNew(stream, model); }
+
 // FUNCTION: 00610bc0 ?Vf16@Collidable@Havok@@UAEXXZ
 void Collidable::Vf16()
 {

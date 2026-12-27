@@ -19,6 +19,8 @@ public:
     virtual void Vf0D();
 
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
+    // The exe has a copy for many classes. That it is a template of this class is a guess.
+    template <class T> bool IsA() const { return m_class->IsDerivedFrom(T::s_class); }
     unsigned GetHandle() const { return m_handle; }
 
     static ClassData* s_class;                                         // 0x01268cf0

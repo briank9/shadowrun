@@ -12,14 +12,17 @@ namespace Havok
 class CollidableModel : public Adept::EntityModel
 {
 public:
-    static void RegisterClass();                                       // 0x0061aae0
-    static void UnregisterClass();                                     // 0x0061a850
+    static void RegisterClass();
+    static void UnregisterClass();
+    static Adept::EntityModel* Create(HandlePool pool);
 
-    CollidableModel(ClassData* classData);                             // 0x0061a920
-    virtual ~CollidableModel();                                        // 0x0061a970
-    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0061abe0
-    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0061aa50
-    virtual void SaveNewEntity(IO::Stream* stream);                    // 0x0061a880
+    CollidableModel(ClassData* classData);
+    virtual ~CollidableModel();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void SaveNewEntity(IO::Stream* stream);
+
+    static Adept::EntityModelClassData* s_class;                       // 0x01279fb8
 
     Array<ResourceId> m_shapes;                                        // +0x60  loaded together with the settings
     ResourceId        m_body;                                          // +0x68  the file with the glue and its bodies

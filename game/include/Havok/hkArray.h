@@ -4,32 +4,38 @@
 #include "Havok/hkMemory.h"
 #include "Havok/hkTypeInfo.h"
 
+struct hkArrayUtil
+{
+    static void Grow(void* array, int entrySize);                      // 0x00a4dc60  doubles the room
+};
+
 template <class T>
 class hkArray
 {
 public:
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(kDontFree) {}
     // For an array in an object that was loaded from a file.
     hkArray(hkFinishLoadedObjectFlag) {}
     // Works on memory of somebody else, which is not freed.
-    // INLINE: 0060b220 ??0?$hkArray@UhkWorldRayCastOutput@@@@QAE@PAUhkWorldRayCastOutput@@HH@Z
     hkArray(T* data, int size, int capacity) : m_data(data), m_size(size), m_capacityAndFlags(capacity | kDontFree) {}
-    // INLINE: 0060d350 ??1?$hkArray@UhkWorldRayCastOutput@@@@QAE@XZ
     ~hkArray() { FreeMemory(); }
 
-    // INLINE: 0060b240 ??A?$hkArray@UhkWorldRayCastOutput@@@@QAEAAUhkWorldRayCastOutput@@H@Z
     T& operator[](int i) { return m_data[i]; }
     const T& operator[](int i) const { return m_data[i]; }
-    // INLINE: 0060da40 ?GetSize@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ
     int GetSize() const { return m_size; }
-    // INLINE: 0060b280 ?GetCapacity@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ
     int GetCapacity() const { return m_capacityAndFlags & kCapacityMask; }
-    // INLINE: 0060b840 ?Clear@?$hkArray@UhkWorldRayCastOutput@@@@QAEXXZ
     void Clear() { m_size = 0; }
+    void PushBack(const T& entry)
+    {
+        if (m_size == GetCapacity())
+            hkArrayUtil::Grow(this, sizeof(T));
+        m_data[m_size++] = entry;
+    }
+    void PopBack(int count = 1) { m_size -= count; }
 
 private:
     enum { kMemoryClass = 0x15, kCapacityMask = 0x3fffffff, kDontFree = 0x80000000 };
 
-    // INLINE: 0060d240 ?FreeMemory@?$hkArray@UhkWorldRayCastOutput@@@@AAEXXZ
     void FreeMemory()
     {
         if ((m_capacityAndFlags & kDontFree) == 0)
@@ -49,9 +55,7 @@ template <class T, int N>
 class hkInplaceArray : public hkArray<T>
 {
 public:
-    // INLINE: 0060d390 ??0?$hkInplaceArray@UhkWorldRayCastOutput@@$07@@QAE@H@Z
     __forceinline hkInplaceArray(int size = 0) : hkArray<T>(m_storage, size, N) {}
-    // INLINE: 0060d600 ??1?$hkInplaceArray@UhkWorldRayCastOutput@@$07@@QAE@XZ
     ~hkInplaceArray() {}
 
 private:

@@ -161,5 +161,14 @@ protected:
     hkWorldRayCastOutput m_rayHit;                                     // +0x10
 };
 
+// INLINE: 0060b220 ??0?$hkArray@UhkWorldRayCastOutput@@@@QAE@PAUhkWorldRayCastOutput@@HH@Z
+// INLINE: 0060d350 ??1?$hkArray@UhkWorldRayCastOutput@@@@QAE@XZ
+// INLINE: 0060b240 ??A?$hkArray@UhkWorldRayCastOutput@@@@QAEAAUhkWorldRayCastOutput@@H@Z
+// INLINE: 0060da40 ?GetSize@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ
+// INLINE: 0060b280 ?GetCapacity@?$hkArray@UhkWorldRayCastOutput@@@@QBEHXZ
+// INLINE: 0060b840 ?Clear@?$hkArray@UhkWorldRayCastOutput@@@@QAEXXZ
+// INLINE: 0060d240 ?FreeMemory@?$hkArray@UhkWorldRayCastOutput@@@@AAEXXZ
+// INLINE: 0060d390 ??0?$hkInplaceArray@UhkWorldRayCastOutput@@$07@@QAE@H@Z
+// INLINE: 0060d600 ??1?$hkInplaceArray@UhkWorldRayCastOutput@@$07@@QAE@XZ
 // INSTANTIATE: template class hkArray<hkWorldRayCastOutput>;
 // INSTANTIATE: template class hkInplaceArray<hkWorldRayCastOutput, 8>;

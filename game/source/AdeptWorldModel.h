@@ -23,6 +23,8 @@ public:
     // Writes what a new object with these settings would read, see Entity::SaveNew.
     virtual void SaveNewEntity(IO::Stream* stream);                    // 0x0050c210
 
+    static EntityModelClassData* s_class;                              // 0x01279294
+
 private:
     char m_unknown04[0x5c];                                            // +0x04
 };

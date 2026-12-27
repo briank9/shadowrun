@@ -11,8 +11,8 @@
 | `source/World.cpp` | 25 (class `World`: loading the physics world, sending rays through it, the lists of objects that are updated with each step, loading and saving phantoms) | all match; left out: 0x0060ec10, 0x0060f9a0, 0x00610100 (they need the volatile handle table), 0x0060e5b0, and 6 tiny functions nobody can place |
 | `source/WorldModel.cpp` | 8 (class `WorldModel`, the settings of a world) | all match; left out: the empty 0x00610890 |
 | headers of `World.cpp` | 65 more inline functions | all match |
-| `source/Collidable.cpp` | 17 (class `Collidable`, the base of all objects with physics: loading, moving, in and out of the physics world) | all match; left out: 16 functions that need the volatile handle table (listed at the top of the file), 0x006110d0 (needs the `WorldWriteLock` that no source gives yet), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
-| headers of `Collidable.cpp` | 20 more inline functions | all match |
+| `source/Collidable.cpp` | 18 (class `Collidable`, the base of all objects with physics: loading, moving, in and out of the physics world) | all match; left out: 16 functions that need the volatile handle table (listed at the top of the file), 0x006110d0 (needs the `WorldWriteLock` that no source gives yet), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
+| headers of `Collidable.cpp` | 19 more inline functions | all match |
 | `source/SkeletonGlue.cpp` | 16 (class `SkeletonGlue`: ties the joints of a skeleton to one physics body each) | all match; left out: 0x00612970, 0x00612a30, 0x00612af0, 0x00613580, 0x006148b0 (they need the volatile handle table), 0x006138a0 (matches only with a barrier trick), and 2 tiny functions nobody can place: 0x00612420, 0x00612480 |
 | headers of `SkeletonGlue.cpp` | 54 more inline functions | all match |
 | `source/RigidBodyGlue.cpp` | 29 (class `RigidBodyGlue`: ties an object to its one physics body; speeds, impulses, contacts, loading and saving a body) | all match; left out: 0x00615b30, 0x00615ee0, 0x00616410 (they need the volatile handle table), 2 tiny functions nobody can place: 0x00614b80, 0x00614bf0, and 0x00614d90, a second copy of `hkMatrix3::SetColumns` |
@@ -21,6 +21,10 @@
 | `source/MeshShape.cpp` | 5 (class `MeshShape`: a mesh shape of Havok with the materials of the game, only the parts that load it from a file) | all match |
 | `source/Glue.cpp` | 20 (class `Glue`, the base of all links between game objects and physics bodies, and the table of the physics shapes that were loaded from files) | all match; left out: 0x00619b90 (needs the volatile handle table), and 14 tiny functions (empty or returning their object) nobody can place |
 | headers of these three | 146 more inline functions, 66 of them the `std::map` of the loaded shapes | all match |
+| `source/HavokError.cpp` | 9 (class `HavokError`: gets the messages of Havok and knows which ones are switched off) | all match |
+| `source/CollidableModel.cpp` | 9 (class `CollidableModel`: the settings of a kind of object with physics) | all match; left out: the empty 0x0061a870 |
+| `source/HKFootIKData.cpp` | 6 (class `HKFootIKData`: the settings for placing the feet of a character on the ground) | all match |
+| headers of these three | 24 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -46,5 +50,9 @@
 - A constructor that sets no vtable belongs to a class with `__declspec(novtable)`.
 - A whole `std::map` can be checked at once: one `INSTANTIATE` line writes all its functions, and most of them name their address by their code.
 - cl walks through a loop with several ways out as in the exe when each way jumps to the end (`goto`), not when it breaks out (`CollisionFilter::IsCollisionEnabled`).
+- When cl puts in the value of a constant but the exe reads the member again (`sinf(m_angle)` right after `m_angle = 0.75f`), look for a small object that is built and copied in between: `m_vector = Vec3(0.0f, 0.0f, 0.0f);` makes cl forget what it knows, three single assignments do not.
+- A constant that sits in a register for one store only may have been stored twice: by the default constructor and again in the body (`m_material = MaterialId();`).
+- When a call goes to a function that only jumps on, that function stands in a .cpp file, not in a header: cl would have inlined it (`Collidable::SaveNew`).
+- The `INLINE` lines of a template belong next to its `INSTANTIATE` line, not in the header of the template: otherwise they fail in every file that uses the template for another type.
 - A gap in the stack frame shows the alignment of a local: 8 for a `__int64`, 16 for a matrix.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

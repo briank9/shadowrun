@@ -1,6 +1,7 @@
 // Havok's error handler and the text stream that builds its messages.
 #pragma once
 
+#include "Havok/hkBool.h"
 #include "Havok/hkReferencedObject.h"
 
 class hkStreamWriter;
@@ -24,29 +25,32 @@ public:
     hkErrStream(char* buffer, int capacity);                           // 0x00a4aa60
 };
 
+// The base class has the memory functions: its own deleting destructor uses them too, and the exe has only one copy.
+// INLINE: 0060abb0 ??2?$hkSingleton@VhkError@@@@SAPAXI@Z
+// INLINE: 0060a270 ??3?$hkSingleton@VhkError@@@@SAXPAX@Z
 // INLINE: 00609dd0 ?GetInstance@?$hkSingleton@VhkError@@@@SAAAVhkError@@XZ
 // INLINE: 0060a0b0 ?ReplaceInstance@?$hkSingleton@VhkError@@@@SAXPAVhkError@@@Z
+// INLINE: 0061a300 ??1?$hkSingleton@VhkError@@@@UAE@XZ
+// INLINE: 0061a310 ??0?$hkSingleton@VhkError@@@@QAE@XZ
+// INLINE: 0061a420 ??_G?$hkSingleton@VhkError@@@@UAEPAXI@Z
+// INLINE: 0061a3e0 ??0hkError@@QAE@XZ
+// INLINE: 0061a410 ??1hkError@@UAE@XZ
+// INLINE: 0061a4a0 ??_GhkError@@UAEPAXI@Z
 class hkError : public hkSingleton<hkError>                            // s_instance: 0x0195b8f4
 {
 public:
-    // INLINE: 0060abb0 ??2hkError@@SAPAXI@Z
-    static void* operator new(unsigned int size)
-    {
-        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
-        object->SetMemorySize(size);
-        return object;
-    }
-    // INLINE: 0060a270 ??3hkError@@SAXPAX@Z
-    static void operator delete(void* object)
-    {
-        hkThreadMemory& memory = hkThreadMemory::GetInstance();
-        memory.FreeChunk(object, ((hkReferencedObject*)object)->GetMemorySize(), kMemoryClass);
-    }
+    enum Level { kReport, kWarning, kAssert, kError };
 
-    virtual int Message(int level, unsigned id, const char* text, const char* file, int line) = 0;
-
-private:
-    enum { kMemoryClass = 0x16 };
+    // Returns whether the program shall stop. Every message has a number of its own.
+    virtual int Message(Level level, int id, const char* text, const char* file, int line) = 0;
+    virtual void SetEnabled(int id, hkBool enabled) = 0;
+    virtual hkBool IsEnabled(int id) = 0;
+    virtual void EnableAll() = 0;
+    // Messages between these two belong to a section, for example the loading of a file.
+    // INLINE: 0061a3f0 ?BeginSection@hkError@@UAEXHPBD@Z
+    virtual void BeginSection(int, const char*) {}
+    // INLINE: 0061a400 ?EndSection@hkError@@UAEXXZ
+    virtual void EndSection() {}
 };
 
 #define HK_WARN(id, line, message)                                                \
@@ -54,5 +58,5 @@ private:
         char buffer[512];                                                         \
         hkErrStream stream(buffer, sizeof(buffer));                               \
         stream << message;                                                        \
-        hkError::GetInstance().Message(1, id, buffer, ".\\Havok.cpp", line);      \
+        hkError::GetInstance().Message(hkError::kWarning, id, buffer, ".\\Havok.cpp", line);      \
     }

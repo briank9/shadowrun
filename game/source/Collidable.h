@@ -24,8 +24,7 @@ public:
     static void UnregisterClass();
     static Adept::Entity* Create(HandlePool pool);
     static Adept::Entity* CreateAt(HandleIndex index);
-    // INLINE: 00610ab0 ?SaveNew@Collidable@Havok@@SAXPAVStream@IO@@PBVEntityModel@Adept@@@Z
-    static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model) { Adept::Entity::SaveNew(stream, model); }
+    static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model);
 
     Collidable(ClassData* classData);
     virtual ~Collidable();                                             // 0x00612250, not in Collidable.cpp yet

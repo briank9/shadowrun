@@ -6,6 +6,7 @@
 #include "CollidableModel.h"
 #include "CustomMemory.h"
 #include "GameAssert.h"
+#include "HKFootIKData.h"
 #include "RigidBodyGlue.h"
 #include "SkeletonGlue.h"
 #include "HavokError.h"
@@ -26,11 +27,6 @@ namespace Havok
     {
         static void RegisterClass();                                   // 0x00620610
         static void UnregisterClass();                                 // 0x0061b200
-    };
-    struct HKFootIKData
-    {
-        static void RegisterClass();                                   // 0x0061ae90
-        static void UnregisterClass();                                 // 0x0061acf0
     };
 }
 

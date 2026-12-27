@@ -1,16 +1,31 @@
 // The game's receiver for the messages of Havok.
 #pragma once
 
+#include "Havok/hkArray.h"
 #include "Havok/hkError.h"
+#include "Havok/hkPointerMap.h"
 
+// INLINE: 0061a2e0 ?GetCapacity@?$hkArray@H@@QBEHXZ
+// INLINE: 0061a350 ??0?$hkArray@H@@QAE@XZ
+// INLINE: 0061a460 ?FreeMemory@?$hkArray@H@@AAEXXZ
+// INLINE: 0061a4e0 ??1?$hkArray@H@@QAE@XZ
+// INLINE: 0061a6d0 ?PopBack@?$hkArray@H@@QAEXH@Z
+// INLINE: 0061a6e0 ?PushBack@?$hkArray@H@@QAEXABH@Z
+// INSTANTIATE: template class hkArray<int>;
 class HavokError : public hkError
 {
 public:
-    HavokError();                                                      // 0x0061a520
+    HavokError();
     virtual ~HavokError();
 
-    virtual int Message(int level, unsigned id, const char* text, const char* file, int line);   // 0x0061a3a0
+    virtual int    Message(Level level, int id, const char* text, const char* file, int line);
+    virtual void   SetEnabled(int id, hkBool enabled);
+    virtual hkBool IsEnabled(int id);
+    virtual void   EnableAll();
+    virtual void   BeginSection(int id, const char* name);
+    virtual void   EndSection();
 
 private:
-    char m_unknown08[0x18];                                            // +0x08
+    hkPointerMap<int, int> m_disabledIds;                              // +0x08  the keys count, all values are 1
+    hkArray<int>           m_sections;                                 // +0x14
 };

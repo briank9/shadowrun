@@ -65,6 +65,18 @@ template <class T>
 class hkSingleton : public hkReferencedObject
 {
 public:
+    static void* operator new(unsigned int size)
+    {
+        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
+        object->SetMemorySize(size);
+        return object;
+    }
+    static void operator delete(void* object)
+    {
+        hkThreadMemory& memory = hkThreadMemory::GetInstance();
+        memory.FreeChunk(object, ((hkReferencedObject*)object)->GetMemorySize(), kMemoryClass);
+    }
+
     static T& GetInstance() { return *s_instance; }
     static void ReplaceInstance(T* object)
     {
@@ -74,5 +86,7 @@ public:
     }
 
 private:
+    enum { kMemoryClass = 0x16 };
+
     static T* s_instance;
 };
