@@ -5448,3 +5448,11 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Products written as x/y/z/w lines get early temp numbers, products inside a `for` loop late ones; this decides operand order further down (00bee170).
   - Search method when the best form is stuck: take the forms that have the hard block right, even if they score much worse, and evolve them as their own pool (00bee170 from 13 rows to 0, 00b0d7c0 from 64 to 9). Clean up afterwards: remove leftovers of the search that the match does not need.
   - `const` on a local changes nothing (00c18080); an older note said it takes one number away.
+- 009fa290 84.0% to 99.1% (exact length, 20 rows masked), 009fd1f0 46.1% to 85.5% (223 rows), 009ec730 75.2% to 76.1% (159 rows), no filler:
+  - Low-pass with three floats: `fX = *pBuf; fB = fMem*fA1; f = fB0*fX; f += fB` (009fa290, solved the four low-pass loops there).
+  - `cmp; jae; mov edi,esi; mov [n],edi; jmp; mov [n],0x20; mov edi,[n]`: `n = (uLeft < 32 ? uLeft : 32)`. Minimums are ternaries; an inline `Min()` breaks 100 to 900 rows (009fd1f0, 009fa290).
+  - Ring copy loop placed after the tap loop, without a zero test: do-while in the `else`, `uDone = 0` in the `if` (009fd1f0). Sum loop that loads through ecx and stores through eax: a separate `pOut`.
+  - Operands swapped although the code is the same: the number of names and early temporaries before it is off. Reading a member again where the compiler folds it away shifts the number without changing code (009fa290).
+  - Measure before searching: 1 to 7 probe dummies in each helper in turn (never installed) show which zone lacks names and how many. An unused local that "helps" is filler: replace it by a ternary minimum that really uses the local.
+  - The ring form of 009fd1f0 does not carry over to 009ec730 alone: test such changes in combination.
+  - insndiff.py can lose its place in long files and report far too many rows (009ec730: 911 instead of about 154): matched/scratch/lcs.py counts with a true shortest edit script.
