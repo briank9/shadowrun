@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Havok/hkCdBodyPairCollector.h"
+#include "Havok/hkCdPointCollector.h"
 #include "Havok/hkWorldObject.h"
 
 class hkPhantom : public hkWorldObject
@@ -44,26 +45,41 @@ private:
     char   m_unknown90[0x10];                                          // +0x90
 };
 
+// Has the form of a shape.
+class hkShapePhantom : public hkPhantom
+{
+public:
+    // Both look up again what is near.
+    void SetTransform(const hkTransform& transform);                   // 0x00aaeae0
+    void SetPosition(const hkVector4& position, float tolerance);      // 0x00aaeb40
+
+    virtual void Vf0C() = 0;
+    virtual void GetClosestPoints(hkCdPointCollector& collector) = 0;
+};
+
 // Notices what touches a shape, and keeps what it has found out about each pair for the next time.
-class hkCachingShapePhantom : public hkPhantom
+class hkCachingShapePhantom : public hkShapePhantom
 {
 public:
     hkCachingShapePhantom(const hkShape* shape, const hkTransform& transform, unsigned filterInfo);   // 0x00abec80
     virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06();
     virtual void Vf07(); virtual void Vf08(); virtual void Vf09();
+    virtual void Vf0C();
+    virtual void GetClosestPoints(hkCdPointCollector& collector);
 
 private:
     char m_unknown70[0xd0];                                            // +0x70
 };
 
 // Notices what touches a shape.
-class hkSimpleShapePhantom : public hkPhantom
+class hkSimpleShapePhantom : public hkShapePhantom
 {
 public:
     hkSimpleShapePhantom(const hkShape* shape, const hkTransform& transform, unsigned filterInfo);   // 0x00aadcd0
     virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06();
     virtual void Vf07(); virtual void Vf08(); virtual void Vf09();
-    virtual void Vf0C(); virtual void Vf0D();
+    virtual void Vf0C();
+    virtual void GetClosestPoints(hkCdPointCollector& collector);
     virtual void GetPenetrations(hkCdBodyPairCollector& collector);    // 0x00aadb10
 
 private:

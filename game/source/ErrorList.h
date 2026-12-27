@@ -11,6 +11,7 @@ public:
     ErrorList();                                                       // 0x00485b10
     virtual ~ErrorList() {}
     bool HasErrors() const { return m_count > 0; }
+    void Add(const SharedWString& text);                               // 0x0048f120
     void Print();                                                      // 0x0048e5a0, empty in this version
 
 private:

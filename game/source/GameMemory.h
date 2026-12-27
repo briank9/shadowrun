@@ -18,10 +18,24 @@ extern void*         g_containerHeap;                                  // 0x011e
 extern HeapReference g_glueHeapReference;                              // 0x01279f28  the name says who uses it so far
 extern HeapReference g_gameHeapReference;                              // 0x011e86e0  the same heap, for new
 
-void* operator new[](unsigned int size, HeapReference& heap);          // 0x00402a00  throws when there is no memory
+// 0x00402a00
+inline void* operator new[](unsigned int size, HeapReference& heap)
+{
+    void* block = Mem_AllocWithTlsHeap(size, heap.m_heap);
+    if (block == 0)
+        throw std::bad_alloc();
+    return block;
+}
 inline void* operator new(unsigned int size, HeapReference& heap)
 {
     void* block = Mem_AllocWithTlsHeap(size, heap.m_heap);
+    if (block == 0)
+        throw std::bad_alloc();
+    return block;
+}
+inline void* operator new(unsigned int size)
+{
+    void* block = Mem_AllocWithTlsHeap(size, g_gameHeap);
     if (block == 0)
         throw std::bad_alloc();
     return block;

@@ -1,18 +1,20 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // RagDoll.cpp - the name is ours, the exe does not give the original one away.
 // The physics of characters that fall. The functions are at 0x0061b200-0x00628224 in the exe.
-// Not here yet: 0x0061e1f0, 0x0061e9c0, 0x0061f1d0, 0x00620b50, 0x00621cd0, 0x006226b0, 0x00623760, 0x00624010, 0x006253e0,
-// 0x00626b60 (nobody has matched the last one). Match only with a trick: 0x0061d440, 0x0061dc50, 0x0061e080, 0x0061fc80,
-// 0x00622520, 0x006262e0.
+// Not here yet, because they only match with a trick:
+//   0x0061e1f0, 0x0061e9c0, 0x00621cd0, 0x006226b0  look up a handle in the table 0x011e8cf0 inline, which needs volatile there
+//   0x0061cce0 (hkArrayStreamWriter), 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0
+//   0x00624010, 0x006253e0  close, but some variables stand in another place on the stack
+// 0x00626b60: nobody has matched it.
 #include "RagDoll.h"
 #include "AdeptJointElement.h"
 #include "CharacterPhantomGlue.h"
 #include "Collidable.h"
 #include "ErrorList.h"
 #include "Havok.h"
-#include "RandomNumber.h"
 #include "RigidBodyGlue.h"
 #include "ShapeNote.h"
+#include "SharedString.h"
 #include "Stream.h"
 #include "World.h"
 #include "Havok/hkCapsuleShape.h"
@@ -44,6 +46,7 @@
 // INLINE: 0061b3b0 ??0?$hkArray@VhkQsTransform@@@@QAE@XZ
 // INLINE: 0061b3d0 ??A?$hkArray@PAVhkConstraintMotor@@@@QAEAAPAVhkConstraintMotor@@H@Z
 // INLINE: 0061b3e0 ?GetSize@?$hkArray@PAVhkRigidBody@@@@QBEHXZ
+// INLINE: 0061b3f0 ?IndexOf@?$hkLocalArray@PAVhkConstraintMotor@@@@QBEHABQAVhkConstraintMotor@@@Z
 // INLINE: 0061b440 ?GetCapacity@?$hkArray@PAVhkConstraintMotor@@@@QBEHXZ
 // INLINE: 0061ca20 ?GetSize@?$hkArray@PAVhkConstraintInstance@@@@QBEHXZ
 // INLINE: 0061ca30 ?GetCapacity@?$hkArray@PAVhkRigidBody@@@@QBEHXZ
@@ -188,6 +191,24 @@ void RagDoll::MakeBodyKeyframed(hkRigidBody* body)
     }
 }
 
+// FUNCTION: 0061fc80 ?ApplyImpulse@RagDoll@Havok@@QAEXABUVec3@@HM@Z
+void RagDoll::ApplyImpulse(const Vec3& impulse, int, float)
+{
+    int trunk[kNumTrunkBodies] = { m_root, m_torso2, m_torso3, m_torso4 };
+    for (int i = 0; i < kNumTrunkBodies; ++i)
+    {
+        if (trunk[i] != -1)
+        {
+            hkRigidBody* body = m_ragdoll->GetBody(trunk[i]);
+            hkVector4 hkImpulse;
+            Convert(hkImpulse, impulse);
+            hkImpulse.Multiply(m_impulseFactor);
+            body->ApplyLinearImpulse(hkImpulse);
+            body->Activate();
+        }
+    }
+}
+
 // FUNCTION: 0061fa40 ?AddVelocity@RagDoll@Havok@@QAEXABUVec3@@M@Z
 void RagDoll::AddVelocity(const Vec3& velocity, float limit)
 {
@@ -326,6 +347,128 @@ void RagDoll::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// FUNCTION: 00620b50 ?MapBones@RagDoll@Havok@@QAEXPAVErrorList@@PBVSharedStringList@@@Z
+void RagDoll::MapBones(ErrorList* errors, const SharedStringList* jointNames)
+{
+    m_boneIds.Resize(m_animationSkeleton->m_numBones);
+    for (int i = 0; i < m_animationSkeleton->m_numBones; ++i)
+    {
+        SharedString fullName(m_animationSkeleton->m_bones[i]->m_name);
+        SharedString name = fullName.GetPart(1, ":");
+        name.ToLower();
+        if (name == "j_l_femur" || name == "j_l_tibia" || name == "j_l_ankle" ||
+            name == "j_r_femur" || name == "j_r_tibia" || name == "j_r_ankle")
+            name.Append("_above");
+
+        if (name == "j_sim" || name == "j_world" || name == "j_vel" || name == "j_vel_y")
+        {
+            SharedWString text;
+            Format(text, L"Should have joint %S in the havok skeleton", name.GetText());
+            errors->Add(text);
+            m_boneIds[i] = -1;
+        }
+        else
+        {
+            m_boneIds[i] = jointNames->IndexOf(name);
+            if (m_boneIds[i] == -1)
+            {
+                SharedWString text;
+                Format(text, L"joint %S in the high res havok skeleton but not in the adept skeleton", name.GetText());
+                errors->Add(text);
+            }
+        }
+        if (name == "j_r_femur_above")
+            m_rightFemur = i;
+        if (name == "j_r_tibia_above")
+            m_rightTibia = i;
+        if (name == "j_r_ankle_above")
+            m_rightAnkle = i;
+        if (name == "j_l_femur_above")
+            m_leftFemur = i;
+        if (name == "j_l_tibia_above")
+            m_leftTibia = i;
+        if (name == "j_l_ankle_above")
+            m_leftAnkle = i;
+    }
+
+    m_simpleBoneIds.Resize(m_ragdollSkeleton->m_numBones);
+    for (int i = 0; i < m_ragdollSkeleton->m_numBones; ++i)
+    {
+        SharedString name(m_ragdollSkeleton->m_bones[i]->m_name);
+        name.ToLower();
+        if (name == "j_l_femur" || name == "j_l_tibia" || name == "j_l_ankle" ||
+            name == "j_r_femur" || name == "j_r_tibia" || name == "j_r_ankle")
+            name.Append("_above");
+
+        if (name == "j_sim" || name == "j_world" || name == "j_vel" || name == "j_vel_y")
+        {
+            SharedWString text;
+            Format(text, L"Should have joint %S in the havok skeleton", name.GetText());
+            errors->Add(text);
+            m_simpleBoneIds[i] = -1;
+        }
+        else
+        {
+            m_simpleBoneIds[i] = jointNames->IndexOf(name);
+        }
+        if (name == "j_vel")
+            m_vel = i;
+        if (name == "j_vel_y")
+            m_velY = i;
+        if (name == "j_root")
+            m_root = i;
+        if (name == "j_torso_2")
+            m_torso2 = i;
+        if (name == "j_torso_3")
+            m_torso3 = i;
+        if (name == "j_torso_4")
+            m_torso4 = i;
+    }
+
+    if (m_root == -1)
+    {
+        SharedWString text;
+        Format(text, L"Should have joint j_root in the havok skeleton");
+        errors->Add(text);
+    }
+    if (m_torso4 == -1)
+    {
+        SharedWString text;
+        Format(text, L"Should have joint j_torso_4 in the havok skeleton");
+        errors->Add(text);
+    }
+
+    // Neighbours do not collide: a body ignores the part number of its parent.
+    m_filterParts.Resize(m_ragdollSkeleton->m_numBones);
+    m_ignoredFilterParts.Resize(m_ragdollSkeleton->m_numBones);
+    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+    {
+        SharedString name(m_ragdollSkeleton->m_bones[i]->m_name);
+        name.ToLower();
+        int parent = m_ragdoll->GetParentOfBone(i);
+        m_filterParts[i] = i + 1;
+        m_ignoredFilterParts[i] = parent + 1;
+        if (name == "j_l_clav")
+        {
+            m_filterParts[i] = 0;
+            m_ignoredFilterParts[i] = 0;
+        }
+        else if (name == "j_r_clav")
+        {
+            m_filterParts[i] = 0;
+            m_ignoredFilterParts[i] = 0;
+        }
+        else if (name == "j_l_humerous")
+        {
+            m_ignoredFilterParts[i] = m_ragdoll->GetParentOfBone(parent) + 1;
+        }
+        else if (name == "j_r_humerous")
+        {
+            m_ignoredFilterParts[i] = m_ragdoll->GetParentOfBone(parent) + 1;
+        }
+    }
+}
+
 // FUNCTION: 006217e0 ?RefreshFilters@RagDoll@Havok@@QAEXPAVWorld@2@@Z
 void RagDoll::RefreshFilters(World* world)
 {
@@ -410,6 +553,72 @@ void RagDoll::InitBodies(World* world, int)
         body->SetInverseInertiaLocal(inverse);
     }
     hkInertiaTensorComputer::OptimizeInertiasOfConstraintTree(constraints.GetData(), constraints.GetSize(), m_ragdoll->GetBody(0), 1.5f);
+    SetState(world, kStateKeyframed, false, 1);
+}
+
+// FUNCTION: 00623760 ?Init@RagDoll@Havok@@QAEXPAVWorld@2@PAVErrorList@@@Z
+void RagDoll::Init(World* world, ErrorList* errors)
+{
+    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+        MakeBodyDynamic(m_ragdoll->GetBody(i));
+    const hkArray<hkConstraintInstance*>& constraints = m_ragdoll->GetConstraints();
+    for (int i = 0; i < constraints.GetSize(); ++i)
+        constraints[i]->SetPriority(2);
+    m_jointFriction.Resize(m_ragdoll->GetNumBones());
+    m_bodyFriction.Resize(m_ragdoll->GetNumBones());
+    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+    {
+        hkRigidBody* body = m_ragdoll->GetBody(i);
+        float friction = hkMath::Clamp(body->GetMaterial().GetFriction(), 0.0f, 1.0f);
+        m_bodyFriction[i] = friction;
+        body->GetMaterial().SetRestitution(hkMath::Clamp(body->GetMaterial().GetRestitution(), 0.0f, 1.0f));
+        body->GetMaterial().SetFriction(friction);
+        m_jointFriction[i] = 0.0f;
+        if (i > 1.0f)
+        {
+            hkConstraintData* data = m_ragdoll->GetConstraint(i)->GetData();
+            switch (data->GetType())
+            {
+            case hkConstraintData::kTypeLimitedHinge:
+                m_jointFriction[i] = ((hkLimitedHingeConstraintData*)data)->GetMaxFriction();
+                break;
+            case hkConstraintData::kTypeRagdoll:
+                m_jointFriction[i] = ((hkRagdollConstraintData*)data)->GetMaxFriction();
+                break;
+            }
+        }
+    }
+
+    // One mapper for each direction.
+    m_ragdollSkeleton = m_ragdoll->GetSkeleton();
+    hkSkeletonMapper* mapper = 0;
+    while ((mapper = (hkSkeletonMapper*)m_container->FindObjectByType(hkSkeletonMapperClass.GetName(), mapper)) != 0)
+    {
+        if (mapper->m_skeletonA == m_ragdollSkeleton)
+        {
+            m_ragdollToAnimation = mapper;
+            m_animationSkeleton = mapper->m_skeletonB;
+        }
+        else
+        {
+            m_animationToRagdoll = mapper;
+        }
+    }
+    if (!m_ragdollToAnimation)
+        AddError(errors, L"No Skeleton mappers in file");
+    if (!m_animationToRagdoll)
+        AddError(errors, L"No Skeleton mappers in file");
+
+    m_animationPose = new hkPose(m_animationSkeleton);
+    m_ragdollPose2 = new hkPose(m_ragdollSkeleton);
+    m_ragdollPose = new hkPose(m_ragdollSkeleton);
+    m_animationPose->SetToReferencePose();
+    m_animationPose->SyncModelSpace();
+    m_ragdollPose->SetToReferencePose();
+    m_ragdollPose->SyncModelSpace();
+    m_ragdollPose2->SetToReferencePose();
+    m_ragdollPose2->SyncModelSpace();
+    m_controller = new hkRagdollRigidBodyController(m_ragdoll);
     SetState(world, kStateKeyframed, false, 1);
 }
 
@@ -509,16 +718,4 @@ RagDoll::~RagDoll()
     delete m_ragdollPose2;
     delete m_ragdollPose;
 }
-}
-
-// FUNCTION: 006223f0 ??0hkPose@@QAE@PBVhkSkeleton@@@Z
-hkPose::hkPose(const hkSkeleton* skeleton)
-    : m_skeleton(skeleton)
-    , m_modelInSync(false)
-    , m_localInSync(false)
-{
-    int numBones = m_skeleton->GetNumBones();
-    m_modelPose.SetSize(numBones);
-    m_localPose.SetSize(numBones);
-    m_boneFlags.SetSize(numBones);
 }

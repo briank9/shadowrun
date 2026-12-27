@@ -37,12 +37,11 @@ public:
     }
     __forceinline ~hkLocalArray() { hkDeallocateStack<T>(m_block); }
 
-    // -1 when the entry is not there.
+    // -1 when the entry is not there. Probably a function of hkArray; here it is not, because not all arrays have entries that can be compared.
     int IndexOf(const T& entry) const
     {
-        const T* data = GetData();
         for (int i = 0; i < GetSize(); ++i)
-            if (data[i] == entry)
+            if ((*this)[i] == entry)
                 return i;
         return -1;
     }

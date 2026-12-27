@@ -5,6 +5,11 @@
 #include "Havok/hkConstraint.h"
 #include "Havok/hkRigidBody.h"
 
+struct hkBone
+{
+    const char* m_name;                                                // +0x00
+};
+
 class hkSkeleton
 {
 public:
@@ -13,7 +18,7 @@ public:
     const char*        m_name;                                         // +0x00
     const short*       m_parentIndices;                                // +0x04  -1 for the root
     int                m_numParentIndices;                             // +0x08
-    void*              m_bones;                                        // +0x0c
+    const hkBone* const* m_bones;                                      // +0x0c
     int                m_numBones;                                     // +0x10
     const hkQsTransform* m_referencePose;                              // +0x14
     int                m_numReferencePose;                             // +0x18
@@ -66,11 +71,15 @@ public:
     ~hkRagdollRigidBodyController();                                   // 0x00b44650
     void Reinitialize();                                               // 0x00b443e0
 
+    // INLINE: 0061da60 ??2hkRagdollRigidBodyController@@SAPAXI@Z
+    static void* operator new(unsigned int size) { return hkThreadMemory::GetInstance().AllocateChunkOfList(size, kMemoryClass); }
     // INLINE: 0061db90 ??3hkRagdollRigidBodyController@@SAXPAX@Z
     static void operator delete(void* block) { hkThreadMemory::GetInstance().FreeChunkOfList(block, kMemoryList); }
 
 private:
-    enum { kMemoryList = 5 };
+    enum { kMemoryList = 5, kMemoryClass = 0x15 };                     // the class is a guess: nothing uses it
+
+    char m_unknown00[0x34];                                            // +0x00  how big it is, is a guess: 49 to 64 bytes
 };
 
 namespace hkInertiaTensorComputer

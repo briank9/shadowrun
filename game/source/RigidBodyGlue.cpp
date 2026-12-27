@@ -252,14 +252,11 @@ void RigidBodyGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocit
     }
 }
 
-// Whether the body knows the game object that it belongs to.
-static inline hkBool BelongsToObject(const hkRigidBody* body) { return body->HasProperty(kPropertyObject); }
-
 // FUNCTION: 00616100 ?ApplyImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@HM@Z
 void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, int, float)
 {
     hkRigidBody* body = GetBody();
-    if (BelongsToObject(body))
+    if (body->HasProperty(kPropertyObject))
     {
         hkVector4 linear;
         Convert(linear, impulse);
@@ -273,7 +270,7 @@ void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, int, float)
 void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, float)
 {
     hkRigidBody* body = GetBody();
-    if (BelongsToObject(body))
+    if (body->HasProperty(kPropertyObject))
     {
         hkVector4 linear, place;
         Convert(linear, impulse);
@@ -288,7 +285,7 @@ void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int, fl
 void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, int, float)
 {
     hkRigidBody* body = GetBody();
-    if (BelongsToObject(body))
+    if (body->HasProperty(kPropertyObject))
     {
         hkVector4 angular;
         Convert(angular, impulse);

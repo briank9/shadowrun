@@ -25,8 +25,8 @@
 | `source/CollidableModel.cpp` | 9 (class `CollidableModel`: the settings of a kind of object with physics) | all match; left out: the empty 0x0061a870 |
 | `source/HKFootIKData.cpp` | 6 (class `HKFootIKData`: the settings for placing the feet of a character on the ground) | all match |
 | headers of these three | 24 more inline functions | all match |
-| `source/RagDoll.cpp` | 20 (class `RagDoll`: the physics of a character that falls: loading, bodies, impulses, joints, the filters of the bodies) | all match; not finished: 10 big functions are still to come, 6 match only with a trick (both listed at the top of the file); also left out: 0x0061bcd0, 0x0061cce0, and tiny functions that are copies of others or that nobody can place |
-| headers of `RagDoll.cpp` | 149 more inline functions, most of them Havok's (vectors, matrices, arrays, writing files, joints) | all match |
+| `source/RagDoll.cpp` | 22 (class `RagDoll`: the physics of a character that falls: loading, finding the bones, bodies, impulses, joints, the filters of the bodies) | all match; left out: 0x0061e1f0, 0x0061e9c0, 0x00621cd0, 0x006226b0 (they need the volatile handle table), 0x0061cce0, 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0 (match only with a trick), 0x00624010, 0x006253e0 (close, but not all variables stand in the right place on the stack), 0x00626b60 (no match anywhere yet), and tiny functions that are copies of others or that nobody can place |
+| headers of `RagDoll.cpp` | 158 more inline functions, most of them Havok's (vectors, matrices, arrays, writing files, joints) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -59,5 +59,7 @@
 - A gap in the stack frame shows the alignment of a local: 8 for a `__int64`, 16 for a matrix.
 - A float member that is set in a loop may need a direct assignment: an inline `SetX(float)` makes a copy of the value, which moves a register far behind the loop (`RagDoll::SetJointStrength`).
 - Write `hkPropertyValue(x)` out in a call when the exe pushes both halves of the value; without it cl builds the value in memory first.
+- Which small helpers cl inlines in a big function and which it calls is decided by its own budget. Plain `inline` functions give the mix of the exe by themselves; a call that is missing or too much often means that a helper is missing or written out by hand (`RagDoll::MapBones`, with `==`, `!=` and `operator new[]` as inline functions).
+- A vector helper that takes a `float` and copies it to a local first (`float factor = value;`) and one that uses the argument directly give the same code alone, but another order of the loads when they are inlined into a long calculation. One form has to fit all users: check the whole of game/ after each change of `hkMath.h`.
 - An array of 5 or more `char` in a local object makes cl put a check of the stack into the function.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).

@@ -7,6 +7,7 @@
 
 struct Matrix4x3;
 struct Vec3;
+class PositionTrack;
 class hkCachingShapePhantom;
 class hkCapsuleShape;
 class hkPose;
@@ -17,6 +18,7 @@ class hkRigidBody;
 class hkRootLevelContainer;
 class hkSkeleton;
 class hkSkeletonMapper;
+class SharedStringList;
 
 namespace Havok
 {
@@ -55,7 +57,10 @@ public:
     void AddToWorld(World* world, Collidable* object);                 // 0x00622520, not in RagDoll.cpp yet
     void RemoveFromWorld(World* world, Collidable* object);
     // Finds the skeletons and what belongs to them, once the bodies are loaded.
-    void Init(World* world, ErrorList* errors);                        // 0x00623760, not in RagDoll.cpp yet
+    void Init(World* world, ErrorList* errors);
+    // Finds the joints of the drawn skeleton that belong to the bones, and the bones that the ragdoll treats in a special way.
+    // Nobody calls it in this version: the numbers come from the file.
+    void MapBones(ErrorList* errors, const SharedStringList* jointNames);
     void InitBodies(World* world, int unknown);
     void CreatePhantoms(World* world, int unknown);
     // Gives all bodies the filter that fits the state.
@@ -69,9 +74,15 @@ public:
     void MoveTo(float x, float y, float z);
     void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, int unknown, int unknown2);   // 0x006226b0, not in RagDoll.cpp yet
 
+    // Moves the trunk along the path that comes over the network.
+    void FollowTrack(PositionTrack& track, double time, float deltaTime);   // 0x006253e0, not in RagDoll.cpp yet
+
+    // Notes whether the trunk hangs in the air, and gives the drawn skeleton the pose of the bodies.
+    void Update(Collidable* object, float deltaTime);                  // 0x00624010, not in RagDoll.cpp yet
+
     // These work on the trunk.
     void AddVelocity(const Vec3& velocity, float limit);
-    void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);   // 0x0061fc80, not in RagDoll.cpp yet
+    void ApplyImpulse(const Vec3& impulse, int unknown, float unknown2);
     void ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, int unknown, float unknown2);
 
     // Both from 0 to 1: how strong the motors of the joints are, and how much friction the joints have.
@@ -86,6 +97,11 @@ private:
     void MakeBodyDynamicForBone(hkRigidBody* body, int bone);
     void MakeBodyDynamic(hkRigidBody* body);
     void MakeBodyKeyframed(hkRigidBody* body);
+
+    // The place of a joint in the object, and that of what it hangs on: the root and all joints with lower numbers, one behind
+    // the other. No movement for m_vel and m_velY when m_unknown117 is set.
+    void GetPlacement(Matrix4x3& out, int joint) const;                // 0x0061e9c0, not in RagDoll.cpp yet
+    void GetParentPlacement(Matrix4x3& out, int joint) const;          // 0x0061e1f0, not in RagDoll.cpp yet
 
     bool                          m_isActive;                          // +0x0c
     int                           m_updatePhase;                       // +0x10  0 to 2, by chance, so that not all do the same work in the same step

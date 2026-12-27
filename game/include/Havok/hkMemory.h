@@ -84,6 +84,16 @@ public:
     void* Allocate(int size, int tag);                                 // 0x00a49ed0  remembers the size in front of the block
     void  Free(void* block);                                           // 0x00a49f00
 
+    // Takes a block out of the list for its size. The second argument is not used.
+    // INLINE: 0061b470 ?AllocateChunkOfList@hkThreadMemory@@QAEPAXHH@Z
+    __forceinline void* AllocateChunkOfList(int size, int)
+    {
+        int list = GetList(size);
+        void* block = m_freeLists[list].Pop();
+        if (block)
+            return block;
+        return FillList(list);
+    }
     // For a size that is known when the program is built. Keeps the block in the list for its size, up to a limit.
     __forceinline void FreeChunkOfList(void* chunk, int list)
     {
@@ -104,10 +114,63 @@ private:
     };
     struct FreeList
     {
+        // INLINE: 0061b450 ?Pop@FreeList@hkThreadMemory@@QAEPAUFreeBlock@2@XZ
+        FreeBlock* Pop()
+        {
+            FreeBlock* block = m_first;
+            if (block)
+            {
+                --m_count;
+                m_first = block->m_next;
+                return block;
+            }
+            return 0;
+        }
+
         FreeBlock* m_first;
         int        m_count;
     };
 
+    // The number of the list with the blocks that are just big enough.
+    static __forceinline int GetList(int size)
+    {
+        if (size <= 8)
+            return 1;
+        else if (size <= 16)
+            return 2;
+        else if (size <= 32)
+            return 3;
+        else if (size <= 48)
+            return 4;
+        else if (size <= 64)
+            return 5;
+        else if (size <= 96)
+            return 6;
+        else if (size <= 128)
+            return 7;
+        else if (size <= 160)
+            return 8;
+        else if (size <= 192)
+            return 9;
+        else if (size <= 256)
+            return 10;
+        else if (size <= 320)
+            return 11;
+        else if (size <= 512)
+            return 12;
+        else if (size <= 1024)
+            return 13;
+        else if (size <= 2048)
+            return 14;
+        else if (size <= 4096)
+            return 15;
+        else if (size <= 8192)
+            return 16;
+        __debugbreak();
+        return -1;
+    }
+
+    void* FillList(int list);                                          // 0x00a49b60  gets four blocks from the common memory and returns one of them
     void FreeKeptBlocksOfList(int list, int keep);                     // 0x00a49bd0  that "keep" is a number to keep is a guess
 
     char  m_unknown04[0x1c];                                           // +0x04

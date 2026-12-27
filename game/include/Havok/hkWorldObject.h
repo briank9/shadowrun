@@ -102,6 +102,8 @@ public:
     const hkVector4& GetLinearVelocity() const { return m_linearVelocity; }
     // INLINE: 00612610 ?GetAngularVelocity@hkMotion@@QBEABVhkVector4@@XZ
     const hkVector4& GetAngularVelocity() const { return m_angularVelocity; }
+    // Seen from the body.
+    const hkVector4& GetCenterOfMassLocal() const { return m_centerOfMassLocal; }
     signed char GetType() const { return m_type; }
     // INLINE: 0061c8a0 ?GetTransform@hkMotion@@QBEABVhkTransform@@XZ
     const hkTransform& GetTransform() const { return m_transform; }
@@ -132,7 +134,9 @@ public:
 private:
     signed char m_type;                                                // +0x08  see hkRigidBodyCinfo::MotionType
     hkTransform m_transform;                                           // +0x10
-    char      m_unknown50[0x90];                                       // +0x50
+    char      m_unknown50[0x40];                                       // +0x50
+    hkVector4 m_centerOfMassLocal;                                     // +0x90
+    char      m_unknownA0[0x40];                                       // +0xa0
     hkVector4 m_linearVelocity;                                        // +0xe0
     hkVector4 m_angularVelocity;                                       // +0xf0
 };
@@ -166,6 +170,7 @@ public:
     hkMaterial& GetMaterial() { return m_material; }
     // INLINE: 0061c900 ?GetInverseInertiaLocal@hkEntity@@QBEXAAVhkMatrix3@@@Z
     void GetInverseInertiaLocal(hkMatrix3& inverse) const { m_motion.GetInverseInertiaLocal(inverse); }
+    const hkVector4& GetCenterOfMassLocal() const { return m_motion.GetCenterOfMassLocal(); }
     // Wakes the body up.
     void Activate();                                                   // 0x00ac27d0
     // Everybody who wants to know about the contacts of the body, and about its falling asleep and waking up.

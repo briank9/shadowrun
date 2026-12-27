@@ -95,8 +95,77 @@ inline hkRigidBody* hkGetRigidBody(const hkCollidable* collidable)
     return 0;
 }
 
-namespace hkKeyFrameUtility
+class hkKeyFrameUtility
 {
+public:
+    // Where a body should be and how it should move there.
+    struct KeyFrameInfo
+    {
+        // Works out the speed that leads from one place to the next.
+        void SetFromPlaces(const hkVector4& position, const hkQuaternion& rotation, const hkVector4& nextPosition,
+                           const hkQuaternion& nextRotation, float invDeltaTime);   // 0x00b5e190
+
+        hkVector4    m_position;                                       // +0x00
+        hkQuaternion m_rotation;                                       // +0x10
+        hkVector4    m_linearVelocity;                                 // +0x20
+        hkVector4    m_angularVelocity;                                // +0x30
+    };
+    // How hard a body is pulled to its place, and the limits of that. The factors are 1 at first, the limits as good as endless.
+    struct AccelerationInfo
+    {
+        AccelerationInfo();                                            // 0x00b5e2a0
+
+        hkVector4 m_linearPositionFactor;                              // +0x00
+        hkVector4 m_angularPositionFactor;                             // +0x10
+        hkVector4 m_linearVelocityFactor;                              // +0x20
+        hkVector4 m_angularVelocityFactor;                             // +0x30
+        float     m_maxLinearAcceleration;                             // +0x40
+        float     m_maxAngularAcceleration;                            // +0x44
+        float     m_maxAllowedDistance;                                // +0x48  a body that is further away is moved there at once
+    };
+    // Pulls a body to a place without hiding that it is a physics body.
+    static void ApplySoftKeyFrame(const KeyFrameInfo& keyFrame, AccelerationInfo& acceleration, float deltaTime, float invDeltaTime,
+                           hkRigidBody* body);                         // 0x00b5e410
     // Gives a body the speed and spin that bring it to a place within one step.
-    void ApplyHardKeyFrame(const hkVector4& position, const hkQuaternion& rotation, float invDeltaTime, hkRigidBody* body);   // 0x00b5e910
-}
+    static void ApplyHardKeyFrame(const hkVector4& position, const hkQuaternion& rotation, float invDeltaTime, hkRigidBody* body);   // 0x00b5e910
+
+    // The same for a body that need not be up to date: its place is worked out for the present time first.
+    // INLINE: 0061f1d0 ?ApplyHardKeyFrameAsynchronously@hkKeyFrameUtility@@SAXABVhkVector4@@ABVhkQuaternion@@MPAVhkRigidBody@@@Z
+    static void ApplyHardKeyFrameAsynchronously(const hkVector4& nextPosition, const hkQuaternion& nextRotation, float invDeltaTime,
+                                                hkRigidBody* body)
+    {
+        hkTransform transform;
+        body->GetMotion().ApproximateTransformAt(body->GetWorld()->GetCurrentTime(), transform);
+        {
+            // The speed is that of the center of mass, not that of the origin.
+            hkVector4 center;
+            center.SetProduct(transform.GetRotation(), body->GetCenterOfMassLocal());
+            center.Add(transform.GetTranslation());
+            hkVector4 nextCenter;
+            hkVector4 velocity;
+            nextCenter.SetRotated(nextRotation, body->GetCenterOfMassLocal());
+            nextCenter.Add(nextPosition);
+            velocity.SetDifference(nextCenter, center);
+            velocity.Multiply(invDeltaTime);
+            body->SetLinearVelocity(velocity);
+        }
+        {
+            hkQuaternion rotation(transform.GetRotation());
+            hkQuaternion turn;
+            hkVector4 spin;
+            turn.SetProductInverse(nextRotation, rotation);
+            turn.Normalize();
+            float angle = turn.GetAngle();
+            if (angle < 1e-3f)
+            {
+                spin.SetZero();
+            }
+            else
+            {
+                turn.GetAxis(spin);
+                spin.SetProduct(angle * invDeltaTime, spin);
+            }
+            body->SetAngularVelocity(spin);
+        }
+    }
+};

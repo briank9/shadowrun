@@ -60,6 +60,7 @@ class hkConstraintInstance : public hkReferencedObject
 public:
     // INLINE: 0061c860 ?GetData@hkConstraintInstance@@QBEPAVhkConstraintData@@XZ
     hkConstraintData* GetData() const { return m_data; }
+    void SetPriority(int priority);                                    // 0x00abdb00  what the numbers mean is not known
 
 private:
     int               m_unknown08;                                     // +0x08

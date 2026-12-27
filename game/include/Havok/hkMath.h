@@ -51,11 +51,20 @@ private:
     unsigned m_mask;
 };
 
+// The numbers of a vector alone; constants have this form.
+struct __declspec(align(16)) hkQuadReal
+{
+    float x, y, z, w;
+};
+
 class __declspec(align(16)) hkVector4
 {
 public:
+    hkVector4() {}
+    hkVector4(const hkVector4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
     // INLINE: 00609b60 ??4hkVector4@@QAEXABV0@@Z
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    hkQuadReal& GetQuad() { return *(hkQuadReal*)&x; }
     // INLINE: 00609b30 ??RhkVector4@@QAEAAMH@Z
     float& operator()(int i) { return (&x)[i]; }
     const float& operator()(int i) const { return (&x)[i]; }
@@ -67,10 +76,10 @@ public:
     // INLINE: 0060e1d0 ?Add@hkVector4@@QAEXABV1@@Z
     void Add(const hkVector4& v)
     {
-        x = v.x + x;
-        y = v.y + y;
-        z = v.z + z;
-        w = v.w + w;
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        w += v.w;
     }
     void SetSum(const hkVector4& a, const hkVector4& b)
     {
@@ -91,7 +100,14 @@ public:
     void SetAll(float value) { x = value; y = value; z = value; w = value; }
     // All parts get the value of one part of another vector.
     // INLINE: 0061be60 ?SetAll@hkVector4@@QAEXABV1@H@Z
-    void SetAll(const hkVector4& v, int i) { SetAll(v(i)); }
+    void SetAll(const hkVector4& v, int i)
+    {
+        float value = v(i);
+        x = value;
+        y = value;
+        z = value;
+        w = value;
+    }
     // Part by part.
     // INLINE: 00614c00 ?Multiply@hkVector4@@QAEXABV1@@Z
     void Multiply(const hkVector4& v)
@@ -109,8 +125,9 @@ public:
         return product;
     }
     // INLINE: 00614c80 ?Multiply@hkVector4@@QAEXM@Z
-    void Multiply(float factor)
+    void Multiply(float value)
     {
+        float factor = value;
         x *= factor;
         y *= factor;
         z *= factor;
@@ -125,16 +142,18 @@ public:
         w = a.w * b.w;
     }
     // INLINE: 0061b790 ?SetProduct@hkVector4@@QAEXMABV1@@Z
-    void SetProduct(float factor, const hkVector4& v)
+    void SetProduct(float value, const hkVector4& v)
     {
+        float factor = value;
         x = factor * v.x;
         y = factor * v.y;
         z = factor * v.z;
         w = factor * v.w;
     }
     // INLINE: 0061b800 ?AddProduct@hkVector4@@QAEXMABV1@@Z
-    void AddProduct(float factor, const hkVector4& v)
+    void AddProduct(float value, const hkVector4& v)
     {
+        float factor = value;
         x += factor * v.x;
         y += factor * v.y;
         z += factor * v.z;
@@ -149,8 +168,9 @@ public:
         w += a.w * b.w;
     }
     // INLINE: 0061b950 ?SubtractProduct@hkVector4@@QAEXMABV1@@Z
-    void SubtractProduct(float factor, const hkVector4& v)
+    void SubtractProduct(float value, const hkVector4& v)
     {
+        float factor = value;
         x -= factor * v.x;
         y -= factor * v.y;
         z -= factor * v.z;
@@ -222,9 +242,9 @@ public:
         z = a.z > b.z ? a.z : b.z;
         w = a.w > b.w ? a.w : b.w;
     }
-    float Dot3(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+    float Dot3(const hkVector4& v) const { return (x * v.x) + (y * v.y) + (z * v.z); }
     // INLINE: 0061bb90 ?Dot4@hkVector4@@QBEMABV1@@Z
-    float Dot4(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z + w * v.w; }
+    float Dot4(const hkVector4& v) const { return (x * v.x) + (y * v.y) + (z * v.z) + (w * v.w); }
     float LengthSquared3() const { return x * x + y * y + z * z; }
     // The length without w.
     // INLINE: 0060b500 ?Length3@hkVector4@@QBEMXZ
@@ -233,16 +253,16 @@ public:
     // INLINE: 0061bbc0 ?InverseLength3@hkVector4@@QBEMXZ
     float InverseLength3() const
     {
-        float lengthSquared = LengthSquared3();
+        float lengthSquared = Dot3(*this);
         return lengthSquared != 0.0f ? hkMath::InverseSqrt(lengthSquared) : 0.0f;
     }
     // INLINE: 0061bc40 ?InverseLength4@hkVector4@@QBEMXZ
     float InverseLength4() const
     {
         float lengthSquared = Dot4(*this);
-        return lengthSquared != 0.0f ? hkMath::InverseSqrt(lengthSquared) : 0.0f;
+        return lengthSquared ? hkMath::InverseSqrt(lengthSquared) : 0;
     }
-    // The extra copy of Normalize3 in the exe is 0x0061bcd0: ours has two operands the other way round.
+    // INLINE: 0061bcd0 ?Normalize3@hkVector4@@QAEXXZ
     void Normalize3() { Multiply(InverseLength3()); }
     // INLINE: 0061bd90 ?Normalize4@hkVector4@@QAEXXZ
     void Normalize4() { Multiply(InverseLength4()); }
@@ -262,7 +282,7 @@ public:
 };
 
 extern const hkVector4 g_hkZero;                                       // 0x00feaf50
-extern const hkVector4 g_hkMinusHalf;                                  // 0x00feafd0  -0.5 four times
+extern const hkQuadReal g_hkMinusHalf;                                 // 0x00feafd0  -0.5 four times
 inline const hkVector4& hkVector4::Zero() { return g_hkZero; }
 
 class hkMatrix3;
@@ -303,11 +323,12 @@ public:
     void SetProductInverse(const hkQuaternion& a, const hkQuaternion& b)
     {
         hkVector4 product;
-        product.SetCross(b.GetImaginary(), a.GetImaginary());
-        product.SubtractProduct(a.m_vector(3), b.GetImaginary());
-        product.AddProduct(b.m_vector(3), a.GetImaginary());
+        product.SetCross(b.m_vector, a.m_vector);
+        product.SubtractProduct(a.GetReal(), b.GetImaginary());
+        product.AddProduct(b.GetReal(), a.GetImaginary());
         m_vector = product;
-        m_vector(3) = a.m_vector.Dot4(b.m_vector);
+        float real = a.m_vector.Dot4(b.m_vector);
+        m_vector(3) = real;
     }
     // How far the rotation turns, and around which axis.
     // INLINE: 0061c3b0 ?GetAngle@hkQuaternion@@QBEMXZ
@@ -444,14 +465,16 @@ inline void hkVector4::SetRotated(const hkMatrix3& rotation, const hkVector4& di
 // INLINE: 0061d180 ?SetRotated@hkVector4@@QAEXABVhkQuaternion@@ABV1@@Z
 inline void hkVector4::SetRotated(const hkQuaternion& rotation, const hkVector4& direction)
 {
-    hkVector4 minusHalf = g_hkMinusHalf;
+    hkVector4 minusHalf;
+    minusHalf.GetQuad() = g_hkMinusHalf;
     hkVector4 real;
     real.SetAll(rotation.m_vector, 3);
     hkVector4 factor;
     factor.SetSumWithProduct(minusHalf, real, real);
     hkVector4 half;
     half.SetProduct(direction, factor);
-    half.AddProduct(rotation.GetImaginary().Dot3(direction), rotation.GetImaginary());
+    float dot = rotation.GetImaginary().Dot3(direction);
+    half.AddProduct(dot, rotation.GetImaginary());
     hkVector4 cross;
     cross.SetCross(rotation.GetImaginary(), direction);
     half.AddProduct(cross, real);
@@ -469,6 +492,16 @@ public:
     const hkVector4& GetTranslation() const { return m_translation; }
     // INLINE: 00609bd0 ?GetRotation@hkQsTransform@@QBEABVhkQuaternion@@XZ
     const hkQuaternion& GetRotation() const { return m_rotation; }
+    // First b, then a.
+    // INLINE: 0061d440 ?SetProduct@hkQsTransform@@QAEXABV1@0@Z
+    void SetProduct(const hkQsTransform& a, const hkQsTransform& b)
+    {
+        hkVector4 rotated;
+        rotated.SetRotated(a.m_rotation, b.m_translation);
+        m_translation.SetSum(a.m_translation, rotated);
+        m_rotation.SetProduct(a.m_rotation, b.m_rotation);
+        m_scale.SetProduct(a.m_scale, b.m_scale);
+    }
 
     hkVector4    m_translation;                                        // +0x00
     hkQuaternion m_rotation;                                           // +0x10

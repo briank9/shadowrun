@@ -29,9 +29,12 @@ public:
     Vec3 GetAt(double time);                                           // 0x00bc9290
     // The next GetAt counts the time anew.
     void ForgetLastTime() { m_lastTime = -1.0; }
+    const Vec3& GetVelocity() const { return m_velocity; }
 
 private:
-    char          m_unknown00[0x80];                                   // +0x00
+    char          m_unknown00[0x1c];                                   // +0x00
+    Vec3          m_velocity;                                          // +0x1c  from the last update
+    char          m_unknown28[0x58];                                   // +0x28
     SampleHistory m_intervals;                                         // +0x80  the times between the updates
     char          m_unknown94[0x44];                                   // +0x94
     double        m_lastTime;                                          // +0xd8  of GetAt during a blend, -1: none

@@ -14,6 +14,7 @@ inline float AbsoluteValue(float value)
     return *(float*)&bits;
 }
 
+
 struct Vec3
 {
     float x, y, z;
@@ -35,6 +36,14 @@ struct Vec3
         y = a.z * b.x - a.x * b.z;
         z = a.x * b.y - a.y * b.x;
     }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    // Whether the vectors differ by no more than the tolerance, axis by axis.
+    // 0x004a8f40
+    bool IsNear(const Vec3& v, const Vec3& tolerance) const
+    {
+        return AbsoluteValue(x - v.x) <= tolerance.x && AbsoluteValue(y - v.y) <= tolerance.y
+            && AbsoluteValue(z - v.z) <= tolerance.z;
+    }
     void Normalize()
     {
         float scale = 1.0f / sqrtf(x * x + y * y + z * z);
@@ -46,6 +55,11 @@ struct Vec3
     {
         static const Vec3 zero(g_zero, g_zero, g_zero);                // 0x012779f8
         return zero;
+    }
+    static const Vec3& Epsilon()
+    {
+        static const Vec3 epsilon(g_epsilon, g_epsilon, g_epsilon);    // 0x01277a08
+        return epsilon;
     }
     // The exe has two of these with the same value, each with a variable of its own; this name is ours.
     static const Vec3& NullVector()

@@ -2,15 +2,15 @@
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
 #include "Havok/hkWorldObject.h"
-#include "Havok/hkRigidBody.h"
-#include "Havok/hkWorld.h"
-#include "Collidable.h"
+#include "World.h"
 #include "AdeptWorldRayCaster.h"
-#include "CollisionFilter.h"
+#include "Collidable.h"
 #include "Havok.h"
 #include "SkeletonGlue.h"
+#include "Havok/hkWorld.h"
+#include "CollisionFilter.h"
 #include "RayCaster.h"
-#include "World.h"
+#include "Havok/hkRigidBody.h"
 
 namespace Havok
 {
