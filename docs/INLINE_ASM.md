@@ -5,7 +5,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Kind | Files | State |
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
-| Havok float to int rounding (`hkToIntFast`) | 17 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
+| Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
 Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -116,6 +116,9 @@ __forceinline int hkToIntFast(float r)
 | 00acb0f0 | `hkSimpleConstraintContactMgr::addToi` | 343 | [Physics] Handles a time-of-impact contact between two bodies: works out its friction and bounce, and lets listeners on the world and on both bodies change the impact speed or refuse the contact |
 | 00acb520 | `hkSimpleConstraintContactMgr::addContactPointImpl` | 876 | [Physics] Adds a contact point between two bodies, works out its friction and bounce, and lets listeners change or refuse it |
 | 00acbd90 | `hkContactPointMaterial::setRestitution` | 32 | [Physics] Stores the bounciness of a contact point as 8-bit fixed point with 7 fraction bits |
+| 00aef670 | `Havok_FUN_00aef670` | 16 | [Havok] Rounds a float to the nearest whole number with the FPU and subtracts 1 (lower grid cell of a box side) |
+| 00aef680 | `Havok_FUN_00aef680` | 16 | [Havok] Rounds a float to the nearest whole number with the FPU and adds 1 (upper grid cell of a box side) |
+| 00aef690 | `Havok_FUN_00aef690` | 291 | [Physics] Converts a box to grid cells: scales its two corners, rounds them, widens them by one cell, stores them, and writes the high 16 bits of each to the result |
 | 00aef7c0 | `Havok::Grid_ComputeCellBounds` | 785 | [Physics] Computes the grid cells covered by a transformed box with a margin: converts its bounds to fixed point and stores the low and high cells |
 | 00af0260 | `Havok::Class_ComputeBoundsIndices` | 841 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a transformed box: converts the box with its margin to fixed point cells and starts the tree query |
 | 00af05b0 | `Havok::Grid_ComputeCellRange` | 328 | [Physics] Finds the triangles of a compressed collision tree (MOPP) inside a box: converts the box to fixed point cells and starts the tree query |

@@ -1,4 +1,16 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FLAGS: /O2 /Gy
+// STATUS: MATCH, with the approved Havok rounding helper (docs/INLINE_ASM.md)
+// DOES: [Physics] Converts a box to grid cells: scales its two corners, rounds them, widens them by one cell, stores them, and writes the high 16 bits of each to the result
+static __forceinline int hkToIntFast(float r)
+{
+    int i;
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 struct Domain {
     char pad[0x10];
     float offset[3];
@@ -22,12 +34,12 @@ struct Quantizer {
 };
 // FUNCTION: 00aef690
 void Quantizer::Quantize(const float* mn, const float* mx, AabbInt* out) {
-    lo_i[0] = (int)((mn[0] - dom->offset[0]) * dom->scale) - 1;
-    hi_i[0] = (int)((mx[0] - dom->offset[0]) * dom->scale) + 1;
-    lo_i[1] = (int)((mn[1] - dom->offset[1]) * dom->scale) - 1;
-    hi_i[1] = (int)((mx[1] - dom->offset[1]) * dom->scale) + 1;
-    lo_i[2] = (int)((mn[2] - dom->offset[2]) * dom->scale) - 1;
-    hi_i[2] = (int)((mx[2] - dom->offset[2]) * dom->scale) + 1;
+    lo_i[0] = hkToIntFast((mn[0] - dom->offset[0]) * dom->scale) - 1;
+    hi_i[0] = hkToIntFast((mx[0] - dom->offset[0]) * dom->scale) + 1;
+    lo_i[1] = hkToIntFast((mn[1] - dom->offset[1]) * dom->scale) - 1;
+    hi_i[1] = hkToIntFast((mx[1] - dom->offset[1]) * dom->scale) + 1;
+    lo_i[2] = hkToIntFast((mn[2] - dom->offset[2]) * dom->scale) - 1;
+    hi_i[2] = hkToIntFast((mx[2] - dom->offset[2]) * dom->scale) + 1;
     out->lo[0] = *(short*)((char*)this + 0x22);
     out->hi[0] = *(short*)((char*)this + 0x12) + 1;
     out->lo[1] = *(short*)((char*)this + 0x26);
