@@ -1,4 +1,4 @@
-// STATUS: 70.5% all control flow matches; left: anim/a in edi/ebp swapped, lazy reload of p in case 9 (kept in the second argument slot), dot in the last word of a dead Vec3
+// STATUS: 70.5% all control flow matches; left: anim/a in edi/ebp swapped (flips only when the 8 compares of a in the hold block after Classify go; a's refs elsewhere and anim's refs do not matter), reload of p (orig reloads at each later use, ours at the end of the PlayMove block where run in bl clobbers ebx), x/y load order in SetNorm. Truer but shorter version (68.6%, 93 rows with edi/ebp swapped back vs 104): matched/scratch/h1739_pbase2.cpp = p as the reassigned second parameter (fixes p and dot slots in case 9) + dot = 0.0f before SetNorm in case 8 (fixes the zero path and the case 8 dot slot)
 // DOES: [Animation] Switches a character to a new movement state and starts the matching animation, chosen from its aim pitch and turn angle, movement direction and speed, and the animation already playing.
 // NAME: sr::Biped::vf37
 // SIZE: 4432
