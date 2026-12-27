@@ -1,6 +1,10 @@
 // new and delete of the game: all memory comes from heaps of its own.
 #pragma once
 
+// The game was built without the checked iterators of VS2005.
+#define _SECURE_SCL 0
+#include <new>
+
 void* __stdcall Mem_AllocWithTlsHeap(int size, void* heap);            // 0x004665d0
 void  __stdcall Mem_FreeOrRelease(void* block, void* heap) throw();    // 0x00466680
 
@@ -9,6 +13,7 @@ struct HeapReference
     void* m_heap;
 };
 extern void*         g_gameHeap;                                       // 0x011e86d8
+extern void*         g_classDataHeap;                                  // 0x012768f0
 extern HeapReference g_gameHeapReference;                              // 0x011e86e0  the same heap, for new
 
 void* operator new[](unsigned int size, HeapReference& heap);          // 0x00402a00  throws when there is no memory

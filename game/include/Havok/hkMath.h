@@ -2,6 +2,7 @@
 #pragma once
 
 #include <math.h>
+#include "Havok/hkBool.h"
 
 class hkTransform;
 
@@ -12,6 +13,23 @@ public:
     static float Sqrt(float value) { return sqrtf(value); }
 };
 
+// The answer to a comparison of two vectors, one bit for each part.
+class hkVector4Comparison
+{
+public:
+    enum { kX = 8, kY = 4, kZ = 2, kW = 1, kXYZ = kX | kY | kZ };
+
+    hkVector4Comparison() {}
+    hkVector4Comparison(unsigned mask) : m_mask(mask) {}
+    // INLINE: 0060e170 ?SetAnd@hkVector4Comparison@@QAEXV1@0@Z
+    void SetAnd(hkVector4Comparison a, hkVector4Comparison b) { m_mask = a.m_mask & b.m_mask; }
+    // INLINE: 0060e180 ?AllAreSet@hkVector4Comparison@@QBEHI@Z
+    int AllAreSet(unsigned mask) const { return (m_mask & mask) == mask; }
+
+private:
+    unsigned m_mask;
+};
+
 class __declspec(align(16)) hkVector4
 {
 public:
@@ -19,7 +37,17 @@ public:
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     // INLINE: 00609b30 ??RhkVector4@@QAEAAMH@Z
     float& operator()(int i) { return (&x)[i]; }
-    void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    // INLINE: 0060e1a0 ?Set@hkVector4@@QAEXMMMM@Z
+    void Set(float a, float b, float c, float d = 0.0f) { x = a; y = b; z = c; w = d; }
+    void SetZero() { x = y = z = w = 0.0f; }
+    // INLINE: 0060e1d0 ?Add@hkVector4@@QAEXABV1@@Z
+    void Add(const hkVector4& v)
+    {
+        x = v.x + x;
+        y = v.y + y;
+        z = v.z + z;
+        w = v.w + w;
+    }
     void SetDifference(const hkVector4& a, const hkVector4& b)
     {
         x = a.x - b.x;
@@ -56,6 +84,12 @@ public:
     // The length without w.
     // INLINE: 0060b500 ?Length3@hkVector4@@QBEMXZ
     float Length3() const { return hkMath::Sqrt(x * x + y * y + z * z); }
+    // INLINE: 0060e250 ?CompareLessEqual@hkVector4@@QBE?AVhkVector4Comparison@@ABV1@@Z
+    hkVector4Comparison CompareLessEqual(const hkVector4& v) const
+    {
+        return hkVector4Comparison((x <= v.x ? hkVector4Comparison::kX : 0) | (y <= v.y ? hkVector4Comparison::kY : 0) |
+                                   (z <= v.z ? hkVector4Comparison::kZ : 0) | (w <= v.w ? hkVector4Comparison::kW : 0));
+    }
     // Moves a point from the world into the space of the transform.
     void SetTransformedInverse(const hkTransform& transform, const hkVector4& point);
 
@@ -83,6 +117,16 @@ public:
         m_columns[2] = c;
     }
 
+    void SetIdentity()
+    {
+        m_columns[0].y = 0.0f; m_columns[0].z = 0.0f; m_columns[0].w = 0.0f;
+        m_columns[1].x = 0.0f; m_columns[1].z = 0.0f; m_columns[1].w = 0.0f;
+        m_columns[2].x = 0.0f; m_columns[2].y = 0.0f; m_columns[2].w = 0.0f;
+        m_columns[0].x = 1.0f;
+        m_columns[1].y = 1.0f;
+        m_columns[2].z = 1.0f;
+    }
+
     hkVector4 m_columns[3];
 };
 
@@ -90,6 +134,12 @@ public:
 class hkTransform
 {
 public:
+    void SetIdentity()
+    {
+        m_rotation.SetIdentity();
+        m_translation.SetZero();
+    }
+
     hkMatrix3 m_rotation;                                              // +0x00
     hkVector4 m_translation;                                           // +0x30
 };
@@ -125,6 +175,16 @@ public:
 class hkAabb
 {
 public:
+    // INLINE: 0060e2f0 ?ContainsPoint@hkAabb@@QBE?AVhkBool@@ABVhkVector4@@@Z
+    __forceinline hkBool ContainsPoint(const hkVector4& point) const
+    {
+        hkVector4Comparison aboveMin = m_min.CompareLessEqual(point);
+        hkVector4Comparison belowMax = point.CompareLessEqual(m_max);
+        hkVector4Comparison inside;
+        inside.SetAnd(aboveMin, belowMax);
+        return inside.AllAreSet(hkVector4Comparison::kXYZ) != 0;
+    }
+
     hkVector4 m_min;                                                   // +0x00
     hkVector4 m_max;                                                   // +0x10
 };

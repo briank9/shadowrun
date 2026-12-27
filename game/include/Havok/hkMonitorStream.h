@@ -5,14 +5,21 @@
 #include "Havok/hkThreadLocalData.h"
 
 // A wrapper around one value.
+// INSTANTIATE: template class hkPadSpu<float>;
 template <class T>
 class hkPadSpu
 {
 public:
+    // INLINE: 0060e5c0 ??0?$hkPadSpu@M@@QAE@XZ
+    hkPadSpu() {}
+    // INLINE: 0060e5d0 ??4?$hkPadSpu@M@@QAEXM@Z
     // INLINE: 00609e00 ??4?$hkPadSpu@PAD@@QAEXPAD@Z
     void operator=(T value) { m_value = value; }
+    // INLINE: 0060e5e0 ?Get@?$hkPadSpu@M@@QBEMXZ
     // INLINE: 00609e10 ?Get@?$hkPadSpu@PAD@@QBEPADXZ
     T Get() const { return m_value; }
+    // INLINE: 0060e5f0 ??B?$hkPadSpu@M@@QBEMXZ
+    operator T() const { return m_value; }
 
 private:
     T m_value;

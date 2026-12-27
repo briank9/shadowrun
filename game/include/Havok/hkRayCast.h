@@ -25,6 +25,7 @@ struct hkWorldRayCastInput
 // A ray in the space of one shape.
 struct hkShapeRayCastInput
 {
+    // INLINE: 0060e440 ??0hkShapeRayCastInput@@QAE@XZ
     hkShapeRayCastInput() : m_filterInfo(0), m_shapeFilter(0) {}
 
     hkVector4                         m_from;                          // +0x00
@@ -159,3 +160,6 @@ public:
 protected:
     hkWorldRayCastOutput m_rayHit;                                     // +0x10
 };
+
+// INSTANTIATE: template class hkArray<hkWorldRayCastOutput>;
+// INSTANTIATE: template class hkInplaceArray<hkWorldRayCastOutput, 8>;

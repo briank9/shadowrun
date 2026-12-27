@@ -5,17 +5,11 @@
 #include "Array.h"
 #include "GameMath.h"
 #include "MaterialId.h"
+#include "ResourceId.h"
 #include "Havok/hkRayCast.h"
 
 class hkShape;
 class hkWorldObject;
-
-struct ResourceId
-{
-    int m_low;
-    int m_high;
-};
-extern ResourceId g_noResource;                                        // 0x01277b08
 
 struct TeamId
 {
@@ -58,6 +52,8 @@ public:
     virtual bool HasHit() const = 0;
     virtual void GetHitPoint(Vec3& point) const = 0;
     virtual hkRayHitCollector* GetCollector() = 0;
+
+    const hkWorldRayCastInput& GetRay() const { return m_ray; }
 
 protected:
     Ray m_ray;                                                         // +0x10
@@ -147,11 +143,13 @@ public:
     BaseGroupRayCaster(int numRays);
     // INLINE: 00585190 ??1BaseGroupRayCaster@Havok@@UAE@XZ
     virtual ~BaseGroupRayCaster() {}
-    // INLINE: 005851c0 ?GetRays@BaseGroupRayCaster@Havok@@UAEPBUhkWorldRayCastInput@@XZ
-    virtual const hkWorldRayCastInput* GetRays() { return m_rays.GetData(); }
+    // INLINE: 005851c0 ?GetRays@BaseGroupRayCaster@Havok@@UAEPBURay@2@XZ
+    virtual const Ray* GetRays() { return m_rays.GetData(); }
     virtual hkRayHitCollector* GetCollectors() = 0;
     virtual int GetCollectorStride() const = 0;                        // bytes from one collector to the next
 
+    // INLINE: 0060e010 ?GetNumRays@BaseGroupRayCaster@Havok@@QBEHXZ
+    int  GetNumRays() const { return m_numRays; }
     void SetFilter(int ray, unsigned short layer, unsigned short group);
     void SetRay(int ray, const Vec3& from, const Vec3& to);
     void SetRay(int ray, const hkVector4& from, const hkVector4& to);
@@ -194,3 +192,6 @@ private:
     Array<ClosestHitGroupCollector> m_collectors;                      // +0x10
 };
 }
+
+// INSTANTIATE: template class Array<Havok::Ray>;
+// INSTANTIATE: template class Array<Havok::ClosestHitGroupCollector>;

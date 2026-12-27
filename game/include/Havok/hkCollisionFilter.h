@@ -44,6 +44,8 @@ private:
 class hkGroupFilter : public hkCollisionFilter
 {
 public:
+    // INLINE: 0060e580 ?GetLayer@hkGroupFilter@@SAII@Z
+    static unsigned GetLayer(unsigned filterInfo) { return filterInfo & 0x1f; }
     // INLINE: 0060b7c0 ?IsCollisionEnabled@hkGroupFilter@@QBE?AVhkBool@@II@Z
     __forceinline hkBool IsCollisionEnabled(unsigned infoA, unsigned infoB) const
     {

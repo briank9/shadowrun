@@ -10,8 +10,13 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* sect
 class hkSemaphore
 {
 public:
+    hkSemaphore(int count, int maxCount);                              // 0x00a4a240
+    ~hkSemaphore();                                                    // 0x00a4a260
     void Wait();                                                       // 0x00a4a270
     void Release(int count);                                           // 0x00a4a280
+
+private:
+    void* m_handle;                                                    // +0x00
 };
 
 // The part of a lock that links it into the list.

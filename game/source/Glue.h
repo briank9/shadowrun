@@ -1,16 +1,12 @@
 // The links between game objects and their physics bodies.
 #pragma once
 
+#include "ClassData.h"
+
 struct hkCollidable;
 struct hkShapeRayCastInput;
 class hkRayHitCollector;
 
-// What the game knows about one of its classes at run time.
-class ClassData
-{
-public:
-    bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
-};
 
 namespace Havok
 {
@@ -37,6 +33,12 @@ struct Glue
 private:
     int        m_unknown04;                                            // +0x04
     ClassData* m_class;                                                // +0x08
+    char       m_unknown0C[0x10];                                      // +0x0c
+
+public:
+    // Whether the object is in the two lists of the world with the same names. World keeps them up to date.
+    bool m_isUpdatedAfterStep;                                         // +0x1c
+    bool m_isUpdatedBeforeStep;                                        // +0x1d
 };
 
 struct SkeletonGlue : public Glue
@@ -55,4 +57,4 @@ struct CharacterPhantomGlue : public SkeletonGlue
 }
 
 // The numbers of the values that the game attaches to a physics object.
-enum { kPropertyObject = 0, kPropertyCharacterGlue = 1 };
+enum { kPropertyObject = 0, kPropertyCharacterGlue = 1, kPropertyBone = 2 };

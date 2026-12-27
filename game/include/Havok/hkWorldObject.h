@@ -11,6 +11,8 @@ struct hkPropertyValue
     // INLINE: 0060b770 ?GetPointer@hkPropertyValue@@QBEPAXXZ
     void* GetPointer() const { return (void*)(unsigned)m_data; }
 
+    int GetInt() const { return (int)m_data; }
+
     unsigned __int64 m_data;                                           // +0x00
 };
 
@@ -25,6 +27,7 @@ struct hkProperty
 class hkWorldObject : public hkReferencedObject
 {
 public:
+    const hkCollidable& GetCollidable() const { return m_collidable; }
     // INLINE: 0060c720 ?GetProperty@hkWorldObject@@QBE?AUhkPropertyValue@@I@Z
     hkPropertyValue GetProperty(unsigned key) const
     {
@@ -88,3 +91,5 @@ inline hkRigidBody* hkGetRigidBody(const hkCollidable* collidable)
         return (hkRigidBody*)collidable->GetOwner();
     return 0;
 }
+
+// INSTANTIATE: template class hkArray<hkProperty>;

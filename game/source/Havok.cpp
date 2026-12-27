@@ -7,6 +7,7 @@
 #include "Glue.h"
 #include "HavokError.h"
 #include "World.h"
+#include "WorldModel.h"
 #include "Havok/hkBaseSystem.h"
 
 extern "C" __declspec(dllimport) void  __stdcall InitializeCriticalSection(void* section);
@@ -488,7 +489,7 @@ int Havok_Init(int stackSize)
         Havok::HKFootIKData::RegisterClass();
         Havok::World::RegisterClass();
         Havok::Collidable::RegisterClass();
-        Havok::World::Model::RegisterClass();
+        Havok::WorldModel::RegisterClass();
         Havok::Collidable::Model::RegisterClass();
 
         s_memory = new CustomMemory;
@@ -536,7 +537,7 @@ int Havok_Shutdown()
         Mem_FreeOrRelease(s_bigBlockMemory, g_physicsBlockHeap);
 
         Havok::Collidable::Model::UnregisterClass();
-        Havok::World::Model::UnregisterClass();
+        Havok::WorldModel::UnregisterClass();
         Havok::Collidable::UnregisterClass();
         Havok::World::UnregisterClass();
         Havok::HKFootIKData::UnregisterClass();

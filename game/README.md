@@ -8,6 +8,9 @@
 | headers of `Havok.cpp` | 40 more, inline functions (`// INLINE:` lines) | all match |
 | `source/RayCaster.cpp` | 45 (the rays of the game: classes `RayCaster`, `RayCasterAllHits`, `GroupRayCaster`; what a ray can hit) | all match; left out: 0x0060c2c0, 0x0060cc00, 0x0060cd10 |
 | headers of `RayCaster.cpp` | 88 more inline functions | all match |
+| `source/World.cpp` | 25 (class `World`: loading the physics world, sending rays through it, the lists of objects that are updated with each step, loading and saving phantoms) | all match; left out: 0x0060ec10, 0x0060f9a0, 0x00610100 (they need the volatile handle table), 0x0060e5b0, and 6 tiny functions nobody can place |
+| `source/WorldModel.cpp` | 8 (class `WorldModel`, the settings of a world) | all match; left out: the empty 0x00610890 |
+| headers of `World.cpp` | 65 more inline functions | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -16,6 +19,7 @@
 - One class, one definition, in one header. One name, one address.
 - Names say what a thing does. Members start with `m_`; what nobody understands yet is `m_unknownXX` with its offset, or `VfXX` for a virtual function.
 - An original file name is used when the exe gives it away (here: the warnings name `.\Havok.cpp`).
+- Two steps of the same register are sometimes a matter of chance: `GroupRayCaster::GroupRayCaster` (0x0060ddf0) swaps two loads when an unrelated header changes. Its source is right; another order of the `#include` lines in `RayCaster.cpp` brings the match back.
 - No filler and no code of the Havok SDK: the headers here are written from the exe and hold only what the game uses.
 - The files in `matched/` stay. They are what the progress number counts.
 

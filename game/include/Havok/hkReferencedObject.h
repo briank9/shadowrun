@@ -3,11 +3,17 @@
 
 #include "Havok/hkMemory.h"
 
-class hkReferencedObject
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
 {
 public:
     hkReferencedObject() : m_referenceCount(1) {}
-    virtual ~hkReferencedObject();
+    virtual ~hkReferencedObject() {}
     virtual void Vf01();                                               // 0x00617760
 
     // INLINE: 0060abb0 ??2hkReferencedObject@@SAPAXI@Z
@@ -40,6 +46,9 @@ public:
                 delete this;
         }
     }
+
+    void SetMemorySize(unsigned int size) { m_memorySize = (unsigned short)size; }
+    unsigned short GetMemorySize() const { return m_memorySize; }
 
 private:
     enum { kMemoryClass = 0x16 };

@@ -84,15 +84,41 @@ public:
     void* Allocate(int size, int tag);                                 // 0x00a49ed0  remembers the size in front of the block
     void  Free(void* block);                                           // 0x00a49f00
 
+    // For a size that is known when the program is built. Keeps the block in the list for its size, up to a limit.
+    __forceinline void FreeChunkOfList(void* chunk, int list)
+    {
+        if (m_freeLists[list].m_count >= m_maxFreeBlocks)
+            FreeKeptBlocksOfList(list, 0);
+        FreeBlock* block = (FreeBlock*)chunk;
+        ++m_freeLists[list].m_count;
+        block->m_next = m_freeLists[list].m_first;
+        m_freeLists[list].m_first = block;
+    }
+
     static __forceinline hkThreadMemory& GetInstance();
 
 private:
+    struct FreeBlock
+    {
+        FreeBlock* m_next;
+    };
+    struct FreeList
+    {
+        FreeBlock* m_first;
+        int        m_count;
+    };
+
+    void FreeKeptBlocksOfList(int list, int keep);                     // 0x00a49bd0  that "keep" is a number to keep is a guess
+
     char  m_unknown04[0x1c];                                           // +0x04
     char* m_stackCurrent;                                              // +0x20
     void* m_stackPrevious;                                             // +0x24
     char* m_stackBase;                                                 // +0x28
     char* m_stackEnd;                                                  // +0x2c
-    char  m_unknown30[0x300];                                          // +0x30
+    int      m_unknown30;                                              // +0x30
+    int      m_maxFreeBlocks;                                          // +0x34  in each list
+    FreeList m_freeLists[32];                                          // +0x38  one for each group of sizes; how many there are is a guess
+    char     m_unknown138[0x1f8];                                      // +0x138
 };
 extern hkThreadLocalData<hkThreadMemory*> g_hkThreadMemory;            // 0x0195b754
 

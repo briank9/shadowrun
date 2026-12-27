@@ -1,0 +1,114 @@
+// The base class of everything that stands in a level.
+#pragma once
+
+#include "ClassData.h"
+
+class ErrorList;
+namespace IO { class Stream; }
+
+namespace Adept
+{
+// The names come from the functions in matched/. Except for Load, Save and SetState the arguments and results are not
+// filled in: "void" and "()" are placeholders there.
+// Everything that can get messages. The addresses are those of Entity.
+class Receiver
+{
+public:
+    virtual ~Receiver();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0052a710
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0052a8b0
+    virtual void Activate();                                           // 0x00529cb0
+    virtual void Shutdown();                                           // 0x00529cf0
+    virtual void Restart();                                            // 0x0052b8f0
+    virtual void Vf06();                                               // 0x0046b8e0
+    virtual void Release();                                            // 0x00529d80
+    virtual void Vf08();                                               // 0x0046b900
+    virtual void Vf09();                                               // 0x0046b910
+    virtual void Vf0A();                                               // 0x0046b920
+    virtual void Vf0B();                                               // 0x0046b930
+    virtual void Vf0C();                                               // 0x0046c680
+    virtual void GetReferenceByName();                                 // 0x0052b560
+    virtual void Vf0E();                                               // 0x004cb5b0
+    virtual void ProcessMessages();                                    // 0x004f01c0
+    virtual void DispatchMessage();                                    // 0x004ef7f0
+    virtual void DropMessages();                                       // 0x004f0150
+    virtual void Vf12();                                               // 0x004f0f70
+
+    unsigned GetHandle() const { return m_handle; }
+
+private:
+    unsigned m_handle;                                                 // +0x04  the number that an ObjectHandle keeps
+    int      m_unknown08[5];                                           // +0x08
+};
+
+// The class Component lies between the two.
+class Entity : public Receiver
+{
+public:
+    Entity(ClassData* classData);                                      // 0x0052bfd0
+    virtual ~Entity();
+    virtual void Update();                                             // 0x0052bd20
+    virtual void Delete();                                             // 0x0052c090
+    virtual void Condemn();                                            // 0x0052c130
+    virtual void Vf16();                                               // 0x0052bd30
+    virtual void Vf17();                                               // 0x0052bd40
+    virtual void Vf18();                                               // 0x0052bd50
+    virtual void Vf19();                                               // 0x0052bd60
+    virtual void SwitchOn();                                           // 0x00529e50
+    virtual void SwitchOff();                                          // 0x00529e90
+    virtual void StartLoading();                                       // 0x0052c2a0
+    virtual void Vf1D();                                               // 0x00529430
+    virtual void IsReady();                                            // 0x0052bd70
+    virtual void Vf1F();                                               // 0x0052bd80
+    virtual void Vf20();                                               // 0x0052bd90
+    virtual void AddEntity();                                          // 0x0052c1f0
+    virtual void RemoveEntity();                                       // 0x0052b060
+    virtual void GetTransform();                                       // 0x0052b0e0
+    virtual void SetTransform();                                       // 0x0052b1a0
+    virtual void MoveTo();                                             // 0x0052b290
+    virtual void GetCell();                                            // 0x00529db0
+    virtual void IsLoose();                                            // 0x0052b3d0
+    virtual void FindSector();                                         // 0x0052b320
+    virtual void Vf29();                                               // 0x0052bda0
+    virtual void Vf2A();                                               // 0x0052bdb0
+    virtual void Vf2B();                                               // 0x00529420
+    virtual void Vf2C();                                               // 0x00529fa0
+    virtual void EnterCell();                                          // 0x00529fb0
+    virtual void ApplyPlacementMarks();                                // 0x0052b430
+    virtual void Vf2F();                                               // 0x0052bdc0
+    virtual void Vf30();                                               // 0x0052bdd0
+    virtual void Vf31();                                               // 0x00529440
+    virtual void IsNearPoint();                                        // 0x0052a1e0
+    virtual void IsNearEntity();                                       // 0x0052a040
+    virtual void DistanceTo();                                         // 0x0052a320
+    virtual void DistanceSquaredTo();                                  // 0x0052a4a0
+    virtual void Vf36();                                               // 0x0052bde0
+    virtual void SetState(int state);                                  // 0x00529390
+    virtual void NotifyWorldIfAwaited();                               // 0x0052a010
+    virtual void Vf39();                                               // 0x00529450
+    virtual void Vf3A();                                               // 0x0052a620
+    virtual void SetTeam();                                            // 0x0052a660
+    virtual void RequestTeam();                                        // 0x0052a670
+    virtual void Vf3D();                                               // 0x0052a630
+    virtual void GetLinkedText();                                      // 0x0052b670
+    virtual void Vf3F();                                               // 0x0052bdf0
+    virtual void Vf40();                                               // 0x0052be00
+    virtual void Vf41();                                               // 0x0052be10
+    virtual void Vf42();                                               // 0x0052bec0
+    virtual void Vf43();                                               // 0x0052bed0
+    virtual void Vf44();                                               // 0x0052bee0
+    virtual void Vf45();                                               // 0x0052bf00
+    virtual void Vf46();                                               // 0x0052bf10
+    virtual void Vf47();                                               // 0x0052bf20
+    virtual void Vf48();                                               // 0x0052be20
+    virtual void Vf49();                                               // 0x0052bf30
+    virtual void Vf4A();                                               // 0x0052be30
+    virtual void Vf4B();                                               // 0x0052be40
+
+    static EntityClassData* s_class;                                   // 0x01279618
+
+private:
+    int     m_unknown1C;                                               // +0x1c
+    __int64 m_unknown20[13];                                           // +0x20
+};
+}

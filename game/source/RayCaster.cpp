@@ -1,12 +1,12 @@
 // RayCaster.cpp - the name is ours, the exe does not give the original one away.
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
+#include "Havok.h"
 #include "RayCaster.h"
 #include "AdeptWorldRayCaster.h"
 #include "Collidable.h"
 #include "CollisionFilter.h"
 #include "Glue.h"
-#include "Havok.h"
 #include "World.h"
 #include "Havok/hkWorld.h"
 #include "Havok/hkWorldObject.h"
@@ -306,10 +306,3 @@ float AdeptWorldRayCaster::AddBroadPhaseHandle(const hkTypedBroadPhaseHandle* ha
     return collector.m_earlyOutHitFraction;
 }
 }
-
-// INSTANTIATE: template class Array<Havok::Ray>;
-// INSTANTIATE: template class Array<Havok::ClosestHitGroupCollector>;
-// INSTANTIATE: template class hkArray<hkProperty>;
-// INSTANTIATE: template class hkArray<hkWorldRayCastOutput>;
-// INSTANTIATE: template class hkInplaceArray<hkWorldRayCastOutput, 8>;
-// INSTANTIATE: template hkRayHitCollector* hkAddByteOffset<hkRayHitCollector>(hkRayHitCollector*, int);
