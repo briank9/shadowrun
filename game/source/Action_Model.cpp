@@ -142,10 +142,10 @@ void Action_Model::Kill(Object* object)
         return;
     HitData hit;
     hit.m_damage = object->GetHealth();
-    hit.m_unknown10 = Vec3::NullVector();
-    hit.m_unknown1C = Vec3(0.0f, 1.0f, 0.0f);
+    hit.m_point = Vec3::NullVector();
+    hit.m_direction = Vec3(0.0f, 1.0f, 0.0f);
     hit.m_kind = 0x11;
-    hit.m_unknown30 = 0;
+    hit.m_attacker = 0;
     hit.m_unknown34 = 0.0f;
     object->TakeHit(object->GetModel(), &hit);
 }

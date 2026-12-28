@@ -27,6 +27,10 @@ public:
     // Shoots one beam from a part of the first body to a part of the second one or in a random direction.
     void ShootBeam(Object* source, const Matrix4x3& place, Object* target);   // 0x007f76b0, not in SegmentEvent.cpp yet
 
+    const FloatRange& GetPause() const { return m_unknown50; }
+    // How long the effect shoots; Load reads it as a whole number.
+    float GetTime() const { return *(const float*)&m_unknown64; }
+
     static NodeClassData* s_class;                                     // 0x01959538
 
 private:

@@ -95,8 +95,12 @@ public:
     __forceinline ~InlineNodeReference()
     {
         CountedNode* object = (CountedNode*)FindObject(m_value);
-        if (object && InterlockedDecrement(&object->m_userCount) == 0)
-            object->Node::Release();
+        if (object)
+        {
+            long count = InterlockedDecrement(&object->m_userCount);
+            if (count == 0)
+                object->Node::Release();
+        }
     }
     __forceinline void Clear()
     {

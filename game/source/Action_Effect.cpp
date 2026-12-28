@@ -97,11 +97,11 @@ void Action_Effect::SetEffect(Node* effect)
 }
 
 // Gets the finished effect from the order.
-// FUNCTION: 00829f40 ?OnEffectReady@Action_Effect@sr@@CA_NPAVOrderFormsrEvent@2@PAVNode@@PAX@Z
-bool Action_Effect::OnEffectReady(OrderFormsrEvent* order, Node* object, void* context)
+// FUNCTION: 00829f40 ?OnEffectReady@Action_Effect@sr@@CA_NPAVOrderFormsrEvent@2@PAVsrEvent@2@PAX@Z
+bool Action_Effect::OnEffectReady(OrderFormsrEvent* order, srEvent* effect, void* context)
 {
-    bool isWanted = OrderFormsrEvent::SetUpEvent(order, object, context);
-    ((Action_Effect*)context)->SetEffect(object);
+    bool isWanted = CreateSrEvent(order, effect, context);
+    ((Action_Effect*)context)->SetEffect((Node*)effect);
     return isWanted;
 }
 
@@ -112,8 +112,8 @@ void Action_Effect::StartOnObject(Adept::Entity* object)
     MaterialId material;
     if (object->IsA(Havok::Collidable::s_class))
         material = ((Havok::Collidable*)object)->GetMaterial();
-    OrderFormsrEvent* order = new OrderFormsrEvent(m_model, material, 3, 0, 0, 0, 0, OrderFormsrEvent::SetUpEvent);
-    order->AttachToObject(object, object, m_unknown90, 0);
+    OrderFormsrEvent* order = new OrderFormsrEvent(m_model, material, (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+    order->SetObject(object, object, m_unknown90, 0);
     order->SetTeam(object->GetTeam());
     if (!m_part.IsBlank())
         order->SetPart(((Object*)object)->FindMarker(m_part));
@@ -129,8 +129,8 @@ void Action_Effect::StartAtPlace()
 {
     Matrix4x3 result;
     Matrix4x3 place = m_place.GetTransform(result, GetOwner().LookUp());
-    OrderFormsrEvent* order = new OrderFormsrEvent(m_model, MaterialId(), 3, 0, &place, 0, 0, OrderFormsrEvent::SetUpEvent);
-    order->SetAttachments(g_physicsWorld->GetMainCell().LookUp(), 0, 0, 0, 0, 0, 0, true, 0);
+    OrderFormsrEvent* order = new OrderFormsrEvent(m_model, MaterialId(), (HandlePool)3, 0, &place, 0, 0, CreateSrEvent);
+    order->SetAttachments((Node*)g_physicsWorld->GetMainCell().LookUp(), 0, 0, 0, 0, 0, 0, true, 0);
     TeamId team(TeamId::kNoTeam);
     order->SetTeam(team);
     order->SetCallback(OnEffectReady, this);

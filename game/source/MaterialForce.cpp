@@ -48,15 +48,15 @@ bool MaterialForce::IsForMaterial(unsigned material) const
 // FUNCTION: 007f5c30 ??0MaterialForce@sr@@QAE@PAVClassData@@@Z
 MaterialForce::MaterialForce(ClassData* classData) : Node(classData)
 {
-    m_unknown38 = false;
-    m_unknown0C.m_low = 1.0f;
-    m_unknown0C.m_high = 1.0f;
-    m_unknown14 = NormalScale();
-    m_unknown20 = 0.0f;
-    m_unknown24 = Vec3(0.0f, 1.0f, 0.0f);
-    m_unknown30 = false;
-    m_unknown34 = 0.0f;
-    m_unknown3C = Vec3(1.0f, 1.0f, 1.0f);
+    m_isFlat = false;
+    m_impulse.m_low = 1.0f;
+    m_impulse.m_high = 1.0f;
+    m_axisFactors = NormalScale();
+    m_directionShare = 0.0f;
+    m_direction = Vec3(0.0f, 1.0f, 0.0f);
+    m_hasLimit = false;
+    m_limit = 0.0f;
+    m_velocityFactors = Vec3(1.0f, 1.0f, 1.0f);
 }
 
 // FUNCTION: 007f5cf0 ?Create@MaterialForce@sr@@SAPAXW4HandlePool@@@Z
@@ -75,16 +75,16 @@ void MaterialForce::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
     Node::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknown0C);
-        IO::Read(stream, m_unknown14);
-        IO::Read(stream, m_unknown20);
-        IO::Read(stream, m_unknown24);
-        IO::Read(stream, m_unknown30);
-        IO::Read(stream, m_unknown34);
+        IO::Read(stream, m_impulse);
+        IO::Read(stream, m_axisFactors);
+        IO::Read(stream, m_directionShare);
+        IO::Read(stream, m_direction);
+        IO::Read(stream, m_hasLimit);
+        IO::Read(stream, m_limit);
         IO::Read(stream, m_materials);
-        IO::Read(stream, m_unknown38);
+        IO::Read(stream, m_isFlat);
         if (key.IsFromVersion(2))
-            IO::Read(stream, m_unknown3C);
+            IO::Read(stream, m_velocityFactors);
     }
 }
 
@@ -94,15 +94,15 @@ void MaterialForce::Save(IO::Stream* stream, ErrorList* errors)
     Node::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknown0C);
-        IO::Write(stream, m_unknown14);
-        IO::Write(stream, m_unknown20);
-        IO::Write(stream, m_unknown24);
-        IO::Write(stream, m_unknown30);
-        IO::Write(stream, m_unknown34);
+        IO::Write(stream, m_impulse);
+        IO::Write(stream, m_axisFactors);
+        IO::Write(stream, m_directionShare);
+        IO::Write(stream, m_direction);
+        IO::Write(stream, m_hasLimit);
+        IO::Write(stream, m_limit);
         IO::Write(stream, m_materials);
-        IO::Write(stream, m_unknown38);
-        IO::Write(stream, m_unknown3C);
+        IO::Write(stream, m_isFlat);
+        IO::Write(stream, m_velocityFactors);
     }
 }
 }

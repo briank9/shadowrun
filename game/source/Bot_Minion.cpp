@@ -75,7 +75,7 @@ double Bot_Minion::GetDesire()
 {
     srAI* owner = (srAI*)m_owner.LookUp();
     srAIEntity* entity = owner->GetSrEntity();
-    if (!((srGameType*)g_gameType)->HasMinions() || !owner->CanUseSlot(0) || entity->m_hasMinion)
+    if (!((srGameType*)g_gameType)->IsRoundRunning() || !owner->CanUseSlot(0) || entity->m_hasMinion)
         return 0.0f;
     if (!m_chance.Roll((float)owner->GetOwnTime(), 1.0f))
         return 0.0f;

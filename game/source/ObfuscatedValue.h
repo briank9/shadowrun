@@ -41,6 +41,14 @@ class ObfuscatedTypeOf : public Obfuscated
 public:
     ObfuscatedTypeOf() { g_protectedValues->Add(&m_highKey, &m_lowKey); }
     virtual ~ObfuscatedTypeOf() { g_protectedValues->Remove(m_highKey, m_lowKey); }
+
+    T Get() const
+    {
+        T value;
+        LiveProtectedLoad(m_lowKey, m_highKey, &value);
+        return value;
+    }
+    long Set(T value) { return LiveProtectedStore(m_lowKey, m_highKey, value); }
 };
 }
 

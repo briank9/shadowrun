@@ -368,6 +368,21 @@
 | `source/SrVTV.cpp`, `SrVTVGlue.cpp` | 11 and 21 (classes `sr::VTV` and `sr::VTVGlue`: a vehicle and its body) | all match; left out: 0x007f9570, 0x007f97d0 |
 | `source/SrProjectile.cpp` | 54 (class `sr::Projectile`: rockets, grenades, thrown weapons) | all match; left out: 0x008cf830, 0x008cfb30, 0x008cfe30, 0x008d09d0, 0x008d1820, 0x008d3b90, 0x008d4590, 0x008d5490, 0x008d58b0 |
 | `source/OrderFormAI.cpp`, `OrderFormEffect.cpp`, `OrderFormObject.cpp`, `OrderFormProjectile.cpp` | 5, 9, 5 and 9 (the orders for these kinds of objects) | all match; left out: 0x008de670 |
+| `source/Damage.cpp` | 13 (class `sr::Damage`: what a hit does to objects) and 19 inline functions | all match; left out: 0x008ee680 |
+| `source/FacialExpression.cpp` | 16 (classes `sr::FacialExpression`, `sr::BipedFacialExpression`) and 69 inline functions | all match |
+| `source/SrGameTypeMasterEntry.cpp` | 9 (class `sr::srGameTypeMasterEntry`: a mode in the list of modes) | all match |
+| `source/BipedRecord.cpp` | 8 (class `sr::BipedRecord`: a recorded walk) | all match |
+| `source/CameraPath.cpp` | 12 (class `sr::CameraPath`: a camera moved by an animation) and 9 inline functions | all match; left out: 0x008b2ef0, 0x008b3080, 0x008b3370 |
+| `source/AnimCurve.cpp` | 6 (curves with slopes) | all match |
+| `source/Interpolator.cpp` | 6 inline functions | all match |
+| `source/CameraShot.cpp` | 26 (class `sr::CameraShot`: one shot of a cut scene) and 5 inline functions | all match; left out: 0x00979dd0 |
+| `source/PlayerAchievements.cpp` | 18 (class `sr::PlayerAchievements`) and 6 inline functions | all match; left out: 0x00977c90 |
+| `source/SrBuyMenu.cpp` | 15 (class `sr::BuyMenu`: prices) and 13 inline functions | all match |
+| `source/SrWorldModel.cpp` | 8 (class `sr::srWorldModel`) | all match |
+| `source/ObeyCommand.cpp` | 121 (`sr::ObeyCommand` and its 11 kinds: orders of mission scripts to characters) and 13 inline functions | all match |
+| `source/ObeyCommandList.cpp` | 10 (a list of such orders) and 70 inline functions | all match |
+| `source/SrEvent.cpp` | 25 (class `sr::srEvent`: a running effect of Shadowrun) and 17 inline functions | all match; left out: 0x007fa350, 0x007faf10, 0x007fb320, 0x007fb920, 0x007fbef0, 0x007fca00, 0x007fd0e0 |
+| `source/OrderFormSrEvent.cpp` | 5 (class `sr::OrderFormsrEvent` and three functions that start an effect) and 1 inline function | all match; left out: 0x007fbef0 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -809,3 +824,14 @@
 - A struct that is copied number by number and not in blocks of 8 bytes has a member with a written `operator=`.
 - An argument with a memory access is read before the object of the call is found. A local pointer for the object turns that round.
 - `unsigned char` as the type of a yes/no function keeps `mov al,al` and a second `movzx`.
+- A callback whose parameters are cast to their real types at the top matches only with typed parameters: the casts give new variables and free the stack places of the parameters. Give the function its real types and cast the function pointer in the constructor that takes it (CreateSrEvent).
+- An unused look into the handle table (entry copied, never compared) is `HandleEntry entry; entry = g_handleTable[old & 0xffff];` (srEvent::Load).
+- A constructor with an aligned stack that sets a matrix: a local Matrix4x3, SetIdentity, then assign (srEvent).
+- `== 0` on the result of InterlockedDecrement: with a local `long count` cl compares with a register that is 0 already.
+- A pass-through helper between caller and Array::Resize gives the stack places of the exe (SrBuyMenu, ResizeGoods).
+- One `int i` outside for two loops, a separate `j` for the third; `const int& index = i;` keeps the order of address additions.
+- `T winner = member; if (winner == ...)` decides which side of a comparison is loaded first.
+- `ObjectHandle<Squad>& squad = GetSquad();` and `squad.Get()` as an argument gives the order of the pushes.
+- A small member function defined in the class body but called in the exe: `__declspec(noinline)` when no other file needs it in place.
+- `float& part = time;` instead of volatile when a parameter is read again from the stack.
+- ResizeByPointer also fits the arrays of srEvent; Resize did not.

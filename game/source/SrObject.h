@@ -123,8 +123,8 @@ public:
     // An effect and an area with an effect on others, which stay for a while. Only a higher number than the last one counts.
     virtual void SetLastingEffect(ResourceId effect, ResourceId phenomena, unsigned number);   // 0x008e3270
     virtual bool TakeHit(const Adept::ComponentModel* source, const HitData* hit);   // 0x008e7790  the names are guesses
-    // INLINE: 007f97e0 ?Vf70@Object@sr@@UAEXHH@Z
-    virtual void Vf70(int, int) {}
+    // INLINE: 007f97e0 ?Vf70@Object@sr@@UAEXPBVComponentModel@Adept@@PBUHitData@@@Z
+    virtual void Vf70(const Adept::ComponentModel*, const HitData*) {}
     // False when it had no effect.
     virtual bool Heal(const ObjectModel* model, HitData* hit);         // 0x008dcd10
     virtual void SetHealth(float health);                              // 0x008dcf50

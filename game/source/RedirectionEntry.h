@@ -10,6 +10,17 @@ namespace FasaAnim
 {
 struct RedirectionEntry
 {
+    // INLINE: 008b31d0 ??0RedirectionEntry@FasaAnim@@QAE@XZ
+    RedirectionEntry()
+    {
+        m_unknown04 = false;
+        m_unknown10 = false;
+        m_from.Clear();
+        m_table = 0;
+        m_to.Clear();
+        m_unknown14 = 0;
+    }
+    // INLINE: 008b3470 ??4RedirectionEntry@FasaAnim@@QAEAAU01@ABU01@@Z
     // INLINE: 004bf3c0 ??1RedirectionEntry@FasaAnim@@QAE@XZ
     // INLINE: 004c01c0 ??_ERedirectionEntry@FasaAnim@@QAEPAXI@Z
     ~RedirectionEntry()

@@ -80,13 +80,13 @@ bool MaterialDamage::FindValue(long number, float* value) const
 // FUNCTION: 008ef460 ??0MaterialDamage@sr@@QAE@PAVClassData@@@Z
 MaterialDamage::MaterialDamage(ClassData* classData) : Node(classData)
 {
-    m_unknown0C = FloatRange(10.0f, 10.0f);
-    m_unknown14 = FloatRange(10.0f, 10.0f);
-    m_unknown1C = FloatRange(0.0f, 0.0f);
+    m_fullDamage = FloatRange(10.0f, 10.0f);
+    m_leastDamage = FloatRange(10.0f, 10.0f);
+    m_essence = FloatRange(0.0f, 0.0f);
     m_unknown24 = 0.1f;
     m_unknown28 = 0.0f;
     for (int i = 0; i < 4; i++)
-        m_unknown48[i] = g_noResource;
+        m_effects[i] = g_noResource;
 }
 
 // FUNCTION: 008ef530 ??1MaterialDamage@sr@@UAE@XZ
@@ -108,21 +108,21 @@ void MaterialDamage::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
     Node::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknown0C);
-        IO::Read(stream, m_unknown14);
+        IO::Read(stream, m_fullDamage);
+        IO::Read(stream, m_leastDamage);
         IO::Read(stream, m_unknown24);
         IO::Read(stream, m_list);
         IO::Read(stream, m_numbers);
         IO::Read(stream, m_values);
-        IO::Read(stream, m_unknown1C);
+        IO::Read(stream, m_essence);
         if (key.IsFromVersion(1))
             IO::Read(stream, m_unknown28);
         if (key.IsFromVersion(2))
         {
-            IO::Read(stream, m_unknown48[0]);
-            IO::Read(stream, m_unknown48[1]);
-            IO::Read(stream, m_unknown48[2]);
-            IO::Read(stream, m_unknown48[3]);
+            IO::Read(stream, m_effects[0]);
+            IO::Read(stream, m_effects[1]);
+            IO::Read(stream, m_effects[2]);
+            IO::Read(stream, m_effects[3]);
         }
     }
 }
@@ -133,18 +133,18 @@ void MaterialDamage::Save(IO::Stream* stream, ErrorList* errors)
     Node::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::WriteValue(stream, m_unknown0C);
-        IO::WriteValue(stream, m_unknown14);
+        IO::WriteValue(stream, m_fullDamage);
+        IO::WriteValue(stream, m_leastDamage);
         IO::Write(stream, m_unknown24);
         IO::Write(stream, m_list);
         IO::Write(stream, m_numbers);
         IO::Write(stream, m_values);
-        IO::WriteValue(stream, m_unknown1C);
+        IO::WriteValue(stream, m_essence);
         IO::Write(stream, m_unknown28);
-        IO::Write(stream, m_unknown48[0]);
-        IO::Write(stream, m_unknown48[1]);
-        IO::Write(stream, m_unknown48[2]);
-        IO::Write(stream, m_unknown48[3]);
+        IO::Write(stream, m_effects[0]);
+        IO::Write(stream, m_effects[1]);
+        IO::Write(stream, m_effects[2]);
+        IO::Write(stream, m_effects[3]);
     }
 }
 }

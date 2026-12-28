@@ -163,6 +163,8 @@ public:
     Player* FindAbandonedPlayer(const PlayerIdentifier* id);
     // INLINE: 004eafc0 ?GetLocalPlayer@EntityManager@Adept@@QBEPAVPlayer@2@ABH@Z
     Player* GetLocalPlayer(const int& number) const { return m_localPlayers[number]; }
+    // The same as one of its copies. The original surely has only one function and leaves the choice to cl.
+    Player* GetLocalPlayerByCall(const int& number) const;
 
     unsigned GetMilliseconds() const { return m_milliseconds; }
     // Whether the object is of one of the kinds whose changes the server sends to the other players. The name is ours; perhaps it is

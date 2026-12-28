@@ -4,6 +4,7 @@
 
 #include "AdeptPlayer.h"
 #include "ResourceId.h"
+#include "SharedWString.h"
 
 namespace sr
 {
@@ -24,7 +25,7 @@ public:
     virtual void Recover();                                            // 0x00781980
     virtual void Vf32();                                               // 0x007842b0
     virtual void SetAbandoned();                                       // 0x0077de10
-    virtual void Vf34();                                               // 0x007842c0
+    virtual void Vf34(int unknown);                                          // 0x007842c0
     virtual void Vf35();                                               // 0x007842d0
     virtual bool Vf36();                                               // 0x007842e0
     virtual void Vf37();                                               // 0x00784320
@@ -46,7 +47,7 @@ public:
     virtual void Vf47();                                               // 0x0077f3f0
     virtual void CallOut_4A();                                         // 0x0077f9d0
     virtual void CallOut_4F();                                         // 0x0077fd80
-    virtual void IsCharacterSeen();                                    // 0x00782240
+    virtual bool IsCharacterSeen(const Node* character);                                    // 0x00782240
     virtual void OnCharacterAdded();                                   // 0x007866d0
     virtual void Vf4C();                                               // 0x007843b0
     virtual void Vf4D();                                               // 0x007843c0
@@ -60,6 +61,9 @@ public:
     virtual void GetEquipmentPair();                                   // 0x007843d0
     virtual void Vf56();                                               // 0x0077bc70
     virtual void AskCharacter();                                       // 0x0077dff0
+
+    // Shows the other character as seen for a while, for example after a hit.
+    void MarkAsSeen(const Node* character);                            // 0x00782340
 
     // The quick slot (0 to 2) with the item, 3 when none has it.
     int FindQuickSlotOfTech(int tech);                                 // 0x0077bd70
@@ -96,11 +100,35 @@ protected:
         int m_unknown0C;                                               // +0x0c
     };
 
-    char      m_unknown130[0xd0];                                      // +0x130
-    double    m_unknown200;                                            // +0x200
-    char      m_unknown208[0x130];                                     // +0x208
-    QuickSlot m_quickSlots[3];                                         // +0x338
-    char      m_unknown368[0x1e0];                                     // +0x368
+    char          m_unknown130[0xd0];                                  // +0x130
+    double        m_unknown200;                                        // +0x200
+    char          m_unknown208[0x1c];                                  // +0x208
+public:
+    SharedWString m_name;                                              // +0x224
+protected:
+    char          m_unknown228[0x110];                                 // +0x228
+    QuickSlot     m_quickSlots[3];                                     // +0x338
+    char          m_unknown368[0x38];                                  // +0x368
+public:
+    int           m_race;                                              // +0x3a0
+protected:
+    char          m_unknown3A4[0xe0];                                  // +0x3a4
+public:
+    // The money that he got for them.
+    int           m_killingBlowMoney;                                  // +0x484  the achievements take it for a number of matches
+    int           m_killMoney;                                         // +0x488
+protected:
+    char          m_unknown48C[0x70];                                  // +0x48c
+public:
+    bool          m_unknown4FC;                                        // +0x4fc
+    bool          m_unknown4FD;                                        // +0x4fd
+    bool          m_unknown4FE;                                        // +0x4fe
+protected:
+    char          m_unknown500[0x38];                                  // +0x500
+public:
+    int           m_unknown538;                                        // +0x538
+protected:
+    char          m_unknown53C[0xc];                                   // +0x53c
 };
 
 // A person at this machine or at another one.
@@ -110,6 +138,12 @@ public:
     virtual void SwitchToOutsideView();                                // 0x007c46a0
     virtual void SwitchToSecondOutsideView();                          // 0x007c47a0
     virtual bool IsBuyScreenOpen(int* page);                           // 0x007c56c0
+
+    // Whether somebody of the match or of the second session, probably the party, plays on the other team.
+    bool HasOpponentInGame();                                          // 0x007c40a0
+    bool HasOpponentInParty();                                         // 0x007c41a0
+    // Asks LIVE for a picture that the achievements give.
+    void RequestPicture(int unknown);                                  // 0x007c6060
 
     // INLINE: 00823ba0 ?AllowWheel@humanPlayer@sr@@QAEXXZ
     void AllowWheel() { m_isWheelAllowed = true; }

@@ -36,7 +36,8 @@ struct ClipLength
 // The skeletons of a character.
 struct RigPart
 {
-    void Set(ApplyCallback* callback, Rig* rig)
+    // INLINE: 008b2cb0 ?Set@RigPart@FasaAnim@@QAEXPAVRig@2@PAVApplyCallback@2@@Z
+    void Set(Rig* rig, ApplyCallback* callback)
     {
         m_rig = rig;
         m_callback = callback;
@@ -113,6 +114,41 @@ public:
     {
         m_time = deltaTime + m_time;
         return m_time >= m_length.m_seconds ? true : false;
+    }
+    // Goes on or back by the time. Returns whether the end or the start is reached.
+    // INLINE: 008b2fe0 ?Move@AnimPlayer@FasaAnim@@QAE_NM@Z
+    bool Move(float deltaTime)
+    {
+        if (deltaTime > 0.0f)
+        {
+            if (Advance(deltaTime))
+                return true;
+        }
+        else if (deltaTime < 0.0f)
+        {
+            if (GoBack(deltaTime))
+                return true;
+        }
+        return false;
+    }
+    // Returns whether the start is reached. The time is negative.
+    // INLINE: 008b2d40 ?GoBack@AnimPlayer@FasaAnim@@QAE_NM@Z
+    bool GoBack(float deltaTime)
+    {
+        m_time = deltaTime + m_time;
+        return m_time <= 0.0f ? true : false;
+    }
+    // The same as Advance and GetTimeBehindEnd, but in parts of the length.
+    // INLINE: 008b2d70 ?AdvancePosition@AnimPlayer@FasaAnim@@QAE_NM@Z
+    bool AdvancePosition(float part)
+    {
+        return Advance(m_length.m_seconds * part);
+    }
+    // INLINE: 008b2cc0 ?GetPositionBehindEnd@AnimPlayer@FasaAnim@@QBEMXZ
+    float GetPositionBehindEnd() const
+    {
+        float position = GetTimeBehindEnd() / m_length.m_seconds;
+        return position - (int)position;
     }
     // INLINE: 004b27d0 ?SetForward@AnimPlayer@FasaAnim@@QAEX_N@Z
     void SetForward(bool isForward)

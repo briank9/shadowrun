@@ -133,8 +133,10 @@ private:
     }
 
     NetTime     m_lastUpdate;                                          // +0x00
+public:
     UserStorage m_storages[LocalUserIndex::kNumUsers];                 // +0x08
 
+private:
     static UserStorageManager s_instance;                              // 0x010f91c0
 };
 }

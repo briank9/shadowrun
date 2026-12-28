@@ -198,6 +198,7 @@ public:
     const UserIdentifier& GetHostUser() const { return m_hostUser; }
     // INLINE: 0063c540 ?GetFlags@GameSession@Netlib@@QBEKXZ
     unsigned long GetFlags() const { return m_flags; }
+    int IsLocalOnly() const { return m_isLocalOnly; }
 
 private:
     // Flags of LIVE; what they stand for is a guess.

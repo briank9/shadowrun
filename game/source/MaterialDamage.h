@@ -9,7 +9,7 @@
 
 namespace sr
 {
-// The names of the members are not known.
+// The names of the members come from Damage::ApplyToObject.
 class MaterialDamage : public Node
 {
 public:
@@ -29,16 +29,16 @@ public:
 
     static NodeClassData* s_class;                                     // 0x0195a0f0
 
-private:
-    FloatRange      m_unknown0C;                                       // +0x0c
-    FloatRange      m_unknown14;                                       // +0x14
-    FloatRange      m_unknown1C;                                       // +0x1c
+    // A strength between 0 and 1 chooses a value between the two ranges.
+    FloatRange      m_fullDamage;                                      // +0x0c
+    FloatRange      m_leastDamage;                                     // +0x14
+    FloatRange      m_essence;                                         // +0x1c  what a character loses, for strength 0 and 1
     float           m_unknown24;                                       // +0x24
     float           m_unknown28;                                       // +0x28
     Array<unsigned> m_list;                                            // +0x2c
-    Array<long>     m_numbers;                                         // +0x34  what the type is cannot be seen
-    Array<float>    m_values;                                          // +0x3c  one for each of m_numbers
+    Array<long>     m_numbers;                                         // +0x34
+    Array<float>    m_values;                                          // +0x3c  a factor for each of m_numbers
     int             m_unknown44;                                       // +0x44
-    ResourceId      m_unknown48[4];                                    // +0x48
+    ResourceId      m_effects[4];                                      // +0x48  effects: two for a target that sees the attacker, two for one that does not
 };
 }

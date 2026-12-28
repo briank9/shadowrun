@@ -9,6 +9,7 @@
 namespace sr
 {
 class OrderFormsrEvent;
+class srEvent;
 
 class Action_Effect : public gaia::Action
 {
@@ -42,7 +43,7 @@ private:
     void StartOnObject(Adept::Entity* object);
     void StartAtPlace();
     void SetEffect(Node* effect);
-    static bool OnEffectReady(OrderFormsrEvent* order, Node* object, void* context);
+    static bool OnEffectReady(OrderFormsrEvent* order, srEvent* effect, void* context);
 
     ResourceId        m_model;                                         // +0x58  of the effect
     SharedString      m_part;                                          // +0x60  the joint or marker, empty: the object itself

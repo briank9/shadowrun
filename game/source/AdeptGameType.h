@@ -116,6 +116,10 @@ public:
     // Package and world, and the second package if there is one.
     SharedString GetMapName(int map) const;
 
+    bool IsStarted() const { return m_isStarted; }
+    // Whether it is the training, not a match. The name is a guess.
+    bool IsTraining() const { return m_unknown68; }
+
     static ReceiverClassData* s_class;                                 // 0x01279058
 
 protected:

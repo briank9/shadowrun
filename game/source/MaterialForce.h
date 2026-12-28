@@ -9,7 +9,7 @@
 
 namespace sr
 {
-// The game registers it under the name sr::MaterialForce::Model. The names of the members are not known.
+// The game registers it under the name sr::MaterialForce::Model. The names of the members come from Damage::PushObject.
 class MaterialForce : public Node
 {
 public:
@@ -26,15 +26,15 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01959518
 
-private:
-    FloatRange      m_unknown0C;                                       // +0x0c
-    Vec3            m_unknown14;                                       // +0x14
-    float           m_unknown20;                                       // +0x20
-    Vec3            m_unknown24;                                       // +0x24
-    bool            m_unknown30;                                       // +0x30
-    float           m_unknown34;                                       // +0x34
-    bool            m_unknown38;                                       // +0x38
-    Vec3            m_unknown3C;                                       // +0x3c
+    // Speed for a weak and a strong push.
+    FloatRange      m_impulse;                                         // +0x0c
+    Vec3            m_axisFactors;                                     // +0x14  the push is multiplied with these
+    float           m_directionShare;                                  // +0x20  how much of the angle comes from m_direction, up to 1
+    Vec3            m_direction;                                       // +0x24
+    bool            m_hasLimit;                                        // +0x30
+    float           m_limit;                                           // +0x34
+    bool            m_isFlat;                                          // +0x38  the push does not go up or down
+    Vec3            m_velocityFactors;                                 // +0x3c  the old speed is multiplied with these first
     Array<unsigned> m_materials;                                       // +0x48
 };
 }

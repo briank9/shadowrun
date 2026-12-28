@@ -17,6 +17,7 @@ class Event;
 class OrderFormEffect : public Adept::OrderFormWithPlacement
 {
 public:
+    OrderFormEffect();                                                 // 0x006a8f70, not in a file yet
     // Without a place (0) the effect stands at the origin. The receipt can be 0, too.
     OrderFormEffect(const ResourceId& effect, const MaterialId& material, HandlePool pool, IO::Stream* stream, const Matrix4x3* place,
                     Adept::OrderReceipt* receipt, void* context, Callback callback);   // 0x006a91a0
@@ -33,6 +34,9 @@ public:
     virtual void SetStrength(float strength);                          // 0x006a9140
     // Works out how each player sees the effect.
     virtual void ChooseViews(Event* effect, bool unknown);             // 0x006a4de0
+
+    bool IsSeenOutside() const { return m_isSeenOutside; }
+    bool IsSeenInside() const { return m_isSeenInside; }
 
 protected:
     ObjectHandle<Node> m_cell;                                         // +0x60

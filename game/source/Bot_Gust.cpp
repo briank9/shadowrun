@@ -116,7 +116,7 @@ double Bot_Gust::GetDesire()
         float time = (float)owner->GetOwnTime();
         if (m_chance.Roll(time, 1.0f))
         {
-            if ((!target->Vf04() && (!target->GetUnknown4D6() || entity->m_unknown29C) && (!target->GetUnknown4DA() || !(25.0 > target->GetUnknown290().m_distanceSquared)))
+            if ((!target->Vf04() && (!target->GetUnknown4D6() || entity->m_hasNoWeapon[0]) && (!target->GetUnknown4DA() || !(25.0 > target->GetUnknown290().m_distanceSquared)))
                 || !(0.39269909262657166 > fabsf(target->GetUnknown3B0().GetUnknownAngles().yaw)))
             {
                 if (!target->Vf0A() && !target->GetUnknown4D9())

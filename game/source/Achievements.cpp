@@ -3,6 +3,7 @@
 // What a player has to do for each achievement. The functions are at 0x008c8890-0x008c9214 in the exe.
 // Not here: the empty 0x008c88d0, and 0x008c9140 (whether each team has enough human players for achievements to count), which
 // matches only with tricks that are not allowed here.
+// CHECKED ELSEWHERE: 008c8890 (cl only writes it for PlayerAchievements.cpp)
 #include "Achievements.h"
 #include "ErrorList.h"
 #include "SharedWString.h"
@@ -25,7 +26,7 @@ void Achievements::UnregisterClass()
 
 // The goals here are the ones of a game without a settings file.
 // FUNCTION: 008c88e0 ??0Achievements@sr@@QAE@PAVClassData@@@Z
-Achievements::Achievements(ClassData* classData) : Node(classData)
+Achievements::Achievements(ClassData* classData) : Node(classData), m_goals(Goals::kInPlace)
 {
     s_instance = this;
     m_goals.m_values[kAchievementHealer] = 50;

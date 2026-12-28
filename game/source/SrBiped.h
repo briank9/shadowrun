@@ -48,12 +48,12 @@ public:
     // Throws what it held, for the direction and the place. Returns the turned offset of the hand.
     virtual Vec3 Throw(Projectile* projectile, Vec3 angles, Vec3 position);          // 0x00941ac0
     virtual void VfAA();                                               // 0x007d3620
-    virtual void RegeneratesEssence();                                 // 0x007d4110
+    virtual bool RegeneratesEssence();                                 // 0x007d4110
     virtual void IsEssenceFull();                                      // 0x007d44c0
     virtual void VfAD();                                               // 0x007d0d80
-    virtual void AddEssence();                                         // 0x007d42e0
+    virtual bool AddEssence(float essence, bool unknown);              // 0x007d42e0
     virtual void HasEssence();                                         // 0x007d4630
-    virtual void UseEssence();                                         // 0x007d46b0
+    virtual bool UseEssence(float essence, bool unknown1, bool unknown2); // 0x007d46b0
     virtual void TakeEssenceForTech();                                 // 0x007d4800
     virtual void ReturnEssenceFromTech();                              // 0x007d4890
     virtual void AddEssenceHoldWithId();                               // 0x007d8be0
@@ -70,6 +70,10 @@ public:
     virtual void GetStandingEyeHeight();                               // 0x007af510
     virtual void VfBF();                                               // 0x007bb1e0
 
+    bool IsHumanPlayer();                                              // 0x007ade20
+    bool IsNoHumanPlayer();                                            // 0x007ade90
+    // The name is a guess: hits count as if he saw the attacker.
+    bool SeesEverything();                                             // 0x007ae460
     // The number says which kind of action, see Action_Control.
     void AllowAction(int action);                                      // 0x007a9720
     void BlockAction(int action);                                      // 0x007a9740
@@ -86,6 +90,8 @@ public:
     bool RequestRemoveMagic(int magic);                                // 0x007d5f50
     // 0 for a number above 3.
     const ObjectHandle<Weapon>* GetWeaponSlot(char slot);              // 0x0093f0a0
+    // The two ends and the radius of the capsule that stands for the body.
+    void GetBodyCapsule(const BipedModel* model, Vec3* a, Vec3* b, float* radius);    // 0x007aec50
     bool HasTech(int tech);                                            // 0x007d83e0
     bool HasMagic(int magic);                                          // 0x007d85e0
     void SwitchTechOn(int tech);                                       // 0x007d8500
@@ -93,6 +99,8 @@ public:
     void UseMagic(int magic, const Vec3& target);                      // 0x007d8810
     void StopMagic(int magic);                                         // 0x007d87c0
 
+    Node* FindMarkerByName(const SharedString& name);                  // 0x0096e1e0
+    Node* FindJointByName(const SharedString& name);                   // 0x0096e2c0
     // The last magic that did not work.
     // INLINE: 0089c3b0 ?GetFailedMagic@Biped@sr@@QBEHXZ
     int GetFailedMagic() const { return m_failedMagic; }
@@ -102,6 +110,11 @@ public:
     BipedModel* GetBipedModel() const { return (BipedModel*)m_model.GetByCall(); }
     bool IsOnGround() const { return m_isOnGround; }
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
+    bool IsUnknownBB8() const { return m_unknownBB8; }
+    // INLINE: 008eb120 ?GetNumHits@Biped@sr@@QBEHXZ
+    int GetNumHits() const { return m_numHits; }
+    // INLINE: 008eb130 ?CountHit@Biped@sr@@QAEXXZ
+    void CountHit() { m_numHits++; }
 
     static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model);         // 0x007aced0
 
@@ -116,7 +129,11 @@ public:
 private:
     char                   m_unknown350[0x5b0];                        // +0x350
     int                    m_failedMagic;                              // +0x900
-    char                   m_unknown904[0x3f8];                        // +0x904
+    char                   m_unknown904[0x2b4];                        // +0x904
+    bool                   m_unknownBB8;                               // +0xbb8
+    int                    m_unknownBBC;                               // +0xbbc
+    int                    m_numHits;                                  // +0xbc0  hits of the kind Damage::kKindShared
+    char                   m_unknownBC4[0x138];                        // +0xbc4
     bool                   m_isOnGround;                               // +0xcfc
     char                   m_unknownCFD[0x293];                        // +0xcfd
     ObjectHandle<srPlayer> m_player;                                   // +0xf90

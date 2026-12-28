@@ -93,8 +93,8 @@ public:
     virtual ObjectHandle<srSquad>& GetSrSquad();                       // 0x00779160
     // Gives the goal to State_MoveTo.
     virtual void MoveTo(const Vec3& place);                            // 0x00770f20
-    // Whether it is aware of the player; 0 stands for the first living person.
-    virtual bool HasNoticed(srPlayer* player);                         // 0x00777b90
+    // Whether it is aware of the character; 0 stands for the one of the first living person.
+    virtual bool HasNoticed(const Node* character);                    // 0x00777b90
 
     // Looks up in which area of the map it stands.
     void UpdateMapArea();                                              // 0x00770d80

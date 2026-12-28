@@ -73,6 +73,7 @@ public:
 
     // The character that he plays.
     const ObjectHandle<Entity>& GetCharacter() const { return m_character; }
+    const TeamId& GetTeam() const { return m_team; }
 
     // The name "camera" is a guess. It comes from the only caller, which sets up the views of the split screen.
     void SetCamera(const Node* camera);
