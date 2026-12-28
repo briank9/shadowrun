@@ -1,4 +1,4 @@
-// STATUS: 97.0% hkSolverBuildJacobianFromAtoms: all 27 atom cases checked against the assembly; 153 of 3,995 rows differ (was 3,932), 81 of them more than stack slots and x87 operand order
+// STATUS: 97.4% hkSolverBuildJacobianFromAtoms: all 27 atom cases checked against the assembly; 156 rows off in the masked instruction diff (80 real ones), 483 of 4,050 in check.py; left: x87 operand order in c18 c19 c20, case 12 offset registers, case 17 cl/dl, case 18 movsx/edx order
 // NAME: hkSolverBuildJacobianFromAtoms
 // DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
 // NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
@@ -193,8 +193,6 @@ static __forceinline void SetTransformedPos(hkVector4& o, const hkTransform& t, 
     o(2) = t.col[0](2) * v0 + t.col[1](2) * v1 + t.col[2](2) * v2 + t.t(2);
     o(3) = 0;
 }
-
-static __forceinline const hkReal& el(const hkVector4* m, int r, int c) { return m[c](r); }
 
 static __forceinline void setMul3(hkVector4& o, const hkRotation& r, const hkVector4& v)
 {
@@ -452,9 +450,10 @@ static __forceinline void pulleyBuild(const PulleyRow& r, const BodyInfo& a, con
     hkVector4 dB; dB.setSub4(r.pivB, r.fixB);
     const hkReal length = dA.length3() + dB.length3() * r.leverageOnBodyB;
     hkReal error = length - r.ropeLength;
-    jac->linear[0].w = error * r.rhsFactor;
-    jac->linear[0].x = hkReal(jac->linear[0].x + 1.1920928955078125e-07);
+    const hkReal& e = error;                            // as in the matched stand-alone copy 00be4f80: the jacobian end is stored after the length
     out->schemas = (char*)(jac + 1);
+    jac->linear[0].w = e * r.rhsFactor;
+    jac->linear[0].x = hkReal(jac->linear[0].x + 1.1920928955078125e-07);
     *(unsigned char*)jac = 10;
 }
 
@@ -522,9 +521,9 @@ again:
         {
             const SetTransformsAtom* a = (const SetTransformsAtom*)p;
             MulRot4(localA, *in.transformA, &a->a.col[0]);
-            localA.t.add4(in.transformA->t);
+            const hkVector4& tA = in.transformA->t; localA.t.add4(tA);
             MulRot4(localB, *in.transformB, &a->b.col[0]);
-            localB.t.add4(in.transformB->t);
+            const hkVector4& tB = in.transformB->t; localB.t.add4(tB);
             p += sizeof(SetTransformsAtom);
             break;
         }
