@@ -19,9 +19,28 @@ Allowed by the maintainer on 2026-12-27 for variables that another thread change
 |---|---|---|
 | stop flag of `Generic::Thread` (+0x14) | `Thread.h` | the thread that wants another one to stop |
 | handle table 0x011e8cf0 | `HandleTable.h` | every thread that creates or destroys an object |
+| `NodePool::m_firstFree`, `m_lastFree`, `m_nextSerial` (list of free places in the handle table) | `NodePool.h` | every thread that creates or destroys an object |
 | log source pointer of the network library | `NetLog.h` | every thread that writes the same log line first |
 | log source pointer of the game log | `GameLog.h` | the same |
 | `WatchdogThread::m_isActive` (+0x1c) | `Watchdog.h` | the application, when its state changes |
+
+The rule, all four must hold:
+
+1. The variable really is shared between threads.
+2. The function does not match without it.
+3. It is written once, where the variable is declared.
+4. A comment says who else changes it.
+
+### Left out because of this rule
+
+Decided by the maintainer on 2026-12-27: the rule stays as it is. These functions match in `matched/`, but so far only with `volatile` on something that is not shared, so they are missing in `game/`. The first three need it on a temporary copy of an entry of the handle table that only the function itself sees. That may be what the original did, or only a trick that gives the same bytes. If nobody finds a more natural way to write them, this is decided again before `game/` is finished.
+
+| Function | What it does | Needs `volatile` on |
+|---|---|---|
+| 0x00574800 `ChunkyPrimitive::Load` | loads a 3D shape made of pieces | a temporary copy of a table entry |
+| 0x00568af0 `TextPrimitive::DrawNow` | draws text on the screen | a temporary copy of a table entry |
+| 0x00576b20 `IndexedPrimitive::Draw` | draws an indexed 3D shape | a temporary copy of a table entry |
+| 0x005750d0 `ProgressiveIndexedPrimitive::DrawStep` | draws one level of detail of a shape | an argument |
 
 ## Bugs of the original
 
