@@ -9,7 +9,6 @@
 class ClassData;
 class ErrorList;
 namespace IO { class Stream; }
-namespace Adept { class Entity; class EntityModel; }
 
 // The number of a class together with its version (the upper 12 bits).
 class ClassKey
@@ -38,16 +37,20 @@ public:
             throw std::bad_alloc();
         return block;
     }
-    static void operator delete(void* block);                          // 0x00401217
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }   // 0x00401217
+
+    static ClassData* s_class;                                         // 0x0126e4c4  the root of all classes
 
     // versions[i]: the first version of the class that is i versions ahead of its base class.
     ClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version, const unsigned short* versions);   // 0x00488db0
     virtual ~ClassData();
-    bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
-    static ClassData* s_class;                                         // 0x0126e4c4  the root of all classes
-    const unsigned& GetId() const { return m_id; }
     const SharedWString& GetName() const { return m_name; }
     ClassData* Find(const ClassKey& key) const;                        // 0x00488d50  0 when there is no such class
+    bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0
+    const unsigned& GetId() const { return m_id; }
+    ClassData* GetFirstDerived() const { return m_firstDerived; }
+    ClassData* GetNextSibling() const { return m_nextSibling; }
+    ClassData* GetBaseClass() const { return m_baseClass; }
 
 private:
     SharedWString         m_name;                                      // +0x04
@@ -82,36 +85,3 @@ void* CreateFromStream(IO::Stream* stream, ErrorList* errors, HandlePool pool, c
 
 // How the classes are numbered: every part of the engine has a group of its own.
 enum { kClassGroupAdept = 8, kClassGroupHavok = 9, kClassGroupGaia = 10 };
-
-namespace Adept
-{
-// Two more classes lie between NodeClassData and this one: ReceiverClassData, ComponentClassData.
-class EntityClassData : public ClassData
-{
-public:
-    typedef Entity* (*CreateFunction)(HandlePool pool);
-    typedef Entity* (*CreateAtFunction)(HandleIndex index);
-
-    EntityClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
-                    const unsigned short* versions, int unknown7, int unknown8, CreateFunction create, CreateAtFunction createAt);   // 0x0052f170
-    virtual ~EntityClassData();
-
-private:
-    char m_unknown20[0x30];                                            // +0x20
-};
-
-// Two more classes lie in between: Connect::NodeClassData and ComponentModelClassData.
-class EntityModelClassData : public ClassData
-{
-public:
-    typedef EntityModel* (*CreateFunction)(HandlePool pool);
-
-    // entityClass: the class of the objects that these settings are for.
-    EntityModelClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
-                         const unsigned short* versions, CreateFunction create, ClassData* entityClass);   // 0x0052f2a0
-    virtual ~EntityModelClassData();
-
-private:
-    char m_unknown20[8];                                               // +0x20
-};
-}

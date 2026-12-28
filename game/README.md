@@ -8,26 +8,27 @@
 | headers of `Havok.cpp` | 40 more, inline functions (`// INLINE:` lines) | all match |
 | `source/RayCaster.cpp` | 45 (the rays of the game: classes `RayCaster`, `RayCasterAllHits`, `GroupRayCaster`; what a ray can hit) | all match; left out: 0x0060c2c0, 0x0060cc00, 0x0060cd10 |
 | headers of `RayCaster.cpp` | 88 more inline functions | all match |
-| `source/World.cpp` | 25 (class `World`: loading the physics world, sending rays through it, the lists of objects that are updated with each step, loading and saving phantoms) | all match; left out: 0x0060ec10, 0x0060f9a0, 0x00610100 (they need the volatile handle table), 0x0060e5b0, and 6 tiny functions nobody can place |
+| `source/World.cpp` | 28 (class `World`: loading the physics world, sending rays through it, the lists of objects that are updated with each step, the step of the physics and of the characters, loading and saving phantoms) | all match; left out: 6 tiny functions nobody can place |
 | `source/WorldModel.cpp` | 8 (class `WorldModel`, the settings of a world) | all match; left out: the empty 0x00610890 |
 | headers of `World.cpp` | 65 more inline functions | all match |
-| `source/Collidable.cpp` | 18 (class `Collidable`, the base of all objects with physics: loading, moving, in and out of the physics world) | all match; left out: 16 functions that need the volatile handle table (listed at the top of the file), 0x006110d0 (needs the `WorldWriteLock` that no source gives yet), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
+| `source/Collidable.cpp` | 34 (class `Collidable`, the base of all objects with physics: loading, moving, impulses, in and out of the physics world) | all match; left out: 0x00611860 (`ShowHitEffect`, its matched form needs filler), and 3 tiny functions nobody can place: 0x00610aa0, 0x00610b10, 0x00610b20 |
 | headers of `Collidable.cpp` | 19 more inline functions | all match |
-| `source/SkeletonGlue.cpp` | 16 (class `SkeletonGlue`: ties the joints of a skeleton to one physics body each) | all match; left out: 0x00612970, 0x00612a30, 0x00612af0, 0x00613580, 0x006148b0 (they need the volatile handle table), 0x006138a0 (matches only with a barrier trick), and 2 tiny functions nobody can place: 0x00612420, 0x00612480 |
+| `source/SkeletonGlue.cpp` | 21 (class `SkeletonGlue`: ties the joints of a skeleton to one physics body each) | all match; left out: 0x006138a0 (matches only with a barrier trick), and 2 tiny functions nobody can place: 0x00612420, 0x00612480 |
 | headers of `SkeletonGlue.cpp` | 54 more inline functions | all match |
-| `source/RigidBodyGlue.cpp` | 29 (class `RigidBodyGlue`: ties an object to its one physics body; speeds, impulses, contacts, loading and saving a body) | all match; left out: 0x00615b30, 0x00615ee0, 0x00616410 (they need the volatile handle table), 2 tiny functions nobody can place: 0x00614b80, 0x00614bf0, and 0x00614d90, a second copy of `hkMatrix3::SetColumns` |
+| `source/RigidBodyGlue.cpp` | 32 (class `RigidBodyGlue`: ties an object to its one physics body; speeds, impulses, contacts, loading and saving a body) | all match; left out: 2 tiny functions nobody can place: 0x00614b80, 0x00614bf0, and 0x00614d90, a second copy of `hkMatrix3::SetColumns` |
 | headers of `RigidBodyGlue.cpp` | 55 more inline functions | all match |
 | `source/CollisionFilter.cpp` | 8 (class `CollisionFilter`: what can touch what, and what Havok needs to load one from a file) | all match |
 | `source/MeshShape.cpp` | 5 (class `MeshShape`: a mesh shape of Havok with the materials of the game, only the parts that load it from a file) | all match |
-| `source/Glue.cpp` | 20 (class `Glue`, the base of all links between game objects and physics bodies, and the table of the physics shapes that were loaded from files) | all match; left out: 0x00619b90 (needs the volatile handle table), and 14 tiny functions (empty or returning their object) nobody can place |
+| `source/Glue.cpp` | 21 (class `Glue`, the base of all links between game objects and physics bodies, and the table of the physics shapes that were loaded from files) | all match; left out: 14 tiny functions (empty or returning their object) nobody can place |
 | headers of these three | 146 more inline functions, 66 of them the `std::map` of the loaded shapes | all match |
 | `source/HavokError.cpp` | 9 (class `HavokError`: gets the messages of Havok and knows which ones are switched off) | all match |
 | `source/CollidableModel.cpp` | 9 (class `CollidableModel`: the settings of a kind of object with physics) | all match; left out: the empty 0x0061a870 |
 | `source/HKFootIKData.cpp` | 6 (class `HKFootIKData`: the settings for placing the feet of a character on the ground) | all match |
 | headers of these three | 24 more inline functions | all match |
-| `source/RagDoll.cpp` | 22 (class `RagDoll`: the physics of a character that falls: loading, finding the bones, bodies, impulses, joints, the filters of the bodies) | all match; left out: 0x0061e1f0, 0x0061e9c0, 0x00621cd0, 0x006226b0 (they need the volatile handle table), 0x0061cce0, 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0 (match only with a trick), 0x00624010, 0x006253e0 (close, but not all variables stand in the right place on the stack), 0x00626b60 (no match anywhere yet), and tiny functions that are copies of others or that nobody can place |
+| `source/RagDoll.cpp` | 25 (class `RagDoll`: the physics of a character that falls: loading, finding the bones, bodies, impulses, joints, the filters of the bodies) | all match; left out: 0x006226b0 (`SetPose`, close, but some numbers are added and multiplied in the other order), 0x0061cce0, 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0 (match only with a trick), 0x00624010, 0x006253e0 (close, but not all variables stand in the right place on the stack), 0x00626b60 (no match anywhere yet), and tiny functions that are copies of others or that nobody can place |
 | headers of `RagDoll.cpp` | 158 more inline functions, most of them Havok's (vectors, matrices, arrays, writing files, joints) | all match |
-| `source/CharacterPhantomGlue.cpp` | 37 (class `CharacterPhantomGlue`: ties a character to its phantom, the shape with which it moves; the states on the ground, in the air, jumping and at the grapple; what its rays can hit) | all match; left out: 0x00628ca0, 0x0062d960, 0x0062dcf0 (they need the volatile handle table), 0x00629a00 (two loads swapped), 0x0062baa0 (moving while climbing, not close), 0x0062a1a0 (`CalculateMovement`, only matches with a trick so far), and 7 tiny functions nobody can place, listed at the top of the file |
+| `source/CharacterPhantomGlue.cpp` | 39 (class `CharacterPhantomGlue`: ties a character to its phantom, the shape with which it moves; the states on the ground, in the air, jumping and at the grapple; what its rays can hit) | all match; left out: 0x00628ca0 (`GetObjectTransform`, close, but some numbers are added and multiplied in the other order), 0x00629a00 (two loads swapped), 0x0062baa0 (moving while climbing, not close), 0x0062a1a0 (`CalculateMovement`, only matches with a trick so far), and 7 tiny functions nobody can place, listed at the top of the file |
+| `source/CharacterListener.cpp` | 5 (class `CharacterListener`: passes what Havok reports about a character on to its `CharacterPhantomGlue`) | all match |
 | `source/ShapeNote.cpp` | 13 (class `ShapeNote`: what the game notes down about a physics shape) | all match; left out: 0x0062de90 (returns its object, nobody can place it) |
 | `source/CollisionListener.cpp` | 6 (classes `CollisionListener` and `ActivationListener`: hand on what Havok reports about contacts and about bodies that fall asleep or wake up) | all match |
 | headers of these three | 82 more inline functions, most of them of the character states | all match |
@@ -47,6 +48,30 @@
 | `source/LocalUser.cpp` | 9 (class `LocalUser`: a player at this machine: his place, his name and what LIVE is told about him) | all match |
 | `source/DyconetMessages.cpp` | 5 (signing up the 21 kinds of messages and 4 kinds of changes between the machines of a session, and reading and writing the large ones). In the exe this is the first part of the source file of `DyconetConnection`, the name of the file is ours | all match; left out: about 300 functions of `DyconetConnection` and its helpers in the same range, they belong to the next files |
 | headers of `LocalUser.cpp` and `DyconetMessages.cpp` | 479 more inline functions, most of them of the messages (`DyconetMessages.h`, `ReplicationMessages.h`), the changes (`NetTransaction.h`) and their templates | all match; left out: 0x004d4cd0 (the exe calls where cl inlines), 0x0063cf20, 0x0063cf40 (nobody can place them) |
+| `source/Receiver.cpp` | 20 (Adept: classes `Receiver` and `ReceiverClassData`: messages to game objects, and who listens to them) | all match; left out: 0x004f0280 (needs a line that does nothing) |
+| `source/AdeptComponent.cpp` | 10 (Adept: class `Component`, receivers with settings) | all match |
+| `source/ComponentModel.cpp` | 11 (Adept: class `ComponentModel`, the settings of a component) | all match |
+| `source/EntityModel.cpp` | 10 (Adept: class `EntityModel`, the settings of an object) | all match |
+| `source/AdeptWorldModel.cpp` | 10 (Adept: class `WorldModel`, the settings of a world without the physics) | all match |
+| `source/EntityClassData.cpp`, `EntityModelClassData.cpp`, `ComponentModelClassData.cpp`, `ComponentClassData.cpp`, `EntityProperty.cpp` | 12 (Adept: what the game knows at run time about these classes; five files, because the functions call each other where cl would inline them) | all match |
+| `source/AICoreObject.cpp` | 12 (Adept: base class of the AI, the messages to the AI and their 29 kinds) | all match |
+| `source/AIInterface.cpp` | 8 (Adept: objects that the AI has to know) | all match |
+| `source/Filter.cpp` | 20 (Adept: base classes of the filters, one for each type of value) | all match |
+| `source/FilterSet.cpp` | 8 (Adept: a list of filters) | all match |
+| `source/AdeptDifficulty.cpp` | 16 (Adept: the settings of a level of difficulty) | all match |
+| `source/Watchdog.cpp` | 7 (Adept: the threads that watch whether the game still works) | all match; left out: 0x004eebe0 (needs a line that does nothing) |
+| `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
+| `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
+| `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
+| `source/AnimTransitionData.cpp` | 7 (class `Anim::AnimTransitionData`) | all match |
+| `source/DampenedAnimHolder.cpp` | 10 (class `Anim::DampenedAnimHolder`) | all match |
+| `source/PoseHolder.cpp` | 11 (class `Anim::PoseHolder`) | all match |
+| `source/AnimTransHolderState.cpp` | 6 (class `Anim::AnimTransHolderState`) | all match |
+| `source/AnimAimPoseHolderState.cpp` | 10 (class `Anim::AnimAimPoseHolderState`) | all match |
+| `source/AnimAimPoseHolder.cpp` | 12 (class `Anim::AnimAimPoseHolder`) | all match |
+| `source/AnimMultiHolder.cpp` | 36 (class `Anim::AnimMultiHolder` and its slots: one of several by chance) | all match; left out: 0x004a2ee0 |
+| `source/AnimBlender.cpp` | 53 (classes `Anim::AnimBlender`, `1D`, `2D`, `3D` and their slots) | all match |
+| `source/AnimSpeedBlender.cpp` | 35 (class `Anim::AnimSpeedBlender` and its slots: walking and running) | all match; left out: 0x004af130 (needs a line without effect) |
 | `source/DyconetConnection.cpp` | 66 (class `DyconetConnection`: the connection to the other machines of a match or a party: joining, leaving, the clock of the session, handing messages to the right place, who passes voices on). In the exe all `Dyconet*.cpp` files are one large file, the names of the files are ours | all match; left out: 0x00641d70 (two registers the other way round) |
 | `source/DyconetMembership.cpp` | 20 (what the authority does for the others: places, joining, leaving, boots, the best next authority, the changes that others ask for) | all match; left out: 0x0064a9e0 |
 | `source/DyconetBandwidth.cpp` | 5 (how much the authority sends, and the test of it) | all match; left out: 0x0064b600, 0x0064f5d0 |
@@ -207,6 +232,39 @@
 - A named local object instead of an unnamed one in an assignment changes its place on the stack (`GetMacAddress` 98.8% to 100%).
 - A loop whose body ends in `return false` after two `continue`s is not turned around; a function that returns `double` compares with 8-byte constants.
 - A member function template with a member pointer (`Forward<Message, &DyconetConnection::HandleX>`) gives the 29-byte helpers that nobody calls.
+- A local that is declared before the call of the function of the base class (`unsigned length; Base::Load(...)`) gets another place on the stack.
+- `NodeLite* x = CreateNodeLite(...); m_slots[i] = (T*)x;`: the separate local gives the order in which the two sides are worked out.
+- `limit < rate` with a float number gives comiss when the number is chosen by an if around the comparison, and comisd with a local for it.
+- A function for a range with `const float&` parameters reads the value after the limits; written out or by value it is read first.
+- Two copies of a cleaned-up helper: `fabsf(x) <= 0.0001f` reads the number as a double, `<= g_epsilon` reads the variable.
+- An inline constructor that calls one from another file comes out differently in a file that does not hold that one (0x004a90e0): put the class into a header of its own that only the right file includes.
+- One more local in ClassData::operator new breaks every RegisterClass.
+- `#pragma optimize("", off)` that stays off until the end of the file also counts for the templates of the headers (AnimState.cpp).
+- Three functions more in GameMath.h changed 0x0060ddf0 in RayCaster.cpp; they are in MathHelpers.h now.
+- "two names / two addresses" of verify_copy.sh found a wrong callee in a function that matched to the byte (0x004a9740 calls BeginChannel, not OpenNode).
+- `ObjectHandle::Get()` is only declared; `LookUp()` is for the places where the exe has the code of `Get()` itself. An accessor that hides the look-up (`GetGlue()`) is called instead of inlined; let it return the handle and look up at the place of use.
+- An entry of the handle table is also one 64-bit number (a union). Without it the local copy stands at another place on the stack in `RigidBodyGlue::DriveToObject`. `__declspec(align(8))` breaks other functions.
+- A `static` global pointer lets cl move its load over a store; a normal global keeps the order (`g_activationListener`).
+- Values of a struct that nobody uses, but that the exe still stores: a const reference to a temporary that a constructor fills (`const hkStepInfo& step = hkStepInfo(time);` in `World::Step`). A plain local is thrown away.
+- A small getter for a value two steps away (`World::GetPhysicsTime`, `World::GetGravity`) gives other registers than the chain written out.
+- Naming the results of getters (`const Vec3& velocity = ...`) can fix the order of the registers (`RigidBodyGlue::AddToWorld`).
+- Naming a result as `const Matrix4x3& place` before it is assigned keeps the pointer it came from in its register (`ViewCamera::GetPlacement`).
+- Two calls that are the same in both arms of an `if` become one, and the comparison stays only in some places (`World::LeaveWrite`).
+- A bool getter of a flag reads the byte (`shr eax,8; test al,1`), an unsigned one tests the memory (`test dword ptr,100h`).
+- When only the order of the operands of an addition or multiplication is off, it hangs on the numbering of temporaries in cl. Trying more forms rarely helps.
+- Look-up of a handle in place: `ObjectHandle<T>::LookUp()`, forced inline. `Get()` must stay a declaration, otherwise cl inlines it in files where the exe calls it. The order in FindObject matters: entry.m_object, then `wanted = handle`, then entry.m_handle.
+- A default argument `const TeamId& team = 0xfc` is not the same as `= TeamId(0xfc)`: with the second, cl keeps the address that the constructor returns (0050b8a0).
+- `message->m_number` and `message->GetNumber()` can give a different order of the two sides of `==` (004efe20).
+- `(*this)[i]` or `GetData() + i` inside a loop reads the size before the pointer; a pointer that is set up in front of the loop does not (0052f4a0).
+- `list[i] = Make()` works out the address of `list[i]` before the call, a named result works it out after it (0050e670).
+- A variable at the top of a function, in front of a call, gets another place on the stack than one in the inner block (0050e670).
+- printf-like log lines: a template `Print(format, a, b, c, d)` that takes the values one by one gives the order of the loads (0050c930).
+- An `// INLINE:` line in a header is checked in every file that includes it. When cl writes the function only in some of them, or with other flags, the line belongs into the .cpp of the class (0047ac00, 004ca450).
+- When the exe calls a tiny function or constructor, its caller was in another source file. Each class with class data starts with one empty function in the exe, a good sign of a file border.
+- No virtual table in the exe although the class has virtual functions: `__declspec(novtable)` (Node, Filter, FilterOf).
+- `WaitForSingleObject(m_stopEvent, ...)` in a loop: the member first goes into a local, otherwise cl picks other registers (004eeb50).
+- `IsA<T>()` is a member of Node, so its copies are called `??$IsA@V...@@@Node@@QBE_NXZ`.
+- The byte check does not see which address stands behind a name. `MORE THAN ONE` in the refs output of verify_copy.sh was a real mistake here: Receiver::Load used Node::s_class instead of its own (found by the "across files" line).
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

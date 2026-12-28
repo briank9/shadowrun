@@ -29,5 +29,5 @@ private:
 };
 }
 
-// INLINE: 005aa230 ??$IsA@VAction_Console@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Console>() const;
+// INLINE: 005aa230 ??$IsA@VAction_Console@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Console>() const;

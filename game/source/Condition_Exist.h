@@ -29,5 +29,5 @@ private:
 };
 }
 
-// INLINE: 005ac260 ??$IsA@VCondition_Exist@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Condition_Exist>() const;
+// INLINE: 005ac260 ??$IsA@VCondition_Exist@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Condition_Exist>() const;

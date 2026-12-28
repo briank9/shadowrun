@@ -22,6 +22,8 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void SaveNewEntity(IO::Stream* stream);
 
+    bool HasHitEffect() const { return m_hitEffect.m_value != 0; }
+
     static Adept::EntityModelClassData* s_class;                       // 0x01279fb8
 
     Array<ResourceId> m_shapes;                                        // +0x60  loaded together with the settings

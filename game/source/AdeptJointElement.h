@@ -40,8 +40,13 @@ public:
     // INLINE: 00513630 ?SetJointLocalPlacement@RootJointElement@Adept@@QAEXHABUMatrix4x3@@@Z
     void SetJointLocalPlacement(int joint, const Matrix4x3& placement) { m_localPlacements[joint] = placement; }
 
+    const Matrix4x3* GetJointLocalPlacements() const { return m_localPlacements; }
+    int GetNumJoints() const { return m_numJoints; }
+
 private:
-    int        m_unknown1F0[0x18];                                     // +0x1f0
+    int        m_unknown1F0[0x13];                                     // +0x1f0
+    int        m_numJoints;                                            // +0x23c
+    int        m_unknown240[4];                                        // +0x240
     Matrix4x3* m_worldPlacements;                                      // +0x250
     int        m_unknown254[3];                                        // +0x254
     Matrix4x3* m_localPlacements;                                      // +0x260

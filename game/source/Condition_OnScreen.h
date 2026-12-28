@@ -65,8 +65,8 @@ private:
 };
 }
 
-// INLINE: 005aee20 ??$IsA@VCondition_OnScreen@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Condition_OnScreen>() const;
+// INLINE: 005aee20 ??$IsA@VCondition_OnScreen@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Condition_OnScreen>() const;
 
 // INLINE: 005aeb10 ?capacity@?$vector@PAUWatchedObject@Condition_OnScreen@gaia@@V?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@@std@@QBEIXZ
 // INLINE: 005aeb30 ??0?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@QAE@XZ

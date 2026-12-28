@@ -1,7 +1,8 @@
 // The base class of the thinking objects: characters, squads, platoons, encounters. Only what the files here use so far.
 #pragma once
 
-#include "AICoreObject.h"
+#include "AIInterface.h"
+#include "Entity.h"
 #include "ObjectHandle.h"
 #include "ObjectList.h"
 #include "SharedWString.h"
@@ -82,7 +83,7 @@ public:
     static Adept::ReceiverClassData* s_class;                          // 0x01279db4
 
 private:
-    char           m_unknown1C[0x70];                                  // +0x1c
+    char           m_unknown24[0x68];                                  // +0x24
     ObjectList<AI> m_members;                                          // +0x8c
     char           m_unknown9C[0xd0];                                  // +0x9c
     SharedWString  m_ownName;                                          // +0x16c

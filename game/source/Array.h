@@ -97,6 +97,21 @@ public:
         return *this;
     }
 
+    // Drops the old entries.
+    __forceinline void Fill(const T& value, int size)
+    {
+        SetSize(size);
+        for (int i = 0; i < m_size; i++)
+            m_data[i] = value;
+    }
+
+    void Append(const T& value)
+    {
+        int last = m_size;
+        Resize(last + 1);
+        m_data[last] = value;
+    }
+
     // Keeps not more than the given number of entries.
     __forceinline void Resize(int size, int numToKeep)
     {

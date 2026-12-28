@@ -7,6 +7,8 @@
 
 namespace Adept
 {
+class AIInterface;
+
 class World : public Entity
 {
 public:
@@ -15,13 +17,16 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x004f16b0
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x004f1b50
     // Arguments and results of these are not filled in, as in Entity.
-    virtual void IsReady();                                            // 0x004f3580
-    virtual void AddEntity();                                          // 0x004f3450
-    virtual void RemoveEntity();                                       // 0x004f1920
-    virtual void Vf2B();                                               // 0x004f13f0
+    virtual bool IsReady();                                            // 0x004f3580
+    virtual void AddEntity(Entity* entity);                            // 0x004f3450
+    virtual void RemoveEntity(Entity* entity);                         // 0x004f1920
+    virtual void Vf2B(int unknown);                                    // 0x004f13f0
     virtual void Vf2C(int unknown);                                    // 0x004f1be0
     virtual Cell* ApplyPlacementMarks(Cell* cell, int options);        // 0x004f18a0
-    virtual void Vf3D();                                               // 0x004f34c0
+    // Every object of the AI is in this list as long as it lives. Vf3D puts it in.
+    virtual void Vf3D(AIInterface* object);                            // 0x004f34c0
+    void RemoveAIObject(AIInterface* object);                          // 0x004f3070
+    void AddUnknown118(AIInterface* object);                           // 0x004f3550  into the list at +0x118, if it is not in it
     virtual void SaveState();                                          // 0x004f3720
     virtual void PrepareForLoadState();                                // 0x004f3920
     virtual void LoadState();                                          // 0x004f3a40
@@ -35,6 +40,8 @@ public:
     virtual void Step(float time) = 0;
     virtual void Vf56() = 0;
 
+    static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x004f1850
+
     static EntityClassData* s_class;                                   // 0x012790c0
 
 protected:
@@ -44,7 +51,11 @@ protected:
 
 private:
     int                m_unknownA0[2];                                 // +0xa0
+
+protected:
     ObjectList<Entity> m_objects;                                      // +0xa8
+
+private:
     char               m_unknownB8[0x78];                              // +0xb8
 };
 }

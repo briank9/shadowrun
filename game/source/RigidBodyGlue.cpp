@@ -1,11 +1,11 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // RigidBodyGlue.cpp - the name is ours, the exe does not give the original one away.
 // The physics body of an object that has just one. The functions are at 0x00614b10-0x0061770a in the exe.
-// Not here yet, because they look up handles in a table (see ObjectHandle.h): DriveToObject 0x00615b30, AddToWorld 0x00615ee0 and
-// OnContactAdded 0x00616410. Nobody calls 0x00614b80 (empty) and 0x00614bf0 (sets two numbers to 0), so nothing shows what they are.
+// Nobody calls 0x00614b80 (empty) and 0x00614bf0 (sets two numbers to 0), so nothing shows what they are.
 // 0x00614d90 is a second copy of hkMatrix3::SetColumns (0x00609be0), perhaps the one of another matrix class.
 #include "RigidBodyGlue.h"
 #include "AdeptEntityManager.h"
+#include "AdeptJointElement.h"
 #include "Collidable.h"
 #include "ErrorList.h"
 #include "GameClock.h"
@@ -17,15 +17,15 @@ namespace Havok
 {
 CollisionListener*         g_collisionListener;
 ClassData*                 RigidBodyGlue::s_class;
-static ActivationListener* s_activationListener;                       // 0x01279f50
+ActivationListener*        g_activationListener;                       // 0x01279f50
 
 static const unsigned short s_versions[] = { 0, 2, 3, 4 };             // 0x00f3096c
 
 // FUNCTION: 00614b30 ?UnregisterClass@RigidBodyGlue@Havok@@SAXXZ
 void RigidBodyGlue::UnregisterClass()
 {
-    delete s_activationListener;
-    s_activationListener = 0;
+    delete g_activationListener;
+    g_activationListener = 0;
     delete g_collisionListener;
     g_collisionListener = 0;
     delete s_class;
@@ -67,7 +67,7 @@ void RigidBodyGlue::RemoveFromWorld(World* world, Collidable* object)
     if (WantsContacts())
     {
         body->RemoveCollisionListener(g_collisionListener);
-        body->RemoveActivationListener(s_activationListener);
+        body->RemoveActivationListener(g_activationListener);
     }
     world->GetHavokWorld()->RemoveEntity(body);
     m_usedContacts.m_bits = 0;
@@ -204,6 +204,23 @@ bool RigidBodyGlue::IsOnGround()
     return false;
 }
 
+// FUNCTION: 00615b30 ?DriveToObject@RigidBodyGlue@Havok@@UAEXPAVCollidable@2@M@Z
+void RigidBodyGlue::DriveToObject(Collidable* object, float time)
+{
+    m_unknown24 -= time;
+    m_unknown24 = m_unknown24 < 0.0f ? 0.0f : m_unknown24;
+    const Matrix4x3& placement = object->GetElementHandle().LookUp()->GetLocalPlace();
+    Quaternion turn(placement);
+    Vec3 place = placement.position;
+    hkVector4 position;
+    hkQuaternion rotation;
+    Convert(position, place);
+    Convert(rotation, turn);
+    hkRigidBody* body = GetBody();
+    hkKeyFrameUtility::ApplyHardKeyFrame(position, rotation, 1.0f / time, body);
+    body->Activate();
+}
+
 // FUNCTION: 00615c40 ?ReadBack@RigidBodyGlue@Havok@@UAEXPAVCollidable@2@@Z
 void RigidBodyGlue::ReadBack(Collidable* object)
 {
@@ -231,6 +248,38 @@ void RigidBodyGlue::ReadBack(Collidable* object)
             if (m_contacts[i].m_isToi && (used & 1))
                 EndContact(i);
         }
+    }
+}
+
+// FUNCTION: 00615ee0 ?AddToWorld@RigidBodyGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
+void RigidBodyGlue::AddToWorld(World* world, Collidable* object)
+{
+    if (m_isStatic)
+        m_isUpdatedAfterStep = false;
+    Glue::AddToWorld(world, object);
+    const Matrix4x3& placement = object->GetElementHandle().LookUp()->GetWorldPlace();
+    Vec3 place = placement.position;
+    hkVector4 position;
+    Convert(position, place);
+    Quaternion turn(placement);
+    hkQuaternion rotation;
+    Convert(rotation, turn);
+    hkRigidBody* body = GetBody();
+    body->SetPosition(position);
+    body->SetRotation(rotation);
+    hkVector4 linear, angular;
+    const Vec3& velocity = object->GetVelocity();
+    Convert(linear, velocity);
+    const Vec3& spin = object->GetSpin();
+    Convert(angular, spin);
+    body->SetLinearVelocity(linear);
+    body->SetAngularVelocity(angular);
+    world->GetHavokWorld()->AddEntity(body, hkWorld::kActivate);
+    if (WantsContacts())
+    {
+        body->AddCollisionListener(g_collisionListener);
+        body->SetProcessContactDelay(0);
+        body->AddActivationListener(g_activationListener);
     }
 }
 
@@ -293,6 +342,109 @@ void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, bool, float)
         body->ApplyAngularImpulse(angular);
         body->Activate();
     }
+}
+
+static __forceinline float Clamp01(float value) { return value < 0.0f ? 0.0f : (value > 1.0f ? 1.0f : value); }
+static inline void Clamp(float& value) { value = Clamp01(value); }
+
+// Notes a new contact in the first free place.
+// FUNCTION: 00616410 ?OnContactAdded@RigidBodyGlue@Havok@@UAEXAAUhkContactPointAddedEvent@@@Z
+void RigidBodyGlue::OnContactAdded(hkContactPointAddedEvent& event)
+{
+    bool showsEffect = true;
+    if (fabsf(event.m_projectedVelocity) < m_minContactSpeed)
+        showsEffect = false;
+    float now = g_gameClock->GetTime();
+    if (now < m_minContactInterval + m_lastContactTime)
+        showsEffect = false;
+    unsigned bit = 1;
+    int i = 0;
+    for (; i < m_contacts.GetSize(); bit <<= 1, ++i)
+        if (!(m_usedContacts.m_bits & bit))
+            break;
+    if (i == m_contacts.GetSize())
+        return;
+
+    bool isTurned = false;
+    if (event.m_listenerOwner != m_body)
+        isTurned = true;
+    const hkCollidable* other;
+    const hkShape* shape;
+    const hkShape* otherShape;
+    unsigned key, otherKey;
+    hkEntity* otherBody;
+    unsigned layer;
+    if (event.m_bodyA->GetRootCollidable()->GetOwner() == m_body)
+    {
+        other = event.m_bodyB->GetRootCollidable();
+        otherBody = (hkEntity*)other->GetOwner();
+        shape = event.m_bodyA->GetShape();
+        key = event.m_bodyA->GetShapeKey();
+        otherShape = other->GetShape();
+        otherKey = event.m_bodyB->GetShapeKey();
+        layer = hkGroupFilter::GetLayer(other->GetCollisionFilterInfo());
+    }
+    else
+    {
+        other = event.m_bodyA->GetRootCollidable();
+        otherBody = (hkEntity*)other->GetOwner();
+        shape = event.m_bodyB->GetShape();
+        key = event.m_bodyB->GetShapeKey();
+        otherShape = other->GetShape();
+        otherKey = event.m_bodyA->GetShapeKey();
+        layer = hkGroupFilter::GetLayer(other->GetCollisionFilterInfo());
+    }
+    // Only one of two objects shows the effect.
+    if (otherBody->HasProperty(kPropertyObject))
+    {
+        hkPropertyValue glue = otherBody->GetProperty(kPropertyObject);
+        if ((unsigned)((Glue*)glue.GetPointer())->GetObjectHandle().LookUp() < (unsigned)m_object.LookUp())
+            showsEffect = false;
+    }
+    if (showsEffect)
+        m_lastContactTime = now;
+
+    if (event.m_type == hkContactPointAddedEvent::kTypeManifold)
+    {
+        m_contacts[i].m_isToi = false;
+        m_contacts[i].m_number = event.AsManifoldEvent().m_contactPointId;
+        m_contacts[i].m_speed = event.m_projectedVelocity;
+        m_contacts[i].m_strength = event.m_projectedVelocity / m_maxContactSpeed;
+        Clamp(m_contacts[i].m_strength);
+        m_contacts[i].m_material = Havok_GetMaterial(shape, key);
+        m_contacts[i].m_otherMaterial = Havok_GetMaterial(otherShape, otherKey);
+        m_contacts[i].m_otherLayer = layer;
+        m_contacts[i].m_showsEffect = showsEffect;
+        m_contacts[i].m_isWithRagDoll = otherBody->HasProperty(kPropertyRagDoll);
+        hkVector4 normal(event.m_contactPoint->GetNormal());
+        hkVector4 position(event.m_contactPoint->GetPosition());
+        normal.w = 0.0f;
+        if (isTurned)
+            normal.SetNegated3(normal);
+        Convert(m_contacts[i].m_normal, normal);
+        Convert(m_contacts[i].m_position, position);
+        event.m_listenerOwner->SetProcessContactDelay(0);
+    }
+    else
+    {
+        m_contacts[i].m_isToi = true;
+        m_contacts[i].m_speed = event.m_projectedVelocity;
+        m_contacts[i].m_strength = event.m_projectedVelocity / m_maxContactSpeed;
+        Clamp(m_contacts[i].m_strength);
+        m_contacts[i].m_material = Havok_GetMaterial(shape, key);
+        m_contacts[i].m_otherMaterial = Havok_GetMaterial(otherShape, otherKey);
+        m_contacts[i].m_otherLayer = layer;
+        m_contacts[i].m_showsEffect = showsEffect;
+        m_contacts[i].m_isWithRagDoll = otherBody->HasProperty(kPropertyRagDoll);
+        hkVector4 normal(event.m_contactPoint->GetNormal());
+        hkVector4 position(event.m_contactPoint->GetPosition());
+        normal.w = 0.0f;
+        if (isTurned)
+            normal.SetNegated3(normal);
+        Convert(m_contacts[i].m_normal, normal);
+        Convert(m_contacts[i].m_position, position);
+    }
+    m_usedContacts.m_bits |= bit;
 }
 
 static inline float Mix(float a, float b, float t) { return (float)((1.0 - t) * a + t * b); }
@@ -467,6 +619,6 @@ void RigidBodyGlue::RegisterClass()
 {
     s_class = new NodeClassData(L"Havok::RigidBodyGlue", Glue::s_class, kClassGroupHavok, 25, 4, s_versions, Create);
     g_collisionListener = new CollisionListener;
-    s_activationListener = new ActivationListener;
+    g_activationListener = new ActivationListener;
 }
 }

@@ -27,10 +27,10 @@ public:
     virtual ~SkeletonGlue();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual void SetFilterGroup(World* world, unsigned short group);   // 0x00612970, not in SkeletonGlue.cpp yet
-    virtual void SetFilterLayer(World* world, unsigned layer);         // 0x00612a30, not in SkeletonGlue.cpp yet
-    virtual void SetFilter(World* world, unsigned layer, unsigned short group);   // 0x00612af0, not in SkeletonGlue.cpp yet
-    virtual void DriveToObject(Collidable* object, float time);        // 0x006148b0, not in SkeletonGlue.cpp yet
+    virtual void SetFilterGroup(World* world, unsigned short group);
+    virtual void SetFilterLayer(World* world, unsigned layer);
+    virtual void SetFilter(World* world, unsigned layer, unsigned short group);
+    virtual void DriveToObject(Collidable* object, float time);
     virtual void ReadBack(Collidable* object);
     virtual void AddToWorld(World* world, Collidable* object);         // 0x006138a0, not in SkeletonGlue.cpp yet
     virtual void RemoveFromWorld(World* world, Collidable* object);
@@ -69,10 +69,12 @@ public:
     // Gives a joint the place of its body, then does the same for all joints below it.
     virtual void ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElement* element, Adept::JointElement* joint);
     // Tests a ray against the bodies of this object.
-    virtual void CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector);   // 0x00613580, not in SkeletonGlue.cpp yet
+    virtual void CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector);
     // The number of the body of a bone, or -1.
     virtual int FindBody(int bone);
     virtual int GetBone(int body);
+
+    bool GetUnknown3C() const { return m_unknown3C; }
 
     static ClassData* s_class;                                         // 0x01279f48
 

@@ -4,6 +4,7 @@
 
 #include "DirectXBuffers.h"
 #include "ElementalIndexedPrimitive.h"
+#include "FloatRange.h"
 
 namespace Elemental
 {
@@ -23,14 +24,6 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01279ba0
 
-    // Squares of distances.
-    struct Range
-    {
-        Range() : m_near(0.0f), m_far(0.0f) {}
-
-        float m_near;                                                  // +0x00
-        float m_far;                                                   // +0x04
-    };
     struct Level
     {
         // INLINE: 00574cd0 ??0Level@ProgressiveIndexedPrimitive@Elemental@@QAE@XZ
@@ -38,8 +31,8 @@ public:
         // INLINE: 00574dd0 ??4Level@ProgressiveIndexedPrimitive@Elemental@@QAEAAU012@ABU012@@Z
         Level& operator=(const Level& other)
         {
-            m_range.m_near = other.m_range.m_near;
-            m_range.m_far = other.m_range.m_far;
+            m_range.m_low = other.m_range.m_low;
+            m_range.m_high = other.m_range.m_high;
             m_type = other.m_type;
             m_indexBuffer = other.m_indexBuffer;
             m_firstIndex = other.m_firstIndex;
@@ -50,7 +43,7 @@ public:
             return *this;
         }
 
-        Range              m_range;                                    // +0x00
+        FloatRange         m_range;                                    // +0x00  squares of distances
         PrimitiveType      m_type;                                     // +0x08
         DirectX::StaticIB* m_indexBuffer;                              // +0x0c
         unsigned short     m_firstIndex;                               // +0x10
@@ -61,7 +54,7 @@ public:
     };
 
 private:
-    Range        m_range;                                              // +0x120  for the list of the base class
+    FloatRange   m_range;                                              // +0x120  for the list of the base class
     Array<Level> m_levels;                                             // +0x128
 };
 }

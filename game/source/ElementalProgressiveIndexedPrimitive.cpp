@@ -7,11 +7,6 @@
 #include "ErrorList.h"
 #include "Stream.h"
 
-namespace IO
-{
-Stream* WriteValue(Stream* stream, const Elemental::ProgressiveIndexedPrimitive::Range& value);   // 0x0048fa40
-}
-
 namespace Elemental
 {
 NodeClassData* ProgressiveIndexedPrimitive::s_class;
@@ -52,8 +47,8 @@ void ProgressiveIndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
     stream->WriteBytes(&count, sizeof(count));
     for (int i = 0; i < count; ++i)
     {
-        stream->WriteBytes(&m_levels[i].m_range.m_near, sizeof(float));
-        stream->WriteBytes(&m_levels[i].m_range.m_far, sizeof(float));
+        stream->WriteBytes(&m_levels[i].m_range.m_low, sizeof(float));
+        stream->WriteBytes(&m_levels[i].m_range.m_high, sizeof(float));
         stream->WriteBytes(&m_levels[i].m_type, sizeof(PrimitiveType));
         stream->WriteBytes(&m_levels[i].m_numIndices, sizeof(unsigned short));
         stream->WriteBytes(&m_levels[i].m_firstVertex, sizeof(unsigned short));
@@ -95,8 +90,8 @@ void ProgressiveIndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, 
     m_levels.Resize(count);
     for (int i = 0; i < count; ++i)
     {
-        stream->ReadBytes(&m_levels[i].m_range.m_near, sizeof(float));
-        stream->ReadBytes(&m_levels[i].m_range.m_far, sizeof(float));
+        stream->ReadBytes(&m_levels[i].m_range.m_low, sizeof(float));
+        stream->ReadBytes(&m_levels[i].m_range.m_high, sizeof(float));
         stream->ReadBytes(&m_levels[i].m_type, sizeof(PrimitiveType));
         stream->ReadBytes(&m_levels[i].m_numIndices, sizeof(unsigned short));
         stream->ReadBytes(&m_levels[i].m_firstVertex, sizeof(unsigned short));

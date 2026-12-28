@@ -2,11 +2,19 @@
 #pragma once
 
 // Other threads create and destroy objects (new and ~Node) while one looks into the table, so both members are volatile. The local
-// copy in FindObject is of the same type; the exe keeps it in memory, too.
+// copy in FindObject is of the same type; the exe keeps it in memory, too. An entry is also one 64-bit number: without that the copy
+// stands at another place on the stack in RigidBodyGlue::DriveToObject. Nothing here uses it; the name is a guess.
 struct HandleEntry
 {
-    void* volatile    m_object;
-    volatile unsigned m_handle;                                        // the handle that the entry belongs to now
+    union
+    {
+        struct
+        {
+            void* volatile    m_object;                                // +0x00
+            volatile unsigned m_handle;                                // +0x04  the handle that the entry belongs to now
+        };
+        unsigned __int64 m_both;
+    };
 };
 extern HandleEntry g_handleTable[];                                    // 0x011e8cf0
 

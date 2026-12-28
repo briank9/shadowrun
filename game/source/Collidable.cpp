@@ -2,20 +2,20 @@
 // Collidable.cpp - the name is ours, the exe does not give the original one away.
 // The base class of all game objects that take part in the physics: loading, moving, and the way in and out of the physics
 // world. The functions are at 0x00610a80-0x006123e0 in the exe.
-// Not here yet, because they look up handles in a table (see ObjectHandle.h): the destructor 0x00612250, Release 0x006111d0,
-// SetGlue 0x006112a0, MoveToWithVelocity 0x00611340, everything that goes on to the glue (0x00611420-0x006117c0), the two
-// ShowHitEffect 0x00611860 and 0x00611b00, GetMaterial 0x00611c90 and GetPickupPriority 0x00611cf0. SetInWorld 0x006110d0
-// is not here because of the WorldWriteLock (see World.h).
+// Not here yet: ShowHitEffect 0x00611860, whose matched form needs filler; without it five addresses are added up in the other order.
 #include "Collidable.h"
 #include "AdeptEntityManager.h"
 #include "CollidableModel.h"
 #include "Contact.h"
+#include "DirectionFrame.h"
 #include "ElementalLightManager.h"
 #include "ErrorList.h"
 #include "GameAssert.h"
 #include "GameMath.h"
 #include "Glue.h"
 #include "IoResource.h"
+#include "OrderFormEffect.h"
+#include "RigidBodyGlue.h"
 #include "Track.h"
 #include "World.h"
 #include "Havok/hkWorldObject.h"
@@ -90,7 +90,7 @@ void Collidable::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     Adept::Entity::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        CollidableModel* model = GetModel();
+        CollidableModel* model = GetModelHandle().Get();
         if (!HasNoElement() && model->m_isLit)
         {
             Adept::RootJointElement* element = m_element.Get();
@@ -106,13 +106,176 @@ void Collidable::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     }
 }
 
+// FUNCTION: 006110d0 ?SetInWorld@Collidable@Havok@@AAEX_N@Z
+void Collidable::SetInWorld(bool isInWorld)
+{
+    if (isInWorld)
+    {
+        Glue* glue = m_glue.Get();
+        if (glue && !glue->IsInWorld())
+        {
+            {
+                World* world = g_physicsWorld;
+                WorldWriteLock lock;
+                glue->AddToWorld(world, this);
+            }
+            glue->SetInWorld(true);
+            if (glue->IsA(RigidBodyGlue::s_class) && !((RigidBodyGlue*)glue)->IsStatic())
+                g_entityManager->AddWaitingObject(this);
+        }
+    }
+    else
+    {
+        Glue* glue = m_glue.Get();
+        if (glue && glue->IsInWorld())
+        {
+            glue->RemoveFromWorld(g_physicsWorld, this);
+            glue->SetInWorld(false);
+        }
+    }
+}
+
+// FUNCTION: 006111d0 ?Release@Collidable@Havok@@UAEXXZ
+void Collidable::Release()
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+    {
+        WorldWriteLock lock;
+        if (glue->IsInWorld())
+        {
+            glue->RemoveFromWorld(g_physicsWorld, this);
+            glue->SetInWorld(false);
+        }
+    }
+    Adept::Entity::Release();
+}
+
+// FUNCTION: 006112a0 ?SetGlue@Collidable@Havok@@UAEXPAVGlue@2@@Z
+void Collidable::SetGlue(Glue* glue)
+{
+    if (GetModelHandle().LookUp()->HasHitEffect())
+        glue->SetWantsContacts(true);
+    m_glue = glue;
+    glue->SetObject(this);
+    if (IsActive() && !glue->IsInWorld())
+    {
+        glue->AddToWorld(g_physicsWorld, this);
+        glue->SetInWorld(true);
+    }
+}
+
+// FUNCTION: 00611340 ?MoveToWithVelocity@Collidable@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
+void Collidable::MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
+{
+    Adept::Entity::MoveTo(transform, keepBody);
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+    {
+        WorldWriteLock lock;
+        glue->SetTransform(transform, velocity, spin, keepBody);
+    }
+}
+
+// FUNCTION: 00611420 ?ScaleVelocity@Collidable@Havok@@UAEXABUVec3@@@Z
+void Collidable::ScaleVelocity(const Vec3& factors)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->ScaleVelocity(factors);
+}
+
+// FUNCTION: 00611480 ?AddVelocity@Collidable@Havok@@UAEXABUVec3@@M@Z
+void Collidable::AddVelocity(const Vec3& velocity, float limit)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->AddVelocity(velocity, limit);
+}
+
+// FUNCTION: 006114e0 ?AddSpin@Collidable@Havok@@UAEXABUVec3@@M@Z
+void Collidable::AddSpin(const Vec3& spin, float limit)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->AddSpin(spin, limit);
+}
+
+// FUNCTION: 00611540 ?ApplyImpulse@Collidable@Havok@@UAEXABUVec3@@_NM@Z
+void Collidable::ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->ApplyImpulse(impulse, hasLimit, limit);
+}
+
+// FUNCTION: 006115b0 ?ApplyImpulseAtPoint@Collidable@Havok@@UAEXABUVec3@@U3@_NM@Z
+void Collidable::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->ApplyImpulseAtPoint(impulse, point, hasLimit, limit);
+}
+
+// FUNCTION: 00611640 ?ApplyAngularImpulse@Collidable@Havok@@UAEXABUVec3@@_NM@Z
+void Collidable::ApplyAngularImpulse(const Vec3& impulse, bool hasLimit, float limit)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->ApplyAngularImpulse(impulse, hasLimit, limit);
+}
+
+// FUNCTION: 006116b0 ?GetVelocities@Collidable@Havok@@QAEXAAUVec3@@0@Z
+void Collidable::GetVelocities(Vec3& velocity, Vec3& spin)
+{
+    velocity = Vec3::NoDirection();
+    spin = Vec3::NoDirection();
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+        glue->GetVelocities(velocity, spin);
+}
+
+// FUNCTION: 006117c0 ?SetFixed@Collidable@Havok@@UAEX_N@Z
+void Collidable::SetFixed(bool isFixed)
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue && glue->IsA(RigidBodyGlue::s_class))
+        glue->SetFixed(isFixed);
+}
+
 // FUNCTION: 00611830 ?IsMovable@Collidable@Havok@@UAE_NXZ
 bool Collidable::IsMovable()
 {
     if (IsMovedByNetwork())
         return true;
-    return GetModel()->m_isMovable;
+    return GetModelHandle().Get()->m_isMovable;
 }
+
+// FUNCTION: 00611b00 ?ShowHitEffect@Collidable@Havok@@QAEXHM@Z
+void Collidable::ShowHitEffect(int material, float strength)
+{
+    const CollidableModel* model = GetModelHandle().LookUp();
+    Matrix4x3 place = GetTransform();
+    MaterialId id(material);
+    PixelStorm::OrderFormEffect* order =
+        new PixelStorm::OrderFormEffect(model->m_hitEffect, id, 3, 0, place, 0, 0, PixelStorm::CreateEffect);
+    order->SetAttachments(GetCell(), 0, 0, 0, 0, 0, 0, false, 0);
+    Vec3 up(0.0f, 1.0f, 0.0f);
+    order->SetDirection(up);
+    order->SetStrength(strength);
+    order->Submit();
+}
+
+// FUNCTION: 00611c90 ?GetMaterial@Collidable@Havok@@QAE?AUMaterialId@@XZ
+MaterialId Collidable::GetMaterial()
+{
+    MaterialId material = GetModelHandle().LookUp()->m_material;
+    ChangeHitMaterial(material);
+    return material;
+}
+
+// FUNCTION: 00611cf0 ?GetPickupPriority@Collidable@Havok@@QAEHXZ
+int Collidable::GetPickupPriority() { return GetModelHandle().LookUp()->m_pickupPriority; }
 }
 
 // FUNCTION: 00611d40 ?Havok_GetObject@@YAPAVCollidable@Havok@@PBUhkCollidable@@@Z
@@ -163,13 +326,7 @@ void Collidable::StartLoading()
 void Collidable::SwitchOff()
 {
     Adept::Entity::SwitchOff();
-    // The original most likely calls SetInWorld(false) here, which cl puts in the place of the call.
-    Glue* glue = m_glue.Get();
-    if (glue && glue->IsInWorld())
-    {
-        glue->RemoveFromWorld(g_physicsWorld, this);
-        glue->SetInWorld(false);
-    }
+    SetInWorld(false);
 }
 
 // FUNCTION: 00611f90 ?RegisterClass@Collidable@Havok@@SAXXZ
@@ -196,6 +353,20 @@ int FinishLoadingGlue(IO::FinishedRequest* finished)
     object->SetGlue(glue);
     finished->Release();
     return 0;
+}
+
+// FUNCTION: 00612250 ??1Collidable@Havok@@UAE@XZ
+Collidable::~Collidable()
+{
+    Glue* glue = m_glue.LookUp();
+    if (glue)
+    {
+        WorldWriteLock lock;
+        glue->Release();
+        m_glue = 0;
+    }
+    delete m_position;
+    delete m_rotation;
 }
 
 // FUNCTION: 006123c0 ??_GCollidable@Havok@@UAEPAXI@Z

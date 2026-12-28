@@ -6,10 +6,12 @@
 #include "Havok/hkMath.h"
 #include "Havok/hkReferencedObject.h"
 
+class hkAllCdPointCollector;
 class hkCharacterProxy;
 class hkContactPoint;
 class hkShapePhantom;
 struct hkSimplexSolverInput;
+struct hkStepInfo;
 struct hkCharacterObjectInteractionEvent;
 struct hkCharacterObjectInteractionResult;
 
@@ -108,6 +110,11 @@ public:
     void SetLinearVelocity(const hkVector4& velocity);                 // 0x00b59000
     void AddListener(hkCharacterProxyListener* listener);              // 0x00b59f20
     void RemoveListener(hkCharacterProxyListener* listener);           // 0x00b59e30
+    // Moves the character by one step: along its path, and out of what it stands in at the start.
+    void Integrate(const hkStepInfo& step, const hkVector4& gravity, hkAllCdPointCollector& castCollector,
+                   hkAllCdPointCollector& startCollector);             // 0x00b5a910
+    // Only finds out again what the character touches.
+    void RefreshManifold(hkAllCdPointCollector& startCollector);       // 0x00b5b930
 
 private:
     enum { kMemoryClass = 0x32 };

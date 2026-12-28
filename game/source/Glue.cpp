@@ -2,7 +2,6 @@
 // Glue.cpp - the name is ours, the exe does not give the original one away.
 // What all links between game objects and their physics bodies have in common, and the table of the physics shapes that
 // were loaded from files. The functions are at 0x00618250-0x0061a2dc in the exe.
-// Not here yet, because it looks up a handle in a table (see ObjectHandle.h): AddToWorld 0x00619b90.
 #include "Glue.h"
 #include "Collidable.h"
 #include "ErrorList.h"
@@ -10,6 +9,7 @@
 #include "ShapeNote.h"
 #include "Stream.h"
 #include "World.h"
+#include "Havok/hkCollisionFilter.h"
 #include "Havok/hkListShape.h"
 #include "Havok/hkWorldObject.h"
 
@@ -116,6 +116,28 @@ void Glue::StopUpdateAfterStep()
             world->GetUpdateAfterStep() -= m_object.Get();
         }
         m_isUpdatedAfterStep = false;
+    }
+}
+
+// FUNCTION: 00619b90 ?AddToWorld@Glue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
+void Glue::AddToWorld(World* world, Collidable* object)
+{
+    m_object = object;
+    if (m_body)
+        m_body->AddProperty(kPropertyObject, hkPropertyValue(this));
+    if (!object->GetGlueHandle().LookUp())
+        object->TakeGlue(this);
+    object->SetInPhysics();
+    if (m_isUpdatedBeforeStep)
+        world->GetUpdateBeforeStep() += object;
+    if (m_isUpdatedAfterStep)
+        world->GetUpdateAfterStep() += object;
+    if (m_body)
+    {
+        hkCollidable& collidable = m_body->GetCollidable();
+        m_filterLayer = hkGroupFilter::GetLayer(collidable.GetCollisionFilterInfo());
+        m_filterGroup = object->GetHandleIndex();
+        collidable.SetCollisionFilterInfo((m_filterGroup << 16) | m_filterLayer);
     }
 }
 

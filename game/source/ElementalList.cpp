@@ -49,7 +49,7 @@ List::~List()
     {
         Child* child = m_children[i].LookUp();
         if (child)
-            child->Vf07();
+            child->Release();
     }
 }
 
@@ -149,7 +149,7 @@ void List::Resize(unsigned short size)
         {
             Child* child = m_children[i].LookUp();
             if (child)
-                child->Vf07();
+                child->Release();
         }
     }
     m_children.Resize(size);

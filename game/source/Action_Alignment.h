@@ -35,8 +35,8 @@ private:
 };
 }
 
-// INLINE: 005a9ee0 ??$IsA@VAction_Alignment@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Alignment>() const;
+// INLINE: 005a9ee0 ??$IsA@VAction_Alignment@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Alignment>() const;
 
 namespace IO
 {

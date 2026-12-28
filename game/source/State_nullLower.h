@@ -21,5 +21,5 @@ public:
 };
 }
 
-// INLINE: 00599da0 ??$IsA@VState_nullLower@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::State_nullLower>() const;
+// INLINE: 00599da0 ??$IsA@VState_nullLower@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::State_nullLower>() const;

@@ -6,6 +6,7 @@
 #include "MultiReadLock.h"
 #include "Stream.h"
 #include "Havok/hkCriticalSection.h"
+#include "Havok/hkWorld.h"
 
 class hkAabbPhantom;
 class hkReferencedObject;
@@ -30,13 +31,13 @@ public:
     static Adept::Entity* CreateAt(HandleIndex index);
 
     World(ClassData* classData);
-    virtual ~World();                                                  // 0x0060ec10, not in World.cpp yet
+    virtual ~World();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     // INLINE: 0060e6b0 ?Save@World@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
     virtual void Save(IO::Stream* stream, ErrorList* errors) { Adept::World::Save(stream, errors); }
     virtual void Vf50();
     virtual void SetMainCell(Adept::Cell* cell);
-    virtual void Step(float time);                                     // 0x0060f9a0, not in World.cpp yet
+    virtual void Step(float time);
     virtual void Vf56();
 
     // The caster holds the ray and gets the hits. Returns whether something was hit.
@@ -63,8 +64,20 @@ public:
     ObjectList<Adept::Entity>& GetCharacters() { return m_characters; }
 
     hkWorld* GetHavokWorld() const { return m_hkWorld; }
+    const hkVector4& GetGravity() const { return m_hkWorld->GetGravity(); }
+    // The time of the physics, which can be a little behind that of the game.
+    float GetPhysicsTime() const { return m_hkWorld->GetCurrentTime(); }
     // INLINE: 0061c920 ?GetLock@World@Havok@@QAEAAVMultiReadLock@@XZ
     MultiReadLock& GetLock() { return m_lock; }
+    // Both ways do the same here. That the original asks at all can be seen in Step, where the comparison is still in the exe; most
+    // likely one way did more in the builds of the developers.
+    void LeaveWrite()
+    {
+        if (m_lock.GetWriteDepth() == 1)
+            m_lock.LeaveWrite();
+        else
+            m_lock.LeaveWrite();
+    }
 
     static Adept::EntityClassData* s_class;                            // 0x01279f3c
 
@@ -95,7 +108,8 @@ class WorldWriteLock
 public:
     // INLINE: 0060e590 ??0WorldWriteLock@Havok@@QAE@XZ
     WorldWriteLock() { g_physicsWorld->GetLock().EnterWrite(); }
-    ~WorldWriteLock();                                                 // 0x0060e5b0, only leaves the lock, but no source gives the same code yet
+    // INLINE: 0060e5b0 ??1WorldWriteLock@Havok@@QAE@XZ
+    ~WorldWriteLock() { g_physicsWorld->LeaveWrite(); }
 };
 }
 

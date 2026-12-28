@@ -13,12 +13,19 @@ public:
     virtual ~Resource();                                               // 0x00489820  closes the file
 
     int GetPackage() const { return m_package; }
+    const char* GetName() const { return m_name; }
+    // Puts new data into the package in place of the old.
+    void Replace(Stream* data);                                        // 0x00489700
 
     virtual const ResourceId& GetResourceId() const;                   // 0x004899b0
+    virtual Stream* ReadBytes(void* data, int size);                      // 0x0048fbc0
+    virtual Stream* WriteBytes(const void* data, int size);               // 0x0048fda0
 
 private:
-    int m_unknown1C;                                                   // +0x1c
-    int m_unknown20[5];                                                // +0x20
+    int         m_unknown1C;                                           // +0x1c
+    ResourceId  m_id;                                                  // +0x20
+    const char* m_name;                                                // +0x28
+    int m_unknown2C[2];                                                // +0x2c
     int m_package;                                                     // +0x34  the name is a guess
 };
 

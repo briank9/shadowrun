@@ -3,13 +3,14 @@
 // The physics of the characters: the states in which they move, and the glue between a character and its phantom.
 // The functions are at 0x00628230-0x0062de2f in the exe.
 // Not here yet:
-//   0x00628ca0, 0x0062d960, 0x0062dcf0  look up a handle in the table 0x011e8cf0 inline, which needs volatile there
+//   0x00628ca0 (GetObjectTransform)  close, but some numbers are added and multiplied in the other order
 //   0x00629a00 (AddVelocity)  close, but two loads are swapped
 //   0x0062baa0 (BadgerCharacterStateClimbing::Update)  the vectors stand in other places on the stack
 //   0x0062a1a0 (CalculateMovement)  only matches with a trick so far
 //   0x006282f0 (empty), 0x00628430, 0x00628730, 0x00629d10, 0x00629f60 (return the first value of an object), 0x00628950
 //   (returns its object) and 0x00629d50 (absolute value of a number)  tiny functions that nobody can place
 #include "CharacterPhantomGlue.h"
+#include "AdeptJointElement.h"
 #include "BadgerCharacterStates.h"
 #include "CharacterListener.h"
 #include "CharacterPhantomCollector.h"
@@ -443,7 +444,7 @@ CharacterPhantomGlue::~CharacterPhantomGlue()
     delete m_listener;
     FreeStates();
     if (m_ragDoll)
-        m_ragDoll->Vf07();
+        m_ragDoll->Release();
 }
 
 // FUNCTION: 0062c4e0 ?Vf32@CharacterPhantomGlue@Havok@@UAE_NH@Z
@@ -514,7 +515,7 @@ void CharacterPhantomGlue::SetTransform(const Matrix4x3& transform, const Vec3& 
     Convert(stop, Vec3::NullVector());
     m_proxy->SetLinearVelocity(stop);
     if (IsRagDollActive())
-        m_ragDoll->SetPose(transform, velocity, spin, keepBody, 1);
+        m_ragDoll->SetPose(transform, velocity, spin, keepBody, true);
     if (m_body && IsInWorld())
         m_body->GetWorld()->UpdateCollisionFilterOnPhantom(hkGetPhantom(m_body->GetCollidable()), 1);
 }
@@ -714,6 +715,46 @@ void CharacterPhantomGlue::Save(IO::Stream* stream, ErrorList* errors)
     IO::Write(stream, m_maxContactSpeed);
 }
 
+// Tells the object about the hardest of the new contacts that are still there.
+// FUNCTION: 0062d960 ?OnContactsProcessed@CharacterPhantomGlue@Havok@@UAEXAAUhkContactProcessEvent@@@Z
+void CharacterPhantomGlue::OnContactsProcessed(hkContactProcessEvent& event)
+{
+    if (!m_usedContacts.m_bits)
+        return;
+    float highestSpeed = 0.0f;
+    int hardest = -1;
+    int i = 0;
+    for (unsigned used = m_usedContacts.m_bits; used; ++i, used >>= 1)
+    {
+        if (used & 1)
+        {
+            const hkProcessCollisionData* data = event.m_collisionData;
+            int numPoints = data->GetNumContactPoints();
+            for (int j = 0; j < numPoints; ++j)
+            {
+                if (data->m_contactPoints[j].m_contactPointId == m_contacts[i].m_number)
+                {
+                    float speed = fabsf(m_contacts[i].m_speed);
+                    if (speed > highestSpeed)
+                    {
+                        highestSpeed = speed;
+                        hardest = i;
+                    }
+                }
+            }
+        }
+    }
+    if (hardest != -1)
+    {
+        ContactMask shown;
+        shown.m_bits = 1 << hardest;
+        Collidable* object = m_object.LookUp();
+        if (object)
+            object->ShowHitEffect(shown, m_contacts);
+        m_usedContacts.m_bits = 0;
+    }
+}
+
 // FUNCTION: 0062dbc0 ?Create@CharacterPhantomGlue@Havok@@SAPAXW4HandlePool@@@Z
 void* CharacterPhantomGlue::Create(HandlePool pool) { return new (pool) CharacterPhantomGlue(s_class); }
 
@@ -721,5 +762,21 @@ void* CharacterPhantomGlue::Create(HandlePool pool) { return new (pool) Characte
 void CharacterPhantomGlue::RegisterClass()
 {
     s_class = new NodeClassData(L"Havok::CharacterPhantomGlue", SkeletonGlue::s_class, kClassGroupHavok, 27, 3, s_versions, Create);
+}
+
+// FUNCTION: 0062dcf0 ?AddToWorld@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
+void CharacterPhantomGlue::AddToWorld(World* world, Collidable* object)
+{
+    if (IsInWorld() && Assert_Message(L" CharacterPhantomGlue::Attach - Attaching, but not detached!!!! GET JERRYEDS"))
+        __debugbreak();
+    SkeletonGlue::AddToWorld(world, object);
+    world->GetHavokWorld()->AddPhantom((hkPhantom*)m_body);
+    world->GetCharacters() += object;
+    Vec3 place = object->GetElementHandle().LookUp()->GetWorldPlace().position;
+    hkVector4 position;
+    Convert(position, place);
+    m_proxy->SetPosition(position);
+    if (m_ragDoll)
+        m_ragDoll->AddToWorld(world, object);
 }
 }

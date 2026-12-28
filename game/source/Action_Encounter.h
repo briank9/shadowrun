@@ -41,8 +41,8 @@ private:
 };
 }
 
-// INLINE: 005a8f70 ??$IsA@VAction_Encounter@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Encounter>() const;
+// INLINE: 005a8f70 ??$IsA@VAction_Encounter@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Encounter>() const;
 
 namespace IO
 {

@@ -36,5 +36,5 @@ private:
 };
 }
 
-// INLINE: 005a9500 ??$IsA@VAction_Migrate@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Migrate>() const;
+// INLINE: 005a9500 ??$IsA@VAction_Migrate@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Migrate>() const;

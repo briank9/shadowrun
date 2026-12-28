@@ -14,13 +14,24 @@ public:
     virtual void Load(Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0049b0e0
     virtual void Save(Stream* stream, ErrorList* errors);              // 0x0049ab80
 
+    const ResourceId& GetId() const { return m_id; }
+    // Returns how many are left. The name is ours.
+    long RemoveUser() { return InterlockedDecrement(&m_userCount); }
+
     static NodeClassData* s_class;                                     // 0x01277960
 
 private:
-    int        m_userCount;                                            // +0x0c  the name is a guess
+    long       m_userCount;                                            // +0x0c  the name is a guess
+
+protected:
     ResourceId m_id;                                                   // +0x10  of the file that it came from
+
+private:
     char       m_unknown18[0x14];                                      // +0x18  two lists of requests that wait for it
 protected:
     char       m_unknown2C[0x14];                                      // +0x2c
 };
+
+// The file with the given number, loaded when it is not there yet. 0 when that fails. The name is ours.
+Cachable* GetCachable(const ResourceId& id, ErrorList* errors);        // 0x0049d0f0
 }

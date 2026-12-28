@@ -34,8 +34,8 @@ private:
 };
 }
 
-// INLINE: 005ab630 ??$IsA@VAction_Counter@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Counter>() const;
+// INLINE: 005ab630 ??$IsA@VAction_Counter@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Counter>() const;
 
 namespace IO
 {

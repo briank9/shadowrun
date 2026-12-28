@@ -44,7 +44,14 @@ struct Vec3
         y = a.z * b.x - a.x * b.z;
         z = a.x * b.y - a.y * b.x;
     }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3 operator-(const Vec3& v) const
+    {
+        Vec3 difference;
+        difference.x = x - v.x;
+        difference.y = y - v.y;
+        difference.z = z - v.z;
+        return difference;
+    }
     // Whether the vectors differ by no more than the tolerance, axis by axis.
     // 0x004a8f40
     bool IsNear(const Vec3& v, const Vec3& tolerance) const
@@ -179,10 +186,11 @@ struct __declspec(align(16)) Matrix4x3
     }
     void SetIdentity()
     {
-        x = Vec3(g_one, g_zero, g_zero);
-        y = Vec3(g_zero, g_one, g_zero);
-        z = Vec3(g_zero, g_zero, g_one);
-        position = Vec3(g_zero, g_zero, g_zero);
+        float zero = g_zero, one = g_one;
+        (*this)[0][0] = one; (*this)[0][1] = zero; (*this)[0][2] = zero;
+        (*this)[1][0] = zero; (*this)[1][1] = one; (*this)[1][2] = zero;
+        (*this)[2][0] = zero; (*this)[2][1] = zero; (*this)[2][2] = one;
+        (*this)[3][0] = zero; (*this)[3][1] = zero; (*this)[3][2] = zero;
     }
     // Takes out what the rounding of many steps has done to the axes.
     void Orthonormalize()

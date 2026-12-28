@@ -23,7 +23,7 @@ public:
     {
         CountedNode* object = (CountedNode*)FindObject(m_value);
         if (object && InterlockedDecrement(&object->m_userCount) == 0)
-            object->Node::Vf07();
+            object->Node::Release();
         m_value = 0;
     }
     NodeReferenceBase& Assign(Node* object);                           // 0x0047c770

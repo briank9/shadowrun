@@ -62,8 +62,8 @@ private:
 };
 }
 
-// INLINE: 005ad4d0 ??$IsA@VCondition_IsNear@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Condition_IsNear>() const;
+// INLINE: 005ad4d0 ??$IsA@VCondition_IsNear@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Condition_IsNear>() const;
 
 // INLINE: 005ad360 ?capacity@?$vector@UPlace@Condition_IsNear@gaia@@V?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@@std@@QBEIXZ
 // INLINE: 005ad380 ??0?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@QAE@XZ

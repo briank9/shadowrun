@@ -24,5 +24,6 @@ private:
     enum { kMinCapacity = 0x80 };
 
     unsigned m_capacity;                                               // +0x1c
+    int      m_unknown20;                                              // +0x20  nothing uses it
 };
 }

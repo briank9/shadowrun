@@ -30,7 +30,7 @@ public:
     virtual void SetFilter(World* world, unsigned layer, unsigned short group);
     virtual void DriveToObject(Collidable* object, float time) = 0;    // gives the bodies the speed that brings them to the object
     virtual void ReadBack(Collidable* object) = 0;                     // moves the object to where the physics has put its bodies
-    virtual void AddToWorld(World* world, Collidable* object);         // 0x00619b90, not in Glue.cpp yet
+    virtual void AddToWorld(World* world, Collidable* object);
     virtual void RemoveFromWorld(World* world, Collidable* object);
     // keepBody: only the object moves; a rigid body does nothing then. The name is a guess.
     virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody) = 0;

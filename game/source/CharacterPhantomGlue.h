@@ -42,7 +42,7 @@ public:
     // INLINE: 00628300 ?DriveToObject@CharacterPhantomGlue@Havok@@UAEXPAVCollidable@2@M@Z
     virtual void DriveToObject(Collidable*, float) {}
     virtual void ReadBack(Collidable* object);
-    virtual void AddToWorld(World* world, Collidable* object);         // 0x0062dcf0, not in CharacterPhantomGlue.cpp yet
+    virtual void AddToWorld(World* world, Collidable* object);
     virtual void RemoveFromWorld(World* world, Collidable* object);
     virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody);
     virtual void GetVelocities(Vec3& velocity, Vec3& spin);
@@ -55,7 +55,7 @@ public:
     // INLINE: 00628420 ?OnContactConfirmed@CharacterPhantomGlue@Havok@@UAEXAAUhkContactPointConfirmedEvent@@@Z
     virtual void OnContactConfirmed(hkContactPointConfirmedEvent&) {}
     virtual void OnContactRemoved(hkContactPointRemovedEvent& event);
-    virtual void OnContactsProcessed(hkContactProcessEvent& event);    // 0x0062d960, not in CharacterPhantomGlue.cpp yet
+    virtual void OnContactsProcessed(hkContactProcessEvent& event);
     virtual void CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector);
 
     // The two parts of a step of the ragdoll. transform: the place of the character in the world.
@@ -82,6 +82,9 @@ public:
     bool HasRagDoll() const;
     void SetMovement(float speed, float maxAcceleration, float gain, float jumpHeight);
     void SetUnknownAC(bool value);
+
+    hkCharacterProxy* GetProxy() const { return m_proxy; }
+    const Vec3& GetVelocity() const { return m_velocity; }
 
     static ClassData* s_class;                                         // 0x01279fc4
 

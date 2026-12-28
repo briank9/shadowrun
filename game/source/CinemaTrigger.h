@@ -28,8 +28,8 @@ private:
 };
 }
 
-// INLINE: 005b3160 ??$IsA@VCinemaTrigger@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::CinemaTrigger>() const;
+// INLINE: 005b3160 ??$IsA@VCinemaTrigger@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::CinemaTrigger>() const;
 
 // INLINE: 005b3790 ??$_Median@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@P6AHPAVAction@gaia@@0@Z@std@@YAXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@00P6AHPAVAction@gaia@@1@Z@Z
 // INLINE: 005b38a0 ??$_Rotate@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@HPAVAction@gaia@@@std@@YAXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@00PAHPAPAVAction@gaia@@@Z

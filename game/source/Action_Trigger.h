@@ -27,5 +27,5 @@ private:
 };
 }
 
-// INLINE: 005aba30 ??$IsA@VAction_Trigger@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Trigger>() const;
+// INLINE: 005aba30 ??$IsA@VAction_Trigger@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Trigger>() const;

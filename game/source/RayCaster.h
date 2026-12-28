@@ -26,6 +26,9 @@ struct Ray : public hkWorldRayCastInput
 
     ResourceId m_stopEvent;                                            // +0x30  happens where a character stops the ray; the name is a guess
     TeamId     m_team;                                                 // +0x38  who sent it; the name is a guess
+
+    // The upper half of the filter number: the group of the object that sends the ray.
+    unsigned short GetGroup() const { return ((const unsigned short*)&m_filterInfo)[1]; }
 };
 
 // INLINE: 0060b9f0 ??_GBaseRayCaster@Havok@@UAEPAXI@Z

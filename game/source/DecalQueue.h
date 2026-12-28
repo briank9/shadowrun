@@ -10,10 +10,15 @@ public:
     void Push(const ResourceId& decal, const Matrix4x3& place);        // 0x004d9a80
 };
 
-// The object behind 0x01279050 belongs to the threads of the game; the names are ours, and only this one member is known here.
+// The object behind 0x01279050 belongs to the threads of the game; the names are ours, and only these members are known here.
+class WorkQueue;
 struct FrameData
 {
-    char        m_unknown00[0x44];
+    char        m_unknown00[0x1c];
+    WorkQueue*  m_workQueue;                                           // +0x1c
+    int         m_unknown20;
+    int         m_numThreads;                                          // +0x24  the threads that help the main thread
+    char        m_unknown28[0x44 - 0x28];
     DecalQueue* m_decals;                                              // +0x44
 };
 extern FrameData* g_frameData;                                         // 0x01279050

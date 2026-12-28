@@ -5,6 +5,8 @@
 
 class ErrorList;
 namespace IO { class Stream; }
+class SharedString;
+class SharedWString;
 
 // The name comes from Connect::NodeClassData. The exe has no vtable of this class: its constructor does not set one.
 class __declspec(novtable) Node
@@ -14,20 +16,35 @@ public:
     virtual ~Node();                                                   // 0x0046dee0  gives the handle back
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0046d8a0, empty
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0046df80
-    virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C();
-    virtual void Vf0D();
+    // The names of these come from Adept::Entity; here most of them do nothing.
+    virtual void Activate(int unknown);                                // 0x0046b8b0
+    virtual void Shutdown();                                           // 0x0046b8c0
+    virtual void Restart();                                            // 0x0046b8d0
+    virtual bool Vf06();                                               // 0x0046b8e0  false
+    virtual void Release();                                            // 0x0046d8c0  deletes the object
+    virtual const SharedWString* GetName();                            // 0x0046b900  0 for most objects
+    virtual int  Vf09();                                               // 0x0046b910  0
+    virtual void Vf0A(int unknown);                                    // 0x0046b920
+    virtual void Vf0B(int unknown);                                    // 0x0046b930
+    // The name of the file that the object comes from.
+    virtual SharedString GetFileName();                                // 0x0046c680  "<empty>"
+    virtual int  GetReferenceByName(SharedString name);                // 0x0046c6b0  0
 
+    const SharedWString& GetClassName() const { return m_class->GetName(); }
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
     // The exe has a copy for many classes. That it is a template of this class is a guess.
     template <class T> bool IsA() const { return m_class->IsDerivedFrom(T::s_class); }
     // The same as Save with the length of the data in front, so that a reader can pass over it.
     void SaveWithLength(IO::Stream* stream, ErrorList* errors);        // 0x0046e150
     unsigned GetHandle() const { return m_handle; }
+    // The part of the handle that says where the object stands in the table. It is also the group of the object in the collision filter.
+    unsigned short GetHandleIndex() const { return (unsigned short)m_handle; }
 
     static ClassData* s_class;                                         // 0x01268cf0
 
 private:
     unsigned   m_handle;                                               // +0x04
+
+protected:
     ClassData* m_class;                                                // +0x08
 };

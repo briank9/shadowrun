@@ -1,9 +1,9 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // RagDoll.cpp - the name is ours, the exe does not give the original one away.
 // The physics of characters that fall. The functions are at 0x0061b200-0x00628224 in the exe.
-// Not here yet, because they only match with a trick:
-//   0x0061e1f0, 0x0061e9c0, 0x00621cd0, 0x006226b0  look up a handle in the table 0x011e8cf0 inline, which needs volatile there
-//   0x0061cce0 (hkArrayStreamWriter), 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0
+// Not here yet:
+//   0x006226b0 (SetPose)  close, but some numbers are added and multiplied in the other order
+//   0x0061cce0 (hkArrayStreamWriter), 0x0061dc50, 0x0061e080, 0x00622520, 0x006262e0  only match with a trick
 //   0x00624010, 0x006253e0  close, but some variables stand in another place on the stack
 // 0x00626b60: nobody has matched it.
 #include "RagDoll.h"
@@ -188,6 +188,42 @@ void RagDoll::MakeBodyKeyframed(hkRigidBody* body)
         body->GetCollidable().SetCollisionFilterInfo(filterInfo);
         if (body->GetWorld())
             body->GetWorld()->UpdateCollisionFilterOnEntity(body, 0, 1);
+    }
+}
+
+// FUNCTION: 0061e1f0 ?GetParentPlacement@RagDoll@Havok@@ABEXAAUMatrix4x3@@H@Z
+void RagDoll::GetParentPlacement(Matrix4x3& out, int joint) const
+{
+    const Adept::RootJointElement* element = m_glue->GetObjectHandle().LookUp()->GetElementHandle().LookUp();
+    out.SetIdentity();
+    if ((!m_unknown117 || (joint != m_vel && joint != m_velY)) && joint != 0)
+    {
+        out = element->GetLocalPlace() * out;
+        for (int i = 1; i < element->GetNumJoints(); ++i)
+        {
+            if (i == joint)
+                break;
+            out = element->GetJointLocalPlacements()[i] * out;
+        }
+    }
+}
+
+// FUNCTION: 0061e9c0 ?GetPlacement@RagDoll@Havok@@ABEXAAUMatrix4x3@@H@Z
+void RagDoll::GetPlacement(Matrix4x3& out, int joint) const
+{
+    const Adept::RootJointElement* element = m_glue->GetObjectHandle().LookUp()->GetElementHandle().LookUp();
+    out.SetIdentity();
+    if (m_unknown117 && (joint == m_vel || joint == m_velY))
+        return;
+    out = element->GetLocalPlace() * out;
+    if (joint != 0)
+    {
+        for (int i = 1; i < element->GetNumJoints(); ++i)
+        {
+            out = element->GetJointLocalPlacements()[i] * out;
+            if (i == joint)
+                break;
+        }
     }
 }
 
@@ -530,6 +566,132 @@ void RagDoll::CreatePhantoms(World* world, int)
     RefreshFilters(world);
 }
 
+// FUNCTION: 00621cd0 ?SetState@RagDoll@Havok@@QAEXPAVWorld@2@W4State@12@_NH@Z
+void RagDoll::SetState(World* world, State state, bool change, int)
+{
+    if (m_ragdoll)
+    {
+        if (state == kStateKeyframed)
+        {
+            if (!world)
+            {
+                if (change)
+                {
+                    hkRagdollPoweredConstraintControllerUtil::StopMotors(m_ragdoll);
+                    m_areMotorsOn = false;
+                }
+                for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+                    MakeBodyKeyframed(m_ragdoll->GetBody(i));
+            }
+            else
+            {
+                WorldWriteLock lock;
+                if (change)
+                {
+                    hkRagdollPoweredConstraintControllerUtil::StopMotors(m_ragdoll);
+                    m_areMotorsOn = false;
+                }
+            }
+        }
+        else if (IsMovedByPhysics(state))
+        {
+            m_unknown62 = false;
+            m_unknown6C = m_unknown70 = 0.0f;
+            m_unknown80 = 0.0f;
+            m_unknown88 = 0.0f;
+            m_unknown84 = 1.0f;
+            m_unknown8C = 1.0f;
+            m_unknown60 = true;
+            m_unknown74 = 0.0f;
+            m_unknown78 = 0.0f;
+            // Nothing uses the speed, and the loop is empty: rests of something.
+            hkVector4 velocity;
+            Convert(velocity, m_glue->GetVelocity());
+            for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+            {
+            }
+
+            hkWorld* physics = m_ragdoll->GetWorld();
+            if (!physics)
+            {
+                m_offset.SetZero();
+            }
+            else if (change)
+            {
+                WorldWriteLock lock;
+                if (m_state == kStateKeyframed)
+                {
+                    // In and out again: the world has to notice the change.
+                    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+                    {
+                        hkRigidBody* body = m_ragdoll->GetBody(i);
+                        body->RemoveCollisionListener(g_collisionListener);
+                    }
+                    m_ragdoll->RemoveFromWorld();
+                    m_ragdoll->AddToWorld(physics, true);
+                    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+                    {
+                        hkRigidBody* body = m_ragdoll->GetBody(i);
+                        body->AddCollisionListener(g_collisionListener);
+                    }
+                }
+
+                const Adept::RootJointElement* element = m_glue->GetObjectHandle().LookUp()->GetElementHandle().LookUp();
+                hkRigidBody* first = m_ragdoll->GetBody(0);
+                hkVector4 hkPosition(first->GetTransform().GetTranslation());
+                hkTransform transform;
+                first->GetMotion().ApproximateTransformAt(g_physicsWorld->GetPhysicsTime(), transform);
+                Vec3 position;
+                Convert(position, hkPosition);
+                Vec3 origin(element->GetLocalPlace().position);
+                Vec3 offset = position - origin;
+                Convert(m_offset, offset);
+                Convert(m_position, origin);
+
+                if (state == kStatePowered || state == kStateRigidBodyController)
+                {
+                    hkRagdollPoweredConstraintControllerUtil::StartMotors(m_ragdoll);
+                    m_areMotorsOn = true;
+                    for (int i = 0; i < m_ragdoll->GetNumBones(); ++i)
+                    {
+                        hkRigidBody* body = m_ragdoll->GetBody(i);
+                        int part = m_ignoredFilterParts[i];
+                        if (part != m_root && part != m_torso2 && part != m_torso3 && part != m_torso4)
+                        {
+                            hkVector4 zero;
+                            zero.Set(0.0f, 0.0f, 0.0f);
+                            body->SetLinearVelocity(zero);
+                            body->SetAngularVelocity(zero);
+                        }
+                    }
+                }
+                else if (state == kStateLimp)
+                {
+                    for (int i = 1; i < m_ragdoll->GetNumBones(); ++i)
+                    {
+                        hkConstraintData* data = m_ragdoll->GetConstraint(i)->GetData();
+                        switch (data->GetType())
+                        {
+                        case hkConstraintData::kTypeLimitedHinge:
+                            ((hkLimitedHingeConstraintData*)data)->SetMaxFriction(m_jointFriction[i]);
+                            break;
+                        case hkConstraintData::kTypeRagdoll:
+                            ((hkRagdollConstraintData*)data)->SetMaxFriction(m_jointFriction[i]);
+                            break;
+                        }
+                    }
+                    hkRagdollPoweredConstraintControllerUtil::StopMotors(m_ragdoll);
+                    m_areMotorsOn = false;
+                }
+                if (state == kStateRigidBodyController)
+                    m_controller->Reinitialize();
+            }
+        }
+    }
+    m_state = state;
+    RefreshFilters(world);
+}
+
 // FUNCTION: 00623570 ?InitBodies@RagDoll@Havok@@QAEXPAVWorld@2@H@Z
 void RagDoll::InitBodies(World* world, int)
 {
@@ -631,7 +793,7 @@ void RagDoll::MoveTo(float x, float y, float z)
     {
         Matrix4x3 transform = m_glue->GetObjectHandle().Get()->GetElement()->GetLocalPlace();
         transform.position = Vec3(x, y, z);
-        SetPose(transform, Vec3::Zero(), Vec3::Zero(), false, 0);
+        SetPose(transform, Vec3::Zero(), Vec3::Zero(), false, false);
     }
 }
 

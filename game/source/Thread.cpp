@@ -133,3 +133,5 @@ Thread::~Thread()
     }
 }
 }
+
+// INLINE: 0047ac00 ??_GLock@Generic@@QAEPAXI@Z

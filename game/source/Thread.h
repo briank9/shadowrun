@@ -36,7 +36,6 @@ class Lock
 {
 public:
     Lock() { InitializeCriticalSection(m_section); }
-    // INLINE: 0047ac00 ??_GLock@Generic@@QAEPAXI@Z
     ~Lock() { DeleteCriticalSection(m_section); }
 
     void Enter() { EnterCriticalSection(m_section); }

@@ -65,14 +65,14 @@ public:
     void CreatePhantoms(World* world, int unknown);
     // Gives all bodies the filter that fits the state.
     void RefreshFilters(World* world);
-    void SetState(World* world, State state, bool change, int unknown);   // 0x00621cd0, not in RagDoll.cpp yet
+    void SetState(World* world, State state, bool change, int unknown);
 
     // Where the character is, going by the first body of the ragdoll; not lower than the given place.
     void GetCharacterPosition(hkVector4& out, const hkVector4& floor); // 0x0061e080, not in RagDoll.cpp yet
     // The middle between the lowest and the highest body of the trunk.
     void GetCenter(Vec3& out) const;
     void MoveTo(float x, float y, float z);
-    void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody, int unknown);   // 0x006226b0, not in RagDoll.cpp yet
+    void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody, bool movesBodies);   // 0x006226b0, not in RagDoll.cpp yet
 
     // Brings the bodies to the pose of the animation, in the way that belongs to the state. transform: the place of the character.
     void FollowAnimation(const Matrix4x3& transform, Collidable* object, float deltaTime);   // 0x00626b60, not in RagDoll.cpp yet
@@ -102,8 +102,8 @@ private:
 
     // The place of a joint in the object, and that of what it hangs on: the root and all joints with lower numbers, one behind
     // the other. No movement for m_vel and m_velY when m_unknown117 is set.
-    void GetPlacement(Matrix4x3& out, int joint) const;                // 0x0061e9c0, not in RagDoll.cpp yet
-    void GetParentPlacement(Matrix4x3& out, int joint) const;          // 0x0061e1f0, not in RagDoll.cpp yet
+    void GetPlacement(Matrix4x3& out, int joint) const;
+    void GetParentPlacement(Matrix4x3& out, int joint) const;
 
     bool                          m_isActive;                          // +0x0c
     int                           m_updatePhase;                       // +0x10  0 to 2, by chance, so that not all do the same work in the same step

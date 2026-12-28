@@ -1,101 +1,160 @@
-// The base class of everything in the AI that gets messages and takes part in the steps of the AI.
+// The base class of everything in the AI that gets messages and takes part in the steps of the AI, and the messages that go
+// to the AI. The names of the functions for the messages come from the names of the messages in the exe.
 #pragma once
 
-#include "ClassData.h"
-#include "Entity.h"
+#include "GameMath.h"
+#include "Receiver.h"
 #include "TeamId.h"
+
+#include <utility>
 
 namespace Adept
 {
-// The class data of everything that can get messages.
-class ReceiverClassData : public NodeClassData
+class AIInterface;
+
+struct TookDamageMessageData
 {
-public:
-    // What to do with the message of a given number.
-    struct MessageEntry
+    // INLINE: 0050b210 ??0TookDamageMessageData@Adept@@QAE@MM@Z
+    TookDamageMessageData(float unknown00 = 0, float unknown04 = 0) : m_unknown00(unknown00), m_unknown04(unknown04) {}
+
+    float m_unknown00;                                                 // +0x00
+    float m_unknown04;                                                 // +0x04
+};
+
+// A place in a message. Unlike Vec3 it is copied as plain memory together with the message, so it cannot have a copy constructor.
+struct MessagePlace
+{
+    MessagePlace& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+
+    float x, y, z;
+};
+
+struct DangerZoneMessageData
+{
+    // INLINE: 0050b500 ??0DangerZoneMessageData@Adept@@QAE@MABUVec3@@MH_NABUTeamId@@@Z
+    DangerZoneMessageData(float time = 0, const Vec3& place = Vec3::NullVector(), float radius = 0, int unknown14 = 0, bool unknown18 = false,
+                          const TeamId& team = 0xfc)
+        : m_team(0xff)
     {
-        int m_number;                                                  // +0x00
-        int m_unknown04;                                               // +0x04
-        int m_unknown08;                                               // +0x08
-    };
+        m_unknown00 = time;
+        m_place = place;
+        m_radius = radius;
+        m_unknown14 = unknown14;
+        m_unknown18 = unknown18;
+        m_team = team;
+    }
 
-    ReceiverClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version, const unsigned short* versions,
-                      CreateFunction create, int numMessages, const MessageEntry* messages);   // 0x004f0a10
-    virtual ~ReceiverClassData();                                      // 0x004f0b90
+    float  m_unknown00;                                                // +0x00
+    MessagePlace m_place;                                              // +0x04
+    float  m_radius;                                                   // +0x10
+    int    m_unknown14;                                                // +0x14
+    bool   m_unknown18;                                                // +0x18
+    TeamId m_team;                                                     // +0x1c
+};
 
-private:
-    int           m_numMessages;                                       // +0x24
-    MessageEntry* m_messages;                                          // +0x28
-    bool          m_ownsMessages;                                      // +0x2c
-    char          m_unknown30[0x10];                                   // +0x30
+struct AnimMessageData
+{
+    // INLINE: 0050b230 ??0AnimMessageData@Adept@@QAE@H_NHH@Z
+    AnimMessageData(int unknown00 = 0, bool unknown04 = false, int unknown08 = -1, int unknown0C = -1)
+        : m_unknown00(unknown00), m_unknown04(unknown04), m_unknown08(unknown08), m_unknown0C(unknown0C)
+    {
+    }
+
+    int  m_unknown00;                                                  // +0x00
+    bool m_unknown04;                                                  // +0x04
+    int  m_unknown08;                                                  // +0x08
+    int  m_unknown0C;                                                  // +0x0c
 };
 
 // A step of the AI has three parts for each object: PrepareStep, Update and FinishStep.
 class AICoreObject : public Receiver
 {
 public:
-    AICoreObject(ClassData* classData);                                // 0x0050af70
-    virtual ~AICoreObject();                                           // 0x0050af90
-    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0050b4d0
-    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0050afa0
-    // One function for each kind of message, all empty here (0x0050aaf0-0x0050acb0).
-    virtual void Vf13(const void* message);
-    virtual void Vf14(const void* message);
-    virtual void Vf15(const void* message);
-    virtual void Vf16(const void* message);
-    virtual void Vf17(const void* message);
-    virtual void Vf18(const void* message);
-    virtual void Vf19(const void* message);
-    virtual void Vf1A(const void* message);
-    virtual void Vf1B(const void* message);
-    virtual void Vf1C(const void* message);
-    virtual void Vf1D(const void* message);
-    virtual void Vf1E(const void* message);
-    virtual void Vf1F(const void* message);
-    virtual void Vf20(const void* message);
-    virtual void Vf21(const void* message);
-    virtual void Vf22(const void* message);
-    virtual void Vf23(const void* message);
-    virtual void Vf24(const void* message);
-    virtual void Vf25(const void* message);
-    virtual void Vf26(const void* message);
-    virtual void Vf27(const void* message);
-    virtual void Vf28(const void* message);
-    virtual void Vf29(const void* message);
-    virtual void Vf2A(const void* message);
-    virtual void Vf2B(const void* message);
-    virtual void Vf2C(const void* message);
-    virtual void Vf2D(const void* message);
-    virtual void Vf2E(const void* message);
-    virtual void Vf2F(const void* message);
-    virtual void HandleMessages();                                     // 0x0050afb0  the name is a guess
-    virtual void PrepareStep();                                        // 0x0050afc0
-    virtual bool Update();                                             // 0x0050afd0  returns true
-    virtual void FinishStep();                                         // 0x0050afe0
-    virtual void Vf34();                                               // 0x0050aff0
+    static void RegisterClass();
+    static void UnregisterClass();
+
+    AICoreObject(ClassData* classData);
+    virtual ~AICoreObject();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+
+    // One function for each kind of message.
+    // INLINE: 0050aaf0 ?OnMoverWrecked@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnMoverWrecked(const ReceiverMessage* message) {}
+    // INLINE: 0050ab00 ?OnTimer@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnTimer(const ReceiverMessage* message) {}
+    // INLINE: 0050ab10 ?OnObjectApproaching@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnObjectApproaching(const ReceiverMessage* message) {}
+    // INLINE: 0050ab20 ?OnRammed@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnRammed(const ReceiverMessage* message) {}
+    // INLINE: 0050ab30 ?OnReachedDestination@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnReachedDestination(const ReceiverMessage* message) {}
+    // INLINE: 0050ab40 ?OnNoPath@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnNoPath(const ReceiverMessage* message) {}
+    // INLINE: 0050ab50 ?OnObjectCreated@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnObjectCreated(const ReceiverMessage* message) {}
+    // INLINE: 0050ab60 ?OnTreeCreated@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnTreeCreated(const ReceiverMessage* message) {}
+    // INLINE: 0050ab70 ?OnAmGrenadeCreated@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnAmGrenadeCreated(const ReceiverMessage* message) {}
+    // INLINE: 0050ab80 ?OnStrangleCreated@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnStrangleCreated(const ReceiverMessage* message) {}
+    // INLINE: 0050ab90 ?OnObjectDestroyed@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnObjectDestroyed(const ReceiverMessage* message) {}
+    // INLINE: 0050aba0 ?OnSoundFinished@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnSoundFinished(const ReceiverMessage* message) {}
+    // INLINE: 0050abb0 ?OnStateChanged@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnStateChanged(const ReceiverMessage* message) {}
+    // INLINE: 0050abc0 ?OnNoOneCaresTimer@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnNoOneCaresTimer(const ReceiverMessage* message) {}
+    // INLINE: 0050abd0 ?OnJustBeenShot@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnJustBeenShot(const ReceiverMessage* message) {}
+    // INLINE: 0050abe0 ?OnJustHitTarget@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnJustHitTarget(const ReceiverMessage* message) {}
+    // INLINE: 0050abf0 ?OnHeardSound@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnHeardSound(const ReceiverMessage* message) {}
+    // INLINE: 0050ac00 ?OnTookDamage@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnTookDamage(const ReceiverMessage* message) {}
+    // INLINE: 0050ac10 ?OnDangerZone@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnDangerZone(const ReceiverMessage* message) {}
+    // INLINE: 0050ac20 ?OnSetAlignment@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnSetAlignment(const ReceiverMessage* message) {}
+    // INLINE: 0050ac30 ?OnControlPressed@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnControlPressed(const ReceiverMessage* message) {}
+    // INLINE: 0050ac40 ?OnControlAction@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnControlAction(const ReceiverMessage* message) {}
+    // INLINE: 0050ac50 ?OnAnimDone@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnAnimDone(const ReceiverMessage* message) {}
+    // INLINE: 0050ac60 ?OnAnimFailed@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnAnimFailed(const ReceiverMessage* message) {}
+    // INLINE: 0050ac70 ?OnMagicCast@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnMagicCast(const ReceiverMessage* message) {}
+    // INLINE: 0050ac80 ?OnTechActivated@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnTechActivated(const ReceiverMessage* message) {}
+    // INLINE: 0050ac90 ?OnKilled@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnKilled(const ReceiverMessage* message) {}
+    // INLINE: 0050aca0 ?OnEnemyEngaged@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnEnemyEngaged(const ReceiverMessage* message) {}
+    // INLINE: 0050acb0 ?OnJustClearedBody@AICoreObject@Adept@@UAEXPBVReceiverMessage@2@@Z
+    virtual void OnJustClearedBody(const ReceiverMessage* message) {}
+
+    virtual void HandleMessages();                                     // the name is a guess
+    virtual void PrepareStep();
+    virtual bool Update();
+    virtual void FinishStep();
+    virtual void Vf34();
 
     static ReceiverClassData* s_class;                                 // 0x01279268
 };
 
-// Objects that the AI has to know. The world keeps a list of them.
-class AIInterface : public AICoreObject
-{
-public:
-    AIInterface(ClassData* classData);                                 // 0x0050af40  the address is not checked
-    virtual ~AIInterface();                                            // 0x0050ad90
-    // Arguments and results of these are only filled in where the files here use them.
-    virtual void RegisterWithWorld();                                  // 0x0050ad80
-    virtual void Vf36();                                               // 0x0050acc0
-    virtual bool Vf37();                                               // 0x0050acd0
-    virtual bool Vf38();                                               // 0x0050ace0
-    virtual bool Vf39();                                               // 0x0050acf0
-    virtual bool Vf3A();                                               // 0x0050ad10
-    virtual bool IsNobodyAlive();                                      // 0x0050ad20
-    virtual bool Vf3C();                                               // 0x0050ad30
-    virtual bool Vf3D();                                               // 0x0050ad40
-    virtual void Vf3E();                                               // 0x0050ad50
-    virtual void SetTeam(const TeamId& team);                          // 0x0050ad60
-    virtual void Vf40(int unknown);                                    // 0x0050aa70
-    virtual void Vf41(int unknown1, int unknown2);                     // 0x0050ad70
-};
+// One message of each kind of value, made once. What they are used for is not known. The names are ours.
+extern ReceiverMessage* g_numberMessage;                               // 0x0127926c
+extern ReceiverMessage* g_objectMessage;                               // 0x01279270
+extern ReceiverMessage* g_intMessage;                                  // 0x01279274
+extern ReceiverMessage* g_shortMessage;                                // 0x01279278
+extern ReceiverMessage* g_plainMessage;                                // 0x0127927c
+extern ReceiverMessage* g_tookDamageMessage;                           // 0x01279280
+extern ReceiverMessage* g_dangerZoneMessage;                           // 0x01279284
+extern ReceiverMessage* g_animMessage;                                 // 0x01279288
+extern ReceiverMessage* g_pairMessage;                                 // 0x0127928c
 }

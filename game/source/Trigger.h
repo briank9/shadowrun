@@ -109,8 +109,8 @@ protected:
 };
 }
 
-// INLINE: 005b4b40 ??$IsA@VTrigger@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Trigger>() const;
+// INLINE: 005b4b40 ??$IsA@VTrigger@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Trigger>() const;
 
 // INLINE: 005b4f70 ?construct@?$HeapAllocator@VSharedWString@@@@QAEXPAVSharedWString@@ABV2@@Z
 // INLINE: 005b5920 ?destroy@?$HeapAllocator@VSharedWString@@@@QAEXPAVSharedWString@@@Z

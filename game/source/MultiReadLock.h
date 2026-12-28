@@ -11,6 +11,7 @@ public:
     long LeaveWrite();                                                 // 0x00bbb6a0
     void EnterRead();                                                  // 0x00bbb5b0
     void LeaveRead();                                                  // 0x00bbb600
+    long GetWriteDepth() const { return m_writeDepth; }
 
 private:
     char          m_section[0x18];                                     // +0x00  CRITICAL_SECTION

@@ -88,6 +88,8 @@ public:
 
     // For a file that is in memory as a whole.
     char* GetCurrent() const { return m_current; }
+    // For a stream that is read now after it was written.
+    void ForgetBits() { m_usedBits = kNoBits; }
     int   GetPosition() const { return m_current - m_data; }
     void Skip(int size)
     {
@@ -154,7 +156,10 @@ inline Stream* ReadValue(Stream* stream, int& value) { return stream->ReadBytes(
 // INLINE: 00615080 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABH@Z
 inline Stream* WriteValue(Stream* stream, const int& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
+// The exe has the copies for ResourceId behind those of FloatRange, in the file of Anim::AnimHolder.
+// INLINE: 004b2680 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAUResourceId@@@Z
 inline Stream* ReadValue(Stream* stream, ResourceId& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 004b26a0 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABUResourceId@@@Z
 inline Stream* WriteValue(Stream* stream, const ResourceId& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
 inline Stream* ReadValue(Stream* stream, Vec3& value) { return stream->ReadBytes(&value, sizeof(value)); }
@@ -192,6 +197,8 @@ Stream* WriteValue(Stream* stream, const SharedWString& value);        // 0x0049
 // INSTANTIATE: template IO::Stream* IO::Read<int>(IO::Stream*, int&);
 // INLINE: 0061a8e0 ??$Read@UMaterialId@@@IO@@YAPAVStream@0@PAV10@AAUMaterialId@@@Z
 // INSTANTIATE: template IO::Stream* IO::Read<MaterialId>(IO::Stream*, MaterialId&);
+// INLINE: 004b2af0 ??$Read@UResourceId@@@IO@@YAPAVStream@0@PAV10@AAUResourceId@@@Z
+// INSTANTIATE: template IO::Stream* IO::Read<ResourceId>(IO::Stream*, ResourceId&);
 template <class T> inline Stream* Read(Stream* stream, T& value) { return ReadValue(stream, value); }
 // INLINE: 0060eb10 ??$Write@I@IO@@YAPAVStream@0@PAV10@ABI@Z
 // INLINE: 0060eb50 ??$Write@UBox@@@IO@@YAPAVStream@0@PAV10@ABUBox@@@Z
@@ -203,5 +210,7 @@ template <class T> inline Stream* Read(Stream* stream, T& value) { return ReadVa
 // INSTANTIATE: template IO::Stream* IO::Write<int>(IO::Stream*, const int&);
 // INLINE: 0061a900 ??$Write@UMaterialId@@@IO@@YAPAVStream@0@PAV10@ABUMaterialId@@@Z
 // INSTANTIATE: template IO::Stream* IO::Write<MaterialId>(IO::Stream*, const MaterialId&);
+// INLINE: 004b2b30 ??$Write@UResourceId@@@IO@@YAPAVStream@0@PAV10@ABUResourceId@@@Z
+// INSTANTIATE: template IO::Stream* IO::Write<ResourceId>(IO::Stream*, const ResourceId&);
 template <class T> inline Stream* Write(Stream* stream, const T& value) { return WriteValue(stream, value); }
 }

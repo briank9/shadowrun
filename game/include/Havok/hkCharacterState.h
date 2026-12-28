@@ -21,6 +21,9 @@ enum hkCharacterStateType
 
 struct hkStepInfo
 {
+    hkStepInfo() {}
+    explicit hkStepInfo(float deltaTime) { m_deltaTime = deltaTime; m_invDeltaTime = 1.0f / deltaTime; }
+
     float m_startTime;                                                 // +0x00
     float m_endTime;                                                   // +0x04
     float m_deltaTime;                                                 // +0x08

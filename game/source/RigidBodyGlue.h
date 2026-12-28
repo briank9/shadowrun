@@ -24,9 +24,9 @@ public:
     virtual void SetFilterGroup(World* world, unsigned short group);
     virtual void SetFilterLayer(World* world, unsigned layer);
     virtual void SetFilter(World* world, unsigned layer, unsigned short group);
-    virtual void DriveToObject(Collidable* object, float time);        // 0x00615b30, not in RigidBodyGlue.cpp yet
+    virtual void DriveToObject(Collidable* object, float time);
     virtual void ReadBack(Collidable* object);
-    virtual void AddToWorld(World* world, Collidable* object);         // 0x00615ee0, not in RigidBodyGlue.cpp yet
+    virtual void AddToWorld(World* world, Collidable* object);
     virtual void RemoveFromWorld(World* world, Collidable* object);
     virtual void SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody);
     virtual void GetVelocities(Vec3& velocity, Vec3& spin);
@@ -41,7 +41,7 @@ public:
     virtual bool IsOnGround();
     virtual void MakeFixed();
     virtual void SetFixed(bool isFixed);
-    virtual void OnContactAdded(hkContactPointAddedEvent& event);      // 0x00616410, not in RigidBodyGlue.cpp yet
+    virtual void OnContactAdded(hkContactPointAddedEvent& event);
     // INLINE: 00614b90 ?OnContactConfirmed@RigidBodyGlue@Havok@@UAEXAAUhkContactPointConfirmedEvent@@@Z
     virtual void OnContactConfirmed(hkContactPointConfirmedEvent&) {}
     virtual void OnContactRemoved(hkContactPointRemovedEvent& event);
@@ -56,6 +56,7 @@ public:
     virtual void OnActivated() { m_unknown24 = 1.0f; }
     // The body does not follow the physics.
     virtual bool IsMovedByGame();
+    bool IsStatic() const { return m_isStatic; }
 
     static ClassData* s_class;                                         // 0x01279f54
 

@@ -51,8 +51,8 @@ private:
 };
 }
 
-// INLINE: 005aae00 ??$IsA@VAction_Delay@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Action_Delay>() const;
+// INLINE: 005aae00 ??$IsA@VAction_Delay@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Action_Delay>() const;
 
 namespace IO
 {

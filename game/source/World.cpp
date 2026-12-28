@@ -2,18 +2,25 @@
 // World.cpp - the name is ours, the exe does not give the original one away.
 // The physics world of the game: loading, rays, and the objects that are updated with each step. The functions are at
 // 0x0060e010-0x00610869 in the exe.
-// Not here yet, because they look up handles in a table (see ObjectHandle.h): the destructor 0x0060ec10, Step 0x0060f9a0 and the
-// step of the characters 0x00610100, which makes the CharacterPhantomCollector.
+// CHECKED ELSEWHERE: 0047ac00 (cl only writes it where a Lock is deleted, in Thread.cpp)
 #include "World.h"
 #include "AdeptWorldRayCaster.h"
 #include "CharacterPhantomCollector.h"
+#include "CharacterPhantomGlue.h"
 #include "Collidable.h"
+#include "DecalQueue.h"
 #include "ErrorList.h"
+#include "GameClock.h"
 #include "Glue.h"
 #include "Havok.h"
 #include "RayCaster.h"
 #include "ShapeNote.h"
 #include "ShapeProbe.h"
+#include "Thread.h"
+#include "ViewCamera.h"
+#include "WorkQueue.h"
+#include "Havok/hkCharacterProxy.h"
+#include "Havok/hkCharacterState.h"
 #include "Havok/hkDebugDisplay.h"
 #include "Havok/hkPhantom.h"
 #include "Havok/hkWorld.h"
@@ -100,6 +107,26 @@ bool World::IsShapeTouching(ShapeProbe& probe)
     if (probe.m_collector.GetHits().GetSize() != 0)
         return true;
     return false;
+}
+
+// FUNCTION: 0060ec10 ??1World@Havok@@UAE@XZ
+World::~World()
+{
+    m_objects.ReleaseAll();
+    Adept::Cell* cell = m_mainCell.LookUp();
+    if (cell)
+        cell->Vf07();
+    cell = m_unknown98.LookUp();
+    if (cell)
+        cell->Vf07();
+    m_lock.EnterWrite();
+    if (m_unknown15C)
+        m_unknown15C->RemoveReference();
+    if (m_unknown160)
+        m_unknown160->RemoveReference();
+    if (m_hkWorld)
+        m_hkWorld->RemoveReference();
+    m_hkWorld = 0;
 }
 
 // FUNCTION: 0060ede0 ?Vf50@World@Havok@@UAEXXZ
@@ -288,6 +315,117 @@ hkAabbPhantom* LoadBoxPhantom(unsigned short group, IO::Stream* stream)
 }
 
 // FUNCTION: 0060f910 ??_GWorld@Havok@@UAEPAXI@Z
+
+// The objects that follow the physics are updated behind the step, all others in front of it.
+// FUNCTION: 0060f9a0 ?Step@World@Havok@@UAEXM@Z
+void World::Step(float time)
+{
+    m_lock.EnterWrite();
+    ObjectList<Adept::Entity>::Iterator before(m_updateBeforeStep);
+    while (Collidable* object = (Collidable*)before.Get())
+    {
+        ++before;
+        object->GetGlueHandle().LookUp()->DriveToObject(object, time);
+    }
+    ObjectList<Adept::Entity>::Iterator characters(m_characters);
+    while (Collidable* object = (Collidable*)characters.Get())
+    {
+        ++characters;
+        CharacterPhantomGlue* glue = (CharacterPhantomGlue*)object->GetGlueHandle().LookUp();
+        if (glue && glue->GetUnknown3C() && !glue->IsRagDollActive())
+            glue->DriveToObject(object, time);
+    }
+
+    // Not used, but the exe fills it.
+    const hkStepInfo& step = hkStepInfo(time);
+    void* thread = TlsGetValue(g_threadSlot);
+    int numThreads = g_frameData->m_numThreads + 1;
+    WorkQueue* queue = g_frameData->m_workQueue;
+    StepJob job;
+    job.m_world = m_hkWorld;
+    job.m_time = time;
+    job.m_stepStarted = &m_stepStarted;
+    job.m_numThreads = numThreads;
+    m_hkWorld->ResetThreadTokens();
+    while (numThreads > 0)
+    {
+        --numThreads;
+        queue->Add((WorkQueue::Function)RunStepJob, &job);
+    }
+    hkVector4 green;
+    green.Set(0.0f, 0.5f, 0.0f, 1.0f);
+    queue->WaitUntilDone(thread, (unsigned long)-1, green);
+
+    ObjectList<Adept::Entity>::Iterator after(m_updateAfterStep);
+    while (Collidable* object = (Collidable*)after.Get())
+    {
+        ++after;
+        object->GetGlueHandle().LookUp()->ReadBack(object);
+    }
+    ObjectList<Adept::Entity>::Iterator ragDolls(m_characters);
+    while (Collidable* object = (Collidable*)ragDolls.Get())
+    {
+        ++ragDolls;
+        ((CharacterPhantomGlue*)object->GetGlueHandle().LookUp())->UpdateRagDoll(object, time);
+    }
+
+    // The visual debugger looks from the same place as the player.
+    Matrix4x3 camera = g_view->GetCameraHandle().LookUp()->GetPlacement();
+    Vec3 position = camera.position;
+    Vec3 direction = camera.z;
+    Vec3 up = camera.y;
+    hkVector4 hkFrom, hkTo, hkUp;
+    Convert(hkFrom, position);
+    Convert(hkTo, direction);
+    Convert(hkUp, up);
+    // The same as hkTo.Add(hkFrom), but only this way of writing it gives the order of the exe.
+    hkTo.x += hkFrom.x;
+    hkTo.y = hkTo.y + hkFrom.y;
+    hkTo.z = hkTo.z + hkFrom.z;
+    hkTo.w = hkTo.w + hkFrom.w;
+    hkDebugDisplay::GetInstance().UpdateCamera(hkFrom, hkTo, hkUp, 1.0f, 1000.0f, 60.0f, "eye");
+    LeaveWrite();
+}
+
+// Moves all characters by one step.
+// FUNCTION: 00610100 ?StepCharacters@Havok@@YAXPAVWorld@1@@Z
+void StepCharacters(World* world)
+{
+    float deltaTime = g_gameClock->GetFrameTime();
+    hkStepInfo step;
+    step.m_deltaTime = deltaTime;
+    step.m_invDeltaTime = 1.0f / deltaTime;
+    ObjectList<Adept::Entity>::Iterator it(world->GetCharacters());
+    while (Collidable* object = (Collidable*)it.Get())
+    {
+        ++it;
+        CharacterPhantomGlue* glue = (CharacterPhantomGlue*)object->GetGlueHandle().LookUp();
+        if (glue)
+        {
+            hkCharacterProxy* proxy = glue->GetProxy();
+            if (!glue->GetUnknown3C())
+            {
+                hkVector4 velocity;
+                Convert(velocity, glue->GetVelocity());
+                CharacterPhantomCollector castCollector;
+                CharacterPhantomCollector startCollector;
+                WorldWriteLock lock;
+                proxy->SetLinearVelocity(velocity);
+                proxy->Integrate(step, world->GetGravity(), castCollector, startCollector);
+            }
+            else
+            {
+                WorldWriteLock lock;
+                CharacterPhantomCollector startCollector;
+                proxy->RefreshManifold(startCollector);
+            }
+            Matrix4x3 transform;
+            glue->GetObjectTransform(object, transform);
+            WorldWriteLock lock;
+            glue->DriveRagDoll(transform, object, deltaTime);
+        }
+    }
+}
 
 // FUNCTION: 00610560 ??0World@Havok@@QAE@PAVClassData@@@Z
 World::World(ClassData* classData)

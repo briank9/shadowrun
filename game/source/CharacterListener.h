@@ -17,13 +17,12 @@ public:
     // INLINE: 0062a160 ??1CharacterListener@Havok@@UAE@XZ
     // INLINE: 0062a170 ??_GCharacterListener@Havok@@UAEPAXI@Z
 
-    // All five look up a handle in a table (see ObjectHandle.h), so no file has them yet.
-    virtual void ProcessConstraints(const hkArray<hkRootCdPoint>& contacts, hkSimplexSolverInput& input);   // 0x0062e930
-    virtual void OnContactPointAdded(const hkRootCdPoint& point);      // 0x0062e980
-    virtual void OnContactPointRemoved(const hkRootCdPoint& point);    // 0x0062e9d0
-    virtual void OnCharacterInteraction(hkCharacterProxy* proxy, hkCharacterProxy* otherProxy, const hkContactPoint& contact);   // 0x0062ea20
+    virtual void ProcessConstraints(const hkArray<hkRootCdPoint>& contacts, hkSimplexSolverInput& input);
+    virtual void OnContactPointAdded(const hkRootCdPoint& point);
+    virtual void OnContactPointRemoved(const hkRootCdPoint& point);
+    virtual void OnCharacterInteraction(hkCharacterProxy* proxy, hkCharacterProxy* otherProxy, const hkContactPoint& contact);
     virtual void OnObjectInteraction(hkCharacterProxy* proxy, const hkCharacterObjectInteractionEvent& event,
-                                     hkCharacterObjectInteractionResult& result);   // 0x0062ea70
+                                     hkCharacterObjectInteractionResult& result);
 
 private:
     ObjectHandle<CharacterPhantomGlue> m_glue;                         // +0x04  Get is at 0x0062e8e0

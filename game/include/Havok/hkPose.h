@@ -40,8 +40,8 @@ class hkSkeletonMapper : public hkReferencedObject
 public:
     enum ConstraintSource { kReferencePose = 2 };                      // the name is a guess
     // referencePose: for the bones that the first skeleton does not have.
-    void MapPose(const hkQsTransform* poseA, const hkQsTransform* referencePoseB, hkQsTransform* poseB,
-                 ConstraintSource source) const;                       // 0x00a3d7a0
+    static void MapPose(const hkSkeletonMapper& mapper, const hkQsTransform* poseA, const hkQsTransform* referencePoseB,
+                        hkQsTransform* poseB, ConstraintSource source);   // 0x00a3d7a0
 
     const hkSkeleton* m_skeletonA;                                     // +0x08
     const hkSkeleton* m_skeletonB;                                     // +0x0c

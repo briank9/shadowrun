@@ -21,10 +21,13 @@ public:
     }
     ~SharedString()
     {
-        if (m_text && InterlockedDecrement(GetCounter()) == 0)
+        if (m_text)
         {
-            long* counter = GetCounter();
-            Mem_FreeOrRelease(counter, g_gameHeap);
+            if (InterlockedDecrement(GetCounter()) == 0)
+            {
+                long* counter = GetCounter();
+                Mem_FreeOrRelease(counter, g_gameHeap);
+            }
         }
     }
     SharedString& operator=(const char* text);                         // 0x00467930

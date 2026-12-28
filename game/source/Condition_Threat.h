@@ -30,8 +30,8 @@ private:
 };
 }
 
-// INLINE: 005ac860 ??$IsA@VCondition_Threat@gaia@@@Receiver@Adept@@QBE_NXZ
-// INSTANTIATE: template bool Adept::Receiver::IsA<gaia::Condition_Threat>() const;
+// INLINE: 005ac860 ??$IsA@VCondition_Threat@gaia@@@Node@@QBE_NXZ
+// INSTANTIATE: template bool Node::IsA<gaia::Condition_Threat>() const;
 
 namespace IO
 {

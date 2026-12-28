@@ -1,15 +1,14 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SkeletonGlue.cpp - the name is ours, the exe does not give the original one away.
 // The physics bodies of objects with a skeleton. The functions are at 0x006123f0-0x00614b09 in the exe.
-// Not here yet, because they look up handles in a table (see ObjectHandle.h): SetFilterGroup 0x00612970, SetFilterLayer
-// 0x00612a30, SetFilter 0x00612af0, CastRay 0x00613580 and DriveToObject 0x006148b0.
-// AddToWorld 0x006138a0 is not here either: no natural form of it matches yet. Nobody calls 0x00612420 (empty) and
+// Not here yet: AddToWorld 0x006138a0, no natural form of it matches yet. Nobody calls 0x00612420 (empty) and
 // 0x00612480 (returns its argument), so nothing shows what they are.
 #include "SkeletonGlue.h"
 #include "AdeptJointElement.h"
 #include "Collidable.h"
 #include "ErrorList.h"
 #include "Havok.h"
+#include "RayCaster.h"
 #include "ShapeNote.h"
 #include "World.h"
 #include "Havok/hkWorld.h"
@@ -55,6 +54,56 @@ void SkeletonGlue::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// FUNCTION: 00612970 ?SetFilterGroup@SkeletonGlue@Havok@@UAEXPAVWorld@2@G@Z
+void SkeletonGlue::SetFilterGroup(World* world, unsigned short group)
+{
+    Glue::SetFilterGroup(world, group);
+    if (m_object.LookUp()->IsInPhysics() && m_isPartOfPhysics && m_bodies.GetSize() > 0)
+    {
+        unsigned filterInfo = hkGroupFilter::GetLayer(m_bodies[0]->GetCollidable().GetCollisionFilterInfo()) | (group << 16);
+        for (int i = 0; i < m_bodies.GetSize(); ++i)
+        {
+            hkCollidable& collidable = m_bodies[i]->GetCollidable();
+            collidable.SetCollisionFilterInfo(filterInfo);
+            world->GetHavokWorld()->UpdateCollisionFilterOnEntity((hkEntity*)collidable.GetOwner(), 0, 1);
+        }
+    }
+}
+
+// FUNCTION: 00612a30 ?SetFilterLayer@SkeletonGlue@Havok@@UAEXPAVWorld@2@I@Z
+void SkeletonGlue::SetFilterLayer(World* world, unsigned layer)
+{
+    Glue::SetFilterLayer(world, layer);
+    const Collidable* object = m_object.LookUp();
+    if (object && object->IsInPhysics() && m_isPartOfPhysics && m_bodies.GetSize() > 0)
+    {
+        unsigned short group = hkGroupFilter::GetSystemGroup(m_bodies[0]->GetCollidable().GetCollisionFilterInfo());
+        unsigned filterInfo = (group << 16) | layer;
+        for (int i = 0; i < m_bodies.GetSize(); ++i)
+        {
+            hkCollidable& collidable = m_bodies[i]->GetCollidable();
+            collidable.SetCollisionFilterInfo(filterInfo);
+            world->GetHavokWorld()->UpdateCollisionFilterOnEntity((hkEntity*)collidable.GetOwner(), 0, 1);
+        }
+    }
+}
+
+// FUNCTION: 00612af0 ?SetFilter@SkeletonGlue@Havok@@UAEXPAVWorld@2@IG@Z
+void SkeletonGlue::SetFilter(World* world, unsigned layer, unsigned short group)
+{
+    Glue::SetFilter(world, layer, group);
+    if (m_object.LookUp()->IsInPhysics() && m_isPartOfPhysics && m_bodies.GetSize() > 0)
+    {
+        unsigned filterInfo = (m_filterGroup << 16) | m_filterLayer;
+        for (int i = 0; i < m_bodies.GetSize(); ++i)
+        {
+            hkCollidable& collidable = m_bodies[i]->GetCollidable();
+            collidable.SetCollisionFilterInfo(filterInfo);
+            world->GetHavokWorld()->UpdateCollisionFilterOnEntity((hkEntity*)collidable.GetOwner(), 0, 1);
+        }
+    }
+}
+
 // FUNCTION: 00612bb0 ?ReadBack@SkeletonGlue@Havok@@UAEXPAVCollidable@2@@Z
 void SkeletonGlue::ReadBack(Collidable*)
 {
@@ -94,6 +143,30 @@ void SkeletonGlue::ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElemen
     Multiply(world, local, parent);
     for (unsigned short i = 0; i < joint->GetNumChildren(); ++i)
         ReadBackJoint(world, element, joint->GetChild(i));
+}
+
+// FUNCTION: 00613580 ?CastRay@SkeletonGlue@Havok@@UAEXABUhkCollidable@@AAUhkShapeRayCastInput@@ABURay@2@AAVhkRayHitCollector@@@Z
+void SkeletonGlue::CastRay(const hkCollidable&, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector)
+{
+    const Collidable* object = m_object.LookUp();
+    const Adept::RootJointElement* element = object->GetElementHandle().LookUp();
+    // A ray does not hit the object that has sent it.
+    if (object->GetHandleIndex() != ray.GetGroup())
+    {
+        for (int i = 0; i < m_bodies.GetSize(); ++i)
+        {
+            hkTransform transform;
+            Convert(transform, element->GetJointWorldPlacement(m_bodies.GetKey(i)));
+            hkCollidable& collidable = m_bodies[i]->GetCollidable();
+            const hkShape* shape = collidable.GetShape();
+            input.m_from.SetTransformedInverse(transform, ray.m_from);
+            input.m_to.SetTransformedInverse(transform, ray.m_to);
+            input.m_filterInfo = ray.m_filterInfo;
+            if (!m_isPartOfPhysics)
+                collidable.SetMotion(&transform);
+            shape->CastRayWithCollector(input, collidable, collector);
+        }
+    }
 }
 
 // FUNCTION: 006139e0 ?RemoveFromWorld@SkeletonGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
@@ -191,6 +264,12 @@ void SkeletonGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
             m_bodies[i]->AddProperty(kPropertyBone, m_bodies.GetKey(i));
         }
     }
+}
+
+// FUNCTION: 006148b0 ?DriveToObject@SkeletonGlue@Havok@@UAEXPAVCollidable@2@M@Z
+void SkeletonGlue::DriveToObject(Collidable* object, float time)
+{
+    MoveBodies(object->GetElementHandle().LookUp()->GetLocalPlace(), true, time);
 }
 
 // FUNCTION: 00614910 ?SetTransform@SkeletonGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
