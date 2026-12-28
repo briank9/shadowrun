@@ -489,6 +489,11 @@
 | `source/ReloadComboHolder.cpp` | 20 (class `sr::ReloadComboHolder`: the animations of a reload) | all match |
 | `source/MeleeComboHolder.cpp` | 29 (classes `sr::MeleeComboHolder` and `sr::ComboSlot`: the animations of strikes) | all match |
 | `source/OrderFormMeleeDamage.cpp` | 4 (class `sr::OrderFormMeleeDamage`: the order for a strike) | all match |
+| `source/ReplyControlEntry.cpp` | 71 (rules for one possible reply to a spoken line) | all match; left out: empty 0x008abda0, 4-byte stream Read/Write copies |
+| `source/ReplyControl.cpp` | 128 (table of reply control entries) | all match; left out: empty 0x008abe20, 5-byte identity helpers 0x008abfe0, 0x008ac030 |
+| `source/DialogueControlEntry.cpp` | 71 (rules for one dialogue line) | all match; left out: empty 0x008ad090, 4-byte stream Read/Write copies |
+| `source/DialogueControl.cpp` | 71 (table of dialogue control entries and text tables) | all match; left out: empty 0x008ad130 |
+| `source/VocalizationTable.cpp` | 150 (table of 246 voice vocalizations with sounds, texts, colors, and timings) | all match; left out: empty functions, 4-byte stream copies, 5-byte identity helpers, 0x008ae7c0, Vocalization ??_G 0x008ae860, non-scalar vector copies |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1076,3 +1081,7 @@
 - `Obfuscated::Get` loads the key first in some functions (`GetKeyFirst`).
 - `using` declarations for several base classes remove the test for null when a pointer is cast to a base.
 - A map function that takes the key by value (`Has`) and one that takes it by reference (`Contains`) are both needed: the exe copies the key in some places.
+- In `DialogueControl::Load` (0x008ae0b0) and `VocalizationTable::Load` (0x008afa90), resizing `Array<ResourceId>` to 11 on older stream versions matches with `ResizeByPointer(11)` (not `Resize(11)`) and an early `if (errors->HasErrors()) return;` after `Node::Load`.
+- In `VocalizationTable::~VocalizationTable` (0x008af3b0), caching `Entries::iterator end = m_entries.end();` before the delete loop keeps the end pointer in `ebp` instead of reloading it after each `delete *it` call (194 -> 185 bytes, exact match).
+- `sr::Vocalization` has 4 bytes of padding at `+0x3c` because its six 16-byte color fields (`+0x40..+0x9f`) are 16-byte aligned `Vec4` values, not 4-byte aligned `Color` structs.
+- `sr::VocalizationTable`'s entry vector uses a `HeapAllocator<T>` subclass (`ShadowrunAllocator<T>`) that allocates from `g_shadowrunHeap` (`0x01942e4c`), matching the `GaiaAllocator` pattern in `GaiaHeap.h`.
