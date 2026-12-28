@@ -4,6 +4,14 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2786: 00b0eb80 99.6% + logs for 0090f600 and 00bf5d30
+
+- **00b0eb80: a stock Havok body fixed code before it.** Writing the point-edge `setInterpolate4` in the stock accessor form, `(*this)(i) = s * a(i) + r * b(i)`, fixed a `setCross` product earlier in the case. We kept the `const hkReal r = t` copy: dropping it leaves one fewer used float local, which breaks case 10.
+- **00b0eb80: the count of used float locals is shared across the whole function.** Removing `ContactPoint& cp = *cpp` fixed case 6 but shifted case 10. Naming `const hkReal dy = dots.y`, which is used twice in the t2 formula, restored case 10, and so did one used float local in any of nine places.
+- **0090f600: a visible callee body can make things worse.** Here the original reloads `hud` after every `GetColor`, so cl must treat the call as opaque. Giving it the real body drops those reloads and costs 16–26 points.
+- **0090f600:** only the selected arm's form decides whether `hud` is hoisted into the icon head.
+- **00bf5d30:** the swapped x87 orders differ from one inlined copy of the same helper to the next, so no change to the helper body can fix them. Writing the motors index as `s.m_motors[i]`, `(p+i)->`, `i[p]` or `*(p+i)` gives identical code.
+
 ## PR 2782: Logs and lessons: 4 near-misses (no gains)
 
 - **00a014d0 / 009fa290 (cl 13.10): reload order after the unrolled ring copy is set by surrounding context, not by the Process source.**

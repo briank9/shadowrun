@@ -1,4 +1,7 @@
 file	hash	address	name	score	bytes
+matched/0060cd10_hk_0060cd10.cpp	5e125c929349	0060cd10	Havok::hk_0060cd10	100.0	1003
+matched/007ad6c0_Math_ComputeAngleFromVector.cpp	2d2e683a7108	007ad6c0	Math_ComputeAngleFromVector	100.0	175
+matched/00889d20_Geom_ComputeEllipsePoint.cpp	ce54f73c4b4c	00889d20	Geom_ComputeEllipsePoint	100.0	1128
 matched/009c7950_Wwise_Audio_DbToLinear.cpp	74f3bf5d00d0	009c7950	Wwise::Audio_DbToLinear	100.0	126
 matched/009e0df0_Wwise_FUN_009e0df0.cpp	f24cab38112e	009e0df0	Wwise_FUN_009e0df0	100.0	120
 matched/009e0e70_Wwise_Audio_DbToLinear.cpp	946d48dbaf80	009e0e70	Wwise::Audio_DbToLinear	100.0	169
@@ -12,13 +15,14 @@ matched/00a06520_Wwise_Audio_DbToLinearB.cpp	66238a36029e	00a06520	Wwise::Audio_
 matched/00a06ef0_Wwise_FUN_00a06ef0.cpp	8c8319809ead	00a06ef0	Wwise_FUN_00a06ef0	100.0	120
 matched/00a0f050_Wwise_FUN_00a0f050.cpp	0abef904bb5a	00a0f050	Wwise_FUN_00a0f050	100.0	19
 matched/00a0f070_Wwise_Curve_ComputeRampParams.cpp	bf5d00451d4d	00a0f070	Wwise::Curve_ComputeRampParams	100.0	674
-matched/00a0f320_Wwise_Curve_ComputeScrollLimits.cpp	cd282d963f68	00a0f320	Wwise::Curve_ComputeScrollLimits	73.7	799
-matched/00a0f640_Wwise_FUN_00a0f640.cpp	10ffe631b421	00a0f640	Wwise_FUN_00a0f640	57.3	879
-matched/00a0f9b0_Wwise_FUN_00a0f9b0.cpp	ea07f4216a96	00a0f9b0	Wwise_FUN_00a0f9b0	83.6	1060
-matched/00a0fde0_Curve_ComputeSlopeParams.cpp	da595f0f078b	00a0fde0	Wwise::Curve_ComputeSlopeParams	79.9	1206
-matched/00a102a0_Wwise_FUN_00a102a0.cpp	3b28f135b7b4	00a102a0	Wwise::FUN_00a102a0	93.1	1313
+matched/00a0f320_Wwise_Curve_ComputeScrollLimits.cpp	4cd580e58744	00a0f320	Wwise::Curve_ComputeScrollLimits	100.0	799
+matched/00a0f640_Wwise_FUN_00a0f640.cpp	ce39c9de5faa	00a0f640	Wwise_FUN_00a0f640	100.0	879
+matched/00a0f9b0_Wwise_FUN_00a0f9b0.cpp	635b48324640	00a0f9b0	Wwise_FUN_00a0f9b0	100.0	1060
+matched/00a0fde0_Curve_ComputeSlopeParams.cpp	19f17397fcfb	00a0fde0	Wwise::Curve_ComputeSlopeParams	100.0	1206
+matched/00a102a0_Wwise_FUN_00a102a0.cpp	5dab55eff2cc	00a102a0	Wwise::FUN_00a102a0	100.0	1313
 matched/00a11240_Wwise_FUN_00a11240.cpp	68b1f2bf68ed	00a11240	Wwise_FUN_00a11240	100.0	120
-matched/00a115b0_Anim_ExpSmoothingUpdate.cpp	f24ce01a0043	00a115b0	Wwise::Anim_ExpSmoothingUpdate	86.4	1176
+matched/00a115b0_Anim_ExpSmoothingUpdate.cpp	23cc4d3d5157	00a115b0	Wwise::Anim_ExpSmoothingUpdate	100.0	1176
+matched/00a11a50_Wwise_FUN_00a11a50.cpp	df10053efe11	00a11a50	Wwise_FUN_00a11a50	100.0	1282
 matched/00a3cc20_hkWaveletSkeletalAnimation_vf03.cpp	0092977fca37	00a3cc20	hkWaveletSkeletalAnimation::vf03	100.0	1342
 matched/00a3d7a0_Havok_FUN_00a3d7a0.cpp	04704d617fc5	00a3d7a0	Havok::FUN_00a3d7a0	98.5	4500
 matched/00a41340_hkDeltaCompressedSkeletalAnimation_vf03.cpp	385947ccef40	00a41340	hkDeltaCompressedSkeletalAnimation::vf03	100.0	1382
@@ -34,6 +38,8 @@ matched/00a67200_Havok_FUN_00a67200.cpp	1022b4d11c5a	00a67200	Havok_FUN_00a67200
 matched/00a680b0_hkConvexVerticesShape_vf07.cpp	8e73e56177bd	00a680b0	hkConvexVerticesShape::vf07	100.0	619
 matched/00a6c610_hkBoxShape_vf07.cpp	ad3e25660382	00a6c610	hkBoxShape::vf07	100.0	1137
 matched/00a6dda0_MeshShape_vf07.cpp	8f8d886c3123	00a6dda0	Havok::MeshShape::vf07	100.0	371
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	a31b4f26f053	00a6ecb0	Havok::hk_00a6ecb0	29.6	6119
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	a31b4f26f053	00a6ecb0	Havok::hk_00a6ecb0	29.6	6119
 matched/00a77af0_Havok_hk_00a77af0.cpp	792c78088fee	00a77af0	Havok::hk_00a77af0	100.0	1072
 matched/00a78230_hkMultiSphereTriangleAgent_vf05.cpp	d32460bc6e11	00a78230	hkMultiSphereTriangleAgent::vf05	100.0	1122
 matched/00a79b40_Havok_hk_00a79b40.cpp	b0b3e5278297	00a79b40	Havok::hk_00a79b40	100.0	819
