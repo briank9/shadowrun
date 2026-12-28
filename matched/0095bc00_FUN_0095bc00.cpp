@@ -1,4 +1,4 @@
-// STATUS: 78.9% (PutLeg(solver) forceinline helper writes the hip/knee/ankle bones of each leg; symbol-count tuning with natural edits only: Resolve takes the handle (no hh copy), makeChildrenLocalSpace shares one loop counter and indexes m_boneFlags by the parent index directly, the f40 foot checks reuse the outer bool on, SetIdentity stores g_one/g_zero directly, no named out/n temporaries; Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score.
+// STATUS: 79.1% (setBroadcast reads the element through const hkReal& r = v(i); the first foot-placement flag is bool on = g_mode == 2 && ...; PutLeg(solver) forceinline helper writes the hip/knee/ankle bones of each leg; symbol-count tuning with natural edits only: Resolve takes the handle (no hh copy), makeChildrenLocalSpace shares one loop counter and indexes m_boneFlags by the parent index directly, the f40 foot checks reuse the outer bool on, SetIdentity stores g_one/g_zero directly, no named out/n temporaries; Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score.
 // Differs: x87/SSE register roles and slot choice follow the count of named locals in UpdateFootIk's scope (mod 32; diagnostic pads show it): with the old SetIdentity one/zero locals the same edits peak at 79.3% but need 3 fewer symbols; loop 2 'and [edx+eax]' / lea operand order (orig [eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
@@ -40,7 +40,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
-  __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+  __forceinline void setBroadcast(const hkVector4& v, int i) { const hkReal& r = v(i); x = r; y = r; z = r; w = r; }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { hkSimdReal r; r.m = (x * a.x) + (y * a.y) + (z * a.z); return r; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
@@ -351,8 +351,7 @@ void Biped::UpdateFootIk(Owner* owner)
       inA.m_standAscendingGain = cfg->f7c;
       inA.m_worldFromModel.Copy(rootXform);
       inA.m_raycast = m_raycast;
-      bool on;
-      if (g_mode == 2 && fcfc && !fcf0 && f804) on = true; else on = false;
+      bool on = g_mode == 2 && fcfc && !fcf0 && f804;
       inA.m_footPlacementOn = on;
       inB.m_onOffGain = cfg->f6c;
       inB.m_ascendingGain = cfg->f70;
