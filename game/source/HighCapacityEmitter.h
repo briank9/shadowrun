@@ -1,12 +1,12 @@
 // The base class of what makes the particles of a HighCapacityRenderer: simple particles, but many of them.
 #pragma once
 
+#include "HighCapacity.h"
 #include "Module.h"
 
 namespace PixelStorm
 {
-// The shapes that make the particles are not here yet: HighCapacityEmitterCube, Sphere, Bone, PointList, Ribbon and RibbonBone at
-// 0x006e07f0-0x006e5eef. They have two more virtual functions: 14 makes a particle, 15 works out the place of the emitter at a time.
+// The shapes that make the particles are in HighCapacityShapes.h.
 class __declspec(novtable) HighCapacityEmitter : public Module
 {
 public:
@@ -17,6 +17,12 @@ public:
     virtual ~HighCapacityEmitter();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Makes one particle. The object is the one that the effect belongs to.
+    virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
+                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               NodeReference<HighCapacityComponent> component) = 0;
+    // How far the particles get on each axis, for the ball around them.
+    virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer) = 0;
 
     static NodeClassData* s_class;                                     // 0x019421c8
 };

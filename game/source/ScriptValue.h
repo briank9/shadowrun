@@ -43,6 +43,8 @@ public:
     bool IsBlank() const { return m_text.IsBlank(); }
     ScriptValueKind GetKind(AI* owner);                                // 0x00587d40
     Adept::Receiver* GetObject(AI* owner);                             // 0x00588470
+    // 0 when the value stands for an object of another kind.
+    Adept::Receiver* GetObjectOfKind(AI* owner, ScriptValueKind kind);     // 0x005887e0
     Timer* GetTimer(AI* owner);                                        // 0x005879b0
     float GetNumber(AI* owner);                                        // 0x00587ab0
     void CollectCharacters(ObjectList<AI>& characters, Adept::Receiver* owner);     // 0x00587d60
@@ -67,4 +69,8 @@ namespace IO
 {
 Stream* ReadValue(Stream* stream, gaia::ScriptValue& value);           // 0x00586460
 Stream* WriteValue(Stream* stream, const gaia::ScriptValue& value);    // 0x00585c50
+// For the values that stand for a place, see GetTransform. ReadPlace clears the old value first. The names are ours; in the
+// original such values may have had a class of their own.
+Stream* ReadPlace(Stream* stream, gaia::ScriptValue& value);           // 0x005f5a00
+Stream* WritePlace(Stream* stream, const gaia::ScriptValue& value);    // 0x005f59e0
 }

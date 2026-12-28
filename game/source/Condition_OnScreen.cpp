@@ -45,7 +45,7 @@ void Condition_OnScreen::Load(IO::Stream* stream, const ClassKey& key, ErrorList
         IO::Read(stream, m_isOneEnough);
         IO::Read(stream, m_minimumTime);
         IO::Read(stream, m_needsClearView);
-        IO::Read(stream, m_viewer);
+        IO::ReadPlace(stream, m_viewer);
     }
 }
 
@@ -63,7 +63,7 @@ void Condition_OnScreen::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_isOneEnough);
         IO::Write(stream, m_minimumTime);
         IO::Write(stream, m_needsClearView);
-        IO::Write(stream, m_viewer);
+        IO::WritePlace(stream, m_viewer);
     }
 }
 

@@ -3,13 +3,25 @@
 
 #include "AIInterface.h"
 #include "Entity.h"
+#include "GameMath.h"
 #include "ObjectHandle.h"
 #include "ObjectList.h"
+#include "ResourceId.h"
 #include "SharedWString.h"
+#include <float.h>
 
 namespace gaia
 {
+class ScriptValue;
 class Squad;
+class State;
+
+// A place that no object can reach.
+inline const Vec3& GetNowhere()
+{
+    static const Vec3 nowhere(FLT_MAX, FLT_MAX, FLT_MAX);              // 0x01279cdc
+    return nowhere;
+}
 
 class AI : public Adept::AIInterface
 {
@@ -17,7 +29,7 @@ public:
     // Arguments and results of these are only filled in where the files here use them.
     virtual void IsActiveThisStep();                                   // 0x005c6db0
     virtual void Vf43();                                               // 0x005c6470
-    virtual void Vf44();                                               // 0x0059c390
+    virtual void Vf44(ResourceId line);                                // 0x0059c390  sr::srAI says the line of a dialogue
     virtual void Vf45();                                               // 0x0059c3b0
     virtual void Vf46();                                               // 0x0059c3c0
     virtual void Vf47();                                               // 0x0059c3d0
@@ -77,13 +89,31 @@ public:
     virtual void Vf7D();                                               // 0x0059c560
 
     ObjectList<AI>& GetMembers() { return m_members; }
+
+    // The AI stays with states of these classes, 0 sets it free again.
+    void ForceStates(const ClassData* lower, const ClassData* upper);  // 0x005c8700
+    void ForceStates(const SharedWString& lower, const SharedWString& upper);   // 0x005c9890
+    // Where a script has told the AI to go, and an object that goes with it.
+    void SetScriptPlace(const ScriptValue* target, const AI* object);  // 0x005c98f0
+    // INLINE: 008249a0 ?EndScriptOrders@AI@gaia@@QAEXXZ
+    void EndScriptOrders()
+    {
+        m_hasScriptTarget = false;
+        m_forcedLower = 0;
+        m_forcedUpper = 0;
+    }
     // Without the names of the groups it belongs to.
     const SharedWString& GetOwnName() const { return m_ownName; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279db4
 
 private:
-    char           m_unknown24[0x68];                                  // +0x24
+    char           m_unknown24[0x1c];                                  // +0x24
+    State*         m_forcedLower;                                      // +0x40
+    State*         m_forcedUpper;                                      // +0x44
+    char           m_unknown48[0x30];                                  // +0x48
+    bool           m_hasScriptTarget;                                  // +0x78
+    char           m_unknown79[0x13];                                  // +0x79
     ObjectList<AI> m_members;                                          // +0x8c
     char           m_unknown9C[0xd0];                                  // +0x9c
     SharedWString  m_ownName;                                          // +0x16c

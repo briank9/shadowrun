@@ -4,20 +4,7 @@
 #include "ElementalPrimitive.h"
 #include "SharedWString.h"
 #include "Stream.h"
-
-struct Vec2
-{
-    Vec2() {}
-    Vec2(float ax, float ay) : x(ax), y(ay) {}
-    // INLINE: 00566860 ?One@Vec2@@SAABU1@XZ
-    static const Vec2& One()
-    {
-        static const Vec2 one(g_one, g_one);                           // 0x01279b3c
-        return one;
-    }
-
-    float x, y;
-};
+#include "Vec2.h"
 
 namespace Elemental
 {

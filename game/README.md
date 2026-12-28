@@ -112,6 +112,50 @@
 | `source/DebrisEmitter.cpp` | 8 (PixelStorm: pieces that start at the points of a list) | all match; left out: the empty 0x006dd570 and 0x006dd8d0 (`StartParticle`, close) |
 | `source/Explosion.cpp` | 12 (PixelStorm: particles that start in a ball) | all match; left out: the empty 0x006df110 and 0x006df570 (`StartParticle`, close) |
 | `source/HighCapacityEmitter.cpp` | 6 (PixelStorm: base class of the emitters for many simple particles) | all match; left out: the empty 0x006e5f10 |
+| `source/ReflexesModel.cpp` | 10 (sr: settings of the enhanced reflexes) | all match; left out: the empty 0x007dd630 and the constructor 0x007dd850 |
+| `source/ResurrectionModel.cpp` | 10 (sr: settings of the magic Resurrection) | all match; left out: the empty 0x007de930 and a copy of IO::Read for a type of four bytes (0x007de960). |
+| `source/GhostModel.cpp` | 9 (sr: settings of the magic Smoke) | all match; left out: the empty 0x007df550. |
+| `source/VisionModel.cpp` | 13 (sr: settings of the enhanced vision) | all match; left out: the empty 0x007e0800. |
+| `source/SmartlinkModel.cpp` | 9 (sr: settings of the smartlink) | all match; left out: the empty 0x007e14a0. |
+| `source/GrappleModel.cpp` | 8 (sr: settings of the grappling hook) | all match; left out: the empty 0x007e2160. |
+| `source/TeleportModel.cpp` | 13 (sr: settings of the magic Teleport) | all match; left out: the empty 0x007e2cc0. |
+| `source/ForcePhenomenaModel.cpp` | 9 (sr: settings of an area that pushes) | all match; left out: the empty 0x007e4e30. |
+| `source/TransferPhenomenaModel.cpp` | 9 (sr: settings of an area that passes damage back) | all match; left out: the empty 0x007e57d0. |
+| `source/PhenomenaModel.cpp` | 9 (sr: settings of what all areas have in common) | all match; left out: the empty 0x007e5d30. |
+| `source/DeviceModel.cpp` | 9 (sr: settings of a device of the map) | all match; left out: the empty 0x007e6960. |
+| `source/ObjectModel.cpp` | 11 (sr: settings of anything that can be seen and touched; the names of the bones) | all match; left out: 0x007f41f0 (the number of a bone name; it does not match yet), the empty 0x007f4100, 0x007f4170 (the hash of a SharedString) and small functions that nobody calls (0x007f4650, 0x007f4680). |
+| `source/DebrisMeshModel.cpp` | 9 (sr: settings of a broken piece) | all match; left out: the empty 0x007f4f70 and 0x007f4fd0, which returns its argument. |
+| `source/StaticMeshModel.cpp` | 10 (sr: settings of a fixed piece of scenery) | all match; left out: the empty 0x007f51e0 and 0x007f5220, which returns its argument. |
+| `source/SimpleMeshModel.cpp` | 10 (sr: settings of a mesh) | all match; left out: the empty 0x007f5510 and 0x007f55b0, which returns its argument. |
+| `source/Action_BindingMenu.cpp` | 18 (script action `sr::Action_BindingMenu`: allows or forbids the selection wheel, with which a player chooses magic and tech), with the inline functions of its header | all match |
+| `source/Action_BuyMenu.cpp` | 18 (script action `sr::Action_BuyMenu`: opens or closes the buy screen of a player, or allows and forbids goods on it), with the inline functions of its header | all match |
+| `source/Action_Training.cpp` | 26 (script action `sr::Action_Training`: makes training bots behave in a given way or go to a place), with the inline functions of its header | all match |
+| `source/Action_Threat.cpp` | 16 (script action `sr::Action_Threat`: tells AI characters whom to fight and whom to leave alone), with the inline functions of its header | all match |
+| `source/Action_Tech.cpp` | 16 (script action `sr::Action_Tech`: switches a tech of a character on or off, or puts it on a quick slot), with the inline functions of its header | all match |
+| `source/Action_Magic.cpp` | 16 (script action `sr::Action_Magic`: makes a character use a magic or stop it, or puts it on a quick slot), with the inline functions of its header | all match; left out: 0x00826500 |
+| `source/Action_Vocalization.cpp` | 16 (script action `sr::Action_Vocalization`: makes a character say a line), with the inline functions of its header | all match |
+| `source/Action_File.cpp` | 20 (script action `sr::Action_File`: had to do with files. It does nothing in the finished game; its settings are still loaded and saved), with the inline functions of its header | all match |
+| `source/Action_Device.cpp` | 12 (script action `sr::Action_Device`: brings a device, such as a door or a lift, into one of its two end states), with the inline functions of its header | all match; left out: 0x0082c8b0 |
+| `source/Action_Control.cpp` | 18 (script action `sr::Action_Control`: allows or blocks one kind of action for the character of a player), with the inline functions of its header | all match |
+| `source/Condition_BindingMenu.cpp` | 15 (script condition `sr::Condition_BindingMenu`: the selection wheel of a player is open with a certain choice, or closed), with the inline functions of its header | all match |
+| `source/Condition_BuyMenu.cpp` | 15 (script condition `sr::Condition_BuyMenu`: the buy screen of a player is open on a certain page, or closed), with the inline functions of its header | all match |
+| `source/Condition_Sound.cpp` | 16 (script condition `sr::Condition_Sound`: a sound that a script has started is over), with the inline functions of its header | all match |
+| `source/Condition_GameType.cpp` | 10 (script condition `sr::Condition_GameType`: the present game is in a certain state, such as the time for buying), with the inline functions of its header | all match |
+| `source/Condition_Device.cpp` | 10 (script condition `sr::Condition_Device`: a device, such as a door or a lift, is in one of its two end states), with the inline functions of its header | all match |
+| `source/Condition_Player.cpp` | 16 (script condition `sr::Condition_Player`: something about the character of a player, so far only whether it is in the air), with the inline functions of its header | all match |
+| `source/Condition_Weapon.cpp` | 20 (script condition `sr::Condition_Weapon`: a player has a certain weapon), with the inline functions of its header | all match |
+| `source/Condition_Equipment.cpp` | 16 (script condition `sr::Condition_Equipment`: a player has a certain magic or tech, has it on a quick slot, or has used it), with the inline functions of its header | all match |
+| `source/Condition_Control.cpp` | 12 (script condition `sr::Condition_Control`: a player has used a certain control), with the inline functions of its header | all match |
+| `source/EffectRandom.cpp` | 4 (random numbers of the particle effects) | all match; left out: 0x006e60f0, the copy of `time` from the C library |
+| `source/HighCapacityEmitterCube.cpp` | 9 (PixelStorm: many simple particles that start in a box) | all match; left out: the empty 0x006e5370 and 0x006e5730 (`StartParticle`, 98.9%) |
+| `source/HighCapacityEmitterSphere.cpp` | 10 (PixelStorm: many simple particles that start between two balls) | all match; left out: the empty 0x006e4570 |
+| `source/HighCapacityEmitterPointList.cpp` | 9 (PixelStorm: many simple particles that start at the points of a list) | all match; left out: the empty 0x006e20b0 and 0x006e26f0 (`StartParticle`) |
+| `source/HighCapacityEmitterBone.cpp` | 9 (PixelStorm: many simple particles that start along bones) | all match; left out: the empty 0x006e2f40, 0x006e3750 (`StartParticle`), 0x006e3140, 0x006e3550 |
+| `source/HighCapacityEmitterRibbon.cpp` | 10 (PixelStorm: a ribbon behind the effect) | all match; left out: the empty 0x006e1af0 |
+| `source/HighCapacityEmitterRibbonBone.cpp` | 9 (PixelStorm: a ribbon between two joints) | all match; left out: the empty 0x006e0810, 0x006e0f20 (`StartParticle`) and seven small functions that it uses |
+| `source/Layer.cpp` | 8 (PixelStorm: base class of the layers of an effect) | all match; left out: the empty 0x006b9dd0 |
+| `source/BakedModule.cpp` | 11 (PixelStorm: base class of the layers that take a prepared resource) | all match; left out: the empty 0x006b9050 |
+| `source/HighCapacityRenderer.cpp` | 11 (PixelStorm: draws many simple particles) | all match; left out: the empty 0x006b5980 and copies of small header functions, 0x006b59e0, 0x006b59f0, 0x006b5d70 |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -427,6 +471,31 @@
 - `static const unsigned long kLowestTarget` with `Max(kLowestTarget, x)`: the number stands in the memory because the function takes references.
 - 0x00637540 also breaks when LiveApi.h gets new functions; new ones for one class go into the header of that class (UserStorage.h).
 - One table in the exe that two kinds use (the texts of NatType and ClientNatType): declare it once, and give the second kind only a function that reads it.
+- When a number that was just stored is read back from memory before the next division, the store went through a function that
+  returns a reference (`operator[]`): `values[0] = 1; values[1] = 6.5 / speed;` with plain members is folded by cl.
+- 7.8000002 is `6.5f * 1.2f`: odd constants can be products that cl has worked out. Four of them had the same factor here.
+- `v = Vec3(0, 0, 0)` and three single assignments give the same stores, but another order of the instructions around them
+  (0x007dfa10).
+- A static variable in an `inline` function has a guard of its own (`test [guard], al`). In a `static` function cl keeps the guard
+  in a register from one use to the next.
+- A local variable that is declared at the start of Load, although it is only used in one `if`, moves the stack place of the
+  ClassKey copy (0x007e5a40, 0x007e5d60, 0x007e5510). When only that one offset differs, move the declaration.
+- In a constructor of a small struct the order of the members decides the registers: `max` before `min` in 0x007e6270.
+- A small inline function `NewNumber()` that takes the next number and returns it does what the trick `J_(n++)` did (0x007f41f0,
+  from 40 % to 89 %).
+- The UnregisterClass of sr::Object::Model (0x007f4180) does more than the others: it also frees the bone names.
+- The scripts' actions and conditions of `sr` have the form of those of `gaia`. A generator (matched/scratch/game_sr_b/gen.py with specs.py) wrote the 19 files; 16 of them matched without a change to their own code.
+- Starting values: when `Create` stores all members after the vptr in the order of the class, all of them are in the init list, also when the constructor itself shows the zeros before the vptr and another number after it.
+- A test for a range (`x >= 10 && x <= 19`) becomes `lea/cmp/ja` only when `x` is a local variable; with the member itself cl writes two compares.
+- `if (x) m = f(x) == n; else m = g(x) == n;`: write the store in each branch, cl joins the ends itself.
+- **A store that does not move although nothing holds it: give the member a class with an operator= for the number.** `HighCapacityEmitterRibbon::StartParticle` has a volatile cast on `age = 0` in matched/. The member is a colour of four bytes; as `struct ParticleColor { operator=(unsigned) }` it matches without volatile.
+- **A small vector class without a copy constructor** (EffectVelocity) gives another order of operands than Vec3, and cl copies it as a block. Try it for products that are only used once.
+- **A named reference that is used** (`const Matrix4x3& matrix = *place;`, then only `matrix`) turned the last operands of `HighCapacityEmitterSphere::StartParticle`. An unused one does the same, but is a filler.
+- `__forceinline` on the small random function: cl stops putting it in after some calls, the exe does not.
+- Arguments are worked out from right to left: a small inline function `ReadNames(stream, first[i], second[i])` gives the order "second, then first" of the exe.
+- A class whose destructor writes the vtable is not `novtable`, also when it is only a base class (Layer, BakedModule). Module, Emitter and HighCapacityEmitter are.
+- The size of the class (Create) and the last argument but one of NodeClassData (the newest version: 2 for {0, 1, 2}, 9 for ten versions) belong to the check.
+- **Compare names across all files, not only the ones just checked.** The bytes of `Layer` matched with SharedString, too; only the callee 0x00490460 (the SharedWString version of ReadValue) showed that the name is a SharedWString.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

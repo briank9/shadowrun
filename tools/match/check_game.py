@@ -48,6 +48,17 @@ def inline_version(t):
         out.append(l); prev = l
     return ''.join(out + ['\n'] + more)
 
+OFF = re.compile(r'^\s*#\s*pragma\s+optimize\s*\(\s*""\s*,\s*off\s*\).*$', re.M)
+def inline_versions(flat):
+    """One second compile for normal files, two for a file that switches the optimization off up to its end: the INLINE lines in front of
+    the switch are compared in a compile without it, the ones behind it in a compile with it. Every line is compared exactly once."""
+    m = OFF.search(flat)
+    if not m: return [('inline_', inline_version(flat))]
+    if len(re.findall(r'^\s*#\s*pragma\s+optimize', flat, re.M)) != 1: sys.exit('#pragma optimize: only one switch, "off" up to the end of the file, is supported')
+    front, back = flat[:m.start()], flat[m.end():]
+    parts = [('inline_', front + back.replace('// INLINE:', '// I:')), ('unoptimized_', front.replace('// INLINE:', '// I:') + m.group(0) + back)]
+    return [(name, inline_version(t)) for name, t in parts if '// INLINE:' in t]
+
 def constants(t):
     """Numbers and texts that the code reads from data: a byte compare cannot see them, constcheck.py can."""
     p = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'constcheck.py'), t], capture_output=True, text=True)
@@ -64,8 +75,9 @@ def main():
             t = keep or os.path.join(d, os.path.basename(f)); flat = flatten(os.path.abspath(f), set()); open(t, 'w').write(flat)
             r = check(t, quiet=True); c = constants(t)
             if '// INLINE:' in flat:
-                t = os.path.join(d, 'inline_' + os.path.basename(f)); open(t, 'w').write(inline_version(flat))
-                r += check(t, quiet=True); c += constants(t)
+                for name, text in inline_versions(flat):
+                    t = os.path.join(d, name + os.path.basename(f)); open(t, 'w').write(text)
+                    r += check(t, quiet=True); c += constants(t)
         for va in elsewhere(flat): print(f'SKIP  {va}  not used in {os.path.basename(f)}, must match in another file')
         return r, c
     if keep and len(files) != 1: sys.exit('--keep needs exactly one file')

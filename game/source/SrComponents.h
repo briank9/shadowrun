@@ -3,6 +3,7 @@
 #pragma once
 
 #include "AdeptClassData.h"
+#include "SrClassGroup.h"
 
 namespace IO { class Stream; }
 namespace Adept { class ComponentModel; }
@@ -118,7 +119,4 @@ public:
 
     static Adept::ComponentClassData* s_class;                         // 0x01959cf4
 };
-
-// The number of the group of all classes of Shadowrun itself.
-enum { kClassGroupShadowrun = 17 };
 }

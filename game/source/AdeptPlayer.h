@@ -62,6 +62,9 @@ public:
     // INLINE: 0050e920 ?GetAI@Player@Adept@@QBEABV?$ObjectHandle@VAIInterface@Adept@@@@XZ
     const ObjectHandle<AIInterface>& GetAI() const { return m_ai; }
 
+    // The character that he plays.
+    const ObjectHandle<Entity>& GetCharacter() const { return m_character; }
+
     // The name "camera" is a guess. It comes from the only caller, which sets up the views of the split screen.
     void SetCamera(const Node* camera);
     void AddCamera(const Node* camera);

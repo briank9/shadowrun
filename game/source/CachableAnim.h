@@ -47,6 +47,3 @@ private:
     IO::Resource*            m_resource;                               // +0x1d8  the clips point into its data
 };
 }
-
-// Takes a resource from the cache, or loads it at once.
-IO::Cachable* LoadResourceNow(const ResourceId& id, ErrorList* errors);   // 0x0049d0f0

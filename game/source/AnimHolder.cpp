@@ -449,7 +449,7 @@ void AnimHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries*
     if (m_animationId != g_noResource)
     {
         ErrorList errors;
-        FasaAnim::CachableAnim* animation = (FasaAnim::CachableAnim*)LoadResourceNow(m_animationId, &errors);
+        FasaAnim::CachableAnim* animation = (FasaAnim::CachableAnim*)IO::GetCachable(m_animationId, &errors);
         if (!errors.HasErrors())
         {
             m_player->Bind(animation, rigs, bodyEntries, partEntries);

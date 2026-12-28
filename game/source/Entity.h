@@ -67,7 +67,7 @@ public:
     virtual void DistanceTo();                                         // 0x0052a320
     virtual void DistanceSquaredTo();                                  // 0x0052a4a0
     virtual float Vf36(int unknown);                                   // 0x0052bde0
-    virtual void SetState(int state);                                  // 0x00529390
+    virtual int  SetState(int state, int unknown);                     // 0x00529390
     virtual void NotifyWorldIfAwaited();                               // 0x0052a010
     virtual void Vf39();                                               // 0x00529450
     virtual bool Vf3A();                                               // 0x0052a620
@@ -109,6 +109,8 @@ public:
     // Writes what Load reads, for an object that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
 
+    int GetState() const { return m_state; }
+
     static EntityClassData* s_class;                                   // 0x01279618
 
 protected:
@@ -129,7 +131,9 @@ protected:
     ObjectHandle<RootJointElement> m_element;                          // +0x60  what is drawn
 
 private:
-    int                            m_unknown64[7];                     // +0x64
+    int                            m_unknown64[5];                     // +0x64
+    int                            m_state;                            // +0x78
+    int                            m_lastState;                        // +0x7c
     TeamId                         m_team;                             // +0x80
     ObjectHandle<gaia::AI>         m_ai;                               // +0x84  the AI of a character
 };
