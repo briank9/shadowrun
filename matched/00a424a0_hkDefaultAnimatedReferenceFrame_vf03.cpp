@@ -1,4 +1,4 @@
-// STATUS: 81.8% all calls, the loop shape and every stack slot identical; left: x87 operand order of the cross product and of w * w in the loops > 0 arm
+// STATUS: 82.1% all calls, the loop shape and every stack slot identical; left: x87 operand order of the cross product and of w * w in the loops > 0 arm
 // COMPILER: RTM
 // NOTE: the three -0.5 words and end.rotation z/w are held in locals across the loop, and the QsTransform
 //       multiply is written out for the two arms with shared temps, to get the original loop shape
@@ -101,12 +101,12 @@ __forceinline void rotP(hkVector4& ret, hkVector4& out, const hkQuaternion& quat
   hkVector4 q2minus1; { const double W = qw; q2minus1.set(minusHalf.x + W * W, minusHalf.y + W * W, minusHalf.z + W * W, minusHalf.w + W * W); }
   ret.setMul4( direction, q2minus1 );
   imagDotDir = quat.m_vec(0) * direction(0) + quat.m_vec(1) * direction(1) + qz * direction(2);
-  { hkReal r = imagDotDir; ret.x += r * quat.m_vec.x; ret.y += r * quat.m_vec.y; ret.z += r * qz; ret.w += r * quat.m_vec.w; }
+  { hkReal r = imagDotDir; ret.x += r * quat.m_vec.x; ret.y += r * quat.m_vec.y; ret.z += r * qz; ret.w += r * qw; }
   hkVector4 cr; {
 #define v1 quat.m_vec
 #define v2 direction
 
-    const hkReal nx = v1(1)*v2(2) - qz*v2(1); const hkReal ny = qz*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); cr.set(nx, ny, nz, 0.0f); }
+    const hkReal nx = v1(1)*v2(2) - qz*v2(1); cr.y = qz*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); cr.x = nx; cr.z = nz; cr.w = 0.0f; }
   ret.x += cr.x * qw; ret.y += cr.y * qw; ret.z += cr.z * qw; ret.w += cr.w * qw;   out.setAdd4( ret, ret );
 }
 __forceinline void mul_p(hkVector4& ret, hkQsTransform& o, const hkQsTransform& t1, const hkQsTransform& t2, int m0, int m1, int m2, double qz, double qw)

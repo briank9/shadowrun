@@ -1,4 +1,4 @@
-// STATUS: 97.4% hkSolverBuildJacobianFromAtoms: all 27 atom cases checked against the assembly; 156 rows off in the masked instruction diff (80 real ones), 483 of 4,050 in check.py; left: x87 operand order in c18 c19 c20, case 12 offset registers, case 17 cl/dl, case 18 movsx/edx order
+// STATUS: 97.4% hkSolverBuildJacobianFromAtoms: all 27 atom cases checked against the assembly; 154 rows off in the masked instruction diff (80 real ones), 483 of 4,050 in check.py; left: x87 operand order in c18 c19 c20, case 12 offset registers, case 17 cl/dl, case 18 movsx/edx order
 // NAME: hkSolverBuildJacobianFromAtoms
 // DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
 // NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
@@ -677,8 +677,9 @@ again:
             int o2 = g_nextOfs[f + 2];
             const hkVector4* p1 = (const hkVector4*)((const char*)&localB + o1);
             const hkVector4* p2 = (const hkVector4*)((const char*)&localB + o2);
+            const hkVector4& axisA = localA.col[f];
             Info3 info;
-            info.a = localA.col[f];
+            info.a = axisA;
             info.c = *p1;
             info.b = *p2;
             BuildAngular(info, in, *out);
