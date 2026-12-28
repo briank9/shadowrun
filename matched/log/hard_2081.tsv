@@ -1,0 +1,1 @@
+0060cd10	100.0	300	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT	MATCH: improved from 99.8%, no filler: the two __rdtsc() calls and the shared volatile replaced by the approved Havok timer assembly with its own ticks local per timer
