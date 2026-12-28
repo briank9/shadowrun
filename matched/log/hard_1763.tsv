@@ -1,0 +1,1 @@
+00b87a87	100.0	600	65	SP1 /O1 /Oy- /Gy	MATCH: improved from 88.3%: no filler, barrier and copies gone; the map functions stand in the file with their real bodies, so cl keeps obj and old in registers although their addresses go to Add; lock guard class
