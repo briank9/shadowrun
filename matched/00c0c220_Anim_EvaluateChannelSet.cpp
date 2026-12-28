@@ -1,5 +1,5 @@
-// STATUS: 23.8% no filler, frame 0xcb4 as orig; sink rows 1302 -> 1053 (insn 78.9%), insndiff rows 2768 -> 1431. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; scalar setMul4 without an inner copy; case 15 reads the next type before the advance.
-// left: pair2 sits after pair1 instead of after case 15; about 490 swapped x87 operand pairs (count includes the misplaced block); cmp [esp+N] where orig has cmp byte [eax] on the type; case 6 loop alignment.
+// STATUS: 24.3% no filler, frame 0xcb4 as orig; wrong rows by schema case 932 -> 801. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; the angular sums are ta.add4(tb); mul4(scalar) has an inner copy; case 15 reads the next type before the advance.
+// left: pair2 sits after pair1 instead of after case 15 (moves the slots of case 15 and pair2); swapped x87 operand pairs; cmp [esp+N] where orig has cmp byte [eax] on the type; case 6 loop alignment.
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 // FLAGS: /O2 /Gy
@@ -17,7 +17,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
   __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void mul4(hkSimdReal rs) { x *= rs; y *= rs; z *= rs; w *= rs; }
+  __forceinline void mul4(hkSimdReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { x = rs * a.x; y = rs * a.y; z = rs * a.z; w = rs * a.w; }
   __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { x = rs * a.x; y = rs * a.y; z = rs * a.z; }
   __forceinline void mul3clobberW(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
@@ -119,18 +119,18 @@ static __forceinline hkReal getRelVel(const Jac& j, const Acc* a, const Acc* b)
     hkVector4 ta; ta.setMul4(a->m_ang, j.angA);
     hkVector4 tb; tb.setMul4(b->m_ang, j.angB);
     d.mul4(jl);
-    ta.setAdd4(tb, ta);
+    ta.add4(tb);
     ta.add4(d);
     return j.lin.w - hkReal(ta.horizontalAdd3());
 }
 static __forceinline hkReal getRelVelP(const JacP& j, const Acc* a, const Acc* b)
 {
-    hkVector4 t1; t1.setMul4(j.linA, a->m_lin);
-    hkVector4 t2; t2.setMul4(j.linB, b->m_lin);
+    hkVector4 t1; t1.setMul4(a->m_lin, j.linA);
+    hkVector4 t2; t2.setMul4(b->m_lin, j.linB);
     hkVector4 ta; ta.setMul4(a->m_ang, j.angA);
     hkVector4 tb; tb.setMul4(b->m_ang, j.angB);
     hkVector4 d; d.setSub4(t1, t2);
-    ta.setAdd4(tb, ta);
+    ta.add4(tb);
     ta.add4(d);
     return j.linA.w - hkReal(ta.horizontalAdd3());
 }
@@ -138,7 +138,7 @@ static __forceinline hkReal getRelVelA(const JacA& j, const Acc* a, const Acc* b
 {
     hkVector4 ta; ta.setMul4(a->m_ang, j.angA);
     hkVector4 tb; tb.setMul4(b->m_ang, j.angB);
-    ta.setAdd4(tb, ta);
+    ta.add4(tb);
     return j.angB.w - hkReal(ta.horizontalAdd3());
 }
 static __forceinline void applyImpulse(float s, const Jac& j, Acc* ba, Acc* bb, float& acc)
@@ -171,7 +171,7 @@ static __forceinline void applyImpulseA(float s, const JacA& j, Acc* ba, Acc* bb
 }
 static __forceinline void velocity(const Jac& j, const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out)
 {
-    const hkVector4& jl = j.lin; hkVector4 d; d.setSub4(linA, linB); hkVector4 ta; ta.setMul4(j.angA, vA); hkVector4 tb; tb.setMul4(j.angB, vB); d.mul4(jl); ta.setAdd4(tb, ta); out.setAdd4(d, ta);
+    const hkVector4& jl = j.lin; hkVector4 d; d.setSub4(linA, linB); hkVector4 ta; ta.setMul4(j.angA, vA); hkVector4 tb; tb.setMul4(j.angB, vB); d.mul4(jl); ta.add4(tb); out.setAdd4(d, ta);
 }
 static __forceinline void velocityA(const JacA& j, const hkVector4& vA, const hkVector4& vB, hkVector4& out)
 {
@@ -348,7 +348,8 @@ L_top:
             {
             do {
                 const AngFriction* f = (const AngFriction*)schemas;
-                hkReal imp = getRelVelA(f->j, mA, mB) * f->j.angA.w;
+                hkReal r = getRelVelA(f->j, mA, mB);
+                hkReal imp = r * f->j.angA.w;
                 hkReal a = hkFabs(imp);
                 if (a > f->m_max) {
                     hkReal s = f->m_max / a;
@@ -411,7 +412,8 @@ L_top:
             {
             do {
                 const JacA* j = (const JacA*)schemas;
-                hkReal imp = getRelVelA(*j, mA, mB) * j->angA.w;
+                hkReal r = getRelVelA(*j, mA, mB);
+                hkReal imp = r * j->angA.w;
                 applyImpulseA(imp, *j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
                 SchemaTypeEnum next = Schema_GetType(schemas + 0x20); schemas += 0x20; if (next != SchemaType(11)) break;
@@ -422,7 +424,8 @@ L_top:
             {
             do {
                 const Jac* j = (const Jac*)schemas;
-                hkReal imp = getRelVel(*j, mA, mB) * j->angA.w;
+                hkReal r = getRelVel(*j, mA, mB);
+                hkReal imp = r * j->angA.w;
                 applyImpulse(imp, *j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
                 SchemaTypeEnum next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(5)) break;
@@ -504,7 +507,8 @@ L_top:
             break;
         case 10: {
             const JacP* j = (const JacP*)schemas;
-            hkReal imp = getRelVelP(*j, mA, mB) * j->angA.w;
+            hkReal r = getRelVelP(*j, mA, mB);
+            hkReal imp = r * j->angA.w;
             applyImpulseP(imp, *j, mA, mB, tmp[0]);
             tmp += 1;
             schemas += 0x40;
