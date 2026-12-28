@@ -1,0 +1,1 @@
+005913a0	100.0	900	215	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 88.2%: no filler; same array template as 00511a30, the element has an empty operator=, so the copy loop disappears after the registers are given out

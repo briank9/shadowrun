@@ -1,28 +1,34 @@
-// STATUS: 75.3% (left: the constants 1 and 0xff are in each other's registers, ebx and edi)
-// NOTE: Tn(x) = x ? x : x is a no-code knob: with KEEP_USE(x) it keeps ebx saved over the whole function.
+// STATUS: MATCH
+// DOES: [UI] A mouse button goes down on a repeating control: marks the event as handled, takes the mouse, starts timer 1 with 500 ms and presses the control once.
 // FLAGS: /O1 /Gy
-// FUNCTION: 00ba2151
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-template<class X> __forceinline X Tn(X x) { return x ? x : x; }
-struct FadeParam { char pad_0[8]; int flag; int pad_c; int* cond; };
-int* __stdcall Table_GetEntryOrDefault(int id);
-void __stdcall Xui_ReplaceCachedString(int h);
-void __stdcall Timer_GetTickLocked(int h, int a, int b);
-void __stdcall Xui_ReadValueOrZero2(int h, int id);
+struct XUIMessageMouse { int button; };
+struct XUIMessage { int cbSize, dwMessage, bHandled, cbData; XUIMessageMouse* pvData; };
+int* __stdcall Table_GetEntryOrDefault(unsigned char user);
+int __stdcall Xui_ReplaceCachedString(int h);
+long __stdcall Timer_GetTickLocked(int h, int id, int ms);
+int __stdcall Xui_ReadValueOrZero2(int h, unsigned char user);
 
 struct FadeObj {
   int h;
-  int pad_4;
+  int field_4;
   int enabled;
-  int f_c;
-  int f_10;
-  int Timer_StartTimedFade(FadeParam* p);
+  int active;
+  int pending;
+  long Timer_StartTimedFade(XUIMessage* msg);
 };
 
-int FadeObj::Timer_StartTimedFade(FadeParam* p) {
-  int id; p->flag = 1;
-  if (enabled != 0) { id = 0xff; KEEP_USE(this) if (*Table_GetEntryOrDefault(id) == 0 && *p->cond == 1) { f_c = 1; Xui_ReplaceCachedString(h); f_10 = 0; Timer_GetTickLocked(h, 1, 500); Xui_ReadValueOrZero2(h, id); } }
-  return Tn(id) & 0;
+// FUNCTION: 00ba2151
+long FadeObj::Timer_StartTimedFade(XUIMessage* msg) {
+  msg->bHandled = 1;
+  if (enabled) {
+    if (*Table_GetEntryOrDefault(0xff) == 0 && msg->pvData->button == 1) {
+      active = 1;
+      Xui_ReplaceCachedString(h);
+      pending = 0;
+      Timer_GetTickLocked(h, 1, 500);
+      Xui_ReadValueOrZero2(h, 0xff);
+      return 0;
+    }
+  }
+  return 0;
 }
