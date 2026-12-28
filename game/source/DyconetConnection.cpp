@@ -32,12 +32,14 @@ void* DyconetConnection::CreateSecondDataPipe()
     return pipe;
 }
 
+// Sets the match information that others get as the answer to a connection test (listener at 0x10fc8e0).
 // FUNCTION: 0063d070 ?SetTestData@DyconetConnection@Netlib@@QAEXPBVBitstream@2@@Z
 void DyconetConnection::SetTestData(const Bitstream* data)
 {
     m_session->SetTestData(data);
 }
 
+// Destroys a network connection with its state and two channels.
 // FUNCTION: 0063d080 ??1DyconetConnection@Netlib@@UAE@XZ
 // INLINE: 00640c40 ??_GDyconetConnection@Netlib@@UAEPAXI@Z
 DyconetConnection::~DyconetConnection()
@@ -139,6 +141,7 @@ DyconetHiveState* DyconetConnection::GetHiveState() const
     return m_hive->GetState();
 }
 
+// Lets a session use as much bandwidth as it wants.
 // FUNCTION: 0063d4a0 ?SetBandwidthUnlimited@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::SetBandwidthUnlimited()
 {
@@ -146,6 +149,7 @@ void DyconetConnection::SetBandwidthUnlimited()
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: Bandwidth control set to be unlimited", m_name.GetText()))
 }
 
+// Lets a session adapt its bandwidth to the connection.
 // FUNCTION: 0063d570 ?SetBandwidthDynamic@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::SetBandwidthDynamic()
 {
@@ -170,6 +174,7 @@ unsigned DyconetConnection::GetNumOtherClients() const
     return numClients;
 }
 
+// Starts the search for the best bandwidth of the host with the rate known from earlier matches.
 // FUNCTION: 0063d750 ?StartBandwidthControl@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::StartBandwidthControl()
 {
@@ -207,6 +212,7 @@ DyconetHiveState::UserMap& DyconetConnection::GetUsers() const
     return m_hive->GetState()->GetUsers();
 }
 
+// Takes over from the host to which players this machine sends voice chat.
 // FUNCTION: 0063d960 ?HandleSetVoiceDestinations@DyconetConnection@Netlib@@QAEXAAVSetVoiceDestinationsMessage@2@@Z
 void DyconetConnection::HandleSetVoiceDestinations(SetVoiceDestinationsMessage& message)
 {
@@ -225,12 +231,14 @@ void DyconetConnection::ClearDisconnectReason()
     m_disconnectReason.Clear();
 }
 
+// Builds the name of a session for the log, such as "DYC#game#..." or "DYC#party#...".
 // FUNCTION: 00640c70 ?BuildName@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::BuildName()
 {
     Format(m_name, "DYC#%s#%s", m_trunk->GetKindText(), GetMachineName().GetText());
 }
 
+// Brings the clock of this machine closer to that of the host, slowly or at once when it is far off.
 // FUNCTION: 00640cb0 ?AdjustClock@DyconetConnection@Netlib@@QAEXH@Z
 void DyconetConnection::AdjustClock(int milliseconds)
 {
@@ -266,6 +274,7 @@ void DyconetConnection::AdjustClock(int milliseconds)
         GetTargetClockSkew(), GetLastClockSkew()))
 }
 
+// Reacts to the answer of the host to the wish to leave: disconnects or tries again later.
 // FUNCTION: 00641070 ?HandleLeaveResponse@DyconetConnection@Netlib@@QAEXAAVDyconetLeaveResponseMessage@2@@Z
 void DyconetConnection::HandleLeaveResponse(DyconetLeaveResponseMessage& message)
 {
@@ -297,6 +306,7 @@ void DyconetConnection::HandleLeaveResponse(DyconetLeaveResponseMessage& message
         NETLIB_LOG(3, "dyconet:status", (source, "%s: ignoring leave response, connection identifier does not match", m_name.GetText()))
 }
 
+// Returns the LIVE user noted in the session of a connection and whether there is one.
 // FUNCTION: 006414d0 ?GetLastPlayer@DyconetConnection@Netlib@@QBE_NPAVUserIdentifier@2@PA_N@Z
 bool DyconetConnection::GetLastPlayer(UserIdentifier* user, bool* wasAdded) const
 {
@@ -312,6 +322,7 @@ bool DyconetConnection::GetLastPlayer(UserIdentifier* user, bool* wasAdded) cons
     return isNew;
 }
 
+// Leaves the session when the host has thrown this player out.
 // FUNCTION: 00641530 ?HandleBoot@DyconetConnection@Netlib@@QAEXAAVDyconetBootMessage@2@@Z
 void DyconetConnection::HandleBoot(DyconetBootMessage& message)
 {
@@ -337,6 +348,7 @@ void DyconetConnection::HandleBoot(DyconetBootMessage& message)
         NETLIB_LOG(2, "dyconet:status", (source, "someone is booting us but we are not connected ... ignoring"))
 }
 
+// Answers the question of another machine for the clock time of the host.
 // FUNCTION: 00641860 ?HandleTimeSyncRequest@DyconetConnection@Netlib@@QAEXAAVDyconetTimeSyncRequestMessage@2@@Z
 void DyconetConnection::HandleTimeSyncRequest(DyconetTimeSyncRequestMessage& message)
 {
@@ -347,6 +359,7 @@ void DyconetConnection::HandleTimeSyncRequest(DyconetTimeSyncRequestMessage& mes
     }
 }
 
+// Creates the record of a machine in the session (0xb28 bytes).
 // FUNCTION: 006418d0 ?CreateClient@DyconetConnection@Netlib@@UAEPAVDyconetClient@2@ABVDyconetConnectionIdentifier@2@ABVDyconetConnectionIndex@2@ABW4JoinKind@2@ABVString@2@ABVNetworkTrunkPortAddress@2@_N5@Z
 DyconetClient* DyconetConnection::CreateClient(const DyconetConnectionIdentifier& identifier, const DyconetConnectionIndex& index,
     const JoinKind& joinKind, const String& name, const NetworkTrunkPortAddress& address, bool isAuthority, bool isLocal)
@@ -354,6 +367,7 @@ DyconetClient* DyconetConnection::CreateClient(const DyconetConnectionIdentifier
     return new DyconetClient(this, identifier, index, joinKind, name, address, isAuthority, isLocal, 0, 0);
 }
 
+// Tells LIVE about a user who joined: as a local player if it is one of this machine, else as a remote player.
 // FUNCTION: 00641980 ?OnUserAdded@DyconetConnection@Netlib@@UAEXPAVUser@2@@Z
 void DyconetConnection::OnUserAdded(User* user)
 {
@@ -363,6 +377,7 @@ void DyconetConnection::OnUserAdded(User* user)
         m_session->AddRemotePlayer(user->m_identifier);
 }
 
+// Takes a player who has left out of the LIVE session.
 // FUNCTION: 006419d0 ?OnUserRemoved@DyconetConnection@Netlib@@UAEXPAVUser@2@@Z
 void DyconetConnection::OnUserRemoved(User* user)
 {
@@ -414,6 +429,7 @@ DyconetHiveState::ClientMap& DyconetConnection::GetClients() const
     return m_hive->GetState()->GetClients();
 }
 
+// The host checks whether a machine may make a change about the machines in the session.
 // FUNCTION: 00641a90 ?AuthorizeTransaction@DyconetConnection@Netlib@@QBE_NABVDyconetConnectionTransaction@2@@Z
 bool DyconetConnection::AuthorizeTransaction(const DyconetConnectionTransaction& transaction) const
 {
@@ -431,6 +447,7 @@ bool DyconetConnection::AuthorizeTransaction(const DyconetConnectionTransaction&
     return isAllowed;
 }
 
+// The host checks whether a machine may change its own connection state and whether anything is new.
 // FUNCTION: 00641b30 ?AuthorizeTransaction@DyconetConnection@Netlib@@QBE_NABVDyconetClientTransaction@2@@Z
 bool DyconetConnection::AuthorizeTransaction(const DyconetClientTransaction& transaction) const
 {
@@ -467,6 +484,7 @@ bool DyconetConnection::AuthorizeTransaction(const DyconetClientTransaction& tra
     return isAllowed;
 }
 
+// Ends the connection to a session for a given reason.
 // FUNCTION: 00641e50 ?Disconnect@DyconetConnection@Netlib@@UAEXUDisconnectReason@2@@Z
 void DyconetConnection::Disconnect(DisconnectReason reason)
 {
@@ -507,6 +525,7 @@ void DyconetConnection::Leave(const DisconnectReason& reason)
     m_leaveReason = reason;
 }
 
+// Changes how the bandwidth is recovering and logs the reason.
 // FUNCTION: 00642190 ?SetRecoveryState@DyconetConnection@Netlib@@QAEXURecoveryState@2@URecoveryReason@2@@Z
 void DyconetConnection::SetRecoveryState(RecoveryState state, RecoveryReason reason)
 {
@@ -521,6 +540,7 @@ void DyconetConnection::SetRecoveryState(RecoveryState state, RecoveryReason rea
     }
 }
 
+// Stops the search for the best bandwidth of the host.
 // FUNCTION: 006422c0 ?StopBandwidthControl@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::StopBandwidthControl()
 {
@@ -547,6 +567,7 @@ void DyconetConnection::HandleTransferAuthorityRequest(TransferAuthorityRequestM
     NETLIB_LOG(1, "migration", (source, "%s: we are the target for the migration, waiting for game session migration", GetName()))
 }
 
+// Takes over the news that another machine is the host now.
 // FUNCTION: 00642670 ?HandleChangeAuthority@DyconetConnection@Netlib@@QAEXAAVChangeAuthorityMessage@2@@Z
 void DyconetConnection::HandleChangeAuthority(ChangeAuthorityMessage& message)
 {
@@ -584,6 +605,7 @@ void DyconetConnection::HandleChangeAuthority(ChangeAuthorityMessage& message)
     NETLIB_LOG(1, "migration", (source, "%s: waiting for game session migration", m_name.GetText()))
 }
 
+// Leaves the session when the host asks for it.
 // FUNCTION: 006429e0 ?HandleRequestLeave@DyconetConnection@Netlib@@QAEXAAVRequestLeaveMessage@2@@Z
 void DyconetConnection::HandleRequestLeave(RequestLeaveMessage& message)
 {
@@ -598,6 +620,7 @@ void DyconetConnection::HandleRequestLeave(RequestLeaveMessage& message)
         message.GetPipe()->GetClient()->GetText()))
 }
 
+// Notes the answer of a player about the move to a new host.
 // FUNCTION: 00642b90 ?HandleClientMigrationResponse@DyconetConnection@Netlib@@QAEXAAVClientMigrationResponse@2@@Z
 void DyconetConnection::HandleClientMigrationResponse(ClientMigrationResponse& message)
 {
@@ -610,6 +633,7 @@ void DyconetConnection::HandleClientMigrationResponse(ClientMigrationResponse& m
     }
 }
 
+// Creates a connection to a game or party session.
 // FUNCTION: 00647900 ??0DyconetConnection@Netlib@@QAE@_N0@Z
 DyconetConnection::DyconetConnection(bool unknownA90, bool unknownA91) : m_localUser(LocalUserIndex::kNobody)
 {
@@ -626,6 +650,7 @@ DyconetConnection::DyconetConnection(bool unknownA90, bool unknownA91) : m_local
     m_needsVoiceUpdate = true;
 }
 
+// Prepares a connection for creating or joining a session and clears its counters.
 // FUNCTION: 00647cb0 ?Initialize@DyconetConnection@Netlib@@UAEXABULocalUserIndex@2@ABUSessionKind@2@ABUMatchType@2@PAVDataPipeFactory@2@H@Z
 void DyconetConnection::Initialize(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType,
     DataPipeFactory* dataPipes, int trunk)
@@ -659,6 +684,7 @@ void DyconetConnection::Initialize(const LocalUserIndex& user, const SessionKind
     m_isLeaving = false;
 }
 
+// Creates a new session with this machine as its host.
 // FUNCTION: 00647e70 ?Create@DyconetConnection@Netlib@@QAEXABULocalUserIndex@2@ABUSessionKind@2@ABUMatchType@2@PAVDataPipeFactory@2@HVKeyPair@2@@Z
 void DyconetConnection::Create(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType,
     DataPipeFactory* dataPipes, int trunk, KeyPair keys)
@@ -686,6 +712,8 @@ void DyconetConnection::Create(const LocalUserIndex& user, const SessionKind& ki
     NETLIB_LOG(1, "dyconet:status", (source, "%s: dyconet created", m_name.GetText()))
 }
 
+// Starts joining a session: drops an old connection, stores the host address and identity, resets the counters and builds the "DYC#"
+// name.
 // FUNCTION: 00648240 ?Join@DyconetConnection@Netlib@@UAEXABULocalUserIndex@2@ABUSessionKind@2@ABUMatchType@2@PAVDataPipeFactory@2@HABVNetworkTrunkPortAddress@2@AAVKeyPair@2@KABVDyconetConnectionIdentifier@2@_N@Z
 void DyconetConnection::Join(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType,
     DataPipeFactory* dataPipes, int trunk, const NetworkTrunkPortAddress& authority, KeyPair& keys, unsigned long numSlots,
@@ -750,6 +778,8 @@ struct VoiceRepeater
         m_clients = clients;
         m_numClients = CountBits(clients);
     }
+    // Returns the difference between the 32-bit value at offset 8 of the second argument and the 32-bit value at offset 8 of the first
+    // argument.
     // FUNCTION: 0063c850 ?Compare@VoiceRepeater@Netlib@@SAHPBX0@Z
     static int __cdecl Compare(const void* a, const void* b);
     // INLINE: 0063c860 ?Sort@VoiceRepeater@Netlib@@SAXPAU12@I@Z
@@ -764,6 +794,8 @@ int __cdecl VoiceRepeater::Compare(const void* a, const void* b)
     return ((const VoiceRepeater*)b)->m_numClients - ((const VoiceRepeater*)a)->m_numClients;
 }
 
+// The server works out how voice chat travels between clients that cannot reach each other: picks well connected clients as repeaters
+// and sends every client its list of destinations.
 // FUNCTION: 00648620 ?UpdateVoiceRoutes@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::UpdateVoiceRoutes()
 {
@@ -902,6 +934,7 @@ void DyconetConnection::RequestBoot(DyconetClient* client, const BootReason& rea
     Messenger::Get().Send(message, address);
 }
 
+// The host takes a machine and its players out of the session.
 // FUNCTION: 00648fd0 ?RemoveClient@DyconetConnection@Netlib@@QAEXPAVDyconetClient@2@@Z
 void DyconetConnection::RemoveClient(DyconetClient* client)
 {

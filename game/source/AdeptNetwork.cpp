@@ -36,6 +36,7 @@ private:
     unsigned char m_type;                                              // +0x38
 };
 
+// Clears the tables with 255 kinds of network messages: names (UNKNOWN), counters and marks.
 // FUNCTION: 004cd830 ?StartNetworkLog@Adept@@YAXXZ
 void StartNetworkLog()
 {
@@ -59,6 +60,8 @@ void StopNetworkLog()
     StopSpew();
 }
 
+// Creates an object of the class Adept::Network: sets the network sender (0x1278c34) to the object, sets the byte at offset 4 of the
+// object to zero.
 // FUNCTION: 004cd890 ??0Network@Adept@@QAE@XZ
 Network::Network()
 {
@@ -66,16 +69,20 @@ Network::Network()
     m_isStarted = false;
 }
 
+// Sets the vtable of the object and sets a global 32-bit value to zero.
 // FUNCTION: 004cd8b0 ??1Network@Adept@@UAE@XZ
 // FUNCTION: 004cd9d0 ??_GNetwork@Adept@@UAEPAXI@Z
 Network::~Network() { g_network = 0; }
 
+// Starts the network as the one that decides; calls virtual function 6.
 // FUNCTION: 004cd8e0 ?StartSingle@Network@Adept@@UAEXXZ
 void Network::StartSingle() { OnStarted(); }
 
+// Sets the byte at offset 4 of the object to 1.
 // FUNCTION: 004cd8f0 ?OnStarted@Network@Adept@@UAEXXZ
 void Network::OnStarted() { m_isStarted = true; }
 
+// Sets the byte at offset 4 of the object to zero.
 // FUNCTION: 004cd900 ?OnStopped@Network@Adept@@UAEXXZ
 void Network::OnStopped() { m_isStarted = false; }
 
@@ -88,6 +95,8 @@ bool Network::Vf09() { return true; }
 // FUNCTION: 004cd930 ?Update@Network@Adept@@UAE_NXZ
 bool Network::Update() { return true; }
 
+// Not made: only passes a message to an assert function that does nothing in this version, and would stop in the debugger if it asked
+// for it.
 // FUNCTION: 004cd940 ?NotifyApp@Network@Adept@@UAEXHHPAXPAVBitstream@Netlib@@H@Z
 void Network::NotifyApp(int unknown1, int type, void* sender, Netlib::Bitstream* message, int unknown2)
 {
@@ -104,6 +113,7 @@ void Network::Vf08() {}
 // FUNCTION: 004cd9c0 ?FlushBeforeExit@Network@Adept@@UAEXXZ
 void Network::FlushBeforeExit() {}
 
+// Notes in the log that the server has started.
 // FUNCTION: 004cda00 ?StartServer@Network@Adept@@UAEXXZ
 void Network::StartServer()
 {
@@ -111,6 +121,7 @@ void Network::StartServer()
     OnStarted();
 }
 
+// Starts the game as a client: writes "client started" to the log and calls virtual function 6 of the network.
 // FUNCTION: 004cdad0 ?StartClient@Network@Adept@@UAEXXZ
 void Network::StartClient()
 {
@@ -118,6 +129,7 @@ void Network::StartClient()
     OnStarted();
 }
 
+// Leaves the network game and notes the reason in the log.
 // FUNCTION: 004cdba0 ?DisconnectFromGame@Network@Adept@@UAEXPBD@Z
 void Network::DisconnectFromGame(const char* reason)
 {
@@ -125,12 +137,14 @@ void Network::DisconnectFromGame(const char* reason)
     OnStopped();
 }
 
+// Writes a line about a message that has arrived to the network log.
 // FUNCTION: 004cdc70 ?LogReceived@Network@Adept@@QAEXPAVNetworkMessage@2@HE@Z
 void Network::LogReceived(NetworkMessage* message, int connection, unsigned char type)
 {
     WriteSpew(1, g_messageSpew, connection, "%d\t%s\t%d\t0\t?", type, g_messageNames[type], message->GetNumBytes());
 }
 
+// Writes a line about a message that was sent to the network log.
 // FUNCTION: 004cdcb0 ?LogSent@Network@Adept@@QAEXPAVNetworkMessage@2@HE@Z
 void Network::LogSent(NetworkMessage* message, int connection, unsigned char unknown)
 {

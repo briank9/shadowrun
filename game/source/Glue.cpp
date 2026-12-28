@@ -27,6 +27,7 @@ Glue::~Glue()
         m_body->RemoveReference();
 }
 
+// Stores the second filter number of the object and gives the body the new filter, if there is one.
 // FUNCTION: 006186f0 ?SetFilterGroup@Glue@Havok@@UAEXPAVWorld@2@G@Z
 void Glue::SetFilterGroup(World*, unsigned short group)
 {
@@ -35,6 +36,7 @@ void Glue::SetFilterGroup(World*, unsigned short group)
         m_body->GetCollidable().SetCollisionFilterInfo((group << 16) | m_filterLayer);
 }
 
+// Stores the first filter number of the object and gives the body the new filter, if there is one.
 // FUNCTION: 00618710 ?SetFilterLayer@Glue@Havok@@UAEXPAVWorld@2@I@Z
 void Glue::SetFilterLayer(World*, unsigned layer)
 {
@@ -43,6 +45,7 @@ void Glue::SetFilterLayer(World*, unsigned layer)
         m_body->GetCollidable().SetCollisionFilterInfo((m_filterGroup << 16) | layer);
 }
 
+// Stores both filter numbers of the object and gives the body the new filter, if there is one.
 // FUNCTION: 00618730 ?SetFilter@Glue@Havok@@UAEXPAVWorld@2@IG@Z
 void Glue::SetFilter(World*, unsigned layer, unsigned short group)
 {
@@ -52,6 +55,7 @@ void Glue::SetFilter(World*, unsigned layer, unsigned short group)
         m_body->GetCollidable().SetCollisionFilterInfo((group << 16) | layer);
 }
 
+// Creates the base part of a link between a game object and its body: no body yet and all flags at their start.
 // FUNCTION: 006189d0 ??0Glue@Havok@@QAE@PAVClassData@@@Z
 Glue::Glue(ClassData* classData) : Node(classData)
 {
@@ -62,6 +66,7 @@ Glue::Glue(ClassData* classData) : Node(classData)
     m_isUpdatedAfterStep = true;
 }
 
+// Loads the common part of the link between a game object and its physics body.
 // FUNCTION: 00618a00 ?Load@Glue@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Glue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -70,6 +75,7 @@ void Glue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         IO::Read(stream, m_wantsContacts);
 }
 
+// Saves the common part of the link between a game object and its physics body.
 // FUNCTION: 00618a50 ?Save@Glue@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Glue::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -78,6 +84,7 @@ void Glue::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_wantsContacts);
 }
 
+// Unties a physics body from its game object and takes it off the lists of the physics world.
 // FUNCTION: 00618a80 ?RemoveFromWorld@Glue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void Glue::RemoveFromWorld(World* world, Collidable* object)
 {
@@ -91,6 +98,7 @@ void Glue::RemoveFromWorld(World* world, Collidable* object)
         world->GetUpdateAfterStep() -= object;
 }
 
+// Takes the link to a physics body off the first waiting list of the physics world.
 // FUNCTION: 00618ae0 ?StopUpdateBeforeStep@Glue@Havok@@QAEXXZ
 void Glue::StopUpdateBeforeStep()
 {
@@ -105,6 +113,7 @@ void Glue::StopUpdateBeforeStep()
     }
 }
 
+// Takes the link to a physics body off the second waiting list of the physics world.
 // FUNCTION: 00618b20 ?StopUpdateAfterStep@Glue@Havok@@QAEXXZ
 void Glue::StopUpdateAfterStep()
 {
@@ -119,6 +128,7 @@ void Glue::StopUpdateAfterStep()
     }
 }
 
+// Ties a game object to a physics body wrapper: stores its id and handle, tags the body and queues it on the world lists.
 // FUNCTION: 00619b90 ?AddToWorld@Glue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void Glue::AddToWorld(World* world, Collidable* object)
 {
@@ -141,6 +151,7 @@ void Glue::AddToWorld(World* world, Collidable* object)
     }
 }
 
+// Puts the link to a physics body on the first waiting list of the physics world, once.
 // FUNCTION: 00619c70 ?StartUpdateBeforeStep@Glue@Havok@@QAEXXZ
 void Glue::StartUpdateBeforeStep()
 {
@@ -155,6 +166,7 @@ void Glue::StartUpdateBeforeStep()
     }
 }
 
+// Puts the link to a physics body on the second waiting list of the physics world, once.
 // FUNCTION: 00619cb0 ?StartUpdateAfterStep@Glue@Havok@@QAEXXZ
 void Glue::StartUpdateAfterStep()
 {
@@ -176,6 +188,7 @@ void Glue::RegisterClass()
     g_loadedShapes = new (g_glueHeapReference) LoadedShapeTable;
 }
 
+// Deletes two global objects of the physics part when the game ends; the second one is a sorted tree with a lock.
 // FUNCTION: 00619fd0 ?UnregisterClass@Glue@Havok@@SAXXZ
 void Glue::UnregisterClass()
 {
@@ -185,6 +198,7 @@ void Glue::UnregisterClass()
     g_loadedShapes = 0;
 }
 
+// Locks the table of loaded physics shapes and looks one up by its id.
 // FUNCTION: 00619280 ??0Iterator@LoadedShapeTable@Havok@@QAE@AAV12@ABUResourceId@@@Z
 LoadedShapeTable::Iterator::Iterator(LoadedShapeTable& table, const ResourceId& id)
 {
@@ -194,6 +208,7 @@ LoadedShapeTable::Iterator::Iterator(LoadedShapeTable& table, const ResourceId& 
 }
 }
 
+// Frees the material notes of a physics shape and of all shapes in it.
 // FUNCTION: 00618b60 ?FreeShapeNotes@@YAXPAVhkShape@@@Z
 static void FreeShapeNotes(hkShape* shape)
 {
@@ -208,6 +223,7 @@ static void FreeShapeNotes(hkShape* shape)
         FreeShapeNotes(static_cast<hkTransformShape*>(shape)->GetChild());
 }
 
+// Lets go of a physics shape and frees it with its file when nobody uses it any more.
 // FUNCTION: 00619570 ?Havok_ReleaseShape@@YAXPAVhkShape@@@Z
 void Havok_ReleaseShape(hkShape* shape)
 {
@@ -227,6 +243,7 @@ void Havok_ReleaseShape(hkShape* shape)
         loaded->RemoveUser();
 }
 
+// Frees the loaded physics shapes that nobody uses any more: those of one group of files and those without a file.
 // FUNCTION: 00619690 ?Havok_FreeUnusedShapes@@YAXH@Z
 void Havok_FreeUnusedShapes(int package)
 {
@@ -251,6 +268,7 @@ void Havok_FreeUnusedShapes(int package)
     }
 }
 
+// Enters a physics shape under an id in the table of loaded physics shapes.
 // FUNCTION: 0061a050 ?Havok_RegisterShape@@YAXABUResourceId@@PAVhkShape@@@Z
 void Havok_RegisterShape(const ResourceId& id, hkShape* shape)
 {
@@ -262,6 +280,7 @@ void Havok_RegisterShape(const ResourceId& id, hkShape* shape)
     note->SetId(id);
 }
 
+// Returns the physics shape with a given id and loads its file when it is not there yet.
 // FUNCTION: 0061a110 ?Havok_GetShape@@YAPAVhkShape@@ABUResourceId@@_N1@Z
 hkShape* Havok_GetShape(const ResourceId& id, bool load, bool addReference)
 {

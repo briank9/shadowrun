@@ -21,6 +21,7 @@ extern Logger*      g_logger;                                          // 0x0153
 extern LogCategory* g_rootCategory;                                    // 0x0153b58c
 static const unsigned kNoLimit = 0x7fffffff;
 
+// Hands the level of a channel of the network log down to all channels below it that take the level of their parent.
 // FUNCTION: 00633210 ?HandLevelDown@Netlib@@YAXPAVLogCategory@1@0@Z
 void HandLevelDown(LogCategory* category, LogCategory* parent)
 {
@@ -33,21 +34,27 @@ void HandLevelDown(LogCategory* category, LogCategory* parent)
     }
 }
 
+// Creates an object of the class Netlib::Logger: sets the global 32-bit value at 0x153b588 to the object.
 // FUNCTION: 00633250 ??0Logger@Netlib@@QAE@XZ
 Logger::Logger() { g_logger = this; }
 
+// Sets the vtable of the object and sets a global 32-bit value to zero.
 // FUNCTION: 00633260 ??1Logger@Netlib@@UAE@XZ
 Logger::~Logger() { g_logger = 0; }
 
+// Returns the global 32-bit value at 0x153b588.
 // FUNCTION: 00633280 ?Get@Logger@Netlib@@SAPAV12@XZ
 Logger* Logger::Get() { return g_logger; }
 
+// Returns whether the global 32-bit value at 0x153b588 is not zero.
 // FUNCTION: 00633290 ?Exists@Logger@Netlib@@SA_NXZ
 bool Logger::Exists() { return g_logger != 0; }
 
+// Enters the critical section at the 32-bit value at offset 4 of the object.
 // FUNCTION: 006332a0 ?Lock@Logger@Netlib@@QAEXXZ
 void Logger::Lock() { EnterCriticalSection(m_lock); }
 
+// Leaves the critical section at the 32-bit value at offset 4 of the object.
 // FUNCTION: 006332b0 ?Unlock@Logger@Netlib@@QAEXXZ
 void Logger::Unlock() { LeaveCriticalSection(m_lock); }
 
@@ -59,6 +66,7 @@ enum LogOutputs
     kLogMemory = 4,
     kLogAll = kLogText | kLogBinary | kLogMemory
 };
+// Converts one of the words binary, text, memory, all or both to its number (2, 1, 4, 7, 7); 7 for any other word.
 // FUNCTION: 006332c0 ?ParseLogOutputs@Netlib@@YAHPBD@Z
 int ParseLogOutputs(const char* text)
 {
@@ -81,6 +89,7 @@ template <int kSize>
 inline int ToLower(char (&text)[kSize]) { return _strlwr_s(text, kSize); }
 // INSTANTIATE: template int Netlib::ToLower<256>(char (&)[256]);
 
+// Builds a text by a format in a buffer of 256 characters.
 // FUNCTION: 00633360 ??$Print@$0BAA@@Netlib@@YAHAAY0BAA@DPBDZZ
 template <int kSize>
 int Print(char (&text)[kSize], const char* format, ...)
@@ -92,6 +101,7 @@ int Print(char (&text)[kSize], const char* format, ...)
 
 // INLINE: 00633380 ?PrintInto@Netlib@@YAHPADIPBD0@Z
 
+// Creates a log channel with a name and a second text; it is switched on and has level 3.
 // FUNCTION: 006333e0 ??0LogCategory@Netlib@@QAE@PBD0@Z
 LogCategory::LogCategory(const char* fullName, const char* name)
 {
@@ -103,6 +113,7 @@ LogCategory::LogCategory(const char* fullName, const char* name)
     strncpy_s(m_fullName, 256, fullName, 256);
 }
 
+// Destroys a log channel with its child and its neighbor in the tree and frees the memory if asked.
 // FUNCTION: 00633440 ??_GLogCategory@Netlib@@QAEPAXI@Z
 // FUNCTION: 00633490 ?CreateRoot@Logger@Netlib@@CAXXZ
 void Logger::CreateRoot()
@@ -111,6 +122,7 @@ void Logger::CreateRoot()
     g_rootCategory->m_inheritsLevel = false;
 }
 
+// Destroys the root of the log channels with all channels below it.
 // FUNCTION: 006334e0 ?DeleteRoot@Logger@Netlib@@CAXXZ
 void Logger::DeleteRoot()
 {
@@ -118,6 +130,7 @@ void Logger::DeleteRoot()
     g_rootCategory = 0;
 }
 
+// Finds or creates a channel of the network log, such as "network:status".
 // FUNCTION: 00633530 ?FindOrCreate@LogCategory@Netlib@@QAEPAV12@PBDPAV12@@Z
 LogCategory* LogCategory::FindOrCreate(const char* path, LogCategory* parent)
 {
@@ -154,9 +167,11 @@ LogCategory* LogCategory::FindOrCreate(const char* path, LogCategory* parent)
     return category;
 }
 
+// Hands the levels of all channels of the network log down to the channels below them.
 // FUNCTION: 00633730 ?HandLevelsDown@Netlib@@YAXXZ
 void HandLevelsDown() { HandLevelDown(g_rootCategory, 0); }
 
+// Gives a channel of the network log its own level and hands it down to the channels below.
 // FUNCTION: 00633750 ?SetLevel@LogCategory@Netlib@@QAEXH@Z
 void LogCategory::SetLevel(int level)
 {
@@ -165,6 +180,7 @@ void LogCategory::SetLevel(int level)
     HandLevelsDown();
 }
 
+// Lets a channel of the network log take the level of its parent and hands that down.
 // FUNCTION: 00633780 ?InheritLevel@LogCategory@Netlib@@QAEXXZ
 void LogCategory::InheritLevel()
 {
@@ -186,6 +202,7 @@ void Log(LogSource* source, const char* format, ...)
     }
 }
 
+// Creates the lock of the network log and its first channel.
 // FUNCTION: 00633830 ?Startup@Logger@Netlib@@QAEXXZ
 void Logger::Startup()
 {
@@ -194,6 +211,7 @@ void Logger::Startup()
     CreateRoot();
 }
 
+// Frees the channels and the lock of the network log.
 // FUNCTION: 00633860 ?Shutdown@Logger@Netlib@@QAEXXZ
 void Logger::Shutdown()
 {
@@ -202,6 +220,7 @@ void Logger::Shutdown()
     Memory::Get()->Free(m_lock, kMemoryCriticalSection);
 }
 
+// Returns the channel of the network log with a given name.
 // FUNCTION: 00633890 ?GetCategory@Logger@Netlib@@CAPAVLogCategory@2@PBD@Z
 LogCategory* Logger::GetCategory(const char* name)
 {
@@ -216,6 +235,7 @@ LogCategory* Logger::GetCategory(const char* name)
     return category;
 }
 
+// Prepares an entry point for a channel of the network log with a given importance.
 // FUNCTION: 00633920 ??0LogSource@Netlib@@QAE@HPBD@Z
 LogSource::LogSource(int level, const char* category)
 {
@@ -229,9 +249,11 @@ LogSource::LogSource(int level, const char* category)
     Free(name, kMemoryString);
 }
 
+// Sets how much a channel of the network log writes.
 // FUNCTION: 006339a0 ?SetLevel@Logger@Netlib@@UAEXPBDHH@Z
 void Logger::SetLevel(const char* category, int level, int) { GetCategory(category)->SetLevel(level); }
 
+// Lets the channel with the given name take the level of its parent.
 // FUNCTION: 006339d0 ?InheritLevel@Logger@Netlib@@UAEXPBD@Z
 void Logger::InheritLevel(const char* category) { GetCategory(category)->InheritLevel(); }
 }

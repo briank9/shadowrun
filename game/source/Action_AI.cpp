@@ -23,13 +23,16 @@ void Action_AI::UnregisterClass()
 // FUNCTION: 005aa580 ??0Action_AI@gaia@@QAE@PAVClassData@@@Z
 Action_AI::Action_AI(ClassData* classData) : Action(classData) { m_command = kNone; }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 005aa5c0 ??1Action_AI@gaia@@UAE@XZ
 // FUNCTION: 005aa660 ??_GAction_AI@gaia@@UAEPAXI@Z
 Action_AI::~Action_AI() {}
 
+// Creates a new mission script action that wakes AI characters up or puts them to sleep.
 // FUNCTION: 005aa620 ?Create@Action_AI@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_AI::Create(HandlePool pool) { return new (pool) Action_AI(s_class); }
 
+// Loads the settings of the mission script action that wakes AI characters up or puts them to sleep.
 // FUNCTION: 005aa690 ?Load@Action_AI@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_AI::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -38,6 +41,7 @@ void Action_AI::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         IO::Read(stream, m_command);
 }
 
+// Saves the settings of the mission script action that wakes AI characters up or puts them to sleep.
 // FUNCTION: 005aa6e0 ?Save@Action_AI@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_AI::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -52,6 +56,7 @@ void Action_AI::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Action_AI", Action::s_class, kClassGroupGaia, 19, 1, s_versions, Create, 0, 0);
 }
 
+// Mission script action that wakes AI characters up, puts them to sleep, or takes away and gives back their free will.
 // FUNCTION: 005aa810 ?Update@Action_AI@gaia@@UAE_NXZ
 bool Action_AI::Update()
 {

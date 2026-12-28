@@ -21,18 +21,21 @@ bool String::operator!=(const String& other) const
     return strcmp(m_text, other.m_text) != 0;
 }
 
+// Returns whether the text of an object equals a given one.
 // FUNCTION: 0065ea00 ??8String@Netlib@@QBE_NPBD@Z
 bool String::operator==(const char* other) const
 {
     return strcmp(m_text, other) == 0;
 }
 
+// Returns whether the text of an object differs from a given one.
 // FUNCTION: 0065ea50 ??9String@Netlib@@QBE_NPBD@Z
 bool String::operator!=(const char* other) const
 {
     return strcmp(m_text, other) != 0;
 }
 
+// Returns whether a text comes before another one in the alphabet.
 // FUNCTION: 0065eaa0 ??MNetlib@@YA_NABVString@0@0@Z
 bool operator<(const String& a, const String& b)
 {
@@ -46,6 +49,7 @@ String::~String()
         Memory::Get()->Free(m_text, kMemoryStringData);
 }
 
+// Sets the length of a text and gets new memory if the old one is too small; the old text is lost then.
 // FUNCTION: 0065eb30 ?SetLength@String@Netlib@@QAEXG@Z
 void String::SetLength(unsigned short length)
 {
@@ -59,6 +63,7 @@ void String::SetLength(unsigned short length)
     m_length = length;
 }
 
+// Writes formatted text into a string, after making the string long enough.
 // FUNCTION: 0065eba0 ?FormatArguments@String@Netlib@@QAEXPBDPAD@Z
 void String::FormatArguments(const char* format, char* arguments)
 {
@@ -67,6 +72,7 @@ void String::FormatArguments(const char* format, char* arguments)
     _vsnprintf_s(m_text, m_empty, m_empty, format, arguments);
 }
 
+// Empties a text of the network library and frees its memory.
 // FUNCTION: 0065ebe0 ?Clear@String@Netlib@@QAEXXZ
 void String::Clear()
 {
@@ -85,6 +91,7 @@ String& String::Set(const char* text, unsigned short maxLength)
     return *this;
 }
 
+// Copies a text of the network library with its length.
 // FUNCTION: 0065ec70 ??4String@Netlib@@QAEAAV01@ABV01@@Z
 String& String::operator=(const String& other)
 {
@@ -93,6 +100,7 @@ String& String::operator=(const String& other)
     return *this;
 }
 
+// Writes a text into a message: 16 bits for its length, then its characters.
 // FUNCTION: 0065ecb0 ?Write@Bitstream@Netlib@@QAEXABVString@2@@Z
 void Bitstream::Write(const String& text)
 {
@@ -111,6 +119,7 @@ void Bitstream::Read(String& text)
     text.m_text[length.m_value] = 0;
 }
 
+// Formats a string into a string object: measures it, allocates the buffer, then prints.
 // FUNCTION: 0065ed60 ?Format@Netlib@@YAXAAVString@1@PBDZZ
 void Format(String& out, const char* format, ...)
 {

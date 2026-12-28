@@ -20,9 +20,11 @@ void AnimTransHolderState::UnregisterClass()
     s_class = 0;
 }
 
+// Creates a state that plays an animation and has its own blend time.
 // FUNCTION: 004a1440 ?Create@AnimTransHolderState@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimTransHolderState::Create() { return new AnimTransHolderState(s_class); }
 
+// Works out the blend time of a state from the animation that was chosen for it.
 // FUNCTION: 004a1510 ?Reset@AnimTransHolderState@Anim@@UAEXXZ
 void AnimTransHolderState::Reset()
 {
@@ -46,6 +48,7 @@ void AnimTransHolderState::RegisterClass()
     s_class = new NodeLiteClassData(L"Anim::AnimTransHolderState", AnimHolderState::s_class, kClassGroupAnimation, 66, 10, s_versions, Create);
 }
 
+// Loads a state that plays an animation and has its own blend time from a file.
 // FUNCTION: 004a1720 ?Load@AnimTransHolderState@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimTransHolderState::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -54,6 +57,7 @@ void AnimTransHolderState::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
         IO::Read(stream, m_endBlendTime);
 }
 
+// Saves a state that plays an animation and has its own blend time to a file.
 // FUNCTION: 004a1770 ?Save@AnimTransHolderState@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimTransHolderState::Save(IO::Stream* stream, ErrorList* errors)
 {

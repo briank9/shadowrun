@@ -43,6 +43,7 @@ static void*           s_nextFreeUnused;                               // 0x0127
 static char*           s_bigBlockMemory;                               // 0x01279f10
 static int             s_userCount;                                    // 0x01279f14
 
+// Runs a clean-up function with the argument and then, if one is stored, the function behind a global encoded pointer.
 // FUNCTION: 006094c0 ?FreeUnused@@YAXH@Z
 void FreeUnused(int package)
 {
@@ -55,6 +56,7 @@ void FreeUnused(int package)
 // FUNCTION: 006094f0 ?IgnoreErrorReport@@YAXPBDPAX@Z
 void IgnoreErrorReport(const char*, void*) {}
 
+// Gives back the memory that the physics engine no longer needs, for all its threads.
 // FUNCTION: 00609500 ?Havok_FreeUnusedMemory@@YAXXZ
 void Havok_FreeUnusedMemory()
 {
@@ -68,9 +70,11 @@ void Havok_FreeUnusedMemory()
         s_mainThreadMemory->FreeKeptBlocks();
 }
 
+// Returns the global 32-bit value at 0x1279f14.
 // FUNCTION: 006095b0 ?Havok_GetUserCount@@YAHXZ
 int Havok_GetUserCount() { return s_userCount; }
 
+// Turns the kind of motion of a file (0 to 5) into the number of the physics engine (1 to 6); 7 for all others.
 // FUNCTION: 006095e0 ?Havok_MotionTypeFromFile@@YAHH@Z
 int Havok_MotionTypeFromFile(int fileValue)
 {
@@ -86,6 +90,7 @@ int Havok_MotionTypeFromFile(int fileValue)
     }
 }
 
+// Turns the kind of motion of the physics engine (1 to 6) into the number for a file (0 to 5); 6 for all others.
 // FUNCTION: 00609640 ?Havok_MotionTypeToFile@@YAHH@Z
 int Havok_MotionTypeToFile(int motionType)
 {
@@ -101,6 +106,7 @@ int Havok_MotionTypeToFile(int motionType)
     }
 }
 
+// Turns a number from 0 to 7 into the number to use: 0 becomes 1, 1 to 7 stay, and all others become 0.
 // FUNCTION: 006096a0 ?Havok_QualityTypeToFile@@YAHH@Z
 int Havok_QualityTypeToFile(int qualityType)
 {
@@ -118,6 +124,7 @@ int Havok_QualityTypeToFile(int qualityType)
     }
 }
 
+// Turns a number from 0 to 7 into the number to use: 0 becomes 1, 1 to 7 stay, and all others become 0.
 // FUNCTION: 00609700 ?Havok_QualityTypeFromFile@@YAHH@Z
 int Havok_QualityTypeFromFile(int fileValue)
 {
@@ -135,6 +142,7 @@ int Havok_QualityTypeFromFile(int fileValue)
     }
 }
 
+// Returns the name of the collision quality of a body as text; always returns true.
 // FUNCTION: 00609760 ?Havok_QualityTypeToName@@YA_NAAVSharedWString@@I@Z
 bool Havok_QualityTypeToName(SharedWString& name, unsigned qualityType)
 {
@@ -152,6 +160,8 @@ bool Havok_QualityTypeToName(SharedWString& name, unsigned qualityType)
     return true;
 }
 
+// Turns the name of a Havok body quality, such as "debrisQuality" or "bulletQuality", into its number; an unknown name changes
+// nothing.
 // FUNCTION: 0060aaa0 ?Havok_QualityTypeFromName@@YA_NABVSharedWString@@AAH@Z
 bool Havok_QualityTypeFromName(const SharedWString& name, int& qualityType)
 {
@@ -166,6 +176,7 @@ bool Havok_QualityTypeFromName(const SharedWString& name, int& qualityType)
     return true;
 }
 
+// Creates the memory manager that the game gives to the physics engine.
 // FUNCTION: 00609c40 ??0CustomMemory@@QAE@XZ
 CustomMemory::CustomMemory()
     : m_lock(4000)
@@ -183,6 +194,7 @@ CustomMemory::CustomMemory()
     }
 }
 
+// Destroys the memory manager of the physics engine.
 // FUNCTION: 0060ac30 ??1CustomMemory@@UAE@XZ
 // FUNCTION: 0060acf0 ??_GCustomMemory@@UAEPAXI@Z
 CustomMemory::~CustomMemory()
@@ -190,6 +202,7 @@ CustomMemory::~CustomMemory()
     FreeKeptBlocks();
 }
 
+// Gets a number of memory blocks of one size for the physics engine and stores their addresses.
 // FUNCTION: 00609e50 ?AllocateBlocks@CustomMemory@@UAEXPAPAXHH@Z
 void CustomMemory::AllocateBlocks(void** out, int count, int size)
 {
@@ -197,6 +210,7 @@ void CustomMemory::AllocateBlocks(void** out, int count, int size)
         out[i] = AllocateFromHeap(size);
 }
 
+// Frees a number of memory blocks of the physics engine.
 // FUNCTION: 00609e90 ?FreeBlocks@CustomMemory@@UAEXPAPAXHH@Z
 void CustomMemory::FreeBlocks(void** blocks, int count, int size)
 {
@@ -204,12 +218,14 @@ void CustomMemory::FreeBlocks(void** blocks, int count, int size)
         FreeToHeap(blocks[i], size);
 }
 
+// Gets one memory block for the physics engine.
 // FUNCTION: 00609ec0 ?AllocateBlock@CustomMemory@@UAEPAXHH@Z
 void* CustomMemory::AllocateBlock(int size, int tag)
 {
     return AllocateFromHeap(size);
 }
 
+// Frees one memory block of the physics engine, unless it is null.
 // FUNCTION: 00609ed0 ?FreeBlock@CustomMemory@@UAEXPAXHH@Z
 void CustomMemory::FreeBlock(void* block, int size, int tag)
 {
@@ -217,6 +233,7 @@ void CustomMemory::FreeBlock(void* block, int size, int tag)
         FreeToHeap(block, size);
 }
 
+// Gives the physics engine a block of memory; large blocks are kept and used again.
 // FUNCTION: 0060a2b0 ?AllocateChunk@CustomMemory@@UAEPAXHH@Z
 void* CustomMemory::AllocateChunk(int size, int tag)
 {
@@ -264,6 +281,7 @@ void* CustomMemory::AllocateChunk(int size, int tag)
     return result;
 }
 
+// Takes a block of memory back from the physics engine; large blocks are kept for later.
 // FUNCTION: 0060a510 ?FreeChunk@CustomMemory@@UAEXPAXHH@Z
 void CustomMemory::FreeChunk(void* chunk, int size, int tag)
 {
@@ -287,6 +305,8 @@ void CustomMemory::FreeChunk(void* chunk, int size, int tag)
     FreeBlock(chunk, size, tag);
 }
 
+// Not made: only passes a message to an assert function that does nothing in this version, and would stop in the debugger if it asked
+// for it.
 // FUNCTION: 00609cd0 ?NotImplemented07@CustomMemory@@UAEXHH@Z
 void CustomMemory::NotImplemented07(int, int)
 {
@@ -308,6 +328,7 @@ void CustomMemory::AddBlock(void* block, int size, int tag)
     m_lock.Leave();
 }
 
+// Frees all large blocks that the memory manager of the physics engine has kept.
 // FUNCTION: 0060a640 ?FreeKeptBlocks@CustomMemory@@UAEXXZ
 void CustomMemory::FreeKeptBlocks()
 {
@@ -337,6 +358,7 @@ void CustomMemory::Vf0F(int) {}
 // FUNCTION: 00609db0 ?Vf10@CustomMemory@@UAEXH@Z
 void CustomMemory::Vf10(int) {}
 
+// Copies a 4x4 matrix of the physics engine into a 4x3 matrix of the game and leaves out the fourth column.
 // FUNCTION: 00609ef0 ?Convert@@YAXAAUMatrix4x3@@ABVhkTransform@@@Z
 void Convert(Matrix4x3& out, const hkTransform& in)
 {
@@ -363,6 +385,7 @@ static inline void Set(hkVector4& out, const Vec3& in, float fourth)
     out.w = fourth;
 }
 
+// Copies a 4x3 matrix of the game into a 4x4 matrix of the physics engine and fills the fourth column with 0, 0, 0 and 1.
 // FUNCTION: 00609f40 ?Convert@@YAXAAVhkTransform@@ABUMatrix4x3@@@Z
 void Convert(hkTransform& out, const Matrix4x3& in)
 {
@@ -373,6 +396,7 @@ void Convert(hkTransform& out, const Matrix4x3& in)
     Set(out.m_translation, in.position, 1.0f);
 }
 
+// Copies the first three numbers of a Havok vector to a vector of the game.
 // FUNCTION: 00609fb0 ?Convert@@YAXAAUVec3@@ABVhkVector4@@@Z
 void Convert(Vec3& out, const hkVector4& in)
 {
@@ -381,6 +405,7 @@ void Convert(Vec3& out, const hkVector4& in)
     out.z = in.z;
 }
 
+// Copies a vector of the game to a Havok vector and sets the fourth number to zero.
 // FUNCTION: 00609fd0 ?Convert@@YAXAAVhkVector4@@ABUVec3@@@Z
 void Convert(hkVector4& out, const Vec3& in)
 {
@@ -390,6 +415,7 @@ void Convert(hkVector4& out, const Vec3& in)
     out.w = 0.0f;
 }
 
+// Copies 16 bytes from the second argument to the given record.
 // FUNCTION: 0060a000 ?Convert@@YAXAAUQuaternion@@ABVhkQuaternion@@@Z
 void Convert(Quaternion& out, const hkQuaternion& in)
 {
@@ -399,6 +425,7 @@ void Convert(Quaternion& out, const hkQuaternion& in)
     out.w = in.m_vector.w;
 }
 
+// Copies 16 bytes from the second argument to the given record.
 // FUNCTION: 0060a020 ?Convert@@YAXAAVhkQuaternion@@ABUQuaternion@@@Z
 void Convert(hkQuaternion& out, const Quaternion& in)
 {
@@ -419,6 +446,7 @@ void Convert(Box& out, const hkAabb& in)
     out.min.z = in.m_min.z;
 }
 
+// Turns a box given by two vectors of three numbers into the form of the physics engine with four numbers; the fourth ones are zero.
 // FUNCTION: 0060a070 ?Convert@@YAXAAVhkAabb@@ABUBox@@@Z
 void Convert(hkAabb& out, const Box& in)
 {
@@ -444,6 +472,7 @@ void Convert(Matrix4x3& out, const hkQsTransform& in)
     out.Set(rotation, position);
 }
 
+// Splits a matrix into place, rotation and scale for the physics engine.
 // FUNCTION: 0060a9f0 ?Convert@@YAXAAVhkQsTransform@@ABUMatrix4x3@@@Z
 void Convert(hkQsTransform& out, const Matrix4x3& in)
 {
@@ -455,6 +484,7 @@ void Convert(hkQsTransform& out, const Matrix4x3& in)
     out.m_scale.Set(1.0f, 1.0f, 1.0f, 0.0f);
 }
 
+// Starts the physics engine: memory, classes and settings.
 // FUNCTION: 0060ad10 ?Havok_Init@@YAHH@Z
 int Havok_Init(int stackSize)
 {
@@ -504,6 +534,7 @@ int Havok_Init(int stackSize)
     return s_userCount;
 }
 
+// Shuts the physics engine down when its last user leaves.
 // FUNCTION: 0060af80 ?Havok_Shutdown@@YAHXZ
 int Havok_Shutdown()
 {
@@ -536,6 +567,7 @@ int Havok_Shutdown()
     return s_userCount;
 }
 
+// Prepares a thread for the use of the physics engine.
 // FUNCTION: 0060b070 ?Havok_InitThread@@YAXPAPAVhkThreadMemory@@PAPADH@Z
 void Havok_InitThread(hkThreadMemory** outMemory, char** outStack, int stackSize)
 {
@@ -557,6 +589,7 @@ void Havok_InitThread(hkThreadMemory** outMemory, char** outStack, int stackSize
     LeaveCriticalSection(s_threadLock);
 }
 
+// Frees what a thread needed for the use of the physics engine.
 // FUNCTION: 0060b160 ?Havok_ShutdownThread@@YAXPAVhkThreadMemory@@PAD@Z
 void Havok_ShutdownThread(hkThreadMemory* memory, char* stack)
 {

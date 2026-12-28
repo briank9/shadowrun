@@ -20,6 +20,7 @@ void Condition::UnregisterClass()
     s_class = 0;
 }
 
+// Runs the version of the base class, which does nothing useful here, and always returns 1.
 // FUNCTION: 005b2750 ?Update@Condition@gaia@@UAE_NXZ
 bool Condition::Update()
 {
@@ -36,15 +37,18 @@ int Condition::IsCheckDue() const
     return 0;
 }
 
+// Collects the players and objects that a mission script condition is about.
 // FUNCTION: 005b27b0 ?CollectObjects@Condition@gaia@@IAEXAAV?$ObjectList@VEntity@Adept@@@@@Z
 void Condition::CollectObjects(ObjectList<Adept::Entity>& objects) { m_target.CollectObjects(objects, m_trigger->GetOwner().LookUp()); }
 
+// Collects the characters that a mission script condition is about.
 // FUNCTION: 005b2810 ?CollectCharacters@Condition@gaia@@IAEXAAV?$ObjectList@VAI@gaia@@@@@Z
 void Condition::CollectCharacters(ObjectList<AI>& characters) { m_target.CollectCharacters(characters, m_trigger->GetOwner().LookUp()); }
 
 // FUNCTION: 005b2870 ?GetTarget@Condition@gaia@@IAEPAVEntity@Adept@@XZ
 Adept::Entity* Condition::GetTarget() { return (Adept::Entity*)m_target.GetObject(m_trigger->GetOwner().LookUp()); }
 
+// Returns what kind of thing a mission script condition is about.
 // FUNCTION: 005b28d0 ?GetTargetKind@Condition@gaia@@IAE?AW4ScriptValueKind@2@XZ
 ScriptValueKind Condition::GetTargetKind() { return m_target.GetKind(m_trigger->GetOwner().LookUp()); }
 
@@ -54,6 +58,7 @@ void Condition::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Condition", AICoreObject::s_class, kClassGroupGaia, 3, 1, s_versions, 0, 0, 0);
 }
 
+// Creates the basic part of a mission script condition.
 // FUNCTION: 005b2a30 ??0Condition@gaia@@QAE@PAVClassData@@@Z
 Condition::Condition(ClassData* classData) : AICoreObject(classData)
 {
@@ -65,10 +70,12 @@ Condition::Condition(ClassData* classData) : AICoreObject(classData)
     m_action = 0;
 }
 
+// Destroys the basic part of a mission script condition.
 // FUNCTION: 005b2ac0 ??1Condition@gaia@@UAE@XZ
 // FUNCTION: 005b2c60 ??_GCondition@gaia@@UAEPAXI@Z
 Condition::~Condition() {}
 
+// Loads the basic part of a mission script condition: what it is about.
 // FUNCTION: 005b2b50 ?Load@Condition@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -85,6 +92,7 @@ void Condition::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Saves the basic part of a mission script condition.
 // FUNCTION: 005b2bf0 ?Save@Condition@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition::Save(IO::Stream* stream, ErrorList* errors)
 {

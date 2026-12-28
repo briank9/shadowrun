@@ -22,6 +22,7 @@ void Filter::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the description of a value: no number yet (0xffff) and the kind 0.
 // FUNCTION: 0050ce70 ??0Filter@Adept@@QAE@PAVClassData@@@Z
 Filter::Filter(ClassData* classData) : Node(classData)
 {
@@ -35,6 +36,7 @@ void Filter::RegisterClass()
     s_class = new NodeClassData(L"Adept::Filter", Node::s_class, kClassGroupAdept, 59, 0, s_versions, 0);
 }
 
+// Loads a filter with the numbers of its source and its place.
 // FUNCTION: 0050d2a0 ?Load@Filter@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Filter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -43,6 +45,7 @@ void Filter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         stream->ReadBytes(&m_size, 2)->ReadBytes(&m_unknown0C, 2);
 }
 
+// Saves a filter with the numbers of its source and its place.
 // FUNCTION: 0050d300 ?Save@Filter@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Filter::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -58,6 +61,7 @@ static __forceinline void AddMissingSource(const FilterContext* context, const w
     AddError(context->m_errors, format, number.GetText());
 }
 
+// Finds the value of an object or element that a filter uses as its source, and reports an error when it is missing.
 // FUNCTION: 0050d340 ?ResolveSource@Filter@Adept@@SAHHPBUFilterContext@2@@Z
 int Filter::ResolveSource(int source, const FilterContext* context)
 {

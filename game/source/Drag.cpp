@@ -21,6 +21,7 @@ void Drag::UnregisterClass()
 // FUNCTION: 006e9280 ??0Drag@PixelStorm@@QAE@PAVClassData@@@Z
 Drag::Drag(ClassData* classData) : Physics(classData), m_airX(0), m_airY(0), m_airZ(0), m_drag(0) {}
 
+// Destroys the settings of a movement in which the air slows particles down or carries them along.
 // FUNCTION: 006e92b0 ??1Drag@PixelStorm@@UAE@XZ
 // FUNCTION: 006e9380 ??_GDrag@PixelStorm@@UAEPAXI@Z
 Drag::~Drag()
@@ -31,9 +32,11 @@ Drag::~Drag()
     m_drag->Release();
 }
 
+// Creates the physics that slows particles down (0x70 bytes) in the given memory pool.
 // FUNCTION: 006e9330 ?Create@Drag@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Drag::Create(HandlePool pool) { return new (pool) Drag(s_class); }
 
+// Loads the settings of a movement in which the air slows particles down or carries them along.
 // FUNCTION: 006e93b0 ?Load@Drag@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Drag::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -52,6 +55,7 @@ void Drag::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     m_drag = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
 }
 
+// Saves the settings of a movement in which the air slows particles down or carries them along.
 // FUNCTION: 006e9450 ?Save@Drag@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Drag::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -71,6 +75,7 @@ void Drag::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Drag", Physics::s_class, kClassGroupPixelStorm, 15, 0, s_versions, Create);
 }
 
+// Moves a particle that is slowed down, or carried along, until it is as fast as the air around it.
 // FUNCTION: 006e95a0 ?MoveParticle@Drag@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Drag::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                         float timeStep, const Vec3* target)

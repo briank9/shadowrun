@@ -8,6 +8,7 @@
 
 namespace PixelStorm
 {
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 006edfb0 ??1PixyClassData@PixelStorm@@UAE@XZ
 PixyClassData::~PixyClassData() {}
 }

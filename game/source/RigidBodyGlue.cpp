@@ -21,6 +21,7 @@ ActivationListener*        g_activationListener;                       // 0x0127
 
 static const unsigned short s_versions[] = { 0, 2, 3, 4 };             // 0x00f3096c
 
+// Destroys the class object of the rigid bodies and two more global physics objects.
 // FUNCTION: 00614b30 ?UnregisterClass@RigidBodyGlue@Havok@@SAXXZ
 void RigidBodyGlue::UnregisterClass()
 {
@@ -52,6 +53,7 @@ void RigidBodyGlue::SetFilterLayer(World* world, unsigned layer)
     UpdateFilter(world);
 }
 
+// Changes the collision filter of a rigid body.
 // FUNCTION: 006151a0 ?SetFilter@RigidBodyGlue@Havok@@UAEXPAVWorld@2@IG@Z
 void RigidBodyGlue::SetFilter(World* world, unsigned layer, unsigned short group)
 {
@@ -96,6 +98,7 @@ void RigidBodyGlue::SetVelocities(const Vec3& velocity, const Vec3& spin)
     body->Activate();
 }
 
+// Scales the speed of a rigid body for each axis by a given vector and activates the body.
 // FUNCTION: 00615360 ?ScaleVelocity@RigidBodyGlue@Havok@@UAEXABUVec3@@@Z
 void RigidBodyGlue::ScaleVelocity(const Vec3& factors)
 {
@@ -151,6 +154,7 @@ void RigidBodyGlue::AddSpin(const Vec3& spin, float limit)
     body->Activate();
 }
 
+// Ends the contact with the given number: finds it among the present contacts and handles it with virtual function 38.
 // FUNCTION: 00615790 ?OnContactRemoved@RigidBodyGlue@Havok@@UAEXAAUhkContactPointRemovedEvent@@@Z
 void RigidBodyGlue::OnContactRemoved(hkContactPointRemovedEvent& event)
 {
@@ -189,6 +193,7 @@ void RigidBodyGlue::MakeFixed()
     m_isStatic = true;
 }
 
+// Tells whether a rigid body rests on something below it.
 // FUNCTION: 00615840 ?IsOnGround@RigidBodyGlue@Havok@@UAE_NXZ
 bool RigidBodyGlue::IsOnGround()
 {
@@ -204,6 +209,7 @@ bool RigidBodyGlue::IsOnGround()
     return false;
 }
 
+// Moves a rigid body to the place of its object by giving it speed.
 // FUNCTION: 00615b30 ?DriveToObject@RigidBodyGlue@Havok@@UAEXPAVCollidable@2@M@Z
 void RigidBodyGlue::DriveToObject(Collidable* object, float time)
 {
@@ -221,6 +227,8 @@ void RigidBodyGlue::DriveToObject(Collidable* object, float time)
     body->Activate();
 }
 
+// Copies the interpolated pose of a rigid body to its game object (axes made orthonormal), marks the object as moved and handles its
+// flagged entries.
 // FUNCTION: 00615c40 ?ReadBack@RigidBodyGlue@Havok@@UAEXPAVCollidable@2@@Z
 void RigidBodyGlue::ReadBack(Collidable* object)
 {
@@ -283,6 +291,7 @@ void RigidBodyGlue::AddToWorld(World* world, Collidable* object)
     }
 }
 
+// Puts a rigid body at a new place, with a given speed and spin.
 // FUNCTION: 00616060 ?SetTransform@RigidBodyGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
 void RigidBodyGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
 {
@@ -301,6 +310,7 @@ void RigidBodyGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocit
     }
 }
 
+// Scales a vector by the frame time times 30 and passes it to the rigid body, activating the body before and after.
 // FUNCTION: 00616100 ?ApplyImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@_NM@Z
 void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, bool, float)
 {
@@ -315,6 +325,8 @@ void RigidBodyGlue::ApplyImpulse(const Vec3& impulse, bool, float)
     }
 }
 
+// Scales a vector by the frame time times 30 and passes it with a second vector to the rigid body, activating the body before and
+// after.
 // FUNCTION: 00616200 ?ApplyImpulseAtPoint@RigidBodyGlue@Havok@@UAEXABUVec3@@U3@_NM@Z
 void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool, float)
 {
@@ -330,6 +342,7 @@ void RigidBodyGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool, f
     }
 }
 
+// Scales a vector by the frame time times 30 and passes it to the rigid body, activating the body before and after.
 // FUNCTION: 00616310 ?ApplyAngularImpulse@RigidBodyGlue@Havok@@UAEXABUVec3@@_NM@Z
 void RigidBodyGlue::ApplyAngularImpulse(const Vec3& impulse, bool, float)
 {
@@ -449,6 +462,8 @@ void RigidBodyGlue::OnContactAdded(hkContactPointAddedEvent& event)
 
 static inline float Mix(float a, float b, float t) { return (float)((1.0 - t) * a + t * b); }
 
+// Clears one contact slot of a rigid body; if that contact was strong enough or flagged, the body's velocity is redirected: its
+// direction is blended towards straight up and its length scaled.
 // FUNCTION: 00616a10 ?EndContact@RigidBodyGlue@Havok@@UAEXH@Z
 void RigidBodyGlue::EndContact(int i)
 {
@@ -482,6 +497,7 @@ void RigidBodyGlue::EndContact(int i)
     }
 }
 
+// Returns whether the body has the kind of motion 6 or 7.
 // FUNCTION: 00616c50 ?IsMovedByGame@RigidBodyGlue@Havok@@UAE_NXZ
 bool RigidBodyGlue::IsMovedByGame()
 {
@@ -522,6 +538,7 @@ void SaveRigidBody(IO::Stream* stream, const hkRigidBody* body)
     stream->WriteBytes(&inertia, sizeof(inertia));
 }
 
+// Loads a rigid body: mass, damping, friction, speed limits, collision filter, shape and inertia, and creates it.
 // FUNCTION: 00616ea0 ?LoadRigidBody@Havok@@YAPAVhkRigidBody@@GPAVStream@IO@@PAVErrorList@@@Z
 hkRigidBody* LoadRigidBody(unsigned short group, IO::Stream* stream, ErrorList*)
 {
@@ -557,6 +574,7 @@ hkRigidBody* LoadRigidBody(unsigned short group, IO::Stream* stream, ErrorList*)
     return new hkRigidBody(info);
 }
 
+// Creates the link between a game object and its rigid body.
 // FUNCTION: 00617240 ??0RigidBodyGlue@Havok@@QAE@PAVClassData@@@Z
 RigidBodyGlue::RigidBodyGlue(ClassData* classData) : Glue(classData)
 {
@@ -573,6 +591,7 @@ RigidBodyGlue::RigidBodyGlue(ClassData* classData) : Glue(classData)
     m_changesBounce = false;
 }
 
+// Destroys the link between a game object and its body and frees its memory if asked to.
 // FUNCTION: 00617390 ??_GRigidBodyGlue@Havok@@UAEPAXI@Z
 
 // FUNCTION: 006173d0 ?Load@RigidBodyGlue@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
@@ -611,6 +630,8 @@ void RigidBodyGlue::Save(IO::Stream* stream, ErrorList* errors)
     SaveRigidBody(stream, GetBody());
 }
 
+// Creates an object of its class: gets 80 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00617550 ?Create@RigidBodyGlue@Havok@@SAPAXW4HandlePool@@@Z
 void* RigidBodyGlue::Create(HandlePool pool) { return new (pool) RigidBodyGlue(s_class); }
 

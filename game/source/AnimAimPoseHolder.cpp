@@ -18,6 +18,7 @@ void AnimAimPoseHolder::UnregisterClass()
     s_class = 0;
 }
 
+// Moves all aim poses of a set on by the time that has passed.
 // FUNCTION: 004a1fc0 ?Advance@AnimAimPoseHolder@Anim@@UAE_NM_N@Z
 bool AnimAimPoseHolder::Advance(float deltaTime, bool isLoop)
 {
@@ -26,6 +27,7 @@ bool AnimAimPoseHolder::Advance(float deltaTime, bool isLoop)
     return false;
 }
 
+// Adds all aim poses of a set to the pose of the character.
 // FUNCTION: 004a2000 ?AddPose@AnimAimPoseHolder@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimAimPoseHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -33,6 +35,7 @@ void AnimAimPoseHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
         m_poses[i]->AddSecondPose(poses, weight);
 }
 
+// Lets go of all clips in a set of aim poses that belong to a given model, for example a weapon.
 // FUNCTION: 004a2040 ?ReleaseClipsOf@AnimAimPoseHolder@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void AnimAimPoseHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -40,6 +43,7 @@ void AnimAimPoseHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
         m_poses[i]->ReleaseClipsOf(rig);
 }
 
+// Prepares all aim poses of a set for a skeleton.
 // FUNCTION: 004a2070 ?Prepare@AnimAimPoseHolder@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void AnimAimPoseHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                                 FasaAnim::RedirectionEntries* partEntries)
@@ -48,6 +52,7 @@ void AnimAimPoseHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionE
         m_poses[i]->Prepare(rigs, bodyEntries, partEntries);
 }
 
+// Prepares the aim poses for a skeleton with an animation that is already loaded.
 // FUNCTION: 004a20b0 ?PrepareLoaded@AnimAimPoseHolder@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void AnimAimPoseHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                       FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)

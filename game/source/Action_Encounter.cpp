@@ -23,6 +23,7 @@ void Action_Encounter::UnregisterClass()
 // FUNCTION: 005a8e80 ??0Action_Encounter@gaia@@QAE@PAVClassData@@@Z
 Action_Encounter::Action_Encounter(ClassData* classData) : Action(classData) { m_order = kNone; }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 005a8f10 ??1Action_Encounter@gaia@@UAE@XZ
 // FUNCTION: 005a8fc0 ??_GAction_Encounter@gaia@@UAEPAXI@Z
 Action_Encounter::~Action_Encounter() {}
@@ -34,6 +35,7 @@ void Action_Encounter::Shutdown()
     Action::Shutdown();
 }
 
+// Creates a new mission script action for whole groups of AI characters.
 // FUNCTION: 005a8f80 ?Create@Action_Encounter@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Encounter::Create(HandlePool pool) { return new (pool) Action_Encounter(s_class); }
 
@@ -56,6 +58,7 @@ void Action_Encounter::MarkSquads()
     }
 }
 
+// Passes the order 0 of an encounter action on to its target: an encounter, a platoon or a squad.
 // FUNCTION: 005a9030 ?RemoveMembers@Action_Encounter@gaia@@AAEXXZ
 void Action_Encounter::RemoveMembers()
 {
@@ -74,6 +77,7 @@ void Action_Encounter::RemoveMembers()
     }
 }
 
+// Passes the order 1 of an encounter action on to its target: an encounter, a platoon or a squad.
 // FUNCTION: 005a9080 ?KillMembers@Action_Encounter@gaia@@AAEXXZ
 void Action_Encounter::KillMembers()
 {
@@ -92,6 +96,7 @@ void Action_Encounter::KillMembers()
     }
 }
 
+// Wakes up an encounter, a platoon or a squad for a mission script.
 // FUNCTION: 005a90d0 ?WakeUpGroup@Action_Encounter@gaia@@AAE_NXZ
 bool Action_Encounter::WakeUpGroup()
 {
@@ -111,6 +116,7 @@ bool Action_Encounter::WakeUpGroup()
     return true;
 }
 
+// Puts an encounter, a platoon or a squad to sleep for a mission script.
 // FUNCTION: 005a9110 ?PutGroupToSleep@Action_Encounter@gaia@@AAE_NXZ
 bool Action_Encounter::PutGroupToSleep()
 {
@@ -157,6 +163,7 @@ void Action_Encounter::FinishStep()
     }
 }
 
+// Mission script action for a group of AI characters: lets it appear, wakes it up or puts it to sleep.
 // FUNCTION: 005a91a0 ?Update@Action_Encounter@gaia@@UAE_NXZ
 bool Action_Encounter::Update()
 {
@@ -195,6 +202,7 @@ void Action_Encounter::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Action_Encounter", Action::s_class, kClassGroupGaia, 64, 1, s_versions, Create, 0, 0);
 }
 
+// Loads the settings of the mission script action for whole groups of AI characters.
 // FUNCTION: 005a9320 ?Load@Action_Encounter@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Encounter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -206,6 +214,7 @@ void Action_Encounter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* 
     }
 }
 
+// Saves the settings of the mission script action for whole groups of AI characters.
 // FUNCTION: 005a9380 ?Save@Action_Encounter@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Encounter::Save(IO::Stream* stream, ErrorList* errors)
 {

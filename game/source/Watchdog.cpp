@@ -15,6 +15,7 @@ Adept::NetworkWatchdogThread* g_networkWatchdogThread;
 
 namespace Adept
 {
+// Creates the thread that watches whether the game still runs.
 // FUNCTION: 004eea00 ??0WatchdogThread@Adept@@QAE@XZ
 WatchdogThread::WatchdogThread() : Thread("Watchdog")
 {
@@ -24,6 +25,7 @@ WatchdogThread::WatchdogThread() : Thread("Watchdog")
     m_stopEvent = CreateEventA(0, 0, 0, 0);
 }
 
+// Destroys the thread that watches for a hanging game: waits for its end first and closes its event.
 // FUNCTION: 004eea40 ??1WatchdogThread@Adept@@UAE@XZ
 // FUNCTION: 004eeb20 ??_GWatchdogThread@Adept@@UAEPAXI@Z
 WatchdogThread::~WatchdogThread()
@@ -54,6 +56,7 @@ int WatchdogThread::Run()
     return 0;
 }
 
+// Creates the thread that watches over the network, with its event.
 // FUNCTION: 004eeac0 ??0NetworkWatchdogThread@Adept@@QAE@XZ
 NetworkWatchdogThread::NetworkWatchdogThread() : Thread("NetworkWatchdog")
 {
@@ -61,6 +64,7 @@ NetworkWatchdogThread::NetworkWatchdogThread() : Thread("NetworkWatchdog")
     m_stopEvent = CreateEventA(0, 0, 0, 0);
 }
 
+// Destroys the thread that watches over the network and clears the pointer to it.
 // FUNCTION: 004eeaf0 ??1NetworkWatchdogThread@Adept@@UAE@XZ
 // FUNCTION: 004eeba0 ??_GNetworkWatchdogThread@Adept@@UAEPAXI@Z
 NetworkWatchdogThread::~NetworkWatchdogThread()

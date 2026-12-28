@@ -18,9 +18,11 @@ void Ballistic::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of a movement with speeding up and air resistance.
 // FUNCTION: 006ea940 ??0Ballistic@PixelStorm@@QAE@PAVClassData@@@Z
 Ballistic::Ballistic(ClassData* classData) : Physics(classData), m_airX(0), m_airY(0), m_airZ(0), m_accelerationX(0), m_accelerationY(0), m_accelerationZ(0), m_drag(0) {}
 
+// Destroys the settings of a movement with speeding up and air resistance.
 // FUNCTION: 006ea970 ??1Ballistic@PixelStorm@@UAE@XZ
 // FUNCTION: 006eaa60 ??_GBallistic@PixelStorm@@UAEPAXI@Z
 Ballistic::~Ballistic()
@@ -34,9 +36,11 @@ Ballistic::~Ballistic()
     m_drag->Release();
 }
 
+// Creates the physics for thrown particles (0x80 bytes) in the given memory pool.
 // FUNCTION: 006eaa10 ?Create@Ballistic@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Ballistic::Create(HandlePool pool) { return new (pool) Ballistic(s_class); }
 
+// Loads the settings of a movement with speeding up and air resistance.
 // FUNCTION: 006eaa90 ?Load@Ballistic@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Ballistic::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -64,6 +68,7 @@ void Ballistic::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     m_drag = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
 }
 
+// Saves the settings of a movement with speeding up and air resistance.
 // FUNCTION: 006eab80 ?Save@Ballistic@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Ballistic::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -86,6 +91,7 @@ void Ballistic::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Ballistic", Physics::s_class, kClassGroupPixelStorm, 14, 0, s_versions, Create);
 }
 
+// Moves a particle with speeding up, wind and air resistance.
 // FUNCTION: 006eacf0 ?MoveParticle@Ballistic@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Ballistic::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                              float timeStep, const Vec3* target)

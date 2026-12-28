@@ -39,15 +39,19 @@ void AnimMultiHolder::UnregisterClass()
     s_class = 0;
 }
 
+// Passes both arguments on to virtual function 33 of the object, with zero as the third one.
 // FUNCTION: 004a27b0 ?Advance@AnimMultiHolder@Anim@@UAE_NM_N@Z
 bool AnimMultiHolder::Advance(float deltaTime, bool isLoop) { return AdvanceOrHold(deltaTime, isLoop, false); }
 
+// Creates a slot for a set of animations of which one is chosen by chance.
 // FUNCTION: 004a28c0 ?Create@AnimMultiHolderSlot@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimMultiHolderSlot::Create() { return new AnimMultiHolderSlot(s_class); }
 
+// Creates a slot for a set of transitions of which one is chosen by chance.
 // FUNCTION: 004a2980 ?Create@AnimTransitionMultiHolderSlot@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimTransitionMultiHolderSlot::Create() { return new AnimTransitionMultiHolderSlot(s_class); }
 
+// Removes a set of animations of which one is picked at random.
 // FUNCTION: 004a2a70 ??1AnimMultiHolder@Anim@@UAE@XZ
 // FUNCTION: 004a34d0 ??_GAnimMultiHolder@Anim@@UAEPAXI@Z
 AnimMultiHolder::~AnimMultiHolder()
@@ -56,6 +60,7 @@ AnimMultiHolder::~AnimMultiHolder()
         m_slots[i]->Release();
 }
 
+// Lets go of all clips in a random set of animations that belong to a given model, for example a weapon.
 // FUNCTION: 004a2af0 ?ReleaseClipsOf@AnimMultiHolder@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void AnimMultiHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -63,6 +68,7 @@ void AnimMultiHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
         m_slots[i]->GetAnimation()->ReleaseClipsOf(rig);
 }
 
+// Moves the chosen animation of a random set on.
 // FUNCTION: 004a2b30 ?AdvanceOrHold@AnimMultiHolder@Anim@@UAE_NM_N0@Z
 bool AnimMultiHolder::AdvanceOrHold(float deltaTime, bool isLoop, bool isHeld)
 {
@@ -72,6 +78,7 @@ bool AnimMultiHolder::AdvanceOrHold(float deltaTime, bool isLoop, bool isHeld)
     return false;
 }
 
+// Returns the position of the chosen animation of a random set.
 // FUNCTION: 004a2b70 ?GetPosition@AnimMultiHolder@Anim@@UAEMXZ
 float AnimMultiHolder::GetPosition()
 {
@@ -80,6 +87,7 @@ float AnimMultiHolder::GetPosition()
     return -1.0f;
 }
 
+// Moves the chosen animation of a random set to a given position.
 // FUNCTION: 004a2b90 ?SetPosition@AnimMultiHolder@Anim@@UAEXM_N@Z
 void AnimMultiHolder::SetPosition(float position, bool isStart)
 {
@@ -87,6 +95,7 @@ void AnimMultiHolder::SetPosition(float position, bool isStart)
         m_slots[m_current]->GetAnimation()->SetPosition(position, isStart);
 }
 
+// Returns the length of the chosen animation of a random set.
 // FUNCTION: 004a2bc0 ?GetLength@AnimMultiHolder@Anim@@UAEMXZ
 float AnimMultiHolder::GetLength()
 {
@@ -95,6 +104,7 @@ float AnimMultiHolder::GetLength()
     return -1.0f;
 }
 
+// Adds the pose of the chosen animation of a random set to the pose of the character.
 // FUNCTION: 004a2be0 ?AddPose@AnimMultiHolder@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimMultiHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -107,6 +117,7 @@ void AnimMultiHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
     m_wasAdvanced = false;
 }
 
+// Passes a flag on to all animations of a random set.
 // FUNCTION: 004a2c30 ?SetFlag38@AnimMultiHolder@Anim@@UAEX_N@Z
 void AnimMultiHolder::SetFlag38(bool value)
 {
@@ -141,6 +152,7 @@ void AnimMultiHolder::Stop()
         m_slots[i]->GetAnimation()->Stop();
 }
 
+// Passes the call with its four arguments to the same virtual function (23) of all animations of the set.
 // FUNCTION: 004a2d60 ?PrepareLoaded@AnimMultiHolder@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void AnimMultiHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                     FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)
@@ -149,6 +161,7 @@ void AnimMultiHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim:
         m_slots[i]->GetAnimation()->PrepareLoaded(animation, rigs, bodyEntries, partEntries);
 }
 
+// Sets the speed of all animations in the holder.
 // FUNCTION: 004a2db0 ?SetSpeed@AnimMultiHolder@Anim@@UAEXM@Z
 void AnimMultiHolder::SetSpeed(float speed)
 {
@@ -156,6 +169,7 @@ void AnimMultiHolder::SetSpeed(float speed)
         m_slots[i]->GetAnimation()->SetSpeed(speed);
 }
 
+// Fills in the transition settings that belong to the chosen animation of a random set.
 // FUNCTION: 004a2df0 ?GetTransition@AnimMultiHolder@Anim@@UAE_NAAUTransitionFrames@2@@Z
 bool AnimMultiHolder::GetTransition(TransitionFrames& frames)
 {
@@ -219,6 +233,7 @@ void AnimMultiHolderSlot::RegisterClass()
                                     Create);
 }
 
+// Loads an entry of a random set of animations from a file.
 // FUNCTION: 004a30b0 ?Load@AnimMultiHolderSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimMultiHolderSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -238,6 +253,7 @@ void AnimMultiHolderSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorLis
     }
 }
 
+// Saves an entry of a random set of animations to a file.
 // FUNCTION: 004a31a0 ?Save@AnimMultiHolderSlot@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimMultiHolderSlot::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -260,6 +276,7 @@ void AnimTransitionMultiHolderSlot::RegisterClass()
                                     Create);
 }
 
+// Loads an entry of a random set of transitions from a file.
 // FUNCTION: 004a3360 ?Load@AnimTransitionMultiHolderSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimTransitionMultiHolderSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -271,6 +288,7 @@ void AnimTransitionMultiHolderSlot::Load(IO::Stream* stream, const ClassKey& key
     }
 }
 
+// Saves an entry of a random set of transitions to a file.
 // FUNCTION: 004a33d0 ?Save@AnimTransitionMultiHolderSlot@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimTransitionMultiHolderSlot::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -282,9 +300,11 @@ void AnimTransitionMultiHolderSlot::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates a set of animations of which one is picked at random.
 // FUNCTION: 004a3420 ?Create@AnimMultiHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimMultiHolder::Create() { return new AnimMultiHolder(s_class); }
 
+// Loads a set of animations of which one is picked at random from a file.
 // FUNCTION: 004a3500 ?Load@AnimMultiHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimMultiHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -304,6 +324,7 @@ void AnimMultiHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     }
 }
 
+// Saves a set of animations of which one is picked at random to a file.
 // FUNCTION: 004a35b0 ?Save@AnimMultiHolder@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimMultiHolder::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -317,6 +338,7 @@ void AnimMultiHolder::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Prepares all animations of a random set with the three given values and picks the first one to play.
 // FUNCTION: 004a3620 ?Prepare@AnimMultiHolder@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void AnimMultiHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                               FasaAnim::RedirectionEntries* partEntries)
@@ -326,6 +348,7 @@ void AnimMultiHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEnt
     PickNext();
 }
 
+// Puts a random set of animations back to its start and picks an animation.
 // FUNCTION: 004a3670 ?Reset@AnimMultiHolder@Anim@@UAEXXZ
 void AnimMultiHolder::Reset()
 {

@@ -43,13 +43,16 @@ float KeyedCurve::Evaluate(float time)
     return time * segment.m_slope + segment.m_value;
 }
 
+// Constructor: runs the base constructor, sets the vtable, clears the values at offsets 8 and 0xc and returns the object.
 // FUNCTION: 006ecaf0 ??0KeyedCurve@PixelStorm@@QAE@PAVClassData@@@Z
 KeyedCurve::KeyedCurve(ClassData* classData) : Curve(classData) {}
 
+// Destroys a curve made of straight pieces and frees its array.
 // FUNCTION: 006ecb20 ??1KeyedCurve@PixelStorm@@UAE@XZ
 // FUNCTION: 006ed500 ??_GKeyedCurve@PixelStorm@@UAEPAXI@Z
 KeyedCurve::~KeyedCurve() {}
 
+// Stretches the values of a curve made of straight pieces by a factor and shifts them.
 // FUNCTION: 006ecb50 ?ScaleAndOffset@KeyedCurve@PixelStorm@@UAEXMM@Z
 void KeyedCurve::ScaleAndOffset(float scale, float offset)
 {
@@ -70,6 +73,7 @@ void KeyedCurve::ScaleAndOffset(float scale, float offset)
     last.SetFromValues(start, firstValue, lastValue, 1.0f - start);
 }
 
+// Puts a new point into a curve made of straight pieces without changing its shape.
 // FUNCTION: 006ecdd0 ?Insert@KeyedCurve@PixelStorm@@QAEHM@Z
 int KeyedCurve::Insert(float time)
 {
@@ -104,6 +108,7 @@ int KeyedCurve::Insert(float time)
     return i;
 }
 
+// Takes a point out of a curve made of straight pieces and joins its neighbours.
 // FUNCTION: 006ed120 ?Remove@KeyedCurve@PixelStorm@@QAEXH@Z
 void KeyedCurve::Remove(int number)
 {
@@ -124,6 +129,7 @@ void KeyedCurve::Remove(int number)
     m_segments.Resize(last);
 }
 
+// Creates a curve made of straight pieces, by class number.
 // FUNCTION: 006ed460 ?Create@KeyedCurve@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* KeyedCurve::Create() { return new KeyedCurve(s_class); }
 
@@ -135,6 +141,7 @@ void KeyedCurve::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         IO::ReadArray(stream, m_segments);
 }
 
+// Saves a curve that is given by points: the base part and the list of points.
 // FUNCTION: 006ed590 ?Save@KeyedCurve@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void KeyedCurve::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -150,5 +157,6 @@ void KeyedCurve::RegisterClass()
 }
 }
 
+// Reads a list of 12-byte entries, such as the points of a curve, from a stream.
 // FUNCTION: 006ec8f0 ??$ReadArray@ULinearSegment@@@IO@@YAPAVStream@0@PAV10@AAV?$Array@ULinearSegment@@@@@Z
 // FUNCTION: 006ec9d0 ??$WriteArray@ULinearSegment@@@IO@@YAPAVStream@0@PAV10@ABV?$Array@ULinearSegment@@@@@Z

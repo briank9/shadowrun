@@ -19,6 +19,7 @@ void AnimAimPoseHolderState::UnregisterClass()
     s_class = 0;
 }
 
+// Moves a state with aim poses on and updates which pose fits the aim.
 // FUNCTION: 004a1810 ?Update@AnimAimPoseHolderState@Anim@@UAEXM@Z
 void AnimAimPoseHolderState::Update(float deltaTime)
 {
@@ -30,6 +31,7 @@ void AnimAimPoseHolderState::Update(float deltaTime)
     }
 }
 
+// Adds the aim poses of a state, each with its weight, to the pose of the character.
 // FUNCTION: 004a1860 ?AddPose@AnimAimPoseHolderState@Anim@@UAEXPAVPoseTree@FasaAnim@@M_N@Z
 void AnimAimPoseHolderState::AddPose(FasaAnim::PoseTree* poses, float weight, bool unknown)
 {
@@ -50,6 +52,7 @@ AnimAimPoseHolderState::~AnimAimPoseHolderState()
         m_poses[i]->Release();
 }
 
+// Saves a state that shows aim poses to a file.
 // FUNCTION: 004a1b30 ?Save@AnimAimPoseHolderState@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimAimPoseHolderState::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -65,6 +68,7 @@ void AnimAimPoseHolderState::Save(IO::Stream* stream, ErrorList* errors)
 // FUNCTION: 004a1c20 ?Create@AnimAimPoseHolderState@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimAimPoseHolderState::Create() { return new AnimAimPoseHolderState(s_class); }
 
+// Loads a state that shows aim poses from a file.
 // FUNCTION: 004a1cf0 ?Load@AnimAimPoseHolderState@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimAimPoseHolderState::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

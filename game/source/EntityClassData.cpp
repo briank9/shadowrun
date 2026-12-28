@@ -7,6 +7,7 @@
 
 namespace Adept
 {
+// Finds the description of a value by its number in a class or in the classes it is derived from.
 // FUNCTION: 0052f030 ?FindProperty@EntityClassData@Adept@@QAEPAVEntityProperty@2@H@Z
 EntityProperty* EntityClassData::FindProperty(int number)
 {
@@ -19,6 +20,7 @@ EntityProperty* EntityClassData::FindProperty(int number)
     return 0;
 }
 
+// Creates the record that describes a class of objects.
 // FUNCTION: 0052f170 ??0EntityClassData@Adept@@QAE@ABVSharedWString@@PAVReceiverClassData@1@HHHPBGHPBUMessageEntry@31@P6APAVEntity@1@W4HandlePool@@@ZP6APAV51@UHandleIndex@@@Z@Z
 EntityClassData::EntityClassData(const SharedWString& name, ReceiverClassData* baseClass, int group, int number, int version,
                                  const unsigned short* versions, int numMessages, const MessageEntry* messages, CreateFunction create,
@@ -28,6 +30,7 @@ EntityClassData::EntityClassData(const SharedWString& name, ReceiverClassData* b
     m_createAt = createAt;
 }
 
+// Destroys the class data of an entity with its array of components.
 // FUNCTION: 0052f1d0 ??1EntityClassData@Adept@@UAE@XZ
 // FUNCTION: 0052f250 ??_GEntityClassData@Adept@@UAEPAXI@Z
 EntityClassData::~EntityClassData() {}

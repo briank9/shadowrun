@@ -14,6 +14,7 @@
 
 namespace FasaAnim
 {
+// Connects an animation with a skeleton and finds the table that fits them together.
 // FUNCTION: 004bf430 ?Bind@AnimPlayer@FasaAnim@@QAEXPBUClip@2@PAU?$SizedArray@URigPart@FasaAnim@@@2@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@2@@Z
 void AnimPlayer::Bind(const Clip* clip, RigParts* rigs, RedirectionEntries* entries)
 {
@@ -50,6 +51,7 @@ void AnimPlayer::Bind(const Clip* clip, RigParts* rigs, RedirectionEntries* entr
         __debugbreak();
 }
 
+// Connects an animation with up to two clips with a skeleton and finds the tables that fit them together.
 // FUNCTION: 004bf5e0 ?Bind@AnimPlayer@FasaAnim@@QAEXPAVCachableAnim@2@PAU?$SizedArray@URigPart@FasaAnim@@@2@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@2@2@Z
 void AnimPlayer::Bind(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries, RedirectionEntries* partEntries)
 {
@@ -114,6 +116,7 @@ part:
     }
 }
 
+// Lets go of the clips of an animation that belong to a given model.
 // FUNCTION: 004bf900 ?ReleaseClipsOf@AnimPlayer@FasaAnim@@QAEXPAVRig@2@@Z
 void AnimPlayer::ReleaseClipsOf(Rig* rig)
 {
@@ -129,12 +132,15 @@ void AnimPlayer::ReleaseClipsOf(Rig* rig)
     }
 }
 
+// Creates an animation player without clips; there is room for two.
 // FUNCTION: 004bf990 ??0AnimPlayer@FasaAnim@@QAE@XZ
 AnimPlayer::AnimPlayer() {}
 
+// Creates the player of an animation and connects it with a skeleton.
 // FUNCTION: 004bf9c0 ??0AnimPlayer@FasaAnim@@QAE@PBUClip@1@PAU?$SizedArray@URigPart@FasaAnim@@@1@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@1@@Z
 AnimPlayer::AnimPlayer(const Clip* clip, RigParts* rigs, RedirectionEntries* entries) { Bind(clip, rigs, entries); }
 
+// Sets up an empty animation player and gives it two clips.
 // FUNCTION: 004bfa00 ??0AnimPlayer@FasaAnim@@QAE@PAVCachableAnim@1@PAU?$SizedArray@URigPart@FasaAnim@@@1@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@1@2@Z
 AnimPlayer::AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries, RedirectionEntries* partEntries)
 {

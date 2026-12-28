@@ -24,6 +24,7 @@ void LOD::UnregisterClass()
 // FUNCTION: 005715e0 ?DrawStep@LOD@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void LOD::DrawStep(Snapshot*, DrawCommand*, int) {}
 
+// Saves a shape with several detail versions and the distances at which each one is used.
 // FUNCTION: 00571630 ?Save@LOD@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void LOD::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -42,6 +43,7 @@ void LOD::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Returns the memory of all detail versions of a shape and adds up their corner points and indices.
 // FUNCTION: 00571730 ?GetMemory@LOD@Elemental@@UAEHPAH0@Z
 int LOD::GetMemory(int* numVertices, int* numIndices)
 {
@@ -51,6 +53,7 @@ int LOD::GetMemory(int* numVertices, int* numIndices)
     return memory;
 }
 
+// Adds the textures of all detail versions of a shape to a list.
 // FUNCTION: 005717c0 ?CollectTextures@LOD@Elemental@@UAEHPAUTextureList@2@@Z
 int LOD::CollectTextures(TextureList* textures)
 {
@@ -60,9 +63,11 @@ int LOD::CollectTextures(TextureList* textures)
     return memory;
 }
 
+// Adds the numbers of the most detailed version of a shape to the statistics.
 // FUNCTION: 00571850 ?AddStatistics@LOD@Elemental@@UAEXPAUDrawStatistics@2@@Z
 void LOD::AddStatistics(DrawStatistics* statistics) { m_levels[0].m_atom.Get()->AddStatistics(statistics); }
 
+// Draws the detail version of a shape that fits its distance to the camera and the zoom.
 // FUNCTION: 005718a0 ?Draw@LOD@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
 void LOD::Draw(Snapshot* snapshot, ParameterScope* scope)
 {
@@ -82,6 +87,7 @@ void LOD::Draw(Snapshot* snapshot, ParameterScope* scope)
     }
 }
 
+// Loads a shape with several detail versions and the distances at which each one is used.
 // FUNCTION: 00571c00 ?Load@LOD@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void LOD::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -109,9 +115,11 @@ LOD::LOD(ClassData* classData) : Atom(classData) {}
 // FUNCTION: 00571e50 ?Vf0E@LOD@Elemental@@UAEMXZ
 float LOD::Vf0E() { return 0.0f; }
 
+// Destroys a scene object with several levels of detail, with its array of levels.
 // FUNCTION: 00571e60 ??1LOD@Elemental@@UAE@XZ
 LOD::~LOD() {}
 
+// Creates a scene object of 0x80 bytes in the given memory pool, with two empty fields after the part of its base class.
 // FUNCTION: 00571ee0 ?Create@LOD@Elemental@@SAPAXW4HandlePool@@@Z
 void* LOD::Create(HandlePool pool) { return new (pool) LOD(s_class); }
 

@@ -23,6 +23,7 @@ void Physics::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of the way particles move.
 // FUNCTION: 006eaf90 ??0Physics@PixelStorm@@QAE@PAVClassData@@@Z
 Physics::Physics(ClassData* classData)
     : Module(classData), m_function40(0), m_function44(0), m_function48(0)
@@ -34,6 +35,7 @@ Physics::Physics(ClassData* classData)
     m_noiseLayers = 1;
 }
 
+// Destroys the common part of particle physics with its three curves.
 // FUNCTION: 006eafd0 ??1Physics@PixelStorm@@UAE@XZ
 Physics::~Physics()
 {
@@ -42,6 +44,8 @@ Physics::~Physics()
     m_function48->Release();
 }
 
+// Copies the first float of the third argument to offset 0 of the given record and copies the float at offset 8 of the third argument
+// to offset 4 of the given record.
 // FUNCTION: 006eb040 ?MoveParticle@Physics@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Physics::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                            float timeStep, const Vec3* target)
@@ -50,6 +54,7 @@ void Physics::MoveParticle(float* values, Component* component, Particle* partic
     values[kValuePhase] = particle->m_phase;
 }
 
+// Sets the float at offset 0 of the second argument to 1 and returns 1.
 // FUNCTION: 006eb060 ?Vf10@Physics@PixelStorm@@UAE_NHPAM@Z
 bool Physics::Vf10(int unknown, float* result)
 {
@@ -57,6 +62,7 @@ bool Physics::Vf10(int unknown, float* result)
     return true;
 }
 
+// Returns a smooth random value from several layers of noise, for irregular particles.
 // FUNCTION: 006eb080 ?GetNoise@Physics@PixelStorm@@QBEMPBMMMM@Z
 float Physics::GetNoise(const float* values, float minimum, float range, float time) const
 {
@@ -93,6 +99,7 @@ void Physics::RegisterClass()
         s_noise[i] = RandomFloat();
 }
 
+// Loads the settings of the way particles move.
 // FUNCTION: 006eb340 ?Load@Physics@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Physics::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -111,6 +118,7 @@ void Physics::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     m_function48 = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
 }
 
+// Saves the settings of the way particles move.
 // FUNCTION: 006eb410 ?Save@Physics@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Physics::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -125,6 +133,7 @@ void Physics::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Gives a new particle its random number, its starting value and the time that it lives.
 // FUNCTION: 006eb490 ?InitParticle@Physics@PixelStorm@@UAEXPBMPAMPAVComponent@2@PAUParticle@2@M@Z
 void Physics::InitParticle(const float* emitterValues, float* values, Component* component, Particle* particle, float time)
 {

@@ -14,6 +14,7 @@ __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*
 
 namespace Netlib
 {
+// Deletes the critical section at the start of the object.
 // FUNCTION: 006586d0 ??1TimedLock@Netlib@@QAE@XZ
 TimedLock::~TimedLock()
 {
@@ -27,6 +28,7 @@ void TimedLock::Leave()
     LeaveCriticalSection((_RTL_CRITICAL_SECTION*)m_section);
 }
 
+// Creates the lock and the empty fields of a list that several threads use.
 // FUNCTION: 006586f0 ??0TimedLock@Netlib@@QAE@XZ
 TimedLock::TimedLock()
 {
@@ -34,6 +36,7 @@ TimedLock::TimedLock()
     m_depth = 0;
 }
 
+// Enters the global network lock and notes the time, to find out later how long it was held.
 // FUNCTION: 00658720 ?Enter@TimedLock@Netlib@@QAEXXZ
 void TimedLock::Enter()
 {

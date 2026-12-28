@@ -20,9 +20,12 @@ void Function::UnregisterClass()
     s_class = 0;
 }
 
+// Creates an object of the class PixelStorm::Function: runs the constructor of the base class and sets the start values at offsets 8,
+// 0xc and 0x14.
 // FUNCTION: 006b1500 ??0Function@PixelStorm@@QAE@PAVClassData@@@Z
 Function::Function(ClassData* classData) : Pixy(classData), m_allSteps(0) { memset(m_curves, 0, sizeof(m_curves)); }
 
+// Destroys a function made of up to four curves.
 // FUNCTION: 006b1530 ??1Function@PixelStorm@@UAE@XZ
 // FUNCTION: 006b1760 ??_GFunction@PixelStorm@@UAEPAXI@Z
 Function::~Function()
@@ -63,6 +66,7 @@ void Function::ReleaseCurves()
 // FUNCTION: 006b16b0 ?Create@Function@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* Function::Create() { return new Function(s_class); }
 
+// Works out a value from up to four curves that are added or multiplied.
 // FUNCTION: 006b1790 ?Evaluate@Function@PixelStorm@@UAEMPBM@Z
 float Function::Evaluate(const float* values)
 {
@@ -95,6 +99,7 @@ void Function::RegisterClass()
     s_class = new PixyClassData(L"PixelStorm::Function", Pixy::s_class, kClassGroupPixelStorm, 93, 1, s_versions, Create);
 }
 
+// Loads a function made of curves from the game data.
 // FUNCTION: 006b1950 ?Load@Function@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Function::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

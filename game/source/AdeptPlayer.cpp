@@ -24,6 +24,8 @@ void Player::UnregisterClass()
     s_class = 0;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 0050e940 ?Load@Player@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Player::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -33,6 +35,7 @@ void Player::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // FUNCTION: 0050e970 ?Save@Player@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Player::Save(IO::Stream* stream, ErrorList* errors) { Node::Save(stream, errors); }
 
+// Asks the object manager to put the player on another team, unless they are on it already.
 // FUNCTION: 0050e980 ?RequestTeam@Player@Adept@@UAEXABUTeamId@@@Z
 void Player::RequestTeam(const TeamId& team)
 {
@@ -42,6 +45,7 @@ void Player::RequestTeam(const TeamId& team)
         entityManager->RequestTeam(this, wanted);
 }
 
+// Returns whether one of two players has muted the other one.
 // FUNCTION: 0050e9b0 ?IsEitherMuted@Player@Adept@@QAE_NPBV12@@Z
 bool Player::IsEitherMuted(const Player* other)
 {
@@ -145,6 +149,7 @@ void Player::Vf2A(int unknown1, int unknown2, int unknown3, int unknown4) {}
 // FUNCTION: 0050eda0 ?SetCharacter@Player@Adept@@UAEXPAVEntity@2@@Z
 void Player::SetCharacter(Entity* character) { m_character = character; }
 
+// Releases all objects in the list of a player.
 // FUNCTION: 0050ee10 ?ReleaseCameras@Player@Adept@@QAEXXZ
 void Player::ReleaseCameras()
 {
@@ -155,6 +160,7 @@ void Player::ReleaseCameras()
     }
 }
 
+// Moves a player from his old team to a new one and tells his character.
 // FUNCTION: 0050eeb0 ?SetTeam@Player@Adept@@UAEXABUTeamId@@@Z
 void Player::SetTeam(const TeamId& team)
 {
@@ -189,6 +195,7 @@ Player::Player(ClassData* classData) : Node(classData), m_unknown100(4), m_team(
     m_unknown120 = 0;
 }
 
+// Takes over the network identity of the user for a player and writes it to the log.
 // FUNCTION: 0050f190 ?SetConnection@Player@Adept@@QAEXPAVDyconetConnectionIdentifier@Netlib@@@Z
 void Player::SetConnection(Netlib::DyconetConnectionIdentifier* connection)
 {
@@ -201,6 +208,7 @@ void Player::SetConnection(Netlib::DyconetConnectionIdentifier* connection)
         GAME_LOG(0, "stateofworldapply", ("PlayerAddedChange - Connection Identifier %s", connection->GetText()))
 }
 
+// Puts an object into the first place of an array of object references.
 // FUNCTION: 0050f4f0 ?SetCamera@Player@Adept@@QAEXPBVNode@@@Z
 void Player::SetCamera(const Node* camera)
 {
@@ -213,6 +221,7 @@ void Player::SetCamera(const Node* camera)
     m_cameras[0] = camera;
 }
 
+// Adds an object to the end of a list of object references.
 // FUNCTION: 0050f630 ?AddCamera@Player@Adept@@QAEXPBVNode@@@Z
 void Player::AddCamera(const Node* camera)
 {

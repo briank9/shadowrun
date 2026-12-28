@@ -22,9 +22,11 @@ void CollidableModel::UnregisterClass()
     s_class = 0;
 }
 
+// Passes the object together with an argument to a function that saves its start data, and returns the result.
 // FUNCTION: 0061a880 ?SaveNewEntity@CollidableModel@Havok@@UAEXPAVStream@IO@@@Z
 void CollidableModel::SaveNewEntity(IO::Stream* stream) { Collidable::SaveNew(stream, this); }
 
+// Creates the default settings of an object with a physics body.
 // FUNCTION: 0061a920 ??0CollidableModel@Havok@@QAE@PAVClassData@@@Z
 CollidableModel::CollidableModel(ClassData* classData) : Adept::EntityModel(classData)
 {
@@ -37,9 +39,11 @@ CollidableModel::CollidableModel(ClassData* classData) : Adept::EntityModel(clas
 // FUNCTION: 0061aa10 ??_GCollidableModel@Havok@@UAEPAXI@Z
 CollidableModel::~CollidableModel() {}
 
+// Creates the model of a collision object (0x88 bytes) in the given memory pool.
 // FUNCTION: 0061a9a0 ?Create@CollidableModel@Havok@@SAPAVEntityModel@Adept@@W4HandlePool@@@Z
 Adept::EntityModel* CollidableModel::Create(HandlePool pool) { return new (pool) CollidableModel(s_class); }
 
+// Saves the settings of an object with a physics body: the base class, the list of its collision data, two numbers and two switches.
 // FUNCTION: 0061aa50 ?Save@CollidableModel@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void CollidableModel::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -54,6 +58,7 @@ void CollidableModel::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Registers the settings class of objects with a physics body so that it can be created by name.
 // FUNCTION: 0061aae0 ?RegisterClass@CollidableModel@Havok@@SAXXZ
 void CollidableModel::RegisterClass()
 {
@@ -61,6 +66,7 @@ void CollidableModel::RegisterClass()
                                               s_versions, Create, Collidable::s_class);
 }
 
+// Loads the settings of an object with a physics body.
 // FUNCTION: 0061abe0 ?Load@CollidableModel@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CollidableModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

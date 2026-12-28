@@ -38,11 +38,13 @@ extern PortNumber    g_defaultPort;                                    // 0x010f
 // Inside the function like all others in the exe; as static variables they change two registers.
 extern MessageNumber g_trunkMessage;                                   // 0x010f5600  the first byte of a packet for a trunk
 
+// Destroys the object that holds the network ports and connections.
 // FUNCTION: 00630f40 ??1NetworkManager@Netlib@@QAE@XZ
 NetworkManager::~NetworkManager()
 {
 }
 
+// Shuts the Windows and LIVE network libraries down.
 // FUNCTION: 00630fd0 ?ShutdownLibraries@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::ShutdownLibraries()
 {
@@ -60,6 +62,7 @@ PlatformKind& NetworkManager::GetPlatformKind()
     return s_instance.m_platformKind;
 }
 
+// Returns the network address of this machine and logs when it has changed.
 // FUNCTION: 00631010 ?GetLocalAddress@NetworkManager@Netlib@@QAEAAVNetworkAddress@2@XZ
 NetworkAddress& NetworkManager::GetLocalAddress()
 {
@@ -85,6 +88,7 @@ NetworkAddress& NetworkManager::GetLocalAddress()
     return m_localAddress;
 }
 
+// Returns the hardware (MAC) address of this machine.
 // FUNCTION: 00631360 ?GetMacAddress@NetworkManager@Netlib@@QAEABVMacAddress@2@XZ
 const MacAddress& NetworkManager::GetMacAddress()
 {
@@ -107,12 +111,14 @@ const MacAddress& NetworkManager::GetMacAddress()
     return m_macAddress;
 }
 
+// Enters the global lock of the network library (0x127a000).
 // FUNCTION: 00631550 ?LockNetwork@Netlib@@YAXXZ
 void LockNetwork()
 {
     g_networkLock.Enter();
 }
 
+// Leaves the global network lock and logs a warning when it was held longer than 20 ms.
 // FUNCTION: 00631560 ?UnlockNetwork@Netlib@@YAXXZ
 void UnlockNetwork()
 {
@@ -123,12 +129,14 @@ void UnlockNetwork()
     g_networkLock.Leave();
 }
 
+// Returns whether the counter at 0x127a030 is greater than zero; probably how often the network library was started.
 // FUNCTION: 00631640 ?IsNetworkLocked@Netlib@@YAHXZ
 int IsNetworkLocked()
 {
     return g_networkLock.IsHeld();
 }
 
+// Runs all parts of the network code for one step.
 // FUNCTION: 006318a0 ?Update@Netlib@@YAXXZ
 void Update()
 {
@@ -269,6 +277,7 @@ void TransferRandomValues(Bitstream* stream)
     }
 }
 
+// Tests the packing of network messages: writes random values and reads them back.
 // FUNCTION: 00631da0 ?TestBitstream@Netlib@@YAXI@Z
 void TestBitstream(unsigned seed)
 {
@@ -285,6 +294,7 @@ void TestBitstream(unsigned seed)
     stream.SetIdle();
 }
 
+// Runs the test of the packing of network messages 1000 times.
 // FUNCTION: 00631e70 ?TestBitstream@Netlib@@YAXXZ
 void TestBitstream()
 {
@@ -292,6 +302,7 @@ void TestBitstream()
         TestBitstream(i);
 }
 
+// Creates the object that holds the network ports and connections.
 // FUNCTION: 00631e90 ??0NetworkManager@Netlib@@QAE@XZ
 NetworkManager::NetworkManager() : m_broadcastSprocket("broadcast", true), m_directedSprocket("trunk", false)
 {
@@ -306,6 +317,7 @@ NetworkManager::NetworkManager() : m_broadcastSprocket("broadcast", true), m_dir
     m_hasLocalAddress = false;
 }
 
+// Starts LIVE and the Windows network libraries.
 // FUNCTION: 00631ff0 ?StartupLibraries@NetworkManager@Netlib@@QAEX_N0@Z
 void NetworkManager::StartupLibraries(bool unknown, bool noAutoSignIn)
 {
@@ -324,6 +336,7 @@ void NetworkManager::StartupLibraries(bool unknown, bool noAutoSignIn)
     m_isStarted = true;
 }
 
+// Builds the name of this machine from computer name and player name, as used for log files.
 // FUNCTION: 006320c0 ?BuildMachineName@Netlib@@YAXXZ
 void BuildMachineName()
 {
@@ -342,6 +355,7 @@ void BuildMachineName()
     NETLIB_LOG(1, "network:status", (source, "machine moniker=%s", NetworkManager::s_instance.m_machineName.GetText()))
 }
 
+// Returns the name of this machine; builds it first when it is still empty.
 // FUNCTION: 00632250 ?GetMachineName@Netlib@@YAAAVString@1@XZ
 String& GetMachineName()
 {
@@ -350,6 +364,7 @@ String& GetMachineName()
     return NetworkManager::s_instance.m_machineName;
 }
 
+// Opens the two network ports of the game, one for all machines and one for direct messages.
 // FUNCTION: 00632270 ?OpenPorts@NetworkManager@Netlib@@QAE_NXZ
 bool NetworkManager::OpenPorts()
 {
@@ -370,6 +385,8 @@ bool NetworkManager::OpenPorts()
     return m_arePortsOpen;
 }
 
+// Returns whether a session of a given kind may be started now; kind 3 always may, kinds 0 and 1 only when the network is ready and
+// fewer than four are running.
 // FUNCTION: 00632520 ?CanStartSession@NetworkManager@Netlib@@QAE_NABH@Z
 bool NetworkManager::CanStartSession(const int& kind)
 {
@@ -393,12 +410,14 @@ bool NetworkManager::CanStartSession(const int& kind)
     return false;
 }
 
+// Returns the time in milliseconds since the computer was started, as a 64-bit number.
 // FUNCTION: 006325a0 ?GetNow@Netlib@@YA?AVNetTime@1@XZ
 NetTime GetNow()
 {
     return NetTime(timeGetTime());
 }
 
+// Returns the time since a start point in milliseconds, measured with the exact clock of the computer.
 // FUNCTION: 006325c0 ?GetTimeSinceStartup@Netlib@@YA?AVNetTime@1@XZ
 NetTime GetTimeSinceStartup()
 {
@@ -413,6 +432,7 @@ NetTime GetTimeSinceStartup()
     return time;
 }
 
+// Returns the present tick number of the network clock (0x153b258), or the value for unset when there is no clock.
 // FUNCTION: 00632630 ?GetSessionTime@Netlib@@YA?AVNetTime@1@XZ
 NetTime GetSessionTime()
 {
@@ -422,6 +442,7 @@ NetTime GetSessionTime()
     return time;
 }
 
+// Reads the shared clock of the session, if the connection is up (state 7), else sets the time to none.
 // FUNCTION: 00632670 ?UpdateSessionTime@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::UpdateSessionTime()
 {
@@ -431,6 +452,7 @@ void NetworkManager::UpdateSessionTime()
         m_sessionTime.Clear();
 }
 
+// Tells the other machines not to give up on this one for a given time, for example while it loads.
 // FUNCTION: 006326c0 ?SendKeepAlive@NetworkManager@Netlib@@QAEXK@Z
 void NetworkManager::SendKeepAlive(unsigned long milliseconds)
 {
@@ -443,6 +465,7 @@ void NetworkManager::SendKeepAlive(unsigned long milliseconds)
     m_keepAlive.m_time = milliseconds;
 }
 
+// Closes the four network ports and then the socket.
 // FUNCTION: 00632720 ?SendPackets@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::SendPackets()
 {
@@ -458,6 +481,7 @@ void NetworkManager::SendPackets()
         SendKeepAlive(0);
 }
 
+// Takes the received messages out of the queues and passes them on.
 // FUNCTION: 00632780 ?ReadPackets@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::ReadPackets()
 {
@@ -483,6 +507,7 @@ void NetworkManager::ReadPackets()
     }
 }
 
+// Starts the whole network code: log, encryption, LIVE and users.
 // FUNCTION: 006328a0 ?Startup@Netlib@@YAX_NH0@Z
 void Startup(bool unknown, int unknownLimit, bool noAutoSignIn)
 {
@@ -548,6 +573,7 @@ void NetworkManager::ClosePorts()
     NETLIB_LOG(1, "network:status", (source, "networking shutdown"))
 }
 
+// Serves the network connections and logs when the last time was too long ago.
 // FUNCTION: 00632c30 ?Service@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::Service()
 {

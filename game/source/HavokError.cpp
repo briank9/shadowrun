@@ -3,6 +3,7 @@
 // program. The functions are at 0x0061a2e0-0x0061a84f in the exe.
 #include "HavokError.h"
 
+// Switches a kind of error message off by its number, or on again.
 // FUNCTION: 0061a370 ?SetEnabled@HavokError@@UAEXHVhkBool@@@Z
 void HavokError::SetEnabled(int id, hkBool enabled)
 {
@@ -12,6 +13,7 @@ void HavokError::SetEnabled(int id, hkBool enabled)
         m_disabledIds.Insert(id, 1);
 }
 
+// Returns whether a message is a real error (kind 2 or 3) and switched on.
 // FUNCTION: 0061a3a0 ?Message@HavokError@@UAEHW4Level@hkError@@HPBD1H@Z
 int HavokError::Message(Level level, int id, const char*, const char*, int)
 {
@@ -49,6 +51,7 @@ HavokError::HavokError()
     SetEnabled(0x20096aae, false);
 }
 
+// Tells whether a Havok message with the given number is switched on: it is when the number is not in the table of silenced ones.
 // FUNCTION: 0061a720 ?IsEnabled@HavokError@@UAE?AVhkBool@@H@Z
 hkBool HavokError::IsEnabled(int id) { return m_disabledIds.GetWithDefault(id, 0) == 0; }
 
@@ -61,6 +64,7 @@ void HavokError::BeginSection(int id, const char*) { m_sections.PushBack(id); }
 // FUNCTION: 0061a780 ?EndSection@HavokError@@UAEXXZ
 void HavokError::EndSection() { m_sections.PopBack(); }
 
+// Destroys the object that receives the error messages of Havok, with its two tables.
 // FUNCTION: 0061a790 ??1HavokError@@UAE@XZ
 // FUNCTION: 0061a820 ??_GHavokError@@UAEPAXI@Z
 HavokError::~HavokError() {}

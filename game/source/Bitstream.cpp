@@ -14,12 +14,14 @@
 
 namespace Netlib
 {
+// Returns whether the 32-bit value at offset 4 of the object is not zero.
 // FUNCTION: 0065cc50 ?IsReady@Bitstream@Netlib@@QBE_NXZ
 bool Bitstream::IsReady() const
 {
     return m_mode != kEmpty;
 }
 
+// Writes one bit into a message; marks an error when there is no room left.
 // FUNCTION: 0065cc60 ?Write@Bitstream@Netlib@@QAEXAB_N@Z
 void Bitstream::Write(const bool& value)
 {
@@ -46,6 +48,7 @@ void Bitstream::Read(bool& value)
     }
 }
 
+// Reads whole bytes from a message at a byte border.
 // FUNCTION: 0065cce0 ?ReadAlignedBytes@Bitstream@Netlib@@QAEXPAXI@Z
 void Bitstream::ReadAlignedBytes(void* data, unsigned size)
 {
@@ -58,6 +61,7 @@ void Bitstream::ReadAlignedBytes(void* data, unsigned size)
     }
 }
 
+// Writes whole bytes into a message, whose place must be at a full byte; marks an error when there is not enough room.
 // FUNCTION: 0065cd20 ?WriteAlignedBytes@Bitstream@Netlib@@QAEXPBXI@Z
 void Bitstream::WriteAlignedBytes(const void* data, unsigned size)
 {
@@ -75,6 +79,7 @@ void Bitstream::WriteHeader()
 {
 }
 
+// Starts writing a message, or goes on with one that has been read.
 // FUNCTION: 0065cd70 ?BeginWrite@Bitstream@Netlib@@UAEX_N@Z
 void Bitstream::BeginWrite(bool keep)
 {
@@ -129,6 +134,7 @@ void Bitstream::WriteBitsAt(unsigned char value, unsigned numBits, unsigned& byt
     m_position += numBits;
 }
 
+// Copies a number of bits from one message into another.
 // FUNCTION: 0065cec0 ?WriteBitsFrom@Bitstream@Netlib@@QAEXABV12@II@Z
 void Bitstream::WriteBitsFrom(const Bitstream& source, unsigned position, unsigned numBits)
 {
@@ -206,6 +212,7 @@ void Bitstream::ClearBits(unsigned position, unsigned numBits)
         m_data[byte] &= ~GetLowBits(numBits);
 }
 
+// Tells whether any bit in a range of a message is set.
 // FUNCTION: 0065d090 ?IsAnyBitSet@Bitstream@Netlib@@QBE_NII@Z
 bool Bitstream::IsAnyBitSet(unsigned position, unsigned numBits) const
 {
@@ -254,12 +261,14 @@ void Bitstream::BeginRead()
     Read(m_firstBit);
 }
 
+// Sets the 32-bit value at offset 4 of the object to 1.
 // FUNCTION: 0065d1c0 ?SetIdle@Bitstream@Netlib@@QAEXXZ
 void Bitstream::SetIdle()
 {
     m_mode = kIdle;
 }
 
+// Moves back in a message by the given number of bits, unless there was an error.
 // FUNCTION: 0065d1d0 ?MoveBack@Bitstream@Netlib@@QAEXH@Z
 void Bitstream::MoveBack(int numBits)
 {
@@ -267,6 +276,7 @@ void Bitstream::MoveBack(int numBits)
         m_position = m_position - numBits;
 }
 
+// Moves on in a message by the given number of bits; marks an error when that would pass the end.
 // FUNCTION: 0065d1e0 ?MoveOn@Bitstream@Netlib@@QAEXI@Z
 void Bitstream::MoveOn(unsigned numBits)
 {
@@ -277,6 +287,7 @@ void Bitstream::MoveOn(unsigned numBits)
         m_position = end;
 }
 
+// Sets the place in a message; marks an error instead when it lies behind the end.
 // FUNCTION: 0065d210 ?SetPosition@Bitstream@Netlib@@QAEXI@Z
 void Bitstream::SetPosition(unsigned position)
 {
@@ -291,6 +302,7 @@ void Bitstream::SetReadPosition(unsigned position)
     m_position = position;
 }
 
+// Writes the given value to the 16-bit value at offset 0 of the object behind the pointer at offset 8.
 // FUNCTION: 0065d240 ?SetFirstNumber@Bitstream@Netlib@@QAEXG@Z
 void Bitstream::SetFirstNumber(unsigned short value)
 {
@@ -313,6 +325,7 @@ void Bitstream::Write(const unsigned long& value)
     }
 }
 
+// Reads a 32-bit number from a message; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d2a0 ?Read@Bitstream@Netlib@@QAEXAAK@Z
 void Bitstream::Read(unsigned long& value)
 {
@@ -345,6 +358,7 @@ void Bitstream::Read(unsigned __int64& value)
     value = ((unsigned __int64)high << 32) | low;
 }
 
+// Writes a 16-bit number into a message; marks an error when there is not enough room.
 // FUNCTION: 0065d440 ?Write@Bitstream@Netlib@@QAEXABG@Z
 void Bitstream::Write(const unsigned short& value)
 {
@@ -358,6 +372,7 @@ void Bitstream::Write(const unsigned short& value)
     }
 }
 
+// Reads a 16-bit number from a message; marks an error when there are not enough bits left.
 // FUNCTION: 0065d480 ?Read@Bitstream@Netlib@@QAEXAAG@Z
 void Bitstream::Read(unsigned short& value)
 {
@@ -370,6 +385,7 @@ void Bitstream::Read(unsigned short& value)
     }
 }
 
+// Writes a byte into a message; marks an error when there is not enough room.
 // FUNCTION: 0065d4c0 ?Write@Bitstream@Netlib@@QAEXABE@Z
 void Bitstream::Write(const unsigned char& value)
 {
@@ -383,6 +399,7 @@ void Bitstream::Write(const unsigned char& value)
     }
 }
 
+// Reads a byte from a message; marks an error when there are not enough bits left.
 // FUNCTION: 0065d500 ?Read@Bitstream@Netlib@@QAEXAAE@Z
 void Bitstream::Read(unsigned char& value)
 {
@@ -395,6 +412,7 @@ void Bitstream::Read(unsigned char& value)
     }
 }
 
+// Reads a byte from a message without moving on in it.
 // FUNCTION: 0065d540 ?Peek@Bitstream@Netlib@@QAEXAAE@Z
 void Bitstream::Peek(unsigned char& value)
 {
@@ -402,6 +420,7 @@ void Bitstream::Peek(unsigned char& value)
     MoveBack(8);
 }
 
+// Reads up to eight bits from a message; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d580 ?ReadBits@Bitstream@Netlib@@QAEXAAEH@Z
 void Bitstream::ReadBits(unsigned char& value, int numBits)
 {
@@ -414,6 +433,7 @@ void Bitstream::ReadBits(unsigned char& value, int numBits)
     }
 }
 
+// Writes the given number of bits (up to one byte) into a message; marks an error when there is not enough room.
 // FUNCTION: 0065d5d0 ?WriteBits@Bitstream@Netlib@@QAEXABEH@Z
 void Bitstream::WriteBits(const unsigned char& value, int numBits)
 {
@@ -427,6 +447,7 @@ void Bitstream::WriteBits(const unsigned char& value, int numBits)
     }
 }
 
+// Reads a number of up to 16 bits from a message; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d610 ?ReadBits@Bitstream@Netlib@@QAEXAAGH@Z
 void Bitstream::ReadBits(unsigned short& value, int numBits)
 {
@@ -440,6 +461,7 @@ void Bitstream::ReadBits(unsigned short& value, int numBits)
     }
 }
 
+// Writes a 16-bit number into a message with a given number of bits.
 // FUNCTION: 0065d660 ?WriteBits@Bitstream@Netlib@@QAEXABGH@Z
 void Bitstream::WriteBits(const unsigned short& value, int numBits)
 {
@@ -453,6 +475,7 @@ void Bitstream::WriteBits(const unsigned short& value, int numBits)
     }
 }
 
+// Reads a number of up to 32 bits from a message; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d6a0 ?ReadBits@Bitstream@Netlib@@QAEXAAKH@Z
 void Bitstream::ReadBits(unsigned long& value, int numBits)
 {
@@ -467,6 +490,7 @@ void Bitstream::ReadBits(unsigned long& value, int numBits)
     }
 }
 
+// Writes a number into a message with a given number of bits.
 // FUNCTION: 0065d700 ?WriteBits@Bitstream@Netlib@@QAEXABKH@Z
 void Bitstream::WriteBits(const unsigned long& value, int numBits)
 {
@@ -483,6 +507,7 @@ void Bitstream::WriteBits(const unsigned long& value, int numBits)
     }
 }
 
+// Reads a number of up to 64 bits from a message.
 // FUNCTION: 0065d760 ?ReadBits@Bitstream@Netlib@@QAEXAA_KH@Z
 void Bitstream::ReadBits(unsigned __int64& value, int numBits)
 {
@@ -503,6 +528,7 @@ void Bitstream::ReadBits(unsigned __int64& value, int numBits)
     }
 }
 
+// Writes a number of up to 64 bits into a message, the lower 32 bits first.
 // FUNCTION: 0065d800 ?WriteBits@Bitstream@Netlib@@QAEXAB_KH@Z
 void Bitstream::WriteBits(const unsigned __int64& value, int numBits)
 {
@@ -526,12 +552,14 @@ void Bitstream::Write(const int& value)
     Write(*(const unsigned long*)&value);
 }
 
+// Reads a 32-bit number from a message; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d880 ?Read@Bitstream@Netlib@@QAEXAAH@Z
 void Bitstream::Read(int& value)
 {
     Read((unsigned long&)value);
 }
 
+// Reads the next 32 bits of a message without moving on; sets the error mark if there are too few bits left.
 // FUNCTION: 0065d8d0 ?Peek@Bitstream@Netlib@@QAEXAAH@Z
 void Bitstream::Peek(int& value)
 {
@@ -551,6 +579,7 @@ void Bitstream::Read(float& value)
     Read((unsigned long&)value);
 }
 
+// Reads the next 32-bit number of a message without moving on.
 // FUNCTION: 0065d980 ?Peek@Bitstream@Netlib@@QAEXAAM@Z
 void Bitstream::Peek(float& value)
 {
@@ -558,6 +587,7 @@ void Bitstream::Peek(float& value)
     MoveBack(32);
 }
 
+// Reads a 64-bit number from a message without moving on in it.
 // FUNCTION: 0065d9f0 ?PeekWhole@Bitstream@Netlib@@QAEXAA_K@Z
 void Bitstream::PeekWhole(unsigned __int64& value)
 {
@@ -565,12 +595,14 @@ void Bitstream::PeekWhole(unsigned __int64& value)
     MoveBack(64);
 }
 
+// Reads 64 bits from a message without moving on in it.
 // FUNCTION: 0065da10 ?Peek@Bitstream@Netlib@@QAEXAA_K@Z
 void Bitstream::Peek(unsigned __int64& value)
 {
     PeekBits(value, 64);
 }
 
+// Reads a number with a sign from a message, with a given number of bits.
 // FUNCTION: 0065da30 ?ReadBits@Bitstream@Netlib@@QAEXAAJH@Z
 void Bitstream::ReadBits(long& value, int numBits)
 {
@@ -589,6 +621,7 @@ void Bitstream::ReadBits(long& value, int numBits)
     }
 }
 
+// Writes the lowest bits of a number into a message; the third argument is the number of bits.
 // FUNCTION: 0065da80 ?WriteBits@Bitstream@Netlib@@QAEXABJH@Z
 void Bitstream::WriteBits(const long& value, int numBits)
 {
@@ -596,6 +629,7 @@ void Bitstream::WriteBits(const long& value, int numBits)
     WriteBits(bits, numBits);
 }
 
+// Writes to the log which parts of a message took how many bits.
 // FUNCTION: 0065dab0 ?LogBitUsage@Bitstream@Netlib@@QAEXXZ
 void Bitstream::LogBitUsage()
 {
@@ -624,6 +658,7 @@ void Bitstream::LogBitUsage()
     }
 }
 
+// Adds the bits that each part of a message took to the traffic statistics.
 // FUNCTION: 0065dd90 ?AddBitUsage@Bitstream@Netlib@@QBEXPAIIII@Z
 void Bitstream::AddBitUsage(unsigned* usage, unsigned second, unsigned third, unsigned first) const
 {
@@ -644,6 +679,7 @@ void Bitstream::AddBitUsage(unsigned* usage, unsigned second, unsigned third, un
     }
 }
 
+// Prepares a message with its own memory or with memory that is given.
 // FUNCTION: 0065de00 ?Init@Bitstream@Netlib@@QAEXIIPAX@Z
 void Bitstream::Init(unsigned numBytes, unsigned capacity, void* memory)
 {
@@ -675,6 +711,7 @@ void Bitstream::Init(unsigned numBytes, unsigned capacity, void* memory)
     m_numMarks = kMaxNumMarks;
 }
 
+// Frees the memory of a message, as far as the message owns it.
 // FUNCTION: 0065de90 ?Release@Bitstream@Netlib@@QAEXXZ
 void Bitstream::Release()
 {
@@ -694,6 +731,7 @@ void Bitstream::Release()
     m_mode = kEmpty;
 }
 
+// Prepares a message again with its own memory or with memory that is given; frees the old memory first.
 // FUNCTION: 0065df00 ?Reinit@Bitstream@Netlib@@QAEXIIPAX@Z
 void Bitstream::Reinit(unsigned numBytes, unsigned capacity, void* memory)
 {
@@ -702,6 +740,7 @@ void Bitstream::Reinit(unsigned numBytes, unsigned capacity, void* memory)
     Init(numBytes, capacity, memory);
 }
 
+// Reads the next bit of a message without moving on; sets the error mark if there is none left.
 // FUNCTION: 0065df30 ?Peek@Bitstream@Netlib@@QAEXAA_N@Z
 void Bitstream::Peek(bool& value)
 {
@@ -709,6 +748,7 @@ void Bitstream::Peek(bool& value)
     MoveBack(1);
 }
 
+// Destroys a message and frees its memory, if it has any.
 // FUNCTION: 0065df80 ??1Bitstream@Netlib@@UAE@XZ
 // FUNCTION: 0065e1d0 ??_GBitstream@Netlib@@UAEPAXI@Z
 Bitstream::~Bitstream()
@@ -717,6 +757,7 @@ Bitstream::~Bitstream()
         Release();
 }
 
+// Goes back to an earlier place in a message and clears what was written after it.
 // FUNCTION: 0065dfc0 ?Rewind@Bitstream@Netlib@@QAEXI@Z
 void Bitstream::Rewind(unsigned position)
 {
@@ -739,6 +780,7 @@ void Bitstream::Rewind(unsigned position)
     }
 }
 
+// Writes a number with the given number of bits at a certain place of a message and goes back to the old place.
 // FUNCTION: 0065e020 ?WriteBitsAt@Bitstream@Netlib@@QAEXIABKH@Z
 void Bitstream::WriteBitsAt(unsigned position, const unsigned long& value, int numBits)
 {
@@ -748,12 +790,14 @@ void Bitstream::WriteBitsAt(unsigned position, const unsigned long& value, int n
     m_position = old;
 }
 
+// Reads 32 bits from a message without moving on in it.
 // FUNCTION: 0065e050 ?Peek@Bitstream@Netlib@@QAEXAAK@Z
 void Bitstream::Peek(unsigned long& value)
 {
     PeekBits(value, 32);
 }
 
+// Reads the next 16-bit number of a message without moving on.
 // FUNCTION: 0065e070 ?Peek@Bitstream@Netlib@@QAEXAAG@Z
 void Bitstream::Peek(unsigned short& value)
 {
@@ -761,6 +805,7 @@ void Bitstream::Peek(unsigned short& value)
     MoveBack(16);
 }
 
+// Reads any number of bits from a message into memory.
 // FUNCTION: 0065e0b0 ?ReadBits@Bitstream@Netlib@@QAEXPAXH@Z
 void Bitstream::ReadBits(void* data, int numBits)
 {
@@ -772,6 +817,7 @@ void Bitstream::ReadBits(void* data, int numBits)
         ReadBits(((unsigned char*)data)[numBytes], numMore);
 }
 
+// Writes any number of bits from memory into a message.
 // FUNCTION: 0065e110 ?WriteBits@Bitstream@Netlib@@QAEXPBXH@Z
 void Bitstream::WriteBits(const void* data, int numBits)
 {

@@ -17,12 +17,15 @@ void Curve::UnregisterClass()
     s_class = 0;
 }
 
+// Runs a function of the object with one argument and returns the object, as an assignment operator or a constructor does.
 // FUNCTION: 006ac080 ??0Curve@PixelStorm@@QAE@PAVClassData@@@Z
 Curve::Curve(ClassData* classData) : Pixy(classData) {}
 
 // FUNCTION: 006ac0a0 ??1Curve@PixelStorm@@UAE@XZ
 Curve::~Curve() {}
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 006ac0c0 ?Load@Curve@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Curve::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) { Pixy::Load(stream, ClassKey(key, s_class), errors); }
 

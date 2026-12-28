@@ -19,6 +19,7 @@ void List::UnregisterClass()
     s_class = 0;
 }
 
+// Saves a list of placed objects with all of its parts.
 // FUNCTION: 00570cf0 ?Save@List@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void List::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -41,6 +42,7 @@ List::List(ClassData* classData) : Element(classData) {}
 // FUNCTION: 00570de0 ?GetSize@List@Elemental@@UAEHXZ
 int List::GetSize() { return m_children.GetSize(); }
 
+// Destroys a list of placed objects and lets go of all its parts.
 // FUNCTION: 00570df0 ??1List@Elemental@@UAE@XZ
 List::~List()
 {
@@ -53,9 +55,12 @@ List::~List()
     }
 }
 
+// Creates a scene element of 0xd0 bytes in the given memory pool, with two empty fields after the part of its base class.
 // FUNCTION: 00570ed0 ?Create@List@Elemental@@SAPAXW4HandlePool@@@Z
 void* List::Create(HandlePool pool) { return new (pool) List(s_class); }
 
+// Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as
+// the owner of the child.
 // FUNCTION: 00570f20 ?AddChild@List@Elemental@@UAEXPAVChild@2@@Z
 void List::AddChild(Child* child)
 {
@@ -70,6 +75,7 @@ void List::AddChild(Child* child)
     child->SetParentHandle(this);
 }
 
+// Takes an object out of a list of placed objects; its place in the list stays empty.
 // FUNCTION: 00570fc0 ?RemoveChild@List@Elemental@@UAEXPAVChild@2@@Z
 void List::RemoveChild(Child* child)
 {
@@ -85,6 +91,7 @@ void List::RemoveChild(Child* child)
     child->ClearParent();
 }
 
+// Marks a list of placed objects as up to date and updates the places of all its parts when asked to.
 // FUNCTION: 00571070 ?UpdatePlaces@List@Elemental@@UAEXI@Z
 void List::UpdatePlaces(unsigned what)
 {
@@ -101,6 +108,7 @@ void List::UpdatePlaces(unsigned what)
     }
 }
 
+// Lets all parts of a list add themselves to the drawing of a frame.
 // FUNCTION: 00571110 ?Draw@List@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@H@Z
 void List::Draw(Snapshot* snapshot, ParameterScope* scope, int)
 {

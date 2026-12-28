@@ -8,6 +8,7 @@
 
 namespace Netlib
 {
+// Fills the 8 bytes of the object with a random number; tries again when the result is the value for unset.
 // FUNCTION: 0062f9b0 ?Randomize@Nonce@Netlib@@QAEXXZ
 void Nonce::Randomize()
 {

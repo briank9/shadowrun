@@ -18,15 +18,18 @@ void Image::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of a force on particles that is read from a picture.
 // FUNCTION: 006e6ad0 ??0Image@PixelStorm@@QAE@PAVClassData@@@Z
 Image::Image(ClassData* classData)
     : Physics(classData), m_scale(0.0f), m_width(0), m_height(0), m_rowStart(-1), m_pixels(0), m_pixelsCopy(0)
 {
 }
 
+// Creates an object of class PixelStorm::Image, which arranges particles as a picture.
 // FUNCTION: 006e6b10 ?Create@Image@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Image::Create(HandlePool pool) { return new (pool) Image(s_class); }
 
+// Destroys the settings of a force on particles that is read from a picture.
 // FUNCTION: 006e6b70 ??1Image@PixelStorm@@UAE@XZ
 // FUNCTION: 006e6df0 ??_GImage@PixelStorm@@UAEPAXI@Z
 Image::~Image()
@@ -58,6 +61,7 @@ void Image::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Image", Physics::s_class, kClassGroupPixelStorm, 155, 0, s_versions, Create);
 }
 
+// Loads the settings of a force on particles that is read from a picture.
 // FUNCTION: 006e6e40 ?Load@Image@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Image::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -75,6 +79,7 @@ void Image::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         IO::Read(stream, m_pixels[i]);
 }
 
+// Saves the settings of a force on particles that is read from a picture.
 // FUNCTION: 006e6f80 ?Save@Image@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Image::Save(IO::Stream* stream, ErrorList* errors)
 {

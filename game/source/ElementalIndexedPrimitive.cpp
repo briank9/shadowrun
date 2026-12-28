@@ -28,6 +28,7 @@ void IndexedPrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Adds the values of a shape to a group of shader parameters, with its own bones and blend shape weights if it has any.
 // FUNCTION: 00576250 ?AddParameters@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
 bool IndexedPrimitive::AddParameters(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
 {
@@ -40,6 +41,7 @@ bool IndexedPrimitive::AddParameters(Snapshot* snapshot, DrawCommand* command, P
     return true;
 }
 
+// Background job that creates the buffers for the corner points of a shape from the loaded data.
 // FUNCTION: 005763d0 ?CreateVertexBuffers@IndexedPrimitive@Elemental@@KAHPAUFinishedRequest@IO@@@Z
 int IndexedPrimitive::CreateVertexBuffers(IO::FinishedRequest* request)
 {
@@ -56,6 +58,7 @@ int IndexedPrimitive::CreateVertexBuffers(IO::FinishedRequest* request)
     return 0;
 }
 
+// Creates the index buffer of a shape from its loaded data and gives the table entry of the job free.
 // FUNCTION: 00576440 ?CreateIndexBuffer@IndexedPrimitive@Elemental@@KAHPAUFinishedRequest@IO@@@Z
 int IndexedPrimitive::CreateIndexBuffer(IO::FinishedRequest* request)
 {
@@ -66,6 +69,7 @@ int IndexedPrimitive::CreateIndexBuffer(IO::FinishedRequest* request)
     return 0;
 }
 
+// Chooses the buffers with corner points that a shader asks for; returns false when one is missing.
 // FUNCTION: 00576480 ?SetVertexBuffers@IndexedPrimitive@Elemental@@IAE_NPBVVertexDeclaration@2@@Z
 bool IndexedPrimitive::SetVertexBuffers(const VertexDeclaration* declaration)
 {
@@ -94,6 +98,7 @@ bool IndexedPrimitive::SetVertexBuffers(const VertexDeclaration* declaration)
     return areAllThere;
 }
 
+// Returns the memory of a shape and adds up its corner points and indices.
 // FUNCTION: 00576510 ?GetMemory@IndexedPrimitive@Elemental@@UAEHPAH0@Z
 int IndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
 {
@@ -113,6 +118,7 @@ int IndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
     return vertexMemory + indexMemory;
 }
 
+// Saves a shape made of corner points and a list of triangles, with the numbers of its bones and blend shapes.
 // FUNCTION: 00576790 ?Save@IndexedPrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void IndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -156,6 +162,7 @@ void IndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Destroys a shape and lets go of its buffers on the graphics card.
 // FUNCTION: 00576980 ??1IndexedPrimitive@Elemental@@UAE@XZ
 IndexedPrimitive::~IndexedPrimitive()
 {
@@ -169,9 +176,12 @@ IndexedPrimitive::~IndexedPrimitive()
         m_indexBuffer->Release();
 }
 
+// Creates an object of the class Elemental::IndexedPrimitive: gets 288 bytes and a handle, then runs the constructor with the class
+// data; returns null when there is no memory.
 // FUNCTION: 00576af0 ?Create@IndexedPrimitive@Elemental@@SAPAXW4HandlePool@@@Z
 void* IndexedPrimitive::Create(HandlePool pool) { return new (pool) IndexedPrimitive(s_class); }
 
+// Draws a shape now: chooses its shader, its corner points and the wanted list of triangles.
 // FUNCTION: 00576c90 ?DrawNow@IndexedPrimitive@Elemental@@IAEXPAVSnapshot@2@PAVDrawCommand@2@HPAVStaticIB@DirectX@@W4PrimitiveType@2@GGGG@Z
 void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int pass, DirectX::StaticIB* indexBuffer, PrimitiveType type,
                                unsigned short firstVertex, unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices)
@@ -185,12 +195,14 @@ void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int pas
     DrawTriangles(snapshot, unknown1, command, unknown2, pass, type, firstVertex, numVertices, firstIndex, numIndices);
 }
 
+// Draws the object with its own index and vertex data.
 // FUNCTION: 00576db0 ?DrawStep@IndexedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void IndexedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
 {
     DrawNow(snapshot, command, pass, m_indexBuffer, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
 }
 
+// Adds the corner points and indices of a shape to the statistics and lets the material do the same.
 // FUNCTION: 00576e00 ?AddShapeStatistics@IndexedPrimitive@Elemental@@UAEXPAUShapeStatistics@2@@Z
 void IndexedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
 {
@@ -205,6 +217,7 @@ void IndexedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
     }
 }
 
+// Picks the bones that a shape uses out of all bones of a model and hands their matrices to the shader.
 // FUNCTION: 00576e80 ?AddBoneMatrices@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
 bool IndexedPrimitive::AddBoneMatrices(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
 {
@@ -230,6 +243,7 @@ void IndexedPrimitive::RegisterClass()
     s_class = new NodeClassData(L"Elemental::IndexedPrimitive", Primitive::s_class, kClassGroupElemental, 10, 16, s_versions, Create);
 }
 
+// Hands the weights of up to eight blend shapes that a shape uses to the shader.
 // FUNCTION: 005771b0 ?AddBlendShapeWeights@IndexedPrimitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
 bool IndexedPrimitive::AddBlendShapeWeights(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer)
 {
@@ -254,6 +268,7 @@ bool IndexedPrimitive::AddBlendShapeWeights(Snapshot* snapshot, DrawCommand* com
     return true;
 }
 
+// Loads a shape made of corner points and a list of triangles, and asks for its buffers and its material.
 // FUNCTION: 00577350 ?Load@IndexedPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void IndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

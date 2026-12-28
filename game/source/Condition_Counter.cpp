@@ -18,13 +18,17 @@ void Condition_Counter::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the script condition that compares a counter, with two empty script values.
 // FUNCTION: 005accc0 ??0Condition_Counter@gaia@@QAE@PAVClassData@@@Z
 Condition_Counter::Condition_Counter(ClassData* classData) : Condition(classData) { m_lastValue = 0.0f; }
 
+// Destroys the script condition that compares a counter.
 // FUNCTION: 005acd40 ??1Condition_Counter@gaia@@UAE@XZ
 // FUNCTION: 005ace60 ??_GCondition_Counter@gaia@@UAEPAXI@Z
 Condition_Counter::~Condition_Counter() {}
 
+// Creates an object of its class: gets 200 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005ace30 ?Create@Condition_Counter@gaia@@SAPAXW4HandlePool@@@Z
 void* Condition_Counter::Create(HandlePool pool) { return new (pool) Condition_Counter(s_class); }
 
@@ -34,6 +38,7 @@ float Condition_Counter::GetFirstValue() { return m_first.GetNumber(m_trigger->G
 // FUNCTION: 005acef0 ?GetSecondValue@Condition_Counter@gaia@@AAEMXZ
 float Condition_Counter::GetSecondValue() { return m_second.GetNumber(m_trigger->GetOwner().LookUp()); }
 
+// Mission script condition: compares two values (equal, greater, smaller, different) or tells whether one has changed.
 // FUNCTION: 005acf60 ?Compare@Condition_Counter@gaia@@AAEXXZ
 void Condition_Counter::Compare()
 {
@@ -83,6 +88,7 @@ void Condition_Counter::RegisterClass()
         new Adept::ReceiverClassData(L"gaia::Condition_Counter", Condition::s_class, kClassGroupGaia, 12, 1, s_versions, Create, 0, 0);
 }
 
+// Loads the settings of the mission script condition that compares two values.
 // FUNCTION: 005ad210 ?Load@Condition_Counter@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition_Counter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -96,6 +102,7 @@ void Condition_Counter::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
     }
 }
 
+// Saves the settings of the mission script condition that compares two values.
 // FUNCTION: 005ad290 ?Save@Condition_Counter@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition_Counter::Save(IO::Stream* stream, ErrorList* errors)
 {

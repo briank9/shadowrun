@@ -30,6 +30,7 @@ void Collider::UnregisterClass()
     s_class = 0;
 }
 
+// Destroys the physics for particles that bounce off things, with its curves.
 // FUNCTION: 006e9ad0 ??1Collider@PixelStorm@@UAE@XZ
 // FUNCTION: 006e9d20 ??_GCollider@PixelStorm@@UAEPAXI@Z
 Collider::~Collider()
@@ -48,15 +49,19 @@ void Collider::InitParticle(const float* emitterValues, float* values, Component
     particle->m_size = 0.0f;
 }
 
+// Creates the settings of a movement in which particles hit walls and objects.
 // FUNCTION: 006e9cc0 ??0Collider@PixelStorm@@QAE@PAVClassData@@@Z
 Collider::Collider(ClassData* classData)
     : Ballistic(classData), m_restitution(0), m_ageStep(0), m_scatter(0), m_spread(0.2f), m_range(6.0f)
 {
 }
 
+// Creates an object of its class: gets 168 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 006e9d50 ?Create@Collider@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Collider::Create(HandlePool pool) { return new (pool) Collider(s_class); }
 
+// Loads the settings of a movement in which particles hit walls and objects.
 // FUNCTION: 006e9d80 ?Load@Collider@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Collider::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -75,6 +80,7 @@ void Collider::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         IO::Read(IO::Read(IO::Read(stream, m_scatter), m_spread), m_range);
 }
 
+// Saves the settings of a movement in which particles hit walls and objects.
 // FUNCTION: 006e9e70 ?Save@Collider@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Collider::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -135,6 +141,8 @@ static inline void Bounce(Vec3& velocity, const Vec3& normal, const float& resti
     AddScaled(velocity, normal, factor);
 }
 
+// Moves a particle and tests the path against the world; on a hit it bounces the particle off the surface and can spawn an impact
+// effect there.
 // FUNCTION: 006e9f10 ?MoveParticle@Collider@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Collider::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                             float timeStep, const Vec3* target)

@@ -30,6 +30,7 @@ float Action_Delay::GetDelay() const
     return m_time;
 }
 
+// Saves the settings of the mission script action that waits.
 // FUNCTION: 005aaf50 ?Save@Action_Delay@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Delay::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -46,6 +47,7 @@ void Action_Delay::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Loads the settings of the mission script action that waits.
 // FUNCTION: 005aafb0 ?Load@Action_Delay@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Delay::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -59,6 +61,7 @@ void Action_Delay::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     }
 }
 
+// Lets the condition that a waiting script action depends on look up its objects by name.
 // FUNCTION: 005ab040 ?ResolveNames@Action_Delay@gaia@@UAEXXZ
 void Action_Delay::ResolveNames()
 {
@@ -66,6 +69,7 @@ void Action_Delay::ResolveNames()
         m_condition.Get()->ResolveNames();
 }
 
+// Destroys the mission script action that waits.
 // FUNCTION: 005ab0a0 ??1Action_Delay@gaia@@UAE@XZ
 // FUNCTION: 005ab430 ??_GAction_Delay@gaia@@UAEPAXI@Z
 Action_Delay::~Action_Delay()
@@ -75,6 +79,7 @@ Action_Delay::~Action_Delay()
         condition->Release();
 }
 
+// Puts a waiting script action back to its start, with its condition.
 // FUNCTION: 005ab140 ?Shutdown@Action_Delay@gaia@@UAEXXZ
 void Action_Delay::Shutdown()
 {
@@ -85,6 +90,7 @@ void Action_Delay::Shutdown()
         condition->Shutdown();
 }
 
+// Switches a waiting script action on or off, with its condition.
 // FUNCTION: 005ab1b0 ?SetActive@Action_Delay@gaia@@UAEX_N@Z
 void Action_Delay::SetActive(bool isActive)
 {
@@ -93,6 +99,7 @@ void Action_Delay::SetActive(bool isActive)
         condition->SetActive(isActive);
 }
 
+// Notes the trigger that a waiting script action belongs to, also in its condition.
 // FUNCTION: 005ab210 ?SetTrigger@Action_Delay@gaia@@UAEXPAVTrigger@2@@Z
 void Action_Delay::SetTrigger(Trigger* trigger)
 {
@@ -105,6 +112,7 @@ void Action_Delay::SetTrigger(Trigger* trigger)
     }
 }
 
+// Prepares a step of a waiting script action: lets the condition it waits for prepare itself.
 // FUNCTION: 005ab270 ?PrepareStep@Action_Delay@gaia@@UAEXXZ
 void Action_Delay::PrepareStep()
 {
@@ -113,6 +121,7 @@ void Action_Delay::PrepareStep()
         m_condition.Get()->PrepareStep();
 }
 
+// Mission script action that waits: ends when a time has passed or when a condition is met.
 // FUNCTION: 005ab2a0 ?Update@Action_Delay@gaia@@UAE_NXZ
 bool Action_Delay::Update()
 {

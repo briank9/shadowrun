@@ -19,6 +19,7 @@ void Action::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the basic part of a mission script action.
 // FUNCTION: 005b21e0 ??0Action@gaia@@QAE@PAVClassData@@@Z
 Action::Action(ClassData* classData) : AICoreObject(classData)
 {
@@ -27,6 +28,7 @@ Action::Action(ClassData* classData) : AICoreObject(classData)
     m_startTime = 0.0f;
 }
 
+// Destroys the base part of a script action with its script value.
 // FUNCTION: 005b2260 ??1Action@gaia@@UAE@XZ
 // FUNCTION: 005b22f0 ??_GAction@gaia@@UAEPAXI@Z
 Action::~Action() {}
@@ -44,6 +46,7 @@ void Action::Shutdown() { m_isDone = m_isDoneAtStart; }
 // FUNCTION: 005b2320 ?PrepareStep@Action@gaia@@UAEXXZ
 void Action::PrepareStep() { AICoreObject::PrepareStep(); }
 
+// Collects the players and objects that a mission script action is for.
 // FUNCTION: 005b2330 ?CollectObjects@Action@gaia@@IAEXAAV?$ObjectList@VEntity@Adept@@@@@Z
 void Action::CollectObjects(ObjectList<Adept::Entity>& objects)
 {
@@ -55,6 +58,7 @@ void Action::CollectObjects(ObjectList<Adept::Entity>& objects)
     m_target.CollectObjects(objects, m_trigger->GetOwner().Get());
 }
 
+// Collects the characters that a mission script action is for.
 // FUNCTION: 005b23d0 ?CollectCharacters@Action@gaia@@IAEXAAV?$ObjectList@VAI@gaia@@@@@Z
 void Action::CollectCharacters(ObjectList<AI>& characters)
 {
@@ -66,6 +70,7 @@ void Action::CollectCharacters(ObjectList<AI>& characters)
     m_target.CollectCharacters(characters, m_trigger->GetOwner().Get());
 }
 
+// Returns what kind of thing a mission script action is for, such as a character, a squad or a platoon.
 // FUNCTION: 005b2470 ?GetTargetKind@Action@gaia@@IAE?AW4ScriptValueKind@2@XZ
 ScriptValueKind Action::GetTargetKind() { return m_target.GetKind(m_trigger->GetOwner().LookUp()); }
 
@@ -83,6 +88,7 @@ void Action::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Action", AICoreObject::s_class, kClassGroupGaia, 1, 1, s_versions, 0, 0, 0);
 }
 
+// Saves the basic part of a mission script action.
 // FUNCTION: 005b2640 ?Save@Action@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -97,6 +103,7 @@ void Action::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Loads the basic part of a mission script action: what it is for.
 // FUNCTION: 005b26b0 ?Load@Action@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

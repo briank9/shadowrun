@@ -22,6 +22,7 @@ void Primitive::UnregisterClass()
     s_class = 0;
 }
 
+// Creates a drawing step for this shape and files it for every pass that its material asks for.
 // FUNCTION: 00564d00 ?AddDrawCommand@Primitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@PAVShaderBall@2@PAUTechnique@2@@Z
 void Primitive::AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, ShaderBall* shaderBall, Technique* technique)
 {
@@ -34,6 +35,7 @@ void Primitive::AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, Shader
     }
 }
 
+// Adds the values of this shape to a group of shader parameters: height range, texture size and mix of two shaders.
 // FUNCTION: 00564d70 ?AddParameters@Primitive@Elemental@@UAE_NPAVSnapshot@2@PAVDrawCommand@2@PAVParameterScope@2@@Z
 bool Primitive::AddParameters(Snapshot* snapshot, DrawCommand* command, ParameterScope*)
 {
@@ -90,9 +92,11 @@ void Primitive::Save(IO::Stream* stream, ErrorList* errors)
     stream->WriteBytes(&m_unknownC8, sizeof(m_unknownC8));
 }
 
+// Destroys the base part of a drawable object: gives up its shader reference and frees the lists of the scene object.
 // FUNCTION: 00565250 ??1Primitive@Elemental@@UAE@XZ
 Primitive::~Primitive() {}
 
+// Adds the numbers of this shape, such as its triangles, to the statistics.
 // FUNCTION: 005652b0 ?AddStatistics@Primitive@Elemental@@UAEXPAUDrawStatistics@2@@Z
 void Primitive::AddStatistics(DrawStatistics* statistics)
 {
@@ -104,6 +108,7 @@ void Primitive::AddStatistics(DrawStatistics* statistics)
     statistics->m_allSteps += statistics->m_shapes[i].m_pixelSteps + statistics->m_shapes[i].m_vertexSteps;
 }
 
+// Adds the textures of the material of this shape to a list.
 // FUNCTION: 005653c0 ?CollectTextures@Primitive@Elemental@@UAEHPAUTextureList@2@@Z
 int Primitive::CollectTextures(TextureList* textures)
 {
@@ -113,6 +118,7 @@ int Primitive::CollectTextures(TextureList* textures)
     return 0;
 }
 
+// Sorts an object into the list of its drawing mode when a mode is given, else passes it on to virtual function 19.
 // FUNCTION: 00565420 ?AddToBucket@Primitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void Primitive::AddToBucket(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
@@ -122,6 +128,7 @@ void Primitive::AddToBucket(Snapshot* snapshot, DrawCommand* command, int bucket
         snapshot->m_buckets[bucket]->Add(command);
 }
 
+// Creates the common part of a drawable shape with its standard values.
 // FUNCTION: 00565470 ??0Primitive@Elemental@@QAE@PAVClassData@@@Z
 Primitive::Primitive(ClassData* classData) : Atom(classData)
 {

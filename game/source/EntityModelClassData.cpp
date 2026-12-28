@@ -6,6 +6,7 @@
 
 namespace Adept
 {
+// Creates the class entry for the settings of a kind of game object.
 // FUNCTION: 0052f2a0 ??0EntityModelClassData@Adept@@QAE@ABVSharedWString@@PAVClassData@@HHHPBGP6APAVEntityModel@1@W4HandlePool@@@Z1@Z
 EntityModelClassData::EntityModelClassData(const SharedWString& name, ClassData* baseClass, int group, int number, int version,
                                            const unsigned short* versions, CreateFunction create, ClassData* entityClass)

@@ -31,6 +31,7 @@ void Element::UnregisterClass()
 // FUNCTION: 00544070 ?StartLoading@Element@Elemental@@UAEXXZ
 void Element::StartLoading() { m_flags = (m_flags & ~kLoadGoesOn) | kLoadStarted; }
 
+// Hands the object to virtual function 14 of the given one, which for groups adds it to the group.
 // FUNCTION: 00544090 ?SetParent@Element@Elemental@@UAEXPAV12@@Z
 void Element::SetParent(Element* parent) { parent->AddChild(static_cast<Child*>(this)); }
 
@@ -46,12 +47,14 @@ int Element::TestHidden(Snapshot*) { return kOutside; }
 // FUNCTION: 005440f0 ?CollectMeshInfo@Element@Elemental@@UAEXPAX@Z
 void Element::CollectMeshInfo(void*) {}
 
+// Gives the object its own group of shader parameters when it is in view.
 // FUNCTION: 00544120 ?OpenScope@Element@Elemental@@UAEPAVParameterScope@2@PAVSnapshot@2@PAV32@_N@Z
 ParameterScope* Element::OpenScope(Snapshot* snapshot, ParameterScope* outer, bool onlyIfVisible)
 {
     return snapshot->OpenScope(outer, this, onlyIfVisible);
 }
 
+// Stops the loading of an object for good and drops all file requests that still wait.
 // FUNCTION: 00544440 ?StopLoading@Element@Elemental@@UAEXXZ
 void Element::StopLoading()
 {
@@ -61,6 +64,7 @@ void Element::StopLoading()
         request.Cancel(0);
 }
 
+// Calls off all file requests of an object and marks it as not loaded.
 // FUNCTION: 00544530 ?CancelRequests@Element@Elemental@@UAEXXZ
 void Element::CancelRequests()
 {
@@ -73,6 +77,7 @@ void Element::CancelRequests()
     m_flags &= ~kLoadState;
 }
 
+// Runs after a file was loaded; tells the object when all of its files are there.
 // FUNCTION: 00544620 ?OnFileLoaded@Element@Elemental@@KAHPAUFinishedRequest@IO@@H@Z
 int Element::OnFileLoaded(IO::FinishedRequest* request, int unknown)
 {
@@ -83,6 +88,7 @@ int Element::OnFileLoaded(IO::FinishedRequest* request, int unknown)
     return result;
 }
 
+// Notes that the place of an object is up to date and tells the light manager when it moved.
 // FUNCTION: 00544670 ?UpdatePlaces@Element@Elemental@@UAEXI@Z
 void Element::UpdatePlaces(unsigned what)
 {
@@ -94,6 +100,7 @@ void Element::UpdatePlaces(unsigned what)
     }
 }
 
+// Notes that the place of an object is up to date and tells the light manager when it moved; second version.
 // FUNCTION: 005446a0 ?UpdateOwnPlace@Element@Elemental@@UAEXI@Z
 void Element::UpdateOwnPlace(unsigned what)
 {
@@ -105,6 +112,7 @@ void Element::UpdateOwnPlace(unsigned what)
     }
 }
 
+// Updates the place of an object unless something else controls it.
 // FUNCTION: 00544900 ?ShowBounds0@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds0(Element* element)
 {
@@ -115,6 +123,8 @@ void Element::ShowBounds0(Element* element)
     }
 }
 
+// Calls virtual function 25 of an object with zero when bits 3 and 4 of its flags are both clear or only bit 3 is set; entry 1 of a
+// table of six such functions (0x10f2da8).
 // FUNCTION: 00544930 ?ShowBounds1@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds1(Element* element)
 {
@@ -125,6 +135,8 @@ void Element::ShowBounds1(Element* element)
     }
 }
 
+// Calls virtual function 25 of an object with zero when bits 3 and 4 of its flags are both clear or only bit 3 is set; entry 2 of a
+// table of six such functions (0x10f2da8).
 // FUNCTION: 00544960 ?ShowBounds2@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds2(Element* element)
 {
@@ -135,6 +147,7 @@ void Element::ShowBounds2(Element* element)
     }
 }
 
+// Calls virtual function 25 with zero and clears the 3-bit number in the flags, when the two bits 0x18 of the flags are 0 or 8.
 // FUNCTION: 00544990 ?ShowBounds3@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds3(Element* element)
 {
@@ -146,6 +159,7 @@ void Element::ShowBounds3(Element* element)
     }
 }
 
+// As entry 1 of the table 0x10f2da8, and also clears bits 5 to 7 of the flags; entry 4.
 // FUNCTION: 005449d0 ?ShowBounds4@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds4(Element* element)
 {
@@ -157,6 +171,7 @@ void Element::ShowBounds4(Element* element)
     }
 }
 
+// As entry 1 of the table 0x10f2da8, and also clears bits 5 to 7 of the flags; entry 5.
 // FUNCTION: 00544a10 ?ShowBounds5@Element@Elemental@@KAXPAV12@@Z
 void Element::ShowBounds5(Element* element)
 {
@@ -174,6 +189,7 @@ void Element::RegisterClass()
     s_class = new NodeClassData(L"Elemental::Element", Node::s_class, kClassGroupElemental, 1, 0, s_versions, 0);
 }
 
+// Saves the common part of an object: its marks and its place.
 // FUNCTION: 00544c20 ?Save@Element@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Element::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -187,9 +203,11 @@ void Element::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Takes an object out of the group that holds it.
 // FUNCTION: 00544c80 ?RemoveFromParent@Element@Elemental@@UAEXXZ
 void Element::RemoveFromParent() { m_parent.LookUp()->RemoveChild(static_cast<Child*>(this)); }
 
+// Returns the matrix for no movement and no rotation.
 // FUNCTION: 005451f0 ?GetIdentityMatrix@Elemental@@YAABUMatrix4x3@@XZ
 const Matrix4x3& GetIdentityMatrix()
 {
@@ -207,6 +225,7 @@ const Matrix4x3& GetIdentityMatrix()
     return identity;
 }
 
+// Loads the common part of an object: its marks and its place.
 // FUNCTION: 00545280 ?Load@Element@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Element::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -229,6 +248,7 @@ void Element::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Creates the common part of an object that has a place in the world.
 // FUNCTION: 005453a0 ??0Element@Elemental@@QAE@PAVClassData@@@Z
 Element::Element(ClassData* classData) : Node(classData)
 {
@@ -246,6 +266,7 @@ Element::Element(ClassData* classData) : Node(classData)
     m_visibilityTest = s_visibilityTests[2];
 }
 
+// Destroys the common part of an object that has a place in the world.
 // FUNCTION: 005455d0 ??1Element@Elemental@@UAE@XZ
 Element::~Element()
 {
@@ -255,6 +276,7 @@ Element::~Element()
         Element::RemoveFromParent();
 }
 
+// Runs when a requested file of an object is there and goes on to the next step of loading.
 // FUNCTION: 00545690 ?OnRequestDone@Element@Elemental@@UAEXPAUFinishedRequest@IO@@@Z
 void Element::OnRequestDone(IO::FinishedRequest* request)
 {

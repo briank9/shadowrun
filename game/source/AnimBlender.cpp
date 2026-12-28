@@ -39,9 +39,11 @@ void BlendBaseSlot::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the base part of a slot for a mixed animation.
 // FUNCTION: 004a8c60 ??0BlendBaseSlot@Anim@@QAE@PAVClassData@@@Z
 BlendBaseSlot::BlendBaseSlot(ClassData* classData) : NodeLite(classData), m_animation(0) {}
 
+// Destructor of a slot of an animation mix: tells the animation in it that it is given up.
 // FUNCTION: 004a8c80 ??1BlendBaseSlot@Anim@@UAE@XZ
 // FUNCTION: 004a9130 ??_GBlendBaseSlot@Anim@@UAEPAXI@Z
 BlendBaseSlot::~BlendBaseSlot()
@@ -57,6 +59,7 @@ void AnimBlender::UnregisterClass()
     s_class = 0;
 }
 
+// Passes both arguments on to virtual function 33 of the object, with zero as the third one.
 // FUNCTION: 004a8d20 ?Advance@AnimBlender@Anim@@UAE_NM_N@Z
 bool AnimBlender::Advance(float deltaTime, bool isLoop) { return AdvanceOrHold(deltaTime, isLoop, false); }
 
@@ -81,6 +84,7 @@ void AnimBlender3D::UnregisterClass()
     s_class = 0;
 }
 
+// Sets up a blender that mixes several animations with its start values.
 // FUNCTION: 004a9160 ??0AnimBlender@Anim@@QAE@PAVClassData@@@Z
 AnimBlender::AnimBlender(ClassData* classData) : BlenderNodeBase(classData)
 {
@@ -99,6 +103,7 @@ AnimBlender::AnimBlender(ClassData* classData) : BlenderNodeBase(classData)
 // FUNCTION: 004a9350 ?SetInputs@AnimBlender@Anim@@UAEXPBM00@Z
 void AnimBlender::SetInputs(const float* x, const float* y, const float* z) {}
 
+// Removes a blender that mixes several animations.
 // FUNCTION: 004a9360 ??1AnimBlender@Anim@@UAE@XZ
 // FUNCTION: 004a9e90 ??_GAnimBlender@Anim@@UAEPAXI@Z
 AnimBlender::~AnimBlender()
@@ -107,6 +112,7 @@ AnimBlender::~AnimBlender()
         m_slots[i]->Release();
 }
 
+// Lets go of all clips in a blender that belong to a given model, for example a weapon.
 // FUNCTION: 004a93e0 ?ReleaseClipsOf@AnimBlender@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void AnimBlender::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -114,6 +120,7 @@ void AnimBlender::ReleaseClipsOf(FasaAnim::Rig* rig)
         m_slots[i]->GetAnimation()->ReleaseClipsOf(rig);
 }
 
+// Prepares all animations of a blender for a skeleton.
 // FUNCTION: 004a9420 ?Prepare@AnimBlender@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void AnimBlender::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                           FasaAnim::RedirectionEntries* partEntries)
@@ -162,6 +169,7 @@ bool AnimBlender::AdvanceOrHold(float deltaTime, bool isLoop, bool isHeld)
     return isAtEnd;
 }
 
+// Returns the position of the strongest animation of a blender.
 // FUNCTION: 004a9580 ?GetPosition@AnimBlender@Anim@@UAEMXZ
 float AnimBlender::GetPosition()
 {
@@ -170,6 +178,7 @@ float AnimBlender::GetPosition()
     return m_slots[0]->GetAnimation()->GetPosition();
 }
 
+// Moves all animations of a blender to a given position.
 // FUNCTION: 004a95a0 ?SetPosition@AnimBlender@Anim@@UAEXM_N@Z
 void AnimBlender::SetPosition(float position, bool isStart)
 {
@@ -198,6 +207,7 @@ float AnimBlender::GetLength()
     return sum / count;
 }
 
+// Adds the animations of a blender, each with its weight, to the pose of the character.
 // FUNCTION: 004a96a0 ?AddPose@AnimBlender@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimBlender::AddPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -213,6 +223,7 @@ void AnimBlender::AddPose(FasaAnim::PoseTree* poses, float weight)
     m_wasAdvanced = false;
 }
 
+// Adds the second pose of the animations of a blender, each with its weight.
 // FUNCTION: 004a9740 ?AddSecondPose@AnimBlender@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimBlender::AddSecondPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -228,6 +239,7 @@ void AnimBlender::AddSecondPose(FasaAnim::PoseTree* poses, float weight)
     m_wasAdvanced = false;
 }
 
+// Puts all animations of a blender back to their start.
 // FUNCTION: 004a97e0 ?Reset@AnimBlender@Anim@@UAEXXZ
 void AnimBlender::Reset()
 {
@@ -249,6 +261,7 @@ void AnimBlender::Reset()
     m_position.z = z;
 }
 
+// Stops the movement of the input values of a blender and all its animations.
 // FUNCTION: 004a98e0 ?Stop@AnimBlender@Anim@@UAEXXZ
 void AnimBlender::Stop()
 {
@@ -257,6 +270,7 @@ void AnimBlender::Stop()
         m_slots[i]->GetAnimation()->Stop();
 }
 
+// Passes the call with its four arguments to the same virtual function (23) of all animations of the set.
 // FUNCTION: 004a9970 ?PrepareLoaded@AnimBlender@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void AnimBlender::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                 FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)
@@ -265,6 +279,7 @@ void AnimBlender::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::Rig
         m_slots[i]->GetAnimation()->PrepareLoaded(animation, rigs, bodyEntries, partEntries);
 }
 
+// Sets the speed of all animations in the blender.
 // FUNCTION: 004a99c0 ?SetSpeed@AnimBlender@Anim@@UAEXM@Z
 void AnimBlender::SetSpeed(float speed)
 {
@@ -272,6 +287,7 @@ void AnimBlender::SetSpeed(float speed)
         m_slots[i]->GetAnimation()->SetSpeed(speed);
 }
 
+// Passes a flag on to all animations of a blender.
 // FUNCTION: 004a9a00 ?SetFlag38@AnimBlender@Anim@@UAEX_N@Z
 void AnimBlender::SetFlag38(bool value)
 {
@@ -289,6 +305,7 @@ void BlendBaseSlot::RegisterClass()
                                     0);
 }
 
+// Loads the common part of an entry of an animation blender from a file.
 // FUNCTION: 004a9d30 ?Load@BlendBaseSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void BlendBaseSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -303,6 +320,7 @@ void BlendBaseSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
     }
 }
 
+// Saves the common part of an entry of an animation blender to a file.
 // FUNCTION: 004a9da0 ?Save@BlendBaseSlot@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void BlendBaseSlot::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -322,9 +340,11 @@ void BlendBaseSlot::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates an animation mix with weights (0x88 bytes).
 // FUNCTION: 004a9e00 ?Create@AnimBlender@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimBlender::Create() { return new AnimBlender(s_class); }
 
+// Loads a blender that mixes several animations from a file.
 // FUNCTION: 004a9ec0 ?Load@AnimBlender@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimBlender::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -366,6 +386,7 @@ void AnimBlender::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     }
 }
 
+// Saves a blender that mixes several animations to a file.
 // FUNCTION: 004aa070 ?Save@AnimBlender@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimBlender::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -508,9 +529,12 @@ float AnimBlender::GetNearestValue()
     return 0.0f;
 }
 
+// Creates a blender that mixes animations by one value.
 // FUNCTION: 004aa910 ?Create@AnimBlender1D@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimBlender1D::Create() { return new AnimBlender1D(s_class); }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 004aa9e0 ?Load@AnimBlender1D@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimBlender1D::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -520,9 +544,11 @@ void AnimBlender1D::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
 // FUNCTION: 004aaa10 ?Save@AnimBlender1D@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimBlender1D::Save(IO::Stream* stream, ErrorList* errors) { AnimBlender::Save(stream, errors); }
 
+// Creates a blender that mixes animations by two values.
 // FUNCTION: 004aaa20 ?Create@AnimBlender2D@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimBlender2D::Create() { return new AnimBlender2D(s_class); }
 
+// Loads a blender that mixes animations by two values from a file.
 // FUNCTION: 004aaaf0 ?Load@AnimBlender2D@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimBlender2D::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -551,9 +577,12 @@ void AnimBlender2D::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
 // FUNCTION: 004aad10 ?Save@AnimBlender2D@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimBlender2D::Save(IO::Stream* stream, ErrorList* errors) { AnimBlender::Save(stream, errors); }
 
+// Creates a blender that mixes animations by three values.
 // FUNCTION: 004aad20 ?Create@AnimBlender3D@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimBlender3D::Create() { return new AnimBlender3D(s_class); }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 004aadf0 ?Load@AnimBlender3D@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimBlender3D::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -570,6 +599,7 @@ void BlendSlot::RegisterClass()
                                     Create);
 }
 
+// Loads an entry of an animation blender from a file.
 // FUNCTION: 004aaf30 ?Load@BlendSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void BlendSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -582,6 +612,7 @@ void BlendSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Saves an entry of an animation blender to a file.
 // FUNCTION: 004aafb0 ?Save@BlendSlot@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void BlendSlot::Save(IO::Stream* stream, ErrorList* errors)
 {

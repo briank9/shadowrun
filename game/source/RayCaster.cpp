@@ -29,6 +29,7 @@ static inline MaterialId GetMaterial(const hkWorldRayCastOutput& hit)
     return material;
 }
 
+// Constructor of the ray caster that keeps the closest hit: resets its hit collector to "no hit yet".
 // FUNCTION: 0060ba20 ??0RayCaster@Havok@@QAE@GGABVhkVector4@@0@Z
 RayCaster::RayCaster(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to)
     : BaseRayCaster(layer, group, from, to)
@@ -68,6 +69,7 @@ void RayCaster::GetHitPoint(Vec3& point) const
     Convert(point, place);
 }
 
+// Returns the direction in which the surface that a ray hit points.
 // FUNCTION: 0060bca0 ?GetHitNormal@RayCaster@Havok@@QBEXAAUVec3@@@Z
 void RayCaster::GetHitNormal(Vec3& normal) const
 {
@@ -100,9 +102,11 @@ hkWorldObject* RayCaster::GetHitWorldObject() const
     return (hkWorldObject*)m_collector.GetHit().m_rootCollidable->GetOwner();
 }
 
+// Returns the material at the place that a ray hit.
 // FUNCTION: 0060d130 ?GetHitMaterial@RayCaster@Havok@@QBE?AUMaterialId@@XZ
 MaterialId RayCaster::GetHitMaterial() const { return GetMaterial(m_collector.GetHit()); }
 
+// Returns the distance from the start of a ray to one of its hits.
 // FUNCTION: 0060be10 ?GetHitDistance@RayCasterAllHits@Havok@@QBEMH@Z
 float RayCasterAllHits::GetHitDistance(int hit) const
 {
@@ -111,6 +115,7 @@ float RayCasterAllHits::GetHitDistance(int hit) const
     return way.Length3() * m_collector.GetHits()[hit].m_hitFraction;
 }
 
+// Returns the point of one of the hits of a ray that goes through everything.
 // FUNCTION: 0060bed0 ?GetHitPoint@RayCasterAllHits@Havok@@QBEXHAAUVec3@@@Z
 void RayCasterAllHits::GetHitPoint(int hit, Vec3& point) const
 {
@@ -120,6 +125,7 @@ void RayCasterAllHits::GetHitPoint(int hit, Vec3& point) const
     Convert(point, place);
 }
 
+// Returns the direction of the surface at one hit of a ray, with length 1.
 // FUNCTION: 0060bfd0 ?GetHitNormal@RayCasterAllHits@Havok@@QBEXHAAUVec3@@@Z
 void RayCasterAllHits::GetHitNormal(int hit, Vec3& normal) const
 {
@@ -140,6 +146,7 @@ Vec3 RayCasterAllHits::GetHitVelocity(int hit) const
     return Vec3::Zero();
 }
 
+// Returns the game object of the body that the chosen hit belongs to (96 bytes for each hit).
 // FUNCTION: 0060c130 ?GetHitObject@RayCasterAllHits@Havok@@QBEPAVCollidable@2@H@Z
 Collidable* RayCasterAllHits::GetHitObject(int hit) const
 {
@@ -152,12 +159,14 @@ const hkCollidable* RayCasterAllHits::GetHitCollidable(int hit) const
     return m_collector.GetHits()[hit].m_rootCollidable;
 }
 
+// Returns the body that the chosen hit belongs to; goes from the collision part to the start of the body.
 // FUNCTION: 0060c170 ?GetHitWorldObject@RayCasterAllHits@Havok@@QBEPAVhkWorldObject@@H@Z
 hkWorldObject* RayCasterAllHits::GetHitWorldObject(int hit) const
 {
     return (hkWorldObject*)m_collector.GetHits()[hit].m_rootCollidable->GetOwner();
 }
 
+// Returns the material at one of the hits of a ray that goes through everything.
 // FUNCTION: 0060d180 ?GetHitMaterial@RayCasterAllHits@Havok@@QBE?AUMaterialId@@H@Z
 MaterialId RayCasterAllHits::GetHitMaterial(int hit) const { return GetMaterial(m_collector.GetHits()[hit]); }
 
@@ -181,6 +190,7 @@ bool RayCasterAllHits::HasHit() const { return m_collector.GetHits().GetSize() >
 // FUNCTION: 0060da60 ?Reset@RayCasterAllHits@Havok@@UAEXXZ
 void RayCasterAllHits::Reset() { m_collector.Reset(); }
 
+// Returns the point of the present hit of a ray that goes through everything.
 // FUNCTION: 0060da80 ?GetHitPoint@RayCasterAllHits@Havok@@UBEXAAUVec3@@@Z
 void RayCasterAllHits::GetHitPoint(Vec3& point) const
 {
@@ -196,6 +206,7 @@ BaseGroupRayCaster::BaseGroupRayCaster(int numRays)
     m_rays.Resize(numRays);
 }
 
+// Switches on the filter for the chosen ray of a group and stores the filter of two 16-bit numbers.
 // FUNCTION: 0060c190 ?SetFilter@BaseGroupRayCaster@Havok@@QAEXHGG@Z
 void BaseGroupRayCaster::SetFilter(int ray, unsigned short layer, unsigned short group)
 {
@@ -203,6 +214,7 @@ void BaseGroupRayCaster::SetFilter(int ray, unsigned short layer, unsigned short
     m_rays[ray].m_filterInfo = (group << 16) | layer;
 }
 
+// Sets the start and the end of the chosen ray of a group.
 // FUNCTION: 0060c1c0 ?SetRay@BaseGroupRayCaster@Havok@@QAEXHABUVec3@@0@Z
 void BaseGroupRayCaster::SetRay(int ray, const Vec3& from, const Vec3& to)
 {
@@ -210,6 +222,7 @@ void BaseGroupRayCaster::SetRay(int ray, const Vec3& from, const Vec3& to)
     Convert(m_rays[ray].m_to, to);
 }
 
+// Stores the start and the end of a ray in a list of rays with 64 bytes each.
 // FUNCTION: 0060c200 ?SetRay@BaseGroupRayCaster@Havok@@QAEXHABVhkVector4@@0@Z
 void BaseGroupRayCaster::SetRay(int ray, const hkVector4& from, const hkVector4& to)
 {
@@ -224,6 +237,8 @@ void BaseGroupRayCaster::SetStopEvent(int ray, ResourceId event, TeamId team)
     m_rays.GetData()[ray].m_team = team;
 }
 
+// Constructor of the group ray caster: runs the base constructor, sizes the array of casters to the count the base set up and makes
+// every element point back to this object.
 // FUNCTION: 0060ddf0 ??0GroupRayCaster@Havok@@QAE@H@Z
 GroupRayCaster::GroupRayCaster(int numRays)
     : BaseGroupRayCaster(numRays)
@@ -248,6 +263,7 @@ bool GroupRayCaster::HasHit(int ray) const { return m_collectors[ray].GetHit().m
 // FUNCTION: 0060c2a0 ?GetHitFraction@GroupRayCaster@Havok@@QBEMH@Z
 float GroupRayCaster::GetHitFraction(int ray) const { return m_collectors[ray].GetHit().m_hitFraction; }
 
+// Returns the direction of the surface at one hit of a ray, with length 1.
 // FUNCTION: 0060c3d0 ?GetHitNormal@GroupRayCaster@Havok@@QBEXHAAUVec3@@@Z
 void GroupRayCaster::GetHitNormal(int ray, Vec3& normal) const
 {
@@ -255,6 +271,7 @@ void GroupRayCaster::GetHitNormal(int ray, Vec3& normal) const
     normal.Normalize();
 }
 
+// Returns the game object of the body that the chosen ray of a group has hit (128 bytes for each result).
 // FUNCTION: 0060c490 ?GetHitObject@GroupRayCaster@Havok@@QBEPAVCollidable@2@H@Z
 Collidable* GroupRayCaster::GetHitObject(int ray) const
 {
@@ -262,6 +279,7 @@ Collidable* GroupRayCaster::GetHitObject(int ray) const
     return Havok_GetObject(collidable);
 }
 
+// Returns the material that one ray of a group of rays hit.
 // FUNCTION: 0060d1e0 ?GetHitMaterial@GroupRayCaster@Havok@@QBE?AUMaterialId@@H@Z
 MaterialId GroupRayCaster::GetHitMaterial(int ray) const { return GetMaterial(m_collectors[ray].GetHit()); }
 

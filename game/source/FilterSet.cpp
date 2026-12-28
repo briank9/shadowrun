@@ -42,6 +42,7 @@ void FilterSet::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates an empty set of filters in the given heap.
 // FUNCTION: 0050e600 ?Create@FilterSet@Adept@@SAPAXW4HandlePool@@@Z
 void* FilterSet::Create(HandlePool pool) { return new (pool) FilterSet(s_class); }
 

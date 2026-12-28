@@ -12,6 +12,7 @@
 
 namespace Netlib
 {
+// Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive.
 // FUNCTION: 006512c0 ?Update@DyconetConnection@Netlib@@UAEXXZ
 void DyconetConnection::Update()
 {

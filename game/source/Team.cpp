@@ -9,9 +9,11 @@
 
 namespace IO
 {
+// Reads 16 bytes from a stream (virtual function 6 of the stream); the second argument is their address.
 // FUNCTION: 0051fd60 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAUVec4@@@Z
 Stream* ReadValue(Stream* stream, Vec4& value) { return stream->ReadBytes(&value, sizeof(value)); }
 
+// Writes 16 bytes to a stream (virtual function 7 of the stream); the second argument is their address.
 // FUNCTION: 0051fd80 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABUVec4@@@Z
 Stream* WriteValue(Stream* stream, const Vec4& value) { return stream->WriteBytes(&value, sizeof(value)); }
 }
@@ -35,6 +37,7 @@ void Team::ResetScore() { m_score = 0; }
 // FUNCTION: 0051fbf0 ?SetState@Team@Adept@@QAEXABUTeamState@2@@Z
 void Team::SetState(const TeamState& state) { m_score = state.m_score; }
 
+// Makes a copy of a 4-byte value in new memory.
 // FUNCTION: 0051fc70 ?MakeState@Team@Adept@@QBEPAUTeamState@2@XZ
 TeamState* Team::MakeState() const
 {
@@ -46,6 +49,7 @@ TeamState* Team::MakeState() const
 // FUNCTION: 0051fcc0 ?Write@TeamState@Adept@@SAXPAVBitstream@Netlib@@PBU12@@Z
 void TeamState::Write(Netlib::Bitstream* message, const TeamState* state) { message->WriteBits("score", state->m_score, 8); }
 
+// Reads an 8-bit number from a bit stream into new memory.
 // FUNCTION: 0051fce0 ?Read@TeamState@Adept@@SAPAU12@PAVBitstream@Netlib@@@Z
 TeamState* TeamState::Read(Netlib::Bitstream* message)
 {
@@ -54,10 +58,12 @@ TeamState* TeamState::Read(Netlib::Bitstream* message)
     return state;
 }
 
+// Destroys a team with its list of members and its buffer.
 // FUNCTION: 0051fda0 ??1Team@Adept@@UAE@XZ
 // FUNCTION: 0051fe50 ??_GTeam@Adept@@UAEPAXI@Z
 Team::~Team() {}
 
+// Takes a player out of the list of a team, if they are in it.
 // FUNCTION: 0051fe20 ?RemovePlayer@Team@Adept@@QAEXPBVPlayer@2@@Z
 void Team::RemovePlayer(const Player* player)
 {
@@ -115,9 +121,12 @@ Team::Team(ClassData* classData) : Receiver(classData), m_id(0xff)
     m_unknown58 = -1;
 }
 
+// Creates an object of its class: gets 112 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00520250 ?Create@Team@Adept@@SAPAXW4HandlePool@@@Z
 void* Team::Create(HandlePool pool) { return new (pool) Team(s_class); }
 
+// Adds a player to the list of a team, unless they are in it already.
 // FUNCTION: 00520280 ?AddPlayer@Team@Adept@@QAEXPBVPlayer@2@@Z
 void Team::AddPlayer(const Player* player)
 {

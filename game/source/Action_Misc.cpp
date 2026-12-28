@@ -20,6 +20,7 @@ void Action_Misc::UnregisterClass()
     s_class = 0;
 }
 
+// Loads the settings of the mission script action for the course of the match.
 // FUNCTION: 005aa9f0 ?Load@Action_Misc@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Misc::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -31,6 +32,7 @@ void Action_Misc::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     }
 }
 
+// Saves the settings of the mission script action for the course of the match.
 // FUNCTION: 005aaa50 ?Save@Action_Misc@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Misc::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -42,6 +44,7 @@ void Action_Misc::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Mission script action that ends the match or switches a setting of the game mode on or off.
 // FUNCTION: 005aaa90 ?FinishStep@Action_Misc@gaia@@UAEXXZ
 void Action_Misc::FinishStep()
 {
@@ -65,10 +68,12 @@ void Action_Misc::FinishStep()
 // FUNCTION: 005aaaf0 ??0Action_Misc@gaia@@QAE@PAVClassData@@@Z
 Action_Misc::Action_Misc(ClassData* classData) : Action(classData) { m_command = kNone; }
 
+// Destroys the mission script action for the course of the match.
 // FUNCTION: 005aab40 ??1Action_Misc@gaia@@UAE@XZ
 // FUNCTION: 005aabc0 ??_GAction_Misc@gaia@@UAEPAXI@Z
 Action_Misc::~Action_Misc() { m_command = kNone; }
 
+// Creates a new mission script action for the course of the match.
 // FUNCTION: 005aab80 ?Create@Action_Misc@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Misc::Create(HandlePool pool) { return new (pool) Action_Misc(s_class); }
 

@@ -13,9 +13,11 @@ static TeamRelations* s_relations;                                     // 0x0127
 // FUNCTION: 004e8df0 ??0TeamId@@QAE@I@Z
 TeamId::TeamId(unsigned value) { m_value = value; }
 
+// Returns whether one of two team numbers is 0xfe, the value for no team.
 // FUNCTION: 004e8e00 ?IsNeutralByNumber@TeamId@@QBEHABU1@@Z
 int TeamId::IsNeutralByNumber(const TeamId& other) const { return other.m_value == kNoTeam || m_value == kNoTeam; }
 
+// Returns whether two teams differ as enemies: 0xfc is the enemy of all, 0xfd and 0xfe are the enemy of nobody.
 // FUNCTION: 004e8e30 ?IsEnemyByNumber@TeamId@@QBE_NABU1@@Z
 bool TeamId::IsEnemyByNumber(const TeamId& other) const
 {
@@ -28,6 +30,7 @@ bool TeamId::IsEnemyByNumber(const TeamId& other) const
     return other.m_value != m_value;
 }
 
+// Returns whether two teams are allied: 0xfc and 0xfe have no allies, 0xfd is allied with all others, else the numbers must be equal.
 // FUNCTION: 004e8e80 ?IsAllyByNumber@TeamId@@QBE_NABU1@@Z
 bool TeamId::IsAllyByNumber(const TeamId& other) const
 {
@@ -40,11 +43,13 @@ bool TeamId::IsAllyByNumber(const TeamId& other) const
     return other.m_value == m_value;
 }
 
+// Returns whether a team number is 0xfe, the value for no team.
 // FUNCTION: 004e8ed0 ?IsNoTeam@TeamId@@QBE_NXZ
 bool TeamId::IsNoTeam() const { return m_value == kNoTeam; }
 
 namespace IO
 {
+// Reads 4 bytes from a stream into a value and returns the stream.
 // FUNCTION: 004e9230 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAUTeamId@@@Z
 Stream* ReadValue(Stream* stream, TeamId& value)
 {
@@ -54,6 +59,7 @@ Stream* ReadValue(Stream* stream, TeamId& value)
     return stream;
 }
 
+// Writes 4 bytes to a stream (virtual function 7 of the stream); they are the second argument itself.
 // FUNCTION: 004e9260 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABUTeamId@@@Z
 Stream* WriteValue(Stream* stream, const TeamId& value)
 {
@@ -62,6 +68,7 @@ Stream* WriteValue(Stream* stream, const TeamId& value)
 }
 }
 
+// Checks whether two teams are neutral to each other.
 // FUNCTION: 004e9ec0 ?IsNeutral@TeamId@@QBE_NABU1@@Z
 bool TeamId::IsNeutral(const TeamId& other) const
 {
@@ -102,15 +109,19 @@ bool TeamId::IsAlly(const TeamId& other) const
     return true;
 }
 
+// Checks whether an object is neutral to a team.
 // FUNCTION: 004e9ff0 ?IsNeutral@TeamId@@QBE_NABV?$ObjectHandle@VEntity@Adept@@@@@Z
 bool TeamId::IsNeutral(const ObjectHandle<Adept::Entity>& object) const { return IsNeutral(object.LookUp()->GetTeam()); }
 
+// Checks whether an object is an enemy of a team.
 // FUNCTION: 004ea060 ?IsEnemy@TeamId@@QBE_NABV?$ObjectHandle@VEntity@Adept@@@@@Z
 bool TeamId::IsEnemy(const ObjectHandle<Adept::Entity>& object) const { return IsEnemy(object.LookUp()->GetTeam()); }
 
+// Checks whether an object is a friend of a team.
 // FUNCTION: 004ea0d0 ?IsAlly@TeamId@@QBE_NABV?$ObjectHandle@VEntity@Adept@@@@@Z
 bool TeamId::IsAlly(const ObjectHandle<Adept::Entity>& object) const { return IsAlly(object.LookUp()->GetTeam()); }
 
+// Returns how two teams stand to each other: neutral, enemy or friend.
 // FUNCTION: 004ea140 ?GetRelation@TeamId@@QBE?AW4TeamRelation@@ABU1@@Z
 TeamRelation TeamId::GetRelation(const TeamId& other) const
 {
@@ -122,9 +133,11 @@ TeamRelation TeamId::GetRelation(const TeamId& other) const
     return IsEnemyByNumber(other) ? kRelationEnemy : kRelationAlly;
 }
 
+// Returns how an object stands to a team: neutral, enemy or friend.
 // FUNCTION: 004ea1c0 ?GetRelation@TeamId@@QBE?AW4TeamRelation@@ABV?$ObjectHandle@VEntity@Adept@@@@@Z
 TeamRelation TeamId::GetRelation(const ObjectHandle<Adept::Entity>& object) const { return GetRelation(object.LookUp()->GetTeam()); }
 
+// Returns how two teams, given by their numbers, stand to each other.
 // FUNCTION: 004ea230 ?GetTeamRelation@@YA?AW4TeamRelation@@HH@Z
 TeamRelation GetTeamRelation(int team, int otherTeam)
 {
@@ -140,12 +153,15 @@ TeamRelation GetTeamRelation(int team, int otherTeam)
 // FUNCTION: 004ea2b0 ?ClearTeamRelations@@YAXXZ
 void ClearTeamRelations() { s_relations->clear(); }
 
+// Removes the entry for a pair of teams from the table of team relations.
 // FUNCTION: 004ea440 ?RemoveTeamRelation@@YAXHH@Z
 void RemoveTeamRelation(int team, int otherTeam) { s_relations->Remove((team << 8) + otherTeam); }
 
+// Creates the table of the relations between teams.
 // FUNCTION: 004ea740 ?CreateTeamRelations@@YAXXZ
 void CreateTeamRelations() { s_relations = new (g_adeptHeapReference) TeamRelations; }
 
+// Frees the table of the relations between teams.
 // FUNCTION: 004ea830 ?DeleteTeamRelations@@YAXXZ
 void DeleteTeamRelations()
 {
@@ -153,9 +169,11 @@ void DeleteTeamRelations()
     s_relations = 0;
 }
 
+// Sets how two teams stand to each other in the table of team relations.
 // FUNCTION: 004ea890 ?SetTeamRelation@@YAXHHH@Z
 void SetTeamRelation(int team, int otherTeam, int relation) { s_relations->Set((team << 8) + otherTeam, (TeamRelation)relation); }
 
+// Sets the entry of a key in the table of team relations.
 // FUNCTION: 004ea8c0 ?SetRelation@TeamId@@QBEXABU1@W4TeamRelation@@@Z
 void TeamId::SetRelation(const TeamId& other, TeamRelation relation) const { s_relations->Set((m_value << 8) + other.m_value, relation); }
 

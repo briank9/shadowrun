@@ -38,6 +38,7 @@ void DropZone::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Saves a drop zone: the base part and, for old versions, a text, a vector and a matrix.
 // FUNCTION: 0051fa30 ?Save@DropZone@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DropZone::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -50,6 +51,8 @@ void DropZone::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates an object of its class: gets 80 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0051fa80 ?Create@DropZone@Adept@@SAPAXW4HandlePool@@@Z
 void* DropZone::Create(HandlePool pool) { return new (pool) DropZone(s_class); }
 

@@ -14,6 +14,7 @@ ComponentClassData::ComponentClassData(const SharedWString& name, ReceiverClassD
     m_unknown40 = 0;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 0052f400 ??1ComponentClassData@Adept@@UAE@XZ
 // FUNCTION: 0052f420 ??_GComponentClassData@Adept@@UAEPAXI@Z
 ComponentClassData::~ComponentClassData() {}

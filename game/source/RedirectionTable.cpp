@@ -22,6 +22,7 @@ void RedirectionTable::UnregisterClass()
     s_class = 0;
 }
 
+// Creates an empty table for fitting the animations of one skeleton to another one.
 // FUNCTION: 004b8f00 ??0RedirectionTable@FasaAnim@@QAE@PAVClassData@@@Z
 RedirectionTable::RedirectionTable(ClassData* classData) : IO::Cachable(classData), m_data(0)
 {
@@ -41,9 +42,12 @@ RedirectionTable::~RedirectionTable()
         delete[] m_data;
 }
 
+// Creates an object of its class: gets 120 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 004b8f90 ?Create@RedirectionTable@FasaAnim@@SAPAXW4HandlePool@@@Z
 void* RedirectionTable::Create(HandlePool pool) { return new (pool) RedirectionTable(s_class); }
 
+// Loads the table that fits the animations of one skeleton to another one.
 // FUNCTION: 004b9000 ?Load@RedirectionTable@FasaAnim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void RedirectionTable::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -74,6 +78,7 @@ static inline void WriteList(IO::Stream* stream, const short* list, const int& s
         stream->WriteBytes(&list[i], sizeof(short));
 }
 
+// Saves the table that fits the animations of one skeleton to another one.
 // FUNCTION: 004b9150 ?Save@RedirectionTable@FasaAnim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void RedirectionTable::Save(IO::Stream* stream, ErrorList* errors)
 {

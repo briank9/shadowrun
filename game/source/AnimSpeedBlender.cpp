@@ -38,6 +38,7 @@ inline float ClampToRange(const float& value, const float& start, const float& e
     return value;
 }
 
+// Keeps, of the values seen so far, the first one with the smallest and the second one with the largest amount.
 // FUNCTION: 004ad4a0 ?AddToLimits@AnimSpeedBlender@Anim@@IAEXMM@Z
 void AnimSpeedBlender::AddToLimits(float start, float end)
 {
@@ -61,6 +62,7 @@ void TransitionSpeedBlendHolderSlot::UnregisterClass()
     s_class = 0;
 }
 
+// Sets up an entry with transitions of a speed blender with its start values.
 // FUNCTION: 004ad5c0 ??0TransitionSpeedBlendHolderSlot@Anim@@QAE@PAVClassData@@@Z
 TransitionSpeedBlendHolderSlot::TransitionSpeedBlendHolderSlot(ClassData* classData) : SpeedBlendHolderSlot(classData)
 {
@@ -82,15 +84,18 @@ void AnimSpeedBlender::UnregisterClass()
     s_class = 0;
 }
 
+// Passes both arguments on to virtual function 33 of the object, with zero as the third one.
 // FUNCTION: 004ad660 ?Advance@AnimSpeedBlender@Anim@@UAE_NM_N@Z
 bool AnimSpeedBlender::Advance(float deltaTime, bool isLoop) { return AdvanceOrHold(deltaTime, isLoop, false); }
 
 // FUNCTION: 004ad6d0 ?Create@SpeedBlendHolderSlot@Anim@@SAPAVNodeLite@@XZ
 NodeLite* SpeedBlendHolderSlot::Create() { return new SpeedBlendHolderSlot(s_class); }
 
+// Creates an entry with transitions of a speed blender.
 // FUNCTION: 004ad7b0 ?Create@TransitionSpeedBlendHolderSlot@Anim@@SAPAVNodeLite@@XZ
 NodeLite* TransitionSpeedBlendHolderSlot::Create() { return new TransitionSpeedBlendHolderSlot(s_class); }
 
+// Sets up a blender that mixes animations by movement speed with its start values.
 // FUNCTION: 004ad870 ??0AnimSpeedBlender@Anim@@QAE@PAVClassData@@@Z
 AnimSpeedBlender::AnimSpeedBlender(ClassData* classData) : BlenderNodeBase(classData)
 {
@@ -105,6 +110,7 @@ AnimSpeedBlender::AnimSpeedBlender(ClassData* classData) : BlenderNodeBase(class
     m_curve = 0;
 }
 
+// Removes a blender that mixes animations by movement speed.
 // FUNCTION: 004ad8c0 ??1AnimSpeedBlender@Anim@@UAE@XZ
 // FUNCTION: 004ae6c0 ??_GAnimSpeedBlender@Anim@@UAEPAXI@Z
 AnimSpeedBlender::~AnimSpeedBlender()
@@ -115,6 +121,7 @@ AnimSpeedBlender::~AnimSpeedBlender()
         m_slots[i]->Release();
 }
 
+// Lets go of all clips in a speed blender that belong to a given model, for example a weapon.
 // FUNCTION: 004ad950 ?ReleaseClipsOf@AnimSpeedBlender@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void AnimSpeedBlender::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -126,6 +133,7 @@ void AnimSpeedBlender::ReleaseClipsOf(FasaAnim::Rig* rig)
     }
 }
 
+// Prepares all animations of a speed blender for a skeleton.
 // FUNCTION: 004ad990 ?Prepare@AnimSpeedBlender@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void AnimSpeedBlender::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                                FasaAnim::RedirectionEntries* partEntries)
@@ -145,6 +153,7 @@ void AnimSpeedBlender::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEn
     }
 }
 
+// Returns the position of the chosen animation of a speed blender.
 // FUNCTION: 004ada40 ?GetPosition@AnimSpeedBlender@Anim@@UAEMXZ
 float AnimSpeedBlender::GetPosition()
 {
@@ -163,6 +172,7 @@ float AnimSpeedBlender::GetPosition()
     return 1.0f;
 }
 
+// Moves the animations of a speed blender to a given position.
 // FUNCTION: 004ada90 ?SetPosition@AnimSpeedBlender@Anim@@UAEXM_N@Z
 void AnimSpeedBlender::SetPosition(float position, bool isStart)
 {
@@ -201,6 +211,7 @@ float AnimSpeedBlender::GetLength()
     return length;
 }
 
+// Picks the transition of a speed blender that can start soonest from the present frame and fills in its settings.
 // FUNCTION: 004adbb0 ?GetTransition@AnimSpeedBlender@Anim@@UAE_NAAUTransitionFrames@2@@Z
 bool AnimSpeedBlender::GetTransition(TransitionFrames& frames)
 {
@@ -338,6 +349,7 @@ bool AnimSpeedBlender::GetTransition(TransitionFrames& frames)
     return false;
 }
 
+// Adds the animations of a speed blender, each with its weight, to the pose of the character.
 // FUNCTION: 004adec0 ?AddPose@AnimSpeedBlender@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimSpeedBlender::AddPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -357,6 +369,7 @@ void AnimSpeedBlender::AddPose(FasaAnim::PoseTree* poses, float weight)
     m_wasAdvanced = false;
 }
 
+// Puts all animations of a speed blender back to their start.
 // FUNCTION: 004adf60 ?Reset@AnimSpeedBlender@Anim@@UAEXXZ
 void AnimSpeedBlender::Reset()
 {
@@ -381,6 +394,7 @@ void AnimSpeedBlender::Reset()
     }
 }
 
+// Passes a flag on to all animations of a speed blender.
 // FUNCTION: 004ae010 ?SetFlag38@AnimSpeedBlender@Anim@@UAEX_N@Z
 void AnimSpeedBlender::SetFlag38(bool value)
 {
@@ -400,6 +414,7 @@ void AnimSpeedBlender::Stop()
     }
 }
 
+// Prepares the animations of a speed blender with an animation that is already loaded.
 // FUNCTION: 004ae090 ?PrepareLoaded@AnimSpeedBlender@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void AnimSpeedBlender::PrepareLoaded(FasaAnim::CachableAnim* loaded, FasaAnim::RigParts* rigs,
                                      FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)
@@ -412,6 +427,7 @@ void AnimSpeedBlender::PrepareLoaded(FasaAnim::CachableAnim* loaded, FasaAnim::R
     }
 }
 
+// Sets the speed factor of the animations of a speed blender.
 // FUNCTION: 004ae0e0 ?SetSpeed@AnimSpeedBlender@Anim@@UAEXM@Z
 void AnimSpeedBlender::SetSpeed(float speed)
 {
@@ -423,6 +439,7 @@ void AnimSpeedBlender::SetSpeed(float speed)
     }
 }
 
+// Returns the lowest and the highest movement speed of the chosen entry of a speed blender, or of the whole blender.
 // FUNCTION: 004ae120 ?GetSpeedRange@AnimSpeedBlender@Anim@@QAEXPAM0@Z
 void AnimSpeedBlender::GetSpeedRange(float* start, float* end)
 {
@@ -444,6 +461,7 @@ void SpeedBlendHolderSlot::RegisterClass()
                                     Create);
 }
 
+// Loads an entry of a speed blender from a file.
 // FUNCTION: 004ae260 ?Load@SpeedBlendHolderSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void SpeedBlendHolderSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -471,6 +489,7 @@ void TransitionSpeedBlendHolderSlot::RegisterClass()
                                     Create);
 }
 
+// Loads an entry with transitions of a speed blender from a file.
 // FUNCTION: 004ae420 ?Load@TransitionSpeedBlendHolderSlot@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void TransitionSpeedBlendHolderSlot::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -492,6 +511,7 @@ void TransitionSpeedBlendHolderSlot::Load(IO::Stream* stream, const ClassKey& ke
     }
 }
 
+// Saves an entry with transitions of a speed blender to a file.
 // FUNCTION: 004ae500 ?Save@TransitionSpeedBlendHolderSlot@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void TransitionSpeedBlendHolderSlot::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -510,9 +530,11 @@ void TransitionSpeedBlendHolderSlot::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates a blender that mixes animations by movement speed.
 // FUNCTION: 004ae5f0 ?Create@AnimSpeedBlender@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimSpeedBlender::Create() { return new AnimSpeedBlender(s_class); }
 
+// Loads a blender that mixes animations by movement speed from a file.
 // FUNCTION: 004ae6f0 ?Load@AnimSpeedBlender@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimSpeedBlender::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -547,6 +569,7 @@ void AnimSpeedBlender::Load(IO::Stream* stream, const ClassKey& key, ErrorList* 
     }
 }
 
+// Saves a blender that mixes animations by movement speed to a file.
 // FUNCTION: 004ae850 ?Save@AnimSpeedBlender@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimSpeedBlender::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -570,6 +593,7 @@ void AnimSpeedBlender::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Moves the blend speed toward a target, weights the animation slots for it and returns the strongest slot.
 // FUNCTION: 004ae8f0 ?Update@AnimSpeedBlender@Anim@@UAEHMPAM@Z
 int AnimSpeedBlender::Update(float deltaTime, float* speed)
 {

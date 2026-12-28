@@ -28,12 +28,14 @@ void PoseHolder::SetPosition(float position, bool isStart) {}
 // FUNCTION: 004b4400 ?Reset@PoseHolder@Anim@@UAEXXZ
 void PoseHolder::Reset() {}
 
+// Returns -1 as the length: a fixed pose has none.
 // FUNCTION: 004b4410 ?GetLength@PoseHolder@Anim@@UAEMXZ
 float PoseHolder::GetLength() { return -1.0f; }
 
 // FUNCTION: 004b4460 ?Create@PoseHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* PoseHolder::Create() { return new PoseHolder(s_class); }
 
+// Loads an animation and picks the frame that is shown as a still pose.
 // FUNCTION: 004b4540 ?Prepare@PoseHolder@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void PoseHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                          FasaAnim::RedirectionEntries* partEntries)
@@ -43,6 +45,7 @@ void PoseHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries*
     m_player->SetFrame(m_frame);
 }
 
+// Takes a loaded animation and picks the frame that is shown as a still pose.
 // FUNCTION: 004b4590 ?PrepareLoaded@PoseHolder@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void PoseHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)
@@ -58,6 +61,7 @@ void PoseHolder::RegisterClass()
     s_class = new NodeLiteClassData(L"Anim::PoseHolder", AnimHolder::s_class, kClassGroupAnimation, 2, 8, s_versions, Create);
 }
 
+// Loads the holder of one still pose from a file.
 // FUNCTION: 004b46f0 ?Load@PoseHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void PoseHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -70,6 +74,7 @@ void PoseHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     }
 }
 
+// Saves the holder of one still pose to a file.
 // FUNCTION: 004b4760 ?Save@PoseHolder@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void PoseHolder::Save(IO::Stream* stream, ErrorList* errors)
 {

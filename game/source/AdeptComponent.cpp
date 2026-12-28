@@ -35,6 +35,7 @@ void Component::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Destroys a component of an entity: gives up the reference to its class data and runs the base class.
 // FUNCTION: 0052ebd0 ??1Component@Adept@@UAE@XZ
 // FUNCTION: 0052ee60 ??_GComponent@Adept@@UAEPAXI@Z
 Component::~Component() {}
@@ -76,9 +77,12 @@ void Component::SaveNew(IO::Stream* stream, const ComponentModel* model)
 // FUNCTION: 0052eda0 ??0Component@Adept@@QAE@PAVClassData@@@Z
 Component::Component(ClassData* classData) : Receiver(classData) { m_model.Clear(); }
 
+// Creates an object of its class: gets 40 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0052ee90 ?Create@Component@Adept@@SAPAXW4HandlePool@@@Z
 void* Component::Create(HandlePool pool) { return new (pool) Component(s_class); }
 
+// Loads a part of an object and the settings it is made from.
 // FUNCTION: 0052eec0 ?Load@Component@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Component::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

@@ -21,6 +21,7 @@ void LiveConnection::OnPortsClosed() {}
 // FUNCTION: 006379f0 ?Service@LiveConnection@Netlib@@QAEXXZ
 void LiveConnection::Service() {}
 
+// Forgets an accepted invitation when the given session key belongs to it, or when both keys are empty.
 // FUNCTION: 00637fb0 ?ForgetInvitation@LiveConnection@Netlib@@QAEXABU?$KeyPart@$07@2@@Z
 void LiveConnection::ForgetInvitation(const KeyPart<8>& session)
 {
@@ -31,6 +32,7 @@ void LiveConnection::ForgetInvitation(const KeyPart<8>& session)
     }
 }
 
+// Per-tick update of the Live connection: user context and property writes, NAT type changes and the connection quality lookup.
 // FUNCTION: 00638400 ?Update@LiveConnection@Netlib@@QAEXXZ
 void LiveConnection::Update()
 {
@@ -150,6 +152,7 @@ void LiveConnection::Update()
     }
 }
 
+// Reads the invitation that a player has accepted and keeps it for the game.
 // FUNCTION: 00638dc0 ?AcceptInvitation@LiveConnection@Netlib@@QAEXK@Z
 void LiveConnection::AcceptInvitation(unsigned long user)
 {
@@ -190,6 +193,7 @@ void LiveConnection::SetInvitation(const Invitation& invitation)
     m_invitation = invitation;
 }
 
+// Adds a user property to the queue of values that wait to be sent to LIVE.
 // FUNCTION: 00639030 ?SetContext@LiveConnection@Netlib@@QAEXABVUserIdentifier@2@ABI1@Z
 void LiveConnection::SetContext(const UserIdentifier& user, const unsigned& id, const unsigned& value)
 {
@@ -197,6 +201,7 @@ void LiveConnection::SetContext(const UserIdentifier& user, const unsigned& id, 
     m_contexts.PushBack(context);
 }
 
+// Creates the object for the connection of this machine to LIVE.
 // FUNCTION: 00639180 ??0LiveConnection@Netlib@@QAE@XZ
 LiveConnection::LiveConnection() : m_isStarted(false), m_hasInvitation(false), m_isSendingContext(false), m_isSendingProperty(false)
 {
@@ -206,6 +211,7 @@ LiveConnection::LiveConnection() : m_isStarted(false), m_hasInvitation(false), m
 // FUNCTION: 006392d0 ?OnInvitationForOtherUser@LiveConnection@Netlib@@UAEXK@Z
 void LiveConnection::OnInvitationForOtherUser(unsigned long) {}
 
+// Destroys the object for the connection of this machine to LIVE.
 // FUNCTION: 006392e0 ??1LiveConnection@Netlib@@UAE@XZ
 // FUNCTION: 00639630 ??_GLiveConnection@Netlib@@UAEPAXI@Z
 LiveConnection::~LiveConnection()
@@ -213,6 +219,7 @@ LiveConnection::~LiveConnection()
     s_instance = 0;
 }
 
+// Reacts to a notice from LIVE: the connection has changed or an invitation was accepted.
 // FUNCTION: 00639370 ?OnNotification@LiveConnection@Netlib@@CAXPAXHHH@Z
 void LiveConnection::OnNotification(void* context, int id, int, int value)
 {
@@ -260,6 +267,7 @@ void LiveConnection::OnNotification(void* context, int id, int, int value)
         connection->AcceptInvitation(value);
 }
 
+// Queues the text about what a user is doing (property 0x8001) to be sent to LIVE.
 // FUNCTION: 00639470 ?SetPresence@LiveConnection@Netlib@@QAEXABVUserIdentifier@2@ABI@Z
 void LiveConnection::SetPresence(const UserIdentifier& user, const unsigned& value)
 {
@@ -310,6 +318,7 @@ void LiveConnection::Shutdown()
     m_isStarted = false;
 }
 
+// Queues a property of a user to be sent to LIVE, or changes its waiting value.
 // FUNCTION: 00639650 ?SetProperty@LiveConnection@Netlib@@QAEXABVUserIdentifier@2@ABI1@Z
 void LiveConnection::SetProperty(const UserIdentifier& user, const unsigned& id, const unsigned& value)
 {

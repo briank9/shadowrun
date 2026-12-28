@@ -39,6 +39,7 @@ namespace Netlib
 extern bool    g_hasUpdate;                                            // 0x0153b370
 extern wchar_t g_updatePath[260];                                      // 0x0153b378
 
+// Tells the LIVE library that a drawing device was created (XLiveOnCreateDevice), when LIVE is in use, and remembers it.
 // FUNCTION: 00632fa0 ?OnCreateDevice@LiveLibrary@Netlib@@QAEXPAX0@Z
 void LiveLibrary::OnCreateDevice(void* device, void* parameters)
 {
@@ -49,6 +50,7 @@ void LiveLibrary::OnCreateDevice(void* device, void* parameters)
     }
 }
 
+// Tells the LIVE library that the drawing device goes away (XLiveOnDestroyDevice), if it knows of one.
 // FUNCTION: 00632fc0 ?OnDestroyDevice@LiveLibrary@Netlib@@QAEXXZ
 void LiveLibrary::OnDestroyDevice()
 {
@@ -59,6 +61,7 @@ void LiveLibrary::OnDestroyDevice()
     }
 }
 
+// Tells the LIVE library that the drawing device was reset (XLiveOnResetDevice), if it knows of one.
 // FUNCTION: 00632fe0 ?OnResetDevice@LiveLibrary@Netlib@@QAEXPAX@Z
 void LiveLibrary::OnResetDevice(void* parameters)
 {
@@ -66,6 +69,7 @@ void LiveLibrary::OnResetDevice(void* parameters)
         XLiveOnResetDevice(parameters);
 }
 
+// Lets the LIVE library draw its own pictures over the game (XLiveRender), if it knows a drawing device.
 // FUNCTION: 00632ff0 ?Render@LiveLibrary@Netlib@@QAEXXZ
 void LiveLibrary::Render()
 {
@@ -90,6 +94,7 @@ bool LiveLibrary::HandleInput(void* window, unsigned message, unsigned wParam, l
     return false;
 }
 
+// Shuts down the LIVE library (XLiveUninitialize), if it was started.
 // FUNCTION: 00633080 ?Stop@LiveLibrary@Netlib@@QAEXXZ
 void LiveLibrary::Stop()
 {
@@ -100,6 +105,7 @@ void LiveLibrary::Stop()
     }
 }
 
+// Asks LIVE whether there is an update for the game and keeps its download path; returns whether that worked.
 // FUNCTION: 006330a0 ?FindUpdate@LiveLibrary@Netlib@@QAE_NXZ
 bool LiveLibrary::FindUpdate()
 {
@@ -123,6 +129,7 @@ bool LiveLibrary::InstallUpdate()
     return true;
 }
 
+// Starts Games for Windows - LIVE in the language of the user and tells how that went.
 // FUNCTION: 00633130 ?Start@LiveLibrary@Netlib@@QAE?AULiveStatus@2@_N@Z
 LiveStatus LiveLibrary::Start(bool noAutoSignIn)
 {

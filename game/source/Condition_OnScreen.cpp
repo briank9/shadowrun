@@ -21,6 +21,7 @@ void Condition_OnScreen::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the note about an object of which a mission script wants to know whether it is seen.
 // FUNCTION: 005af120 ??0WatchedObject@Condition_OnScreen@gaia@@QAE@ABUMatrix4x3@@PBVReceiver@Adept@@@Z
 Condition_OnScreen::WatchedObject::WatchedObject(const Matrix4x3& place, const Adept::Receiver* object)
 {
@@ -30,6 +31,7 @@ Condition_OnScreen::WatchedObject::WatchedObject(const Matrix4x3& place, const A
     m_isStillWatched = true;
 }
 
+// Loads the settings of the mission script condition about what can be seen.
 // FUNCTION: 005af1b0 ?Load@Condition_OnScreen@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition_OnScreen::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -47,6 +49,7 @@ void Condition_OnScreen::Load(IO::Stream* stream, const ClassKey& key, ErrorList
     }
 }
 
+// Saves the settings of the mission script condition about what can be seen.
 // FUNCTION: 005af260 ?Save@Condition_OnScreen@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition_OnScreen::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -82,6 +85,7 @@ void Condition_OnScreen::RemoveUnusedObjects()
     }
 }
 
+// Creates the mission script condition about what can be seen with its standard values.
 // FUNCTION: 005afe00 ??0Condition_OnScreen@gaia@@QAE@PAVClassData@@@Z
 Condition_OnScreen::Condition_OnScreen(ClassData* classData) : Condition(classData)
 {
@@ -101,6 +105,7 @@ void Condition_OnScreen::RemoveAllObjects()
     m_watchedObjects.clear();
 }
 
+// Sets the result back to its start value and empties the list.
 // FUNCTION: 005aff10 ?Shutdown@Condition_OnScreen@gaia@@UAEXXZ
 void Condition_OnScreen::Shutdown()
 {
@@ -108,9 +113,12 @@ void Condition_OnScreen::Shutdown()
     RemoveAllObjects();
 }
 
+// Creates an object of its class: gets 200 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005b0140 ?Create@Condition_OnScreen@gaia@@SAPAXW4HandlePool@@@Z
 void* Condition_OnScreen::Create(HandlePool pool) { return new (pool) Condition_OnScreen(s_class); }
 
+// Destroys the mission script condition about what can be seen.
 // FUNCTION: 005b0170 ??1Condition_OnScreen@gaia@@UAE@XZ
 // FUNCTION: 005b0440 ??_GCondition_OnScreen@gaia@@UAEPAXI@Z
 Condition_OnScreen::~Condition_OnScreen() { RemoveAllObjects(); }
@@ -149,6 +157,7 @@ Condition_OnScreen::WatchedObject* Condition_OnScreen::WatchObject(const Matrix4
     return watchedObject;
 }
 
+// Brings the notes about all watched objects up to date.
 // FUNCTION: 005b06d0 ?WatchObjects@Condition_OnScreen@gaia@@AAEXAAV?$ObjectList@VAI@gaia@@@@@Z
 void Condition_OnScreen::WatchObjects(ObjectList<AI>& objects)
 {
@@ -165,6 +174,7 @@ void Condition_OnScreen::WatchObjects(ObjectList<AI>& objects)
     RemoveUnusedObjects();
 }
 
+// Brings the notes up to date when only one object is watched.
 // FUNCTION: 005b0780 ?WatchSingleObject@Condition_OnScreen@gaia@@AAEXPAVEntity@Adept@@@Z
 void Condition_OnScreen::WatchSingleObject(Adept::Entity* object)
 {
@@ -176,6 +186,8 @@ void Condition_OnScreen::WatchSingleObject(Adept::Entity* object)
     RemoveUnusedObjects();
 }
 
+// Prepares a step of the script condition about what can be seen: notes the viewpoint and the objects and checks them from time to
+// time.
 // FUNCTION: 005b07e0 ?PrepareStep@Condition_OnScreen@gaia@@UAEXXZ
 void Condition_OnScreen::PrepareStep()
 {

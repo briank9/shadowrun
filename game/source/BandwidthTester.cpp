@@ -14,12 +14,14 @@
 
 namespace Netlib
 {
+// Writes or reads a 3-bit number of a network message.
 // FUNCTION: 0065edd0 ?Write@Bitstream@Netlib@@QAEXABUBandwidthTestState@2@@Z
 void Bitstream::Write(const BandwidthTestState& state)
 {
     WriteBits(*(const unsigned long*)&state.m_value, 3);
 }
 
+// Writes or reads a 3-bit number of a network message.
 // FUNCTION: 0065ede0 ?Read@Bitstream@Netlib@@QAEXAAUBandwidthTestState@2@@Z
 void Bitstream::Read(BandwidthTestState& state)
 {
@@ -36,6 +38,7 @@ void BandwidthTester::OnPortsClosed()
 {
 }
 
+// Stores a byte in the first place of the object when it differs from the present one.
 // FUNCTION: 0065ee50 ?SetEnabled@BandwidthTester@Netlib@@QAEX_N@Z
 void BandwidthTester::SetEnabled(bool isEnabled)
 {
@@ -53,6 +56,7 @@ unsigned long BandwidthTester::GetEstimate() const
     return estimate;
 }
 
+// Finds the position of the largest result in a list of bandwidth tests.
 // FUNCTION: 0065ef10 ?FindNewest@BandwidthResults@Netlib@@QBEIXZ
 unsigned BandwidthResults::FindNewest() const
 {
@@ -65,6 +69,7 @@ unsigned BandwidthResults::FindNewest() const
     return newest;
 }
 
+// Finds the position of the entry with the smallest key in a list of bandwidth tests.
 // FUNCTION: 0065ef50 ?FindOldest@BandwidthResults@Netlib@@QBEIXZ
 unsigned BandwidthResults::FindOldest() const
 {
@@ -77,6 +82,7 @@ unsigned BandwidthResults::FindOldest() const
     return oldest;
 }
 
+// Takes the chosen 16-byte entry out of an array and moves the later ones up.
 // FUNCTION: 0065ef90 ?Remove@BandwidthResults@Netlib@@QAEXI@Z
 void BandwidthResults::Remove(unsigned index)
 {
@@ -85,6 +91,7 @@ void BandwidthResults::Remove(unsigned index)
     --m_numResults;
 }
 
+// Adds a result of the bandwidth test to a sorted list of the last 20 and drops the oldest one.
 // FUNCTION: 0065f000 ?Add@BandwidthResults@Netlib@@QAEXABVNetTime@2@II@Z
 void BandwidthResults::Add(const NetTime& time, unsigned good, unsigned bad)
 {
@@ -187,6 +194,7 @@ void BandwidthTester::Service()
     }
 }
 
+// Notes the result of a bandwidth test and works out the middle one of the last 20.
 // FUNCTION: 0065f320 ?AddResult@BandwidthTester@Netlib@@QAEXII@Z
 void BandwidthTester::AddResult(unsigned good, unsigned bad)
 {

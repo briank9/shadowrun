@@ -12,6 +12,7 @@
 
 namespace Netlib
 {
+// Fills a key part of 8 bytes with a random number and marks it as set.
 // FUNCTION: 00639840 ?MakeRandom@?$KeyPart@$07@Netlib@@QAEXXZ
 // FUNCTION: 00639860 ?MakeRandom@?$KeyPart@$0BA@@Netlib@@QAEXXZ
 template <int kNumBytes> void KeyPart<kNumBytes>::MakeRandom()
@@ -23,6 +24,7 @@ template <int kNumBytes> void KeyPart<kNumBytes>::MakeRandom()
 template void KeyPart<8>::MakeRandom();
 template void KeyPart<16>::MakeRandom();
 
+// Builds the text form of the key of a session, as used in the log.
 // FUNCTION: 00639880 ?BuildText@KeyPair@Netlib@@UAEXXZ
 void KeyPair::BuildText()
 {
@@ -44,19 +46,24 @@ void KeyPair::BuildText()
 
 // FUNCTION: 00639f60 ?Clear@?$Map@U?$KeyPart@$07@Netlib@@UKeyPairEntry@2@@Netlib@@QAEXXZ
 template void Map<KeyPart<8>, KeyPairEntry>::Clear();
+// Finds a session key in the list of registered keys.
 // FUNCTION: 0063a1a0 ?Find@?$Map@U?$KeyPart@$07@Netlib@@UKeyPairEntry@2@@Netlib@@QAE?AVIterator@12@ABU?$KeyPart@$07@2@@Z
 template Map<KeyPart<8>, KeyPairEntry>::Iterator Map<KeyPart<8>, KeyPairEntry>::Find(const KeyPart<8>&);
+// Adds a copy of a pair of a session and its key to the list.
 // FUNCTION: 0063a1f0 ?Insert@?$Map@U?$KeyPart@$07@Netlib@@UKeyPairEntry@2@@Netlib@@QAE?AVIterator@12@ABU?$KeyPart@$07@2@ABUKeyPairEntry@2@@Z
 template Map<KeyPart<8>, KeyPairEntry>::Iterator Map<KeyPart<8>, KeyPairEntry>::Insert(const KeyPart<8>&, const KeyPairEntry&);
+// Finds a session key in the list of registered keys and enters it when it is missing.
 // FUNCTION: 0063a3a0 ??A?$Map@U?$KeyPart@$07@Netlib@@UKeyPairEntry@2@@Netlib@@QAEAAUKeyPairEntry@1@ABU?$KeyPart@$07@1@@Z
 template KeyPairEntry& Map<KeyPart<8>, KeyPairEntry>::operator[](const KeyPart<8>&);
 
+// Sets the byte at offset 0 of the object to 1.
 // FUNCTION: 006399c0 ?Startup@KeyPairs@Netlib@@QAEXXZ
 void KeyPairs::Startup()
 {
     m_isStarted = true;
 }
 
+// Sets the byte at offset 0 of the object to zero.
 // FUNCTION: 006399d0 ?Shutdown@KeyPairs@Netlib@@QAEXXZ
 void KeyPairs::Shutdown()
 {
@@ -69,6 +76,7 @@ void KeyPairs::OnPortsOpen() {}
 // FUNCTION: 006399f0 ?OnPortsClosed@KeyPairs@Netlib@@QAEXXZ
 void KeyPairs::OnPortsClosed() {}
 
+// Turns the LIVE address of another machine into an IP address, with the key of the session.
 // FUNCTION: 00639e00 ?TranslateAddress@KeyPairs@Netlib@@AAE_NABVNetworkAddress@2@ABU?$KeyPart@$07@2@AAV?$bintOf@K_K$0CA@@2@@Z
 bool KeyPairs::TranslateAddress(const NetworkAddress& address, const KeyPart<8>& session, IpAddressNumber& ip)
 {
@@ -93,6 +101,7 @@ bool KeyPairs::TranslateAddress(const NetworkAddress& address, const KeyPart<8>&
     return isKnown;
 }
 
+// Turns the LIVE address of another machine into an address with its trunk number.
 // FUNCTION: 0063a0a0 ?TranslateWithoutPort@KeyPairs@Netlib@@QAE_NABVNetworkTrunkPortAddress@2@ABU?$KeyPart@$07@2@AAVTrunkPortAddress@2@@Z
 bool KeyPairs::TranslateWithoutPort(const NetworkTrunkPortAddress& address, const KeyPart<8>& session, TrunkPortAddress& result)
 {
@@ -106,6 +115,7 @@ bool KeyPairs::TranslateWithoutPort(const NetworkTrunkPortAddress& address, cons
     return isKnown;
 }
 
+// Turns the LIVE address of another machine into an address with trunk number and port.
 // FUNCTION: 0063a100 ?Translate@KeyPairs@Netlib@@QAE_NABVNetworkTrunkPortAddress@2@ABU?$KeyPart@$07@2@AAVTrunkPortAddress@2@@Z
 bool KeyPairs::Translate(const NetworkTrunkPortAddress& address, const KeyPart<8>& session, TrunkPortAddress& result)
 {
@@ -116,6 +126,7 @@ bool KeyPairs::Translate(const NetworkTrunkPortAddress& address, const KeyPart<8
     return isKnown;
 }
 
+// Deletes the lock and empties the list of session keys.
 // FUNCTION: 0063a270 ??1KeyPairs@Netlib@@QAE@XZ
 KeyPairs::~KeyPairs() {}
 
@@ -141,12 +152,14 @@ bool KeyPairs::IsKnown(const KeyPart<8>& id)
     return true;
 }
 
+// Creates the empty list of registered session keys.
 // FUNCTION: 0063a420 ??0KeyPairs@Netlib@@QAE@XZ
 KeyPairs::KeyPairs()
 {
     m_isStarted = false;
 }
 
+// Registers the key of a session with LIVE, so that packets can be exchanged, and counts its users.
 // FUNCTION: 0063a4c0 ?Add@KeyPairs@Netlib@@AAE_NAAVKeyPair@2@_N@Z
 bool KeyPairs::Add(KeyPair& pair, bool registers)
 {
@@ -180,12 +193,14 @@ bool KeyPairs::Add(KeyPair& pair, bool registers)
     return true;
 }
 
+// Passes its argument and the value 1 to a function of the object, which returns the result.
 // FUNCTION: 0063aca0 ?Register@KeyPairs@Netlib@@QAE_NAAVKeyPair@2@@Z
 bool KeyPairs::Register(KeyPair& pair)
 {
     return Add(pair, true);
 }
 
+// Registers the key of a session with LIVE; the last argument is zero.
 // FUNCTION: 0063acb0 ?AddRegistered@KeyPairs@Netlib@@QAEXAAVKeyPair@2@@Z
 void KeyPairs::AddRegistered(KeyPair& pair)
 {
@@ -198,6 +213,7 @@ void KeyPairs::Unregister(KeyPair& pair)
     Remove(pair);
 }
 
+// Creates a new key for a session and registers it.
 // FUNCTION: 0063acd0 ?Create@KeyPairs@Netlib@@QAE_NAAVKeyPair@2@@Z
 bool KeyPairs::Create(KeyPair& pair)
 {

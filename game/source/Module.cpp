@@ -18,12 +18,15 @@ void Module::UnregisterClass()
     s_class = 0;
 }
 
+// Runs a function of the object with one argument and returns the object, as an assignment operator or a constructor does.
 // FUNCTION: 006eb620 ??0Module@PixelStorm@@QAE@PAVClassData@@@Z
 Module::Module(ClassData* classData) : IO::Cachable(classData) {}
 
 // FUNCTION: 006eb640 ??1Module@PixelStorm@@UAE@XZ
 Module::~Module() {}
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 006eb650 ?Load@Module@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Module::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) { IO::Cachable::Load(stream, ClassKey(key, s_class), errors); }
 

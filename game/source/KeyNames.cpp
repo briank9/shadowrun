@@ -37,6 +37,7 @@ int IsWindowsNT()
     return version.m_platform == 2;
 }
 
+// Returns which kind of Japanese keyboard is connected (0 to 3), or 99 for all other keyboards.
 // FUNCTION: 00679300 ?FindKeyboardKind@@YA?AW4KeyboardKind@@XZ
 KeyboardKind FindKeyboardKind()
 {
@@ -59,6 +60,7 @@ KeyboardKind FindKeyboardKind()
     return (KeyboardKind)kind;
 }
 
+// Finds out once which kind of keyboard is connected and remembers it.
 // FUNCTION: 00679360 ?InitKeyboardKind@@YAXXZ
 void InitKeyboardKind()
 {
@@ -82,12 +84,15 @@ static inline bool IsJapanese(int kind)
     return true;
 }
 
+// Returns whether the computer has a Japanese keyboard; finds that out once and remembers it at 0x10ff028.
 // FUNCTION: 00679380 ?HasJapaneseKeyboard@@YAHXZ
 int HasJapaneseKeyboard()
 {
     return GetKeyboardKind() != kKeyboardOther;
 }
 
+// Looks a key up in a table with one column per index (the index is worked out once) and returns the key itself when there is no
+// entry.
 // FUNCTION: 006793a0 ?GetScanCode@@YAIIPAI@Z
 unsigned GetScanCode(unsigned key, unsigned* scanCode)
 {
@@ -118,6 +123,7 @@ int GetIsExtended(unsigned key, int otherwise)
     return otherwise;
 }
 
+// Returns the name of a key in the language of the keyboard.
 // FUNCTION: 00679440 ?GetKeyName@@YAPA_WEPA_WH@Z
 wchar_t* GetKeyName(unsigned char key, wchar_t* buffer, int size)
 {

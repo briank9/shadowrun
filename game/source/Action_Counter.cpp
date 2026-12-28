@@ -20,16 +20,21 @@ void Action_Counter::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the mission script action that calculates with its standard values.
 // FUNCTION: 005ab4c0 ??0Action_Counter@gaia@@QAE@PAVClassData@@@Z
 Action_Counter::Action_Counter(ClassData* classData) : Action(classData) { m_operation = kNone; }
 
+// Destroys the script action for counters with its three script values.
 // FUNCTION: 005ab570 ??1Action_Counter@gaia@@UAE@XZ
 // FUNCTION: 005ab670 ??_GAction_Counter@gaia@@UAEPAXI@Z
 Action_Counter::~Action_Counter() {}
 
+// Creates an object of its class: gets 224 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005ab640 ?Create@Action_Counter@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Counter::Create(HandlePool pool) { return new (pool) Action_Counter(s_class); }
 
+// Loads the settings of the mission script action that calculates.
 // FUNCTION: 005ab6a0 ?Load@Action_Counter@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Counter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -43,6 +48,7 @@ void Action_Counter::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
     }
 }
 
+// Saves the settings of the mission script action that calculates.
 // FUNCTION: 005ab710 ?Save@Action_Counter@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Counter::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -56,6 +62,8 @@ void Action_Counter::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Mission script action that calculates with two values (set, add, subtract, multiply, divide or a random number) and stores the
+// result.
 // FUNCTION: 005ab770 ?Update@Action_Counter@gaia@@UAE_NXZ
 bool Action_Counter::Update()
 {

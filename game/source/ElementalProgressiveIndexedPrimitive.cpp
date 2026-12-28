@@ -20,6 +20,7 @@ void ProgressiveIndexedPrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Returns the memory of a shape with detail steps, including the indices of all steps.
 // FUNCTION: 00574d50 ?GetMemory@ProgressiveIndexedPrimitive@Elemental@@UAEHPAH0@Z
 int ProgressiveIndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
 {
@@ -33,9 +34,11 @@ int ProgressiveIndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
     return memory;
 }
 
+// Creates an empty shape whose number of triangles can be changed.
 // FUNCTION: 00574e20 ??0ProgressiveIndexedPrimitive@Elemental@@QAE@PAVClassData@@@Z
 ProgressiveIndexedPrimitive::ProgressiveIndexedPrimitive(ClassData* classData) : IndexedPrimitive(classData) {}
 
+// Saves a shape with detail steps, each with its own list of triangles.
 // FUNCTION: 00574e60 ?Save@ProgressiveIndexedPrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void ProgressiveIndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -57,6 +60,7 @@ void ProgressiveIndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Destroys a shape with detail steps and lets go of the index buffers of the steps.
 // FUNCTION: 00574f80 ??1ProgressiveIndexedPrimitive@Elemental@@UAE@XZ
 ProgressiveIndexedPrimitive::~ProgressiveIndexedPrimitive()
 {
@@ -78,6 +82,7 @@ void ProgressiveIndexedPrimitive::RegisterClass()
                                 s_versions, Create);
 }
 
+// Loads a shape with detail steps, each with its own list of triangles.
 // FUNCTION: 00575680 ?Load@ProgressiveIndexedPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void ProgressiveIndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

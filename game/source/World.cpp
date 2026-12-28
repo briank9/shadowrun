@@ -51,6 +51,7 @@ struct StepJob
     int          m_numThreads;                                         // +0x0c
 };
 
+// Probably: takes part in one step of the physics engine as a helper thread.
 // FUNCTION: 0060e050 ?RunStepJob@Havok@@YAXPAUStepJob@1@@Z
 void RunStepJob(StepJob* job)
 {
@@ -67,6 +68,7 @@ void RunStepJob(StepJob* job)
         world->EndStep();
 }
 
+// Casts a ray through the physics world and tells the ray object that it is done.
 // FUNCTION: 0060e6d0 ?CastRay@World@Havok@@QAE_NAAVBaseRayCaster@2@@Z
 bool World::CastRay(BaseRayCaster& caster)
 {
@@ -75,6 +77,7 @@ bool World::CastRay(BaseRayCaster& caster)
     return caster.HasHit();
 }
 
+// Casts a ray through the physics world when both ends lie inside it.
 // FUNCTION: 0060e760 ?CastRayInPhantom@World@Havok@@QAE_NAAVBaseRayCaster@2@AAVhkAabbPhantom@@@Z
 bool World::CastRayInPhantom(BaseRayCaster& caster, hkAabbPhantom& phantom)
 {
@@ -88,6 +91,7 @@ bool World::CastRayInPhantom(BaseRayCaster& caster, hkAabbPhantom& phantom)
     return false;
 }
 
+// Casts a batch of rays through the physics world with the game version of the ray caster.
 // FUNCTION: 0060ea00 ?CastRays@World@Havok@@QAEXAAVBaseGroupRayCaster@2@@Z
 void World::CastRays(BaseGroupRayCaster& caster)
 {
@@ -98,6 +102,7 @@ void World::CastRays(BaseGroupRayCaster& caster)
     worldCaster.CastRayGroup(*broadPhase, caster.GetRays(), numRays, filter, caster.GetCollectors(), caster.GetCollectorStride());
 }
 
+// Tells whether a shape touches any body: puts it into the physics world for a moment.
 // FUNCTION: 0060eaa0 ?IsShapeTouching@World@Havok@@QAE_NAAUShapeProbe@2@@Z
 bool World::IsShapeTouching(ShapeProbe& probe)
 {
@@ -135,6 +140,8 @@ void World::Vf50() {}
 // FUNCTION: 0060edf0 ?Vf56@World@Havok@@UAEXXZ
 void World::Vf56() {}
 
+// Loads a game world and, when the load had no errors, creates its Havok physics world with the game's gravity and registers the
+// collision agents.
 // FUNCTION: 0060ee00 ?Load@World@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void World::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -156,6 +163,7 @@ void World::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Makes an object the chosen one of the physics world: tells the old one and the new one with virtual function 37.
 // FUNCTION: 0060ef70 ?SetMainCell@World@Havok@@UAEXPAVCell@Adept@@@Z
 void World::SetMainCell(Adept::Cell* cell)
 {
@@ -186,6 +194,7 @@ void World::RemoveUpdateAfterStep(const Adept::Entity* object, Glue* glue)
     glue->m_isUpdatedAfterStep = false;
 }
 
+// Casts a group of rays through the physics world in one go.
 // FUNCTION: 0060f000 ?CastRaysFromSinglePoint@World@Havok@@QAEXAAVBaseGroupRayCaster@2@@Z
 void World::CastRaysFromSinglePoint(BaseGroupRayCaster& caster)
 {
@@ -216,6 +225,7 @@ void World::CastRaysFromSinglePoint(BaseGroupRayCaster& caster)
     hkThreadMemory::GetInstance().FreeStack(cache);
 }
 
+// Casts a ray through the physics world and returns the nearest hit: point, surface direction and body.
 // FUNCTION: 0060f420 ?CastRayClosest@World@Havok@@QAE_NGGABUVec3@@0PAU3@PAPAVCollidable@2@1PAHPAUMaterialId@@@Z
 bool World::CastRayClosest(unsigned short layer, unsigned short group, const Vec3& from, const Vec3& to, Vec3* point,
                            Collidable** object, Vec3* normal, int* bone, MaterialId* material)
@@ -259,6 +269,7 @@ bool World::CastRayClosest(unsigned short layer, unsigned short group, const Vec
     return hasHit;
 }
 
+// Saves a shape that only reports contacts: its number and collision filter.
 // FUNCTION: 0060f5a0 ?SaveShapePhantom@Havok@@YAXAAVStream@IO@@ABVhkSimpleShapePhantom@@@Z
 void SaveShapePhantom(IO::Stream& stream, const hkSimpleShapePhantom& phantom)
 {
@@ -275,6 +286,7 @@ void SaveShapePhantom(IO::Stream& stream, const hkSimpleShapePhantom& phantom)
         IO::Write(&stream, g_noResource);
 }
 
+// Loads a shape that only reports contacts and creates it.
 // FUNCTION: 0060f610 ?LoadShapePhantom@Havok@@YAPAVhkSimpleShapePhantom@@GPAVStream@IO@@PAVErrorList@@@Z
 hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream, ErrorList*)
 {
@@ -291,6 +303,7 @@ hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream,
     return new hkSimpleShapePhantom(shape, transform, filterInfo);
 }
 
+// Saves a box that only reports contacts: its size and collision filter.
 // FUNCTION: 0060f760 ?SaveBoxPhantom@Havok@@YAXPAVStream@IO@@ABVhkAabbPhantom@@@Z
 void SaveBoxPhantom(IO::Stream* stream, const hkAabbPhantom& phantom)
 {
@@ -301,6 +314,7 @@ void SaveBoxPhantom(IO::Stream* stream, const hkAabbPhantom& phantom)
     IO::Write(stream, layer);
 }
 
+// Loads a box that only reports contacts and creates it.
 // FUNCTION: 0060f7b0 ?LoadBoxPhantom@Havok@@YAPAVhkAabbPhantom@@GPAVStream@IO@@@Z
 hkAabbPhantom* LoadBoxPhantom(unsigned short group, IO::Stream* stream)
 {
@@ -437,6 +451,7 @@ World::World(ClassData* classData)
     m_unknown160 = 0;
 }
 
+// Adds an object to the first waiting list of the physics world and marks that the list is in use.
 // FUNCTION: 00610650 ?AddUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::AddUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
 {
@@ -444,6 +459,7 @@ void World::AddUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
     glue->m_isUpdatedBeforeStep = true;
 }
 
+// Adds an object to the second waiting list of the physics world and marks that the list is in use.
 // FUNCTION: 006106b0 ?AddUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::AddUpdateAfterStep(const Adept::Entity* object, Glue* glue)
 {
@@ -451,9 +467,13 @@ void World::AddUpdateAfterStep(const Adept::Entity* object, Glue* glue)
     glue->m_isUpdatedAfterStep = true;
 }
 
+// Creates an object of its class: gets 408 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00610710 ?Create@World@Havok@@SAPAVEntity@Adept@@W4HandlePool@@@Z
 Adept::Entity* World::Create(HandlePool pool) { return new (pool) World(s_class); }
 
+// Creates an object of its class: gets 408 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00610740 ?CreateAt@World@Havok@@SAPAVEntity@Adept@@UHandleIndex@@@Z
 Adept::Entity* World::CreateAt(HandleIndex index) { return new (index) World(s_class); }
 

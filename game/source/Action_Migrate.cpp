@@ -23,16 +23,21 @@ void Action_Migrate::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the script action that moves AI characters to another group.
 // FUNCTION: 005a9400 ??0Action_Migrate@gaia@@QAE@PAVClassData@@@Z
 Action_Migrate::Action_Migrate(ClassData* classData) : Action(classData) {}
 
+// Destroys the script action that moves AI characters to another group.
 // FUNCTION: 005a9480 ??1Action_Migrate@gaia@@UAE@XZ
 // FUNCTION: 005a9540 ??_GAction_Migrate@gaia@@UAEPAXI@Z
 Action_Migrate::~Action_Migrate() {}
 
+// Creates an object of its class: gets 132 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005a9510 ?Create@Action_Migrate@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Migrate::Create(HandlePool pool) { return new (pool) Action_Migrate(s_class); }
 
+// Loads the settings of the mission script action that moves AI characters to another group.
 // FUNCTION: 005a9570 ?Load@Action_Migrate@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Migrate::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -86,6 +91,7 @@ void Action_Migrate::MoveCharacter(AI* character, Squad* squad)
     }
 }
 
+// Moves all characters of a squad to a squad, to the squad of the same name in a platoon, or to that of an encounter.
 // FUNCTION: 005a98b0 ?MoveSquad@Action_Migrate@gaia@@AAEXPAVSquad@2@PAVAI@2@W4ScriptValueKind@2@@Z
 void Action_Migrate::MoveSquad(Squad* squad, AI* goal, ScriptValueKind goalKind)
 {
@@ -155,6 +161,7 @@ void Action_Migrate::MovePlatoon(Platoon* platoon, AI* goal, ScriptValueKind goa
     }
 }
 
+// Moves the characters of an encounter to the platoons and squads of the same names in another encounter.
 // FUNCTION: 005a9b30 ?MoveEncounter@Action_Migrate@gaia@@AAEXPAVEncounter@2@0W4ScriptValueKind@2@@Z
 void Action_Migrate::MoveEncounter(Encounter* encounter, Encounter* goal, ScriptValueKind goalKind)
 {
@@ -167,6 +174,7 @@ void Action_Migrate::MoveEncounter(Encounter* encounter, Encounter* goal, Script
     }
 }
 
+// Mission script action that moves a character, a squad, a platoon or an encounter to another group.
 // FUNCTION: 005a9bb0 ?FinishStep@Action_Migrate@gaia@@UAEXXZ
 void Action_Migrate::FinishStep()
 {

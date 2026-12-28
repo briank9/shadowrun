@@ -33,6 +33,7 @@ static void SetThreadName(unsigned long id, const char* name)
 
 namespace Generic
 {
+// Creates a thread object with its name; the thread itself is not started yet.
 // FUNCTION: 0047aa80 ??0Thread@Generic@@QAE@PBD@Z
 Thread::Thread(const char* name)
 {
@@ -45,6 +46,7 @@ Thread::Thread(const char* name)
     m_isInList = false;
 }
 
+// Waits for the end of a thread and closes its handle.
 // FUNCTION: 0047aab0 ?WaitForEnd@Thread@Generic@@QAEXXZ
 void Thread::WaitForEnd()
 {
@@ -53,6 +55,7 @@ void Thread::WaitForEnd()
     m_handle = 0;
 }
 
+// Entry of every thread: sets up its own data and then does its work.
 // FUNCTION: 0047aae0 ?Main@Thread@Generic@@SGKPAX@Z
 unsigned long __stdcall Thread::Main(void* argument)
 {
@@ -86,6 +89,7 @@ Thread::Thread(const char* name, unsigned long id)
     SetThreadName(id, name);
 }
 
+// Starts a thread and sets its priority and processor.
 // FUNCTION: 0047ac30 ?Start@Thread@Generic@@QAEPAXKHHP6GKPAX@Z@Z
 void* Thread::Start(unsigned long processor, int priority, int isBoostDisabled, Function function)
 {
@@ -102,6 +106,7 @@ void* Thread::Start(unsigned long processor, int priority, int isBoostDisabled, 
     return m_handle;
 }
 
+// Waits until a thread has ended and removes it.
 // FUNCTION: 0047acc0 ??1Thread@Generic@@UAE@XZ
 // FUNCTION: 0047ad90 ??_GThread@Generic@@UAEPAXI@Z
 Thread::~Thread()

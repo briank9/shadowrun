@@ -26,6 +26,7 @@ void Child::RegisterClass()
     s_class = new NodeClassData(L"Elemental::Child", Element::s_class, kClassGroupElemental, 2, 0, s_versions, 0);
 }
 
+// Creates the common part of an object that is fixed to another one.
 // FUNCTION: 00565850 ??0Child@Elemental@@QAE@PAVClassData@@@Z
 Child::Child(ClassData* classData) : Element(classData)
 {
@@ -36,6 +37,7 @@ Child::Child(ClassData* classData) : Element(classData)
     m_usedLocalPlace = MakeIdentityMatrix();
 }
 
+// Loads the common part of an object that is fixed to another one.
 // FUNCTION: 00565a20 ?Load@Child@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Child::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -57,6 +59,7 @@ Child::~Child()
         parent->RemoveChild(this);
 }
 
+// Saves the common part of an object that is fixed to another one, with its own place and its place in the world.
 // FUNCTION: 00565b80 ?Save@Child@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Child::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -70,6 +73,7 @@ void Child::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Sets the place in the world of an object that can be fixed to another one.
 // FUNCTION: 00565be0 ?SetWorldPlace@Child@Elemental@@UAEXABUMatrix4x3@@@Z
 void Child::SetWorldPlace(const Matrix4x3& place)
 {
@@ -77,6 +81,7 @@ void Child::SetWorldPlace(const Matrix4x3& place)
     SetLocalPlace(place);
 }
 
+// Works out the place in the world of an object and tells the light manager when it moved.
 // FUNCTION: 00566270 ?UpdateOwnPlace@Child@Elemental@@UAEXI@Z
 void Child::UpdateOwnPlace(unsigned)
 {

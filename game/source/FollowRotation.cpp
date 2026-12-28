@@ -32,6 +32,7 @@ void FollowRotation::UnregisterClass()
     s_class = 0;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 0049f6b0 ??1FollowRotation@Anim@@UAE@XZ
 // FUNCTION: 0049f8e0 ??_GFollowRotation@Anim@@UAEPAXI@Z
 FollowRotation::~FollowRotation() {}
@@ -45,6 +46,7 @@ FollowRotation::FollowRotation(ClassData* classData) : Node(classData)
     m_acceleration = Angles::Zero();
 }
 
+// Loads the settings of a rotation that follows another one from a file.
 // FUNCTION: 0049fac0 ?Load@FollowRotation@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void FollowRotation::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -67,6 +69,7 @@ void FollowRotation::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
     }
 }
 
+// Saves the settings of a rotation that follows another one to a file.
 // FUNCTION: 0049fba0 ?Save@FollowRotation@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void FollowRotation::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -83,6 +86,7 @@ void FollowRotation::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Lets a rotation follow another one smoothly instead of jumping to it.
 // FUNCTION: 0049fc30 ?Follow@FollowRotation@Anim@@QAE?AUAngles@@MABU3@M@Z
 Angles FollowRotation::Follow(float time, const Angles& target, float tolerance)
 {
@@ -186,6 +190,8 @@ Angles FollowRotation::Follow(float time, const Angles& target, float tolerance)
     return m_angles;
 }
 
+// Creates an object of its class: gets 148 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 004a0370 ?Create@FollowRotation@Anim@@SAPAXW4HandlePool@@@Z
 void* FollowRotation::Create(HandlePool pool) { return new (pool) FollowRotation(s_class); }
 

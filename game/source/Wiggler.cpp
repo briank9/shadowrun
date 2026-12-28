@@ -23,6 +23,7 @@ void Wiggler::UnregisterClass()
 // FUNCTION: 006e8610 ??0Wiggler@PixelStorm@@QAE@PAVClassData@@@Z
 Wiggler::Wiggler(ClassData* classData) : Physics(classData), m_distance(0) { m_particleSize = kLargeParticle; }
 
+// Destroys the physics for trembling particles with its curves.
 // FUNCTION: 006e8640 ??1Wiggler@PixelStorm@@UAE@XZ
 // FUNCTION: 006e8710 ??_GWiggler@PixelStorm@@UAEPAXI@Z
 Wiggler::~Wiggler()
@@ -37,9 +38,11 @@ void Wiggler::Save(IO::Stream* stream, ErrorList* errors)
     m_distance->SaveWithLength(stream, errors);
 }
 
+// Creates empty settings of a force that lets particles tremble, by class number.
 // FUNCTION: 006e86d0 ?Create@Wiggler@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Wiggler::Create(HandlePool pool) { return new (pool) Wiggler(s_class); }
 
+// Loads the settings of a force that lets particles tremble.
 // FUNCTION: 006e8740 ?Load@Wiggler@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Wiggler::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

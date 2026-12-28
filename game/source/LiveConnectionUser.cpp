@@ -6,6 +6,7 @@
 
 namespace Netlib
 {
+// Finds the user of this machine with a given LIVE id.
 // FUNCTION: 00637a50 ?FindLocalUser@LiveConnection@Netlib@@QAE_NABVUserIdentifier@2@PAK@Z
 bool LiveConnection::FindLocalUser(const UserIdentifier& user, unsigned long* index)
 {

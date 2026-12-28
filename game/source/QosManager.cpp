@@ -21,6 +21,7 @@ static bool Translate(const NetworkTrunkPortAddress& address, const KeyPair& key
     return KeyPairs::Get().Translate(address, keys.m_id, result);
 }
 
+// Starts the connection tests of found matches.
 // FUNCTION: 00652fa0 ?Start@CQosManager@Netlib@@UAEXXZ
 void CQosManager::Start()
 {
@@ -43,6 +44,7 @@ bool CMessageBasedQosProber::IsActive()
     return false;
 }
 
+// Calls virtual function 3 of the object and returns 1.
 // FUNCTION: 00653130 ?Release@CMessageBasedQosProber@Netlib@@UAE_NXZ
 bool CMessageBasedQosProber::Release()
 {
@@ -50,6 +52,7 @@ bool CMessageBasedQosProber::Release()
     return true;
 }
 
+// Registers the key of a found match, so that its host can be asked.
 // FUNCTION: 00653140 ?Begin@CMessageBasedQosProber@Netlib@@UAE_NXZ
 bool CMessageBasedQosProber::Begin()
 {
@@ -57,6 +60,7 @@ bool CMessageBasedQosProber::Begin()
     return KeyPairs::Get().Register(GetKeys());
 }
 
+// Gives the key of a found match back after its host was asked.
 // FUNCTION: 00653200 ?End@CMessageBasedQosProber@Netlib@@UAEXXZ
 void CMessageBasedQosProber::End()
 {
@@ -67,6 +71,7 @@ void CMessageBasedQosProber::End()
     m_isDone = true;
 }
 
+// Takes the answer of the host of a found match and ends the question.
 // FUNCTION: 006532d0 ?OnResponse@CMessageBasedQosProber@Netlib@@UAEX_NPAVMessengerMessage@2@@Z
 void CMessageBasedQosProber::OnResponse(bool isSuccessful, MessengerMessage* message)
 {
@@ -90,6 +95,7 @@ MessengerMessage* CMessageBasedQosManager::CreateProbe() { return 0; }
 // FUNCTION: 006533b0 ?DeleteProbe@CMessageBasedQosManager@Netlib@@UAEXPAVMessengerMessage@2@@Z
 void CMessageBasedQosManager::DeleteProbe(MessengerMessage* message) {}
 
+// Tells whether the host of a found match has been asked already.
 // FUNCTION: 006533c0 ?IsDone@CMessageBasedQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CMessageBasedQosManager::IsDone(LiveAdvertisedGame* game)
 {
@@ -99,6 +105,7 @@ bool CMessageBasedQosManager::IsDone(LiveAdvertisedGame* game)
     return false;
 }
 
+// Returns whether a found match is in the queue of those whose host will be asked.
 // FUNCTION: 006533e0 ?Contains@CMessageBasedQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CMessageBasedQosManager::Contains(LiveAdvertisedGame* game)
 {
@@ -117,6 +124,7 @@ void CMessageBasedQosManager::Stop()
     m_isStarted = false;
 }
 
+// Prepares the connection test of a found match with the address of its host and its key.
 // FUNCTION: 00653ec0 ?Init@QosLookup@Netlib@@QAE_NPAVLiveAdvertisedGame@2@@Z
 bool QosLookup::Init(LiveAdvertisedGame* game)
 {
@@ -141,6 +149,7 @@ bool QosLookup::Init(LiveAdvertisedGame* game)
     return isReady;
 }
 
+// Takes the result of a finished connection test and hands it to the found match.
 // FUNCTION: 006540a0 ?Finish@QosLookup@Netlib@@QAEXXZ
 void QosLookup::Finish()
 {
@@ -177,6 +186,7 @@ void QosLookup::Finish()
         Fail();
 }
 
+// Prepares the question to the host of a found match.
 // FUNCTION: 006542f0 ?Init@CMessageBasedQosProber@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CMessageBasedQosProber::Init(LiveAdvertisedGame* game)
 {
@@ -192,6 +202,7 @@ bool CMessageBasedQosProber::Init(LiveAdvertisedGame* game)
     return isValid;
 }
 
+// Starts a connection test with own messages: clears the measured values and marks it as running, under the network lock.
 // FUNCTION: 00654370 ?Clear@CMessageBasedQosProber@Netlib@@UAEXXZ
 void CMessageBasedQosProber::Clear()
 {
@@ -204,12 +215,15 @@ void CMessageBasedQosProber::Clear()
     m_keys.Clear();
 }
 
+// Creates an empty question to the host of a found match.
 // FUNCTION: 006543b0 ??0CMessageBasedQosProber@Netlib@@QAE@XZ
 CMessageBasedQosProber::CMessageBasedQosProber() { Clear(); }
 
+// Creates the store of 100 question objects for the hosts of found matches.
 // FUNCTION: 00654df0 ??0?$ObjectPool@VCMessageBasedQosProber@Netlib@@@Netlib@@QAE@XZ
 template ObjectPool<CMessageBasedQosProber>::ObjectPool();
 
+// Carries the connection test of a found match on for one step.
 // FUNCTION: 006552c0 ?Update@QosLookup@Netlib@@QAEXXZ
 void QosLookup::Update()
 {
@@ -237,6 +251,7 @@ void QosLookup::Update()
     }
 }
 
+// Puts a found match into the queue for connection tests.
 // FUNCTION: 00655310 ?Add@CQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CQosManager::Add(LiveAdvertisedGame* game)
 {
@@ -290,6 +305,7 @@ QosLookup* CQosManager::Find(LiveAdvertisedGame* game)
     return result;
 }
 
+// Tells whether all connection tests are finished.
 // FUNCTION: 00655670 ?IsFinished@CQosManager@Netlib@@UAE_NXZ
 bool CQosManager::IsFinished()
 {
@@ -308,6 +324,7 @@ bool CQosManager::IsFinished()
     return isFinished;
 }
 
+// Carries all running connection tests on for one step.
 // FUNCTION: 006556c0 ?Update@CQosManager@Netlib@@UAEXXZ
 void CQosManager::Update()
 {
@@ -325,6 +342,7 @@ void CQosManager::Update()
     }
 }
 
+// Ends all connection tests and empties the queue.
 // FUNCTION: 00655760 ?Clear@CQosManager@Netlib@@UAEXXZ
 void CQosManager::Clear()
 {
@@ -346,6 +364,7 @@ void CQosManager::Clear()
     m_lookups.Clear();
 }
 
+// Sends the question to the host of a found match.
 // FUNCTION: 00655830 ?SendProbe@CMessageBasedQosProber@Netlib@@UAE_NXZ
 bool CMessageBasedQosProber::SendProbe()
 {
@@ -369,6 +388,7 @@ bool CMessageBasedQosProber::SendProbe()
     return isSent;
 }
 
+// Asks the host of a found match again every 0.1 seconds, ten times at most.
 // FUNCTION: 00655960 ?Update@CMessageBasedQosProber@Netlib@@UAEXXZ
 void CMessageBasedQosProber::Update()
 {
@@ -393,6 +413,7 @@ void CMessageBasedQosProber::Update()
     }
 }
 
+// Tells whether the hosts of all found matches have been asked.
 // FUNCTION: 006559e0 ?IsFinished@CMessageBasedQosManager@Netlib@@UAE_NXZ
 bool CMessageBasedQosManager::IsFinished()
 {
@@ -412,6 +433,7 @@ bool CMessageBasedQosManager::IsFinished()
     return isFinished;
 }
 
+// Puts a found match into the queue of those whose host will be asked.
 // FUNCTION: 00655a80 ?Add@CMessageBasedQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CMessageBasedQosManager::Add(LiveAdvertisedGame* game)
 {
@@ -437,6 +459,7 @@ bool CMessageBasedQosManager::Add(LiveAdvertisedGame* game)
     return isAdded;
 }
 
+// Finds the question that belongs to a found match.
 // FUNCTION: 00655b50 ?Find@CMessageBasedQosManager@Netlib@@UAEPAVCMessageBasedQosProber@2@PAVLiveAdvertisedGame@2@@Z
 CMessageBasedQosProber* CMessageBasedQosManager::Find(LiveAdvertisedGame* game)
 {
@@ -460,6 +483,7 @@ CMessageBasedQosProber* CMessageBasedQosManager::Find(LiveAdvertisedGame* game)
     return result;
 }
 
+// Asks the hosts of the found matches one after the other.
 // FUNCTION: 00655d00 ?Update@CMessageBasedQosManager@Netlib@@UAEXXZ
 void CMessageBasedQosManager::Update()
 {
@@ -528,6 +552,8 @@ void CMessageBasedQosManager::Clear()
     m_probers.Clear();
 }
 
+// Returns whether the connection test to a match has ended (state 4 or 5); false when there is no such test. Virtual function 0 of
+// Netlib::CQosManager.
 // FUNCTION: 006563e0 ?IsDone@CQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CQosManager::IsDone(LiveAdvertisedGame* game)
 {
@@ -537,6 +563,7 @@ bool CQosManager::IsDone(LiveAdvertisedGame* game)
     return false;
 }
 
+// Returns whether there is a connection test to the given match.
 // FUNCTION: 00656410 ?Contains@CQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CQosManager::Contains(LiveAdvertisedGame* game)
 {
@@ -545,6 +572,7 @@ bool CQosManager::Contains(LiveAdvertisedGame* game)
     return false;
 }
 
+// Takes a found match out of the queue for connection tests.
 // FUNCTION: 00656430 ?Remove@CQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CQosManager::Remove(LiveAdvertisedGame* game)
 {
@@ -560,6 +588,7 @@ bool CQosManager::Remove(LiveAdvertisedGame* game)
     return isRemoved;
 }
 
+// Creates the object that runs the connection tests of found matches.
 // FUNCTION: 00656500 ??0CQosManager@Netlib@@QAE@XZ
 CQosManager::CQosManager()
 {
@@ -573,6 +602,7 @@ CQosManager::CQosManager()
 // FUNCTION: 00656550 ?GetSize@CQosManager@Netlib@@UAEIXZ
 unsigned CQosManager::GetSize() { return m_lookups.GetSize(); }
 
+// Destroys the object that runs the connection tests of found matches.
 // FUNCTION: 00656560 ??1CQosManager@Netlib@@QAE@XZ
 CQosManager::~CQosManager()
 {
@@ -581,6 +611,7 @@ CQosManager::~CQosManager()
     s_instance = 0;
 }
 
+// Takes a found match out of the queue of those whose host will be asked.
 // FUNCTION: 00656600 ?Remove@CMessageBasedQosManager@Netlib@@UAE_NPAVLiveAdvertisedGame@2@@Z
 bool CMessageBasedQosManager::Remove(LiveAdvertisedGame* game)
 {
@@ -601,6 +632,7 @@ bool CMessageBasedQosManager::Remove(LiveAdvertisedGame* game)
     return false;
 }
 
+// Creates the object that asks the hosts of found matches by own messages.
 // FUNCTION: 006566c0 ??0CMessageBasedQosManager@Netlib@@QAE@XZ
 CMessageBasedQosManager::CMessageBasedQosManager() : m_current(0), m_isStarted(false) { s_instance = this; }
 
@@ -615,6 +647,7 @@ bool CMessageBasedQosManager::IsProbing()
 // FUNCTION: 00656720 ?GetSize@CMessageBasedQosManager@Netlib@@UAEIXZ
 unsigned CMessageBasedQosManager::GetSize() { return m_probers.GetSize(); }
 
+// Destroys the manager of questions to the hosts of found matches: clears the global pointer to it and empties its queue.
 // FUNCTION: 00656730 ??1CMessageBasedQosManager@Netlib@@QAE@XZ
 CMessageBasedQosManager::~CMessageBasedQosManager() { s_instance = 0; }
 }

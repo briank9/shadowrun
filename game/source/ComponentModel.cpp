@@ -23,6 +23,7 @@ void ComponentModel::UnregisterClass()
     s_class = 0;
 }
 
+// Passes the object together with an argument to a function that saves its start data, and returns the result.
 // FUNCTION: 0050c8f0 ?SaveNewEntity@ComponentModel@Adept@@UAEXPAVStream@IO@@@Z
 void ComponentModel::SaveNewEntity(IO::Stream* stream) { Component::SaveNew(stream, this); }
 
@@ -35,15 +36,19 @@ ComponentModel::~ComponentModel()
     GAME_LOG(1, "cacheclean", ("Component Model Delete %%016I64X : %08x : %08x ", m_id.m_low, m_id.m_high, this, GetHandle()));
 }
 
+// Creates empty settings of a part of an object.
 // FUNCTION: 0050ca50 ??0ComponentModel@Adept@@QAE@PAVClassData@@@Z
 ComponentModel::ComponentModel(ClassData* classData) : IO::Cachable(classData), m_unknown40(true)
 {
     GAME_LOG(1, "cacheclean", ("Component Model Construct %%016I64X : %08x : %08x ", m_id.m_low, m_id.m_high, this, GetHandle()));
 }
 
+// Creates an object of the class Adept::Component::Model: gets 72 bytes and a handle, then runs the constructor with the class data;
+// returns null when there is no memory.
 // FUNCTION: 0050cb40 ?Create@ComponentModel@Adept@@SAPAXW4HandlePool@@@Z
 void* ComponentModel::Create(HandlePool pool) { return new (pool) ComponentModel(s_class); }
 
+// Writes the settings of a part of an object into its package entry.
 // FUNCTION: 0050cb70 ?SaveToResource@ComponentModel@Adept@@UAEXPAVResource@IO@@PAVErrorList@@H@Z
 void ComponentModel::SaveToResource(IO::Resource* resource, ErrorList* errors, int unknown)
 {
@@ -68,6 +73,7 @@ void ComponentModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
         IO::Read(stream, m_unknown40);
 }
 
+// Opens a package entry by its id and returns the text kept with it.
 // FUNCTION: 0050cd70 ?GetResourceName@ComponentModel@Adept@@QAE?AVSharedString@@XZ
 SharedString ComponentModel::GetResourceName()
 {

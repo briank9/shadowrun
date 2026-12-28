@@ -44,6 +44,7 @@ void Collidable::Vf16()
         m_position->ForgetLastTime();
 }
 
+// Puts an object at its interpolated position and rotation for the current game time, then continues with the base entity step.
 // FUNCTION: 00610be0 ?EnterCell@Collidable@Havok@@UAEPAVCell@Adept@@PAXPAV34@H@Z
 Adept::Cell* Collidable::EnterCell(void* unknown, Adept::Cell* cell, int options)
 {
@@ -63,6 +64,7 @@ Adept::Cell* Collidable::EnterCell(void* unknown, Adept::Cell* cell, int options
     return Adept::Entity::EnterCell(unknown, cell, options);
 }
 
+// Creates the common part of a game object that has a physics body; the body itself comes later.
 // FUNCTION: 00610ee0 ??0Collidable@Havok@@QAE@PAVClassData@@@Z
 Collidable::Collidable(ClassData* classData) : Adept::Entity(classData)
 {
@@ -75,6 +77,7 @@ Collidable::Collidable(ClassData* classData) : Adept::Entity(classData)
 // FUNCTION: 00610f20 ?IsMovedByNetwork@Collidable@Havok@@UAE_NXZ
 bool Collidable::IsMovedByNetwork() { return m_isMovedByNetwork; }
 
+// Puts an object at a new place at rest: calls virtual function 79 with zero for both speeds.
 // FUNCTION: 00610f30 ?MoveTo@Collidable@Havok@@UAEXABUMatrix4x3@@_N@Z
 void Collidable::MoveTo(const Matrix4x3& transform, bool keepBody)
 {
@@ -106,6 +109,7 @@ void Collidable::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     }
 }
 
+// Adds an object to the physics world or removes it, under the world lock when adding, and updates its in-world flag.
 // FUNCTION: 006110d0 ?SetInWorld@Collidable@Havok@@AAEX_N@Z
 void Collidable::SetInWorld(bool isInWorld)
 {
@@ -135,6 +139,7 @@ void Collidable::SetInWorld(bool isInWorld)
     }
 }
 
+// Takes the body of an object out of the physics world, if it is in it, and then releases the object.
 // FUNCTION: 006111d0 ?Release@Collidable@Havok@@UAEXXZ
 void Collidable::Release()
 {
@@ -151,6 +156,7 @@ void Collidable::Release()
     Adept::Entity::Release();
 }
 
+// Gives an object the link to its physics body, connects both and puts the body into the physics world when the object is active.
 // FUNCTION: 006112a0 ?SetGlue@Collidable@Havok@@UAEXPAVGlue@2@@Z
 void Collidable::SetGlue(Glue* glue)
 {
@@ -165,6 +171,7 @@ void Collidable::SetGlue(Glue* glue)
     }
 }
 
+// Moves an object to a new place and gives its physics body the same place and speeds.
 // FUNCTION: 00611340 ?MoveToWithVelocity@Collidable@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
 void Collidable::MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
 {
@@ -177,6 +184,7 @@ void Collidable::MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velo
     }
 }
 
+// Multiplies the speed of an object that has a physics body by a factor for each direction.
 // FUNCTION: 00611420 ?ScaleVelocity@Collidable@Havok@@UAEXABUVec3@@@Z
 void Collidable::ScaleVelocity(const Vec3& factors)
 {
@@ -185,6 +193,7 @@ void Collidable::ScaleVelocity(const Vec3& factors)
         glue->ScaleVelocity(factors);
 }
 
+// Adds speed to an object that has a physics body.
 // FUNCTION: 00611480 ?AddVelocity@Collidable@Havok@@UAEXABUVec3@@M@Z
 void Collidable::AddVelocity(const Vec3& velocity, float limit)
 {
@@ -193,6 +202,7 @@ void Collidable::AddVelocity(const Vec3& velocity, float limit)
         glue->AddVelocity(velocity, limit);
 }
 
+// Adds spin to an object that has a physics body.
 // FUNCTION: 006114e0 ?AddSpin@Collidable@Havok@@UAEXABUVec3@@M@Z
 void Collidable::AddSpin(const Vec3& spin, float limit)
 {
@@ -209,6 +219,7 @@ void Collidable::ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit)
         glue->ApplyImpulse(impulse, hasLimit, limit);
 }
 
+// Gives an object that has a physics body a push at a certain point.
 // FUNCTION: 006115b0 ?ApplyImpulseAtPoint@Collidable@Havok@@UAEXABUVec3@@U3@_NM@Z
 void Collidable::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit)
 {
@@ -217,6 +228,7 @@ void Collidable::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLi
         glue->ApplyImpulseAtPoint(impulse, point, hasLimit, limit);
 }
 
+// Gives an object that has a physics body a push that makes it spin.
 // FUNCTION: 00611640 ?ApplyAngularImpulse@Collidable@Havok@@UAEXABUVec3@@_NM@Z
 void Collidable::ApplyAngularImpulse(const Vec3& impulse, bool hasLimit, float limit)
 {
@@ -225,6 +237,7 @@ void Collidable::ApplyAngularImpulse(const Vec3& impulse, bool hasLimit, float l
         glue->ApplyAngularImpulse(impulse, hasLimit, limit);
 }
 
+// Returns speed and spin of an object, or zero when it has no physics body.
 // FUNCTION: 006116b0 ?GetVelocities@Collidable@Havok@@QAEXAAUVec3@@0@Z
 void Collidable::GetVelocities(Vec3& velocity, Vec3& spin)
 {
@@ -235,6 +248,7 @@ void Collidable::GetVelocities(Vec3& velocity, Vec3& spin)
         glue->GetVelocities(velocity, spin);
 }
 
+// Makes an object with a rigid physics body fixed or movable.
 // FUNCTION: 006117c0 ?SetFixed@Collidable@Havok@@UAEX_N@Z
 void Collidable::SetFixed(bool isFixed)
 {
@@ -243,6 +257,7 @@ void Collidable::SetFixed(bool isFixed)
         glue->SetFixed(isFixed);
 }
 
+// Probably: tells whether an object can be moved by the physics or its type is marked for it.
 // FUNCTION: 00611830 ?IsMovable@Collidable@Havok@@UAE_NXZ
 bool Collidable::IsMovable()
 {
@@ -266,6 +281,7 @@ void Collidable::ShowHitEffect(int material, float strength)
     order->Submit();
 }
 
+// Probably: returns which group of effects belongs to an object; the object can change the value of its type.
 // FUNCTION: 00611c90 ?GetMaterial@Collidable@Havok@@QAE?AUMaterialId@@XZ
 MaterialId Collidable::GetMaterial()
 {
@@ -274,10 +290,12 @@ MaterialId Collidable::GetMaterial()
     return material;
 }
 
+// Returns the order in which an object is chosen among others, from the settings of its type.
 // FUNCTION: 00611cf0 ?GetPickupPriority@Collidable@Havok@@QAEHXZ
 int Collidable::GetPickupPriority() { return GetModelHandle().LookUp()->m_pickupPriority; }
 }
 
+// Returns the game object that belongs to a physics body.
 // FUNCTION: 00611d40 ?Havok_GetObject@@YAPAVCollidable@Havok@@PBUhkCollidable@@@Z
 Havok::Collidable* Havok_GetObject(const hkCollidable* collidable)
 {
@@ -315,6 +333,7 @@ Adept::Entity* Collidable::Create(HandlePool pool) { return new (pool) Collidabl
 // FUNCTION: 00611e50 ?CreateAt@Collidable@Havok@@SAPAVEntity@Adept@@UHandleIndex@@@Z
 Adept::Entity* Collidable::CreateAt(HandleIndex index) { return new (index) Collidable(s_class); }
 
+// Starts to load the object as a game object and then its physics part.
 // FUNCTION: 00611f30 ?StartLoading@Collidable@Havok@@UAEXXZ
 void Collidable::StartLoading()
 {
@@ -322,6 +341,7 @@ void Collidable::StartLoading()
     SetInWorld(true);
 }
 
+// Switches an object off and takes its physics body out of the world.
 // FUNCTION: 00611f50 ?SwitchOff@Collidable@Havok@@UAEXXZ
 void Collidable::SwitchOff()
 {

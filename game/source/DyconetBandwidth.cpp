@@ -13,6 +13,7 @@
 
 namespace Netlib
 {
+// Counts the connected machines that get an extra share in the bandwidth of the host.
 // FUNCTION: 0064b580 ?CountExtraBandwidthClients@DyconetConnection@Netlib@@QBEHXZ
 int DyconetConnection::CountExtraBandwidthClients() const
 {
@@ -30,6 +31,7 @@ int DyconetConnection::CountExtraBandwidthClients() const
     return count;
 }
 
+// Sets the bandwidth that a session tries to reach.
 // FUNCTION: 0064c9a0 ?SetTargetBandwidth@DyconetConnection@Netlib@@QAEXI@Z
 void DyconetConnection::SetTargetBandwidth(unsigned bandwidth)
 {
@@ -83,6 +85,8 @@ void DyconetConnection::StartBandwidthTest()
     m_testStepTime = GetSessionTime();
 }
 
+// Returns how much data a host may send: a share for each client (1300 times 240 for a normal one, 50000 for one that is tested for
+// more bandwidth).
 // FUNCTION: 0064f590 ?GetMaxBandwidth@DyconetConnection@Netlib@@QBEIXZ
 unsigned DyconetConnection::GetMaxBandwidth() const
 {
@@ -93,6 +97,7 @@ unsigned DyconetConnection::GetMaxBandwidth() const
     return Conduit::GetMaxBandwidth() * (numClients - numExtra) + numExtra * 50000;
 }
 
+// Carries the bandwidth test on between the best good and the lowest bad rate.
 // FUNCTION: 0064fd30 ?UpdateBandwidthTest@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::UpdateBandwidthTest()
 {

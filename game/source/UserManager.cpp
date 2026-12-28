@@ -25,6 +25,8 @@ void SetText(Moniker* moniker, const char* format, ...)
     PrintInto(moniker->m_text, Moniker::kSize, format, arguments);
 }
 
+// Handles four notices of the LIVE library: 9 sets a mark, 10 sets another one, 0x15 looks for an update of the game, 0x16 starts the
+// update.
 // FUNCTION: 0062fd50 ?OnNotification@Netlib@@YAXPAXHHH@Z
 static void OnNotification(void* context, int id, int, int value)
 {
@@ -39,6 +41,7 @@ static void OnNotification(void* context, int id, int, int value)
         g_liveLibrary.InstallUpdate();
 }
 
+// Starts watching for players who sign in or out.
 // FUNCTION: 0062fda0 ?Start@UserManager@Netlib@@QAEXXZ
 void UserManager::Start()
 {
@@ -59,6 +62,7 @@ void UserManager::Start()
     m_awards[1].m_event = 0;
 }
 
+// Opens the LIVE menu of the computer (XShowGuideUI) once; does nothing when it has been opened by this object before.
 // FUNCTION: 0062fe80 ?ShowGuide@UserManager@Netlib@@QAEXHH@Z
 void UserManager::ShowGuide(int, int)
 {
@@ -69,6 +73,7 @@ void UserManager::ShowGuide(int, int)
     }
 }
 
+// Stops watching for players who sign in or out.
 // FUNCTION: 0062ff40 ?Stop@UserManager@Netlib@@QAEXXZ
 void UserManager::Stop()
 {
@@ -86,6 +91,7 @@ void UserManager::Stop()
     }
 }
 
+// Finds the signed-in user of this machine with a given id; 4 means none.
 // FUNCTION: 0062ffe0 ?FindSignedInUser@UserManager@Netlib@@QBE?AULocalUserIndex@2@ABVUserIdentifier@2@@Z
 LocalUserIndex UserManager::FindSignedInUser(const UserIdentifier& user) const
 {
@@ -107,6 +113,7 @@ LocalUserIndex UserManager::FindSignedInUser(const UserIdentifier& user) const
     return LocalUserIndex(found);
 }
 
+// Finds the user of this machine who is signed in to LIVE with a given id; 4 means none.
 // FUNCTION: 006300b0 ?FindOnlineUser@UserManager@Netlib@@QBE?AULocalUserIndex@2@ABVUserIdentifier@2@@Z
 LocalUserIndex UserManager::FindOnlineUser(const UserIdentifier& user) const
 {
@@ -125,6 +132,7 @@ LocalUserIndex UserManager::FindOnlineUser(const UserIdentifier& user) const
     return LocalUserIndex(found);
 }
 
+// Notes that a user of this machine is now signed in to LIVE and whether he may play online.
 // FUNCTION: 00630180 ?GoOnline@UserManager@Netlib@@QAEXABULocalUserIndex@2@@Z
 void UserManager::GoOnline(const LocalUserIndex& index)
 {
@@ -139,6 +147,7 @@ void UserManager::GoOnline(const LocalUserIndex& index)
     CallFirstOnline();
 }
 
+// Notes that a user of this machine is now signed in without LIVE.
 // FUNCTION: 00630250 ?GoOffline@UserManager@Netlib@@QAEXABULocalUserIndex@2@@Z
 void UserManager::GoOffline(const LocalUserIndex& index)
 {
@@ -152,6 +161,7 @@ void UserManager::GoOffline(const LocalUserIndex& index)
     ++m_numOnline;
 }
 
+// Signs out: destroys the current sign-in object, if there is one, and sets the state to none (4).
 // FUNCTION: 00630310 ?DeselectUser@UserManager@Netlib@@QAEXXZ
 void UserManager::DeselectUser()
 {
@@ -181,6 +191,7 @@ bool UserManager::IsOnline(const LocalUserIndex& index) const
     return m_states[index.GetValue()] == kSignedInToLive;
 }
 
+// Gives the player one of the two gamer pictures of the game.
 // FUNCTION: 006304d0 ?AwardPicture@UserManager@Netlib@@QAEXABULocalUserIndex@2@_N@Z
 void UserManager::AwardPicture(const LocalUserIndex& index, bool other)
 {
@@ -219,6 +230,7 @@ void UserManager::SignOut(const LocalUserIndex& index)
     BuildMachineName();
 }
 
+// Signs a user in on this machine and notes his name and whether he may play online.
 // FUNCTION: 00630620 ?SignIn@UserManager@Netlib@@QAEXABULocalUserIndex@2@HABVUserIdentifier@2@ABUUserName@2@_N@Z
 void UserManager::SignIn(const LocalUserIndex& index, int state, const UserIdentifier& user, const UserName& name, bool isDefault)
 {
@@ -240,6 +252,7 @@ void UserManager::SignIn(const LocalUserIndex& index, int state, const UserIdent
     BuildMachineName();
 }
 
+// Chooses the user who plays on this machine; without a signed-in one he plays as "Default".
 // FUNCTION: 00630780 ?SelectUser@UserManager@Netlib@@QAEXABULocalUserIndex@2@@Z
 void UserManager::SelectUser(const LocalUserIndex& index)
 {

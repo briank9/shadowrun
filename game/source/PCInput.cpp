@@ -176,6 +176,7 @@ void DXController::Release()
     m_device = 0;
 }
 
+// Connects to a controller that is already open; returns whether that worked, and closes it for good on most errors.
 // FUNCTION: 00674bf0 ?Acquire@DXController@PC@@UAE_NXZ
 bool DXController::Acquire()
 {
@@ -192,6 +193,7 @@ bool DXController::Acquire()
     return false;
 }
 
+// Enlarges the area in which the mouse may move to a new screen size.
 // FUNCTION: 00674c40 ?GrowCursorArea@DInput@PC@@QAEXHH@Z
 void DInput::GrowCursorArea(int right, int bottom)
 {
@@ -233,6 +235,7 @@ void DInput::ResetControllers()
     m_resetSoon = true;
 }
 
+// Moves the mouse pointer to a place in the window of the game.
 // FUNCTION: 00674d80 ?SetCursorPosition@DInput@PC@@UAEXPBM@Z
 void DInput::SetCursorPosition(const float* position)
 {
@@ -277,6 +280,7 @@ static inline void MakeEffect(InputDevice*& device, InputEffect** effect, Effect
         (*effect)->Start((unsigned long)-1, 0);
 }
 
+// Switches the force feedback of an older controller on or off.
 // FUNCTION: 00674e80 ?EnableVibration@DXController@PC@@QAEX_N@Z
 void DXController::EnableVibration(bool isEnabled)
 {
@@ -310,6 +314,7 @@ void DXController::EnableVibration(bool isEnabled)
     MakeEffect(m_device, &m_rightEffect, parameters);
 }
 
+// Calls virtual function 6 of the object when the flag at offset 8 is set.
 // FUNCTION: 00674fc0 ?StopVibration@DXController@PC@@UAEXXZ
 void DXController::StopVibration()
 {
@@ -387,6 +392,7 @@ void KeyboardMouseInputController::ResetIdleTime()
     m_isIdle = false;
 }
 
+// Gives the keyboard and the mouse back to Windows, if they are in use.
 // FUNCTION: 00675160 ?Unacquire@KeyboardMouseInputController@PC@@UAEXXZ
 void KeyboardMouseInputController::Unacquire()
 {
@@ -408,6 +414,7 @@ void KeyboardMouseInputController::StopVibration()
 {
 }
 
+// Lets go of an older controller and clears its values.
 // FUNCTION: 006751c0 ?Unacquire@DXController@PC@@UAEXXZ
 void DXController::Unacquire()
 {
@@ -558,6 +565,7 @@ void DInput::Update(float duration)
 
 }
 
+// Reacts to window messages about focus, screen saver and mouse position.
 // FUNCTION: 00675a30 ?Input_HandleMessage@@YGHIIJ@Z
 int __stdcall Input_HandleMessage(unsigned message, unsigned wParam, long)
 {
@@ -693,6 +701,7 @@ void DInput::StopVibration(int controller)
 
 static inline double GetScreenSaverInterval() { return 30.0; }
 
+// Reads the state of an Xbox controller, and keeps the screen saver away while it is used.
 // FUNCTION: 00675d10 ?Update@XInputController@PC@@UAE_NXZ
 bool XInputController::Update()
 {
@@ -766,6 +775,8 @@ bool XInputController::Update()
     return true;
 }
 
+// Ends exclusive use of the mouse: releases keyboard and mouse, switches the mouse to shared (foreground) DirectInput access and
+// acquires both again.
 // FUNCTION: 00676130 ?ReleaseExclusive@KeyboardMouseInputController@PC@@UAEXXZ
 void KeyboardMouseInputController::ReleaseExclusive()
 {
@@ -810,6 +821,7 @@ XInputController::XInputController(int number)
     m_lastChange = g_exactClock->GetSeconds();
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 00676360 ??1XInputController@PC@@UAE@XZ
 // FUNCTION: 006763c0 ??_GXInputController@PC@@UAEPAXI@Z
 XInputController::~XInputController()
@@ -888,6 +900,7 @@ DXController::~DXController()
     m_device = 0;
 }
 
+// Adds an older controller that was found on the computer.
 // FUNCTION: 00676580 ?AddController@PC@@YGHPBUDeviceDescription@@PAX@Z
 int __stdcall AddController(const DeviceDescription* description, void*)
 {
@@ -1097,6 +1110,7 @@ bool KeyboardMouseInputController::Update()
     return true;
 }
 
+// Creates a stand-in controller that never gives any input.
 // FUNCTION: 006773f0 ??0NullController@PC@@QAE@XZ
 NullController::NullController()
 {
@@ -1135,6 +1149,7 @@ void NullController::StopVibration()
 {
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 00677520 ??1NullController@PC@@UAE@XZ
 // FUNCTION: 00677530 ??_GNullController@PC@@UAEPAXI@Z
 NullController::~NullController()
@@ -1167,6 +1182,7 @@ void DInput::CreateControllers()
     Add(new KeyboardMouseInputController());
 }
 
+// Creates the input system with its table of keys.
 // FUNCTION: 00677760 ??0DInput@PC@@QAE@PAX0_NH1@Z
 DInput::DInput(void* window, void* instance, bool inBackground, int unknown, bool hasNoInput) :
     DirectX::GenericInput(unknown), m_library(0)

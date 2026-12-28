@@ -16,6 +16,7 @@ namespace Netlib
 GameSearch*       GameSearch::s_instance;
 FriendGameSearch* FriendGameSearch::s_instance;
 
+// Tells whether the search for matches is still running.
 // FUNCTION: 006536c0 ?IsSearching@GameSearch@Netlib@@UAE_NXZ
 bool GameSearch::IsSearching()
 {
@@ -26,6 +27,8 @@ bool GameSearch::IsSearching()
     return isSearching;
 }
 
+// Returns whether the search for matches of friends is still asking: it was started, is not finished and is in one of the steps 1 to
+// 3.
 // FUNCTION: 00653740 ?IsAsking@FriendGameSearch@Netlib@@UAE_NXZ
 bool FriendGameSearch::IsAsking()
 {
@@ -35,6 +38,7 @@ bool FriendGameSearch::IsAsking()
     return isAsking;
 }
 
+// Tells whether the search for matches of friends is still running.
 // FUNCTION: 00653770 ?IsSearching@FriendGameSearch@Netlib@@UAE_NXZ
 bool FriendGameSearch::IsSearching()
 {
@@ -42,6 +46,7 @@ bool FriendGameSearch::IsSearching()
     return m_isStarted && !m_isDone && ((m_state > kNone && m_state <= kTesting) || IsAsking());
 }
 
+// Carries the connection tests of the matches of friends on for one step.
 // FUNCTION: 006537f0 ?UpdateQos@FriendGameSearch@Netlib@@UAEXXZ
 void FriendGameSearch::UpdateQos()
 {
@@ -66,6 +71,8 @@ void GameSearch::Start()
     NETLIB_LOG(1, "network:GameSearch", (source, "New search started"))
 }
 
+// Runs the Xbox Live session search: asks for the needed buffer size, allocates it, starts the search, and logs the procedure and each
+// search property; cancels when the search cannot start.
 // FUNCTION: 00654690 ?BeginRound@GameSearch@Netlib@@UAE_NXZ
 bool GameSearch::BeginRound()
 {
@@ -101,6 +108,7 @@ bool GameSearch::BeginRound()
     return isStarted;
 }
 
+// Fills in what a search for matches asks for: the user, the kind of search, properties and contexts.
 // FUNCTION: 00654a70 ?SetQuery@GameSearch@Netlib@@QAEXABVUserIdentifier@2@KGPBULiveProperty@@GPBULiveContext@@@Z
 void GameSearch::SetQuery(const UserIdentifier& user, unsigned long procedure, unsigned short numProperties, const LiveProperty* properties,
                           unsigned short numContexts, const LiveContext* contexts)
@@ -116,6 +124,7 @@ void GameSearch::SetQuery(const UserIdentifier& user, unsigned long procedure, u
     m_hasQuery = true;
 }
 
+// Frees the lists of the search for matches of friends and marks it as failed.
 // FUNCTION: 00654b50 ?Abort@FriendGameSearch@Netlib@@AAEXXZ
 void FriendGameSearch::Abort()
 {
@@ -154,6 +163,7 @@ bool FriendGameSearch::BeginMatches()
     return true;
 }
 
+// Finds a match with a given session id among the results of a search.
 // FUNCTION: 00656190 ?Find@GameSearchResults@Netlib@@QAEPAVLiveAdvertisedGame@2@ABU?$KeyPart@$07@2@@Z
 LiveAdvertisedGame* GameSearchResults::Find(const KeyPart<8>& id)
 {
@@ -170,6 +180,8 @@ LiveAdvertisedGame* GameSearchResults::Find(const KeyPart<8>& id)
     return result;
 }
 
+// Moves the search for matches of friends from the state 1 to the state 2, when friends are waiting; ends it instead when it was
+// cancelled. Returns whether it goes on.
 // FUNCTION: 006561f0 ?OnFriends@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::OnFriends()
 {
@@ -197,6 +209,7 @@ bool FriendGameSearch::RequestFriends()
     return false;
 }
 
+// Takes over the match that a friend is playing.
 // FUNCTION: 00656a30 ?TakeMatch@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::TakeMatch()
 {
@@ -251,6 +264,7 @@ bool FriendGameSearch::TakeMatch()
     return true;
 }
 
+// Begins a round of the search for matches of friends.
 // FUNCTION: 00656c80 ?BeginRound@FriendGameSearch@Netlib@@UAE_NXZ
 bool FriendGameSearch::BeginRound()
 {
@@ -275,6 +289,7 @@ bool FriendGameSearch::BeginRound()
     return isStarted;
 }
 
+// Removes the matches with a given session id from the results of a search.
 // FUNCTION: 00656d60 ?Remove@GameSearchResults@Netlib@@QAEXABU?$KeyPart@$07@2@@Z
 void GameSearchResults::Remove(const KeyPart<8>& id)
 {
@@ -291,6 +306,7 @@ void GameSearchResults::Remove(const KeyPart<8>& id)
     }
 }
 
+// Notes a match that cannot be joined and removes it from the results.
 // FUNCTION: 00656e30 ?MarkUnjoinable@CGameSearchBase@Netlib@@QAEXABU?$KeyPart@$07@2@@Z
 void CGameSearchBase::MarkUnjoinable(const KeyPart<8>& id)
 {
@@ -315,6 +331,7 @@ void CGameSearchBase::MarkUnjoinable(const KeyPart<8>& id)
     m_results.Remove(id);
 }
 
+// Game search tick: starts a search, collects the results and creates, updates or drops sessions.
 // FUNCTION: 00656fa0 ?Update@GameSearch@Netlib@@UAEXXZ
 void GameSearch::Update()
 {
@@ -407,6 +424,7 @@ void GameSearch::Update()
     m_answer = 0;
 }
 
+// Drops the found matches whose connection test has failed and counts the good ones.
 // FUNCTION: 006577d0 ?UpdateQos@GameSearch@Netlib@@UAEXXZ
 void GameSearch::UpdateQos()
 {
@@ -448,6 +466,7 @@ void GameSearch::UpdateQos()
     }
 }
 
+// Ends a round of the search for matches of friends and drops the results that were not tested.
 // FUNCTION: 006579c0 ?EndRound@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::EndRound()
 {
@@ -486,6 +505,7 @@ void GameSearchResults::DeleteAll()
     Clear();
 }
 
+// Throws all results of a search for matches away.
 // FUNCTION: 00657ac0 ?ClearResults@CGameSearchBase@Netlib@@QAEXXZ
 void CGameSearchBase::ClearResults()
 {
@@ -528,6 +548,8 @@ __forceinline bool FriendGameSearch::RequestMatch()
     return false;
 }
 
+// Handles the next pending slot of the session: waits for a running request, skips entries of other services, otherwise asks for the
+// needed buffer size, allocates it and starts the request; ends the session step on success or failure.
 // FUNCTION: 00657ba0 ?UpdateMatches@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::UpdateMatches()
 {
@@ -561,6 +583,7 @@ bool FriendGameSearch::UpdateMatches()
     return RequestMatch();
 }
 
+// Per-tick update of the search for matches of friends; a new round starts every 30 seconds.
 // FUNCTION: 00657d80 ?Update@FriendGameSearch@Netlib@@UAEXXZ
 void FriendGameSearch::Update()
 {
@@ -606,15 +629,18 @@ void FriendGameSearch::Update()
     }
 }
 
+// Creates the common part of a search for matches, with room for 100 session ids that could not be joined.
 // FUNCTION: 00657fe0 ??0CGameSearchBase@Netlib@@QAE@XZ
 CGameSearchBase::CGameSearchBase()
     : m_unjoinable(kMaxUnjoinable), m_qosManager(0), m_isStarted(false), m_isDone(false), m_numFound(0), m_numTested(0), m_numUnjoinable(0)
 {
 }
 
+// Destroys the common part of a search for games: frees its memory and its results.
 // FUNCTION: 006580c0 ??1CGameSearchBase@Netlib@@UAE@XZ
 CGameSearchBase::~CGameSearchBase() {}
 
+// Stops a search for matches and throws the results away.
 // FUNCTION: 00658140 ?Stop@CGameSearchBase@Netlib@@UAEXXZ
 void CGameSearchBase::Stop()
 {
@@ -643,6 +669,7 @@ GameSearch::~GameSearch()
     StopQos();
 }
 
+// Stops the search for matches and throws the results away.
 // FUNCTION: 006582a0 ?Stop@GameSearch@Netlib@@UAEXXZ
 void GameSearch::Stop()
 {
@@ -680,6 +707,7 @@ FriendGameSearch::~FriendGameSearch()
     Abort();
 }
 
+// Stops the search for matches of friends and throws the results away.
 // FUNCTION: 00658520 ?Stop@FriendGameSearch@Netlib@@UAEXXZ
 void FriendGameSearch::Stop()
 {

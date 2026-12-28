@@ -16,6 +16,7 @@ static char s_line[2049];                                              // 0x0127
 
 namespace IO
 {
+// Creates a stream over a block of memory with a given size and mode.
 // FUNCTION: 0048f5c0 ??0Stream@IO@@QAE@PAXHH@Z
 Stream::Stream(void* data, int size, int place)
 {
@@ -27,6 +28,7 @@ Stream::Stream(void* data, int size, int place)
     m_bits = 0;
 }
 
+// Reads values of the given size from a stream and turns the order of the bytes in each of them around.
 // FUNCTION: 0048f5f0 ?ReadSwapped@Stream@IO@@UAEPAV12@PAXII@Z
 Stream* Stream::ReadSwapped(void* data, unsigned size, unsigned valueSize)
 {
@@ -43,6 +45,7 @@ Stream* Stream::ReadSwapped(void* data, unsigned size, unsigned valueSize)
     return this;
 }
 
+// Writes values to a stream with their bytes in reverse order.
 // FUNCTION: 0048f670 ?WriteSwapped@Stream@IO@@UAEPAV12@PBXII@Z
 Stream* Stream::WriteSwapped(const void* data, unsigned size, unsigned valueSize)
 {
@@ -69,6 +72,7 @@ Stream* Stream::WriteSwapped(const void* data, unsigned size, unsigned valueSize
     return this;
 }
 
+// Reads a 16-bit number from a stream when there are enough bytes left; returns whether it did.
 // FUNCTION: 0048f710 ?ReadWideCharacter@Stream@IO@@UAE_NPA_W@Z
 bool Stream::ReadWideCharacter(wchar_t* character)
 {
@@ -80,6 +84,7 @@ bool Stream::ReadWideCharacter(wchar_t* character)
     return false;
 }
 
+// Reads one byte from a stream when there is one left; returns whether it did.
 // FUNCTION: 0048f740 ?ReadCharacter@Stream@IO@@UAE_NPAD@Z
 bool Stream::ReadCharacter(char* character)
 {
@@ -107,6 +112,7 @@ Stream* CopyInParts(Stream* to, Stream* from)
     return to;
 }
 
+// Writes the bits that wait in a stream as a last byte and clears them.
 // FUNCTION: 0048f800 ?WriteLastBits@Stream@IO@@QAEXXZ
 void Stream::WriteLastBits()
 {
@@ -209,12 +215,14 @@ const ResourceId& Stream::GetResourceId() const
     return g_noResource;
 }
 
+// Reads a 32-bit value with the given number of bits from a stream.
 // FUNCTION: 0048fad0 ?ReadLowBits@Stream@IO@@QAEPAV12@AAII@Z
 Stream* Stream::ReadLowBits(unsigned& value, unsigned numBits)
 {
     return ReadBits(&value, sizeof(value), numBits);
 }
 
+// Writes a 32-bit value with the given number of bits to a stream.
 // FUNCTION: 0048faf0 ?WriteLowBits@Stream@IO@@QAEPAV12@ABII@Z
 Stream* Stream::WriteLowBits(const unsigned& value, unsigned numBits)
 {
@@ -303,6 +311,7 @@ void Stream::WriteLine(const SharedWString& line, int)
     WriteBytes(L"\r\n", 2 * sizeof(wchar_t));
 }
 
+// Writes bytes to a stream in memory, as many as fit, and moves its place on.
 // FUNCTION: 0048fda0 ?WriteBytes@Stream@IO@@UAEPAV12@PBXH@Z
 Stream* Stream::WriteBytes(const void* data, int size)
 {
@@ -319,6 +328,7 @@ void CopyRest(Stream* to, Stream* from)
     to->WriteBytes(from->GetCurrent(), from->GetRemaining());
 }
 
+// Reads a whole number between two limits that was packed into the given number of bits.
 // FUNCTION: 0048ff10 ?ReadPacked@Stream@IO@@QAEPAV12@AAHHHH@Z
 Stream* Stream::ReadPacked(int& value, int min, int max, int numBits)
 {
@@ -328,6 +338,7 @@ Stream* Stream::ReadPacked(int& value, int min, int max, int numBits)
     return this;
 }
 
+// Writes a float with a given number of bits to a stream after moving it into a range.
 // FUNCTION: 0048ff60 ?WritePacked@Stream@IO@@QAEPAV12@ABHHHH@Z
 Stream* Stream::WritePacked(const int& value, int min, int max, int numBits)
 {
@@ -336,6 +347,7 @@ Stream* Stream::WritePacked(const int& value, int min, int max, int numBits)
     return this;
 }
 
+// Reads a float between two limits that was packed into the given number of bits.
 // FUNCTION: 0048ffa0 ?ReadPacked@Stream@IO@@QAEPAV12@AAMMMH@Z
 Stream* Stream::ReadPacked(float& value, float min, float max, int numBits)
 {
@@ -345,6 +357,7 @@ Stream* Stream::ReadPacked(float& value, float min, float max, int numBits)
     return this;
 }
 
+// Writes a float between two limits, packed into the given number of bits.
 // FUNCTION: 0048fff0 ?WritePacked@Stream@IO@@QAEPAV12@ABMMMH@Z
 Stream* Stream::WritePacked(const float& value, float min, float max, int numBits)
 {
@@ -359,6 +372,7 @@ DynamicStream::DynamicStream(void* data, int size, int place) : Stream(data, siz
 {
 }
 
+// Creates a stream in memory that grows when needed.
 // FUNCTION: 00490070 ??0DynamicStream@IO@@QAE@I@Z
 DynamicStream::DynamicStream(unsigned size) : Stream(size)
 {
@@ -370,6 +384,7 @@ DynamicStream::DynamicStream(unsigned size) : Stream(size)
     m_size = size;
 }
 
+// Creates a copy of a stream in memory with its content.
 // FUNCTION: 00490130 ??0DynamicStream@IO@@QAE@ABV01@@Z
 DynamicStream::DynamicStream(const DynamicStream& other) : Stream(other.m_size)
 {
@@ -389,6 +404,7 @@ DynamicStream::~DynamicStream()
     Mem_FreeOrRelease(m_data, g_gameHeap);
 }
 
+// Makes a stream in memory large enough for more data.
 // FUNCTION: 00490230 ?Reserve@DynamicStream@IO@@UAE_NI@Z
 bool DynamicStream::Reserve(unsigned size)
 {
@@ -438,6 +454,7 @@ Stream* ReadValue(Stream* stream, SharedString& value)
     return stream;
 }
 
+// Writes a text to a stream: first its length, then the characters with the closing zero if the text is not empty.
 // FUNCTION: 004903a0 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABVSharedString@@@Z
 Stream* WriteValue(Stream* stream, const SharedString& value)
 {
@@ -449,6 +466,7 @@ Stream* WriteValue(Stream* stream, const SharedString& value)
     return stream;
 }
 
+// Reads a counted wide text from a stream: first its length, then the characters.
 // FUNCTION: 00490460 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAVSharedWString@@@Z
 Stream* ReadValue(Stream* stream, SharedWString& value)
 {
@@ -462,6 +480,7 @@ Stream* ReadValue(Stream* stream, SharedWString& value)
     return stream;
 }
 
+// Writes a text with two-byte characters to a stream.
 // FUNCTION: 004904b0 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABVSharedWString@@@Z
 Stream* WriteValue(Stream* stream, const SharedWString& value)
 {

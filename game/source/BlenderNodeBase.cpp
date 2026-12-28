@@ -37,10 +37,12 @@ void BlenderNodeBase::Reset() {}
 // FUNCTION: 004b4830 ?Stop@BlenderNodeBase@Anim@@UAEXXZ
 void BlenderNodeBase::Stop() {}
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 004b4840 ??1BlenderNodeBase@Anim@@UAE@XZ
 // FUNCTION: 004b4850 ??_GBlenderNodeBase@Anim@@UAEPAXI@Z
 BlenderNodeBase::~BlenderNodeBase() {}
 
+// Loads the common part of all animation holders and blenders from a file.
 // FUNCTION: 004b4880 ?Load@BlenderNodeBase@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void BlenderNodeBase::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -55,6 +57,7 @@ void BlenderNodeBase::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     }
 }
 
+// Writes the animation this part belongs to; the rest of the saving is not made for this class.
 // FUNCTION: 004b48e0 ?Save@BlenderNodeBase@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void BlenderNodeBase::Save(IO::Stream* stream, ErrorList* errors)
 {

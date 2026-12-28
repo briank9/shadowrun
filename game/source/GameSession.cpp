@@ -29,6 +29,7 @@ void StartupGameSessions()
 {
 }
 
+// Ends the time in which results of a match are reported to LIVE.
 // FUNCTION: 00633b30 ?EndReport@GameSession@Netlib@@AAEXXZ
 void GameSession::EndReport()
 {
@@ -47,6 +48,7 @@ void GameSession::EndReport()
         m_isReporting = false;
 }
 
+// Logs number, key and addresses of a LIVE session.
 // FUNCTION: 00633d00 ?LogSessionInfo@Netlib@@YAXPBDPBULiveSessionInfo@@@Z
 void LogSessionInfo(const char* text, const LiveSessionInfo* info)
 {
@@ -61,6 +63,7 @@ void LogSessionInfo(const char* text, const LiveSessionInfo* info)
         info->m_host.m_onlineId[9], info->m_host.m_onlineId[8], info->m_host.m_onlineId[7], info->m_host.m_onlineId[6], info->m_host.m_onlineId[5], info->m_host.m_onlineId[4], info->m_host.m_onlineId[3], info->m_host.m_onlineId[2], info->m_host.m_onlineId[1], info->m_host.m_onlineId[0]))
 }
 
+// Asks LIVE to change the greatest number of players or the settings of a session.
 // FUNCTION: 00633ff0 ?SetMaxPlayers@GameSession@Netlib@@QAEXI@Z
 void GameSession::SetMaxPlayers(unsigned maxPlayers)
 {
@@ -89,6 +92,7 @@ void GameSession::SetMaxPlayers(unsigned maxPlayers)
         m_sentMaxPlayers = m_wantedMaxPlayers;
 }
 
+// Checks whether LIVE has changed the settings of a session and asks again when needed.
 // FUNCTION: 00634180 ?UpdateModify@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateModify(bool wait)
 {
@@ -117,6 +121,7 @@ void GameSession::UpdateModify(bool wait)
         SetMaxPlayers(m_maxPlayers);
 }
 
+// Checks whether the LIVE session has moved to its new host.
 // FUNCTION: 006342e0 ?UpdateMigrate@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateMigrate(bool wait)
 {
@@ -173,6 +178,7 @@ void GameSession::UpdateDelete(bool wait)
     m_isCreated = false;
 }
 
+// Checks whether LIVE has started to take results of a match.
 // FUNCTION: 00634750 ?UpdateStartReport@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateStartReport(bool wait)
 {
@@ -194,18 +200,21 @@ void GameSession::UpdateStartReport(bool wait)
     m_startReportTask.Reset();
 }
 
+// Sets the match information that others get as the answer to a connection test (listener at 0x10fc8e0).
 // FUNCTION: 00634910 ?SetTestData@GameSession@Netlib@@QAEXPBVBitstream@2@@Z
 void GameSession::SetTestData(const Bitstream* data)
 {
     QosListener::Get().SetData(data);
 }
 
+// Switches on or off that this machine answers the connection tests of others (listener at 0x10fc8e0).
 // FUNCTION: 00634920 ?SetTestsEnabled@GameSession@Netlib@@QAEX_N@Z
 void GameSession::SetTestsEnabled(bool isEnabled)
 {
     QosListener::Get().SetEnabled(isEnabled);
 }
 
+// Asks LIVE to start taking results of a match.
 // FUNCTION: 00634930 ?StartReport@GameSession@Netlib@@QAEXXZ
 void GameSession::StartReport()
 {
@@ -222,6 +231,7 @@ void GameSession::StartReport()
     m_isReporting = true;
 }
 
+// Reports the score of a player to LIVE for his skill rating.
 // FUNCTION: 00634ae0 ?ReportScore@GameSession@Netlib@@QAEXABVUserIdentifier@2@II@Z
 void GameSession::ReportScore(const UserIdentifier& user, unsigned team, unsigned score)
 {
@@ -235,6 +245,7 @@ void GameSession::ReportScore(const UserIdentifier& user, unsigned team, unsigne
         NETLIB_LOG(3, "GameSession", (source, "unable to report player score, still starting report period"))
 }
 
+// Finishes the creation of a session: registers its key, notes the address of the host and answers connection tests.
 // FUNCTION: 00634ec0 ?OnCreatedLocally@GameSession@Netlib@@AAEXK@Z
 void GameSession::OnCreatedLocally(unsigned long user)
 {
@@ -255,6 +266,7 @@ void GameSession::OnCreatedLocally(unsigned long user)
     m_isLocalOnly = true;
 }
 
+// Prepares the move of a LIVE session to this machine.
 // FUNCTION: 00635000 ?BeginMigrateToSelf@GameSession@Netlib@@QAEXK@Z
 void GameSession::BeginMigrateToSelf(unsigned long flags)
 {
@@ -264,6 +276,7 @@ void GameSession::BeginMigrateToSelf(unsigned long flags)
     m_localAddress = NetworkManager::s_instance.GetLocalAddress();
 }
 
+// Prepares the move of a LIVE session to another host.
 // FUNCTION: 00635080 ?BeginMigrateToServer@GameSession@Netlib@@QAEXABVNetworkAddress@2@ABVKeyPair@2@@Z
 void GameSession::BeginMigrateToServer(const NetworkAddress& host, const KeyPair& session)
 {
@@ -274,6 +287,7 @@ void GameSession::BeginMigrateToServer(const NetworkAddress& host, const KeyPair
     m_migrateSoon = true;
 }
 
+// Asks LIVE to move a session to its new host, this machine or another one.
 // FUNCTION: 006351b0 ?Migrate@GameSession@Netlib@@AAEXXZ
 void GameSession::Migrate()
 {
@@ -332,6 +346,7 @@ void GameSession::Migrate()
     }
 }
 
+// Sets or removes the mark 0x200 of a session and tells LIVE about the change; does nothing if it is already right.
 // FUNCTION: 006355b0 ?SetOpen@GameSession@Netlib@@QAEX_N@Z
 void GameSession::SetOpen(bool isOpen)
 {
@@ -350,6 +365,7 @@ void GameSession::SetOpen(bool isOpen)
     SetMaxPlayers(m_maxPlayers);
 }
 
+// Checks whether LIVE has created or joined a session.
 // FUNCTION: 00635610 ?UpdateCreate@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateCreate(bool wait)
 {
@@ -384,6 +400,7 @@ void GameSession::UpdateCreate(bool wait)
     m_createTask.Reset();
 }
 
+// Checks whether LIVE has finished taking the results of a match.
 // FUNCTION: 006357e0 ?UpdateEndReport@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateEndReport(bool wait)
 {
@@ -409,6 +426,7 @@ void GameSession::UpdateEndReport(bool wait)
     m_endReportTask.Reset();
 }
 
+// Creates an order to add a player of another machine to a LIVE session or remove him.
 // FUNCTION: 00635af0 ??0PlayerRequest@Netlib@@QAE@ABVUserIdentifier@1@H@Z
 PlayerRequest::PlayerRequest(const UserIdentifier& user, int action) : m_localUser(LocalUserIndex::kNobody)
 {
@@ -416,6 +434,7 @@ PlayerRequest::PlayerRequest(const UserIdentifier& user, int action) : m_localUs
     m_action = action;
 }
 
+// Creates or joins a session, without LIVE only on this machine.
 // FUNCTION: 00635b50 ?Init@GameSession@Netlib@@AAEXPAXABHH_N22@Z
 void GameSession::Init(void* unknown, const int& kind, int user, bool unknown1, bool answersTests, bool isHost)
 {
@@ -434,6 +453,7 @@ void GameSession::Init(void* unknown, const int& kind, int user, bool unknown1, 
     m_isLocalOnly = true;
 }
 
+// Adds a player of this machine to a LIVE session.
 // FUNCTION: 00635c10 ?AddLocalPlayer@GameSession@Netlib@@QAEXABVUserIdentifier@2@ABULocalUserIndex@2@@Z
 void GameSession::AddLocalPlayer(const UserIdentifier& user, const LocalUserIndex& index)
 {
@@ -445,6 +465,7 @@ void GameSession::AddLocalPlayer(const UserIdentifier& user, const LocalUserInde
     m_players.Add(new PlayerRequest(index, PlayerRequest::kAdd));
 }
 
+// Removes a player of this machine from a LIVE session.
 // FUNCTION: 00635ca0 ?RemoveLocalPlayer@GameSession@Netlib@@QAEXABVUserIdentifier@2@ABULocalUserIndex@2@@Z
 void GameSession::RemoveLocalPlayer(const UserIdentifier& user, const LocalUserIndex& index)
 {
@@ -456,6 +477,7 @@ void GameSession::RemoveLocalPlayer(const UserIdentifier& user, const LocalUserI
     m_players.Add(new PlayerRequest(index, PlayerRequest::kRemove));
 }
 
+// Adds a player of another machine to a LIVE session.
 // FUNCTION: 00635d30 ?AddRemotePlayer@GameSession@Netlib@@QAEXABVUserIdentifier@2@@Z
 void GameSession::AddRemotePlayer(const UserIdentifier& user)
 {
@@ -468,6 +490,7 @@ void GameSession::AddRemotePlayer(const UserIdentifier& user)
     m_players.Add(new PlayerRequest(user, PlayerRequest::kAdd));
 }
 
+// Removes a player of another machine from a LIVE session.
 // FUNCTION: 00635dd0 ?RemoveRemotePlayer@GameSession@Netlib@@QAEXABVUserIdentifier@2@@Z
 void GameSession::RemoveRemotePlayer(const UserIdentifier& user)
 {
@@ -480,11 +503,13 @@ void GameSession::RemoveRemotePlayer(const UserIdentifier& user)
     m_players.Add(new PlayerRequest(user, PlayerRequest::kRemove));
 }
 
+// Creates the empty queue of players who wait to be added to a LIVE session or removed.
 // FUNCTION: 00635eb0 ??0PlayerQueue@Netlib@@QAE@XZ
 PlayerQueue::PlayerQueue() : m_session(0), m_numPlayers(0), m_state(kRunning)
 {
 }
 
+// Destroys a queue of waiting players and empties its list.
 // FUNCTION: 00635f20 ??1PlayerQueue@Netlib@@QAE@XZ
 PlayerQueue::~PlayerQueue()
 {
@@ -506,11 +531,13 @@ GameSession::GameSession() : m_user(LocalUserIndex::kNobody)
     m_hasScores = false;
 }
 
+// Destroys a LIVE session object and closes its handles.
 // FUNCTION: 006361a0 ??1GameSession@Netlib@@QAE@XZ
 GameSession::~GameSession()
 {
 }
 
+// Empties the queue of players who wait to be added to a LIVE session or removed.
 // FUNCTION: 00636470 ?Clear@PlayerQueue@Netlib@@QAEXXZ
 void PlayerQueue::Clear()
 {
@@ -550,6 +577,7 @@ void GameSession::Delete()
     m_isCreated = false;
 }
 
+// Asks LIVE to add or remove the next waiting player and checks the running request.
 // FUNCTION: 00636660 ?Update@PlayerQueue@Netlib@@QAEXXZ
 void PlayerQueue::Update()
 {
@@ -593,6 +621,7 @@ void PlayerQueue::Update()
         Finish();
 }
 
+// Finishes all running requests of a LIVE session and closes it.
 // FUNCTION: 00636760 ?Shutdown@GameSession@Netlib@@QAEXXZ
 void GameSession::Shutdown()
 {
@@ -640,6 +669,7 @@ void GameSession::Join(void* unknown, const int& kind, int user, const NetworkAd
     Init(unknown, kind, user, unknown1, answersTests, false);
 }
 
+// Per-tick update of a LIVE session: checks its requests, adds waiting players, moves or closes it.
 // FUNCTION: 00636a10 ?Update@GameSession@Netlib@@QAEXXZ
 void GameSession::Update()
 {
@@ -674,6 +704,7 @@ void GameSession::Update()
     }
 }
 
+// Shuts down all four game sessions (0x153b788) that are in use.
 // FUNCTION: 00636b00 ?ShutdownGameSessions@Netlib@@YAXXZ
 void ShutdownGameSessions()
 {

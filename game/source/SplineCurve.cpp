@@ -29,10 +29,12 @@ SplineCurve::SplineCurve(ClassData* classData) : ConstantCurve(classData)
 // FUNCTION: 006ed940 ?Evaluate@SplineCurve@PixelStorm@@UAEMM@Z
 float SplineCurve::Evaluate(float time) { return time * (m_linear + time * (m_square + time * m_cubic)) + m_value; }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 006ed970 ??1SplineCurve@PixelStorm@@UAE@XZ
 // FUNCTION: 006edab0 ??_GSplineCurve@PixelStorm@@UAEPAXI@Z
 SplineCurve::~SplineCurve() {}
 
+// Multiplies all four numbers of a curve with a factor and adds an offset to the first one.
 // FUNCTION: 006ed980 ?ScaleAndOffset@SplineCurve@PixelStorm@@UAEXMM@Z
 void SplineCurve::ScaleAndOffset(float scale, float offset)
 {
@@ -42,6 +44,7 @@ void SplineCurve::ScaleAndOffset(float scale, float offset)
     m_value = m_value * scale + offset;
 }
 
+// Creates a smooth curve with four factors, by class number.
 // FUNCTION: 006eda00 ?Create@SplineCurve@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* SplineCurve::Create() { return new SplineCurve(s_class); }
 

@@ -40,6 +40,7 @@ static char            s_sourceSafeFolder[260];                        // 0x0127
 
 namespace IO
 {
+// Returns whether a file action that runs in the background has ended and stores the number of bytes.
 // FUNCTION: 0048b050 ?GetAsyncResult@File@IO@@QAE_NPAUAsyncFileAction@@PAK_N@Z
 bool File::GetAsyncResult(AsyncFileAction* action, unsigned long* size, bool wait)
 {
@@ -61,6 +62,7 @@ Stream* File::WriteBytes(const void* data, int size)
 }
 }
 
+// Returns the time a file was last written, or -1 when it does not exist.
 // FUNCTION: 0048b0e0 ?GetFileTime@@YA_JPBD@Z
 __int64 GetFileTime(const char* path)
 {
@@ -78,6 +80,7 @@ void EndFileSearch()
     s_search = kNoFile;
 }
 
+// Lets go of the SourceSafe object and clears the pointer to it.
 // FUNCTION: 0048b140 ?DisconnectSourceSafe@@YAXXZ
 void DisconnectSourceSafe()
 {
@@ -88,24 +91,28 @@ void DisconnectSourceSafe()
     }
 }
 
+// Returns the global 32-bit value at 0x10f10fc.
 // FUNCTION: 0048b200 ?GetCheckOutMethod@@YAHXZ
 int GetCheckOutMethod()
 {
     return s_checkOutMethod;
 }
 
+// Returns the global 32-bit value at 0x1276694.
 // FUNCTION: 0048b210 ?GetSourceDepot@@YAPAUSourceDepot@@XZ
 SourceDepot* GetSourceDepot()
 {
     return g_sourceDepot;
 }
 
+// Returns the global 32-bit value at 0x1276698.
 // FUNCTION: 0048b220 ?GetSourceDepotUser@@YAPAVClientUser@IO@@XZ
 IO::ClientUser* GetSourceDepotUser()
 {
     return g_sourceDepotUser;
 }
 
+// Takes the write protection off a file and returns whether that worked.
 // FUNCTION: 0048b280 ?MakeWritable@@YA_NABVSharedString@@@Z
 bool MakeWritable(const SharedString& path)
 {
@@ -145,6 +152,7 @@ Stream* File::ReadBytes(void* data, int size)
     return this;
 }
 
+// Reads data from a file, in the background when a function to call afterwards is given.
 // FUNCTION: 0048b350 ?ReadAsync@File@IO@@QAEXPAXKPAUAsyncFileAction@@P6GXKK1@Z@Z
 void File::ReadAsync(void* data, unsigned long size, AsyncFileAction* action, AsyncFileFunction function)
 {
@@ -182,6 +190,7 @@ void* OpenFile(const SharedWString& path, unsigned long access, unsigned long sh
     return CreateFileW(path.GetText(), access, share, security, creation, attributes, likeFile);
 }
 
+// Ends the connection to the version control program Source Depot.
 // FUNCTION: 0048b440 ?DisconnectSourceDepot@@YAXXZ
 void DisconnectSourceDepot()
 {
@@ -221,6 +230,7 @@ static void CreateLowerCopy(SharedWString** copy, const SharedWString& text)
     (*copy)->ToLower();
 }
 
+// Stores the main folder of the game as wide text and as text with one byte per character, with their lengths.
 // FUNCTION: 0048b700 ?SetRootFolders@@YAXABVSharedWString@@ABVSharedString@@@Z
 void SetRootFolders(const SharedWString& widePath, const SharedString& path)
 {
@@ -234,6 +244,7 @@ void SetRootFolders(const SharedWString& widePath, const SharedString& path)
 
 namespace IO
 {
+// Creates a file object that has no open file yet.
 // FUNCTION: 0048b760 ??0File@IO@@QAE@XZ
 File::File() : Stream(0, 0, 0)
 {
@@ -291,6 +302,7 @@ bool FileExists(const wchar_t* path)
     return exists;
 }
 
+// Returns whether a file exists; a part of the path in braces is ignored.
 // FUNCTION: 0048bb00 ?FileExists@@YA_NPBD@Z
 bool FileExists(const char* path)
 {
@@ -298,6 +310,7 @@ bool FileExists(const char* path)
     return FileExists(FromUtf8(text).GetText());
 }
 
+// Sets the date and time of the last change of a file.
 // FUNCTION: 0048bbd0 ?SetFileTime@@YAXPBDKK@Z
 void SetFileTime(const char* path, unsigned long low, unsigned long high)
 {
@@ -310,6 +323,7 @@ void SetFileTime(const char* path, unsigned long low, unsigned long high)
     CloseHandle(file);
 }
 
+// Opens a file: turns the name into a wide path and passes all other arguments to CreateFileW.
 // FUNCTION: 0048bd00 ?OpenFile@@YAPAXABVSharedString@@KKPAXKK1@Z
 void* OpenFile(const SharedString& path, unsigned long access, unsigned long share, void* security, unsigned long creation,
                unsigned long attributes, void* likeFile)
@@ -336,6 +350,8 @@ SharedString FindFirstFileName(const char* pattern)
     return SharedString(s_foundFile.m_name);
 }
 
+// Returns the name of the next file of the running directory search, skipping folders; closes the search and returns an empty string
+// at the end.
 // FUNCTION: 0048be10 ?FindNextFileName@@YA?AVSharedString@@XZ
 SharedString FindNextFileName()
 {
@@ -361,6 +377,7 @@ SharedString FindNextFileName()
     return SharedString();
 }
 
+// Creates a folder together with all missing folders above it.
 // FUNCTION: 0048beb0 ?CreateFolder@@YA_NABVSharedString@@@Z
 bool CreateFolder(const SharedString& path)
 {
@@ -379,6 +396,7 @@ bool CreateFolder(const SharedString& path)
     return false;
 }
 
+// Frees the global paths and the connection to the version control program SourceSafe.
 // FUNCTION: 0048c380 ?EndFiles@@YAXXZ
 void EndFiles()
 {
@@ -388,6 +406,7 @@ void EndFiles()
         s_sourceSafe->Release();
 }
 
+// Replaces a global reference counted string by a new one made from the text and stores its length.
 // FUNCTION: 0048c430 ?SetRootFolder@@YAXABVSharedString@@@Z
 void SetRootFolder(const SharedString& path)
 {
@@ -396,6 +415,7 @@ void SetRootFolder(const SharedString& path)
     g_rootFolderLength = strnlen(g_rootFolder->GetText(), 0x7fffffff);
 }
 
+// Checks a file out from the version control program SourceSafe.
 // FUNCTION: 0048c4e0 ?CheckOutFromSourceSafe@@YA_NABVSharedString@@H@Z
 bool CheckOutFromSourceSafe(const SharedString& file, int isExclusive)
 {
@@ -558,6 +578,7 @@ __forceinline void ReportFailedCheckOut(const SharedString& file)
 
 namespace IO
 {
+// Opens a file; when it is write-protected, asks whether to check it out or make it writable.
 // FUNCTION: 0048d6a0 ?Open@File@IO@@QAEXABVSharedWString@@KKKKH@Z
 void File::Open(const SharedWString& path, unsigned long access, unsigned long share, unsigned long creation,
                 unsigned long attributes, int isExclusive)

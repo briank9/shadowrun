@@ -37,6 +37,7 @@ void AtomList::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Adds up a number that is stored with each part of a shape.
 // FUNCTION: 00572150 ?Vf0E@AtomList@Elemental@@UAEMXZ
 float AtomList::Vf0E()
 {
@@ -46,6 +47,7 @@ float AtomList::Vf0E()
     return sum;
 }
 
+// Returns the memory of all parts of a shape and adds up their corner points and indices.
 // FUNCTION: 005721e0 ?GetMemory@AtomList@Elemental@@UAEHPAH0@Z
 int AtomList::GetMemory(int* numVertices, int* numIndices)
 {
@@ -55,6 +57,7 @@ int AtomList::GetMemory(int* numVertices, int* numIndices)
     return memory;
 }
 
+// Adds the textures of all parts of a shape to a list.
 // FUNCTION: 00572260 ?CollectTextures@AtomList@Elemental@@UAEHPAUTextureList@2@@Z
 int AtomList::CollectTextures(TextureList* textures)
 {
@@ -64,6 +67,7 @@ int AtomList::CollectTextures(TextureList* textures)
     return memory;
 }
 
+// Adds the numbers of all parts of a shape to the statistics.
 // FUNCTION: 005722e0 ?AddStatistics@AtomList@Elemental@@UAEXPAUDrawStatistics@2@@Z
 void AtomList::AddStatistics(DrawStatistics* statistics)
 {
@@ -82,6 +86,7 @@ void AtomList::Draw(Snapshot* snapshot, ParameterScope* scope)
 // FUNCTION: 005723d0 ??0AtomList@Elemental@@QAE@PAVClassData@@@Z
 AtomList::AtomList(ClassData* classData) : Atom(classData) {}
 
+// Destroys a list of scene objects with its array of references.
 // FUNCTION: 00572400 ??1AtomList@Elemental@@UAE@XZ
 AtomList::~AtomList() {}
 
@@ -103,6 +108,7 @@ void AtomList::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Creates a scene object of 0x80 bytes in the given memory pool, with two empty fields after the part of its base class.
 // FUNCTION: 00572620 ?Create@AtomList@Elemental@@SAPAXW4HandlePool@@@Z
 void* AtomList::Create(HandlePool pool) { return new (pool) AtomList(s_class); }
 

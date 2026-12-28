@@ -15,6 +15,7 @@ namespace Netlib
 {
 DyconetMemberCollection* DyconetMemberCollection::s_instance;
 
+// Passes an arrived message on to the connection it belongs to: the ways of voice chat.
 // FUNCTION: 006423a0 ?Handle@SetVoiceDestinationsMessage@Netlib@@UAEXXZ
 void SetVoiceDestinationsMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleSetVoiceDestinations(*this); }
 
@@ -27,6 +28,7 @@ template void List<DyconetConnection*>::PushBack(DyconetConnection* const&);
 // FUNCTION: 00645ef0 ?Clear@?$List@PAVDyconetConnection@Netlib@@@Netlib@@QAEXXZ
 template void List<DyconetConnection*>::Clear();
 
+// Finds the connection of this machine that belongs to a given session id.
 // FUNCTION: 00646fd0 ?FindSession@DyconetMemberCollection@Netlib@@QAEPAVDyconetConnection@2@ABU?$KeyPart@$07@2@@Z
 DyconetConnection* DyconetMemberCollection::FindSession(const KeyPart<8>& session)
 {
@@ -40,6 +42,7 @@ DyconetConnection* DyconetMemberCollection::FindSession(const KeyPart<8>& sessio
     return result;
 }
 
+// Calls virtual function 6 of every object in a linked list; an object may leave the list meanwhile.
 // FUNCTION: 00647050 ?Update@DyconetMemberCollection@Netlib@@QAEXXZ
 void DyconetMemberCollection::Update()
 {
@@ -52,21 +55,27 @@ void DyconetMemberCollection::Update()
     }
 }
 
+// Passes an arrived message on to the connection it belongs to: a wish to change the shared network data.
 // FUNCTION: 0064d0a0 ?Handle@DyconetHiveTransactionRequestMessage@Netlib@@UAEXXZ
 void DyconetHiveTransactionRequestMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleTransactionRequest(*this); }
 
+// Passes an arrived message on to the connection it belongs to: the request to become the host.
 // FUNCTION: 0064d0c0 ?Handle@TransferAuthorityRequestMessage@Netlib@@UAEXXZ
 void TransferAuthorityRequestMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleTransferAuthorityRequest(*this); }
 
+// Passes an arrived message on to the connection it belongs to: the news of a new host.
 // FUNCTION: 0064d0e0 ?Handle@ChangeAuthorityMessage@Netlib@@UAEXXZ
 void ChangeAuthorityMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleChangeAuthority(*this); }
 
+// Passes an arrived message on to the connection it belongs to: the request of the host to leave.
 // FUNCTION: 0064d100 ?Handle@RequestLeaveMessage@Netlib@@UAEXXZ
 void RequestLeaveMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleRequestLeave(*this); }
 
+// Passes an arrived message on to the connection it belongs to: the answer of a player about the move to a new host.
 // FUNCTION: 0064d120 ?Handle@ClientMigrationResponse@Netlib@@UAEXXZ
 void ClientMigrationResponse::Handle() { m_pipe->GetClient()->GetConnection()->HandleClientMigrationResponse(*this); }
 
+// Removes the entry with a given value from a linked list.
 // FUNCTION: 0064dd20 ?Remove@?$SearchList@PAVDyconetConnection@Netlib@@@Netlib@@QAEXABQAVDyconetConnection@2@@Z
 template void SearchList<DyconetConnection*>::Remove(DyconetConnection* const&);
 
@@ -112,18 +121,21 @@ void DyconetTimeSyncResponseMessage::Handle() { Forward<DyconetTimeSyncResponseM
 // FUNCTION: 0064df70 ?Handle@DyconetKeepAliveMessage@Netlib@@UAEXXZ
 void DyconetKeepAliveMessage::Handle() { Forward<DyconetKeepAliveMessage, &DyconetConnection::HandleKeepAlive>(*this); }
 
+// Creates the empty list of the connections of this machine.
 // FUNCTION: 0064df90 ??0DyconetMemberCollection@Netlib@@QAE@XZ
 DyconetMemberCollection::DyconetMemberCollection()
 {
     s_instance = this;
 }
 
+// Destructor of a global network object: clears the global pointer to it and closes or empties it.
 // FUNCTION: 0064dfb0 ??1DyconetMemberCollection@Netlib@@QAE@XZ
 DyconetMemberCollection::~DyconetMemberCollection()
 {
     s_instance = 0;
 }
 
+// Passes an arrived message on to the connection it belongs to: the answer of the machine that shall become the host.
 // FUNCTION: 00650190 ?Handle@TransferAuthorityResponseMessage@Netlib@@UAEXXZ
 void TransferAuthorityResponseMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleTransferAuthorityResponse(*this); }
 

@@ -23,10 +23,12 @@ void Action_Alignment::UnregisterClass()
 // FUNCTION: 005a9da0 ??0Action_Alignment@gaia@@QAE@PAVClassData@@@Z
 Action_Alignment::Action_Alignment(ClassData* classData) : Action(classData) { m_command = kSetTeam; }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 005a9de0 ??1Action_Alignment@gaia@@UAE@XZ
 // FUNCTION: 005a9eb0 ??_GAction_Alignment@gaia@@UAEPAXI@Z
 Action_Alignment::~Action_Alignment() {}
 
+// Creates a new mission script action that changes teams.
 // FUNCTION: 005a9df0 ?Create@Action_Alignment@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Alignment::Create(HandlePool pool) { return new (pool) Action_Alignment(s_class); }
 
@@ -36,6 +38,7 @@ void Action_Alignment::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Action_Alignment", Action::s_class, kClassGroupGaia, 43, 1, s_versions, Create, 0, 0);
 }
 
+// Saves the settings of the mission script action that changes teams.
 // FUNCTION: 005a9ff0 ?Save@Action_Alignment@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Alignment::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -49,6 +52,7 @@ void Action_Alignment::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Loads the settings of the mission script action that changes teams.
 // FUNCTION: 005aa050 ?Load@Action_Alignment@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Alignment::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -62,6 +66,7 @@ void Action_Alignment::Load(IO::Stream* stream, const ClassKey& key, ErrorList* 
     }
 }
 
+// Mission script action that gives characters another team or sets how two teams stand to each other.
 // FUNCTION: 005aa0d0 ?Update@Action_Alignment@gaia@@UAE_NXZ
 bool Action_Alignment::Update()
 {

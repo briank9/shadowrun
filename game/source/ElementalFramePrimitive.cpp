@@ -21,12 +21,14 @@ void FramePrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 00575db0 ??1FramePrimitive@Elemental@@UAE@XZ
 FramePrimitive::~FramePrimitive() {}
 
 // FUNCTION: 00575dc0 ?Save@FramePrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void FramePrimitive::Save(IO::Stream* stream, ErrorList* errors) { IndexedPrimitive::Save(stream, errors); }
 
+// Loads a flat picture frame and asks for its material.
 // FUNCTION: 00575e00 ?Load@FramePrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void FramePrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -41,6 +43,7 @@ void FramePrimitive::SetPlace(const Matrix4x3& place) { m_place = place; }
 // FUNCTION: 00575ed0 ?GetPlace@FramePrimitive@Elemental@@UAEPAUMatrix4x3@@XZ
 Matrix4x3* FramePrimitive::GetPlace() { return &m_place; }
 
+// Draws a flat picture frame when it has any triangles.
 // FUNCTION: 00575ee0 ?DrawStep@FramePrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void FramePrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
 {
@@ -57,9 +60,11 @@ void FramePrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass
     }
 }
 
+// Creates a flat picture frame that is neither moved nor turned.
 // FUNCTION: 00575fb0 ??0FramePrimitive@Elemental@@QAE@PAVClassData@@@Z
 FramePrimitive::FramePrimitive(ClassData* classData) : IndexedPrimitive(classData) { m_place = MakeIdentityMatrix(); }
 
+// Creates the drawing step for a flat picture frame when its material is ready.
 // FUNCTION: 00576050 ?Draw@FramePrimitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
 void FramePrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
 {
@@ -75,6 +80,8 @@ void FramePrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
     }
 }
 
+// Creates an object of its class: gets 336 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005760f0 ?Create@FramePrimitive@Elemental@@SAPAXW4HandlePool@@@Z
 void* FramePrimitive::Create(HandlePool pool) { return new (pool) FramePrimitive(s_class); }
 

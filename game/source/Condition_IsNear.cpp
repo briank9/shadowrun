@@ -20,6 +20,7 @@ void Condition_IsNear::UnregisterClass()
     s_class = 0;
 }
 
+// Loads the settings of the mission script condition about the distance of objects.
 // FUNCTION: 005ad730 ?Load@Condition_IsNear@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition_IsNear::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -34,6 +35,7 @@ void Condition_IsNear::Load(IO::Stream* stream, const ClassKey& key, ErrorList* 
     }
 }
 
+// Saves the settings of the mission script condition about the distance of objects.
 // FUNCTION: 005ad7c0 ?Save@Condition_IsNear@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition_IsNear::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -48,6 +50,7 @@ void Condition_IsNear::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Compares the places of two groups of objects, notes those that are close to each other and tells whether the condition holds.
 // FUNCTION: 005ad9e0 ?CheckDistances@Condition_IsNear@gaia@@AAE_NXZ
 bool Condition_IsNear::CheckDistances()
 {
@@ -89,6 +92,7 @@ bool Condition_IsNear::CheckDistances()
     return result;
 }
 
+// Mission script condition: checks from time to time whether objects have come close to each other or have moved apart.
 // FUNCTION: 005adc30 ?Update@Condition_IsNear@gaia@@UAE_NXZ
 bool Condition_IsNear::Update()
 {
@@ -107,6 +111,7 @@ bool Condition_IsNear::Update()
     return m_isMet;
 }
 
+// Creates the mission script condition about the distance of objects with its standard values.
 // FUNCTION: 005adfc0 ??0Condition_IsNear@gaia@@QAE@PAVClassData@@@Z
 Condition_IsNear::Condition_IsNear(ClassData* classData) : Condition(classData)
 {
@@ -116,10 +121,13 @@ Condition_IsNear::Condition_IsNear(ClassData* classData) : Condition(classData)
     m_ignoresHeight = false;
 }
 
+// Destroys the mission script condition about the distance of objects.
 // FUNCTION: 005ae070 ??1Condition_IsNear@gaia@@UAE@XZ
 // FUNCTION: 005ae1f0 ??_GCondition_IsNear@gaia@@UAEPAXI@Z
 Condition_IsNear::~Condition_IsNear() {}
 
+// Creates an object of its class: gets 192 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005ae1c0 ?Create@Condition_IsNear@gaia@@SAPAXW4HandlePool@@@Z
 void* Condition_IsNear::Create(HandlePool pool) { return new (pool) Condition_IsNear(s_class); }
 
@@ -130,6 +138,7 @@ void Condition_IsNear::RegisterClass()
         new Adept::ReceiverClassData(L"gaia::Condition_IsNear", Condition::s_class, kClassGroupGaia, 11, 1, s_versions, Create, 0, 0);
 }
 
+// Notes the places of all objects of a list for a distance check.
 // FUNCTION: 005ae770 ?NotePlaces@Condition_IsNear@gaia@@AAEXAAV?$vector@UPlace@Condition_IsNear@gaia@@V?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@@std@@AAV?$ObjectList@VAI@gaia@@@@@Z
 void Condition_IsNear::NotePlaces(Places& places, ObjectList<AI>& objects)
 {
@@ -145,6 +154,7 @@ void Condition_IsNear::NotePlaces(Places& places, ObjectList<AI>& objects)
     }
 }
 
+// Notes the place of a single object for a distance check.
 // FUNCTION: 005ae860 ?NotePlace@Condition_IsNear@gaia@@AAEXAAV?$vector@UPlace@Condition_IsNear@gaia@@V?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@@std@@PAVEntity@Adept@@@Z
 void Condition_IsNear::NotePlace(Places& places, Adept::Entity* object)
 {
@@ -153,6 +163,7 @@ void Condition_IsNear::NotePlace(Places& places, Adept::Entity* object)
     places.push_back(Place(object->Vf49(0).position, object));
 }
 
+// Prepares a distance check of a mission script: collects the objects of both sides with their places.
 // FUNCTION: 005ae8f0 ?PrepareStep@Condition_IsNear@gaia@@UAEXXZ
 void Condition_IsNear::PrepareStep()
 {

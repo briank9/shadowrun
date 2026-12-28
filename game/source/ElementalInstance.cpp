@@ -31,9 +31,11 @@ void Instance::AddChild(Child*) {}
 // FUNCTION: 00570030 ?RemoveChild@Instance@Elemental@@UAEXPAVChild@2@@Z
 void Instance::RemoveChild(Child*) {}
 
+// Destroys a scene object that shows another one, and gives up the reference to it.
 // FUNCTION: 00570050 ??1Instance@Elemental@@UAE@XZ
 Instance::~Instance() {}
 
+// Saves an object that places a shape in the world, together with the shape.
 // FUNCTION: 005700c0 ?Save@Instance@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Instance::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -51,6 +53,7 @@ void Instance::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Draws the shape of a placed object at its present place.
 // FUNCTION: 00570120 ?Draw@Instance@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@H@Z
 void Instance::Draw(Snapshot* snapshot, ParameterScope* scope, int)
 {
@@ -66,9 +69,11 @@ void Instance::Draw(Snapshot* snapshot, ParameterScope* scope, int)
     }
 }
 
+// Creates an object that places a shape in the world, still without a shape.
 // FUNCTION: 005701c0 ??0Instance@Elemental@@QAE@PAVClassData@@@Z
 Instance::Instance(ClassData* classData) : Child(classData) { m_atom.Clear(); }
 
+// Loads an object that places a shape in the world, together with the shape.
 // FUNCTION: 005702b0 ?Load@Instance@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Instance::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -82,6 +87,8 @@ void Instance::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         m_atom = (Atom*)CreateFromStream(stream, errors, (HandlePool)4, Atom::s_class);
 }
 
+// Creates an object of its class: gets 352 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00570390 ?Create@Instance@Elemental@@SAPAXW4HandlePool@@@Z
 void* Instance::Create(HandlePool pool) { return new (pool) Instance(s_class); }
 

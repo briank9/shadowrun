@@ -18,6 +18,7 @@ Stream* ReadValue(Stream* stream, Array<int>& value)
     return stream;
 }
 
+// Writes a list of 4-byte values to a stream: first the count, then every value.
 // FUNCTION: 004b8ad0 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABV?$Array@H@@@Z
 Stream* WriteValue(Stream* stream, const Array<int>& value)
 {
@@ -43,6 +44,7 @@ void DisplayStringTable::UnregisterClass()
     s_class = 0;
 }
 
+// Returns whether a pointer lies inside the memory of the text table.
 // FUNCTION: 004b89a0 ?Contains@DisplayStringTable@Connect@@QBE_NPB_W@Z
 bool DisplayStringTable::Contains(const wchar_t* text) const
 {
@@ -59,6 +61,7 @@ DisplayStringTable::DisplayStringTable(ClassData* classData) : Node(classData), 
     m_length = 0;
 }
 
+// Removes a table of displayed texts and frees its memory.
 // FUNCTION: 004b8bb0 ??1DisplayStringTable@Connect@@UAE@XZ
 // FUNCTION: 004b8d40 ??_GDisplayStringTable@Connect@@UAEPAXI@Z
 DisplayStringTable::~DisplayStringTable()
@@ -67,6 +70,8 @@ DisplayStringTable::~DisplayStringTable()
     m_text = 0;
 }
 
+// Creates an object of the class Connect::DisplayStringTable: gets 28 bytes and a handle, then runs the constructor with the class
+// data; returns null when there is no memory.
 // FUNCTION: 004b8bf0 ?Create@DisplayStringTable@Connect@@SAPAXW4HandlePool@@@Z
 void* DisplayStringTable::Create(HandlePool pool) { return new (pool) DisplayStringTable(s_class); }
 
@@ -76,6 +81,7 @@ void DisplayStringTable::RegisterClass()
     s_class = new NodeClassData(L"Connect::DisplayStringTable", Node::s_class, 4, 31, 0, s_versions, Create);
 }
 
+// Loads a table of displayed texts from a file.
 // FUNCTION: 004b8da0 ?Load@DisplayStringTable@Connect@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void DisplayStringTable::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -89,6 +95,7 @@ void DisplayStringTable::Load(IO::Stream* stream, const ClassKey& key, ErrorList
     }
 }
 
+// Saves a table of display texts: the base part and, for old versions, the index, the length and the characters.
 // FUNCTION: 004b8e60 ?Save@DisplayStringTable@Connect@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DisplayStringTable::Save(IO::Stream* stream, ErrorList* errors)
 {

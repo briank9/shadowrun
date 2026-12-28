@@ -19,6 +19,7 @@ void Action_Console::UnregisterClass()
     s_class = 0;
 }
 
+// Runs the version of the base class and then finishes the step of this class.
 // FUNCTION: 005aa210 ?FinishStep@Action_Console@gaia@@UAEXXZ
 void Action_Console::FinishStep()
 {
@@ -27,6 +28,7 @@ void Action_Console::FinishStep()
         m_isDone = true;
 }
 
+// Loads the settings of the mission script action for console commands.
 // FUNCTION: 005aa240 ?Load@Action_Console@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Console::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -43,13 +45,17 @@ void Action_Console::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_command);
 }
 
+// Creates the mission script action for console commands with its standard values.
 // FUNCTION: 005aa2c0 ??0Action_Console@gaia@@QAE@PAVClassData@@@Z
 Action_Console::Action_Console(ClassData* classData) : Action(classData) { m_command = L""; }
 
+// Destroys the mission script action for console commands.
 // FUNCTION: 005aa350 ??1Action_Console@gaia@@UAE@XZ
 // FUNCTION: 005aa3c0 ??_GAction_Console@gaia@@UAEPAXI@Z
 Action_Console::~Action_Console() {}
 
+// Creates an object of the class gaia::Action_Console: gets 92 bytes and a handle, then runs the constructor with the class data;
+// returns null when there is no memory.
 // FUNCTION: 005aa390 ?Create@Action_Console@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Console::Create(HandlePool pool) { return new (pool) Action_Console(s_class); }
 

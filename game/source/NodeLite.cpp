@@ -25,9 +25,12 @@ NodeLite::~NodeLite() {}
 // FUNCTION: 004b8540 ?Load@NodeLite@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void NodeLite::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) {}
 
+// Destroys the object with its virtual deleting destructor, unless it is null.
 // FUNCTION: 004b8550 ?Release@NodeLite@@UAEXXZ
 void NodeLite::Release() { delete this; }
 
+// Asks the stream for an object by a key made from the given number plus 8, and writes a zero of 4 bytes to it: the version number in
+// front of the data of a class.
 // FUNCTION: 004b8580 ?Save@NodeLite@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void NodeLite::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -35,6 +38,7 @@ void NodeLite::Save(IO::Stream* stream, ErrorList* errors)
     IO::Write(IO::Write(stream, m_class->GetId()), length);
 }
 
+// Reads a class number from a file, creates an object of that class and loads it.
 // FUNCTION: 004b85c0 ?CreateNodeLite@@YAPAVNodeLite@@PAVStream@IO@@PAVErrorList@@PBVClassData@@@Z
 NodeLite* CreateNodeLite(IO::Stream* stream, ErrorList* errors, const ClassData* classData)
 {
@@ -90,6 +94,7 @@ NodeLite* CreateNodeLite(IO::Stream* stream, ErrorList* errors, const ClassData*
     return 0;
 }
 
+// Saves an object to a file and writes the length of its data in front of it.
 // FUNCTION: 004b8740 ?SaveWithLength@NodeLite@@QAEXPAVStream@IO@@PAVErrorList@@@Z
 void NodeLite::SaveWithLength(IO::Stream* stream, ErrorList* errors)
 {
@@ -105,6 +110,7 @@ void NodeLite::SaveWithLength(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Skips an object in a file without loading it.
 // FUNCTION: 004b87a0 ?SkipNodeLite@@YAXPAVStream@IO@@@Z
 void SkipNodeLite(IO::Stream* stream)
 {
@@ -115,12 +121,14 @@ void SkipNodeLite(IO::Stream* stream)
     stream->Skip(length);
 }
 
+// Registers the base class of small objects that can be created by name.
 // FUNCTION: 004b87f0 ?RegisterClass@NodeLite@@SAXXZ
 void NodeLite::RegisterClass()
 {
     s_class = new NodeLiteClassData(L"NodeLite", ClassData::s_class, kClassGroupNodeLite, 37, 0, 0, 0);
 }
 
+// Opens a resource by its number, creates the object of the class stored in it, and closes the resource again.
 // FUNCTION: 004b88f0 ?CreateNodeLite@@YAPAVNodeLite@@ABUResourceId@@PAVErrorList@@PBVClassData@@@Z
 NodeLite* CreateNodeLite(const ResourceId& id, ErrorList* errors, const ClassData* classData)
 {

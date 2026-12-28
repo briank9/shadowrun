@@ -20,9 +20,11 @@ void Difficulty::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of a difficulty; the factor starts as 1.
 // FUNCTION: 0052e3d0 ??0Difficulty@Adept@@QAE@PAVClassData@@@Z
 Difficulty::Difficulty(ClassData* classData) : Node(classData), m_level(1.0f) {}
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 0052e400 ??1Difficulty@Adept@@UAE@XZ
 // FUNCTION: 0052e4f0 ??_GDifficulty@Adept@@UAEPAXI@Z
 Difficulty::~Difficulty() {}
@@ -30,6 +32,7 @@ Difficulty::~Difficulty() {}
 // FUNCTION: 0052e410 ?GetSetting@Difficulty@Adept@@UAEMH@Z
 float Difficulty::GetSetting(int number) { return 0; }
 
+// Sets the 32-bit value at offset 0 of the second argument to -1 and returns zero.
 // FUNCTION: 0052e420 ?FindSetting@Difficulty@Adept@@UAEHPBDPAH@Z
 int Difficulty::FindSetting(const char* name, int* number)
 {
@@ -64,6 +67,8 @@ float DifficultyEntry::GetValue(float level) const
     return m_range.m_low + (m_range.m_high - m_range.m_low) * level;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 0052e520 ?Load@Difficulty@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Difficulty::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -83,6 +88,7 @@ void Difficulty::RegisterClass()
 // FUNCTION: 0052e6e0 ?Create@DifficultyEntry@Adept@@SAPAXW4HandlePool@@@Z
 void* DifficultyEntry::Create(HandlePool pool) { return new (pool) DifficultyEntry(s_class); }
 
+// Loads an entry of a difficulty level: two numbers and two marks.
 // FUNCTION: 0052e720 ?Load@DifficultyEntry@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void DifficultyEntry::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -95,6 +101,7 @@ void DifficultyEntry::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     }
 }
 
+// Saves an entry of the difficulty settings: the base part and, for old versions, both values and both marks.
 // FUNCTION: 0052e790 ?Save@DifficultyEntry@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DifficultyEntry::Save(IO::Stream* stream, ErrorList* errors)
 {

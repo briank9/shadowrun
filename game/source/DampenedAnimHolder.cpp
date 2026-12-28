@@ -18,6 +18,7 @@ void DampenedAnimHolder::UnregisterClass()
     s_class = 0;
 }
 
+// Lets go of the given animation clips in both players of the damped animation.
 // FUNCTION: 004b3e80 ?ReleaseClipsOf@DampenedAnimHolder@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void DampenedAnimHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -26,6 +27,7 @@ void DampenedAnimHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
         m_stillPlayer->ReleaseClipsOf(rig);
 }
 
+// Creates an animation that is mixed with a still pose to weaken it.
 // FUNCTION: 004b3eb0 ?Create@DampenedAnimHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* DampenedAnimHolder::Create() { return new DampenedAnimHolder(s_class); }
 
@@ -53,6 +55,7 @@ void DampenedAnimHolder::RegisterClass()
                                     Create);
 }
 
+// Loads an animation that is mixed with a still pose to weaken it from a file.
 // FUNCTION: 004b4120 ?Load@DampenedAnimHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void DampenedAnimHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -61,6 +64,7 @@ void DampenedAnimHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList
         IO::Read(stream, m_stillPosition);
 }
 
+// Saves an animation that is mixed with a still pose to weaken it to a file.
 // FUNCTION: 004b4170 ?Save@DampenedAnimHolder@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DampenedAnimHolder::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -69,10 +73,12 @@ void DampenedAnimHolder::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_stillPosition);
 }
 
+// Removes an animation that is mixed with a still pose to weaken it.
 // FUNCTION: 004b41b0 ??1DampenedAnimHolder@Anim@@UAE@XZ
 // FUNCTION: 004b4330 ??_GDampenedAnimHolder@Anim@@UAEPAXI@Z
 DampenedAnimHolder::~DampenedAnimHolder() { delete m_stillPlayer; }
 
+// Prepares an animation and the still pose that weakens it.
 // FUNCTION: 004b41e0 ?Prepare@DampenedAnimHolder@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void DampenedAnimHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                                  FasaAnim::RedirectionEntries* partEntries)

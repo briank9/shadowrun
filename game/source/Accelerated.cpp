@@ -21,6 +21,7 @@ void Accelerated::UnregisterClass()
 // FUNCTION: 006e8de0 ??0Accelerated@PixelStorm@@QAE@PAVClassData@@@Z
 Accelerated::Accelerated(ClassData* classData) : Physics(classData), m_accelerationX(0), m_accelerationY(0), m_accelerationZ(0) {}
 
+// Destroys the settings of a movement in which particles speed up in a direction.
 // FUNCTION: 006e8e10 ??1Accelerated@PixelStorm@@UAE@XZ
 // FUNCTION: 006e8ee0 ??_GAccelerated@PixelStorm@@UAEPAXI@Z
 Accelerated::~Accelerated()
@@ -30,9 +31,11 @@ Accelerated::~Accelerated()
     m_accelerationZ->Release();
 }
 
+// Creates empty settings of a movement in which particles speed up in a direction, by class number.
 // FUNCTION: 006e8e90 ?Create@Accelerated@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Accelerated::Create(HandlePool pool) { return new (pool) Accelerated(s_class); }
 
+// Loads the settings of a movement in which particles speed up in a direction.
 // FUNCTION: 006e8f10 ?Load@Accelerated@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Accelerated::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -48,6 +51,7 @@ void Accelerated::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     m_accelerationZ = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
 }
 
+// Saves the settings of a movement in which particles speed up in a direction.
 // FUNCTION: 006e8f90 ?Save@Accelerated@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Accelerated::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -60,6 +64,7 @@ void Accelerated::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Moves a particle that speeds up in a direction.
 // FUNCTION: 006e8fd0 ?MoveParticle@Accelerated@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Accelerated::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                                float timeStep, const Vec3* target)

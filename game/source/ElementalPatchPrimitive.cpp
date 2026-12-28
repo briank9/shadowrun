@@ -14,6 +14,7 @@ NodeClassData* PatchPrimitive::s_class;
 
 static const unsigned short s_versions[] = { 0, 0 };                   // 0x00f292bc
 
+// Calculates the shader values for a fade from the start and end distance and a lower and an upper strength.
 // FUNCTION: 005727a0 ?UpdateFactors@PatchPrimitive@Elemental@@AAEXXZ
 void PatchPrimitive::UpdateFactors()
 {
@@ -30,6 +31,7 @@ void PatchPrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Draws the prepared triangles of a patch of the surface; does nothing when there are none.
 // FUNCTION: 00572870 ?DrawStep@PatchPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void PatchPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
 {
@@ -42,6 +44,7 @@ void PatchPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass
 // FUNCTION: 005728d0 ?SetIsReady@PatchPrimitive@Elemental@@QAEXXZ
 void PatchPrimitive::SetIsReady() { m_isReady = true; }
 
+// Creates a curved surface that the graphics card divides more finely when it is near.
 // FUNCTION: 005728f0 ??0PatchPrimitive@Elemental@@QAE@PAVClassData@@@Z
 PatchPrimitive::PatchPrimitive(ClassData* classData) : IndexedPrimitive(classData)
 {
@@ -64,9 +67,12 @@ PatchPrimitive::PatchPrimitive(ClassData* classData) : IndexedPrimitive(classDat
     m_unknown15C = false;
 }
 
+// Creates an object of its class: gets 352 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005729e0 ?Create@PatchPrimitive@Elemental@@SAPAXW4HandlePool@@@Z
 void* PatchPrimitive::Create(HandlePool pool) { return new (pool) PatchPrimitive(s_class); }
 
+// Works out how finely a curved surface is divided, from its distance to the camera.
 // FUNCTION: 00572a10 ?GetDivision@PatchPrimitive@Elemental@@QAEMPAVSnapshot@2@PAVParameterScope@2@@Z
 float PatchPrimitive::GetDivision(Snapshot* snapshot, ParameterScope* scope)
 {
@@ -98,6 +104,7 @@ void PatchPrimitive::RegisterClass()
     s_class = new NodeClassData(L"Elemental::PatchPrimitive", IndexedPrimitive::s_class, kClassGroupElemental, 28, 16, s_versions, Create);
 }
 
+// Loads a curved surface with the limits for its division and the distances for them.
 // FUNCTION: 00572ce0 ?Load@PatchPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void PatchPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -115,6 +122,7 @@ void PatchPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
         m_numPatchVertices = m_numVertices;
 }
 
+// Saves a curved surface with the limits for its division and the distances for them.
 // FUNCTION: 00572e00 ?Save@PatchPrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void PatchPrimitive::Save(IO::Stream* stream, ErrorList* errors)
 {

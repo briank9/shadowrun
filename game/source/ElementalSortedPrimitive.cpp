@@ -11,6 +11,7 @@
 
 namespace IO
 {
+// Writes an array of bytes to a stream: first the number, then every byte.
 // FUNCTION: 00573050 ?WriteArray@IO@@YAPAVStream@1@PAV21@AAV?$Array@D@@@Z
 Stream* WriteArray(Stream* stream, Array<char>& array)
 {
@@ -47,6 +48,7 @@ void SortedPrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Draws a shape whose corner points are kept in memory and handed to the graphics card at each drawing.
 // FUNCTION: 00572ef0 ?DrawStep@SortedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
 {
@@ -63,15 +65,19 @@ void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pas
     }
 }
 
+// Constructor of a drawable shape: runs the base constructor, sets the vtable and clears two values that follow the data of the base
+// class.
 // FUNCTION: 00573130 ??0SortedPrimitive@Elemental@@QAE@PAVClassData@@@Z
 SortedPrimitive::SortedPrimitive(ClassData* classData) : Primitive(classData) {}
 
 // FUNCTION: 005731a0 ??1SortedPrimitive@Elemental@@UAE@XZ
 SortedPrimitive::~SortedPrimitive() {}
 
+// Creates a drawable object whose triangles can be sorted (0xf0 bytes) in the given memory pool.
 // FUNCTION: 005731d0 ?Create@SortedPrimitive@Elemental@@SAPAXW4HandlePool@@@Z
 void* SortedPrimitive::Create(HandlePool pool) { return new (pool) SortedPrimitive(s_class); }
 
+// Creates the drawing step for a shape that is kept in memory, when its material is ready.
 // FUNCTION: 00573220 ?Draw@SortedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
 void SortedPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
 {
@@ -84,6 +90,7 @@ void SortedPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
     }
 }
 
+// Adds the corner points and indices of a shape to the statistics and lets the material do the same.
 // FUNCTION: 005732c0 ?AddShapeStatistics@SortedPrimitive@Elemental@@UAEXPAUShapeStatistics@2@@Z
 void SortedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
 {
@@ -104,6 +111,7 @@ void SortedPrimitive::RegisterClass()
     s_class = new NodeClassData(L"Elemental::SortedPrimitive", Primitive::s_class, kClassGroupElemental, 11, 11, s_versions, Create);
 }
 
+// Saves a shape that is kept in memory, with its corner points.
 // FUNCTION: 00573500 ?Save@SortedPrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void SortedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -115,6 +123,7 @@ void SortedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
     IO::WriteArray(stream, m_vertices);
 }
 
+// Loads a shape that is kept in memory, with its corner points.
 // FUNCTION: 005735e0 ?Load@SortedPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void SortedPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

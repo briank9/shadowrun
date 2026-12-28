@@ -124,9 +124,12 @@ bool RagDoll::IsActive() const
     return false;
 }
 
+// Creates an object of its class: gets 304 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0061de30 ?Create@RagDoll@Havok@@SAPAXW4HandlePool@@@Z
 void* RagDoll::Create(HandlePool pool) { return new (pool) RagDoll(s_class); }
 
+// Takes the bodies of a ragdoll out of the physics world.
 // FUNCTION: 0061deb0 ?RemoveFromWorld@RagDoll@Havok@@QAEXPAVWorld@2@PAVCollidable@2@@Z
 void RagDoll::RemoveFromWorld(World* world, Collidable*)
 {
@@ -144,6 +147,7 @@ void RagDoll::RemoveFromWorld(World* world, Collidable*)
     world->GetHavokWorld()->RemovePhantom(m_chestPhantom);
 }
 
+// Lets the physics move one body of a ragdoll and gives it the collision filter of its bone.
 // FUNCTION: 0061df40 ?MakeBodyDynamicForBone@RagDoll@Havok@@AAEXPAVhkRigidBody@@H@Z
 void RagDoll::MakeBodyDynamicForBone(hkRigidBody* body, int bone)
 {
@@ -175,6 +179,7 @@ void RagDoll::MakeBodyDynamic(hkRigidBody* body)
     }
 }
 
+// Lets the animation move one body of a ragdoll, not the physics.
 // FUNCTION: 0061e020 ?MakeBodyKeyframed@RagDoll@Havok@@AAEXPAVhkRigidBody@@@Z
 void RagDoll::MakeBodyKeyframed(hkRigidBody* body)
 {
@@ -191,6 +196,8 @@ void RagDoll::MakeBodyKeyframed(hkRigidBody* body)
     }
 }
 
+// Works out the transform a bone starts from: the skeleton's root matrix times the local matrices of the bones before it (identity for
+// bone 0 and for the two ignored bones).
 // FUNCTION: 0061e1f0 ?GetParentPlacement@RagDoll@Havok@@ABEXAAUMatrix4x3@@H@Z
 void RagDoll::GetParentPlacement(Matrix4x3& out, int joint) const
 {
@@ -245,6 +252,7 @@ void RagDoll::ApplyImpulse(const Vec3& impulse, bool, float)
     }
 }
 
+// Adds speed to the four main bodies of a ragdoll up to a limit.
 // FUNCTION: 0061fa40 ?AddVelocity@RagDoll@Havok@@QAEXABUVec3@@M@Z
 void RagDoll::AddVelocity(const Vec3& velocity, float limit)
 {
@@ -298,6 +306,7 @@ void RagDoll::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit
     }
 }
 
+// Returns the point halfway between the origins of two ragdoll bodies (the bodies are given by two stored indices).
 // FUNCTION: 0061ff00 ?GetCenter@RagDoll@Havok@@QBEXAAUVec3@@@Z
 void RagDoll::GetCenter(Vec3& out) const
 {
@@ -315,6 +324,8 @@ void RagDoll::RegisterClass()
     s_class = new NodeClassData(L"Havok::RagDoll", Node::s_class, kClassGroupHavok, 34, 6, s_versions, Create);
 }
 
+// Loads a ragdoll: reads the embedded Havok packfile, finds its ragdoll instance and then the parameter arrays and versioned settings
+// from the stream.
 // FUNCTION: 006207f0 ?Load@RagDoll@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void RagDoll::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -383,6 +394,7 @@ void RagDoll::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Matches the bones of the physics skeleton with those of the animation skeleton and logs missing ones.
 // FUNCTION: 00620b50 ?MapBones@RagDoll@Havok@@QAEXPAVErrorList@@PBVSharedStringList@@@Z
 void RagDoll::MapBones(ErrorList* errors, const SharedStringList* jointNames)
 {
@@ -505,6 +517,7 @@ void RagDoll::MapBones(ErrorList* errors, const SharedStringList* jointNames)
     }
 }
 
+// Sets the collision filters of all bodies of a ragdoll anew.
 // FUNCTION: 006217e0 ?RefreshFilters@RagDoll@Havok@@QAEXPAVWorld@2@@Z
 void RagDoll::RefreshFilters(World* world)
 {
@@ -539,6 +552,8 @@ void RagDoll::RefreshFilters(World* world)
         world->GetLock().LeaveWrite();
 }
 
+// Creates two enlarged capsule shapes (1.5 and 1.8 times the length, 8 times the radius) and phantoms at the transforms of two ragdoll
+// bodies.
 // FUNCTION: 00621900 ?CreatePhantoms@RagDoll@Havok@@QAEXPAVWorld@2@H@Z
 void RagDoll::CreatePhantoms(World* world, int)
 {
@@ -566,6 +581,7 @@ void RagDoll::CreatePhantoms(World* world, int)
     RefreshFilters(world);
 }
 
+// Switches a ragdoll between being moved by the physics and following the animation.
 // FUNCTION: 00621cd0 ?SetState@RagDoll@Havok@@QAEXPAVWorld@2@W4State@12@_NH@Z
 void RagDoll::SetState(World* world, State state, bool change, int)
 {
@@ -692,6 +708,8 @@ void RagDoll::SetState(World* world, State state, bool change, int)
     RefreshFilters(world);
 }
 
+// Prepares the bodies of a ragdoll: lets the physics move them, limits their friction, evens out their inertia and sets the first
+// state.
 // FUNCTION: 00623570 ?InitBodies@RagDoll@Havok@@QAEXPAVWorld@2@H@Z
 void RagDoll::InitBodies(World* world, int)
 {
@@ -718,6 +736,7 @@ void RagDoll::InitBodies(World* world, int)
     SetState(world, kStateKeyframed, false, 1);
 }
 
+// Sets up a loaded ragdoll: its bodies, joints, friction and the mapping between the skeletons.
 // FUNCTION: 00623760 ?Init@RagDoll@Havok@@QAEXPAVWorld@2@PAVErrorList@@@Z
 void RagDoll::Init(World* world, ErrorList* errors)
 {
@@ -807,6 +826,7 @@ static __forceinline void AddOnce(hkLocalArray<hkConstraintMotor*>& motors, hkCo
 
 static inline float Interpolate(float a, float b, float t) { return a * (1.0f - t) + b * t; }
 
+// Sets how strongly the joints of a ragdoll hold the pose of the animation, by their motors and friction.
 // FUNCTION: 00626710 ?SetJointStrength@RagDoll@Havok@@QAEXMM@Z
 void RagDoll::SetJointStrength(float strength, float friction)
 {
@@ -853,6 +873,8 @@ void RagDoll::SetJointStrength(float strength, float friction)
         motors[i]->m_strength = strength;
 }
 
+// Ragdoll destructor: frees the owned Havok objects (ragdoll, its bodies, constraint and phantom references, file container) and the
+// parameter arrays.
 // FUNCTION: 00626070 ??1RagDoll@Havok@@UAE@XZ
 RagDoll::~RagDoll()
 {

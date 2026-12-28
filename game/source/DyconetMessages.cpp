@@ -258,6 +258,7 @@ namespace Netlib
 // INSTANTIATE: #define OPTIONAL(T) template void Netlib::Bitstream::ReadOptional<T>(T&); template void Netlib::Bitstream::WriteOptional<T>(const T&); template void Netlib::Bitstream::TransferOptional<T>(T&);
 // INSTANTIATE: OPTIONAL(Netlib::PacketTime) OPTIONAL(Netlib::DyconetConnectionIndex) OPTIONAL(Netlib::UserIdentifier) OPTIONAL(Netlib::DyconetConnectionIdentifier)
 
+// Signs up all kinds of messages and changes that the game connection knows.
 // FUNCTION: 00647080 ?RegisterMessageClasses@Netlib@@YAXXZ
 void RegisterMessageClasses()
 {
@@ -288,6 +289,7 @@ void RegisterMessageClasses()
     new ClientMigrationResponse::Class("ClientMigrationResponse");
 }
 
+// Signs off all kinds of messages and changes of the game connection.
 // FUNCTION: 00647690 ?UnregisterMessageClasses@Netlib@@YAXXZ
 void UnregisterMessageClasses()
 {
@@ -368,6 +370,7 @@ void SetVoiceDestinationsMessage::Serialize(Bitstream& stream)
     }
 }
 
+// Reads or writes a change about the connection state of a machine.
 // FUNCTION: 00646a80 ?Serialize@DyconetClientTransaction@Netlib@@UAEXAAVBitstream@2@@Z
 void DyconetClientTransaction::Serialize(Bitstream& stream)
 {
@@ -395,6 +398,7 @@ void DyconetClientTransaction::Serialize(Bitstream& stream)
         stream.Transfer(m_reliability);
 }
 
+// Reads or writes a change about the machines in a session.
 // FUNCTION: 00646e20 ?Serialize@DyconetConnectionTransaction@Netlib@@UAEXAAVBitstream@2@@Z
 void DyconetConnectionTransaction::Serialize(Bitstream& stream)
 {

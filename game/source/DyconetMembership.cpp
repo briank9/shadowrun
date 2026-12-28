@@ -13,6 +13,7 @@
 
 namespace Netlib
 {
+// Picks the machine that suits best as the host for the bandwidth needed.
 // FUNCTION: 006491c0 ?PickBestAuthority@DyconetConnection@Netlib@@QAEPAVDyconetClient@2@H_N@Z
 DyconetClient* DyconetConnection::PickBestAuthority(int unknown, bool ignoresCurrent)
 {
@@ -93,6 +94,8 @@ DyconetClient* DyconetConnection::PickBestAuthority(int unknown, bool ignoresCur
 
 inline NetDuration operator-(const PacketTime& a, const PacketTime& b) { return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value); }
 
+// Uses the send and receive times of a message exchange to estimate latency and the clock difference to the other machine, and updates
+// the clock and counter rates.
 // FUNCTION: 00649b90 ?UpdateClockSkew@DyconetConnection@Netlib@@QAEXV?$bintOf@_K_K$0CA@@2@000@Z
 void DyconetConnection::UpdateClockSkew(PacketTime sent, PacketTime received, PacketTime requestSent, PacketTime requestReceived)
 {
@@ -133,6 +136,7 @@ void DyconetConnection::UpdateClockSkew(PacketTime sent, PacketTime received, Pa
 
 inline bool operator<(const NetTime& a, const NetTime& b) { return a.m_value < b.m_value; }
 
+// Frees the slot reservations of joining clients that have expired and returns how many slots are still reserved.
 // FUNCTION: 0064a020 ?FreeOldReservations@DyconetConnection@Netlib@@QAEIXZ
 unsigned DyconetConnection::FreeOldReservations()
 {
@@ -151,6 +155,7 @@ unsigned DyconetConnection::FreeOldReservations()
     return numReserved;
 }
 
+// Reserves up to 16 slots for a joining client, or enlarges an existing reservation.
 // FUNCTION: 0064a0c0 ?ReserveSlots@DyconetConnection@Netlib@@QAE_NIABVDyconetConnectionIdentifier@2@@Z
 bool DyconetConnection::ReserveSlots(unsigned numSlots, const DyconetConnectionIdentifier& client)
 {
@@ -203,6 +208,7 @@ bool DyconetConnection::ReserveSlots(unsigned numSlots, const DyconetConnectionI
     return m_hive->GetState()->GetUsers().GetSize() + numReserved <= GetMaxPlayers();
 }
 
+// Checks whether there is room for a player who wants to join, also in the reserved places.
 // FUNCTION: 0064a680 ?AuthorizeJoinRequest@DyconetConnection@Netlib@@UAE?AUJoinResult@2@PAVDyconetJoinRequestMessage@2@@Z
 JoinResult DyconetConnection::AuthorizeJoinRequest(DyconetJoinRequestMessage* message)
 {
@@ -228,6 +234,7 @@ JoinResult DyconetConnection::AuthorizeJoinRequest(DyconetJoinRequestMessage* me
     return ReserveSlots(message->GetNumSlots(), message->m_reservation) ? JoinResult::kSuccess : JoinResult::kSessionFull;
 }
 
+// Takes the clock time of the host from its answer.
 // FUNCTION: 0064a940 ?HandleTimeSyncResponse@DyconetConnection@Netlib@@QAEXAAVDyconetTimeSyncResponseMessage@2@@Z
 void DyconetConnection::HandleTimeSyncResponse(DyconetTimeSyncResponseMessage& message)
 {
@@ -235,6 +242,7 @@ void DyconetConnection::HandleTimeSyncResponse(DyconetTimeSyncResponseMessage& m
         UpdateClockSkew(message.GetTimeSent(), message.GetTimeReceived(), message.GetRequestSent(), message.GetRequestReceived());
 }
 
+// Passes two numbers of a keep-alive message on to the record of the machine that sent it, if the connection is up (state 7).
 // FUNCTION: 0064a990 ?HandleKeepAlive@DyconetConnection@Netlib@@QAEXAAVDyconetKeepAliveMessage@2@@Z
 void DyconetConnection::HandleKeepAlive(DyconetKeepAliveMessage& message)
 {
@@ -245,6 +253,7 @@ void DyconetConnection::HandleKeepAlive(DyconetKeepAliveMessage& message)
     }
 }
 
+// The host answers the wish of a player to leave and takes him out of the session.
 // FUNCTION: 0064ae20 ?HandleLeaveRequest@DyconetConnection@Netlib@@QAEXAAVDyconetLeaveRequestMessage@2@@Z
 void DyconetConnection::HandleLeaveRequest(DyconetLeaveRequestMessage& message)
 {
@@ -293,6 +302,7 @@ void DyconetConnection::HandleLeaveRequest(DyconetLeaveRequestMessage& message)
     Messenger::Get().Send(response, message.GetSender());
 }
 
+// The host handles the wish of a machine to change the shared network data, unless the host is moving.
 // FUNCTION: 0064b320 ?HandleTransactionRequest@DyconetConnection@Netlib@@QAEXAAVDyconetHiveTransactionRequestMessage@2@@Z
 void DyconetConnection::HandleTransactionRequest(DyconetHiveTransactionRequestMessage& message)
 {
@@ -310,6 +320,7 @@ void DyconetConnection::HandleTransactionRequest(DyconetHiveTransactionRequestMe
     }
 }
 
+// The host checks its own change of the shared network data and records it.
 // FUNCTION: 0064b460 ?AddLocalTransaction@DyconetConnection@Netlib@@QAEXPAVDyconetHiveTransaction@2@@Z
 void DyconetConnection::AddLocalTransaction(DyconetHiveTransaction* transaction)
 {
@@ -338,6 +349,7 @@ User* DyconetConnection::FindUserByIndex(const UserIndex& index) const
     return 0;
 }
 
+// Empties the shared network data of a session.
 // FUNCTION: 0064cdc0 ?ClearDistributedState@DyconetConnection@Netlib@@UAEXXZ
 void DyconetConnection::ClearDistributedState()
 {
@@ -361,6 +373,7 @@ void DyconetConnection::ClearDistributedState()
     }
 }
 
+// Collects the changes that describe the whole shared network data, for a machine that starts from nothing.
 // FUNCTION: 0064cf00 ?CollectFullState@DyconetConnection@Netlib@@UAEXPAV?$List@PAVTransaction@Netlib@@@2@@Z
 void DyconetConnection::CollectFullState(List<Transaction*>* transactions)
 {
@@ -386,6 +399,7 @@ void DyconetConnection::CollectFullState(List<Transaction*>* transactions)
     transactions->PushBack(DyconetConnectionTransaction::CreateBandwidthTestCandidate(state->GetTestCandidate()));
 }
 
+// Asks all machines in a session not to give up on this one for a given time.
 // FUNCTION: 0064da90 ?SendKeepAlive@DyconetConnection@Netlib@@QAEXK@Z
 void DyconetConnection::SendKeepAlive(unsigned long milliseconds)
 {
@@ -411,6 +425,7 @@ void DyconetConnection::SendKeepAlive(unsigned long milliseconds)
     m_keepAlive.m_time = milliseconds;
 }
 
+// Closes a connection and frees its network slot and shared data.
 // FUNCTION: 0064dfc0 ?Shutdown@DyconetConnection@Netlib@@UAEXXZ
 void DyconetConnection::Shutdown()
 {
@@ -434,6 +449,7 @@ void DyconetConnection::Shutdown()
     m_isAuthority = false;
 }
 
+// The host throws a machine out of the session.
 // FUNCTION: 0064e0d0 ?BootClient@DyconetConnection@Netlib@@QAEXPAVDyconetClient@2@ABUBootReason@2@@Z
 void DyconetConnection::BootClient(DyconetClient* client, const BootReason& reason)
 {
@@ -445,6 +461,7 @@ void DyconetConnection::BootClient(DyconetClient* client, const BootReason& reas
     RemoveClient(client);
 }
 
+// Handles the reply to a join request: stores ids and addresses and corrects the clock, or fails with a reason.
 // FUNCTION: 0064e270 ?HandleJoinResponse@DyconetConnection@Netlib@@QAEXAAVDyconetJoinResponseMessage@2@@Z
 void DyconetConnection::HandleJoinResponse(DyconetJoinResponseMessage& message)
 {
@@ -515,6 +532,7 @@ void DyconetConnection::HandleJoinResponse(DyconetJoinResponseMessage& message)
     Vf04();
 }
 
+// The host asks a machine to leave, or throws it out when it cannot be reached.
 // FUNCTION: 0064e850 ?RequestClientLeave@DyconetConnection@Netlib@@QAEXABVDyconetConnectionIndex@2@@Z
 void DyconetConnection::RequestClientLeave(const DyconetConnectionIndex& index)
 {
@@ -535,6 +553,7 @@ void DyconetConnection::RequestClientLeave(const DyconetConnectionIndex& index)
     }
 }
 
+// The host handles the wish of a machine to throw a player out.
 // FUNCTION: 0064ea40 ?HandleRequestBoot@DyconetConnection@Netlib@@QAEXAAVDyconetRequestBootMessage@2@@Z
 void DyconetConnection::HandleRequestBoot(DyconetRequestBootMessage& message)
 {
@@ -577,6 +596,7 @@ void DyconetConnection::HandleRequestBoot(DyconetRequestBootMessage& message)
     }
 }
 
+// Asks the host for a change of the shared network data; the host itself carries it out at once.
 // FUNCTION: 0064edf0 ?SubmitTransaction@DyconetConnection@Netlib@@QAEXPAVDyconetHiveTransaction@2@@Z
 void DyconetConnection::SubmitTransaction(DyconetHiveTransaction* transaction)
 {

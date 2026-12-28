@@ -23,6 +23,7 @@ void Condition_IsWithin::UnregisterClass()
     s_class = 0;
 }
 
+// Loads the settings of the mission script condition about objects in an area.
 // FUNCTION: 005b0d40 ?Load@Condition_IsWithin@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition_IsWithin::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -41,6 +42,7 @@ void Condition_IsWithin::Load(IO::Stream* stream, const ClassKey& key, ErrorList
     }
 }
 
+// Saves the settings of the mission script condition about objects in an area.
 // FUNCTION: 005b0e10 ?Save@Condition_IsWithin@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition_IsWithin::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -56,10 +58,12 @@ void Condition_IsWithin::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Destroys the mission script condition about objects in an area.
 // FUNCTION: 005b1360 ??1Condition_IsWithin@gaia@@UAE@XZ
 // FUNCTION: 005b14b0 ??_GCondition_IsWithin@gaia@@UAEPAXI@Z
 Condition_IsWithin::~Condition_IsWithin() {}
 
+// Creates the mission script condition about objects in an area with its standard values.
 // FUNCTION: 005b1870 ??0Condition_IsWithin@gaia@@QAE@PAVClassData@@@Z
 Condition_IsWithin::Condition_IsWithin(ClassData* classData) : Condition(classData)
 {
@@ -71,6 +75,8 @@ Condition_IsWithin::Condition_IsWithin(ClassData* classData) : Condition(classDa
     m_unknown6D = false;
 }
 
+// Switches a script condition on or off: adds it to the watching list of its trigger or removes it, and empties its own list when
+// switched on.
 // FUNCTION: 005b1920 ?SetActive@Condition_IsWithin@gaia@@UAEX_N@Z
 void Condition_IsWithin::SetActive(bool isActive)
 {
@@ -86,6 +92,7 @@ void Condition_IsWithin::SetActive(bool isActive)
         m_trigger->RemoveActiveCondition(this);
 }
 
+// Checks which of the noted objects are inside or outside an area and tells whether the condition holds.
 // FUNCTION: 005b1990 ?CheckObjects@Condition_IsWithin@gaia@@AAE_NXZ
 bool Condition_IsWithin::CheckObjects()
 {
@@ -123,6 +130,8 @@ bool Condition_IsWithin::CheckObjects()
     return result;
 }
 
+// Creates an object of its class: gets 192 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005b1bb0 ?Create@Condition_IsWithin@gaia@@SAPAXW4HandlePool@@@Z
 void* Condition_IsWithin::Create(HandlePool pool) { return new (pool) Condition_IsWithin(s_class); }
 
@@ -133,6 +142,7 @@ void Condition_IsWithin::RegisterClass()
         new Adept::ReceiverClassData(L"gaia::Condition_IsWithin", Condition::s_class, kClassGroupGaia, 4, 4, s_versions, Create, 0, 0);
 }
 
+// Notes the places of all characters that a script checks against an area.
 // FUNCTION: 005b1d50 ?NoteCharacters@Condition_IsWithin@gaia@@AAEXXZ
 void Condition_IsWithin::NoteCharacters()
 {
@@ -151,6 +161,7 @@ void Condition_IsWithin::NoteCharacters()
     }
 }
 
+// Notes the places of all players and objects that a script checks against an area, or only of the active ones.
 // FUNCTION: 005b1eb0 ?NoteObjects@Condition_IsWithin@gaia@@AAEXXZ
 void Condition_IsWithin::NoteObjects()
 {

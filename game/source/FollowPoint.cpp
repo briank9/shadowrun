@@ -32,6 +32,7 @@ void FollowPoint::UnregisterClass()
     s_class = 0;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 004a04d0 ??1FollowPoint@Anim@@UAE@XZ
 // FUNCTION: 004a08c0 ??_GFollowPoint@Anim@@UAEPAXI@Z
 FollowPoint::~FollowPoint() {}
@@ -45,6 +46,7 @@ FollowPoint::FollowPoint(ClassData* classData) : Node(classData)
     m_acceleration = Vec3::NullVector();
 }
 
+// Loads the settings of a point that follows another one from a file.
 // FUNCTION: 004a0a60 ?Load@FollowPoint@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void FollowPoint::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -67,6 +69,7 @@ void FollowPoint::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     }
 }
 
+// Saves the settings of a point that follows another one to a file.
 // FUNCTION: 004a0b40 ?Save@FollowPoint@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void FollowPoint::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -83,6 +86,7 @@ void FollowPoint::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Lets a point follow another one smoothly instead of jumping to it.
 // FUNCTION: 004a0bd0 ?Follow@FollowPoint@Anim@@QAE?AUVec3@@MABU3@M@Z
 Vec3 FollowPoint::Follow(float time, const Vec3& target, float tolerance)
 {
@@ -180,6 +184,8 @@ Vec3 FollowPoint::Follow(float time, const Vec3& target, float tolerance)
     return m_position;
 }
 
+// Creates an object of its class: gets 148 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 004a08f0 ?Create@FollowPoint@Anim@@SAPAXW4HandlePool@@@Z
 void* FollowPoint::Create(HandlePool pool) { return new (pool) FollowPoint(s_class); }
 

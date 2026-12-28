@@ -36,6 +36,7 @@ void LocalUser::OnScoresWritten()
     m_isSkillOld = true;
 }
 
+// Creates the object for a user who plays on this machine, with his properties for LIVE.
 // FUNCTION: 0063b320 ??0LocalUser@Netlib@@QAE@ABULocalUserIndex@1@ABVUserIdentifier@1@ABUUserName@1@K@Z
 LocalUser::LocalUser(const LocalUserIndex& index, const UserIdentifier& user, const UserName& name, unsigned long skillTable)
     : m_user(user), m_name(name), m_index(index), m_skillTable(skillTable)
@@ -51,6 +52,7 @@ LocalUser::LocalUser(const LocalUserIndex& index, const UserIdentifier& user, co
     m_isSkillOld = true;
 }
 
+// Destroys the object for a user who plays on this machine.
 // FUNCTION: 0063b560 ??1LocalUser@Netlib@@UAE@XZ
 // FUNCTION: 0063ba40 ??_GLocalUser@Netlib@@UAEPAXI@Z
 LocalUser::~LocalUser()
@@ -61,6 +63,7 @@ LocalUser::~LocalUser()
     NETLIB_LOG(1, "local-user", (source, "deleted %s", m_index.GetText()))
 }
 
+// Sends a changed property of a user to LIVE and checks the answer.
 // FUNCTION: 0063b6a0 ?Send@LocalUserProperty@Netlib@@QAEXABULocalUserIndex@2@@Z
 void LocalUserProperty::Send(const LocalUserIndex& user)
 {
@@ -81,6 +84,7 @@ void LocalUserProperty::Send(const LocalUserIndex& user)
     m_isSent = true;
 }
 
+// Sends a changed context of a user, such as what he is doing, to LIVE and checks the answer.
 // FUNCTION: 0063b870 ?Send@LocalUserContext@Netlib@@QAEXABULocalUserIndex@2@@Z
 void LocalUserContext::Send(const LocalUserIndex& user)
 {
@@ -101,6 +105,7 @@ void LocalUserContext::Send(const LocalUserIndex& user)
     m_isSent = true;
 }
 
+// Syncs the local user's changed properties and contexts to Live and refreshes the user's skill rating.
 // FUNCTION: 0063ba60 ?Update@LocalUser@Netlib@@QAEXXZ
 void LocalUser::Update()
 {

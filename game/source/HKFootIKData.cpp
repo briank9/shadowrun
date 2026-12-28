@@ -21,6 +21,7 @@ void HKFootIKData::UnregisterClass()
 // The copy of sinf from <math.h>:
 // INLINE: 0061ad20 _sinf
 
+// Sets up the foot IK data with its default distances, limits and gains and stores the sine of the slope limit.
 // FUNCTION: 0061ad40 ??0HKFootIKData@Havok@@QAE@PAVClassData@@@Z
 HKFootIKData::HKFootIKData(ClassData* classData) : IO::Cachable(classData)
 {
@@ -43,6 +44,8 @@ HKFootIKData::HKFootIKData(ClassData* classData) : IO::Cachable(classData)
     m_sineOfMinSlopeNormal = sinf(m_minSlopeNormal);
 }
 
+// Creates an object of its class: gets 144 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0061ae50 ?Create@HKFootIKData@Havok@@SAPAXW4HandlePool@@@Z
 void* HKFootIKData::Create(HandlePool pool) { return new (pool) HKFootIKData(s_class); }
 
@@ -52,6 +55,7 @@ void HKFootIKData::RegisterClass()
     s_class = new NodeClassData(L"Havok::HKFootIKData", IO::Cachable::s_class, kClassGroupHavok, 37, 0, s_versions, Create);
 }
 
+// Loads the foot placement (foot IK) settings from a resource stream and precomputes the sine of one of its angles.
 // FUNCTION: 0061af90 ?Load@HKFootIKData@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HKFootIKData::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -78,6 +82,7 @@ void HKFootIKData::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     }
 }
 
+// Saves the settings for placing the feet of a character on the ground (foot IK).
 // FUNCTION: 0061b0e0 ?Save@HKFootIKData@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HKFootIKData::Save(IO::Stream* stream, ErrorList* errors)
 {

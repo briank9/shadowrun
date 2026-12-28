@@ -24,6 +24,7 @@ void ShapeNote::SetFileId(const ResourceId& id)
     m_id = id;
 }
 
+// Returns the material note of a physics shape and creates it when it is missing.
 // FUNCTION: 0062df30 ?Havok_NeedShapeNote@@YAPAUShapeNote@@PAVhkShape@@@Z
 ShapeNote* Havok_NeedShapeNote(hkShape* shape)
 {
@@ -36,9 +37,11 @@ ShapeNote* Havok_NeedShapeNote(hkShape* shape)
     return note;
 }
 
+// Returns the 32-bit value at offset 8 of the given record.
 // FUNCTION: 0062dfb0 ?Havok_GetShapeNote@@YAPAUShapeNote@@PBVhkShape@@@Z
 ShapeNote* Havok_GetShapeNote(const hkShape* shape) { return (ShapeNote*)shape->GetUserData(); }
 
+// Gives out the kind of reaction to a contact from the object at offset 8 when it has one, otherwise 3.
 // FUNCTION: 0062dfe0 ?Havok_GetShapeMaterial@@YA?AUMaterialId@@PBVhkShape@@@Z
 MaterialId Havok_GetShapeMaterial(const hkShape* shape)
 {
@@ -49,6 +52,7 @@ MaterialId Havok_GetShapeMaterial(const hkShape* shape)
 }
 
 // INLINE: 0062dfc0 ??_GShapeNote@@QAEPAXI@Z
+// Frees the memory behind the pointer at offset 8 of the given object, if any, and clears the pointer first.
 // FUNCTION: 0062e010 ?Havok_FreeShapeNote@@YAXPAVhkShape@@@Z
 void Havok_FreeShapeNote(hkShape* shape)
 {
@@ -129,6 +133,7 @@ void Havok_SaveShapeNotes(IO::Stream* stream, const hkShape* shape)
         Havok_SaveShapeNotes(stream, static_cast<const hkTransformShape*>(shape)->GetChild());
 }
 
+// Loads a physics shape from a Havok file with its materials.
 // FUNCTION: 0062e360 ?Havok_LoadShapeFile@@YAPAVLoadedShape@Havok@@PAVResource@IO@@PAVErrorList@@@Z
 Havok::LoadedShape* Havok_LoadShapeFile(IO::Resource* file, ErrorList* errors)
 {
@@ -160,6 +165,7 @@ struct ShapeBuffer
 // INSTANTIATE: template ShapeBuffer* hkAllocateStack<ShapeBuffer>(int);
 // INSTANTIATE: template void hkDeallocateStack<ShapeBuffer>(ShapeBuffer*);
 
+// Finds the material at a place of a physics shape, going down through shapes made of several parts.
 // FUNCTION: 0062e530 ?Havok_GetMaterial@@YA?AUMaterialId@@PBVhkShape@@PBIH@Z
 MaterialId Havok_GetMaterial(const hkShape* shape, const unsigned* shapeKeys, int depth)
 {
@@ -204,6 +210,7 @@ MaterialId Havok_GetMaterial(const hkShape* shape, const unsigned* shapeKeys, in
     }
 }
 
+// Returns the material at a place of a physics shape.
 // FUNCTION: 0062e6d0 ?Havok_GetMaterial@@YA?AUMaterialId@@PBVhkShape@@I@Z
 MaterialId Havok_GetMaterial(const hkShape* shape, unsigned shapeKey)
 {

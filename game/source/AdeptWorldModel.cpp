@@ -20,6 +20,7 @@ void WorldModel::UnregisterClass()
     s_class = 0;
 }
 
+// Passes the object together with an argument to a function that saves its start data, and returns the result.
 // FUNCTION: 0050bdb0 ?SaveNewEntity@WorldModel@Adept@@UAEXPAVStream@IO@@@Z
 void WorldModel::SaveNewEntity(IO::Stream* stream) { World::SaveNew(stream, this); }
 
@@ -68,6 +69,8 @@ WorldModel::WorldModel(ClassData* classData) : EntityModel(classData)
     m_cell2 = g_noResource;
 }
 
+// Creates an object of its class: gets 120 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0050c070 ?Create@WorldModel@Adept@@SAPAVEntityModel@2@W4HandlePool@@@Z
 EntityModel* WorldModel::Create(HandlePool pool) { return new (pool) WorldModel(s_class); }
 

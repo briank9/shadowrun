@@ -18,6 +18,7 @@ void AnimTransitionData::UnregisterClass()
     s_class = 0;
 }
 
+// Removes the data of a transition: frames, states and marks.
 // FUNCTION: 004b20b0 ??1AnimTransitionData@Anim@@UAE@XZ
 // FUNCTION: 004b2320 ??_GAnimTransitionData@Anim@@UAEPAXI@Z
 AnimTransitionData::~AnimTransitionData() {}
@@ -58,6 +59,7 @@ void AnimTransitionData::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates the data of a transition: frames, states and marks.
 // FUNCTION: 004b2280 ?Create@AnimTransitionData@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimTransitionData::Create() { return new AnimTransitionData(s_class); }
 

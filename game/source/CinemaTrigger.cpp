@@ -22,9 +22,11 @@ void CinemaTrigger::UnregisterClass()
     s_class = 0;
 }
 
+// Creates a trigger that starts a cinema scene.
 // FUNCTION: 005b2cc0 ??0CinemaTrigger@gaia@@QAE@PAVClassData@@@Z
 CinemaTrigger::CinemaTrigger(ClassData* classData) : Trigger(classData) {}
 
+// Destroys a trigger that starts a cinema scene.
 // FUNCTION: 005b2d20 ??1CinemaTrigger@gaia@@UAE@XZ
 // FUNCTION: 005b31a0 ??_GCinemaTrigger@gaia@@UAEPAXI@Z
 CinemaTrigger::~CinemaTrigger() {}
@@ -37,9 +39,13 @@ int ComesEarlier(Action* a, Action* b)
     return 0;
 }
 
+// Creates an object of the class gaia::CinemaTrigger: gets 240 bytes and a handle, then runs the constructor with the class data;
+// returns null when there is no memory.
 // FUNCTION: 005b3170 ?Create@CinemaTrigger@gaia@@SAPAXW4HandlePool@@@Z
 void* CinemaTrigger::Create(HandlePool pool) { return new (pool) CinemaTrigger(s_class); }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 005b31d0 ?Load@CinemaTrigger@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CinemaTrigger::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -121,6 +127,7 @@ bool CinemaTrigger::Update()
 // FUNCTION: 005b4600 ?SortActions@CinemaTrigger@gaia@@QAEXXZ
 void CinemaTrigger::SortActions() { std::sort(m_actions.begin(), m_actions.end(), ComesEarlier); }
 
+// Starts a cut scene script after loading; first sorts its actions by time.
 // FUNCTION: 005b4630 ?Start@CinemaTrigger@gaia@@UAEXXZ
 void CinemaTrigger::Start()
 {

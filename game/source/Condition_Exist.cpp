@@ -25,10 +25,12 @@ Condition_Exist::Condition_Exist(ClassData* classData) : Condition(classData)
     m_shouldExist = true;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 005ac220 ??1Condition_Exist@gaia@@UAE@XZ
 // FUNCTION: 005ac2b0 ??_GCondition_Exist@gaia@@UAEPAXI@Z
 Condition_Exist::~Condition_Exist() {}
 
+// Creates a new mission script condition about whether something is there.
 // FUNCTION: 005ac270 ?Create@Condition_Exist@gaia@@SAPAXW4HandlePool@@@Z
 void* Condition_Exist::Create(HandlePool pool) { return new (pool) Condition_Exist(s_class); }
 
@@ -39,6 +41,7 @@ void Condition_Exist::RegisterClass()
         new Adept::ReceiverClassData(L"gaia::Condition_Exist", Condition::s_class, kClassGroupGaia, 92, 3, s_versions, Create, 0, 0);
 }
 
+// Loads the settings of the mission script condition about whether something is there.
 // FUNCTION: 005ac3e0 ?Load@Condition_Exist@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Condition_Exist::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -52,6 +55,7 @@ void Condition_Exist::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     }
 }
 
+// Saves the settings of the mission script condition about whether something is there.
 // FUNCTION: 005ac460 ?Save@Condition_Exist@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Condition_Exist::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -63,6 +67,7 @@ void Condition_Exist::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Mission script condition: tells whether an object or one of a group is there and alive, or that none is.
 // FUNCTION: 005ac4a0 ?Update@Condition_Exist@gaia@@UAE_NXZ
 bool Condition_Exist::Update()
 {

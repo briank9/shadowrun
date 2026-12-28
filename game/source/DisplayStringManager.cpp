@@ -14,6 +14,7 @@ NodeClassData* DisplayStringManager::s_class;
 
 static const unsigned short s_versions[] = { 0 };                      // 0x00f1eb34
 
+// Lets the manager of displayed texts free its texts, destroys it and clears the pointer to it.
 // FUNCTION: 004cbf00 ?UnregisterClass@DisplayStringManager@Adept@@SAXXZ
 void DisplayStringManager::UnregisterClass()
 {
@@ -23,6 +24,8 @@ void DisplayStringManager::UnregisterClass()
     s_class = 0;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 004cc2b0 ?Load@DisplayStringManager@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void DisplayStringManager::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -32,6 +35,7 @@ void DisplayStringManager::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
 // FUNCTION: 004cc2e0 ?Save@DisplayStringManager@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DisplayStringManager::Save(IO::Stream* stream, ErrorList* errors) { Node::Save(stream, errors); }
 
+// Lets go of a displayed text and removes its text table from memory when nobody uses it any more.
 // FUNCTION: 004ccbe0 ?Unload@DisplayStringManager@Adept@@QAEXPAVDisplayString@@@Z
 void DisplayStringManager::Unload(DisplayString* text)
 {
@@ -53,6 +57,7 @@ void DisplayStringManager::Unload(DisplayString* text)
     }
 }
 
+// Destroys the manager of displayed texts with all its text tables.
 // FUNCTION: 004cd080 ??1DisplayStringManager@Adept@@UAE@XZ
 // FUNCTION: 004cd2b0 ??_GDisplayStringManager@Adept@@UAEPAXI@Z
 DisplayStringManager::~DisplayStringManager() {}
@@ -60,9 +65,12 @@ DisplayStringManager::~DisplayStringManager() {}
 // FUNCTION: 004cd220 ??0DisplayStringManager@Adept@@QAE@PAVClassData@@@Z
 DisplayStringManager::DisplayStringManager(ClassData* classData) : Node(classData), m_isOn(false) {}
 
+// Creates an object of the class Adept::DisplayStringManager: gets 28 bytes and a handle, then runs the constructor with the class
+// data; returns null when there is no memory.
 // FUNCTION: 004cd490 ?Create@DisplayStringManager@Adept@@SAPAXW4HandlePool@@@Z
 void* DisplayStringManager::Create(HandlePool pool) { return new (pool) DisplayStringManager(s_class); }
 
+// Registers the manager of displayed texts as a class and creates it.
 // FUNCTION: 004cd530 ?RegisterClass@DisplayStringManager@Adept@@SAXXZ
 void DisplayStringManager::RegisterClass()
 {
@@ -71,6 +79,8 @@ void DisplayStringManager::RegisterClass()
     g_displayStringManager = manager;
 }
 
+// Looks up a numbered parameter of a data file by the file's 64-bit id and writes the value to the output. Loads the file and adds it
+// to the set's map the first time; stores 0 if the id or the parameter number is empty, and does nothing if the set is switched off.
 // FUNCTION: 004cd660 ?Load@DisplayStringManager@Adept@@QAEXUResourceId@@HPAVDisplayString@@@Z
 void DisplayStringManager::Load(ResourceId id, int number, DisplayString* text)
 {
@@ -95,6 +105,7 @@ void DisplayStringManager::Load(ResourceId id, int number, DisplayString* text)
     }
 }
 
+// Looks up a displayed text by its text table and number in the present language.
 // FUNCTION: 004cd7e0 ?Load@DisplayStringManager@Adept@@QAEXABV?$Array@UResourceId@@@@HPAVDisplayString@@@Z
 void DisplayStringManager::Load(const Array<ResourceId>& table, int number, DisplayString* text)
 {

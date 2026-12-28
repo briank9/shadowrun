@@ -11,12 +11,14 @@ extern const hkClass hkGroupFilterClass;                               // 0x0195
 // FUNCTION: 00e907a0 ??__ECollisionFilterClass@@YAXXZ
 extern const hkClass CollisionFilterClass("CollisionFilter", &hkGroupFilterClass, sizeof(CollisionFilter), 0, 0, 0, 0, 0, 0, 0);   // 0x01279f58
 
+// Tells whether two bodies may collide, by their layers and the groups they belong to.
 // FUNCTION: 00617990 ?IsCollisionEnabled@CollisionFilter@@UBE?AVhkBool@@ABUhkCollidable@@0@Z
 hkBool CollisionFilter::IsCollisionEnabled(const hkCollidable& a, const hkCollidable& b) const
 {
     return IsCollisionEnabled(a.GetCollisionFilterInfo(), b.GetCollisionFilterInfo());
 }
 
+// Tells whether a ray may hit one part of a compound shape, by their collision filters.
 // FUNCTION: 00617a20 ?IsCollisionEnabled@CollisionFilter@@UBE?AVhkBool@@ABUhkShapeRayCastInput@@ABVhkShape@@ABVhkShapeContainer@@I@Z
 hkBool CollisionFilter::IsCollisionEnabled(const hkShapeRayCastInput& ray, const hkShape&, const hkShapeContainer& container,
                                            unsigned key) const
@@ -24,6 +26,7 @@ hkBool CollisionFilter::IsCollisionEnabled(const hkShapeRayCastInput& ray, const
     return IsCollisionEnabled(ray.m_filterInfo, container.GetCollisionFilterInfo(key));
 }
 
+// Tells whether a ray may hit a body, by their collision filters.
 // FUNCTION: 00617ab0 ?IsCollisionEnabled@CollisionFilter@@UBE?AVhkBool@@ABUhkWorldRayCastInput@@ABUhkCollidable@@@Z
 hkBool CollisionFilter::IsCollisionEnabled(const hkWorldRayCastInput& ray, const hkCollidable& collidable) const
 {
@@ -70,6 +73,7 @@ done:
     return IsCollisionEnabled(infoA, infoB);
 }
 
+// Runs the constructor of hkShapeCollectionFilter on a loaded object, unless it is null; sets the vtable again after loading.
 // FUNCTION: 00617f90 ?FinishCollisionFilter@@YAXPAX@Z
 static void FinishCollisionFilter(void* object)
 {
@@ -78,9 +82,11 @@ static void FinishCollisionFilter(void* object)
     new (object) CollisionFilter(flag);
 }
 
+// Calls virtual function 0 of the given object with zero, which destroys it without freeing its memory.
 // FUNCTION: 00617710 ?CleanUpCollisionFilter@@YAXPAX@Z
 static void CleanUpCollisionFilter(void* object) { static_cast<CollisionFilter*>(object)->~CollisionFilter(); }
 
+// Creates an object of the class hkShapeCollectionFilter on the stack and drops it again, so that the linker keeps its vtable.
 // FUNCTION: 00617fb0 ?GetCollisionFilterVtable@@YAPBXXZ
 static const void* GetCollisionFilterVtable()
 {

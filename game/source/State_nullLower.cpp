@@ -17,6 +17,7 @@ void State_nullLower::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the empty AI state for the lower half of the body.
 // FUNCTION: 00599d50 ??0State_nullLower@gaia@@QAE@PAVClassData@@@Z
 State_nullLower::State_nullLower(ClassData* classData) : State(classData)
 {
@@ -25,13 +26,17 @@ State_nullLower::State_nullLower(ClassData* classData) : State(classData)
     m_unknown2C = 0.0f;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 00599d80 ??1State_nullLower@gaia@@UAE@XZ
 // FUNCTION: 00599e00 ??_GState_nullLower@gaia@@UAEPAXI@Z
 State_nullLower::~State_nullLower() {}
 
+// Creates the empty state for the movement of a character, in which it does nothing.
 // FUNCTION: 00599db0 ?Create@State_nullLower@gaia@@SAPAXW4HandlePool@@@Z
 void* State_nullLower::Create(HandlePool pool) { return new (pool) State_nullLower(s_class); }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 00599e30 ?Load@State_nullLower@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void State_nullLower::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

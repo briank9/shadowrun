@@ -21,6 +21,7 @@ void Offset::UnregisterClass()
 // FUNCTION: 006e8a40 ??0Offset@PixelStorm@@QAE@PAVClassData@@@Z
 Offset::Offset(ClassData* classData) : Physics(classData), m_distance(0) { m_particleSize = kLargeParticle; }
 
+// Destroys the physics that moves particles away from their start, with its curves.
 // FUNCTION: 006e8a70 ??1Offset@PixelStorm@@UAE@XZ
 // FUNCTION: 006e8b10 ??_GOffset@PixelStorm@@UAEPAXI@Z
 Offset::~Offset()
@@ -28,9 +29,11 @@ Offset::~Offset()
     m_distance->Release();
 }
 
+// Creates empty settings of a shift of particles away from their path, by class number.
 // FUNCTION: 006e8ad0 ?Create@Offset@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Offset::Create(HandlePool pool) { return new (pool) Offset(s_class); }
 
+// Loads the settings of a shift of particles away from their path.
 // FUNCTION: 006e8b40 ?Load@Offset@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Offset::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -49,6 +52,7 @@ void Offset::Save(IO::Stream* stream, ErrorList* errors)
         m_distance->SaveWithLength(stream, errors);
 }
 
+// Moves a particle along its direction as far as its curve says, seen from its start point.
 // FUNCTION: 006e8bc0 ?MoveParticle@Offset@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Offset::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                           float timeStep, const Vec3* target)

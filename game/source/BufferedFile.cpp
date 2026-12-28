@@ -11,6 +11,7 @@ static char s_bufferedLine[2049];                                              /
 
 namespace IO
 {
+// Creates a file object that reads through a buffer.
 // FUNCTION: 004973d0 ??0BufferedFile@IO@@QAE@XZ
 BufferedFile::BufferedFile()
 {
@@ -39,6 +40,7 @@ bool BufferedFile::ReadCharacter(char* character)
     return false;
 }
 
+// Writes what is still in the buffer to the file and closes the file.
 // FUNCTION: 00497470 ?Close@BufferedFile@IO@@UAEXXZ
 void BufferedFile::Close()
 {
@@ -223,6 +225,7 @@ bool BufferedFile::ReadLine(wchar_t** line, unsigned maxLength, bool isWide)
     return false;
 }
 
+// Opens a file for buffered reading or writing, with a buffer of the given size.
 // FUNCTION: 00497910 ??0BufferedFile@IO@@QAE@ABVSharedWString@@KKKKHH@Z
 BufferedFile::BufferedFile(const SharedWString& path, unsigned long access, unsigned long share, unsigned long creation,
                            unsigned long attributes, int isExclusive, int bufferSize)
@@ -231,6 +234,7 @@ BufferedFile::BufferedFile(const SharedWString& path, unsigned long access, unsi
     CreateBuffer(bufferSize);
 }
 
+// Closes a buffered file and destroys the object.
 // FUNCTION: 00497990 ??1BufferedFile@IO@@UAE@XZ
 // FUNCTION: 00497a70 ??_GBufferedFile@IO@@UAEPAXI@Z
 BufferedFile::~BufferedFile()

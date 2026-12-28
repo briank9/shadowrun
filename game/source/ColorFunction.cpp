@@ -19,6 +19,7 @@ void ColorFunction::UnregisterClass()
     s_class = 0;
 }
 
+// Creates an empty colour that changes over time.
 // FUNCTION: 006eb7c0 ??0ColorFunction@PixelStorm@@QAE@PAVClassData@@@Z
 ColorFunction::ColorFunction(ClassData* classData)
     : Pixy(classData), m_width(0), m_height(0), m_start(-1), m_useTable(0), m_table(0), m_tableCopy(0), m_red(0), m_green(0), m_blue(0),
@@ -26,6 +27,7 @@ ColorFunction::ColorFunction(ClassData* classData)
 {
 }
 
+// Returns the curve of one part of a colour that changes over time: red, green, blue or opacity.
 // FUNCTION: 006eb800 ?GetChannel@ColorFunction@PixelStorm@@QBEPAVFunction@2@H@Z
 Function* ColorFunction::GetChannel(int channel) const
 {
@@ -42,9 +44,11 @@ Function* ColorFunction::GetChannel(int channel) const
     }
 }
 
+// Creates an empty colour that changes over time, by class number.
 // FUNCTION: 006eb850 ?Create@ColorFunction@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* ColorFunction::Create() { return new ColorFunction(s_class); }
 
+// Destroys a colour that changes over time, with its four curves and its table.
 // FUNCTION: 006eb910 ??1ColorFunction@PixelStorm@@UAE@XZ
 // FUNCTION: 006ebc20 ??_GColorFunction@PixelStorm@@UAEPAXI@Z
 ColorFunction::~ColorFunction()
@@ -58,6 +62,7 @@ ColorFunction::~ColorFunction()
     m_tableCopy = 0;
 }
 
+// Works out a colour that changes over time at a given moment, from its four curves or from a prepared table.
 // FUNCTION: 006eb9b0 ?Evaluate@ColorFunction@PixelStorm@@QBE?AUColor@@PBM@Z
 Color ColorFunction::Evaluate(const float* values) const
 {
@@ -91,6 +96,7 @@ void ColorFunction::RegisterClass()
     s_class = new PixyClassData(L"PixelStorm::ColorFunction", Pixy::s_class, kClassGroupPixelStorm, 94, 3, s_versions, Create);
 }
 
+// Loads a colour that changes over time: four curves and a prepared table of colours.
 // FUNCTION: 006ebc50 ?Load@ColorFunction@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void ColorFunction::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -137,6 +143,7 @@ void ColorFunction::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Works out a single part of a colour that changes over time and leaves the other parts at zero.
 // FUNCTION: 006ebea0 ?EvaluateChannel@ColorFunction@PixelStorm@@QBE?AUColor@@PBMI@Z
 Color ColorFunction::EvaluateChannel(const float* values, unsigned channel) const
 {

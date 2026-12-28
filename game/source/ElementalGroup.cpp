@@ -22,9 +22,11 @@ void Group::UnregisterClass()
     s_class = 0;
 }
 
+// Destroys a group of scene objects and lets go of all its members.
 // FUNCTION: 00570570 ??1Group@Elemental@@UAE@XZ
 Group::~Group() { m_children.ReleaseAll(); }
 
+// Loads a group of placed objects and adds every part to the group.
 // FUNCTION: 00570620 ?Load@Group@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Group::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -43,6 +45,7 @@ void Group::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Takes an object out of the list of a group and clears its pointer to the group.
 // FUNCTION: 005706e0 ?RemoveChild@Group@Elemental@@UAEXPAVChild@2@@Z
 void Group::RemoveChild(Child* child)
 {
@@ -50,6 +53,7 @@ void Group::RemoveChild(Child* child)
     child->ClearParent();
 }
 
+// Saves a group of placed objects with all of its parts.
 // FUNCTION: 00570700 ?Save@Group@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Group::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -68,6 +72,7 @@ void Group::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Updates the place of a group and, when asked to, the places of all its parts.
 // FUNCTION: 005707a0 ?UpdatePlaces@Group@Elemental@@UAEXI@Z
 void Group::UpdatePlaces(unsigned what)
 {
@@ -88,6 +93,7 @@ void Group::UpdatePlaces(unsigned what)
     }
 }
 
+// Lets all parts of a group add themselves to the drawing of a frame.
 // FUNCTION: 00570830 ?Draw@Group@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@H@Z
 void Group::Draw(Snapshot* snapshot, ParameterScope* scope, int)
 {
@@ -102,9 +108,12 @@ void Group::Draw(Snapshot* snapshot, ParameterScope* scope, int)
 // FUNCTION: 00570a60 ??0Group@Elemental@@QAE@PAVClassData@@@Z
 Group::Group(ClassData* classData) : Child(classData) {}
 
+// Creates an object of its class: gets 352 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 00570ae0 ?Create@Group@Elemental@@SAPAXW4HandlePool@@@Z
 void* Group::Create(HandlePool pool) { return new (pool) Group(s_class); }
 
+// Adds an object to a group and lets it know the group.
 // FUNCTION: 00570b10 ?AddChild@Group@Elemental@@UAEXPAVChild@2@@Z
 void Group::AddChild(Child* child)
 {

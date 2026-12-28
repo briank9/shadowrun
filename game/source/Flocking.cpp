@@ -21,6 +21,7 @@ void Flocking::UnregisterClass()
     s_class = 0;
 }
 
+// Loads the settings of a force that lets particles move like a swarm.
 // FUNCTION: 006e7170 ?Load@Flocking@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Flocking::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -46,6 +47,7 @@ void Flocking::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Saves the settings of a force that lets particles move like a swarm.
 // FUNCTION: 006e72e0 ?Save@Flocking@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Flocking::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -73,6 +75,7 @@ void Flocking::Save(IO::Stream* stream, ErrorList* errors)
 // FUNCTION: 006e7430 ??0Flocking@PixelStorm@@QAE@PAVClassData@@@Z
 Flocking::Flocking(ClassData* classData) : Physics(classData) { m_numCalls = 0; }
 
+// Destroys the settings of a force that lets particles move like a swarm.
 // FUNCTION: 006e7460 ??1Flocking@PixelStorm@@UAE@XZ
 // FUNCTION: 006e7770 ??_GFlocking@PixelStorm@@UAEPAXI@Z
 Flocking::~Flocking()
@@ -95,6 +98,7 @@ Flocking::~Flocking()
     m_group.m_outerRadius->Release();
 }
 
+// Creates the physics for particles that move as a swarm (0xb0 bytes) in the given memory pool.
 // FUNCTION: 006e7720 ?Create@Flocking@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Flocking::Create(HandlePool pool) { return new (pool) Flocking(s_class); }
 
@@ -181,6 +185,7 @@ static __forceinline void Interact(Particle* other, const FlockVector& position,
     other->m_velocity.z += acceleration.z * timeStep;
 }
 
+// Moves flocking particles: they repel and attract their neighbours, then steer to a target and join its group.
 // FUNCTION: 006e77a0 ?MoveParticle@Flocking@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Flocking::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                             float timeStep, const Vec3* target)

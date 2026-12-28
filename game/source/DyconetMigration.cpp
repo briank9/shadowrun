@@ -31,6 +31,7 @@ __forceinline bool HaveAllAnswered(DyconetHiveState::ClientMap& clients)
     return true;
 }
 
+// Notes the wish to make another machine the host.
 // FUNCTION: 0064d140 ?RequestMigration@DyconetConnection@Netlib@@QAEXABVDyconetConnectionIdentifier@2@@Z
 void DyconetConnection::RequestMigration(const DyconetConnectionIdentifier& target)
 {
@@ -39,6 +40,7 @@ void DyconetConnection::RequestMigration(const DyconetConnectionIdentifier& targ
     NETLIB_LOG(1, "migration", (source, "%s: migration to %s requested", GetName(), m_migrationTarget.GetText()))
 }
 
+// Starts the move to a new host, or gives up when that machine is gone.
 // FUNCTION: 0064d270 ?BeginMigration@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::BeginMigration()
 {
@@ -56,6 +58,7 @@ void DyconetConnection::BeginMigration()
     }
 }
 
+// Breaks the move to a new host off and lets the shared game state flow again.
 // FUNCTION: 0064d490 ?StopMigration@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::StopMigration()
 {
@@ -73,6 +76,7 @@ void DyconetConnection::StopMigration()
     NETLIB_LOG(1, "migration", (source, "%s: migration stopping, waiting for client replication to start", GetName()))
 }
 
+// Notes that the move to a new host runs and waits for the news of the new host.
 // FUNCTION: 0064d5d0 ?WaitForChangeAuthority@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::WaitForChangeAuthority()
 {
@@ -80,6 +84,7 @@ void DyconetConnection::WaitForChangeAuthority()
     NETLIB_LOG(1, "migration", (source, "%s: migration in progress, waiting for change authority message", GetName()))
 }
 
+// Notes that the move to a new host is finished.
 // FUNCTION: 0064d6c0 ?FinishMigration@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::FinishMigration()
 {
@@ -87,6 +92,7 @@ void DyconetConnection::FinishMigration()
     NETLIB_LOG(1, "migration", (source, "%s: migration finished", GetName()))
 }
 
+// Reacts to the answer of the machine that shall become the host.
 // FUNCTION: 0064d7b0 ?HandleTransferAuthorityResponse@DyconetConnection@Netlib@@QAEXAAVTransferAuthorityResponseMessage@2@@Z
 void DyconetConnection::HandleTransferAuthorityResponse(TransferAuthorityResponseMessage& message)
 {
@@ -115,6 +121,8 @@ void DyconetConnection::HandleTransferAuthorityResponse(TransferAuthorityRespons
     NETLIB_LOG(2, "migration", (source, "%s: received a transfer authority response message but we are not in the process of migration", GetName()))
 }
 
+// Takes over as the host during host migration: swaps the authority's identity, removes the old host, boots clients that failed to
+// migrate and waits for replication to finish.
 // FUNCTION: 0064f0b0 ?OnBecomeAuthority@DyconetConnection@Netlib@@UAEXXZ
 void DyconetConnection::OnBecomeAuthority()
 {
@@ -167,6 +175,8 @@ void DyconetConnection::StartRequestedMigration()
     BeginMigration();
 }
 
+// Steps a network session through moving its authority to another client: checks connectivity, stops replication, hands over, and
+// restarts.
 // FUNCTION: 006501c0 ?UpdateMigration@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::UpdateMigration()
 {

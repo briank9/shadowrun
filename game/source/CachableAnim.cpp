@@ -32,6 +32,7 @@ void CachableAnim::UnregisterClass()
     s_class = 0;
 }
 
+// Loads one animation clip: its length, its number of frames and the data of its tracks.
 // FUNCTION: 004bbad0 ?LoadClip@CachableAnim@FasaAnim@@AAEXPAUClip@2@PAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CachableAnim::LoadClip(Clip* clip, IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -84,6 +85,7 @@ void CachableAnim::LoadClip(Clip* clip, IO::Stream* stream, const ClassKey& key,
     stream->Skip(clip->m_dataSize);
 }
 
+// Loads an animation, which can hold up to two clips, from a file.
 // FUNCTION: 004bc4d0 ?Load@CachableAnim@FasaAnim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CachableAnim::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -104,6 +106,7 @@ void CachableAnim::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     }
 }
 
+// Saves an animation, which can hold up to two clips, to a file.
 // FUNCTION: 004bc630 ?Save@CachableAnim@FasaAnim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void CachableAnim::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -128,9 +131,12 @@ CachableAnim::~CachableAnim()
     delete m_resource;
 }
 
+// Creates an empty animation with room for two clips.
 // FUNCTION: 004bc7c0 ??0CachableAnim@FasaAnim@@QAE@PAVClassData@@@Z
 CachableAnim::CachableAnim(ClassData* classData) : IO::Cachable(classData), m_resource(0) {}
 
+// Creates an object of its class: gets 480 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 004bc880 ?Create@CachableAnim@FasaAnim@@SAPAXW4HandlePool@@@Z
 void* CachableAnim::Create(HandlePool pool) { return new (pool) CachableAnim(s_class); }
 

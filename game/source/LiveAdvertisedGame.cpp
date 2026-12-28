@@ -11,6 +11,7 @@ namespace Netlib
 {
 extern PortNumber g_trunkPort;                                         // 0x010f55fc
 
+// Finds a number by its id among the properties of a search result.
 // FUNCTION: 00653430 ?FindNumber@LiveAdvertisedGame@Netlib@@QAE_NABULiveSearchResult@@KPAK@Z
 bool LiveAdvertisedGame::FindNumber(const LiveSearchResult& result, unsigned long id, unsigned long* value)
 {
@@ -28,6 +29,7 @@ bool LiveAdvertisedGame::FindNumber(const LiveSearchResult& result, unsigned lon
     return isFound;
 }
 
+// Finds the value of a search result with a given key and the type 4; returns false if there is none.
 // FUNCTION: 00653480 ?FindText@LiveAdvertisedGame@Netlib@@QAE_NABULiveSearchResult@@KPAPB_W@Z
 bool LiveAdvertisedGame::FindText(const LiveSearchResult& result, unsigned long id, const wchar_t** value)
 {
@@ -45,6 +47,7 @@ bool LiveAdvertisedGame::FindText(const LiveSearchResult& result, unsigned long 
     return isFound;
 }
 
+// Takes over speed and delay of the connection to a found match.
 // FUNCTION: 00653520 ?OnQosResult@LiveAdvertisedGame@Netlib@@UAEXPBULiveHostQuality@@@Z
 void LiveAdvertisedGame::OnQosResult(const LiveHostQuality* quality)
 {
@@ -59,6 +62,7 @@ void LiveAdvertisedGame::OnQosResult(const LiveHostQuality* quality)
     }
 }
 
+// Takes name and numbers of places of a found match from the search result.
 // FUNCTION: 00654410 ?ReadSearchResult@LiveAdvertisedGame@Netlib@@UAEXABULiveSearchResult@@@Z
 void LiveAdvertisedGame::ReadSearchResult(const LiveSearchResult& result)
 {
@@ -85,6 +89,7 @@ bool LiveAdvertisedGame::IsUnjoinable()
     return !(m_state == 1 && (m_kind.m_value == AdvertisedGameKind::kUnknown0 || m_kind.m_value == AdvertisedGameKind::kUnknown1));
 }
 
+// Adds the name of a friend to the end of the search list, unless the same name is already in it.
 // FUNCTION: 006560c0 ?AddFriend@LiveAdvertisedGame@Netlib@@QAEXUFriendName@2@@Z
 void LiveAdvertisedGame::AddFriend(FriendName name)
 {

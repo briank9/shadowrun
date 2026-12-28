@@ -52,9 +52,11 @@ static ReceiverClassData::MessageEntry s_messages[] =                  // 0x010f
     { 30, "justClearedBody", (ReceiverClassData::MessageHandler)&AICoreObject::OnJustClearedBody },
 };
 
+// Constructor: runs the constructor of the base class with the given value, sets the vtable and returns the object.
 // FUNCTION: 0050af70 ??0AICoreObject@Adept@@QAE@PAVClassData@@@Z
 AICoreObject::AICoreObject(ClassData* classData) : Receiver(classData) {}
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 0050af90 ??1AICoreObject@Adept@@UAE@XZ
 // FUNCTION: 0050b4a0 ??_GAICoreObject@Adept@@UAEPAXI@Z
 AICoreObject::~AICoreObject() {}
@@ -77,6 +79,7 @@ void AICoreObject::FinishStep() {}
 // FUNCTION: 0050aff0 ?Vf34@AICoreObject@Adept@@UAEXXZ
 void AICoreObject::Vf34() {}
 
+// Frees nine global records of registered classes and deletes one global object when the game ends.
 // FUNCTION: 0050b3d0 ?UnregisterClass@AICoreObject@Adept@@SAXXZ
 void AICoreObject::UnregisterClass()
 {
@@ -93,6 +96,8 @@ void AICoreObject::UnregisterClass()
     s_class = 0;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 0050b4d0 ?Load@AICoreObject@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AICoreObject::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

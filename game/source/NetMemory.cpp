@@ -17,12 +17,14 @@ void MemoryCopy(void* to, const void* from, unsigned size)
     memmove(to, from, size);
 }
 
+// Fills memory with one value; only passes on the call (memset).
 // FUNCTION: 00636b80 ?MemorySet@Netlib@@YAXPAXEI@Z
 void MemorySet(void* block, unsigned char value, unsigned size)
 {
     memset(block, value, size);
 }
 
+// Compares two blocks of n bytes; returns 0 if they are equal.
 // FUNCTION: 00636b90 ?MemoryCompare@Netlib@@YAHPBX0I@Z
 int MemoryCompare(const void* first, const void* second, unsigned size)
 {

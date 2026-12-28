@@ -17,6 +17,7 @@ __declspec(dllimport) int __stdcall CryptGenRandom(void* provider, unsigned long
 
 namespace Netlib
 {
+// Opens the random number source of Windows and remembers it as the one of the network library (0x153df08).
 // FUNCTION: 0065e900 ??0Random@Netlib@@QAE@XZ
 Random::Random()
 {
@@ -25,6 +26,7 @@ Random::Random()
     s_instance = this;
 }
 
+// Closes the random number source of Windows and clears the global pointer 0x153df08 to it.
 // FUNCTION: 0065e920 ??1Random@Netlib@@QAE@XZ
 Random::~Random()
 {
@@ -32,6 +34,7 @@ Random::~Random()
     s_instance = 0;
 }
 
+// Fills memory with random bytes from the random number source of Windows.
 // FUNCTION: 0065e940 ?GetBytes@Random@Netlib@@QAEXHPAX@Z
 void Random::GetBytes(int size, void* data)
 {

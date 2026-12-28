@@ -26,9 +26,11 @@ void Atom::RegisterClass()
     s_class = new NodeClassData(L"Elemental::Atom", IO::Cachable::s_class, kClassGroupElemental, 8, 1, s_versions, 0);
 }
 
+// Runs a function of the object with one argument and returns the object, as an assignment operator or a constructor does.
 // FUNCTION: 00577950 ??0Atom@Elemental@@QAE@PAVClassData@@@Z
 Atom::Atom(ClassData* classData) : IO::Cachable(classData) {}
 
+// Loads the common part of everything that can be drawn.
 // FUNCTION: 00577970 ?Load@Atom@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Atom::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

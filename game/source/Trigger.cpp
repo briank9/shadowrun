@@ -28,6 +28,7 @@ void Trigger::UnregisterClass()
     s_class = 0;
 }
 
+// Puts a trigger of a mission script back to its start and switches it on when it is meant to be on from the beginning.
 // FUNCTION: 005b46a0 ?Vf34@Trigger@gaia@@UAEXXZ
 void Trigger::Vf34()
 {
@@ -57,6 +58,7 @@ Adept::Receiver* Trigger::GetFirstCause()
     return 0;
 }
 
+// Destroys a list of triggers and lets go of all its members.
 // FUNCTION: 005b4b90 ??1TriggerList@gaia@@UAE@XZ
 // FUNCTION: 005b5070 ??_GTriggerList@gaia@@UAEPAXI@Z
 TriggerList::~TriggerList() { m_triggers.ReleaseAll(); }
@@ -114,6 +116,7 @@ SharedWString MakeIdentifier(const SharedWString& text)
     return name;
 }
 
+// Removes a condition from the list of watching conditions of a trigger.
 // FUNCTION: 005b5440 ?RemoveActiveCondition@Trigger@gaia@@UAEXPAVCondition@2@@Z
 void Trigger::RemoveActiveCondition(Condition* condition)
 {
@@ -157,6 +160,7 @@ void Trigger::RemoveAction(Action* action)
     }
 }
 
+// Switches a trigger off and puts all its conditions and actions back to their start.
 // FUNCTION: 005b5580 ?Shutdown@Trigger@gaia@@UAEXXZ
 void Trigger::Shutdown()
 {
@@ -168,6 +172,7 @@ void Trigger::Shutdown()
         (*i)->Shutdown();
 }
 
+// Lets all conditions and actions of a trigger handle their messages.
 // FUNCTION: 005b55e0 ?HandleMessages@Trigger@gaia@@UAEXXZ
 void Trigger::HandleMessages()
 {
@@ -177,6 +182,7 @@ void Trigger::HandleMessages()
         (*i)->HandleMessages();
 }
 
+// Prepares a step of a trigger: when it is on, all its conditions and actions prepare themselves.
 // FUNCTION: 005b5640 ?PrepareStep@Trigger@gaia@@UAEXXZ
 void Trigger::PrepareStep()
 {
@@ -190,6 +196,7 @@ void Trigger::PrepareStep()
     }
 }
 
+// Switches a trigger on or off with all its conditions and actions.
 // FUNCTION: 005b56a0 ?SetActive@Trigger@gaia@@UAEX_N@Z
 void Trigger::SetActive(bool isActive)
 {
@@ -216,6 +223,7 @@ void Trigger::SetActive(bool isActive)
     m_nextTime = g_gameClock->GetExactTime();
 }
 
+// Saves a trigger with its conditions and actions.
 // FUNCTION: 005b59a0 ?Save@Trigger@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Trigger::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -270,6 +278,7 @@ void Trigger::Save(IO::Stream* stream, ErrorList* errors)
         IO::WriteValue(stream, GetActionIndex(*i));
 }
 
+// Finishes a step of a trigger: lets its running actions and its conditions finish.
 // FUNCTION: 005b5d70 ?FinishStep@Trigger@gaia@@UAEXXZ
 void Trigger::FinishStep()
 {
@@ -303,9 +312,11 @@ void TriggerList::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Adds an object to the ones that have set a trigger off.
 // FUNCTION: 005b6420 ?AddCause@Trigger@gaia@@QAEXPBVReceiver@Adept@@@Z
 void Trigger::AddCause(const Adept::Receiver* object) { m_causes += object; }
 
+// Collects the objects that have set a trigger off.
 // FUNCTION: 005b6470 ?CollectCauses@Trigger@gaia@@QAEXAAV?$ObjectList@VEntity@Adept@@@@@Z
 void Trigger::CollectCauses(ObjectList<Adept::Entity>& objects)
 {
@@ -317,6 +328,7 @@ void Trigger::CollectCauses(ObjectList<Adept::Entity>& objects)
     }
 }
 
+// Collects the characters that have set a trigger off; for a player his character is taken.
 // FUNCTION: 005b6510 ?CollectCauseCharacters@Trigger@gaia@@QAEXAAV?$ObjectList@VAI@gaia@@@@@Z
 void Trigger::CollectCauseCharacters(ObjectList<AI>& characters)
 {
@@ -360,6 +372,7 @@ void TriggerList::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     }
 }
 
+// Looks up the objects of a trigger by their names and notes them.
 // FUNCTION: 005b6a10 ?ResolveCauses@Trigger@gaia@@IAEXXZ
 void Trigger::ResolveCauses()
 {
@@ -372,6 +385,7 @@ void Trigger::ResolveCauses()
     }
 }
 
+// Lets a trigger and all its conditions and actions look up their objects by name.
 // FUNCTION: 005b6aa0 ?ResolveNames@Trigger@gaia@@UAEXXZ
 void Trigger::ResolveNames()
 {
@@ -382,6 +396,7 @@ void Trigger::ResolveNames()
         (*i)->ResolveNames();
 }
 
+// Starts a trigger after loading: looks up its objects and switches it on or off as set.
 // FUNCTION: 005b6b00 ?Start@Trigger@gaia@@UAEXXZ
 void Trigger::Start()
 {
@@ -390,6 +405,7 @@ void Trigger::Start()
     SetActive(m_isActive);
 }
 
+// Enters a condition in the active ones of a trigger, which are checked in every step.
 // FUNCTION: 005b6b20 ?AddActiveCondition@Trigger@gaia@@UAEXPAVCondition@2@@Z
 void Trigger::AddActiveCondition(Condition* condition)
 {
@@ -405,6 +421,7 @@ void Trigger::AddCondition(Condition* condition)
     condition->SetTrigger(this);
 }
 
+// Adds an action to a trigger of a mission script and tells the action about it; takes it out first when it is in the list already.
 // FUNCTION: 005b6c00 ?AddAction@Trigger@gaia@@QAEXPAVAction@2@@Z
 void Trigger::AddAction(Action* action)
 {
@@ -492,9 +509,12 @@ done:
     return true;
 }
 
+// Creates an object of the class gaia::TriggerList: gets 28 bytes and a handle, then runs the constructor with the class data; returns
+// null when there is no memory.
 // FUNCTION: 005b6f90 ?Create@TriggerList@gaia@@SAPAXW4HandlePool@@@Z
 void* TriggerList::Create(HandlePool pool) { return new (pool) TriggerList(s_class); }
 
+// Creates an empty trigger with its standard values.
 // FUNCTION: 005b72d0 ??0Trigger@gaia@@QAE@PAVClassData@@@Z
 Trigger::Trigger(ClassData* classData) : AICoreObject(classData)
 {
@@ -512,6 +532,7 @@ Trigger::Trigger(ClassData* classData) : AICoreObject(classData)
     m_firesNow = false;
 }
 
+// Destroys a trigger with its conditions and actions.
 // FUNCTION: 005b73e0 ??1Trigger@gaia@@UAE@XZ
 // FUNCTION: 005b7770 ??_GTrigger@gaia@@UAEPAXI@Z
 Trigger::~Trigger()
@@ -530,6 +551,8 @@ void TriggerList::RegisterClass()
     s_class = new NodeClassData(L"gaia::TriggerList", Node::s_class, kClassGroupGaia, 14, 0, s_triggerListVersions, Create);
 }
 
+// Creates an object of its class: gets 192 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 005b7740 ?Create@Trigger@gaia@@SAPAXW4HandlePool@@@Z
 void* Trigger::Create(HandlePool pool) { return new (pool) Trigger(s_class); }
 
@@ -539,6 +562,7 @@ void Trigger::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Trigger", AICoreObject::s_class, kClassGroupGaia, 2, 0, s_triggerVersions, Create, 0, 0);
 }
 
+// Loads a trigger with its conditions, its actions and its times.
 // FUNCTION: 005b7910 ?Load@Trigger@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Trigger::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

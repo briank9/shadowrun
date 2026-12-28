@@ -19,6 +19,7 @@ void ScrollFramePrimitive::UnregisterClass()
     s_class = 0;
 }
 
+// Loads a picture frame that can be moved or stretched in one direction.
 // FUNCTION: 00575970 ?Load@ScrollFramePrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void ScrollFramePrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -36,6 +37,7 @@ void ScrollFramePrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
     m_value = 0.0f;
 }
 
+// Saves a picture frame that can be moved or stretched in one direction.
 // FUNCTION: 00575a20 ?Save@ScrollFramePrimitive@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void ScrollFramePrimitive::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -51,9 +53,12 @@ void ScrollFramePrimitive::Save(IO::Stream* stream, ErrorList* errors)
     stream->WriteBytes(&m_thickness, sizeof(m_thickness));
 }
 
+// Creates an object of the class Elemental::ScrollFramePrimitive: gets 368 bytes and a handle, then runs the constructor with the
+// class data; returns null when there is no memory.
 // FUNCTION: 00575ab0 ?Create@ScrollFramePrimitive@Elemental@@SAPAXW4HandlePool@@@Z
 void* ScrollFramePrimitive::Create(HandlePool pool) { return new (pool) ScrollFramePrimitive(s_class); }
 
+// Works out size and place of a picture frame that is stretched in one direction by its present value.
 // FUNCTION: 00575af0 ?GetPlaceForValue@ScrollFramePrimitive@Elemental@@UAEXPAUMatrix4x3@@@Z
 void ScrollFramePrimitive::GetPlaceForValue(Matrix4x3* out)
 {

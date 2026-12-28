@@ -77,6 +77,7 @@ bool CharacterPhantomGlue::HasRagDoll() const
     return false;
 }
 
+// Moves a character for one step while the grapple pulls him.
 // FUNCTION: 00628790 ?Update@BadgerCharacterStateGrapplePulling@Havok@@UAEXAAVhkCharacterContext@@ABUhkCharacterInput@@AAUhkCharacterOutput@@@Z
 void BadgerCharacterStateGrapplePulling::Update(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output)
 {
@@ -103,6 +104,7 @@ void BadgerCharacterStateGrapplePulling::Update(hkCharacterContext& context, con
     output.m_inputVelocity = output.m_velocity;
 }
 
+// Moves a character for one step while he hangs on the grapple.
 // FUNCTION: 00628880 ?Update@BadgerCharacterStateGrappleAttached@Havok@@UAEXAAVhkCharacterContext@@ABUhkCharacterInput@@AAUhkCharacterOutput@@@Z
 void BadgerCharacterStateGrappleAttached::Update(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output)
 {
@@ -133,6 +135,7 @@ void BadgerCharacterStateGrappleAttached::Update(hkCharacterContext& context, co
     output.m_inputVelocity = output.m_velocity;
 }
 
+// Starts a jump with the speed needed for the jump height and goes on to the state in the air.
 // FUNCTION: 00628960 ?Update@BadgerCharacterStateJumping@Havok@@UAEXAAVhkCharacterContext@@ABUhkCharacterInput@@AAUhkCharacterOutput@@@Z
 void BadgerCharacterStateJumping::Update(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output)
 {
@@ -151,6 +154,7 @@ void BadgerCharacterStateJumping::Update(hkCharacterContext& context, const hkCh
     context.SetState(kCharacterInAir, input, output);
 }
 
+// Changes the group part of the collision filter of a character and passes it on to its ragdoll.
 // FUNCTION: 00628b60 ?SetFilterGroup@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@G@Z
 void CharacterPhantomGlue::SetFilterGroup(World* world, unsigned short group)
 {
@@ -163,6 +167,7 @@ void CharacterPhantomGlue::SetFilterGroup(World* world, unsigned short group)
     }
 }
 
+// Changes the layer part of the collision filter of a character and passes it on to its ragdoll.
 // FUNCTION: 00628bb0 ?SetFilterLayer@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@I@Z
 void CharacterPhantomGlue::SetFilterLayer(World* world, unsigned layer)
 {
@@ -175,6 +180,7 @@ void CharacterPhantomGlue::SetFilterLayer(World* world, unsigned layer)
     }
 }
 
+// Changes the whole collision filter of a character and passes it on to its ragdoll.
 // FUNCTION: 00628c00 ?SetFilter@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@IG@Z
 void CharacterPhantomGlue::SetFilter(World* world, unsigned layer, unsigned short group)
 {
@@ -187,6 +193,7 @@ void CharacterPhantomGlue::SetFilter(World* world, unsigned layer, unsigned shor
     }
 }
 
+// Moves a game object to where the physics has put its character.
 // FUNCTION: 00628c60 ?ReadBack@CharacterPhantomGlue@Havok@@UAEXPAVCollidable@2@@Z
 void CharacterPhantomGlue::ReadBack(Collidable* object)
 {
@@ -195,6 +202,7 @@ void CharacterPhantomGlue::ReadBack(Collidable* object)
     object->SetTransform(transform);
 }
 
+// Frees the movement states of a character: ground, air, jump, ladder and grapple.
 // FUNCTION: 00629260 ?FreeStates@CharacterPhantomGlue@Havok@@AAEXXZ
 void CharacterPhantomGlue::FreeStates()
 {
@@ -213,6 +221,7 @@ void CharacterPhantomGlue::FreeStates()
     m_grappleAttached = 0;
 }
 
+// Passes four movement values of a character on to its movement states.
 // FUNCTION: 00629350 ?SetMovement@CharacterPhantomGlue@Havok@@QAEXMMMM@Z
 void CharacterPhantomGlue::SetMovement(float speed, float maxAcceleration, float gain, float jumpHeight)
 {
@@ -229,6 +238,7 @@ void CharacterPhantomGlue::SetMovement(float speed, float maxAcceleration, float
     m_climbing->SetJumpHeight(jumpHeight);
 }
 
+// Scales the linear velocity of the character proxy per axis by a given vector.
 // FUNCTION: 006293f0 ?ScaleVelocity@CharacterPhantomGlue@Havok@@UAEXABUVec3@@@Z
 void CharacterPhantomGlue::ScaleVelocity(const Vec3& factors)
 {
@@ -243,6 +253,8 @@ void CharacterPhantomGlue::ScaleVelocity(const Vec3& factors)
     m_proxy->SetLinearVelocity(velocity);
 }
 
+// Adds a push to the character's velocity, scaled by inverse mass and optionally limited to a maximum speed; an active grapple takes
+// over instead.
 // FUNCTION: 006294c0 ?ApplyImpulse@CharacterPhantomGlue@Havok@@UAEXABUVec3@@_NM@Z
 void CharacterPhantomGlue::ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit)
 {
@@ -270,6 +282,7 @@ void CharacterPhantomGlue::ApplyImpulse(const Vec3& impulse, bool hasLimit, floa
         m_ragDoll->ApplyImpulse(impulse, hasLimit, limit);
 }
 
+// Pushes a character at a given point; an active ragdoll takes the push itself.
 // FUNCTION: 00629750 ?ApplyImpulseAtPoint@CharacterPhantomGlue@Havok@@UAEXABUVec3@@U3@_NM@Z
 void CharacterPhantomGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, bool hasLimit, float limit)
 {
@@ -297,6 +310,7 @@ void CharacterPhantomGlue::ApplyImpulseAtPoint(const Vec3& impulse, Vec3 point, 
         m_ragDoll->ApplyImpulseAtPoint(impulse, point, hasLimit, limit);
 }
 
+// Removes a number from the list of objects that a character ignores.
 // FUNCTION: 00629cb0 ?OnContactRemoved@CharacterPhantomGlue@Havok@@UAEXAAUhkContactPointRemovedEvent@@@Z
 void CharacterPhantomGlue::OnContactRemoved(hkContactPointRemovedEvent& event)
 {
@@ -314,6 +328,8 @@ void CharacterPhantomGlue::OnContactRemoved(hkContactPointRemovedEvent& event)
     }
 }
 
+// Movement of a character in the air: switches to another state when a grapple, ladder or ground contact is there, otherwise steers
+// the horizontal velocity, keeps the vertical part and adds gravity.
 // FUNCTION: 0062af40 ?Update@BadgerCharacterStateInAir@Havok@@UAEXAAVhkCharacterContext@@ABUhkCharacterInput@@AAUhkCharacterOutput@@@Z
 void BadgerCharacterStateInAir::Update(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output)
 {
@@ -375,6 +391,7 @@ __forceinline MovementInput BadgerCharacterStateOnGround::GetMovementInput(const
     return movement;
 }
 
+// Moves a character for one step on the ground, or changes to jumping, falling, climbing or grappling.
 // FUNCTION: 0062b3e0 ?Update@BadgerCharacterStateOnGround@Havok@@UAEXAAVhkCharacterContext@@ABUhkCharacterInput@@AAUhkCharacterOutput@@@Z
 void BadgerCharacterStateOnGround::Update(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output)
 {
@@ -425,6 +442,7 @@ void BadgerCharacterStateOnGround::Update(hkCharacterContext& context, const hkC
     }
 }
 
+// Notes a contact of a character unless the other body is marked to be ignored.
 // FUNCTION: 0062c3c0 ?AddCdPoint@CharacterPhantomCollector@Havok@@UAEXABUhkCdPoint@@@Z
 void CharacterPhantomCollector::AddCdPoint(const hkCdPoint& point)
 {
@@ -433,6 +451,7 @@ void CharacterPhantomCollector::AddCdPoint(const hkCdPoint& point)
         hkAllCdPointCollector::AddCdPoint(point);
 }
 
+// Destroys the physics body of a character with its ragdoll and movement states.
 // FUNCTION: 0062c410 ??1CharacterPhantomGlue@Havok@@UAE@XZ
 CharacterPhantomGlue::~CharacterPhantomGlue()
 {
@@ -469,6 +488,8 @@ void CharacterPhantomGlue::CastRay(const hkCollidable& collidable, hkShapeRayCas
     }
 }
 
+// Creates the states of the character movement (on the ground, jump, in the air, ladder, pulled by the grapple, hanging on the
+// grapple) and the state machine that starts on the ground.
 // FUNCTION: 0062c770 ?CreateStates@CharacterPhantomGlue@Havok@@AAEXXZ
 void CharacterPhantomGlue::CreateStates()
 {
@@ -489,6 +510,7 @@ void CharacterPhantomGlue::CreateStates()
     manager->RemoveReference();
 }
 
+// Takes the body of a character with its ragdoll out of the physics world; complains in the log when it is not in it.
 // FUNCTION: 0062c9e0 ?RemoveFromWorld@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void CharacterPhantomGlue::RemoveFromWorld(World* world, Collidable* object)
 {
@@ -503,6 +525,7 @@ void CharacterPhantomGlue::RemoveFromWorld(World* world, Collidable* object)
         m_ragDoll->RemoveFromWorld(world, object);
 }
 
+// Puts a character at a new place and stops it.
 // FUNCTION: 0062ca50 ?SetTransform@CharacterPhantomGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
 void CharacterPhantomGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
 {
@@ -520,6 +543,7 @@ void CharacterPhantomGlue::SetTransform(const Matrix4x3& transform, const Vec3& 
         m_body->GetWorld()->UpdateCollisionFilterOnPhantom(hkGetPhantom(m_body->GetCollidable()), 1);
 }
 
+// Notes a hard contact of a character with another object, with a pause between two of them.
 // FUNCTION: 0062cb60 ?OnContactAdded@CharacterPhantomGlue@Havok@@UAEXAAUhkContactPointAddedEvent@@@Z
 void CharacterPhantomGlue::OnContactAdded(hkContactPointAddedEvent& event)
 {
@@ -604,6 +628,7 @@ void SaveCharacterProxy(IO::Stream* stream, const hkCharacterProxy* proxy)
     IO::Write(stream, info.m_penetrationRecoverySpeed);
 }
 
+// Loads the movement settings of the character physics and creates the character body from them.
 // FUNCTION: 0062d0b0 ?LoadCharacterProxy@Havok@@YAPAVhkCharacterProxy@@PAVhkShapePhantom@@PAVStream@IO@@PAVErrorList@@AAM@Z
 hkCharacterProxy* LoadCharacterProxy(hkShapePhantom* phantom, IO::Stream* stream, ErrorList*, float& keepDistance)
 {
@@ -626,6 +651,7 @@ hkCharacterProxy* LoadCharacterProxy(hkShapePhantom* phantom, IO::Stream* stream
     return proxy;
 }
 
+// Creates the physics body of a character with its movement states.
 // FUNCTION: 0062d320 ??0CharacterPhantomGlue@Havok@@QAE@PAVClassData@@@Z
 CharacterPhantomGlue::CharacterPhantomGlue(ClassData* classData) : SkeletonGlue(classData)
 {
@@ -659,6 +685,7 @@ CharacterPhantomGlue::CharacterPhantomGlue(ClassData* classData) : SkeletonGlue(
     m_contacts.Resize(kMaxContacts);
 }
 
+// Loads the physics body of a character, with its ragdoll when it has one.
 // FUNCTION: 0062d610 ?Load@CharacterPhantomGlue@Havok@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CharacterPhantomGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -697,6 +724,7 @@ void CharacterPhantomGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
     m_proxy->AddListener(m_listener);
 }
 
+// Saves the physics body of a character, with its ragdoll when it has one.
 // FUNCTION: 0062d8b0 ?Save@CharacterPhantomGlue@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void CharacterPhantomGlue::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -755,6 +783,8 @@ void CharacterPhantomGlue::OnContactsProcessed(hkContactProcessEvent& event)
     }
 }
 
+// Creates an object of its class: gets 176 bytes and a handle, then runs the constructor with the class data; returns null when there
+// is no memory.
 // FUNCTION: 0062dbc0 ?Create@CharacterPhantomGlue@Havok@@SAPAXW4HandlePool@@@Z
 void* CharacterPhantomGlue::Create(HandlePool pool) { return new (pool) CharacterPhantomGlue(s_class); }
 
@@ -764,6 +794,7 @@ void CharacterPhantomGlue::RegisterClass()
     s_class = new NodeClassData(L"Havok::CharacterPhantomGlue", SkeletonGlue::s_class, kClassGroupHavok, 27, 3, s_versions, Create);
 }
 
+// Puts the body of a character into the physics world at the place of its object.
 // FUNCTION: 0062dcf0 ?AddToWorld@CharacterPhantomGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void CharacterPhantomGlue::AddToWorld(World* world, Collidable* object)
 {

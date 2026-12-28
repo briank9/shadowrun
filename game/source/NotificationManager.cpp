@@ -29,6 +29,7 @@ void NotificationManager::Update()
     }
 }
 
+// Creates the object that hands out the notices from LIVE.
 // FUNCTION: 006372a0 ??0NotificationManager@Netlib@@QAE@XZ
 NotificationManager::NotificationManager()
 {
@@ -36,6 +37,7 @@ NotificationManager::NotificationManager()
     m_listener = 0;
 }
 
+// Signs a function up for one kind of notice from LIVE.
 // FUNCTION: 006372e0 ?Register@NotificationManager@Netlib@@QAEXHP6AXPAXHHH@Z0@Z
 void NotificationManager::Register(int id, NotificationFunction function, void* context)
 {
@@ -65,6 +67,7 @@ void NotificationManager::Register(int id, NotificationFunction function, void* 
     m_entries.PushBack(created);
 }
 
+// Signs a function off from one kind of notice from LIVE.
 // FUNCTION: 00637540 ?Unregister@NotificationManager@Netlib@@QAEXHP6AXPAXHHH@Z0@Z
 void NotificationManager::Unregister(int id, NotificationFunction function, void* context)
 {
@@ -101,6 +104,7 @@ void NotificationManager::Unregister(int id, NotificationFunction function, void
     NETLIB_LOG(3, "notifications", (source, "UnregisterNotification(0x%x, 0x%x, 0x%x): unregistering a notification that was never registered!", id, function, context))
 }
 
+// Destroys the object that hands out the notices from LIVE.
 // FUNCTION: 00637820 ??1NotificationManager@Netlib@@QAE@XZ
 NotificationManager::~NotificationManager()
 {

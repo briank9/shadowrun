@@ -22,9 +22,11 @@ void RandomCurve::UnregisterClass()
     s_class = 0;
 }
 
+// Constructor: runs the constructor of the base class with the given value, sets the vtable and returns the object.
 // FUNCTION: 006ec040 ??0RandomCurve@PixelStorm@@QAE@PAVClassData@@@Z
 RandomCurve::RandomCurve(ClassData* classData) : Curve(classData) {}
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 006ec060 ??1RandomCurve@PixelStorm@@UAE@XZ
 // FUNCTION: 006ec260 ??_GRandomCurve@PixelStorm@@UAEPAXI@Z
 RandomCurve::~RandomCurve() {}
@@ -39,6 +41,7 @@ void BinaryCurve::UnregisterClass()
     s_class = 0;
 }
 
+// Constructor: runs the constructor of the base class with the given value, sets the vtable and returns the object.
 // FUNCTION: 006ec0d0 ??0BinaryCurve@PixelStorm@@QAE@PAVClassData@@@Z
 BinaryCurve::BinaryCurve(ClassData* classData) : Curve(classData) {}
 
@@ -53,10 +56,12 @@ float BinaryCurve::Evaluate(float time)
     return value;
 }
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 006ec130 ??1BinaryCurve@PixelStorm@@UAE@XZ
 // FUNCTION: 006ec370 ??_GBinaryCurve@PixelStorm@@UAEPAXI@Z
 BinaryCurve::~BinaryCurve() {}
 
+// Multiplies both values of a curve with a factor and adds an offset.
 // FUNCTION: 006ec140 ?ScaleAndOffset@BinaryCurve@PixelStorm@@UAEXMM@Z
 void BinaryCurve::ScaleAndOffset(float scale, float offset)
 {
@@ -64,18 +69,23 @@ void BinaryCurve::ScaleAndOffset(float scale, float offset)
     m_second = m_second * scale + offset;
 }
 
+// Returns a random value from the generator inside the object.
 // FUNCTION: 006ec190 ?Evaluate@RandomCurve@PixelStorm@@UAEMM@Z
 float RandomCurve::Evaluate(float time) { return RandomFloat(); }
 
+// Creates a curve with random values, by class number.
 // FUNCTION: 006ec1c0 ?Create@RandomCurve@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* RandomCurve::Create() { return new RandomCurve(s_class); }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 006ec290 ?Load@RandomCurve@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void RandomCurve::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) { Curve::Load(stream, ClassKey(key, s_class), errors); }
 
 // FUNCTION: 006ec2c0 ?Save@RandomCurve@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void RandomCurve::Save(IO::Stream* stream, ErrorList* errors) { Curve::Save(stream, errors); }
 
+// Creates a curve that is made from two values, by class number.
 // FUNCTION: 006ec2d0 ?Create@BinaryCurve@PixelStorm@@SAPAVPixy@2@XZ
 Pixy* BinaryCurve::Create() { return new BinaryCurve(s_class); }
 

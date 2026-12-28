@@ -19,13 +19,16 @@ void Seeker::UnregisterClass()
     s_class = 0;
 }
 
+// Creates a step of particle physics with the values 0, 0, a standard value and 1.
 // FUNCTION: 006e62c0 ??0Seeker@PixelStorm@@QAE@PAVClassData@@@Z
 Seeker::Seeker(ClassData* classData) : Physics(classData), m_startAge(0.0f), m_acceleration(0.0f), m_turn(0.3f), m_radius(1.0f) {}
 
+// Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 // FUNCTION: 006e6300 ??1Seeker@PixelStorm@@UAE@XZ
 // FUNCTION: 006e6420 ??_GSeeker@PixelStorm@@UAEPAXI@Z
 Seeker::~Seeker() {}
 
+// Creates empty settings of a force that pulls particles to a target, by class number.
 // FUNCTION: 006e63c0 ?Create@Seeker@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* Seeker::Create(HandlePool pool) { return new (pool) Seeker(s_class); }
 
@@ -43,6 +46,7 @@ static __forceinline void AddScaled(Vec3& v, const Vec3& other, float factor)
     v.z = other.z * factor + v.z;
 }
 
+// Pulls a particle to its target and ends it there.
 // FUNCTION: 006e6450 ?MoveParticle@Seeker@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Seeker::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                           float timeStep, const Vec3* target)
@@ -87,6 +91,7 @@ void Seeker::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Seeker", Physics::s_class, kClassGroupPixelStorm, 157, 0, s_versions, Create);
 }
 
+// Loads the settings of a force that pulls particles to a target.
 // FUNCTION: 006e69c0 ?Load@Seeker@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Seeker::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -95,6 +100,7 @@ void Seeker::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         IO::Read(IO::Read(IO::Read(IO::Read(stream, m_startAge), m_acceleration), m_radius), m_turn);
 }
 
+// Saves the settings of a force that pulls particles to a target.
 // FUNCTION: 006e6a40 ?Save@Seeker@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Seeker::Save(IO::Stream* stream, ErrorList* errors)
 {

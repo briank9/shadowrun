@@ -18,6 +18,7 @@ void State::UnregisterClass()
     s_class = 0;
 }
 
+// Runs the version of the base class, which does nothing useful here, and always returns 1.
 // FUNCTION: 005b7db0 ?Update@State@gaia@@UAE_NXZ
 bool State::Update()
 {
@@ -47,6 +48,7 @@ void State::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::State", AICoreObject::s_class, kClassGroupGaia, 7, 2, s_versions, 0, 0, 0);
 }
 
+// Creates the basic part of an AI behaviour with its standard values.
 // FUNCTION: 005b7f20 ??0State@gaia@@QAE@PAVClassData@@@Z
 State::State(ClassData* classData) : AICoreObject(classData), m_unknown38(0)
 {
@@ -61,6 +63,7 @@ State::State(ClassData* classData) : AICoreObject(classData), m_unknown38(0)
     m_unknown3C = false;
 }
 
+// Destroys the basic part of an AI behaviour with its name.
 // FUNCTION: 005b8010 ??1State@gaia@@UAE@XZ
 // FUNCTION: 005b8130 ?SetOwner@State@gaia@@UAEXPBVAI@2@@Z
 void State::SetOwner(const AI* owner)
@@ -70,6 +73,7 @@ void State::SetOwner(const AI* owner)
     m_owner = owner;
 }
 
+// Destroys the basic part of an AI behaviour and frees its memory if asked to.
 // FUNCTION: 005b81c0 ??_GState@gaia@@UAEPAXI@Z
 State::~State() {}
 
@@ -103,6 +107,7 @@ void State::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Adds the name of the state and a fixed text to a text for the debug display.
 // FUNCTION: 005b81a0 ?GetDebugText@State@gaia@@UAEXAAVSharedWString@@H@Z
 void State::GetDebugText(SharedWString& text, int unknown)
 {

@@ -26,6 +26,7 @@ void AnimHolder::UnregisterClass()
     s_class = 0;
 }
 
+// Lets go of the given animation clips in the player of the animation.
 // FUNCTION: 004b24c0 ?ReleaseClipsOf@AnimHolder@Anim@@UAEXPAVRig@FasaAnim@@@Z
 void AnimHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
 {
@@ -33,6 +34,7 @@ void AnimHolder::ReleaseClipsOf(FasaAnim::Rig* rig)
         m_player->ReleaseClipsOf(rig);
 }
 
+// Adds the pose of the animation to a pose mix with the given weight.
 // FUNCTION: 004b24d0 ?AddPose@AnimHolder@Anim@@UAEXPAVPoseTree@FasaAnim@@M@Z
 void AnimHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
 {
@@ -40,6 +42,7 @@ void AnimHolder::AddPose(FasaAnim::PoseTree* poses, float weight)
         poses->AddPlayer(weight, m_player);
 }
 
+// Returns the time that an animation needs at its present speed.
 // FUNCTION: 004b24f0 ?GetPlayTime@AnimHolder@Anim@@UAEMXZ
 float AnimHolder::GetPlayTime()
 {
@@ -64,6 +67,7 @@ void AnimTimeHolder::UnregisterClass()
     s_class = 0;
 }
 
+// Prepares an animation that is already loaded for a skeleton.
 // FUNCTION: 004b2850 ?PrepareClip@AnimHolder@Anim@@QAEXPBUClip@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@@Z
 void AnimHolder::PrepareClip(const FasaAnim::Clip* clip, FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* entries)
 {
@@ -77,12 +81,15 @@ void AnimHolder::PrepareClip(const FasaAnim::Clip* clip, FasaAnim::RigParts* rig
     Reset();
 }
 
+// Returns the length of the animation, or zero when there is none.
 // FUNCTION: 004b2950 ?GetLength@AnimHolder@Anim@@UAEMXZ
 float AnimHolder::GetLength() { return m_player ? m_player->GetLength() : 0.0f; }
 
+// Returns the present time of the animation, or zero when there is none.
 // FUNCTION: 004b2980 ?GetTime@AnimHolder@Anim@@QAEMXZ
 float AnimHolder::GetTime() { return m_player ? m_player->GetTime() : 0.0f; }
 
+// Returns how far an animation has come, from 0 to 1, or -1 when there is none.
 // FUNCTION: 004b29b0 ?GetPosition@AnimHolder@Anim@@UAEMXZ
 float AnimHolder::GetPosition()
 {
@@ -91,6 +98,7 @@ float AnimHolder::GetPosition()
     return -1.0f;
 }
 
+// Sets the time of the animation from a fraction of its length.
 // FUNCTION: 004b29d0 ?SetPosition@AnimHolder@Anim@@UAEXM_N@Z
 void AnimHolder::SetPosition(float position, bool isStart)
 {
@@ -98,6 +106,7 @@ void AnimHolder::SetPosition(float position, bool isStart)
         m_player->SetPosition(position);
 }
 
+// Sets or restores a flag of the player of an animation.
 // FUNCTION: 004b2a00 ?SetFlag38@AnimHolder@Anim@@UAEX_N@Z
 void AnimHolder::SetFlag38(bool value)
 {
@@ -110,6 +119,7 @@ void AnimHolder::SetFlag38(bool value)
     }
 }
 
+// Moves an animation whose speed follows the movement to a given position.
 // FUNCTION: 004b2a20 ?SetPosition@AnimSpeedHolder@Anim@@UAEXM_N@Z
 void AnimSpeedHolder::SetPosition(float position, bool isStart)
 {
@@ -118,6 +128,7 @@ void AnimSpeedHolder::SetPosition(float position, bool isStart)
         m_player->SetPosition(position);
 }
 
+// Sets up the holder of one animation with its start values.
 // FUNCTION: 004b2b90 ??0AnimHolder@Anim@@QAE@PAVClassData@@@Z
 AnimHolder::AnimHolder(ClassData* classData) : BlenderNodeBase(classData)
 {
@@ -138,6 +149,7 @@ void AnimHolder::SetSpeed(float speed) {}
 // FUNCTION: 004b3410 ??_GAnimHolder@Anim@@UAEPAXI@Z
 AnimHolder::~AnimHolder() {}
 
+// Loads the holder of one animation from a file.
 // FUNCTION: 004b2ce0 ?Load@AnimHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -174,6 +186,7 @@ void AnimHolder::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Prepares the holder with an animation that is already loaded.
 // FUNCTION: 004b2e50 ?PrepareLoaded@AnimHolder@Anim@@UAEXPAVCachableAnim@FasaAnim@@PAU?$SizedArray@URigPart@FasaAnim@@@4@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@2@Z
 void AnimHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries)
@@ -197,6 +210,7 @@ void AnimSpeedHolder::Vf1B() { m_isSpeedFixed = true; }
 // FUNCTION: 004b2f60 ?Vf16@AnimSpeedHolder@Anim@@UAE_NXZ
 bool AnimSpeedHolder::Vf16() { return true; }
 
+// Loads an animation whose speed follows the movement from a file.
 // FUNCTION: 004b2f80 ?Load@AnimSpeedHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimSpeedHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -212,6 +226,7 @@ void AnimSpeedHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     }
 }
 
+// Saves an animation whose speed follows the movement to a file.
 // FUNCTION: 004b3020 ?Save@AnimSpeedHolder@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimSpeedHolder::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -273,6 +288,8 @@ void AnimTimeHolder::SetWantedTime(const float* time) { m_wantedTime = time; }
 // FUNCTION: 004b3200 ?Vf16@AnimTimeHolder@Anim@@UAE_NXZ
 bool AnimTimeHolder::Vf16() { return true; }
 
+// Sets the start and end of the part of an animation that is played (0 to 1); an end of -1 means 1, and the end is never before the
+// start.
 // FUNCTION: 004b3210 ?SetPart@AnimTimeHolder@Anim@@UAEXMM@Z
 void AnimTimeHolder::SetPart(float start, float end)
 {
@@ -289,6 +306,8 @@ void AnimTimeHolder::SetPart(float start, float end)
         m_end = end;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 004b32b0 ?Load@AnimTimeHolder@Anim@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AnimTimeHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -298,9 +317,11 @@ void AnimTimeHolder::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
 // FUNCTION: 004b32e0 ?Save@AnimTimeHolder@Anim@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void AnimTimeHolder::Save(IO::Stream* stream, ErrorList* errors) { AnimHolder::Save(stream, errors); }
 
+// Creates the player of an animation (0x80 bytes) on the heap for animations.
 // FUNCTION: 004b3380 ?Create@AnimHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimHolder::Create() { return new AnimHolder(s_class); }
 
+// Puts an animation back to its start and picks a random speed within its range.
 // FUNCTION: 004b3440 ?Reset@AnimHolder@Anim@@UAEXXZ
 void AnimHolder::Reset()
 {
@@ -314,6 +335,7 @@ void AnimHolder::Reset()
     }
 }
 
+// Moves an animation on by the time that has passed and tells whether it has ended.
 // FUNCTION: 004b34f0 ?Advance@AnimHolder@Anim@@UAE_NM_N@Z
 bool AnimHolder::Advance(float deltaTime, bool isLoop)
 {
@@ -340,6 +362,7 @@ bool AnimHolder::Advance(float deltaTime, bool isLoop)
     return false;
 }
 
+// Starts an animation again from the beginning and moves it on.
 // FUNCTION: 004b35b0 ?Restart@AnimHolder@Anim@@UAEXM@Z
 void AnimHolder::Restart(float deltaTime)
 {
@@ -352,9 +375,11 @@ void AnimHolder::Restart(float deltaTime)
     }
 }
 
+// Creates an animation whose speed follows the movement.
 // FUNCTION: 004b3620 ?Create@AnimSpeedHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimSpeedHolder::Create() { return new AnimSpeedHolder(s_class); }
 
+// Moves an animation on as fast as the character moves.
 // FUNCTION: 004b3710 ?Advance@AnimSpeedHolder@Anim@@UAE_NM_N@Z
 bool AnimSpeedHolder::Advance(float deltaTime, bool isLoop)
 {
@@ -374,9 +399,11 @@ bool AnimSpeedHolder::Advance(float deltaTime, bool isLoop)
     return AnimHolder::Advance(deltaTime * rate, isLoop);
 }
 
+// Creates an animation that is stretched to a given time.
 // FUNCTION: 004b37b0 ?Create@AnimTimeHolder@Anim@@SAPAVNodeLite@@XZ
 NodeLite* AnimTimeHolder::Create() { return new AnimTimeHolder(s_class); }
 
+// Moves an animation on at the speed at which it fills the given time.
 // FUNCTION: 004b38b0 ?Advance@AnimTimeHolder@Anim@@UAE_NM_N@Z
 bool AnimTimeHolder::Advance(float deltaTime, bool isLoop)
 {
@@ -387,6 +414,7 @@ bool AnimTimeHolder::Advance(float deltaTime, bool isLoop)
     return AnimHolder::Advance(deltaTime * rate, isLoop);
 }
 
+// Puts an animation whose speed follows the movement back to its start.
 // FUNCTION: 004b3940 ?Reset@AnimSpeedHolder@Anim@@UAEXXZ
 void AnimSpeedHolder::Reset()
 {
@@ -398,6 +426,7 @@ void AnimSpeedHolder::Reset()
     AnimHolder::Reset();
 }
 
+// Sets the animation with a time of its own back to its start.
 // FUNCTION: 004b3980 ?Reset@AnimTimeHolder@Anim@@UAEXXZ
 void AnimTimeHolder::Reset()
 {
@@ -412,6 +441,7 @@ void AnimHolder::RegisterClass()
                                     Create);
 }
 
+// Loads the animation and prepares it for a skeleton.
 // FUNCTION: 004b3aa0 ?Prepare@AnimHolder@Anim@@UAEXPAU?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@4@1@Z
 void AnimHolder::Prepare(FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                          FasaAnim::RedirectionEntries* partEntries)

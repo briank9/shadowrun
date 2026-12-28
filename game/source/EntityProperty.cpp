@@ -5,6 +5,7 @@
 
 namespace Adept
 {
+// Finds an entry in an array of pointers by the 12-bit number in its key; returns null when there is none.
 // FUNCTION: 0052f4a0 ?Find@EntityPropertyList@Adept@@QAEPAVEntityProperty@2@H@Z
 EntityProperty* EntityPropertyList::Find(int number)
 {

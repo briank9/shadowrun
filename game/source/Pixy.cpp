@@ -29,6 +29,7 @@ Pixy::~Pixy() {}
 // FUNCTION: 006abb80 ?Load@Pixy@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Pixy::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) {}
 
+// Destroys the object with its virtual deleting destructor, unless it is null.
 // FUNCTION: 006abb90 ?Release@Pixy@PixelStorm@@UAEXXZ
 void Pixy::Release() { delete this; }
 
@@ -42,6 +43,7 @@ void Pixy::RegisterClass()
 // FUNCTION: 006abd70 ?Save@Pixy@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Pixy::Save(IO::Stream* stream, ErrorList* errors) { IO::Write(IO::Write(stream, m_class->GetId()), 0u); }
 
+// Reads a small effect object, such as a curve, from the game data and creates it.
 // FUNCTION: 006abdb0 ?CreateFromStream@Pixy@PixelStorm@@SAPAV12@PAVStream@IO@@PAVErrorList@@PBVClassData@@@Z
 Pixy* Pixy::CreateFromStream(IO::Stream* stream, ErrorList* errors, const ClassData* classData)
 {
@@ -95,6 +97,7 @@ Pixy* Pixy::CreateFromStream(IO::Stream* stream, ErrorList* errors, const ClassD
     return 0;
 }
 
+// Saves a small effect object together with its length.
 // FUNCTION: 006abf30 ?SaveWithLength@Pixy@PixelStorm@@QAEXPAVStream@IO@@PAVErrorList@@@Z
 void Pixy::SaveWithLength(IO::Stream* stream, ErrorList* errors)
 {
@@ -121,6 +124,7 @@ void SkipPixy(IO::Stream* stream)
     stream->Skip(size);
 }
 
+// Opens a file of the game, reads it into the given object and closes it.
 // FUNCTION: 006abfd0 ?CreateFromFile@Pixy@PixelStorm@@SAPAV12@ABUResourceId@@PAVErrorList@@PBVClassData@@@Z
 Pixy* Pixy::CreateFromFile(const ResourceId& id, ErrorList* errors, const ClassData* classData)
 {

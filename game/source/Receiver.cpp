@@ -27,6 +27,8 @@ void Receiver::UnregisterClass()
     s_class = 0;
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 004eec40 ?Load@Receiver@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Receiver::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -39,6 +41,7 @@ void Receiver::Save(IO::Stream* stream, ErrorList* errors) { Node::Save(stream, 
 // FUNCTION: 004eec80 ?OnUnknownMessage@Receiver@Adept@@QAEXPBVReceiverMessage@2@@Z
 void Receiver::OnUnknownMessage(const ReceiverMessage* message) {}
 
+// Finds an entry of 12 bytes by its name, without a difference between upper and lower case; returns null if there is none.
 // FUNCTION: 004eeca0 ?FindMessage@ReceiverClassData@Adept@@QBEPBUMessageEntry@12@PBD@Z
 const ReceiverClassData::MessageEntry* ReceiverClassData::FindMessage(const char* name) const
 {
@@ -48,6 +51,7 @@ const ReceiverClassData::MessageEntry* ReceiverClassData::FindMessage(const char
     return 0;
 }
 
+// Hands a message to the function that the class of the object names for its number.
 // FUNCTION: 004ef7f0 ?DispatchMessage@Receiver@Adept@@UAEXPBVReceiverMessage@2@@Z
 void Receiver::DispatchMessage(const ReceiverMessage* message)
 {
@@ -55,9 +59,11 @@ void Receiver::DispatchMessage(const ReceiverMessage* message)
     (this->*classData->GetHandler(message->GetNumber()))(message);
 }
 
+// Throws away all waiting messages of an object.
 // FUNCTION: 004f0150 ?DropMessages@Receiver@Adept@@UAEXXZ
 void Receiver::DropMessages() { m_messages.DeleteAll(); }
 
+// Handles all waiting messages of an object and frees them.
 // FUNCTION: 004f01c0 ?ProcessMessages@Receiver@Adept@@UAEXXZ
 void Receiver::ProcessMessages()
 {
@@ -71,6 +77,7 @@ void Receiver::ProcessMessages()
     }
 }
 
+// Sends an event to all objects that listen to a class or to a class derived from it.
 // FUNCTION: 004efe20 ?SendToListeners@Adept@@YAXPAVReceiverMessage@1@PAVReceiverClassData@1@@Z
 void SendToListeners(ReceiverMessage* message, ReceiverClassData* classData)
 {
@@ -89,6 +96,7 @@ void SendToListeners(ReceiverMessage* message, ReceiverClassData* classData)
         SendToListeners(message, (ReceiverClassData*)derived);
 }
 
+// Removes an object from all lists of listeners.
 // FUNCTION: 004f0300 ?StopListening@Receiver@Adept@@QAEXXZ
 void Receiver::StopListening()
 {
@@ -111,6 +119,7 @@ void Receiver::StopListening()
     }
 }
 
+// Destroys the class data of objects that receive messages.
 // FUNCTION: 004f0430 ??1ReceiverClassData@Adept@@UAE@XZ
 // FUNCTION: 004f0bf0 ??_GReceiverClassData@Adept@@UAEPAXI@Z
 ReceiverClassData::~ReceiverClassData()
@@ -119,6 +128,7 @@ ReceiverClassData::~ReceiverClassData()
         delete[] m_messages;
 }
 
+// Creates an object that can receive messages, with an empty list of receivers.
 // FUNCTION: 004f08d0 ??0Receiver@Adept@@QAE@PAVClassData@@@Z
 Receiver::Receiver(ClassData* classData) : Node(classData) {}
 
@@ -130,6 +140,7 @@ Receiver::~Receiver()
     StopListening();
 }
 
+// Creates the class data of objects that receive messages.
 // FUNCTION: 004f0a10 ??0ReceiverClassData@Adept@@QAE@ABVSharedWString@@PAV01@HHHPBGP6APAXW4HandlePool@@@ZHPBUMessageEntry@01@@Z
 ReceiverClassData::ReceiverClassData(const SharedWString& name, ReceiverClassData* baseClass, int group, int number, int version,
                                      const unsigned short* versions, CreateFunction create, int numMessages, const MessageEntry* messages)
@@ -164,18 +175,22 @@ ReceiverClassData::ReceiverClassData(const SharedWString& name, ReceiverClassDat
     }
 }
 
+// Registers the base class of objects that receive messages.
 // FUNCTION: 004f0cc0 ?RegisterClass@Receiver@Adept@@SAXXZ
 void Receiver::RegisterClass()
 {
     s_class = new ReceiverClassData(L"Adept::Receiver", (ReceiverClassData*)Node::s_class, kClassGroupAdept, 11, 0, s_versions, 0, 1, s_messages);
 }
 
+// Copies a message and puts the copy at the end of the waiting messages of the object.
 // FUNCTION: 004f0f70 ?Post@Receiver@Adept@@UAEXPBVReceiverMessage@2@@Z
 void Receiver::Post(const ReceiverMessage* message) { m_messages.Add(message->Clone()); }
 
+// Puts an object into the list of all receivers with waiting messages.
 // FUNCTION: 004f0fa0 ?AddTap@Receiver@Adept@@SAXPAVReceiverTapEntry@2@@Z
 void Receiver::AddTap(ReceiverTapEntry* tap) { s_class->m_taps.Add(tap); }
 
+// Makes an object listen to the events of a class.
 // FUNCTION: 004f0fc0 ?Listen@Receiver@Adept@@QAEXHPAVReceiverClassData@2@@Z
 void Receiver::Listen(int number, ReceiverClassData* classData)
 {

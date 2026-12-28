@@ -40,6 +40,7 @@ void Bitstream::Read(TrunkPortAddress& address)
     address.m_text[0] = 0;
 }
 
+// Builds the name of a network address from its internet address and port, starting with PA.
 // FUNCTION: 00652be0 ?BuildText@PortAddress@Netlib@@UAEXXZ
 void PortAddress::BuildText()
 {
@@ -49,6 +50,7 @@ void PortAddress::BuildText()
     SetText(this, "PA#%s:%u", ip, m_port.m_value);
 }
 
+// Turns a network address into the form that Windows sockets need.
 // FUNCTION: 00652c30 ?ToSocketAddress@PortAddress@Netlib@@QBEXPAUSocketAddress@@@Z
 void PortAddress::ToSocketAddress(SocketAddress* result) const
 {
@@ -58,6 +60,7 @@ void PortAddress::ToSocketAddress(SocketAddress* result) const
     result->m_port = XSocketHTONS(port.m_value);
 }
 
+// Builds the name of a network address from its number, internet address and port, starting with TPA.
 // FUNCTION: 00652c60 ?BuildText@TrunkPortAddress@Netlib@@UAEXXZ
 void TrunkPortAddress::BuildText()
 {

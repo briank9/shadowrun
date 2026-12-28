@@ -30,6 +30,7 @@ void SkeletonGlue::UnregisterClass()
     s_class = 0;
 }
 
+// Finds the position of a body in the list of the skeleton, or -1.
 // FUNCTION: 00612670 ?FindBody@SkeletonGlue@Havok@@UAEHH@Z
 int SkeletonGlue::FindBody(int bone) { return m_bodies.Find(bone); }
 
@@ -54,6 +55,7 @@ void SkeletonGlue::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Changes the group of the collision filter for all bodies of a skeleton and tells the physics world.
 // FUNCTION: 00612970 ?SetFilterGroup@SkeletonGlue@Havok@@UAEXPAVWorld@2@G@Z
 void SkeletonGlue::SetFilterGroup(World* world, unsigned short group)
 {
@@ -70,6 +72,7 @@ void SkeletonGlue::SetFilterGroup(World* world, unsigned short group)
     }
 }
 
+// Changes the layer of the collision filter for all bodies of a skeleton and tells the physics world.
 // FUNCTION: 00612a30 ?SetFilterLayer@SkeletonGlue@Havok@@UAEXPAVWorld@2@I@Z
 void SkeletonGlue::SetFilterLayer(World* world, unsigned layer)
 {
@@ -88,6 +91,7 @@ void SkeletonGlue::SetFilterLayer(World* world, unsigned layer)
     }
 }
 
+// Changes the collision filter of all bodies of a skeleton.
 // FUNCTION: 00612af0 ?SetFilter@SkeletonGlue@Havok@@UAEXPAVWorld@2@IG@Z
 void SkeletonGlue::SetFilter(World* world, unsigned layer, unsigned short group)
 {
@@ -104,6 +108,7 @@ void SkeletonGlue::SetFilter(World* world, unsigned layer, unsigned short group)
     }
 }
 
+// Resets the skeleton target to an identity transform when the glue is active.
 // FUNCTION: 00612bb0 ?ReadBack@SkeletonGlue@Havok@@UAEXPAVCollidable@2@@Z
 void SkeletonGlue::ReadBack(Collidable*)
 {
@@ -117,6 +122,7 @@ void SkeletonGlue::ReadBack(Collidable*)
     }
 }
 
+// Walks a skeleton: bones with a rigid body take their transform from the physics, their children follow.
 // FUNCTION: 00612c70 ?ReadBackJoint@SkeletonGlue@Havok@@UAEXABUMatrix4x3@@PAVRootJointElement@Adept@@PAVJointElement@5@@Z
 void SkeletonGlue::ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElement* element, Adept::JointElement* joint)
 {
@@ -145,6 +151,8 @@ void SkeletonGlue::ReadBackJoint(const Matrix4x3& parent, Adept::RootJointElemen
         ReadBackJoint(world, element, joint->GetChild(i));
 }
 
+// Casts a ray against every body of a skeleton: moves the ray into the space of each bone and asks the shape of that body, unless the
+// ray belongs to the owner of the skeleton.
 // FUNCTION: 00613580 ?CastRay@SkeletonGlue@Havok@@UAEXABUhkCollidable@@AAUhkShapeRayCastInput@@ABURay@2@AAVhkRayHitCollector@@@Z
 void SkeletonGlue::CastRay(const hkCollidable&, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector)
 {
@@ -169,6 +177,7 @@ void SkeletonGlue::CastRay(const hkCollidable&, hkShapeRayCastInput& input, cons
     }
 }
 
+// Takes the bodies of a skeleton out of the physics world.
 // FUNCTION: 006139e0 ?RemoveFromWorld@SkeletonGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void SkeletonGlue::RemoveFromWorld(World* world, Collidable* object)
 {
@@ -197,6 +206,7 @@ void SkeletonGlue::GetVelocities(Vec3& velocity, Vec3& spin)
 // FUNCTION: 00613af0 ?GetBone@SkeletonGlue@Havok@@UAEHH@Z
 int SkeletonGlue::GetBone(int body) { return m_bodies.GetKey(body); }
 
+// Moves all bodies of a skeleton to a pose, directly or by giving them speed.
 // FUNCTION: 00613b00 ?MoveBodies@SkeletonGlue@Havok@@AAEXABUMatrix4x3@@_NM@Z
 void SkeletonGlue::MoveBodies(const Matrix4x3& root, bool withSpeed, float time)
 {
@@ -229,6 +239,8 @@ void SkeletonGlue::MoveBodies(const Matrix4x3& root, bool withSpeed, float time)
     }
 }
 
+// Destructor of the skeleton glue object: releases its reference to every object in the list, frees the two buffers and calls the base
+// destructor.
 // FUNCTION: 00614540 ??1SkeletonGlue@Havok@@UAE@XZ
 SkeletonGlue::~SkeletonGlue()
 {
@@ -266,18 +278,21 @@ void SkeletonGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     }
 }
 
+// Moves the bodies of a skeleton to the pose of the object by giving them speed.
 // FUNCTION: 006148b0 ?DriveToObject@SkeletonGlue@Havok@@UAEXPAVCollidable@2@M@Z
 void SkeletonGlue::DriveToObject(Collidable* object, float time)
 {
     MoveBodies(object->GetElementHandle().LookUp()->GetLocalPlace(), true, time);
 }
 
+// Moves the bodies of a skeleton to a pose; hands zero on for the time. Virtual function 21 of Havok::SkeletonGlue.
 // FUNCTION: 00614910 ?SetTransform@SkeletonGlue@Havok@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
 void SkeletonGlue::SetTransform(const Matrix4x3& transform, const Vec3&, const Vec3&, bool)
 {
     MoveBodies(transform, false, 0.0f);
 }
 
+// Creates the link between a game object with a skeleton and its bodies; no bodies yet.
 // FUNCTION: 00614950 ??0SkeletonGlue@Havok@@QAE@PAVClassData@@@Z
 SkeletonGlue::SkeletonGlue(ClassData* classData)
     : Glue(classData)
@@ -288,6 +303,7 @@ SkeletonGlue::SkeletonGlue(ClassData* classData)
 
 // FUNCTION: 00614990 ??_GSkeletonGlue@Havok@@UAEPAXI@Z
 
+// Creates a physics skeleton (0x40 bytes) in the given memory pool.
 // FUNCTION: 006149c0 ?Create@SkeletonGlue@Havok@@SAPAXW4HandlePool@@@Z
 void* SkeletonGlue::Create(HandlePool pool) { return new (pool) SkeletonGlue(s_class); }
 

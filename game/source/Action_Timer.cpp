@@ -20,6 +20,7 @@ void Action_Timer::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the script action for timers with an empty script value.
 // FUNCTION: 005abd20 ??0Action_Timer@gaia@@QAE@PAVClassData@@@Z
 Action_Timer::Action_Timer(ClassData* classData) : Action(classData), m_command(kStart) {}
 
@@ -27,9 +28,12 @@ Action_Timer::Action_Timer(ClassData* classData) : Action(classData), m_command(
 // FUNCTION: 005abea0 ??_GAction_Timer@gaia@@UAEPAXI@Z
 Action_Timer::~Action_Timer() {}
 
+// Creates an object of the class gaia::Action_Timer: gets 136 bytes and a handle, then runs the constructor with the class data;
+// returns null when there is no memory.
 // FUNCTION: 005abe70 ?Create@Action_Timer@gaia@@SAPAXW4HandlePool@@@Z
 void* Action_Timer::Create(HandlePool pool) { return new (pool) Action_Timer(s_class); }
 
+// Saves the settings of the mission script action for timers.
 // FUNCTION: 005abed0 ?Save@Action_Timer@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Action_Timer::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -41,6 +45,7 @@ void Action_Timer::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Mission script action that starts, stops, pauses, resumes or restarts a timer.
 // FUNCTION: 005abf10 ?Update@Action_Timer@gaia@@UAE_NXZ
 bool Action_Timer::Update()
 {
@@ -77,6 +82,7 @@ void Action_Timer::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"gaia::Action_Timer", Action::s_class, kClassGroupGaia, 5, 2, s_versions, Create, 0, 0);
 }
 
+// Loads the settings of the mission script action for timers.
 // FUNCTION: 005ac0c0 ?Load@Action_Timer@gaia@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Action_Timer::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

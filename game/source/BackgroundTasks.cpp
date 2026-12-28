@@ -20,6 +20,7 @@ BackgroundTask::BackgroundTask() {}
 // FUNCTION: 004ee180 ??1BackgroundTask@Adept@@UAE@XZ
 BackgroundTask::~BackgroundTask() {}
 
+// Work step of the task for the texture store; it does nothing in this version.
 // FUNCTION: 004ee1c0 ?Run@ManageTextureCacheTask@Adept@@UAE_NXZ
 bool ManageTextureCacheTask::Run()
 {
@@ -27,6 +28,7 @@ bool ManageTextureCacheTask::Run()
     return false;
 }
 
+// Updates the sound manager, when there is one; work step of a background task.
 // FUNCTION: 004ee1d0 ?Run@ProcessAudioTask@Adept@@UAE_NXZ
 bool ProcessAudioTask::Run()
 {
@@ -35,9 +37,11 @@ bool ProcessAudioTask::Run()
     return false;
 }
 
+// Lets the object manager destroy objects that wait for it; work step of a background task.
 // FUNCTION: 004ee340 ?Run@FryDeathRowTask@Adept@@UAE_NXZ
 bool FryDeathRowTask::Run() { return g_entityManager->DestroyWaitingObjects(); }
 
+// Background task that passes received network packets on to where they belong.
 // FUNCTION: 004ee350 ?Run@RoutePacketsTask@Adept@@UAE_NXZ
 bool RoutePacketsTask::Run()
 {
@@ -53,6 +57,7 @@ bool RoutePacketsTask::Run()
     return false;
 }
 
+// Updates the voice manager, when there is one; work step of a background task.
 // FUNCTION: 004ee3e0 ?Run@ProcessVoiceTask@Adept@@UAE_NXZ
 bool ProcessVoiceTask::Run()
 {
@@ -74,6 +79,7 @@ bool BackgroundTasks::Run()
     return false;
 }
 
+// Takes a task out of the list of background tasks.
 // FUNCTION: 004ee800 ?Remove@BackgroundTasks@Adept@@QAEXPAVBackgroundTask@2@@Z
 void BackgroundTasks::Remove(BackgroundTask* task) { m_tasks.remove(task); }
 

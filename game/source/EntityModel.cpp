@@ -23,9 +23,11 @@ void EntityModel::UnregisterClass()
     s_class = 0;
 }
 
+// Passes the object together with an argument to a function that saves its start data, and returns the result.
 // FUNCTION: 0050c210 ?SaveNewEntity@EntityModel@Adept@@UAEXPAVStream@IO@@@Z
 void EntityModel::SaveNewEntity(IO::Stream* stream) { Entity::SaveNew(stream, this); }
 
+// Writes the settings of an object kind into its package entry and notes the id of the entry.
 // FUNCTION: 0050c280 ?SaveToResource@EntityModel@Adept@@UAEXPAVResource@IO@@PAVErrorList@@H@Z
 void EntityModel::SaveToResource(IO::Resource* resource, ErrorList* errors, int unknown)
 {
@@ -36,6 +38,8 @@ void EntityModel::SaveToResource(IO::Resource* resource, ErrorList* errors, int 
         resource->Replace(&data);
 }
 
+// Creates an object of the class Adept::EntityModel: runs the constructor of Adept::Component::Model and sets the start values of its
+// 8 fields.
 // FUNCTION: 0050c3f0 ??0EntityModel@Adept@@QAE@PAVClassData@@@Z
 EntityModel::EntityModel(ClassData* classData) : ComponentModel(classData)
 {
@@ -97,6 +101,7 @@ void EntityModel::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Creates empty settings of an object kind in the given heap.
 // FUNCTION: 0050c720 ?Create@EntityModel@Adept@@SAPAV12@W4HandlePool@@@Z
 EntityModel* EntityModel::Create(HandlePool pool) { return new (pool) EntityModel(s_class); }
 

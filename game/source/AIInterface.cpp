@@ -24,6 +24,7 @@ void AIInterface::Save(IO::Stream* stream, ErrorList* errors) { AICoreObject::Sa
 // FUNCTION: 0050aa70 ?GetDebugText@AIInterface@Adept@@UAEXAAVSharedWString@@_N@Z
 void AIInterface::GetDebugText(SharedWString& text, bool unknown) {}
 
+// Creates the link between an AI and the game and enters it in the world.
 // FUNCTION: 0050aa80 ??0AIInterface@Adept@@QAE@PAVClassData@@@Z
 AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unknown1C(false), m_unknown20(0)
 {
@@ -31,6 +32,7 @@ AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unkn
         g_physicsWorld->Vf3D(this);
 }
 
+// Destroys the connection of an object to the AI: takes it out of the list of the world, if there is one.
 // FUNCTION: 0050ad90 ??1AIInterface@Adept@@UAE@XZ
 // FUNCTION: 0050af30 ??_GAIInterface@Adept@@UAEPAXI@Z
 AIInterface::~AIInterface()
@@ -39,6 +41,8 @@ AIInterface::~AIInterface()
         g_physicsWorld->RemoveAIObject(this);
 }
 
+// Load or save step of a class: turns the class number of the saved object into its version number and calls the load or save function
+// of the class with it.
 // FUNCTION: 0050ae00 ?Load@AIInterface@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void AIInterface::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {

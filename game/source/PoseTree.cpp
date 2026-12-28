@@ -67,6 +67,7 @@ private:
     Generic::Lock* m_lock;
 };
 
+// Hands out the four values of the pose memory of the present thread.
 // FUNCTION: 004b93e0 ?GetPoseMemory@FasaAnim@@YAXPAPAVChannelData@1@000@Z
 void GetPoseMemory(ChannelData** first, ChannelData** second, ChannelData** third, ChannelData** fourth)
 {
@@ -90,9 +91,11 @@ void PoseTree::EndChannel() { m_node = 0; }
 // FUNCTION: 004b9550 ??3PoseNode@FasaAnim@@SAXPAX@Z
 void PoseNode::operator delete(void* block) { s_nodePool->Free(block); }
 
+// Creates the memory pool for animation objects, with blocks of 32 bytes.
 // FUNCTION: 004b9570 ?CreatePoseNodePool@FasaAnim@@YAXXZ
 void CreatePoseNodePool() { s_nodePool = new (g_animationHeapReference) ObjectPool<PoseNode>(300, 100); }
 
+// Removes a node of the pose mix and all nodes below it.
 // FUNCTION: 004b9820 ??1PoseNode@FasaAnim@@QAE@XZ
 PoseNode::~PoseNode()
 {
@@ -110,6 +113,7 @@ PoseNode::PoseNode()
     Start(0.0f);
 }
 
+// Destroys the pool of pose nodes and frees its memory, when there is one.
 // FUNCTION: 004b9c60 ?DeletePoseNodePool@FasaAnim@@YAXXZ
 void DeletePoseNodePool() { delete s_nodePool; }
 
@@ -121,6 +125,7 @@ void PoseTree::AddFreeNode(PoseNode* node)
     m_freeNodes[last] = node;
 }
 
+// Takes an unused node for the pose mix or creates a new one.
 // FUNCTION: 004b9d40 ?GetFreeNode@PoseTree@FasaAnim@@AAEPAVPoseNode@2@XZ
 PoseNode* PoseTree::GetFreeNode()
 {
@@ -139,6 +144,7 @@ PoseNode* PoseTree::GetFreeNode()
     return new PoseNode();
 }
 
+// Opens a new node with a weight in the pose mix; everything added next goes below it.
 // FUNCTION: 004ba020 ?OpenNode@PoseTree@FasaAnim@@QAEPAVPoseNode@2@M@Z
 PoseNode* PoseTree::OpenNode(float weight)
 {
@@ -164,6 +170,7 @@ PoseNode* PoseTree::OpenNode(float weight)
     return m_node;
 }
 
+// Collects the animations of a pose mix together with their total weights.
 // FUNCTION: 004ba160 ?CollectPlayers@PoseTree@FasaAnim@@AAEXPAVPoseNode@2@AAU?$SizedArray@PAVPoseNode@FasaAnim@@@2@MAAM@Z
 void PoseTree::CollectPlayers(PoseNode* node, SizedArray<PoseNode*>& players, float weight, float& total)
 {
@@ -182,6 +189,7 @@ void PoseTree::CollectPlayers(PoseNode* node, SizedArray<PoseNode*>& players, fl
     }
 }
 
+// Collects the animations of a pose mix together with their total weights.
 // FUNCTION: 004ba2d0 ?CollectPlayers@PoseTree@FasaAnim@@AAEXPAVPoseNode@2@AAU?$SizedArray@PAVPoseNode@FasaAnim@@@2@M@Z
 void PoseTree::CollectPlayers(PoseNode* node, SizedArray<PoseNode*>& players, float weight)
 {
@@ -205,6 +213,7 @@ void PoseTree::CollectPlayers(PoseNode* node, SizedArray<PoseNode*>& players, fl
     }
 }
 
+// Takes all nodes below a node out of the pose mix so that they can be used again.
 // FUNCTION: 004ba550 ?FreeAllChildren@PoseNode@FasaAnim@@QAEXPAVPoseTree@2@@Z
 void PoseNode::FreeAllChildren(PoseTree* tree)
 {
@@ -227,6 +236,7 @@ PoseTree::~PoseTree()
         delete m_freeNodes[i];
 }
 
+// Starts a new channel of a pose mix, for example for another part of the body.
 // FUNCTION: 004ba7d0 ?BeginChannel@PoseTree@FasaAnim@@QAEXM@Z
 void PoseTree::BeginChannel(float weight)
 {
@@ -294,6 +304,8 @@ __forceinline bool PoseTree::MixChannels(int numChannels, int rig, ChannelData* 
     return true;
 }
 
+// Updates an animation blend: collects the weighted source nodes of every channel, then samples and blends their poses for each entry
+// and hands the result to the sink of the entry.
 // FUNCTION: 004bb200 ?Apply@PoseTree@FasaAnim@@QAEXXZ
 void PoseTree::Apply()
 {
@@ -324,6 +336,7 @@ void PoseTree::Apply()
     }
 }
 
+// Empties a pose mix so that it can be filled again for the next picture.
 // FUNCTION: 004bb530 ?Clear@PoseTree@FasaAnim@@QAEXXZ
 void PoseTree::Clear()
 {
