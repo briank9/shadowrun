@@ -25,6 +25,8 @@ public:
     GameLogSource(int level, const char* category);                    // 0x00473140
 
     bool IsOn() const { return m_category->IsOn(m_level); }
+    void Print(const char* format) { WriteGameLog(this, format); }
+    template <class A> void Print(const char* format, A a) { WriteGameLog(this, format, a); }
     template <class A, class B, class C, class D> void Print(const char* format, A a, B b, C c, D d) { WriteGameLog(this, format, a, b, c, d); }
 
 private:

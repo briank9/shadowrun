@@ -11,6 +11,7 @@ struct ResourceId
         m_value = other.m_value;
         return *this;
     }
+    bool operator==(const ResourceId& other) const { return m_value == other.m_value; }
     bool operator!=(const ResourceId& other) const { return m_value != other.m_value; }
     bool operator<(const ResourceId& other) const { return m_value < other.m_value; }
 

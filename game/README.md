@@ -60,6 +60,15 @@
 | `source/FilterSet.cpp` | 8 (Adept: a list of filters) | all match |
 | `source/AdeptDifficulty.cpp` | 16 (Adept: the settings of a level of difficulty) | all match |
 | `source/Watchdog.cpp` | 7 (Adept: the threads that watch whether the game still works) | all match; left out: 0x004eebe0 (needs a line that does nothing) |
+| `source/TeamId.cpp` | 22 (the numbers of the teams, and the table that says how two teams stand to each other) | all match |
+| `source/DisplayString.cpp` | 11 (texts that the player sees, stored in a hidden form) | all match |
+| `source/DisplayStringTable.cpp` | 12 (Connect: class `DisplayStringTable`, the texts of one file) | all match |
+| `source/DisplayStringManager.cpp` | 11 (Adept: class `DisplayStringManager`, which loads the tables of texts) | all match |
+| `source/AdeptNetwork.cpp` | 20 (Adept: class `Network`, between the game and the network library) | all match |
+| `source/BackgroundTasks.cpp` | 13 (Adept: the tasks that run beside the game loop) | all match |
+| `source/AdeptPlayer.cpp` | 41 (Adept: class `Player`) | all match |
+| `source/DropZone.cpp` | 7 (Adept: class `DropZone`, where a team comes into the level) | all match |
+| `source/Team.cpp` | 17 (Adept: class `Team`: players, colors, name and score) | all match |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -290,6 +299,17 @@
 - `place *= 2;` as a line of its own gives `add eax, eax`; `values[place * 2]` gives `[ecx + 8*eax]`.
 - A small number that is compared as a double after a load is a variable of the exe, not a number in the code (`g_epsilon` in GameMath.h, 0x00f1b174; use `IsNearZero`).
 - A bool parameter that is always known where the function is called (`SetAxis(axis, value, isMapped)`) disappears in the copies that cl puts in.
+- `while (i != end()) { ...; ++i; }` and `for (...; ++i)` are inlined differently by cl (004ccbe0, 004ee8c0).
+- A function that returns a class by value: `(Result&)Find(key)` makes cl read the result through the returned address. A declared destructor `~Result() {}` in that class keeps cl from inlining Find.
+- `ObjectHandle<T> table(pointer); map[id] = table;` and a reference to `i->second` replace the noalias trick of matched/004cd660.
+- `Array::Resize(0)` in a constructor gives the block "free it if there is a size".
+- `X* x = new X; g_x = x;` (first a local) for managers in RegisterClass.
+- `return a && b;` compiles as "eax = 1" and "eax = 0" (004b89a0).
+- The size in `new` shows the alignment: Team is 0x70 bytes and not 0x64, so its colors are Vec4 (aligned to 16) and not Color.
+- `m_x = T(0xff)` reads the result through the address that the constructor returns; `T none(0xff); m_x = none;` reads it from the stack (005200c0).
+- Read a global into a local before the comparison when the exe loads it before the jump (0050e980).
+- cl copies a Vec4 with its own copy constructor as one block (movdqa). When the exe copies four floats, hand over x, y, z, w (0051f7b0).
+- `assign.py` proposes names by order only when nothing else is known. For empty functions and getters these are mostly wrong; such lines were left out.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

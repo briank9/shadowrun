@@ -3,6 +3,7 @@
 
 #include "AdeptComponent.h"
 #include "SharedString.h"
+#include "TeamId.h"
 
 class ErrorList;
 namespace IO { class Stream; }
@@ -70,8 +71,8 @@ public:
     virtual void NotifyWorldIfAwaited();                               // 0x0052a010
     virtual void Vf39();                                               // 0x00529450
     virtual bool Vf3A();                                               // 0x0052a620
-    virtual void SetTeam();                                            // 0x0052a660
-    virtual void RequestTeam();                                        // 0x0052a670
+    virtual void SetTeam(const TeamId& team);                          // 0x0052a660
+    virtual void RequestTeam(const TeamId& team);                      // 0x0052a670
     virtual void Vf3D(AIInterface* object);                            // 0x0052a630
     virtual void GetLinkedText();                                      // 0x0052b670
     virtual float Vf3F();                                              // 0x0052bdf0
@@ -102,6 +103,8 @@ public:
     RootJointElement* GetElement() const { return m_element.Get(); }
     const ObjectHandle<gaia::AI>& GetAI() const { return m_ai; }
     const ObjectHandle<RootJointElement>& GetElementHandle() const { return m_element; }
+    // INLINE: 004e9220 ?GetTeam@Entity@Adept@@QBEABUTeamId@@XZ
+    const TeamId& GetTeam() const { return m_team; }
 
     // Writes what Load reads, for an object that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
@@ -126,7 +129,8 @@ protected:
     ObjectHandle<RootJointElement> m_element;                          // +0x60  what is drawn
 
 private:
-    int                            m_unknown64[8];                     // +0x64
+    int                            m_unknown64[7];                     // +0x64
+    TeamId                         m_team;                             // +0x80
     ObjectHandle<gaia::AI>         m_ai;                               // +0x84  the AI of a character
 };
 }

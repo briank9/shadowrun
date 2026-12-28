@@ -8,6 +8,7 @@
 
 class ClassData;
 class ErrorList;
+struct ResourceId;
 namespace IO { class Stream; }
 
 // The number of a class together with its version (the upper 12 bits).
@@ -82,6 +83,8 @@ private:
 
 // Makes an object from a file and loads it. 0 when the file does not hold an object of the class or one derived from it.
 void* CreateFromStream(IO::Stream* stream, ErrorList* errors, HandlePool pool, const ClassData* classData);   // 0x0046dfc0
+// The same for a file from the packages of the game.
+void* CreateFromFile(const ResourceId& id, ErrorList* errors, HandlePool pool, const ClassData* classData);   // 0x0046e420
 
 // How the classes are numbered: every part of the engine has a group of its own.
 enum { kClassGroupAdept = 8, kClassGroupHavok = 9, kClassGroupGaia = 10 };

@@ -1,0 +1,85 @@
+// Somebody who takes part in the game: a person at this machine or at another one, or a bot.
+#pragma once
+
+#include "AIInterface.h"
+#include "ArrayList.h"
+#include "ClassData.h"
+#include "DyconetIdentifier.h"
+#include "Node.h"
+#include "ObjectHandle.h"
+#include "PlayerIdentifier.h"
+#include "TeamId.h"
+
+namespace Adept
+{
+class Entity;
+
+class Player : public Node
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+
+    Player(ClassData* classData);
+    virtual ~Player();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // The names come from what the classes of the game do, sr::humanPlayer and sr::botPlayer. Here nearly all of them do nothing,
+    // and the types of their arguments are only filled in where the files here use them.
+    virtual bool HasCharacter();
+    virtual void SaveGame(int unknown1, int unknown2);
+    virtual void LoadGame(int unknown1, int unknown2);
+    virtual void PutAwaySpells();
+    virtual void SendSpells();
+    virtual bool Vf13();
+    virtual bool Vf14();
+    virtual int Vf15();
+    virtual int Vf16();
+    virtual void SetVf13(bool value);
+    virtual void SetVf14(bool value);
+    virtual void* SaveStats();
+    virtual void RestoreStats(void* stats);
+    virtual void* GetStartData();
+    virtual void SetStartData(const void* data);
+    virtual void Vf1D();
+    virtual void Vf1E();
+    virtual void Vf1F();
+    virtual bool IsHuman();
+    virtual void SetCharacter(Entity* character);
+    virtual void SetTeam(const TeamId& team);
+    virtual void RequestTeam(const TeamId& team);
+    virtual void ShakeCamera(int unknown1, int unknown2);
+    virtual void RotateView(int unknown);
+    virtual void Rumble(int unknown1, int unknown2, int unknown3, int unknown4);
+    virtual void Vf27(int unknown1, int unknown2, int unknown3, int unknown4);
+    virtual void Vf28(int unknown1, int unknown2, int unknown3, int unknown4);
+    virtual void Vf29(int unknown1, int unknown2, int unknown3, int unknown4);
+    virtual void Vf2A(int unknown1, int unknown2, int unknown3, int unknown4);
+
+    // Whether one of the two has switched off the voice of the other.
+    bool IsEitherMuted(const Player* other);
+    void SetConnection(Netlib::DyconetConnectionIdentifier* connection);
+    // INLINE: 0050e920 ?GetAI@Player@Adept@@QBEABV?$ObjectHandle@VAIInterface@Adept@@@@XZ
+    const ObjectHandle<AIInterface>& GetAI() const { return m_ai; }
+
+    // The name "camera" is a guess. It comes from the only caller, which sets up the views of the split screen.
+    void SetCamera(const Node* camera);
+    void AddCamera(const Node* camera);
+    void ReleaseCameras();
+
+    static NodeClassData* s_class;                                     // 0x012792cc
+
+private:
+    PlayerIdentifier                    m_id;                          // +0x10
+    Netlib::UserIdentifier              m_user;                        // +0x60
+    Netlib::DyconetConnectionIdentifier m_connection;                  // +0xb0
+    int                                 m_unknown100;                  // +0x100
+    bool                                m_unknown104;                  // +0x104
+    bool                                m_unknown105;                  // +0x105
+    ArrayList<ObjectHandle<Node> >      m_cameras;                     // +0x108
+    ObjectHandle<AIInterface>           m_ai;                          // +0x118
+    ObjectHandle<Entity>                m_character;                   // +0x11c
+    double                              m_unknown120;                  // +0x120
+    TeamId                              m_team;                        // +0x128
+};
+}

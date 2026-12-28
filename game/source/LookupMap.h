@@ -1,0 +1,74 @@
+// A map of the C++ library with iterators that know their map. The names are ours.
+#pragma once
+
+#include "HeapAllocator.h"                                             // has to come before <map>, it switches the checked iterators off
+#include <functional>
+#include <map>
+
+template <class K, class V>
+class LookupMap : public std::map<K, V, std::less<K>, HeapAllocator<std::pair<const K, V> > >
+{
+public:
+    typedef std::map<K, V, std::less<K>, HeapAllocator<std::pair<const K, V> > > Map;
+
+    // What Find returns: a place in the map, and the end of the map at that time.
+    class Result
+    {
+    public:
+        Result(Map* map, const K& key)
+        {
+            m_map = map;
+            m_position = map->find(key);
+            m_end = map->end();
+        }
+        // That there is a destructor is a guess: without it cl builds Find into the functions that call it.
+        ~Result() {}
+        bool IsFound() const { return m_map && m_position != m_map->end(); }
+        V& GetValue() const { return m_position->second; }
+        // Returns whether the map had the key.
+        bool GetValue(V& value) const
+        {
+            if (!m_map || m_position == m_map->end())
+                return false;
+            value = m_position->second;
+            return true;
+        }
+        bool IsAtEnd() const { return m_position == m_end; }
+
+    private:
+        Map*                   m_map;                                  // +0x00
+        typename Map::iterator m_position;                             // +0x04
+        typename Map::iterator m_end;                                  // +0x08
+    };
+
+    class Iterator
+    {
+    public:
+        Iterator(Map* map, const K& key)
+        {
+            m_map = map;
+            m_position = map->find(key);
+        }
+        bool IsAtEnd() const { return m_position == m_map->end(); }
+        // Goes on to the next entry.
+        void Erase() { m_position = m_map->erase(m_position); }
+
+        Map*                   m_map;                                  // +0x00
+        typename Map::iterator m_position;                             // +0x04
+    };
+
+    LookupMap() : m_unknown0C(0), m_unknown10(0) {}
+
+    Result Find(const K& key) { return Result(this, key); }
+    void Set(const K& key, const V& value) { (*this)[key] = value; }
+    void Remove(const K& key)
+    {
+        Iterator position(this, key);
+        if (!position.IsAtEnd())
+            position.Erase();
+    }
+
+private:
+    int m_unknown0C;                                                   // +0x0c
+    int m_unknown10;                                                   // +0x10
+};

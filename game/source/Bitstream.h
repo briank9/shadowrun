@@ -299,6 +299,11 @@ public:
     void WriteBits(const unsigned __int64& value, int numBits);        // 0x0065d800
     void ReadBits(long& value, int numBits);                           // 0x0065da30
     void WriteBits(const long& value, int numBits);                    // 0x0065da80
+    // The text only says what the value is.
+    // INLINE: 0051fc50 ?ReadBits@Bitstream@Netlib@@QAEXPBDAAJH@Z
+    void ReadBits(const char* name, long& value, int numBits) { ReadBits(value, numBits); }
+    // INLINE: 0051fc30 ?WriteBits@Bitstream@Netlib@@QAEXPBDJH@Z
+    void WriteBits(const char* name, long value, int numBits) { WriteBits(value, numBits); }
     void ReadBits(void* data, int numBits);                            // 0x0065e0b0
     void WriteBits(const void* data, int numBits);                     // 0x0065e110
 

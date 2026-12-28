@@ -1,0 +1,67 @@
+// A team of a match.
+#pragma once
+
+#include "Array.h"
+#include "DisplayString.h"
+#include "ObjectList.h"
+#include "Receiver.h"
+#include "ResourceId.h"
+#include "TeamId.h"
+#include "Vec4.h"
+
+namespace Netlib { class Bitstream; }
+
+namespace IO
+{
+Stream* ReadValue(Stream* stream, Vec4& value);
+Stream* WriteValue(Stream* stream, const Vec4& value);
+}
+
+namespace Adept
+{
+class Player;
+
+// What the server tells the others about a team. The name is a guess.
+struct TeamState
+{
+    TeamState() : m_score(0) {}
+
+    static void Write(Netlib::Bitstream* message, const TeamState* state);
+    static TeamState* Read(Netlib::Bitstream* message);
+
+    long m_score;                                                      // +0x00
+};
+
+class Team : public Receiver
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
+
+    Team(ClassData* classData);
+    virtual ~Team();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+
+    void AddPlayer(const Player* player);
+    void RemovePlayer(const Player* player);
+
+    void ResetScore();
+    void SetState(const TeamState& state);
+    // The caller deletes it.
+    TeamState* MakeState() const;
+
+    static ReceiverClassData* s_class;                                 // 0x012793e0
+
+private:
+    ObjectList<Player> m_players;                                      // +0x1c
+    TeamId             m_id;                                           // +0x2c
+    Vec4               m_color;                                        // +0x30
+    Vec4               m_color2;                                       // +0x40  newer than the first one
+    DisplayString      m_name;                                         // +0x50
+    long               m_score;                                        // +0x54
+    int                m_unknown58;                                    // +0x58
+    Array<ResourceId>  m_nameTable;                                    // +0x5c  one file for each language
+};
+}

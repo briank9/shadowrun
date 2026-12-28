@@ -1,8 +1,12 @@
 // The rules of the present game. Only what the files here use so far.
 #pragma once
 
+#include "TeamId.h"
+
 namespace Adept
 {
+class Team;
+
 // The names come from the functions in matched/. The addresses are those of gaia::gaiaGameType.
 class GameType
 {
@@ -21,7 +25,9 @@ public:
     virtual void Vf27(); virtual void Vf28(); virtual void Vf29(); virtual void Vf2A();
     virtual void Vf2B(); virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E();
     virtual void Vf2F(); virtual void Vf30(); virtual void Vf31(); virtual void Vf32();
-    virtual void Vf33(); virtual void Vf34(); virtual void Vf35(); virtual void Vf36();
+    virtual void Vf33();
+    virtual int GetNumTeams();                                         // 0x004e6f00
+    virtual void Vf35(); virtual void Vf36();
     virtual void Vf37(); virtual void Vf38(); virtual void Vf39(); virtual void Vf3A();
     virtual void Vf3B(); virtual void Vf3C(); virtual void Vf3D(); virtual void Vf3E();
     virtual void Vf3F(); virtual void Vf40(); virtual void Vf41(); virtual void Vf42();
@@ -41,6 +47,9 @@ public:
     virtual void Vf77(); virtual void Vf78(); virtual void Vf79(); virtual void Vf7A();
     virtual void Vf7B();
     virtual void Vf7C(bool unknown);                                   // 0x00590e40
+
+    // 0 when there is none.
+    Team* FindTeam(const TeamId& team);                                // 0x004e7010
 };
 }
 extern Adept::GameType* g_gameType;                                    // 0x0127905c

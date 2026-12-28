@@ -10,6 +10,7 @@ struct __declspec(align(16)) Vec4
     Vec4() {}
     // INLINE: 00544410 ??0Vec4@@QAE@MMMM@Z
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    // INLINE: 0051fc10 ??4Vec4@@QAEAAU0@ABU0@@Z
     Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 
     // The exe has several of these with the same value, each with a variable of its own. The names say where it uses them.
@@ -29,6 +30,12 @@ struct __declspec(align(16)) Vec4
     {
         static const Vec4 zero(g_zero, g_zero, g_zero, g_zero);        // 0x01279a90
         return zero;
+    }
+    // INLINE: 0050f9a0 ?White@Vec4@@SAABU1@XZ
+    static const Vec4& White()
+    {
+        static const Vec4 white(1.0f, 1.0f, 1.0f, 1.0f);               // 0x01279300
+        return white;
     }
     // INLINE: 00564c50 ?One@Vec4@@SAABU1@XZ
     static const Vec4& One()
