@@ -14,6 +14,8 @@ class SharedString
 public:
     SharedString() : m_text(0) {}
     SharedString(const char* text);                                    // 0x00467360
+    // Both texts joined.
+    SharedString(const char* first, const char* second);               // 0x004674b0
     SharedString(const SharedString& other) : m_text(other.m_text)
     {
         if (m_text)
@@ -76,7 +78,13 @@ public:
     // The part with the given number; the separators stand between the parts.
     SharedString GetPart(int number, const char* separators) const;    // 0x00469ab0
     void ToLower();                                                    // 0x00468fd0
-    void Append(const char* text);                                     // 0x0045cc40
+    // With the body here cl sees that it does not keep the address of the text.
+    // INLINE: 0045cc40 ?Append@SharedString@@QAEAAV1@PBD@Z
+    SharedString& Append(const char* text)
+    {
+        *this = SharedString(m_text, text);
+        return *this;
+    }
     // Whether there is nothing but spaces and tabs.
     bool IsBlank() const;                                              // 0x00466df0
     // Cuts the name of the file off a path.

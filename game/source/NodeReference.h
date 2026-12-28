@@ -17,6 +17,13 @@ class NodeReferenceBase
 {
 public:
     NodeReferenceBase() : m_value(0) {}
+    NodeReferenceBase(const NodeReferenceBase& other);                 // 0x0049aff0
+    NodeReferenceBase(CountedNode* object)
+    {
+        m_value = object ? object->GetHandle() : 0;
+        if (object)
+            InterlockedIncrement(&object->m_userCount);
+    }
     ~NodeReferenceBase();                                              // 0x00402cf0
 
     __forceinline void Clear()
@@ -29,15 +36,33 @@ public:
     NodeReferenceBase& Assign(Node* object);                           // 0x0047c770
     NodeReferenceBase& Assign(const NodeReferenceBase& other);         // 0x0049b540
 
+    // For a reference that is not empty. True when that was the last one and the object is gone. Otherwise the reference goes on
+    // counting when keep is true.
+    bool Release(bool keep)                                            // 0x0049b050
+    {
+        CountedNode* object = (CountedNode*)FindObject(m_value);
+        if (InterlockedDecrement(&object->m_userCount) == 0)
+        {
+            object->Node::Release();
+            m_value = 0;
+            return true;
+        }
+        if (keep)
+            InterlockedIncrement(&object->m_userCount);
+        return false;
+    }
+
 protected:
     unsigned m_value;
 };
+
 
 template <class T>
 class NodeReference : public NodeReferenceBase
 {
 public:
     NodeReference() {}
+    NodeReference(T* object) : NodeReferenceBase((CountedNode*)(Node*)object) {}
     ~NodeReference() {}
 
     // 0 when it is empty. The exe has a copy for each type, but mostly it is built into the function that calls it.

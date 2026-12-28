@@ -1,6 +1,8 @@
 // The table of all objects with a name.
 #pragma once
 
+#include "GameMemory.h"
+
 class SharedWString;
 namespace Adept { class Receiver; }
 
@@ -8,9 +10,24 @@ namespace Adept { class Receiver; }
 class NamedObjects
 {
 public:
+    static void* operator new(unsigned int size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_classDataHeap);
+        if (block == 0)
+            throw std::bad_alloc();
+        return block;
+    }
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+    NamedObjects() throw();                                            // 0x004b82e0  stores itself in g_namedObjects
+    ~NamedObjects();                                                   // 0x004b8380
     Adept::Receiver* Find(const SharedWString& name, bool unknown);   // 0x004b7160  0 when there is none
     void Remove(Adept::Receiver* object);                              // 0x004b7c10
     void Add(Adept::Receiver* object);                                 // 0x004b7f90
     void Rename(Adept::Receiver* object, const SharedWString& name);   // 0x004b8060
+
+private:
+    int m_unknown[14];                                                 // two sorted tables and a lock
 };
 extern NamedObjects* g_namedObjects;                                   // 0x01277b18
+NamedObjects* GetNamedObjects();                                       // 0x0048df10

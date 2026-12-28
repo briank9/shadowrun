@@ -10,6 +10,21 @@ enum HandlePool {};
 // The place of an object in the table when it is known beforehand, from a file or from the server.
 struct HandleIndex
 {
+    // The last pool has 15 bits for the place in it, the others 13.
+    // INLINE: 0046b860 ?GetPlace@HandleIndex@@QBEXPAHPAG@Z
+    void GetPlace(int* pool, unsigned short* place) const
+    {
+        unsigned index = m_value;
+        if (index & 0x8000)
+        {
+            *pool = 4;
+            *place = index & 0x7fff;
+            return;
+        }
+        *pool = (index >> 13) & 3;
+        *place = index & 0x1fff;
+    }
+
     unsigned short m_value;
 };
 

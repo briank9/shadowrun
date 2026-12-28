@@ -10,6 +10,7 @@ public:
     ArrayList() : m_count(0), m_minCapacity(0) {}
 
     T& operator[](int i) { return m_entries[i]; }
+    const T& operator[](int i) const { return m_entries[i]; }
     int GetCount() const { return m_count; }
     __forceinline void Reserve(int capacity, const int& numToKeep)
     {

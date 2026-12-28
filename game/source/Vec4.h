@@ -37,6 +37,12 @@ struct __declspec(align(16)) Vec4
         static const Vec4 white(1.0f, 1.0f, 1.0f, 1.0f);               // 0x01279300
         return white;
     }
+    // INLINE: 005488f0 ?LastOne@Vec4@@SAABU1@XZ
+    static const Vec4& LastOne()
+    {
+        static const Vec4 lastOne(0.0f, 0.0f, 0.0f, 1.0f);             // 0x01279ab0
+        return lastOne;
+    }
     // INLINE: 00564c50 ?One@Vec4@@SAABU1@XZ
     static const Vec4& One()
     {

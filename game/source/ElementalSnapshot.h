@@ -3,39 +3,20 @@
 #pragma once
 
 #include "Array.h"
+#include "Color.h"
+#include "DirectXBuffers.h"
+#include "ElementalView.h"
 #include "Vec4.h"
 
 namespace Elemental
 {
 class Atom;
+class Camera;
+class CameraState;
 class Element;
 class ShaderBall;
 class Snapshot;
 enum PrimitiveType { kTriangleList = 4 };
-
-// The plane of all points with x * normal.x + y * normal.y + z * normal.z + distance = 0.
-struct __declspec(align(16)) Plane
-{
-    float GetDistance(const Vec3& point) const
-    {
-        return m_normal.y * point.y + m_normal.x * point.x + m_normal.z * point.z + m_distance;
-    }
-
-    // The matrix is the inverse of the one for points.
-    Plane Transformed(const Matrix4x3& inverse) const
-    {
-        const float* m = inverse[0];
-        Plane out;
-        out.m_normal.x = m_normal.x * m[0] + m_normal.y * m[3] + m_normal.z * m[6];
-        out.m_normal.y = m_normal.x * m[1] + m_normal.y * m[4] + m_normal.z * m[7];
-        out.m_normal.z = m_normal.x * m[2] + m_normal.y * m[5] + m_normal.z * m[8];
-        out.m_distance = m_distance - m[9] * out.m_normal.x - m[10] * out.m_normal.y - m[11] * out.m_normal.z;
-        return out;
-    }
-
-    Vec3  m_normal;
-    float m_distance;
-};
 
 inline void TransformPoint(Vec3& out, const Vec4& point, const Matrix4x3& matrix)
 {
@@ -53,15 +34,23 @@ public:
     // Where the value stands. There is a copy for each type.
     void GetAddress(Snapshot* snapshot, Matrix4x3** out);              // 0x0057f620
     void GetAddress(Snapshot* snapshot, float** out);                  // 0x0057f6a0
+    void GetAddress(Snapshot* snapshot, const Vec4** out);             // 0x0057f660
+    void GetAddress(Snapshot* snapshot, const Color** out);            // 0x0057f680
+    void GetAddress(Snapshot* snapshot, const wchar_t** out);          // 0x0057f700
 };
 
 // The numbers of the values. Only those that the files here use.
 enum ParameterNumber
 {
+    kTextPlace          = 0x07,
+    kTextColor          = 0x08,
+    kTextScale          = 0x0a,
+    kUnknown0C          = 0x0c,
     kUnknown0D          = 0x0d,
     kBoneMatrices       = 0x12,
     kTextureSizes       = 0x2e,
     kBlendShapeWeights  = 0x34,
+    kText               = 0x3b,
     kMix                = 0x3f
 };
 
@@ -75,7 +64,10 @@ public:
     // The value may stand in an outer group. 0: there is none.
     Parameter* Find(Snapshot* snapshot, int number);                   // 0x00553f30
     void AddFloat(Snapshot* snapshot, int number, float value);        // 0x00552a50
-    void AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
+    // These three return 0 when there is no room.
+    Parameter* AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
+    Parameter* AddColor(Snapshot* snapshot, int number, const Vec4& value);   // 0x00552560
+    Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
     // count < 0: all of them. 0 when there is no room.
     int AddVectors(Snapshot* snapshot, int number, Array<Vec4>* values, int count);   // 0x00553fc0
     // Gives out the place where the matrices are to be written. 0 when there is no room.
@@ -143,8 +135,16 @@ class Snapshot
 {
 public:
     virtual ~Snapshot();                                               // the vtable is at 0x00f2862c
+    virtual void Clear();                                              // 0x0055aef0  for the next frame
+    virtual void PrepareBuckets();                                     // 0x005557e0
+    virtual void BeginDraw();                                          // 0x0055aae0  does nothing. This name and the next are guesses
+    virtual void EndDraw();                                            // 0x0055aaf0  does nothing
+    virtual void Draw();                                               // 0x00555820
+    virtual void Vf06();                                               // 0x00554e10  does nothing
 
     void DrawIfVisible(Element* element, ParameterScope* scope);       // 0x00555780
+    ParameterScope* NewCameraScope(Camera* camera);                    // 0x0055c9b0  0 when there is no room
+    void ClearTextures();                                              // 0x0055cc50
     ParameterScope* NewScope(ParameterScope* outer);                   // 0x005583f0
     // 0 when there is no room.
     DrawCommand* NewDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Technique* technique);   // 0x0055c7c0
@@ -158,13 +158,26 @@ public:
 
     int            m_unknown10[7];                                     // +0x10  cl leaves room in front because of the matrix
     const Element* m_insideElement;                                    // +0x2c  is completely in view, and so are its children
-    int            m_unknown30[12];                                    // +0x30
+    Matrix4x3      m_cameraPlace;                                      // +0x30
     Matrix4x3      m_view;                                             // +0x60  from the world to the camera
-    char           m_unknown90[0x100];                                 // +0x90
-    Plane          m_planes[5];                                        // +0x190  what lies in front of one of them is out of view
-    char           m_unknown1E0[0x48];                                 // +0x1e0
+    Matrix4x3      m_lastCameraPlace;                                  // +0x90  these three are those of the frame before
+    Matrix4x3      m_lastView;                                         // +0xc0
+    Matrix4x4      m_lastProjection;                                   // +0xf0
+    DirectX::Viewport m_viewport;                                      // +0x130
+    Matrix4x4      m_viewportMatrix;                                   // +0x150
+    Plane          m_planes[6];                                        // +0x190  what lies in front of one of them is out of view
+    int            m_frame;                                            // +0x1f0  the number of the frame
+    int            m_unknown1F4;                                       // +0x1f4
+    CameraState*   m_cameraState;                                      // +0x1f8
+    bool           m_unknown1FC;                                       // +0x1fc
+    Unknown16      m_unknown200;                                       // +0x200
+    int            m_unknown210[3];                                    // +0x210
+    int            m_player;                                           // +0x21c  goes to the names of the buttons in texts
+    Array<View>    m_views;                                            // +0x220
     float          m_zoom;                                             // +0x228
-    char           m_unknown22C[0xb4];                                 // +0x22c
+    int            m_unknown22C[32];                                   // +0x22c
+    int            m_unknown2AC;                                       // +0x2ac
+    int            m_unknown2B0[12];                                   // +0x2b0
     Array<DrawBucket*> m_buckets;                                      // +0x2e0
 };
 }

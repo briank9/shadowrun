@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Clock.h"
 #include "GameAssert.h"
 #include "GameMath.h"
 #include "KeyNames.h"
@@ -325,7 +326,7 @@ void DXController::StopVibration()
 // FUNCTION: 00674fe0 ?ResetIdleTime@XInputController@PC@@UAEXXZ
 void XInputController::ResetIdleTime()
 {
-    m_lastChange = g_exactClock->GetSeconds();
+    m_lastChange = Generic::g_mainClock->GetTime();
     m_isIdle = false;
 }
 
@@ -388,7 +389,7 @@ void KeyboardMouseInputController::SetExclusive()
 // FUNCTION: 00675140 ?ResetIdleTime@KeyboardMouseInputController@PC@@UAEXXZ
 void KeyboardMouseInputController::ResetIdleTime()
 {
-    m_lastChange = g_exactClock->GetSeconds();
+    m_lastChange = Generic::g_mainClock->GetTime();
     m_isIdle = false;
 }
 
@@ -723,7 +724,7 @@ bool XInputController::Update()
     if (m_packet != state.m_packet)
     {
         m_isIdle = false;
-        double now = g_exactClock->GetSeconds();
+        double now = Generic::g_mainClock->GetTime();
         double elapsed = now - m_lastChange;
         m_packet = state.m_packet;
         m_lastChange = now;
@@ -745,7 +746,7 @@ bool XInputController::Update()
     }
     else
     {
-        m_isIdle = g_exactClock->GetSeconds() - m_lastChange > 600.0;
+        m_isIdle = Generic::g_mainClock->GetTime() - m_lastChange > 600.0;
     }
     m_isConnected = true;
     m_values[8] = state.m_leftTrigger / 255.0f;
@@ -818,7 +819,7 @@ XInputController::XInputController(int number)
     m_values.Resize(26);
     m_isIdle = false;
     m_packet = 0;
-    m_lastChange = g_exactClock->GetSeconds();
+    m_lastChange = Generic::g_mainClock->GetTime();
 }
 
 // Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
@@ -1027,7 +1028,7 @@ bool KeyboardMouseInputController::Update()
     unsigned char keys[256];
     memset(keys, 0, sizeof(keys));
     if (!m_isIdle)
-        m_isIdle = g_exactClock->GetSeconds() - m_lastChange > 600.0;
+        m_isIdle = Generic::g_mainClock->GetTime() - m_lastChange > 600.0;
     if (m_keyboard->GetDeviceState(sizeof(keys), keys) < 0)
     {
         Unacquire();
@@ -1105,7 +1106,7 @@ bool KeyboardMouseInputController::Update()
     if (isActive)
     {
         m_isIdle = false;
-        m_lastChange = g_exactClock->GetSeconds();
+        m_lastChange = Generic::g_mainClock->GetTime();
     }
     return true;
 }

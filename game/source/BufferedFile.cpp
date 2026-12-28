@@ -96,7 +96,7 @@ void BufferedFile::CreateBuffer(int size)
     }
     m_hasFixedSize = true;
     m_capacity = size;
-    m_buffer = (char*)operator new(size);
+    m_buffer = new char[size];
     if (!(m_access & kFileRead))
         m_bufferPlace = 0;
 }
@@ -146,7 +146,7 @@ Stream* BufferedFile::WriteBytes(const void* data, int size)
                 newCapacity = 0x100;
             else
                 newCapacity = needed * 2;
-            char* buffer = (char*)operator new(newCapacity);
+            char* buffer = new char[newCapacity];
             if (!buffer)
                 return this;
             memcpy(buffer, m_buffer, place - m_bufferPlace);

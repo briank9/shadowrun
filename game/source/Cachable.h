@@ -2,17 +2,21 @@
 #pragma once
 
 #include "Node.h"
+#include "WaitingRequests.h"
 #include "ResourceId.h"
 
 namespace IO
 {
-class Cachable : public Node
+class __declspec(novtable) Cachable : public Node
 {
 public:
     Cachable(ClassData* classData);                                    // 0x0049bb60
     virtual ~Cachable();                                               // 0x0049bbb0
     virtual void Load(Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0049b0e0
     virtual void Save(Stream* stream, ErrorList* errors);              // 0x0049ab80
+
+    static void RegisterClass();                                       // also makes the cache
+    static void UnregisterClass();
 
     const ResourceId& GetId() const { return m_id; }
     // Returns how many are left. The name is ours.
@@ -27,9 +31,9 @@ protected:
     ResourceId m_id;                                                   // +0x10  of the file that it came from
 
 private:
-    char       m_unknown18[0x14];                                      // +0x18  two lists of requests that wait for it
+    WaitingRequests m_unknown18;                                          // +0x18
 protected:
-    char       m_unknown2C[0x14];                                      // +0x2c
+    WaitingRequests m_requests;                                           // +0x2c  what it needs itself and is still being loaded
 };
 
 // The file with the given number, loaded when it is not there yet. 0 when that fails. The name is ours.

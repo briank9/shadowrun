@@ -21,6 +21,7 @@ enum CheckOutMethod
 
 extern const ComId g_sourceDepotClassId;                               // 0x00f1e53c
 extern const ComId g_sourceDepotId;                                    // 0x00f1e50c
+extern HeapReference g_wideTextHeapReference;                          // 0x0118f420  the one for texts of plain characters is g_textHeapReference
 
 static void*           s_search = kNoFile;                             // 0x010f10f8  the search for files that is under way
 static int             s_checkOutMethod;                               // 0x010f10fc
@@ -219,14 +220,14 @@ template <class T> inline void Delete(T*& object)
 // FUNCTION: 0048b620 ?CreateLowerCopy@@YAXPAPAVSharedString@@ABV1@@Z
 static void CreateLowerCopy(SharedString** copy, const SharedString& text)
 {
-    *copy = new SharedString(text);
+    *copy = new (g_textHeapReference) SharedString(text);
     (*copy)->ToLower();
 }
 
 // FUNCTION: 0048b690 ?CreateLowerCopy@@YAXPAPAVSharedWString@@ABV1@@Z
 static void CreateLowerCopy(SharedWString** copy, const SharedWString& text)
 {
-    *copy = new SharedWString(text);
+    *copy = new (g_wideTextHeapReference) SharedWString(text);
     (*copy)->ToLower();
 }
 

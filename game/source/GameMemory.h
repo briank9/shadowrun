@@ -40,5 +40,12 @@ inline void* operator new(unsigned int size)
         throw std::bad_alloc();
     return block;
 }
+inline void* operator new[](unsigned int size)                         // the exe has a copy at 0x00440f00
+{
+    void* block = Mem_AllocWithTlsHeap(size, g_gameHeap);
+    if (block == 0)
+        throw std::bad_alloc();
+    return block;
+}
 inline void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 inline void operator delete[](void* block) { Mem_FreeOrRelease(block, g_gameHeap); }   // the exe has a copy at 0x00402a60

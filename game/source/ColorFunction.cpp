@@ -119,7 +119,7 @@ void ColorFunction::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
         return;
     IO::Read(IO::Read(IO::Read(stream, m_width), m_height), m_useTable);
     m_halfWidth = (float)m_width * 0.5;
-    unsigned char* table = (unsigned char*)::operator new(m_width * m_height * 4);
+    unsigned char* table = new unsigned char[m_width * m_height * 4];
     m_table = table;
     m_tableCopy = table;
     for (int i = 0; i < m_width * m_height * 4; ++i)

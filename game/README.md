@@ -75,6 +75,34 @@
 | `source/PoseTree.cpp` | 20 (`FasaAnim`: the poses that are mixed to the pose of a character) | all match; left out: 0x004ba8b0 |
 | `source/CachableAnim.cpp` | 9 (class `FasaAnim::CachableAnim`: loads and saves animations) | all match; left out: 0x004bbde0 |
 | `source/AnimPlayer.cpp` | 6 (plays the clips of one animation) | all match; left out: 0x004c7090 (SamplePose, not tried) |
+| `source/NodeHandle.cpp` | 4 (class `NodeHandle`, the number of an object) | all match; left out: 0x0048e420 |
+| `source/NodePool.cpp` | 2 (class `NodePool`, the table that turns handles into objects) | all match |
+| `source/Node.cpp` | 16 (class `Node`, base of all objects with a handle; creating objects from a file) | all match; left out: 0x0046dc70 |
+| `source/ClassTable.cpp` | 3, and 38 inline ones (table of all classes by group and number) | all match |
+| `source/ClassData.cpp` | 8 (class `ClassData`, what the game knows about a class) | all match |
+| `source/ObjectSystem.cpp` | 7 (start and stop of the object system, names of the class groups) | all match |
+| `source/NodeReference.cpp` | 4 (class `NodeReference`) | all match |
+| `source/Cachable.cpp` | 14, and 57 inline ones (class `Cachable`, objects from files that are shared) | all match; left out: 0x0049c630 |
+| `source/Clock.cpp` | 9 (classes `Generic::Clock` and `Generic::FrameClock`) | all match |
+| `source/LoaderThread.cpp` | 7 (classes `IO::LoaderThread` and `IO::LoaderRequestQueue`) | all match |
+| `source/FolderListing.cpp` | 6 (files and folders that fit a pattern) | all match |
+| `source/SrComponentModel.cpp` | 9 (sr: class `sr::ComponentModel`, the settings of a part of a game object) | all match; left out: the empty 0x007e6570. |
+| `source/EquipmentModel.cpp` | 9 (sr: what the settings of magic and tech have in common) | all match; left out: the empty 0x007e49a0. |
+| `source/TechModel.cpp` | 9 (sr: the settings of a tech) | all match; left out: the empty 0x007e4490. |
+| `source/MagicModel.cpp` | 9 (sr: the settings of a magic) | all match; left out: the empty 0x007e3b90 and five copies of IO::Read and IO::Write whose type cannot be seen (0x007e3e40-0x007e3ed2). |
+| `source/AmmoModel.cpp` | 9 (sr: the settings of ammunition) | all match; left out: the empty 0x007dd190. |
+| `source/AntiMagicTechModel.cpp` | 8 (sr: the anti-magic generator) | all match; left out: the empty 0x007de2c0. |
+| `source/HologramModel.cpp` | 9 (sr: the hologram) | all match; left out: the empty 0x007de5b0. |
+| `source/GustModel.cpp` | 8 (sr: the magic Gust) | all match; left out: the empty 0x007df310. |
+| `source/StrangleModel.cpp` | 9 (sr: the magic Strangle) | all match; left out: the empty 0x007dfe00. |
+| `source/TreeOfLifeModel.cpp` | 9 (sr: the magic Tree of Life) | all match; left out: the empty 0x007e0270. |
+| `source/HearingModel.cpp` | 8 (sr: the enhanced hearing) | all match; left out: the empty 0x007e0540. |
+| `source/ZoomModel.cpp` | 7 (sr: the zoom) | all match; left out: the empty 0x007e1280. |
+| `source/GliderModel.cpp` | 9 (sr: the glider) | all match; left out: the empty 0x007e1c30. |
+| `source/GeckoModel.cpp` | 9 (sr: the gecko tech) | all match; left out: the empty 0x007e2950. |
+| `source/MinionModel.cpp` | 9 (sr: the magic that summons a minion) | all match; left out: the empty 0x007e36f0. |
+| `source/ElementalCamera.cpp`, `ElementalCameraState.cpp`, `ElementalCanvas.cpp`, `ElementalRoot.cpp` | 69 (cameras, their settings, the picture of a camera in a render target, the uppermost element) | all match; left out: 0x00540ac0, 0x00542480, 0x0053e3a0, 0x0053f4b0, 0x00541320 |
+| `source/ElementalChunkyPrimitive.cpp`, `ElementalTextPrimitive.cpp` | 33 (shapes made of pieces, texts with the signs of buttons) | all match; left out: 0x00574800, 0x00568af0 |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -326,6 +354,34 @@
 - Take the pointer from the entry into a local first (`AnimPlayer* player = node->m_player; player->SamplePose(...)`): 90.6% to 100%.
 - Three floats of a small struct written out one by one or copied with operator= move the stores around them (AnimPlayer::Bind).
 - inl.py lists for a stretch which inline functions of a file have the same bytes. That finds the names of template copies quickly.
+- "noalias" in matched/ often only means that cl saw the body of the called function. With the body of SharedString::Append in the
+  header 0x00491eb0 matches without any trick (42% -> 100%).
+- std::vector, std::map and std::list with HeapAllocator give whole rows of small functions. matched/scratch/game_io2/who.py lists
+  which functions of a flat file stand in the exe and prints the INLINE lines.
+- `??_G` of a class differs between files: its INLINE line belongs into the .cpp in which the destructor (or the delete) stands.
+  In a header it fails in every other file that includes it.
+- A class with a double has 4 free bytes behind the pointer to its virtual functions. An int in that place shows as 90% everywhere.
+- `(flags & x) > 0` and `(flags & x) != 0` give different code (0x00491c80).
+- A counter that is passed on by value is read too early; written out with the member itself it is read where the exe does (0x00492030).
+- `unsigned __int64 empty = 0; place->m_shared = empty;` keeps the 0 in registers, a plain 0 does not (0x0046db40).
+- 0x00619b90 in Glue.cpp is sensitive to how Node::GetHandleIndex takes the lower half: the cast to unsigned short has to happen
+  inside NodeHandle::GetIndex. With the cast around GetValue() it falls to 87%.
+- Settings classes (sr::X::Model): UnregisterClass, an empty function, destructor, SaveNewEntity, GetNumber, constructor, Create, RegisterClass, Load, Save. The empty function shows where a file starts.
+- Numbers against cheating (KeyedNumber) are mixed with the lower half of the settings' own id. Load must take `unsigned id = m_id.m_low;` at the top of the block, not where it is used.
+- A float whose bits are stored as an integer (KeyedFloat::SetKeyed) matches with a `const float&` parameter and one local variable used for both values; a parameter by value changes the start of the constructor.
+- A zero in xmm0 at the start of a constructor without a store that uses it: a member (Radians) whose own constructor sets 0.0f and that gets its real value later.
+- A constant that is stored among the first members: it stands in the initializer list, the others in the body (TreeOfLife).
+- An object at offset 0x58 can be a struct of number and text: its small constructor (stores 0 at +4) and destructor (releases the text at +4) stand alone in the exe.
+- A free inline function in a header may have an `// INLINE:` line only if every file that includes the header uses it, otherwise the check fails there. Put such functions into a header of the one file that uses them, or make them static members.
+- A read of a value inside a loop over a text: `while (*text)` with the parameter itself keeps the letter in a register, a local copy `const wchar_t* current = text` reads it from memory each time (0x00566d40, 0x00567f20).
+- When only base and index of an address are swapped (`[ebx+ecx]` against `[ecx+ebx]`), send the value through the inline functions of the stream: `IO::WriteValue(stream, glyphs[k].m_left)` (0x005675f0).
+- A call whose result goes into a virtual call: `T* x = f(); device->Set(x->m);`, not in one line. The device is read after f() then (0x00568730).
+- Matrices are copied through four local copies of a struct of four ints with its own copy constructor (FourWords in ElementalView.h): 0x005406c0. The same with three gives 0x00514b80, Matrix4x3::CopyFrom, whose body is still missing in GameMath.h.
+- Structs with a copy loop: View copies its eight numbers in a loop, so the members are a union with an array. Plane is four plain floats without a constructor.
+- cl puts the vtable pointer into 8 bytes when a class has a member of type double: +0x04 is no member.
+- Two named references before a vector subtraction change the order of the float code (0x005ad9e0).
+- Whether the exe shows a call or an inlined body can depend on the body being visible in this file: NodeReferenceCode.h.
+- matched/scratch/game_elemental2/va.py tries several rewordings of a function in one go: `python3 -B va.py <File> <addresses> <variants.py>`.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

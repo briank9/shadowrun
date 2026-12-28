@@ -91,6 +91,7 @@ public:
     // For a stream that is read now after it was written.
     void ForgetBits() { m_usedBits = kNoBits; }
     int   GetPosition() const { return m_current - m_data; }
+    int   GetSize() const { return m_size; }
     void Skip(int size)
     {
         m_current += size;

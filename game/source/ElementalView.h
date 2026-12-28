@@ -1,0 +1,127 @@
+// How a camera shows its picture: matrices for points with four numbers, planes, and the views of a camera. All names are ours.
+#pragma once
+
+#include "Vec4.h"
+
+// 16 bytes that are copied as whole numbers, whatever they hold.
+struct FourWords
+{
+    FourWords() {}
+    FourWords(const FourWords& other) : a(other.a), b(other.b), c(other.c), d(other.d) {}
+    FourWords& operator=(const FourWords& other) { a = other.a; b = other.b; c = other.c; d = other.d; return *this; }
+
+    int a, b, c, d;
+};
+
+// A point is a row that stands in front of the matrix, as with Matrix4x3.
+struct __declspec(align(16)) Matrix4x4
+{
+    Matrix4x4() {}
+    // One row after the other.
+    Matrix4x4(float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float m, float n,
+              float o, float p)
+    {
+        float* r = m_rows[0];
+        r[0] = a; r[1] = b; r[2] = c; r[3] = d;
+        r[4] = e; r[5] = f; r[6] = g; r[7] = h;
+        r[8] = i; r[9] = j; r[10] = k; r[11] = l;
+        r[12] = m; r[13] = n; r[14] = o; r[15] = p;
+    }
+    // INLINE: 005406c0 ??4Matrix4x4@@QAEAAU0@ABU0@@Z
+    Matrix4x4& operator=(const Matrix4x4& other)
+    {
+        const FourWords* from = (const FourWords*)other.m_rows;
+        FourWords* to = (FourWords*)m_rows;
+        FourWords a = from[0], b = from[1], c = from[2], d = from[3];
+        to[0] = a;
+        to[1] = b;
+        to[2] = c;
+        to[3] = d;
+        return *this;
+    }
+
+    const float* operator[](int row) const { return m_rows[row]; }
+    float* operator[](int row) { return m_rows[row]; }
+
+    // INLINE: 00540790 ?Identity@Matrix4x4@@SAABU1@XZ
+    static const Matrix4x4& Identity()
+    {
+        static const Matrix4x4 identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        return identity;
+    }
+
+    float m_rows[4][4];
+};
+
+namespace Elemental
+{
+// Four numbers that are not understood.
+struct Unknown16
+{
+    int m_values[4];
+};
+
+// The plane of all points with x * normal.x + y * normal.y + z * normal.z + distance = 0.
+struct __declspec(align(16)) Plane
+{
+    float GetDistance(const Vec3& point) const
+    {
+        return m_y * point.y + m_x * point.x + m_z * point.z + m_distance;
+    }
+
+    // The matrix is the inverse of the one for points.
+    Plane Transformed(const Matrix4x3& inverse) const
+    {
+        const float* m = inverse[0];
+        Plane out;
+        out.m_x = m_x * m[0] + m_y * m[3] + m_z * m[6];
+        out.m_y = m_x * m[1] + m_y * m[4] + m_z * m[7];
+        out.m_z = m_x * m[2] + m_y * m[5] + m_z * m[8];
+        out.m_distance = m_distance - m[9] * out.m_x - m[10] * out.m_y - m[11] * out.m_z;
+        return out;
+    }
+
+    // False when the points lie on one line.
+    bool SetFromPoints(const Vec3& a, const Vec3& b, const Vec3& c);   // 0x004fd1e0
+
+    Plane& operator=(const Plane& other)
+    {
+        m_x = other.m_x;
+        m_y = other.m_y;
+        m_z = other.m_z;
+        m_distance = other.m_distance;
+        return *this;
+    }
+    Vec3& GetNormal() { return *(Vec3*)this; }
+    const Vec3& GetNormal() const { return *(const Vec3*)this; }
+
+    float m_x, m_y, m_z;
+    float m_distance;
+};
+
+// One of the pictures that a camera can make. Most cameras have one.
+struct View
+{
+    // INLINE: 00540920 ??4View@Elemental@@QAEAAU01@ABU01@@Z
+    View& operator=(const View& other)
+    {
+        m_projection = other.m_projection;
+        for (int i = 0; i < 8; ++i)
+            m_values[i] = other.m_values[i];
+        return *this;
+    }
+
+    Matrix4x4 m_projection;                                            // +0x00  from the camera to the picture
+    union
+    {
+        float m_values[8];                                             // +0x40
+        struct
+        {
+            float m_aspect;                                            // +0x40  width / height
+            float m_left, m_right, m_top, m_bottom;                    // +0x44  of the near plane
+            float m_near, m_far;                                       // +0x54
+            float m_angle;                                             // +0x5c  -1: no perspective, far things are not smaller
+        };
+    };
+};
+}

@@ -63,7 +63,7 @@ public:
 
 protected:
     // The files that it still waits for.
-    RequestQueue* GetRequests() { return (RequestQueue*)m_unknown2C; }
+    WaitingRequests* GetRequests() { return &m_requests; }
 
     Vec4          m_unknown70;                                         // +0x70
     Vec4          m_unknown80;                                         // +0x80

@@ -59,6 +59,14 @@ public:
     void Save(IO::Stream* stream, unsigned short first, unsigned short count);   // 0x00536ae0
 };
 
+// The part of the picture that is drawn into. Direct3D wants it in this form.
+struct Viewport
+{
+    unsigned m_x, m_y;                                                 // +0x00
+    unsigned m_width, m_height;                                        // +0x08
+    float    m_minDepth, m_maxDepth;                                   // +0x10
+};
+
 // The graphics card. Only what the files here use; names are ours.
 class Device
 {
@@ -72,14 +80,19 @@ public:
     virtual void Vf1E(); virtual void Vf1F(); virtual void Vf20(); virtual void Vf21(); virtual void Vf22();
     virtual void Vf23(); virtual void SetIndexBuffer(void* buffer, int firstVertex);          // +0x90
     virtual void Vf25(); virtual void SetVertexBuffer(int slot, void* buffer, int vertexSize); virtual void Vf27();
-    virtual void Vf28(); virtual void Vf29(); virtual void Vf2A(); virtual void Vf2B(); virtual void Vf2C();
-    virtual void Vf2D(); virtual void Vf2E(); virtual void Vf2F(); virtual void Vf30(); virtual void Vf31();
+    virtual void Vf28(); virtual void Vf29(); 
+    // Gives out memory for corner points, which are drawn at the end.
+    virtual void BeginVertices(int type, int count, int vertexSize, void** memory); virtual void EndVertices(); virtual void Vf2C();
+    virtual void Vf2D(); virtual void SetRenderState(int state, int value); virtual void Vf2F(); virtual void Vf30(); virtual void Vf31();
     virtual void Vf32(); virtual void Vf33(); virtual void Vf34(); virtual void Vf35(); virtual void Vf36();
     virtual void Vf37(); virtual void Vf38(); virtual void Vf39(); virtual void Vf3A(); virtual void Vf3B();
     virtual void Vf3C(); virtual void Vf3D(); virtual void Vf3E(); virtual void Vf3F(); virtual void Vf40();
     virtual void Vf41(); virtual void Vf42(); virtual void Vf43(); virtual void Vf44(); virtual void Vf45();
     virtual void Vf46(); virtual void Vf47(); virtual void Vf48(); virtual void Vf49(); virtual void Vf4A();
     virtual void SetVertexLayout(int layout);                            // +0x12c, the name is a guess
+    virtual void Vf4C(); virtual void Vf4D(); virtual void Vf4E(); virtual void Vf4F(); virtual void Vf50();
+    virtual void Vf51(); virtual void Vf52(); virtual void Vf53(); virtual void Vf54();
+    virtual void GetViewport(Viewport* viewport);                        // +0x154
 };
 extern Device* g_device;                                               // 0x0127967c
 }

@@ -78,14 +78,6 @@ struct InputLibrary
                                        unsigned long flags) = 0;
 };
 
-// The exact clock of the game.
-class ExactClock
-{
-public:
-    double GetSeconds();                                               // 0x00671f90
-};
-extern ExactClock* g_exactClock;                                       // 0x0126dee8
-
 namespace DirectX
 {
 class Controller

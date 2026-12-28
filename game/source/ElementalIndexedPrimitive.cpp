@@ -299,7 +299,7 @@ void IndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* 
     }
     stream->ReadBytes(&m_vertexFile, sizeof(m_vertexFile));
 
-    RequestQueue* requests;
+    WaitingRequests* requests;
     {
         RequestReference request = IO::NewRequest(-80, CreateVertexBuffers, this, 0, 0);
         IO::StartRequest(m_vertexFile, request);

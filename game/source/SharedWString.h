@@ -7,6 +7,9 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
+class SharedWString;
+bool operator!=(const SharedWString& a, const wchar_t* b);             // 0x00429800
+
 class SharedWString
 {
 public:
@@ -68,12 +71,13 @@ public:
     void TrimEnd();                                                    // 0x00469030  without the spaces at the end
     bool IsBlank() const;                                              // 0x00466dc0  empty, or only spaces and tabs
 
+    friend bool operator==(const SharedWString& a, const SharedWString& b) { return !(a != b.m_text); }
+
 private:
     long* GetCounter() const { return (long*)((char*)m_text - 4); }
 
     wchar_t* m_text;
 };
 SharedWString operator+(const SharedWString& a, const SharedWString& b);   // 0x00455500
-bool operator!=(const SharedWString& a, const wchar_t* b);             // 0x00429800
 // Works like printf.
 void Format(SharedWString& out, const wchar_t* format, ...);           // 0x00412400

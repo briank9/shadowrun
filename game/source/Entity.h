@@ -26,7 +26,7 @@ public:
     virtual ~Entity();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0052a710
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0052a8b0
-    virtual void Activate(int unknown);                                // 0x00529cb0
+    virtual void Activate(ErrorList* errors);                          // 0x00529cb0
     virtual void Shutdown();                                           // 0x00529cf0
     virtual void Restart();                                            // 0x0052b8f0
     virtual void Release();                                            // 0x00529d80

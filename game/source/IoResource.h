@@ -45,6 +45,9 @@ struct LoadRequest
     Stream* m_stream;                                                  // +0x08  what was loaded
     int     m_unknown0C;                                               // +0x0c
     void*   m_context;                                                 // +0x10  whatever the one who asked wants to have back
+    int     m_unknown14;                                               // +0x14  another value of the one who asked
+    int     m_unknown18;                                               // +0x18
+    void*   m_context2;                                                // +0x1c  one more of these
 };
 
 // What a function gets that runs after the loading.
