@@ -1,0 +1,1 @@
+006e5730	98.9	600	4	default	unchanged: 40 sink variants: visible noinline Rand_LaggedFibonacci body (alone and x9 forms), const Frame&/float(&)[9] refs, by-ref scalar Dot3, x/y/z locals+direct stores, v0 copy placement and fill order perms, RTM tag; best = base, v.x still loaded before m[0] at +0x4b7
