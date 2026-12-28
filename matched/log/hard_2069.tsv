@@ -1,0 +1,1 @@
+007d7db0	100.0	0	170	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 86.6%: two marked fillers (noalias on IntersectSphere, volatile handle entry). Named copy of the sphere centre before the two points gives the xmm6/xmm7 pair, the constant written first (1.0f > t) keeps a double compare from a register and frees the order of the last stores

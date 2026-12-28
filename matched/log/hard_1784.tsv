@@ -1,0 +1,1 @@
+00903c80	100.0	0	158	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 83.5%: no filler. Fraction helper with a local result (r = 0, returned at the end) splits the 1.0f load per arm; Color.Lerp(from, to, t) as a member with three arguments puts the id of 1 - t between g and b; function static red color; name pointer re-read inside the assign helper

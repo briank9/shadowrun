@@ -1,0 +1,1 @@
+00875820	100.0	0	56	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 99.3%; NearEqual (004a8f40) as one inline member with its body visible: cl inlines two uses itself and calls the third, and then loads delta in both arms (19 slot uses instead of 16), which orders three slots at once; one marked filler (volatile handle entry)
