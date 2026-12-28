@@ -1,4 +1,6 @@
-// STATUS: 96.9% only the epilogue copy differs (orig duplicates the epilogue for the return-2 error paths, ours for the final eRes = 2 path)
+// STATUS: 96.9% the epilogue copy differs, and one jump takes a longer way (see NOTE)
+// NOTE: when PushPair fails the original jumps straight to the exit; this text goes through the size check first, which also needs eRes == 1,
+// so the result is the same. With `if (eRes != 1) return eRes;` that jump is right, but the `return 2` block then stands before the exit (521 bytes, 72.9%).
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
