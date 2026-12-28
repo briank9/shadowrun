@@ -5760,3 +5760,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **What counts as a symbol (0095bc00):** parameters count like locals; a float local in an inlined helper counts once per inlined copy; a named `const hkReal&` inside an accessor counts and moves operand order wherever the accessor is inlined. The effect is not always periodic mod 32, so scan past 31 before you give up on the count.
 - **Order of the numbers (008f7160):** named locals, then locals and parameters of inlined functions, then `.y`/`.z` through a reference, then `[i][j]` and `p[i]`; the last two follow the first statement that uses the value. A by-value parameter that receives a member keeps its own late number; one that receives a local takes over the low number of that local.
 - **Joins at the call site do not reach operand pairs inside helpers** (00bf3cb0, 00b09ac0): about 520 filler forms fixed nothing. Do not repeat this there.
+
+## LESSONS FROM CONTRIBUTOR PR #2838 (2026-12-28)
+
+- **Fewer wrong rows can be the wrong sum (00a6ecb0, 00b13700):** after a search, check the `faddp` targets of every sum that it put in another order. `faddp st(4)` where ours has `faddp st(3)` means that the original adds in another order; do not install such a form.
+- **Force the order of a sum with a named part:** `const double px = (subX - 1.0) * dx; height = h10 + subZ * dz + px;` made a whole block of 00a6ecb0 match; in one expression cl does the `subZ * dz` part first.
+- **`o(1)` for `o.y` in a transform helper** changes which of two equal stack slots a component gets (00b13700).
+- **nightsearch.py:** the gains come early; after the first slices hours of searching added little. Nothing better found so far for 00bed6f0, 0090f600, 008f7160, 004c1a00, 009e99e0, 009fa290, 00a014d0, 007c1570 (46,000 forms).
