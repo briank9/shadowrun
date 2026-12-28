@@ -1,4 +1,4 @@
-// STATUS: 29.6% all blocks and jumps right, 49 of 1,777 rows differ with stack offsets masked; left: frame 0x174 instead of 0x184, imul operand order in the two clip blocks (symbol numbers of the rounded int, wanted 2048 to 2076), one swapped product pair, the diagonal bit in ebx
+// STATUS: 57.6% all blocks and jumps right, frame size right, 44 of 1,777 rows differ with stack offsets masked, 119 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, four product or sum orders, where two spills are stored
 // DOES: [Physics] Casts a ray against a sampled height field: walks the grid cells and diagonals the ray crosses, compares its height with the field at each crossing, and reports every hit triangle with its normal to the collector
 // NOTE: Havok's timer and its float to int rounding are inline asm in the original too; no other asm.
 // FUNCTION: 00a6ecb0
@@ -62,8 +62,7 @@ struct hkMonitorStream {
     __forceinline void setEnd(char* ptr) { m_end = ptr; }
 };
 #define TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
-#define HK_TIMER_BEGIN() TIMER("TtrcHeightFild")
-#define HK_TIMER_END() TIMER("Et")
+struct TimerScope { __forceinline TimerScope(const char* name) { TIMER(name); } __forceinline ~TimerScope() { TIMER("Et"); } };
 
 struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& x) : m_real(x) {} __forceinline operator hkReal() const { return m_real; } };
 namespace hkMath {
@@ -186,7 +185,7 @@ __forceinline hkBool computeHit(hkBool reportPenetratingStartPosition, hkReal ma
 // FUNCTION: 00a6ecb0
 void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input, const hkCdBody& cdBody, hkBool reportPenetratingStartPosition, hkReal maxExtraPenetration, hkRayHitCollector& collector) const
 {
-    HK_TIMER_BEGIN();
+    TimerScope timeBlock("TtrcHeightFild");
 
     int cell[3];
     {
@@ -227,12 +226,12 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
         double dist;
         if (step[0] > 0) {
             if (cell[0] > 0) goto xDone;
-            if (to(0) < 0.0f) { HK_TIMER_END(); return; }
+            if (to(0) < 0.0f) return;
             dist = -from(0); cell[0] = 1;
         } else {
             if (cell[0] <= m_xRes - 2) goto xDone;
             hkReal mx = hkReal(m_xRes - 1);
-            if (mx < to(0)) { HK_TIMER_END(); return; }
+            if (mx < to(0)) return;
             dist = from(0) - mx; cell[0] = m_xRes - 2;
         }
         hkReal t = dist * tDelta(0);
@@ -249,12 +248,12 @@ xDone:
         double dist;
         if (step[2] > 0) {
             if (cell[2] > 0) goto zDone;
-            if (to(2) < 0.0f) { HK_TIMER_END(); return; }
+            if (to(2) < 0.0f) return;
             dist = -from(2); cell[2] = 1;
         } else {
             if (cell[2] <= m_zRes - 2) goto zDone;
             hkReal mx = hkReal(m_zRes - 1);
-            if (mx < to(2)) { HK_TIMER_END(); return; }
+            if (mx < to(2)) return;
             dist = from(2) - mx; cell[2] = m_zRes - 2;
         }
         hkReal t = dist * tDelta(2);
@@ -267,8 +266,8 @@ xDone:
         tMax[0] = (hkReal(cell[0]) - from(0)) * invD(0);
     }
 zDone:
-    if (hkUint32(cell[0]) >= hkUint32(m_xRes)) { HK_TIMER_END(); return; }
-    if (hkUint32(cell[0] - step[0]) >= hkUint32(m_xRes)) { HK_TIMER_END(); return; }
+    if (hkUint32(cell[0]) >= hkUint32(m_xRes)) return;
+    if (hkUint32(cell[0] - step[0]) >= hkUint32(m_xRes)) return;
 
     hkBool useDiag = ((step[2] ^ step[0]) >= 0) ^ bool(flip);
     if (tDelta(1) == 0.0f) useDiag = false;
@@ -311,7 +310,7 @@ zDone:
 
     while (hkUint32(cell[0]) < hkUint32(m_xRes) && hkUint32(cell[2]) < hkUint32(m_zRes))
     {
-        if (collector.m_earlyOutHitFraction < prevT) { HK_TIMER_END(); return; }
+        if (collector.m_earlyOutHitFraction < prevT) return;
         hkReal& tm = tMax[axis];
         hkReal t = tm;
         int x = cell[0]; int z = cell[2]; int xPrev = x - step[0]; int za = z;
@@ -342,7 +341,7 @@ zDone:
         prevH = h;
         prevY = p(3);
         prevT = t;
-        if (hitT > collector.m_earlyOutHitFraction) { HK_TIMER_END(); return; }
+        if (hitT > collector.m_earlyOutHitFraction) return;
         {
             hkShapeRayCastOutput output;
             output.m_normal(3) = 0.0f; output.m_normal(1) = 1.0f;
@@ -378,9 +377,9 @@ zDone:
             }
             output.m_normal(0) = hkReal(step[0]) * output.m_normal(0);
             output.m_normal(2) = hkReal(step[2]) * output.m_normal(2);
-            tri ^= (flip.m_bool != 0);
-            output.m_normal.mul4(m_floatToIntScale);
-            output.m_normal.normalize3();
+            tri ^= int(bool(flip));
+            hkVector4& normal = output.m_normal; normal.mul4(m_floatToIntScale);
+            normal.normalize3();
             int cx = cell[0] - (step[0] >> 1) - 1; int cz = z - (step[2] >> 1) - 1;
             output.m_extraInfo = (cz << 16) + (cx << 1) + tri;
             output.m_hitFraction = hitT;
@@ -406,29 +405,32 @@ next:
             else axis = (tMax[1] < tMax[2]) ? 1 : 2;
         }
     }
-    HK_TIMER_END();
     return;
 
 vertical:
     {
         // vertical ray: a single cell
-        if (hkUint32(cell[0]) >= hkUint32(m_xRes - 1) || hkUint32(cell[2]) >= hkUint32(m_zRes - 1)) { HK_TIMER_END(); return; }
-        int x = cell[0]; int z = cell[2]; hkShapeRayCastOutput output; hkReal subX = from(0) - x; hkReal subZ = from(2) - z;
-        output.m_normal.setAll(1.0f);
+        if (hkUint32(cell[0]) >= hkUint32(m_xRes - 1) || hkUint32(cell[2]) >= hkUint32(m_zRes - 1)) return;
+        int x = cell[0]; int z = cell[2]; hkShapeRayCastOutput output; hkReal fx = hkReal(x); hkReal fz = hkReal(z); hkReal subZ = from(2) - fz; hkReal subX = from(0) - fx;
+        hkVector4& normal = output.m_normal; normal.setAll(1.0f);
         int tri;
-        hkReal height; hkReal dx; hkReal dz;
+        hkReal height;
         if (getTriangleFlip()) {
             hkReal h00 = getHeightAt(x, z);
             hkReal h11 = getHeightAt(x + 1, z + 1);
             if (subX > subZ) {
                 hkReal h10 = getHeightAt(x + 1, z);
-                dx = h10 - h00; dz = h11 - h10;
+                hkReal dx = h10 - h00; hkReal dz = h11 - h10;
                 height = h00 + subZ * dz + subX * dx;
+                output.m_normal(0) = -dx;
+                output.m_normal(2) = -dz;
                 tri = 1;
             } else {
                 hkReal h01 = getHeightAt(x, z + 1);
-                dx = h11 - h01; dz = h01 - h00;
+                hkReal dx = h11 - h01; hkReal dz = h01 - h00;
                 height = h00 + subZ * dz + subX * dx;
+                output.m_normal(0) = -dx;
+                output.m_normal(2) = -dz;
                 tri = 0;
             }
         } else {
@@ -436,37 +438,38 @@ vertical:
             hkReal h01 = getHeightAt(x, z + 1);
             if (subX + subZ > 1.0) {
                 hkReal h11 = getHeightAt(x + 1, z + 1);
-                dx = h11 - h01; dz = h11 - h10;
+                hkReal dx = h11 - h01; hkReal dz = h11 - h10;
                 height = h10 + subZ * dz + (subX - 1.0) * dx;
+                output.m_normal(0) = -dx;
+                output.m_normal(2) = -dz;
                 tri = 1;
             } else {
                 hkReal h00 = getHeightAt(x, z);
-                dx = h10 - h00; dz = h01 - h00;
+                hkReal dx = h10 - h00; hkReal dz = h01 - h00;
                 height = h00 + subZ * dz + subX * dx;
+                output.m_normal(0) = -dx;
+                output.m_normal(2) = -dz;
                 tri = 0;
             }
         }
-        output.m_normal(0) = -dx;
-        output.m_normal(2) = -dz;
         hkReal d0 = from(3) - height;
         hkReal d1 = to(3) - height;
-        if (d1 > d0) { HK_TIMER_END(); return; }
+        if (d1 > d0) return;
         hkReal hitT;
         if (reportPenetratingStartPosition && d0 < 0.0f) {
-            if (d1 > d0 - maxExtraPenetration) { HK_TIMER_END(); return; }
+            if (d1 > d0 - maxExtraPenetration) return;
             hitT = 0.0f;
         } else {
-            if (d0 < 0.0f || d1 >= 0.0f) { HK_TIMER_END(); return; }
+            if (d0 < 0.0f || d1 >= 0.0f) return;
             hitT = d0 / (d0 - d1);
         }
         if (hitT < collector.m_earlyOutHitFraction) {
-            output.m_normal.mul4(m_floatToIntScale);
-            output.m_normal.normalize3();
+            normal.mul4(m_floatToIntScale);
+            normal.normalize3();
             output.m_extraInfo = (z << 16) + (x << 1) + tri;
             output.m_hitFraction = hitT;
             collector.addRayHit(cdBody, output);
         }
-        HK_TIMER_END();
         return;
     }
 
