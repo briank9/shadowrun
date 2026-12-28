@@ -1,4 +1,4 @@
-// STATUS: 98.5% natural form, exact length and frame; left: operand order of 14 x87 pairs in the inlined rotations
+// STATUS: 98.9% natural form, exact length and frame; left: operand order of 6 products in the rotation of the last loop and the first chain end, 2 sums, 1 load
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -13,11 +13,11 @@ struct hkQuadReal { __declspec(align(16)) hkReal x; hkReal y; hkReal z; hkReal w
 typedef float hkSimdReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-    __forceinline void mul4(float rs) { const float r = rs; x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void mul4(float r) { x *= r; y *= r; z *= r; w *= r; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    __forceinline void addMul4(float rs, const hkVector4& a) { const float r = rs; (*this)(0) += r * a.x; (*this)(1) += r * a.y; (*this)(2) += r * a.z; (*this)(3) += r * a.w; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; (*this)(1) = n1; (*this)(2) = n2; (*this)(3) = 0.0f; }
+    inline void addMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    inline void setCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1); const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); this->set(nx, ny, nz, 0.0f); }
     __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
     __forceinline void setAdd4B(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3); }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
@@ -60,11 +60,11 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 q2minus1;
   q2minus1.setAddMul4( minusHalf, qreal, qreal );
   hkVector4 ret;
-  ret.setMul4( q2minus1, direction );
-  hkReal imagDotDir = quat.m_vec.dot3( direction );
+  ret.setMul4( direction, q2minus1 );
+  hkReal imagDotDir = quat.getImag().dot3( direction );
   ret.addMul4( imagDotDir, quat.getImag() );
   hkVector4 imagCrossDir;
-  imagCrossDir.setCross( quat.m_vec, direction );
+  imagCrossDir.setCross( quat.getImag(), direction );
   ret.addMul4( imagCrossDir, qreal );
   this->setAdd4B( ret, ret );
 }
@@ -192,8 +192,10 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
     for (int i = 0; i < numSimpleMappings; i++) {
       const hkaSkeletonMapperData::SimpleMapping& simple = mapping.m_simpleMappings[i];
       const hkQsTransform& aTb = poseAIn[simple.m_boneA];
-      hkQsTransform& out = poseBInOut[simple.m_boneB];
-      out.setMul(aTb, simple.m_aFromBTransform);
+      const short boneB = simple.m_boneB;
+      const hkQsTransform& bTc = simple.m_aFromBTransform;
+      hkQsTransform& out = poseBInOut[boneB];
+      out.setMul(aTb, bTc);
     }
   }
   TIME_MARK_BEGIN("StchainMappings")
@@ -211,7 +213,12 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       const short endBoneA = chain.m_endBoneA;
       const short startBoneB = chain.m_startBoneB;
       const short endBoneB = chain.m_endBoneB;
-      { const hkQsTransform& a = poseAIn[startBoneA]; poseBInOut[startBoneB].setMul(a, chain.m_startAFromBTransform); }
+      {
+        const hkQsTransform& a = poseAIn[startBoneA];
+        hkQsTransform& out = poseBInOut[startBoneB];
+        const hkQsTransform& b = chain.m_startAFromBTransform;
+        out.setMul(a, b);
+      }
       hkLocalArray<short> bones(endBoneB - startBoneB + 1);
       getBoneChain(*mapping.m_skeletonB, startBoneB, endBoneB, bones);
       hkVector4 currentEnd;
@@ -222,8 +229,8 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       currentEnd.setTransformedPos(poseBInOut[startBoneB], currentEnd);
       hkQsTransform desired;
       {
-        const hkQsTransform& a = poseAIn[endBoneA];
         const hkQsTransform& b = chain.m_endAFromBTransform;
+        const hkQsTransform& a = poseAIn[endBoneA];
         hkVector4 extraTrans;
         extraTrans.setRotatedDir(a.m_rotation, b.m_translation);
         desired.m_translation.setAdd4(a.m_translation, extraTrans);
@@ -244,9 +251,10 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
         poseBInOut[startBoneB].m_rotation = res;
       }
       for (int k = 1; k < bones.getSize() - 1; k++) {
-        const short parent = bones[k - 1];
         const short bone = bones[k];
-        const hkQsTransform& bTc = originalPoseB[bone]; poseBInOut[bone].setMul(poseBInOut[parent], bTc);
+        const hkQsTransform& bTc = originalPoseB[bone];
+        const hkQsTransform& aTb = poseBInOut[bones[k - 1]];
+        poseBInOut[bone].setMul(aTb, bTc);
       }
     }
   }
@@ -264,9 +272,12 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
         const short bone = mapping.m_unmappedBones[u];
         const short parent = mapping.m_skeletonB->m_parentIndices[bone];
         if (parent != -1) {
-          poseBInOut[bone].setMul(poseBInOut[parent], originalPoseB[bone]);
+          const hkQsTransform& bTc = originalPoseB[bone];
+          hkQsTransform& out = poseBInOut[bone];
+          out.setMul(poseBInOut[parent], bTc);
         } else {
-          poseBInOut[bone] = originalPoseB[bone];
+          const hkQsTransform& in = originalPoseB[bone];
+          poseBInOut[bone] = in;
         }
       }
     }
