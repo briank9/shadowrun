@@ -1,10 +1,19 @@
-// The functions of DyconetConnection that the files of that class contain themselves, but that NetworkManager.cpp calls.
+// The functions of DyconetConnection that the files of that class contain themselves, but that other files call.
 #pragma once
 
 #include "DyconetConnection.h"
 
 namespace Netlib
 {
+// INLINE: 0063d190 ?IsAuthority@DyconetConnection@Netlib@@QBE_NXZ
+inline bool DyconetConnection::IsAuthority() const { return m_isAuthority; }
+// INLINE: 0063d490 ?GetHive@DyconetConnection@Netlib@@QBEPAVDyconetHive@2@XZ
+inline DyconetHive* DyconetConnection::GetHive() const { return m_hive; }
+// INLINE: 0063d850 ?IsTestingBandwidth@DyconetConnection@Netlib@@QBE_NXZ
+inline bool DyconetConnection::IsTestingBandwidth() const { return m_isTestingBandwidth; }
+// INLINE: 0063d860 ?IsBandwidthTestFinished@DyconetConnection@Netlib@@QBE_NXZ
+inline bool DyconetConnection::IsBandwidthTestFinished() const { return m_isBandwidthTestFinished; }
+
 // INLINE: 0063c7a0 ?GetLocalTime@DyconetConnection@Netlib@@QBE?AVNetTime@2@XZ
 inline NetTime DyconetConnection::GetLocalTime() const { return GetNow(); }
 

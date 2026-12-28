@@ -3,6 +3,8 @@
 
 #include "Bitstream.h"
 
+struct SocketAddress;
+
 namespace Netlib
 {
 
@@ -93,6 +95,7 @@ public:
     PortAddress() {}
     PortAddress(PortNumber port, IpAddressNumber address) : m_port(port), m_address(address) {}
     virtual void BuildText();                                          // 0x00652be0
+    void ToSocketAddress(SocketAddress* result) const;                 // 0x00652c30
 
     PortNumber      m_port;                                            // +0x44
     IpAddressNumber m_address;                                         // +0x48

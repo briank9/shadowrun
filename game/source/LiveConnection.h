@@ -151,6 +151,8 @@ public:
     // INLINE: 00630ec0 ?IsConnected@LiveConnection@Netlib@@QBE_NXZ
     bool IsConnected() const { return m_state == kConnected; }
 
+    const NatType& GetNatType() const { return m_natType; }
+
     void AcceptInvitation(unsigned long user);                         // 0x00638dc0
     void SetInvitation(const Invitation& invitation);
     void ForgetInvitation(const KeyPart<8>& session);

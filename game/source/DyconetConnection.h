@@ -308,8 +308,7 @@ public:
     void* CreateFirstDataPipe();
     void* CreateSecondDataPipe();
     void SetTestData(const Bitstream* data);
-    // INLINE: 0063d190 ?IsAuthority@DyconetConnection@Netlib@@QBE_NXZ
-    bool IsAuthority() const { return m_isAuthority; }
+    bool IsAuthority() const;                                          // 0x0063d190
     int GetLatency() const;
     // INLINE: 0063d1d0 ?GetTargetClockSkew@DyconetConnection@Netlib@@QBEHXZ
     int GetTargetClockSkew() const
@@ -320,8 +319,7 @@ public:
     }
     void SetHasLastPlayer(bool hasLastPlayer);
     DyconetHiveState* GetHiveState() const;
-    // INLINE: 0063d490 ?GetHive@DyconetConnection@Netlib@@QBEPAVDyconetHive@2@XZ
-    DyconetHive* GetHive() const { return m_hive; }
+    DyconetHive* GetHive() const;                                      // 0x0063d490
 
     void SetBandwidthUnlimited();
     void SetBandwidthDynamic();
@@ -336,10 +334,8 @@ public:
     void UpdateBandwidthTest();                                        // 0x0064fd30
     void SetTargetBandwidth(unsigned bandwidth);                       // 0x0064c9a0
     void StartBandwidthTest();                                         // 0x0064cba0
-    // INLINE: 0063d850 ?IsTestingBandwidth@DyconetConnection@Netlib@@QBE_NXZ
-    bool IsTestingBandwidth() const { return m_isTestingBandwidth; }
-    // INLINE: 0063d860 ?IsBandwidthTestFinished@DyconetConnection@Netlib@@QBE_NXZ
-    bool IsBandwidthTestFinished() const { return m_isBandwidthTestFinished; }
+    bool IsTestingBandwidth() const;                                   // 0x0063d850
+    bool IsBandwidthTestFinished() const;                              // 0x0063d860
     void StopBandwidthTest();
 
     bool HasUser(const UserIdentifier& user) const;

@@ -18,20 +18,27 @@ public:
     // INLINE: 0063c280 ??0String@Netlib@@QAE@PBDG@Z
     String(const char* text, unsigned short maxLength) : m_empty(0) { Set(text, maxLength); }
     ~String();                                                         // 0x0065eb00
+    // The old text is lost when it was shorter.
+    void SetLength(unsigned short length);                             // 0x0065eb30
+    void FormatArguments(const char* format, char* arguments);         // 0x0065eba0
     void Clear();                                                      // 0x0065ebe0
     String& Set(const char* text, unsigned short maxLength);           // 0x0065ec20
     String& operator=(const String& other);                            // 0x0065ec70
     // INLINE: 00630d70 ?GetLength@String@Netlib@@QBEHXZ
     int GetLength() const { return m_length; }
+    bool operator==(const String& other) const;                        // 0x0065e960
+    bool operator!=(const String& other) const;                        // 0x0065e9b0
+    bool operator==(const char* other) const;                          // 0x0065ea00
+    bool operator!=(const char* other) const;                          // 0x0065ea50
     bool IsEmpty() const { return m_length == 0; }
     // INLINE: 00630d80 ?GetText@String@Netlib@@QBEPBDXZ
     const char* GetText() const { return m_text; }
 
-private:
     unsigned short m_length;                                           // +0x00
-    unsigned short m_empty;                                            // +0x02
+    unsigned short m_empty;                                            // +0x02  the size of the memory; as 0 it is an empty text itself
     char*          m_text;                                             // +0x04
 };
+bool operator<(const String& a, const String& b);                      // 0x0065eaa0
 void Format(String& out, const char* format, ...);                     // 0x0065ed60  works like printf
 
 // The hardware address of a network card. Eight bytes, although six are used.

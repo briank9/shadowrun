@@ -180,10 +180,10 @@ bool KeyPairs::Add(KeyPair& pair, bool registers)
     return true;
 }
 
-// FUNCTION: 0063aca0 ?Register@KeyPairs@Netlib@@QAEXAAVKeyPair@2@@Z
-void KeyPairs::Register(KeyPair& pair)
+// FUNCTION: 0063aca0 ?Register@KeyPairs@Netlib@@QAE_NAAVKeyPair@2@@Z
+bool KeyPairs::Register(KeyPair& pair)
 {
-    Add(pair, true);
+    return Add(pair, true);
 }
 
 // FUNCTION: 0063acb0 ?AddRegistered@KeyPairs@Netlib@@QAEXAAVKeyPair@2@@Z

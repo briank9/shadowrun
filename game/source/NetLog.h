@@ -93,6 +93,7 @@ private:
     static LogCategory* GetCategory(const char* name);
 
     friend class LogSource;
+    friend class Bitstream;                                            // asks for the level of a category
 
     _RTL_CRITICAL_SECTION* m_lock;                                     // +0x04
 };

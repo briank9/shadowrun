@@ -62,7 +62,7 @@ public:
     bool IsKnown(const KeyPart<8>& id);
 
     // Each call needs one of Unregister.
-    void Register(KeyPair& pair);
+    bool Register(KeyPair& pair);
     // The same for a pair that LIVE has registered itself.
     void AddRegistered(KeyPair& pair);
     void Unregister(KeyPair& pair);

@@ -104,17 +104,64 @@ private:
     int m_unknown00[4];
 };
 
+struct BandwidthResult
+{
+    // INLINE: 0065eef0 ??4BandwidthResult@Netlib@@QAEAAU01@ABU01@@Z
+    BandwidthResult& operator=(const BandwidthResult& other)
+    {
+        m_time = other.m_time;
+        m_good = other.m_good;
+        m_bad = other.m_bad;
+        return *this;
+    }
+
+    NetTime  m_time;                                                   // +0x00
+    unsigned m_good;                                                   // +0x08
+    unsigned m_bad;                                                    // +0x0c
+};
+
+// The last results, the largest first.
 struct BandwidthResults
 {
-    NetTime GetBestTime() const;                                       // 0x0065f090
+    enum { kMaxNumResults = 20 };
 
-    unsigned m_numResults;                                             // +0x00
+    // INLINE: 0065f0d0 ??0BandwidthResults@Netlib@@QAE@XZ
+    BandwidthResults() {}
+
+    // INLINE: 0065ee20 ?IsEmpty@BandwidthResults@Netlib@@QBE_NXZ
+    bool IsEmpty() const { return m_numResults == 0; }
+    const BandwidthResult& GetMedian() const { return m_results[m_numResults / 2]; }
+    // INLINE: 0065ee00 ?GetMedian@BandwidthResults@Netlib@@QBEXAAI0@Z
+    void GetMedian(unsigned& good, unsigned& bad) const
+    {
+        const BandwidthResult& result = GetMedian();
+        good = result.m_good;
+        bad = result.m_bad;
+    }
+    unsigned FindNewest() const;                                       // 0x0065ef10
+    unsigned FindOldest() const;                                       // 0x0065ef50
+    void Remove(unsigned index);                                       // 0x0065ef90
+    // Throws the oldest one away when there are too many.
+    void Add(const NetTime& time, unsigned good, unsigned bad);        // 0x0065f000
+    NetTime GetBestTime() const;                                       // 0x0065f090  the time of the newest one
+
+    unsigned        m_numResults;                                      // +0x00
+    BandwidthResult m_results[kMaxNumResults];                         // +0x08
 };
 
 // The host lets one machine after the other test how much it can send.
 class BandwidthTester
 {
 public:
+    // INLINE: 0065f420 ??0BandwidthTester@Netlib@@QAE@XZ
+    BandwidthTester()
+    {
+        m_unknown01 = true;
+        m_unknown02 = false;
+    }
+    // INLINE: 0065edb0 ?IsEnabled@BandwidthTester@Netlib@@QBE_NXZ
+    bool IsEnabled() const { return m_isEnabled; }
+    void SetEnabled(bool isEnabled);                                   // 0x0065ee50
     void OnPortsOpen();                                                // 0x0065ee30  empty
     void OnPortsClosed();                                              // 0x0065ee40  empty
     void Service();                                                    // 0x0065f100
@@ -130,7 +177,9 @@ public:
 private:
     static BandwidthTester s_instance;                                 // 0x0153df20
 
-    int              m_unknown00[2];                                   // +0x00
+    bool             m_isEnabled;                                      // +0x00
+    bool             m_unknown01;                                      // +0x01
+    bool             m_unknown02;                                      // +0x02
     BandwidthResults m_results;                                        // +0x08
 };
 

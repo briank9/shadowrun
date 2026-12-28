@@ -182,6 +182,7 @@ struct BandwidthTestState
     enum Value { kOff, kReady, kTesting, kNone };
 
     BandwidthTestState() : m_value(kNone) {}
+    bool IsUnset() const { return (unsigned)m_value >= kNone; }
     BandwidthTestState(Value value) : m_value(value) {}
     bool operator==(const BandwidthTestState& other) const { return m_value == other.m_value; }
 

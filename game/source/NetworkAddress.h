@@ -28,6 +28,8 @@ public:
             isEqual = MemoryCompare(m_address.m_macAddress, other.m_address.m_macAddress, 6) == 0;
         return isEqual;
     }
+    // INLINE: 00652ce0 ??9NetworkAddress@Netlib@@QBE_NABV01@@Z
+    bool operator!=(const NetworkAddress& other) const { return !(other == *this); }
     // INLINE: 0042ece0 ??4NetworkAddress@Netlib@@QAEAAV01@ABV01@@Z
     NetworkAddress& operator=(const NetworkAddress& other)
     {

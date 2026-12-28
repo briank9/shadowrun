@@ -3,6 +3,7 @@
 #pragma once
 
 #include <string.h>
+#include "NetMemory.h"
 
 struct LiveAddress;
 
@@ -223,23 +224,55 @@ class DyconetConnectionIndex;
 struct TrunkIndex;
 class NetworkAddress;
 class NetworkTrunkPortAddress;
+class PortAddress;
+class TrunkPortAddress;
 
 class Bitstream
 {
 public:
-    enum Mode { kIdle = 1, kReading = 2, kWriting = 3 };
+    enum Mode { kEmpty = 0, kIdle = 1, kReading = 2, kWriting = 3 };
 
     Bitstream(unsigned numBytes, unsigned capacity, void* memory);     // 0x0065e170
     virtual ~Bitstream();                                              // 0x0065df80
-    virtual void Vf01();
-    virtual void Vf02();
-    virtual void BeginWrite(int unknown);
+    // What stands at the beginning of the message. These two do nothing.
+    virtual void WriteHeader();                                        // 0x0065cd60
+    virtual void ReadHeader();                                         // 0x0065d150
+    virtual void BeginWrite(bool keep);                                // 0x0065cd70
     virtual void EndWrite();                                           // 0x0065d140
     virtual void BeginRead();                                          // 0x0065d160
 
+    // INLINE: 0065dfa0 ??3Bitstream@Netlib@@SAXPAX@Z
+    static void operator delete(void* block) { Free(block, kMemoryBitstream); }
+
+    // Without memory the message takes some of its own, a little more than asked for.
+    void Init(unsigned numBytes, unsigned capacity, void* memory);     // 0x0065de00
+    void Release();                                                    // 0x0065de90
+    void Reinit(unsigned numBytes, unsigned capacity, void* memory);   // 0x0065df00
+    bool IsReady() const;                                              // 0x0065cc50
     void SetIdle();                                                    // 0x0065d1c0
+
+    // The place where the next bit is written or read.
     void MoveBack(int numBits);                                        // 0x0065d1d0
+    void MoveOn(unsigned numBits);                                     // 0x0065d1e0
     void SetPosition(unsigned position);                               // 0x0065d210
+    // The same two functions again, without a check.
+    void SetWritePosition(unsigned position);                          // 0x0065ce30
+    void SetReadPosition(unsigned position);                           // 0x0065d230
+    // Goes back and clears all that was written after that place.
+    void Rewind(unsigned position);                                    // 0x0065dfc0
+
+    void WriteBitsFrom(const Bitstream& source, unsigned position, unsigned numBits); // 0x0065cec0
+    void ClearBits(unsigned position, unsigned numBits);               // 0x0065cff0
+    bool IsAnyBitSet(unsigned position, unsigned numBits) const;       // 0x0065d090
+    void SetFirstNumber(unsigned short value);                         // 0x0065d240
+    void WriteBitsAt(unsigned position, const unsigned long& value, int numBits); // 0x0065e020
+    // Whole bytes, at a place that is the start of a byte.
+    void ReadAlignedBytes(void* data, unsigned size);                  // 0x0065cce0
+    void WriteAlignedBytes(const void* data, unsigned size);           // 0x0065cd20
+
+    // Which part of a message takes how many bits.
+    void LogBitUsage();                                                // 0x0065dab0
+    void AddBitUsage(unsigned* usage, unsigned second, unsigned third, unsigned first) const; // 0x0065dd90
 
     // Whole numbers.
     void Write(const bool& value);                                     // 0x0065cc60
@@ -252,6 +285,8 @@ public:
     void Read(unsigned short& value);                                  // 0x0065d480
     void Write(const unsigned char& value);                            // 0x0065d4c0
     void Read(unsigned char& value);                                   // 0x0065d500
+    void Write(const int& value);                                      // 0x0065d870
+    void Read(int& value);                                             // 0x0065d880
 
     // Numbers with fewer bits.
     void ReadBits(unsigned char& value, int numBits);                  // 0x0065d580
@@ -268,6 +303,14 @@ public:
     void WriteBits(const void* data, int numBits);                     // 0x0065e110
 
     // Reads without moving on.
+    void Peek(unsigned char& value);                                   // 0x0065d540
+    void Peek(int& value);                                             // 0x0065d8d0
+    void Peek(float& value);                                           // 0x0065d980
+    void PeekWhole(unsigned __int64& value);                           // 0x0065d9f0
+    void Peek(unsigned __int64& value);                                // 0x0065da10
+    void Peek(bool& value);                                            // 0x0065df30
+    void Peek(unsigned long& value);                                   // 0x0065e050
+    void Peek(unsigned short& value);                                  // 0x0065e070
     // INLINE: 0062eac0 ?PeekBits@Bitstream@Netlib@@QAEXAAKH@Z
     void PeekBits(unsigned long& value, int numBits)
     {
@@ -517,6 +560,10 @@ public:
     void Read(NetworkAddress& address);
     void Write(const NetworkTrunkPortAddress& address);
     void Read(NetworkTrunkPortAddress& address);
+    void Write(const PortAddress& address);
+    void Read(PortAddress& address);
+    void Write(const TrunkPortAddress& address);
+    void Read(TrunkPortAddress& address);
 
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z
@@ -605,12 +652,24 @@ public:
 
     Mode           m_mode;                                             // +0x04
     unsigned char* m_data;                                             // +0x08
-    int            m_unknown0C[2];                                     // +0x0c
+    unsigned       m_numBytes;                                         // +0x0c
+    unsigned       m_capacity;                                         // +0x10  in bytes, a little more than the one before
     unsigned       m_position;                                         // +0x14  both count bits
     unsigned       m_size;                                             // +0x18
-    int            m_unknown1C[5];                                     // +0x1c
-    bool           m_unknown30;                                        // +0x30
+    int            m_unknown1C[2];                                     // +0x1c
+    unsigned       m_numMarks;                                         // +0x24
+    unsigned*      m_markPositions;                                    // +0x28  where each part of the message begins
+    unsigned*      m_markKinds;                                        // +0x2c  and what it is
+    bool           m_ownsMemory;                                       // +0x30
     bool           m_isBroken;                                         // +0x31  a guess: a message that was read from such a packet is thrown away
-    int            m_unknown34;                                        // +0x34
+    bool           m_firstBit;                                         // +0x32  stands in front of the message; what it says is not known
+    bool           m_hasMarks;                                         // +0x33
+    bool           m_logsUsage;                                        // +0x34
+    bool           m_countsUsage;                                      // +0x35
+
+private:
+    enum { kMemoryBitUsage = 0xb, kNumMoreBytes = 16, kMaxNumMarks = 1024, kNumUsages = 30, kUsageOther = 8 };
+
+    void WriteBitsAt(unsigned char value, unsigned numBits, unsigned& byte, unsigned& bit); // 0x0065ce40
 };
 }

@@ -32,7 +32,8 @@ struct LiveRequest
     unsigned long m_error;                                             // +0x18
 };
 
-// The addresses of a machine.
+// The addresses of a machine. It has no empty space and may stand at an odd address (QosLookup in QosManager.h).
+#pragma pack(push, 1)
 struct LiveAddress
 {
     unsigned char  m_localIp[4];                                       // +0x00
@@ -41,6 +42,7 @@ struct LiveAddress
     unsigned char  m_macAddress[6];                                    // +0x0a
     unsigned char  m_onlineId[20];                                     // +0x10
 };
+#pragma pack(pop)
 
 // The number of a session, its host and the key for talking to it.
 struct LiveSessionId

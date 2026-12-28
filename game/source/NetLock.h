@@ -1,6 +1,8 @@
 // The one lock of the network library.
 #pragma once
 
+#include "NetTime.h"
+
 namespace Netlib
 {
 class TimedLock
@@ -15,9 +17,9 @@ public:
     int IsHeld() const { return m_depth > 0; }
 
 private:
-    int      m_unknown00[12];                                          // +0x00
+    int      m_section[12];                                            // +0x00  a critical section of Windows, and more
     unsigned m_depth;                                                  // +0x30
-    __int64  m_enterTime;                                              // +0x38
+    NetTime  m_enterTime;                                              // +0x38
 };
 
 void LockNetwork();                                                    // 0x00631550

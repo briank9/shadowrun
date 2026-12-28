@@ -78,6 +78,18 @@
 | `source/DyconetMigration.cpp` | 9 (the authority changes to another machine) | all match |
 | `source/DyconetUpdate.cpp` | 1 (`Update`, 6,181 bytes: what the connection does each time) | matches |
 | `source/DyconetHive.cpp` | 34 (hands messages to the connection they are for, list of the connections, lists of changes) | all match; left out: 0x00646030 (order of two instructions) |
+| `source/PortAddress.cpp` | 7 (addresses of machines as IP address and port, as texts and in messages) | all match |
+| `source/QosManager.cpp` | 43 (tests the connection to the hosts of matches that were found) | all match |
+| `source/LiveAdvertisedGame.cpp` | 6 (a match that a search has found; left out: 0x00656750) | all match |
+| `source/GameSearch.cpp` | 38 (searches for matches at LIVE and for those of friends; left out: 0x00653820) | all match |
+| `source/GameSearchLists.cpp` | 18 (list functions of the search) | all match |
+| `source/NetLock.cpp` | 5 (the lock of the network library) | all match |
+| `source/Bitstream.cpp` | 63 (a message as a row of bits) | all match |
+| `source/NetRandom.cpp` | 3 (random numbers of the network library) | all match |
+| `source/NetString.cpp` | 14 (the text of the network library; left out: 0x0065eaf0) | all match |
+| `source/BandwidthTester.cpp` | 13 (tests how much each machine can send; 8 small functions left out, listed in the notes) | all match |
+| `source/PCInput.cpp` | 66 (controllers, keyboard and mouse of the PC version) | all match |
+| `source/KeyNames.cpp` | 7 (names of the keys in the language of the keyboard) | all match |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 | `source/Stream.cpp` | 35 (classes `IO::Stream` and `IO::DynamicStream`: bytes, single bits, packed numbers, lines of text) | all match; left out: 0x0048fe10 |
 | `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
@@ -265,6 +277,19 @@
 - `WaitForSingleObject(m_stopEvent, ...)` in a loop: the member first goes into a local, otherwise cl picks other registers (004eeb50).
 - `IsA<T>()` is a member of Node, so its copies are called `??$IsA@V...@@@Node@@QBE_NXZ`.
 - The byte check does not see which address stands behind a name. `MORE THAN ONE` in the refs output of verify_copy.sh was a real mistake here: Receiver::Load used Node::s_class instead of its own (found by the "across files" line).
+- `if (x) return true; return false;` gives the short `setne al`; `return x != 0;` can give one instruction more.
+- `T* x = pool.Take(); T* added = x;` with `PushBack(added)` stops cl from joining two null checks.
+- `NetListCode.h` instead of `NetListInline.h`: the `delete` and `PushBack` of the lists then come out as in the exe.
+- `Write(*(const unsigned long*)&value)` gives a jump to the function, `Write((const unsigned long&)value)` lets cl put the function in.
+- A pointer in a line of its own (`unsigned* word = ...; *word |= ...;`) saves a register.
+- `*(const LiveSessionId*)id.m_data` instead of a number for `%I64x` changes the order of the registers.
+- When a .cpp defines functions that inline functions of headers call, those inline copies come out differently: list them under `// CHECKED ELSEWHERE:`.
+- 0x00637540 also breaks when LiveApi.h gets a new struct, NetMemory.h a new enum value or NetList.h a new operator.
+- `if (IsInRange(kind))` with an inline function that tests in two steps gives the two jumps (`jl`, `jg`); `kind >= 0 && kind <= 3` gives one unsigned comparison.
+- Values set in the body of a constructor instead of in the list: the address of the virtual functions is then stored before them.
+- `place *= 2;` as a line of its own gives `add eax, eax`; `values[place * 2]` gives `[ecx + 8*eax]`.
+- A small number that is compared as a double after a load is a variable of the exe, not a number in the code (`g_epsilon` in GameMath.h, 0x00f1b174; use `IsNearZero`).
+- A bool parameter that is always known where the function is called (`SetAxis(axis, value, isMapped)`) disappears in the copies that cl puts in.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.
