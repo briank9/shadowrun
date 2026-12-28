@@ -5785,3 +5785,13 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   step back (007b6a20, 009f07d0).
 - `// STATUS: MATCH` belongs in the first line of a finished file: funcdocs.py lists the file as "in progress" and `constcheck.py --all` skips
   it without the line.
+
+## LESSONS FROM CONTRIBUTOR PR #2842 (2026-12-28; the big Havok solvers 00c11850, 00bfc200, 00c0c220)
+
+- **Test the parameter order of inline helpers**: `setMul3clobberW(vector, scalar)` instead of `(scalar, vector)` was the only edit of 43 that
+  put rows right in 00c0c220 without breaking any. It changes the numbers of the symbols and no code.
+- **Values instead of references** for small vectors taken out of a result (`r0`, `r1` in 00c11850), and a comparison used directly in the `&`
+  chain instead of a named local (00bfc200).
+- **Count wrong rows, not only the byte score, in functions below about 50%**: one form of 00c11850 with 175 fewer wrong rows scored 7 points
+  lower, because its other length moves everything behind it.
+- **After a nightsearch.py run, take each edit out again on its own.** Most of the edits of a good version do nothing.
