@@ -199,7 +199,7 @@ matched/00405770_FUN_00405770.cpp	f9c769a42085	00405770	FUN_00405770	100.0	185
 matched/00405860_FUN_00405860.cpp	2546b474aa7c	00405860	FUN_00405860	100.0	72
 matched/004058c0_Vec_PushBackPtr.cpp	b74dfcbaa8b6	004058c0	Vec_PushBackPtr	100.0	191
 matched/004059b0_Vec_PushBackPtr.cpp	004be36a50b7	004059b0	FUN_004059b0	100.0	191
-matched/00405aa0_FUN_00405aa0.cpp	a95460f67cdd	00405aa0	FUN_00405aa0	98.6	6116
+matched/00405aa0_FUN_00405aa0.cpp	947ac898d325	00405aa0	FUN_00405aa0	98.6	6116
 matched/00407880_Startup_InitComAndRun.cpp	cc527aae61e1	00407880	Startup_InitComAndRun	100.0	164
 matched/00407950_FUN_00407950.cpp	13c0e52a74e5	00407950	FUN_00407950	100.0	19
 matched/00407970_FUN_00407970.cpp	4d6911238ec4	00407970	FUN_00407970	100.0	21
@@ -45848,7 +45848,7 @@ matched/0095b0e0_Skeleton_BlendBones.cpp	fc8e5dfdbc24	0095b0e0	Skeleton_BlendBon
 matched/0095b830_FUN_0095b830.cpp	3daec383ac82	0095b830	FUN_0095b830	100.0	13
 matched/0095b840_sr_Biped_FootIkRaycastInterface_vf01.cpp	2796d5b06bf6	0095b840	sr::Biped::FootIkRaycastInterface::vf01	100.0	608
 matched/0095baa0_Obj_ReleaseTableEntries.cpp	596cf8034a40	0095baa0	Obj_ReleaseTableEntries	100.0	343
-matched/0095bc00_FUN_0095bc00.cpp	e3c772c680d4	0095bc00	FUN_0095bc00	78.6	18967
+matched/0095bc00_FUN_0095bc00.cpp	744ee36c057f	0095bc00	FUN_0095bc00	78.9	18967
 matched/00960620_Wrap_Unk_008C5330.cpp	76af14a53e24	00960620	Wrap_Unk_008C5330	100.0	93
 matched/00960680_Obj_DispatchStateTransitionIfHandle.cpp	002711e78dc5	00960680	Obj_DispatchStateTransitionIfHandle	100.0	93
 matched/009606e0_sr__Biped__vf69.cpp	8df9a307cd9a	009606e0	sr::Biped::vf69	100.0	85
@@ -57139,7 +57139,7 @@ matched/00b11eb0_Havok_FUN_00b11eb0.cpp	ebab9fdb422a	00b11eb0	Havok_FUN_00b11eb0
 matched/00b11f90_TOI_BisectionSolve.cpp	0544b103b85b	00b11f90	Havok::TOI_BisectionSolve	100.0	470
 matched/00b12170_FUN_00b12170.cpp	fc47bb2f54a3	00b12170	Havok::FUN_00b12170	100.0	1205
 matched/00b12630_Havok_FUN_00b12630.cpp	fa76ef24bbdf	00b12630	Havok::FUN_00b12630	100.0	4298
-matched/00b13700_Havok_FUN_00b13700.cpp	a2d92167a8fa	00b13700	Havok::FUN_00b13700	11.5	7170
+matched/00b13700_Havok_FUN_00b13700.cpp	d4ade0d5db43	00b13700	Havok::FUN_00b13700	16.3	7170
 matched/00b15310_Havok_FUN_00b15310.cpp	1d8f5e8335c8	00b15310	Havok_FUN_00b15310	100.0	3
 matched/00b15320_Havok_FUN_00b15320.cpp	e6d1e2443ddd	00b15320	Havok_FUN_00b15320	100.0	3
 matched/00b15330_Havok_FUN_00b15330.cpp	ed257d61bcc9	00b15330	Havok_FUN_00b15330	100.0	3
@@ -64229,7 +64229,7 @@ matched/00bf5220_Records_ClearByType.cpp	3c6e8cb7fa33	00bf5220	Havok::Records_Cl
 matched/00bf5330_Physics_ApplyCollisionBlend.cpp	5747ae3e56e1	00bf5330	Havok::Physics_ApplyCollisionBlend	98.9	2554
 matched/00bf5d30_Havok_Physics_StepSolverPass.cpp	7cb60cf8f3eb	00bf5d30	Havok::Physics_StepSolverPass	95.6	3706
 matched/00bf6bb0_Havok_hk_00bf6bb0.cpp	01f4cb03ad54	00bf6bb0	Havok::hk_00bf6bb0	21.7	22092
-matched/00bfc200_Havok_Img_BlendPixelRows.cpp	d246611af5cd	00bfc200	Havok::Img_BlendPixelRows	22.7	25180
+matched/00bfc200_Havok_Img_BlendPixelRows.cpp	da0368b58fef	00bfc200	Havok::Img_BlendPixelRows	22.7	25180
 matched/00c02460_Havok_Physics_BuildJacobianRow.cpp	e963663f2bf2	00c02460	Havok::Physics_BuildJacobianRow	19.9	22068
 matched/00c07aa0_Constraint_ApplyContactImpulse.cpp	49beba93ff7c	00c07aa0	Havok::Constraint_ApplyContactImpulse	100.0	1006
 matched/00c07e90_Constraint_ApplyLimitImpulse.cpp	9b6c6c4ed489	00c07e90	Havok::Constraint_ApplyLimitImpulse	100.0	989
@@ -64272,8 +64272,8 @@ matched/00c0b900_Havok_FUN_00c0b900.cpp	aaf1501bb903	00c0b900	Havok_FUN_00c0b900
 matched/00c0b9d0_Havok_FUN_00c0b9d0.cpp	3184b0055f1a	00c0b9d0	Havok_FUN_00c0b9d0	100.0	3
 matched/00c0b9e0_Math_TransformPoint.cpp	dde871dbfc74	00c0b9e0	Havok::Math_TransformPoint	100.0	812
 matched/00c0bd10_Physics_SolveContactPair.cpp	c011e9c5736c	00c0bd10	Havok::Physics_SolveContactPair	100.0	1281
-matched/00c0c220_Anim_EvaluateChannelSet.cpp	b80b18563937	00c0c220	Havok::Anim_EvaluateChannelSet	23.8	22064
-matched/00c11850_Havok_FUN_00c11850.cpp	9eeee6a09abf	00c11850	Havok_FUN_00c11850	21.6	25232
+matched/00c0c220_Anim_EvaluateChannelSet.cpp	69a526715dff	00c0c220	Havok::Anim_EvaluateChannelSet	24.3	22064
+matched/00c11850_Havok_FUN_00c11850.cpp	813f79e4fa78	00c11850	Havok_FUN_00c11850	21.9	25232
 matched/00c17ae0_Havok_FUN_00c17ae0.cpp	3e208fcbf412	00c17ae0	Havok_FUN_00c17ae0	100.0	4
 matched/00c17af0_Havok_FUN_00c17af0.cpp	76655d0691b9	00c17af0	Havok_FUN_00c17af0	100.0	14
 matched/00c17b00_Havok_FUN_00c17b00.cpp	da398dbbd358	00c17b00	Havok_FUN_00c17b00	100.0	14

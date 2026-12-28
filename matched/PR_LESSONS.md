@@ -4,6 +4,18 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2832: 0095bc00 UpdateFootIk 78.9% (documented volatile Resolve; 9.4% without)
+
+- **0095bc00: locals in inlined helpers count once per inlined copy.** This is true at any depth, for locals that are used or assigned more than once (`one`/`zero` in SetIdentity, setBroadcast's `r`). Locals that are assigned once and used once mostly don't count, though some int ones do (`hh`, `parent`). This corrects the earlier note in PR 2817.
+- **0095bc00: these edits change only the count, not the code:**
+  - dropping `hh`: −1
+  - one shared loop counter: −1
+  - folding `parent`: −1
+  - reusing the outer `bool on`: −2
+  - Resolve computing its own table entry: +1
+  - The best layout peaks at 79.3% three symbols short of the target. I found no natural way to remove those 3.
+- **0095bc00: a frame of 7D4h against our 514h means stack packing is off in the original.** In MSVC 8, a single volatile access anywhere in the function turns packing off.
+
 ## PR 2824: Logs: 00bf3cb0, 00b09ac0 (symbol-count scans, no gain)
 
 - **The mod-32 symbol-count lever from PR 2787 had no room on either function.** Diagnostic pad scans over offsets 0–31 put the base at the best offset both times, so there is no count to chase. The scan pads were scratch-only and are not in this PR.
