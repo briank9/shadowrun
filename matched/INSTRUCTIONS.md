@@ -5635,3 +5635,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `v.x = v.x` is not always free: compare the length with and without it.
   - A default case that is `int3` and runs on: `default: __debugbreak(); goto L_end;` (00bfc200).
   - A `goto` target that is reached only by gotos is moved up whole behind the jump; one with another way in only up to its first `jmp` (00bfc200).
+- hard_fin137: 009e99e0 98.9 -> 99.9% (6 wrong rows left in 11,585 bytes), 0096ba50 and 0096c5f0 open:
+  - A remainder count that is worked out next to `shr 2`: `n - (n >> 2) * 4` with the loop on `n >> 2`, no variable for the number of vectors (009e99e0).
+  - Reloads in the wrong order at the head of a ring buffer copy: it depends on whether the length is made of locals or of members (009e99e0).
+  - 009e99e0, left: two reload orders and two index orders in the comb filters. A temporary more between the right comb and the left one, or a later second index sum, is the best next idea.
+  - A constant that stays in a register: `const float two = g_two;`. Using the global directly drops 0096ba50 and 0096c5f0 to 25-28%.
+  - Diagonal of a quaternion matrix: `ww - xx - yy + zz`; `ww - (xx + yy) + zz` drops both to 26-30%.
+  - 0096ba50 and 0096c5f0, left: `pose[1].x` and `pose[2].x` of the second product need four uses, we have three. More mixes of accessors (`Get`, `At`, `m[][]`) lead nowhere; look for a form in which `pose.x` is a value of its own.

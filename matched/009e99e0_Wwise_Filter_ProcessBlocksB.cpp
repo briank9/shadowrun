@@ -42,17 +42,6 @@ static __forceinline void PrefetchRing(const char* pStart, const char* p, const 
     }
 }
 
-static __forceinline void PrefetchNext(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
-    unsigned long uAvail = pEnd - p;
-    unsigned long uFirst = (uAvail < uSize ? uAvail : uSize);
-    for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    if (uFirst < uSize) {
-        unsigned long uSecond = ((unsigned long)(pEnd - pStart) < uSize - uFirst ? (unsigned long)(pEnd - pStart) : uSize - uFirst);
-        for (unsigned long i = 0; i < uSecond; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
-    }
-}
-
 struct StereoReverbTank {
     unsigned long m_uSampleRate;
     unsigned long m_uBlock;
