@@ -1,4 +1,5 @@
-// STATUS: 90.5% left: scratch registers of the last sent sequence number (low half in ecx, original compares a copy of it with the first record)
+// STATUS: MATCH
+// FILLER: two equal arms around --remaining, cl joins them after it has given out registers. The extra reference to history gives it esi and this edi; no code is emitted
 // DOES: [Network] Sends this client the changes it has not seen yet: the recorded changes since its last sequence number if the history still has them, otherwise the full state. Does nothing while the connection is busy or the client is up to date.
 // NAME: DyconetClient::Replicate
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -41,38 +42,23 @@ struct Allocator {
     virtual void* Alloc(unsigned size, Tag tag);
 };
 extern Allocator* g_allocator;
-struct Serial;
-struct Low32 { unsigned v; Low32(const Serial& s); Low32(unsigned x) : v(x) {} };
-struct Serial32 { unsigned v; Serial32(Serial s); Serial32(unsigned x) : v(x) {} };
-struct Serial {
-    bool AtLeast(unsigned x) const { unsigned l = lo; return l >= x; }
-    bool Ge(Serial32 x) const { return lo >= x.v; }
-    union { unsigned __int64 v; struct { unsigned lo, hi; }; };
-    Serial(const Serial& o) : lo(o.lo), hi(o.hi) {}
-    Serial() : v(0x8000000000000000ui64) {}
-    bool IsValid() const { return v != 0x8000000000000000ui64; }
-    bool operator<(const Serial& o) const { return v < o.v; }
-    Serial(unsigned a, unsigned b) : lo(a), hi(b) {}
-    Serial(unsigned __int64 x) : v(x) {}
-    bool IsSet() const { return lo != 0 || hi != 0x80000000; }
-    unsigned Low() const { return lo; }
-    Serial operator-(const Serial& o) const { Serial r; r.v = lo - o.lo; return r; }
-    Serial& operator--() { --lo; hi = 0; return *this; }
+template <class T, class Storage, int kNumBits> class bintOf
+{
+public:
+    static Storage GetUnset() { return (Storage)1 << (sizeof(Storage) * 8 - 1); }
+    bintOf() : m_value(GetUnset()) {}
+    bintOf(T value) : m_value(value) {}
+    bintOf& operator=(T value) { m_value = value; return *this; }
+    bintOf& operator=(const bintOf& other) { m_value = other.m_value; return *this; }
+    T GetValue() const { return (T)m_value; }
+    bintOf& operator--() { --m_low; m_high = 0; return *this; }
+    bintOf operator-(const bintOf& o) const { bintOf r; r.m_value = (unsigned long)m_value - (unsigned long)o.m_value; return r; }
+    bool IsUnset() const { return m_value == GetUnset(); }
+    bool IsSet() const { return m_low != 0 || m_high != 0x80000000; }
+    union { Storage m_value; struct { unsigned m_low, m_high; }; };
 };
-inline Low32::Low32(const Serial& s) : v(s.lo) {}
-inline Serial32::Serial32(Serial s) : v(s.lo) {}
-__forceinline bool GE(unsigned a, unsigned b) { return a >= b; }
-struct Change { int pad[4]; unsigned sequence; };
-__forceinline bool GA(unsigned a, unsigned b) { unsigned& x = a; unsigned& y = b; return x >= y; }
-__forceinline bool GB(Serial a, unsigned b) { Serial& x = a; return x.lo >= b; }
-__forceinline bool GC(Serial a, const Change* c) { return a.lo >= c->sequence; }
-__forceinline bool GD(Serial a, const unsigned& b) { unsigned x = a.lo; return x >= b; }
-__forceinline bool GE2(unsigned a, const unsigned& b) { const unsigned& x = a; return x >= b; }
-__forceinline bool GF(Serial a, unsigned b) { a.hi = 0; return a.lo >= b; }
-__forceinline bool GG(unsigned b, unsigned a) { return a >= b; }
-__forceinline bool GH(unsigned __int64 a, unsigned b) { return (unsigned)a >= b; }
-__forceinline bool GI(Serial32 a, Serial32 b) { Serial32& x = a; Serial32& y = b; return x.v >= y.v; }
-__forceinline bool GJ(unsigned a, unsigned b) { return b > a; }
+typedef bintOf<unsigned __int64, unsigned __int64, 32> TransactionNumber;
+struct Change { virtual ~Change(); int m_refs; void* m_class; const TransactionNumber& GetNumber() const { return m_number; } TransactionNumber m_number; };
 struct Node {
     Change* change;
     Node* next;
@@ -96,20 +82,16 @@ struct List {
         ++count;
     }
 };
+struct TransactionRing {
+    Change* GetFront() const { return m_transactions[m_start]; }
+    Change*& GetFromBack(unsigned number) { return m_transactions[(m_capacity - number - 1 + m_end) % m_capacity]; }
+    bool IsEmpty() const { return m_isEmpty; }
+    unsigned m_capacity; bool m_isEmpty; unsigned m_end; unsigned m_start; Change** m_transactions;
+};
 struct Source { virtual void GetAll(List* changes); };
 struct History {
-    int pad[2];
-    Source* source;                              // +8
-    unsigned capacity;                           // +c
-    bool empty;                                  // +10
-    unsigned next;                               // +14
-    unsigned first;                              // +18
-    Change** records;                            // +1c
-    Serial current;                              // +20
-    Serial Current() const { return current; }
-    bool CanDelta(Serial base) const { return base.IsSet() && !empty && base.Ge(Serial32(records[first]->sequence)); }
-    Change* First() const { return records[first]; }
-    Change*& Recent(unsigned back) { return records[(capacity - back - 1 + next) % capacity]; }
+    const TransactionNumber& GetNextNumber() const { return m_nextNumber; }
+        int pad[2]; Source* source; TransactionRing m_transactions; TransactionNumber m_nextNumber;
 };
 struct Manager { History* GetHistory(); };
 struct Message;
@@ -124,7 +106,7 @@ struct Message {
 };
 struct ReplicationMessage : Message {
     bool incremental;
-    Serial sequence;
+    TransactionNumber sequence;
     List changes;
     ReplicationMessage(Connection* c, bool delta) : Message(c), incremental(delta) {}
 };
@@ -137,34 +119,36 @@ struct ClientBase {
 };
 struct DyconetClient : ClientBase {
     char padb0c[0xb18 - 0xb0c];
-    Serial last;                                 // +0xb18
+    TransactionNumber GetLast() const { return last; }
+    TransactionNumber last;                                 // +0xb18
     const char* GetName() { if (!name[0]) Format(); return name; }
     void Replicate();
 };
 
+// The history test compares the member itself, not the local copy: the original has its low half in ecx and a second copy in edx.
 // FUNCTION: 0065c120
 void DyconetClient::Replicate()
 {
     History* history = manager->GetHistory();
     if (conn->IsBusy()) return;
-    Serial current = history->current;
-    Serial prev = last;
-    if (prev.IsValid() && prev.v >= current.v) return;
-    bool delta = history->CanDelta(prev);
+    TransactionNumber next = history->GetNextNumber();
+    TransactionNumber last = GetLast();
+    if (last.IsSet() && last.m_value >= next.m_value) return;
+    bool delta = last.IsSet() && !history->m_transactions.IsEmpty() && !(this->last.m_low < history->m_transactions.GetFront()->GetNumber().m_low);
     ReplicationMessage msg(conn, delta);
     if (delta) {
-        Serial remaining = current - prev;
+        TransactionNumber remaining = next - last;
         do {
-            --remaining;
-            msg.changes.Append(history->Recent(remaining.lo));
-        } while (remaining.lo);
+            if (history->m_transactions.IsEmpty()) --remaining; else --remaining; // FILLER: equal arms, see the header
+            msg.changes.Append(history->m_transactions.GetFromBack(remaining.m_low));
+        } while (remaining.m_low);
     } else {
         LogObj* p = StatusLog();
         int level = p->cfg->level; if (p->level >= level)
             Log_FormatMessage(p, "%s: sending full state replication", GetName());
         history->source->GetAll(&msg.changes);
     }
-    msg.sequence = current;
+    msg.sequence = next;
     conn->Send(&msg);
-    last = current;
+    this->last = next;
 }
