@@ -1,4 +1,4 @@
-// STATUS: 98.9% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots, both matrix products and the angles right. Left: 21 rows, operand order in the scale and add of the three movement vectors
+// STATUS: 99.5% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots, both matrix products and the angles right. Left: 7 rows, operand order of two adds (z of the sideways move, yaw), an address temp number modulo 4
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -18,6 +18,7 @@ struct Vec3 {
     const float& operator[](int i) const { return (&x)[i]; }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Scale(float s) { x = s*x; y = s*y; z = s*z; }
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
     void Normalize() { *this *= 1.0f / Length(); }
     static const Vec3& Forward();                 // 0x53d3b0
     static const Vec3& Left();                    // 0x7c08b0
@@ -229,30 +230,34 @@ void FlyGhost::vf00(View* view, double elapsed) {
             axis = forward.Read();
             axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
             float step = 0.0f - axis * forwardSpeed * dt;
-            Vec3 direction(transform[2][0], 0, transform[2][2]);
+            float x = transform[2].x, y = 0, z = transform[2].z;
+            Vec3 direction(x, y, z);
             float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
                 direction = Vec3::Forward();
-            else
-                direction *= 1.0f / length;
+            else {
+                float scale = 1.0f / length;
+                direction.Set(x * scale, y * scale, z * scale);
+            }
             direction.Normalize();
-            direction *= step;
-            pos += direction;
+            pos += direction * step;
 
             }
             {
             axis = sideways.Read();
             axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
             float step = 0.0f - axis * sidewaysSpeed * dt;
-            Vec3 direction(-transform[0][0], 0, -transform[0][2]);
+            float x = -transform[0].x, z = -transform[0].z;
+            Vec3 direction(x, 0, z);
             float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
                 direction = Vec3::Left();
-            else
-                direction *= 1.0f / length;
+            else {
+                float scale = 1.0f / length;
+                direction.Set(x * scale, 0 * scale, z * scale);
+            }
             direction.Normalize();
-            direction *= step;
-            pos += direction;
+            pos += direction * step;
 
             }
             {
@@ -264,8 +269,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             if (trigger > g_epsilon)
                 step -= powf(fabsf(trigger), 3.0f) * verticalSpeed * dt;
             Vec3 direction = Vec3::Up();
-            direction *= step;
-            pos += direction;
+            pos += direction * step;
 
             }
             Angles delta = Angles::Zero();
@@ -278,8 +282,8 @@ void FlyGhost::vf00(View* view, double elapsed) {
             angles.WrapToTau();
         } else {
             // Fit the target to the narrower frustum dimension before zooming.
-            const Frustum* f = view->frustum;
-            distance = FitDistance(f->left, f->right, f->top, f->bottom, f->nearPlane, size);
+            distance = FitDistance(view->frustum->left, view->frustum->right, view->frustum->top,
+                                   view->frustum->bottom, view->frustum->nearPlane, size);
             float amount = forward.Read();
             float rate = zoom * 0.5f;
             if (amount < -0.1f)
@@ -297,10 +301,9 @@ void FlyGhost::vf00(View* view, double elapsed) {
             axis = pitch.Read();
             axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
             angles.pitch -= axis * 0.8726646192371845 * dt * speed;
-            const float limit = 1.483529806137085f;
             float value = angles.pitch;
-            if (value < -limit) value = -limit;
-            else if (value > limit) value = limit;
+            if (value < -1.483529806137085f) value = -1.483529806137085f;
+            else if (value > 1.483529806137085f) value = 1.483529806137085f;
             angles.pitch = value;
             angles.WrapToTau();
             float lift = (float)(size * 2.0 / 5.0) * zoom;
