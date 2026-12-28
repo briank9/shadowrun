@@ -14,12 +14,6 @@ namespace Generic { class Clock; }
 
 namespace Elemental
 {
-// The box along the axes of the world around the turned box of the bounds.
-struct EnclosingBox : public Box
-{
-    explicit EnclosingBox(const Bounds& bounds);                       // 0x004e5c50
-};
-
 // The space that a camera sees. Only what the camera uses.
 class ViewVolume
 {

@@ -5701,3 +5701,17 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Named floats order the products (004f8da0, 97.4 -> 100):** the normal in named floats moves the conversions right before their products; the declaration order picks the first term. A local filled by a copy constructor and one filled member by member are scheduled differently; both forms can be needed in one function.
 - **Slot inside a dead vector (00969950):** the source may reuse a component (`t.z`, `d.z`) as a local float.
 - **Length off by about -87 bytes (0075cf20):** a helper is no longer inlined. Add `__forceinline` before judging the form.
+
+## LESSONS FROM CONTRIBUTOR PRs #2796-#2803 (2026-12-28)
+
+- **Real classes from `game/` first (00626b60, 76.9 -> 100, 5,829 bytes, no filler; 008f7160, 25.4 -> 94.6):** `game/include/Havok`, `GameMath.h`, `World.h`, `HandleTable.h`. One helper for the transform product, scale before the normalize. Give a callee that takes `&local` its real body: cl then knows that the local does not escape.
+- **Matrix products:** `a[row][column] * b[row][column]` with rows that return `float*`; `Get()` and `.x` accessors turn the operands around (007c1570, 008f7160). A matrix built in a constructor `(rotation, place)` fixed one whole product. Bind both operands to named references before SetCross, not only the first (00626b60).
+- **Same argument pushed through different registers in two arms that meet at one call (008f7160):** the source has the call in each arm. A double loaded too early: name its input first (`double now = clock->now; double age = now - time;`).
+- **Copy field by field or whole:** `m.x = p.x; ... m.w = real;` and `m = p; m(3) = real;` number later products differently (00626b60). `last.x = impact.x; ...` through a reference and `last = impact` swap two pointer registers (007b97d0). A member that returns a changed copy (`Flat2()`) loads x after the lea (007b6a20).
+- **Order of reloads at a loop head (0087de90):** it turns by one place for each extra address the front end sees; a `static const float` instead of a literal can add one. It did nothing in 0054d0f0.
+- **Tests of a single byte with equal arms (004fe1f0, 008f4c90):** they add one reference to a pointer and emit no code. That is filler, not a likely source form: last resort for a full match, marked at each spot. Around float calculations and in hot loops they do harm; they do not move stack slots (00bed6f0).
+- **`for` or `do` (00b99f33):** with a `for` loop a final `hr < 0` test stays; with `if (count > 0) do {} while` cl knows the sign and removes it. The order of the steps in the loop header (`bit >>= 1, e++`) sets the slots of two counters (00afb2e0).
+- **Unrolled loops over channels (004c4340, 004c1a00):** an index helper `Multiply(t, ts, i)` with `d[i]`, `s[i]` inside makes the loops exact without `J_` filler. Keep `i+8-j` in the index; a separate `int k` breaks the strength reduction.
+- **Squares:** `x*x` comes before `y*y` when `3*id(x) mod 2048 < 3*id(y) mod 2048`; an id past 2048 gets a key one higher.
+- **Large solver functions (00bfc200, 00c11850):** unknown schema: `int3`, then the end of the micro step, not the switch. Unknown body type in the integration loop: no trap. Order in the original: first pair copy, head of the second, case 15, rest of the second copy, case 20. Measure with one exact diff of the whole function, not with rows per case.
+- **cl 13.10:** variable ids come in packs of 32; an edit can move a later helper by a whole pack and turn its products (009ec730, 00a014d0).

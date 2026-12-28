@@ -326,7 +326,8 @@ int Camera::ProjectBox(const Box& box, Vec3& low, Vec3& high) const
 // FUNCTION: 005411e0 ?ProjectBounds@Camera@Elemental@@QBEHABUBounds@2@AAUVec3@@1@Z
 int Camera::ProjectBounds(const Bounds& bounds, Vec3& low, Vec3& high) const
 {
-    EnclosingBox box(bounds);
+    // The box along the axes of the world. Bounds and Transform hold the same values here.
+    Box box((const struct ::Transform&)bounds);
     return ProjectBox(box, low, high);
 }
 
