@@ -3207,7 +3207,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0061e1f0](../matched/0061e1f0_FUN_0061e1f0.cpp) | `Rig::ComputeRoot` | Works out the transform a bone starts from: the skeleton's root matrix times the local matrices of the bones before it (identity for bone 0 and for the two ignored bones). | matched | from code |
 | [0061e9c0](../matched/0061e9c0_hk_0061e9c0.cpp) | `Rig::ComputeBone` | Works out the transform of a bone: the skeleton's root matrix times the local matrices of the bones up to and including it (identity for the two ignored bones when that option is on). Sibling of 0061e1f0. | matched | from code |
 | [00624010](../matched/00624010_hkClosestCdPointCollector_ctor_dtor.cpp) | `RagdollCtrl::Update` | Per-frame ragdoll update of a character: probes the ground under two ragdoll bodies, then writes the ragdoll pose to the skeleton's bone matrices. | matched | from code |
-| [00626b60](../matched/00626b60_Havok_hk_00626b60.cpp) | `RagdollCtrl::Drive (made up)` | Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller). | in progress | from code |
+| [00626b60](../matched/00626b60_Havok_hk_00626b60.cpp) | `Havok::RagDoll::FollowAnimation (game/source/RagDoll.h)` | Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller). | matched | from code |
 | [00628410](../matched/00628410_Class_HasPendingSet.cpp) | `Class_HasPendingSet` | Returns whether the 32-bit value at offset 0x8c of the object is not zero; used by sr::Biped::vf37. | matched | from code |
 | [007748d0](../matched/007748d0_Actor_TriggerFacingCue.cpp) | `Actor_TriggerFacingCue` | Turns an actor toward its target and picks a front, back or side cue. | matched | from code |
 | [007a9660](../matched/007a9660_sr_Biped_vf42.cpp) | `sr_Biped_vf42` | Returns the address of the part at offset 0xc9c of the object; virtual function 66 of sr::Biped and 1 more class. | matched | from code |
@@ -8546,7 +8546,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008ef820](../matched/008ef820_sr_MaterialDamage_vf01.cpp) | `sr::MaterialDamage::Load` | Loads the table of damage by material. | matched | from code |
 | [008ef930](../matched/008ef930_sr_MaterialDamage_vf02.cpp) | `sr::MaterialDamage::Save` | Saves the table of damage by material. | matched | from code |
 | [008f1140](../matched/008f1140_Havok_hk_008f1140.cpp) | `Havok_hk_008f1140` | Copies 94 bytes from the given record to the object and returns the object; used by TargetFinder::FindBest. | matched | from code |
-| [008f4c90](../matched/008f4c90_hk_008f4c90.cpp) | `TargetFinder::Collect` | Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for | in progress | from code |
+| [008f4c90](../matched/008f4c90_hk_008f4c90.cpp) | `TargetFinder::Collect` | Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for | matched | from code |
 | [008f5450](../matched/008f5450_hk_008f5450.cpp) | `TargetFinder::FindBest` | Finds the best target for the aim help of a controller. | matched | from code |
 | [008f55a0](../matched/008f55a0_Havok_hk_008f55a0.cpp) | `Havok::hk_008f55a0` | Aim help for controllers: finds the target near the crosshair, slows the turning near it, turns the view to follow its movement and bends the shot direction towards it. | matched | from code |
 | [0090e1e0](../matched/0090e1e0_Obj_SetByteAt0xC3.cpp) | `Obj_SetByteAt0xC3` | Writes the given value to the byte at offset 0xc3 of the object. | matched | from code |
@@ -31354,7 +31354,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0087db50](../matched/0087db50_sr_Gust_vf39.cpp) | `sr::Magic::StartCast` | Starts casting a magic: essence, animation and effect. | matched | from code |
 | [0087dc50](../matched/0087dc50_sr_Resurrection_vf3A.cpp) | `sr::Magic::TakeActiveEssence` | Takes the running essence of a magic while it is active. | matched | from code |
 | [0087dd00](../matched/0087dd00_sr_Resurrection_vf3B.cpp) | `sr::Magic::Abort` | Breaks a magic off and resets the animation of the character. | matched | from code |
-| [0087de90](../matched/0087de90_sr_Resurrection_vf2E.cpp) | `sr_Resurrection_vf2E` | Finds the place for a magic: walks back from the target towards the caster in one metre steps until there is ground below, otherwise uses the target point or cancels. | in progress | from code |
+| [0087de90](../matched/0087de90_sr_Resurrection_vf2E.cpp) | `sr_Resurrection_vf2E` | Finds the place for a magic: walks back from the target towards the caster in one metre steps until there is ground below, otherwise uses the target point or cancels. | matched | from code |
 | [0087e530](../matched/0087e530_sr_Magic_ctor_dtor.cpp) | `sr::Magic::~Magic` | Destroys a magic. | matched | from code |
 | [0087e730](../matched/0087e730_Wrap_0087e4d0.cpp) | `sr::Magic::NotifyListeners` | Tells all listeners of a magic that something happened to it. | matched | from code |
 | [0087e780](../matched/0087e780_Vec_ForEachCallback.cpp) | `sr::Magic::NotifyListenersUse` | Calls one function of all listeners of a magic, for its network updates. | matched | from code |
@@ -46964,7 +46964,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 
 | Address | Name | What it does | State | Known how |
 |---|---|---|---|---|
-| [004fe1f0](../matched/004fe1f0_Frustum_ComputeOutcodes.cpp) | `Frustum::TestSphere` | Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later | in progress | from code |
+| [004fe1f0](../matched/004fe1f0_Frustum_ComputeOutcodes.cpp) | `Frustum::TestSphere` | Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later | matched | from code |
 | [006c8420](../matched/006c8420_PixelStorm_AreaGlowRenderer_vf14.cpp) | `PixelStorm_AreaGlowRenderer_vf14` | Updates the visibility bits of an area glow: each time the timer passes 1, casts one ray from the view position to the next glow sample and sets or clears the bit of that sample. | matched | from code |
 | [007286d0](../matched/007286d0_std_bad_alloc_ctor_dtor.cpp) | `LightManager::AssignSlots` | Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused. | matched | from code |
 | [00bab301](../matched/00bab301_Display_ResolutionRetry.cpp) | `Display_ResolutionRetry` | Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success. | matched | from code |
