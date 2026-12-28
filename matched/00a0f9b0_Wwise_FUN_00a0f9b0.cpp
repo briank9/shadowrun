@@ -1,5 +1,6 @@
-// STATUS: 83.6% with the approved Wwise rounding helper (docs/INLINE_ASM.md), no filler; left: exact length (1060 B); only the operand order of the products in the three filters. All 96 orders of the products in Process were tried without effect
-// DOES: [Audio] Tone generator with a fixed frequency: like 00a0f320, but renders four table reads per output sample (oversampling) through three biquad filters.
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
+// NAME: Wwise::ToneSource::WaveFixed
+// DOES: [Audio] Tone generator with a fixed frequency: like 00a0f070, but renders four wave table reads per output sample (oversampling) through three low-pass filters.
 // FUNCTION: 0x00a0f9b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -26,7 +27,8 @@ struct ToneBiquad {
     float b0, b1, b2, a1, a2;
     float x1, x2, y1, y2;
     __forceinline float Process(float in) {
-        float y = b0 * in + b1 * x1 + b2 * x2 - (a1 * y1 + a2 * y2);
+        float y = b0 * in + b1 * x1 + b2 * x2;
+        y -= a1 * y1 + a2 * y2;
         x2 = x1; x1 = in;
         y2 = y1; y1 = y;
         return y;
@@ -118,14 +120,14 @@ struct ToneSource {
     void* m_pContext;               // +0x134
     ToneRamp m_GainRamp;            // +0x138
 
-    __forceinline float ProcessEnv() {
+    __forceinline float ApplyEnv(float f) {
         if (m_uEnvCount >= m_uEnvDur[m_uEnvStage]) {
             m_uEnvCount = 0;
             m_uEnvStage++;
         }
         m_fEnvCurrent += m_fEnvInc[m_uEnvStage];
         m_uEnvCount++;
-        return m_fEnvCurrent;
+        return f * m_fEnvCurrent;
     }
     __forceinline float ClampFreq(float f) {
         if (f < 20.0f) f = 20.0f;
@@ -151,10 +153,7 @@ struct ToneSource {
         return s;
     }
 
-    void SineSweepLog(float* pBuf, unsigned int uFrames);  // 00a0f640
     void WaveFixed(float* pBuf, unsigned int uFrames);     // 00a0f9b0
-    void SineSweepLin(float* pBuf, unsigned int uFrames);  // 00a0f320
-    void SineFixed(float* pBuf, unsigned int uFrames);     // 00a0f070
     void WaveSweepLin(float* pBuf, unsigned int uFrames);  // 00a0fde0
     void WaveSweepLog(float* pBuf, unsigned int uFrames);  // 00a102a0
 };
@@ -173,14 +172,14 @@ void ToneSource::WaveFixed(float* pBuf, unsigned int uFrames) {
         unsigned int n = uFrames;
         do {
             float s;
-            int k = 4;
-            do {
+            for (int k = 4; k != 0; --k) {
                 s = ReadTable(uInt, fFracInc);
-                s = m_Filters[0].Process(s);
-                s = m_Filters[1].Process(s);
-                s = m_Filters[2].Process(s);
-            } while (--k);
-            s *= ProcessEnv();
+                ToneBiquad* f = m_Filters;
+                s = f[0].Process(s);
+                s = f[1].Process(s);
+                s = f[2].Process(s);
+            }
+            s = ApplyEnv(s);
             *pBuf++ = m_GainRamp.Tick() * s;
             if (++m_uSamplePos >= m_uIterSamples) {
                 m_uSamplePos = 0;
