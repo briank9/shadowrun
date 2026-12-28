@@ -1,4 +1,4 @@
-// STATUS: 22.7% no filler, frame 0xd64 right; rows that differ in an exact minimal diff 1,422 -> 1,268 (stack offsets masked: 792 -> 662). Solver helpers ported from the matched sister 00bf35d0; type of the next schema by value; add3clobberW by index; impulse by const reference; unknown body type in the integration loop no longer traps (the original has no int3 there)
+// STATUS: 22.7% no filler, frame 0xd64 right; wrong rows counted per schema case 1,178 -> 1,172 (stack slots masked 555 -> 549). Solver helpers ported from the matched sister 00bf35d0; type of the next schema by value; add3clobberW by index; impulse by const reference; linear products in getRelVelP as body velocity * jacobian; unknown body type in the integration loop no longer traps (the original has no int3 there)
 // left: original order is copy 1, copy 2 head (both > 0 path), case 15, copy 2 rest, case 20, here copy 2 stays whole after copy 1; x87 operand order; scalar slots 4 bytes low because the type temporaries sort before lastStep in the original; cmp [esp+N] where the original has cmp byte [eax]
 // DOES: [Physics] Havok constraint solver with a start check: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // FLAGS: /O2 /Gy
@@ -155,8 +155,8 @@ static __forceinline hkReal getRelVel(const Jac& j, const Acc* a, const Acc* b)
 }
 static __forceinline hkReal getRelVelP(const JacP& j, const Acc* a, const Acc* b)
 {
-    hkVector4 t1; t1.setMul4(j.linA, a->m_lin);
-    hkVector4 t2; t2.setMul4(j.linB, b->m_lin);
+    hkVector4 t1; t1.setMul4(a->m_lin, j.linA);
+    hkVector4 t2; t2.setMul4(b->m_lin, j.linB);
     hkVector4 ta; ta.setMul4(a->m_ang, j.angA);
     hkVector4 tb; tb.setMul4(b->m_ang, j.angB);
     hkVector4 d; d.setSub4(t1, t2);
