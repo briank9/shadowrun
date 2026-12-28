@@ -68,9 +68,12 @@ public:
     void SetProjection(float nearDistance, float farDistance, const float& angle, float aspect, int view);
     // The middle of the picture need not be straight ahead.
     void SetProjection(float left, float right, float bottom, float top, float nearDistance, float farDistance, int view);
+    // Without perspective.
+    void SetOrthographic(float nearDistance, float farDistance, float width, float height, int view);   // 0x0053e3a0
     // Just large enough for a ball at the given distance. False when the camera is inside.
     bool SetProjectionAroundBall(const Vec4& ball, float distance, int view);
     void SetZoom(float zoom, int unknown);
+    void SetUnknown448(int value) { m_unknown448 = value; }
     // Works out the matrix from the part of the screen that the camera draws into.
     void UpdateViewportMatrix();                                       // 0x00404ac0
 

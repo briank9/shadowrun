@@ -5,25 +5,12 @@
 #include "Stream.h"
 
 
-// From 0 to 1.
-inline float RandomFraction() { return (float)(RandomNumber() & 0xffffff) * g_randomFloatScale; }
-
-// INLINE: 004b2600 ?RandomBetween@@YAMMM@Z
-// INSTANTIATE: float (*useRandomBetween)(float, float) = RandomBetween;
-inline float RandomBetween(float low, float high)
-{
-    float fraction = RandomFraction();
-    const float& start = low;
-    low = start + (high - start) * fraction;
-    return low;
-}
-
-// The same once more. The exe has a copy of it, too, which other parts of the game use.
+// The exe has a copy of it, which other parts of the game use.
 // INLINE: 004b2450 ?GetRandomFloat@@YAMMM@Z
 // INSTANTIATE: float (*useGetRandomFloat)(float, float) = GetRandomFloat;
 inline float GetRandomFloat(float low, float high)
 {
-    float fraction = RandomFraction();
+    float fraction = RandomFloat();
     return (high - low) * fraction + low;
 }
 
@@ -46,6 +33,14 @@ struct FloatRange
     float m_low;
     float m_high;
 };
+
+// INLINE: 004b2600 ?RandomBetween@@YAMUFloatRange@@@Z
+// INSTANTIATE: float (*useRandomBetween)(FloatRange) = RandomBetween;
+inline float RandomBetween(FloatRange range)
+{
+    float fraction = RandomFloat();
+    return range.m_low + (range.m_high - range.m_low) * fraction;
+}
 
 namespace IO
 {

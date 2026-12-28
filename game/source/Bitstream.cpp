@@ -100,7 +100,7 @@ void Bitstream::BeginWrite(bool keep)
         m_firstBit = m_data[0] & 1;
     }
     m_size = m_numBytes * 8;
-    m_unknown1C[1] = 0;
+    m_numReservedBits = 0;
     m_mode = kWriting;
     if (!keep)
     {
@@ -698,9 +698,9 @@ void Bitstream::Init(unsigned numBytes, unsigned capacity, void* memory)
         m_ownsMemory = true;
     }
     m_isBroken = false;
-    m_unknown1C[0] = 0;
+    m_numPaddingBits = 0;
     m_position = 0;
-    m_unknown1C[1] = 0;
+    m_numReservedBits = 0;
     m_hasMarks = false;
     m_markPositions = 0;
     m_markKinds = 0;

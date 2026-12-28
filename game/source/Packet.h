@@ -13,6 +13,9 @@ struct MachineName
 {
     // INLINE: 0065f450 ??0MachineName@Netlib@@QAE@XZ
     MachineName() { MemorySet(m_text, 0, sizeof(m_text)); }
+    explicit MachineName(const char* name) { Set(name); }
+    MachineName& Set(const char* name);                                // 0x00670500  the first 63 letters
+    MachineName& SetAddress(const unsigned char* address);             // 0x00670530  the four numbers of an IP address
 
     char m_text[64];
 };
@@ -38,6 +41,8 @@ public:
     void SetFrom(const PortAddress& address);                          // 0x00663cb0
     // Puts the time of sending into the finished header.
     void WriteTimeSent();                                              // 0x00663360
+    // For the log.
+    unsigned GetNumber() const { return m_number.GetLow(); }
     unsigned GetNumBytes() const { return (m_size + 7) >> 3; }
     // What the network itself adds to every packet, and how many bytes the packet takes with that; encrypted data comes in blocks of 8.
     static unsigned GetHeaderSize();                                   // 0x00663310

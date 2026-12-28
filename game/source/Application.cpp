@@ -358,12 +358,12 @@ void Application::FinishObjects()
     ClearActivity(kFinishingObjects);
 }
 
-// Moves the world objects on by the time that has passed.
+// Lets the entity manager carry out orders for new objects, for the given time in seconds.
 // FUNCTION: 004cad80 ?StepObjectManager@Application@Adept@@QAEXM@Z
 void Application::StepObjectManager(float time)
 {
     SetActivity(kSteppingManager);
-    g_entityManager->Step(time);
+    g_entityManager->CarryOutOrders(time);
     ClearActivity(kSteppingManager);
 }
 

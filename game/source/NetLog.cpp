@@ -39,7 +39,7 @@ void HandLevelDown(LogCategory* category, LogCategory* parent)
 Logger::Logger() { g_logger = this; }
 
 // Sets the vtable of the object and sets a global 32-bit value to zero.
-// FUNCTION: 00633260 ??1Logger@Netlib@@UAE@XZ
+// FUNCTION: 00633260 ??1Logger@Netlib@@QAE@XZ
 Logger::~Logger() { g_logger = 0; }
 
 // Returns the global 32-bit value at 0x153b588.

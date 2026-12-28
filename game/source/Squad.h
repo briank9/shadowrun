@@ -95,6 +95,11 @@ public:
     bool UsesFirstGoals() const { return m_usesFirstGoals; }
     // INLINE: 005bda10 ?GetAreaVersion@Squad@gaia@@QBEHXZ
     int GetAreaVersion() const { return m_areaVersion; }
+    // The points of the route that members patrol.
+    // INLINE: 00802f90 ?GetRoutePoint@Squad@gaia@@QBEPAVMovePoint@2@H@Z
+    MovePoint* GetRoutePoint(int index) const { return m_route[index]; }
+    // INLINE: 00802fa0 ?GetRouteLength@Squad@gaia@@QBEHXZ
+    int GetRouteLength() const { return m_route.size(); }
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279cd4
     static bool s_isSpawningOff;                                       // 0x01279cd8  the name is a guess

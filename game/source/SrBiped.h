@@ -7,7 +7,9 @@
 
 namespace sr
 {
+class BipedModel;
 class srPlayer;
+class Weapon;
 
 class Biped : public Object
 {
@@ -33,7 +35,7 @@ public:
     virtual void SelectWeapon();                                       // 0x00943b90
     virtual void Vf9E();                                               // 0x0093f0d0
     virtual void DropWeapon();                                         // 0x0093f110
-    virtual void DropWeaponInSlot(int slot);                           // 0x00940840
+    virtual void DropWeaponInSlot(char slot);                          // 0x00940840
     virtual void VfA1();                                               // 0x0093f180
     virtual void HandleWeaponInSlotA1();                               // 0x009408b0
     virtual void DropAllWeapons();                                     // 0x00940920
@@ -75,6 +77,13 @@ public:
     bool HasUsedTech(int tech);                                        // 0x007a97c0
 
     // The numbers of tech and magic, as in the scripts.
+    // They ask the server. The second number of the first and third one is not known.
+    bool RequestAddTech(int tech, int unknown);                        // 0x007d5c10
+    bool RequestRemoveTech(int tech);                                  // 0x007d5dd0
+    bool RequestAddMagic(int magic, int unknown);                      // 0x007d5ec0
+    bool RequestRemoveMagic(int magic);                                // 0x007d5f50
+    // 0 for a number above 3.
+    const ObjectHandle<Weapon>* GetWeaponSlot(char slot);              // 0x0093f0a0
     bool HasTech(int tech);                                            // 0x007d83e0
     bool HasMagic(int magic);                                          // 0x007d85e0
     void SwitchTechOn(int tech);                                       // 0x007d8500
@@ -88,13 +97,19 @@ public:
     // The last magic that did not work.
     // INLINE: 0089c3b0 ?GetFailedMagic@Biped@sr@@QBEHXZ
     int GetFailedMagic() const { return m_failedMagic; }
+    // For the server, after a fall.
+    void ReportLanding(float unknown);                                 // 0x007a96b0
+    bool GetUnknown9C9(const BipedModel* model) const;                 // 0x007ab1a0  only reads the byte of the model
+    BipedModel* GetBipedModel() const { return (BipedModel*)m_model.GetByCall(); }
     bool IsOnGround() const { return m_isOnGround; }
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
+
+    static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model);         // 0x007aced0
 
     static Adept::EntityClassData* s_class;                            // 0x019579e8
 
 private:
-    char                   m_unknownA8[0x2a0];                         // +0xa8
+    char                   m_unknown338[0x10];                         // +0x338
     bool                   m_unknown348;                               // +0x348
     bool                   m_unknown349;                               // +0x349  has to do with how the character aims
     char                   m_unknown34A[0x5b6];                        // +0x34a

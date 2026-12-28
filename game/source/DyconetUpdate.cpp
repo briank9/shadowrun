@@ -8,6 +8,7 @@
 #include "NetListInline.h"
 #include "NetLog.h"
 #include "NetSearchListInline.h"
+#include "StatisticsWriter.h"
 #include "UserManager.h"
 
 namespace Netlib

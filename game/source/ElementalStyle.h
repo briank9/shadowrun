@@ -85,4 +85,8 @@ void DrawTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const S
 void StartTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                     int numVertices, void** memory, int vertexSize);   // 0x00563510
 void EndTriangles(DrawCommand* command);                               // 0x00562860
+
+// The same for corner points that stand in normal memory. count: of the triangles.
+void DrawFromMemory(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type,
+                    unsigned count, const void* vertices, int vertexSize);   // 0x00563430
 }

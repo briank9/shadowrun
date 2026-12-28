@@ -65,10 +65,34 @@ public:
     void SetLinkedThreat(Threat* threat, float time);                  // 0x005cfe80
     void MakeKnown();                                                  // 0x005d1740
 
-    // Where it is, seen from the owner.
-    struct Offset
+    // Where it is, seen from the owner. The frame of Bot_Team::Update (0x008155d0) is aligned for it.
+    struct __declspec(align(16)) Offset
     {
-        Vec3  m_direction;                                             // +0x00
+        Offset() {}
+        // From the place and the direction of a viewer to a point.
+        // 0x00815210
+        Offset(const Matrix4x3& viewer, const Vec3& point)
+        {
+            Clear();
+            Set(viewer, point);
+        }
+        void Clear();                                                  // 0x005f8db0
+        void Set(const Matrix4x3& viewer, const Vec3& point);          // 0x005f9820
+        // Whether the point is in front of the viewer; 3 asks for less than 22.5 degrees, 0 for nothing.
+        bool IsInFront(int sideways, int upwards);                     // 0x005f8eb0
+        float GetYaw();                                                // 0x005f91a0
+        float GetDistance()
+        {
+            if (m_hasDistance)
+                return m_distance;
+            float distance = sqrtf(m_distanceSquared);
+            m_distance = distance;
+            m_hasDistance = true;
+            return distance;
+        }
+
+        float m_unknown00[2];                                          // +0x00
+        float m_distance;                                              // +0x08  only when it was asked for
         float m_distanceSquared;                                       // +0x0c
         // 0x00598ba0
         Angles GetAngles() const
@@ -77,9 +101,28 @@ public:
             return Angles(angles.pitch, angles.yaw, angles.roll);
         }
 
-        char  m_unknown10[0x5c];                                       // +0x10
+        // 0x00802640
+        Angles GetUnknownAngles() const
+        {
+            Angles angles(m_unknown78);
+            return Angles(angles.pitch, angles.yaw, angles.roll);
+        }
+
+        float m_flatDistance;                                          // +0x10  only when it was asked for
+        float m_unknown14;                                             // +0x14
+        float m_unknown18;                                             // +0x18
+        bool  m_unknown1C;                                             // +0x1c
+        bool  m_unknown1D;                                             // +0x1d
+        bool  m_hasDistance;                                           // +0x1e
+        bool  m_hasFlatDistance;                                       // +0x1f
+        bool  m_unknown20;                                             // +0x20
+        bool  m_unknown21;                                             // +0x21
+        float m_unknown24[3];                                          // +0x24
+        float m_viewer[4][3];                                          // +0x30  place and direction, as in Matrix4x3
+        Vec3  m_point;                                                 // +0x60
         Vec3  m_unknown6C;                                             // +0x6c
-        char  m_unknown78[0x18];                                       // +0x78
+        Vec3  m_unknown78;                                             // +0x78
+        bool  m_unknown84;                                             // +0x84
     };
 
     // INLINE: 005bd810 ?IsHeard@Threat@gaia@@QBE_NXZ
@@ -91,6 +134,8 @@ public:
     __forceinline const Matrix4x3& LookUpPlace() { return IsVisible() || m_isHeard ? m_realPlace : m_lastPlace; }
     // INLINE: 005bd850 ?GetRealPlace@Threat@gaia@@QBEABUMatrix4x3@@XZ
     const Matrix4x3& GetRealPlace() const { return m_realPlace; }
+    // Where the owner was at that time.
+    const Matrix4x3& GetOwnerPlace() const { return m_unknown50; }
     // INLINE: 005bd860 ?GetOffset@Threat@gaia@@QAEABUOffset@12@XZ
     const Offset& GetOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
     const Offset& GetOwnerOffset() const { return m_ownerOffset; }
@@ -100,6 +145,17 @@ public:
     const unsigned short& GetObjectId() const { return m_objectId; }
     // INLINE: 005bd8b0 ?GetLevel@Threat@gaia@@QBEHXZ
     int GetLevel() const { return m_level; }
+    // How it moves.
+    const Vec3& GetVelocity() const { return m_velocity; }
+    float GetHeight() const { return m_height; }
+    int GetSize() const { return m_size; }
+    bool GetUnknown440() const { return m_unknown440; }
+    Offset& GetUnknown3B0() { return m_unknown3B0; }
+    Offset& GetOwnerOffset() { return m_ownerOffset; }
+    const Offset& GetUnknown290() const { return m_unknown290; }
+    // The same as GetOffset, for the functions that change it.
+    __forceinline Offset& LookUpOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
+    float GetUnknown460() const { return m_unknown460; }
     // INLINE: 005bd8c0 ?GetKind@Threat@gaia@@QBEHXZ
     int GetKind() const { return m_kind; }
     // INLINE: 005bd8d0 ?IsAlive@Threat@gaia@@QBE_NXZ
@@ -148,20 +204,27 @@ private:
     TeamId                m_team;                                      // +0x144
     bool                  m_isAlive;                                   // +0x148
     bool                  m_unknown149;                                // +0x149
-    char                  m_unknown14A[0x22];                          // +0x14a
+    Vec3                  m_velocity;                                  // +0x14c  the name is a guess
+    float                 m_height;                                    // +0x158  of its feet below the place
+    char                  m_unknown15C[0xc];                           // +0x15c
+    int                   m_size;                                      // +0x168
     unsigned short        m_objectId;                              // +0x16c
     Offset                m_realOffset;                                // +0x170
     Offset                m_lastOffset;                                // +0x200
     Offset                m_unknown290;                                // +0x290
     Offset                m_ownerOffset;                               // +0x320  the name is a guess
-    char                  m_unknown3B0[0x92];                          // +0x3b0
+    Offset                m_unknown3B0;                                // +0x3b0
+    bool                  m_unknown440;                                // +0x440
+    bool                  m_unknown441;                                // +0x441
     bool                  m_isVisible;                                 // +0x442
     bool                  m_seesOwner;                                 // +0x443
     bool                  m_isHeard;                                   // +0x444
     bool                  m_unknown445;                                // +0x445
     bool                  m_unknown446;                                // +0x446
     bool                  m_unknown447;                                // +0x447
-    char                  m_unknown448[0x20];                          // +0x448
+    double                m_unknown448[3];                             // +0x448
+    float                 m_unknown460;                                // +0x460
+    float                 m_unknown464;                                // +0x464
     int                   m_level;                                     // +0x468  from 0, immediate, to 14, none
     int                   m_kind;                                      // +0x46c
     double                m_unknown470[3];                             // +0x470

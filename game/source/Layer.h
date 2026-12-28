@@ -9,24 +9,7 @@
 
 namespace PixelStorm
 {
-// The running copy of a layer. Only what the layers use.
-class LayerInstance : public Node
-{
-public:
-    virtual void Vf0E();
-    virtual void Vf0F();
-    virtual void Vf10();
-    virtual void Vf11();
-    virtual void Vf12();
-    virtual void Vf13();
-    virtual void Vf14();
-    virtual void Vf15();
-    virtual void Vf16();
-    virtual void Vf17();
-    virtual void Vf18();
-    virtual void Vf19();
-    virtual void Init(const class Layer* layer, int unknown1, int unknown2);
-};
+class LayerInstance;
 
 class Layer : public Module
 {
@@ -45,13 +28,6 @@ public:
 private:
     SharedWString m_name;                                              // +0x40
     int           m_unknown44;                                         // +0x44
-};
-
-// A running copy of a layer whose particles have been worked out before.
-class BakedInstance : public LayerInstance
-{
-public:
-    static BakedInstance* Create(HandlePool pool);                     // 0x006b6d10
 };
 
 // A layer that takes a prepared resource.

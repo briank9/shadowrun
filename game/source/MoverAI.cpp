@@ -47,12 +47,7 @@ static Adept::ReceiverClassData::MessageEntry s_messages[] =           // 0x010f
 extern unsigned short g_sightLayer;                                    // 0x01279c04
 extern unsigned short g_placeLayer;                                    // 0x01279c08
 
-// Two more copies of vectors that GameMath.h has as well.
-static const Vec3& GetNoOffset()
-{
-    static const Vec3 zero(g_zero);                                    // 0x01279d90
-    return zero;
-}
+// One more copy of a vector that GameMath.h has as well.
 static const Vec3& GetTolerance()
 {
     static const Vec3 epsilon(g_epsilon, g_epsilon, g_epsilon);        // 0x01279da0

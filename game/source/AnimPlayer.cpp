@@ -151,6 +151,116 @@ AnimPlayer::AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntri
     Bind(animation, rigs, bodyEntries, partEntries);
 }
 
+static inline void PrefetchList(const void* list) { _mm_prefetch((const char*)list, _MM_HINT_NTA); }
+static inline void PrefetchPose(const void* list) { _mm_prefetch((const char*)list, _MM_HINT_T0); }
+static __forceinline void RedirectEvent(ClipEvent& result, const ClipEvent& event, const unsigned short* bones)
+{
+    result = event;
+    result.m_bone = bones[event.m_bone];
+}
+
+// Fits the pose of a clip to the bones of the skeleton that it plays on. Bones that the clip does not have keep their rest pose.
+// FUNCTION: 004bfa50 ?Redirect@AnimPlayer@FasaAnim@@QAEXIPBVChannelData@2@PAV32@@Z
+void AnimPlayer::Redirect(unsigned clip, const ChannelData* pose, ChannelData* result)
+{
+    const RedirectionEntry* entry = m_clips[clip].m_entry;
+    const Clip* source = m_clips[clip].m_clip;
+    Rig* rig = entry->m_to.Get();
+    const ChannelData* start = source->m_isAdditive ? rig->GetNeutralPose() : rig->GetRestPose();
+
+    const Quaternion* rotations = pose->GetRotations();
+    const Vec4* positions = pose->GetPositions();
+    const Vec4* vectors = pose->GetVectors();
+    const float* numbers = pose->GetNumbers();
+    const ClipEvent* events = pose->GetEvents();
+    const RedirectionTable* table = entry->m_table;
+    const unsigned short* rotationBones = (const unsigned short*)table->GetList0();
+    const unsigned short* positionBones = (const unsigned short*)table->GetList1();
+    const unsigned short* vectorBones = (const unsigned short*)table->GetList2();
+    const unsigned short* numberBones = (const unsigned short*)table->GetList3();
+    result->CopyPose(*start);
+
+    Quaternion* newRotations = result->GetRotations();
+    Vec4* newPositions = result->GetPositions();
+    Vec4* newVectors = result->GetVectors();
+    float* newNumbers = result->GetNumbers();
+    ClipEvent* newEvents = result->GetEvents();
+
+    PrefetchList(rotations);
+    PrefetchList(rotationBones);
+    for (int i = 0; i < pose->m_numRotations; i += 8)
+    {
+        const Quaternion* group = rotations + i;
+        const unsigned short* bones = rotationBones + i;
+        PrefetchList(group + 8);
+        PrefetchList(bones + 8);
+        {
+            int a = bones[0], b = bones[1], c = bones[2], d = bones[3];
+            newRotations[a] = group[0];
+            newRotations[b] = group[1];
+            newRotations[c] = group[2];
+            newRotations[d] = group[3];
+        }
+        {
+            int a = bones[4], b = bones[5], c = bones[6], d = bones[7];
+            newRotations[a] = group[4];
+            newRotations[b] = group[5];
+            newRotations[c] = group[6];
+            newRotations[d] = group[7];
+        }
+    }
+    for (int i = 0; i < pose->m_numPositions; i += 8)
+    {
+        PrefetchList(positions + i + 8);
+        PrefetchList(positionBones + i + 8);
+        for (int k = 0; k < 8; k += 4)
+        {
+            int j = i + k + 4;
+            newPositions[positionBones[j - 4]] = positions[j - 4];
+            newPositions[positionBones[j - 3]] = positions[j - 3];
+            newPositions[positionBones[j - 2]] = positions[j - 2];
+            newPositions[positionBones[j - 1]] = positions[j - 1];
+        }
+    }
+    for (int i = 0; i < pose->m_numVectors; i += 8)
+    {
+        PrefetchList(vectors + i + 8);
+        PrefetchList(vectorBones + i + 8);
+        for (int k = 0; k < 8; k += 4)
+        {
+            int j = i + k + 4;
+            newVectors[vectorBones[j - 4]] = vectors[j - 4];
+            newVectors[vectorBones[j - 3]] = vectors[j - 3];
+            newVectors[vectorBones[j - 2]] = vectors[j - 2];
+            newVectors[vectorBones[j - 1]] = vectors[j - 1];
+        }
+    }
+    for (int i = 0; i < pose->m_numNumbers; i += 8)
+    {
+        PrefetchList(numbers + i + 8);
+        PrefetchList(numberBones + i + 8);
+        for (int k = 0; k < 8; k += 4)
+        {
+            int j = i + k + 4;
+            newNumbers[numberBones[j - 4]] = numbers[j - 4];
+            newNumbers[numberBones[j - 3]] = numbers[j - 3];
+            newNumbers[numberBones[j - 2]] = numbers[j - 2];
+            newNumbers[numberBones[j - 1]] = numbers[j - 1];
+        }
+    }
+
+    result->m_numEvents = pose->m_numEvents;
+    int i = 0;
+    for (; i < pose->m_numEvents - 2; i += 2)
+    {
+        PrefetchList(events + i + 2);
+        RedirectEvent(newEvents[i], events[i], rotationBones);
+        RedirectEvent(newEvents[i + 1], events[i + 1], rotationBones);
+    }
+    for (; i < pose->m_numEvents; ++i)
+        RedirectEvent(newEvents[i], events[i], rotationBones);
+}
+
 // Mixes four pairs of rotations. t: 0 for the first ones of the pairs, 1 for the second ones.
 // FUNCTION: 004c0220 ?MixRotations@FasaAnim@@YAXABUQuaternion@@0AAU2@001001001ABM@Z
 void MixRotations(const Quaternion& a0, const Quaternion& b0, Quaternion& result0,
@@ -180,12 +290,12 @@ void CopyPose(ChannelData* pose, const ChannelData* other)
     const Vec4* positions = other->GetPositions();
     const Vec4* vectors = other->GetVectors();
     const float* numbers = other->GetNumbers();
-    const PoseEvent* events = other->GetEvents();
+    const ClipEvent* events = other->GetEvents();
     Quaternion* newRotations = pose->GetRotations();
     Vec4* newPositions = pose->GetPositions();
     Vec4* newVectors = pose->GetVectors();
     float* newNumbers = pose->GetNumbers();
-    PoseEvent* newEvents = pose->GetEvents();
+    ClipEvent* newEvents = pose->GetEvents();
 
     Prefetch(rotations);
     Prefetch(newRotations);

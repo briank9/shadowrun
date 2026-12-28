@@ -76,6 +76,7 @@ public:
     ChannelData* SamplePose(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel, int unknown);   // 0x004c7090
 
     // The pose at the present frame.
+    void Redirect(unsigned clip, const ChannelData* pose, ChannelData* result);   // 0x004bfa50
     ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel);   // 0x004c7060
     ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int frame, int rig, bool isFirstChannel, int unknown1, int unknown2);   // 0x004c5c20
 

@@ -21,6 +21,14 @@ public:
 
     // How likely it is taken among the others.
     float GetWeight() const { return m_weight; }
+    const Vec3& GetPosition() const { return m_position; }
+    // Whether a character waits here, and how long.
+    // INLINE: 00802e90 ?HasDelay@MovePoint@gaia@@QBE_NXZ
+    bool HasDelay() const { return m_unknown18; }
+    const FloatRange& GetDelay() const { return m_unknown1C; }
+    // How fast one goes to it.
+    // INLINE: 00802ea0 ?GetSpeedFactor@MovePoint@gaia@@QBEMXZ
+    float GetSpeedFactor() const { return m_unknown24; }
 
     static NodeClassData* s_class;                                     // 0x01279cb4
 

@@ -175,7 +175,7 @@ void AreaOfOperation::Save(IO::Stream* stream, ErrorList* errors)
         stream->WriteBytes(*i, sizeof(Box));
     IO::Write(stream, m_textTable);
     IO::Write(stream, m_text);
-    IO::Write(stream, m_unknown24);
+    IO::Write(stream, m_kind);
     IO::Write(stream, m_unknownB8);
     unsigned short numEntries = m_entries.size();
     IO::Write(stream, numEntries);
@@ -185,15 +185,15 @@ void AreaOfOperation::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, i->m_unknown08);
     }
     IO::Write(stream, m_unknown14);
-    IO::Write(stream, m_unknown9C);
-    IO::Write(stream, m_unknownA0);
+    IO::Write(stream, m_soundName);
+    IO::Write(stream, m_soundSettings);
     int numNeighbours = m_neighbourNames.GetSize();
     IO::Write(stream, numNeighbours);
     for (int i = 0; i < numNeighbours; ++i)
     {
         IO::Write(stream, m_neighbourNames[i]);
-        IO::Write(stream, m_neighbours[i].m_unknown04);
-        IO::Write(stream, m_neighbours[i].m_unknown08);
+        IO::Write(stream, m_neighbours[i].m_damping1);
+        IO::Write(stream, m_neighbours[i].m_damping2);
     }
     IO::Write(stream, m_mainPoint);
 }
@@ -213,7 +213,7 @@ void AreaOfOperation::Clear()
 AreaOfOperation::AreaOfOperation(ClassData* classData)
     : Node(classData), m_unknown94(0), m_unknown98(0), m_unknownD0(0), m_unknownD4(0)
 {
-    m_unknown24 = 0;
+    m_kind = 0;
     m_mainPoint = Vec3::Origin();
 }
 
@@ -267,7 +267,7 @@ void AreaOfOperation::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         m_text.Load(m_textTable);
     }
     if (key.IsFromVersion(2))
-        IO::Read(stream, m_unknown24);
+        IO::Read(stream, m_kind);
     if (key.IsFromVersion(3))
     {
         IO::Read(stream, m_unknownB8);
@@ -284,8 +284,8 @@ void AreaOfOperation::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         IO::Read(stream, m_unknown14);
     if (key.IsFromVersion(6))
     {
-        IO::Read(stream, m_unknown9C);
-        IO::Read(stream, m_unknownA0);
+        IO::Read(stream, m_soundName);
+        IO::Read(stream, m_soundSettings);
         int numNeighbours;
         IO::Read(stream, numNeighbours);
         m_neighbourNames.ResizeByPointer(numNeighbours);
@@ -293,8 +293,8 @@ void AreaOfOperation::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         for (int i = 0; i < numNeighbours; ++i)
         {
             IO::Read(stream, m_neighbourNames[i]);
-            IO::Read(stream, m_neighbours[i].m_unknown04);
-            IO::Read(stream, m_neighbours[i].m_unknown08);
+            IO::Read(stream, m_neighbours[i].m_damping1);
+            IO::Read(stream, m_neighbours[i].m_damping2);
         }
     }
     if (key.IsFromVersion(7))

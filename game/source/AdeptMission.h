@@ -39,13 +39,14 @@ public:
     void EndCinemas();                                                 // 0x0051c540
     void LoadCinemas();                                                // 0x0051cab0
 
+    const ObjectHandle<Cinema>& GetMainCinema() const { return m_mainCinema; }
     int GetNumDropZones() const { return m_dropZones.GetSize(); }
     // 0 when it is gone.
     DropZone* GetDropZone(int i) const { return m_dropZones[i].LookUp(); }
 
     static NodeClassData* s_class;                                     // 0x0127934c
 
-private:
+protected:
     ObjectHandle<Cinema>                               m_mainCinema;        // +0x0c
     ObjectList<Cinema>                                 m_runningCinemas;    // +0x10
     std::vector<ResourceId, HeapAllocator<ResourceId> > m_cinemaFiles;      // +0x20

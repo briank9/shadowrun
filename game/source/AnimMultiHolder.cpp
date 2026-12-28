@@ -130,7 +130,7 @@ void AnimMultiHolder::SetFlag38(bool value)
 void AnimMultiHolder::PickNext()
 {
     float sum = 0.0f;
-    float number = RandomFraction();
+    float number = RandomFloat();
     for (int i = 0; i < m_slots.GetSize(); i++)
     {
         sum += m_slots[i]->GetWeight();

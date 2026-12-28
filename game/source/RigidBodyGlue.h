@@ -57,13 +57,13 @@ public:
     // The body does not follow the physics.
     virtual bool IsMovedByGame();
     bool IsStatic() const { return m_isStatic; }
+    hkRigidBody* GetBody() const { return (hkRigidBody*)m_body; }
 
     static ClassData* s_class;                                         // 0x01279f54
 
 private:
     enum { kMaxContacts = 8 };
 
-    hkRigidBody* GetBody() const { return (hkRigidBody*)m_body; }
     bool HasContacts() const { return m_usedContacts.m_bits != 0; }
     // The physics world has to ask again what the body can touch.
     void UpdateFilter(World* world);

@@ -49,7 +49,14 @@ public:
     void AddDangerZone(float time, const Vec3& place, float radius, int level, bool unknown);   // 0x005f73c0
     bool FindDangerZone(const Vec3& place, int level, int* mark);      // 0x005f6900
 
+    // When it last had to do with an enemy. The name is a guess.
+    // INLINE: 00836bf0 ?GetAlarmTime@AIStimulus@gaia@@QBENXZ
+    double GetAlarmTime() const { return m_alarmTime; }
+
 private:
-    char m_unknown04[0x64];                                            // +0x04
+    MoverAI* m_owner;                                                  // +0x08
+    char     m_unknown0C[0x14];                                        // +0x0c
+    double   m_alarmTime;                                              // +0x20
+    char     m_unknown28[0x40];                                        // +0x28
 };
 }

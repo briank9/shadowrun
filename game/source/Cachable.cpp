@@ -183,8 +183,8 @@ int OnCachableLoaded(FinishedRequest* request)
 }
 
 // Starts to load a resource in the background unless it is in the cache already.
-// FUNCTION: 0049d430 ?LoadIntoCache@IO@@YA?AVRequestReference@1@ABUResourceId@@@Z
-RequestReference LoadIntoCache(const ResourceId& id)
+// FUNCTION: 0049d430 ?LoadIntoCache@IO@@YA?AVRequestReference@1@ABUResourceId@@PAVErrorList@@@Z
+RequestReference LoadIntoCache(const ResourceId& id, ErrorList* errors)
 {
     {
         ResourceCache::Iterator place(g_resourceCache, id);

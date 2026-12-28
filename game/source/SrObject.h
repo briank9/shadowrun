@@ -5,6 +5,10 @@
 #include "Collidable.h"
 #include "Glue.h"
 
+class AimConstraint;
+struct HitData;
+namespace Elemental { class Element; class Marker; }                     // the name of the second one is a guess
+
 namespace sr
 {
 class Object : public Havok::Collidable
@@ -24,18 +28,22 @@ public:
     virtual void ToggleMarkedPart();                                   // 0x008e1790
     virtual void Vf62();                                               // 0x008da490
     virtual void OnAnimationFinished();                                // 0x008e37e0
-    virtual void ForwardToAnimationStates();                           // 0x008df420
-    virtual void LoadAnimation();                                      // 0x008da4a0
-    virtual void PlayAnimation();                                      // 0x008e3ee0
+    virtual void ForwardToAnimationStates(int value);                  // 0x008df420
+    virtual bool LoadAnimation(const ResourceId& id, const void* line);   // 0x008da4a0
+    // Which settings the numbers and switches are is not known.
+    virtual void PlayAnimation(const ResourceId& id, const void* line, float unknown1, float unknown2, int unknown3, bool unknown4,
+                               bool unknown5, bool unknown6, bool unknown7, bool unknown8, bool unknown9);   // 0x008e3ee0
     virtual void NotifyAnimationStates();                              // 0x008da4c0
     virtual void Vf68();                                               // 0x008da510
     virtual void GetAnimationStates();                                 // 0x008df3d0
-    virtual void Vf6A();                                               // 0x008dea70
+    virtual Node* FindPart(const SharedString& name);                  // 0x008dea70  a joint or a marker; the name is a guess
     virtual void GetEntryById();                                       // 0x008db510
-    virtual void FindJointOrMarker();                                  // 0x008deab0
+    // Sets one of the two, or none.
+    virtual void FindJointOrMarker(SharedString name, ObjectHandle<Elemental::Element>* joint,
+                                   ObjectHandle<Elemental::Marker>* marker);   // 0x008deab0
     virtual void HandleAnimationEvent();                               // 0x008ddc30
     virtual void SetLastingEffect();                                   // 0x008e3270
-    virtual void Vf6F();                                               // 0x008e7790
+    virtual void TakeHit(const Adept::ComponentModel* source, const HitData* hit);   // 0x008e7790  the names are guesses
     virtual void Vf70();                                               // 0x007f97e0
     virtual void Heal();                                               // 0x008dcd10
     virtual void SetHealth();                                          // 0x008dcf50
@@ -64,6 +72,27 @@ public:
     virtual void Vf89();                                               // 0x007bc680
     virtual void Vf8A();                                               // 0x007f98a0
 
+    Adept::ComponentModel* GetModel() const { return m_model.Get(); }
+    float GetHealth();                                                 // 0x008dc580
+    void AddAttached(AimConstraint* constraint);                       // 0x008e7140
+    AimConstraint* FindAttachedByName(const SharedWString& name);      // 0x008e3870
+
+    // The object follows a joint or a marker of another one, 0 for the other of the two.
+    void Follow(const Elemental::Element* joint, const Elemental::Marker* marker, bool unknown)
+    {
+        m_followedJoint = joint;
+        m_followedMarker = marker;
+        m_unknown332 = unknown;
+    }
+
     static Adept::EntityClassData* s_class;                            // 0x01959f38
+
+private:
+    // The names are guesses.
+    char               m_unknownA8[0x58];                              // +0xa8
+    ObjectHandle<Elemental::Element> m_followedJoint;                  // +0x100
+    ObjectHandle<Elemental::Marker> m_followedMarker;                  // +0x104
+    char               m_unknown108[0x22a];                            // +0x108
+    bool               m_unknown332;                                   // +0x332  belongs to the two handles
 };
 }

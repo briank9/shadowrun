@@ -56,8 +56,8 @@ __forceinline void* FindObject(const unsigned& handle)
     entry.m_object = object;
     unsigned wanted = handle;                                          // this order fits all functions that were tried
     entry.m_handle = current;
-    unsigned __int64 a = entry.m_handle;
-    unsigned __int64 b = wanted;
     unsigned __int64 both = entry.m_both;                              // the lower half is the object
+    unsigned __int64 a = both >> 32;
+    unsigned __int64 b = wanted;
     return a == b ? (void*)(unsigned)both : 0;
 }

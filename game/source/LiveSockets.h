@@ -18,4 +18,5 @@ struct SocketAddress
 extern "C"
 {
 unsigned long __stdcall XSocketHTONL(unsigned long number);                                // 37
+int           __stdcall XNetGetConnectStatus(unsigned long address);                       // 66
 }

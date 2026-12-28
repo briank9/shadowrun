@@ -67,7 +67,10 @@ public:
     static void operator delete(void* block) { Free(block, kMemoryMessageCollection); }
 
 private:
-    int m_unknown00[8];
+    static MessageCollection* s_instance;                              // 0x015405a8
+
+    MessageNumber                     m_next;                          // +0x00
+    SearchList<AbstractMessageClass*> m_classes;                       // +0x04
 };
 
 // All connections of this machine.
@@ -312,21 +315,6 @@ private:
     unsigned       m_numGood;                                          // +0xe0
 };
 
-// Not known what it is for: it does nothing but clear its first value.
-class UnknownService
-{
-public:
-    void Startup();                                                    // 0x00662ca0
-    void Shutdown();                                                   // 0x00662cb0  empty
-    // INLINE: 00630f10 ?Get@UnknownService@Netlib@@SAAAV12@XZ
-    static UnknownService& Get() { return s_instance; }
-    // The name of the machine with this address, or the address as a text.
-    void GetName(const PortAddress& address, MachineName& name);       // 0x00662f60
-
-private:
-    static UnknownService s_instance;                                  // 0x0153ef88
-};
-
 // Answers the machines that test how good the connection to a session would be.
 class QosListener
 {
@@ -351,26 +339,6 @@ private:
     bool          m_isEnabled;                                         // +0x0b
     unsigned char m_data[kMaxDataSize];                                // +0x0c
     unsigned      m_dataSize;                                          // +0x8c
-};
-
-// Sends the results of a match to LIVE.
-class StatisticsWriter
-{
-public:
-    void Update();                                                     // 0x006681e0  asks LIVE for the skill of the players
-    void Start(void* session);                                         // 0x00667dc0
-    void Finish();                                                     // 0x00668740
-    bool IsIdle() const;                                               // 0x00667f10
-    void AddScore(const UserIdentifier& user, unsigned team, unsigned score); // 0x006680d0
-    // INLINE: 00633ae0 ?IsActive@StatisticsWriter@Netlib@@QBE_NXZ
-    bool IsActive() const { return m_isActive; }
-    // INLINE: 00633af0 ?Get@StatisticsWriter@Netlib@@SAAAV12@XZ
-    static StatisticsWriter& Get() { return s_instance; }
-
-private:
-    static StatisticsWriter s_instance;                                // 0x01540600
-
-    bool m_isActive;                                                   // +0x00
 };
 
 void RegisterMessageClasses();                                         // 0x00647080

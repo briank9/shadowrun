@@ -60,7 +60,7 @@ public:
     virtual Cell* FindSector(Cell* otherwise);                          // 0x0052b320
     virtual void Vf29();                                               // 0x0052bda0
     virtual void Vf2A();                                               // 0x0052bdb0
-    virtual void Vf2B(int unknown);                                    // 0x00529420
+    virtual void UpdateWaiting(Entity* entity);                        // 0x00529420
     virtual void Vf2C(int unknown);                                    // 0x00529fa0
     // Both return the cell in which the object stands then.
     virtual Cell* EnterCell(void* unknown, Cell* cell, int options);   // 0x00529fb0
@@ -96,6 +96,17 @@ public:
     virtual void Vf4A();                                               // 0x0052be30
     virtual int Vf4B();                                                // 0x0052be40
 
+    // INLINE: 004eaeb0 ?IsRemoved@Entity@Adept@@QBE_NXZ
+    bool IsRemoved() const { return (m_flags >> 3) & 1; }
+    // Whether the object takes part in the game; the name is a guess.
+    // INLINE: 004eaec0 ?IsActive@Entity@Adept@@QBEIXZ
+    unsigned IsActive() const { return m_flags & 0x30; }
+    // The same bits as GetWaitState, not shifted.
+    unsigned GetWaitBits() const { return m_flags & 0x7000000; }
+    // The object whose step has to come first, if there is one.
+    const ObjectHandle<Entity>& GetLeader() const { return m_leader; }
+    unsigned GetStepNumber() const { return m_stepNumber; }
+
     // The object belongs to a physics glue; the name is a guess.
     // INLINE: 00612640 ?IsInPhysics@Entity@Adept@@QBE_NXZ
     bool IsInPhysics() const { return (m_flags >> 8) & 1; }
@@ -116,12 +127,14 @@ public:
 
     // INLINE: 00529c70 ?GetParent@Entity@Adept@@QBEPAV12@XZ
     Entity* GetParent() const { return m_parent; }
+    void SetParent(Entity* parent) { m_parent = parent; }
     Vec3 GetPosition() const;                                          // only in Entity.cpp, in place
 
     // Moves the object and turns it there so that an axis points along the direction. The name is ours.
     void SetTurnedTransform(const Matrix4x3& transform, const Vec3& direction);   // 0x0052b4a0
     // INLINE: 00529e40 ?ReleaseChildren@Entity@Adept@@QAEXXZ
     void ReleaseChildren() { m_children.ReleaseAll(); }
+    ObjectList<Entity>& GetChildren() { return m_children; }
 
     // Settings that an object can have of its own; else those of its model count.
     bool DeletesAfterRound();                                          // the exe names it in a text
@@ -146,9 +159,18 @@ public:
     // Writes what Load reads, for an object that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x0052af70
 
+    // INLINE: 004f13a0 ?GetState@Entity@Adept@@QBEHXZ
     int GetState() const { return m_state; }
+    // How the object is put into a cell when it moves, see kPlacing. The names are ours.
+    // INLINE: 004f1370 ?GetPlacing@Entity@Adept@@QBEHXZ
+    int GetPlacing() const { return (int)m_flags & kPlacing; }
+    // INLINE: 004f1380 ?SetPlacing@Entity@Adept@@QAEXI@Z
+    void SetPlacing(unsigned placing) { m_flags = (m_flags & ~kPlacing) | placing; }
 
     static EntityClassData* s_class;                                   // 0x01279618
+
+    // For EnterCell and ApplyPlacementMarks.
+    enum { kOptionUpdatePlaces = 8, kOptionApplyMarks = 0x10, kOptionEnterCell = 0x20 };
 
 protected:
     // Bits of m_flags.
@@ -162,16 +184,9 @@ protected:
         kIsSwitchedOn = 0x10,
         kIsWaiting    = 0x20                                           // for the files of its element
     };
-    // For EnterCell and ApplyPlacementMarks.
-    enum { kOptionUpdatePlaces = 8, kOptionApplyMarks = 0x10, kOptionEnterCell = 0x20 };
-
-    // Whether the object takes part in the game; the name is a guess.
-    unsigned IsActive() const { return m_flags & 0x30; }
-
     // The object is not drawn; the name is a guess.
     bool HasNoElement() const { return (m_flags >> 19) & 1; }
 
-    bool IsRemoved() const { return (m_flags >> 3) & 1; }
     bool HasMoved() const { return (m_flags >> 2) & 1; }
 
     unsigned                       m_flags;                            // +0x28
@@ -193,8 +208,8 @@ protected:
 private:
     Elemental::Element*            m_givenElement;                     // +0x64  the one from CreateFrom, until Load
     Entity*                        m_self;                             // +0x68  never anything but the object itself here
-    int                            m_unknown6C;                        // +0x6c
-    int                            m_unknown70;                        // +0x70
+    ObjectHandle<Entity>           m_leader;                           // +0x6c  its step comes first; the name is a guess
+    unsigned                       m_stepNumber;                       // +0x70  of its last step, counted over all objects
     int                            m_unknown74;                        // +0x74
     int                            m_state;                            // +0x78
     int                            m_lastState;                        // +0x7c

@@ -1,11 +1,14 @@
 // Decides which lights shine on which objects.
 #pragma once
 
+class Node;
+class SharedWString;
 namespace Adept { class RootJointElement; }
 
 namespace Elemental
 {
 class Element;
+class Light;
 
 // Only what the files here use. The game has its own version, sr::srLightManager.
 class LightManager
@@ -18,14 +21,19 @@ public:
     // Both are for an element that has a record.
     virtual void RemoveRecord(Element* element);
     virtual void UpdateRecord(Element* element);                       // after it has moved
-    virtual void Vf06(); virtual void Vf07();
+    virtual void Vf06(int unknown); virtual void Vf07();
     virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B();
     virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
-    virtual void Vf10(); virtual void Vf11(); virtual void Vf12(); virtual void Vf13();
-    virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17();
+    virtual void Vf10(); virtual void Vf11(); virtual void Vf12();
+    // Both make a thing that the map data places and return it. The names are a guess.
+    virtual Node* CreateLight(const Node* placement, bool unknown);
+    virtual void Vf14(); virtual void Vf15();
+    virtual Light* FindLight(const SharedWString& name);
+    virtual void Vf17();
     virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
     virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
+    virtual Node* CreateEnvMap(const Node* placement, bool unknown);
+    virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
     virtual void Vf24(); virtual void Vf25();
     // For a saved game. The names are ours.
     virtual void SaveState(IO::Stream* stream, ErrorList* errors);

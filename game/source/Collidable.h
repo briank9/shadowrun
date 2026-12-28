@@ -66,6 +66,7 @@ public:
     MaterialId GetMaterial();
     int        GetPickupPriority();
 
+    const CollidableModel* GetCollidableModel() const { return GetModelHandle().Get(); }
     const ObjectHandle<Glue>& GetGlueHandle() const { return m_glue; }
     // Only notes the glue; SetGlue also puts it into the world.
     void TakeGlue(const Glue* glue) { m_glue = glue; }

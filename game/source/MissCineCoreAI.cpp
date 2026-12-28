@@ -234,7 +234,7 @@ void MissCineCoreAI::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
 
 // Creates the empty script of a mission or cut scene and enters it in the mission.
 // FUNCTION: 005bae80 ??0MissCineCoreAI@gaia@@QAE@PAVClassData@@@Z
-MissCineCoreAI::MissCineCoreAI(ClassData* classData) : AI(classData), m_unknown188(0)
+MissCineCoreAI::MissCineCoreAI(ClassData* classData) : AI(classData), m_owner()
 {
     m_isStartDue = true;
     if (g_worldAI)

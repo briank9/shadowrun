@@ -30,6 +30,9 @@ public:
     // INLINE: 0052bd20 ?Update@Component@Adept@@UAEXHH@Z
     virtual void Update(int unknown1, int unknown2) {}
 
+    // INLINE: 004eb530 ?GetModelReference@Component@Adept@@QBEABV?$NodeReference@VComponentModel@Adept@@@@XZ
+    const NodeReference<ComponentModel>& GetModelReference() const { return m_model; }
+
     static ComponentClassData* s_class;                                // 0x01279658
 
 protected:

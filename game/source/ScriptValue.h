@@ -24,6 +24,7 @@ enum ScriptValueKind
     kValuePlatoon = 6,
     kValueSquad = 7,
     kValueNumber = 8,
+    kValueTrigger = 10,
     kValueParameter = 12,
     kValueDifficulty = 13,
     kValuePlayerGroup = 15,
@@ -42,12 +43,15 @@ public:
     ~ScriptValue();                                                    // 0x005865e0
 
     bool IsBlank() const { return m_text.IsBlank(); }
+    const SharedWString& GetRawText() const { return m_text; }
     ScriptValueKind GetKind(AI* owner);                                // 0x00587d40
     Adept::Receiver* GetObject(AI* owner);                             // 0x00588470
     // 0 when the value stands for an object of another kind.
     Adept::Receiver* GetObjectOfKind(AI* owner, ScriptValueKind kind);     // 0x005887e0
     Timer* GetTimer(AI* owner);                                        // 0x005879b0
     float GetNumber(AI* owner);                                        // 0x00587ab0
+    // The text that the value stands for; empty when there is none.
+    SharedWString GetText(AI* owner);                                  // 0x00588410
     void CollectCharacters(ObjectList<AI>& characters, Adept::Receiver* owner);     // 0x00587d60
     void CollectObjects(ObjectList<Adept::Entity>& objects, Adept::Receiver* owner); // 0x005881c0
     // Also forgets the object, the kind and the number that were found for the old text.

@@ -5,6 +5,9 @@ namespace gaia
 {
 class MoverAI;
 
+// What has caused the mood; the names are guesses. The numbers go up to 8.
+enum MoodCause { kCauseNone = 0, kCauseLimit = 10 };
+
 class AIEmotion
 {
 public:
@@ -13,19 +16,23 @@ public:
 
     virtual void Reset();                                              // 0x005f7640
     virtual void Vf02();                                               // 0x005f76d0
-    virtual void Vf03();                                               // 0x005f7800
+    virtual void Vf03(int unknown);                                    // 0x005f7800  sets +0x0c
     virtual void OnEvent();                                            // 0x005f7890
-    virtual void Vf05();                                               // 0x005f7810
+    virtual void Vf05(int unknown1, int unknown2);                     // 0x005f7810  sets +0x24
 
     void SetMood(int mood);                                            // 0x005f7660  a dead one keeps its mood
     void AddFlags(bool flag1, bool flag2);                             // 0x005f76e0
     int GetMood() const { return m_mood; }
     int GetUnknown0C() const { return m_unknown0C; }
+    // INLINE: 00822110 ?GetCause@AIEmotion@gaia@@QBE?AW4MoodCause@2@XZ
+    MoodCause GetCause() const { return m_cause; }
 
 private:
     int  m_unknown04;                                                  // +0x04
     int  m_mood;                                                       // +0x08
     int  m_unknown0C;                                                  // +0x0c
-    char m_unknown10[0x1c];                                            // +0x10
+    int  m_unknown10[2];                                               // +0x10
+    MoodCause m_cause;                                                 // +0x18
+    int  m_unknown1C[4];                                               // +0x1c
 };
 }

@@ -35,11 +35,13 @@ struct MemoryTag
 class Memory
 {
 public:
+    // The program that uses the library brings the memory (ShadowrunMemory).
+    Memory();                                                          // these two are in ShadowrunNetServices.h
     virtual ~Memory();
-    virtual void Startup();
-    virtual void Shutdown();
-    virtual void* Allocate(unsigned size, MemoryTag tag);
-    virtual void Free(void* block, MemoryTag tag);
+    virtual void Startup() = 0;
+    virtual void Shutdown() = 0;
+    virtual void* Allocate(unsigned size, MemoryTag tag) = 0;
+    virtual void Free(void* block, MemoryTag tag) = 0;
 
     static Memory* Get() { return s_instance; }
 

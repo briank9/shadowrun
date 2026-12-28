@@ -33,7 +33,7 @@ public:
     void SetConnection(DyconetConnection* connection);                 // 0x00667200
     // 0 when all 18 conduits are used.
     Conduit* OpenConduit(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
-        void* firstDataPipe, void* secondDataPipe);                    // 0x00667040
+        GameDataPipe* gameData, VoiceDataPipe* voiceData);                    // 0x00667040
     void Close();                                                      // 0x00667220
     // Both give 0 when there is none.
     Conduit* FindConduit(const NetworkTrunkPortAddress& address);      // 0x006674d0

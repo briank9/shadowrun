@@ -75,7 +75,8 @@ public:
     Logger();
     // The program that uses the library writes the lines somewhere.
     virtual void Write(int level, const char* category, const char* text) = 0;
-    virtual ~Logger() = 0;
+    virtual void Flush() = 0;
+    ~Logger();
     virtual void SetLevel(const char* category, int level, int unknown);
     virtual void InheritLevel(const char* category);
 

@@ -42,6 +42,7 @@ public:
     LinearSegment& GetSegment(int i) { return m_segments[i]; }
     // INLINE: 006ec730 ?GetNumSegments@KeyedCurve@PixelStorm@@QBEHXZ
     int GetNumSegments() const { return m_segments.GetSize(); }
+    __forceinline void SetNumSegments(int count) { m_segments.Resize(count); }
 
     static PixyClassData* s_class;                                     // 0x01942bfc
 

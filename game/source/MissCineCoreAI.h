@@ -41,6 +41,9 @@ public:
     // INLINE: 005b8230 ?StartCoreTimer@MissCineCoreAI@gaia@@QAEXXZ
     void StartCoreTimer() { m_coreTimer.Start(); }
 
+    // INLINE: 0058b790 ?SetOwner@MissCineCoreAI@gaia@@QAEXPBVNode@@@Z
+    void SetOwner(const Node* owner) { m_owner = owner; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x01279d78
 
 private:
@@ -55,7 +58,7 @@ private:
     typedef Dictionary<SharedWString, ScriptVariable, ScriptTextLess, GaiaAllocator<std::pair<const SharedWString, ScriptVariable> > > Variables;
 
     ResourceIds       m_triggerListIds;                                // +0x178
-    int               m_unknown188;                                    // +0x188
+    ObjectHandle<Node> m_owner;                                        // +0x188  the mission or the cut scene
     ResourceIds       m_areaFileIds;                                   // +0x18c
     AreaOpFile::Areas m_areas;                                         // +0x19c
     Variables         m_variables;                                     // +0x1ac

@@ -13,6 +13,20 @@ public:
     // INLINE: 005a4070 ?Roll@TimedChance@@QAE_NABNM@Z
     bool Roll(const double& time, float factor) { return Roll((float)time, factor); }
 
+    void SetResult(float time, bool result)
+    {
+        m_result = result;
+        m_lastTime = time;
+    }
+    void Set(float chance, float interval)
+    {
+        m_interval = interval;
+        m_chance = chance;
+    }
+
+    void SetChance(float chance) { m_chance = chance; }
+    void SetInterval(float interval) { m_interval = interval; }
+
 private:
     float m_chance;                                                    // +0x00  from 0 to 1
     float m_interval;                                                  // +0x04

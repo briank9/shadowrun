@@ -4,6 +4,7 @@
 // Range in the exe: 0x006632b0-0x00666f5a.
 #include <stdlib.h>
 #include <string.h>
+#include "MachineNameTable.h"
 #include "NetLog.h"
 #include "NetPrint.h"
 #include "NetServices.h"
@@ -181,7 +182,7 @@ const char* GetSocketErrorText()
 // FUNCTION: 00663850 ?SetTo@Packet@Netlib@@QAEXABVPortAddress@2@@Z
 void Packet::SetTo(const PortAddress& address)
 {
-    UnknownService::Get().GetName(address, m_toName);
+    MachineNameTable::Get().GetName(address, m_toName);
     m_to = address;
 }
 
@@ -250,7 +251,7 @@ Packet* ConnectionSimulation::Remove()
 // FUNCTION: 00663cb0 ?SetFrom@Packet@Netlib@@QAEXABVPortAddress@2@@Z
 void Packet::SetFrom(const PortAddress& address)
 {
-    UnknownService::Get().GetName(address, m_fromName);
+    MachineNameTable::Get().GetName(address, m_fromName);
     m_from = address;
 }
 

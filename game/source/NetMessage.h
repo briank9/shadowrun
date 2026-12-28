@@ -13,6 +13,7 @@ namespace Netlib
 {
 class Message;
 class MessagePipe;
+class MessageReceipt;
 
 class AbstractMessageClass
 {
@@ -57,15 +58,15 @@ class PipeMessage : public Message
 {
 public:
     // INLINE: 0063c340 ??0PipeMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
-    PipeMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : Message(messageClass), m_pipe(pipe), m_unknown0C(0) {}
+    PipeMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : Message(messageClass), m_pipe(pipe), m_receipt(0) {}
     // INLINE: 0063c360 ??0PipeMessage@Netlib@@QAE@PAVAbstractMessageClass@1@@Z
-    PipeMessage(AbstractMessageClass* messageClass) : Message(messageClass), m_pipe(0), m_unknown0C(0) {}
+    PipeMessage(AbstractMessageClass* messageClass) : Message(messageClass), m_pipe(0), m_receipt(0) {}
 
     // INLINE: 0063c380 ?GetPipe@PipeMessage@Netlib@@QBEPAVMessagePipe@2@XZ
     MessagePipe* GetPipe() const { return m_pipe; }
 
-    MessagePipe* m_pipe;                                               // +0x08
-    int          m_unknown0C;                                          // +0x0c
+    MessagePipe*    m_pipe;                                            // +0x08
+    MessageReceipt* m_receipt;                                         // +0x0c  is told what becomes of the message; can be 0
 };
 
 // A message that stands alone in a packet.

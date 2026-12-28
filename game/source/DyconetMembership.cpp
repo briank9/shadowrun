@@ -92,15 +92,15 @@ DyconetClient* DyconetConnection::PickBestAuthority(int unknown, bool ignoresCur
     return best;
 }
 
-inline NetDuration operator-(const PacketTime& a, const PacketTime& b) { return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value); }
+inline NetDuration GetTimeBetween(const PacketTime& b, const PacketTime& a) { return NetDuration((unsigned long)a.m_value - (unsigned long)b.m_value); }
 
 // Uses the send and receive times of a message exchange to estimate latency and the clock difference to the other machine, and updates
 // the clock and counter rates.
 // FUNCTION: 00649b90 ?UpdateClockSkew@DyconetConnection@Netlib@@QAEXV?$bintOf@_K_K$0CA@@2@000@Z
 void DyconetConnection::UpdateClockSkew(PacketTime sent, PacketTime received, PacketTime requestSent, PacketTime requestReceived)
 {
-    int timeInFlight = (received - requestSent).GetMilliseconds();
-    int processTime = (sent - requestReceived).GetMilliseconds();
+    int timeInFlight = GetTimeBetween(requestSent, received).GetMilliseconds();
+    int processTime = GetTimeBetween(requestReceived, sent).GetMilliseconds();
     int latency = (timeInFlight - processTime) / 2;
     m_latency = latency < 0 ? 0 : latency;
     m_lastClockSkew = (unsigned long)sent.m_value - (unsigned long)received.m_value + GetLastLatency();

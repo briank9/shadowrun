@@ -10,6 +10,7 @@
 #include "NetListInline.h"
 #include "NetLog.h"
 #include "NetSearchListInline.h"
+#include "StatisticsWriter.h"
 
 namespace Netlib
 {

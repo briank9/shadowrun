@@ -14,9 +14,9 @@ extern MessageNumber g_trunkMessage;                                   // 0x010f
 Trunk::~Trunk() {}
 
 // Takes the first conduit that is free and constructs it anew.
-// FUNCTION: 00667040 ?OpenConduit@Trunk@Netlib@@QAEPAVConduit@2@PAVDyconetClient@2@ABVString@2@ABVNetworkTrunkPortAddress@2@ABVTrunkPortAddress@2@PAX4@Z
+// FUNCTION: 00667040 ?OpenConduit@Trunk@Netlib@@QAEPAVConduit@2@PAVDyconetClient@2@ABVString@2@ABVNetworkTrunkPortAddress@2@ABVTrunkPortAddress@2@PAVGameDataPipe@2@PAVVoiceDataPipe@2@@Z
 Conduit* Trunk::OpenConduit(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
-    void* firstDataPipe, void* secondDataPipe)
+    GameDataPipe* gameData, VoiceDataPipe* voiceData)
 {
     Conduit* conduit = 0;
     for (int i = 0; i < kNumConduits; ++i)
@@ -27,7 +27,7 @@ Conduit* Trunk::OpenConduit(DyconetClient* client, const String& name, const Net
             conduit = &m_conduits[i];
     }
     if (conduit)
-        new (conduit) Conduit(client, name, address, trunkAddress, firstDataPipe, secondDataPipe);
+        conduit->Open(client, name, address, trunkAddress, gameData, voiceData);
     return conduit;
 }
 

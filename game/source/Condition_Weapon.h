@@ -2,12 +2,10 @@
 #pragma once
 
 #include "Condition.h"
+#include "WeaponKind.h"
 
 namespace sr
 {
-// The numbers of the weapons, as srPlayer::GetWeaponInHand gives them. Which is which is not known here.
-enum WeaponKind { kWeaponNone = -1 };
-
 class Condition_Weapon : public gaia::Condition
 {
 public:

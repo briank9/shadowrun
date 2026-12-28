@@ -50,8 +50,8 @@ int Entity::SetState(int state, int unknown)
     return m_state;
 }
 
-// FUNCTION: 00529420 ?Vf2B@Entity@Adept@@UAEXH@Z
-void Entity::Vf2B(int unknown) {}
+// FUNCTION: 00529420 ?UpdateWaiting@Entity@Adept@@UAEXPAV12@@Z
+void Entity::UpdateWaiting(Entity* entity) {}
 
 // FUNCTION: 00529430 ?Vf1D@Entity@Adept@@UAEXXZ
 void Entity::Vf1D() { m_flags |= kIsSwitchedOn | kIsWaiting; }
@@ -63,7 +63,7 @@ void Entity::Vf31(int unknown1, int unknown2, int unknown3, int unknown4) {}
 void Entity::Vf39()
 {
     if (m_parent)
-        m_parent->Vf2B((int)this);
+        m_parent->UpdateWaiting(this);
 }
 
 // Goes into the starting state and enters the object with its team in the object manager.
@@ -194,7 +194,7 @@ Cell* Entity::EnterCell(void* unknown, Cell* cell, int options)
 void Entity::NotifyWorldIfAwaited()
 {
     if (m_parent && g_entityManager->IsWaitingObject(this))
-        m_parent->Vf2B((int)this);
+        m_parent->UpdateWaiting(this);
 }
 
 // Checks whether another object is within a given distance, on request without height.
@@ -825,7 +825,7 @@ const Matrix4x3& Entity::Vf49(Elemental::Element* element)
 }
 
 // FUNCTION: 0052bfd0 ??0Entity@Adept@@QAE@PAVClassData@@@Z
-Entity::Entity(ClassData* classData) : Component(classData), m_unknown6C(0), m_team(0xff)
+Entity::Entity(ClassData* classData) : Component(classData), m_team(0xff)
 {
     m_ai = 0;
     m_givenElement = 0;
@@ -835,7 +835,7 @@ Entity::Entity(ClassData* classData) : Component(classData), m_unknown6C(0), m_t
     m_parent = 0;
     m_unknown74 = 0;
     m_settings = 0;
-    m_unknown70 = 0;
+    m_stepNumber = 0;
     m_unknown58 = false;
 }
 

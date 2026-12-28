@@ -107,7 +107,10 @@ public:
     virtual void BuildText();                                          // 0x00652be0
     void ToSocketAddress(SocketAddress* result) const;                 // 0x00652c30
 
+    // INLINE: 00662d00 ??8PortAddress@Netlib@@QBEHABV01@@Z
+    int operator==(const PortAddress& other) const { return m_port.m_value == other.m_port.m_value && m_address.m_value == other.m_address.m_value; }
     // Without the text.
+    // INLINE: 00662df0 ??4PortAddress@Netlib@@QAEAAV01@ABV01@@Z
     PortAddress& operator=(const PortAddress& other)
     {
         m_text[0] = 0;

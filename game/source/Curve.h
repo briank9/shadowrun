@@ -77,6 +77,8 @@ public:
     virtual float Evaluate(float time);
     virtual void ScaleAndOffset(float scale, float offset);
 
+    void SetValue(float value) { m_value = value; }
+
     static PixyClassData* s_class;                                     // 0x01942c04
 
 protected:

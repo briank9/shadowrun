@@ -121,6 +121,7 @@ inline void Interpolate(Vec3& out, const Vec3& a, const Vec3& b, float t)
     out.z = a.z * s + b.z * t;
 }
 
+struct Angles;
 struct Matrix4x3;
 
 struct __declspec(align(16)) Quaternion
@@ -130,6 +131,7 @@ struct __declspec(align(16)) Quaternion
     Quaternion() {}
     Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     explicit Quaternion(const Matrix4x3& matrix) { SetFromMatrix(matrix); }
+    explicit Quaternion(const Angles& angles);                         // 0x00466f70
     Quaternion(const Quaternion& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
     Quaternion& operator=(const Quaternion& q) { x = q.x; y = q.y; z = q.z; w = q.w; return *this; }
 
@@ -371,6 +373,7 @@ struct Box
     }
 
     Box() {}
+    Box(const Vec3& low, const Vec3& high);                            // 0x004fc8b0
     // INLINE: 004e6ae0 ??0Box@@QAE@ABUTransform@@@Z
     explicit Box(const Transform& area) { SetAround(area); }
 

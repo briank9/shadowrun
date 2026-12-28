@@ -47,7 +47,9 @@ Decided by the maintainer on 2026-12-27: the rule stays as it is. These function
 | 0x005617c0 destructor of `Mode` | destroys a drawing mode (a set of shader choices) | a temporary copy of a table entry |
 | 0x006e26f0, 0x006e3750, 0x006e0f20: `StartParticle` of `HighCapacityEmitter::PointList`, `Bone` and `RibbonBone` | start a particle at a point of a list or a bone | a temporary copy of a table entry (the first two also need `__restrict`) |
 | 0x005c3480 `MoverAI::Update`, 0x005c4a50 `MoverAI::RebuildAreas`, 0x00599c00 `State_Migrate::Update` | step of the AI of a character, its areas, walking to another area | `AIMovement::m_state`, which only the AI step changes |
+| 0x005f0440, 0x005f0480, 0x005f0500, 0x005f0530, 0x005f05f0, 0x005f0700, 0x005f0760, 0x005f07b0, 0x005f0830 (constructor), 0x005f09c0, 0x005f14c0, 0x005f16e0, 0x005f1740, 0x005f19a0, 0x005f1b70 of `AIMovement`; 0x008040d0 `State_MoveTo::Update`, 0x008011f0 `State_Hologram::Update`, 0x00800950 `State_Minion::Update`, 0x00842080 `State_Pursuit::Update` | walking of the AI characters, and the states that wait for it | `AIMovement::m_state`, the same member. So many functions need it that the original probably had it; no other thread that changes it was found |
 | 0x005a4160 `Squad::SpawnFirstMembers` | creates the first members of a squad | a cast |
+| 0x0089b630 `Condition_Effect::RegisterClass`, 0x0082c230 `Action_Sound::RegisterClass` | register a class of the scripts | a cast at the last store |
 | 0x004a49c0 | an animation function | a variable that is not shared |
 | 0x0066a0a0 `RollingAverage::Update` | sums over the last seconds | a local copy |
 | 0x005750d0 `ProgressiveIndexedPrimitive::DrawStep` | draws one level of detail of a shape | an argument |

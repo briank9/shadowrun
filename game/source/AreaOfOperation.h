@@ -29,6 +29,21 @@ public:
         kHolderFriends
     };
 
+    struct Neighbour
+    {
+        Neighbour& operator=(const Neighbour& other)
+        {
+            m_area = other.m_area;
+            m_damping1 = other.m_damping1;
+            m_damping2 = other.m_damping2;
+            return *this;
+        }
+
+        ObjectHandle<AreaOfOperation> m_area;                          // +0x00
+        float                         m_damping1;                      // +0x04  how much the sounds are weakened on the way
+        float                         m_damping2;                      // +0x08
+    };
+
     static void RegisterClass();
     static void UnregisterClass();
     static void* Create(HandlePool pool);                              // 0x005a1320
@@ -61,27 +76,24 @@ public:
     void AddBox(const Box& box);                                       // 0x005c4160, in MoverAI.cpp
     Boxes& GetBoxes() { return m_boxes; }
     // The name without that of the mission in front.
+    // INLINE: 0058c340 ?GetScriptName@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
     const SharedWString& GetScriptName() const { return m_scriptName; }
+
+    // INLINE: 0058c350 ?GetKind@AreaOfOperation@gaia@@QBEHXZ
+    int GetKind() const { return m_kind; }
+    // For the sound areas.
+    // INLINE: 0058c360 ?GetSoundName@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
+    const SharedWString& GetSoundName() const { return m_soundName; }
+    // INLINE: 0058c370 ?GetSoundSettings@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
+    const SharedWString& GetSoundSettings() const { return m_soundSettings; }
+    int GetNumNeighbours() const { return m_neighbours.GetSize(); }
+    const Neighbour& GetNeighbour(int i) const { return m_neighbours[i]; }
 
     static NodeClassData* s_class;                                     // 0x01279cbc
 
 private:
     enum { kMaxTeams = 20 };
 
-    struct Neighbour
-    {
-        Neighbour& operator=(const Neighbour& other)
-        {
-            m_area = other.m_area;
-            m_unknown04 = other.m_unknown04;
-            m_unknown08 = other.m_unknown08;
-            return *this;
-        }
-
-        ObjectHandle<AreaOfOperation> m_area;                          // +0x00
-        float                         m_unknown04;                     // +0x04
-        float                         m_unknown08;                     // +0x08
-    };
     struct Entry
     {
         Entry() {}
@@ -98,14 +110,14 @@ private:
     SharedWString         m_unknown14;                                 // +0x14
     Array<ResourceId>     m_textTable;                                 // +0x18
     DisplayString         m_text;                                      // +0x20
-    int                   m_unknown24;                                 // +0x24
+    int                   m_kind;                                      // +0x24
     Vec3                  m_mainPoint;                                 // +0x28
     TeamId                m_teams[kMaxTeams];                          // +0x34  0xff for none
     Boxes                 m_boxes;                                     // +0x84
     int                   m_unknown94;                                 // +0x94
     int                   m_unknown98;                                 // +0x98
-    SharedWString         m_unknown9C;                                 // +0x9c
-    SharedWString         m_unknownA0;                                 // +0xa0
+    SharedWString         m_soundName;                                 // +0x9c
+    SharedWString         m_soundSettings;                             // +0xa0
     Array<SharedWString>  m_neighbourNames;                            // +0xa4
     Array<Neighbour>      m_neighbours;                                // +0xac
     ResourceId            m_unknownB8;                                 // +0xb8

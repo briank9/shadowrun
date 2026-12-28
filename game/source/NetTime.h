@@ -36,6 +36,7 @@ public:
     void FormatDate(char* text, unsigned size) const;                  // 0x0066a3f0
     void FormatUniversalDate(char* text, unsigned size) const;         // 0x0066a3d0
     void FormatSeconds(unsigned __int64 seconds, char* text, unsigned size) const; // 0x0066a300  does not use the object
+
     void SetNow() { m_value = timeGetTime(); }
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }
@@ -49,6 +50,13 @@ inline NetDuration operator-(const NetTime& a, const NetTime& b)
     NetDuration d;
     d.m_value = (a.m_value - b.m_value) & 0xffffffff;
     return d;
+}
+
+inline NetTime operator+(const NetTime& time, unsigned milliseconds)
+{
+    NetTime t;
+    t.m_value = (time.m_value + milliseconds) & 0xffffffff;
+    return t;
 }
 
 NetTime GetDate();                                                     // 0x0066a3b0  seconds since 1970, not milliseconds

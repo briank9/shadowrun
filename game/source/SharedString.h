@@ -90,6 +90,8 @@ public:
     }
     // Whether there is nothing but spaces and tabs.
     bool IsBlank() const;                                              // 0x00466df0
+    // The rest from the first place on where the other text stands, or none.
+    SharedString FindTail(const char* text) const;                     // 0x00469d70
     // For paths: cut off the name of the file, or everything in front of it.
     void TrimToFolder();                                               // 0x00469260
     void TrimToFileName();                                             // 0x00469300

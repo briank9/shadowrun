@@ -52,6 +52,8 @@ public:
 
     // INLINE: 0058b880 ?IsActive@Trigger@gaia@@QBE_NXZ
     bool IsActive() const { return m_isActive || !m_runningActions.empty(); }
+    // INLINE: 0058b760 ?FireNow@Trigger@gaia@@QAEXXZ
+    void FireNow() { m_firesNow = true; }
     // INLINE: 005a94f0 ?GetOwner@Trigger@gaia@@QBEABV?$ObjectHandle@VAI@gaia@@@@XZ
     const ObjectHandle<AI>& GetOwner() const { return m_owner; }
 

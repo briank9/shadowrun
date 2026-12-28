@@ -108,6 +108,7 @@ public:
     signed char GetType() const { return m_type; }
     // INLINE: 0061c8a0 ?GetTransform@hkMotion@@QBEABVhkTransform@@XZ
     const hkTransform& GetTransform() const { return m_transform; }
+    float GetMass() const;                                             // 0x00aa3900  0 for one that cannot be moved
     // Where the body is at a time between the last two steps.
     void ApproximateTransformAt(float time, hkTransform& out);         // 0x00aa3940
 
@@ -172,6 +173,7 @@ public:
     // INLINE: 0061c900 ?GetInverseInertiaLocal@hkEntity@@QBEXAAVhkMatrix3@@@Z
     void GetInverseInertiaLocal(hkMatrix3& inverse) const { m_motion.GetInverseInertiaLocal(inverse); }
     const hkVector4& GetCenterOfMassLocal() const { return m_motion.GetCenterOfMassLocal(); }
+    float GetMass() const { return m_motion.GetMass(); }
     // Wakes the body up.
     void Activate();                                                   // 0x00ac27d0
     // Everybody who wants to know about the contacts of the body, and about its falling asleep and waking up.

@@ -8,6 +8,7 @@ namespace Elemental
 {
 struct ShapeStatistics;
 struct TextureList;
+class BaseTexture;
 class Mode;
 class ParameterScope;
 class Snapshot;
@@ -23,6 +24,8 @@ public:
     Mode* ChooseMode(Snapshot* snapshot, ParameterScope* scope);   // 0x0055fc70
     // False when there is no room for them.
     bool AddTextures(Snapshot* snapshot, ParameterScope* scope);       // 0x0055e760
+    // The texture for the value of a shader with the given number. 0 when there is none.
+    BaseTexture* FindTexture(int number);                              // 0x0055e630
 
     int   m_unknown40[6];                                              // +0x40
     float m_textureScale;                                              // +0x58  the name is a guess

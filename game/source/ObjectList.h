@@ -15,6 +15,7 @@ public:
     // The exe has two equal copies: Team and CharacterPhantomGlue call 0x00480b20, World, Glue and ElementalGroup call 0x00bbb720.
     void RemoveObject(const void* object);
     int GetCount();                                                    // 0x004808c0  without the objects that are gone
+    bool IsEmpty();                                                    // 0x00480980  the same
     void* GetObjectAt(int index);                                      // 0x00480a20  0 when there are not so many
     void Clear();                                                      // 0x00480b10
     void ReleaseAll();                                                 // 0x00481030

@@ -38,7 +38,7 @@ public:
     virtual void Vf50();
     virtual void SetMainCell(Adept::Cell* cell);
     virtual void Step(float time);
-    virtual void Vf56();
+    virtual void ReleaseAIObjects();
 
     // The caster holds the ray and gets the hits. Returns whether something was hit.
     bool CastRay(BaseRayCaster& caster);
@@ -103,6 +103,14 @@ extern Havok::World* g_physicsWorld;                                   // 0x0127
 namespace Havok
 {
 // Keeps other threads out of the physics world as long as it exists.
+class WorldReadLock
+{
+public:
+    // INLINE: 00504a50 ??0WorldReadLock@Havok@@QAE@XZ
+    __declspec(noinline) WorldReadLock() { g_physicsWorld->GetLock().EnterRead(); }
+    ~WorldReadLock() { g_physicsWorld->GetLock().LeaveRead(); }
+};
+
 class WorldWriteLock
 {
 public:

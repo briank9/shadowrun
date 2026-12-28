@@ -106,6 +106,11 @@ public:
     // INLINE: 00676350 ?ReleaseExclusive@Controller@DirectX@@UAEXXZ
     virtual void ReleaseExclusive() {}
 
+    // INLINE: 00674bb0 ?Disable@Controller@DirectX@@QAEXXZ
+    void Disable() { m_isEnabled = false; }
+    // INLINE: 00674bc0 ?Enable@Controller@DirectX@@QAEXXZ
+    void Enable() { m_isEnabled = true; }
+
     SharedWString m_name;                                              // +0x04
     bool          m_hasVibration;                                      // +0x08
     bool          m_isEnabled;                                         // +0x09

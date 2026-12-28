@@ -11,6 +11,8 @@
 #include "AreaOfOperation.h"
 #include "Threat.h"
 
+struct FloatRange;
+
 namespace gaia
 {
 // A sound that the AI characters around can hear.
@@ -123,7 +125,8 @@ public:
     virtual void CreateEmotion();
     // INLINE: 005c45d0 ?Vf81@MoverAI@gaia@@UAE_NXZ
     virtual bool Vf81() { return false; }
-    virtual void Vf82() = 0;
+    // The range of distances at which the weapon in the hand is good.
+    virtual FloatRange& Vf82() = 0;
     // INLINE: 005c45e0 ?Vf83@MoverAI@gaia@@UAE_NXZ
     virtual bool Vf83() { return true; }
     // INLINE: 005c45f0 ?GetPathFlags@MoverAI@gaia@@UAE?AUPathFlags@2@XZ
@@ -162,8 +165,8 @@ public:
     // The places that are in the way.
     // INLINE: 005c4620 ?CollectObstacles@MoverAI@gaia@@UAEXAAVPositionList@AIMap@2@@Z
     virtual void CollectObstacles(AIMap::PositionList& obstacles) {}
-    // INLINE: 005c4630 ?Vf9C@MoverAI@gaia@@UAEXH@Z
-    virtual void Vf9C(int unknown) {}
+    // INLINE: 005c4630 ?Vf9C@MoverAI@gaia@@UAEXAAVPositionList@AIMap@2@@Z
+    virtual void Vf9C(AIMap::PositionList& obstacles) {}
     // INLINE: 005c4640 ?Vf9D@MoverAI@gaia@@UAE_NXZ
     virtual bool Vf9D() { return true; }
     // How long after it has noticed somebody it may react.
@@ -179,6 +182,12 @@ public:
     AIMovement* GetMovement();
     void SetUnknown1C0(float value);
     // Where the character wants to look, as long as the time of it has not run out.
+    // INLINE: 00802ec0 ?LookAt@MoverAI@gaia@@QAEXABUVec3@@ABM@Z
+    void LookAt(const Vec3& place, const float& time)
+    {
+        m_lookPlace = place;
+        m_lookTime = time;
+    }
     bool GetDirectionToPoint(Angles& direction);
     float GetTurnSpeedFactor(bool isTurning);
 

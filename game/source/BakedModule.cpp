@@ -4,6 +4,7 @@
 // Not here: the empty 0x006b9050.
 #include "Layer.h"
 #include "ErrorList.h"
+#include "LayerInstance.h"
 #include "Stream.h"
 
 namespace PixelStorm

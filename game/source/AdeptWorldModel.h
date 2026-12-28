@@ -32,6 +32,13 @@ public:
 
     static EntityModelClassData* s_class;                              // 0x01279294
 
+protected:
+    void AddSettings(int settings)
+    {
+        int& all = m_unknown58;
+        all |= settings;
+    }
+
 private:
     ResourceId              m_unknown48;                               // +0x48
     int                     m_unknown50;                               // +0x50
@@ -54,6 +61,9 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual bool Vf0E();
     virtual void SaveNewEntity(IO::Stream* stream);
+
+    const ResourceId& GetCell1() const { return m_cell1; }
+    const ResourceId& GetCell2() const { return m_cell2; }
 
     static EntityModelClassData* s_class;                              // 0x01279290
 

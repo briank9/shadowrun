@@ -74,6 +74,8 @@ public:
     virtual int FindBody(int bone);
     virtual int GetBone(int body);
 
+    int GetNumBodies() const { return m_bodies.GetSize(); }
+    hkRigidBody* const* GetBodies() const { return &m_bodies[0]; }
     bool GetUnknown3C() const { return m_unknown3C; }
 
     static ClassData* s_class;                                         // 0x01279f48

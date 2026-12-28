@@ -4,6 +4,7 @@
 
 #include "AnimPlayer.h"
 #include "Array.h"
+#include "ChannelData.h"
 #include "Stream.h"
 
 namespace FasaAnim
@@ -18,24 +19,10 @@ struct PackedVector
     short m_values[4];
 };
 
-// Something that happens at one frame. It is written part by part, see WriteValue.
-struct ClipEvent
-{
-    char             m_unknown00[0x10];                                // +0x00
-    char             m_unknown10[0x10];                                // +0x10
-    int              m_kind;                                           // +0x20
-    int              m_frame;                                          // +0x24
-    int              m_unknown28;                                      // +0x28
-    int              m_unknown2C;                                      // +0x2c
-    unsigned __int64 m_unknown30;                                      // +0x30
-    char             m_unknown38[8];                                   // +0x38  written as zero
-};
 }
 
 namespace IO
 {
-Stream* WriteValue(Stream* stream, const FasaAnim::ClipEvent& value);  // 0x0048f3f0
-
 inline Stream* WriteValue(Stream* stream, const FasaAnim::PackedRotation& value) { return stream->WriteBytes(&value, sizeof(value)); }
 inline Stream* WriteValue(Stream* stream, const FasaAnim::PackedVector& value) { return stream->WriteBytes(&value, sizeof(value)); }
 inline Stream* WriteValue(Stream* stream, const short& value) { return stream->WriteBytes(&value, sizeof(value)); }

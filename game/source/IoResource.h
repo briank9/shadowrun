@@ -21,10 +21,15 @@ public:
 
     // The last two arguments are not understood.
     Resource(const ResourceId& id, int unknown1, int unknown2);        // 0x00489c90
+    Resource(const char* name, int unknown1, int unknown2);            // 0x00489e20
     virtual ~Resource();                                               // 0x00489820  closes the file
 
     int GetPackage() const { return m_package; }
     const char* GetName() const { return m_name; }
+    const ResourceId& GetId() const { return m_id; }
+    // The names of these two are ours.
+    bool IsFound() const { return m_isFound != 0; }
+    unsigned GetNumBytes() const { return m_size; }
     // Puts new data into the package in place of the old.
     void Replace(Stream* data);                                        // 0x00489700
     void Unknown004899c0(int unknown);                                 // 0x004899c0
@@ -37,7 +42,8 @@ private:
     int         m_unknown1C;                                           // +0x1c
     ResourceId  m_id;                                                  // +0x20
     const char* m_name;                                                // +0x28
-    int m_unknown2C[2];                                                // +0x2c
+    int m_isFound;                                                     // +0x2c  the name is a guess
+    int m_unknown30;                                                   // +0x30
     int m_package;                                                     // +0x34  the name is a guess
 };
 

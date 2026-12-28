@@ -33,6 +33,7 @@ public:
 
     void Clear() { m_value = GetUnset(); }
     T GetValue() const { return (T)m_value; }
+    unsigned GetLow() const { return (unsigned)m_value; }
     // INLINE: 0063db90 ??E?$bintOf@KK$04@Netlib@@QAE?AV01@XZ
     // INSTANTIATE: template Netlib::bintOf<unsigned long, unsigned long, 5> Netlib::bintOf<unsigned long, unsigned long, 5>::operator++();
     bintOf operator++()
@@ -213,6 +214,7 @@ enum UnknownKind {};
 struct LocalUserIndex;
 struct UserName;
 struct UserTransactionKind;
+class PacketMask;
 enum JoinKind {};
 enum AdvertisedKind {};
 
@@ -282,6 +284,28 @@ public:
     // The same two functions again, without a check.
     void SetWritePosition(unsigned position);                          // 0x0065ce30
     void SetReadPosition(unsigned position);                           // 0x0065d230
+    // Takes bits away from the end of the message, for something that is written later.
+    void Reserve(int numBits)
+    {
+        m_numReservedBits += numBits;
+        m_size -= numBits;
+    }
+    void Unreserve(int numBits)
+    {
+        m_numReservedBits -= numBits;
+        m_size += numBits;
+    }
+    // INLINE: 0066b190 ?MoveToByte@Bitstream@Netlib@@QAEXXZ
+    void MoveToByte() { m_position = (m_position + 7) & ~7; }
+    // INLINE: 0066b1a0 ?PadTo@Bitstream@Netlib@@QAEXI@Z
+    void PadTo(unsigned position)
+    {
+        if (m_position < position)
+        {
+            m_numPaddingBits = position - m_position;
+            m_position = position;
+        }
+    }
     // Goes back and clears all that was written after that place.
     void Rewind(unsigned position);                                    // 0x0065dfc0
 
@@ -330,6 +354,8 @@ public:
     void WriteBits(const char* name, long value, int numBits) { WriteBits(value, numBits); }
     void ReadBits(void* data, int numBits);                            // 0x0065e0b0
     void WriteBits(const void* data, int numBits);                     // 0x0065e110
+    void Read(PacketMask& mask);                                       // 0x00671a30  in PacketWindow.cpp
+    void Write(const PacketMask& mask);                                // 0x00671a00
 
     // Reads without moving on.
     void Peek(unsigned char& value);                                   // 0x0065d540
@@ -680,6 +706,9 @@ public:
 
     // INLINE: 00630e00 ?GetSize@Bitstream@Netlib@@QBEIXZ
     unsigned GetSize() const { return m_size; }
+    bool IsReading() const { return m_mode == kReading; }
+    const unsigned char* GetData() const { return m_data; }
+    unsigned GetNumBytes() const { return (m_size + 7) >> 3; }
     // INLINE: 00630e10 ?GetPosition@Bitstream@Netlib@@QBEIXZ
     unsigned GetPosition() const { return m_position; }
     // INLINE: 00667100 ?SetLogsUsage@Bitstream@Netlib@@QAEX_N@Z
@@ -695,7 +724,8 @@ public:
     unsigned       m_capacity;                                         // +0x10  in bytes, a little more than the one before
     unsigned       m_position;                                         // +0x14  both count bits
     unsigned       m_size;                                             // +0x18
-    int            m_unknown1C[2];                                     // +0x1c
+    unsigned       m_numPaddingBits;                                   // +0x1c  zeros at the end of a packet
+    unsigned       m_numReservedBits;                                  // +0x20  were taken away from m_size
     unsigned       m_numMarks;                                         // +0x24
     unsigned*      m_markPositions;                                    // +0x28  where each part of the message begins
     unsigned*      m_markKinds;                                        // +0x2c  and what it is

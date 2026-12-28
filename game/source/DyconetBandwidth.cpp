@@ -24,7 +24,7 @@ int DyconetConnection::CountExtraBandwidthClients() const
         if (!element.GetValue()->IsLocal())
         {
             Conduit* conduit = element.GetValue()->GetPipe()->GetConduit();
-            if (conduit->IsConnected() && conduit->m_bandwidthState && conduit->IsBad())
+            if (conduit->IsConnected() && conduit->m_bandwidthState != BandwidthState::kNone && conduit->IsBad())
                 ++count;
         }
     }

@@ -64,6 +64,7 @@ public:
 
     // INLINE: 00610b70 ?GetObjectHandle@Glue@Havok@@QBEABV?$ObjectHandle@VCollidable@Havok@@@@XZ
     const ObjectHandle<Collidable>& GetObjectHandle() const { return m_object; }
+    unsigned GetFilterLayer() const { return m_filterLayer; }
     // INLINE: 0061ca10 ?GetFilterGroup@Glue@Havok@@QBEGXZ
     unsigned short GetFilterGroup() const { return m_filterGroup; }
     // INLINE: 00610b80 ?SetWantsContacts@Glue@Havok@@QAEX_N@Z

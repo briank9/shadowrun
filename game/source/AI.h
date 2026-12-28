@@ -88,8 +88,8 @@ public:
     virtual void Vf47() {}
     // INLINE: 0059c3e0 ?Vf48@AI@gaia@@UAEXXZ
     virtual void Vf48() {}
-    // INLINE: 0059c3f0 ?Vf49@AI@gaia@@UAEMXZ
-    virtual float Vf49() { return 0.0f; }
+    // INLINE: 0059c3f0 ?Vf49@AI@gaia@@UAENXZ
+    virtual double Vf49() { return 0.0; }
     // INLINE: 0059c400 ?Vf4A@AI@gaia@@UAE_NXZ
     virtual bool Vf4A() { return false; }
     // INLINE: 0059c410 ?Vf4B@AI@gaia@@UAEXXZ
@@ -223,10 +223,14 @@ public:
     bool IsBlocked() const { return m_blockCount > 0; }
     // INLINE: 005be900 ?ForgetBonus@AI@gaia@@QAEXXZ
     void ForgetBonus() { m_forgetsBonus = true; }
+    // INLINE: 00590c40 ?RequestRestart@AI@gaia@@QAEXXZ
+    void RequestRestart() { m_isRestartDue = true; }
     // Of a squad.
     bool IsLeader() const { return m_isLeader; }
     void SetLeader(bool isLeader) { m_isLeader = isLeader; }
     const double& GetOwnTime() const { return m_time; }
+    // INLINE: 008039e0 ?GetOwnScriptPlace@AI@gaia@@QBE?AUMessagePlace@Adept@@XZ
+    Adept::MessagePlace GetOwnScriptPlace() const { return m_scriptPlace; }
     void SetUnknown159(bool value) { m_unknown159 = value; }
     // Without the names of the groups it belongs to.
     const SharedWString& GetOwnName() const { return m_ownName; }
@@ -247,7 +251,7 @@ protected:
     ScriptValue          m_scriptTarget;                               // +0x48
     ObjectHandle<AI>     m_scriptObject;                               // +0x74
     bool                 m_hasScriptTarget;                            // +0x78
-    Vec3                 m_scriptPlace;                                // +0x7c
+    Adept::MessagePlace  m_scriptPlace;                                // +0x7c
     AIBlackboard*        m_blackboard;                                 // +0x88
     ObjectList<AI>       m_members;                                    // +0x8c
     Names                m_memberNames;                                // +0x9c

@@ -28,6 +28,8 @@ class DisplayString : public HiddenNumber
 public:
     DisplayString() { SetText(0); }
     ~DisplayString() { Unload(); }
+    // Does not copy anything: the text belongs to one object only. So an array that grows loses its texts.
+    DisplayString& operator=(const DisplayString& other) { return *this; }
 
     void SetText(const wchar_t* text);
     const wchar_t* GetText() const;

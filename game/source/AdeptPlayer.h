@@ -62,6 +62,15 @@ public:
     // INLINE: 0050e920 ?GetAI@Player@Adept@@QBEABV?$ObjectHandle@VAIInterface@Adept@@@@XZ
     const ObjectHandle<AIInterface>& GetAI() const { return m_ai; }
 
+    // INLINE: 004eaf30 ?GetId@Player@Adept@@QBEABVPlayerIdentifier@2@XZ
+    const PlayerIdentifier& GetId() const { return m_id; }
+    const Netlib::UserIdentifier& GetUser() const { return m_user; }
+    // INLINE: 004eaf40 ?GetConnection@Player@Adept@@QBEABVDyconetConnectionIdentifier@Netlib@@XZ
+    const Netlib::DyconetConnectionIdentifier& GetConnection() const { return m_connection; }
+    // Of the players at one machine.
+    // INLINE: 004eaf50 ?GetNumber@Player@Adept@@QBEABHXZ
+    const int& GetNumber() const { return m_unknown100; }
+
     // The character that he plays.
     const ObjectHandle<Entity>& GetCharacter() const { return m_character; }
 

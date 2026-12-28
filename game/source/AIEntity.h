@@ -26,6 +26,10 @@ public:
     void SetAlignment(const TeamId& team);                             // 0x005f4b60
     void ForgetCommands();                                             // 0x005f4ba0
     const Vec3& GetVelocity() const { return m_velocity; }
+    const int& GetSize() const { return m_size; }
+    const float& GetUnknown20() const { return m_unknown1C[1]; }
+    const float& GetUnknown14C() const { return m_unknown14C; }
+    bool GetUnknown17C() const { return m_unknown17C; }
     void UpdateTimeLimit();                                            // 0x005f4c90
     void SetPush(const Vec3& direction);                               // 0x005f4d70
     void TurnTo(const Vec3& direction);                                // 0x005f5760
@@ -34,6 +38,8 @@ public:
     const ObjectHandle<Adept::Entity>& GetCharacterHandle() const { return m_character; }
     // INLINE: 005bfb10 ?HasCharacter@AIEntity@gaia@@QBE_NXZ
     bool HasCharacter() const { return m_character.LookUp() != 0; }
+    float GetHealthShare();                                            // 0x005f5f20
+    float GetHealthFraction() const { return (m_health - m_minHealth) / (m_maxHealth - m_minHealth); }
 
     void Remove();                                                     // 0x005f4ae0  the name is a guess
 

@@ -1,31 +1,79 @@
-// The AI of the world: it is above all other AI objects. Only what the files here use so far.
+// The AI of the world: it is above all other AI objects and knows what lies around in the level.
 #pragma once
 
 #include "AI.h"
 #include "AIMap.h"
+#include "AreaOfOperation.h"
+#include "ScriptTimer.h"
+
+namespace Havok { class Collidable; }
 
 namespace gaia
 {
+// Number 8, version 0. It stores itself in g_worldAI and has the name "worldai". The names of the functions and members are ours.
 class WorldAI : public AI
 {
 public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
+
+    WorldAI(ClassData* classData);
+    virtual ~WorldAI();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void OnObjectCreated(const Adept::ReceiverMessage* message);
+    virtual void OnTreeCreated(const Adept::ReceiverMessage* message);
+    virtual void OnAmGrenadeCreated(const Adept::ReceiverMessage* message);
+    virtual void OnStrangleCreated(const Adept::ReceiverMessage* message);
+    virtual void OnObjectDestroyed(const Adept::ReceiverMessage* message);
+    // Also notes the loose objects as obstacles for the paths.
+    virtual void PrepareStep();
+    virtual bool Update();
+    virtual void Vf41(int unknown1, int unknown2);
+    // The timers of the scripts: "timer1" to "timer8" and "worldtimer".
+    virtual int GetPropertyId(const SharedWString& name, int& id);
+    virtual float GetProperty(int id, int unknown);
+    virtual void SetProperty(int id, float value, int variable);
+
     void AddCharacter(AI* character);                                  // 0x005c3b20, in MoverAI.cpp
     // By its name; 0 for an empty one.
-    AI* FindEncounter(const SharedWString& name);                      // 0x005bbad0
+    AI* FindEncounter(const SharedWString& name);
 
     // Whether a Tree of Life stands in the area or near it.
-    bool IsTreeNear(AreaOfOperation* area);                            // 0x005bc090
+    bool IsTreeNear(AreaOfOperation* area);
+    bool IsAmGrenadeInArea(AreaOfOperation* area);
+    bool IsStrangleInArea(AreaOfOperation* area);
+    bool IsKnownStrangle(const Havok::Collidable* object);
 
     bool IsPaused() const { return m_isPaused; }
+    // INLINE: 0058c390 ?GetCharacters@WorldAI@gaia@@QAEAAV?$ObjectList@VAI@gaia@@@@XZ
     ObjectList<AI>& GetCharacters() { return m_characters; }
     bool HasGrid(int size) const { return m_map->HasGrid(size); }
+    // INLINE: 0058c3a0 ?GetMap@WorldAI@gaia@@QBEPAVAIMap@2@XZ
     AIMap* GetMap() const { return m_map; }
 
+    static Adept::ReceiverClassData* s_class;                          // 0x01279d7c
+
 private:
-    bool           m_isPaused;                                         // +0x178  no AI thinks
-    ObjectList<AI> m_characters;                                       // +0x17c
-    char           m_unknown18C[0x234];                                // +0x18c
-    AIMap*         m_map;                                              // +0x3c0
+    enum { kNumTimers = 8 };
+    enum { kPropertyTimer1 = 13, kPropertyWorldTimer = kPropertyTimer1 + kNumTimers };
+
+    void LoadTriggers();
+
+    bool                          m_isPaused;                          // +0x178  no AI thinks
+    bool                          m_stepsOnce;                         // +0x179  when paused: thinks for one step and is paused again
+    ObjectList<AI>                m_characters;                        // +0x17c
+    ObjectList<Havok::Collidable> m_objects;                           // +0x18c  what could be an obstacle
+    ObjectList<Havok::Collidable> m_trees;                             // +0x19c  Trees of Life
+    ObjectList<Havok::Collidable> m_amGrenades;                        // +0x1ac  anti-magic grenades
+    ObjectList<Havok::Collidable> m_strangles;                         // +0x1bc  crystals of the magic Strangle
+    AIMap::PositionList           m_movingObstacles;                   // +0x1cc  made new in each step
+    AIMap::PositionList           m_fixedObstacles;                    // +0x1e4
+    AreaOfOperation::Areas        m_areas;                             // +0x1fc
+    Timer                         m_timers[kNumTimers];                // +0x210
+    Timer                         m_worldTimer;                        // +0x390
+    AIMap*                        m_map;                               // +0x3c0
 };
 extern WorldAI* g_worldAI;                                             // 0x01279d80
 }

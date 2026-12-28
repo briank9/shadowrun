@@ -138,6 +138,8 @@ public:
     static ReceiverClassData* s_class;                                 // 0x01277ba0
     static ApplicationState s_noState;                                 // 0x01277bc0
 
+    int GetUnknown20() const { return m_unknown20; }
+
 private:
     // Bits for SetActivity. The names are guesses.
     enum
@@ -151,8 +153,7 @@ private:
     enum { kNumPlayers = 4, kNumSavedGames = 11, kQuickGame = 10 };
 
     int                             m_numPauses;                       // +0x1c
-    bool                            m_unknown20;                       // +0x20
-    char                            m_unknown21[3];                    // +0x21
+    int                             m_unknown20;                       // +0x20  compared with 10 in WorldAI::PrepareStep
     bool                            m_unknown24;                       // +0x24
     bool                            m_unknown25;                       // +0x25
     ObjectHandle<Elemental::Root>   m_root;                            // +0x28

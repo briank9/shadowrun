@@ -9,6 +9,10 @@ struct OrientedBox
     // The exe copies the whole block, not the members.
     OrientedBox(const OrientedBox& box) { *(Block*)this = *(const Block*)&box; }
 
+    // Not turned. The ball around it touches the corners.
+    explicit OrientedBox(const Box& box) { SetAround(box); }           // 0x005bbb70
+    OrientedBox& SetAround(const Box& box);                            // 0x005bb750
+
     // Moves the point to the nearest one that lies in the box.
     void MoveInside(Vec3& point) const;                                // 0x004fdb80
     // The margin is added on all sides.
@@ -25,6 +29,7 @@ struct OrientedBox
     }
 
     Vec3       center;                                                 // +0x00
+    float      radius;                                                 // +0x0c  of the ball around the box
     Quaternion rotation;                                               // +0x10
     Vec3       extent;                                                 // +0x20  half of the size
 

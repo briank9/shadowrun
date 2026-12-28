@@ -122,7 +122,7 @@ World::~World()
     Adept::Cell* cell = m_mainCell.LookUp();
     if (cell)
         cell->Vf07();
-    cell = m_unknown98.LookUp();
+    cell = m_secondCell.LookUp();
     if (cell)
         cell->Vf07();
     m_lock.EnterWrite();
@@ -138,8 +138,8 @@ World::~World()
 // FUNCTION: 0060ede0 ?Vf50@World@Havok@@UAEXXZ
 void World::Vf50() {}
 
-// FUNCTION: 0060edf0 ?Vf56@World@Havok@@UAEXXZ
-void World::Vf56() {}
+// FUNCTION: 0060edf0 ?ReleaseAIObjects@World@Havok@@UAEXXZ
+void World::ReleaseAIObjects() {}
 
 // Loads a game world and, when the load had no errors, creates its Havok physics world with the game's gravity and registers the
 // collision agents.

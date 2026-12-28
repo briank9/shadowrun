@@ -265,6 +265,8 @@ public:
     int GetLastClockSkew() const { return m_lastClockSkew; }
     // INLINE: 0063c780 ?GetAuthority@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@XZ
     DyconetClient* GetAuthority() const { return m_authority; }
+    // INLINE: 0066b2c0 ?HasAuthority@DyconetConnection@Netlib@@QBE_NXZ
+    bool HasAuthority() const { return m_authority != 0; }
     // INLINE: 0063c790 ?GetLocalClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@XZ
     DyconetClient* GetLocalClient() const { return m_localClient; }
     NetTime GetLocalTime() const;                                      // in DyconetConnectionInline.h
@@ -287,8 +289,8 @@ public:
     bool IsJoined() const { return m_state == kJoined; }
     int CanChangeClients() const { return m_migrationState == kNoMigration || m_migrationState == kMigrationRequested; }
 
-    void* CreateFirstDataPipe();
-    void* CreateSecondDataPipe();
+    GameDataPipe* CreateGameDataPipe();
+    VoiceDataPipe* CreateVoiceDataPipe();
     void SetTestData(const Bitstream* data);
     bool IsAuthority() const;                                          // 0x0063d190
     int GetLatency() const;

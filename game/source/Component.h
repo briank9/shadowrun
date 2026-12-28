@@ -58,9 +58,51 @@ struct ComponentStep
     int              m_unknown30;                                      // +0x30
 };
 
-class Component
+// Stands for the part of Component that comes from Elemental::Primitive.
+class ComponentShape
 {
 public:
+    virtual ~ComponentShape();
+    virtual void Vf01();
+    virtual void Vf02();
+    virtual void Vf03();
+    virtual void Vf04();
+    virtual void Vf05();
+    virtual void Vf06();
+    virtual void Vf07();
+    virtual void Vf08();
+    virtual void Vf09();
+    virtual void Vf0A();
+    virtual void Vf0B();
+    virtual void Vf0C();
+    virtual void Vf0D();
+    virtual void Vf0E();
+    virtual void Vf0F();
+    virtual void Vf10();
+    virtual void Vf11();
+    virtual void Vf12();
+    virtual void Vf13();
+    virtual void Vf14();
+    virtual void Vf15();
+    virtual void Vf16();
+    virtual void Vf17();
+    virtual void Vf18();
+
+private:
+    char m_unknown004[0xdc];                                           // +0x04
+};
+
+class Component : public ComponentShape
+{
+public:
+    virtual ~Component();
+    virtual void Start(int unknown);                                   // 0x006af200
+    virtual bool Update(int unknown);                                  // 0x006af7e0
+    virtual void StopEmitting();                                       // 0x006ae1a0  the particles that are there live on
+    virtual void KillAll();                                            // 0x006ad930
+    virtual void Vf1D();                                               // 0x006adb50  asks whether it is over
+    bool AlwaysTrue();                                                 // 0x006ac2e0
+
     // INLINE: 006dae40 ?GetParticles@Component@PixelStorm@@QBEPAMXZ
     float* GetParticles() const { return m_particles; }
     void SetAmount(float amount) { *m_particles = amount; }
@@ -100,10 +142,23 @@ public:
         m_bounds = merged;
     }
     const Matrix4x3& GetPlace() const { return m_place; }
+    // Turns the particles and puts them to the middle of the effect.
+    __forceinline void SetRotation(const Angles& angles)
+    {
+        float zero = g_zero;
+        Matrix3x3 rotation;
+        rotation.SetFromAngles(angles);
+        m_place.x = rotation.x;
+        m_place.y = rotation.y;
+        m_place.z = rotation.z;
+        m_place.position = Vec3(zero, zero, zero);
+    }
+    void SetEffect(Elemental::Element* effect) { m_effect = effect; }
+    const ParticleBounds& GetBounds() const { return m_bounds; }
+    unsigned IsLooping() const { return (m_flags >> 1) & 1; }
     Matrix4x3& GetLastPlace() { return m_lastPlace; }
 
 private:
-    char             m_unknown000[0xe0];
     float*           m_particles;                                      // +0xe0  the first number: how many particles are still to be made
     char             m_unknown0E4[0x10];                               // +0xe4
     Elemental::Element* m_effect;                                      // +0xf4

@@ -250,11 +250,11 @@ DyconetClient::DyconetClient(DyconetConnection* connection, const DyconetConnect
     m_numTests = 0;
     TrunkPortAddress trunkAddress;
     KeyPairs::Get().Translate(address, connection->GetKeys().m_id, trunkAddress);
-    m_conduit = m_connection->m_trunk->OpenConduit(this, name, address, trunkAddress, connection->CreateFirstDataPipe(), connection->CreateSecondDataPipe());
+    m_conduit = m_connection->m_trunk->OpenConduit(this, name, address, trunkAddress, connection->CreateGameDataPipe(), connection->CreateVoiceDataPipe());
     m_conduit->Start();
     m_pipe = m_conduit->GetPipe();
-    m_firstDataPipe = m_conduit->GetFirstDataPipe();
-    m_secondDataPipe = m_conduit->GetSecondDataPipe();
+    m_gameData = m_conduit->GetGameDataPipe();
+    m_voiceData = m_conduit->GetVoiceDataPipe();
     if (m_isAuthority)
         m_connection->m_authority = this;
     if (m_isLocal)

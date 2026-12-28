@@ -34,7 +34,7 @@ AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unkn
 }
 
 // FUNCTION: 0050ad80 ?RegisterWithWorld@AIInterface@Adept@@UAEXXZ
-void AIInterface::RegisterWithWorld() { g_physicsWorld->AddUnknown118(this); }
+void AIInterface::RegisterWithWorld() { g_physicsWorld->ReleaseLater(this); }
 
 // Destroys the connection of an object to the AI: takes it out of the list of the world, if there is one.
 // FUNCTION: 0050ad90 ??1AIInterface@Adept@@UAE@XZ

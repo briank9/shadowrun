@@ -14,21 +14,21 @@
 
 namespace Netlib
 {
-// FUNCTION: 0063d030 ?CreateFirstDataPipe@DyconetConnection@Netlib@@QAEPAXXZ
-void* DyconetConnection::CreateFirstDataPipe()
+// FUNCTION: 0063d030 ?CreateGameDataPipe@DyconetConnection@Netlib@@QAEPAVGameDataPipe@2@XZ
+GameDataPipe* DyconetConnection::CreateGameDataPipe()
 {
-    void* pipe = 0;
+    GameDataPipe* pipe = 0;
     if (m_dataPipes)
-        pipe = m_dataPipes->CreateFirst();
+        pipe = m_dataPipes->CreateGameDataPipe();
     return pipe;
 }
 
-// FUNCTION: 0063d050 ?CreateSecondDataPipe@DyconetConnection@Netlib@@QAEPAXXZ
-void* DyconetConnection::CreateSecondDataPipe()
+// FUNCTION: 0063d050 ?CreateVoiceDataPipe@DyconetConnection@Netlib@@QAEPAVVoiceDataPipe@2@XZ
+VoiceDataPipe* DyconetConnection::CreateVoiceDataPipe()
 {
-    void* pipe = 0;
+    VoiceDataPipe* pipe = 0;
     if (m_dataPipes)
-        pipe = m_dataPipes->CreateSecond();
+        pipe = m_dataPipes->CreateVoiceDataPipe();
     return pipe;
 }
 

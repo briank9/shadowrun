@@ -142,8 +142,8 @@ public:
     DyconetConnectionIndex      m_voiceDestinations[DyconetConnectionIndex::kMax]; // +0x204
     Conduit*                    m_conduit;                             // +0xb04
     MessagePipe*                m_pipe;                                // +0xb08
-    void*                       m_firstDataPipe;                       // +0xb0c
-    void*                       m_secondDataPipe;                      // +0xb10
+    GameDataPipe*               m_gameData;                            // +0xb0c
+    VoiceDataPipe*              m_voiceData;                           // +0xb10
     bool                        m_isStopping;                          // +0xb14  waits for the answer to the request to stop
     bool                        m_isStarting;                          // +0xb15
     bool                        m_isReplicating;                       // +0xb16

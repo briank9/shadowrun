@@ -3,62 +3,50 @@
 
 #include "GameMath.h"
 #include "GaiaHeap.h"
+#include "OrientedBox.h"
 #include "TeamId.h"
 #include <vector>
 
 namespace gaia
 {
+class AIMap_Data;
 class AreaOfOperation;
 
 class AIMap
 {
 public:
+    static void* operator new(unsigned int size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_gameHeap);
+        if (block == 0)
+            throw std::bad_alloc();
+        return block;
+    }
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+    AIMap();                                                           // 0x005d86b0
+    ~AIMap();                                                          // 0x005d87a0
+
     // A place on the map.
     struct Cell
     {
         Cell();                                                        // 0x005e6e40
+        Cell& operator=(const Cell& other);                            // 0x005e6eb0
+        bool Equals(const Cell& other) const;                          // 0x005e6d50
         bool IsValid() const { return m_index != -1; }
 
-        int  m_grid;                                                   // +0x00
-        int  m_index;                                                  // +0x04
-        int  m_unknown08[3];                                           // +0x08
+        int  m_grid;                                                   // +0x00  0 or 1, see AIMap_Data::m_grids
+        int  m_index;                                                  // +0x04  the room; -1: no cell
+        int  m_area;                                                   // +0x08
+        int  m_block;                                                  // +0x0c  of the 16 of the area
+        int  m_cell;                                                   // +0x10  of the 16 of the block
         Vec3 m_place;                                                  // +0x14
     };
 
-    // Each grid is for characters of some sizes.
-    struct Grid
-    {
-        char  m_unknown00[0x28];                                       // +0x00
-        float m_radius;                                                // +0x28
-        char  m_unknown2C[0x30];                                       // +0x2c
-    };
+    typedef AIMap_Data Data;
 
-    class Data
-    {
-    public:
-        // INLINE: 005be950 ?GetGrid@Data@AIMap@gaia@@QAEPAUGrid@23@H@Z
-        // INSTANTIATE: gaia::AIMap::Grid* (gaia::AIMap::Data::*g_getGrid)(int) = &gaia::AIMap::Data::GetGrid;
-        Grid* GetGrid(int size)
-        {
-            int index;
-            if (size == 1 || size == 4 || size == 3)
-                index = 1;
-            else
-                index = 0;
-            return &m_grids[index];
-        }
-        bool CanJump(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);   // 0x00594730
-        bool CanDropDown(const Vec3& from, const Vec3& to, int size, const float* radius, int unknown);   // 0x005949b0
-        bool FindStandingPlaceNear(const Vec3& place, int size, Cell* cell, int unknown1, int unknown2);   // 0x00594c20
-        bool IsPlaceUsable(const Vec3& place, int size);               // 0x00595cf0
-        // The name is a guess: whether the place can be seen from the position, or is reached.
-        bool IsPlaceReached(const Vec3& position, const Vec3& place, int unknown1, int unknown2);   // 0x00595c60
-        Vec3 GetNearestNode(AreaOfOperation* area, const Vec3& place, int size);   // 0x00595db0
-
-    private:
-        char m_unknown00[0x40];                                        // +0x00
-        Grid m_grids[2];                                               // +0x40
-    };
+    // Looks for a path, see AISearch.h.
+    class PathFinder;
 
     // A place that the paths have to keep away from, or prefer.
     class PositionInfo
@@ -76,8 +64,10 @@ public:
             m_radius = radius;
             m_kind = kind;
             m_shape = 0;
-            m_unknown1C = 0;
+            m_object = 0;
         }
+        // Around an object. Only a box with three long sides, seen from the size of its ball, is noted as a ball alone.
+        PositionInfo(const OrientedBox& box, int kind, const TeamId& team, unsigned short object);   // 0x005e70c0
         PositionInfo(const PositionInfo& other) : m_team(0xff)
         {
             m_shape = 0;
@@ -85,13 +75,14 @@ public:
         }
         virtual ~PositionInfo();                                       // 0x005e6e10
         PositionInfo& operator=(const PositionInfo& other);            // 0x005e7470
+        unsigned short GetObject() const { return m_object; }
 
     private:
         Shape* m_shape;                                                // +0x04
         Vec3   m_place;                                                // +0x08
         float  m_radius;                                               // +0x14
         int    m_kind;                                                 // +0x18
-        short  m_unknown1C;                                            // +0x1c
+        unsigned short m_object;                                       // +0x1c  its place in the handle table, 0: none
         TeamId m_team;                                                 // +0x20
     };
     class PositionList
@@ -100,18 +91,46 @@ public:
         PositionList() : m_unknown10(0), m_unknown14(0) {}
         ~PositionList() {}
         void Add(const PositionInfo& position) { m_positions.push_back(position); }
+        void Clear() { m_positions.clear(); }
+        // The one that belongs to the object.
+        __forceinline void Remove(unsigned short object)
+        {
+            Positions::iterator i = m_positions.begin();
+            while (i != m_positions.end())
+            {
+                PositionInfo position(*i);
+                if (position.GetObject() == object)
+                {
+                    m_positions.erase(i);
+                    return;
+                }
+                ++i;
+            }
+        }
 
     private:
-        std::vector<PositionInfo, GaiaAllocator<PositionInfo> > m_positions;   // +0x00
-        int                                                     m_unknown10;   // +0x10
-        int                                                     m_unknown14;   // +0x14
+        typedef std::vector<PositionInfo, GaiaAllocator<PositionInfo> > Positions;
+
+        Positions m_positions;                                         // +0x00
+        int       m_unknown10;                                         // +0x10
+        int       m_unknown14;                                         // +0x14
     };
 
     // Whether there is a grid for the size.
     bool HasGrid(int size);                                            // 0x00594550
+    // Loads the map of the present level.
+    void Load();                                                       // 0x005d8810
     Data* GetData() const { return m_data; }
+
+    // Finds the room and in it the cell at the place.
+    static void FindCell(const Vec3& place, Cell* cell, int size);     // 0x005dc540
+    // The room that contains the place, or -1.
+    static unsigned FindRoom(const Vec3& place, int size);
 
 private:
     Data* m_data;                                                      // +0x00
+    int   m_unknown04[2];                                              // +0x04
 };
 }
+
+#include "AIMapData.h"

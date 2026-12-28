@@ -6,6 +6,7 @@
 #include <string.h>
 #include "KeyPairs.h"
 #include "DyconetConnection.h"
+#include "MachineNameTable.h"
 #include "NetworkManager.h"
 #include "LiveConnection.h"
 #include "NetLog.h"
@@ -271,7 +272,7 @@ void TransferRandomValues(Bitstream* stream)
         if (position > size)
         {
             if (stream->m_mode == Bitstream::kWriting)
-                stream->SetPosition(start);
+                stream->Rewind(start);
             break;
         }
     }
@@ -518,7 +519,7 @@ void Startup(bool unknown, int unknownLimit, bool noAutoSignIn)
     Logger::Get()->Startup();
     new Random;
     new MessageCollection;
-    UnknownService::Get().Startup();
+    MachineNameTable::Get().Startup();
     NetworkManager::s_instance.StartupLibraries(unknown, noAutoSignIn);
     UnknownStartup();
     KeyPairs::Get().Startup();
@@ -623,7 +624,7 @@ void Shutdown()
     KeyPairs::Get().Shutdown();
     UnknownShutdown();
     NetworkManager::s_instance.ShutdownLibraries();
-    UnknownService::Get().Shutdown();
+    MachineNameTable::Get().Shutdown();
     if (MessageCollection::Get())
         delete MessageCollection::Get();
     delete Random::Get();

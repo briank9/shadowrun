@@ -25,6 +25,10 @@ public:
     float GetCountPerSecond();                                         // 0x0066a2a0
     float GetSumPerSecond();                                           // 0x0066a2c0
 
+    // For how long there have been values already, at most the period.
+    // INLINE: 0066b180 ?GetTimeCovered@RollingAverage@Netlib@@QBEHXZ
+    int GetTimeCovered() const { return m_timeCovered; }
+
 private:
     // The period is cut into 20 slots; each keeps what came in its time.
     struct Slot

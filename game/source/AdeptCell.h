@@ -1,6 +1,7 @@
 // The parts of a level, which hold its objects.
 #pragma once
 
+class NodeClassData;
 namespace Elemental { class Element; }
 
 namespace Adept
@@ -19,7 +20,8 @@ public:
     virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17();
     virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
     virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
+    virtual void Vf20(); virtual void Vf21(); virtual void Vf22();
+    virtual void InsertEntity(Entity* entity);                         // 0x004f8120  the counterpart of RemoveEntity; the name is a guess
     virtual void RemoveEntity(Entity* entity);
     virtual void SetState(int state);
     virtual void Vf26(); virtual void Vf27(); virtual void Vf28(); virtual void Vf29();
@@ -33,6 +35,8 @@ public:
     enum { kStateOff = 0, kStateOn = 0x30 };
 
     unsigned GetHandle() const { return m_handle; }
+
+    static NodeClassData* s_class;                                     // 0x01279210
 
 private:
     unsigned m_handle;                                                 // +0x04

@@ -285,6 +285,80 @@
 | `source/Trigger.cpp` | 40 (classes `Trigger` and `TriggerList`: conditions and the actions that follow) and 15 inline functions in its header | all match; left out: 0x005b6890 (`TriggerList::MoveTo`: takes nodes out of an `ObjectList` while walking) |
 | `source/State.cpp` | 14 (class `State`, the base of all AI behaviours) and 12 inline functions in its header | all match |
 | `source/AdeptMission.h` | 2 inline functions | all match |
+| `source/TestNode.cpp` | 8 (sr: a class for tests) | all match; left out: the empty 0x007dbc70 |
+| `source/MaterialForce.cpp` | 9 (sr: how strongly a push acts on materials) | all match; left out: the empty 0x007f5b80 |
+| `source/ProjectedParticleSystem.cpp` | 9 (sr: particles that are drawn onto the ground) | all match; left out: the empty 0x007db950 |
+| `source/ProjectedParticleSystemInstance.cpp` | 18 (sr: the running copy of them, with a camera of its own) and 1 inline | all match; left out: the empty 0x007f5fc0 and 0x007f6000 (returns its argument) |
+| `source/EmitterPlacement.cpp` | 9 (sr: what the file of a level says about an effect) | all match; left out: the empty 0x007f6a30 |
+| `source/SrEmitter.cpp` | 14 (sr: plays an effect at a place again and again) | all match; left out: the empty 0x007f6ef0 |
+| `source/SegmentEvent.cpp` | 8 (sr: the beams that an effect shoots) | all match; left out: the empty 0x007f7560 and `ShootBeam` (0x007f76b0, needs sr::srWorld) |
+| `source/Segment.cpp` | 8 (sr: how a beam looks) | all match; left out: the empty 0x007f8840 |
+| `source/SrEventObject.cpp` | 8 (sr: an object that an effect throws out) | all match; left out: the empty 0x007fe000 |
+| `source/DialogSite.cpp` | 8 (sr: a place that a character speaks from) | all match; left out: the empty 0x007ffe60 and four copies of reading and writing 4 bytes |
+| `source/SegmentSet.cpp` | 21 (sr: beams that look the same, drawn in one go) | all match; left out: the empty 0x00885cc0 and `Reset` (0x00886960, one instruction differs) |
+| `source/SegmentManager.cpp` | 12 (sr: all beams, sorted by material) | all match; left out: the empty 0x00886fb0 and `Add` (0x008874a0, close only with a trick) |
+| `source/PersonDescription.cpp` | 8 (sr: what a character looks like) | all match |
+| `source/Achievements.cpp` | 9 (sr: the goals of the achievements) | all match; left out: the empty 0x008c88d0 and 0x008c9140 (enough players?, needs tricks) |
+| `source/MotionVariant.cpp` | 9 (sr: random variations of a movement) | all match |
+| `source/MotionVariantData.cpp` | 9 (sr: the same for one part of it) | all match |
+| `source/MaterialDamage.cpp` | 12 (sr: damage by material, and a list of numbers from and to a stream) | all match; left out: the empty 0x008ef290 |
+| headers of these | `EmitterPlacement.h` 6, `MotionVariant.h` 4 (one more in the .cpp), `PersonDescription.h` 4, `Achievements.h` 1, `SegmentSet.h` 2 inline functions | all match |
+| `source/AdeptEntityManager.cpp` | 33 (class `Adept::EntityManager`, the base of `sr::ObjectManager`: all objects, their steps, the orders for new ones) | all match |
+| `source/OrderForm.cpp` | 12 (`Adept::OrderForm`, `OrderFormWithPlacement`: orders for new objects) | all match |
+| `source/BlockPool.cpp` | 7 (memory for many objects of one size) | all match |
+| `source/ChannelData.cpp` | 14 (class `FasaAnim::ChannelData`: the pose of a skeleton) | all match |
+| `source/Rig.cpp` | 9 (class `FasaAnim::Rig`: a skeleton, and the pose memory of the thread) | all match |
+| `source/GaiaGameType.cpp` | 40 (class `gaiaGameType`: the base of the game modes) and 60 inline functions | all match |
+| `source/GaiaMission.cpp` | 23 (class `gaiaMission`: a level with its triggers, squads and cinemas) and 82 inline functions | all match; left out: 0x0058ff50 (`Load`, 99.7%) |
+| `source/GaiaCinema.cpp` | 14 (class `gaiaCinema`) and 2 inline functions | all match; left out: 0x0058bb00 (`IsFinished`, 93.1%) |
+| `source/AdeptWorld.cpp` | 31 (class `Adept::World`) and 15 inline functions | all match; left out: 0x004f2e80 (`CreatePlacedObject`, 96.8%) |
+| `source/ComponentPlacement.cpp` | 9 (class `ComponentPlacement`) | all match |
+| `source/LocatorObject.cpp` | 6 (class `LocatorObject`) | all match |
+| `source/GaiaWorldModel.cpp` | 8 (class `gaiaWorldModel`) | all match |
+| `source/GaiaWorld.cpp` | 19 (class `gaiaWorld`) and 1 inline function | all match |
+| `source/GaiaMapProperties.cpp` | 16 (map properties and the measures `AIMapSettings` of the AI map) | all match |
+| `source/AIMapData.cpp` | 50 (class `AIMap_Data`: the AI map of a level as it is in the files) and 24 inline functions | all match; left out: 0x005954d0 (`AddArea`), 0x005956c0 (`AddCoverRating`) |
+| `source/AdeptShellData.cpp` | 7 (class `AdeptShellData`, the base of `sr::ShellData`) | all match |
+| `source/WorldAI.cpp` | 26 (class `WorldAI`: the AI object above all others) and 13 inline functions | all match |
+| `source/AIMovement.cpp` | 10 (class `AIMovement`: the way of an AI character along a path) and 4 inline functions | all match; left out: the constructor 0x005f0830 and the functions 0x005f0440-0x005f07b0, 0x005f09c0-0x005f2800, see AIMovement.h |
+| `source/VTVModel.cpp` | 9 (class `sr::VTVModel`: the settings of a kind of VTV) | all match |
+| `source/ProjectileModel.cpp` | 8 (class `sr::ProjectileModel`: the settings of a kind of projectile) | all match |
+| `source/WeaponModel.cpp` | 8 (class `sr::WeaponModel`: the settings of a kind of weapon) and 1 inline function | all match |
+| `source/SrBipedModel.cpp` | 7 (class `sr::srBipedModel`: a `BipedModel` without settings of its own) and 1 inline function | all match |
+| `source/BipedModel.cpp` | 9 (class `sr::BipedModel`: the settings of a kind of character) and 142 copies of container functions | all match |
+| `source/Action_Player.cpp` | 9 (script action `sr::Action_Player`: gives players and characters tech, magic and weapons or takes them, and changes switches of the profile) and 7 inline functions | all match; left out: 0x00825b40 |
+| `source/Condition_Effect.cpp` | 8 (script condition `sr::Condition_Effect`: an effect that a script started under a name is over) and 16 inline functions | all match; left out: 0x0089b630 |
+| `source/Action_HUD.cpp` | 13 (script action `sr::Action_HUD`: shows and hides parts of the HUD, shows texts and pictures, adds markers to the world) and 20 inline functions, 7 more in `SrHud.h` | all match |
+| `source/Action_Effect.cpp` | 13 (script action `sr::Action_Effect`: starts and stops effects, switches emitters) and 36 inline functions | all match |
+| `source/Action_Sound.cpp` | 11 (script action `sr::Action_Sound`: starts sounds and stops the ones that have a name) and 46 inline functions | all match; left out: 0x0082c230 |
+| `source/Action_Animation.cpp` | 12 (script action `sr::Action_Animation`: plays animations) and 11 inline functions | all match; left out: 0x0082d860 |
+| `source/Action_Camera.cpp` | 8 (script action `sr::Action_Camera`: moves the camera of a cut scene) and 7 inline functions | all match; left out: 0x0082e570 |
+| `source/Action_Light.cpp` | 9 (script action `sr::Action_Light`: switches a light or changes its color) and 7 inline functions | all match |
+| `source/Action_Model.cpp` | 14 (script action `sr::Action_Model`: moves, kills and removes objects) and 9 inline functions | all match; left out: 0x00830280, 0x00830730, 0x008308c0 |
+| `source/OutboundFragmentQueue.cpp` | 13 (pieces of messages that wait for a packet) | all match |
+| `source/FragmentSerializer.cpp` | 7 (how the pieces stand in a packet) | all match |
+| `source/InboundFragmentQueue.cpp` | 9 (puts the pieces together again) | all match |
+| `source/MessagePipe.cpp` | 18 (messages that arrive for sure and in order) | all match |
+| `source/DataPipes.cpp` | 10 (game data and voice, which can get lost) | all match |
+| `source/Checksum.cpp` | 1 | all match |
+| `source/PacketWindow.cpp` | 2 (which packets have arrived) | all match |
+| `source/MachineName.cpp` | 3 | all match |
+| `source/MachineNameTable.cpp` | 8 (names of machines for the statistics) | all match |
+| `source/Conduit.cpp` | 22 (the connection to one machine; left out: 0x0066df20) | all match |
+| `source/MessageCollection.cpp` | 13 (the kinds of messages with their numbers) | all match |
+| `source/StatisticsWriter.cpp` | 12 (results of a match for LIVE) | all match |
+| `source/EngineStart.cpp` | 5 (starts the basic parts and the thread that reads files) | all match |
+| `source/ShadowrunNetServices.cpp` | 6 (memory, console and log for the network library) | all match |
+| `source/SrAI.cpp` | 53 (class `srAI`: the AI of a character of Shadowrun: magic, tech, minions, moods, threats) | all match; not complete: about half of 0x0076ebb0-0x0077a8e0, the rest is listed in `matched/scratch/game_srai/notes.md` |
+| `source/State_AMGrenade.cpp`, `State_Grenade.cpp` | 20 (AI behaviour: runs from an anti-magic or a normal grenade) | all match |
+| `source/State_Calm.cpp`, `State_Combat.cpp` | 21 (AI behaviour: the base states in peace and in a fight) | all match; left out: 0x008372a0 |
+| `source/State_Surprise.cpp` | 13 (AI behaviour: a short stop when an enemy appears) | all match |
+| `source/State_MoveTo.cpp` | 15 (AI behaviour: goes to a place) | all match; left out: 0x008040d0 |
+| `source/State_Patrol.cpp` | 14 (AI behaviour: walks the route of its squad) | all match |
+| `source/State_Pursuit.cpp` | 13 (AI behaviour: follows an enemy) | all match; left out: 0x00841f60, 0x00842080 |
+| `source/State_Minion.cpp`, `State_Hologram.cpp` | 31 (AI behaviour of summoned minions and of holograms) | all match; left out: 0x008005d0, 0x00800950, 0x008011f0 |
+| `source/Bot_Combat.cpp`, `Bot_Glider.cpp`, `Bot_Ghost.cpp`, `Bot_Gust.cpp`, `Bot_Hologram.cpp`, `Bot_Minion.cpp` | 62 (what bots do with weapon, glider and magic) | all match |
+| `source/Bot_Team.cpp` | 14 (a bot holds a place for its team) | all match; left out: 0x008155d0 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -551,8 +625,6 @@
 - Fill an array of handles with `ObjectHandle<X>& h = m_array[i]; h = (X*)CreateFromStream(...)`.
 - ResourceId() has to set its 64 bits at once (`m_value(0)`): filling an array then becomes rep movsd (0051d0d0). SkeletonGlue::Load
   then needs a local for the new body (`hkRigidBody* body = new ...; m_bodies[i] = body;`), or two registers of an address swap places.
-- End of FindObject: `unsigned __int64 both = entry.m_both; return a == b ? (void*)(unsigned)both : 0;`. With m_object as the result
-  FindTeam and GetLeadingTeam differ, with if/return PickSpawnPoint, and without the local SkeletonGlue::CastRay (00613580).
 - A change in a header that everybody uses has to be checked with all files, not only with the new ones: SkeletonGlue and nine animation
   files showed differences that no new file had.
 - `return x == 0;` gives neg/sbb or xor/sete, `if (x == 1) return true; return false;` gives cmp/sete without the xor (0052a620, 0052b3d0).
@@ -640,3 +712,80 @@
 - 0x0060ddf0 in `RayCaster.cpp` changes with every declaration in the headers in front of it. Try the order of the includes before its text.
 - `new char[n]` does not become inline, `operator new(n)` does (0x00497510).
 - Two variables in scopes of their own instead of one make two places on the stack (0x004977f0).
+- A helper with a constant in a static local must be `inline`, not `static`: the test of the guard moves otherwise (constructor of `MaterialForce`: 90% and 100%).
+- `RandomBetween` (0x004b2600) takes a `FloatRange` by value, not two floats. With two floats cl pushes integers, with the struct it copies through the FPU, and the function is called or put in place as in the exe.
+- Assigning constants in the body of a constructor although the constructor of the member sets the same ones (`m_pause = FloatRange(0.0f, 0.0f)`) decides the order of the stores. Several ranges need one assignment each: a loop, or a named range that is copied, gives another order.
+- A local that is used late can need a declaration at the very top: `int count;` in front of `Node::Load(...)` decides in which argument slot the `ClassKey` stands (`PersonDescription::Load`).
+- An `operator[]` for a member array changes the constructor that fills it with constants (`Achievements`): the vtable was stored 6 bytes too early. Direct access to the array matches.
+- `if (!a && !b) { ...; if (x == none) return; ... }` and `if (a || b) return;` put different registers into the rest of the function (`srEmitter::StartEffect`).
+- A long inline helper that must go in place although cl calls it: `__forceinline` (`Component::SetRotation`).
+- An array of six constants with a private nested struct needs `??4`-names written by hand; all other inline copies can be found by their class name.
+- `RegisterClass` often stands at the end of a class, so the first function of a range on a map can belong to the class before. Check the text of the class name.
+- Rounding up to groups: `((n * 16 + 127) & ~127) / 16`, not `>> 4) & ~7`. The division keeps the bits that cannot be set out of the mask (0x0ffffff8).
+- `if (x) return 4; return y;` and `x ? 4 : y` in an inline function differ by a stack slot (EntityManager::SaveState).
+- An inline member function for a value under a lock (`GetNumToDelete`) gives other registers than the same lines in the caller.
+- A callee that gives its result back by value (`list[i] = Mixed(list[i], other[i], t)`) replaces `x ? x : x` on the target pointer: MixPose went from 98.7% to 99.9%.
+- A color for the thread display is `Color`, not `Vec4`: Vec4 aligns the stack to 16 bytes (EntityManager::FinishObjects 6.6% to 100%).
+- One wrong shared type can hold up a function elsewhere: with the full 64 bytes of ClipEvent, AnimPlayer::Redirect (0x004bfa50) matches without a change of its own.
+- `EntityManager* manager = g_entityManager; manager->AddOrder(this);` pushes `this` straight from ecx; the direct call moves it to eax first.
+- push_front and push_back of std::list differ in the place of the iterator; the orders go in at the front.
+- Two list loops with separate stack places are two iterators in one scope; a loop with its iterator in a `{ }` block of its own saves 8 bytes of frame (0x004f3580).
+- Search loop that returns the object: `T* x = i.Get(); while (x) { ++i; if (..) return x; x = i.Get(); } return x;`.
+- `a < b` or `b > a` of two floats decides which one cvtss2sd takes first.
+- `unsigned short n = (unsigned short)v.size(); IO::WriteValue(stream, n)` for a 16-bit count. A literal given by reference (`WriteValue(stream, false)`) uses the place of the parameter on the stack.
+- `if (!m_flag) { ...; m_flag = true; }` differs from an early return.
+- `(int)m_flags & kPlacing` compared with a number from 0x80 on gives `and ecx, 0xc0` / `cmp cl, -0x80`.
+- /GS copies pointer and reference parameters into the frame. A parameter that looks like a pointer but is not copied is a class with one reference in it, given by value (Argument.h).
+- `__declspec(novtable)` when neither constructor nor destructor stores the vtable.
+- `if (a && b) return true; return false;` gives `mov al, 1` / `xor al, al`; `return a && b;` does not.
+- Copying floats with fld/fstp shows a written operator=, copying with mov the implicit one.
+- `call` + `ret` in place of `jmp`: the outer function returns nothing, the inner one returns a value (AIMap_Data::GetNeighbour).
+- Small inline functions of an entry (IsUsed, AddUser, Release) form the address of the entry before the access to its member.
+- A small function that is inline nearly everywhere but called in a few places can be two functions with the same text (GetGridOfSize and GetGridNumber).
+- `int room = cell->m_index; int size = cell->m_grid; return GetGrid(room, size)->F(..);`: the locals give the order of reading and a second copy of the tail.
+- `{ int version = kVersion; stream->WriteBytes(..); }` in a block of its own saves a stack place.
+- `memset(m_hasGrid, 0, sizeof(m_hasGrid))` for two bools gives one 16-bit store.
+- An array of bools read as `const bool* p = m_flags; return p[i];` with `const unsigned& i` gives `[eax + ecx + n]`, the direct form `[ecx + eax + n]` (0x005f0140).
+- Getters of an entity that give back `const float&` or `const int&` read the value only where it is pushed; by value it goes through a register or a stack place first (AIMovement::Start).
+- Marks copied through a reference to the group of marks (`PathFlags& own = m_flags;`) read the target first (0x005f0020).
+- Copy the entry of a list into a local (`PositionInfo position(*i);`) in a `while` loop with `++i` last: in a `for` loop the counter is moved behind the destructor (0x005bc6d0).
+- An unused `SharedWString` or handle can explain an EH frame with nothing in it (0x005bbad0).
+- A .cpp without the FLAGS line in front is compiled without /MD: then all functions with throw are different.
+- check_game.py needs hours for files that include DyconetConnection.h (the constant check grows with the square of the names). `matched/scratch/game_gaia3/ckf.py` does the same comparison for the named symbols in seconds.
+- GameConnection.h must include NetListInline.h and NetSearchListInline.h.
+- Overloads that differ in one 32-bit parameter compile to the same bytes: only the "across files" line shows a call to the wrong one (Entity::CreateFromModel with a HandlePool 0x0052ac70 or a HandleIndex 0x0052adf0; AreaOfOperation::GetFirstCenter 0x0059e740 and GetMainPoint 0x0059ed30).
+- A `FloatRange` and a pair of floats look the same in memory. The call to 0x0048fa40 in Save tells them apart.
+- A color that is written with 16 bytes and stands on a multiple of 16 is a `Vec4`, not a `Color`. An assignment of a `Color` goes through the FPU as a block (`rep`/`fld` in another order); `Vec4::operator=` gives the four `fld/fstp` pairs.
+- `if (key.IsFromVersion(3))` gives `and/cmp 0x300000`; `if (key.GetVersion() >= 3)` gives `shr 20/cmp 3`. When a second test for a version stands directly inside the first one and only `cmp` is left of it, it is `GetVersion`.
+- When the exe pushes the argument before the call that finds the object, the object goes straight into the call; when the push comes after it, the object was a local variable (`srEmitter* emitter = ...; emitter->SetActive(true);`).
+- A switch in a function that is built in, with an argument that is only computed inside the branches, was written out a second time by hand or by a macro: the body has to be there twice (Action_Model::FinishStep and ApplyTo).
+- An inline setter that takes a `const bool&` reads the value after the stores in front of it, with `bool` before them.
+- The order of the zeros in a constructor of an iterator: members with a constructor of their own come first, a store in the body comes last (`LookupMap::Result`).
+- `matched/scratch/game_sr_b/who.py` on the inline version of a file names the copies of container functions; with short ones the order in the exe decides.
+- When a `RegisterClass` makes a second object after the class data (Condition_Effect, Action_Sound), the exe keeps dead stores to the stack that no plain form gave so far.
+- An optimized matched text with `volatile` handle entries does not need it in game/: `ObjectHandle::LookUp` gives the same code. Exception: handles that are local variables (Action_Model::Follow and Fasten); there the exe loads the handle one step later.
+- Numbers given to a log line through an inline function (`GetLow()`) are loaded before an inlined GetText() of the same line; a plain member (`.m_value`) is loaded after it.
+- `used = value; used = Min(used, limit)` gives the dead store and evaluates the limit after the value.
+- cl looks into a small function of the same file: a caller that passes `&local` can need it in another file.
+- A parameter by value in an inlined function, or a difference through an `operator-` that returns an object, gives the dead store of the upper half of a 64-bit number.
+- `NetTime now; now = GetNow();` instead of `NetTime now = GetNow();` settled three functions at once. In others the second one is right.
+- `unsigned i = 0; while (i < count) { ...; ++i; }` instead of `for`: with it cl put GetText() out of line in log lines much further down (ReadPacket).
+- Deleting one statement after the other and looking only at the open difference shows which statement decides it, also far away.
+- `(a - b).GetLow()` against `(unsigned long)(a.m_value - b.m_value)` in the last block decided in which register the 0 of the whole function stands (Conduit::Update).
+- Constants as double or float (`+ 30.0`, `* 3.0`) decide where cvtps2pd stands.
+- A constructor that only calls a member (`MachineName(const char* name) { Set(name); }`): cl takes the address again (`lea`) instead of eax.
+- `PlayerResult() : m_session(0) { m_user.Clear(); m_table = kSkill; }`: clearing a member again that its own constructor has cleared leaves no code but keeps the constant in a register.
+- Two tests with `return false;` / `return true;` give al, one `return a && b;` gives eax.
+- One more function in LiveApi.h breaks NotificationManager (0x00637540) again: new functions of xlive.dll go into LiveSockets.h or another header.
+- Netlib::Logger has no virtual destructor: the second virtual function is Flush.
+- The constructor statement order decides the code even among members of different classes; when a class of its own (TimedChance, FloatRange) is set in between, set its members one by one. Two assignments `m_low = 0.0f; m_high = 0.0f;` match where a constructor call or Set() of the same values does not.
+- A member function that loops over `this` through a reference (`Vec3& way = (Vec3&)offset`) gives other code than the same cast written at each use; a small inline function `AsVector(offset)` is as good as the cast.
+- `*this *= 1.0f / length` and three separate multiplications are not the same: try both forms of Normalize at the place itself, not in GameMath.h.
+- An early `return true` inside of nested ifs, where the end of the function returns the same, moves the saves of registers. Leave it out first, then try it.
+- Two branches with the same `return f(this, m_x, ...)`: if the original has one copy of it, `goto` into the second branch with a local copy of the value matches (Bot_Minion::GetDesire); a helper function does not.
+- A getter that returns a class by value and is passed by reference: the compiler puts the temporary somewhere else in the frame when the address is kept in a pointer (`const Angles* direction = &target->GetOffset().GetAngles();`, Bot_Gust::GetDesire).
+- Arguments that were evaluated before the object of a call: keep them in locals (direction, size, place) in the order right to left.
+- End of FindObject: `both = entry.m_both; a = both >> 32; b = wanted; return a == b ? (void*)(unsigned)both : 0;`. With `a = entry.m_handle` State_Surprise::Update and two functions like it have a dead copy; without the local `b` SkeletonGlue::CastRay (0x00613580) differs, with if/return as well; with m_object as the result FindTeam and GetLeadingTeam differ.
+- `m_threats.end()` kept in a local before the loop is visible in the code (CountTargets).
+- A state file starts with UnregisterClass and ends with Register; Create stands before Register. The map gives Create/Register of one class to the next one.
+- RandomFraction() is a function of the exe (0x004662a0); the inline form is RandomFloat() in RandomFloat.h. FloatRange.h had an inline function with the name of the first.

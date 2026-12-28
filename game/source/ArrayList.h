@@ -34,7 +34,7 @@ public:
         return place;
     }
 
-private:
+protected:
     int      m_count;                                                  // +0x00
     int      m_minCapacity;                                            // +0x04
     Array<T> m_entries;                                                // +0x08

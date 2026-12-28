@@ -55,6 +55,9 @@ public:
     void GetCinfo(hkRigidBodyCinfo& info) const;                       // 0x00ab3270
     void SetMotionType(hkRigidBodyCinfo::MotionType type, hkWorld::Activation activation, int filterUpdate);   // 0x00ab2c00
 
+    // INLINE: 005049e0 ?ApproximateTransformAt@hkRigidBody@@QAEXMAAVhkTransform@@@Z
+    __declspec(noinline) void ApproximateTransformAt(float time, hkTransform& out) { GetMotion().ApproximateTransformAt(time, out); }
+
     // INLINE: 00614fe0 ?SetLinearVelocity@hkRigidBody@@QAEXABVhkVector4@@@Z
     void SetLinearVelocity(const hkVector4& velocity)
     {

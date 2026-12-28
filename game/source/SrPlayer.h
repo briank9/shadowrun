@@ -3,10 +3,14 @@
 #pragma once
 
 #include "AdeptPlayer.h"
+#include "ResourceId.h"
 
 namespace sr
 {
+class Biped;
 class HUDBuy;
+class HUDNavPoint;
+class HUDWindow;
 
 class srPlayer : public Adept::Player
 {
@@ -22,7 +26,7 @@ public:
     virtual void SetAbandoned();                                       // 0x0077de10
     virtual void Vf34();                                               // 0x007842c0
     virtual void Vf35();                                               // 0x007842d0
-    virtual void Vf36();                                               // 0x007842e0
+    virtual bool Vf36();                                               // 0x007842e0
     virtual void Vf37();                                               // 0x00784320
     virtual void CreateCharacter();                                    // 0x00782cd0
     virtual void Vf39();                                               // 0x00784340
@@ -46,7 +50,7 @@ public:
     virtual void OnCharacterAdded();                                   // 0x007866d0
     virtual void Vf4C();                                               // 0x007843b0
     virtual void Vf4D();                                               // 0x007843c0
-    virtual void RequestPurchaseWeapon();                              // 0x0077e7e0
+    virtual void RequestPurchaseWeapon(const ResourceId& model, int unknown, int slot);   // 0x0077e7e0
     virtual void Vf4F();                                               // 0x0077bc90
     virtual void HasWeapon();                                          // 0x0077e870
     virtual void Vf51();                                               // 0x0077cd10
@@ -65,9 +69,21 @@ public:
     void RemoveMagicFromQuickSlots(int magic);                         // 0x0077cec0
     // A tech for the numbers 10 to 19, otherwise a magic.
     void RequestQuickSlot(int slot, int item);                         // 0x0077ce80
+    // Asks the server to give the player a tech or magic or to take it.
+    void RequestTech(int tech, int isGiven, int unknown1, int unknown2);              // 0x0077bec0
+    void RequestMagic(int magic, int isGiven, int unknown1, int unknown2);            // 0x0077bef0
+    // Puts him into the body of another character.
+    void SwitchCharacter(Adept::Receiver* character);                  // 0x0077d7f0
     // -1 when there is none.
     int GetWeaponInHand();                                             // 0x0077e0e0
     int GetOtherWeapon();                                              // 0x0077e180
+
+    // Puts the character of the player there. The last argument is not used.
+    void PlaceCharacter(const Vec3& place, const Angles& angles, int unknown);   // 0x0077cc70
+
+    // The same as GetCharacter, as the class that it has in this game.
+    const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)GetCharacter(); }
+    double GetUnknown200() const { return m_unknown200; }
 
     static ClassData* s_class;                                         // 0x019541c4
 
@@ -80,7 +96,9 @@ protected:
         int m_unknown0C;                                               // +0x0c
     };
 
-    char      m_unknown130[0x208];                                     // +0x130
+    char      m_unknown130[0xd0];                                      // +0x130
+    double    m_unknown200;                                            // +0x200
+    char      m_unknown208[0x130];                                     // +0x208
     QuickSlot m_quickSlots[3];                                         // +0x338
     char      m_unknown368[0x1e0];                                     // +0x368
 };
@@ -105,12 +123,24 @@ public:
     // 0 when there is none.
     HUDBuy* GetBuyScreen();                                            // 0x007c55b0
 
+    // The markers in the world. 0 when there is no such panel.
+    HUDNavPoint* GetNavPoints();                                       // 0x007c5550
+    // The number that the HUD has given to a marker of a script.
+    // INLINE: 00826a60 ?GetNavPointNumber@humanPlayer@sr@@QBEHH@Z
+    int GetNavPointNumber(int index) const { return m_navPointNumbers[index]; }
+    // INLINE: 00826a70 ?SetNavPointNumber@humanPlayer@sr@@QAEXHH@Z
+    void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
+    const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
+
     static ClassData* s_class;                                         // 0x01957a30
 
 private:
-    char m_unknown548[0x135];                                          // +0x548
-    bool m_isWheelAllowed;                                             // +0x67d
-    char m_unknown67E[0xe];                                            // +0x67e
-    int  m_wheelMagic;                                                 // +0x68c
+    char                    m_unknown548[0x6c];                        // +0x548
+    int                     m_navPointNumbers[50];                     // +0x5b4  how many there are is a guess
+    char                    m_unknown67C;                              // +0x67c
+    bool                    m_isWheelAllowed;                          // +0x67d
+    char                    m_unknown67E[0xe];                         // +0x67e
+    int                     m_wheelMagic;                              // +0x68c
+    ObjectHandle<HUDWindow> m_window;                                  // +0x690
 };
 }

@@ -3,6 +3,7 @@
 
 #include "Array.h"
 #include "ClassData.h"
+#include "GameMath.h"
 #include "Node.h"
 #include "ObjectList.h"
 #include "ResourceId.h"
@@ -34,14 +35,14 @@ public:
     virtual void End();
     virtual void Vf17();
     virtual void Update();
-    virtual void Vf19(int unknown1, int unknown2);
+    virtual void OnPlayerMoved(const Vec3& place, const Angles& direction);   // the name is a guess
 
     // INLINE: 0051b7b0 ?IsMain@Cinema@Adept@@QBE_NXZ
     bool IsMain() const { return m_isMain; }
 
     static NodeClassData* s_class;                                     // 0x01279344
 
-private:
+protected:
     SharedWString        m_name;                                       // +0x0c
     Array<ResourceId>    m_objectFiles;                                // +0x10
     ObjectList<Receiver> m_objects;                                    // +0x18

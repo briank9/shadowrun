@@ -65,8 +65,8 @@ bool Cinema::Contains(Receiver* object) { return m_objects.Contains(object); }
 // FUNCTION: 0051b3b0 ?Close@Cinema@Adept@@UAEXXZ
 void Cinema::Close() {}
 
-// FUNCTION: 0051b3c0 ?Vf19@Cinema@Adept@@UAEXHH@Z
-void Cinema::Vf19(int unknown1, int unknown2) {}
+// FUNCTION: 0051b3c0 ?OnPlayerMoved@Cinema@Adept@@UAEXABUVec3@@ABUAngles@@@Z
+void Cinema::OnPlayerMoved(const Vec3& place, const Angles& direction) {}
 
 // Loads a cut scene with the ids of its object files.
 // FUNCTION: 0051b3d0 ?Load@Cinema@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z

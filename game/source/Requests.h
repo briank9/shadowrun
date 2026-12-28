@@ -5,6 +5,8 @@
 #include "WaitingRequests.h"
 #include "ResourceId.h"
 
+class ErrorList;
+
 namespace IO
 {
 LoadRequest* NewLoadRequest();                                         // 0x004be170
@@ -19,8 +21,8 @@ bool ProcessRequests(float seconds);                                   // 0x0047
 // The functions here are in Cachable.cpp.
 // The same as the first one with a second value for the function. Makes a request when it gets none.
 RequestReference NewRequest2(int priority, int (*function)(FinishedRequest*), void* context, void* context2, LoadRequest* request);
-// Loads an object into the cache unless it is there already.
-RequestReference LoadIntoCache(const ResourceId& id);
+// Loads an object into the cache unless it is there already. It does not use the list of errors.
+RequestReference LoadIntoCache(const ResourceId& id, ErrorList* errors);
 // Puts an object from the cache into the reference. When it is not there, a request for its file comes back; with no function
 // nothing is loaded.
 RequestReference GetOrRequest(const ResourceId& id, int priority, void* context, NodeReferenceBase* out, int (*function)(FinishedRequest*));

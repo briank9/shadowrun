@@ -15,6 +15,7 @@ public:
     class Result
     {
     public:
+        Result() { m_map = 0; }
         Result(Map* map, const K& key)
         {
             m_map = map;
@@ -23,6 +24,16 @@ public:
         }
         // That there is a destructor is a guess: without it cl builds Find into the functions that call it.
         ~Result() {}
+        Result& operator=(const Result& other)
+        {
+            Map* map = m_map = other.m_map;
+            if (map)
+            {
+                m_position = other.m_position;
+                m_end = map->end();
+            }
+            return *this;
+        }
         bool IsFound() const { return m_map && m_position != m_map->end(); }
         V& GetValue() const { return m_position->second; }
         // Returns whether the map had the key.
@@ -61,6 +72,8 @@ public:
 
     Result Find(const K& key) { return Result(this, key); }
     void Set(const K& key, const V& value) { (*this)[key] = value; }
+    // The place moves on to the next entry.
+    void Remove(Iterator& position) { position.Erase(); }
     void Remove(const K& key)
     {
         Iterator position(this, key);

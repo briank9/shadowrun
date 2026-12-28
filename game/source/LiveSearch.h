@@ -24,7 +24,7 @@ struct LiveHostQuality
 // What a match says about itself: a number, a text and so on with an id.
 struct LiveProperty
 {
-    enum Type { kNumber = 1, kText = 4 };
+    enum Type { kNumber = 1, kReal = 3, kText = 4 };
 
     struct Text
     {
@@ -37,6 +37,7 @@ struct LiveProperty
         union
         {
             unsigned long    m_number;
+            double           m_real;
             Text             m_text;
             unsigned __int64 m_largeNumber;
         };                                                             // +0x08

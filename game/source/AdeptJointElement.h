@@ -14,6 +14,8 @@ public:
     virtual int  GetNumChildren();                                     // 0x00511520
     virtual int  GetNumSites();                                        // 0x00511530
 
+    // Its place in the world, which for all but the root stands in the list of the root.
+    Matrix4x3* GetPlacement();                                         // 0x00518210
     // The place in the list of joints, 0 for the root.
     int GetIndex() const { return m_index; }
     // INLINE: 006123f0 ?GetBone@JointElement@Adept@@QBEHXZ
@@ -40,6 +42,7 @@ public:
     // INLINE: 00513630 ?SetJointLocalPlacement@RootJointElement@Adept@@QAEXHABUMatrix4x3@@@Z
     void SetJointLocalPlacement(int joint, const Matrix4x3& placement) { m_localPlacements[joint] = placement; }
 
+    const Elemental::Bounds& GetWorldBounds() const { return m_bounds; }
     const Matrix4x3* GetJointLocalPlacements() const { return m_localPlacements; }
     int GetNumJoints() const { return m_numJoints; }
 
