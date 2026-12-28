@@ -1,5 +1,5 @@
 // FUNCTION: 0x0090f600
-// STATUS: 91.4% same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scratch/hard_big7/keep_0090f600_15rows.cpp); `top` is a register copy in the original; `size` should lie at 0x48 before `points`
+// STATUS: 93.9% 1303 of 1304 instructions, 6 wrong rows with stack slots left out; left: the hud load of the selected, normal and disabled arms is hoisted above them (the original loads it in each arm, after the color index); `size` lies behind `points` where the original has it at 0x48 in front of them
 // NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
 // DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
 #include <math.h>
@@ -95,10 +95,11 @@ struct HUD {
     char pad0[0x460];
     WheelPlayerHandle player;
     const Color& GetColor(int);
+
     Sprite* GetItemIcon(int);
     Sprite* GetAbilityIcon(int);
     Sprite* GetEntryIcon(int);
-    __declspec(noalias) void Measure(int, const WString&, Vec2&, float);   // NOTE: noalias steers register use: the original treats this callee as not keeping &size
+    void Measure(int, const WString&, Vec2&, float);
     void DrawText(int, const Vec2&, const WString&, const Color&, int, float);
 };
 struct Binding {
@@ -128,6 +129,7 @@ struct HUDBinding {
     Color normalText, selectedMissing, normalMissing;
     __declspec(noinline) void Rotate(float, float, Vec2&, Angle);
     const Color& Tint(int c) { return hud->GetColor(c); }
+
     void DrawSegment(const Vec2&, Angle, bool, bool, const Binding*);
 };
 
@@ -254,8 +256,8 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
                 Rotate(width / 5.f + offset, 0, pos, angle);
                 pos.x = origin.x + pos.x;
                 pos.y = origin.y + pos.y;
-                hud->Measure(0, label, size, 1);
-                pos.y -= size.y * .5f;
+                Vec2 extent; hud->Measure(0, label, extent, 1);
+                pos.y -= extent.y * .5f;
                 hud->DrawText(0, pos, label, color, pos.x < origin.x ? 1 : 0, 1);
             }
             return;
@@ -280,7 +282,6 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
         pos.x = center.x - ((markerSize.x + margin.x) * ratio.x + size.x) * .5f * drawScale.x;
         double halfHeight = size.y * .5;
         pos.y = center.y - drawScale.y * halfHeight;
-        float top = pos.y;
         if (icon) {
             points[0] = pos;
             points[1].x = drawScale.x * size.x + pos.x;
@@ -291,8 +292,8 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             points[3].y = points[2].y;
             if (active)
             {
-                const Color& t = Tint(activeColor);
-                icon->DrawTinted(points[0], points[1], points[2], points[3], t, hud, active);
+                const Color& t = hud->GetColor(activeColor);
+                icon->DrawTinted(points[0], points[1], points[2], points[3], t, hud, 1);
             }
             else
             {
@@ -356,7 +357,7 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             else
                 pos.x = center.x + (((markerSize.x + margin.x) * ratio.x + size.x) * .5f + textOffset) * drawScale.y;
             if (center.y < origin.y)
-                pos.y = top;
+                pos.y = center.y - drawScale.y * halfHeight;
             else {
                 Vec2 extent;
                 hud->Measure(0, label, extent, 1);
