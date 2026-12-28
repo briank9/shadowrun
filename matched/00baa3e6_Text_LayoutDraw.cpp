@@ -63,9 +63,7 @@ struct Font {
 };
 
 // NAME: XuiFont::DrawText
-// DOES: [UI] Draws a block of menu text in a rectangle: splits it into lines, applies vertical centring, right or
-//       centre alignment, scrolling and a trailing ellipsis, then either batches textured glyph quads (clipped at the
-//       top and bottom edge) or hands a list of glyph runs to the text renderer.
+// DOES: [UI] Draws a block of menu text in a rectangle: splits it into lines, applies vertical centring, right or centre alignment, scrolling and a trailing ellipsis, then either batches textured glyph quads (clipped at the top and bottom edge) or hands a list of glyph runs to the text renderer.
 // FUNCTION: 00baa3e6
 int Font::LayoutDraw(Renderer* r, const wchar_t* text, int count, unsigned flags, int size, const IRect* rc, float scroll)
 {

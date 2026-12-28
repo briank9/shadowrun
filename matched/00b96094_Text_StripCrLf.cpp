@@ -9,7 +9,6 @@ extern "C" unsigned __cdecl wcslen(const wchar_t *);
 extern "C" const wchar_t *__cdecl wcsstr(const wchar_t *, const wchar_t *);
 void *__stdcall Allocate(unsigned); void __stdcall Free(void *);
 struct Lines { void Clear(); void Add(const wchar_t *); };
-// DOES: [Text] Splits a string at every CR LF and adds each line to a list.
 // NOTE: BB() is an empty branch with a barrier; it emits no code and only raises the register priority of e.
 // FUNCTION: 00b96094
 void __stdcall Split(const wchar_t *src, Lines *lines) {

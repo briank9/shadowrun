@@ -2,9 +2,8 @@
 // FILLER: two tests with equal arms, cl joins the arms after it has given out registers. The one on node puts its xor before the test of
 // FILLER: the node count; the one around a.w reads two bytes of the sphere and gives the sphere its register
 // NAME: Frustum::TestSphere
-// DOES: [Render] Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later
+// DOES: [Rendering] Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later group of five needs one passing plane, then a list of four-plane nodes with inside/outside skip links decides.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// group of five needs one passing plane, then a list of four-plane nodes with inside/outside skip links decides.
 extern const float g_zero;      // 0xf1b18c
 struct Sphere {
     float x, y, z, radius;

@@ -3,8 +3,7 @@
 // FILLER: origin the register edi before the list position gets one
 // FUNCTION: 008f4c90
 // NAME: TargetFinder::Collect
-// DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
-// their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
+// DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Vec3::Length has a visible, not inlined body on purpose: a hidden callee makes cl treat the candidate as escaped.
 // NOTE: both arms of the ray test are written out in full; cl merges their ends. The world pointer named in ONE arm and the named flag give

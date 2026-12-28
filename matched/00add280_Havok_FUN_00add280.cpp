@@ -11,7 +11,6 @@ struct hkThreadMemory { char pad0[0x34]; int m_max; char pad1[0x70]; void* m_hea
   static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tls); }
   __forceinline void put(void* p, int row) { if (m_count >= m_max) releaseRow(row, 0); void* h = m_head; m_count++; *(void**)p = h; m_head = p; } };
 struct Node { int m_count; int pad; void* m_items[1]; void releaseAll(); };
-// DOES: [Memory] Gives every stored block back to the thread memory, then frees the node itself.
 // NOTE: J_() emits no code; it only keeps the item index in a register of its own.
 // FUNCTION: 00add280
 void Node::releaseAll() {

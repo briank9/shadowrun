@@ -1,6 +1,5 @@
 // STATUS: MATCH
-// DOES: [Network] Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive
-// and leave requests, drops stopped clients, starts host migration, and passes the oldest client time to the transaction manager.
+// DOES: [Network] Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive and leave requests, drops stopped clients, starts host migration, and passes the oldest client time to the transaction manager.
 // NAME: DyconetConnection::Update (guess)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

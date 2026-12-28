@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Container] Searches a std::set from start to end for the entry with this 64-bit key and returns its value, or -1 when there is none.
+// DOES: [Containers] Searches a std::set from start to end for the entry with this 64-bit key and returns its value, or -1 when there is none.
 // FUNCTION: 007ecc80
 // FLAGS: /O2 /Gy /EHsc /MD
 #define _SECURE_SCL 0

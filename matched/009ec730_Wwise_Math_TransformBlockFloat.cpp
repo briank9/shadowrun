@@ -628,7 +628,4 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
     m_bPrevEOF = bEOF;
     return eResult;
 }
-// DOES: [Audio] One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early
-// DOES: reflection filter and a second delay, sums them to mono, removes DC, feeds two banks of eight comb filters and
-// DOES: the all-pass filters for a left/right echo, and blends it back, using gain, level, width and low-pass values that ramp.
-// DOES: After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished).
+// DOES: [Audio] One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early reflection filter and a second delay, sums them to mono, removes DC, feeds two banks of eight comb filters and the all-pass filters for a left/right echo, and blends it back, using gain, level, width and low-pass values that ramp. After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished).

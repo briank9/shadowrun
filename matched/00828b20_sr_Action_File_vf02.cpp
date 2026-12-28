@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [IO] Saves the settings of the mission script action for files.
+// DOES: [Files] Saves the settings of the mission script action for files.
 // NAME: sr::Action_File::Save
 // Anim::PoseHolder::vf02: base serialize, then (old data version) stream the fields at +0x58 (4) and +0x5c (4).
 struct Stream {

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Render] Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success.
+// DOES: [Rendering] Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success.
 // FILLER: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // FLAGS: /O1 /Oy- /Gy
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);

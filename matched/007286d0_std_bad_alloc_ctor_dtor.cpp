@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Render] Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused.
+// DOES: [Rendering] Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0

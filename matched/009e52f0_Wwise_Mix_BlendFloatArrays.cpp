@@ -157,9 +157,7 @@ struct MonoCombTank {
     void Process(float* pIn, float* pOut, unsigned long uFrames, bool bSkipPrefetch);
 };
 
-// DOES: [Audio] One block of the mono reverb tank: eight parallel feedback combs (the first writes the
-//       output, the other seven add to it), then four allpasses in series (gain 0.7) over the
-//       output. Prefetches the next block of the delay lines unless told to skip it.
+// DOES: [Audio] One block of the mono reverb tank: eight parallel feedback combs (the first writes the output, the other seven add to it), then four allpasses in series (gain 0.7) over the output. Prefetches the next block of the delay lines unless told to skip it.
 // NAME: MonoCombTank::Process
 // FUNCTION: 009e52f0
 void MonoCombTank::Process(float* pIn, float* pOut, unsigned long uFrames, bool bSkipPrefetch) {

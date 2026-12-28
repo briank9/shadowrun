@@ -15,7 +15,6 @@ struct hkArray { Elem* m_data; int m_size; int m_cap;
   __forceinline void swap(hkArray& a) { Raw t; t.d = m_data; t.n = m_size; t.c = m_cap; m_data = a.m_data; m_size = a.m_size; m_cap = a.m_cap; a.m_data = t.d; a.m_size = t.n; a.m_cap = t.c; }
   void reserve(int n);
 };
-// DOES: [Memory] Makes room for at least n elements of 0x34 bytes, default-constructs them and destroys the old ones.
 // FUNCTION: 00b4c200
 void hkArray::reserve(int n) {
     int cap = m_cap & 0x3fffffff;

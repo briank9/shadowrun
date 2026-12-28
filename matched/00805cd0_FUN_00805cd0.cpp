@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Bot] Constructs the anti-magic grenade bot's state with its default range and timer values.
+// DOES: [Bots] Constructs the anti-magic grenade bot's state with its default range and timer values.
 struct Range {
     float a, b, time;
     bool active;

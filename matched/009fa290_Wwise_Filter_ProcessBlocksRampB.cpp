@@ -455,12 +455,7 @@ struct RampStereoFX {
     int ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF);
 };
 
-// DOES: [Audio] One buffer of the reverb effect, stereo in and out, with a ramped dry/wet mix: prefetches
-//       the delay lines, sets the parameter ramps, keeps running into the tail once the input ends,
-//       then in blocks of up to 32 frames: pre-delay, five-tap diffuser and second delay per side,
-//       sum to mono, DC filter, stereo comb/allpass tank, two low-pass filters per side, SSE mix of
-//       dry, early and late sound with stereo width. Returns 0x2d while there is data, 0x11 when the
-//       tail has ended.
+// DOES: [Audio] One buffer of the reverb effect, stereo in and out, with a ramped dry/wet mix: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser and second delay per side, sum to mono, DC filter, stereo comb/allpass tank, two low-pass filters per side, SSE mix of dry, early and late sound with stereo width. Returns 0x2d while there is data, 0x11 when the tail has ended.
 // NAME: RampStereoFX::ExecuteRamped
 // FUNCTION: 009fa290
 int RampStereoFX::ExecuteRamped(RampStereoBuffer* pBuffer, bool bEOF) {

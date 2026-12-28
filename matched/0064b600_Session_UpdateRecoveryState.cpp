@@ -1,6 +1,5 @@
 // STATUS: MATCH
-// DOES: [Network] Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly,
-// grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients.
+// DOES: [Network] Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly, grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients.
 // NAME: DyconetConnection::UpdateRecoveryState (guess)
 // FILLER: a compiled-out log line that only takes the first guard bit of the function's statics
 // The classes are those of game/source (DyconetConnection.h, DyconetClient.h, MessagePipe.h, NetMap.h, NetTime.h, NetLog.h), cut down.

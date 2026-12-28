@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// DOES: [IO] Registers the class sr::Action_File so that objects of it can be created by name.
+// DOES: [Files] Registers the class sr::Action_File so that objects of it can be created by name.
 // NAME: sr::Action_File::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

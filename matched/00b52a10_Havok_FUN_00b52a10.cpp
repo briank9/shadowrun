@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Container] Inserts every key and value of another hkPointerMap into this object's map.
+// DOES: [Containers] Inserts every key and value of another hkPointerMap into this object's map.
 // FUNCTION: 00b52a10
 // FLAGS: /O2 /Gy
 struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };

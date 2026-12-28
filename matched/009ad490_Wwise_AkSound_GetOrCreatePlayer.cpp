@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FUNCTION: 009ad490
-// DOES: CAkRanSeqCntr::GetNextToPlay: picks the next playlist position (sequence or random, per object or global state) and returns that node with a reference.
+// NAME: CAkRanSeqCntr::GetNextToPlay
+// DOES: [Audio] Picks the next playlist position (sequence or random, per object or global state) and returns that node with a reference.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 

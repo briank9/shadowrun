@@ -2,7 +2,7 @@
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkSimpleContactConstraintDataBuildJacobian
-// DOES: Builds the solver jacobians of a contact constraint: one row per contact point (points are joined in pairs), then 2D friction, and 3D friction with a turning part when there is more than one point.
+// DOES: [Physics] Builds the solver jacobians of a contact constraint: one row per contact point (points are joined in pairs), then 2D friction, and 3D friction with a turning part when there is more than one point.
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

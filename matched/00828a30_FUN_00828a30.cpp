@@ -1,5 +1,5 @@
 // STATUS: MATCH (gen_clusters: C02)
-// DOES: [IO] Creates a new mission script action for files.
+// DOES: [Files] Creates a new mission script action for files.
 // NAME: sr::Action_File::Create
 // Factory: allocate 0x60 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).

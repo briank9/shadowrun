@@ -1,6 +1,5 @@
 // STATUS: MATCH
-// DOES: [Magic] Casts the minion summon at a position. When online it steps back from the target toward the caster's position until the navigation
-// data gives a usable spot, then sends the spell with that position and the facing angles; without a usable spot the cast is cancelled.
+// DOES: [Magic] Casts the minion summon at a position. When online it steps back from the target toward the caster's position until the navigation data gives a usable spot, then sends the spell with that position and the facing angles; without a usable spot the cast is cancelled.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
