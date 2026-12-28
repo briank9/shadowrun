@@ -89,6 +89,10 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01279920
 
+    const View& GetFirstView() const { return m_views[0]; }
+    float GetZoom() const { return m_zoom; }
+    int GetUnknown448() const { return m_unknown448; }
+
 private:
     int TestOutside(Snapshot* snapshot);
 

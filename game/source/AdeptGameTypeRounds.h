@@ -122,6 +122,7 @@ protected:
     int       m_unknownC0;                                             // +0xc0
     bool      m_unknownC4;                                             // +0xc4
     bool      m_unknownC5;                                             // +0xc5
+    bool      m_isTeamStateKnown;                                      // +0xc6  sr::srGameType uses it to look at the sizes of the teams once
     int       m_round;                                                 // +0xc8  from 0
     double    m_stateStart;                                            // +0xd0
     double    m_matchStart;                                            // +0xd8

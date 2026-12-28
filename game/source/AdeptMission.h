@@ -40,6 +40,7 @@ public:
     void LoadCinemas();                                                // 0x0051cab0
 
     const ObjectHandle<Cinema>& GetMainCinema() const { return m_mainCinema; }
+    const Array<ObjectHandle<DropZone> >& GetDropZones() const { return m_dropZones; }
     int GetNumDropZones() const { return m_dropZones.GetSize(); }
     // 0 when it is gone.
     DropZone* GetDropZone(int i) const { return m_dropZones[i].LookUp(); }

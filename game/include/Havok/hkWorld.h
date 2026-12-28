@@ -83,6 +83,8 @@ public:
     enum Activation { kDoNotActivate = 0, kActivate = 1 };             // the names are a guess
     hkEntity* AddEntity(hkEntity* entity, Activation activation);      // 0x00aa47b0
     hkBool RemoveEntity(hkEntity* entity);                             // 0x00aa48d0
+    // What the last two arguments say is a guess.
+    void SetCollisionFilter(hkCollisionFilter* filter, hkBool isUpdating, int fullCheck, int includeShapes);             // 0x00aa9fd0
     // Asks the collision filter again about everything near the body.
     void UpdateCollisionFilterOnEntity(hkEntity* entity, int fullCheck, int includeShapes);   // 0x00aa6d70  what the numbers say is a guess
     void UpdateCollisionFilterOnPhantom(hkPhantom* phantom, int fullCheck);   // 0x00aa6b30

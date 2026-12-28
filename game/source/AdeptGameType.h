@@ -17,12 +17,15 @@ namespace Adept
 class FDataAggregate;
 class GameTypeMapReference;
 class Mission;
+class Entity;
 class Player;
 class Team;
 
 // The number of a match. Two zeros without a match in the network.
 struct GameId
 {
+    GameId() : m_unknown00(0), m_unknown08(0) {}
+
     __int64 m_unknown00;                                               // +0x00
     __int64 m_unknown08;                                               // +0x08
 };
@@ -52,11 +55,11 @@ public:
     virtual GameId GetGameId() = 0;
     virtual bool CanRespawn(Player* player);
     virtual bool MayRespawn(Player* player);
-    virtual void Vf1C(int unknown);
+    virtual void RestoreEquipment(Player* player);
     virtual void MarkForRespawn(Player* player);
-    virtual void Vf1E(int unknown);
-    virtual void Vf1F(int unknown1, int unknown2);
-    virtual void Vf20(int unknown1, int unknown2);
+    virtual void UseExtraLife(Player* player);
+    virtual void Vf1F(Player* player, int amount);
+    virtual void Vf20(Player* player, int amount);
     virtual void ApplyNetworkState();
     virtual void CheckMatchWon();
     virtual bool IsMatchOver();
@@ -65,7 +68,7 @@ public:
     virtual void EndMatch(bool unknown);
     virtual void Vf27();
     virtual void Vf28();
-    virtual bool Vf29(int unknown);
+    virtual bool HasToStayDead(Player* player);
     virtual bool CanRespawnInState(bool unknown);
     virtual bool Vf2B();
     virtual void ShowStatistics(bool isShown);
@@ -75,19 +78,19 @@ public:
     virtual int Vf2F();
     virtual float Vf30();
     virtual float Vf31();
-    virtual TeamId Vf32();
-    virtual TeamId Vf33();
+    virtual TeamId GetAttackingTeam();
+    virtual TeamId GetDefendingTeam();
     virtual int GetNumTeams();
     virtual bool Vf35();
-    virtual bool OrderStartWeapons(Player* player);
-    virtual void Vf37(int unknown1, int unknown2);
-    virtual bool Vf38(int unknown);
-    virtual void GiveRaceAbilities(Player* player, int unknown);
+    virtual bool OrderStartWeapons(Entity* character);
+    virtual void GiveModeItem(Player* player, bool isForNextLife);
+    virtual bool IsNotArtifact(const ResourceId& weapon);
+    virtual void GiveRaceAbilities(Entity* character, Player* player);
     virtual bool CanBuy(Player* player);
     virtual const ResourceId& Vf3B();
     virtual void Vf3C(int unknown1, int unknown2, int unknown3);
-    // With 1 it was a thing that was destroyed. The arguments are guesses.
-    virtual void RewardKill(Entity* entity, int unknown) = 0;
+    // isBody: it was a thing that was destroyed.
+    virtual void RewardKill(Entity* character, bool isBody) = 0;
     // The number of a value that the scripts can ask for, for GetValue.
     virtual int FindValue(const SharedWString& name, int& number);
     virtual float GetValue(int number, int unknown);

@@ -1,36 +1,21 @@
-// The order for a weapon that a character shall get. Only what the script actions use; the class Adept::OrderFormWithPlacement lies
-// in front of this one, the first three virtual functions here are its.
+// An order for a weapon that goes into the hands of a character. Only what the game types use of it. The class name is that of the exe.
 #pragma once
 
-#include "GameMath.h"
-#include "ObjectHandle.h"
-#include "ResourceId.h"
+#include "GameMemory.h"
+#include "OrderForm.h"
 
-namespace IO { class Stream; }
-class Node;
+extern void* g_shadowrunHeap;                                          // 0x01942e4c  the name is ours
 
 namespace sr
 {
-class Biped;
-
-class OrderFormWeapon
+class OrderFormWeapon : public Adept::OrderForm
 {
 public:
-    typedef bool (*Callback)(OrderFormWeapon* order, Node* object, void* context);
-
-    OrderFormWeapon(const ResourceId& model, HandlePool pool, IO::Stream* stream, const Matrix4x3* place, void* receipt, void* context,
+    OrderFormWeapon(const ResourceId& model, HandlePool pool, IO::Stream* stream, const Matrix4x3* place, Adept::OrderReceipt* receipt, void* context,
                     Callback callback);                                // 0x00888c50
-    virtual ~OrderFormWeapon();
-    virtual void Cancel();                                             // 0x00bc8590
-    virtual void Submit();                                             // 0x00bc85c0
+    void SetOwner(Adept::Entity* character, unsigned char slot);       // 0x00888c90
+    static bool OnCreated(Adept::OrderForm* order, Node* object, void* context);   // 0x00891e00  hands the weapon to the character
 
-    // Slot 7: any.
-    void SetOwner(Biped* owner, char slot);                            // 0x00888c90
-
-    // Hands the new weapon to the character.
-    static bool GiveWeapon(OrderFormWeapon* order, Node* object, void* context);   // 0x00891e00
-
-private:
-    int m_unknown04[0x1b];                                             // +0x04
+    char m_unknown20[0x50];                                            // +0x20
 };
 }

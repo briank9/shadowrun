@@ -403,6 +403,13 @@
 | `source/NetworkStream.cpp` | 16 (vectors, matrices, texts in messages) | all match |
 | `source/MirroredSession.cpp` | 5 (the own copy of the LIVE session) | all match |
 | `source/GameConnection.cpp` | 66 (the connection of a match; left out: 0x00682830, 0x006851c0, 0x00685a70 and the votes) | all match |
+| `source/SrGameType.cpp` | 141 (class `sr::srGameType`: the rules that all modes share, rounds, money, buying, bots) | all match; left out: see notes, 27 large ones |
+| `source/SrGameTypeRaceData.cpp`, `SrGameTypeSound.cpp` | 10 and 9 (what a mode says about a race; a sound of a mode) | all match |
+| `source/SrGameTypeDeathMatch.cpp`, `SrGameTypeExtraction.cpp`, `SrGameTypeCTF.cpp` | 34, 37 and 39 (the three modes with their artifact) | all match; left out: 0x007634d0, 0x00765180, 0x00768100 (need the HUD), 0x007697e0 (93.3 %) |
+| `source/SrPlayer.cpp` | 109 (class `sr::srPlayer`: persons and bots) | all match; left out: see notes |
+| `source/SrLocalUser.cpp` | 8 (class `sr::SrLocalUser` and the names of the properties at LIVE) | all match |
+| `source/SrMission.cpp`, `SrMissionDeathMatch.cpp`, `SrMissionExtraction.cpp`, `SrMissionCTF.cpp` | 14, 8, 12 and 12 (the maps of the modes) | all match; left out: 0x008b69c0 |
+| `source/SrWorld.cpp` | 21 (class `sr::srWorld`) | all match; left out: 0x008f9bf0, 0x008fa440 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -883,3 +890,13 @@
 - A missing exception frame can come from a small function whose body cl sees: with NetworkTrunkPortAddress::Set only declared, the constructor of LiveAdvertisedGame gets its frame.
 - `verify_copy.sh` and paths: give full paths, it changes to the repo root first; with relative ones it checks the shared game/.
 - New functions go neither into LiveApi.h nor NetMemory.h nor NetList.h (0x00637540 breaks); memory numbers of the network library go into NetMessageMemory.h.
+- `int team = player->GetTeam().m_value; m_x = team;` (a named number between a getter and the member) changes the register that comes next; `new X(this, TeamId(m_team))` does the same for an argument.
+- `SendRoundEnd(reason, winner)` with a TeamId by value, but the switch behind it uses `int team = winner.m_value;` from before the call.
+- `{ TeamId none(0xff); m_x = none; }` loads the number from the stack, `m_x = TeamId(0xff)` over eax.
+- A by-value getter of a member vector (`static inline Vec3 GetPosition(const Matrix4x3&)`) keeps the vector together on the stack; taking x, y and z one by one does not.
+- An array member read through a getter that returns the array (`GetAreas()[2]`) is read again each time; a getter that returns the element is read once and early.
+- `map->Contains(artifact->GetElement()->GetWorldPlace().position, 0.0f)` without a named reference stops cl from keeping the address of the handle in a register.
+- In very long functions cl stops to inline small members near the end: `Vec3::LengthSquared` and `Length` are calls there though the text is the same.
+- `a > b ? 1 : 0` in a bool function gives mov eax,1 / xor eax,eax; `if (!(x <= 0.0))` is not the same as `x > 0.0`.
+- `int lead = a - b; int behind = lead / 2;` instead of `a -= b;`.
+- An index over a small helper (`m_effects[ToIndex(team)]`, returns the number) can move the instructions of a whole switch.

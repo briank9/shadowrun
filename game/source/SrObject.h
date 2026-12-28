@@ -210,8 +210,15 @@ public:
     // INLINE: 00825b50 ?SetUnknown349@Object@sr@@QAEX_N@Z
     void SetUnknown349(bool value) { m_unknown349 = value; }
     void SetUnknown348(bool value) { m_unknown348 = value; }
+    ObjectHandle<Biped>& GetOwnerBiped() { return m_owner; }
+    const ObjectHandle<srPlayer>& GetOwnerPlayer() const { return m_ownerPlayer; }
+    bool HasLastingEffect() const { return m_hasLastingEffect; }
     ObjectModel* GetModel() const { return (ObjectModel*)m_model.Get(); }
+    // The same through a handle of its own type, which gives other code. The players and the modes of the game use these two.
+    ObjectModel* GetObjectModel() const { return ((const ObjectHandle<ObjectModel>&)m_model).Get(); }
     ObjectModel* GetModelByCall() const { return (ObjectModel*)m_model.GetByCall(); }
+
+    ObjectModel* LookUpModel() const { return ((const ObjectHandle<ObjectModel>&)m_model).LookUp(); }
 
     static Adept::EntityClassData* s_class;                            // 0x01959f38
 

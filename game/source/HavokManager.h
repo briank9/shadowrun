@@ -25,6 +25,8 @@ public:
     int QueueRay(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to, unsigned short targetId);   // 0x00585030
     // Gives the number free again. result may be 0.
     int TakeResult(int number, RayResult* result);                     // 0x00585340
+    // Forgets a test that is not needed any more.
+    void CancelRay(int number);                                        // 0x00584e10
 };
 extern HavokManager* g_havokManager;                                   // 0x01279c1c
 

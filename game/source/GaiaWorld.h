@@ -39,7 +39,10 @@ private:
     void BeginAIStep();
     void EndAIStep();
 
+protected:
     ObjectList<Node>          m_unknown198;                            // +0x198
+
+private:
     ObjectList<LocatorObject> m_locators;                              // +0x1a8
 };
 }

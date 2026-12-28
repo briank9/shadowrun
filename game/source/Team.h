@@ -49,6 +49,9 @@ public:
     const TeamId& GetId() const { return m_id; }
     long GetScore() const { return m_score; }
     const Vec4& GetColor() const { return m_color; }
+    void AddWin() { m_score++; }
+    int  GetUnknown58() const { return m_unknown58; }
+    void SetUnknown58(int round) { m_unknown58 = round; }              // the round that it won last
     void ResetScore();
     void SetState(const TeamState& state);
     // The caller deletes it.

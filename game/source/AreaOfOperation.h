@@ -75,6 +75,8 @@ public:
     void Clear();
     void AddBox(const Box& box);                                       // 0x005c4160, in MoverAI.cpp
     Boxes& GetBoxes() { return m_boxes; }
+    // INLINE: 005c16d0 ?GetNumBoxes@AreaOfOperation@gaia@@QBEHXZ
+    int GetNumBoxes() const { return m_boxes.size(); }
     // The name without that of the mission in front.
     // INLINE: 0058c340 ?GetScriptName@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
     const SharedWString& GetScriptName() const { return m_scriptName; }

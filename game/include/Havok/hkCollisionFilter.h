@@ -75,6 +75,12 @@ public:
     hkCollisionFilter() { m_type = kTypeUnknown; }
 
     // The memory functions of all filters.
+    static void* operator new(unsigned int size)
+    {
+        hkReferencedObject* object = (hkReferencedObject*)hkThreadMemory::GetInstance().AllocateChunk(size, kMemoryClass);
+        object->SetMemorySize(size);
+        return object;
+    }
     // INLINE: 006178b0 ??2hkCollisionFilter@@SAPAXIPAX@Z
     static void* operator new(unsigned int, void* place) { return place; }
     // INLINE: 006178c0 ??3hkCollisionFilter@@SAXPAX0@Z
@@ -122,6 +128,8 @@ public:
     // INLINE: 00617cd0 ?Vf02@hkGroupFilter@@UAEHXZ
     virtual int Vf02() { return 0; }
 
+    void EnableCollisionsBetween(int layerA, int layerB);              // 0x00a63510
+    void EnableCollisionsUsingBitfield(unsigned layersA, unsigned layersB);              // 0x00a63570
     // INLINE: 0060e580 ?GetLayer@hkGroupFilter@@SAII@Z
     static unsigned GetLayer(unsigned filterInfo) { return filterInfo & 0x1f; }
     // INLINE: 00612630 ?GetSystemGroup@hkGroupFilter@@SAII@Z

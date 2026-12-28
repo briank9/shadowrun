@@ -26,10 +26,15 @@ public:
     virtual const SharedWString* GetName();
 
     ComponentModel* GetModel() const { return m_model.Get(); }
+    ComponentModel* GetModelByCall() const { return m_model.GetByCall(); }
     const ResourceId& GetModelId() const { return m_modelId; }
     const Vec3& GetPosition() const { return m_position; }
     const Angles& GetAngles() const { return m_angles; }
     const int& GetTeam() const { return m_team; }
+    unsigned __int64 GetNumber() const { return m_unknown40; }
+    int  GetFlags() const { return m_unknown48; }
+    int  GetPlaceKind() const { return m_unknown4C; }
+    bool IsCharacter() const { return m_loadsModelLater; }
 
     static NodeClassData* s_class;                                     // 0x012793f4
 

@@ -592,7 +592,7 @@ void PlayerAchievements::OnRoundEnd()
     if (isEnough)
     {
         bool hasWon = false;
-        TeamId winner = gameType->m_unknown2C8;
+        TeamId winner = gameType->GetRoundWinner();
         if (winner.m_value == m_player->GetTeam().m_value)
             hasWon = true;
         if ((m_player->m_unknown538 - m_healedBefore) / 10 >= Achievements::s_instance->GetGoal(kAchievementHealer)
@@ -608,7 +608,7 @@ void PlayerAchievements::OnRoundEnd()
             {
                 ObjectList<Adept::Player>* others;
                 const TeamId& first = gameType->GetTeam(0)->GetId();
-                TeamId winner = gameType->m_unknown2C8;
+                TeamId winner = gameType->GetRoundWinner();
                 if (first.m_value == winner.m_value)
                     others = &gameType->GetTeam(1)->GetPlayers();
                 else

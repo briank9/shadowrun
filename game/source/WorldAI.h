@@ -52,6 +52,7 @@ public:
     bool IsKnownStrangle(const Havok::Collidable* object);
 
     bool IsPaused() const { return m_isPaused; }
+    void TogglePause() { m_isPaused = !m_isPaused; }
     // INLINE: 0058c390 ?GetCharacters@WorldAI@gaia@@QAEAAV?$ObjectList@VAI@gaia@@@@XZ
     ObjectList<AI>& GetCharacters() { return m_characters; }
     bool HasGrid(int size) const { return m_map->HasGrid(size); }

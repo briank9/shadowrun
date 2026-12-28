@@ -217,20 +217,20 @@ GameType::GameType(ClassData* classData) : Receiver(classData), m_unknown40(0xff
 // FUNCTION: 004e6cd0 ?MayRespawn@GameType@Adept@@UAE_NPAVPlayer@2@@Z
 bool GameType::MayRespawn(Player* player) { return false; }
 
-// FUNCTION: 004e6ce0 ?Vf1C@GameType@Adept@@UAEXH@Z
-void GameType::Vf1C(int unknown) {}
+// FUNCTION: 004e6ce0 ?RestoreEquipment@GameType@Adept@@UAEXPAVPlayer@2@@Z
+void GameType::RestoreEquipment(Player* player) {}
 
 // FUNCTION: 004e6cf0 ?MarkForRespawn@GameType@Adept@@UAEXPAVPlayer@2@@Z
 void GameType::MarkForRespawn(Player* player) {}
 
-// FUNCTION: 004e6d00 ?Vf1E@GameType@Adept@@UAEXH@Z
-void GameType::Vf1E(int unknown) {}
+// FUNCTION: 004e6d00 ?UseExtraLife@GameType@Adept@@UAEXPAVPlayer@2@@Z
+void GameType::UseExtraLife(Player* player) {}
 
-// FUNCTION: 004e6d10 ?Vf1F@GameType@Adept@@UAEXHH@Z
-void GameType::Vf1F(int unknown1, int unknown2) {}
+// FUNCTION: 004e6d10 ?Vf1F@GameType@Adept@@UAEXPAVPlayer@2@H@Z
+void GameType::Vf1F(Player* player, int amount) {}
 
-// FUNCTION: 004e6d20 ?Vf20@GameType@Adept@@UAEXHH@Z
-void GameType::Vf20(int unknown1, int unknown2) {}
+// FUNCTION: 004e6d20 ?Vf20@GameType@Adept@@UAEXPAVPlayer@2@H@Z
+void GameType::Vf20(Player* player, int amount) {}
 
 // FUNCTION: 004e6d30 ?ApplyNetworkState@GameType@Adept@@UAEXXZ
 void GameType::ApplyNetworkState() {}
@@ -247,8 +247,8 @@ void GameType::Vf27() {}
 // FUNCTION: 004e6d90 ?Vf28@GameType@Adept@@UAEXXZ
 void GameType::Vf28() {}
 
-// FUNCTION: 004e6da0 ?Vf29@GameType@Adept@@UAE_NH@Z
-bool GameType::Vf29(int unknown) { return true; }
+// FUNCTION: 004e6da0 ?HasToStayDead@GameType@Adept@@UAE_NPAVPlayer@2@@Z
+bool GameType::HasToStayDead(Player* player) { return true; }
 
 // FUNCTION: 004e6db0 ?CanRespawnInState@GameType@Adept@@UAE_N_N@Z
 bool GameType::CanRespawnInState(bool unknown) { return true; }
@@ -274,26 +274,26 @@ float GameType::Vf30() { return 0.0f; }
 // FUNCTION: 004e6e20 ?Vf31@GameType@Adept@@UAEMXZ
 float GameType::Vf31() { return 0.0f; }
 
-// FUNCTION: 004e6e30 ?Vf32@GameType@Adept@@UAE?AUTeamId@@XZ
-TeamId GameType::Vf32() { return TeamId(0xff); }
+// FUNCTION: 004e6e30 ?GetAttackingTeam@GameType@Adept@@UAE?AUTeamId@@XZ
+TeamId GameType::GetAttackingTeam() { return TeamId(0xff); }
 
-// FUNCTION: 004e6e50 ?Vf33@GameType@Adept@@UAE?AUTeamId@@XZ
-TeamId GameType::Vf33() { return TeamId(0xff); }
+// FUNCTION: 004e6e50 ?GetDefendingTeam@GameType@Adept@@UAE?AUTeamId@@XZ
+TeamId GameType::GetDefendingTeam() { return TeamId(0xff); }
 
 // FUNCTION: 004e6e70 ?Vf35@GameType@Adept@@UAE_NXZ
 bool GameType::Vf35() { return true; }
 
-// FUNCTION: 004e6e80 ?OrderStartWeapons@GameType@Adept@@UAE_NPAVPlayer@2@@Z
-bool GameType::OrderStartWeapons(Player* player) { return false; }
+// FUNCTION: 004e6e80 ?OrderStartWeapons@GameType@Adept@@UAE_NPAVEntity@2@@Z
+bool GameType::OrderStartWeapons(Entity* character) { return false; }
 
-// FUNCTION: 004e6e90 ?Vf37@GameType@Adept@@UAEXHH@Z
-void GameType::Vf37(int unknown1, int unknown2) {}
+// FUNCTION: 004e6e90 ?GiveModeItem@GameType@Adept@@UAEXPAVPlayer@2@_N@Z
+void GameType::GiveModeItem(Player* player, bool isForNextLife) {}
 
-// FUNCTION: 004e6ea0 ?Vf38@GameType@Adept@@UAE_NH@Z
-bool GameType::Vf38(int unknown) { return true; }
+// FUNCTION: 004e6ea0 ?IsNotArtifact@GameType@Adept@@UAE_NABUResourceId@@@Z
+bool GameType::IsNotArtifact(const ResourceId& weapon) { return true; }
 
-// FUNCTION: 004e6eb0 ?GiveRaceAbilities@GameType@Adept@@UAEXPAVPlayer@2@H@Z
-void GameType::GiveRaceAbilities(Player* player, int unknown) {}
+// FUNCTION: 004e6eb0 ?GiveRaceAbilities@GameType@Adept@@UAEXPAVEntity@2@PAVPlayer@2@@Z
+void GameType::GiveRaceAbilities(Entity* character, Player* player) {}
 
 // FUNCTION: 004e6ec0 ?CanBuy@GameType@Adept@@UAE_NPAVPlayer@2@@Z
 bool GameType::CanBuy(Player* player) { return true; }

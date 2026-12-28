@@ -113,19 +113,19 @@ void Action_Player::FinishStep()
                 switch (m_kind)
                 {
                 case kAddTech:
-                    player->RequestTech(m_tech, 1, 0, -1);
+                    player->RequestTechChange(m_tech, 1, 0, -1);
                     break;
                 case kRemoveTech:
-                    player->RequestTech(m_tech, 0, 0, -1);
+                    player->RequestTechChange(m_tech, 0, 0, -1);
                     break;
                 case kAddMagic:
-                    player->RequestMagic(m_magic, 1, 0, -1);
+                    player->RequestMagicChange(m_magic, 1, 0, -1);
                     break;
                 case kRemoveMagic:
-                    player->RequestMagic(m_magic, 0, 0, -1);
+                    player->RequestMagicChange(m_magic, 0, 0, -1);
                     break;
                 case kSwitchCharacter:
-                    player->SwitchCharacter(m_character.GetObjectOfKind(GetOwner().Get(), gaia::kValueObject));
+                    player->SwitchCharacter((Biped*)m_character.GetObjectOfKind(GetOwner().Get(), gaia::kValueObject));
                     break;
                 case kToggleSetting18:
                     if (profile)
@@ -197,7 +197,7 @@ void Action_Player::FinishStep()
                         if (!biped->HasWeaponOfType(m_weapon))
                         {
                             OrderFormWeapon* order = new OrderFormWeapon(m_weapon, (HandlePool)1, 0, 0, 0, biped,
-                                                                         OrderFormWeapon::GiveWeapon);
+                                                                         OrderFormWeapon::OnCreated);
                             order->SetOwner(biped, 7);
                             order->Submit();
                         }
@@ -207,7 +207,7 @@ void Action_Player::FinishStep()
                         char slot = biped->FindWeaponByType(m_weapon);
                         if (slot != 7)
                         {
-                            Weapon* weapon = biped->GetWeaponSlot(slot)->Get();
+                            Weapon* weapon = biped->GetWeaponSlot(slot)->m_weapon.Get();
                             if (weapon)
                             {
                                 biped->DropWeaponInSlot(slot);

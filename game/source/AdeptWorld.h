@@ -92,7 +92,10 @@ protected:
 
     ObjectList<Entity>        m_unknown88;                             // +0x88
     ObjectHandle<Cell>        m_secondCell;                            // +0x98  the second cell that Load reads
+public:
     ObjectHandle<Cell>        m_mainCell;                              // +0x9c  the objects of the level are put into this one
+
+protected:
     ResourceId                m_unknownA0;                             // +0xa0
     ObjectList<Entity>        m_objects;                               // +0xa8
     ObjectHandle<Entity>      m_unknownB8;                             // +0xb8

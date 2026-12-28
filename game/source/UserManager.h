@@ -64,6 +64,16 @@ private:
     }
 
 public:
+    const LocalUserIndex& GetSelectedUser() const { return m_selectedUser; }
+    // The number of users at LIVE when none is chosen, otherwise whether the chosen one is there.
+    int GetNumOnline() const
+    {
+        if (m_selectedUser.IsNobody())
+            return m_numOnline;
+        return IsSelectedOnline(m_selectedUser);
+    }
+    bool IsSelectedOnline(LocalUserIndex user) const { return IsOnline(user); }
+
     static UserManager* s_instance;                                    // 0x01279fd8
 
     bool             m_isSignInChanged;                                // +0x000

@@ -71,6 +71,8 @@ public:
     // INLINE: 004eaf50 ?GetNumber@Player@Adept@@QBEABHXZ
     const int& GetNumber() const { return m_unknown100; }
 
+    const ArrayList<ObjectHandle<Node> >& GetCameras() const { return m_cameras; }
+
     // The character that he plays.
     const ObjectHandle<Entity>& GetCharacter() const { return m_character; }
     const TeamId& GetTeam() const { return m_team; }
@@ -82,7 +84,7 @@ public:
 
     static NodeClassData* s_class;                                     // 0x012792cc
 
-private:
+protected:
     PlayerIdentifier                    m_id;                          // +0x10
     Netlib::UserIdentifier              m_user;                        // +0x60
     Netlib::DyconetConnectionIdentifier m_connection;                  // +0xb0

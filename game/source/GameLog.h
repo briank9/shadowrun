@@ -37,6 +37,7 @@ public:
         WriteGameLog(this, format, a, b, c, d, e, f);
     }
     template <class A, class B, class C, class D> void Print(const char* format, A a, B b, C c, D d) { WriteGameLog(this, format, a, b, c, d); }
+    template <class A, class B, class C, class D, class E> void Print(const char* format, A a, B b, C c, D d, E e) { WriteGameLog(this, format, a, b, c, d, e); }
 
 private:
     GameLogCategory* m_category;                                       // +0x00

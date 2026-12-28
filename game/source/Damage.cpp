@@ -659,7 +659,7 @@ bool Damage::ApplyToObject(Object* attacker, Havok::Collidable* target, int mode
         {
             srPlayer* player = ((Biped*)target)->GetPlayer().Get();
             if (player && attackingBiped)
-                player->MarkAsSeen(attackingBiped);
+                player->MarkSeen(attackingBiped);
         }
         float unseenFactor = 1.0f;
         if (!seesAttacker)

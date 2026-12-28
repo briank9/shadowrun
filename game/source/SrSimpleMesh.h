@@ -33,6 +33,7 @@ public:
     virtual void RemoveFromMap();                                      // 0x008ea1f0
     virtual void MoveTo(const Matrix4x3& place, int kind);             // 0x008ea2d0
 
+    void SetNumber(__int64 number) { m_number = number; }
     float GetUnknown54() const;                                        // 0x008ea740  a number of the settings
 
     static Adept::ComponentClassData* s_class;                         // 0x0195a0e4

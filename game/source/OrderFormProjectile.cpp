@@ -153,7 +153,7 @@ bool Projectile::PlaceProjectile(Adept::OrderForm* form, Node* object, void* con
     {
         Biped* shooter = (Biped*)order->m_shooter.Get();
         Matrix4x3 transform;
-        shooter->GetThrowTransform(transform);
+        shooter->GetEyeTransform(&transform);
         AnglesOfMatrix angles;
         angles.SetFromMatrix(transform);
         Vec3 position = shooter->GetThrowPosition();

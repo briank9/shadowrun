@@ -25,7 +25,8 @@ public:
     virtual void InsertEntity(Entity* entity);                         // 0x004f8120  the counterpart of RemoveEntity; the name is a guess
     virtual void RemoveEntity(Entity* entity);
     virtual void SetState(int state);
-    virtual void Vf26(); virtual void Vf27(); virtual void Vf28(); virtual void Vf29();
+    virtual void AddViewPoint(const void* viewPoint);                  // 0x004d0c00  an sr::ViewPoint; the name is ours
+    virtual void Vf27(); virtual void Vf28(); virtual void Vf29();
     virtual void Vf2A();
     // 0 when the place is in none.
     virtual Cell* FindCell(Elemental::Element* element, int unknown);

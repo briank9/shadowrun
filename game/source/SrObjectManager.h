@@ -3,6 +3,7 @@
 
 #include "AdeptEntityManager.h"
 #include "ObjectList.h"
+#include "ResourceId.h"
 #include "SrWorldUpdates.h"
 #include <list>
 #include <vector>
@@ -11,6 +12,7 @@ namespace sr
 {
 class Object;
 class Projectile;
+class srPlayer;
 class Weapon;
 
 class ObjectManager : public Adept::EntityManager
@@ -51,6 +53,35 @@ public:
     void DeletePoolObjects(int pool);                                  // 0x0071e7a0
     void DeleteTrackedObjects();                                       // 0x007234d0
 
+    // Whether this machine is the server.
+    bool DecidesTeams() const { return m_decidesTeams; }
+
+    // These ask the server for something that costs money.
+    void RequestWeapon(srPlayer* player, const ResourceId& weapon, unsigned char slot, int unknown);   // 0x00721300
+    void RequestAmmo(srPlayer* player, int unknown1, int unknown2);    // 0x007214e0
+    void RequestGift(srPlayer* player, int unknown1, int unknown2);    // 0x00721850
+    // Puts a tech, a magic or a thing to throw on a button; -1 stands for none.
+    void RequestQuickSlot(srPlayer* player, int slot, int tech, int magic, int item);      // 0x00721990
+    void SendQuickSlot(srPlayer* player, int slot, int tech, int magic, int item);         // 0x00721b20  to all machines
+    void RequestTechChange(srPlayer* player, int tech, int isAdded, int unknown, int slot);    // 0x00721cc0
+    void RequestMagicChange(srPlayer* player, int magic, int isAdded, int unknown, int slot);  // 0x00721eb0
+
+    // Shows an effect on all other machines.
+    void SendEffect(ResourceId effect, const Matrix4x3* transform); // 0x00722ce0
+    void Unknown724AF0();                                              // 0x00724af0  for a new match
+    // The server gives a player a magic or a tech without asking.
+    void AddMagic(srPlayer* player, int magic, int isAdded, int slot); // 0x00726570
+    void AddTech(srPlayer* player, int tech, int isAdded, int slot);   // 0x00726620
+    // Whether something still has to happen before a round can be decided.
+    bool IsAnyFlagSet();                                               // 0x00723650
+
+    // The thing that the modes are about, 0 when there is none.
+    const ObjectHandle<Weapon>& GetArtifact() const { return m_artifact; }
+    void ForgetArtifact() { m_artifact = 0; }
+    ObjectList<Weapon>& GetWeapons() { return m_weapons; }
+    // The characters, with some other objects.
+    ObjectList<Object>& GetTrackedObjects() { return m_tracked; }
+
 private:
     // Objects of which a team may have only so many.
     struct LimitedObjects
@@ -63,7 +94,7 @@ private:
     };
     ObjectList<Weapon>      m_weapons;                                 // +0x138
     ObjectList<Projectile>  m_projectiles;                             // +0x148  not all of them
-    unsigned                m_unknown158;                              // +0x158  the handle of a weapon with a mark at +0x428
+    ObjectHandle<Weapon>    m_artifact;                                // +0x158  a weapon with a mark at +0x428
     std::vector<LimitedObjects*, HeapAllocator<LimitedObjects*> > m_limits;               // +0x15c
     int                     m_unknown16C;                              // +0x16c
     bool                    m_unknown170;                              // +0x170
@@ -73,4 +104,6 @@ private:
     WorldUpdateHistory*     m_history;                                 // +0x19c
     LockedUpdates           m_updates;                                 // +0x1a0
 };
+
+inline ObjectManager* GetObjectManager() { return (ObjectManager*)g_entityManager; }
 }

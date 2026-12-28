@@ -275,7 +275,7 @@ void ObjectManager::Vf20() {}
 void ObjectManager::Vf04() { m_unknown170 = true; }
 
 // FUNCTION: 007248b0 ??0ObjectManager@sr@@QAE@_N@Z
-ObjectManager::ObjectManager(bool usesThreads) : Adept::EntityManager(usesThreads), m_unknown158(0)
+ObjectManager::ObjectManager(bool usesThreads) : Adept::EntityManager(usesThreads), m_artifact(0)
 {
     m_unknown170 = false;
     m_unknown178 = 0.0;

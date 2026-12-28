@@ -170,7 +170,7 @@ void Action_Model::Teleport(Adept::Entity* entity)
             Matrix4x3 matrix2;
             AnglesOfMatrix angles;
             angles.SetFromMatrix(m_place.GetTransform(matrix2, GetOwner().Get()));
-            player->PlaceCharacter(place, angles, 1);
+            player->SetPose(place, angles, 1);
             Adept::Cinema* cinema = g_mission->GetMainCinema().Get();
             if (cinema)
                 cinema->OnPlayerMoved(place, angles);

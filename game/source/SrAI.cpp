@@ -310,7 +310,7 @@ double srAI::Vf49()
     srPlayer* player = m_player.LookUp();
     if (!player)
         return 0.0;
-    return player->GetUnknown200();
+    return player->m_lifeStart;
 }
 
 // Passes a yes or no question on to the linked player; no without one.

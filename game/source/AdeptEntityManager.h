@@ -173,6 +173,7 @@ public:
 
     // INLINE: 004eaf60 ?GetPlayers@EntityManager@Adept@@QAEAAV?$ObjectList@VPlayer@Adept@@@@XZ
     ObjectList<Player>& GetPlayers() { return m_players; }
+    ObjectList<Player>& GetSetAsidePlayers() { return m_setAsidePlayers; }
     DeleteList& GetDeleteList() { return m_deleteList; }
     int GetNumToDelete()
     {
