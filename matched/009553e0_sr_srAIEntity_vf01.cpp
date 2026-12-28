@@ -1,7 +1,9 @@
-// STATUS: 85.3% Left: the compiler aligns the inner climb/leftmost loops instead of the two tree-loop tops; b1e9's true block is not out of line (orig: zero in edi, true block inside the alternate-slot Resolve; the && form gives fewer wrong rows, 8052 B), alternate slot not kept in edi, NodeList -1 in ebx stored after count, register order in the first block. scratch hard_1738_w6.cpp (Byte cur + Slot ctor, FlagBit(2), && form) has the fewest wrong rows (130) but is 8048 B
+// STATUS: 85.4% Left: the compiler aligns the climb loop of the first tree instead of the top of that tree loop; scratch registers from row 48 on (a local for the byte 0x9ca and for the limit 0xd94 makes rows 0-246 exact, but then obj is not spilled in the second tree loop); b1e9's true block is not out of line, alternate slot not kept in edi, NodeList -1 in ebx set late. Drafts: scratch d27l_keep/009553e0_exact_start.cpp and 009553e0_fewest_rows.cpp
 // DOES: [AI] Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position.
 #define _SECURE_SCL 0
+#define _HAS_ITERATOR_DEBUGGING 0
 #include <vector>
+#include <map>
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -77,30 +79,15 @@ struct __declspec(align(16)) Matrix {
     void CopyFrom(const Matrix&);
 };
 
-struct Node {
-    Node *left, *parent, *right;
-    int index;
-    Handle id;
-    Byte color, nil;
-};
+// An iterator that knows its map, as in game/source/LookupMap.h: the place and the end of the map at that time.
+typedef std::map<int, Handle> HandleMap;
 struct Cursor {
-    void* tree;
-    Node *cur, *end;
-    static Node* Leftmost(Node* n) {
-        while (!n->left->nil) n = n->left;
-        return n;
-    }
-    void Next() {
-        if (!cur->nil) {
-            if (!cur->right->nil) cur = Leftmost(cur->right);
-            else {
-                Node* p;
-                while (!(p = cur->parent)->nil && cur == p->right)
-                    cur = p;
-                cur = p;
-            }
-        }
-    }
+    HandleMap* tree;
+    HandleMap::iterator cur, end;
+    Cursor() {}
+    Cursor(HandleMap* m) : tree(m) { cur = m->begin(); end = m->end(); }
+    bool IsAtEnd() const { return cur == end; }
+    void Next() { ++cur; }
 };
 struct NodeList {
     int alloc;
@@ -115,7 +102,7 @@ struct Entry {
     int value, count;
     float distance;
     Entry(Handle id, int v, int n, float d) { item = id; other.value = 0; value = v; count = n; distance = d; }
-    Entry(Handle id, float d) : other(id), distance(d) { item.value = 0; }
+    Entry(Handle id, float d) : other(id) { item.value = 0; distance = d; }
     Entry& operator=(const Entry& r) {
         item = r.item; other = r.other; value = r.value; count = r.count; distance = r.distance;
         return *this;
@@ -220,15 +207,7 @@ struct Obj {
         return bits.f;
     }
 };
-__declspec(noinline) Cursor Obj::SecondTree() {
-    Cursor c;
-    c.cur = 0;
-    c.end = 0;
-    c.tree = this;
-    c.cur = At<Node*>(4)->left;
-    c.end = At<Node*>(4);
-    return c;
-}
+__declspec(noinline) Cursor Obj::SecondTree() { return Cursor((HandleMap*)this); }
 struct SettingsI {
     virtual void d0();
     virtual void d1();
@@ -514,16 +493,16 @@ void srAIEntity::vf01()
 
     // The first tree uses slot numbers 10 through 19.
     Cursor first = obj->At<Obj>(0x8b0).FirstTree();
-    for (; first.cur != first.end; first.Next()) {
-        Obj* entry = first.cur->id.Get();
+    for (; !first.IsAtEnd(); first.Next()) {
+        Obj* entry = first.cur->second.Get();
         slots[entry->Kind() - 10] = entry->At<Handle>(0x1c).Resolve();
         slotFlags[entry->Kind() - 10] = entry->At<Byte>(0x2c);
     }
 
     // The second tree indexes the nine class, status and amount entries.
     Cursor second = obj->At<Obj>(0x8ec).SecondTree();
-    for (; second.cur != second.end; second.Next()) {
-        Obj* entry = second.cur->id.Get();
+    for (; !second.IsAtEnd(); second.Next()) {
+        Obj* entry = second.cur->second.Get();
         if (entry->Kind() == 0) {
             NodeList list;
             if (entry->Call<int>(0xd4, &list)) b3fd = true;
