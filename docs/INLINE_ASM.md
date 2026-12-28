@@ -7,9 +7,9 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Wwise float to int rounding (`RoundSub`) | 14 listed below, plus 7 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
-| Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
+| Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
 
-Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
+Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
 
 ## Havok timer
 
@@ -179,3 +179,39 @@ static __forceinline int RoundSub(float r)
 | 00a11240 | `Wwise_FUN_00a11240` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
 
 Also allowed since 2026-12-27, not finished yet: 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). The same goes for 00a0f320, 00a0f640 and 00a0f9b0. Each one moves into the table above when it matches. All of them stay in the hard queue, in case somebody finds a form in pure C++.
+
+## Fast square root
+
+The game estimates some square roots by shifting the bits of the float. About 75 plain C++ forms were tried in the two functions below, and none matches. The assembly helper matches both at once, found by Bryman360 (PR #2777). The original probably used assembly too: with this helper the compiler also writes the 22-byte copy that stands in the exe at 007aa870, 00888450 and 00bc8950. This is not proof, because those three copies also match in plain C++; they stay plain C++ and count normally.
+
+```cpp
+#ifdef PLAIN_CPP // the same estimate in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+__forceinline float FastSqrt(float f)
+{
+    union { float value; int bits; } u;
+    u.value = f;
+    u.bits = (u.bits >> 1) + 0x1fc00000;
+    return u.value;
+}
+#else
+__forceinline float FastSqrt(float f)
+{
+    float r;
+    // INLINE ASM: fast square root
+    __asm {
+        mov eax, f
+        sar eax, 1
+        add eax, 1FC00000h
+        mov r, eax
+    }
+    return r;
+}
+#endif
+```
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 007ad6c0 | `Math_ComputeAngleFromVector` | 175 | [Movement] Returns the length of the movement vector after each part is divided by its limit, by a fast square root estimate, divided by one more parameter |
+| 00889d20 | `Geom_ComputeEllipsePoint` | 1,128 | [Combat] Applies weapon spread to an aim direction: picks a random point inside the ellipse given by the minimum and maximum spread and turns the direction by it |
+
+The rule in `asmrule.py` names these two addresses. The same helper in any other function still scores 0, until the maintainer allows it there. Compiled with `/DPLAIN_CPP`, both files are plain C++.

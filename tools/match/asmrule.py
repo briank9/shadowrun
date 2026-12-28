@@ -1,7 +1,7 @@
 """asmrule.py - the one place that decides about inline assembly in matched files (used by progress.py and verify_branch.py).
 
-Inline assembly is not decompilation: a file that uses it never counts as matched. The only exceptions are three small pieces
-of the Havok and Wwise libraries whose own source is inline assembly. They have to look exactly like this.
+Inline assembly is not decompilation: a file that uses it never counts as matched. The only exceptions are four small pieces
+whose original source is (or very probably is) inline assembly. They have to look exactly like this.
 
 The timer (any variable name):
 
@@ -39,7 +39,23 @@ The float to int rounding of Wwise (the audio library; any function name; nothin
         return i;
     }
 
-Put the plain C++ version of docs/INLINE_ASM.md (`#ifdef PLAIN_CPP`) in front of it, so that builds that need not match have no assembly.
+The fast square root of the game (only in the functions of FASTSQRT_ALLOWED below, decided by the maintainer on 2026-12-27; any function
+name; nothing else in the function):
+
+    __forceinline float FastSqrt(float f)
+    {
+        float r;
+        // INLINE ASM: fast square root
+        __asm {
+            mov eax, f
+            sar eax, 1
+            add eax, 1FC00000h
+            mov r, eax
+        }
+        return r;
+    }
+
+For the Wwise rounding and the fast square root: put the plain C++ version of docs/INLINE_ASM.md (`#ifdef PLAIN_CPP`) in front of it, so that builds that need not match have no assembly.
 
 Files with nothing but these blocks are scored normally, but listed separately in docs/havok_timer_matches.tsv. They stay
 out of the main number. docs/INLINE_ASM.md explains every use.
@@ -55,8 +71,17 @@ ROUNDING = re.compile(r'\(\s*(?:float|hkReal)\s+r\s*\)\s*\{\s*int\s+i\s*;\s*//[ 
 WWISE = re.compile(r'\(\s*float\s+r\s*\)\s*\{\s*int\s+i\s*;\s*//[ \t]*INLINE ASM: Wwise rounding[ \t]*\r?\n'
                    r'\s*__asm\s*\{\s*fld\s+r\s+fsub\s+g_fHalf\s+fistp\s+i\s*\}\s*return\s+i\s*;\s*\}')
 
+FASTSQRT = re.compile(r'\(\s*float\s+f\s*\)\s*\{\s*float\s+r\s*;\s*//[ \t]*INLINE ASM: fast square root[ \t]*\r?\n'
+                      r'\s*__asm\s*\{\s*mov\s+eax\s*,\s*f\s+sar\s+eax\s*,\s*1\s+add\s+eax\s*,\s*1FC00000h\s+mov\s+r\s*,\s*eax\s*\}\s*return\s+r\s*;\s*\}')
+FASTSQRT_ALLOWED = {'00889d20', '007ad6c0'}
+FUNCTION = re.compile(r'^\s*//\s*FUNCTION:\s*(?:0x)?([0-9a-fA-F]{8})', re.M)
+
 def kind(text):
-    """'' = no inline assembly, 'timer' = only the marked Havok timer, Havok rounding or Wwise rounding, 'asm' = anything else"""
+    """'' = no inline assembly, 'timer' = only the marked and allowed pieces above, 'asm' = anything else"""
     if not ASM.search(text):
         return ''
-    return 'asm' if ASM.search(WWISE.sub('', ROUNDING.sub('', TIMER.sub('', text)))) else 'timer'
+    rest = WWISE.sub('', ROUNDING.sub('', TIMER.sub('', text)))
+    functions = {a.lower() for a in FUNCTION.findall(text)}
+    if functions and functions <= FASTSQRT_ALLOWED:
+        rest = FASTSQRT.sub('', rest)
+    return 'asm' if ASM.search(rest) else 'timer'
