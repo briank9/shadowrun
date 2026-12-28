@@ -1,4 +1,4 @@
-// STATUS: 98.6% Startup, frame loop and shutdown. Left: stack slots only: the camera state handle needs a slot apart from cmd, and a 12-byte local without code widens the slot of the handle scratch. The original unwind table has an empty state before networkManager and none for box, so FloatBox is not the real form
+// STATUS: 98.6% Startup, frame loop and shutdown. Left: stack slots only: the camera state handle needs a slot apart from cmd; with that all other slots follow. The original unwind table has an empty state before networkManager and none for box, so FloatBox is not the real form
 // DOES: [Engine] Runs the whole game: reads the command line and config, starts all systems and threads, creates the window, cameras and game object, runs the frame loop, then shuts everything down in reverse order.
 // NAME: Game_Run
 #include <math.h>
