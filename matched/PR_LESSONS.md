@@ -4,6 +4,118 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2782: Logs and lessons: 4 near-misses (no gains)
+
+- **00a014d0 / 009fa290 (cl 13.10): reload order after the unrolled ring copy is set by surrounding context, not by the Process source.**
+  - The same inlined DelayLine source reloads i first in some copies and uBlock first in others. The original has copy 3 reloading uBlock first; ours has copy 2.
+  - None of these moved it: declaration order, loop forms, compare direction, or parameter order (all 51 permutations of the tank helpers).
+- **009fa290: register allocation is fragile.** A named alias of `n`, `const&` parameters in the helpers, or hoisting one float each turns 3 wrong pairs into 300 or more wrong rows.
+- **cl 13.10:**
+  - 1 to 35 unused `int` locals change nothing.
+  - `uBlock > i` against `i < uBlock` changes the loop shape, so cl 13.10 does not normalise compare direction in loop tests.
+- **009e99e0:** a per-element accumulate helper flips the `mulss` operand pair in every comb loop, but the `[ecx+ebx+4]` address-sum order does not move.
+- **00b09ac0:** stock Havok helper bodies, tried one at a time, each cost 12–46 rows. Used local constants get the same numbering wherever they are declared.
+
+## PR 2776: 00bf3cb0 99.6% + 0096ba50 lessons
+
+- **00bf3cb0:** in `mul3clobberW`, the access form on the left-hand side sets the operand order of the `add3clobberW` that follows it. Writing `(*this)(0) *= a(0); (*this)(1) *= a(1); z *= a.z;` fixed `angB.z` in two inlined applyImpulse copies. The right-hand form makes no difference.
+- **00bf3cb0:** swapping in the stock Havok 4.x helper bodies, which won on 00b44e90, did not carry over here; each one scored lower. A `const hkReal&` scalar parameter makes mul4, setMul4 and applyImpulse 2–14 B too long, so by value is right in this function.
+- **00bf3cb0:** separate inlined copies of the same helper come out in different orders in the original. A separate helper for just one call site never fixes only that site.
+- **0096ba50:** swapping one factor's accessor at a time over all 108 factors (972 variants) gave nothing; the current mix is a local optimum. Adding 1 to 128 dummy constants never flipped a pair, so symbol numbering is not the cause. What is left is which element of a row stays in a register and which is reloaded.
+
+## PR 2775: Logs and lessons: 4 near-misses (no gains)
+
+- **A visible callee body only helps when the leftover rows depend on what the call might write.**
+  - 006e5730: the only call after the rows that differ is a virtual one.
+  - 00c09dc0: the only call is `_CIsqrt`.
+  - 004c4340: the function makes no calls.
+  - 005e5ca0: noinline bodies for Dispatch and ApplyCommand gave byte-identical output.
+- **005e5ca0:** a fresh `int idx` local in loop 2, instead of the shared `index`, fixes a `[ebx+ecx+4]` operand order in loop 3. That brings it to 26 rows, but the score is the same 98.2%.
+- **005e5ca0:** to get the original's tables-pointer reload in the zone check, use a member call with a `short` row parameter. That parameter adds a `movsx` and shifts the loop padding.
+- **004c4340:** the first-group product order doesn't depend on symbol numbers. Adding 1 to 128 named locals anywhere leaves those rows unchanged and only breaks the second group.
+- **004c4340:** `const Quat&` instead of a copy makes it 16 B longer, so the b copies are real copies.
+- **00c09dc0:** named references to the inverse masses or the velocities add 6–8 wrong rows.
+
+## PR 2771: 004f8da0 97.4% + logs for 0075cf20 and 0054d0f0
+
+- **004f8da0:** in a loop with no calls before `continue`, `const Vec& direction = ray->direction` lets cl hoist the loop-invariant loads into the preheader and spill them. That puts direction first in the y and z products of the first dot, as in the original. The trade-off is that the hoisted stores now come after the origin copy in the prologue, so wrong rows go from 8 to 15 even though bytes go up.
+- **0054d0f0:** giving the opaque callee 0054b280 its real body as `noinline` changes nothing when values must stay spilled across the call. cl still reloads reference-parameter members from memory after the call, even when the callee is known, so the local `Vec3` copy is needed.
+- **0075cf20, `Award(vf32(), ...)`:** the nested call is the original's evaluation order. It loads the vptr once and fixes two edx/eax swaps. But cl puts the vptr temp in edi, which makes ebp a saved register; the two Award tails then merge and the function ends up 17 B short. None of these changed that register colouring: naming the object, `__forceinline` helpers, a base-class split, RTM, `register`, declaration order.
+
+## PR 2769: 004ffb60 Geom_FindPlaneCrossingHit MATCH + 0065c120 lessons
+
+- **004ffb60, a visible callee lets cl hoist the loads itself.** The original reads `a.x … b.z` in the loop, and cl hoists them. The fix took three changes together:
+  1. Give the opaque callee `PointInSlot` (0x4fc990) its real body as `__declspec(noinline)`, copied from the matched 004fc990. Then cl knows the call does not write `a`/`b`.
+  2. Remove the six named float copies and read `a.x` and the other components directly in the loop.
+  3. Use `1.0` as `extern const float g_one`. The original has `cvtss2sd xmm,[g_one]`.
+
+  Partial versions scored lower: the body with the copies kept gives 93.8%, and the body with a literal `1.0f` gives 97.3%. With the callee left opaque, reading `a.x` in the loop stops the hoisting, even with `__declspec(noalias)`.
+- **004ffb60:** the copies had flipped the destination of every `mulsd`. A dead `float u = 0, t = 0;` before them flipped all six back. So the cause was symbol numbering, but that dead line was filler and was not used.
+- **0065c120:** only a 64-bit union/struct temp in the first-record compare puts lo in ecx as in the original (insn 97.5%, 7 rows). It also keeps a zero-high compare, so the code is 9 B too long. Every 32-bit and cast form folds back to the 90.5% code. The draft is in scratch/hard_1762_ser.cpp.
+
+## PR 2768: 009553e0 srAIEntity::vf01 to 85.3%
+
+- **A cursor stored inside the climb loop comes from a hidden-return callee.** When an external callee fills the cursor through a hidden return pointer, cl stores it on every pass. Giving that callee (SecondTree, 007b5250) its real body as `__declspec(noinline)` lets cl keep the cursor in a register and store it once after the loop. That took the score from 71.1% to 82.5%.
+- **Order of a float result and an array index that both come from calls.** The original computes the value first (`call; fstp tmp; Kind(); fld tmp; fstp [arr+4*eax]`). `float q = obj->Query(entry->Kind()); amount[entry->Kind()] = q;` reproduces it.
+- **`shr edx,2; test dl,1` instead of `test al,4`.** An inline `FlagBit(n)` that returns `(flags >> n) & 1` as a bool gives the original's form.
+- **A 1-byte struct passed by value twice.** Building it from a named `Byte cur` with a `Slot(Byte)` constructor keeps the dword reload in edi. Setting the member directly reloads it before each push.
+- **Which loop gets alignment padding (outer or inner) does not follow the source shape.** for, while, do with a guard, forceinline and an inline Leftmost all give identical bytes. The draft with the fewest wrong rows, scratch/hard_1738_w6.cpp, is 12 B short for that reason.
+
+## PR 2767: 00bfc200 to 17.1% + 00b13700 lessons
+
+- **00bfc200 (ported from the 00c11850 work):**
+  - `setMul4` and `setMul3` take their scalar by `const hkReal&`.
+  - `hkReal(::sqrt(double(x)))` produces the original's `_CIsqrt` call.
+  - Case 17 jumps with `goto L_pair2`.
+- **00bfc200, the `int3` default:** the original's default is an `int3` that falls straight into the micro-step end. `default: __debugbreak(); goto L_endMicro;` reproduces it, and case 4 becomes exact.
+- **00bfc200, case 15 loop end:** the original reads the next type before advancing. That comes from `signed char t = schemas[0x30]; schemas += 0x30; if (t != 0xf) break;` inside `for(;;)`.
+- **00bfc200, layout rule:**
+  - A goto target that is reached only through gotos is pulled up whole behind the block that jumps to it.
+  - A target with another predecessor (the jump table or a fall-through) has only its fall-through chain pulled, up to the first `jmp`.
+- **00b13700, a 5-byte gap that is all slot layout:** our build has 317 disp8 stack operands against the original's 314 (−9 B). A position-dependent `npad` adds 2 B and x87 forms add 2 B; no instruction is missing. Of the 660 raw wrong rows, only 91 remain with `[esp+X]` masked. The tool for that is matched/scratch/hard_1748_msink.py.
+- **00b13700:** an hkVector4 passed by address to an external call shares a slot with block-level address-taken locals only if it is declared in a disjoint block.
+
+## PR 2764: 00ad43a0 to 99.0% + 00c11850 lessons
+
+- **00ad43a0, one source line was worth 46 points.** `extraSchemas = p; p += extraSize;` gives `mov [esp+24],eax; add eax,[slot]`, 2 bytes shorter than the original. Writing `char* old = p; p = addByte(p, extraSize); extraSchemas = old;` gives code of the same length, so everything after it lines up again.
+- **00ad43a0:** a `char*&` advance helper gives exactly the original's load/store/add, but it reshuffles four stack slots (95.7%).
+- **00ad43a0:** `p = addByte(p, n); schemasEnd = p;` gives the original's copy direction, but it only works at both identical sites at once:
+  - at one site it breaks the cross-jump (+16 B);
+  - at both sites it spills schemasEnd.
+- **00c11850, sqrt:** cases 19 and 20 call `_CIsqrt`. `::sqrt(float)` picks the C++ float overload; `hkReal(::sqrt(double(x)))` gives the original's call and saves 16 bytes. This applies here only, since the sister solvers already emit `_CIsqrt`.
+- **00c11850, block layout:**
+  - In this switch, cl pulls a goto or fall-through target, with its whole branch tree, up behind the block that jumps to it, whatever the source order. Only case entries stay in place.
+  - A case that exits by `goto` to the label before the outer loop gets moved to the end of the function.
+  - The best-rows draft (1292 rows wrong against 1639, exact length, frame 0xd64) scores lower by bytes, because the 17/15/20 block order shifts every later case.
+
+## PR 2762: 00b44e90 80.0% + logs and lessons for 3 functions
+
+- **00b44e90:** binding the parent pose as `const hkQsTransform&` instead of a pointer moves one `[ebx]` operand first in the translation add. It also flips two cross products in a later helper copy. Taking a different local, the `const Control&`, as a pointer flips those two back.
+- **00b99f33:** the order of the `m_flags` store relative to the count decides whether `this` gets a short edx piece at entry or is spilled at once. Two zero stores at the loop end take ebx from the loop bound; the `hr < 0` test form plays no part.
+- **00b99f33:** a `const unsigned short&` parameter delays the word load. It gives `mov cx,[mem]` instead of `movzx`.
+- **004e0f40:** when ebx is used only inside one conditional block, VS2005 SP1 pushes it at the start of that block instead of in the prologue. None of 23 natural rewrites changed that.
+- **0070f0c0:** with a plain `int` counter, the literal 0 passed to `Finish` joins the ebp zero web (`xor ebp,ebp; push ebp`), where the original has `push 0`. Every way of writing the argument folds to the same constant.
+
+## PR 2759: 007c1570 87.6% + logs and lessons for 5 lower-band functions
+
+- **007c1570:** declaring the inlined helper's parameter as `const float& size` instead of `float size` moves the member load from above the five frustum loads to below the first `subsd`, which is where the original has it. A by-reference parameter delays the load to the point of use.
+- **007c1570:** in the original, each x87 rounding temp of `fabsf`/`powf` shares an 8-byte slot with a spilled double. That fixes where `dt` lands. Block braces, overload forms and dummy constants do not move those slots.
+- **007b6a20:** `cvtss2sd xmm,[slot]` on float outputs right after a call means the callee's body was visible in the original source file. Including the matched 007b1a30 body as `__declspec(noinline)` reproduces those loads exactly. The merged collector destructor is tail merging, which is blocked because one branch reloads cfg.
+- **00626b60:** an 8-byte `hkLocalBuffer` (as in sister 00624010) gives the original's slot groups, but the frame is 0x10 short. The original frame has holes that nothing references (0x34, 0x4c, 0x94, 0x114). Inlined by-value Vec3 and Mat3x4 temps in this function leave no slot at all, so they are not what makes the holes.
+- **004fe1f0:** any form that puts `node = 0` before the loop guard lets cl reuse that zero register in `cmp [mem],edx`. That swaps `this` and the sphere across the whole function. A guarded `for` loop gives the same bytes as the do-while with `0 < nodes`, but 60 rows go wrong with `nodes > 0`.
+- **007d7db0:** reading `center.x` before the `a`/`b` copies fixes the xmm6/xmm7 pair, but the load is then hoisted to the loop top. The original's load sits after the `origin.z` store, because the ray is passed by address.
+- **00514380:** in cell m[2][2], `a[r][c]` and `a.m[r][c]` give the same code. Only the term order matters there.
+
+## PR 2757: Logs and lessons: 8 requeued near-misses (no gains)
+
+- **Flipping compare direction made 00875820 worse in all 1023 combinations.** When a function is already close, its compare directions are usually already right.
+- **00bef750:** the loop test form (`k < 3` against `3 > k` or `k != 3`) renumbers the address temporaries. That swaps x87 operand pairs anywhere in the function, including after the loop.
+- **004fb030 (SSE2):** 1 to 8 unused `const Vec3&` locals shift every operand pair with a period of 8. Unused floats change nothing.
+- **00a41d60, 00a7e430:** a `fld [m]; fmul st(n)` against `fld st(n); fmul [m]` pair ignored accessor depth (`(*this)(0)` against `.x`, `getColumn`), source order and used copies. It is not a symbol-number tie.
+- **0087de90:** the back-edge reloads at the loop top changed only with the way the six Vec3 copies are written. Field-by-field copies give a different order, and it is not a rotation of the original's.
+- **008f4c90:** `b == a` in a 64-bit handle compare swaps the operands of both the high and the low `cmp`.
+- **00a7e430 still has filler on main:** `_ReadWriteBarrier`, a union stamp, `if (0) ExtUse`, and identical if/else arms. Removing any one of them costs 0.6 to 1 point.
+
 ## PR 2755: 004c1a00: why its J_ filler can't be removed yet (log and lessons)
 
 - **What J_ does:** removing it costs 17 insndiff rows (99.1%), not just the `[edx+ecx]` order. In both Blend loops, the `old.x`/`old.w` loads move below `in.y`/`in.z`. J_ stores through a register temporary, which is a different symbol from the one `old` is read through.
