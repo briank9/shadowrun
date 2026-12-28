@@ -1,0 +1,1 @@
+0087de90	100.0	184	86	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: improved from 99.3%: the reload order at the loop head turns by one place for each extra address that the front end sees: the step length and the zero offset as static const float instead of literals give the two places that were missing (marked FILLER, also the multiply by 1)
