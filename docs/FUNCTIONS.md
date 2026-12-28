@@ -21115,7 +21115,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [006594e0](../matched/006594e0_Netlib_DyconetConnectionTransaction_vf04.cpp) | `Netlib_DyconetConnectionTransaction_vf04` | Passes the object or argument on to another function. | matched | from code |
 | [006594f0](../matched/006594f0_Netlib_DyconetClientTransaction_vf04.cpp) | `Netlib_DyconetClientTransaction_vf04` | Passes the object or argument on to another function. | matched | from code |
 | [00659500](../matched/00659500_Netlib_UserTransaction_vf04.cpp) | `Netlib_UserTransaction_vf04` | Passes the object or argument on to another function. | matched | from code |
-| [00659640](../matched/00659640_FUN_00659640.cpp) | `NumberPair_Construct_00659640` | Creates a pair of a given number and zero. | in progress | from code |
+| [00659640](../matched/00659640_FUN_00659640.cpp) | `NumberPair_Construct_00659640` | Creates a pair of a given number and zero. | matched | from code |
 | [00659780](../matched/00659780_Bits_PopCount32.cpp) | `Bits_PopCount32` | Counts how many bits of a 32-bit number are set. | matched | from code |
 | [0065a2b0](../matched/0065a2b0_FUN_0065a2b0.cpp) | `NetList_Erase_0065a2b0` | Removes one entry from a linked list and returns the next one. | matched | from code |
 | [0065a300](../matched/0065a300_List_FreeAllNodes_0065a300.cpp) | `NetList_Clear_0065a300` | Removes all entries from a linked list. | matched | from code |
@@ -36991,7 +36991,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0063c2b0](../matched/0063c2b0_Netlib_AbstractMessageClass_vf01.cpp) | `Netlib_AbstractMessageClass_vf01` | Always returns zero; virtual function 1 of Netlib::AbstractMessageClass. | matched | from code |
 | [0063c2c0](../matched/0063c2c0_Netlib_AbstractMessageClass_vf02.cpp) | `Netlib_AbstractMessageClass_vf02` | Always returns zero; virtual function 2 of Netlib::AbstractMessageClass. | matched | from code |
 | [0063c2d0](../matched/0063c2d0_Netlib_AbstractMessageClass_vf00.cpp) | `Netlib::AbstractMessageClass::DeletingDestructor` | Destroys the description of a kind of message and frees its memory when asked to. | in progress | from code |
-| [0063c300](../matched/0063c300_FUN_0063c300.cpp) | `Netlib::Message::Message` | Creates the base part of a network message with its number. | in progress | from code |
+| [0063c300](../matched/0063c300_FUN_0063c300.cpp) | `Netlib::Message::Message` | Creates the base part of a network message with its number. | matched | from code |
 | [0063c330](../matched/0063c330_Netlib_Message_vf00.cpp) | `Netlib_Message_vf00` | Returns the 32-bit value at offset 0xc of the object behind the pointer at offset 4; virtual function 0 of Netlib::Message and 42 more classes. | matched | from code |
 | [0063c340](../matched/0063c340_FUN_0063c340.cpp) | `Netlib::PipeMessage::PipeMessage` | Creates an object of the class Netlib::PipeMessage with the two given values. | matched | from code |
 | [0063c470](../matched/0063c470_FUN_0063c470.cpp) | `FUN_0063c470` | Returns whether two hardware addresses are equal: the same 6 bytes, or both unset. | matched | from code |
@@ -46930,7 +46930,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b51190](../matched/00b51190_hkObjectCopier_ctor.cpp) | `hkObjectCopier_ctor` | Constructor of the object that copies objects from one memory layout to another; notes whether bytes must be swapped. | in progress | from code |
 | [00b511d0](../matched/00b511d0_hkCopier_WritePlainArray.cpp) | `hkObjectCopier_WritePlainArray` | Writes an array of plain values by their type. | matched | from code |
 | [00b512a0](../matched/00b512a0_FUN_00b512a0.cpp) | `hkObjectCopier_WriteName` | Writes a text for a named object and notes its place. | matched | from code |
-| [00b51300](../matched/00b51300_FUN_00b51300.cpp) | `hkObjectCopier_WritePointers` | Writes a number of pointers in the pointer size of the wanted layout. | in progress | from code |
+| [00b51300](../matched/00b51300_FUN_00b51300.cpp) | `hkObjectCopier_WritePointers` | Writes a number of pointers in the pointer size of the wanted layout. | matched | from code |
 | [00b513a0](../matched/00b513a0_Buf_ResizeZeroFillTls.cpp) | `hkObjectCopier_PadUp` | Fills a file with zeros up to a multiple of a number. | matched | from code |
 | [00b514d0](../matched/00b514d0_Render_DispatchByType.cpp) | `hkObjectCopier_WriteZero` | Writes zeros for a member that the old object did not have. | matched | from code |
 | [00b517a0](../matched/00b517a0_FUN_00b517a0.cpp) | `hkObjectCopier_SaveBody` | Copies the members of an object from the layout of one class to that of another; members are matched by name. | matched | from code |
