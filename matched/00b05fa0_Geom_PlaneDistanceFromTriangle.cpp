@@ -1,7 +1,6 @@
 // STATUS: MATCH
 // DOES: [Physics] Works out the distance of a point to the plane of a triangle.
 // NAME: hkGsk_trianglePlaneDistance_00b05fa0
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -14,7 +13,7 @@ struct __declspec(align(16)) hkVector4 {
     float& operator()(int i) { return v[i]; }
     const float& operator()(int i) const { return v[i]; }
     void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); J_(v)[1] = a(1) - b(1); v[2] = a(2) - b(2); v[3] = a(3) - b(3); }
+    void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); float* d = v; d[1] = a(1) - b(1); v[2] = a(2) - b(2); v[3] = a(3) - b(3); }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
         const float nx = v1(1) * v2(2) - v1(2) * v2(1);
         const float ny = v1(2) * v2(0) - v1(0) * v2(2);

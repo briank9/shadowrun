@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked). Without the self-assign: 42.0% (the target really has cmp 0x803 / jne / store; likely a stripped debug-break hook).
 // DOES: [Havok] Writes a formatted report message to an output stream, unless its tag is in the filter list; counts the messages and puts the number in front when the text starts with "#".
 // FLAGS: /O2 /Gy /GS-
 // Havok: hkDefaultError-style message reporter: skip tags in the filter table, optionally prefix with a counter, write the formatted text.
@@ -21,6 +21,7 @@ void __cdecl Report(Reporter* r, const char* tag, const char* fmt, ...)
 {
     char buf[0x400];
     for (int i = 0; i < r->numFilters; i++) { const FilterEntry& f = r->filters[i]; if (!Str_CompareOrdinal(f.name, tag)) return; }
+    // FILLER: self-assign when counter hits 0x803 reproduces the target's cmp/jne/store (probably a stripped breakpoint-on-count hook).
     r->counter++; if (r->counter == 0x803) r->counter = r->counter;
     if (r->out) {
         va_list va; va_start(va, fmt);

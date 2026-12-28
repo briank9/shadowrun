@@ -1,7 +1,7 @@
-// STATUS: MATCH (Havok 5.1 calculatePerpendicularVector + lengthInverse3 ternary normalize3, RTM, J_ in mul4)
+// STATUS: MATCH with filler (marked; 98.5% without it) (Havok 5.1 calculatePerpendicularVector + lengthInverse3 ternary normalize3, RTM)
 // DOES: [Physics] Works out two directions at right angles to the axis of a cylinder.
 // NAME: hkCylinderShape_calcPerpendiculars
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }  // FILLER: no-op join helper, see the marked use
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -19,7 +19,7 @@ struct __declspec(align(16)) hkVector4 {
     void setZero4() { x = y = z = w = 0.0f; }
     void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline void mul4(hkReal rs) { hkReal s = J_(hkReal(rs)); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void mul4(hkReal rs) { hkReal s = J_(hkReal(rs)); /* FILLER: J_ only shifts the RTM symbol numbering so the scale products get the original x87 operand order */ x *= s; y *= s; z *= s; w *= s; }
     __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
     void setCross(const hkVector4& v1, const hkVector4& v2) {

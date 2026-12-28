@@ -1,8 +1,8 @@
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked; 95.9% without it)
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Works out the position of one bone relative to the whole model, for which only the parents that are out of date are worked out too.
 // NAME: hkaPose::calculateBoneModelSpace
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }  // FILLER: no-op join helper, see the marked uses
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
@@ -43,15 +43,15 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 minusHalf = hkQuadRealMinusHalf;
   const hkReal qreal = quat.m_vec(3);
   hkVector4 q2minus1;
-  for (int i = 0; i < 4; i++) q2minus1(J_(i)) = qreal * qreal + minusHalf(i);
+  for (int i = 0; i < 4; i++) q2minus1(J_(i)) = qreal * qreal + minusHalf(i);  // FILLER: J_ on the index changes the symbol numbering so the loop products load in the original order
   hkVector4 ret;
   ret(0) = direction(0) * q2minus1(0); ret(1) = q2minus1(1) * direction(1); ret(2) = q2minus1(2) * direction(2); ret(3) = direction(3) * q2minus1(3);
-  const hkReal imagDotDir = J_(quat.getImag().dot3(direction));
+  const hkReal imagDotDir = quat.getImag().dot3(direction);
   ret.addMul4b(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
   ret.addMul4(qreal, imagCrossDir);
-  setAdd4(ret, ret); v[0] = v[0];
+  setAdd4(ret, ret); v[0] = v[0];  // FILLER: no-code self-assign, sets the x87 operand order of the final add
 }
 
 __forceinline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b)

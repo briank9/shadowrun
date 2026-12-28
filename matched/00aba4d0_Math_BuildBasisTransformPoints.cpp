@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked; 64.3% without it, 487 B)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Sets a limited hinge from the transforms of both bodies, a point and an axis.
 // NAME: hkLimitedHingeConstraintData_setInWorldSpace
@@ -76,9 +76,9 @@ void ConstraintData::setInWorldSpace(const hkTransform& bodyA, const hkTransform
     hkVector4 perp;
     calculatePerpendicularVector(axis, perp);
     perp.normalize3();
-    perp.y = perp.y;
-    perp.x = perp.x;
-    perp.z = perp.z;
+    perp.y = perp.y;  // FILLER: no-code self-assigns; all three are needed for the original reload order and length
+    perp.x = perp.x;  // FILLER: see above
+    perp.z = perp.z;  // FILLER: see above
     hkVector4 perp2;
     perp2.setCross(axis, perp);
 

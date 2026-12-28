@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked). Without J_: 78.0% (fild/fstp stack slots shift; pad scans and natural forms did not help).
 // FUNCTION: 00b1f670
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Physics] Works out the box of an object from its places on the three axes.
@@ -12,6 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
+    // FILLER: J_ (x ? x : x) on each reciprocal, no code of its own; fixes the stack-slot layout of the fild temps.
     __forceinline void setReciprocal3(const hkVector4& v) { x = J_(1.0f / v.x); y = J_(1.0f / v.y); z = J_(1.0f / v.z); w = 1.0f; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }

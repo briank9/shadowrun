@@ -1,7 +1,6 @@
 // STATUS: MATCH
 // DOES: [Physics] Applies a turning push along a solver row to both bodies and adds it to the sum.
 // NAME: hkSolver_ApplyAngularImpulse_00bf32b0
-__forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -26,10 +25,11 @@ struct Jac {
 // FUNCTION: 00bf32b0
 void Havok_IntegrateVelocity(float s, const Jac* j, Body* ba, Body* bb, float* acc)
 {
-  V4 ta, tb; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(tb.x * ba->vel.x)))))))); }
+  V4 ta, tb;
   ta.setMul3(ba->invMass, s);
   tb.setMul3(bb->invMass, s);
-  ta.setMul3(ta, j->a);
+  const V4& ja = j->a;
+  ta.setMul3(ta, ja);
   tb.setMul3(tb, j->b);
   ba->vel.setAdd3(ba->vel, ta);
   bb->vel.setAdd3(bb->vel, tb);
