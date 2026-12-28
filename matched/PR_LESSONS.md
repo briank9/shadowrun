@@ -4,6 +4,25 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2819: Log and lessons: 009fd1f0 (no gain)
+
+- **The first delay block is settled.** Right after the 32-frame min, the original has `sub esi,edi; mov [esp+0x68],esi`, so `uLeft -= n;` sits at the loop top. With that source, rows 0–1129 are exact.
+- **The loop-top form costs bytes elsewhere.**
+  - In m_pRing1[2..4], uBlock lands in ebx instead of edi. That adds `cmp [esp+0x18],0 / jbe / jmp`.
+  - cl 13.10 then puts the previous ring's out-of-line fast path after the new `jmp`. That moves blocks by about 61 B and shifts the later loop padding by 95 B.
+  - The instruction score stays near 92%, but bytes fall to 49.6%.
+- **What doesn't move that register choice:** about 240 variants changed nothing, including sibling DelayLine forms, declaration order, compare direction, per-ring forms and n-min forms.
+
+## PR 2817: 0095bc00 UpdateFootIk 78.6% + mod-32 count lessons
+
+- **0095bc00: two spill differences cancel out in length.** The quaternion setMul blocks spill the dot3 partial sum in different places. The original spills it in the two hip writes; ours spills it in knee A and one hip. That gives an 18 B under-run and an 18 B over-run that cancel. The integer code is the same, so this is purely xmm register allocation.
+- **0095bc00: the mod-32 count of named symbols (from PR 2787) holds here.**
+  - Diagnostic pads in the function's own scope give the same score wherever they sit.
+  - Globals, class members, and pads inside a forceinline helper called twice do not count.
+  - A natural `PutLeg(solver)` forceinline helper reaches 79.0% only at +24 symbols. No natural way to make up the missing −7 was found, so it stays in scratch (hard_2048_lgr.cpp). The pads were only for diagnosis and are not in this PR.
+- **0095bc00:** removing Resolve's `hh` changes the count by exactly −1. setCross's `nx/ny/nz` don't count.
+- **0095bc00:** cl sorts the commutative terms of the Mat34 product itself, so all 47 term orders give identical code.
+
 ## PR 2786: 00b0eb80 99.6% + logs for 0090f600 and 00bf5d30
 
 - **00b0eb80: a stock Havok body fixed code before it.** Writing the point-edge `setInterpolate4` in the stock accessor form, `(*this)(i) = s * a(i) + r * b(i)`, fixed a `setCross` product earlier in the case. We kept the `const hkReal r = t` copy: dropping it leaves one fewer used float local, which breaks case 10.
