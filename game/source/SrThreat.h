@@ -17,8 +17,11 @@ public:
 
     bool GetUnknown4D4() const { return m_unknown4D0[4]; }
     bool GetUnknown4D6() const { return m_unknown4D0[6]; }
+    bool GetUnknown4D7() const { return m_unknown4D0[7]; }
+    const Vec3& GetAimPlace() const { return m_aimPlace; }
     bool GetUnknown4D9() const { return m_unknown4D0[9]; }
     bool GetUnknown4DA() const { return m_unknown4D0[10]; }
+    bool GetUnknown4DC() const { return m_unknown4D0[12]; }
     // Forgets the shot and the other thing that OnJustBeenShot takes back. The names are guesses.
     void ClearUnknown4DD() { m_unknown4D0[13] = false; m_unknown4D0[14] = false; }
     float GetHealthShare() const { return m_health / m_maxHealth; }
@@ -27,6 +30,8 @@ private:
     bool  m_unknown4D0[16];                                            // +0x4d0
     float m_health;                                                    // +0x4e0
     float m_maxHealth;                                                 // +0x4e4
-    char  m_unknown4E8[0x38];                                          // +0x4e8
+    char  m_unknown4E8[0x10];                                          // +0x4e8
+    Vec3  m_aimPlace;                                                  // +0x4f8  where a shot should go; the name is a guess
+    char  m_unknown504[0x1c];                                          // +0x504
 };
 }

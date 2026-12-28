@@ -883,7 +883,7 @@ void MoverAI::OnDangerZone(const Adept::ReceiverMessage* message)
         if (zone.m_team.IsEnemy(GetTeam()) || zone.m_unknown18)
         {
             m_stimulus->AddDangerZone(zone.m_unknown00, (const Vec3&)zone.m_place, zone.m_radius, level, zone.m_unknown18);
-            int mark;
+            bool mark;
             const Matrix4x3& transform = GetTransform();
             if (m_stimulus->FindDangerZone(transform.position, 3, &mark))
                 m_forgetsBonus = true;

@@ -3,6 +3,8 @@
 #pragma once
 
 #include "GameMath.h"
+#include "GameMemory.h"
+#include <vector>
 
 namespace Adept { class Entity; }
 namespace gaia
@@ -11,9 +13,21 @@ class AI;
 class MoverAI;
 class Threat;
 
+// A place that AI characters leave, such as that of a grenade.
+struct DangerZone
+{
+    float m_time;                                                      // +0x00  until it ends
+    Vec3  m_place;                                                     // +0x04
+    float m_radius;                                                    // +0x10
+    int   m_level;                                                     // +0x14
+    bool  m_unknown18;                                                 // +0x18
+};
+
 class AIStimulus
 {
 public:
+    typedef std::vector<DangerZone*, HeapAllocator<DangerZone*> > DangerZones;
+
     AIStimulus(MoverAI* owner);                                        // 0x005f70c0
     virtual ~AIStimulus();                                             // 0x005f6dc0
 
@@ -47,16 +61,20 @@ public:
 
     // The level says how dangerous it is.
     void AddDangerZone(float time, const Vec3& place, float radius, int level, bool unknown);   // 0x005f73c0
-    bool FindDangerZone(const Vec3& place, int level, int* mark);      // 0x005f6900
+    bool FindDangerZone(const Vec3& place, int level, bool* mark);     // 0x005f6900
 
     // When it last had to do with an enemy. The name is a guess.
     // INLINE: 00836bf0 ?GetAlarmTime@AIStimulus@gaia@@QBENXZ
     double GetAlarmTime() const { return m_alarmTime; }
 
+    const DangerZones& GetDangerZones() const { return m_dangerZones; }
+
 private:
     MoverAI* m_owner;                                                  // +0x08
     char     m_unknown0C[0x14];                                        // +0x0c
     double   m_alarmTime;                                              // +0x20
-    char     m_unknown28[0x40];                                        // +0x28
+    char     m_unknown28[0x24];                                        // +0x28
+    DangerZones m_dangerZones;                                         // +0x4c
+    char     m_unknown5C[0xc];                                         // +0x5c
 };
 }

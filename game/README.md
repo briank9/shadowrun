@@ -383,6 +383,11 @@
 | `source/ObeyCommandList.cpp` | 10 (a list of such orders) and 70 inline functions | all match |
 | `source/SrEvent.cpp` | 25 (class `sr::srEvent`: a running effect of Shadowrun) and 17 inline functions | all match; left out: 0x007fa350, 0x007faf10, 0x007fb320, 0x007fb920, 0x007fbef0, 0x007fca00, 0x007fd0e0 |
 | `source/OrderFormSrEvent.cpp` | 5 (class `sr::OrderFormsrEvent` and three functions that start an effect) and 1 inline function | all match; left out: 0x007fbef0 |
+| `source/State_Fire.cpp`, `Bot_Fire.cpp` | 52 (AI behaviour: shooting) | all match; left out: 0x0081aeb0 |
+| `source/State_Wander.cpp`, `State_Search.cpp`, `State_Investigate.cpp`, `State_Guard.cpp` | 67 (AI behaviour: walking about, searching, looking after a noise, guarding) | all match; left out: 0x00842a90, 0x0083e6a0, 0x00836a70 |
+| `source/State_Melee.cpp`, `Bot_Melee.cpp`, `State_Berserk.cpp`, `State_Close.cpp` | 50 (AI behaviour: fighting hand to hand and running after the target) | all match; left out: 0x00807790, 0x00822a00, 0x0083ef60, 0x0083f080 |
+| `source/State_MoveToUncover.cpp`, `Bot_MoveToUncover.cpp`, `Bot_MoveToFire.cpp`, `State_TakeCover.cpp`, `State_Evade.cpp` | 75 (AI behaviour: ways to a place to shoot from, to cover and out of danger) | all match; left out: 0x0080e630, 0x0080e9f0, 0x0080dd80, 0x00841670, 0x008201b0 |
+| `source/Bot_Grenade.cpp`, `Bot_AMGrenade.cpp`, `Bot_SmartLink.cpp`, `State_Aim.cpp`, `Bot_Aim.cpp` | 60 (AI behaviour: grenades, SmartLink, aiming) | all match; left out: 0x008199c0, 0x00802990, 0x00810cc0, 0x00810fc0 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -835,3 +840,14 @@
 - A small member function defined in the class body but called in the exe: `__declspec(noinline)` when no other file needs it in place.
 - `float& part = time;` instead of volatile when a parameter is read again from the stack.
 - ResizeByPointer also fits the arrays of srEvent; Resize did not.
+- Constants in a constructor: which register a constant gets shows how the live ranges overlap. When 0.2 goes to xmm2, 0.2 was needed while xmm0 still held the zero, so its assignment stands before the last zero. Two constants that share neither register nor time were nested: `low = 6; time = -999; other = 6` puts -999 in the second register. With this 100 variants were enough for State_TakeCover (22 assignments) where random orders gave nothing.
+- `const Matrix4x3& transform = owner->GetTransform();` in a local before the use removes an extra `add eax,0x24` and settles the order of the arguments of AIMovement::Start.
+- `x ? true : false` gives `test al,al; setne al`; so does a `char` member that is returned as bool. A plain `mov al,[...]` means that the member is a bool.
+- `direction / sqrtf(d)` and `direction * (1.0f / sqrtf(d))` differ in the order of one product.
+- An argument that is stored through `fld`/`fstp` into the frame after a later argument was pushed is the result of an inline getter that returns by value (`GetUnknown2C()`), not the member itself.
+- An empty function whose result is thrown away explains odd code that sets a place to "nowhere" (State_Evade::GetWayOut).
+- `key.GetVersion() >= 3 && key.GetVersion() < 4` for version checks with a shift, IsFromVersion for those with a mask.
+- Separate `if (...) return 0.0f;` lines keep an early exit block; one condition puts it at the end.
+- A getter that returns the inner struct (`GetBotRange()`) avoids an extra `add` that a getter of the outer struct leaves.
+- 100% of the bytes is not enough: constants, texts and call targets are blanked in the comparison. In this round it hid 0.5 for 2.0 (Bot_MoveToFire::OnNoPath), two texts without their `\n` and `=` for `+=` (State_Guard::GetDebugText), and the wrong heap for four `new gaia::Search`. "exit 1", "wrong constants" and "across files" of verify show them.
+- `gaia::Search` is made on the game heap by the State_ files (`::new gaia::Search`) and on the effect heap by Bot_Aim and Bot_MoveToUncover. Its own operator new (AISearch.h, g_gaiaHeap) is used by no file so far and may be wrong.

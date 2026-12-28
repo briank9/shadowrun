@@ -30,7 +30,12 @@ public:
     const float& GetUnknown20() const { return m_unknown1C[1]; }
     const float& GetUnknown14C() const { return m_unknown14C; }
     bool GetUnknown17C() const { return m_unknown17C; }
+    bool GetUnknown173() const { return m_unknown173; }
     void UpdateTimeLimit();                                            // 0x005f4c90
+    // The time limit ends that many seconds from now, or later if it did already.
+    void ExtendTimeLimit(double seconds);                              // 0x005f4c60
+    void Strike();                                                     // 0x005f4b10  with the melee weapon; the name is a guess
+    void Fire(float value);                                            // 0x005f4af0  the name is a guess
     void SetPush(const Vec3& direction);                               // 0x005f4d70
     void TurnTo(const Vec3& direction);                                // 0x005f5760
 
@@ -77,7 +82,7 @@ public:
     float                       m_unknown14C;                          // +0x14c
     Angles                      m_direction;                           // +0x150
     Vec3                        m_unknown15C;                          // +0x15c
-    char                        m_unknown168[5];                       // +0x168
+    bool                        m_unknown168[5];                       // +0x168
     bool                        m_isAlive;                             // +0x16d
     bool                        m_unknown16E;                          // +0x16e
     bool                        m_unknown16F;                          // +0x16f

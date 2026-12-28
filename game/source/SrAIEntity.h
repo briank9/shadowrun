@@ -4,6 +4,7 @@
 
 #include "AIEntity.h"
 #include "AIMovement.h"
+#include "Array.h"
 #include "FloatRange.h"
 
 namespace sr
@@ -35,6 +36,9 @@ public:
     bool HasRoundsFor(int weapon) const { return m_hasNoWeapon[weapon] ? 0 : m_reserves[weapon] + m_numRounds > 0; }
     // For SmartLink: the object to lock on to, or none.
     void SetLockTarget(unsigned short objectId);                       // 0x00952c90
+    void SetUnknown40C(int value);                                     // 0x00952bf0
+    // Points with one value for all of them. What it is for is not known.
+    void SetPoints(const Array<Vec3>& points, const float& value);     // 0x00954790
     void ClearLockTarget();                                            // 0x00952cb0
     bool HasMagicOrTech(const int& item);                              // 0x00952b20
 
@@ -80,7 +84,9 @@ public:
     int                 m_magazineSize;                                // +0x278
     int                 m_unknown27C;                                  // +0x27c
     FloatRange          m_range;                                       // +0x280  at which the weapon in the hand is good
-    char                m_unknown288[0x10];                            // +0x288
+    char                m_unknown288[8];                               // +0x288
+    float               m_unknown290;                                  // +0x290  so far away it closes in on a target
+    int                 m_unknown294;                                  // +0x294
     float               m_shotTime;                                    // +0x298  the name is a guess
     bool                m_hasNoWeapon[2];                              // +0x29c  the name is a guess
     bool                m_unknown29E;                                  // +0x29e

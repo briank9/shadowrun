@@ -8,6 +8,11 @@
 
 namespace Havok { class Collidable; }
 
+namespace sr
+{
+class Bot_Fire;
+class State_Fire;
+}
 namespace gaia
 {
 // Number 8, version 0. It stores itself in g_worldAI and has the name "worldai". The names of the functions and members are ours.
@@ -56,6 +61,10 @@ public:
     static Adept::ReceiverClassData* s_class;                          // 0x01279d7c
 
 private:
+    // GetDesire of both reads m_map itself.
+    friend class sr::Bot_Fire;
+    friend class sr::State_Fire;
+
     enum { kNumTimers = 8 };
     enum { kPropertyTimer1 = 13, kPropertyWorldTimer = kPropertyTimer1 + kNumTimers };
 

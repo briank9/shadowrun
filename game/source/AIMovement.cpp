@@ -100,10 +100,10 @@ void AIMovement::Start(const Vec3& from, const Vec3& to, int mode, const PathFla
             SearchRequest request;
             if (mode == 6 || mode == 8 || mode == 5)
                 request.Begin(from, to, m_owner->GetEntity()->GetSize(), mode, m_owner->GetTeam(), m_flags, 0,
-                              mainArea != 0 ? mainArea : m_owner->GetMainArea(), obstacles, distance, unknown);
+                              mainArea != 0 ? mainArea : m_owner->GetMainArea(), &obstacles, distance, unknown);
             else
                 request.Begin(from, to, m_owner->GetEntity()->GetSize(), mode, m_owner->GetTeam(), m_flags,
-                              area != 0 ? area : m_owner->GetCurrentArea(), mainArea != 0 ? mainArea : m_owner->GetMainArea(), obstacles,
+                              area != 0 ? area : m_owner->GetCurrentArea(), mainArea != 0 ? mainArea : m_owner->GetMainArea(), &obstacles,
                               distance, unknown);
             m_end = request.GetGoal();
             m_search->Submit(request, m_owner->GetEntity()->GetUnknown20(), m_owner->GetEntity()->GetUnknown14C());

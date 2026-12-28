@@ -46,6 +46,18 @@ void srAI::FinishStep()
     MoverAI::FinishStep();
 }
 
+// FUNCTION: 00770080 ?SetUnknown348@srAI@sr@@QAEXH@Z
+void srAI::SetUnknown348(int value)
+{
+    GetSrEntity()->m_unknown348 = value;
+}
+
+// FUNCTION: 007700a0 ?SetUnknown40C@srAI@sr@@QAEXH@Z
+void srAI::SetUnknown40C(int value)
+{
+    GetSrEntity()->SetUnknown40C(value);
+}
+
 // FUNCTION: 007700f0 ?GetDebugText@srAI@sr@@UAEXAAVSharedWString@@_N@Z
 void srAI::GetDebugText(SharedWString& text, bool showsStates)
 {
@@ -61,6 +73,15 @@ void srAI::OnKilled(const Adept::ReceiverMessage* message)
 void srAI::OnAnimFailed(const Adept::ReceiverMessage* message)
 {
 }
+
+// FUNCTION: 00770120 ?HasRoundsInMagazine@srAI@sr@@QBE_NXZ
+bool srAI::HasRoundsInMagazine() const
+{
+    return !GetSrEntity()->m_hasNoWeapon[0] && GetSrEntity()->m_numRounds > 0;
+}
+
+// FUNCTION: 00770150 ?GetUnknown16A@srAI@sr@@QBE_NXZ
+bool srAI::GetUnknown16A() const { return m_entity->m_unknown168[2]; }
 
 // FUNCTION: 00770160 ?HasRounds@srAI@sr@@QBE_NXZ
 bool srAI::HasRounds() const
@@ -446,13 +467,13 @@ float srAI::Vf57()
     return 0.0f;
 }
 
-// Passes two values on to the squad of the AI and its team rules.
-// FUNCTION: 00774860 ?TellSquad@srAI@sr@@QAEXHH@Z
-void srAI::TellSquad(int unknown1, int unknown2)
+// Passes a state and the places of obstacles on to the squad of the AI and its team rules.
+// FUNCTION: 00774860 ?TellSquad@srAI@sr@@QAEXPAVState@gaia@@AAVPositionList@AIMap@4@@Z
+void srAI::TellSquad(gaia::State* state, gaia::AIMap::PositionList& obstacles)
 {
     srSquad* squad = m_srSquad.LookUp();
     if (squad)
-        squad->Tell(this, unknown1, unknown2);
+        squad->Tell(this, state, obstacles);
 }
 
 // Tells a summoned minion which character it has to stay with, whose it is and where that character stands.

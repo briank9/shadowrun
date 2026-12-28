@@ -20,6 +20,8 @@ public:
     bool IsAtEnd();                                                    // 0x005f0480
     bool IsPathReady();                                                // 0x005f0500
     Vec3 GetPoint();                                                   // 0x005f0530
+    // The last point of the path from which the place can be seen, or g_noCell.
+    AIMap::Cell FindPointWithView(const Vec3& place);                  // 0x005f14c0
     float GetPathLength();                                             // 0x005f0760
     PathFlags GetPointFlags();                                         // 0x005f0700
     Angles GetDirectionToNextPoint();                                  // 0x005f19a0

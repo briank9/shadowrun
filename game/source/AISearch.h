@@ -15,6 +15,8 @@ inline const Vec3& GetNoOffset()
     return zero;
 }
 
+extern const AIMap::Cell g_noCell;                                     // 0x010f4004
+
 // Marks of a path point.
 struct PathFlags
 {
@@ -68,7 +70,7 @@ public:
 
     // mode: the kind of place. The place has to be in both areas, as far as they are given.
     void Begin(const Vec3& from, const Vec3& to, int size, int mode, const TeamId& team, const PathFlags& flags, AreaOfOperation* area,
-               AreaOfOperation* mainArea, AIMap::PositionList& obstacles, float distance, int unknown);   // 0x005fc050
+               AreaOfOperation* mainArea, AIMap::PositionList* obstacles, float distance, int unknown);   // 0x005fc050
 
     const AIMap::Cell& GetGoal() const { return m_goal; }
 
@@ -89,7 +91,7 @@ public:
         return block;
     }
 
-    Search() throw();                                                  // 0x005d2640
+    Search();                                                          // 0x005d2640
     void Delete();                                                     // 0x005d2890
     void Cancel();                                                     // 0x005d1aa0
     void Submit(const SearchRequest& request, float unknown1, float unknown2);   // 0x005d1ad0
@@ -97,6 +99,17 @@ public:
     // The places that were found, the best ones first.
     const AIMap::Cell& GetResult(int i) const;                         // 0x005f00f0
     int CountResults() const;                                          // 0x005f0110
+    // The same as GetResult, built into the function that calls it.
+    __forceinline const AIMap::Cell& LookUpResult(int i) const
+    {
+        CheckLock();
+        return m_results[i];
+    }
+    // For the thread that works on it. TryLock does not wait.
+    bool TryLock();                                                    // 0x005d1ea0
+    void Unlock();                                                     // 0x005d1f20
+    // 2: found nothing or was cancelled, 3: has results
+    int GetState() const { return m_state; }
 
 private:
     // Empty in this version, probably a test whether the caller has locked the results.
@@ -104,6 +117,8 @@ private:
 
     double                                               m_unknown000[0x190 / 8];                 // +0x000
     std::vector<AIMap::Cell, HeapAllocator<AIMap::Cell> > m_results;                               // +0x190
-    double                                               m_unknown1A0[(0x560 - 0x1a0) / 8];       // +0x1a0
+    int                                                  m_state;                                  // +0x1a0
+    int                                                  m_unknown1A4;                             // +0x1a4
+    double                                               m_unknown1A8[(0x560 - 0x1a8) / 8];       // +0x1a8
 };
 }

@@ -33,6 +33,7 @@ public:
         Cell();                                                        // 0x005e6e40
         Cell& operator=(const Cell& other);                            // 0x005e6eb0
         bool Equals(const Cell& other) const;                          // 0x005e6d50
+        bool operator!=(const Cell& other) const;                      // 0x005e6d90
         bool IsValid() const { return m_index != -1; }
 
         int  m_grid;                                                   // +0x00  0 or 1, see AIMap_Data::m_grids
@@ -59,6 +60,16 @@ public:
         };
 
         PositionInfo(const Vec3& place, float radius, int kind) : m_team(0xff)
+        {
+            m_place = place;
+            m_radius = radius;
+            m_kind = kind;
+            m_shape = 0;
+            m_object = 0;
+        }
+        // ORIGINAL BUG: it does not use the team, the circle counts for all.
+        // 0x00598a20
+        PositionInfo(const Vec3& place, float radius, int kind, const TeamId& team) : m_team(0xff)
         {
             m_place = place;
             m_radius = radius;

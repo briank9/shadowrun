@@ -15,6 +15,7 @@ namespace sr
 {
 class Biped;
 class LoadOutPref;
+class srAIStimulus;
 class srEncounter;
 class srPlatoon;
 class srPlayer;
@@ -22,6 +23,8 @@ class srSquad;
 
 class srAI : public gaia::MoverAI
 {
+    friend class State_Fire;                                           // GetDesire reads m_entity itself
+
 public:
     static void RegisterClass();                                       // 0x00779620
     static void UnregisterClass();                                     // 0x007793d0
@@ -107,6 +110,8 @@ public:
     // Whether there is time for it and the character can look there; isSure leaves out the time.
     bool CanActAt(bool isSure, const Vec3& place);                     // 0x007729f0
     bool ActAt(const Vec3& place);                                     // 0x00772c40
+    // The same when the place is neither too near nor too far away. Returns true also when ActAt did nothing.
+    bool TryActAt(const Vec3& place, gaia::Threat* target, bool isSure);   // 0x007759d0
 
     // Calls to the team mates.
     void CallOutArea();                                                // 0x00770cf0
@@ -121,13 +126,17 @@ public:
     bool ChooseWeapon();                                               // 0x007737f0
     // Lets the squad change how much a state wants to run.
     float ApplySquadWeight(gaia::State* state, float desire, const Vec3& place);   // 0x00774780
-    void TellSquad(int unknown1, int unknown2);                        // 0x00774860
+    // What the state is about to start its way with.
+    void TellSquad(gaia::State* state, gaia::AIMap::PositionList& obstacles);   // 0x00774860
     // Somebody to follow or obey.
     bool HasMaster();                                                  // 0x00773640
     void SetMaster(gaia::AI* master);                                  // 0x007736a0
     // For a summoned minion: the character of its magician.
     void SetMagician(Adept::Entity* magician, srPlayer* player);       // 0x00775040
     Adept::Entity* GetMagician();                                      // 0x00775100
+
+    void SetUnknown40C(int value);                                     // 0x007700a0
+    void SetUnknown348(int value);                                     // 0x00770080
 
     // A roll or a step to the side.
     bool Dodge(const Vec3& place, int mode);                           // 0x007748d0
@@ -142,8 +151,11 @@ public:
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
     // INLINE: 0076fce0 ?GetSrEntity@srAI@sr@@QBEPAVsrAIEntity@2@XZ
     srAIEntity* GetSrEntity() const { return (srAIEntity*)m_entity; }
+    srAIStimulus* GetSrStimulus() const { return (srAIStimulus*)m_stimulus; }
     srAIEmotion* GetSrEmotion() const { return (srAIEmotion*)m_emotion; }
     // Whether it has rounds left for the weapon in the hand.
+    bool GetUnknown16A() const;                                        // 0x00770150
+    bool HasRoundsInMagazine() const;                                  // 0x00770120
     bool HasRounds() const;                                            // 0x00770160
     // INLINE: 00800120 ?GetMagicianPlace@srAI@sr@@QAEAAUVec3@@XZ
     Vec3& GetMagicianPlace() { return m_magicianPlace; }

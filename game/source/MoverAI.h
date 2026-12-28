@@ -182,6 +182,7 @@ public:
     AIMovement* GetMovement();
     void SetUnknown1C0(float value);
     // Where the character wants to look, as long as the time of it has not run out.
+    float GetNoticeRadius() const { return m_noticeRadius; }
     // INLINE: 00802ec0 ?LookAt@MoverAI@gaia@@QAEXABUVec3@@ABM@Z
     void LookAt(const Vec3& place, const float& time)
     {
@@ -229,6 +230,7 @@ public:
     bool IsPlaceInArea(const Vec3& place);
 
     AIEntity* GetEntity() const { return m_entity; }
+    void SetCanMove(bool canMove) { m_canMove = canMove; }
     AIStimulus* GetStimulus() const { return m_stimulus; }
     AIEmotion* GetEmotion() const { return m_emotion; }
 

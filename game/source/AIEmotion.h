@@ -23,6 +23,7 @@ public:
     void SetMood(int mood);                                            // 0x005f7660  a dead one keeps its mood
     void AddFlags(bool flag1, bool flag2);                             // 0x005f76e0
     int GetMood() const { return m_mood; }
+    unsigned GetFlags() const { return m_unknown1C[1]; }
     int GetUnknown0C() const { return m_unknown0C; }
     // INLINE: 00822110 ?GetCause@AIEmotion@gaia@@QBE?AW4MoodCause@2@XZ
     MoodCause GetCause() const { return m_cause; }

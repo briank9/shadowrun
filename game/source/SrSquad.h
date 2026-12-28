@@ -2,6 +2,7 @@
 // The names are guesses.
 #pragma once
 
+#include "AIMap.h"
 #include "Squad.h"
 
 namespace sr
@@ -21,7 +22,7 @@ public:
     int GetOrder() const { return m_order; }
     // Changes how much a member wants to run a state, by the present orders.
     float ApplyWeight(srAI* character, gaia::State* state, float desire, const Vec3& place);   // 0x00849bb0
-    void Tell(srAI* character, int unknown1, int unknown2);            // 0x00849320
+    void Tell(srAI* character, gaia::State* state, gaia::AIMap::PositionList& obstacles);   // 0x00849320
 
     static Adept::ReceiverClassData* s_class;                          // 0x01959704
 

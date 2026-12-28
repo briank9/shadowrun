@@ -16,7 +16,10 @@ struct WeaponSettings548
     WeaponSettings548() : m_unknown18(0.0f, 0.0f), m_unknown20(0.0f, 0.0f), m_unknown28(0.0f, 0.0f), m_unknown30(0.0f, 0.0f),
         m_unknown38(0.0f, 0.0f) {}
 
-    float      m_unknown00;                                            // +0x00
+    // Of m_flags; the names are guesses from what Bot_Fire does.
+    enum { kNeedsNewShots = 8, kExplodes = 0x10 };
+
+    unsigned   m_flags;                                                // +0x00
     float      m_unknown04;                                            // +0x04
     float      m_unknown08;                                            // +0x08
     float      m_unknown0C;                                            // +0x0c
@@ -45,6 +48,11 @@ public:
     virtual ~WeaponModel();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+
+    // How bots shoot with it.
+    const WeaponSettings548& GetBotSettings() const { return m_unknown548; }
+    // The distances from which bots shoot with it. The name is a guess.
+    const FloatRange& GetBotRange() const { return m_unknown548.m_unknown18; }
 
     static Adept::EntityModelClassData* s_class;                       // 0x01957cd4
 

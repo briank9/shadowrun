@@ -36,10 +36,10 @@ static __forceinline bool IsSharedHandle(const Node* object)
     return pool == 1;
 }
 
-inline const Vec3& Upwards()
+inline const Vec3& UpDirection()
 {
-    static const Vec3 axis(0.0f, 1.0f, 0.0f);                          // 0x0127994c
-    return axis;
+    static const Vec3 up(0.0f, 1.0f, 0.0f);                          // 0x0127994c
+    return up;
 }
 
 // The same as a number, 0: it is not of that part. Written out: one of the users needs it so.
@@ -573,7 +573,7 @@ const Vec3& Projectile::Vf47() { return m_worldMotion.m_angular; }
 void Projectile::GoOffNow(int unknown, MaterialId material)
 {
     m_hitMaterial = material;
-    Vec3 up = Upwards();
+    Vec3 up = UpDirection();
     const Matrix4x3& transform = m_element.LookUp()->GetWorldPlace();
     Vec3 place = transform.position;
     GoOff(&place, &up, unknown, g_physicsWorld);

@@ -3,6 +3,14 @@
 
 #include "GameMath.h"
 
+// The direction and the distance from one place to another. In the exe Set belongs to Angles.
+struct AnglesBetween : Angles
+{
+    AnglesBetween() {}
+    AnglesBetween(const Vec3& from, const Vec3& to) { Set(from, to); }
+    AnglesBetween& Set(const Vec3& from, const Vec3& to);              // 0x005ea290
+};
+
 // roll holds the length.
 struct AngleVector : Vec3
 {

@@ -14,8 +14,13 @@ class srAIStimulus : public gaia::AIStimulus
 public:
     srAIStimulus(srAI* owner);                                         // 0x00958dd0
 
+    // Whether the thing at m_unknown6C happened less than a second ago.
+    bool HasUnknown6CLately();                                         // 0x00958f70
+
 private:
-    char m_unknown68[0x10];                                            // +0x68
+    float m_unknown68;                                                 // +0x68
+    float m_unknown6C;                                                 // +0x6c
+    char  m_unknown70[8];                                              // +0x70
 };
 
 class srAIBlackboard : public gaia::AIBlackboard

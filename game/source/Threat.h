@@ -63,6 +63,12 @@ public:
     bool IsAbout(AI* character);                                       // 0x005cfc00
     bool IsSameSubject(Threat* other);                                 // 0x005cfc70
     void SetLinkedThreat(Threat* threat, float time);                  // 0x005cfe80
+    // Its value at +0x460 goes on from there. The name is a guess.
+    void SetUnknown460(float value);                                   // 0x005cfae0
+    // Whether the time is over since it was first asked.
+    bool IsExpired(double time);                                       // 0x005cfe00
+    // Sets the mark at +0x495, and notes the time when it was not set before.
+    void SetUnknown495(bool value);                                    // 0x005cefd0
     void MakeKnown();                                                  // 0x005d1740
 
     // Where it is, seen from the owner. The frame of Bot_Team::Update (0x008155d0) is aligned for it.
@@ -81,6 +87,7 @@ public:
         // Whether the point is in front of the viewer; 3 asks for less than 22.5 degrees, 0 for nothing.
         bool IsInFront(int sideways, int upwards);                     // 0x005f8eb0
         float GetYaw();                                                // 0x005f91a0
+        float GetPitch();                                              // 0x005f9270
         float GetDistance()
         {
             if (m_hasDistance)
@@ -94,6 +101,8 @@ public:
         float m_unknown00[2];                                          // +0x00
         float m_distance;                                              // +0x08  only when it was asked for
         float m_distanceSquared;                                       // +0x0c
+        // The same as GetDistance, for the callers that do not contain it.
+        float CallGetDistance() const;                                 // 0x005cea10
         // 0x00598ba0
         Angles GetAngles() const
         {
@@ -132,6 +141,8 @@ public:
     const Matrix4x3& GetPlace() { return IsVisible() || m_isHeard ? m_realPlace : m_lastPlace; }
     // The same, built into the function that calls it, as in ObjectHandle::LookUp.
     __forceinline const Matrix4x3& LookUpPlace() { return IsVisible() || m_isHeard ? m_realPlace : m_lastPlace; }
+    // The same for another point of it, perhaps the head.
+    __forceinline const Matrix4x3& LookUpUnknown80() { return IsVisible() || m_isHeard ? m_unknown80 : m_unknownB0; }
     // INLINE: 005bd850 ?GetRealPlace@Threat@gaia@@QBEABUMatrix4x3@@XZ
     const Matrix4x3& GetRealPlace() const { return m_realPlace; }
     // Where the owner was at that time.
@@ -155,6 +166,9 @@ public:
     const Offset& GetUnknown290() const { return m_unknown290; }
     // The same as GetOffset, for the functions that change it.
     __forceinline Offset& LookUpOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
+    bool GetUnknown490() const { return m_unknown490; }
+    bool GetUnknown495() const { return m_unknown495; }
+    bool GetUnknown4CF() const { return m_unknown4CC[3]; }
     float GetUnknown460() const { return m_unknown460; }
     // INLINE: 005bd8c0 ?GetKind@Threat@gaia@@QBEHXZ
     int GetKind() const { return m_kind; }

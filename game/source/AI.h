@@ -231,7 +231,10 @@ public:
     const double& GetOwnTime() const { return m_time; }
     // INLINE: 008039e0 ?GetOwnScriptPlace@AI@gaia@@QBE?AUMessagePlace@Adept@@XZ
     Adept::MessagePlace GetOwnScriptPlace() const { return m_scriptPlace; }
+    AIBlackboard* GetBlackboard() const { return m_blackboard; }
+    bool GetUnknown159() const { return m_unknown159; }
     void SetUnknown159(bool value) { m_unknown159 = value; }
+    void SetUnknownAF(bool value) const { const_cast<AI*>(this)->m_unknownAF = value; }
     // Without the names of the groups it belongs to.
     const SharedWString& GetOwnName() const { return m_ownName; }
 

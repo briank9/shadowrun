@@ -284,7 +284,7 @@ void WeaponModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown5E0);
         IO::Write(stream, m_unknown5E4);
         IO::Write(stream, m_unknown5E8);
-        IO::Write(stream, m_unknown548.m_unknown00);
+        IO::Write(stream, m_unknown548.m_flags);
         IO::Write(stream, m_unknown548.m_unknown18);
         IO::Write(stream, m_unknown548.m_unknown08);
         IO::Write(stream, m_unknown548.m_unknown0C);
@@ -503,7 +503,7 @@ void WeaponModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
             IO::Read(stream, m_unknown5E4);
             IO::Read(stream, m_unknown5E8);
         }
-        IO::Read(stream, m_unknown548.m_unknown00);
+        IO::Read(stream, m_unknown548.m_flags);
         IO::Read(stream, m_unknown548.m_unknown18);
         IO::Read(stream, m_unknown548.m_unknown08);
         IO::Read(stream, m_unknown548.m_unknown0C);
