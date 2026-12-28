@@ -1,4 +1,4 @@
-// STATUS: 98.6% Startup, frame loop and shutdown. Left: stack slots only: the camera state handle needs a slot of its own, and a 12-byte local without code widens the slot of the handle scratch
+// STATUS: 98.6% Startup, frame loop and shutdown. Left: stack slots only: the camera state handle needs a slot apart from cmd, and a 12-byte local without code widens the slot of the handle scratch. The original unwind table has an empty state before networkManager and none for box, so FloatBox is not the real form
 // DOES: [Engine] Runs the whole game: reads the command line and config, starts all systems and threads, creates the window, cameras and game object, runs the frame loop, then shuts everything down in reverse order.
 // NAME: Game_Run
 #include <math.h>
@@ -299,18 +299,18 @@ struct Link {
         return 0;
     }
 };
-struct State { int pad; unsigned id; int unused; long refs; };
+struct State { int pad; unsigned id; int unused; long refs; void Destroy(); };
 struct StateRef : Link {
     __forceinline StateRef(State* p) {
         value = p ? p->id : 0;
         if (p) InterlockedIncrement(&p->refs);
     }
-    __forceinline StateRef(State* p, unsigned& id) {
-        id = p ? p->id : 0;
-        value = p ? id : 0;
-        if (p) InterlockedIncrement(&p->refs);
+    // 00402cf0: body visible to the original compiler, called out of line; it shows that the handle does not escape
+    void Release() {
+        State* o = (State*)Resolve();
+        if (o && InterlockedDecrement(&o->refs) == 0) o->Destroy();
     }
-    ~StateRef();
+    ~StateRef() { Release(); }
 };
 struct Layer { Words<4> pad; int mode; bool active; };
 struct View { Words<25> pad; int width, height; Words<13> rest; };
@@ -620,9 +620,8 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                         layer->mode = 1;
                         View* v = &s->views[1];
                         views[i]->SetViewport(v->width, v->height);
-                        unsigned id;
-                        StateRef state(CreateState(4), id);
-                        views[i]->SetState(state.ResolveAt(id));
+                        StateRef state(CreateState(4));
+                        views[i]->SetState(state.ResolveAt(state.value));
                         Params* p = GetProjection();
                         views[i]->Perspective(p->nearZ, p->farZ, 1.04719758f, 1.33333337f, 0);
                         __declspec(align(16)) Matrix transform;
