@@ -1,10 +1,10 @@
-// STATUS: 98.2% (4262 of 4262 bytes) left: slots of index/y/z rotate by one, edi/ebx swapped in the second grid loop, table pointer copied instead of read again in the first zone check
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH
 // DOES: [AI] Checks a finished AI grid map: registers up to four zones per region, marks isolated cells as blocked, tests the paths between each node and its unit in both directions, reports nodes that are not connected and marks zones that can only be crossed one way.
+// FILLER: J_() around nodeCount: turns the operand order of one address (nodes[i].hash); without it 99.98%, one row
+// FILLER: __declspec(noalias) on the external Format: values stay in registers across the call
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: PathQueryB/StepVecB are a stand-in, not known source: a copy of PathQuery whose list destructor does not
 // clear its three pointers. The original has no such stores for the first restricted query; the real reason is unknown.
-// NOTE: equal-arm uses of `index` (before `CellRef ref` in loop 2, before the zone loop and at the end of loop 3) correct all
-// slots and registers there; only the first zone check stays different, so they are not in the file.
 // The batch table ends inside the last call. The routine returns at 005e6d45
 // after the node loop and stack cookie check (4262 bytes total).
 extern void* g_heap;
@@ -13,6 +13,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct SharedString {
     const wchar_t* text;
     SharedString() : text(0) {}
+    // FILLER: noalias, see the header
     __declspec(noalias) void __cdecl Format(const wchar_t*, ...);                // 00412400
     void Assign(const wchar_t*);                            // 004010fa
     ~SharedString() {
@@ -153,6 +154,7 @@ extern World* g_world;                                      // 01279d80
 inline Tables* GetTables() { return g_world->holder->Get(); }
 void GetUnitPosition(Unit* unit,CellRef* pos,int type);     // 005dc540
 void DecodePackedFields(int hash,CellRef* ref);             // 005e8da0
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Grid;
 struct Node {
     int packed,hash;
@@ -179,8 +181,9 @@ struct Grid {
     bool HasEnoughNeighbors(CellRef*);                         // 005dace0
 
     __forceinline int CellIndex(int x,int y,int z) const {
-        if (x >= width || x < 0 || y >= layers || y < 0 || z >= depth || z < 0)
-            return -1;
+        if (x >= width || x < 0) return -1;
+        if (y >= layers || y < 0) return -1;
+        if (z >= depth || z < 0) return -1;
         return depth*y*width+z*width+x;
     }
     __forceinline unsigned short GetTile(int area, int cell, int id) const { int k = areaMap[area] * 0x1c2 + cell * 0x1c + id; return GetTables()->regions->Data()[k + 4] & 0xfff; }
@@ -294,7 +297,7 @@ bool Grid::ProcessAllCellsLoop()
     }
 
     // Check paths between each node and its unit in both directions.
-    int count = nodeCount;
+    int count = J_(nodeCount);   // FILLER: one more numbered value, so that nodes[i].hash below adds the index first ([ebx+ecx+4])
     for (int i=0; i<count; ++i) nodes[i].Update(this);
     CellRef origin; origin.Init();
     GetUnitPosition(&GetTables()->units[unit],&origin,type);
@@ -316,11 +319,10 @@ bool Grid::ProcessAllCellsLoop()
         PathQuery from;
         from.Init(origin,pos);
         if (path.FindRoute(from) == 1 && path.FindRoute(to) == 1) {
-            TablesHolder* holder = g_world->holder; int row = areaMap[pos.index];
-            if (GetTables()->regions[row].tiles[pos.tile].list.zones[pos.dir].id != 0) {
-                int id = holder->tables->regions[row].tiles[pos.tile].list.zones[pos.dir].id;
+            int id;
+            if (GetZone(pos).id != 0 && (id = GetZone(pos).id) < 0xfef) {
                 Region copy;
-                if (id < 0xfef) UpdateZone<0>(id,copy);
+                UpdateZone<0>(id,copy);
             }
         } else if (GetZone(pos).id == 0 || GetZone(pos).id == 0xff1) {
             SharedString msg;
