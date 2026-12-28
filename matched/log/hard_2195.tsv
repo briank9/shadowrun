@@ -1,0 +1,1 @@
+004fb030	99.9	12100	0		unchanged, 4 wrong bytes (1595 15a3 15be 15c8). About 12,100 variants: product operand orders, forms of the writes to absolute.m[0], named and unnamed u.x/u.y/u.z, fabs against fabsf; everything that turns these four breaks 51 or more bytes elsewhere
