@@ -1,5 +1,5 @@
-// STATUS: 19.5% frame size and length exact; 426 of 1560 instruction rows differ (was 807), 319 with stack slots ignored (was 758)
-// left: register order of the first rotation, side/forward cross products, ring push (registers and branch-free wrap), one collector destructor call that the original merges
+// STATUS: 19.5% frame size and length exact; 501 instruction rows differ (was 517), 389 with stack slots ignored (was 405)
+// left: the original keeps info in edi and reloads cfg from the stack at every use, here cfg takes a register, which moves proxy and the constants; register order of the first rotation, side/forward cross products, ring push (idx is read once, the wrap is a branch-free cap test), one collector destructor call that the original merges
 // NOTE: not sure of: cfg as a reference to the returned pointer (original reloads it from the stack), and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
@@ -52,9 +52,9 @@ struct __declspec(align(16)) Vec4 {
     __forceinline Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     __forceinline void SetZero() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void SetCross(const Vec4& a, const Vec4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
+        x = a.y * b.z - b.y * a.z;
+        y = a.z * b.x - b.z * a.x;
+        z = a.x * b.y - b.x * a.y;
         w = 0.0f;
     }
     __forceinline float LengthSquared3() const { return x * x + y * y + z * z; }
@@ -349,7 +349,7 @@ void CharCtl::Update(float dt)
         ud.b249 = m_8e9;
         SetVec4(&ud.v214, &m_8dc);
     }
-    ud.mat = info->mat;
+    ud.mat.a = info->mat.a; ud.mat.b = info->mat.b; ud.mat.c = info->mat.c; ud.mat.pos = info->mat.pos;
     if (m_8c4) {
         Tune* t = Lookup(0xb);
         if (m_c6c.y > 0.0f) speed = cfg->f568 * t->fd8; else speed = cfg->f568 * t->fd0;
@@ -446,7 +446,7 @@ void CharCtl::Update(float dt)
         Vec4 side; side.SetCross(up, n);
         Vec4 fw; fw.SetCross(n, side);
         if (fw.LengthSquared3() > 0.001f) fw.Normalize3();
-        float dot = m_d70.Dot(want);
+        float dot = want.Dot(m_d70);
         input.m_forward = fw;
         input.m_surfaceNormal = n;
         SetVec4(&input.m_surfaceVelocity, &m_d7c);
@@ -566,7 +566,8 @@ void CharCtl::Update(float dt)
     CopyVec3(&proxy->f6c, (Vec3*)&output.m_velocity);
     CopyVec3(&proxy->f78, (Vec3*)&output.m_inputVelocity);
     if (!hasTarget) OnTargetLost();
-    Matrix m = info->mat;
+    Matrix m;
+    m.a = info->mat.a; m.b = info->mat.b; m.c = info->mat.c; m.pos = info->mat.pos;
     Vec3 e;
     e.x = 0.0f; e.y = m_yaw2; e.z = 0.0f;
     m.SetFromEuler(e);
