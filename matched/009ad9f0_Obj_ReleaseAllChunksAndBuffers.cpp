@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Forgets what a random or sequence container has played: gives up the records of all game objects and the common one, removes its waiting actions and stops it.

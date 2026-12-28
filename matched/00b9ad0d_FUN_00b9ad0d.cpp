@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH (single class inheriting Poly9a with : f4(0), f8(a) instead of Data9a base)
+// STATUS: MATCH (single class inheriting Poly9a with : f4(0), f8(a) instead of Data9a base)
 // FLAGS: /O1 /Gy
 // DOES: [UI] Clears +0x04 of the object, sets the vtable 00ff2860, stores the argument at +0x08 and returns the object.
 // NAME: Xui_Obj_ctor_00b9ad0d

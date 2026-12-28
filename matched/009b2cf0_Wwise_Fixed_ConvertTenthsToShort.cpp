@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores a volume as a whole number of tenths, rounded.

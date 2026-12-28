@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Marks a timer of a menu element for removal; an error when there is none.
 // NAME: XuiKillTimer

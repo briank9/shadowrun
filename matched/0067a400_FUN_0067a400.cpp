@@ -1,4 +1,4 @@
-// STATUS: 0.0 pending
+// STATUS: MATCH
 // DOES: [Network] Stores a value at offset 0x140 and sets the mark at offset 0x13d that says it is there.
 // NAME: PCNetworkManager_SetValue140_0067a400
 struct S {

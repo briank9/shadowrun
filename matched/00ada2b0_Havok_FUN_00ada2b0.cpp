@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys an object with a buffer and frees its memory (class not known).
 // NAME: hkBroadPhasePairList_Delete_00ada2b0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Notes the present clock value for a plug-in, to measure its computing time.

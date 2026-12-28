@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkConvexVerticesShape (type 8) from corner points, planes and a radius; the corners are stored in groups of four.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

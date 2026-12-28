@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b7f1f3
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Frees an entry of the font list with its four texts.

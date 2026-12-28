@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Sets a block of memory to zero in steps of 16 bytes.
 // NAME: ClearVectors_00b1f280

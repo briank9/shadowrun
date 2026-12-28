@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Mixes the output of a bus into the last mixing step, by its number of channels (2 or 6); returns 0x2e for others.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys the search structure for near bodies: frees its objects, axes and markers.
 // NAME: hk3AxisSweep_dtor

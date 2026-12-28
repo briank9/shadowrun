@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Prepares a group of 16 echo filters with all-pass filters: the delays are prime numbers from tables, scaled to the sample rate, and at least of a given length.

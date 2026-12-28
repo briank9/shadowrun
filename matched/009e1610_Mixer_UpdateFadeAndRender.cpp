@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Runs the reverb effect: takes over changed settings for the decay time and the filter, then calls the chosen function.

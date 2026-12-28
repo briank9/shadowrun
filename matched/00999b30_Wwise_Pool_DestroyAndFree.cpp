@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Shuts the bank loader down: ends its thread, frees its lists, the loaded banks, the buffer and the bank names.

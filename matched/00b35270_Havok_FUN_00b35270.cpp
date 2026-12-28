@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Exchanges a pair of numbers of a list for new ones and gives out the old ones.
 // NAME: hkMoppObb_SwapRange_00b35270

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bd2ef0
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Loads a picture file and copies it into the level of a texture that has the same size.

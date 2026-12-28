@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Rendering] Works out the hash of a name in lower case (times 33).
 // NAME: XuiTextureCache_HashName

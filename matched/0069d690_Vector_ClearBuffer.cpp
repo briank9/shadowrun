@@ -1,4 +1,4 @@
-// STATUS: reverse source store order (MSVC may emit reverse)
+// STATUS: MATCH
 // DOES: [Network] Destroys all found games of a list and leaves it empty.
 // NAME: AdvertisedGameList_Clear
 extern int g_heapTag;

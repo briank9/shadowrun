@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Destroys an action that plays a sound and goes on with others: signs off from its two fades, gives up the path and the continuation list.

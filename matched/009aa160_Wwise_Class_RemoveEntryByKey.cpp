@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds an entry by its key in the list of the object and removes it, under the lock of the bank loader.

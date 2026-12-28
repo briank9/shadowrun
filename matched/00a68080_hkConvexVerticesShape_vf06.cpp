@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FUNCTION: 00a68080
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Works out the box around the shape at a transform from its stored middle and half size.

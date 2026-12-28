@@ -1,4 +1,4 @@
-// STATUS: Tn on hWake wait arg
+// STATUS: MATCH
 // DOES: [Engine] Loop of the simulation thread: waits for the start signal, does one step of the world, gives the worker threads their part, handles waiting requests until time is up, waits for the workers and reports the end.
 // NAME: Adept::SimThread::SimLoop
 typedef void* HANDLE;

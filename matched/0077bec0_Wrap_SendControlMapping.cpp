@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Economy] Asks the server to add or remove a spell or tech item of this player.
 // NAME: srPlayer_RequestAdjustInventory
 // FUNCTION: 0077bec0

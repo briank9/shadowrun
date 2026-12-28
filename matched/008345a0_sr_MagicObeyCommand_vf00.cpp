@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to use magic and frees its memory when asked to.
 // NAME: sr::MagicObeyCommand::DeletingDestructor
 // FUNCTION: 0x008345a0

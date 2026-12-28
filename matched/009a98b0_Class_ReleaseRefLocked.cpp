@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Counts one reference to a sound action less; at zero it is taken out of the table and destroyed. Returns the number of references left.

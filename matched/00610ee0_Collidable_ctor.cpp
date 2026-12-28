@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the common part of a game object that has a physics body; the body itself comes later.
 // NAME: Havok::Collidable::Collidable

@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // FUNCTION: 00b53460
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates a copy of a spring for two other bodies.

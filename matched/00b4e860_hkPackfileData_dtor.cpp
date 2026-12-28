@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b4e860
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // DOES: [Files] Destroys the data of a loaded Havok file: calls the destructors of its objects and frees all its memory.

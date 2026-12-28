@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Clears a working block: marks, four vectors and 12 numbers (use not known).
 // NAME: hkConstraintConstructionState_Clear_00ad4c60

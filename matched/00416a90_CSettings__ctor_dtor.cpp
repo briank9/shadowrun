@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // DOES: [Menus] Creates the screen of the settings menu; all its fields start empty.
 // NAME: CSettings::CSettings

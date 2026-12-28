@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Returns the length of the animation of a state, or -1 without an animation.
 // NAME: Anim::AnimHolderState::GetLength

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b8f5ea
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [Math] Constructor of a box around points: no points yet.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Particles] Creates an object of class PixelStorm::HighCapacityEmitterCube with its standard values.
 // NAME: PixelStorm::HighCapacityEmitterCube::Create

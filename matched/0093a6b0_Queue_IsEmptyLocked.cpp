@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Returns whether a queue is empty; looks under its lock.
 // NAME: LockedQueue_IsEmpty_0093a6b0
 // FUNCTION: 0093a6b0

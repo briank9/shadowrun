@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Tech] Notes the id of the model for the smartlink beam and asks for it to be loaded.
 // NAME: sr::SmartlinkElement::RequestModel
 // FUNCTION: 00871ec0

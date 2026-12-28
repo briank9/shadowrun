@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00995f60
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Checks the start of a bank file (marks "AKBK" and "BKHD") and reads its header; the rest of the header is skipped.

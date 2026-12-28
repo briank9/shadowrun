@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Core] Builds a text by a format and stores it in a shared wide text of just the right length.
 // NAME: SharedWString_Format
 // FUNCTION: 00412400

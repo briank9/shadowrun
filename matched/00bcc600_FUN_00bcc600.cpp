@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Creates an empty cube texture with the texture manager; virtual function 04 in the vtable of DXCubeTexture.
 // NAME: DXCubeTexture_Create

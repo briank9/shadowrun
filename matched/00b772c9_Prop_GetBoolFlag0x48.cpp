@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b772c9
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [UI] Property getter "Vertical" of a slider: returns it as a yes/no value.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores for another bus how much this bus lowers it, with the fade times and the curve; returns 1, or 2 without memory.

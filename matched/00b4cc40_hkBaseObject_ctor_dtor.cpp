@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Destroys the base part of a file writer: frees all copied names and its lists.
 // NAME: hkPackfileWriter_dtorBody

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Lets the emotions of the AI react to event 4 when the other character has the mark at offset 0x492. The name is a guess.
 // NAME: gaia::AIStimulus::OnArtifactSeen
 // FUNCTION: 005f60a0

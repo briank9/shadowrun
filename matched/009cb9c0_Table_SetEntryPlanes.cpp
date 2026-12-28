@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009cb9c0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores place, speed and direction of one of the 8 listeners, makes its axes exactly right-angled and works out its rotation matrix.

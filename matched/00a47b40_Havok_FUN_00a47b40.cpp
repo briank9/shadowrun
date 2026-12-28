@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // DOES: [Animation] Finds a bone by its name, with a given compare function or without regard to capitals; returns its number or -1.
 // NAME: Skeleton_FindBoneByName_00a47b40

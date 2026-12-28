@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bdbf20
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Goes through pairs of objects that are no longer near and tells the function for the two kinds of objects.

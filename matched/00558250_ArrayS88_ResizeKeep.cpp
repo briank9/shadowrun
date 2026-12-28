@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00558250
 // FLAGS: /O2 /Gy
 // DOES: [Core] Changes the size of an array of 136-byte records and keeps a given number of the old entries.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores whether the effect is already worked into the sound file; if so, an effect that is there is removed and the monitor told.

@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH (255/255 bytes, cl 13.10 /O2 /Gy). Improved from 45.1% using break-based Exists() loops and flipped if (pNew) return 1; Release() return 2.
+// STATUS: MATCH (255/255 bytes, cl 13.10 /O2 /Gy). Improved from 45.1% using break-based Exists() loops and flipped if (pNew) return 1; Release() return 2.
 // FUNCTION: 0099e330
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Enters a state object into a state group under a state id; an older one with this id is removed first.

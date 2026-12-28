@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Unpacks one 4-bit ADPCM value: adds the difference for the present step to the last sample and keeps it in the 16-bit range.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Returns whether the counter at 0x127a030 is greater than zero; probably how often the network library was started.
 // NAME: NetworkManager_IsStarted_00631640
 extern unsigned int g_127a030;

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00652ce0
 // FLAGS: /O2 /Gy
 // DOES: [Network] Returns whether two addresses belong to different machines, by the mark at offset 0x44 or the 6 bytes at offset 0x50 (the hardware address).

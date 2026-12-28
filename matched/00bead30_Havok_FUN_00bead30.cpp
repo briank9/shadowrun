@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bead30
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Math] Copies a matrix with 6 x 6 values.

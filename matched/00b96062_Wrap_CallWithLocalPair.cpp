@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b96062
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [UI] Inserts a number of empty texts at a place of a list of texts.

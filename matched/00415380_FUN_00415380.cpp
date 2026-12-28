@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Creates an empty record with two player identifiers.
 // NAME: PlayerSlotRecord_Construct_00415380

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b773af
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Frees the four texts and the list of an edit field.

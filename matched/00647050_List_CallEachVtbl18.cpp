@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Calls virtual function 6 of every object in a linked list; an object may leave the list meanwhile.
 // NAME: List_UpdateAll_00647050
 // FUNCTION: 00647050

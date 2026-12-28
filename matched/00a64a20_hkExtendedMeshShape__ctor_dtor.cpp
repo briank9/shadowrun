@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Constructor of a hkExtendedMeshShape, a mesh with parts of triangles and parts of shapes: scale 1 and 6 bits for the part number.
 // NAME: hkExtendedMeshShape_ctor

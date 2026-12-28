@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Constructor of a sphere shape (type 3) with a radius.
 // NAME: hkSphereShape_ctor

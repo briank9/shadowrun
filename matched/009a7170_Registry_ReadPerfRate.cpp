@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads from the registry how often the monitor gets performance numbers (milliseconds), and writes the present value there when it is missing.

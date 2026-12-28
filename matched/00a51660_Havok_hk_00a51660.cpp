@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a51660
 // NAME: Havok::hk_00a51660
 // SIZE: 125

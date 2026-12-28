@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Orders an event for a sound object (order type 1): finds the event by its number, gives it a new playing id and keeps the callback and its data.

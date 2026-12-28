@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008d1750
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
 // DOES: [Weapons] Puts a projectile at a new place at rest: calls virtual function 79 with zero for both speeds.

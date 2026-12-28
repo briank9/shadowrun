@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009d6400
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives out the next samples of a PCM sound from a file: gets a new piece of the stream when needed (0x2e when it is not there yet), and handles loops and the end.

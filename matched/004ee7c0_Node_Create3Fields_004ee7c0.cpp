@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Creates an entry of a doubly linked list with its value and both neighbours.
 // NAME: List_NewNode_004ee7c0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Removes all entries of a list of 4-byte values.
 // NAME: DwordVector_Clear_004493c0
 // FUNCTION: 004493c0

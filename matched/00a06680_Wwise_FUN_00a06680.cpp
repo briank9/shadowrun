@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a06680
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Runs the room reverb effect: takes over two changed settings, then calls the chosen function, with the processor set to treat extremely small numbers as zero.

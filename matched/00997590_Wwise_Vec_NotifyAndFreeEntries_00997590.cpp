@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives up the references to all objects in a list, each under the lock of the 3D settings, and frees the list.

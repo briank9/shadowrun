@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Containers] Takes an element of 4 bytes out of an array and closes the gap.
 // NAME: Vector_EraseAt_00bc0b60
 // FUNCTION: 00bc0b60

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ab2190
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Constructor of the object that lets a body sleep when it hardly moves in space, with its usual limits.

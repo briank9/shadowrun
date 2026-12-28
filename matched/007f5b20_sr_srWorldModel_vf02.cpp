@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Saves the settings of a world: the base part and an 8-byte id at offset 0x90.
 // NAME: sr::srWorldModel::Save
 // FUNCTION: 007f5b20

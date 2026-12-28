@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Gives up a reference to an object of the world; while the world has several threads at work the order is kept for later.
 // NAME: hkWorldObject_removeReference_00ac1a90

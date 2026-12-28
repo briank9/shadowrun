@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b86849
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [Files] Finds the open package file for a transport and a path in the store, or 0.

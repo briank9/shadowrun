@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Gives a gliding value a new goal: works out the direction and the number of steps.

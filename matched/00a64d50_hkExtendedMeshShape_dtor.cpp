@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys an extended mesh and gives all shapes of its shape parts back.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

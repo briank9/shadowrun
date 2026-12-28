@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00998510
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads a layer container from a bank: gets an existing object with the id or creates one, and sets its values.

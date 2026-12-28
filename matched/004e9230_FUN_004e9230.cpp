@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Reads 4 bytes from a stream into a value and returns the stream.
 // NAME: Stream_ReadPointer_004e9230

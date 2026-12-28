@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Files] Prepares the head of every section with its name.
 // NAME: hkBinaryPackfileWriter_InitSectionHeaders

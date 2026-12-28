@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba5276
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Rendering] Sets the view matrix of the menu drawing; passes it to the shader during a frame.

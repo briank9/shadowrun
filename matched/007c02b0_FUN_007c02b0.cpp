@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Core] Destroys the list of shared texts at offset 0x38 of a record.
 // NAME: TextListRecord_Destroy_007c02b0

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Passes a change of the time on to all stored agents of the shape pairs.
 // NAME: hkListAgent_updateTim

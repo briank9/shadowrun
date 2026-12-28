@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Destroys a hkMoppBvTreeShape and gives the reference to its Mopp code back.
 // NAME: hkMoppBvTreeShape_dtor_00a61960

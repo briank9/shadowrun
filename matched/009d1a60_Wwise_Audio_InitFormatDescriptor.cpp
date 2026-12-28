@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Prepares the format of the DirectSound buffer for 2 or 6 channels; the source file contains the creation of the buffer as well.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Changes the number of 4-byte entries of an array; new entries are zero.
 // NAME: DwordArray_ResizeZeroed_0048c8c0
 // FUNCTION: 0048c8c0

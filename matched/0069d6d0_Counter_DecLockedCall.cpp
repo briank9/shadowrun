@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Takes one user away from a list of found games and empties the list under its lock.
 // NAME: AdvertisedGameList_ReleaseUser
 // FUNCTION: 0069d6d0

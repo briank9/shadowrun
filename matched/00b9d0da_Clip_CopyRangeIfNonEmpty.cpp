@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b9d0da
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Copies the selected text of an edit field to the clipboard and deletes it; returns 1 without a selection.

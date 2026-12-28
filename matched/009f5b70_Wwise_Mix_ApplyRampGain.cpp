@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Multiplies the channels of a buffer by a volume that glides to its goal.

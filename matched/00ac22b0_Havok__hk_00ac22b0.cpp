@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // DOES: [Physics] Clears the entry of a listener in the list of a body (the place is taken out later).
 // NAME: hkEntity_removeCollisionListener_00ac22b0

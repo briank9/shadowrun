@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00abe190
 // NAME: hkConstraintChainInstance::ctor_dtor
 // SIZE: 125

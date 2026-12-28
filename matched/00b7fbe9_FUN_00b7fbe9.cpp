@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Fills the menu message 8 with four numbers, the old and the new size.
 // NAME: XuiMessage_Init8

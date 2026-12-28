@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba76f8
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Font] Returns 1 when a font can be deleted: no users, and not drawn in this or the last frame.

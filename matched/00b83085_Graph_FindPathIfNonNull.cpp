@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // DOES: [UI] Looks for the menu control to go to in a direction, starting at a given one; 0 for none.
 // NAME: XuiControlNavigate

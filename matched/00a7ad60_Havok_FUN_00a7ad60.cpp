@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for two capsules, without contact points.
 // NAME: hkCapsuleCapsuleAgent_create_00a7ad60

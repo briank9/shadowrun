@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004a3a00
 // FLAGS: /Od /Gy /EHsc
 // DOES: [Animation] Marks an animation state as running.

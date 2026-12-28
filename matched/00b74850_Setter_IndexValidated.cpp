@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O1 /Gy
 // DOES: [UI] Stores a number after checking that it lies in the allowed range.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /hotpatch
 // DOES: [Text] Copies a wide text into a buffer of limited size; sizes above 0x7fffffff are refused.
 // FUNCTION: 00a3bb78 _StringCchCopyW@12

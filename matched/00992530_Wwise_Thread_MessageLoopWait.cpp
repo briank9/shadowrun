@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] The sound thread: runs the work of the sound engine every 10 milliseconds or when it is woken, until the stop event comes.

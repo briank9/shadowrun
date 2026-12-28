@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a51360
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Core] Takes bytes into the CRC-32 check number.

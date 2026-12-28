@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ac2b00
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // DOES: [Physics] Destroys a body: tells its listeners, gives its object for falling asleep back and frees its lists.

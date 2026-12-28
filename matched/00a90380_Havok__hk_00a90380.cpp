@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Enters a factory for contact managers for one quality class against all 8 others, in both directions.
 // NAME: hkCollisionDispatcher_initContactMgrFactory

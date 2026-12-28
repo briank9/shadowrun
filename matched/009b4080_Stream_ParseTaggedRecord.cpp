@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009b4080
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads the effect of a bus from bank data: its id, whether it is switched off, and its settings.

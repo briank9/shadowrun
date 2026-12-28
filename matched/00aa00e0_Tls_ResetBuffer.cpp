@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Frees the list and the table of the change from Havok 4.0.0-b1.
 // NAME: hkVersion_MotionContext_dtor

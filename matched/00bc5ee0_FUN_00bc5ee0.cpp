@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Memory] Takes a free block of a section of the fast heap; null when there is none.
 // NAME: HeapSection_Alloc
 // FUNCTION: 00bc5ee0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Math] Works out the value on a straight line between two points; outside of them the nearer end counts.

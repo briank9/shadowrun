@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b42640
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Math] Works out the rotation matrix for an axis and an angle.

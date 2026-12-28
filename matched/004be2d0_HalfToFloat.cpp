@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Turns a 16-bit floating point number into a 32-bit one.
 // NAME: Half_ToFloat

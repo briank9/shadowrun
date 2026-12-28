@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Animation] Counts a started transition of a character and tells it whose it is; when it has a trigger and the weapon in hand is in state 7 or 8, also deals with the weapon, but not for human players.
 // NAME: sr::BipedAnimStateEngine::CountTransition

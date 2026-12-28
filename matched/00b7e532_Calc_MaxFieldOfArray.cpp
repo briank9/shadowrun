@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Sets the length of a timeline to the largest last frame of its animated properties.
 // NAME: XuiTimeline_UpdateLength

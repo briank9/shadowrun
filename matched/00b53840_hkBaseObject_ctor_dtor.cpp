@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a list of display transforms and gives the bodies back.
 // NAME: hkSerializedDisplayRbTransforms_dtor

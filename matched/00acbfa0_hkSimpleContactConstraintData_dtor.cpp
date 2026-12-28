@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00acbfa0
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the data of a contact constraint: frees its contact points and its list of numbers.

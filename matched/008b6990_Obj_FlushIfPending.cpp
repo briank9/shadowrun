@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Bots] Looks up the named areas of the map for the plans of the bot teams, if there are such plans.
 // NAME: BotManager_ResolveMapAreas
 // FUNCTION: 008b6990

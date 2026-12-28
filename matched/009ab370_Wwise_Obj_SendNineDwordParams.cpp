@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Tells the sound monitor what happened to a sound (a message code), with the ids of the game object and of the sound.

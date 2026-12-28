@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Camera] Takes the place and the turn out of the result of an animation and gives them to a camera.
 // NAME: sr::CameraApplyCallback::Apply

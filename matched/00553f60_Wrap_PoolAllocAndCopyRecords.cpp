@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Rendering] Adds a list of bone matrices to a group of shader parameters; without a number (less than zero), takes the length from the list.
 // NAME: ParameterScope::AddBoneMatrixList
 struct Pool {

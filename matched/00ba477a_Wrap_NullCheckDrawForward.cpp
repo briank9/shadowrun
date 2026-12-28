@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Rendering] Shows the drawn frame on the screen.
 // NAME: XuiRenderPresent

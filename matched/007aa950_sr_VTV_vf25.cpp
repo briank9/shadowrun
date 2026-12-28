@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 007aa950
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
 // DOES: [Objects] Puts an object at a new place at rest: calls virtual function 79 with zero for both speeds.

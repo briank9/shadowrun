@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Core] Fills a number of new 16-byte entries with copies of one record.
 // NAME: Record16_FillN_005b0f40

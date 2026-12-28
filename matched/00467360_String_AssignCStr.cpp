@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Core] Creates a shared text from a plain one; a null pointer gives an empty text.
 // NAME: SharedString_ConstructFromText
 // FUNCTION: 00467360

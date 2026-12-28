@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Memory] Destroys a small Havok object with an array of bytes and gives its memory back to the thread.
 // NAME: hkByteArray_Delete_00622380

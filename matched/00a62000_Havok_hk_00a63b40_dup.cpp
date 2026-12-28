@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Widens a box by transformed corners of a triangle.
 // NAME: MeshTriangle_AddToAabb

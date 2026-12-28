@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Works out two weights whose sum is 1 from a delay and a length; from half of the length on they are 1 and 0.

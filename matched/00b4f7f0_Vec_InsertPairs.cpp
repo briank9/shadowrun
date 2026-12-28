@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Appends pointer places with their classes to a list.
 // NAME: hkPointerCollector_AddPairs_00b4f7f0

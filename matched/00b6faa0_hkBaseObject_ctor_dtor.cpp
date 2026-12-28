@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the settings of a car and frees its three lists.
 // NAME: hkVehicleData_dtorBody

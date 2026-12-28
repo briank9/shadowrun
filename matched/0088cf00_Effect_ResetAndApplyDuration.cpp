@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Weapons] Ends the turning of the barrel of a weapon: works out how long it still needs to stand still, and stops both effects that belong to it.
 // NAME: sr::Weapon::StopSpinning

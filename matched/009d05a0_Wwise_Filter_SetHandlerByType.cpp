@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Chooses the function that mixes two channels into the output, by the number of speakers, and runs it.

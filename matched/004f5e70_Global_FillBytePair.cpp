@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Debug] Sets six debug switches of the network at once to the same value.
 // NAME: NetDebug_SetAllSwitches
 #include <string.h>

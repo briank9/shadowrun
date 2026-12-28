@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Core] Searches a sorted table (offset 0x830) for a 64-bit value and returns its key, or -1.
 // NAME: KeyTable_FindKeyByValue_007ecc00

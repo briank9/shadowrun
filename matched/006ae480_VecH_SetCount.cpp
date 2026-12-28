@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 006ae480
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Changes the number of entries of a growable list of object references and gets more room when needed.

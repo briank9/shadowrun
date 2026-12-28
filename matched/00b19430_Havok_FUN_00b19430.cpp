@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // DOES: [Physics] Order for sorting: by a number of the object that both entries point to, then by address.
 // NAME: hkCompare_ConstraintOwners_00b19430
 #include <intrin.h>

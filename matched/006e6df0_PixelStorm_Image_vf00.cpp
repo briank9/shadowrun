@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Particles] Destroys the object that arranges particles as a picture, with its list of points, and frees its memory when asked to.
 // NAME: PixelStorm::Image::DeletingDestructor
 // FUNCTION: 006e6df0

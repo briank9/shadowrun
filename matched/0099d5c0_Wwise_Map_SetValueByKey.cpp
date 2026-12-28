@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores a value in the state group with a given id (from its use while a bank is read: the usual fade time); returns 0x14 when there is no such group.

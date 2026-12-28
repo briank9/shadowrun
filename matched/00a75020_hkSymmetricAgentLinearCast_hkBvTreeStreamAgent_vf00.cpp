@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the swapped form of a hkBvTreeStreamAgent and frees its memory if asked to.
 // NAME: hkSymmetricAgentLinearCast_hkBvTreeStreamAgent_DeletingDestructor_00a75020

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008fdd30
 // FLAGS: /O2 /Gy
 // DOES: [HUD] Draws a picture of the HUD in its normal size and in a given colour, with standard alignment.

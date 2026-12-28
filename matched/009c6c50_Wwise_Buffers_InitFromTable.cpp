@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores a sound path: copies its points and the list of its pieces, under the lock of the 3D settings; an older path is freed.

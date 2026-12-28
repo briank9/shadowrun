@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds the effect bus for a sound environment or creates it and gives it its effect; null on failure.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class Netlib::DyconetBootMessage back to the memory object of the network library (memory category 0x2c).
 // NAME: Netlib::DyconetBootMessage::Release
 // FUNCTION: 0063f320

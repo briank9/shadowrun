@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the link between a game object with a skeleton and its bodies; no bodies yet.
 // NAME: Havok::SkeletonGlue::SkeletonGlue

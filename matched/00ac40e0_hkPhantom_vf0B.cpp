@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Frees the memory of the lists of listeners that are empty.
 // NAME: hkPhantom_deallocateInternalArrays

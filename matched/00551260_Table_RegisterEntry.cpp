@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a shader parameter for bone matrices (kind 1) to a group and gives out the place where they are to be written.
 // NAME: ParameterScope::AddBoneMatrixSpace

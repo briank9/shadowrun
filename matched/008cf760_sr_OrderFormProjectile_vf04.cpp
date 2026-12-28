@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [AI] Asks the store of things that the AI knows about the kind of projectile of this order; 0 when it is not used or there is no store.
 // NAME: sr::OrderFormProjectile::FindCached

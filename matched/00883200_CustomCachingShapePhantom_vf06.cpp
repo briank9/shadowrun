@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Adds a body to the neighbours of a shape phantom, unless it is in the list already.
 // NAME: CustomCachingShapePhantom::AddOverlappingCollidable

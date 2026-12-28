@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Tells whether a 4-byte key is in a table.
 // NAME: hkPointerMap32_HasKey

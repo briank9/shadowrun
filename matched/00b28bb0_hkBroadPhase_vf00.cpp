@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a hkBroadPhase and frees its memory if asked to.
 // NAME: hkBroadPhase_DeletingDestructor_00b28bb0

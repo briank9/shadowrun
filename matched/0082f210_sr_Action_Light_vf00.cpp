@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Lights] Destroys the script action for lights and frees its memory when asked to.
 // NAME: sr::Action_Light::DeletingDestructor
 // FUNCTION: 0x0082f210

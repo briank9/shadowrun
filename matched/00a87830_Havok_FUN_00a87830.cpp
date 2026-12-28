@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a shape against a list of shapes, with exchanged bodies.
 // NAME: hkSymmetricListAgent_create_00a87830

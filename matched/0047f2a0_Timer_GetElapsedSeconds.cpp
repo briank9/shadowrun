@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0047f2a0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Returns the seconds since the timer was started.

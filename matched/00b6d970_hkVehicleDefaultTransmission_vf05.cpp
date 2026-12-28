@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether the car should go backwards: only when the driver wants it and it is not moving forward.
 // NAME: hkVehicleDefaultTransmission_calcIsReversing

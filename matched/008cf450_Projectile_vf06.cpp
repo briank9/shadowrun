@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [AI] Tells the store of things that the AI knows about this projectile; returns no when there is no store.
 // NAME: sr::Projectile::NotifyAI

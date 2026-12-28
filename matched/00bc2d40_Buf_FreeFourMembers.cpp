@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bc2d40 ??1FourBufs@@QAE@XZ
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Containers] Destructor of a sorter: frees its four arrays.

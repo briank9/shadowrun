@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Destroys a hkBinaryPackfileWriter and frees its memory if asked to.
 // NAME: hkBinaryPackfileWriter_DeletingDestructor_00b4b8f0
 // FUNCTION: 00b4b8f0

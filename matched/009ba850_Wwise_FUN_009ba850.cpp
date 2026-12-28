@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009ba850
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Takes over the values of the present sound state: running fades get a new goal, all other values are set at once, then the change is passed on.

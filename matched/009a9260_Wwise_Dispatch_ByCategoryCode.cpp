@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Creates a sound action of the kind given by its code (stop, pause, resume, play, mute, pitch, volume, state, switch and so on).

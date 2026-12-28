@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a87d50
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Constructor of the agent for a shape against a list of shapes, with exchanged bodies.

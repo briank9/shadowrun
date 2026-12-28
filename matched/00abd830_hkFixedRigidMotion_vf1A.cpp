@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00abd830
 // 00abd830  hkFixedRigidMotion::vf1A
 // FLAGS: /O2 /Gy /EHsc /MD

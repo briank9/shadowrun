@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Effects] Marks for each of the four local users that is present that the effect is shown to him.
 // NAME: sr::srEvent::MarkLocalPlayers
 // FUNCTION: 007fa260

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Gives out the zero vector (virtual function 14 of the sphere: its middle).
 // NAME: hkSphereShape_getCentrePoint_00a51ca0

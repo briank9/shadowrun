@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x009bb570 ??0WwiseObj@@QAE@H@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

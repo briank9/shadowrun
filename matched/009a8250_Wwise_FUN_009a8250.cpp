@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Counts one reference to a sound event less; at zero it is taken out of the table and destroyed. Returns the number of references left.

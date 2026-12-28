@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores up to four sound environments with their strengths for a game object; the rest is marked as empty. More than four are refused.

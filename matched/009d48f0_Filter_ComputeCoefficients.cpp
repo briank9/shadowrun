@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Works out the numbers of the low-pass filter for a setting from 0 to 100; at nearly 0 the filter is left out.

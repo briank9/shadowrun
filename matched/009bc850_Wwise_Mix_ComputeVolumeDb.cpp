@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Works out the two volumes of a playing sound from its values, the two fades and the list of mute factors.

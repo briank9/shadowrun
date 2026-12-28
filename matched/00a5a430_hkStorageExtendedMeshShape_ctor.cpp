@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkStorageExtendedMeshShape from another extended mesh: copies its values and stores a copy of every part with triangles and every part with shapes.
 // NAME: hkStorageExtendedMeshShape_ctorCopy

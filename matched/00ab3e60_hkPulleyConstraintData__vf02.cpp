@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Checks a pulley constraint: ratio and rope length must be above zero.
 // NAME: hkPulleyConstraintData_isValid

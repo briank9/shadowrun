@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Frees the memory at offset 0x1dc of the object and sets its sizes to zero.
 // NAME: PCNetworkManager_FreeSearchBuffer_00679910
 // FUNCTION: 00679910

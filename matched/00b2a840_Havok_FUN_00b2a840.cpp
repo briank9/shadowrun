@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Order for sorting points: by x, then y, then z.
 // NAME: hkGeomHull_LessXYZ

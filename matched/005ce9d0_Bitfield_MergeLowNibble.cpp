@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005ce9d0
 // FLAGS: /O2 /Gy
 // DOES: [AI] Copies the lowest four switches of a value and leaves the other bits as they are.

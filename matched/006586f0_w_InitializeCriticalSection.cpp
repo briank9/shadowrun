@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Creates the lock and the empty fields of a list that several threads use.
 // NAME: LockedList_Construct_006586f0
 // FUNCTION: 006586f0

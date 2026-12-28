@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a69bf0
 // FLAGS: /O2 /Gy /EHsc /MD /GS-
 // DOES: [Physics] Gives out the first corner point of the inner shape after its transform.

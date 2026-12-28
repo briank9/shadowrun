@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates an object of class sr::Bot_Weapon, the bot behaviour for getting a weapon.
 // NAME: sr::Bot_Weapon::Create

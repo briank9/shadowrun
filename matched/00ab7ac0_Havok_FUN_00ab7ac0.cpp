@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Copies a small block of values (use not known).
 // NAME: hkConstraintInfo_Assign_00ab7ac0

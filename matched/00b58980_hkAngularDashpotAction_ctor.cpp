@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of an action that damps the turning between two bodies, with its usual values.
 // NAME: hkAngularDashpotAction_ctor

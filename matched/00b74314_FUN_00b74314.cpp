@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Property setter "WrapY" of a fill: takes a number from 0 to 3 and stores it in two bits of the marks.
 // NAME: XuiFill_SetPropWrapY

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00aa16d0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // DOES: [Reflection] For loading older Havok files, class hkAnimationBinding: turns a table of numbers around (from bone to track into track to bone).

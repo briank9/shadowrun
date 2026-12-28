@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Weapons] Sets a waiting time of a weapon to the given seconds plus a tenth, but only in the states 7 and 8.
 // NAME: sr::Weapon::SetHoldTimer
 // FUNCTION: 00887a40

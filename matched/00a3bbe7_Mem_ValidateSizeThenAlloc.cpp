@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a3bbe7
 // FLAGS: /O1 /Gy /Oy- /GS- /hotpatch
 // DOES: [Text] Works out the length of a text with checks: null and sizes above 0x7fffffff are refused.

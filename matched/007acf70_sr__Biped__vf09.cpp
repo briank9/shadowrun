@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Characters] Returns the address of a part of the character: the one of the object that the handle at offset 0xf90 names (its player) at offset 0x224, else its own at offset 0x9a8.
 // NAME: sr::Biped::GetSharedPart

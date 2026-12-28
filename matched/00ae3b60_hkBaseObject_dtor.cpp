@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a block of Mopp code and frees its bytes.
 // NAME: hkMoppCode_dtor

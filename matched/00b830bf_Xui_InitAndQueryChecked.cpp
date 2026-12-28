@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b830bf
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Measures how much room a text needs in a text presenter.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00459e00
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Network] Puts a server address at the end of the ring of servers whose ping has to be measured, and makes the ring larger when it is full.

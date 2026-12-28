@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Copies the 8-byte id (at offset 0x50) of the active local user and clears the byte in front; returns no when no user is chosen.
 // NAME: ActiveUser_GetIdPair_00787800

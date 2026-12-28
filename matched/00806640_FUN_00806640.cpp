@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates the bot behaviour for throwing grenades with its standard values.
 // NAME: sr::Bot_Grenade::Bot_Grenade

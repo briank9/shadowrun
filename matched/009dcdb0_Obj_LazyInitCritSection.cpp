@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Starts a stream that fills its buffers by itself: notes the time, enters it for transfers and wakes the thread; returns 1, or 2 after an error.

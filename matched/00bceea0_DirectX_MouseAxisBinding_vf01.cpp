@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bceea0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Returns the scaled movement of a mouse axis; the two given limits are not used.

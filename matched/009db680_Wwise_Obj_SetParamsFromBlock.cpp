@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Prepares a stream that fills its buffers by itself: file, size, speed, priority, loop, and the smallest number and size of its buffers.

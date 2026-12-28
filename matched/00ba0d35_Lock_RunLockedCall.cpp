@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba0d35
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Takes the lock at 01988688, calls Timer_GetTickSnapshot (00ba0b52) with the argument and releases the lock at 01988688; used by Obj_ReleaseRefAndFree.

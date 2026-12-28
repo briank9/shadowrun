@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b1e5e0 ?ScalarDelete@hkContinuousSimulation@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkContinuousSimulation and frees its memory if asked to.

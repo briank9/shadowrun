@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells all listeners of a phantom that a body has come near it or left it.
 // NAME: hkPhantom_fireOverlapListeners

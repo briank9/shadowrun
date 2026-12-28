@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /G6
 // DOES: [Containers] Sets the number of entries of a Havok array (entries of 64 bytes) and gives it more room first when needed; new entries are not filled in.
 struct Buffer {

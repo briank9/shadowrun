@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Creates all parts of the sound engine one after the other (index of sounds, states, banks, fades and so on); returns whether it worked.

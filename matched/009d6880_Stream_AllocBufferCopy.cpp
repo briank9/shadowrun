@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives out the next samples of an ADPCM sound from a file: gets a new piece of the stream when needed, unpacks its blocks (also one that lies across two pieces), and handles loops and the end.

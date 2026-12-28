@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Network] Writes one bit into a message; marks an error when there is no room left.
 // NAME: Netlib::Bitstream::WriteBool

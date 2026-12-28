@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Text] Tells whether a text object ends with another one.
 // NAME: hkString_endsWithString_00a4e260
 // FUNCTION: 00a4e260

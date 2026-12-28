@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 007b14f0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Fills a range of 16-byte entries with copies of a wide and a normal number.

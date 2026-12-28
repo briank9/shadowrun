@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Orders a new value for a game parameter (order type 2) that is given by its name; an unknown name is reported to the monitor.

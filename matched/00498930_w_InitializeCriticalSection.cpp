@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00498930
 // FLAGS: /O2 /Gy
 // DOES: [Loading] Creates an empty record with a lock of its own; part of a resource package.

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Skips a number of bytes in a bank file, inside the buffer or by a jump in the stream, and gives out how many were skipped.

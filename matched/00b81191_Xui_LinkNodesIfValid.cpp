@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Puts a menu element below another one at a place relative to a sibling.
 // NAME: XuiElementInsertChild

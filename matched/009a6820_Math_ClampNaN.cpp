@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009a6820
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Turns a linear volume into decibels: brings it between 1 and 10 in steps of 20 dB and reads the rest from a table; -96.3 for zero or less.

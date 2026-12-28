@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Weapons] Returns whether a projectile can be picked up: nobody holds it, a mark is clear and another one is set.
 // NAME: sr::Projectile::CanBePickedUp
 // FUNCTION: 008d1180

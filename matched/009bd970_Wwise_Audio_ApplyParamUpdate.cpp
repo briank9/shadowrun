@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Adds a change of volume, pitch, LFE volume or low-pass to the values of a playing sound.

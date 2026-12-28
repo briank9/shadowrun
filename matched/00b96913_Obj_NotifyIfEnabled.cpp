@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b96913
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Inserts a typed character at the text cursor of an edit field.

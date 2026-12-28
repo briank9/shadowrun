@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Lets an action reach the effect of a bus: stop, or bring back, the delayed sounds of the main bus or of another one, then passes the action on to the children.

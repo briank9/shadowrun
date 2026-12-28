@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Network] Sends bytes over a network connection; it is closed after an error, unless it only could not send yet.
 // NAME: hkBsdSocket_write
 // FUNCTION: 00a51500

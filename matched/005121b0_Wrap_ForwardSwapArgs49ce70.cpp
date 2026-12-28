@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Loading] Asks for a resource to be loaded; only passes its arguments on, with the last two in the other order.
 // NAME: ResourceCache_RequestWithFlag_005121b0
 // FUNCTION: 005121b0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Destroys an object with a buffer and frees its memory (class not known).
 // NAME: hkPackfileFixupMap_Delete_00b491b0

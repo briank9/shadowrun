@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Handles two messages of a team list: the question whether it has entries, and one question about a single entry.
 // NAME: CTeamListBase::HandleMessage
 // FUNCTION: 00409df0

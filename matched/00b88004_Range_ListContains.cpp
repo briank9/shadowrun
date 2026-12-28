@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b88004
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Tells whether a character lies in one of the ranges of a list; used for the property "AllowedChars".

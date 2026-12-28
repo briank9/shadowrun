@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Text] Changes all letters of a text to small ones, in place.
 // NAME: hkString_strLwr_00a4e090

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class Netlib::DyconetTimeSyncResponseMessage back to the memory object of the network library (memory category 0x30).
 // NAME: Netlib::DyconetTimeSyncResponseMessage::Release
 // FUNCTION: 0063fbe0

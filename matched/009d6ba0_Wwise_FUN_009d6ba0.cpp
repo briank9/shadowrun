@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Skips whole blocks of an ADPCM sound from a file without playing them, with loops; returns 0x11 at the end.

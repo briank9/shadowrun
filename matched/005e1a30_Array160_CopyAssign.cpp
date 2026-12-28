@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Copies a whole array of 352-byte records from another array; the old contents are lost.
 // NAME: Array352_CopyFrom_005e1a30
 // FUNCTION: 005e1a30

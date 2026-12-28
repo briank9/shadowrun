@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00541c40
 // FLAGS: /O2 /Gy
 // DOES: [Core] Copies a whole array of 96-byte records from another array; the old contents are lost.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Builds a wide text by a format in a buffer of 260 characters.
 // NAME: WideText_FormatPath_00711f00
 // FUNCTION: 00711f00

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Destroys a delta-compressed animation and frees its memory if asked to.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

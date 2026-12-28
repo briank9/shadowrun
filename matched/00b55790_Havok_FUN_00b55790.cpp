@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Physics] Constructor of an object with three empty lists (Probably: a hkPoweredChainMapper).
 // NAME: hkPoweredChainMapper_ctorEmpty_00b55790
 // v3: remove pad_vt so MSVC places derived vptr at +0 and NonPolyRef at +4!

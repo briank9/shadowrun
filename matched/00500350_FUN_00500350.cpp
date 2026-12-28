@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Copies twelve numbers, a matrix of four rows and three columns.
 // NAME: Float12_Copy_00500350

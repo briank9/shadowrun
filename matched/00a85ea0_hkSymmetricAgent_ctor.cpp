@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a shape against a list of convex shapes; the filter for convex lists decides whether it is treated as single shapes, as a list or as one shape.
 // NAME: hkConvexListAgent_createSwapped_00a85ea0

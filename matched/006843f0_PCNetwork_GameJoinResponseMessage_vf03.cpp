@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class PCNetwork::GameJoinResponseMessage back to the memory object of the network library (memory category 0x6f).
 // NAME: PCNetwork::GameJoinResponseMessage::Release
 // FUNCTION: 006843f0

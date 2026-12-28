@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Reports the shape and its packed corner points to the memory statistics.
 // NAME: hkPackedConvexVerticesShape_calcStatistics

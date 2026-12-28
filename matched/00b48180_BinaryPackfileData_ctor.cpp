@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b48180
 // FLAGS: /O2 /Gy
 // DOES: [Files] Constructor of the reader for binary Havok files, with an empty record for the loaded data.

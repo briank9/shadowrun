@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class PCNetwork::RequestVoteMessage back to the memory object of the network library (memory category 0x7b).
 // NAME: PCNetwork::RequestVoteMessage::Release
 // FUNCTION: 00682310

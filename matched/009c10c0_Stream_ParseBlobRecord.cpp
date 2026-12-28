@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009c10c0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads a layer from bank data: the values that follow game parameters, the parameter for the fade, and each sound with its curve.

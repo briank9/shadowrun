@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b86608
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Files] Constructor of an object with one reference and empty fields (Probably the package file that menu files are read from).

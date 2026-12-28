@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b826e4
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Virtual function: reads a property of the menu object of the holder.

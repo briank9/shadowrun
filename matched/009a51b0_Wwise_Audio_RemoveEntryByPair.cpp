@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Enters an object as a listener of a switch group, either at the group itself when it follows a game parameter or in the general list.

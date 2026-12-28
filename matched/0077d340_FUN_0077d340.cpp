@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Network] Copies a record with a number and the identifier of a player.
 // NAME: TimedPlayerId_Construct_0077d340

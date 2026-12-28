@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b898dd
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [UI] Chooses an entry of a list and scrolls to it when it is not visible.

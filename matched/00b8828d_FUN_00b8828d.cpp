@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Returns whether bit 0 of the value at +0x0c of the object minus 1 is zero.
 // NAME: Xui_Check_Field_00b8828d

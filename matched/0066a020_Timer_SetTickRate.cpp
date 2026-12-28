@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Sets the number of ticks per second of a traffic measurement, works out a twentieth of it and the length of a tick in milliseconds, and starts anew.
 // NAME: Netlib::TrafficStatistics::SetRate

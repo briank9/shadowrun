@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Rendering] Works out the hash of a colour gradient from its colours and positions.
 // NAME: XuiTextureCache_HashGradient

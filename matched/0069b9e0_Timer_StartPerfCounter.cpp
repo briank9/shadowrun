@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0069b9e0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Network] Notes the present time as the start of a time measurement.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00aaded0
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Frees the memory of the lists of the phantom that are empty.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Adds a pair of vectors to another pair.
 // NAME: hkVector8_Add

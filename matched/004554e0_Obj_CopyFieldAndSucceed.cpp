@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Tells the menu library how many servers the list shows.
 // NAME: CXUIDedicatedServerList::OnGetItemCount
 // FUNCTION: 004554e0

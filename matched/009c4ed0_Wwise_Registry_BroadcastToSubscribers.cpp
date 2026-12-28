@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds a sound object by its id and hands it to the playing instances of this sound (virtual function at 0x10), for one playing id or for all; returns 2 when it does not exist.

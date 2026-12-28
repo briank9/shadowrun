@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004be540
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Math] Brings a rotation (quaternion) to length 1; one of length zero becomes "no rotation".

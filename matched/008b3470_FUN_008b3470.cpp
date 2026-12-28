@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Camera] Copies a record with two object references, two marks and two numbers.
 // NAME: CameraEventRecord_Construct_008b3470

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Changes the state of a stream and keeps count at the device of how many streams wait (state 2); its thread is woken for the first and put to sleep after the last one.

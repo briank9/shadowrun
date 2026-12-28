@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Carries out an action for a sound object: adds a random share between the two limits to the value and calls virtual function 27 of the object with it; virtual function 11 in the vtable 00f64920.

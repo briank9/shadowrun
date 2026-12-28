@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a96de0
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] For loading older Havok files, class hkbReachModifier: copies one value to both entries of a pair and switches both on (Probably: for the two hands).

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkPositionConstraintMotor as a copy of another one.
 // NAME: hkPositionConstraintMotor_ctorCopy_00ab6120

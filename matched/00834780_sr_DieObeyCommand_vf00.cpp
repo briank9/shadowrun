@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to die and frees its memory when asked to.
 // NAME: sr::DieObeyCommand::DeletingDestructor
 // FUNCTION: 0x00834780

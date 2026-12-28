@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba7e71
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Font] Takes a texture part out of the list of its page.

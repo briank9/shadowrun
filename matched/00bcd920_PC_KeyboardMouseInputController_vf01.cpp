@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Sets all input values of a controller to 0 and calls its function 1C.
 // NAME: PC_InputController_ClearValues
 // FUNCTION: 00bcd920

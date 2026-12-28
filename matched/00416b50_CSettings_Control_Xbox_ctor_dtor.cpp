@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Destroys the screen with the controller settings and forgets the global pointer to it.
 // NAME: CSettings_Control_Xbox::Destroy
 // FUNCTION: 00416b50

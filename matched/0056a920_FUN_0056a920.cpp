@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0056a920
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
 // DOES: [Math] Mixes two values of four numbers, such as colours, in a straight line.

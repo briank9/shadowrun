@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [App] Frees nine global records of registered classes and deletes one global object when the game ends.
 // NAME: Adept_ReleaseClassObjects_0050b3d0

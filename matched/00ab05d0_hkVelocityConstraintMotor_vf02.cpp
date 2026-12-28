@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Physics] Makes a copy of a motor that holds a speed.
 // NAME: hkVelocityConstraintMotor_clone

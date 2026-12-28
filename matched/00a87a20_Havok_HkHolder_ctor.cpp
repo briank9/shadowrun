@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Constructor of the agent for a shape against a list of shapes, with exchanged bodies.
 // NAME: hkSymmetricListAgentLinearCast_ctor

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Tells the sound thread to end, waits up to 10 seconds for it and closes its handles.

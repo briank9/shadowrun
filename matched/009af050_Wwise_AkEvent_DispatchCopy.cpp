@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Ends one playback of a switch container: tells the monitor (code 0x15) and gives up its playing id.

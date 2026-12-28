@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b992f1
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Finds an entry of a cache by its text key, under the lock, and counts one more owner.

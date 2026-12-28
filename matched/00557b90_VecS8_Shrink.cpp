@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00557b90
 // FLAGS: /O2 /Gy
 // DOES: [Core] Shortens a growable list of 8-byte entries to at most a given number and gives the rest of the memory back.

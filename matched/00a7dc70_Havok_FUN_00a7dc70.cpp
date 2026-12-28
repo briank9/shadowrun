@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a sphere and a triangle.
 // NAME: hkSphereTriangleAgent_create_00a7dc70

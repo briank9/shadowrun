@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a6af60
 // NAME: hkConvexListShape::vf01
 // SIZE: 126

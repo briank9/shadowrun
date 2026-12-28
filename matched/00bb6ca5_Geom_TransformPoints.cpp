@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // DOES: [Math] Moves an array of points by a fixed-point matrix; faster ways for a unit matrix, a shift or a scale.
 // NAME: FixedMatrix_TransformPoints

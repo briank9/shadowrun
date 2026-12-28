@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b5dea0
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Sets the number of entries of a Havok array (entries of 16 bytes) and gives it more room first when needed; new entries are not filled in.

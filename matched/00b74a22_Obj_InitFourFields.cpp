@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Fills a menu message with four numbers.
 // NAME: XuiMessage_InitFourValues_00b74a22

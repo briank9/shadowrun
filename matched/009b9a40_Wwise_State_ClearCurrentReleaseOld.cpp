@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Removes the effect of a sound object and frees its settings; only the effect place 0 exists (else 0x1f).

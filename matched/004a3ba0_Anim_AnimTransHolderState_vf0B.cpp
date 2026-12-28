@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Returns where the animation of a state is at the moment, or -1 without an animation.
 // NAME: Anim::AnimHolderState::GetPosition

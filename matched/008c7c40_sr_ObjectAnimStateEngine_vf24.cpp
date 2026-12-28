@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008c7c40
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Animation] Moves the animations of an object on and returns whether there is still something to do.

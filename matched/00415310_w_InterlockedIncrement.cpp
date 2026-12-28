@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Returns the shared text at offset 0x14 of the object and counts one more user.
 // NAME: Dialog_GetText_00415310
 // FUNCTION: 00415310

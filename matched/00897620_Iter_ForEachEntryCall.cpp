@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Deletes the waiting shots in all weapon updates for the network.
 // NAME: sr::Weapon::ClearAllShots

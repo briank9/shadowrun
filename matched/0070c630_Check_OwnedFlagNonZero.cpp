@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Camera] Returns whether the free debug camera exists and is switched on.
 // NAME: PlayerView_IsFreeCameraOn
 // FUNCTION: 0070c630

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Destroys a hkRigidBody and frees its memory if asked to.
 // NAME: hkRigidBody_DeletingDestructor_00ab3da0
 // FUNCTION: 00ab3da0

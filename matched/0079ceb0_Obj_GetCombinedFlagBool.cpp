@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [HUD] Tells whether an element of the HUD is to be drawn: depending on a mark of the window, one or the other of its two switches decides.
 // NAME: HUDElement_IsVisibleNow
 struct FlagSub { char pad_0[0x464]; bool flag464; };

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether a shape number is in the list of those to remove.
 // NAME: hkRemoveTerminalsMoppModifier_shouldTerminalBeRemoved

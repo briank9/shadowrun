@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b8fb21
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Gets the drawing of a menu element ready and passes its matrix to the drawing context.

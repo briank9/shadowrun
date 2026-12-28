@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [AI] Creates the bot behaviour for healing with its standard values.
 // NAME: sr::Bot_Heal::Create

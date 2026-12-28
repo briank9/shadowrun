@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // FUNCTION: 00bd3080
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Loads a picture file and copies it into the level of a volume texture that has the same size.

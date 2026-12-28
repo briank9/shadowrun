@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates an order to shoot with an allowed error of 10 degrees.
 // NAME: sr::FireObeyCommand::FireObeyCommand

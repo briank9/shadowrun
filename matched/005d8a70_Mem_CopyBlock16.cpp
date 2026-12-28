@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Copies 16 bytes.
 // NAME: Bytes16_Copy_005d8a70
 // FUNCTION: 005d8a70

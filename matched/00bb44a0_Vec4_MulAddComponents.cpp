@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bb44a0
 // FLAGS: /O1 /Gy
 // DOES: [Math] Multiplies two vectors part by part and adds a third one.

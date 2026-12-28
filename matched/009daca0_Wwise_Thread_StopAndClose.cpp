@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Ends the thread of an input device: signals its stop event, waits up to 3 seconds, stops it by force if needed, and closes all handles.

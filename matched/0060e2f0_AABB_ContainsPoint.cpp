@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Physics] Tells whether a point lies inside a box.
 // NAME: hkAabb_ContainsPoint_0060e2f0
 // FUNCTION: 0060e2f0

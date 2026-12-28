@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004a4550
 // FLAGS: /Od /Gy
 // DOES: [Animation] Marks the change of animation as paused, then does the same for the linked transition at offset 0x94, if there is one.

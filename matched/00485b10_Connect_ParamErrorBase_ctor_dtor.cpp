@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
 // DOES: [Debug] Creates an empty list of error texts.
 // NAME: ErrorList::ErrorList

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Takes a node from the reserve of a list and adds it at the end; returns the place for its data, or null.

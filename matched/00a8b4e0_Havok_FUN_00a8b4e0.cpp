@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates an agent object with a given contact manager and an empty state (class not certain, from its place: the Mopp agent).
 // NAME: hkMoppAgent_create_00a8b4e0

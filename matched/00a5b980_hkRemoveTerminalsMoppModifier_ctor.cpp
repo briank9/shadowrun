@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a5b980
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GS-
 // DOES: [Physics] Constructor: works out the box around all shapes that are to be removed from a Mopp tree and looks for their places in its code.

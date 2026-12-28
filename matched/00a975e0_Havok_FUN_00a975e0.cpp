@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a975e0
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] For loading older Havok files, class hkExtendedMeshShapeShapesSubpart: clears a pointer in the old and the new object.

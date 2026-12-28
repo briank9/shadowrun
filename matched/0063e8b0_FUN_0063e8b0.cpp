@@ -1,4 +1,4 @@
-// STATUS: first draft (unlisted_3228)
+// STATUS: MATCH
 // DOES: [Math] Returns a whole number without its sign.
 // NAME: Int_Abs_0063e8b0
 // FUNCTION: 0063e8b0

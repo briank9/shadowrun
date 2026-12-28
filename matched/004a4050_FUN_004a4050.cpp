@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Stores a value as the animation from which a change starts (offset 0x40) and a second time at offset 0x94.
 // NAME: AnimTransition_SetSourceState_004a4050

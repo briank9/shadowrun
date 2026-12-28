@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Network] Creates an empty message about a change of the host, with its pair of session keys.
 // NAME: Netlib::ChangeAuthorityMessage::ChangeAuthorityMessage_00645460
 // FUNCTION: 00645460

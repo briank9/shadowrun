@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009dd980
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Changes the position in the file (from the start, the present place or the end), rounded down to whole blocks, and gives out the real change; the buffers are emptied.

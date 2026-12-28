@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Memory] Destroys an array of light records (240 bytes each) and frees its memory.
 // NAME: LightRecordArray_Delete_00704c80
 // FUNCTION: 00704c80

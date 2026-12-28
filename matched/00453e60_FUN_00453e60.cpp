@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Menus] Order of two entries of the server list: first those with the mark of bit 6, then by name from Z to A.
 // NAME: ServerEntry_SortByNameDown_00453e60

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Puts the fixed body of the world in the place of a missing one, with a reference.
 // NAME: hkConstraintInstance_FillFixedBody

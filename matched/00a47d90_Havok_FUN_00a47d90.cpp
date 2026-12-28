@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a47d90
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Animation] Copies the positions of all bones with a locked position from one pose to another.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkPointToPathConstraintData that was loaded from a file.
 // NAME: hkPointToPathConstraintData_ctorFinish

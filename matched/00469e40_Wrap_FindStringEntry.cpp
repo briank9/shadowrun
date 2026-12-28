@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00469e40
 // FLAGS: /O2 /Gy
 // DOES: [Core] Finds a text inside another one and returns a pointer to the place, or null.

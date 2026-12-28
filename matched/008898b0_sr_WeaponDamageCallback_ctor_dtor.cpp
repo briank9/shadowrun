@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Weapons] Creates the object that is called with the damage of a weapon; it knows one object by its handle and has one switch.
 // NAME: sr::WeaponDamageCallback::WeaponDamageCallback
 // FUNCTION: 008898b0

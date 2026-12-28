@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00735830
 // NAME: w_memmove_s
 // SIZE: 56

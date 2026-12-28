@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009b4340
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Works out the LFE volume of a bus: its own value, those of the sound state, the game parameters, the fades and the lowering by other sounds, plus those of the buses above.

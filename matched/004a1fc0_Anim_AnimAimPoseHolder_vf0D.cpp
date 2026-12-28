@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004a1fc0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Animation] Moves all aim poses of a set on by the time that has passed.

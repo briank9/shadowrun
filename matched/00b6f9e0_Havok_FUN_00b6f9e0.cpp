@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Reports an array to the memory statistics, but only when it owns its memory.
 // NAME: hkStatistics_AddArrayB_00b6f9e0
 // FUNCTION: 00b6f9e0

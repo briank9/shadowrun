@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b8432d
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Starts the transition "TransBackTo" of a scene, with which it comes back.

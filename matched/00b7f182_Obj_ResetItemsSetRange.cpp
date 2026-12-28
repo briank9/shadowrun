@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b7f182
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Gives a timeline a new list of animated properties and updates its length.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Weapons] Passes a call on to virtual function 147, with the given first value or, when the switch is off, with 0.
 // NAME: sr::Biped::ForwardFireInput
 // FUNCTION: 0093efe0

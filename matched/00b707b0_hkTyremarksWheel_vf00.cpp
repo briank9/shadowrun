@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkTyremarksWheel and frees its memory if asked to.
 // NAME: hkTyremarksWheel_DeletingDestructor_00b707b0

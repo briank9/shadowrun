@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Creates a shared text with the name of this machine.
 // NAME: SharedString_ConstructMachineName

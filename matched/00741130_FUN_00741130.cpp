@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Fills an array with a given number of records with a number and a shared text, copied from a plain list in memory.
 // NAME: KeyTextArray_Assign_00741130
 // FUNCTION: 00741130

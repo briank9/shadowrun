@@ -1,4 +1,4 @@
-// STATUS: 0% first attempt
+// STATUS: MATCH
 // DOES: [Network] Writes a 64-bit value into a message: first one bit that says whether it is the "not set" value, then, if not, the value.
 // NAME: Bitstream_WriteOptionalKey_0066b740
 struct I64 { unsigned lo; unsigned hi; };

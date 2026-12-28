@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Creates the settings object of a plug-in; an unknown one is reported to the monitor (0x3fa).

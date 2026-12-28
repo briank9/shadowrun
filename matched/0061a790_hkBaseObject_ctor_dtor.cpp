@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
 // DOES: [Debug] Destroys the object that receives the error messages of Havok, with its two tables.
 // NAME: HavokError::~HavokError

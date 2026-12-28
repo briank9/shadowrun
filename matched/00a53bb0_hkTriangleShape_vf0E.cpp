@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Works out the middle of a triangle from its three corners.
 // NAME: hkTriangleShape_getCentre

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Physics] Sends a ray through a Mopp tree and tells whether something was hit.
 // NAME: hkMoppLongRay_queryRay
 // FUNCTION: 00ae8720

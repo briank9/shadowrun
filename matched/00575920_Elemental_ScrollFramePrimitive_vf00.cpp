@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Rendering] Destroys a drawable frame whose picture moves, and frees its memory when asked to.
 // NAME: Elemental::ScrollFramePrimitive::DeletingDestructor
 // FUNCTION: 00575920

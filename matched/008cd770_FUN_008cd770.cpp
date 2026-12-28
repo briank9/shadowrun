@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] Creates the data of a motion variant: all twelve factors are 1.
 // NAME: sr::MotionVariantData::MotionVariantData
 // FUNCTION: 008cd770

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Tells the menu library how many entries the list has.
 // NAME: CXUIMultiColDisplayList::OnGetItemCount
 // FUNCTION: 00427a90

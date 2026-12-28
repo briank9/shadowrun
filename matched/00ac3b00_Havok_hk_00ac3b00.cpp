@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Calls a function for every agent of a body that has contact points.
 // NAME: hkEntity_ForEachContactAgent

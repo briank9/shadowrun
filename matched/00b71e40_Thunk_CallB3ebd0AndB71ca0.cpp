@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Debug] Draws the three axes of another kind of transform for debugging.
 // NAME: hkDebugDisplay_displayFrameTransform_00b71e40
 // FUNCTION: 00b71e40

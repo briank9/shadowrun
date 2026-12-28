@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b8de93
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [UI] Returns 1 when the edit field with the given handle may only be read.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Text] Changes all letters of a text to capitals, in place.
 // NAME: hkString_strUpr_00a4e0c0

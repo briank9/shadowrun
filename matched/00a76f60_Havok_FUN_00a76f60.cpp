@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a shape of several spheres against a triangle and works out the lengths of the triangle once.
 // NAME: hkMultiSphereTriangleAgent_create_00a76f60

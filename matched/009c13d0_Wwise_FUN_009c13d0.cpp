@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Math] Bends a value between -96.3 and 96.3 along a logarithmic curve; the ends and zero stay the same.

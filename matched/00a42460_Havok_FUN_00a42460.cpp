@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Destroys the movement data of an animation: gives back its memory when it has some of its own.
 // NAME: hkDefaultAnimatedReferenceFrame_dtor_00a42460

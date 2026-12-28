@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to use tech and frees its memory when asked to.
 // NAME: sr::TechObeyCommand::DeletingDestructor
 // FUNCTION: 0x00834640

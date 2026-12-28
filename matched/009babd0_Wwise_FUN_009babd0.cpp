@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Adds a curve by which a setting of the effect follows a game parameter, instead of an older one for the same setting, and passes it on; returns 2 without memory.

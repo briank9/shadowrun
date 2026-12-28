@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys the wheel ray part: takes its listener off the phantom and gives that back.
 // NAME: hkVehicleRaycastWheelCollide_dtor

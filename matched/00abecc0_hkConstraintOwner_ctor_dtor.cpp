@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Ends all stored agents of the phantom and empties the list.
 // NAME: hkCachingShapePhantom_deleteAgents

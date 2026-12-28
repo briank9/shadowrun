@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b768cb
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Sets or clears the mark "Radial" of a gradient and marks its owner as changed.

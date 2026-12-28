@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Returns a number that is stored in hidden form (every second bit turned over).
 // NAME: HiddenInt_Get

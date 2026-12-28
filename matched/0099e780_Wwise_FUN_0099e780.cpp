@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Removes a state group: clears its states, lets the sounds that used it go, destroys it and takes it out of the list; returns 0x14 when it is unknown.

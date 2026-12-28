@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Turns a 128-bit id into a text of 32 hexadecimal digits.
 // NAME: SharedWString_FromGuid
 // FUNCTION: 0048f220

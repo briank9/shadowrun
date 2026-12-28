@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Map] Joins the parts of three lists of a portal into larger meshes.
 // NAME: sr::srPortal::MergeParts
 // FUNCTION: 008efb70

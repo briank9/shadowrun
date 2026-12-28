@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gets the memory for two lists of bits (sounds already played, sounds to avoid) with one bit for each sound of a random container, and prepares the list of the last ones.

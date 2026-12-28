@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS /arch:SSE2
 // DOES: [Physics] Creates the states of the character movement (on the ground, jump, in the air, ladder, pulled by the grapple, hanging on the grapple) and the state machine that starts on the ground.
 // NAME: Havok::CharacterPhantomGlue::CreateStateMachine

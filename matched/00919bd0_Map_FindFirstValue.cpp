@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [HUD] Looks up a small number in a sorted table and returns the value of its entry, or 0.
 // NAME: HUDBuy_FindValueByKey_00919bd0

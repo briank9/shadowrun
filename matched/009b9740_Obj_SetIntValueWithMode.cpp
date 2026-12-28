@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Lets the pitch of a sound object glide to a value (given as absolute, as a change, or back to normal), with a running fade changed or a new one started.

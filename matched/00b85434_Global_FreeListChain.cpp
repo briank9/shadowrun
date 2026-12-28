@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b85434
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Frees all timers of the menus.

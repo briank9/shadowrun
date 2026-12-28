@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether a kind of motion is 6 (keyframed) or 7 (never moves).
 // NAME: hkMotionType_IsFixedOrKeyframed_00acbe60

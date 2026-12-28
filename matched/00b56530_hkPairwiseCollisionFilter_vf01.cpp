@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether two bodies may touch: yes unless their pair is in the list.
 // NAME: hkPairwiseCollisionFilter_isCollisionEnabled

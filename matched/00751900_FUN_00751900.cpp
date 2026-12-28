@@ -1,4 +1,4 @@
-// STATUS: first draft (unlisted_3249)
+// STATUS: MATCH
 // DOES: [Game modes] Adds a number to the value at offset 0x244 of the game type; the second argument is not used.
 // NAME: srGameType_AddToValue244_00751900
 struct S {

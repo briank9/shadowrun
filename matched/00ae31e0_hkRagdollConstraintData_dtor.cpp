@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00ae31e0
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the data of a ragdoll joint and gives its three motors back.

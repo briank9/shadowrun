@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Math] Sets a vector to the direction of another one, with length 1.
 // NAME: Vec3_Normalized_007ac260
 // FUNCTION: 007ac260

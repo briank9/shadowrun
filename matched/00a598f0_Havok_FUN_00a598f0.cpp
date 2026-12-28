@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkStorageExtendedMeshShape, a mesh that keeps its own data: empty lists.
 // NAME: hkStorageExtendedMeshShape_ctor_00a598f0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a97660
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] For loading older Havok files, class hkExtendedMeshShapeTrianglesSubpart: clears a pointer in the old and the new object.

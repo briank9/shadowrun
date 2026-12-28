@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Audio] Clears +0x00, +0x04, +0x08 and +0x0c of the object, prepares the lock at 0195aa80 and returns the object; used by TnT::LspUploadManager::LspUploadManager.
 #include <emmintrin.h>

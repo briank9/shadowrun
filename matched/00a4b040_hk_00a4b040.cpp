@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Creates all global single objects of the list that do not exist yet; those that cannot be made yet are tried again after the others.
 // NAME: hkSingletonNode_CreateAll

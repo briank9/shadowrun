@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkVehicleDefaultSteering and frees its memory if asked to.
 // NAME: hkVehicleDefaultSteering_DeletingDestructor_00b6e470

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Loading] When the object owns its data (bit 16 of its flags), frees them and destroys its queue.
 // NAME: ResourceTask_DestroyOwnedData_0047bc70

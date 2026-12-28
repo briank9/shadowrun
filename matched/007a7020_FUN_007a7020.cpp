@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Lights] Creates an empty record of the light manager.
 // NAME: LightRecord_Construct

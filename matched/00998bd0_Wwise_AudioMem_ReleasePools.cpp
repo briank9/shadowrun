@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Frees the memory of an unloaded bank. For the common start bank it also removes all buses, states and environment settings that came with it.

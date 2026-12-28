@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b7c93e
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Constructor of the data of a list with fixed entries: everything zero.

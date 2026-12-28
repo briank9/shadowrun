@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
 // DOES: [Containers] Frees the memory of an array with 2-byte size and capacity and leaves it empty.
 // NAME: hkSmallArray_ClearAndDeallocate_00ac36e0

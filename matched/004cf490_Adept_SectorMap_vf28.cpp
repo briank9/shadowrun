@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Map] Finds the sector for a point, lets it remove the object and counts one down.
 // NAME: Adept::SectorMap::RemoveObjectAt
 // FUNCTION: 004cf490

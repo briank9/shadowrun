@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b4c350 ??1ObjB4C@@QAE@XZ
 // FLAGS: /O2 /Gy /MD
 // DOES: [Files] Destroys the working block for writing a Havok file.

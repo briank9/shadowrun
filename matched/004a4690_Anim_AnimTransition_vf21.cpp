@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy /arch:SSE2
 // DOES: [Animation] Ends the change between two animations: stores a value at offset 0x9c and sets the step "finished" (6).
 // NAME: Anim::AnimTransition::Finish

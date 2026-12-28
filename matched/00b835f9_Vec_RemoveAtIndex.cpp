@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b835f9
 // FLAGS: /O1 /Gy /EHsc /MD
 // DOES: [UI] Removes the key and the value with a given number and makes the lists smaller.

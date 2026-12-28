@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Creates the thread of an input device and its three event objects, sets how the thread runs and starts it; returns 1, or 2 on failure.

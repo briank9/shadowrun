@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Reads two numbers from a stream, adds the second to a sum at offset 0x10 and notes the largest sum so far.
 // NAME: Stream_ReadSkipHeader_006abf90
 struct Stream {

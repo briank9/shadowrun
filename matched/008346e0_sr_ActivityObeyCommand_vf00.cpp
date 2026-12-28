@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character for an activity and frees its memory when asked to.
 // NAME: sr::ActivityObeyCommand::DeletingDestructor
 // FUNCTION: 0x008346e0

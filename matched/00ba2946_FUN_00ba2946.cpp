@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Math] Returns 1 when two points in the plane are different.
 // NAME: XuiVec2_NotEqual

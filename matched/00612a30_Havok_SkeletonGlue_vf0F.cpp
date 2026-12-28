@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Physics] Changes the layer of the collision filter for all bodies of a skeleton and tells the physics world.
 // NAME: Havok::SkeletonGlue::SetFilterLayer

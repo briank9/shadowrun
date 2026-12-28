@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Takes the mute of a sound object back, for one game object or for all, with a fade, and tells the monitor (message 0x65).

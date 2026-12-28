@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00848e40
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [AI] Creates a record of a place: position, a number taken from another object or zero, one mark, and zero in all other fields.

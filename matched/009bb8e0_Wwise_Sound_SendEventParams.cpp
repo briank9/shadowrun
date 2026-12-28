@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Tells the sound monitor what happened to a playing instance; for a sound with others behind it, start and end codes are changed or left out.

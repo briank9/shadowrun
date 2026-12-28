@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Returns the place that stores the focused menu element of a player (0xff: the common one).
 // NAME: XuiFocus_GetSlot

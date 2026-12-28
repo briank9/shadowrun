@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Destroys a hkConvexPieceMeshShape and gives both references back.
 // NAME: hkConvexPieceMeshShape_dtor

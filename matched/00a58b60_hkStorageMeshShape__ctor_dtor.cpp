@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Completes a hkStorageMeshShape loaded from a file: points every part of the mesh to its stored corners, indices and materials.

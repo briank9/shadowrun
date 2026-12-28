@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Destroys the table of collision agents: gives back all contact manager factories and frees its lists.
 // NAME: hkCollisionDispatcher_dtor

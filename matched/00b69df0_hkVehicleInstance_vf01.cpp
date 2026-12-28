@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b69df0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // DOES: [Physics] Reports the lists of a car to the memory statistics.

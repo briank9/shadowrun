@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a tree of shapes with exchanged bodies.
 // NAME: hkSymmetricBvTreeAgent_create_00a8d990

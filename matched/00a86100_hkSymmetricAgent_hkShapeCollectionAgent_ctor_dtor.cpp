@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for two lists of convex shapes; the filter for convex lists decides for both how they are treated.
 // NAME: hkConvexListAgent_createListVsList

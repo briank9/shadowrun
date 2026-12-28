@@ -1,4 +1,4 @@
-// STATUS: WIP
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Counts up the value at +0x30 of the argument; used by Wwise::PathInfo_Copy and 1 more function.

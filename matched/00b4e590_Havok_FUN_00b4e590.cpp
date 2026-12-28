@@ -1,4 +1,4 @@
-// STATUS: first draft (unlisted_3165)
+// STATUS: MATCH
 // DOES: [Containers] Returns the value in the list entry chosen by the argument (4 bytes each, list at +0x00 of the object).
 // NAME: Havok_List_GetEntryField_00b4e590
 struct Index {

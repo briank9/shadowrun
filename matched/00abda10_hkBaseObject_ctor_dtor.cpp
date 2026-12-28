@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a constraint and gives the references to both bodies and its data back.
 // NAME: hkConstraintInstance_dtor

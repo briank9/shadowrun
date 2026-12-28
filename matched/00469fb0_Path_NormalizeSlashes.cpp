@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Turns every slash of a path into a backslash; makes an own copy first when others use the text too.
 // NAME: SharedWString_SlashesToBackslashes
 // FUNCTION: 00469fb0

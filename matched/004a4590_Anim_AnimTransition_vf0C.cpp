@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Not written: would only stop in the debugger with the text that it needs to be implemented.
 // NAME: Anim::AnimTransition::SetPosition

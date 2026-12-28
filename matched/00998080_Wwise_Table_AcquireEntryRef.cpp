@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds a sound file inside a loaded bank by the bank id and its position there, gives out address and size, and counts one more user of the bank.

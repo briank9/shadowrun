@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b3580
-// STATUS: 100.0%
+// STATUS: MATCH
 // DOES: [Audio] Returns the changeable settings of a bus, created the first time.
 // NAME: Wwise::Bus_GetOrCreateSettings
 extern int g_poolId;

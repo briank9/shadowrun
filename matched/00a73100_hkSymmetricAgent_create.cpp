@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the agent for a list of shapes against a tree of shapes; when a manager for contacts is given, the filter for convex lists decides which kind it is.
 // NAME: hkBvTreeStreamAgent_createListVsBvTree

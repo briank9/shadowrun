@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00751ff0
 // FLAGS: /O2 /Gy
 // DOES: [Game modes] Counts down how often the AI was paused, and lets it go on when the count reaches zero.

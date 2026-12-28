@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // v1: /O1 /Gy with early error return if (!r)
 // FLAGS: /O1 /Gy
 // DOES: [UI] Computes the texture matrix of the fill of a figure for its present size.

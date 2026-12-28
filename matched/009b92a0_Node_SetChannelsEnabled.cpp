@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009b92a0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Pauses or resumes the four fades of a sound object that belong to its sound state.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0099e830
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Destroys all state groups, or only those that no sound uses, and frees their memory.

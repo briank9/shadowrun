@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a matrix of three rows and four columns (kind 0) to a group of shader parameters.
 // NAME: ParameterScope::AddMatrix4x3_00552480

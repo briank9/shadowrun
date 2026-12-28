@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Pauses a playing instance, with its fade and its path, unless it is stopping or paused already; the order goes to the mixer unless told otherwise.

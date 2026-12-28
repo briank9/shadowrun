@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Takes over the three settings of the silence source from a 12-byte block, under the lock; returns 0x1f for a wrong one.

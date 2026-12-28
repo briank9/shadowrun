@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bb3dd0
 // FLAGS: /O1 /Gy /Oy- /GS-
 // DOES: [Image] Stores the sRGB setting in the description of a PNG picture and with it a fixed brightness curve.

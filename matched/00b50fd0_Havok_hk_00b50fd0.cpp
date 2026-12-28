@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Destroys the store of changed class descriptions and frees them.
 // NAME: hkPlatformObjectWriter_Cache_dtorBody

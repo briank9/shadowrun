@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates a copy of the spring for another body.
 // NAME: hkMouseSpringAction_clone

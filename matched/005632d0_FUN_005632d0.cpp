@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005632d0
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Draws with a shader: with the short setup once, otherwise once for each pass of the shader; the drawing itself is virtual function 44 of the rasterizer.

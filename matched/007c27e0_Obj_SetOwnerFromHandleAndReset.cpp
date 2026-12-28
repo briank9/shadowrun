@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Camera] Lets the free debug camera follow the object that the given view follows, and puts it behind that object.
 // NAME: sr::FlyGhost::FollowSameObject

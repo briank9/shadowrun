@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00c1b840
 // NAME: hkMatrix3_add_00c1b840
 // SIZE: 114

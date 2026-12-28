@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005f5f20
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [AI] Returns where the present value lies between its lower and its upper limit, from 0 to 1.

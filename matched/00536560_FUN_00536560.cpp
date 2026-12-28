@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Lets the rasterizer release the resource that this object holds and counts one down in a global counter.
 // NAME: Resource_ReleaseFromRasterizer_00536560

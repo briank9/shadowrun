@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Characters] Creates an empty object of class sr::PersonDescription.
 // NAME: sr::PersonDescription::Create

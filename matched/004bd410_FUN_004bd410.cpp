@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Core] Searches a range of a linked list for a 4-byte value and returns its place, or the end.
 // NAME: List_Find_004bd410

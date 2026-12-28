@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells all listeners that the simulation has reached the end of the frame.
 // NAME: hkWorldCallbackUtil_firePostSimulationCallback

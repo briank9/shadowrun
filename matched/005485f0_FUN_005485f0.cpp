@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Changes the size of an array of bytes and keeps the old entries that still fit.
 // NAME: ByteArray_Resize_005485f0

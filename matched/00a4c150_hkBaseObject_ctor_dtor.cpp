@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Debug] Destroys the error reporter with its table and its array.
 // NAME: hkDefaultError_dtor

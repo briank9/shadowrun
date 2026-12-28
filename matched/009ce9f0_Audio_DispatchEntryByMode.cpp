@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Mixes a buffer into a bus, by the kind of its channels (one, two, or several); too short buffers are filled with zeros first.

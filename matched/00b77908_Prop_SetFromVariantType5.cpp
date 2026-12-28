@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // DOES: [UI] Property setter "TextureFileName" of a nine-grid image: stores the text and marks the picture as changed.
 // NAME: XuiNineGrid_SetPropTextureFileName

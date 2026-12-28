@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Tells the solver how much data a chain of stiff springs needs: 0x50 bytes for each part and a head.
 // NAME: hkStiffSpringChainData_getConstraintInfo
 // FUNCTION: 00ab0ca0

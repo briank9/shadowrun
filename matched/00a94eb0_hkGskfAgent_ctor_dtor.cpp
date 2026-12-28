@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a94eb0
 // NAME: hkGskfAgent::ctor_dtor
 // SIZE: 125

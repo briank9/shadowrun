@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Adds two vectors.
 // NAME: hkGeomHull_AddVectors_00b2a8b0
