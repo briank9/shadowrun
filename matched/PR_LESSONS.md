@@ -4,6 +4,26 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2824: Logs: 00bf3cb0, 00b09ac0 (symbol-count scans, no gain)
+
+- **The mod-32 symbol-count lever from PR 2787 had no room on either function.** Diagnostic pad scans over offsets 0–31 put the base at the best offset both times, so there is no count to chase. The scan pads were scratch-only and are not in this PR.
+  - On 00bf3cb0, placement made no difference: pads in the outer scope, in calcRhs, in applyImpulse and at seven spots in the loops all behave the same for each k. Only the total count matters, as PR 2787 said, but the 4 remaining operand pairs don't come from the count.
+  - On 00b09ac0, +1 pad is close (58 rows against 56). From +2 up it gets worse, and the length moves by 4–12 B.
+- **00bf3cb0: removing single-use refs in applyImpulse makes it worse.** Without jl/ja/jb it has 104 rows; without angA/angB, 24 rows. Folding `r = 3*i` gives 427 rows. `results + r` and `float& acc` give identical code.
+- **00b09ac0:** the 8 remaining x87 spots need a structural change in the helpers: the e1/e2 dot v0, the edge cross, the B direction y row and the B vertex transform.
+
+## PR 2821: 00afb2e0 capsule-vs-triangle 68.3% (declaration order fixes the mask)
+
+- **00afb2e0: what looked like CSE was register priority.**
+  - inside[0] stayed in edx, while the original stores it at once and re-reads it from `[esp+0x90]`.
+  - Declaring the loop counter before the `hkVector4` setup gives the original's allocation, and every mask row then matches.
+  - Writing through pointers, array-reference helpers or out-params had no effect.
+  - So when a value stays in a register that the original spills, try the declaration order of the locals right after the branch first.
+- **00afb2e0: in a for-initialiser, two constant stores come out in the order written.** `int bit = 8, e = 0` puts the bit store first.
+- **00afb2e0: a named const copy of a returned comparison that is read again** (`const T in1 = f(); inside[1] = in1; ... in1.getMask()`) merges the or-chain into its register, which costs the y-bit register (+11 B). If the copy is only stored, it folds away.
+- **00afb2e0: pad scans here act on the whole function.** Diagnostic pads at three places shift the whole function the same way, so the mod-32 scan cannot target one region.
+- **Still left:** the manifold loop reloads `combined` after the call, while the original reloads it at the loop head (the +2 B), plus x87 order in three spots.
+
 ## PR 2819: Log and lessons: 009fd1f0 (no gain)
 
 - **The first delay block is settled.** Right after the 32-frame min, the original has `sub esi,edi; mov [esp+0x68],esi`, so `uLeft -= n;` sits at the loop top. With that source, rows 0–1129 are exact.
