@@ -472,11 +472,7 @@ struct StereoReverbFX {
     int Execute20(StereoReverbBuffer* pBuffer, bool bEOF);
 };
 
-// DOES: [Audio] One buffer of the reverb effect, stereo in and out: prefetches the delay lines, sets the
-//       parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32
-//       frames: pre-delay, five-tap diffuser and second delay per side, sum to mono, DC filter,
-//       stereo comb/allpass tank, two low-pass filters per side, SSE mix of early and late sound
-//       with stereo width. Returns 0x2d while there is data, 0x11 when the tail has ended.
+// DOES: [Audio] One buffer of the reverb effect, stereo in and out: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser and second delay per side, sum to mono, DC filter, stereo comb/allpass tank, two low-pass filters per side, SSE mix of early and late sound with stereo width. Returns 0x2d while there is data, 0x11 when the tail has ended.
 // NAME: StereoReverbFX::Execute20
 // FUNCTION: 009e99e0
 int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {

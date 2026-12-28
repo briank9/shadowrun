@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Bot] Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails.
+// DOES: [Bots] Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails.
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 00819540 ?Create@@YAPAUState@@PAX@Z
 void* __cdecl operator new(unsigned int size, void* pool) throw(); // 0x46dc70

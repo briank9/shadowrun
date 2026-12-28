@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [File IO] Takes the next ready read request from the queue and joins the following requests that fit onto it into one big read.
+// DOES: [Files] Takes the next ready read request from the queue and joins the following requests that fit onto it into one big read.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Container] Assigns an array of 12-byte vectors from a pointer and a count: allocates a new buffer when the count changes, then copies the elements.
+// DOES: [Containers] Assigns an array of 12-byte vectors from a pointer and a count: allocates a new buffer when the count changes, then copies the elements.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009533f0
 struct AllocDesc { int x; };

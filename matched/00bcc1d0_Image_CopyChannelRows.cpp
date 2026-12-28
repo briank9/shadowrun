@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Render] Fills the four channels of a texture, each from a matching channel of an image file or with a constant fill byte.
+// DOES: [Rendering] Fills the four channels of a texture, each from a matching channel of an image file or with a constant fill byte.
 // DXTexture: fill each of the 4 channels of the locked texture either from the matching channel of an image file
 // (name per channel, channel letter b/g/r/a picks the source byte) or with a constant fill byte.
 struct D3DLOCKED_RECT { int Pitch; void* pBits; };

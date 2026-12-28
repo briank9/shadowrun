@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [File] Returns the name of the next file of the running directory search, skipping folders; closes the search and returns an empty string at the end.
+// DOES: [Files] Returns the name of the next file of the running directory search, skipping folders; closes the search and returns an empty string at the end.
 // NOTE: the unused volatile local only reproduces a dead stack store of the original (probably a compiler-made flag for the returned object); it is not from the original source.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0048be10 ?NextFile@@YA?AUStr@@XZ

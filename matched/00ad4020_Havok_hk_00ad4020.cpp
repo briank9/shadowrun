@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // NAME: Havok::hk_00ad4020
-// DOES: prepares a list of extra constraints for the solver in the middle of a physics step: loads the current velocities of both bodies, notes where each constraint's data starts, builds that data and clears the velocities again.
+// DOES: [Physics] Prepares a list of extra constraints for the solver in the middle of a physics step: loads the current velocities of both bodies, notes where each constraint's data starts, builds that data and clears the velocities again.
 // Havok hkConstraintSolverSetup: sub-solve for time of impact constraints
 // FLAGS: /O2 /Gy
 typedef float hkReal;

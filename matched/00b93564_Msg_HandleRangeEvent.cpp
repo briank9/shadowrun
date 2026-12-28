@@ -195,9 +195,7 @@ __declspec(noinline) int XuiList::CountMatchesAfterScan()
 }
 
 // NAME: XuiList::OnMessage
-// DOES: [UI] Message handler of the menu list control: sets up and releases the item controls, answers count, top and
-//       selection queries, changes the selection and the scroll position (row or column rounding, scroll arrows shown
-//       or dimmed), and handles focus changes, page up/down and arrow-key moves with optional wrap-around.
+// DOES: [UI] Message handler of the menu list control: sets up and releases the item controls, answers count, top and selection queries, changes the selection and the scroll position (row or column rounding, scroll arrows shown or dimmed), and handles focus changes, page up/down and arrow-key moves with optional wrap-around.
 // FUNCTION: 00b93564
 int XuiList::OnMessage(XUIMessage* msg)
 {

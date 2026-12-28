@@ -7,7 +7,7 @@ struct List { Node *head, *tail;
  __forceinline void Add(Node* n) { if (!tail) { head = n; tail = n; } else { tail->next = n; n->prev = tail; tail = n; } } };
 struct Queue { char r[0x48]; List l; char pad[0x14]; char lock[24]; void Prepare(Node*); };
 extern int g_stamp;
-// DOES: [List] Appends a stamped node to the tail of a queue under its lock.
+// DOES: [Containers] Appends a stamped node to the tail of a queue under its lock.
 // FUNCTION: 00bab883
 void __stdcall f(Queue* q, Node* n) {
     if (n) {

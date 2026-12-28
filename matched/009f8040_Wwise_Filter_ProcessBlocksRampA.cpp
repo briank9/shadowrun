@@ -456,11 +456,7 @@ struct RampMonoFX {
     int ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF);
 };
 
-// DOES: [Audio] One buffer of the reverb effect, mono in and out, with a ramped dry/wet mix: prefetches the
-//       delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then
-//       in blocks of up to 32 frames: pre-delay, five-tap diffuser, second delay, comb/allpass tank,
-//       two low-pass filters, SSE mix of dry, early and late sound. Returns 0x2d while there is
-//       data, 0x11 when the tail has ended.
+// DOES: [Audio] One buffer of the reverb effect, mono in and out, with a ramped dry/wet mix: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser, second delay, comb/allpass tank, two low-pass filters, SSE mix of dry, early and late sound. Returns 0x2d while there is data, 0x11 when the tail has ended.
 // NAME: RampMonoFX::ExecuteRamped
 // FUNCTION: 009f8040
 int RampMonoFX::ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF) {

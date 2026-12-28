@@ -1,8 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NAME: CPrivateMatch_Setup_Advanced::LayoutPopupFrame
-// DOES: [UI] Lays out the advanced private match settings popup: moves and restyles its spinners, labels and
-// buttons, hides the ones it does not need, and creates a new help text element in place of the scene's own.
+// DOES: [UI] Lays out the advanced private match settings popup: moves and restyles its spinners, labels and buttons, hides the ones it does not need, and creates a new help text element in place of the scene's own.
 // The caller is the scene's init handler (0x432040).
 #include <string.h>
 #pragma intrinsic(memset)

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// DOES: [Game mode] Registers the class sr::Action_Multiplayer so that objects of it can be created by name.
+// DOES: [Game modes] Registers the class sr::Action_Multiplayer so that objects of it can be created by name.
 // NAME: sr::Action_Multiplayer::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [IO] Creates a resource object for a file name, writes its name, owner, target and manager to the "resource" log when that log is on, and registers it with its resource manager for the given target.
+// DOES: [Files] Creates a resource object for a file name, writes its name, owner, target and manager to the "resource" log when that log is on, and registers it with its resource manager for the given target.
 // NAME: Resource_Create
 namespace std {
 class exception {

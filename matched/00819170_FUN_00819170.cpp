@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Bot] Constructs the hologram bot's state with its default range and timer values.
+// DOES: [Bots] Constructs the hologram bot's state with its default range and timer values.
 struct Range {
     float a, b, time;
     bool active;

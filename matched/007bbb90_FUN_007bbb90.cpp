@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Array] Trims the collected 28-byte records to their final count, copies them with their value to the caller and clears the collection; returns false when none was started.
+// DOES: [Containers] Trims the collected 28-byte records to their final count, copies them with their value to the caller and clears the collection; returns false when none was started.
 // FLAGS: /O2 /Gy
 typedef unsigned int size_t;
 extern int g_alloc; // 0x11e86e0

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Game mode] Loads the settings of the mission script action for a match.
+// DOES: [Game modes] Loads the settings of the mission script action for a match.
 // NAME: sr::Action_Multiplayer::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 4-byte field at +0x58 through slot 6.

@@ -2,10 +2,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteStereo
-// DOES: [Audio] Stereo render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher.
-// DOES: Mixes left and right down to mono, removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal.
-// DOES: Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out.
-// DOES: Returns 0x2d (more data) or 0x11 (tail finished).
+// DOES: [Audio] Stereo render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. Mixes left and right down to mono, removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal. Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out. Returns 0x2d (more data) or 0x11 (tail finished).
 #include <xmmintrin.h>
 #include <string.h>
 #include <math.h>

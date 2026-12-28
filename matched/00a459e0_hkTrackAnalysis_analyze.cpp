@@ -398,4 +398,4 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
   HK_REPORT("Redundancy " << stats.m_ratio, 0x166);
   g_hkError->sectionEnd();
 }
-// DOES: Averages the poses of an animation into one reference pose, marks for each track which position, rotation and scale components move more than the tolerances allow, writes the values that stay static and reports the DOF statistics.
+// DOES: [Animation] Averages the poses of an animation into one reference pose, marks for each track which position, rotation and scale components move more than the tolerances allow, writes the values that stay static and reports the DOF statistics.

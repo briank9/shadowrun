@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // NAME: hkRagdollInstance::vf02
-// DOES: makes a copy of the ragdoll: clones every rigid body, clones every constraint between the new bodies, builds a new ragdoll from them and gives up its own references.
+// DOES: [Physics] Makes a copy of the ragdoll: clones every rigid body, clones every constraint between the new bodies, builds a new ragdoll from them and gives up its own references.
 // Havok hkpRagdollInstance::clone
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Networking] Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time.
+// DOES: [Network] Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

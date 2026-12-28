@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Networking] Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second.
+// DOES: [Network] Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second.
 // NAME: Sender::SendPacket
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

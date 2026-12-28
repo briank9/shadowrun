@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Networking] Updates a rolling transfer rate: ages the 20 time slots, adds the new amount to the current slot and works out the average rate.
+// DOES: [Network] Updates a rolling transfer rate: ages the 20 time slots, adds the new amount to the current slot and works out the average rate.
 struct Time {
     unsigned lo; int hi;
     Time() {}

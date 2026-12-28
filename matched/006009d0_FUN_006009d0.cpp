@@ -1,7 +1,6 @@
 // STATUS: MATCH
 // NAME: TileEntry::DrawCells
-// DOES: [Debug] Draws the 16 cells of an AI map tile as coloured line quads: diagonals for flagged cells and a post up to
-// the ceiling height. A completely uniform tile becomes one big quad.
+// DOES: [Debug] Draws the 16 cells of an AI map tile as coloured line quads: diagonals for flagged cells and a post up to the ceiling height. A completely uniform tile becomes one big quad.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Vec3 {
     float x, y, z;

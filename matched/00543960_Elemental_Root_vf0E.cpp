@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Object] Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child.
+// DOES: [Objects] Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child.
 // FUNCTION: 00543960
 // FLAGS: /O2 /Gy
 struct Item;

@@ -155,9 +155,7 @@ struct StereoCombTank {
     void Process(float* pIn, float* pOutL, float* pOutR, unsigned long uFrames, bool bSkipPrefetch);
 };
 
-// DOES: [Audio] One block of the stereo reverb tank: mono input into eight feedback combs per side (the
-//       first of each side writes the output, the others add to it), then four allpasses in
-//       series per side (gain 0.7). Prefetches the next block of the delay lines unless told not to.
+// DOES: [Audio] One block of the stereo reverb tank: mono input into eight feedback combs per side (the first of each side writes the output, the others add to it), then four allpasses in series per side (gain 0.7). Prefetches the next block of the delay lines unless told not to.
 // NAME: StereoCombTank::Process
 // FUNCTION: 009e64e0
 void StereoCombTank::Process(float* pIn, float* pOutL, float* pOutR, unsigned long uFrames, bool bSkipPrefetch) {

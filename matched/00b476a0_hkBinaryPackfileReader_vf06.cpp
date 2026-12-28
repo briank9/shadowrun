@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // NAME: hkBinaryPackfileReader::vf06
 // NAME: hkBinaryPackfileReader::getLoadedObjects
-// DOES: lists every object stored in a loaded Havok data file: finds the class of each object by name, then walks all pointers from the top object and collects what it meets. The list is built once and kept.
+// DOES: [Files] Lists every object stored in a loaded Havok data file: finds the class of each object by name, then walks all pointers from the top object and collects what it meets. The list is built once and kept.
 // FLAGS: /O2 /Gy /EHs-c-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;

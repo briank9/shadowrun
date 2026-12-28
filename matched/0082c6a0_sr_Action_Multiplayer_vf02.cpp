@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Game mode] Saves the settings of the mission script action for a match.
+// DOES: [Game modes] Saves the settings of the mission script action for a match.
 // NAME: sr::Action_Multiplayer::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 4-byte field at +0x3c.
 struct Stream {

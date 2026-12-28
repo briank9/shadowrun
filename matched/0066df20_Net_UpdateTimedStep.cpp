@@ -1,6 +1,5 @@
 // STATUS: MATCH
-// DOES: [Network] Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the
-// throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due.
+// DOES: [Network] Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due.
 // NAME: Conduit::Update (guess)
 // NOTE: TimeStamp::IsDefault (0x42a820) has its real body here, noinline: the original keeps values in registers across the call, so the compiler could see it.
 typedef unsigned int UInt;

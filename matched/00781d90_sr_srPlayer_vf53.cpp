@@ -1,6 +1,5 @@
 // STATUS: MATCH
-// DOES: [Economy] Reorders a player's weapons, probably at respawn: submits an order form for the current weapon and for the other filled weapon
-// slots, then sends a purchase message for every valid item in the player's bundles.
+// DOES: [Economy] Reorders a player's weapons, probably at respawn: submits an order form for the current weapon and for the other filled weapon slots, then sends a purchase message for every valid item in the player's bundles.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

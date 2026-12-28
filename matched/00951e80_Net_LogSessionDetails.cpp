@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // NAME: sr::GameStatus::Log
-// DOES: [Networking] Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth.
+// DOES: [Network] Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth.
 // FLAGS: /O2 /Gy /EHsc
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
