@@ -5642,3 +5642,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A constant that stays in a register: `const float two = g_two;`. Using the global directly drops 0096ba50 and 0096c5f0 to 25-28%.
   - Diagonal of a quaternion matrix: `ww - xx - yy + zz`; `ww - (xx + yy) + zz` drops both to 26-30%.
   - 0096ba50 and 0096c5f0, left: `pose[1].x` and `pose[2].x` of the second product need four uses, we have three. More mixes of accessors (`Get`, `At`, `m[][]`) lead nowhere; look for a form in which `pose.x` is a value of its own.
+- hard_fin141: 00a9e7f0 98.4 -> 99.3% (22 -> 6 wrong rows); 00a014d0 and 009ec730 unchanged:
+  - x87 loads in the wrong order in a function that uses string literals: the compiler numbers a literal at its FIRST use in the source file, and these numbers decide ties. Put the real functions that stand before it in the original file (the ones just below its address that use the same literals) in front of it, in address order, with their own matched text. All five were needed for 00a9e7f0; most incomplete sets fail. Next to try: 00a9cd90 (95.3%) and 00a9def0 (97.2%), which use the same literals.
+  - Quick test whether the place in the file matters at all: 1 to 14 unused typedefs at the top (only to find out, never installed). If the output never changes, it does not. It never changes for 00a014d0 and 009ec730.
+  - The order of factors in an inlined cross product has no effect, the compiler sorts them (00a9e7f0).
+  - 00a014d0: the three splits of live ranges (ring call, constant 4 twice) are what is left; more mixes of helpers lead nowhere. 009ec730: `n / 4` in the loop and `n & 3` for the rest gives 78.7%, 5 bytes too long; look for a split of `this` per ring from there.
