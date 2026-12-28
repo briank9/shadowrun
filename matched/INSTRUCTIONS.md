@@ -5676,3 +5676,19 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Load in a loop (006ae9b0):** through a named inline getter it stays in the loop; through the member cl moves it in front.
 - **Zero for a handle compare (008f4c90):** it is made before the low compare only if a zero is used again in a later block, even when that use is folded away: `const bool hidden = actor->IsHidden(prop); if (hidden) continue;`.
 - **Leads:** 00bed6f0: `for (i = n-1, p = i-1; i >= 0; --i, --p)` gives exactly the right slots. 00b63610: one more real reference to the shape type before the switch gives it eax. 009ab6a0: the original jumps straight to the exit after PushPair. 00969950: the original has ifs, not a switch.
+
+## LESSONS FROM CONTRIBUTOR PRs #2786-#2793 (2026-12-28)
+
+- **Visible body of a callee, both ways:** as `__declspec(noinline)` it tells cl which registers the call clobbers and that an address does not escape, so known values stay known (0082d860, 73.3 -> 100; 008f7160, 007b6a20). Where the original reloads after every call, the body must stay hidden (0090f600).
+- **Real class first (0064b600, 98.9 -> 100):** look in `game/source` for it. With the real classes and the log macro's `static ... * volatile` all reload tricks could go. Nested ifs instead of `continue` give the iterator reload at the loop top. `sum = a + b; Min(sum, F())` computes the sum before the call, `Min(a + b, F())` does not.
+- **Stack slots without compiling (007c1570):** write down the original offset of each local, then search the reference counts that give this order. One store after a `?:` counts 1, one store in each arm counts 2 (00405aa0). Two arms that call the same function count twice even when the code is merged later (00b1cd70).
+- **RTM Havok x87 order (00afb2e0):** operand order and slots follow the count of named symbols mod 32. Scan pads 0 to 31 as a probe, then reach that count by folding or unfolding real locals. Test each structural idea at every pad: many "worse" results were only the count.
+- **Used float locals count over the whole function (00b0eb80):** removing one fixes one case and shifts another; a named value that is really used twice brings the count back.
+- **Two Havok timers in one function (0060cd10):** the approved timer assembly with its own local `ticks` for each timer, not `__rdtsc()` with one shared variable.
+- **Wwise, cl 13.10 (seven functions to 100):**
+  - Tail clamp: `m -= uNew - uOld` folds into an add to memory; take the difference into a local before the store (00a115b0, 00a11a50).
+  - `y -= a1*y1 + a2*y2` moves the address temporaries by 37 for each filter, which sets the operand pattern (00a102a0, 00a0f9b0, 00a0fde0).
+  - The running index itself instead of a copy with an offset gives the reload of the chunk loop (00a11a50). `[eax+edx]` or `[edx+eax]` depends on the number of temporaries mod 4 (00a115b0).
+  - Prefetch size: only `uSize = (a < b ? a : b)` gives the original head (009ec730).
+- **Small forms:** `flag = cond && p->x;` compares before the store (00405aa0). `if (!(c)) small; else big;` moves the small block out of line (008f7160). `sete al; test al,al` before a jump is an inline function that returns hkBool. Two different spellings of a float parameter (`float`, `const float&`) can change places as the better one after other edits: test again at the end (007c1570).
+- **hkGetSchemaType functions (00bf6bb0, 00c02460, 00c0c220):** after the case 15 loop the original goes back to the switch; the files on main fall into L_pair2 (warning in both files). The helper bodies of the matched 00bf35d0 fit all three; the place of L_pair2 is the main thing left.

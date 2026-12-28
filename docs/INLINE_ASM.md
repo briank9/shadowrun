@@ -4,9 +4,9 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 
 | Kind | Files | State |
 |---|---|---|
-| Havok timer (`rdtsc`) | 54 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
+| Havok timer (`rdtsc`) | 55 listed below, plus 3 unfinished files | allowed, rule in `tools/match/asmrule.py` |
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
-| Wwise float to int rounding (`RoundSub`) | 14 listed below, plus 7 unfinished files | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
+| Wwise float to int rounding (`RoundSub`) | 21 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
 
 Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -23,10 +23,11 @@ __asm {
 }
 ```
 
-### Full matches (54)
+### Full matches (55)
 
 | Address | Function | Bytes | What it does |
 |---|---|---|---|
+| 0060cd10 | `Havok::hk_0060cd10` | 1,003 | [Physics] Casts a group of nearby rays through the physics world: computes one box around all rays, prepares the broad phase cache for it once, then casts each ray with its own hit collector. |
 | 00a3cc20 | `hkWaveletSkeletalAnimation::vf03` | 1,342 | [Animation] Samples a wavelet-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks |
 | 00a41340 | `hkDeltaCompressedSkeletalAnimation::vf03` | 1,382 | [Animation] Samples a delta-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks |
 | 00a52e30 | `hkCapsuleShape::vf07` | 1,960 | [Physics] Casts a ray against a capsule: tests the cylinder part first, then the sphere at the nearer end, and reports the hit fraction and normal |
@@ -159,7 +160,7 @@ static __forceinline int RoundSub(float r)
 #endif
 ```
 
-**Changing the audio later:** the assembly is only there so that the bytes match the exe. Compiled with `/DPLAIN_CPP`, all 14 files are plain C++ without any assembly. The C++ version gives the same result for every float that fits into an int (tested on 2026-12-27 with all 2,650,800,118 of them, normal rounding mode). It also works in 64-bit builds. New files that use `RoundSub` copy both versions as shown here.
+**Changing the audio later:** the assembly is only there so that the bytes match the exe. Compiled with `/DPLAIN_CPP`, all 21 files are plain C++ without any assembly. The C++ version gives the same result for every float that fits into an int (tested on 2026-12-27 with all 2,650,800,118 of them, normal rounding mode). It also works in 64-bit builds. New files that use `RoundSub` copy both versions as shown here.
 
 | Address | Function | Bytes | What it does |
 |---|---|---|---|
@@ -176,9 +177,16 @@ static __forceinline int RoundSub(float r)
 | 00a06ef0 | `Wwise_FUN_00a06ef0` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
 | 00a0f050 | `Wwise_FUN_00a0f050` | 19 | [Audio] Rounds a float minus 0.5 to the nearest whole number with the FPU (an out-of-line copy of the rounding helper). |
 | 00a0f070 | `Wwise::ToneSource::SineFixed` | 674 | [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp. |
+| 00a0f320 | `Wwise::Curve_ComputeScrollLimits` | 799 | [Audio] Tone generator with a linear frequency sweep and an envelope: reads the random offsets and the gain from the parameter node, sets up the gain ramp, clamps start and stop frequency, then renders the samples from a 512 entry wave table. |
+| 00a0f640 | `Wwise_FUN_00a0f640` | 879 | [Audio] Tone generator, frequency sweep: reads a wave table with a phase step that moves from the start to the stop frequency, applies the envelope and the ramped gain, and writes the samples. |
+| 00a0f9b0 | `Wwise_FUN_00a0f9b0` | 1,060 | [Audio] Tone generator with a fixed frequency: like 00a0f070, but renders four wave table reads per output sample (oversampling) through three low-pass filters. |
+| 00a0fde0 | `Wwise::Curve_ComputeSlopeParams` | 1,206 | [Audio] Renders the test tone for a table wave with a linear frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp. |
+| 00a102a0 | `Wwise::FUN_00a102a0` | 1,313 | [Audio] Renders the test tone for a table wave with a logarithmic frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp. |
 | 00a11240 | `Wwise_FUN_00a11240` | 120 | [Audio] Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). |
+| 00a115b0 | `Wwise::Anim_ExpSmoothingUpdate` | 1,176 | [Audio] Peak limiter for each channel on its own: delays the channel by the look-ahead length, tracks its peak with a hold time, turns the dB overshoot above the threshold (fast log approximation) into a smoothed gain reduction and applies it. |
+| 00a11a50 | `Wwise_FUN_00a11a50` | 1,282 | [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel. |
 
-Also allowed since 2026-12-27, not finished yet: 00a115b0, 00a102a0, 00a0fde0 and 00a11a50. They round in the same way (found by BumJamas2, PR #2758). The same goes for 00a0f320, 00a0f640 and 00a0f9b0. Each one moves into the table above when it matches. All of them stay in the hard queue, in case somebody finds a form in pure C++.
+The last seven, 00a0f320 to 00a11a50 without 00a11240, were finished by Bryman360 in PR #2789; BumJamas2 found that they round in the same way (PR #2758). All of them stay in the hard queue, in case somebody finds a form in pure C++.
 
 ## Fast square root
 
