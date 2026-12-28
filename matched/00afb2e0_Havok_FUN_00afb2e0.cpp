@@ -1,4 +1,4 @@
-// STATUS: 54.3% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy, 37 rows of an exact diff left (38 insndiff rows): inside[0] cached in edx instead of re-read from [esp+0x90] (pushes the second mask's y bit to memory), one slot pair in the triangle setup, x87 order in the z row of the point transform and the edge test, manifold loop test rotation
+// STATUS: 68.3% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy; pointIdx declared before dA puts inside[0] in memory as in the original (mask area exact). 22 insndiff rows left, 2 bytes long: x87 order in the z row of the point transform, the edge test and the manifold distance sum, and the manifold loop reloads combined after the call ([esp+0x1c]) where the original reloads it at the loop head from [esp+0x18]
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkCollideCapsuleUtilCapsVsTri
@@ -202,8 +202,8 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
         }
     }
 
-    hkVector4 dA; dA.setSub4(capsAPoints[1], capsAPoints[0]);
     int pointIdx = 0;
+    hkVector4 dA; dA.setSub4(capsAPoints[1], capsAPoints[0]);
     bool edgesOnly = false;
     int combined = inside[0].getMask() | inside[1].getMask();
 
@@ -250,7 +250,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
         }
 EDGES:
         {
-            for (int e = 0, bit = 8; e < 3; bit >>= 1, e++) {
+            for (int bit = 8, e = 0; e < 3; bit >>= 1, e++) {
                 if (!edgesOnly) {
                     if ((inside[pointIdx].getMask() & bit) != 0) continue;
                 } else {
