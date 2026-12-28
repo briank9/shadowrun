@@ -5738,3 +5738,12 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Visible callee bodies backfire** where the original reloads after the call: it did not see those bodies (00c18080).
 - **cl 13.10 (009f07d0, 009ec730, 009fd1f0):** open problem: the original stores n = min(uLeft, 32) to the stack in both arms, ours keeps it in a register. `uLeft -= n` stands at the loop top. `uFrames - uDone` written twice in a minimum differs from a named rest.
 - **The score can lie:** alignment alone moves large functions by 10 points and more. Never move a statement to a place where the original does not have it, even if the score rises (00969950, 009f07d0); note it as a lead.
+
+## LESSONS FROM CONTRIBUTOR PRs #2825-#2829 (2026-12-28)
+
+- **Slots first, helper forms after (00b13700, 682 -> 176 wrong rows):** a local passed by reference and first stored only in part is live in its whole scope and conflicts with everything there. Moving the last part of the function into its own `{ }` put most slots right. Slot key = uses * 1000 / size (0090f600); equal keys are ordered by the last reference (00b13700) or by declaration.
+- **`ta.add4(tb)` instead of `ta.setAdd4(tb, ta)` (00c0c220):** fixes most adds where both operands are stack slots.
+- **Scaled vectors (007c1570, #2828, not merged yet):** `direction.Set(x * scale, ...)` from named locals keeps the later Normalize right; `transform[2].x` instead of `transform[2][0]` made 63 rows of a matrix product right.
+- **Wwise reverb, home of `n = min(uLeft, 32)` (009f07d0):** two wordings are needed together: read `m_pCur` first, then `m_pEnd`, then `uRem`; and `uBlock = (uRem < uFrames - uDone ? uRem : uFrames - uDone)`. To try in 009ec730: reading `p` first.
+- **Doubled arms before one call** can come from `cond ? A() : B()`; they do not prove two calls in the source (0090f600).
+- **Automatic search:** `tools/match/nightsearch.py` moved 00b44e90 to 96.5% and 00a424a0 to 82.8% only by turning operands and mixing `a.x` with `a(0)` in the helpers. Large functions with only operand orders left are good candidates.

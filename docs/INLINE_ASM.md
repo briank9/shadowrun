@@ -88,8 +88,8 @@ __asm {
 
 | Address | Function | Score |
 |---|---|---|
-| 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.5% |
-| 00a6ecb0 | `Havok::hk_00a6ecb0` | 29.6% (also needs the rounding) |
+| 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.9% |
+| 00a6ecb0 | `Havok::hk_00a6ecb0` | 57.6% (also needs the rounding) |
 
 ## Havok float to int rounding
 
