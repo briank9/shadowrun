@@ -1,4 +1,4 @@
-// STATUS: 93.1% exact length (1313 B), with the approved Wwise rounding helper RoundSub (docs/INLINE_ASM.md); no filler. Gain applied as g * (s * e) (mulss straight from memory), ReadTable result and first filter output in named t/t1. Left: filter 1 sum order (x1*b1/x2*b2, y1*a1/y2*a2), filter 3 factor order, Tick in xmm3 instead of xmm1
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
 // NAME: Wwise::ToneSource::WaveSweepLog
 // DOES: [Audio] Renders the test tone for a table wave with a logarithmic frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a102a0
@@ -27,9 +27,8 @@ struct ToneBiquad {
     float b0, b1, b2, a1, a2;
     float x1, x2, y1, y2;
     __forceinline float Process(float in) {
-        float fb = b0 * in + b1 * x1 + b2 * x2;
-        float fa = a1 * y1 + a2 * y2;
-        float y = fb - fa;
+        float y = b0 * in + b1 * x1 + b2 * x2;
+        y -= a1 * y1 + a2 * y2;
         x2 = x1; x1 = in;
         y2 = y1; y1 = y;
         return y;
@@ -121,14 +120,14 @@ struct ToneSource {
     void* m_pContext;               // +0x134
     ToneRamp m_GainRamp;            // +0x138
 
-    __forceinline float ProcessEnv() {
+    __forceinline float ApplyEnv(float f) {
         if (m_uEnvCount >= m_uEnvDur[m_uEnvStage]) {
             m_uEnvCount = 0;
             m_uEnvStage++;
         }
         m_fEnvCurrent += m_fEnvInc[m_uEnvStage];
         m_uEnvCount++;
-        return m_fEnvCurrent;
+        return f * m_fEnvCurrent;
     }
     __forceinline float ClampFreq(float f) {
         if (f < 20.0f) f = 20.0f;
@@ -188,17 +187,16 @@ void ToneSource::WaveSweepLog(float* pBuf, unsigned int uFrames) {
             unsigned int uInt = RoundSub(m_fPhaseInc);
             float fFracInc = m_fPhaseInc - (float)uInt;
             float s;
-            int k = 4;
-            do {
+            for (int k = 4; k != 0; --k) {
                 float t = ReadTable(uInt, fFracInc);
                 ToneBiquad* f = m_Filters;
                 float t1 = f[0].Process(t);
                 s = f[1].Process(t1);
                 s = f[2].Process(s);
-            } while (--k);
-            float e = ProcessEnv();
+            }
+            float o = ApplyEnv(s);
             float g = m_GainRamp.Tick();
-            *pBuf++ = g * (s * e);
+            *pBuf++ = g * o;
             if (++m_uSamplePos >= m_uIterSamples) {
                 m_uSamplePos = 0;
                 m_uEnvStage = 0;

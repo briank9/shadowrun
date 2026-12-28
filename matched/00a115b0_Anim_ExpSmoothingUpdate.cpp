@@ -1,4 +1,4 @@
-// STATUS: 86.4% exact length, with the approved Wwise rounding helper RoundSub (docs/INLINE_ASM.md). Rounding identical; frame 0x40 vs 0x3c because the two float->bits temps in LimMantissa/LimExponent get separate slots (original reuses [esp+0x1c]); tail block registers (uOld/uMax swapped, ours RMW add vs original load/sub/store)
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
 // NAME: Wwise::CAkPeakLimiterFX::ProcessSeparate
 // DOES: [Audio] Peak limiter for each channel on its own: delays the channel by the look-ahead length, tracks its peak with a hold time, turns the dB overshoot above the threshold (fast log approximation) into a smoothed gain reduction and applies it.
 // FUNCTION: 00a115b0
@@ -31,15 +31,20 @@ static __forceinline int RoundSub(float r)
 }
 #endif
 
-static __forceinline float LimMantissa(float f) { unsigned int u = *(unsigned int*)&f | 0x3f800000; return *(float*)&u; }
-static __forceinline unsigned int LimExponent(float f) { return (*(unsigned int*)&f >> 23) & 0xff; }
+union LimBits { float f; unsigned int u; };
 static __forceinline float LimFastDb(float f) {
-    float m = LimMantissa(f);
+    LimBits x, y;
+    x.f = f;
+    y.u = x.u | 0x3f800000;
+    float m = y.f;
+    x.f = f;
+    unsigned int uExp = (x.u >> 23) & 0xff;
     float t = (m - 1.0f) / (m + 1.0f);
     float ln = (t * t * 0.33333334f + 1.0f) * t * 2.0f;
-    return (((float)LimExponent(f) - 127.0f) * 0.69314718f + ln) * 8.6858902f;
+    return (((float)uExp - 127.0f) * 0.69314718f + ln) * 8.6858902f;
 }
 
+#define AKMIN(a, b) (((a) < (b)) ? (a) : (b))
 struct LimState {
     float fGainDb;          // +0x00
     float fPeak;            // +0x04
@@ -64,6 +69,11 @@ struct LimParams {
     float fLookAhead;       // +0x08
     float fRelease;         // +0x0c
 };
+
+static __forceinline bool ConsumeTail(unsigned int* pRemain, unsigned int uFrames) {
+    *pRemain -= uFrames;
+    return *pRemain == 0;
+}
 
 struct CAkPeakLimiterFX {
     unsigned char pad00[0x20];
@@ -95,11 +105,10 @@ int CAkPeakLimiterFX::ProcessSeparate(LimBuffer* pBuf, LimParams* pParams, bool 
     int eResult = 45;
     unsigned int uLookAhead = m_uLookAhead;
     if (bTail && pBuf->uValidFrames < pBuf->uMaxFrames) {
-        unsigned int uOld = pBuf->uValidFrames;
-        unsigned int uNew = m_uTailRemain + uOld;
-        pBuf->uValidFrames = uNew >= pBuf->uMaxFrames ? pBuf->uMaxFrames : uNew;
-        m_uTailRemain -= pBuf->uValidFrames - uOld;
-        if (m_uTailRemain == 0) eResult = 17;
+        unsigned int uNew = AKMIN(pBuf->uValidFrames + m_uTailRemain, pBuf->uMaxFrames);
+        unsigned int uTail = uNew - pBuf->uValidFrames;
+        pBuf->uValidFrames = uNew;
+        if (ConsumeTail(&m_uTailRemain, uTail)) eResult = 17;
     } else {
         m_uTailRemain = uLookAhead;
     }

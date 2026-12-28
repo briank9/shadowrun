@@ -1,4 +1,4 @@
-// STATUS: 51.8% filler removed (Dec 23 rule): no join helpers and no compiler barrier (the filler version was 45.0%). Natural forms: the tail clamp through an inline AkMin, m_uTailRemain = m_uLookAhead in the else arm, uChannels and uLookAhead read after the tail block, the channel table through a named `float** ppIn`, fCoef as `fCoef = fRelease; if (...) fCoef = fAttack;`. Arg order is (pBuf, pParams, bTail) as in the original ([esp+0x94]=buffer). The original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: volatile read of the float = the asm fld [mem], fsub of an extern float 0.5 + x87 double magic). Left: this in ebp (orig edi), sum/uMaxFrames swap eax/edi in the tail clamp, uLookAhead not kept in ebp, stack slots, loop-head alignment
+// STATUS: MATCH, with the approved Wwise rounding helper (docs/INLINE_ASM.md)
 // NAME: Wwise::CAkPeakLimiterFX::ProcessLinked
 // DOES: [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel.
 // FUNCTION: 00a11a50
@@ -8,10 +8,31 @@
 
 extern float g_fDbToLinTable[];     // 00f66ce0
 
-extern const float g_fLimHalf;
-static __forceinline int LimRound(const float& f) { double t = ((double)*(volatile float*)&f - g_fLimHalf) + 6755399441055744.0; return *(int*)&t; }
+#ifdef PLAIN_CPP // the same rounding in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <math.h>
+static __forceinline int RoundSub(float r)
+{
+    double t = (double)r - 0.5, n = floor(t);
+    if (t - n > 0.5 || (t - n == 0.5 && ((int)n & 1))) n += 1.0; // halves go to the even number, like the FPU
+    return (int)n;
+}
+#else
+static const float g_fHalf = 0.5f;
+static __forceinline int RoundSub(float r)
+{
+    int i;
+    // INLINE ASM: Wwise rounding
+    __asm {
+        fld r
+        fsub g_fHalf
+        fistp i
+    }
+    return i;
+}
+#endif
 
 template<class T> static __forceinline T AkMin(T a, T b) { return a < b ? a : b; }
+#define AKMIN(a, b) (((a) < (b)) ? (a) : (b))
 struct LimState {
     float fGainDb;          // +0x00
     float fPeak;            // +0x04
@@ -63,31 +84,30 @@ int CAkPeakLimiterFX::ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bT
         m_fRelease = pParams->fRelease;
         m_fReleaseCoef = expf(-2.2f / (m_uSampleRate * pParams->fRelease));
     }
+    float fRelease = m_fReleaseCoef;
+    int eResult = 45;
+    float* pCur = m_pRing->pCur;
+    unsigned int uLookAhead = m_uLookAhead;
+    unsigned int uFrames = pBuf->uValidFrames;
     float fGainDb = m_pState->fGainDb;
     float fPeak = m_pState->fPeak;
     unsigned int uHold = m_pState->uHold;
-    float* pCur = m_pRing->pCur;
-    float fRelease = m_fReleaseCoef;
-    unsigned int uFrames = pBuf->uValidFrames;
-    int eResult = 45;
-    if (bTail && uFrames < pBuf->uMaxFrames) {
-        unsigned int uOld = uFrames;
-        uFrames = AkMin(m_uTailRemain + uFrames, pBuf->uMaxFrames);
+    if (bTail && pBuf->uValidFrames < pBuf->uMaxFrames) {
+        uFrames = AKMIN(pBuf->uValidFrames + m_uTailRemain, pBuf->uMaxFrames);
+        unsigned int uTail = uFrames - pBuf->uValidFrames;
         pBuf->uValidFrames = uFrames;
-        m_uTailRemain -= uFrames - uOld;
+        m_uTailRemain -= uTail;
         if (m_uTailRemain == 0) eResult = 17;
     } else {
-        m_uTailRemain = m_uLookAhead;
+        m_uTailRemain = uLookAhead;
     }
 
     unsigned int uChannels = m_uNumChannels;
-    unsigned int uLookAhead = m_uLookAhead;
     float* pChan[8];
     float fDelayed[8];
     unsigned int c;
-    float** ppIn = pBuf->ppChannels;
     for (c = 0; c < uChannels; ++c)
-        pChan[c] = ppIn[m_pChannelMap[c]];
+        pChan[c] = pBuf->ppChannels[m_pChannelMap[c]];
 
     if (m_bFirstExecute) {
         unsigned int uScan = uLookAhead < pBuf->uValidFrames ? uLookAhead : pBuf->uValidFrames;
@@ -106,18 +126,16 @@ int CAkPeakLimiterFX::ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bT
     unsigned int uDone = 0;
     while (uDone < uFrames) {
         unsigned int uSpace = (unsigned int)(m_pRing->pEnd - pCur) / uChannels;
-        unsigned int uRun = uFrames - uDone < uSpace ? uFrames - uDone : uSpace;
+        unsigned int uRun = AkMin(uFrames - uDone, uSpace);
         if (uRun != 0) {
-            unsigned int uOfs = uDone;
-            uDone += uRun;
-            do {
+            for (; uRun != 0; --uRun) {
                 float fMax = 0.0f;
                 for (c = 0; c < uChannels; ++c) {
                     fDelayed[c] = pCur[c];
-                    float fIn = pChan[c][uOfs];
+                    float fIn = pChan[c][uDone];
                     pCur[c] = fIn;
-                    float fAbs = fabsf(fIn);
-                    if (fAbs > fMax) fMax = fAbs;
+                    fIn = fabsf(fIn);
+                    if (fIn > fMax) fMax = fIn;
                 }
                 pCur += uChannels;
                 if (uHold != 0 && !(fMax > fPeak)) {
@@ -129,8 +147,7 @@ int CAkPeakLimiterFX::ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bT
                 float fDb = log10f(fPeak) * 20.0f - fThreshold;
                 float fOver = 0.0f;
                 if (fDb > 0.0f) fOver = fDb;
-                float fCoef = fRelease;
-                if (fOver - fGainDb >= 0.0f) fCoef = fAttack;
+                float fCoef = fOver - fGainDb >= 0.0f ? fAttack : fRelease;
                 fGainDb = (fGainDb - fOver) * fCoef + fOver;
                 float fTarget = fGainDb * fSlope;
                 float fGain;
@@ -140,14 +157,14 @@ int CAkPeakLimiterFX::ProcessLinked(LimBuffer* pBuf, LimParams* pParams, bool bT
                     fGain = 1.0f;
                 } else {
                     float fIdx = fTarget + 97.0f;
-                    unsigned int uIdx = LimRound(fIdx);
+                    unsigned int uIdx = RoundSub(fIdx);
                     float fFrac = fIdx - (float)uIdx;
                     fGain = (1.0f - fFrac) * g_fDbToLinTable[uIdx] + fFrac * g_fDbToLinTable[uIdx + 1];
                 }
                 for (c = 0; c < uChannels; ++c)
-                    pChan[c][uOfs] = fDelayed[c] * fGain;
-                ++uOfs;
-            } while (--uRun);
+                    pChan[c][uDone] = fDelayed[c] * fGain;
+                ++uDone;
+            }
         }
         if (pCur == m_pRing->pEnd) pCur = m_pRing->pStart;
     }
