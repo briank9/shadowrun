@@ -3700,6 +3700,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00a44ef0](../matched/00a44ef0_FUN_00a44ef0.cpp) | `hkaTrackAnalysis_Count` | Counts how many values of an animation are unused, constant or moving, and the share of the moving ones. | matched | from code |
 | [00a44fc0](../matched/00a44fc0_Havok_FUN_00a44fc0.cpp) | `Havok_FUN_00a44fc0` | Collects the changing parts of each bone's position, rotation and scale over all poses into separate value lists, padded to the compression block size. | matched | from code |
 | [00a45810](../matched/00a45810_Havok_hk_00a45810.cpp) | `Havok::Animation_RecomposeTracks` | Puts the bone transforms of a compressed animation together from the constant and the moving values, as the bit masks of the bones say. | matched | from code |
+| [00a459e0](../matched/00a459e0_hkTrackAnalysis_analyze.cpp) | `hkTrackAnalysis_analyze` | Averages the poses of an animation into one reference pose, marks for each track which position, rotation and scale components move more than the tolerances allow, writes the values that stay static and reports the DOF statistics. | matched | from code |
 | [00a47350](../matched/00a47350_Havok_FUN_00a47350.cpp) | `Havok_FUN_00a47350` | If the first argument is at most the second argument, returns the second argument; otherwise returns the first argument. | matched | from code |
 | [00a47360](../matched/00a47360_Havok_FUN_00a47360.cpp) | `Havok_Get_Computed_00a47360` | Returns the bits that the value at +0x00 of the object and the argument have in common. | matched | from code |
 | [00a473f0](../matched/00a473f0_Havok_FUN_00a473f0.cpp) | `Havok_Obj_Copy_00a473f0` | Copies 16 bytes from the argument to +0x00 of the object. | matched | from code |
@@ -4086,12 +4087,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008bd940](../matched/008bd940_std_bad_alloc_ctor_dtor.cpp) | `StartUpState_Create_008bd940` | Creates a small object with six empty values at start-up; its use is not known. | matched | from code |
 | [008bef80](../matched/008bef80_Singleton_ReleaseGlobal.cpp) | `Singleton_ReleaseGlobal` | Destroys the object at 0x1959e4c, frees its memory and clears the global pointer. | matched | from code |
 | [008c9230](../matched/008c9230_Global_ReleaseObjects_008c9230.cpp) | `Global_ReleaseObjects_008c9230` | Destroys the global object that listens for items to pick up and the class entry of sr::BipedGlue and clears both pointers. | matched | from code |
-
-## Array
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [007bbb90](../matched/007bbb90_FUN_007bbb90.cpp) | `FUN_007bbb90` | Trims the collected 28-byte records to their final count, copies them with their value to the caller and clears the collection; returns false when none was started. | matched | from code |
 
 ## Audio
 
@@ -5747,6 +5742,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009ad310](../matched/009ad310_Wwise_Vec_AllocNextSlot8.cpp) | `AkArray_AddLast_009ad310` | Adds an empty entry to the end of an array, with more memory when it is full, and returns its place, or zero when that fails. | matched | from code |
 | [009ad3e0](../matched/009ad3e0_Wwise_Map_FindOrInsertPair.cpp) | `AkMapList_Set_009ad3e0` | Stores a value under a key in a linked list: replaces the old one or adds a new entry; returns its place, or zero when there is no memory. | matched | from code |
 | [009ad430](../matched/009ad430_Wwise_Pool_FreeAllChunks.cpp) | `AkList_RemoveAll_009ad430` | Removes all entries of a linked list, one after the other. | matched | from code |
+| [009ad490](../matched/009ad490_Wwise_AkSound_GetOrCreatePlayer.cpp) | `CAkRanSeqCntr::GetNextToPlay` | Picks the next playlist position (sequence or random, per object or global state) and returns that node with a reference. | matched | from code |
 | [009ad700](../matched/009ad700_Wwise_FUN_009ad700.cpp) | `Wwise::RanSeqCntr_GetNextToPlayContinuous_009ad700` | Chooses the next sound of a random or sequence container that plays on by itself, keeps count of the repetitions and the record of what was played, for all objects together or for each one. | in progress | from code |
 | [009ad9f0](../matched/009ad9f0_Obj_ReleaseAllChunksAndBuffers.cpp) | `Wwise::RanSeqCntr_ResetPlayState` | Forgets what a random or sequence container has played: gives up the records of all game objects and the common one, removes its waiting actions and stops it. | in progress | from code |
 | [009ada70](../matched/009ada70_Wwise_Audio_UpdateVoiceEntry.cpp) | `Wwise::RanSeqCntr_ForceNextToPlay` | Decides which entry a sequence container plays next, for one game object, for all, or for a running playback. | matched | from code |
@@ -7765,11 +7761,11 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009e4b60](../matched/009e4b60_Wwise_Mix_AccumulateChannelGainAdd.cpp) | `Wwise_Mix_AccumulateChannelGainAdd` | Runs one channel of sound through a feedback delay line (a comb filter, the echo stage of a reverb) and adds the result to the output. | matched | from code |
 | [009e4f30](../matched/009e4f30_Wwise_Ring_SwapCopyRange.cpp) | `Wwise::ReverbDelay_Process` | Delays a sound buffer: writes the old samples from the ring buffer to the output and puts the new ones in their place. | matched | from code |
 | [009e50b0](../matched/009e50b0_Wwise_Filter_ProcessDelayLine.cpp) | `Wwise_Filter_ProcessDelayLine` | Five-tap delay filter: writes the weighted sum of the delayed samples (four taps and the oldest one) and stores the input in the delay line, stepping the tap pointers and wrapping the one that reaches the end. | matched | from code |
-| [009e52f0](../matched/009e52f0_Wwise_Mix_BlendFloatArrays.cpp) | `MonoCombTank::Process` | One block of the mono reverb tank: eight parallel feedback combs (the first writes the | matched | from code |
-| [009e64e0](../matched/009e64e0_Wwise_Filter_ProcessDelayLines.cpp) | `StereoCombTank::Process` | One block of the stereo reverb tank: mono input into eight feedback combs per side (the | matched | from code |
-| [009e7930](../matched/009e7930_Wwise_Filter_ProcessBlocksA.cpp) | `MonoReverbFX::Execute10` | One buffer of the reverb effect, mono in and out: prefetches the delay lines, sets the | matched | from code |
-| [009e99e0](../matched/009e99e0_Wwise_Filter_ProcessBlocksB.cpp) | `StereoReverbFX::Execute20` | One buffer of the reverb effect, stereo in and out: prefetches the delay lines, sets the | in progress | from code |
-| [009ec730](../matched/009ec730_Wwise_Math_TransformBlockFloat.cpp) | `Wwise_Math_TransformBlockFloat` | One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early | in progress | from code |
+| [009e52f0](../matched/009e52f0_Wwise_Mix_BlendFloatArrays.cpp) | `MonoCombTank::Process` | One block of the mono reverb tank: eight parallel feedback combs (the first writes the output, the other seven add to it), then four allpasses in series (gain 0.7) over the output. Prefetches the next block of the delay lines unless told to skip it. | matched | from code |
+| [009e64e0](../matched/009e64e0_Wwise_Filter_ProcessDelayLines.cpp) | `StereoCombTank::Process` | One block of the stereo reverb tank: mono input into eight feedback combs per side (the first of each side writes the output, the others add to it), then four allpasses in series per side (gain 0.7). Prefetches the next block of the delay lines unless told not to. | matched | from code |
+| [009e7930](../matched/009e7930_Wwise_Filter_ProcessBlocksA.cpp) | `MonoReverbFX::Execute10` | One buffer of the reverb effect, mono in and out: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser, second delay, comb/allpass tank, two low-pass filters, SSE mix of early and late sound. Returns 0x2d while there is data, 0x11 when the tail has ended. | matched | from code |
+| [009e99e0](../matched/009e99e0_Wwise_Filter_ProcessBlocksB.cpp) | `StereoReverbFX::Execute20` | One buffer of the reverb effect, stereo in and out: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser and second delay per side, sum to mono, DC filter, stereo comb/allpass tank, two low-pass filters per side, SSE mix of early and late sound with stereo width. Returns 0x2d while there is data, 0x11 when the tail has ended. | in progress | from code |
+| [009ec730](../matched/009ec730_Wwise_Math_TransformBlockFloat.cpp) | `Wwise_Math_TransformBlockFloat` | One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early reflection filter and a second delay, sums them to mono, removes DC, feeds two banks of eight comb filters and the all-pass filters for a left/right echo, and blends it back, using gain, level, width and low-pass values that ramp. After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished). | in progress | from code |
 | [009f07d0](../matched/009f07d0_Wwise_Geom_ComputeContactPoints.cpp) | `Wwise::Geom_ComputeContactPoints (really a 7.1 reverb Execute: delay/FIR/comb/allpass network)` | One buffer of the big 7.1 reverb effect: runs seven channels (all but the bass one) through a delay, | in progress | from code |
 | [009f53b0](../matched/009f53b0_Wwise_Obj_ReadByteUnderLock.cpp) | `Wwise_Obj_ReadByteUnderLock` | Calls virtual function 05 of the object, calls virtual function 06 of the object and returns the byte at the address of the object plus the argument plus 92. | matched | from code |
 | [009f53d0](../matched/009f53d0_Wwise_Obj_SetByteFieldLocked.cpp) | `Wwise::EQParams_SetBandDirty` | Stores a mark for one band of the equalizer, under the lock. | matched | from code |
@@ -7837,10 +7833,10 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009f7f80](../matched/009f7f80_Wwise_Ring_Prefetch.cpp) | `Wwise_Ring_Prefetch` | Prefetches up to 1024 bytes of a ring buffer from the read position, in two parts when the buffer end comes first. | matched | from code |
 | [009f7fe0](../matched/009f7fe0_Wwise_FUN_009f7fe0.cpp) | `Wwise::Mix_AddDryWet_009f7fe0` | Mixes two samples: the first times one factor plus the second times another. | matched | from code |
 | [009f8000](../matched/009f8000_Wwise_FUN_009f8000.cpp) | `Wwise::DCFilter_ProcessStereo_009f8000` | Removes the constant part of the two channels of a sample pair. | matched | from code |
-| [009f8040](../matched/009f8040_Wwise_Filter_ProcessBlocksRampA.cpp) | `RampMonoFX::ExecuteRamped` | One buffer of the reverb effect, mono in and out, with a ramped dry/wet mix: prefetches the | matched | from code |
-| [009fa290](../matched/009fa290_Wwise_Filter_ProcessBlocksRampB.cpp) | `RampStereoFX::ExecuteRamped` | One buffer of the reverb effect, stereo in and out, with a ramped dry/wet mix: prefetches | in progress | from code |
-| [009fd1f0](../matched/009fd1f0_Wwise_FUN_009fd1f0.cpp) | `RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)` | One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early | in progress | from code |
-| [00a014d0](../matched/00a014d0_Wwise_FUN_00a014d0.cpp) | `Wwise_FUN_00a014d0` | One buffer of the big 7.1 speaker reverb effect: runs seven channels (all but the bass one) through a delay, a five-tap early | in progress | from code |
+| [009f8040](../matched/009f8040_Wwise_Filter_ProcessBlocksRampA.cpp) | `RampMonoFX::ExecuteRamped` | One buffer of the reverb effect, mono in and out, with a ramped dry/wet mix: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser, second delay, comb/allpass tank, two low-pass filters, SSE mix of dry, early and late sound. Returns 0x2d while there is data, 0x11 when the tail has ended. | matched | from code |
+| [009fa290](../matched/009fa290_Wwise_Filter_ProcessBlocksRampB.cpp) | `RampStereoFX::ExecuteRamped` | One buffer of the reverb effect, stereo in and out, with a ramped dry/wet mix: prefetches the delay lines, sets the parameter ramps, keeps running into the tail once the input ends, then in blocks of up to 32 frames: pre-delay, five-tap diffuser and second delay per side, sum to mono, DC filter, stereo comb/allpass tank, two low-pass filters per side, SSE mix of dry, early and late sound with stereo width. Returns 0x2d while there is data, 0x11 when the tail has ended. | in progress | from code |
+| [009fd1f0](../matched/009fd1f0_Wwise_FUN_009fd1f0.cpp) | `RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)` | One buffer of the big 5.1 speaker reverb effect: runs five channels (all but the bass one) through a delay, a five-tap early reflection filter and a second delay, sums them to mono, removes DC, feeds two banks of eight comb filters and the all-pass filters for a left/right echo, and blends it back, mixing it with the untouched sound; gain, dry/wet mix, levels, width and low-pass values ramp. After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished). | in progress | from code |
+| [00a014d0](../matched/00a014d0_Wwise_FUN_00a014d0.cpp) | `Wwise_FUN_00a014d0` | One buffer of the big 7.1 speaker reverb effect: runs seven channels (all but the bass one) through a delay, a five-tap early reflection filter and a second delay, sums them to mono, removes DC, feeds two banks of eight comb filters and the all-pass filters for a left/right echo, and blends it back, mixing it with the untouched sound; gain, dry/wet mix, levels, width and low-pass values ramp. After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished). | in progress | from code |
 | [00a06440](../matched/00a06440_Wwise_FUN_00a06440.cpp) | `Wwise_FUN_00a06440` | Converts a gain in decibel to a linear factor by interpolating in a table with 1 dB steps (0 below -96.3 dB, 1 from 0 dB up). | matched | from code |
 | [00a064c0](../matched/00a064c0_Wwise_FUN_00a064c0.cpp) | `Wwise_LockedGet_1c_00a064c0` | Returns the float at +0x1c of the object; calls the virtual functions 05 (lock) and 06 (unlock) around the reading. | matched | from code |
 | [00a064e0](../matched/00a064e0_Wwise_FUN_00a064e0.cpp) | `Wwise_LockedGet_20_00a064e0` | Returns the float at +0x20 of the object; calls the virtual functions 05 (lock) and 06 (unlock) around the reading. | matched | from code |
@@ -7872,7 +7868,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00a06fd0](../matched/00a06fd0_Wwise_FUN_00a06fd0.cpp) | `Wwise::Mix_AddDryWet_00a06fd0` | Mixes two samples: the first times one factor plus the second times another. | matched | from code |
 | [00a06ff0](../matched/00a06ff0_Wwise_FUN_00a06ff0.cpp) | `Wwise::DCFilter_ProcessStereo_00a06ff0` | Removes the constant part of the two channels of a sample pair. | matched | from code |
 | [00a07020](../matched/00a07020_Wwise_Filter_ComputeBlockOffsets.cpp) | `Wwise::RoomVerb_ExecuteMono` | Mono render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. | matched | from code |
-| [00a08a00](../matched/00a08a00_Wwise_Filter_CountBlockBits.cpp) | `Wwise::RoomVerb_ExecuteStereo` | Stereo render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. | matched | from code |
+| [00a08a00](../matched/00a08a00_Wwise_Filter_CountBlockBits.cpp) | `Wwise::RoomVerb_ExecuteStereo` | Stereo render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. Mixes left and right down to mono, removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal. Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out. Returns 0x2d (more data) or 0x11 (tail finished). | matched | from code |
 | [00a0a500](../matched/00a0a500_Wwise_FUN_00a0a500.cpp) | `Wwise::RoomVerb_Execute51` | 5.1 surround render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. | matched | from code |
 | [00a0c180](../matched/00a0c180_Wwise_FUN_00a0c180.cpp) | `Wwise::RoomVerb_Execute71` | 7.1 surround render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher. | matched | from code |
 | [00a0def0](../matched/00a0def0_Wwise_FUN_00a0def0.cpp) | `Wwise::ToneParams_GetAll` | Copies all settings of the tone generator under the lock. | matched | from code |
@@ -7981,15 +7977,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009444d0](../matched/009444d0_Biped_GrabClosestPickup.cpp) | `Biped_GrabClosestPickup` | Lets a character take the closest pickup: when allowed, picks the best one, clears the caller's handle if it is the same as before, equips it when the character is active and returns true with the new handle. | matched | from code |
 | [00944f80](../matched/00944f80_Biped_TryCreateProjectileChange.cpp) | `Biped_TryCreateProjectileChange` | Decides whether the biped reacts to a target object: checks the biped's and target's state by target type, then adds the target's id to its list or passes the target to the game world. | matched | from code |
 
-## Bot
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [00805cd0](../matched/00805cd0_FUN_00805cd0.cpp) | `FUN_00805cd0` | Constructs the anti-magic grenade bot's state with its default range and timer values. | matched | from code |
-| [00806440](../matched/00806440_FUN_00806440.cpp) | `FUN_00806440` | Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails. | matched | from code |
-| [00819170](../matched/00819170_FUN_00819170.cpp) | `FUN_00819170` | Constructs the hologram bot's state with its default range and timer values. | matched | from code |
-| [00819540](../matched/00819540_FUN_00819540.cpp) | `FUN_00819540` | Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails. | matched | from code |
-
 ## Bots
 
 | Address | Name | What it does | State | Known how |
@@ -8023,6 +8010,8 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007bfce0](../matched/007bfce0_State_GetKind.cpp) | `State_GetKind` | Finds which of four ranges a number lies in and returns 1 to 4; returns 5 if it lies in none. | matched | from code |
 | [007c0210](../matched/007c0210_FUN_007c0210.cpp) | `BotSettings_InitDefaults` | Creates the standard settings for bots, with the four rating ranges for easy to insane bots. | matched | from code |
 | [007c04f0](../matched/007c04f0_sr_srTitleStorage_vf00.cpp) | `sr::srTitleStorage::Load` | Reads the settings file: how hard bots are (easy, medium, hard, insane), their names and the areas characters must not enter. | matched | from code |
+| [00805cd0](../matched/00805cd0_FUN_00805cd0.cpp) | `FUN_00805cd0` | Constructs the anti-magic grenade bot's state with its default range and timer values. | matched | from code |
+| [00806440](../matched/00806440_FUN_00806440.cpp) | `FUN_00806440` | Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails. | matched | from code |
 | [0080a530](../matched/0080a530_sr_Bot_Search_ctor_dtor.cpp) | `sr::Bot_Search::~Bot_Search` | Destroys the bot state for searching, with its running path search. | matched | from code |
 | [0080e1a0](../matched/0080e1a0_sr_Bot_MoveToUncover_ctor_dtor.cpp) | `sr::Bot_MoveToUncover::~Bot_MoveToUncover` | Destroys the bot state for leaving cover, with its running path search. | matched | from code |
 | [00810700](../matched/00810700_sr_Bot_Aim_ctor_dtor.cpp) | `sr::Bot_Aim::~Bot_Aim` | Destroys the bot state for aiming, with its running path search. | matched | from code |
@@ -8030,6 +8019,8 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00812de0](../matched/00812de0_sr_Bot_Flag_vf3B.cpp) | `sr_Bot_Flag_vf3B` | Scores how much a bot wants to go for the flag or artifact: gives 0 when its own team has it safely or a leader is elsewhere, more when the flag is close to the bot or to a base, and more in the last 50 seconds. | matched | from code |
 | [00815ad0](../matched/00815ad0_sr_Bot_Ammo_vf3B.cpp) | `sr_Bot_Ammo_vf3B` | Scores the bot's wish to fetch ammo: a cheap usable ammo entry if the bot carries less than its maximum, otherwise the nearest ammo for its two weapons, weighted by how empty each one is. Remembers the chosen target. | matched | from code |
 | [00816600](../matched/00816600_sr_Bot_Resurrection_ctor_dtor.cpp) | `sr::Bot_Resurrection::~Bot_Resurrection` | Destroys the bot state for bringing teammates back to life, with its list. | matched | from code |
+| [00819170](../matched/00819170_FUN_00819170.cpp) | `FUN_00819170` | Constructs the hologram bot's state with its default range and timer values. | matched | from code |
+| [00819540](../matched/00819540_FUN_00819540.cpp) | `FUN_00819540` | Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails. | matched | from code |
 | [0089f330](../matched/0089f330_Global_ReleaseSingletonK.cpp) | `sr::LoadOutPref::UnregisterClass` | Takes back the registration of the class sr::LoadOutPref: destroys its class entry and clears the global pointer to it. | matched | from code |
 | [0089f7c0](../matched/0089f7c0_FUN_0089f7c0.cpp) | `LoadOutEntry32_Construct` | Creates an empty entry of the weapon wishes of a bot. | matched | from code |
 | [0089f9e0](../matched/0089f9e0_FUN_0089f9e0.cpp) | `FUN_0089f9e0` | Copies 7 values of a 32-byte record from the given record to the object and returns the object. | matched | from code |
@@ -8546,7 +8537,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008ef820](../matched/008ef820_sr_MaterialDamage_vf01.cpp) | `sr::MaterialDamage::Load` | Loads the table of damage by material. | matched | from code |
 | [008ef930](../matched/008ef930_sr_MaterialDamage_vf02.cpp) | `sr::MaterialDamage::Save` | Saves the table of damage by material. | matched | from code |
 | [008f1140](../matched/008f1140_Havok_hk_008f1140.cpp) | `Havok_hk_008f1140` | Copies 94 bytes from the given record to the object and returns the object; used by TargetFinder::FindBest. | matched | from code |
-| [008f4c90](../matched/008f4c90_hk_008f4c90.cpp) | `TargetFinder::Collect` | Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for | matched | from code |
+| [008f4c90](../matched/008f4c90_hk_008f4c90.cpp) | `TargetFinder::Collect` | Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray. | matched | from code |
 | [008f5450](../matched/008f5450_hk_008f5450.cpp) | `TargetFinder::FindBest` | Finds the best target for the aim help of a controller. | matched | from code |
 | [008f55a0](../matched/008f55a0_Havok_hk_008f55a0.cpp) | `Havok::hk_008f55a0` | Aim help for controllers: finds the target near the crosshair, slows the turning near it, turns the view to follow its movement and bends the shot direction towards it. | matched | from code |
 | [0090e1e0](../matched/0090e1e0_Obj_SetByteAt0xC3.cpp) | `Obj_SetByteAt0xC3` | Writes the given value to the byte at offset 0xc3 of the object. | matched | from code |
@@ -8640,14 +8631,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | Address | Name | What it does | State | Known how |
 |---|---|---|---|---|
 | [006332c0](../matched/006332c0_FUN_006332c0.cpp) | `FUN_006332c0` | Converts one of the words binary, text, memory, all or both to its number (2, 1, 4, 7, 7); 7 for any other word. | matched | from code |
-
-## Container
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [007ecc80](../matched/007ecc80_FUN_007ecc80.cpp) | `FUN_007ecc80` | Searches a std::set from start to end for the entry with this 64-bit key and returns its value, or -1 when there is none. | matched | from code |
-| [009533f0](../matched/009533f0_FUN_009533f0.cpp) | `FUN_009533f0` | Assigns an array of 12-byte vectors from a pointer and a count: allocates a new buffer when the count changes, then copies the elements. | matched | from code |
-| [00b52a10](../matched/00b52a10_Havok_FUN_00b52a10.cpp) | `Havok_FUN_00b52a10` | Inserts every key and value of another hkPointerMap into this object's map. | matched | from code |
 
 ## Containers
 
@@ -12482,6 +12465,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007b5660](../matched/007b5660_Wrap_CopyRange8.cpp) | `Wrap_CopyRange8` | Copies a range of entries into empty memory: a helper that only passes the range on to the copy function for this kind of entry. | matched | from code |
 | [007b8b40](../matched/007b8b40_Havok_hk_008f4910_dup.cpp) | `Havok_hk_008f4910_dup` | Adds an entry at the end of a linked list and counts it. | matched | from code |
 | [007bb8c0](../matched/007bb8c0_Vector_IndexOfPointer16.cpp) | `Vector_IndexOfPointer16` | Inserts a 16-byte entry at a place in a growable list and returns the new place of the entry. | matched | from code |
+| [007bbb90](../matched/007bbb90_FUN_007bbb90.cpp) | `FUN_007bbb90` | Trims the collected 28-byte records to their final count, copies them with their value to the caller and clears the collection; returns false when none was started. | matched | from code |
 | [007bfcb0](../matched/007bfcb0_Getter_CountDwordsB.cpp) | `Getter_CountDwordsB` | Returns the number of 4-byte entries of an array, or 0 when it has no memory (start pointer at offset 0x3c, end pointer at offset 0x40); used by sr::srGameType::Load. | matched | from code |
 | [007bfcd0](../matched/007bfcd0_Array_GetElementAt3C.cpp) | `Array_GetElementAt3C` | Returns the 32-bit value of the chosen entry of an array of 4-byte entries, whose pointer is at offset 0x3c of the object; used by sr::srGameType::Load. | matched | from code |
 | [007c0130](../matched/007c0130_FUN_007c0130.cpp) | `FUN_007c0130` | Copies a range of entries: a helper that only passes the range on to the copy function and adds empty tag values. | matched | from code |
@@ -12576,6 +12560,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007ec110](../matched/007ec110_Wrap_TreeIterDecrement.cpp) | `Wrap_TreeIterDecrement` | Moves an iterator one step with the step function of its container and returns the iterator. | matched | from code |
 | [007ec120](../matched/007ec120_Wrap_TreeAdvancePrevNonSentinel.cpp) | `Wrap_TreeAdvancePrevNonSentinel` | Moves an iterator one step with the step function of its container and returns the iterator. | matched | from code |
 | [007ec910](../matched/007ec910_FUN_007ec910.cpp) | `FUN_007ec910` | Moves an iterator to the next or previous entry and returns a copy of its old position. | matched | from code |
+| [007ecc80](../matched/007ecc80_FUN_007ecc80.cpp) | `FUN_007ecc80` | Searches a std::set from start to end for the entry with this 64-bit key and returns its value, or -1 when there is none. | matched | from code |
 | [007ecd30](../matched/007ecd30_FUN_007ecd30.cpp) | `FUN_007ecd30` | Moves an iterator to the next or previous entry and returns a copy of its old position. | matched | from code |
 | [007ecd50](../matched/007ecd50_FUN_007ecd50.cpp) | `FUN_007ecd50` | Moves an iterator to the next or previous entry and returns a copy of its old position. | matched | from code |
 | [007ed050](../matched/007ed050_List_InitEmptyHeadNode0x15B.cpp) | `List_InitEmptyHeadNode0x15B` | Creates an empty sorted tree: gets its end entry, marks it, links it to itself and sets the count to zero. | matched | from code |
@@ -14445,6 +14430,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009531e0](../matched/009531e0_FUN_009531e0.cpp) | `FUN_009531e0` | Returns the number of 4-byte entries of an array, or 0 when it has no memory (start pointer at offset 0xe8, end pointer at offset 0xec). | matched | from code |
 | [00953380](../matched/00953380_FUN_00953380.cpp) | `FUN_00953380` | Gets memory for a given number of entries of an array. | matched | from code |
 | [009533a0](../matched/009533a0_FUN_009533a0.cpp) | `FUN_009533a0` | Returns the place the given number of 20-byte entries behind an iterator. | matched | from code |
+| [009533f0](../matched/009533f0_FUN_009533f0.cpp) | `FUN_009533f0` | Assigns an array of 12-byte vectors from a pointer and a count: allocates a new buffer when the count changes, then copies the elements. | matched | from code |
 | [009534d0](../matched/009534d0_Array_CopyBackward0x14.cpp) | `Array_CopyBackward0x14` | Copies a range of 20-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy; used by Record20_CopyBackward. | matched | from code |
 | [00953690](../matched/00953690_FUN_00953690.cpp) | `FUN_00953690` | Starts a walk through a list of object references: stores the list, clears the position and goes to the first object that exists. | matched | from code |
 | [009536b0](../matched/009536b0_FUN_009536b0.cpp) | `FUN_009536b0` | Prepares an empty list for n entries of 20 bytes; returns false when n is zero and raises an error when n is too large. | matched | from code |
@@ -14851,6 +14837,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009bc130](../matched/009bc130_Wwise_FUN_009bc130.cpp) | `List_AddFirst_009bc130` | Adds a node at the start of a linked list. | matched | from code |
 | [009bd210](../matched/009bd210_Wwise_FUN_009bd210.cpp) | `AkArray_EraseSwap_009bd210` | Removes an array entry by putting the last one in its place. | in progress | from code |
 | [009bd260](../matched/009bd260_Wwise_Buffer_FreeAndClear.cpp) | `Wwise_Buffer_FreeAndClear` | Frees the memory of an array and clears its fields. | matched | from code |
+| [009bddc0](../matched/009bddc0_List_RemoveNode.cpp) | `List_RemoveNode` | Removes a node from a singly linked list: 1 when found, 2 when not. | matched | from code |
 | [009bf530](../matched/009bf530_Wwise_Vec_FreeBufferAndReset.cpp) | `Wwise_Vec_FreeBufferAndReset` | Frees the memory of an array and clears its fields. | matched | from code |
 | [009bfc20](../matched/009bfc20_Wwise_Pool_FreeBufferAndReset.cpp) | `Wwise_Pool_FreeBufferAndReset` | Frees the memory of an array and clears its fields. | matched | from code |
 | [009bfc60](../matched/009bfc60_Wwise_Obj_FreeBufferAndReset.cpp) | `Wwise_Obj_FreeBufferAndReset` | Frees the memory of an array and clears its fields. | matched | from code |
@@ -16270,6 +16257,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b52800](../matched/00b52800_Vec_PushBackRecord12.cpp) | `hkArray_PushBackTriple_00b52800` | Appends an entry of three values to a list. | matched | from code |
 | [00b52910](../matched/00b52910_Havok_Arena_AllocFromTls.cpp) | `hkLocalArray_ctorBytes_00b52910` | Constructor of a working array of bytes in the stack memory of the thread. | matched | from code |
 | [00b52980](../matched/00b52980_Havok_FUN_00b52980.cpp) | `hkLocalArray_dtor_00b52980` | Destroys an array whose memory came from the stack memory of the thread: gives that back, and memory from elsewhere too. | matched | from code |
+| [00b52a10](../matched/00b52a10_Havok_FUN_00b52a10.cpp) | `Havok_FUN_00b52a10` | Inserts every key and value of another hkPointerMap into this object's map. | matched | from code |
 | [00b52a90](../matched/00b52a90_Havok_FUN_00b52a90.cpp) | `HkMap_First_00b52a90` | Finds the first used place in a hash table: returns the first index whose key is not empty (0), or one behind the last. | matched | from code |
 | [00b52ab0](../matched/00b52ab0_Havok_FUN_00b52ab0.cpp) | `Havok_List_GetEntryField_00b52ab0` | Returns the value in the list entry chosen by the argument (4 bytes each, list at +0x00 of the object). | in progress | from code |
 | [00b52ac0](../matched/00b52ac0_Havok_FUN_00b52ac0.cpp) | `Havok_List_GetEntryField_00b52ac0` | Returns the value at +0x04 of the list entry chosen by the value at +0x08 of the object plus the argument (4 bytes each, list at +0x00). | matched | from code |
@@ -16513,6 +16501,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00ba009d](../matched/00ba009d_FUN_00ba009d.cpp) | `Array_At12_00ba009d` | Returns the address of the entry with the given number (12 bytes each) in the list at +0x00 of the object. | matched | from code |
 | [00ba00a9](../matched/00ba00a9_FUN_00ba00a9.cpp) | `Xui_List_GetEntryField_00ba00a9` | Returns the address of the list entry chosen by the argument (4 bytes each, list at +0x04 of the object). | matched | from code |
 | [00ba02f2](../matched/00ba02f2_Vec_ReleaseTwoBuffers.cpp) | `Vec_ReleaseTwoBuffers` | Empties a menu library table: calls Obj_ReleaseAndClear3 (00b751b5) for each entry of 12 bytes, then frees the list and the second buffer and clears the numbers; used by Obj_ReleaseWithOptionalFree and 4 more functions. | matched | from code |
+| [00bab883](../matched/00bab883_Queue_PushLockedNode.cpp) | `Queue_PushLockedNode` | Appends a stamped node to the tail of a queue under its lock. | matched | from code |
 | [00bb3e65](../matched/00bb3e65_List_InitCircularSentinel.cpp) | `FontList_Init` | Makes a list of the font engine empty. | matched | from code |
 | [00bb3e87](../matched/00bb3e87_List_InsertNodeBefore.cpp) | `FontList_InsertAfter` | Links an entry into a list of the font engine behind another one. | matched | from code |
 | [00bb3ea0](../matched/00bb3ea0_ListUnlinkNode.cpp) | `FontList_Unlink` | Takes an entry out of a list of the font engine. | matched | from code |
@@ -26999,7 +26988,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [005e8aa0](../matched/005e8aa0_Slots_HighlightSixteen.cpp) | `gaia::AIMap::Cover::DrawDebug` | Draws the cover ratings of the 16 blocks of an area. | matched | from code |
 | [005e98a0](../matched/005e98a0_Scene_UpdateObjects.cpp) | `gaia::AIMap::PathPoints::DrawDebug` | Draws a path with colours that show where it walks, jumps or drops. | matched | from code |
 | [005eced0](../matched/005eced0_Debug_DrawPathSegments.cpp) | `gaia::AIMap::NodeLink::DrawDebug` | Draws a link between AI map nodes. | matched | from code |
-| [006009d0](../matched/006009d0_FUN_006009d0.cpp) | `TileEntry::DrawCells` | Draws the 16 cells of an AI map tile as coloured line quads: diagonals for flagged cells and a post up to | matched | from code |
+| [006009d0](../matched/006009d0_FUN_006009d0.cpp) | `TileEntry::DrawCells` | Draws the 16 cells of an AI map tile as coloured line quads: diagonals for flagged cells and a post up to the ceiling height. A completely uniform tile becomes one big quad. | matched | from code |
 | [00608700](../matched/00608700_Draw_HighlightQuad.cpp) | `gaia::AIMap::CoverBlock::DrawDebug` | Draws the cover ratings of a place of the AI map. | matched | from code |
 | [00609cd0](../matched/00609cd0_CustomMemory_vf07.cpp) | `CustomMemory_vf07` | Not made: only passes a message to an assert function that does nothing in this version, and would stop in the debugger if it asked for it; virtual function 7 of CustomMemory. | matched | from code |
 | [0061a420](../matched/0061a420_hkSingleton_hkError__vf00.cpp) | `hkSingleton<hkError>::DeletingDestructor` | Destroys the base of the error receiver of the physics engine and frees it when asked to. | matched | from code |
@@ -27236,7 +27225,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00780520](../matched/00780520_Adept_PlayerIdentifier_ctor_dtor.cpp) | `Player_PayUpkeep` | Charges the player the upkeep for all magic, tech and weapons he owns. | matched | from code |
 | [00780610](../matched/00780610_Input_AdjustCounterByMode.cpp) | `Player_AddMoney` | Changes the money of a player, never below zero, and adds the amount to the statistics for its reason. | matched | from code |
 | [007809e0](../matched/007809e0_ScoreReason_Log.cpp) | `MoneyReason_GetName` | Returns the name of a reason for a payment, such as "Killing Blow" or "Flag Score", for the log. | matched | from code |
-| [00781d90](../matched/00781d90_sr_srPlayer_vf53.cpp) | `sr_srPlayer_vf53` | Reorders a player's weapons, probably at respawn: submits an order form for the current weapon and for the other filled weapon | matched | from code |
+| [00781d90](../matched/00781d90_sr_srPlayer_vf53.cpp) | `sr_srPlayer_vf53` | Reorders a player's weapons, probably at respawn: submits an order form for the current weapon and for the other filled weapon slots, then sends a purchase message for every valid item in the player's bundles. | matched | from code |
 | [00782730](../matched/00782730_Class_UpdateCounterAndClamp.cpp) | `Player_GiveStartMoney` | Pays a player the start money once, with the extra amount of his race. | matched | from code |
 | [007839d0](../matched/007839d0_List_SumDoubleField.cpp) | `List_SumDoubleField` | Returns the sum of the 64-bit floats of all entries in the list at offset 0x1e8. | matched | from code |
 | [00783a10](../matched/00783a10_List_SumWeightValues.cpp) | `List_SumWeightValues` | Returns the sum of the floats of all entries in the list at offset 0x1f4. | matched | from code |
@@ -27909,19 +27898,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0072e180](../matched/0072e180_sr_srVoiceManager_ctor_dtor.cpp) | `sr::srVoiceManager::Create` | Creates an object of the class sr::srVoiceManager: gets 8352 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory. | matched | from code |
 | [0087aad0](../matched/0087aad0_List_RemoveByHandleId.cpp) | `List_RemoveByHandleId` | Finds the list entry whose handle resolves to the given object, takes it out of the list, cleans up and destroys the object it holds and frees the entry. | matched | from code |
 
-## File
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [0048be10](../matched/0048be10_FUN_0048be10.cpp) | `FUN_0048be10` | Returns the name of the next file of the running directory search, skipping folders; closes the search and returns an empty string at the end. | matched | from code |
-| [0070fed0](../matched/0070fed0_std_bad_alloc_ctor_dtor.cpp) | `File_ComputeCrc16` | Computes a 16-bit check number over a part of a file, so that players with different game files can be told apart. | matched | from code |
-
-## File IO
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [004bdd70](../matched/004bdd70_Queue_TryDequeueLocked.cpp) | `Queue_TryDequeueLocked` | Takes the next ready read request from the queue and joins the following requests that fit onto it into one big read. | matched | from code |
-
 ## Files
 
 | Address | Name | What it does | State | Known how |
@@ -28017,6 +27993,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00489430](../matched/00489430_std_bad_alloc_ctor_dtor.cpp) | `IO::Request::Create` | Gets a new file request. | matched | from code |
 | [004894c0](../matched/004894c0_Stub_NoOp_4894c0.cpp) | `Stub_NoOp_4894c0` | Does nothing; an empty function; used by FileSystem_Init. | matched | from code |
 | [00489690](../matched/00489690_Registry_ContainsLocked.cpp) | `Registry_ContainsLocked` | Returns, under a lock, whether a resource with the given key exists in a package. | matched | from code |
+| [0048a0c0](../matched/0048a0c0_std_bad_alloc_ctor_dtor.cpp) | `Resource_Create` | Creates a resource object for a file name, writes its name, owner, target and manager to the "resource" log when that log is on, and registers it with its resource manager for the given target. | matched | from code |
 | [0048a2b0](../matched/0048a2b0_IO_OpenResourceStream.cpp) | `IO_OpenResourceStream` | Returns the name of a resource that is given by its key. | matched | from code |
 | [0048a330](../matched/0048a330_FUN_0048a330.cpp) | `FUN_0048a330` | Opens a resource by its key for a moment and returns the value at offset 0x1c of its record. | matched | from code |
 | [0048b050](../matched/0048b050_FUN_0048b050.cpp) | `FUN_0048b050` | Returns whether a file action that runs in the background has ended and stores the number of bytes. | matched | from code |
@@ -28047,6 +28024,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0048ba60](../matched/0048ba60_File_ExistsIgnoreSuffix.cpp) | `File_Exists_0048ba60` | Returns whether a file exists; a part of the path in braces is ignored. | matched | from code |
 | [0048bb00](../matched/0048bb00_Str_FileExistsIgnoreSuffix.cpp) | `File_Exists_0048bb00` | Returns whether a file exists; a part of the path in braces is ignored. | matched | from code |
 | [0048bbd0](../matched/0048bbd0_File_SetLastWriteTime.cpp) | `File_SetWriteTime` | Sets the date and time of the last change of a file. | matched | from code |
+| [0048be10](../matched/0048be10_FUN_0048be10.cpp) | `FUN_0048be10` | Returns the name of the next file of the running directory search, skipping folders; closes the search and returns an empty string at the end. | matched | from code |
 | [0048beb0](../matched/0048beb0_Fs_CreateDirectoryRecursive.cpp) | `Folder_CreateTree` | Creates a folder together with all missing folders above it. | matched | from code |
 | [0048c380](../matched/0048c380_Ptr_ReleasePair.cpp) | `GlobalPaths_Shutdown` | Frees the global paths and the connection to the version control program SourceSafe. | matched | from code |
 | [0048c4e0](../matched/0048c4e0_SourceCtrl_CheckOutFile.cpp) | `SourceSafe_CheckOutFile` | Checks a file out from the version control program SourceSafe. | matched | from code |
@@ -28195,6 +28173,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004bda20](../matched/004bda20_IO_ReadThread_ctor_dtor.cpp) | `IO::ReadThread::~ReadThread` | Stops the thread that reads files in the background and removes it. | matched | from code |
 | [004bdb30](../matched/004bdb30_Pool_TransitionStateAndRemove.cpp) | `ReadQueue::ChangePriority` | Changes the priority of a waiting read command and moves it to its new place in the queue. | matched | from code |
 | [004bdc80](../matched/004bdc80_Pool_AcquireSlotLocked.cpp) | `ReadQueue::Add` | Puts a read command into the queue, sorted by priority and place in the file. | matched | from code |
+| [004bdd70](../matched/004bdd70_Queue_TryDequeueLocked.cpp) | `Queue_TryDequeueLocked` | Takes the next ready read request from the queue and joins the following requests that fit onto it into one big read. | matched | from code |
 | [004be000](../matched/004be000_IO_ReadThread_ReadLoop.cpp) | `IO::ReadThread::Run` | Runs the reading thread: waits for read commands and carries them out one after the other. | matched | from code |
 | [004be080](../matched/004be080_Job_RunAndWaitIdle.cpp) | `IO::ReadThread::RaisePriority` | Raises the priority of a read command and waits for it when it is urgent. | matched | from code |
 | [004be0e0](../matched/004be0e0_Thread_SignalAndWait.cpp) | `IO::ReadThread::Submit` | Hands a read command to the reading thread and waits for it when it is urgent. | matched | from code |
@@ -28348,6 +28327,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [006d78f0](../matched/006d78f0_PixelStorm_ShardRenderer_vf02.cpp) | `PixelStorm::ShardRenderer::Save` | Saves the settings for drawing particles that look like shards. | in progress | from code |
 | [006ed590](../matched/006ed590_PixelStorm_KeyedCurve_vf02.cpp) | `PixelStorm::KeyedCurve::Save` | Saves a curve that is given by points: the base part and the list of points. | in progress | from code |
 | [0070c680](../matched/0070c680_FUN_0070c680.cpp) | `FUN_0070c680` | Opens a resource package with the given name. | matched | from code |
+| [0070fed0](../matched/0070fed0_std_bad_alloc_ctor_dtor.cpp) | `File_ComputeCrc16` | Computes a 16-bit check number over a part of a file, so that players with different game files can be told apart. | matched | from code |
 | [0071d800](../matched/0071d800_sr_srResourceManager_vf00.cpp) | `sr_srResourceManager_vf00` | Returns the name of the folder with the resources: the shared text at 0x1276684 followed by "resources\"; virtual function 0 of sr::srResourceManager. | matched | from code |
 | [0073ff10](../matched/0073ff10_Serialize_EntryCountAndFields.cpp) | `Serialize_EntryCountAndFields` | Writes a list of players: first the count, then the number and name of each. | matched | from code |
 | [0079a0d0](../matched/0079a0d0_FUN_0079a0d0.cpp) | `FUN_0079a0d0` | Reads eight pairs of 4-byte values from a stream. | matched | from code |
@@ -28368,6 +28348,10 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007f5640](../matched/007f5640_Resource_LoadMaskedCount.cpp) | `Resource_LoadMaskedCount` | Loads a resource at once and returns it, or null when its count at offset 0xc is zero or less. | matched | from code |
 | [007f5b20](../matched/007f5b20_sr_srWorldModel_vf02.cpp) | `sr::srWorldModel::Save` | Saves the settings of a world: the base part and an 8-byte id at offset 0x90. | in progress | from code |
 | [0081be40](../matched/0081be40_Serialize_SixDwordFields.cpp) | `Serialize_SixDwordFields` | Writes six 4-byte values to a stream, for the bot state that shoots. | matched | from code |
+| [00828900](../matched/00828900_Singleton_ReleaseDAT_0195963c.cpp) | `sr::Action_File::UnregisterClass` | Takes back the registration of the class sr::Action_File: destroys its class entry and clears the global pointer to it. | matched | from code |
+| [00828a30](../matched/00828a30_FUN_00828a30.cpp) | `sr::Action_File::Create` | Creates a new mission script action for files. | matched | from code |
+| [00828b20](../matched/00828b20_sr_Action_File_vf02.cpp) | `sr::Action_File::Save` | Saves the settings of the mission script action for files. | matched | from code |
+| [00828b60](../matched/00828b60_std_bad_alloc_ctor_dtor.cpp) | `sr::Action_File::RegisterClass` | Registers the class sr::Action_File so that objects of it can be created by name. | matched | from code |
 | [008a0060](../matched/008a0060_Serialize_ArchiveRecord.cpp) | `Serialize_ArchiveRecord` | Saves one entry of the shopping list of a bot. | matched | from code |
 | [008a0130](../matched/008a0130_FUN_008a0130.cpp) | `FUN_008a0130` | Saves one short entry of the shopping list of a bot. | matched | from code |
 | [008ef640](../matched/008ef640_Serial_WriteIntArray.cpp) | `Serial_WriteIntArray` | Writes a list of 4-byte values to a stream: first the count, then every value. | matched | from code |
@@ -28383,6 +28367,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b47430](../matched/00b47430_Havok_hk_00b47430.cpp) | `hkBinaryPackfileReader_fixupGlobalReferences` | Turns the stored references between sections of a loaded Havok file into real addresses. | matched | from code |
 | [00b47500](../matched/00b47500_hkBinaryPackfileReader_vf0C.cpp) | `hkBinaryPackfileReader_getSectionDataByIndex` | Returns the address of a place in a section of a loaded Havok file. | matched | from code |
 | [00b47520](../matched/00b47520_hkBinaryPackfileReader_vf0A.cpp) | `hkBinaryPackfileReader_loadEntireFileInplace` | Loads a Havok file that lies in memory as a whole, without copying: checks its head and corrects all addresses in place. | matched | from code |
+| [00b476a0](../matched/00b476a0_hkBinaryPackfileReader_vf06.cpp) | `hkBinaryPackfileReader::vf06` | Lists every object stored in a loaded Havok data file: finds the class of each object by name, then walks all pointers from the top object and collects what it meets. The list is built once and kept. | matched | from code |
 | [00b47970](../matched/00b47970_Havok_hk_00b47970.cpp) | `hkBinaryPackfileReader_loadFileHeader` | Reads the 0x40-byte head of a Havok file and checks its two marks. | matched | from code |
 | [00b47b60](../matched/00b47b60_Vec_RemoveAndFreePtr.cpp) | `hkPackfileData_RemoveAndFree_00b47b60` | Takes a block out of the list of loaded memory and frees it. | matched | from code |
 | [00b47bb0](../matched/00b47bb0_Array_ReleaseSlot.cpp) | `hkBinaryPackfileReader_unloadSection` | Frees the memory of one section of a loaded Havok file. | matched | from code |
@@ -28788,17 +28773,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008e31b0](../matched/008e31b0_sr_Biped_vf1B.cpp) | `sr_Biped_vf1B` | Runs the base class step, then under the world lock switches off every object in the biped's attached-object cache. | matched | from code |
 | [00922570](../matched/00922570_Table_SetEntryFlagInverted_00922570.cpp) | `Table_SetEntryFlagInverted_00922570` | Sets the flag of the table entry with this index to the inverse of the value, if the index is in range. | matched | from code |
 
-## Game Mode
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [00710e30](../matched/00710e30_sr_srApplication_vf26.cpp) | `sr::srApplication::LoadGameType` | Loads the rules of a game type from the game data after the old ones were told to stop, then applies its settings. | matched | from code |
-| [00711bd0](../matched/00711bd0_Global_SetFlag6407.cpp) | `Global_SetFlag6407` | Sets the global byte at 0x11b6407 to 1; used by sr::srApplication::LoadGameType. | matched | from code |
-| [00724af0](../matched/00724af0_std_bad_alloc_ctor_dtor.cpp) | `ObjectManager_QueueWorldReset` | Queues the reset of the world, for example before a new round. | matched | from code |
-| [00765180](../matched/00765180_Class_SyncEntityStates.cpp) | `Class_SyncEntityStates` | Extraction mode: puts the missing markers on the HUD of every active team member, two on a tracked object and one each at the positions of the own and the other team's marker. | matched | from code |
-| [00768100](../matched/00768100_Scene_UpdateEntitiesRender.cpp) | `sr::srGameTypeCTF::AddNavPoints` | Capture the flag: gives every active player the HUD markers that are still missing, two on the flag and one at a fixed place on the map, with texts that depend on the own team. | matched | from code |
-| [00946b10](../matched/00946b10_sr_WorldResetChange_ctor_dtor.cpp) | `sr::WorldResetChange::WorldResetChange_00946b10` | Creates an object of the class sr::WorldResetChange: runs the constructor of the base class and sets the start value at offset 4; used by ObjectManager_QueueWorldReset. | matched | from code |
-
 ## Game logic
 
 | Address | Name | What it does | State | Known how |
@@ -28997,18 +28971,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008bcf70](../matched/008bcf70_FUN_008bcf70.cpp) | `FUN_008bcf70` | Fills an entry: two values and a copy of the given reference to a game mode and its maps. | matched | from code |
 | [008bd110](../matched/008bd110_sr_srGameTypeMasterEntry_vf02.cpp) | `sr::srGameTypeMasterEntry::Save` | Saves the entry: writes the version and, when that is 0 or less, the 8 bytes at offset 0x10 and the reference to the game mode; virtual function 2 of sr::srGameTypeMasterEntry. | matched | from code |
 
-## Game mode
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [0075cf20](../matched/0075cf20_sr_srGameType_vf6C.cpp) | `sr_srGameType_vf6C` | Decides the result of a round: ends it when time runs out, or when only one team is left gives that team the win and the money bonus. Returns the result code. | in progress | from code |
-| [0082c510](../matched/0082c510_Global_ReleaseSingleton_I.cpp) | `sr::Action_Multiplayer::UnregisterClass` | Takes back the registration of the class sr::Action_Multiplayer: destroys its class entry and clears the global pointer to it. | matched | from code |
-| [0082c5e0](../matched/0082c5e0_FUN_0082c5e0.cpp) | `sr::Action_Multiplayer::Create` | Creates a new mission script action for a match. | matched | from code |
-| [0082c650](../matched/0082c650_sr_Action_Multiplayer_vf01.cpp) | `sr::Action_Multiplayer::Load` | Loads the settings of the mission script action for a match. | matched | from code |
-| [0082c6a0](../matched/0082c6a0_sr_Action_Multiplayer_vf02.cpp) | `sr::Action_Multiplayer::Save` | Saves the settings of the mission script action for a match. | matched | from code |
-| [0082c6d0](../matched/0082c6d0_std_bad_alloc_ctor_dtor.cpp) | `sr::Action_Multiplayer::RegisterClass` | Registers the class sr::Action_Multiplayer so that objects of it can be created by name. | matched | from code |
-| [0082c7d0](../matched/0082c7d0_sr_Action_Multiplayer_vf33.cpp) | `sr::Action_Multiplayer::Execute` | Mission script action for a match: takes the artifact back to its place, goes on to the next stage of the round or opens a menu. | matched | from code |
-
 ## Game modes
 
 | Address | Name | What it does | State | Known how |
@@ -29159,6 +29121,9 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [005aab80](../matched/005aab80_FUN_005aab80.cpp) | `gaia::Action_Misc::Create` | Creates a new mission script action for the course of the match. | matched | from code |
 | [005aabc0](../matched/005aabc0_gaia_Action_Misc_vf00.cpp) | `gaia::Action_Misc::DeletingDestructor` | Destroys the mission script action for the course of the match and frees its memory if asked to. | matched | from code |
 | [0069b9c0](../matched/0069b9c0_Obj_ClearFlags1F1.cpp) | `Obj_ClearFlags1F1` | Sets the bytes at offsets 0x1f1, 0x1f2 and 0x1f6 of the object to zero; used by PostGameState_Unload. | matched | from code |
+| [00710e30](../matched/00710e30_sr_srApplication_vf26.cpp) | `sr::srApplication::LoadGameType` | Loads the rules of a game type from the game data after the old ones were told to stop, then applies its settings. | matched | from code |
+| [00711bd0](../matched/00711bd0_Global_SetFlag6407.cpp) | `Global_SetFlag6407` | Sets the global byte at 0x11b6407 to 1; used by sr::srApplication::LoadGameType. | matched | from code |
+| [00724af0](../matched/00724af0_std_bad_alloc_ctor_dtor.cpp) | `ObjectManager_QueueWorldReset` | Queues the reset of the world, for example before a new round. | matched | from code |
 | [0072c6b0](../matched/0072c6b0_FUN_0072c6b0.cpp) | `FUN_0072c6b0` | Calls virtual function 39 of the present game mode, if there is one, while the flag at offset 0x10d of the object manager is set. | matched | from code |
 | [007343d0](../matched/007343d0_FUN_007343d0.cpp) | `FUN_007343d0` | Returns whether one of the two flags at offsets 0x38c and 0x38d is set. | matched | from code |
 | [00750580](../matched/00750580_Global_ReleaseHandle.cpp) | `sr::srGameType::UnregisterClass` | Takes back the registration of the class sr::srGameType: destroys its class entry and clears the global pointer to it. | matched | from code |
@@ -29238,6 +29203,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0075b2e0](../matched/0075b2e0_Find_UniqueMatchingEntry.cpp) | `sr::srGameType::FindLastTeamAlive` | Returns the only team that still has living players, or nothing. | matched | from code |
 | [0075ca50](../matched/0075ca50_sr_srGameType_vf13.cpp) | `sr::srGameType::Update` | Per-frame update of the match: clock, announcements, AI pause, match point and uneven or too small teams. | matched | from code |
 | [0075cdf0](../matched/0075cdf0_sr_srGameType_vf5A.cpp) | `sr::srGameType::EnterRoundOver` | Start of the pause after a round: pays the damage prize, writes to the log and lets the AI think again. | matched | from code |
+| [0075cf20](../matched/0075cf20_sr_srGameType_vf6C.cpp) | `sr_srGameType_vf6C` | Decides the result of a round: ends it when time runs out, or when only one team is left gives that team the win and the money bonus. Returns the result code. | in progress | from code |
 | [0075dc80](../matched/0075dc80_sr_srGameTypeRaceData_vf0E.cpp) | `sr_srGameTypeRaceData_vf0E` | Returns one of two pairs of values: at offset 0x10 for the number 0, else at offset 0x18; virtual function 14 of sr::srGameTypeRaceData and 1 more class. | matched | from code |
 | [0075e0e0](../matched/0075e0e0_sr_srGameType_vf01.cpp) | `sr::srGameType::Load` | Loads the settings of the game type: money, rewards, sounds, texts and start weapons. | matched | from code |
 | [0075eaf0](../matched/0075eaf0_FUN_0075eaf0.cpp) | `FUN_0075eaf0` | Sends the state of the match type to all players as the host, while a match is connected (state 7). | matched | from code |
@@ -29292,6 +29258,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00764fe0](../matched/00764fe0_sr__srGameTypeExtraction__vf9B.cpp) | `sr::srGameTypeExtraction::NotifyArtifact` | Passes a call on to the artifact, when it exists. | matched | from code |
 | [00765040](../matched/00765040_sr_srGameTypeExtraction_vf14.cpp) | `sr::srGameTypeExtraction::LateUpdate` | Late per-frame update: brings a dropped artifact back to its place after a delay and lets the players note their equipment. | matched | from code |
 | [00765120](../matched/00765120_sr_srGameTypeExtraction_vf98.cpp) | `sr::srGameTypeExtraction::IsArtifactCarried` | Tells whether somebody carries the artifact. | matched | from code |
+| [00765180](../matched/00765180_Class_SyncEntityStates.cpp) | `Class_SyncEntityStates` | Extraction mode: puts the missing markers on the HUD of every active team member, two on a tracked object and one each at the positions of the own and the other team's marker. | matched | from code |
 | [007658a0](../matched/007658a0_sr_srGameTypeExtraction_vf4E.cpp) | `sr::srGameTypeExtraction::StepBuyTime` | Runs the time for buying of the base class, puts the markers of the mode on the HUD and clears the flag at offset 0x441; virtual function 78 of sr::srGameTypeExtraction. | matched | from code |
 | [007658c0](../matched/007658c0_sr_srGameTypeExtraction_vf4D.cpp) | `sr::srGameTypeExtraction::StepPrepareRound` | Before a round: waits for the clients and for the artifact to exist. | matched | from code |
 | [00765990](../matched/00765990_Player_SetTargetState.cpp) | `sr::srGameTypeExtraction::SetArtifact` | Remembers the artifact of the match with its place. | matched | from code |
@@ -29325,6 +29292,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00767f60](../matched/00767f60_sr__srGameTypeCTF__vf9B.cpp) | `sr::srGameTypeCTF::NotifyArtifact` | Passes a call on to the flag, when it exists. | matched | from code |
 | [00767fc0](../matched/00767fc0_sr_srGameTypeCTF_vf14.cpp) | `sr::srGameTypeCTF::LateUpdate` | Late per-frame update: brings a dropped flag back to its place after a delay and lets the players note their equipment. | matched | from code |
 | [007680a0](../matched/007680a0_sr_srGameTypeCTF_vf98.cpp) | `sr::srGameTypeCTF::IsArtifactCarried` | Tells whether somebody carries the flag. | matched | from code |
+| [00768100](../matched/00768100_Scene_UpdateEntitiesRender.cpp) | `sr::srGameTypeCTF::AddNavPoints` | Capture the flag: gives every active player the HUD markers that are still missing, two on the flag and one at a fixed place on the map, with texts that depend on the own team. | matched | from code |
 | [00768690](../matched/00768690_sr_srGameTypeCTF_vf4E.cpp) | `sr::srGameTypeCTF::StepBuyTime` | Runs the time for buying of the base class, adds the markers of the mode to the HUD and clears the flag at offset 0x405; virtual function 78 of sr::srGameTypeCTF. | matched | from code |
 | [007686b0](../matched/007686b0_sr_srGameTypeCTF_vf4D.cpp) | `sr::srGameTypeCTF::StepPrepareRound` | Before a round: waits for the clients and for the flag to exist. | matched | from code |
 | [00768780](../matched/00768780_sr_srGameTypeCTF_vf9F.cpp) | `sr::srGameTypeCTF::MayGoToOvertime` | Tells whether the round may go into overtime: only when it is set and the flag is carried or away from its place. | matched | from code |
@@ -29342,6 +29310,12 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007ae3d0](../matched/007ae3d0_sr_Biped_vf77.cpp) | `sr::Biped::GetValueWithHandicap` | Takes a value of the character settings and lowers it by the handicap bonus of the player. | matched | from code |
 | [007d0400](../matched/007d0400_Frame_UpdateTimingAndDispatch.cpp) | `PostGameState_Update` | Runs the time after a match for one frame and returns to the menus when it is over. | matched | from code |
 | [007d0780](../matched/007d0780_PostGameState_Unload.cpp) | `PostGameState_Unload` | Leaves the time after a match: resets players and votes. | matched | from code |
+| [0082c510](../matched/0082c510_Global_ReleaseSingleton_I.cpp) | `sr::Action_Multiplayer::UnregisterClass` | Takes back the registration of the class sr::Action_Multiplayer: destroys its class entry and clears the global pointer to it. | matched | from code |
+| [0082c5e0](../matched/0082c5e0_FUN_0082c5e0.cpp) | `sr::Action_Multiplayer::Create` | Creates a new mission script action for a match. | matched | from code |
+| [0082c650](../matched/0082c650_sr_Action_Multiplayer_vf01.cpp) | `sr::Action_Multiplayer::Load` | Loads the settings of the mission script action for a match. | matched | from code |
+| [0082c6a0](../matched/0082c6a0_sr_Action_Multiplayer_vf02.cpp) | `sr::Action_Multiplayer::Save` | Saves the settings of the mission script action for a match. | matched | from code |
+| [0082c6d0](../matched/0082c6d0_std_bad_alloc_ctor_dtor.cpp) | `sr::Action_Multiplayer::RegisterClass` | Registers the class sr::Action_Multiplayer so that objects of it can be created by name. | matched | from code |
+| [0082c7d0](../matched/0082c7d0_sr_Action_Multiplayer_vf33.cpp) | `sr::Action_Multiplayer::Execute` | Mission script action for a match: takes the artifact back to its place, goes on to the next stage of the round or opens a menu. | matched | from code |
 | [008b41f0](../matched/008b41f0_sr_srMissionExtraction_ctor_dtor.cpp) | `sr::srMissionExtraction::~srMissionExtraction` | Destroys the mission Extraction with its three objects at offsets 0x280 to 0x288. | matched | from code |
 | [008b83d0](../matched/008b83d0_Global_ReleaseSingleton5.cpp) | `sr::srGameTypeSP::UnregisterClass` | Takes back the registration of the class sr::srGameTypeSP: destroys its class entry and clears the global pointer to it. | matched | from code |
 | [008b8420](../matched/008b8420_sr_srGameTypeSP_vf3A.cpp) | `sr::srGameTypeSP::CanBuy` | Returns the byte at offset 0x3a8 of the object; virtual function 58 (CanBuy) of sr::srGameTypeSP. | matched | from code |
@@ -29370,6 +29344,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008bd020](../matched/008bd020_sr_srGameTypeMasterEntry_ctor_dtor.cpp) | `sr::srGameTypeMasterEntry::~srGameTypeMasterEntry` | Destroys one entry of the list of all game modes. | matched | from code |
 | [008bd0b0](../matched/008bd0b0_sr_srGameTypeMasterEntry_vf01.cpp) | `sr::srGameTypeMasterEntry::Load` | Loads one entry of the list of all game modes. | matched | from code |
 | [008bd150](../matched/008bd150_std_bad_alloc_ctor_dtor.cpp) | `sr::srGameTypeMasterEntry::RegisterClass` | Registers the class sr::srGameTypeMasterEntry so that objects of it can be created by name. | matched | from code |
+| [00946b10](../matched/00946b10_sr_WorldResetChange_ctor_dtor.cpp) | `sr::WorldResetChange::WorldResetChange_00946b10` | Creates an object of the class sr::WorldResetChange: runs the constructor of the base class and sets the start value at offset 4; used by ObjectManager_QueueWorldReset. | matched | from code |
 
 ## Game state
 
@@ -30001,16 +29976,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00bd8ca0](../matched/00bd8ca0_Havok_FUN_00bd8ca0.cpp) | `Havok_FUN_00bd8ca0` | Writes a formatted report message to an output stream, unless its tag is in the filter list; counts the messages and puts the number in front when the text starts with "#". | matched | from code |
 | [00bd96f0](../matched/00bd96f0_Havok_FUN_00bd96f0.cpp) | `Havok_FUN_00bd96f0` | Takes a small block from the thread memory (refills its free list when empty) and constructs a global object with 1000 in it; 0 when there is no memory. | matched | from code |
 | [00beaf90](../matched/00beaf90_Havok_FUN_00beaf90.cpp) | `Havok_FUN_00beaf90` | Sets the first and last of four 3x3 matrices to identity and the two in the middle to zero. | matched | from code |
-
-## IO
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [0048a0c0](../matched/0048a0c0_std_bad_alloc_ctor_dtor.cpp) | `Resource_Create` | Creates a resource object for a file name, writes its name, owner, target and manager to the "resource" log when that log is on, and registers it with its resource manager for the given target. | matched | from code |
-| [00828900](../matched/00828900_Singleton_ReleaseDAT_0195963c.cpp) | `sr::Action_File::UnregisterClass` | Takes back the registration of the class sr::Action_File: destroys its class entry and clears the global pointer to it. | matched | from code |
-| [00828a30](../matched/00828a30_FUN_00828a30.cpp) | `sr::Action_File::Create` | Creates a new mission script action for files. | matched | from code |
-| [00828b20](../matched/00828b20_sr_Action_File_vf02.cpp) | `sr::Action_File::Save` | Saves the settings of the mission script action for files. | matched | from code |
-| [00828b60](../matched/00828b60_std_bad_alloc_ctor_dtor.cpp) | `sr::Action_File::RegisterClass` | Registers the class sr::Action_File so that objects of it can be created by name. | matched | from code |
 
 ## Image
 
@@ -30712,13 +30677,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [009761c0](../matched/009761c0_Vec80_CollectSortDestroy.cpp) | `LightSampleList_Sort` | Sorts a list of light samples by how important they are. | matched | from code |
 | [00976320](../matched/00976320_Entities_RebuildActiveList.cpp) | `EntityLighting::Update` | Lists the characters that can be seen and works out the lights that reach each of them. | matched | from code |
 
-## List
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [009bddc0](../matched/009bddc0_List_RemoveNode.cpp) | `List_RemoveNode` | Removes a node from a singly linked list: 1 when found, 2 when not. | matched | from code |
-| [00bab883](../matched/00bab883_Queue_PushLockedNode.cpp) | `Queue_PushLockedNode` | Appends a stamped node to the tail of a queue under its lock. | matched | from code |
-
 ## Loading
 
 | Address | Name | What it does | State | Known how |
@@ -31307,7 +31265,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00879bf0](../matched/00879bf0_sr__MinionDamageAppliedCallback__vf00.cpp) | `sr::MinionDamageAppliedCallback::Call` | Remembers whether a hit of the minion did damage. | matched | from code |
 | [00879c50](../matched/00879c50_sr_Minion_vf1C.cpp) | `sr::Minion::Use` | Uses the minion magic and allows two seconds for the summoning. | matched | from code |
 | [00879d20](../matched/00879d20_sr_Minion_vf30.cpp) | `sr::Minion::Aim` | Aims the minion magic. | matched | from code |
-| [00879d80](../matched/00879d80_sr_Minion_vf2F.cpp) | `sr_Minion_vf2F` | Casts the minion summon at a position. When online it steps back from the target toward the caster's position until the navigation | matched | from code |
+| [00879d80](../matched/00879d80_sr_Minion_vf2F.cpp) | `sr_Minion_vf2F` | Casts the minion summon at a position. When online it steps back from the target toward the caster's position until the navigation data gives a usable spot, then sends the spell with that position and the facing angles; without a usable spot the cast is cancelled. | matched | from code |
 | [0087a2d0](../matched/0087a2d0_std_bad_alloc_ctor_dtor.cpp) | `sr::Minion::SealMinion` | Seals a minion to its caster and target for a limited time. | matched | from code |
 | [0087b710](../matched/0087b710_sr_Minion_ctor_dtor.cpp) | `sr::Minion::Minion` | Creates the minion magic with its standard values. | matched | from code |
 | [0087b7e0](../matched/0087b7e0_sr_Minion_ctor_dtor.cpp) | `sr::Minion::~Minion` | Destroys the minion magic. | matched | from code |
@@ -37386,7 +37344,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0064b320](../matched/0064b320_Net_HandleMigrationRequest.cpp) | `Netlib::DyconetConnection::HandleTransactionRequest` | The host handles the wish of a machine to change the shared network data, unless the host is moving. | matched | from code |
 | [0064b460](../matched/0064b460_Dyconet_AuthorizeTransaction.cpp) | `Netlib::DyconetConnection::AddLocalTransaction` | The host checks its own change of the shared network data and records it. | matched | from code |
 | [0064b580](../matched/0064b580_Count_ActiveSessionEntries.cpp) | `Netlib::DyconetConnection::CountExtraBandwidthClients` | Counts the connected machines that get an extra share in the bandwidth of the host. | matched | from code |
-| [0064b600](../matched/0064b600_Session_UpdateRecoveryState.cpp) | `DyconetConnection::UpdateRecoveryState (guess)` | Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly, | matched | from code |
+| [0064b600](../matched/0064b600_Session_UpdateRecoveryState.cpp) | `DyconetConnection::UpdateRecoveryState (guess)` | Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly, grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients. | matched | from code |
 | [0064c9a0](../matched/0064c9a0_Net_SetTargetBandwidth.cpp) | `Netlib::DyconetConnection::SetTargetBandwidth` | Sets the bandwidth that a session tries to reach. | matched | from code |
 | [0064cba0](../matched/0064cba0_Net_StartBandwidthTest.cpp) | `Netlib::DyconetConnection::StartBandwidthTest` | Starts the bandwidth test of a session. | matched | from code |
 | [0064cd70](../matched/0064cd70_NetList_FindByKey.cpp) | `Netlib::DyconetConnection::FindUserByIndex` | Finds a player of a session by his number. | matched | from code |
@@ -37440,7 +37398,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00651250](../matched/00651250_List_FreeAllAndMaybeRelease.cpp) | `Netlib::ReplicationMessage::DeletingDestructor` | Destroys a message with changes of the shared game state and frees it when asked to. | matched | from code |
 | [00651280](../matched/00651280_Netlib_DyconetRequestBootMessage_vf02.cpp) | `Netlib_DyconetRequestBootMessage_vf02` | Finds the network connection that belongs to the session identifier at offset 0x68 and gives this message to a function of it; does nothing when there is none. | matched | from code |
 | [006512a0](../matched/006512a0_Netlib_DyconetJoinResponseMessage_vf02.cpp) | `Netlib_DyconetJoinResponseMessage_vf02` | Finds the network connection that belongs to the session identifier at offset 0x68 and gives this message to a function of it; does nothing when there is none. | matched | from code |
-| [006512c0](../matched/006512c0_Netlib_DyconetConnection_vf06.cpp) | `DyconetConnection::Update (guess)` | Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive | matched | from code |
+| [006512c0](../matched/006512c0_Netlib_DyconetConnection_vf06.cpp) | `DyconetConnection::Update (guess)` | Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive and leave requests, drops stopped clients, starts host migration, and passes the oldest client time to the transaction manager. | matched | from code |
 | [00652af0](../matched/00652af0_Obj_ReleaseIfNonNull.cpp) | `Netlib::ReplicationMessage::Release` | Frees a message with changes of the shared game state. | matched | from code |
 | [00652b20](../matched/00652b20_FUN_00652b20.cpp) | `FUN_00652b20` | Writes a network address into a message: 32 bits of the user number (offset 0x48) and 16 bits of the port (offset 0x44). | matched | from code |
 | [00652b50](../matched/00652b50_FUN_00652b50.cpp) | `FUN_00652b50` | Reads a network address from a message: 32 bits of the user number (offset 0x48) and 16 bits of the port (offset 0x44). | matched | from code |
@@ -37512,6 +37470,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00654570](../matched/00654570_w_wcscpy_s.cpp) | `w_wcscpy_s` | Copies a wide text into the buffer of 32 characters at offset 0x20c. | matched | from code |
 | [00654590](../matched/00654590_Netlib_CGameSearchBase_vf02.cpp) | `Netlib_CGameSearchBase_vf02` | Sets the number of the search at offset 0x38 back to unset and the two flags at offsets 0x94 and 0x95 to on and off; virtual function 2 of Netlib::CGameSearchBase. | matched | from code |
 | [006545b0](../matched/006545b0_Netlib_GameSearch_vf02.cpp) | `Netlib::GameSearch::Start` | Starts a new search for matches. | matched | from code |
+| [00654690](../matched/00654690_Netlib_GameSearch_vf05.cpp) | `Netlib_GameSearch_vf05` | Runs the Xbox Live session search: asks for the needed buffer size, allocates it, starts the search, and logs the procedure and each search property; cancels when the search cannot start. | matched | from code |
 | [00654a70](../matched/00654a70_Packet_CopyFieldsFromSource.cpp) | `Netlib_SetSearchQuery` | Fills in what a search for matches asks for: the user, the kind of search, properties and contexts. | matched | from code |
 | [00654b50](../matched/00654b50_Net_ResetBuffers.cpp) | `Netlib::FriendGameSearch::Abort` | Frees the lists of the search for matches of friends and marks it as failed. | matched | from code |
 | [00654bf0](../matched/00654bf0_Netlib__FriendGameSearch__vf02.cpp) | `Netlib::FriendGameSearch::Start` | Starts a new search for matches of friends. | matched | from code |
@@ -37892,6 +37851,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00663da0](../matched/00663da0_Net_EnqueuePacketForSend.cpp) | `Netlib::Sprocket::Send` | Puts a packet into the queue for sending, or marks it as sent at once. | matched | from code |
 | [00664060](../matched/00664060_FUN_00664060.cpp) | `FUN_00664060` | Stores a yes/no value at offset 0xa86a when it differs from the present one; clears the two records at offsets 0x2788 and 0x67b8 when it goes off. | matched | from code |
 | [00664100](../matched/00664100_Sim_EnqueuePacketWithLoss.cpp) | `Sim_EnqueuePacketWithLoss` | Simulates a bad connection: drops a packet at random or when the queue is full, otherwise queues it for delivery after a random delay. | matched | from code |
+| [00664580](../matched/00664580_Sprocket_ComputeBandwidthDelay.cpp) | `Sprocket_ComputeBandwidthDelay` | Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time. | matched | from code |
 | [00664890](../matched/00664890_Netlib_PortAddress_ctor_dtor.cpp) | `Netlib::Sprocket::Sprocket` | Creates a network port with its queues for sending and receiving. | matched | from code |
 | [00664ab0](../matched/00664ab0_Sprocket_CloseDebugThread.cpp) | `Netlib::Sprocket::Close` | Closes a network port: ends its thread and throws the waiting packets away. | matched | from code |
 | [00664e20](../matched/00664e20_Netlib_PortAddress_ctor_dtor.cpp) | `Netlib::Sprocket::Send` | Fills in the address a message is sent to and puts it into the send queue. | matched | from code |
@@ -37989,6 +37949,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00669fc0](../matched/00669fc0_Net_ResetStateBlock.cpp) | `Netlib::TrafficStatistics::Reset` | Resets the counters of a traffic measurement. | matched | from code |
 | [0066a020](../matched/0066a020_Timer_SetTickRate.cpp) | `Netlib::TrafficStatistics::SetRate` | Sets the number of ticks per second of a traffic measurement, works out a twentieth of it and the length of a tick in milliseconds, and starts anew. | in progress | from code |
 | [0066a060](../matched/0066a060_Timer_SetFrequency.cpp) | `Netlib::TrafficStatistics::SetTimeSpan` | Prepares a traffic measurement for a given time span in milliseconds, in 20 steps, and clears its counters. | matched | from code |
+| [0066a0a0](../matched/0066a0a0_Net_UpdateRollingRate.cpp) | `Net_UpdateRollingRate` | Updates a rolling transfer rate: ages the 20 time slots, adds the new amount to the current slot and works out the average rate. | matched | from code |
 | [0066a230](../matched/0066a230_Net_InitDefaultParams.cpp) | `Netlib::TrafficStatistics::TrafficStatistics` | Creates a traffic measurement over 5000 milliseconds in 20 steps of 250. | matched | from code |
 | [0066a270](../matched/0066a270_Stats_AddInt64ToCounters.cpp) | `Netlib::TrafficStatistics::Add` | Adds an amount to a traffic measurement: counts the packets and the sum, over all and in the present time slot. | matched | from code |
 | [0066a2a0](../matched/0066a2a0_Net_GetRollingRateScaled.cpp) | `Netlib::TrafficStatistics::GetPacketRate` | Returns the number of packets per second of a traffic measurement, after it has been brought up to date. | matched | from code |
@@ -38072,8 +38033,8 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0066dbf0](../matched/0066dbf0_Conduit_Start.cpp) | `Netlib::Conduit::Start` | Starts a connection to a machine. | matched | from code |
 | [0066dcf0](../matched/0066dcf0_Net_StopConduit.cpp) | `Netlib::Conduit::Stop` | Stops a connection to a machine and notes the reason. | matched | from code |
 | [0066dea0](../matched/0066dea0_Throttle_CheckInterval.cpp) | `Netlib::Conduit::RetryStart` | Starts a stopped connection again after a waiting time that depends on its state. | matched | from code |
-| [0066df20](../matched/0066df20_Net_UpdateTimedStep.cpp) | `Conduit::Update (guess)` | Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the | matched | from code |
-| [0066f4c0](../matched/0066f4c0_Net_ReadTimingStateMsg.cpp) | `Net_ReadTimingStateMsg` | Reads the status packet of a conduit: either the connection handshake (nonces, start count, clock | matched | from code |
+| [0066df20](../matched/0066df20_Net_UpdateTimedStep.cpp) | `Conduit::Update (guess)` | Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due. | matched | from code |
+| [0066f4c0](../matched/0066f4c0_Net_ReadTimingStateMsg.cpp) | `Net_ReadTimingStateMsg` | Reads the status packet of a conduit: either the connection handshake (nonces, start count, clock skew) or timing data, inbound window and acknowledgements, then passes the packet on to the listener and observer. | matched | from code |
 | [00670530](../matched/00670530_FUN_00670530.cpp) | `FUN_00670530` | Writes the four bytes of an internet address as text like 127.0.0.1 and returns the object. | matched | from code |
 | [00670590](../matched/00670590_FUN_00670590.cpp) | `FUN_00670590` | Returns the 32-bit value at offset 8 of the object plus 7 shifted right by 3 bits. | matched | from code |
 | [006705a0](../matched/006705a0_w_memmove.cpp) | `w_memmove` | Copies the given number of bits to offset 0xc, notes the length at offset 8 and clears the flag at offset 4. | matched | from code |
@@ -38232,6 +38193,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0067da40](../matched/0067da40_Class_ReleaseRefPair.cpp) | `PCNetwork::JoinData::~JoinData` | Probably: destroys the data for starting or joining a match. | matched | from code |
 | [0067daa0](../matched/0067daa0_PCNetwork_PCNetworkManager_ctor_dtor.cpp) | `PCNetwork::PCNetworkManager::~PCNetworkManager` | Destroys the network manager. | matched | from code |
 | [0067db40](../matched/0067db40_PCNetwork_PCNetworkManager_vf01.cpp) | `PCNetwork_PCNetworkManager_vf01` | Always returns 1; virtual function 1 of PCNetwork::PCNetworkManager. | matched | from code |
+| [0067db50](../matched/0067db50_PCNetwork_WrapperMessage_ctor_dtor.cpp) | `Sender::SendPacket` | Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second. | matched | from code |
 | [0067dd10](../matched/0067dd10_PCNetwork_WrapperMessage_ctor_dtor.cpp) | `Net_SendPacketThrottled (own name)` | Records traffic statistics for a packet and, if the connection is free and enough time has passed (or it is forced), sends it wrapped in a WrapperMessage. | matched | from code |
 | [0067de70](../matched/0067de70_Netlib_TransactionClass_GameUserTransaction_vf00.cpp) | `Netlib_TransactionClass_GameUserTransaction_vf00` | Creates an empty change of the data of a user in a match. | matched | from code |
 | [0067df60](../matched/0067df60_Netlib_TransactionClass_GameClientTransaction_vf00.cpp) | `Netlib_TransactionClass_GameClientTransaction_vf00` | Creates an empty change of the data of a machine in a match. | matched | from code |
@@ -39172,6 +39134,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0074d5d0](../matched/0074d5d0_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib_DyconetConnectionIdentifier_ctor_dtor` | At most every 500 ms: sends the session slot when it changed and pushes new or changed user identifiers for party members and the four local clients, remembering the time of the last send. | matched | from code |
 | [0074ddf0](../matched/0074ddf0_FUN_0074ddf0.cpp) | `FUN_0074ddf0` | Returns a copy of the request for a party at offset 0x18 through the first argument. | matched | from code |
 | [0074e2c0](../matched/0074e2c0_Party_TickAndSendHive.cpp) | `Party_TickAndSendHive` | Runs one party update: asks for a party when none is active, sends connection data to the members and local clients, and completes a pending party change. | matched | from code |
+| [0074f540](../matched/0074f540_Netlib_ComputeUserScores.cpp) | `Netlib_ComputeUserScores` | Scores the candidate entries, weighting down recently used ones from the history, sorts them, and picks one at random from a score group near the top; returns its id, or 0 when the score is zero. | matched | from code |
 | [0074fc00](../matched/0074fc00_Session_UpdateRemotePlayers.cpp) | `GameState_UpdateLobby` | Runs the lobby: checks that all players are ready, balances the teams, starts the match and looks for a new host when needed. | matched | from code |
 | [007505d0](../matched/007505d0_Net_FlushIfVersion7.cpp) | `Net_FlushIfVersion7` | Passes two arguments on to a function of the game session (0x193e520) while it is in a match (state 7). | matched | from code |
 | [007505f0](../matched/007505f0_Unk_CallIfModeSeven.cpp) | `Unk_CallIfModeSeven` | Passes two arguments on to a function of the game session (0x193e520) while it is in a match (state 7). | matched | from code |
@@ -39635,6 +39598,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00951b30](../matched/00951b30_FUN_00951b30.cpp) | `SearchResult_GetNumberPair_00951b30` | Reads a number value of a match from a LIVE search result and gives it out as a pair of value and mark "not set". | in progress | from code |
 | [00951b90](../matched/00951b90_Obj_PushConfigValues.cpp) | `sr::GameStatus::WriteToSession` | Puts the state of the match into the 18 LIVE values that other players see when they search for a match. | matched | from code |
 | [00951c90](../matched/00951c90_Serial_ReadMultiFieldState.cpp) | `sr::GameStatus::Read` | Reads the state of a match from a network packet. | matched | from code |
+| [00951e80](../matched/00951e80_Net_LogSessionDetails.cpp) | `sr::GameStatus::Log` | Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth. | matched | from code |
 | [00952120](../matched/00952120_FUN_00952120.cpp) | `FUN_00952120` | Writes the bits 0x1f of the difference between the first 32-bit value of the second argument and the first 32-bit value of the third argument to the 32-bit value at offset 0 of the first argument. | matched | from code |
 | [00952140](../matched/00952140_FUN_00952140.cpp) | `FUN_00952140` | Writes a number into a message: one bit for whether it is the empty value 0x80000000 and, if not, the number with 5 bits. | matched | from code |
 | [00952180](../matched/00952180_Cfg_LoadFieldSet.cpp) | `sr::GameStatus::ReadSearchResult` | Takes the state of a match out of a LIVE search result. | matched | from code |
@@ -39820,6 +39784,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00987800](../matched/00987800_Class_AcquireWithTimeout.cpp) | `Class_AcquireWithTimeout` | Thread for uploads: deletes log files that are older than 7 days and then carries out the waiting orders one after the other. | matched | from code |
 | [00987c10](../matched/00987c10_TnT_LspUploadManager_vf04.cpp) | `TnT_LspUploadManager_vf04` | Adds an order to the list of waiting uploads and wakes the thread if it is running. | matched | from code |
 | [00987c70](../matched/00987c70_TnT_LspUploadManager_vf01.cpp) | `TnT_LspUploadManager_vf01` | Starts an upload manager: creates its lock, two events and its thread. | matched | from code |
+| [00987d80](../matched/00987d80_Process_FindByNameSignature.cpp) | `TitleServer_FindReachable` | Goes through the list of up to 25 title servers from the end, connects to each one not already on the failed list and waits for the connection; stores the address of the first that answers and returns true. | in progress | from code |
 | [00988030](../matched/00988030_Session_ReleaseHandleLocked.cpp) | `Session_ReleaseHandleLocked` | Lets go of the session handle at offset 8 with function 63 of xlive.dll and clears the values, under the lock at 0x195aa80. | matched | from code |
 | [00988070](../matched/00988070_Live_CheckSignInStatus.cpp) | `Live_CheckSignInStatus` | Checks whether a user is signed in to LIVE and signs them in to the service if not; writes an error text if that fails. | matched | from code |
 | [00988150](../matched/00988150_Session_ReleaseIfValid.cpp) | `Session_ReleaseIfValid` | Looks for a server of LIVE after checking the sign-in, and closes the open session. | matched | from code |
@@ -39875,26 +39840,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00bd7f30](../matched/00bd7f30_FUN_00bd7f30.cpp) | `Netlib_LogFormat` | Passes a text with its further arguments to the output of the network library. | matched | from code |
 | [00bd7f50](../matched/00bd7f50_Netlib_Console_vf00.cpp) | `Netlib_Console_Delete` | Destroys the output of the network library, so that none is in use, and, when wanted, frees it. | matched | from code |
 
-## Networking
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [00654690](../matched/00654690_Netlib_GameSearch_vf05.cpp) | `Netlib_GameSearch_vf05` | Runs the Xbox Live session search: asks for the needed buffer size, allocates it, starts the search, and logs the procedure and each search property; cancels when the search cannot start. | matched | from code |
-| [00664580](../matched/00664580_Sprocket_ComputeBandwidthDelay.cpp) | `Sprocket_ComputeBandwidthDelay` | Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time. | matched | from code |
-| [0066a0a0](../matched/0066a0a0_Net_UpdateRollingRate.cpp) | `Net_UpdateRollingRate` | Updates a rolling transfer rate: ages the 20 time slots, adds the new amount to the current slot and works out the average rate. | matched | from code |
-| [0067db50](../matched/0067db50_PCNetwork_WrapperMessage_ctor_dtor.cpp) | `Sender::SendPacket` | Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second. | matched | from code |
-| [0074f540](../matched/0074f540_Netlib_ComputeUserScores.cpp) | `Netlib_ComputeUserScores` | Scores the candidate entries, weighting down recently used ones from the history, sorts them, and picks one at random from a score group near the top; returns its id, or 0 when the score is zero. | matched | from code |
-| [00951e80](../matched/00951e80_Net_LogSessionDetails.cpp) | `sr::GameStatus::Log` | Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth. | matched | from code |
-| [00987d80](../matched/00987d80_Process_FindByNameSignature.cpp) | `TitleServer_FindReachable` | Goes through the list of up to 25 title servers from the end, connects to each one not already on the failed list and waits for the connection; stores the address of the first that answers and returns true. | in progress | from code |
-
-## Object
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [00519a80](../matched/00519a80_Adept_Shape_vf0E.cpp) | `Adept_Shape_vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
-| [00543960](../matched/00543960_Elemental_Root_vf0E.cpp) | `Elemental_Root_vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
-| [00570f20](../matched/00570f20_Elemental__List__vf0E.cpp) | `Elemental__List__vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
-
 ## Objects
 
 | Address | Name | What it does | State | Known how |
@@ -39946,6 +39891,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004f3350](../matched/004f3350_Queue_FlushLocked.cpp) | `Adept::World::CopyLiveObjects` | Copies the list of live objects of the world for the coming step. | matched | from code |
 | [004f3450](../matched/004f3450_gaia_gaiaWorld_vf21.cpp) | `Adept::World::AddObject` | Adds an object to the world and tells the object manager to wait for it when it is not ready yet. | matched | from code |
 | [004f34c0](../matched/004f34c0_gaia_gaiaWorld_vf3D.cpp) | `Adept::World::AddLiveObject` | Adds an object to the list of live objects of the world. | matched | from code |
+| [00519a80](../matched/00519a80_Adept_Shape_vf0E.cpp) | `Adept_Shape_vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
 | [00526140](../matched/00526140_FUN_00526140.cpp) | `Adept::ComponentPlacement::ComponentPlacement` | Creates an empty record about where a part of an object is placed. | matched | from code |
 | [00526180](../matched/00526180_Adept_ComponentPlacement_vf08.cpp) | `Adept_ComponentPlacement_vf08` | Returns the address of the part at offset 0x18 of the object; virtual function 8 of Adept::ComponentPlacement. | matched | from code |
 | [00526190](../matched/00526190_Adept_ComponentPlacement_vf02.cpp) | `Adept::ComponentPlacement::Save` | Saves where a part of an object is placed. | matched | from code |
@@ -40028,7 +39974,9 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0052eda0](../matched/0052eda0_Adept_Component_ctor_dtor.cpp) | `Adept::Component::Component` | Creates an empty part of an object. | matched | from code |
 | [0052eec0](../matched/0052eec0_Adept_Component_vf01.cpp) | `Adept::Component::Load` | Loads a part of an object and the settings it is made from. | matched | from code |
 | [0052f1d0](../matched/0052f1d0_Adept_EntityClassData_ctor_dtor.cpp) | `Adept::EntityClassData::~EntityClassData` | Destroys the class data of an entity with its array of components. | matched | from code |
+| [00543960](../matched/00543960_Elemental_Root_vf0E.cpp) | `Elemental_Root_vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
 | [00565c60](../matched/00565c60_Adept_ChoppedElement_vf17.cpp) | `Adept_ChoppedElement_vf17` | Refreshes an attached element's world matrix: takes the pending local matrix, multiplies it by the parent's world matrix (or copies it when there is no parent), moves the element's bounding pose to world space and tells the manager. | matched | from code |
+| [00570f20](../matched/00570f20_Elemental__List__vf0E.cpp) | `Elemental__List__vf0E` | Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child. | matched | from code |
 | [00593640](../matched/00593640_gaia_gaiaWorld_ctor_dtor.cpp) | `gaia::gaiaWorld::~gaiaWorld` | Destroys the game world with its lists of objects and named places. | matched | from code |
 | [00593cb0](../matched/00593cb0_gaia_gaiaWorld_ctor_dtor.cpp) | `gaia::gaiaWorld::gaiaWorld` | Creates an empty game world. | matched | from code |
 | [0059b960](../matched/0059b960_Cache_RefreshRefFields.cpp) | `Cache_RefreshRefFields` | Rebuilds the full names of an object's children after its own name changed: for every named entry in its two caches and its handle list it registers "name + separator + child name", then refreshes the children. | matched | from code |
@@ -40222,13 +40170,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 
 | Address | Name | What it does | State | Known how |
 |---|---|---|---|---|
-| [009ad490](../matched/009ad490_Wwise_AkSound_GetOrCreatePlayer.cpp) | `Wwise_AkSound_GetOrCreatePlayer` | CAkRanSeqCntr::GetNextToPlay: picks the next playlist position (sequence or random, per object or global state) and returns that node with a reference. | matched | from code |
-| [00a459e0](../matched/00a459e0_hkTrackAnalysis_analyze.cpp) | `hkTrackAnalysis_analyze` | Averages the poses of an animation into one reference pose, marks for each track which position, rotation and scale components move more than the tolerances allow, writes the values that stay static and reports the DOF statistics. | matched | from code |
-| [00ad4020](../matched/00ad4020_Havok_hk_00ad4020.cpp) | `Havok::hk_00ad4020` | prepares a list of extra constraints for the solver in the middle of a physics step: loads the current velocities of both bodies, notes where each constraint's data starts, builds that data and clears the velocities again. | matched | from code |
 | [00afb2e0](../matched/00afb2e0_Havok_FUN_00afb2e0.cpp) | `hkCollideCapsuleUtilCapsVsTri` | Collides a capsule with a triangle and writes up to three contact points: end points inside the triangle prism, the crossing case, and the closest triangle edges (or a manifold when asked). | in progress | from code |
-| [00b43cb0](../matched/00b43cb0_hkRagdollInstance_vf02.cpp) | `hkRagdollInstance::vf02` | makes a copy of the ragdoll: clones every rigid body, clones every constraint between the new bodies, builds a new ragdoll from them and gives up its own references. | matched | from code |
-| [00b476a0](../matched/00b476a0_hkBinaryPackfileReader_vf06.cpp) | `hkBinaryPackfileReader::vf06` | lists every object stored in a loaded Havok data file: finds the class of each object by name, then walks all pointers from the top object and collects what it meets. The list is built once and kept. | matched | from code |
-| [00bf06c0](../matched/00bf06c0_Havok_Anim_EvaluateBoneTracks.cpp) | `hkSimpleContactConstraintDataBuildJacobian` | Builds the solver jacobians of a contact constraint: one row per contact point (points are joined in pairs), then 2D friction, and 3D friction with a turning part when there is more than one point. | matched | from code |
 
 ## Particles
 
@@ -44348,6 +44290,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00ad3b60](../matched/00ad3b60_Havok_hk_00ad3b60.cpp) | `hkSolver_buildAccumulators` | Creates a speed entry in the solver for every body, with a first one for fixed bodies. | matched | from code |
 | [00ad3ec0](../matched/00ad3ec0_Havok_hk_00ad3ec0.cpp) | `hkSolver_HasRoomForConstraints` | Tells whether the solver buffers have room for the data of a number of constraints. | matched | from code |
 | [00ad3f60](../matched/00ad3f60_Havok_hk_00ad3f60.cpp) | `hkSolver_IntegrateBodiesOneByOne` | Moves a number of bodies by a step, each from its entry in the solver. | matched | from code |
+| [00ad4020](../matched/00ad4020_Havok_hk_00ad4020.cpp) | `Havok::hk_00ad4020` | Prepares a list of extra constraints for the solver in the middle of a physics step: loads the current velocities of both bodies, notes where each constraint's data starts, builds that data and clears the velocities again. | matched | from code |
 | [00ad42f0](../matched/00ad42f0_Pool_InitHeaderAndFree.cpp) | `hkSolver_solveIslandOnce` | Solves an island with a working block of its own (the source holds only a call). | matched | from code |
 | [00ad43a0](../matched/00ad43a0_FUN_00ad43a0.cpp) | `FUN_00ad43a0` | Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result. | in progress | from code |
 | [00ad4a60](../matched/00ad4a60_Havok_FUN_00ad4a60.cpp) | `Havok_GetValue_28` | Returns the value at +0x28 of the object. | matched | from code |
@@ -45275,6 +45218,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b420c0](../matched/00b420c0_Anim_SlerpTransformPose.cpp) | `hkSweptTransform_approxTransformAt_00b420c0` | Works out the transform of a body at a time within its movement. | matched | from code |
 | [00b422c0](../matched/00b422c0_Math_InterpolateAndNormalize.cpp) | `hkSweptTransform_approxTransformAt_00b422c0` | Works out the transform of a body at a time within its movement. | matched | from code |
 | [00b424c0](../matched/00b424c0_Havok_hk_00b424c0.cpp) | `hkMotionState_initMotionState` | Starts the motion state of a body: position, rotation and an object radius of 1. | matched | from code |
+| [00b43cb0](../matched/00b43cb0_hkRagdollInstance_vf02.cpp) | `hkRagdollInstance::vf02` | Makes a copy of the ragdoll: clones every rigid body, clones every constraint between the new bodies, builds a new ragdoll from them and gives up its own references. | matched | from code |
 | [00b442b0](../matched/00b442b0_hkRagdollInstance_vf00.cpp) | `hkRagdollInstance_DeletingDestructor_00b442b0` | Destroys a hkRagdollInstance and frees its memory if asked to. | matched | from code |
 | [00b46df0](../matched/00b46df0_hkObjectInspector_ObjectListener_vf00.cpp) | `hkObjectInspector_ObjectListener_DeletingDestructor_00b46df0` | Destroys a hkObjectInspector_ObjectListener and frees its memory if asked to. | matched | from code |
 | [00b487c0](../matched/00b487c0_Havok_FUN_00b487c0.cpp) | `Havok_GetValue_04_00b487c0` | Returns the value at +0x04 of the object. | matched | from code |
@@ -46220,6 +46164,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00bf0370](../matched/00bf0370_Solver_ComputeImpulseScalar.cpp) | `hkContact_ReduceRowStrength` | Works out the strength that remains for a contact row when the row beside it is taken into account. | matched | from code |
 | [00bf05c0](../matched/00bf05c0_FUN_00bf05c0.cpp) | `Obj_ClearValues_00bf05c0` | Clears +0x0c, +0x14 of the object and +0x1c of the argument; used by Tree_InsertLeafRecord and 1 more function. | matched | from code |
 | [00bf05d0](../matched/00bf05d0_Havok_EvalStep.cpp) | `hkSolver_LimitRecoverySpeed` | Splits a target speed of a contact: moves a limited part per step into a stored value, so that bodies are pushed apart gently. Not certain in the details. | matched | from code |
+| [00bf06c0](../matched/00bf06c0_Havok_Anim_EvaluateBoneTracks.cpp) | `hkSimpleContactConstraintDataBuildJacobian` | Builds the solver jacobians of a contact constraint: one row per contact point (points are joined in pairs), then 2D friction, and 3D friction with a turning part when there is more than one point. | matched | from code |
 | [00bf1f40](../matched/00bf1f40_Havok_FUN_00bf1f40.cpp) | `hkSolverSchema_SetContact` | Marks a solver row as contact of kind 0x0F, 0x10 or later, by a number. | matched | from code |
 | [00bf1f60](../matched/00bf1f60_Havok_FUN_00bf1f60.cpp) | `hkSolverSchema_SetContactPair` | Marks a solver row as double contact of kind 0x11, 0x12 or later, by a number, and sets its value. | matched | from code |
 | [00bf1f80](../matched/00bf1f80_Havok_FUN_00bf1f80.cpp) | `hkSolverSchema_SetType13` | Marks solver rows as kind 0x13 and sets two values and a number. Probably: friction of a contact in two directions. | matched | from code |
@@ -46960,16 +46905,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00ee4110](../matched/00ee4110_Havok_RegisterDisableCollisionFilter.cpp) | `hkDisableEntityCollisionFilter_RegisterType` | Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkDisableEntityCollisionFilter, so that objects of it can be finished after loading. | matched | from code |
 | [00ee4150](../matched/00ee4150_Havok_InitConstrainedFilter.cpp) | `hkConstrainedSystemFilter_RegisterType` | Runs once at the start of the program: notes name, constructor, destructor and vtable of the Havok class hkConstrainedSystemFilter, so that objects of it can be finished after loading. | matched | from code |
 
-## Render
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [004fe1f0](../matched/004fe1f0_Frustum_ComputeOutcodes.cpp) | `Frustum::TestSphere` | Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later | matched | from code |
-| [006c8420](../matched/006c8420_PixelStorm_AreaGlowRenderer_vf14.cpp) | `PixelStorm_AreaGlowRenderer_vf14` | Updates the visibility bits of an area glow: each time the timer passes 1, casts one ray from the view position to the next glow sample and sets or clears the bit of that sample. | matched | from code |
-| [007286d0](../matched/007286d0_std_bad_alloc_ctor_dtor.cpp) | `LightManager::AssignSlots` | Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused. | matched | from code |
-| [00bab301](../matched/00bab301_Display_ResolutionRetry.cpp) | `Display_ResolutionRetry` | Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success. | matched | from code |
-| [00bcc1d0](../matched/00bcc1d0_Image_CopyChannelRows.cpp) | `Image_CopyChannelRows` | Fills the four channels of a texture, each from a matching channel of an image file or with a constant fill byte. | matched | from code |
-
 ## Rendering
 
 | Address | Name | What it does | State | Known how |
@@ -47011,6 +46946,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004d36b0](../matched/004d36b0_FUN_004d36b0.cpp) | `FUN_004d36b0` | Returns the global 32-bit value at 0x153dcac. | matched | from code |
 | [004da070](../matched/004da070_Adept_DecalThread_vf00.cpp) | `Adept::DecalThread::DeletingDestructor` | Destroys the thread for decals, closes its event and frees its memory if asked to. | matched | from code |
 | [004ee1c0](../matched/004ee1c0_Adept_ManageTextureCacheTask_vf01.cpp) | `Adept::ManageTextureCacheTask::Run` | Work step of the task for the texture store; it does nothing in this version. | matched | from code |
+| [004fe1f0](../matched/004fe1f0_Frustum_ComputeOutcodes.cpp) | `Frustum::TestSphere` | Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later group of five needs one passing plane, then a list of four-plane nodes with inside/outside skip links decides. | matched | from code |
 | [004feb40](../matched/004feb40_Plane_ComputeFromTriangles.cpp) | `Portal_BuildSidePlanes` | Builds the four side planes from the viewpoint through a four-cornered opening between two sectors. | matched | from code |
 | [004fedb0](../matched/004fedb0_Frustum_ComputeClipPlanes.cpp) | `Occluder_BuildPlanes` | Builds the planes that enclose the space hidden behind a four-cornered area. | matched | from code |
 | [00500660](../matched/00500660_Vec_ResizeMin6Vec4.cpp) | `ViewVolume_Reset` | Resets a field of view to six open planes. | matched | from code |
@@ -47735,6 +47671,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00679780](../matched/00679780_FUN_00679780.cpp) | `FUN_00679780` | Returns whether the bit with the given number is set in the value at offset 0xb28. | matched | from code |
 | [006ac210](../matched/006ac210_Obj_LookupAndInsert.cpp) | `Obj_LookupAndInsert` | Looks up a parameter by its name and sets a value for it, if it is there; returns the entry or null. | matched | from code |
 | [006ac240](../matched/006ac240_FUN_006ac240.cpp) | `FUN_006ac240` | Finds a shader parameter by its number and, if it exists, reads or writes the value with a function of the entry; returns the entry. | matched | from code |
+| [006c8420](../matched/006c8420_PixelStorm_AreaGlowRenderer_vf14.cpp) | `PixelStorm_AreaGlowRenderer_vf14` | Updates the visibility bits of an area glow: each time the timer passes 1, casts one ray from the view position to the next glow sample and sets or clears the bit of that sample. | matched | from code |
 | [006f4e00](../matched/006f4e00_w_GetSystemMetrics.cpp) | `Display_GetAspectRatio (own name)` | Returns width divided by height of the primary screen. | matched | from code |
 | [006f4e60](../matched/006f4e60_FUN_006f4e60.cpp) | `FUN_006f4e60` | Returns 800, or 1280 when the screen of the computer is at least 1280 pixels wide. | matched | from code |
 | [006f5380](../matched/006f5380_Display_InitSettings.cpp) | `VideoSettings::SetDefaults` | Sets all video settings to standard values that fit the monitor. | matched | from code |
@@ -47788,6 +47725,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0071b2c0](../matched/0071b2c0_ShaderParam_ResolveKind.cpp) | `ShaderParam_ResolveKind` | Turns the name of a shader parameter in the material data (matrices, lights, fog, bloom, smartlink, HUD values and so on) into its number, so the game knows which value to supply; looks up unknown names in the shader parameter map. | matched | from code |
 | [0071c360](../matched/0071c360_RenderTarget_NameToId.cpp) | `RenderTarget_NameToId` | Returns the number of a render target by its name. | matched | from code |
 | [00727980](../matched/00727980_FUN_00727980.cpp) | `Viewport_SetInsetArea` | Sets a drawing area that is a given border smaller than the picture and switches it on when enough space is left. | matched | from code |
+| [007286d0](../matched/007286d0_std_bad_alloc_ctor_dtor.cpp) | `LightManager::AssignSlots` | Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused. | matched | from code |
 | [0072a120](../matched/0072a120_FUN_0072a120.cpp) | `FUN_0072a120` | Returns the float at offset 0x74, or 1 when it is 0.0001 or less. | matched | from code |
 | [0072a180](../matched/0072a180_sr_srMultipassCamera_vf2B.cpp) | `sr_srMultipassCamera_vf2B` | Passes two arguments on to a function of the part at offset 0x450 of the object. | matched | from code |
 | [0072a1a0](../matched/0072a1a0_sr_srMultipassCamera_vf2C.cpp) | `sr_srMultipassCamera_vf2C` | Passes two arguments on to a function of the part at offset 0x450 of the object. | matched | from code |
@@ -48092,6 +48030,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00bab25a](../matched/00bab25a_Proxy_ForwardVtbl14c.cpp) | `XuiRenderDevice_DrawPrimitiveUP` | Passes the call that draws triangles from memory on to the graphics device. | matched | from code |
 | [00bab2aa](../matched/00bab2aa_Obj_ForwardVtbl4c.cpp) | `XuiRenderDevice_LockTexture` | Locks a texture so that its pixels can be written. | matched | from code |
 | [00bab2d7](../matched/00bab2d7_FUN_00bab2d7.cpp) | `XuiRenderDevice_SetClipPlane` | Passes the call "set clipping plane" on to the graphics device. | matched | from code |
+| [00bab301](../matched/00bab301_Display_ResolutionRetry.cpp) | `Display_ResolutionRetry` | Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success. | matched | from code |
 | [00bab391](../matched/00bab391_FUN_00bab391.cpp) | `XuiRenderDevice_CreateQuery` | Passes the call "create query" on to the graphics device. | matched | from code |
 | [00bab3ac](../matched/00bab3ac_Proxy_ForwardVtbl48.cpp) | `XuiRenderDevice_GetBackBuffer` | Passes the call that hands out the picture in the background on to the graphics device. | matched | from code |
 | [00bab3f0](../matched/00bab3f0_Obj_InitWithCriticalSection.cpp) | `XuiRenderDevice_ctor` | Constructor of the device object of the menu drawing with its texture cache; no device yet. | matched | from code |
@@ -48153,6 +48092,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00bcbd50](../matched/00bcbd50_Image_PackFloatRgbaToDword.cpp) | `DXTexture_Fill` | Fills the first level of a texture with one colour. | matched | from code |
 | [00bcbea0](../matched/00bcbea0_Image_ReloadPackedRgba.cpp) | `DXTexture_CreateSolid` | Creates a square texture of one colour, after giving back the old one. | in progress | from code |
 | [00bcbee0](../matched/00bcbee0_Color_ConvertRowsToHsv.cpp) | `DXTexture_ConvertToHsv` | Turns all pixels of a 32-bit texture into hue, saturation and brightness. | matched | from code |
+| [00bcc1d0](../matched/00bcc1d0_Image_CopyChannelRows.cpp) | `Image_CopyChannelRows` | Fills the four channels of a texture, each from a matching channel of an image file or with a constant fill byte. | matched | from code |
 | [00bcc390](../matched/00bcc390_DirectX_DXTexture_ctor_dtor.cpp) | `DirectX_DXTexture_dtor` | Destructor of a texture object: gives its texture back to the texture manager. | matched | from code |
 | [00bcc450](../matched/00bcc450_Wrap_InvokeVirtual44.cpp) | `DXCubeTexture_GetLevelDesc` | Asks the cube texture for the description of one of its levels. | matched | from code |
 | [00bcc470](../matched/00bcc470_DirectX_DXCubeTexture_ctor_dtor.cpp) | `DirectX_DXCubeTexture_ctor` | Constructor of a cube texture object without a texture. | matched | from code |
@@ -69350,7 +69290,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 |---|---|---|---|---|
 | [0042c710](../matched/0042c710_CPublicLobby_vf14.cpp) | `CPublicLobby_vf14` | Public lobby: reads which row is selected in the two lists and shows one of two label texts for it, depending on a flag stored for that row; does nothing when neither list has a selection. | matched | from code |
 | [0042da00](../matched/0042da00_CSRBasicTrainingLoading_vf02.cpp) | `CSRBasicTrainingLoading_vf02` | Sets up the basic training loading screen: opens its scene, picks the five text element names for the current language, finds and shows them, and starts the progress bar at 0 of 100. | matched | from code |
-| [004317d0](../matched/004317d0_Xui_LayoutPopupFrame.cpp) | `CPrivateMatch_Setup_Advanced::LayoutPopupFrame` | Lays out the advanced private match settings popup: moves and restyles its spinners, labels and | matched | from code |
+| [004317d0](../matched/004317d0_Xui_LayoutPopupFrame.cpp) | `CPrivateMatch_Setup_Advanced::LayoutPopupFrame` | Lays out the advanced private match settings popup: moves and restyles its spinners, labels and buttons, hides the ones it does not need, and creates a new help text element in place of the scene's own. | matched | from code |
 | [00433760](../matched/00433760_CSettings_vf12.cpp) | `CSettings_vf12` | Settings screen: once, finds the help text "txt_help_settings5" and, when it contains a "%s " placeholder, fills in a string from the game (which string is unknown). Then runs the base screen handler. | matched | from code |
 | [00441d20](../matched/00441d20_CStatsList_vf05.cpp) | `CStatsList_vf05` | Supplies the icon for a cell of the player stats list: column 1 shows the race icon (with a lineage variant), column 2 a speaker icon when the player talks or has the speaker flag; no icon before the game data is ready. | matched | from code |
 | [004509b0](../matched/004509b0_CSettings_Control_Xbox_vf03.cpp) | `CSettings_Control_Xbox_vf03` | Handles a button press on the Xbox controller settings page: plays the sound, saves the settings for some of the buttons, and marks which button was chosen. | matched | from code |
@@ -70849,7 +70789,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b92879](../matched/00b92879_Xui_UpdateChildLayouts.cpp) | `XuiList_OnSizeChanged` | Lays out a list again after a change of size: arrows, size of the entries and how many of them fit; creates or removes entry objects. | matched | from code |
 | [00b92daa](../matched/00b92daa_Texture_QuerySize.cpp) | `Texture_QuerySize` | Measures the item template of a menu list, works out how many rows and columns fit into the list, and creates that many items. | matched | from code |
 | [00b93212](../matched/00b93212_Xui_ApplyPropertySet.cpp) | `XuiList_BindVisual` | Takes the scroll arrows and the template of an entry from the visual of a list, reads its spacing and builds the entry objects. | matched | from code |
-| [00b93564](../matched/00b93564_Msg_HandleRangeEvent.cpp) | `XuiList::OnMessage` | Message handler of the menu list control: sets up and releases the item controls, answers count, top and | matched | from code |
+| [00b93564](../matched/00b93564_Msg_HandleRangeEvent.cpp) | `XuiList::OnMessage` | Message handler of the menu list control: sets up and releases the item controls, answers count, top and selection queries, changes the selection and the scroll position (row or column rounding, scroll arrows shown or dimmed), and handles focus changes, page up/down and arrow-key moves with optional wrap-around. | matched | from code |
 | [00b9452c](../matched/00b9452c_Ctrl_SetFlagAndNotify.cpp) | `XuiEdit_SetMultiline` | Switches an edit field to several lines (then it can only be read) or back, and changes the text style. | matched | from code |
 | [00b9459a](../matched/00b9459a_Obj_SetFlag94Bit2.cpp) | `XuiEdit_SetSmoothScroll` | Switches smooth scrolling of an edit field on or off; it also needs several lines and read-only. | matched | from code |
 | [00b945cf](../matched/00b945cf_String_AssignWideCopy.cpp) | `XuiEdit_SetPasswordChar` | Property setter for the character that hides the text of an edit field. | matched | from code |
@@ -71541,7 +71481,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00ba84df](../matched/00ba84df_FUN_00ba84df.cpp) | `FUN_00ba84df` | If the argument is zero, returns the error "bad argument"; otherwise writes the value in the global 01165f08 to the place given by the argument and returns 0. | matched | from code |
 | [00ba85ac](../matched/00ba85ac_Thunk_ResetLayoutFields.cpp) | `Thunk_ResetLayoutFields` | Calls Obj_ResetLayoutFields (00ba73c9) and returns the object. | matched | from code |
 | [00ba85b8](../matched/00ba85b8_Wrap_ResetFields.cpp) | `Wrap_ResetFields` | Calls Obj_ResetFields (00ba740a) and returns the object. | matched | from code |
-| [00baa3e6](../matched/00baa3e6_Text_LayoutDraw.cpp) | `XuiFont::DrawText` | Draws a block of menu text in a rectangle: splits it into lines, applies vertical centring, right or | matched | from code |
+| [00baa3e6](../matched/00baa3e6_Text_LayoutDraw.cpp) | `XuiFont::DrawText` | Draws a block of menu text in a rectangle: splits it into lines, applies vertical centring, right or centre alignment, scrolling and a trailing ellipsis, then either batches textured glyph quads (clipped at the top and bottom edge) or hands a list of glyph runs to the text renderer. | matched | from code |
 | [00baf4c2](../matched/00baf4c2_Image_BuildAlphaFromBlockSums.cpp) | `Image_BuildAlphaFromBlockSums` | Turns a glyph or shape bitmap rendered at 16 by 8 samples per block into white pixels whose opacity is the number of covered samples, with empty rows above and below. | matched | from code |
 
 ## Vehicle
