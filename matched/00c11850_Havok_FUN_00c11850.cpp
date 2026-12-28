@@ -1,4 +1,4 @@
-// STATUS: 21.9% no filler, frame 0xd64 right; solver cases now from the sister 00bfc200 (helpers of the matched 00bf35d0), wrong rows counted per schema case with stack slots 1,445 -> 1,091 (slots masked 794 -> 770); the int3 of an unknown schema type falls into the end of the micro step and an unknown body type in the integration loop does not trap, both as in the original
+// STATUS: 28.7% no filler, frame 0xd64 right; 1,467 rows differ in a minimal diff of the whole function (1,175 with slots masked); solver cases now from the sister 00bfc200 (helpers of the matched 00bf35d0), wrong rows counted per schema case with stack slots 1,445 -> 1,091 (slots masked 794 -> 770); the int3 of an unknown schema type falls into the end of the micro step and an unknown body type in the integration loop does not trap, both as in the original
 // DOES: [Physics] Havok constraint solver: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // left: case 15/16 block sits inside the second pair copy in the original, here the copy stays whole before it; order of x87 loads; a in esi and info in edx in the integration loop, the original has them the other way round; compare through the pointer returned by hkGetSchemaType (cmp [eax])
 // FLAGS: /O2 /Gy
@@ -20,8 +20,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; }
-  __forceinline void mul3clobberW(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
-  __forceinline void add3clobberW(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) += a(2); }
+  __forceinline void mul3clobberW(const hkVector4& a) { x *= a.x; y *= a.y; z = a.z * z; }
+  __forceinline void add3clobberW(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) = a(2) + (*this)(2); }
   __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
     __forceinline void addL(const hkVector4& a) { hkReal ax = a.x, ay = a.y, az = a.z, aw = a.w; x += ax; y += ay; z += az; w += aw; }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
@@ -239,8 +239,8 @@ static __forceinline void solvePair(const signed char* schemas, Acc* mA, Acc* mB
         hkVector4 rv;
         rv.x = getRelVel(pc->j0, mA, mB);
         rv.y = getRelVel(pc->j1, mA, mB);
-        const hkReal& r0 = rv.x;
-        const hkReal& r1 = rv.y;
+        const hkReal r0 = rv.x;
+        const hkReal r1 = rv.y;
         hkReal imp0 = pc->j0.angB.w * r0 + pc->m01 * r1;
         hkReal imp1 = pc->j1.angB.w * r1 + pc->m01 * r0;
         if (imp0 > 0.0f) {
@@ -580,7 +580,7 @@ switch (*schemas) {
                 }
                 hkReal hi = r - f->m_max;
                 if (hi < 0.0f) {
-                    hi *= f->j.angA.w;
+                    hi *= f->j.angA(3);
                     applyImpulse(hi, f->j, mA, mB, tmp[0]);
                 }
                 tmp += hkGetNumElemTemps(schemas);
