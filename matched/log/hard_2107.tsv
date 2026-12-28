@@ -1,0 +1,1 @@
+004fe1f0	100.0	388	202	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 98.9%. FILLER: node = 0 in both arms of a count test (the exact guard) and equal arms around one store whose condition reads two bytes of the sphere (two references outside the node loop give the sphere ecx). A condition that reads a float field as int gives no reference, inside the node loop it is too strong

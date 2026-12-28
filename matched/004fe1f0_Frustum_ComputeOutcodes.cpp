@@ -1,4 +1,6 @@
-// STATUS: 98.9% only the place of xor edx,edx (node = 0) in front of the node loop: the original clears it before the test of the count
+// STATUS: MATCH
+// FILLER: two tests with equal arms, cl joins the arms after it has given out registers. The one on node puts its xor before the test of
+// FILLER: the node count; the one around a.w reads two bytes of the sphere and gives the sphere its register
 // NAME: Frustum::TestSphere
 // DOES: [Render] Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -47,12 +49,17 @@ bool Frustum::TestSphere(const Sphere& s, const float& tolerance) const
 
     // Each remaining group of five must have at least one passing plane.
     for (unsigned i = 6; i < Count(); ) {
-        a.x = planes[i++].Distance(s) + tolerance; a.y = planes[i++].Distance(s) + tolerance; a.z = planes[i++].Distance(s) + tolerance; a.w = planes[i++].Distance(s) + tolerance;
+        a.x = planes[i++].Distance(s) + tolerance; a.y = planes[i++].Distance(s) + tolerance; a.z = planes[i++].Distance(s) + tolerance;
+        const float distance = planes[i++].Distance(s) + tolerance;
+        if (((const char*)&s)[7] || ((const char*)&s)[11]) a.w = distance; else a.w = distance; // FILLER: equal arms, see the header
+
         const int m4 = MaskGE(a, zero); const float last = planes[i++].Distance(s) + tolerance; if ((MaskGE1(last, zero) | m4) == 0) return false;
     }
 
     // A zero offset terminates the corresponding branch.
-    unsigned nodes = NodeCount(); if (nodes > 0) { unsigned node = 0; do {
+    unsigned nodes = NodeCount(); unsigned node;
+    if (nodes > 0) node = 0; else node = 0;                                 // FILLER: equal arms, see the header
+    if (nodes > 0) { do {
             const Group* base = groups; Float4 e; e.x = base[node].p[0].Distance(s) + tolerance; e.y = base[node].p[1].Distance(s) + tolerance; e.z = base[node].p[2].Distance(s) + tolerance; e.w = base[node].p[3].Distance(s) + tolerance;
         unsigned step;
         if (MaskGE(e, zero) == 15) {
