@@ -46,7 +46,7 @@ private:
 
 // Writes a line. The source is made when the line is written for the first time. s_source is volatile because every thread that
 // comes to the same line for the first time sets it, inside the lock, while others read it outside of the lock.
-#define GAME_LOG(level, category, arguments)                           \
+#define GAME_LOG_WITH(level, category, statement)                      \
     {                                                                  \
         static GameLogSource* volatile s_source;                       \
         GameLogSource* source = s_source;                              \
@@ -63,5 +63,9 @@ private:
             UnlockGameLog();                                           \
         }                                                              \
         if (source->IsOn())                                            \
-            source->Print arguments;                                   \
+            statement;                                                 \
     }
+#define GAME_LOG(level, category, arguments) GAME_LOG_WITH(level, category, source->Print arguments)
+// The same for functions with many lines, where the compiler does not put Print into its caller any more: the arguments begin
+// with (source, format.
+#define GAME_LOG_TO(level, category, arguments) GAME_LOG_WITH(level, category, WriteGameLog arguments)

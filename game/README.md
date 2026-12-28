@@ -388,6 +388,21 @@
 | `source/State_Melee.cpp`, `Bot_Melee.cpp`, `State_Berserk.cpp`, `State_Close.cpp` | 50 (AI behaviour: fighting hand to hand and running after the target) | all match; left out: 0x00807790, 0x00822a00, 0x0083ef60, 0x0083f080 |
 | `source/State_MoveToUncover.cpp`, `Bot_MoveToUncover.cpp`, `Bot_MoveToFire.cpp`, `State_TakeCover.cpp`, `State_Evade.cpp` | 75 (AI behaviour: ways to a place to shoot from, to cover and out of danger) | all match; left out: 0x0080e630, 0x0080e9f0, 0x0080dd80, 0x00841670, 0x008201b0 |
 | `source/Bot_Grenade.cpp`, `Bot_AMGrenade.cpp`, `Bot_SmartLink.cpp`, `State_Aim.cpp`, `Bot_Aim.cpp` | 60 (AI behaviour: grenades, SmartLink, aiming) | all match; left out: 0x008199c0, 0x00802990, 0x00810cc0, 0x00810fc0 |
+| `source/MatchState.cpp` | 7 (the state of a match in one piece, for a machine that joins later) | all match |
+| `source/GameState.cpp` | 7 (the state of a match that all machines share) | all match |
+| `source/GameClient.cpp` | 25 (one machine of the match) | all match |
+| `source/GameUser.cpp` | 17 (one player of the match) | all match |
+| `source/PartyState.cpp` | 7 (what the machines of a party share) | all match |
+| `source/PartyClient.cpp` | 10 (one machine of the party) | all match |
+| `source/PartyUser.cpp` | 9 (one player of the party) | all match |
+| `source/GamePreferences.cpp` | 5 (which matches a player would like) | all match |
+| `source/FoundGames.cpp` | 14 (matches found in the local network) | all match |
+| `source/AdvertisedGame.cpp` | 10 (a match made known in the local network) | all match |
+| `source/WrapperMessage.cpp` | 3 (how messages of the game travel) | all match |
+| `source/PCNetworkManager.cpp` | 38 (the network of the game on the PC; left out: 0x0067db50) | all match |
+| `source/NetworkStream.cpp` | 16 (vectors, matrices, texts in messages) | all match |
+| `source/MirroredSession.cpp` | 5 (the own copy of the LIVE session) | all match |
+| `source/GameConnection.cpp` | 66 (the connection of a match; left out: 0x00682830, 0x006851c0, 0x00685a70 and the votes) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -851,3 +866,20 @@
 - A getter that returns the inner struct (`GetBotRange()`) avoids an extra `add` that a getter of the outer struct leaves.
 - 100% of the bytes is not enough: constants, texts and call targets are blanked in the comparison. In this round it hid 0.5 for 2.0 (Bot_MoveToFire::OnNoPath), two texts without their `\n` and `=` for `+=` (State_Guard::GetDebugText), and the wrong heap for four `new gaia::Search`. "exit 1", "wrong constants" and "across files" of verify show them.
 - `gaia::Search` is made on the game heap by the State_ files (`::new gaia::Search`) and on the effect heap by Bot_Aim and Bot_MoveToUncover. Its own operator new (AISearch.h, g_gaiaHeap) is used by no file so far and may be wrong.
+- GAME_LOG(level, category, (args)) goes through the Print templates, GAME_LOG_TO(level, "category", (source, "format", ...)) calls WriteGameLog directly. A bool given to Print is loaded with movzx into a temporary.
+- Whether a Write/Read or list function defined in a header is a call or inlined depends on what the file can see: definitions that are calls in some files stand in a separate `...Inline.h`.
+- Direct member or getter: a direct member (`m_isLocal`, `m_phase`, `m_livesTeam = 0xff`) and the getter or `TeamId(0xff)` give different registers and order.
+- A class operator new must be `static __forceinline` to be inlined; a constructor called in `new` without an exception frame means that cl sees its body: define it in the header. Small functions that the exe calls belong into the .cpp.
+- An exception frame in a destructor means that a called destructor can throw as far as cl sees: no `throw()` there, Enter/Leave by hand instead of a guard.
+- `return x ? true : false;` for an int result gives `test/setne`, `!= 0` gives `neg/sbb/neg`.
+- `!x` with `sbb eax,eax; add eax,1; test al,al; sete al` is an int function with two returns behind a function that returns `unsigned char`.
+- A base conversion through a named pointer or an inline helper with a reference parameter gives the null check `test/je/add`.
+- `int size = N; const T* value = values; while (size) { --size; Write(*value++); }`, with the count declared first, for arrays in messages.
+- `<vector>` must come after HeapAllocator.h (it sets _SECURE_SCL 0), otherwise range checks appear.
+- `unsigned n = m; (n - 1) * (n - 1)` gives `add eax,-1`; a variable for n - 1 gives `sub eax,1`.
+- Named locals for default SharedString arguments keep the order on the stack; a small derived text class with `__forceinline` constructor and destructor is inlined in large functions too.
+- dynamic_cast followed by a call that ends as `jmp` needs a named local first; `Get()->Leave(..)` gives the call through the virtual table.
+- INLINE lines in a header that match only in files with another header visible go to the end of one .cpp.
+- A missing exception frame can come from a small function whose body cl sees: with NetworkTrunkPortAddress::Set only declared, the constructor of LiveAdvertisedGame gets its frame.
+- `verify_copy.sh` and paths: give full paths, it changes to the repo root first; with relative ones it checks the shared game/.
+- New functions go neither into LiveApi.h nor NetMemory.h nor NetList.h (0x00637540 breaks); memory numbers of the network library go into NetMessageMemory.h.

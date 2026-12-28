@@ -301,6 +301,7 @@ public:
     static unsigned __stdcall GetNumBytes(unsigned numSessions) { return (GetNumBits(numSessions) + 7) >> 3; }
     // INLINE: 00630f00 ?Get@HostingHistory@Netlib@@SAAAV12@XZ
     static HostingHistory& Get() { return s_instance; }
+    bool IsHosting() const { return m_isHosting; }
 
 private:
     static HostingHistory s_instance;                                  // 0x010fc7f0

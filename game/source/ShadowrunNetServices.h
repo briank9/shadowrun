@@ -20,6 +20,7 @@ public:
     Console();                                                         // 0x00bd7ee0
     virtual ~Console();                                                // 0x00bd7ef0
     virtual void Write(int unknown, const char* text) = 0;             // the arguments are a guess
+    static Console* Get();                                             // 0x00bd7f10
 };
 }
 
@@ -27,6 +28,7 @@ public:
 struct HeapTag
 {
     HeapTag() : m_owner(0x7000), m_unknown0(0), m_unknown1(0), m_kind(0x20), m_unknown2(0) {}
+    explicit HeapTag(unsigned unknown1) : m_owner(0x7000), m_unknown0(0), m_unknown1(unknown1), m_kind(0x20), m_unknown2(0) {}
 
     unsigned m_owner    : 15;
     unsigned m_unknown0 : 1;

@@ -24,7 +24,8 @@
 #include "UserConstants.h"
 #include "World.h"
 
-extern int g_isNetworkGame;                                            // 0x0153b258
+namespace PCNetwork { class GameConnection; }
+extern PCNetwork::GameConnection* g_networkGame;                       // 0x0153b258
 extern unsigned short g_ignoredFilterLayer;                            // 0x01279bf4  the name is a guess
 
 static inline void SetScaledSum(Vec3& out, const Vec3& a, const Vec3& b, float factor)
@@ -236,7 +237,7 @@ void WorldAI::Save(IO::Stream* stream, ErrorList* errors)
 void WorldAI::LoadTriggers()
 {
     ResourceId id = ((const gaiaWorldModel*)g_physicsWorld->GetModel().Get())->GetTriggerList();
-    bool isNetworkGame = g_isNetworkGame != 0;
+    bool isNetworkGame = g_networkGame != 0;
     if (id == g_noResource || isNetworkGame)
         return;
     ErrorList errors;

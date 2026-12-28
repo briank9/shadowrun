@@ -3,6 +3,7 @@
 // The class names are those of the exe, the name of the file is ours.
 // The functions are at 0x00659110-0x0065950f, 0x0065a640-0x0065b7ac and 0x0065c550-0x0065c761 in the exe, between those of DyconetClient.cpp.
 #include "DyconetHiveInline.h"
+#include "DyconetIndexInline.h"
 #include "LiveConnection.h"
 #include "NetListInline.h"
 #include "NetLog.h"

@@ -6,6 +6,33 @@
 #include "NetMemory.h"
 
 struct LiveAddress;
+struct ResourceId;
+struct Vec3;
+struct Angles;
+struct Quaternion;
+struct Matrix4x3;
+class SharedWString;
+class SharedString;
+
+// The types of the game that stand in messages. Their Write and Read are in their own headers.
+namespace Adept { class PlayerIdentifier; }
+namespace PCNetwork
+{
+class RaceIdentifier;
+class TeamIdentifier;
+struct AdvertisedGame;
+struct ApplicationState;
+struct BotSkill;
+struct GameClientTransactionKind;
+struct MapPreferences;
+struct NumBots;
+struct PartyClientTransactionKind;
+struct PartyMode;
+struct PartyPhase;
+struct RoundPhase;
+struct ServerState;
+struct SizePreferences;
+}
 
 namespace Netlib
 {
@@ -216,7 +243,7 @@ struct UserName;
 struct UserTransactionKind;
 class PacketMask;
 enum JoinKind {};
-enum AdvertisedKind {};
+struct MatchType;
 
 // How strictly the router of a machine shuts others out, as the machines tell each other. LiveConnection has a type of its own for it.
 struct ClientNatType
@@ -347,11 +374,23 @@ public:
     void WriteBits(const unsigned __int64& value, int numBits);        // 0x0065d800
     void ReadBits(long& value, int numBits);                           // 0x0065da30
     void WriteBits(const long& value, int numBits);                    // 0x0065da80
+    void TransferBytes(unsigned char* data, unsigned size)
+    {
+        while (size)
+        {
+            --size;
+            Transfer(*data++);
+        }
+    }
     // The text only says what the value is.
-    // INLINE: 0051fc50 ?ReadBits@Bitstream@Netlib@@QAEXPBDAAJH@Z
-    void ReadBits(const char* name, long& value, int numBits) { ReadBits(value, numBits); }
-    // INLINE: 0051fc30 ?WriteBits@Bitstream@Netlib@@QAEXPBDJH@Z
-    void WriteBits(const char* name, long value, int numBits) { WriteBits(value, numBits); }
+    // INLINE: 0051fc50 ?ReadBits@Bitstream@Netlib@@QAEXPB_WAAJH@Z
+    void ReadBits(const wchar_t* name, long& value, int numBits) { ReadBits(value, numBits); }
+    // INLINE: 0051fc30 ?WriteBits@Bitstream@Netlib@@QAEXPB_WJH@Z
+    void WriteBits(const wchar_t* name, long value, int numBits) { WriteBits(value, numBits); }
+    // INLINE: 006a1fd0 ?ReadBits@Bitstream@Netlib@@QAEXPB_WAAKH@Z
+    void ReadBits(const wchar_t* name, unsigned long& value, int numBits) { ReadBits(value, numBits); }
+    // INLINE: 006a1fb0 ?WriteBits@Bitstream@Netlib@@QAEXPB_WKH@Z
+    void WriteBits(const wchar_t* name, unsigned long value, int numBits) { WriteBits(value, numBits); }
     void ReadBits(void* data, int numBits);                            // 0x0065e0b0
     void WriteBits(const void* data, int numBits);                     // 0x0065e110
     void Read(PacketMask& mask);                                       // 0x00671a30  in PacketWindow.cpp
@@ -518,10 +557,8 @@ public:
     void Write(const UnknownKind& kind) { WriteBits(*(const unsigned long*)&kind, 2); }
     // INLINE: 0062fa10 ?Read@Bitstream@Netlib@@QAEXAAW4UnknownKind@2@@Z
     void Read(UnknownKind& kind) { ReadBits(*(unsigned long*)&kind, 2); }
-    // INLINE: 0062fa20 ?Write@Bitstream@Netlib@@QAEXABW4AdvertisedKind@2@@Z
-    void Write(const AdvertisedKind& kind) { WriteBits(*(const unsigned long*)&kind, 2); }
-    // INLINE: 0062fa30 ?Read@Bitstream@Netlib@@QAEXAAW4AdvertisedKind@2@@Z
-    void Read(AdvertisedKind& kind) { ReadBits(*(unsigned long*)&kind, 2); }
+    void Write(const MatchType& matchType);                            // in DyconetConnection.h
+    void Read(MatchType& matchType);
     // INLINE: 0062fa40 ?Write@Bitstream@Netlib@@QAEXABW4JoinKind@2@@Z
     __declspec(noinline) void Write(const JoinKind& kind) { WriteBits(*(const unsigned long*)&kind, 3); }
     // INLINE: 0062fa50 ?Read@Bitstream@Netlib@@QAEXAAW4JoinKind@2@@Z
@@ -532,9 +569,9 @@ public:
     __declspec(noinline) void Read(ClientNatType& type) { ReadBits(*(unsigned long*)&type.m_value, 2); }
 
     // INLINE: 0062f950 ?Write@Bitstream@Netlib@@QAEXABVUserIndex@2@@Z
-    void Write(const UserIndex& index) { WriteBits(index.m_value, 5); }
+    __declspec(noinline) void Write(const UserIndex& index) { WriteBits(index.m_value, 5); }
     // INLINE: 0062f970 ?Read@Bitstream@Netlib@@QAEXAAVUserIndex@2@@Z
-    void Read(UserIndex& index) { ReadBits(index.m_value, 5); }
+    __declspec(noinline) void Read(UserIndex& index) { ReadBits(index.m_value, 5); }
     // INLINE: 0062f990 ?Write@Bitstream@Netlib@@QAEXABVUserIdentifier@2@@Z
     __declspec(noinline) void Write(const UserIdentifier& user) { Write(user.m_value); }
     // INLINE: 0062f9a0 ?Read@Bitstream@Netlib@@QAEXAAVUserIdentifier@2@@Z
@@ -603,6 +640,11 @@ public:
     void Read(UserName& name);                                         // 0x0065e350
     void WriteArray(const wchar_t* text, int size);                    // 0x0065e240
     void ReadArray(wchar_t* text, int size);                           // 0x0065e270
+    // Other arrays, one value after the other; in AdvertisedGame.h.
+    template <class T, int kSize> void WriteValues(const T (&values)[kSize]);
+    template <class T, int kSize> void ReadValues(T (&values)[kSize]);
+    void Write(const PCNetwork::AdvertisedGame& game);                 // 0x0067b500
+    void Read(PCNetwork::AdvertisedGame& game);                        // 0x0067b470
     void Write(const BandwidthTestState& state);                       // 0x0065edd0
     void Read(BandwidthTestState& state);                              // 0x0065ede0
 
@@ -625,6 +667,50 @@ public:
     void Read(PortAddress& address);
     void Write(const TrunkPortAddress& address);
     void Read(TrunkPortAddress& address);
+
+    // In NetworkStream.cpp.
+    void Write(const Vec3& vector);                                    // 0x0067a340
+    void Read(Vec3& vector);                                           // 0x0067a370
+    void Write(const Angles& angles);                                  // 0x0067a3a0
+    void Read(Angles& angles);                                         // 0x0067a3d0
+    void Write(const Quaternion& rotation);                            // 0x0067a1a0
+    void Read(Quaternion& rotation);                                   // 0x0067a1e0
+    void Write(const Matrix4x3& matrix);                               // 0x0067a220
+    void Read(Matrix4x3& matrix);                                      // 0x0067a2b0
+    void Write(const SharedWString& text);                             // 0x0067bf50
+    void Read(SharedWString& text);                                    // 0x0067bf10
+    void Write(const ResourceId& id);                                  // 0x0067a0a0
+    void Read(ResourceId& id);                                         // 0x0067a0b0
+    void Write(const SharedString& text);                              // 0x0067c010
+    void Read(SharedString& text);                                     // 0x0067c070
+    void Write(const Adept::PlayerIdentifier& player);                 // 0x0067a060
+    void Read(Adept::PlayerIdentifier& player);                        // 0x0067a080
+    void Write(const PCNetwork::TeamIdentifier& team);
+    void Read(PCNetwork::TeamIdentifier& team);
+    void Write(const PCNetwork::MapPreferences& preferences);          // 0x0073fe50  these four are in GamePreferences.cpp
+    void Read(PCNetwork::MapPreferences& preferences);                 // 0x0073fe80
+    void Write(const PCNetwork::SizePreferences& preferences);         // 0x0073feb0
+    void Read(PCNetwork::SizePreferences& preferences);                // 0x0073fee0
+    void Write(const PCNetwork::RaceIdentifier& race);
+    void Read(PCNetwork::RaceIdentifier& race);
+    void Write(const PCNetwork::PartyMode& mode);
+    void Read(PCNetwork::PartyMode& mode);
+    void Write(const PCNetwork::PartyPhase& phase);
+    void Read(PCNetwork::PartyPhase& phase);
+    void Write(const PCNetwork::ServerState& state);
+    void Read(PCNetwork::ServerState& state);
+    void Write(const PCNetwork::NumBots& numBots);                     // 0x00bcb1e0
+    void Read(PCNetwork::NumBots& numBots);                            // 0x00bcb1f0
+    void Write(const PCNetwork::BotSkill& skill);                      // 0x00bcb200
+    void Read(PCNetwork::BotSkill& skill);                             // 0x00bcb210
+    void Write(const PCNetwork::ApplicationState& state);
+    void Read(PCNetwork::ApplicationState& state);
+    void Write(const PCNetwork::RoundPhase& phase);
+    void Read(PCNetwork::RoundPhase& phase);
+    void Write(const PCNetwork::GameClientTransactionKind& kind);
+    void Read(PCNetwork::GameClientTransactionKind& kind);
+    void Write(const PCNetwork::PartyClientTransactionKind& kind);
+    void Read(PCNetwork::PartyClientTransactionKind& kind);
 
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z
@@ -657,6 +743,15 @@ public:
         else
             Write(value);
     }
+    // The text only says what the value is.
+    template <class T>
+    void Transfer(const wchar_t* name, T& value)
+    {
+        if (m_mode == kReading)
+            Read(value);
+        else
+            Write(value);
+    }
     // INLINE: 00630da0 ??$TransferBits@PAX@Bitstream@Netlib@@QAEXPAXH@Z
     // INLINE: 00630db0 ??$TransferBits@AAG@Bitstream@Netlib@@QAEXAAGH@Z
     // INLINE: 00630dc0 ??$TransferBits@AAK@Bitstream@Netlib@@QAEXAAKH@Z
@@ -671,6 +766,15 @@ public:
     // INSTANTIATE: template void Netlib::Bitstream::TransferBits<unsigned char&>(unsigned char&, int);
     template <class T>
     void TransferBits(T value, int numBits)
+    {
+        if (m_mode == kReading)
+            ReadBits(value, numBits);
+        else
+            WriteBits(value, numBits);
+    }
+
+    template <class T>
+    void TransferBits(const wchar_t* name, T value, int numBits)
     {
         if (m_mode == kReading)
             ReadBits(value, numBits);

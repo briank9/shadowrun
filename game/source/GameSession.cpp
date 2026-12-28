@@ -30,6 +30,21 @@ void StartupGameSessions()
 {
 }
 
+// FUNCTION: 00634c70 ?EndReportSoon@GameSession@Netlib@@QAEXXZ
+void GameSession::EndReportSoon() { m_endReportSoon = true; }
+
+// FUNCTION: 00634c80 ?EndReportWhenSent@GameSession@Netlib@@QAEXXZ
+void GameSession::EndReportWhenSent() { m_endReportSoon = true; }
+
+// Which session at LIVE the players are for, and where they are counted.
+// FUNCTION: 00634c90 ?Start@PlayerQueue@Netlib@@QAEXPAXPAIH@Z
+void PlayerQueue::Start(void* session, unsigned* numPlayers, int state)
+{
+    m_session = session;
+    m_numPlayers = numPlayers;
+    m_state = state;
+}
+
 // Ends the time in which results of a match are reported to LIVE.
 // FUNCTION: 00633b30 ?EndReport@GameSession@Netlib@@AAEXXZ
 void GameSession::EndReport()
@@ -425,14 +440,6 @@ void GameSession::UpdateEndReport(bool wait)
     m_isReporting = false;
     m_endReportSoon = false;
     m_endReportTask.Reset();
-}
-
-// Creates an order to add a player of another machine to a LIVE session or remove him.
-// FUNCTION: 00635af0 ??0PlayerRequest@Netlib@@QAE@ABVUserIdentifier@1@H@Z
-PlayerRequest::PlayerRequest(const UserIdentifier& user, int action) : m_localUser(LocalUserIndex::kNobody)
-{
-    m_remoteUser = user;
-    m_action = action;
 }
 
 // Creates or joins a session, without LIVE only on this machine.

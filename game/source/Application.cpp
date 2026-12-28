@@ -30,8 +30,9 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* value, long newValue, long oldValue);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long error);
 
-// How many users play over the network, or something like it: the game cannot be paused when it is not 0. The name is a guess.
-extern int g_isNetworkGame;                                            // 0x0153b258
+// The connection of the match over the network: the game cannot be paused when it is not 0. The name is a guess.
+namespace PCNetwork { class GameConnection; }
+extern PCNetwork::GameConnection* g_networkGame;                       // 0x0153b258
 // Counted down when the objects have run. The name is a guess.
 extern long g_numObjectSteps;                                          // 0x0126b688
 
@@ -128,7 +129,7 @@ void Application::OnPauseGame(const ReceiverMessage* message)
 // FUNCTION: 004ca220 ?Pause@Application@Adept@@UAEXXZ
 void Application::Pause()
 {
-    if (!g_isNetworkGame)
+    if (!g_networkGame)
     {
         if (m_numPauses == 0)
         {
@@ -144,7 +145,7 @@ void Application::Pause()
 // FUNCTION: 004ca260 ?Resume@Application@Adept@@UAEXXZ
 void Application::Resume()
 {
-    if (!g_isNetworkGame)
+    if (!g_networkGame)
     {
         if (--m_numPauses == 0)
         {

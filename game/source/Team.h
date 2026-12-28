@@ -24,8 +24,6 @@ class Player;
 // What the server tells the others about a team. The name is a guess.
 struct TeamState
 {
-    TeamState() : m_score(0) {}
-
     static void Write(Netlib::Bitstream* message, const TeamState* state);
     static TeamState* Read(Netlib::Bitstream* message);
 

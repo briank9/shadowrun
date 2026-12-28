@@ -42,6 +42,14 @@ struct PlayerRequest
     UserIdentifier m_remoteUser;                                       // +0x08
 };
 
+// Creates an order to add a player of another machine to a LIVE session or remove him.
+// INLINE: 00635af0 ??0PlayerRequest@Netlib@@QAE@ABVUserIdentifier@1@H@Z
+inline PlayerRequest::PlayerRequest(const UserIdentifier& user, int action) : m_localUser(LocalUserIndex::kNobody)
+{
+    m_remoteUser = user;
+    m_action = action;
+}
+
 // The functions of the list that callers contain themselves.
 // INLINE: 00634cb0 ?GetSize@?$List@PAUPlayerRequest@Netlib@@@Netlib@@QBEIXZ
 // INLINE: 00634ce0 ??DIterator@?$List@PAUPlayerRequest@Netlib@@@Netlib@@QBEAAPAUPlayerRequest@2@XZ
@@ -71,13 +79,7 @@ public:
     PlayerQueue();
     ~PlayerQueue();
 
-    // INLINE: 00634c90 ?Start@PlayerQueue@Netlib@@QAEXPAXPAIH@Z
-    void Start(void* session, unsigned* numPlayers, int state)
-    {
-        m_session = session;
-        m_numPlayers = numPlayers;
-        m_state = state;
-    }
+    void Start(void* session, unsigned* numPlayers, int state);        // 0x00634c90
     // INLINE: 00633ac0 ?IsStarted@PlayerQueue@Netlib@@QBEHXZ
     int IsStarted() const { return m_session != 0 || m_state == kLocalOnly; }
     void Add(PlayerRequest* request) { m_requests.Add(request); }
@@ -163,12 +165,12 @@ public:
     void BeginMigrateToServer(const NetworkAddress& host, const KeyPair& session);
 
     void StartReport();
+    bool IsReporting() const { return m_isReporting; }
+    bool TakesReports() const { return m_unknown0C8[2]; }              // a guess
     void ReportScore(const UserIdentifier& user, unsigned team, unsigned score);
     // The exe has this one twice.
-    // INLINE: 00634c70 ?EndReportSoon@GameSession@Netlib@@QAEXXZ
-    void EndReportSoon() { m_endReportSoon = true; }
-    // INLINE: 00634c80 ?EndReportWhenSent@GameSession@Netlib@@QAEXXZ
-    void EndReportWhenSent() { m_endReportSoon = true; }
+    void EndReportSoon();                                              // 0x00634c70
+    void EndReportWhenSent();                                          // 0x00634c80
 
     void SetMaxPlayers(unsigned maxPlayers);
     // INLINE: 00633cf0 ?IsOpen@GameSession@Netlib@@QBEIXZ

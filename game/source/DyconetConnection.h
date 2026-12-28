@@ -8,6 +8,7 @@
 #include "DyconetMessages.h"
 #include "GameSession.h"
 #include "KeyPair.h"
+#include "MatchType.h"
 #include "NetMath.h"
 #include "NetworkManager.h"
 #include "RollingAverage.h"
@@ -96,16 +97,6 @@ struct RecoveryReason
     Value m_value;
 
     static const char* s_texts[];                                      // 0x010f5944
-};
-
-// Who can see the session at LIVE.
-struct MatchType
-{
-    enum { kPublic, kPrivate, kDedicated, kNone };
-
-    MatchType() : m_value(kNone) {}
-
-    int m_value;
 };
 
 // How the wish to leave ends: the values of LeaveResult.
@@ -277,6 +268,8 @@ public:
     // INLINE: 0063c7d0 ?IsBandwidthDynamic@DyconetConnection@Netlib@@QBEHXZ
     int IsBandwidthDynamic() const { return m_bandwidthMode == kBandwidthDynamic; }
     // INLINE: 0063c7e0 ?IsMigrationRequested@DyconetConnection@Netlib@@QBEHXZ
+    // INLINE: 0042c500 ?IsMigrating@DyconetConnection@Netlib@@QBE_NXZ
+    bool IsMigrating() const { return m_migrationState != kNoMigration && m_migrationState != kMigrationRequested; }
     int IsMigrationRequested() const { return m_migrationState == kMigrationRequested; }
     // INLINE: 0063c8d0 ?IsBandwidthControlled@DyconetConnection@Netlib@@QBE_NXZ
     bool IsBandwidthControlled() const { return m_isBandwidthControlled; }
@@ -469,7 +462,7 @@ public:
     DyconetConnectionIndex      m_nextIndex;                           // +0xe34  for the next machine that joins
     BandwidthMode               m_bandwidthMode;                       // +0xe7c
     RecoveryState               m_recoveryState;                       // +0xe80
-    int                         m_unknownE84;                          // +0xe84
+    int                         m_sendRate;                            // +0xe84
     unsigned                    m_fixedBandwidth;                      // +0xe88
     NetTime                     m_recoveryTime;                        // +0xe90  since when the state is what it is
     unsigned                    m_targetBandwidth;                     // +0xe98

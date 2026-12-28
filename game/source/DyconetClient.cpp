@@ -4,6 +4,7 @@
 // The functions are at 0x00659510-0x0065a1a6, 0x0065a470-0x0065a4d9 and 0x0065b7b0-0x0065cc3d in the exe, between those of DyconetHiveState.cpp.
 // Left out: SendTransactions, 0x0065c120.
 #include "DyconetConnection.h"
+#include "DyconetIndexInline.h"
 #include "KeyPairs.h"
 #include "LiveConnection.h"
 #include "NetListCode.h"

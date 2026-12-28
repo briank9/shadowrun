@@ -4,6 +4,7 @@
 // The class names are those of the exe, the name of the file is ours: in the exe this is the first part of the source file of
 // DyconetConnection. The functions are at 0x0063c240-0x006478f1, most of them inline functions of the headers.
 #include "DyconetMessages.h"
+#include "DyconetIndexInline.h"
 #include "ReplicationMessages.h"
 
 namespace Netlib
@@ -426,3 +427,5 @@ void DyconetConnectionTransaction::Serialize(Bitstream& stream)
     }
 }
 }
+// Only this file contains the writing of the number of a machine, see DyconetIndexInline.h.
+// INLINE: 0063f720 ?SerializePacket@DyconetJoinResponseMessage@Netlib@@UAEXAAVPacket@2@@Z

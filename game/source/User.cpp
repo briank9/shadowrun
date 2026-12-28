@@ -2,6 +2,7 @@
 // User.cpp - a player of a session, as all machines know him. The class name is that of the exe, the name of the file is ours.
 // The functions are at 0x0065e210-0x0065e8fd in the exe.
 #include "DyconetConnection.h"
+#include "DyconetIndexInline.h"
 #include "NetListInline.h"
 #include "NetLog.h"
 #include "NetMapCode.h"

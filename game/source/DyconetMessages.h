@@ -2,6 +2,7 @@
 // The class names are those of the exe. "Authority" is the machine that is in charge, the host.
 #pragma once
 
+#include "DyconetIdentifierInline.h"
 #include "NetMessage.h"
 #include "NetTransaction.h"
 #include "NetworkAddress.h"
@@ -340,7 +341,6 @@ public:
     virtual void Handle();                                             // 0x006512a0
     // INLINE: 00646980 ?Release@DyconetJoinResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
-    // INLINE: 0063f720 ?SerializePacket@DyconetJoinResponseMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
         DyconetMessengerMessage::SerializePacket(packet);

@@ -6,35 +6,17 @@
 #include "GameAssert.h"
 #include "GameLog.h"
 #include "GameMemory.h"
+#include "NetworkMessage.h"
 #include "Spew.h"
 
 Adept::Network* g_network;
 
 namespace Adept
 {
-int g_messageUnknown1[kNumMessageTypes];
+int g_messageTimes[kNumMessageTypes];
 const char* g_messageNames[kNumMessageTypes];
-int g_messageUnknown2[kNumMessageTypes];
+MessageHandler g_messageHandlers[kNumMessageTypes];
 int g_messageUnknown3[kNumMessageTypes];
-
-// A message whose type is known. The name is a guess.
-class NetworkMessage : public Netlib::Bitstream
-{
-public:
-    // INLINE: 004cd960 ?GetNumBytes@NetworkMessage@Adept@@QBEIXZ
-    unsigned GetNumBytes() const { return (m_size + 7) / 8; }
-    // INLINE: 004cd970 ?GetData@NetworkMessage@Adept@@QBEPAEAAI@Z
-    unsigned char* GetData(unsigned& numBytes) const
-    {
-        numBytes = (m_size + 7) / 8;
-        return m_data;
-    }
-    // INLINE: 004cd990 ?GetType@NetworkMessage@Adept@@QBEEXZ
-    unsigned char GetType() const { return m_type; }
-
-private:
-    unsigned char m_type;                                              // +0x38
-};
 
 // Clears the tables with 255 kinds of network messages: names (UNKNOWN), counters and marks.
 // FUNCTION: 004cd830 ?StartNetworkLog@Adept@@YAXXZ
@@ -44,9 +26,9 @@ void StartNetworkLog()
     StartNetworkCounters();
     int i;
     for (i = 0; i < kNumMessageTypes; i++)
-        g_messageUnknown1[i] = 0;
+        g_messageTimes[i] = 0;
     for (i = 0; i < kNumMessageTypes; i++)
-        g_messageUnknown2[i] = 0;
+        g_messageHandlers[i] = 0;
     for (i = 0; i < kNumMessageTypes; i++)
         g_messageUnknown3[i] = 1;
     for (i = 0; i < kNumMessageTypes; i++)
@@ -97,8 +79,8 @@ bool Network::Update() { return true; }
 
 // Not made: only passes a message to an assert function that does nothing in this version, and would stop in the debugger if it asked
 // for it.
-// FUNCTION: 004cd940 ?NotifyApp@Network@Adept@@UAEXHHPAXPAVBitstream@Netlib@@H@Z
-void Network::NotifyApp(int unknown1, int type, void* sender, Netlib::Bitstream* message, int unknown2)
+// FUNCTION: 004cd940 ?NotifyApp@Network@Adept@@UAEXHEPAXPAVBitstream@Netlib@@H@Z
+void Network::NotifyApp(int time, unsigned char type, void* sender, Netlib::Bitstream* message, int unknown2)
 {
     if (Assert_Message(L"Depricated"))
         __debugbreak();
@@ -138,17 +120,17 @@ void Network::DisconnectFromGame(const char* reason)
 }
 
 // Writes a line about a message that has arrived to the network log.
-// FUNCTION: 004cdc70 ?LogReceived@Network@Adept@@QAEXPAVNetworkMessage@2@HE@Z
-void Network::LogReceived(NetworkMessage* message, int connection, unsigned char type)
+// FUNCTION: 004cdc70 ?LogReceived@Network@Adept@@QAEXPAVBitstream@Memory@@PAXE@Z
+void Network::LogReceived(Memory::Bitstream* message, void* connection, unsigned char type)
 {
-    WriteSpew(1, g_messageSpew, connection, "%d\t%s\t%d\t0\t?", type, g_messageNames[type], message->GetNumBytes());
+    WriteSpew(1, g_messageSpew, (int)connection, "%d\t%s\t%d\t0\t?", type, g_messageNames[type], message->GetNumBytes());
 }
 
 // Writes a line about a message that was sent to the network log.
-// FUNCTION: 004cdcb0 ?LogSent@Network@Adept@@QAEXPAVNetworkMessage@2@HE@Z
-void Network::LogSent(NetworkMessage* message, int connection, unsigned char unknown)
+// FUNCTION: 004cdcb0 ?LogSent@Network@Adept@@QAEXPAVNetMessage@2@PAXE@Z
+void Network::LogSent(NetMessage* message, void* connection, unsigned char unknown)
 {
     unsigned char type = message->GetType();
-    WriteSpew(1, g_messageSpew, connection, "%d\t%s\t0\t%d\t%d", type, g_messageNames[type], message->GetNumBytes(), unknown);
+    WriteSpew(1, g_messageSpew, (int)connection, "%d\t%s\t0\t%d\t%d", type, g_messageNames[type], message->GetNumBytes(), unknown);
 }
 }

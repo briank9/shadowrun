@@ -1,6 +1,7 @@
 // What the engine wants from the network of the game. The class for a match over the network is PCNetwork::PCNetworkManager.
 #pragma once
 
+namespace Memory { class Bitstream; }
 namespace Netlib { class Bitstream; }
 
 namespace Adept { class Network; }
@@ -8,7 +9,7 @@ extern Adept::Network* g_network;                                      // 0x0127
 
 namespace Adept
 {
-class NetworkMessage;
+class NetMessage;
 
 // Most names of the functions come from what PCNetworkManager does.
 class Network
@@ -29,23 +30,25 @@ public:
     virtual bool Update();
     virtual bool Vf0B();
     virtual void FlushBeforeExit();
-    // The arguments are not understood.
-    virtual void NotifyApp(int unknown1, int type, void* sender, Netlib::Bitstream* message, int unknown2);
+    // The time is that of the application, one bit; the last argument is always 0.
+    virtual void NotifyApp(int time, unsigned char type, void* sender, Netlib::Bitstream* message, int unknown2);
 
     // INLINE: 004ee320 ?Get@Network@Adept@@SAPAV12@XZ
     static Network* Get() { return g_network; }
-    void LogReceived(NetworkMessage* message, int connection, unsigned char type);
-    void LogSent(NetworkMessage* message, int connection, unsigned char unknown);
+    bool IsStarted() const { return m_isStarted; }
+    void LogReceived(Memory::Bitstream* message, void* connection, unsigned char type);
+    void LogSent(NetMessage* message, void* connection, unsigned char unknown);
 
 private:
     bool m_isStarted;                                                  // +0x04
 };
 
-// The names of the messages by their type and what is known about each type.
+// What is known about each type of message: its name, in which times it is taken (one bit for each) and who takes it.
 enum { kNumMessageTypes = 255 };
+typedef void (*MessageHandler)(int type, void* sender, Netlib::Bitstream* message, int unknown);
 extern const char* g_messageNames[kNumMessageTypes];                   // 0x01278038
-extern int g_messageUnknown1[kNumMessageTypes];                        // 0x01277c38
-extern int g_messageUnknown2[kNumMessageTypes];                        // 0x01278438
+extern int g_messageTimes[kNumMessageTypes];                           // 0x01277c38
+extern MessageHandler g_messageHandlers[kNumMessageTypes];             // 0x01278438
 extern int g_messageUnknown3[kNumMessageTypes];                        // 0x01278838
 
 void StartNetworkLog();

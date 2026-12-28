@@ -4,6 +4,7 @@
 // CHECKED ELSEWHERE: 0063cbc0
 // Range in the exe: 0x0065edb0-0x0065f44b. The names are ours.
 #include "DyconetConnection.h"
+#include "DyconetIndexInline.h"
 #include "MessagePipe.h"
 #include "NetListInline.h"
 #include "NetLog.h"

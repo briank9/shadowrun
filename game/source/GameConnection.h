@@ -1,8 +1,222 @@
-// The connection to the other machines of the match that is played now. The name is ours.
+// The connection to the other machines of the match that is played now. The class names are those of the exe, most names of the
+// functions are ours.
 #pragma once
 
+#include "HeapAllocator.h"
+#include <vector>
 #include "DyconetConnection.h"
+#include "DyconetHive.h"
+#include "GameState.h"
+#include "MirroredSession.h"
 #include "NetListInline.h"
 #include "NetSearchListInline.h"
 
-extern Netlib::DyconetConnection g_gameConnection;                     // 0x0193e520
+namespace PCNetwork
+{
+class GameClient;
+class GameClientTransaction;
+class GameUser;
+class GameUserTransaction;
+class GameJoinResponseMessage;
+
+// Two players, one against the other.
+struct UserPair
+{
+    UserPair(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x00683c50
+
+    Netlib::UserIdentifier m_first;                                    // +0x00
+    Netlib::UserIdentifier m_second;                                   // +0x50
+};
+
+// What a player has chosen in a vote.
+struct CastVote
+{
+    Netlib::UserIdentifier m_user;                                     // +0x00
+    int                    m_choice;                                   // +0x50
+};
+
+class GameConnection : public Netlib::DyconetConnection
+{
+public:
+    explicit GameConnection(bool unknown);                             // 0x0068ac00
+    virtual ~GameConnection();                                         // 0x0068ace0
+    virtual void Vf04();                                               // 0x006810a0
+    virtual void Leave(const Netlib::DisconnectReason& reason);        // 0x00682d60
+    virtual void Update();                                             // 0x0068c370
+    // INLINE: 0068acc0 ?GetMaxPlayers@GameConnection@PCNetwork@@UAEIXZ
+    virtual unsigned GetMaxPlayers() { return m_maxPlayers; }
+    // INLINE: 0068acd0 ?Vf08@GameConnection@PCNetwork@@UAE_NXZ
+    virtual bool Vf08() { return m_unknown1151; }
+    virtual unsigned long GetBandwidthNeeds();                         // 0x00681490
+    virtual bool IsValidAuthority(Netlib::DyconetClient* client, int unknown); // 0x00685a70
+    virtual void Initialize(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
+        Netlib::DataPipeFactory* dataPipes, int trunk);                // 0x0068bac0
+    virtual void Shutdown();                                           // 0x00688930
+    virtual Netlib::DyconetClient* CreateClient(const Netlib::DyconetConnectionIdentifier& identifier, const Netlib::DyconetConnectionIndex& index,
+        const Netlib::JoinKind& joinKind, const Netlib::String& name, const Netlib::NetworkTrunkPortAddress& address, bool isAuthority,
+        bool isLocal);                                                 // 0x00682c40
+    virtual void OnClientAdded(Netlib::DyconetClient* client);         // 0x00680e00
+    virtual void OnClientRemoved(Netlib::DyconetClient* client);       // 0x00680f50
+    virtual void Vf10();                                               // 0x00680d00
+    virtual void Vf11();                                               // 0x00682c20
+    virtual void OnUserAdded(Netlib::User* user);                      // 0x00688960
+    virtual void OnUserRemoved(Netlib::User* user);                    // 0x006889b0
+    virtual bool IsBanned(const Netlib::UserIdentifier& user);         // 0x00688a00
+    virtual void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x00681080
+    virtual void ClearDistributedState();                              // 0x00681060
+    virtual void OnAuthorityChanged();                                 // 0x00682d20
+    virtual void Vf1A();                                               // 0x006810d0
+
+    // Who can see the session of the match at LIVE.
+    bool IsPublic() const;                                             // 0x00682cf0
+    bool IsPrivate() const;                                            // 0x00682d00
+    bool IsDedicated() const;                                          // 0x00682d10
+
+    // Players and machines, as objects of the game.
+    bool HasUser(const Netlib::UserIdentifier& user);                  // 0x00680c90
+    GameUser* FindUser(const Netlib::UserIdentifier& user);            // 0x00680ca0
+    bool HasClient(const Netlib::NetworkTrunkPortAddress& address);    // 0x00680d40
+    GameClient* FindClient(const Netlib::NetworkTrunkPortAddress& address); // 0x00680d50
+    bool HasClient(const Netlib::DyconetConnectionIndex& index);       // 0x00680d80
+    GameClient* FindClient(const Netlib::DyconetConnectionIndex& index); // 0x00680d90
+    // Opens a match on this machine.
+    void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
+        Netlib::DataPipeFactory* dataPipes, Netlib::TrunkIndex trunk, Netlib::KeyPair keys); // 0x0068bba0
+
+    // INLINE: 006a0180 ?Apply@GameConnection@PCNetwork@@QAEXAAVGameStateTransaction@2@@Z
+    void Apply(GameStateTransaction& transaction) { m_gameState.OnTransaction(transaction); }
+    // What the machine that shares a change with the others does after it, and whether it does so at all.
+    void OnTransaction(GameUserTransaction& transaction);              // 0x00682800
+    void OnTransaction(GameClientTransaction& transaction);            // 0x00682810
+    void OnTransaction(GameStateTransaction& transaction);             // 0x00682820
+    bool AuthorizeTransaction(GameUserTransaction& transaction);       // 0x006851c0
+    bool AuthorizeTransaction(GameClientTransaction& transaction);     // 0x00682830
+    bool AuthorizeTransaction(GameStateTransaction& transaction);      // 0x00680cf0
+
+    // Changes of the state of the match. The ones that begin with Request ask the authority, the others are for the authority itself.
+    void SetMaxPlayers(unsigned char maxPlayers);                      // 0x0068add0
+    void RequestCountdown(bool isRunning, float delay);                // 0x0068ae20
+    void RequestMoveHost(bool isMoving);                               // 0x0068ae50
+    void RequestVote(float time, const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second, bool unknown); // 0x0068ae70
+    void RequestEndVote();                                             // 0x0068aea0
+    void ClearMap();                                                   // 0x0068aec0
+    void SetNumPlaces(unsigned char numPlaces);                        // 0x0068af50
+    void ClearNextMap();                                               // 0x0068af70
+    void SetRecentMaps(const GameState::MapNumber* maps);              // 0x0068af90
+    void ClearRecentMaps();                                            // 0x0068afb0
+    void RequestMap(ResourceId map, const SharedString& mapFile, const SharedString& referenceFile, GameState::MapNumber number); // 0x0068aff0
+    void SetNextMap(GameState::MapNumber number);                      // 0x0068b030
+    void SetPartyMode(const PartyMode& mode);                          // 0x0068b060
+    void SetServerState(const ServerState& state);                     // 0x0068b080
+    void SetCountdown(bool isRunning, float delay);                    // 0x0068b0a0
+    void SetExtraLives(unsigned long numLives, TeamId team);           // 0x0068b0d0
+    void SetWinner(unsigned long reason, TeamId team);                 // 0x0068b100
+    void SetVictories(unsigned long lineage, unsigned long corp);      // 0x0068b130
+    void SetPhase(unsigned long phase, float start, bool isRoundReset, unsigned long round); // 0x0068b160
+    void SetMatchId(const MatchId& id);                                // 0x0068b190
+    void RequestNumBots(long team, NumBots numBots);                   // 0x0068b1b0
+    void RequestBotSkill(long team, BotSkill skill);                   // 0x0068b1e0
+    void RequestBotRace(long index, unsigned char race);               // 0x0068b210
+
+    // Notes that a player and his party have had a vote against another one.
+    void NoteVote(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x0068c540
+
+    // How many players each of the teams has.
+    void CountUsers(unsigned* numUsers, unsigned numTeams);            // 0x00684cc0
+
+    static GameConnection* Get();
+    unsigned long GetClientBits() const { return m_unknown1148; }
+    unsigned long GetOtherClientBits() const { return m_unknown114C; }
+    GameState& GetGameState() { return m_gameState; }
+
+    void OnJoinResponse(GameJoinResponseMessage* message);             // 0x00680ce0
+
+    // The rounds, for the results at LIVE.
+    void StartRound();                                                 // 0x006810f0
+    void EndRound();                                                   // 0x00681250
+    void ResetRound();                                                 // 0x00681370
+    int IsRoundReported() const;                                       // 0x00681200
+    void ReportScore(Netlib::UserIdentifier user, unsigned team, unsigned score); // 0x00681230
+
+    // The votes to throw out a player. Two players can have only one vote.
+    bool HasVoted(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x00688c20
+    void UpdateVote();                                                 // 0x0068bc90
+
+    std::vector<UserPair, HeapAllocator<UserPair> > m_votePairs;       // +0xf88  pairs of players that had a vote
+    std::vector<CastVote, HeapAllocator<CastVote> > m_votes;           // +0xf98  in the vote that runs
+    std::vector<unsigned __int64, HeapAllocator<unsigned __int64> > m_bannedUsers; // +0xfa8
+    GameState     m_gameState;                                         // +0xfb8
+    GameClient*   m_localGameClient;                                   // +0x1138
+    GameClient*   m_hostGameClient;                                    // +0x113c
+    unsigned char m_maxPlayers;                                        // +0x1140
+    int           m_unknown1144;                                       // +0x1144
+    unsigned long m_unknown1148;                                       // +0x1148  one bit for each machine
+    unsigned long m_unknown114C;                                       // +0x114c
+    bool          m_unknown1150;                                       // +0x1150
+    bool          m_unknown1151;                                       // +0x1151
+    bool          m_isInRound;                                         // +0x1152  a guess
+    MirroredSession m_mirroredSession;                                 // +0x1158
+};
+}
+
+extern PCNetwork::GameConnection g_gameConnection;                     // 0x0193e520
+
+namespace PCNetwork
+{
+inline GameConnection* GameConnection::Get() { return &g_gameConnection; }
+
+// What the machines of a match share, as the changes of the game see it. No object is made as one of these; the names are ours.
+class GameHiveState : public Netlib::DyconetHiveState
+{
+public:
+    void Apply(GameUserTransaction& transaction);                      // 0x0069cab0
+    void Apply(GameClientTransaction& transaction);                    // 0x0069e5a0
+    // INLINE: 006a0190 ?Apply@GameHiveState@PCNetwork@@QAEXAAVGameStateTransaction@2@@Z
+    void Apply(GameStateTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        connection->Apply(transaction);
+    }
+};
+
+class GameHive : public Netlib::DyconetHive
+{
+public:
+    // 0x0069ba50
+    void OnTransaction(GameUserTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        connection->OnTransaction(transaction);
+    }
+    // 0x0069e0d0
+    void OnTransaction(GameClientTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        connection->OnTransaction(transaction);
+    }
+    // 0x0069f100
+    void OnTransaction(GameStateTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        connection->OnTransaction(transaction);
+    }
+    // INLINE: 0069ba80 ?AuthorizeTransaction@GameHive@PCNetwork@@QAE_NAAVGameUserTransaction@2@@Z
+    bool AuthorizeTransaction(GameUserTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        return connection->AuthorizeTransaction(transaction);
+    }
+    // INLINE: 0069e100 ?AuthorizeTransaction@GameHive@PCNetwork@@QAE_NAAVGameClientTransaction@2@@Z
+    bool AuthorizeTransaction(GameClientTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        return connection->AuthorizeTransaction(transaction);
+    }
+    // 0x0069f130
+    bool AuthorizeTransaction(GameStateTransaction& transaction) 
+    {
+        GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
+        return connection->AuthorizeTransaction(transaction);
+    }
+};
+}

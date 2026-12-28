@@ -7,6 +7,7 @@
 // The functions are at 0x0063d030-0x0063d96f, 0x0063eda0, 0x00640c70-0x00642c8f and 0x00647900-0x006491b9 in the exe.
 #include <stdlib.h>
 #include "DyconetConnectionInline.h"
+#include "DyconetIndexInline.h"
 #include "KeyPairs.h"
 #include "NetListCode.h"
 #include "NetSearchListInline.h"
@@ -665,7 +666,7 @@ DyconetConnection::DyconetConnection(bool unknownA90, bool unknownA91) : m_local
     m_hive = 0;
     m_unknownA91 = unknownA91;
     m_bandwidthMode = kBandwidthUnlimited;
-    m_unknownE84 = 30;
+    m_sendRate = 30;
     m_isBandwidthControlled = false;
     m_needsVoiceUpdate = true;
 }

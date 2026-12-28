@@ -41,20 +41,20 @@ void Team::SetState(const TeamState& state) { m_score = state.m_score; }
 // FUNCTION: 0051fc70 ?MakeState@Team@Adept@@QBEPAUTeamState@2@XZ
 TeamState* Team::MakeState() const
 {
-    TeamState* state = new TeamState;
+    TeamState* state = new TeamState();
     state->m_score = m_score;
     return state;
 }
 
 // FUNCTION: 0051fcc0 ?Write@TeamState@Adept@@SAXPAVBitstream@Netlib@@PBU12@@Z
-void TeamState::Write(Netlib::Bitstream* message, const TeamState* state) { message->WriteBits("score", state->m_score, 8); }
+void TeamState::Write(Netlib::Bitstream* message, const TeamState* state) { message->WriteBits(L"score", state->m_score, 8); }
 
 // Reads an 8-bit number from a bit stream into new memory.
 // FUNCTION: 0051fce0 ?Read@TeamState@Adept@@SAPAU12@PAVBitstream@Netlib@@@Z
 TeamState* TeamState::Read(Netlib::Bitstream* message)
 {
-    TeamState* state = new TeamState;
-    message->ReadBits("score", state->m_score, 8);
+    TeamState* state = new TeamState();
+    message->ReadBits(L"score", state->m_score, 8);
     return state;
 }
 

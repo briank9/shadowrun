@@ -132,13 +132,4 @@ public:
     PortNumber      m_port;                                            // +0x44
     IpAddressNumber m_address;                                         // +0x48
 };
-
-// INLINE: 0063cf60 ?Write@Bitstream@Netlib@@QAEXABVDyconetConnectionIdentifier@2@@Z
-inline void Bitstream::Write(const DyconetConnectionIdentifier& identifier) { Write(*static_cast<const Nonce*>(&identifier)); }
-// INLINE: 0063cf80 ?Read@Bitstream@Netlib@@QAEXAAVDyconetConnectionIdentifier@2@@Z
-inline void Bitstream::Read(DyconetConnectionIdentifier& identifier) { Read(*static_cast<Nonce*>(&identifier)); }
-// INLINE: 0063cfa0 ?Write@Bitstream@Netlib@@QAEXABVDyconetConnectionIndex@2@@Z
-inline void Bitstream::Write(const DyconetConnectionIndex& index) { Write(*static_cast<const bintOf<unsigned long, unsigned long, 5>*>(&index)); }
-// INLINE: 0063cfc0 ?Read@Bitstream@Netlib@@QAEXAAVDyconetConnectionIndex@2@@Z
-inline void Bitstream::Read(DyconetConnectionIndex& index) { Read(*static_cast<bintOf<unsigned long, unsigned long, 5>*>(&index)); }
 }
