@@ -1,0 +1,1 @@
+0082d860	100.0	440	193	default	MATCH: improved from 73.3%: real body of SetFromEulerAngles (0x4f11a0) visible as noinline, so cl knows the address of the local matrix does not escape and keeps its last row; plain [][] matrix product instead of the per-element accessors

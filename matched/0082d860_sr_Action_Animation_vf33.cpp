@@ -1,4 +1,10 @@
-// STATUS: 73.3% stack slots and all non-SSE code identical; left: SSE register choice in the matrix product (the original keeps left row 3 x/y in registers across all three columns and row 0 x/y only for columns 0 and 1)
+// STATUS: MATCH
+// FILLER: volatile handle entry in Resolve: the entry is written to the stack and read back
+// DOES: [Animation] Runs the animation action once: without a name it plays every entry of the animation resource on the actor each entry selects, with an optional position and angle offset; otherwise it plays the animation on the chosen actor.
+// The real body of SetFromEulerAngles (0x4f11a0, see its own file) must be visible: cl then knows that nobody keeps the
+// address of the local matrix, so its last row counts as known across the next calls.
+#include <math.h>
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -51,29 +57,57 @@ struct Resource {
 };
 Resource* Resource_LoadAndPublish(const Id&, ErrorLog*);  // 0x49d0f0
 
-struct Vec3 { float x, y, z; };
-struct __declspec(align(16)) Matrix {
-    float m[4][3];
-    float& operator()(int i, int j) { return m[i][j]; }
-    void SetFromEulerAngles(const Vec3&);              // 0x4f11a0
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    float& operator[](int axis) { return (&x)[axis]; }
+    const float& operator[](int axis) const { return (&x)[axis]; }
 };
-__forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right)
+struct __declspec(align(16)) Matrix {
+    Vec3 r[4];
+    Vec3& operator[](int i) { return r[i]; }
+    const Vec3& operator[](int i) const { return r[i]; }
+    Matrix() {}
+    Matrix* SetFromEulerAngles(const Vec3&);              // 0x4f11a0
+};
+// 0x4f11a0
+__declspec(noinline) Matrix* Matrix::SetFromEulerAngles(const Vec3& a)
 {
-    const float& b = left.m[0][1];
-    product.m[0][0] = left.m[0][0] * right.m[0][0] + b * right.m[1][0] + left.m[0][2] * right.m[2][0];
-    product.m[1][0] = left.m[1][0] * right.m[0][0] + left.m[1][1] * right.m[1][0] + left.m[1][2] * right.m[2][0];
-    product.m[2][0] = left.m[2][0] * right.m[0][0] + left.m[2][1] * right.m[1][0] + left.m[2][2] * right.m[2][0];
-    product.m[3][0] = left.m[3][0] * right.m[0][0] + left.m[3][1] * right.m[1][0] + left.m[3][2] * right.m[2][0] + right.m[3][0];
-    product.m[0][1] = left.m[0][0] * right.m[0][1] + b * right.m[1][1] + left.m[0][2] * right.m[2][1];
-    product.m[1][1] = left.m[1][0] * right.m[0][1] + left.m[1][1] * right.m[1][1] + left.m[1][2] * right.m[2][1];
-    product.m[2][1] = left.m[2][0] * right.m[0][1] + left.m[2][1] * right.m[1][1] + left.m[2][2] * right.m[2][1];
-    product.m[3][1] = left.m[3][0] * right.m[0][1] + left.m[3][1] * right.m[1][1] + left.m[3][2] * right.m[2][1] + right.m[3][1];
-    product.m[0][2] = left.m[0][0] * right.m[0][2] + b * right.m[1][2] + left.m[0][2] * right.m[2][2];
-    product.m[1][2] = left.m[1][0] * right.m[0][2] + left.m[1][1] * right.m[1][2] + left.m[1][2] * right.m[2][2];
-    product.m[2][2] = left.m[2][0] * right.m[0][2] + left.m[2][1] * right.m[1][2] + left.m[2][2] * right.m[2][2];
-    product.m[3][2] = left.m[3][0] * right.m[0][2] + left.m[3][1] * right.m[1][2] + left.m[3][2] * right.m[2][2] + right.m[3][2];
+    float* m = &r[0].x;
+    float sx = sinf(a.x);
+    float cx = cosf(a.x);
+    float sy = sinf(a.y);
+    float cy = cosf(a.y);
+    float sz = sinf(a.z);
+    float cz = cosf(a.z);
+    m[6] = sy * cx;
+    m[1] = sz * cx;
+    m[0] = cz * cy + sz * (sy * sx);
+    m[4] = cx * cz;
+    m[3] = cz * (sy * sx) - sz * cy;
+    m[7] = -sx;
+    m[2] = sz * (cy * sx) - cz * sy;
+    m[5] = sz * sy + cz * (cy * sx);
+    m[8] = cy * cx;
+    return this;
 }
-
+__forceinline void Multiply(Matrix& out, const Matrix& a, const Matrix& b)
+{
+    out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+    out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b[3][1];
+    out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
+}
 struct Actor;
 struct ActorRef { unsigned handle; Actor* Get(); };    // 0x4dbf00
 struct Link { char pad[0x10]; ActorRef actor; };
@@ -98,6 +132,7 @@ struct Actor {
 struct __declspec(align(8)) HandleEntry { Actor* obj; unsigned tag; };
 extern HandleEntry g_handleTable[];                       // 0x11e8cf0
 __forceinline Actor* Resolve(HandleEntry* p, const unsigned& h) {
+  // FILLER: volatile entry, see the header
   volatile HandleEntry* q = p;
   Actor* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
@@ -171,9 +206,7 @@ void Action_Animation::vf33()
                             &pos.x, &pos.y, &pos.z, &angles.y, &angles.x, &angles.z) == 6) {
                         Matrix local;
                         local.SetFromEulerAngles(angles);
-                        local(3, 0) = pos.x;
-                        local(3, 1) = pos.y;
-                        local(3, 2) = pos.z;
+                        local[3] = pos;
                         Matrix base = origin.GetTransform(context->actor.ResolveSelf());
                         Matrix product;
                         Multiply(product, local, base);
@@ -199,4 +232,3 @@ void Action_Animation::vf33()
     done = true;
 }
 }
-// DOES: [Animation] Runs the animation action once: without a name it plays every entry of the animation resource on the actor each entry selects, with an optional position and angle offset; otherwise it plays the animation on the chosen actor.

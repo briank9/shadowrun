@@ -1,4 +1,4 @@
-// STATUS: 87.6% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/the double temporaries and x87 rounding temps, SSE2 register roles in the translation times rotation product and in the z term of Scale
+// STATUS: 95.4% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots right. Left: operand order of the sideways vector and the pos additions, and of basis row 0 in the translation times rotation product
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -13,10 +13,12 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
     float LengthSquared() const { return x*x + y*y + z*z; }
     float Length() const { return sqrtf(LengthSquared()); }
     void Scale(float s) { x = s*x; y = s*y; z = s*z; }
-    void Normalize() { Scale(1.0f / Length()); }
+    void Normalize() { float scale = 1.0f / Length(); x *= scale; y *= scale; z *= scale; }
     void WrapToTau();                             // 0x7c0900
     static const Vec3& Forward();                 // 0x53d3b0
     static const Vec3& Left();                    // 0x7c08b0
@@ -25,26 +27,97 @@ struct Vec3 {
 };
 
 struct Mat3x4 {
-    float m[4][3];
-    const float& operator()(int r, int c) const { return m[r][c]; }
-    void SetFromEulerAngles(const Vec3&);          // 0x4f11a0
-    Mat3x4& operator=(const Mat3x4&);             // 0x4ceb80
+    Vec3 r[4];
+    Vec3& operator[](int i) { return r[i]; }
+    const Vec3& operator[](int i) const { return r[i]; }
+    float Get(int i, int j) const { return r[i][j]; }
+    const float& At(int i, int j) const { return r[i][j]; }
+    __declspec(noinline) Mat3x4& SetFromEulerAngles(const Vec3& a) {          // 0x4f11a0
+        float* f = &r[0].x;
+        float sx = sinf(a.x);
+        float cx = cosf(a.x);
+        float sy = sinf(a.y);
+        float cy = cosf(a.y);
+        float sz = sinf(a.z);
+        float cz = cosf(a.z);
+        f[6] = sy * cx;
+        f[1] = sz * cx;
+        f[0] = cz * cy + sz * (sy * sx);
+        f[4] = cx * cz;
+        f[3] = cz * (sy * sx) - sz * cy;
+        f[7] = -sx;
+        f[2] = sz * (cy * sx) - cz * sy;
+        f[5] = sz * sy + cz * (cy * sx);
+        f[8] = cy * cx;
+        return *this;
+    }
+    __declspec(noinline) Mat3x4& operator=(const Mat3x4& o) {                // 0x4ceb80
+        float* f = &r[0].x; const float* g = &o.r[0].x;
+        f[0] = g[0]; f[1] = g[1]; f[2] = g[2]; f[3] = g[3];
+        f[4] = g[4]; f[5] = g[5]; f[6] = g[6]; f[7] = g[7];
+        f[8] = g[8]; f[9] = g[9]; f[10] = g[10]; f[11] = g[11];
+        return *this;
+    }
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
-        m[0][0] = b.m[1][0] * a.m[0][1] + b.m[0][0] * a.m[0][0] + b.m[2][0] * a.m[0][2];
-        m[1][0] = b.m[1][0] * a.m[1][1] + b.m[0][0] * a.m[1][0] + b.m[2][0] * a.m[1][2];
-        m[2][0] = b.m[1][0] * a.m[2][1] + b.m[0][0] * a.m[2][0] + b.m[2][0] * a.m[2][2];
-        m[3][0] = b.m[1][0] * a.m[3][1] + b.m[0][0] * a.m[3][0] + b.m[2][0] * a.m[3][2] + b.m[3][0];
-        m[0][1] = b.m[1][1] * a.m[0][1] + b.m[0][1] * a.m[0][0] + b.m[2][1] * a.m[0][2];
-        m[1][1] = b.m[1][1] * a.m[1][1] + b.m[0][1] * a.m[1][0] + b.m[2][1] * a.m[1][2];
-        m[2][1] = b.m[1][1] * a.m[2][1] + b.m[0][1] * a.m[2][0] + b.m[2][1] * a.m[2][2];
-        m[3][1] = b.m[1][1] * a.m[3][1] + b.m[0][1] * a.m[3][0] + b.m[2][1] * a.m[3][2] + b.m[3][1];
-        m[0][2] = b.m[1][2] * a.m[0][1] + b.m[0][2] * a.m[0][0] + b.m[2][2] * a.m[0][2];
-        m[1][2] = b.m[1][2] * a.m[1][1] + b.m[0][2] * a.m[1][0] + b.m[2][2] * a.m[1][2];
-        m[2][2] = b.m[1][2] * a.m[2][1] + b.m[0][2] * a.m[2][0] + b.m[2][2] * a.m[2][2];
-        m[3][2] = b.m[1][2] * a.m[3][1] + b.m[0][2] * a.m[3][0] + b.m[2][2] * a.m[3][2] + b.m[3][2];
+        r[0][0] = a.Get(0, 0) * b[0][0] + a.Get(0, 1) * b[1][0] + a.Get(0, 2) * b[2][0];
+        r[1][0] = a.Get(1, 0) * b[0][0] + a.Get(1, 1) * b[1][0] + a.Get(1, 2) * b[2][0];
+        r[2][0] = a.Get(2, 0) * b[0][0] + a.Get(2, 1) * b[1][0] + a.Get(2, 2) * b[2][0];
+        r[3][0] = a.Get(3, 0) * b[0][0] + a.Get(3, 1) * b[1][0] + a.Get(3, 2) * b[2][0] + b[3][0];
+        r[0][1] = a.Get(0, 0) * b[0][1] + a.Get(0, 1) * b[1][1] + a.Get(0, 2) * b[2][1];
+        r[1][1] = a.Get(1, 0) * b[0][1] + a.Get(1, 1) * b[1][1] + a.Get(1, 2) * b[2][1];
+        r[2][1] = a.Get(2, 0) * b[0][1] + a.Get(2, 1) * b[1][1] + a.Get(2, 2) * b[2][1];
+        r[3][1] = a.Get(3, 0) * b[0][1] + a.Get(3, 1) * b[1][1] + a.Get(3, 2) * b[2][1] + b[3][1];
+        r[0][2] = a.Get(0, 0) * b[0][2] + a.Get(0, 1) * b[1][2] + a.Get(0, 2) * b[2][2];
+        r[1][2] = a.Get(1, 0) * b[0][2] + a.Get(1, 1) * b[1][2] + a.Get(1, 2) * b[2][2];
+        r[2][2] = a.Get(2, 0) * b[0][2] + a.Get(2, 1) * b[1][2] + a.Get(2, 2) * b[2][2];
+        r[3][2] = a.Get(3, 0) * b[0][2] + a.Get(3, 1) * b[1][2] + a.Get(3, 2) * b[2][2] + b[3][2];
     }
 };
-
+__declspec(align(16)) struct Shift { Vec3 x, y, z, p; Shift() {}
+    explicit Shift(const Vec3& place) : p(place) { float zero = g_zero, one = g_one;
+        x.x = one; x.y = zero; x.z = zero; y.x = zero; y.y = one; y.z = zero; z.x = zero; z.y = zero; z.z = one; }
+    };
+__declspec(align(16)) struct Rot3 {
+    Vec3 r[3];
+    Rot3() {}
+    explicit Rot3(const Vec3& a) { SetFromEulerAngles(a); }
+    const Vec3& operator[](int i) const { return r[i]; }
+    float Get(int i, int j) const { return r[i][j]; }
+    const float& At(int i, int j) const { return r[i][j]; }
+    __declspec(noinline) Rot3& SetFromEulerAngles(const Vec3& a) {          // 0x4f11a0
+        float* f = &r[0].x;
+        float sx = sinf(a.x);
+        float cx = cosf(a.x);
+        float sy = sinf(a.y);
+        float cy = cosf(a.y);
+        float sz = sinf(a.z);
+        float cz = cosf(a.z);
+        f[6] = sy * cx;
+        f[1] = sz * cx;
+        f[0] = cz * cy + sz * (sy * sx);
+        f[4] = cx * cz;
+        f[3] = cz * (sy * sx) - sz * cy;
+        f[7] = -sx;
+        f[2] = sz * (cy * sx) - cz * sy;
+        f[5] = sz * sy + cz * (cy * sx);
+        f[8] = cy * cx;
+        return *this;
+    }
+};
+__forceinline void Product(Mat3x4& out, const Shift& a, const Rot3& b, float o) {
+    out[0][0] = a.x.x * b.r[0].x + a.x.y * b.r[1].x + a.x.z * b.r[2].x;
+    out[1][0] = a.y.x * b.r[0].x + a.y.y * b.r[1].x + a.y.z * b.r[2].x;
+    out[2][0] = a.z.x * b.r[0].x + a.z.y * b.r[1].x + a.z.z * b.r[2].x;
+    out[3][0] = a.p.x * b.r[0].x + a.p.y * b.r[1].x + a.p.z * b.r[2].x + o;
+    out[0][1] = a.x.x * b.r[0].y + a.x.y * b.r[1].y + a.x.z * b.r[2].y;
+    out[1][1] = a.y.x * b.r[0].y + a.y.y * b.r[1].y + a.y.z * b.r[2].y;
+    out[2][1] = a.z.x * b.r[0].y + a.z.y * b.r[1].y + a.z.z * b.r[2].y;
+    out[3][1] = a.p.x * b.r[0].y + a.p.y * b.r[1].y + a.p.z * b.r[2].y + o;
+    out[0][2] = a.x.x * b.r[0].z + a.x.y * b.r[1].z + a.x.z * b.r[2].z;
+    out[1][2] = a.y.x * b.r[0].z + a.y.y * b.r[1].z + a.y.z * b.r[2].z;
+    out[2][2] = a.z.x * b.r[0].z + a.z.y * b.r[1].z + a.z.z * b.r[2].z;
+    out[3][2] = a.p.x * b.r[0].z + a.p.y * b.r[1].z + a.p.z * b.r[2].z + o;
+}
 struct Object {
     char pad0[0x90];
     Mat3x4 pose;
@@ -115,6 +188,8 @@ struct FlyGhost {
 // FUNCTION: 007c1570
 void FlyGhost::vf00(View* view, double elapsed) {
     float dt = (float)elapsed;
+    float axis;
+    float trigger;
     if (!enabled)
         return;
     Object* object = target.Resolve();
@@ -140,9 +215,10 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float sidewaysSpeed = speed * 4.5f;
             float verticalSpeed = speed * 3.0f;
             {
-            float step = 0.0f;
-            step -= forward.Curved() * forwardSpeed * dt;
-            Vec3 direction(transform.m[2][0], 0, transform.m[2][2]);
+            axis = forward.Read();
+            axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
+            float step = 0.0f - axis * forwardSpeed * dt;
+            Vec3 direction(transform[2][0], 0, transform[2][2]);
             float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
                 direction = Vec3::Forward();
@@ -154,10 +230,10 @@ void FlyGhost::vf00(View* view, double elapsed) {
 
             }
             {
-            float axis = sideways.Read();
-            float side = (axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f));
-            float step = 0.0f - side * sidewaysSpeed * dt;
-            Vec3 direction(-transform.m[0][0], 0, -transform.m[0][2]);
+            axis = sideways.Read();
+            axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
+            float step = 0.0f - axis * sidewaysSpeed * dt;
+            Vec3 direction(-transform[0][0], 0, -transform[0][2]);
             float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
                 direction = Vec3::Left();
@@ -169,13 +245,13 @@ void FlyGhost::vf00(View* view, double elapsed) {
 
             }
             {
-            float up = ascend.Read();
+            trigger = ascend.Read();
             float step = 0.0f;
-            if (up > g_epsilon)
-                step += powf(fabsf(up), 3.0f) * verticalSpeed * dt;
-            float down = descend.Read();
-            if (down > g_epsilon)
-                step -= powf(fabsf(down), 3.0f) * verticalSpeed * dt;
+            if (trigger > g_epsilon)
+                step += powf(fabsf(trigger), 3.0f) * verticalSpeed * dt;
+            trigger = descend.Read();
+            if (trigger > g_epsilon)
+                step -= powf(fabsf(trigger), 3.0f) * verticalSpeed * dt;
             Vec3 direction = Vec3::Up();
             direction.Scale(step);
             pos += direction;
@@ -183,8 +259,8 @@ void FlyGhost::vf00(View* view, double elapsed) {
             }
             Vec3 delta = Vec3::Zero();
             delta.y = yaw.Read() * 3.1415926292538643 * dt;
-            float pitchAxis = pitch.Read();
-            delta.x = sensitivity * 100.0 * 0.01745329238474369 * pitchAxis * dt;
+            axis = pitch.Read();
+            delta.x = sensitivity * 100.0 * 0.01745329238474369 * axis * dt;
             angles.y = delta.y + angles.y;
             angles.x += delta.x;
             angles.z = delta.z;
@@ -201,15 +277,15 @@ void FlyGhost::vf00(View* view, double elapsed) {
                 zoom += rate * dt * speed;
             pos.z = -distance * zoom;
 
-            float turn = sideways.Read();
-            turn = turn < 0 ? -powf(fabsf(turn), 3.0f) : powf(fabsf(turn), 3.0f);
-            if (fabsf(turn) <= g_epsilon)
-                turn = yaw.Read();
-            angles.y -= turn * 0.8726646192371845 * dt * speed;
+            axis = sideways.Read();
+            axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
+            if (fabsf(axis) <= g_epsilon)
+                axis = yaw.Read();
+            angles.y -= axis * 0.8726646192371845 * dt * speed;
             angles.WrapToTau();
-            float tilt = pitch.Read();
-            tilt = tilt < 0 ? -powf(fabsf(tilt), 3.0f) : powf(fabsf(tilt), 3.0f);
-            angles.x -= tilt * 0.8726646192371845 * dt * speed;
+            axis = pitch.Read();
+            axis = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
+            angles.x -= axis * 0.8726646192371845 * dt * speed;
             const float limit = 1.483529806137085f;
             float value = angles.x;
             if (value < -limit) value = -limit;
@@ -217,8 +293,8 @@ void FlyGhost::vf00(View* view, double elapsed) {
             angles.x = value;
             angles.WrapToTau();
             float lift = (float)(size * 2.0 / 5.0) * zoom;
-            float input = ascend.Read() - descend.Read();
-            offset += lift * input * dt * speed;
+            axis = ascend.Read() - descend.Read();
+            offset += lift * axis * dt * speed;
         }
     }
     if (resume) {
@@ -228,31 +304,17 @@ void FlyGhost::vf00(View* view, double elapsed) {
     if (orbit && object) {
         // Compose the camera translation and rotation, then apply the target pose.
         __declspec(align(16)) Mat3x4 local;
-        __declspec(align(16)) Mat3x4 basis;
         float origin = g_zero;
-        basis.SetFromEulerAngles(angles);
-        float px = pos.x, py = pos.y, pz = pos.z;
-        float one = g_one;
-        float zero = g_zero;
-        local.m[0][0] = one * basis(0,0) + zero * basis(1,0) + zero * basis(2,0);
-        local.m[1][0] = zero * basis(0,0) + one * basis(1,0) + zero * basis(2,0);
-        local.m[2][0] = zero * basis(0,0) + zero * basis(1,0) + one * basis(2,0);
-        local.m[3][0] = px * basis(0,0) + py * basis(1,0) + pz * basis(2,0) + origin;
-        local.m[0][1] = one * basis(0,1) + zero * basis(1,1) + zero * basis(2,1);
-        local.m[1][1] = zero * basis(0,1) + one * basis(1,1) + zero * basis(2,1);
-        local.m[2][1] = zero * basis(0,1) + zero * basis(1,1) + one * basis(2,1);
-        local.m[3][1] = px * basis(0,1) + py * basis(1,1) + pz * basis(2,1) + origin;
-        local.m[0][2] = one * basis(0,2) + zero * basis(1,2) + zero * basis(2,2);
-        local.m[1][2] = zero * basis(0,2) + one * basis(1,2) + zero * basis(2,2);
-        local.m[2][2] = zero * basis(0,2) + zero * basis(1,2) + one * basis(2,2);
-        local.m[3][2] = px * basis(0,2) + py * basis(1,2) + pz * basis(2,2) + origin;
+        Rot3 rotation(angles);
+        Product(local, Shift(pos), rotation, origin);
+        __declspec(align(16)) Mat3x4 basis;
         basis = object->pose;
-        basis.m[3][1] = offset + basis.m[3][1];
+        basis[3][1] = offset + basis[3][1];
         transform.Multiply(local, basis);
     } else {
-        transform.m[3][0] = pos.x;
-        transform.m[3][1] = pos.y;
-        transform.m[3][2] = pos.z;
+        transform[3][0] = pos.x;
+        transform[3][1] = pos.y;
+        transform[3][2] = pos.z;
         transform.SetFromEulerAngles(angles);
     }
     SetViewTransform(view, &transform);
