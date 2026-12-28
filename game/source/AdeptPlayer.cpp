@@ -65,7 +65,7 @@ void Player::RegisterClass()
 Player::~Player()
 {
     if (m_ai.LookUp())
-        m_ai.Get()->RegisterWithWorld();
+        m_ai.Get()->ReleaseLater();
 }
 
 // FUNCTION: 0050ec00 ?HasCharacter@Player@Adept@@UAE_NXZ

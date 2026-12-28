@@ -732,7 +732,7 @@ Entity::~Entity()
     m_children.ReleaseAll();
     gaia::AI* ai = (gaia::AI*)m_ai.LookUp();
     if (ai)
-        ai->RegisterWithWorld();
+        ai->ReleaseLater();
     RootJointElement* element = m_element.LookUp();
     if (element)
         element->Release();
@@ -881,7 +881,7 @@ void Entity::Condemn()
         m_flags |= kIsRemoved;
         AIInterface* ai = m_ai.Get();
         if (ai)
-            ai->RegisterWithWorld();
+            ai->ReleaseLater();
     }
 }
 

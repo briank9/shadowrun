@@ -545,7 +545,7 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
         if (gameType->Vf94())
         {
             float value = gameType->Vf95();
-            character->SetHasTimedEffect(true);
+            character->SetProtected(true);
             character->SetTimedEffectTime(value);
         }
         if (gameType->IsMaster())
@@ -555,7 +555,7 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
             for (int i = 0; i < 4; ++i)
             {
                 int number = i;
-                Adept::Player* player = g_entityManager->FindLocalPlayer(number);
+                Adept::Player* player = g_entityManager->GetLocalPlayerByCall(number);
                 if (player && player->IsHuman())
                     g_gameType->CanRespawn(0);
             }
@@ -1718,7 +1718,16 @@ void srPlayer::UseSavedEquipment()
     m_items[0] = m_items[1];
 }
 
+// Only the characters call these two.
+// FUNCTION: 007acb50 ?SetUnknown180@srPlayer@sr@@QAEXPBVPlayerIdentifier@Adept@@@Z
+void srPlayer::SetUnknown180(const Adept::PlayerIdentifier* player) { m_unknown180.SetNumber(player); }
+
+// FUNCTION: 007d22a0 ?SetUnknown130@srPlayer@sr@@QAEXPBVPlayerIdentifier@Adept@@@Z
+void srPlayer::SetUnknown130(const Adept::PlayerIdentifier* player) { m_unknown130.SetNumber(player); }
+
 // Starts a note about a character that came into the world.
+
+// Called when a character comes into the match: begins to keep account of it, unless it is his own.
 // FUNCTION: 007866d0 ?OnCharacterAdded@srPlayer@sr@@UAEXPBVBiped@2@@Z
 void srPlayer::OnCharacterAdded(const Biped* character)
 {

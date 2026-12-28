@@ -5,6 +5,7 @@
 
 namespace sr
 {
+class BipedGlue;
 class Object;
 
 // The game registers it under the name sr::Object::Model.
@@ -35,6 +36,7 @@ public:
 
 protected:
     friend class Biped;
+    friend class BipedGlue;
     friend class Object;
 
     bool m_unknown88;                                                  // +0x88

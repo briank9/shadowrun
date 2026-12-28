@@ -7,16 +7,18 @@
 #include "Motion.h"
 #include "ObfuscatedValue.h"
 #include "ResourceId.h"
+#include "SrDamageEvent.h"
 #include "SrObject.h"
 #include <list>
 #include <vector>
 
 class hkCdBody;
-namespace Elemental { class Light; }
+namespace Elemental { class Element; class Light; class ParameterScope; class Snapshot; }
 
 namespace sr
 {
 class BipedGlue;
+class ClimbableContact;
 class BipedModel;
 class Magic;
 class Projectile;
@@ -37,7 +39,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x007b91c0
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x007b5850
     virtual int  Vf09();                                               // 0x007acf70  a part of the player
-    virtual void Release();                                            // 0x007b3a70
+    virtual void Update(int unknown, int model);                       // 0x007b3a70  the second one is a BipedModel*
     virtual void Delete();                                             // 0x007a9640
     virtual void Condemn();                                            // 0x007bab40
     virtual bool Vf17(int action, int unknown2);                       // 0x007ab560
@@ -98,6 +100,7 @@ public:
     virtual float GetFullEssence();                                    // 0x007d4280
     virtual void SetOwnerFromMagic(Biped* owner, Magic* magic);        // 0x007d49e0
     virtual void OnHealthChange(HitData* hit, float change);           // 0x007b07c0
+    // Tells the player and his magic who has hit the character in the last seconds.
     virtual void Vf8A();                                               // 0x007b0690
 
     // The first one here.
@@ -151,11 +154,12 @@ public:
     virtual int  VfB8();                                               // 0x007bc7c0
     virtual int  VfB9();                                               // 0x007bc800
     virtual void SetVitality(float essence);                           // 0x007d3900
-    virtual void PlayHitReaction();                                    // 0x007ae6e0
+    virtual void PlayHitReaction(const Vec3& impulse, const BipedModel* model);   // 0x007ae6e0
     virtual double VfBC();                                             // 0x007bc6d0
     virtual float GetEyeHeight();                                      // 0x007af570
     virtual float GetStandingEyeHeight();                              // 0x007af510
-    virtual void VfBF();                                               // 0x007bb1e0
+    // The player who did it, his character and the kind of the hit, see HitData.
+    virtual void NoteHealthChange(float change, const Adept::PlayerIdentifier* player, Biped* attacker, int kind);   // 0x007bb1e0
 
     // Moving and jumping.
     bool IsJumping();                                                  // 0x007a94f0  has just left the ground, or is about to
@@ -164,7 +168,7 @@ public:
     void SetUnknown989();                                              // 0x007a9570
     double GetUnknown990Part();                                        // 0x007a9580  which part of a time has passed
     void NoteBinding();                                                // 0x007a9600
-    int  IsUnknown984Full();                                           // 0x007aab70
+    int  IsSmoke();                                                    // 0x007aab70
     int  IsUnknownCCC();                                               // 0x007aabb0
     int  IsUnknownCD0();                                               // 0x007aabd0
     bool IsUnknownCD0AtStart();                                        // 0x007aae00
@@ -234,12 +238,23 @@ public:
     void ReleaseAllTech();                                             // 0x007d6110  the name is a guess
     void SetGliding(BipedModel* model, bool isGliding);                // 0x007d9270
     bool IsGrappling();                                                // 0x007d88a0
-    void SetUnknown984IfHere(float value);                             // 0x007d0d10
-    void SetUnknown984(float value);                                   // 0x007d0d30
+    void SetSmokeAmountIfHere(float value);                             // 0x007d0d10
+    void SetSmokeAmount(float value);                                   // 0x007d0d30
     void UpdateSmokeTransparency(BipedModel* model);                   // 0x007d13a0
     void AddPull(Vec3 pull, float time, bool unknown);                 // 0x007d14a0
     void UpdateEssenceSound(BipedModel* model);                        // 0x007d1660
     void StartSparks();                                                // 0x007d30f0
+    bool PickSparkJoint(BipedModel* model, Adept::JointElement** joint, int* index, Vec3* position);   // 0x007d22d0
+    void SparkBetweenJoints(BipedModel* model, bool unused);           // 0x007d2500
+    void SparkToSurroundings(BipedModel* model, bool isDown);          // 0x007d2750
+    void UpdateSparks(BipedModel* model, float time);                  // 0x007d3160
+    void UpdateSparkLight();                                           // 0x007d3390
+    void UpdateAbilities(BipedModel* model);                           // 0x007d5a60
+    void UpdateCarriedItems(const Adept::EntityStep* step);            // 0x00944970
+    void FinishAnimationFrame(const Adept::EntityStep* step);          // 0x00968530
+    void UpdateFootPlacement(BipedModel* model);                       // 0x009685c0
+    void PlaceBothArms();                                              // 0x0096e450
+
     bool GetUnknown344OfWeapon();                                      // 0x007d35f0
     void UpdateHardeningOverTime(float time);                          // 0x007d3de0
     void UpdateHardeningPhysics(BipedModel* model);                    // 0x007d4050
@@ -253,7 +268,7 @@ public:
     void StartRecording(const float& time);                            // 0x007b50d0
     void ResetMagicValues();                                           // 0x007d4df0
     const Vec4& GetCarriedItemsColor();                                // 0x00940d30  of the first weapon that he has
-    bool IsSmoke();                                                    // 0x009403a0  the name is a guess
+    bool IsCarryingArtifact();                                         // 0x009403a0  or another big object that he holds
     void UpdateStateSlot();                                            // 0x009429c0
 
     // 0 when he does not have it. The exe has each of these twice, see LookupMap.
@@ -323,9 +338,9 @@ public:
     bool IsOnGround() const { return m_isOnGround; }
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
     int GetViewMode() const { return m_viewMode; }
-    float GetUnknown984() const { return m_unknown984; }
-    // INLINE: 00797810 ?IsStriking@Biped@sr@@QBE_NXZ
-    bool IsStriking() const { return m_unknown984 > 0.05f; }
+    float GetSmokeAmount() const { return m_smokeAmount; }
+    // INLINE: 00797810 ?IsPartlySmoke@Biped@sr@@QBE_NXZ
+    bool IsPartlySmoke() const { return m_smokeAmount > 0.05f; }
     // INLINE: 0087c740 ?SetUnknown478@Biped@sr@@QAEXM@Z
     void SetUnknown478(float value) { m_unknown478 = value; }
     // INLINE: 0087c760 ?SetFailedMagic@Biped@sr@@QAEXH@Z
@@ -342,12 +357,14 @@ public:
     static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model);         // 0x007aced0
 
     // Projectiles that it can pick up or holds.
+    bool TryTake(BipedModel* model, Object* object);                   // 0x00944f80  a thing within his reach
     void ForgetProjectile(const BipedModel* model, const Object* projectile);         // 0x00943850  or a weapon
     // The place from where it throws, turned to where it looks.
     void GetThrowTransform(Matrix4x3& transform);                      // 0x007af4c0
     Vec3 GetThrowPosition();                                           // 0x009438d0
 
     // How the players see it: see ViewMode.
+    void FinishReloadStep();                                           // 0x00940110
     bool IsSeenInside() const;                                         // 0x007a96f0  kInside or kInsideOther
     const SharedWString* GetPlayerName() const;                        // 0x007a9710
     bool IsHumanPlayer();                                              // 0x007ade20
@@ -357,6 +374,12 @@ public:
     // Where the eyes are.
     void GetEyePosition(Vec3& place);                                  // 0x007ab420
     void GetBodyCapsule(const BipedModel* model, Vec3* first, Vec3* second, float* radius);   // 0x007aec50
+    void GetMoveSpeeds(float& speed, float& unknown1, float& unknown2, float& right, float& ahead, int unknown);   // 0x007b1a30
+    void UpdateClimbing(const Vec3& view, const Vec3& wanted);         // 0x007b2e90
+    bool TryStandAt(BipedGlue* glue, const Vec3& place, int* numTries, bool isTestOnly);   // 0x007ad350
+    bool FindFreePlace(BipedModel* model, BipedGlue* glue, const Vec3& to, bool isMoved);   // 0x007d3530
+    bool FindFreePlaceOnWay(BipedModel* model, BipedGlue* glue, const Vec3& from, const Vec3& to);   // 0x007d7db0
+    bool IsTechOn(int tech);                                           // 0x007d8d20
     bool CanUseTech(int tech);                                         // 0x007d8ca0  the name is a guess
 
     // Weapons.
@@ -372,6 +395,8 @@ public:
     int  FindWeapon(const Weapon* weapon);                             // 0x009405c0  its slot, -1: none
     bool IsSmartlinkUsable();                                          // 0x00940b20
     float GetZoomFactor(int zoom);                                     // 0x00940b80
+    void EndZoom();                                                    // 0x0093f770
+
     // Which animation of a hit to use for a blow from there.
     void ChooseHitAnimation(Biped* from, bool unknown, int* kind, float* weight, unsigned* material);         // 0x00941ed0
     // Whom and what a strike with the weapon in hand would hit now. The two maps keep out what it has hit before.
@@ -398,6 +423,15 @@ public:
     bool IsUnknown9CA(const ObjectModel* model);                       // 0x007ab1b0  a flag of the model
     void ClearPlayer(srPlayer* player);                                // 0x007adf40
     void ClearDamageHistory();                                         // 0x007b3aa0
+    float SumUnknownBA8();                                             // 0x007aeaa0
+    void NoteUnknownBA8(const float& value);                           // 0x007bbf50  nothing calls it
+    void ForgetUnknownBA8(const float& age);                           // 0x007b69a0  what is older
+    // Lets magic and tech change how one of his parts is drawn. Returns whether one of them does; see srBipedElement.
+    char ChangeDrawing(Elemental::Snapshot* snapshot, Elemental::Element* element, Elemental::ParameterScope* scope,
+                       Elemental::ParameterScope** replacement, int* unknown);   // 0x007d69d0
+    // For the shaders: sparks, how dark he is after his death, and what he looks like as smoke.
+    bool AddDrawParameters(Elemental::Snapshot* snapshot, Elemental::Element* element, Elemental::ParameterScope* scope);   // 0x007d6690
+
     // INLINE: 008eb120 ?GetNumHits@Biped@sr@@QBEHXZ
     int GetNumHits() const { return m_numHits; }
     // Counts one more hit.
@@ -423,14 +457,32 @@ public:
     bool IsUnknown989() const { return m_unknown989; }
     void SetAreaIndex(int index) { m_areaIndex = index; }
     int  GetAreaIndex() const { return m_areaIndex; }
-    bool HasTimedEffect() const { return m_hasTimedEffect; }
-    void SetHasTimedEffect(bool value) { m_hasTimedEffect = value; }
+    bool IsProtected() const { return m_isProtected; }
+    void SetProtected(bool value) { m_isProtected = value; }
     void SetTimedEffectTime(float time) { m_timedEffectTime = time; }
     Vec3 GetAimDirection() const { return m_aimDirection; }
     void SetNextViewMode(int mode) { m_nextViewMode = mode; }
 
 private:
     friend class Weapon;
+    void ClimbAt(const ClimbableContact* contact);
+    bool BeginsToClimb(float wanted, float view) const;
+
+    friend class BipedGlue;
+    friend class ReloadComboHolder;
+    friend class MeleeComboHolder;
+
+    // GetMagic for the places where the exe has its code in place.
+    Magic* LookUpMagic(int magic)
+    {
+        MagicMap::Result found = m_magic.Find(magic);
+        if (!found.IsAtEnd())
+            return found.GetValue().Get();
+        return 0;
+    }
+    // Whom to blame for damage that comes a while after the hit; the exe has it in place. The name is ours.
+    void FindRecentAttacker(Adept::PlayerIdentifier& player, srPlayer* own, double duration) const;
+
 
     // The callbacks of the animations, one for each model that takes part. The names of all but the first are guesses.
     template <int kNumber>
@@ -459,10 +511,29 @@ private:
         float m_delay;                                                 // +0x10  until it comes back
     };
     typedef std::list<EssenceHold*, HeapAllocator<EssenceHold*> > EssenceHolds;
+    typedef std::list<DamageEvent, HeapAllocator<DamageEvent> > DamageEvents;
+    // A value and when it was noted.
+    struct TimedValue
+    {
+        TimedValue& operator=(const TimedValue& other)
+        {
+            m_time = other.m_time;
+            m_value = other.m_value;
+            return *this;
+        }
+
+        double m_time;                                                 // +0x00
+        float  m_value;                                                // +0x08
+    };
+    typedef std::vector<TimedValue, HeapAllocator<TimedValue> > TimedValues;
     // How fast he can turn while he moves in one way or the other. Both names are ours.
     struct TurnFactor : public Node
     {
-        char  m_unknown0C[0x40];
+        char  m_unknown0C[0x30];
+        float m_speed;                                                 // +0x3c
+        float m_unknown40;                                             // +0x40
+        float m_unknown44;                                             // +0x44
+        char  m_unknown48[4];                                          // +0x48
         float m_up;                                                    // +0x4c
         float m_side;                                                  // +0x50
     };
@@ -494,7 +565,9 @@ private:
     Angles                 m_unknown3B8;                               // +0x3b8  where he throws
     Angles                 m_unknown3C4;                               // +0x3c4
     Angles                 m_unknown3D0;                               // +0x3d0
-    int                    m_unknown3DC[0x27];                         // +0x3dc
+    int                    m_unknown3DC[0x10];                         // +0x3dc
+    float                  m_unknown41C;                               // +0x41c  the speed once more
+    int                    m_unknown420[0x16];                         // +0x420
     float                  m_unknown478;                               // +0x478  set when a magic is cast
     int                    m_unknown47C[6];                            // +0x47c
     int                    m_motionVariant;                            // +0x494
@@ -506,7 +579,14 @@ private:
     unsigned               m_unknown510[2];                            // +0x510
     int                    m_unknown518[0x3a];                         // +0x518
     Array<int>             m_unknown600;                               // +0x600
-    int                    m_unknown608[6];                            // +0x608
+    int                    m_unknown608[3];                            // +0x608
+    // For the animations of a chain of strikes: of the overlay of the character and of his whole body.
+    bool                   m_isOverlayStrikeAsked;                     // +0x614  the next strike shall follow
+    bool                   m_mayAskOverlayStrike;                      // +0x615  the player may ask for the next strike now
+    bool                   m_isBodyStrikeAsked;                        // +0x616
+    bool                   m_mayAskBodyStrike;                         // +0x617
+    int                    m_overlayStrike;                            // +0x618  which strike of the chain is on
+    int                    m_bodyStrike;                               // +0x61c
     ObjectHandle<Adept::Site> m_unknown620[2];                         // +0x620
     int                    m_unknown628[0x3a];                         // +0x628
     Vec3                   m_direction;                                // +0x710  where it looks
@@ -527,7 +607,9 @@ private:
     int                    m_unknown7F8;                               // +0x7f8
     // Its weapon as the player sees it.
     Array<ObjectHandle<WeaponAnimStateEngine> > m_insideWeaponAnimations;   // +0x7fc
-    int                    m_unknown804[3];                            // +0x804
+    int                    m_unknown804;                               // +0x804
+    int                    m_zoom;                                     // +0x808  a guess
+    int                    m_unknown80C;                               // +0x80c
     bool                   m_unknown810;                               // +0x810
     float                  m_unknown814;                               // +0x814
     float                  m_unknown818;                               // +0x818
@@ -541,7 +623,7 @@ private:
     ObjectHandle<Weapon>   m_weapons[4];                               // +0x838
     int                    m_unknown848[5];                            // +0x848
     int                    m_unknown85C[3];                            // +0x85c  a std::list
-    int                    m_unknown868;                               // +0x868
+    float                  m_unknown868;                               // +0x868
     Array<int>             m_unknown86C;                               // +0x86c
     int                    m_unknown874;                               // +0x874
     int                    m_unknown878;                               // +0x878
@@ -575,7 +657,7 @@ private:
     Vec3                   m_unknown90C;                               // +0x90c
     bool                   m_unknown918;                               // +0x918
     float                  m_unknown91C;                               // +0x91c
-    unsigned               m_unknown920;                               // +0x920
+    ObjectHandle<Elemental::Light> m_unknown920;                       // +0x920  the light of the sparks
     bool                   m_unknown924;                               // +0x924
     Obfuscated<float>      m_essence;                                  // +0x928
     Obfuscated<int>        m_unknown940;                               // +0x940
@@ -583,14 +665,15 @@ private:
     float                  m_essenceDelay;                             // +0x970  until the essence comes back again
     EssenceHolds           m_essenceHolds;                             // +0x974
     float                  m_unknown980;                               // +0x980  the last share of the essence, for the sound
-    float                  m_unknown984;                               // +0x984
+    float                  m_smokeAmount;                              // +0x984  0 to 1: how far the character has turned to smoke
     bool                   m_unknown988;                               // +0x988
     bool                   m_unknown989;                               // +0x989
     bool                   m_unknown98A;                               // +0x98a
     bool                   m_unknown98B;                               // +0x98b
     double                 m_unknown990;                               // +0x990
     float                  m_unknown998;                               // +0x998
-    int                    m_unknown99C[3];                            // +0x99c
+    bool                   m_isOutside;                                // +0x99c  of all areas of the level
+    double                 m_outsideTime;                              // +0x9a0  since when
     SharedWString          m_playerName;                               // +0x9a8
     unsigned               m_usedControls;                             // +0x9ac  one bit for each
     double                 m_controlTimes[17];                         // +0x9b0  when each one was used last
@@ -601,8 +684,8 @@ private:
     double                 m_unknownB90;                               // +0xb90
     double                 m_unknownB98;                               // +0xb98
     double                 m_unknownBA0;                               // +0xba0
-    int                    m_unknownBA8[4];                            // +0xba8  a std::vector
-    bool                   m_hasTimedEffect;                           // +0xbb8  it burns, perhaps
+    TimedValues            m_unknownBA8;                               // +0xba8  what happened lately
+    bool                   m_isProtected;                              // +0xbb8  nothing hurts him for a while after he has come to life
     float                  m_timedEffectTime;                             // +0xbbc
     int                    m_numHits;                                  // +0xbc0  hits of the kind Damage::kKindShared
     PixelStorm::EffectReference m_timedEffect;                          // +0xbc4
@@ -617,9 +700,10 @@ private:
     float                  m_unknownC14;                               // +0xc14
     float                  m_unknownC18;                               // +0xc18
     float                  m_unknownC1C;                               // +0xc1c
-    int                    m_unknownC20[0xc];                          // +0xc20
+    int                    m_unknownC20[9];                            // +0xc20
+    Vec3                   m_lastPosition;                             // +0xc44
     Vec3                   m_unknownC50;                               // +0xc50
-    int                    m_unknownC5C;                               // +0xc5c
+    float                  m_unknownC5C;                               // +0xc5c  how fast he moves over the ground
     Vec3                   m_unknownC60;                               // +0xc60
     Motion                 m_unknownC6C;                               // +0xc6c
     Motion                 m_unknownC84;                               // +0xc84
@@ -660,11 +744,11 @@ private:
     bool                   m_unknownD38;                               // +0xd38
     int                    m_unknownD3C[5];                            // +0xd3c  the last places, for a mean value
     MaterialId             m_groundMaterial;                           // +0xd50  of what it stands on; the name is a guess
-    int                    m_unknownD54;                               // +0xd54
+    MaterialId             m_climbMaterial;                            // +0xd54  of the place where he climbs, as the next two
     Vec3                   m_unknownD58;                               // +0xd58
     Vec3                   m_unknownD64;                               // +0xd64
-    Vec3                   m_unknownD70;                               // +0xd70
-    Vec3                   m_unknownD7C;                               // +0xd7c
+    Vec3                   m_climbNormal;                              // +0xd70
+    Vec3                   m_climbVelocity;                            // +0xd7c
     float                  m_unknownD88;                               // +0xd88
     float                  m_unknownD8C;                               // +0xd8c
     Array<BipedStep>       m_unknownD90;                               // +0xd90  the places that were recorded
@@ -691,12 +775,14 @@ private:
     ObjectHandle<Adept::Site> m_marker;                                 // +0xe70
     ObjectHandle<Adept::Site> m_bodyPoint;                               // +0xe74
     ObjectHandle<Elemental::Light> m_flashlight;                       // +0xe78
-    int                    m_unknownE7C[3];                            // +0xe7c  a std::list
-    int                    m_unknownE88[2];                            // +0xe88
-    int                    m_unknownE90[0x14];                         // +0xe90  a player number
-    int                    m_unknownEE0[0x14];                         // +0xee0  another one
-    int                    m_unknownF30[4];                            // +0xf30
-    int                    m_unknownF40[0x14];                         // +0xf40  a third one
+    DamageEvents           m_damageEvents;                             // +0xe7c  what his health has lost, the oldest first
+    float                  m_lostHealth;                               // +0xe88
+    Adept::PlayerIdentifier m_recentAttacker;                          // +0xe90  not set when the last hit is a while ago
+    Adept::PlayerIdentifier m_lastAttacker;                            // +0xee0
+    double                 m_lastHitTime;                              // +0xf30
+    int                    m_lastHitKind;                              // +0xf38  see HitData
+    short                  m_lastAttackerIndex;                        // +0xf3c  of the handle of his character, -1: none
+    Adept::PlayerIdentifier m_unknownF40;                              // +0xf40  of the player who is to blame for a fall, perhaps
     ObjectHandle<srPlayer> m_player;                                   // +0xf90
     int                    m_unknownF94;                               // +0xf94
     int                    m_viewMode;                                 // +0xf98

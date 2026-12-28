@@ -20,7 +20,7 @@ public:
         return block;
     }
 
-    virtual void OnCollidableAdded(void* event);                       // 0x00984f40
-    virtual void OnCollidableRemoved(void* event);                     // 0x00984f90
+    virtual void OnOverlapAdded(hkPhantomOverlapEvent& event);          // 0x00984f40
+    virtual void OnOverlapRemoved(hkPhantomOverlapEvent& event);        // 0x00984f90
 };
 }

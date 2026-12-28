@@ -89,6 +89,8 @@ private:
     // that brings them there within the given time.
     void MoveBodies(const Matrix4x3& root, bool withSpeed, float time);
 
+protected:
+
     bool                         m_isPartOfPhysics;                    // +0x20  the bodies are in the world of Havok and not only there for rays; the name is a guess
     KeyedList<hkRigidBody*, int> m_bodies;                             // +0x24  the key is the number of the bone
     bool                         m_unknown3C;                          // +0x3c

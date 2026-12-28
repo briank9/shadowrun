@@ -13,6 +13,12 @@
 
 namespace Havok { class World; }
 
+namespace Elemental
+{
+class Element;
+class ParameterScope;
+class Snapshot;
+}
 namespace sr
 {
 class Biped;
@@ -157,8 +163,10 @@ public:
     virtual void StartCastFromNetwork();
     virtual void TakeRunningCostFromNetwork();
     virtual void FinishFromNetwork(bool isCostReturned);
-    // INLINE: 008670c0 ?Vf3C@Magic@sr@@UAE_NHHHHH@Z
-    virtual bool Vf3C(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5) { return false; }
+    // Replaces the group of values with which a part of the owner is drawn, and the number that chooses the shaders.
+    // INLINE: 008670c0 ?ChangeDrawing@Magic@sr@@UAE_NPAVSnapshot@Elemental@@PAVElement@4@PAVParameterScope@4@PAPAV64@PAH@Z
+    virtual bool ChangeDrawing(Elemental::Snapshot* snapshot, Elemental::Element* element, Elemental::ParameterScope* scope,
+                               Elemental::ParameterScope** replacement, int* number) { return false; }
 
     void SetOwner(Biped* owner);
     const ObjectHandle<Biped>& GetOwner() const { return m_owner; }

@@ -193,7 +193,7 @@ void Hologram::Vf17()
         Adept::RootJointElement* mirrorElement = GetRootJoint(mirrorImage->GetElement());
         if (element && mirrorElement)
         {
-            if (owner->GetUnknown984() != 1.0f)
+            if (owner->GetSmokeAmount() != 1.0f)
             {
                 if (IsRunning())
                 {

@@ -165,10 +165,10 @@ bool Biped::HasUsedItem(int item) { return (m_usedItems.m_used & (1u << item)) !
 // FUNCTION: 007a97c0 ?HasUsedTech@Biped@sr@@QAE_NH@Z
 bool Biped::HasUsedTech(int tech) { return (m_usedTech.m_used & (1u << tech)) != 0; }
 
-// FUNCTION: 007aab70 ?IsUnknown984Full@Biped@sr@@QAEHXZ
-int Biped::IsUnknown984Full()
+// FUNCTION: 007aab70 ?IsSmoke@Biped@sr@@QAEHXZ
+int Biped::IsSmoke()
 {
-    if (m_unknown984 >= 1.0f)
+    if (m_smokeAmount >= 1.0f)
         return 1;
     return 0;
 }
@@ -593,7 +593,7 @@ bool Biped::IsState6OrAllowed()
 // FUNCTION: 007ae4d0 ?UpdateTimedEffect@Biped@sr@@QAEXM@Z
 void Biped::UpdateTimedEffect(float time)
 {
-    if (m_hasTimedEffect)
+    if (m_isProtected)
     {
         BipedModel* model = GetBipedModel();
         if (!m_timedEffect.Get())
@@ -611,7 +611,7 @@ void Biped::UpdateTimedEffect(float time)
         m_timedEffectTime -= time;
         if (m_timedEffectTime <= 0.0f)
         {
-            m_hasTimedEffect = false;
+            m_isProtected = false;
             if (m_timedEffect.Get())
                 m_timedEffect.Stop(true);
         }
@@ -706,7 +706,7 @@ float Biped::GetStandingEyeHeight() { return LookUpModel()->m_unknown5A4; }
 bool Biped::ChangeHitMaterial(MaterialId& material)
 {
     BipedModel* model = LookUpModel();
-    if (m_hasTimedEffect != 0)
+    if (m_isProtected != 0)
     {
         SetMaterialNumber(material, 0x34);
         return true;
@@ -739,7 +739,7 @@ bool Biped::ChangeHitMaterial(MaterialId& material)
             return true;
         }
     }
-    if (m_unknown984 >= 1.0f)
+    if (m_smokeAmount >= 1.0f)
     {
         SetMaterialNumber(material, 0x3a);
         return true;
@@ -936,7 +936,7 @@ bool Biped::CheckFallingDamage(const Vec3* velocity, BipedModel* model)
     PixelStorm::Curve* curve = model->m_unknown5E4;
     float speed = (float)fabs(velocity->y);
     m_unknownCFE = false;
-    if (curve && speed > model->m_unknown5DC && !IsGrappling() && !(m_unknown984 >= 1.0f))
+    if (curve && speed > model->m_unknown5DC && !IsGrappling() && !(m_smokeAmount >= 1.0f))
     {
         m_unknownCFE = true;
         speed = (speed - model->m_unknown5DC) / (model->m_unknown5E0 - model->m_unknown5DC);

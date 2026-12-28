@@ -111,6 +111,7 @@ public:
     bool IsFinished() const { return m_step == kStepFinished; }
     // INLINE: 004a3860 ?IsTemporary@AnimTransition@Anim@@QBE_NXZ
     bool IsTemporary() const { return m_isTemporary; }
+    AnimTrigger GetTrigger() const { return m_trigger; }
     // INLINE: 004a3870 ?GetClip@AnimTransition@Anim@@QBEPAVBlenderNodeBase@2@XZ
     BlenderNodeBase* GetClip() const { return m_clip; }
     // Whether the transition is the given one or comes from it. Also true when more than three hang together.

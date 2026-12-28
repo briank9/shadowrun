@@ -450,7 +450,7 @@ void srGameTypeExtraction::NotifyCinemas()
             m_lastCarried = g_gameClock->GetExactTime();
             Biped* character = artifact->GetHolder().Get();
             srPlayer* player = character->GetPlayer().Get();
-            character->SetHasTimedEffect(false);
+            character->SetProtected(false);
             if (player)
             {
                 player->AddArtifactTime(g_gameClock->GetExactFrameTime());

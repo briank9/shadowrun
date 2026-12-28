@@ -12,7 +12,7 @@
 #include "SrClassGroup.h"
 #include "SrPlayer.h"
 #include "Stream.h"
-#include "WeaponAnimCalls.h"
+#include "SrAnimStateEngines.h"
 
 namespace sr
 {
@@ -71,7 +71,7 @@ Ghost::~Ghost()
 {
     Biped* owner = (Biped*)m_owner.LookUp();
     if (owner)
-        owner->SetUnknown984IfHere(0.0f);
+        owner->SetSmokeAmountIfHere(0.0f);
 }
 
 // Tells whether the smoke magic is being cast or active.
@@ -125,8 +125,8 @@ void Ghost::Finish()
             owner->SelectPreviousWeapon(1);
         else
         {
-            WeaponAnimCalls* outside = (WeaponAnimCalls*)owner->GetWeaponAnimation().Get();
-            WeaponAnimCalls* inside = (WeaponAnimCalls*)owner->GetInsideWeaponAnimation().Get();
+            WeaponAnimStateEngine* outside = owner->GetWeaponAnimation().Get();
+            WeaponAnimStateEngine* inside = owner->GetInsideWeaponAnimation().Get();
             outside->PlayOverlay(13);
             if (inside)
                 inside->PlayOverlay(13);
@@ -140,7 +140,7 @@ void Ghost::Finish()
 void Ghost::Stop()
 {
     Biped* owner = (Biped*)m_owner.LookUp();
-    owner->SetUnknown984IfHere(0.0f);
+    owner->SetSmokeAmountIfHere(0.0f);
     owner->GetElementHandle().LookUp()->ClearUnknown270();
     Magic::Stop();
 }
@@ -154,7 +154,7 @@ void Ghost::FinishFromNetwork(bool isCostReturned)
         owner->SelectPreviousWeapon(1);
     else if (m_state != kReady && m_state != kRecharging)
     {
-        WeaponAnimCalls* outside = (WeaponAnimCalls*)owner->GetWeaponAnimation().Get();
+        WeaponAnimStateEngine* outside = owner->GetWeaponAnimation().Get();
         outside->PlayOverlay(13);
     }
     Magic::FinishFromNetwork(isCostReturned);
@@ -233,7 +233,7 @@ void Ghost::Update(float deltaTime)
         break;
     }
     }
-    owner->SetUnknown984IfHere(m_strength);
+    owner->SetSmokeAmountIfHere(m_strength);
     PixelStorm::Event* effect = m_lastingEffect1.GetHandle().LookUp();
     if (effect)
     {
@@ -252,7 +252,7 @@ void Ghost::Update(float deltaTime)
         effect->SetGreen(color.y);
         effect->SetBlue(color.z);
     }
-    if (owner->GetUnknown984() > (double)0.05f)
+    if (owner->GetSmokeAmount() > (double)0.05f)
         owner->StopAllTech(0);
     Magic::Update(deltaTime);
 }

@@ -5,13 +5,24 @@
 #include "Havok/hkCdPointCollector.h"
 #include "Havok/hkWorldObject.h"
 
+class hkAabbPhantom;
+struct hkCollidable;
+
+// An object has come near a box or has gone away.
+struct hkPhantomOverlapEvent
+{
+    hkAabbPhantom*      m_phantom;                                     // +0x00
+    const hkCollidable* m_collidable;                                  // +0x04
+    int                 m_isRefused;                                   // +0x08  the listener can set it, then the phantom forgets the object
+};
+
 // Learns what comes into a phantom and what leaves it.
 // INLINE: 00883120 ??_GhkPhantomOverlapListener@@UAEPAXI@Z
 class hkPhantomOverlapListener
 {
 public:
-    virtual void OnCollidableAdded(void* event) = 0;
-    virtual void OnCollidableRemoved(void* event) = 0;
+    virtual void OnOverlapAdded(hkPhantomOverlapEvent& event) = 0;
+    virtual void OnOverlapRemoved(hkPhantomOverlapEvent& event) = 0;
     virtual ~hkPhantomOverlapListener() {}
 };
 
@@ -32,13 +43,17 @@ public:
     }
 
     void AddOverlapListener(hkPhantomOverlapListener* listener);       // 0x00ac3fc0
+    void RemoveOverlapListener(hkPhantomOverlapListener* listener);    // 0x00ac3f40
 
-    virtual void Vf02(); virtual void Vf03() = 0; virtual void Vf04() = 0; virtual void Vf05() = 0;
+    // For a phantom that has the form of a shape. The world must not hold it meanwhile.
+    virtual void SetShape(const hkShape* shape);
+    virtual void Vf03() = 0; virtual void Vf04() = 0; virtual void Vf05() = 0;
     // For the broad phase: something may touch the phantom, or does not any more.
     virtual void AddCollidable(hkCollidable* collidable) = 0;
     virtual void Vf07() = 0;
     virtual void RemoveCollidable(hkCollidable* collidable) = 0;
-    virtual void Vf09() = 0; virtual void Vf0A(); virtual void Vf0B();
+    virtual void Vf09() = 0;
+    virtual void Vf0A(); virtual void Vf0B();
 
 private:
     enum { kMemoryClass = 0x2f };
@@ -61,8 +76,6 @@ public:
     const hkAabb& GetAabb() const { return m_box; }
     // Tests only the objects that the phantom has noticed.
     void CastRay(const hkWorldRayCastInput& ray, hkRayHitCollector& collector);   // 0x00ac0bc0
-
-    // Moves it.
     void SetAabb(const hkAabb& box);                                   // 0x00ac0ad0
 
 private:
@@ -75,6 +88,21 @@ private:
     int m_unknown9C;                                                   // +0x9c
 };
 
+struct hkLinearCastInput
+{
+    hkLinearCastInput() {}
+    hkLinearCastInput(const hkVector4& to, float maxExtraPenetration, float startPointTolerance)
+    {
+        m_to = to;
+        m_startPointTolerance = startPointTolerance;
+        m_maxExtraPenetration = maxExtraPenetration;
+    }
+
+    hkVector4 m_to;                                                    // +0x00
+    float     m_maxExtraPenetration;                                   // +0x10
+    float     m_startPointTolerance;                                   // +0x14
+};
+
 // Has the form of a shape.
 class hkShapePhantom : public hkPhantom
 {
@@ -83,7 +111,9 @@ public:
     void SetTransform(const hkTransform& transform);                   // 0x00aaeae0
     void SetPosition(const hkVector4& position, float tolerance);      // 0x00aaeb40
 
-    virtual void Vf0C() = 0;
+    // Puts the phantom at the start of the cast and moves the shape along it.
+    virtual void SetPositionAndLinearCast(const hkVector4& position, const hkLinearCastInput& input, hkCdPointCollector& castCollector,
+                                          hkCdPointCollector* startCollector) = 0;
     virtual void GetClosestPoints(hkCdPointCollector& collector) = 0;
 };
 
@@ -95,7 +125,8 @@ public:
     virtual void Vf03(); virtual void Vf04(); virtual void Vf05();
     virtual void AddCollidable(hkCollidable* collidable); virtual void Vf07();
     virtual void RemoveCollidable(hkCollidable* collidable); virtual void Vf09();
-    virtual void Vf0C();
+    virtual void SetPositionAndLinearCast(const hkVector4& position, const hkLinearCastInput& input, hkCdPointCollector& castCollector,
+                                          hkCdPointCollector* startCollector);
     virtual void GetClosestPoints(hkCdPointCollector& collector);
 
 private:
@@ -122,7 +153,8 @@ public:
     virtual void Vf03(); virtual void Vf04(); virtual void Vf05();
     virtual void AddCollidable(hkCollidable* collidable); virtual void Vf07();
     virtual void RemoveCollidable(hkCollidable* collidable); virtual void Vf09();
-    virtual void Vf0C();
+    virtual void SetPositionAndLinearCast(const hkVector4& position, const hkLinearCastInput& input, hkCdPointCollector& castCollector,
+                                          hkCdPointCollector* startCollector);
     virtual void GetClosestPoints(hkCdPointCollector& collector);
     virtual void GetPenetrations(hkCdBodyPairCollector& collector);    // 0x00aadb10
 

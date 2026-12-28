@@ -58,6 +58,9 @@ public:
     // INLINE: 005049e0 ?ApproximateTransformAt@hkRigidBody@@QAEXMAAVhkTransform@@@Z
     __declspec(noinline) void ApproximateTransformAt(float time, hkTransform& out) { GetMotion().ApproximateTransformAt(time, out); }
 
+    // 0x008c95e0, see hkMotion::GetPointVelocity
+    void GetPointVelocity(const hkVector4& point, hkVector4& velocity) { GetMotion().GetPointVelocity(point, velocity); }
+
     // INLINE: 00614fe0 ?SetLinearVelocity@hkRigidBody@@QAEXABVhkVector4@@@Z
     void SetLinearVelocity(const hkVector4& velocity)
     {

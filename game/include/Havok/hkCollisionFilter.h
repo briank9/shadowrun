@@ -69,6 +69,12 @@ class hkCollisionFilter
     , public hkRayCollidableFilter                                     // +0x14
 {
 public:
+    // Each base class has a function of this name.
+    using hkCollidableCollidableFilter::IsCollisionEnabled;
+    using hkShapeCollectionFilter::IsCollisionEnabled;
+    using hkRayShapeCollectionFilter::IsCollisionEnabled;
+    using hkRayCollidableFilter::IsCollisionEnabled;
+
     enum Type { kTypeUnknown = 0, kTypeGroup = 2 };
 
     // INLINE: 00617ba0 ??0hkCollisionFilter@@QAE@XZ

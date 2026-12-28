@@ -53,6 +53,26 @@ public:
         {
         }
 
+        // 0x008c9830
+        HitData(const Vec3& from, const TeamId& team, float damage, int kind, Adept::Entity* attacker) : m_team(0xff), m_attacker(0)
+        {
+            m_from = from;
+            m_team = team;
+            m_damage = damage;
+            m_kind = kind;
+            m_attacker = attacker;
+        }
+        // 0x008c97f0, checked in SrBipedGlue.cpp
+        HitData& operator=(const HitData& other)
+        {
+            m_from = other.m_from;
+            m_team = other.m_team;
+            m_damage = other.m_damage;
+            m_attacker = other.m_attacker;
+            m_kind = other.m_kind;
+            return *this;
+        }
+
         Adept::MessagePlace         m_from;                            // +0x00
         TeamId                      m_team;                            // +0x0c
         float                       m_damage;                          // +0x10

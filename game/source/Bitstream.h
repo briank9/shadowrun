@@ -117,7 +117,9 @@ public:
     // INLINE: 0062fcd0 ?Clear@Nonce@Netlib@@QAEXXZ
     void Clear() { m_value = kUnset; }
     bool IsUnset() const { return m_value == kUnset; }
-    int operator==(const Nonce& other) const { return m_value == other.m_value; }
+    const unsigned __int64& GetValue() const { return m_value; }
+    int operator==
+(const Nonce& other) const { return m_value == other.m_value; }
     // INLINE: 0062fcb0 ??9Nonce@Netlib@@QBEHABV01@@Z
     int operator!=(const Nonce& other) const { return m_value != other.m_value; }
 

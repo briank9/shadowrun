@@ -10,6 +10,8 @@ namespace Elemental { class BaseTexture; }
 
 namespace sr
 {
+class Biped;
+
 // The game registers it under the name sr::Ghost::Model.
 class GhostModel : public MagicModel
 {

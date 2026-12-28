@@ -41,6 +41,9 @@ public:
     // The full one when it is loaded, or the small one.
     Version* GetCurrent() { return m_full ? m_full : m_small; }
 
+    unsigned short GetWidth() const { return m_width; }
+    unsigned short GetHeight() const { return m_height; }
+
     static NodeClassData* s_class;                                     // 0x01279a70
 
     Version*       m_small;                                            // +0x40

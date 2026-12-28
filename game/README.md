@@ -406,7 +406,7 @@
 | `source/SrGameType.cpp` | 141 (class `sr::srGameType`: the rules that all modes share, rounds, money, buying, bots) | all match; left out: see notes, 27 large ones |
 | `source/SrGameTypeRaceData.cpp`, `SrGameTypeSound.cpp` | 10 and 9 (what a mode says about a race; a sound of a mode) | all match |
 | `source/SrGameTypeDeathMatch.cpp`, `SrGameTypeExtraction.cpp`, `SrGameTypeCTF.cpp` | 34, 37 and 39 (the three modes with their artifact) | all match; left out: 0x007634d0, 0x00765180, 0x00768100 (need the HUD), 0x007697e0 (93.3 %) |
-| `source/SrPlayer.cpp` | 109 (class `sr::srPlayer`: persons and bots) | all match; left out: see notes |
+| `source/SrPlayer.cpp` | 2 more | all match |
 | `source/SrLocalUser.cpp` | 8 (class `sr::SrLocalUser` and the names of the properties at LIVE) | all match |
 | `source/SrMission.cpp`, `SrMissionDeathMatch.cpp`, `SrMissionExtraction.cpp`, `SrMissionCTF.cpp` | 14, 8, 12 and 12 (the maps of the modes) | all match; left out: 0x008b69c0 |
 | `source/SrWorld.cpp` | 21 (class `sr::srWorld`) | all match; left out: 0x008f9bf0, 0x008fa440 |
@@ -480,6 +480,15 @@
 | `source/HUDNavPoint.cpp` | 90 (sr: the markers in the world) | all match; left out: 0x008fe360 (DrawNames), 0x008feca0 (DrawMarker). |
 | `source/HUDSinglePlayer.cpp` | 16 (sr: the line with hints) | all match |
 | `source/XUIResource.cpp` | 13 (sr: the names of the files of the menus) | all match |
+| `source/SrBipedGlue.cpp` | 52 (class `sr::BipedGlue`: the physics of a character: contacts, slopes, climbing, pushes, save) | all match; left out: 0x008ca730 |
+| `source/SrBipedHits.cpp` | 9 (class `sr::Biped`: damage, health, bleeding out) | all match |
+| `source/SrBipedSparks.cpp` | 7 (class `sr::Biped`: sparks and lights on the body) | all match |
+| `source/SrBipedLook.cpp` | 5 (class `sr::Biped`: how he is drawn, the cell where he is) | all match |
+| `source/SrBipedSteps.cpp` | 6 (class `sr::Biped`: speeds, climbing, where he can stand) | all match; not tried yet: 0x007b59c0, 0x007bbb90, 0x007d75c0 |
+| `source/SrBipedKind.cpp` | 9 (class `sr::srBiped`) | all match |
+| `source/ReloadComboHolder.cpp` | 20 (class `sr::ReloadComboHolder`: the animations of a reload) | all match |
+| `source/MeleeComboHolder.cpp` | 29 (classes `sr::MeleeComboHolder` and `sr::ComboSlot`: the animations of strikes) | all match |
+| `source/OrderFormMeleeDamage.cpp` | 4 (class `sr::OrderFormMeleeDamage`: the order for a strike) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1055,3 +1064,15 @@
 - When `delete p` follows a write to `*p`, cl leaves out the test for 0. `DeleteMarker` therefore clears the object by hand before the delete; a destructor that does it keeps the test.
 - Equal functions: the INLINE lines that `inl.sh` gives by order can carry the wrong type. `refs.py` compares every call of our code with the address that game/ gives for the name; it found a wrong address (`HUDTextContainer::Clear` is 0x009075a0) and eleven wrong type names.
 - An explicit instantiation of a class template makes every member, also those that this type never uses: `return 0` in a member of `Dictionary` broke MissCineCoreAI, whose values are not pointers. Special helpers belong outside the class.
+- When only the order of two loads of a dot product is off, try all mixes of a reference for one vector and swapped arguments in one go. Changing the operands inside the inline function does nothing; a named `const Vec3&` for one side does (0x007b2e90: 21 of 54 wordings match).
+- Equal code in both arms of an `if` can be right: cl merges it by itself, but the registers of the whole function change (0x007b1a30: 10 % to 100 %). An inline function for such a piece can also spoil them.
+- `const unsigned& grid` as the argument of a small inline getter with an array fixes the order of base and index in the address (0x007ad350).
+- `object->IsA<T>()` instead of `GetClass()->IsDerivedFrom(...)` keeps cl from merging two equal calls (OnOverlapAdded: 45 % to 100 %).
+- Named references for the arguments before a call fix which register gets which (OnOverlapRemoved).
+- A sum over the four parts of a vector as a loop gives another order than four lines (CollectContacts).
+- The exe has two tests for "nearly zero": one with the global g_epsilon, one with 0.0001f. The constant tells which.
+- `other = Nonce()` stores through registers, `other.Clear()` does not. An `else` with its own Clear() can be right where one jump to a shared end is not.
+- A getter that returns `const T&` or a plain value (`GetHitByOther()`) can turn a comparison round, also far away from its place.
+- `Obfuscated::Get` loads the key first in some functions (`GetKeyFirst`).
+- `using` declarations for several base classes remove the test for null when a pointer is cast to a base.
+- A map function that takes the key by value (`Has`) and one that takes it by reference (`Contains`) are both needed: the exe copies the key in some places.

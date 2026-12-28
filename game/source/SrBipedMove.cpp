@@ -78,7 +78,7 @@ void Biped::Jump(BipedModel* model)
     }
     else if (IsAnimationIdle())
     {
-        if (CanUseTech(11) && !IsGliding() && !IsSmoke())
+        if (CanUseTech(11) && !IsGliding() && !IsCarryingArtifact())
             SetGliderOpen(true);
         else if (IsGliding())
             SetGliderOpen(false);
@@ -214,7 +214,7 @@ void Biped::GetTurnLimits(float* x, float* y)
 {
     BipedModel* model = LookUpModel();
     float factor = 1.0f;
-    if (!(m_unknown984 > 0.05f))
+    if (!(m_smokeAmount > 0.05f))
         factor = (1.0 - m_hardening) * model->m_unknown690 + model->m_unknown68C * m_hardening;
     float up = 1.0f;
     float side = 1.0f;
@@ -442,7 +442,7 @@ void Biped::SetCrouching(bool isCrouching)
 void Biped::UpdateFallTime(float time)
 {
     BipedGlue* glue = GetBipedGlue();
-    m_unknownDF0 = glue && glue->m_animationShare > 0.3f ? 0.3f : (float)(m_unknownDF0 - time);
+    m_unknownDF0 = glue && glue->m_wallAngle > 0.3f ? 0.3f : (float)(m_unknownDF0 - time);
 }
 
 // The end of a movement that an animation makes, once the physics has let go of him.
@@ -453,7 +453,7 @@ void Biped::EndAnimationMove()
     BipedGlue* glue = GetBipedGlue();
     if (glue && m_unknownCF0)
     {
-        if (glue->m_unknownAD)
+        if (glue->m_isSupported)
         {
             if (m_unknownDF4)
             {
@@ -467,7 +467,7 @@ void Biped::EndAnimationMove()
             m_unknownDF4 = true;
         }
     }
-    if (!glue->m_unknownF0)
+    if (!glue->m_climbable.size())
     {
         m_unknownD88 = 0.2f;
         m_unknownCF0 = false;
@@ -558,7 +558,7 @@ void Biped::UpdateGlueBlend(float time)
     m_unknownD24 = 1.0f;
     if (glue)
     {
-        m_unknownD24 = glue->m_animationShare;
+        m_unknownD24 = glue->m_wallAngle;
         m_unknownD24 = Clamp(m_unknownD24, 0.0f, 1.0f);
     }
     if (model->m_unknown5D8 == 0)

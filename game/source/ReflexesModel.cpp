@@ -22,6 +22,7 @@ void ReflexesModel::UnregisterClass()
     s_class = 0;
 }
 
+// Reads entry i of the numbers at +0x34 of one of the two sets of speeds: the one at +0x100 for isSecond, else the one at +0xc0.
 // FUNCTION: 007dd650 ?GetUnknown34@ReflexesModel@sr@@QBEMH_N@Z
 float ReflexesModel::GetUnknown34(int i, bool isSecond) const
 {

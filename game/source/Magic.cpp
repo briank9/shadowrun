@@ -21,7 +21,7 @@
 #include "SrClassGroup.h"
 #include "SrPlayerCalls.h"
 #include "Upwards.h"
-#include "WeaponAnimCalls.h"
+#include "SrAnimStateEngines.h"
 #include "World.h"
 #include <float.h>
 #include <math.h>
@@ -322,9 +322,9 @@ int Magic::GetUsability()
 void Magic::PlayCastAnimation(Biped* owner, int animation1, int animation2, float time)
 {
     const ObjectHandle<WeaponAnimStateEngine>& outsideHandle = owner->GetWeaponAnimation();
-    WeaponAnimCalls* outside = (WeaponAnimCalls*)outsideHandle.LookUp();
+    WeaponAnimStateEngine* outside = outsideHandle.LookUp();
     const ObjectHandle<WeaponAnimStateEngine>& insideHandle = owner->GetInsideWeaponAnimation();
-    WeaponAnimCalls* inside = (WeaponAnimCalls*)insideHandle.LookUp();
+    WeaponAnimStateEngine* inside = insideHandle.LookUp();
     int state = 0x4c;
     if (animation1 != 0)
     {
@@ -462,11 +462,11 @@ void Magic::TakeRunningCostFromNetwork()
 // The hands take the weapon again, unless the character strikes with it.
 __forceinline void Magic::EndCastAnimation(Biped* owner)
 {
-    if (!owner->IsStriking())
+    if (!owner->IsPartlySmoke())
     {
-        WeaponAnimCalls* outside = (WeaponAnimCalls*)owner->GetWeaponAnimation().Get();
+        WeaponAnimStateEngine* outside = owner->GetWeaponAnimation().Get();
         outside->ReturnToMovement(0);
-        WeaponAnimCalls* inside = (WeaponAnimCalls*)owner->GetInsideWeaponAnimation().Get();
+        WeaponAnimStateEngine* inside = owner->GetInsideWeaponAnimation().Get();
         if (inside)
             inside->ReturnToMovement(0);
     }

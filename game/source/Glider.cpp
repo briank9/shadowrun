@@ -157,7 +157,7 @@ void Glider::Vf17()
     Adept::RootJointElement* element = wings->GetElement();
     if (!element || !element->IsA(Adept::JointElement::s_class))
         return;
-    if (owner->GetUnknown984() == 1.0f)
+    if (owner->GetSmokeAmount() == 1.0f)
         element->SetPartNumber(0xffff, -1);
     else if (owner->GetViewMode() == 6)
         element->SetPartNumber(0xffff, -1);

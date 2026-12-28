@@ -9,7 +9,7 @@
 #include "ErrorList.h"
 #include "GameClock.h"
 #include "Havok.h"
-#include "HudCrosshair.h"
+#include "HUDElementList.h"
 #include "IoResource.h"
 #include "OrderFormSrEvent.h"
 #include "RayCaster.h"
@@ -21,6 +21,9 @@
 #include "SrPlayer.h"
 #include "WeaponModel.h"
 #include "World.h"
+
+// The exe calls this one where a weapon gets its crosshair.
+template <> ObjectHandle<sr::HUDElement>& ObjectHandle<sr::HUDElement>::operator=(const sr::HUDElement* object);   // 0x0078c140
 
 namespace sr
 {
@@ -221,11 +224,11 @@ void Weapon::SetZoom(int zoom)
         {
             IO::Resource resource(file, 1, 1);
             ErrorList errors;
-            HudCrosshairVariants* variants = (HudCrosshairVariants*)CreateFromStream(&resource, &errors, (HandlePool)4, HudCrosshairVariants::s_class);
-            int number = g_hudRenderer->ChooseVariant(variants->m_files, (humanPlayer*)player);
-            ResourceId chosen = variants->m_files[number];
+            HUDElementList* variants = (HUDElementList*)CreateFromStream(&resource, &errors, (HandlePool)4, HUDElementList::s_class);
+            int number = g_hudRenderer->ChooseVariant(variants->GetFiles(), (humanPlayer*)player);
+            ResourceId chosen = variants->GetFiles()[number];
             IO::Resource chosenResource(chosen, 1, 1);
-            m_hudElement = (HudCrosshair*)CreateFromStream(&chosenResource, &errors, (HandlePool)4, HudCrosshair::s_class);
+            m_hudElement = (HUDElement*)CreateFromStream(&chosenResource, &errors, (HandlePool)4, HUDElement::s_class);
             variants->Release();
         }
     }

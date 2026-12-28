@@ -32,12 +32,12 @@ void AI::UnregisterClass()
     s_class = 0;
 }
 
-// Enters the AI in the world. It sleeps until something wakes it up.
-// FUNCTION: 005c6440 ?RegisterWithWorld@AI@gaia@@UAEXXZ
-void AI::RegisterWithWorld()
+// Puts the AI to sleep, then on the list of those that the world releases.
+// FUNCTION: 005c6440 ?ReleaseLater@AI@gaia@@UAEXXZ
+void AI::ReleaseLater()
 {
     Sleep();
-    AIInterface::RegisterWithWorld();
+    AIInterface::ReleaseLater();
 }
 
 // FUNCTION: 005c6470 ?Vf43@AI@gaia@@UAE_NXZ

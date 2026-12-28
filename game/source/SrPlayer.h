@@ -228,7 +228,11 @@ public:
     typedef std::list<Share<float>, HeapAllocator<Share<float> > >   DamageList;
     typedef std::vector<SeenCharacter*, HeapAllocator<SeenCharacter*> > SeenVector;
 
+    void SetUnknown130(const Adept::PlayerIdentifier* player);         // 0x007d22a0
+    void SetUnknown180(const Adept::PlayerIdentifier* player);         // 0x007acb50
+
     Adept::PlayerIdentifier m_unknown130;                              // +0x130
+
     Adept::PlayerIdentifier m_unknown180;                              // +0x180
     bool                    m_unknown1D0;                              // +0x1d0  he may come back into the round
     int                     m_unknown1D4;                              // +0x1d4

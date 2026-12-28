@@ -318,8 +318,8 @@ void SaveBoxPhantom(IO::Stream* stream, const hkAabbPhantom& phantom)
 }
 
 // Loads a box that only reports contacts and creates it.
-// FUNCTION: 0060f7b0 ?LoadBoxPhantom@Havok@@YAPAVhkAabbPhantom@@GPAVStream@IO@@@Z
-hkAabbPhantom* LoadBoxPhantom(unsigned short group, IO::Stream* stream)
+// FUNCTION: 0060f7b0 ?LoadBoxPhantom@Havok@@YAPAVhkAabbPhantom@@GPAVStream@IO@@PAVErrorList@@@Z
+hkAabbPhantom* LoadBoxPhantom(unsigned short group, IO::Stream* stream, ErrorList*)
 {
     Box box;
     IO::Read(stream, box);

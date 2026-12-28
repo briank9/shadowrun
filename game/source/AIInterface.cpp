@@ -34,8 +34,8 @@ AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unkn
 }
 
 // Puts the object on the list of those that the world releases after the next step of the AI.
-// FUNCTION: 0050ad80 ?RegisterWithWorld@AIInterface@Adept@@UAEXXZ
-void AIInterface::RegisterWithWorld() { g_physicsWorld->ReleaseLater(this); }
+// FUNCTION: 0050ad80 ?ReleaseLater@AIInterface@Adept@@UAEXXZ
+void AIInterface::ReleaseLater() { g_physicsWorld->ReleaseLater(this); }
 
 // Destroys the connection of an object to the AI: takes it out of the list of the world, if there is one.
 // FUNCTION: 0050ad90 ??1AIInterface@Adept@@UAE@XZ

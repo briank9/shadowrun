@@ -486,7 +486,7 @@ void World::PrepareForLoadState()
         while (AIInterface* object = i.Get())
         {
             ++i;
-            object->RegisterWithWorld();
+            object->ReleaseLater();
         }
     }
     ReleaseAIObjects();

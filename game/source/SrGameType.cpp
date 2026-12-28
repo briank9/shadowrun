@@ -1519,7 +1519,7 @@ int srGameType::GetPlayerWorth(srPlayer* player)
 // FUNCTION: 00759380 ?RewardTeamHelp@srGameType@sr@@UAEXPAVBiped@2@PAUDamageEvent@2@@Z
 void srGameType::RewardTeamHelp(Biped* character, DamageEvent* event)
 {
-    if (event->m_unknownA8 || event->m_unknownA9)
+    if (event->m_unknownA8 || event->m_hasAttacker)
         return;
     if (event->m_player.IsUnset())
         return;

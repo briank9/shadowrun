@@ -33,15 +33,15 @@ static __forceinline void SetBetween(Vec4& out, const Vec4& a, const Vec4& b, fl
     out.w = a.w * rest + b.w * share;
 }
 
-// FUNCTION: 007d0d10 ?SetUnknown984IfHere@Biped@sr@@QAEXM@Z
-void Biped::SetUnknown984IfHere(float value)
+// FUNCTION: 007d0d10 ?SetSmokeAmountIfHere@Biped@sr@@QAEXM@Z
+void Biped::SetSmokeAmountIfHere(float value)
 {
     if (IsControlledHere())
-        m_unknown984 = value;
+        m_smokeAmount = value;
 }
 
-// FUNCTION: 007d0d30 ?SetUnknown984@Biped@sr@@QAEXM@Z
-void Biped::SetUnknown984(float value) { m_unknown984 = value; }
+// FUNCTION: 007d0d30 ?SetSmokeAmount@Biped@sr@@QAEXM@Z
+void Biped::SetSmokeAmount(float value) { m_smokeAmount = value; }
 
 // Changes the essence of a character: adds a positive amount and uses up a negative one; returns whether that worked.
 // FUNCTION: 007d0d80 ?ChangeEssence@Biped@sr@@UAE_NM_N@Z
@@ -59,9 +59,9 @@ bool Biped::ChangeEssence(float change, bool unknown)
 void Biped::UpdateSmokeTransparency(BipedModel* model)
 {
     if (IsDead(model))
-        m_unknown984 = 0.0f;
+        m_smokeAmount = 0.0f;
     __declspec(align(16)) struct Values { float x, y, z, w; } color = (const Values&)GetColor();
-    float alpha = (1.0f - m_unknown984) + m_unknown984 * 0.2f;
+    float alpha = (1.0f - m_smokeAmount) + m_smokeAmount * 0.2f;
     color.w = alpha;
     SetModelColor((const Vec4&)color);
     const Vec4& items = GetCarriedItemsColor();
@@ -200,7 +200,7 @@ bool Biped::HasUnknown7D3980(BipedModel* model)
 float Biped::Vf7E()
 {
     BipedModel* model = LookUpModel();
-    if (m_unknown984 >= 1.0f)
+    if (m_smokeAmount >= 1.0f)
         return 1.0f;
     float share = m_hardening;
     return (1.0f - share) * model->m_unknown680 + model->m_unknown67C * share;
@@ -211,7 +211,7 @@ float Biped::Vf7E()
 float Biped::Vf80()
 {
     BipedModel* model = LookUpModel();
-    if (m_unknown984 >= 1.0f)
+    if (m_smokeAmount >= 1.0f)
         return 1.0f;
     float share = m_unknown8AC;
     return (1.0f - share) * model->m_unknown6B4 + model->m_unknown6B0 * share;
@@ -291,7 +291,7 @@ void Biped::UpdateHardeningOverTime(float time)
     }
     if (g_entityManager->m_decidesTeams)
     {
-        if (m_unknown984 >= 1.0f)
+        if (m_smokeAmount >= 1.0f)
             return;
         if (HasHardening(model))
         {
@@ -327,7 +327,7 @@ void Biped::UpdateHardeningPhysics(BipedModel* model)
     if (HasHardening(model))
     {
         Adept::RootJointElement* element = m_element.Get();
-        if (m_unknown984 >= 1.0f)
+        if (m_smokeAmount >= 1.0f)
         {
             element->SetUnknown28C(0.0f, 0.0f);
             return;
@@ -454,7 +454,7 @@ void Biped::ResetMagicValues()
 {
     m_unknown980 = 10.0f;
     m_unknown8D4 = 0.0f;
-    m_unknown984 = 0.0f;
+    m_smokeAmount = 0.0f;
     if (g_changesObfuscation)
     {
         m_essence.SetKey((GetHandleIndex() << 16) | GetHandleIndex());
@@ -592,7 +592,7 @@ bool Biped::CanUseMagic(int magic)
 // FUNCTION: 007d8130 ?CanUseMagic4@Biped@sr@@QAE_NXZ
 bool Biped::CanUseMagic4()
 {
-    if (IsSmoke())
+    if (IsCarryingArtifact())
         return false;
     return CanUseMagic(4);
 }
@@ -655,7 +655,7 @@ bool Biped::UseTech(BipedModel* model, int tech)
         return false;
     if (IsDead(model))
         return false;
-    if (m_unknown984 > 0.05f)
+    if (m_smokeAmount > 0.05f)
     {
         StopMagic4();
         return false;
@@ -748,7 +748,7 @@ bool Biped::CastMagic(BipedModel* model, int magic, const Vec3& target)
         return false;
     if (IsDead(model))
         return false;
-    if (m_unknown984 > 0.05f)
+    if (m_smokeAmount > 0.05f)
     {
         StopMagic4();
         return false;

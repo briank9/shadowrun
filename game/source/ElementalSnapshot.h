@@ -101,7 +101,10 @@ private:
     int   m_unknown00[4];                                              // +0x00
     int   m_worldPlace;                                                // +0x10  where these two stand, 0: nowhere
     int   m_view;                                                      // +0x14
-    int   m_unknown18[2];                                              // +0x18
+    int   m_unknown18;                                                 // +0x18
+public:
+    int   m_kind;                                                      // +0x1c  chooses the shaders, 20 for smoke; a guess
+private:
     void* m_lights;                                                    // +0x20  a guess. -1: all of them
     int   m_unknown24[5];                                              // +0x24
 };
@@ -162,6 +165,8 @@ public:
 
     void DrawIfVisible(Element* element, ParameterScope* scope);       // 0x00555780
     ParameterScope* NewCameraScope(Camera* camera);                    // 0x0055c9b0  0 when there is no room
+    // For all that is drawn from now on, unless the place is locked.
+    void SetTexture(BaseTexture* texture, int number);                 // 0x0055cbf0
     void ClearTextures();                                              // 0x0055cc50
     ParameterScope* NewScope(ParameterScope* outer);                   // 0x005583f0
     // 0 when there is no room.

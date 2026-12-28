@@ -58,7 +58,7 @@ public:
     virtual bool Update();
     virtual void FinishStep();
     virtual void Vf34();
-    virtual void RegisterWithWorld();
+    virtual void ReleaseLater();
     virtual void Vf36();                                               // the AI has died
     // INLINE: 0059c3a0 ?Vf38@AI@gaia@@UAE_NXZ
     virtual bool Vf38() { return false; }

@@ -6,6 +6,13 @@
 #include "ObjectHandle.h"
 #include "ObjectList.h"
 
+namespace Elemental
+{
+class Element;
+class ParameterScope;
+class Snapshot;
+}
+
 namespace sr
 {
 class Biped;
@@ -69,8 +76,10 @@ public:
     // Is called when it gets a quick slot.
     // INLINE: 00863af0 ?Vf30@Tech@sr@@UAEXXZ
     virtual void Vf30() {}
-    // INLINE: 00863b00 ?Vf31@Tech@sr@@UAE_NHHHHH@Z
-    virtual bool Vf31(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5) { return false; }
+    // Replaces the group of values with which a part of the owner is drawn, and the number that chooses the shaders.
+    // INLINE: 00863b00 ?ChangeDrawing@Tech@sr@@UAE_NPAVSnapshot@Elemental@@PAVElement@4@PAVParameterScope@4@PAPAV64@PAH@Z
+    virtual bool ChangeDrawing(Elemental::Snapshot* snapshot, Elemental::Element* element, Elemental::ParameterScope* scope,
+                               Elemental::ParameterScope** replacement, int* number) { return false; }
 
     const wchar_t* GetDisplayName();
     // From 0 to 1.

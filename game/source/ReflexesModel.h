@@ -7,6 +7,8 @@
 
 namespace sr
 {
+class Biped;
+
 struct ReflexesValues
 {
     MoveValues   m_unknown00;                                          // +0x00

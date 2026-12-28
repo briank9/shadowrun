@@ -93,7 +93,7 @@ public:
     bool m_isUpdatedAfterStep;                                         // +0x1c
     bool m_isUpdatedBeforeStep;                                        // +0x1d
 
-private:
+protected:
     bool m_wantsContacts;                                              // +0x1e  set for objects with a hit effect; the name is a guess
     bool m_isInWorld;                                                  // +0x1f
 };
@@ -107,5 +107,6 @@ enum
     kPropertyBone = 2,
     kPropertyUnknown3 = 3,                                             // on the phantom of a character: its glue once more
     kPropertyIgnoredByCharacters = 4,
-    kPropertyRagDoll = 5
+    kPropertyRagDoll = 5,
+    kPropertyPickupGlue = 7                                            // on the box in which a character can reach things: his glue
 };

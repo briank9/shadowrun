@@ -106,6 +106,19 @@ public:
         ConstResult found = Find(key);
         return !found.IsAtEnd();
     }
+    // The same with a copy of the key; the exe uses both.
+    bool Has(K key) const
+    {
+        ConstResult found = Find(key);
+        return !found.IsAtEnd();
+    }
+    // For a map of handles: the object, 0 without an entry.
+    template <class O>
+    O* LookUpObject(K key) const
+    {
+        ConstResult found = Find(key);
+        return !found.IsAtEnd() ? found.GetValue().Get() : 0;
+    }
     void Set(const K& key, const V& value) { (*this)[key] = value; }
     // The place moves on to the next entry.
     void Remove(Iterator& position) { position.Erase(); }

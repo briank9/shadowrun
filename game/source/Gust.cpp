@@ -87,12 +87,12 @@ void Gust::TakeEffect(bool isAttached)
     Adept::SendToListeners(&message, Adept::AICoreObject::s_class);
 }
 
-// Ends the time in which others cannot hurt the character (HasTimedEffect), then fires as every magic does.
+// Ends the time in which others cannot hurt the character (IsProtected), then fires as every magic does.
 // FUNCTION: 00868b70 ?FireAlong@Gust@sr@@UAEXPBUVec3@@0@Z
 void Gust::FireAlong(const Vec3* from, const Vec3* to)
 {
     Biped* owner = (Biped*)m_owner.LookUp();
-    owner->SetHasTimedEffect(false);
+    owner->SetProtected(false);
     Magic::FireAlong(from, to);
 }
 

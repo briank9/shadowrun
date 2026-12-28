@@ -558,7 +558,7 @@ void Squad::Vf34()
         ++i;
         if (member->IsNobodyAlive())
         {
-            member->RegisterWithWorld();
+            member->ReleaseLater();
             Adept::Entity* character = member->GetEntity()->m_character.LookUp();
             if (character)
                 character->Condemn();

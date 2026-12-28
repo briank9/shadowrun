@@ -656,7 +656,7 @@ void srGameTypeDeathMatch::NotifyCinemas()
             {
                 m_lastCarried = g_gameClock->GetExactTime();
                 srPlayer* player = artifact->GetHolder().Get()->GetPlayer().Get();
-                artifact->GetHolder().Get()->SetHasTimedEffect(false);
+                artifact->GetHolder().Get()->SetProtected(false);
                 if (player)
                 {
                     player->AddArtifactTime(g_gameClock->GetExactFrameTime());

@@ -54,7 +54,7 @@ void Reflexes::Update(float deltaTime)
     Tech::Update(deltaTime);
     Biped* owner = (Biped*)m_owner.LookUp();
     if (m_isOn)
-        owner->SetHasTimedEffect(false);
+        owner->SetProtected(false);
     if (owner->IsControlledHere() && m_isOn && m_timeLeft > 0.0f)
     {
         m_timeLeft -= deltaTime;

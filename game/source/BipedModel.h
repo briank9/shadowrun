@@ -134,6 +134,7 @@ enum BipedKind { kBipedKind0 = 0 };
 enum BipedAbility { kBipedAbility0 = 0 };
 
 class Biped;
+class BipedGlue;
 class Weapon;
 
 // The game registers it under the name sr::Biped::Model.
@@ -155,7 +156,10 @@ public:
     const int& GetRace() const { return m_race; }
 
 protected:
+    float GetMoveSpeed(int i) const;                                   // 0x007eae10  of m_moveSpeeds, by the kind of the weapon in hand
+
     friend class Biped;
+    friend class BipedGlue;
     friend class Weapon;
 
     struct TextLess

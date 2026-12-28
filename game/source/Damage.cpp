@@ -587,7 +587,7 @@ bool Damage::ApplyToObject(Object* attacker, Havok::Collidable* target, int mode
                 return false;
             if (m_sparesPeople && ((Biped*)target)->IsHumanPlayer())
                 return false;
-            if (((Biped*)target)->HasTimedEffect())
+            if (((Biped*)target)->IsProtected())
                 return false;
         }
         if (m_sparesAttacker && attacker == target)

@@ -29,7 +29,9 @@ public:
     virtual Light* OnLightChanged(Light* light);
     virtual void Vf0B();
     virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
-    virtual void Vf10(); virtual void Vf11(); virtual void Vf12();
+    virtual void Vf10();
+    virtual Light* CreateLightOfKind(int kind);                        // the name is ours
+    virtual void Vf12();
     // Both make a thing that the map data places and return it. The names are a guess.
     virtual Node* CreateLight(const Node* placement, bool unknown);
     virtual void Vf14(); virtual void Vf15();

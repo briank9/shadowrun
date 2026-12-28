@@ -5,6 +5,8 @@
 
 namespace sr
 {
+class Biped;
+
 // The game registers it under the name sr::Glider::Model.
 class GliderModel : public TechModel
 {
