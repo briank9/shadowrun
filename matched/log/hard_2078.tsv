@@ -1,0 +1,1 @@
+00891640	100.0	629	133	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: improved from 83.2%; block order: the empty-budget message is the inner else, amount = 1 the outer else, and the event is posted after the if (if (ev) { ev->Post(); stop }), so cl pulls the common part up after the payment; one old filler stays (volatile read of the local obj)

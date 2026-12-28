@@ -1,9 +1,5 @@
-// STATUS: 89.6% same size and code, only the load of obj into ebx sits above the first call instead of at its first use
+// STATUS: MATCH
 // DOES: [Audio] Posts a sound event with an optional material switch: registers a game object id when none is given, places it in the world, and returns the sound instance, or 0 when posting fails.
-// NOTE: Z(obj) emits no code; it widens the live range of obj so that ebx is saved in the prologue
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-#define Z(x) if (x) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct AkCustomParamType;
 namespace AK { namespace SoundEngine {
     int SetSwitch(const wchar_t* group, const wchar_t* state, unsigned long obj);
@@ -60,26 +56,27 @@ SoundInst* Sound::PostEventWithMaterial(const wchar_t* ev, const wchar_t* name, 
     SoundInst* inst = 0;
     if (enabled) {
         inst = SoundInst_Alloc(4);
-        unsigned long id = objId;
-        if (id == 0) {
+        unsigned long id;
+        if (objId == 0) {
             id = RegisterGameObjId();
             if (id == 0xffffffff)
                 goto fail;
-            if (obj) {
+            if (obj)
                 UpdateObject(id, obj);
-            } else {
+            else
                 ResetGameObjectParams(id);
-            }
+        } else {
+            id = objId;
         }
-         if (material)
+        if (material)
             AK::SoundEngine::SetSwitch(L"material", material, id);
         if (AK::SoundEngine::PostEvent(ev, id, 1, Audio_PostPlayEvent, inst, 0) != 0) {
-            inst->SetStopEventName(name, id); Z(obj)
+            inst->SetStopEventName(name, id);
         } else {
-             if (objId == 0 && id != 0xffffffff)
+            if (objId == 0 && id != 0xffffffff)
                 PushBackLocked(id);
 fail:
-            inst->Release(); 
+            inst->Release();
             return 0;
         }
     }
