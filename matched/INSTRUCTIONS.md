@@ -5715,3 +5715,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Squares:** `x*x` comes before `y*y` when `3*id(x) mod 2048 < 3*id(y) mod 2048`; an id past 2048 gets a key one higher.
 - **Large solver functions (00bfc200, 00c11850):** unknown schema: `int3`, then the end of the micro step, not the switch. Unknown body type in the integration loop: no trap. Order in the original: first pair copy, head of the second, case 15, rest of the second copy, case 20. Measure with one exact diff of the whole function, not with rows per case.
 - **cl 13.10:** variable ids come in packs of 32; an edit can move a later helper by a whole pack and turn its products (009ec730, 00a014d0).
+
+## LESSONS FROM CONTRIBUTOR PRs #2804-#2805 (2026-12-28)
+
+- **All real bodies in one file (00b1cd70, 99.1 -> 100 with two marked fillers):** when every function that receives a local has its real body in the file, cl sees that the address does not escape and uses the slot again. Quick way: the matched files of the callees in namespaces of their own, casts at the calls, and direct calls (a forced-inline wrapper changes the order of the arguments).
+- **`lea eax,[esi+ecx]`:** came right with a member function that holds a local reference to the array, not with a free function that takes the array (00b1cd70).
+- **Unwind table as evidence (00405aa0):** a funclet that calls another function than the normal path means an inline destructor (`~T() { Release(); }`). A state without an action came only from an object in dead code.
+- **Call before or after the pushes (0075cf20):** an inline method around a virtual call moves the call before the argument pushes, a direct call stays after them.
