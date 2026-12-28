@@ -1,4 +1,4 @@
-// STATUS: 99.2% left: x87 operand order of one product (a.x*b.y) in the second cross product
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Convex hull helper: computes the point where three planes meet and stores it with the three plane numbers, the first two sorted; returns 1 when the planes have no single common point.
 // NAME: hkpPlaneEquationUtil::findTriPlaneIntersectionPoint
@@ -26,7 +26,7 @@ struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
   __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
   __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
-  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+  __forceinline hkReal operator()(int r, int c) const { return getColumn(c)(r); }
 };
 struct hkQuaternion { hkVector4 m_vec;  };
 struct hkRotation : hkMatrix3 { __forceinline hkRotation() {} void set(const hkQuaternion& q); };
@@ -39,7 +39,7 @@ __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
 }
 struct hkTransform {
   hkRotation m_rotation; hkVector4 m_translation;
-  __forceinline const hkReal& operator()(int r, int c) const { return m_rotation(r, c); }
+  __forceinline hkReal operator()(int r, int c) const { return m_rotation(r, c); }
 };
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& d = *this;
@@ -73,19 +73,18 @@ struct IntersectionPoint { hkVector4 m_location; int m_planeA; int m_planeB; int
 hkResult Geom_RayTriangleIntersect(const hkArray<hkVector4>& planeEquations, int planeAIndex, int planeBIndex, int planeCIndex, IntersectionPoint& intersectionPointOut)
 {
   hkMatrix3 m;
-  m.getColumn(0).setCross(planeEquations[planeBIndex], planeEquations[planeCIndex]);
-  m.getColumn(1).setCross(planeEquations[planeCIndex], planeEquations[planeAIndex]);
-  m.getColumn(2).setCross(planeEquations[planeAIndex], planeEquations[planeBIndex]);
+  hkVector4& r0 = m.getColumn(0); hkVector4& r1 = m.getColumn(1); hkVector4& r2 = m.getColumn(2);
+  r0.setCross(planeEquations[planeBIndex], planeEquations[planeCIndex]);
+  r1.setCross(planeEquations[planeCIndex], planeEquations[planeAIndex]);
+  r2.setCross(planeEquations[planeAIndex], planeEquations[planeBIndex]);
   hkReal determinant = planeEquations[planeAIndex].dot3(m.getColumn(0));
-  hkReal absDet = hkMath::fabs(determinant);
-  if (absDet < 1.1920929e-07f) return HK_FAILURE;
+  if (hkMath::fabs(determinant) < 1.1920929e-07f) return HK_FAILURE;
   hkVector4 d;
   d(0) = -planeEquations[planeAIndex](3);
   d(1) = -planeEquations[planeBIndex](3);
   d(2) = -planeEquations[planeCIndex](3);
-  hkReal inv = 1.0f / determinant;
   intersectionPointOut.m_location._setMul3(m, d);
-  intersectionPointOut.m_location.mul4(inv);
+  intersectionPointOut.m_location.mul4(1.0f / determinant);
   intersectionPointOut.m_planeA = planeAIndex;
   intersectionPointOut.m_planeB = planeBIndex;
   intersectionPointOut.m_planeC = planeCIndex;
