@@ -1,6 +1,6 @@
-// STATUS: 19.5% frame size and length exact; 501 instruction rows differ (was 517), 389 with stack slots ignored (was 405)
-// left: the original keeps info in edi and reloads cfg from the stack at every use, here cfg takes a register, which moves proxy and the constants; register order of the first rotation, side/forward cross products, ring push (idx is read once, the wrap is a branch-free cap test), one collector destructor call that the original merges
-// NOTE: not sure of: cfg as a reference to the returned pointer (original reloads it from the stack), and the second normalized vector written back into dir (original uses the stack slot of dir)
+// STATUS: 48.6% frame size exact, 32 bytes longer; 377 instruction rows differ with stack slots ignored (was 394), 499 with slots (was 507)
+// left: the original loads cfg from the stack at every use, which leaves edi to info and ebx to proxy after the path block, here cfg and proxy take them; register order of the first rotation; the second rotation; one collector destructor call that the original merges
+// NOTE: not sure of: cfg as a reference to the returned pointer, and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -19,10 +19,13 @@ struct Vec3 {
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     __forceinline Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
     __forceinline Vec3 operator*(float s) const { Vec3 r; r.x = x * s; r.y = y * s; r.z = z * s; return r; }
+    __forceinline Vec3& Unit() { float scale = 1.0f / sqrtf(x * x + y * y + z * z); x *= scale; y *= scale; z *= scale; return *this; }
+    __forceinline Vec3 Flat2() const { Vec3 r(*this); r.y = 0.0f; return r; }
     __forceinline bool operator!=(const Vec3& o) const { return x != o.x || y != o.y || z != o.z; }
     float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     bool NearEqual(const Vec3& o, const Vec3& tol) const;   // 0x4a8f40
     float LengthSquared();                                  // 0x4a9020
+    __forceinline void Scale(float s) { x *= s; y *= s; z *= s; }
     __forceinline Vec3 Normalized() const {
         float lsq = x * x + y * y + z * z;
         float len = (float)sqrt((double)lsq);
@@ -31,13 +34,13 @@ struct Vec3 {
     }
 };
 __forceinline float FAbs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
-__forceinline float FAbsT(float& t, float f) { t = f; int i = *(volatile int*)&t & 0x7fffffff; *(int*)&t = i; return t; }
 __forceinline int NearEqualI(const Vec3& a, const Vec3& o, const Vec3& tol) {
     if (FAbs(a.x - o.x) <= tol.x && FAbs(a.y - o.y) <= tol.y && FAbs(a.z - o.z) <= tol.z)
         return 1;
     return 0;
 }
-__forceinline const Vec3& Tol() { static Vec3 t(0.0001f, 0.0001f, 0.0001f); return t; }
+extern const float g_epsilon;
+__forceinline const Vec3& Tol() { static const Vec3 t(g_epsilon, g_epsilon, g_epsilon); return t; }
 __forceinline const Vec3& Zero() { static Vec3 z(g_zeroF, g_zeroF, g_zeroF); return z; }
 __forceinline const Vec3& Up() { static Vec3 u(0.0f, 1.0f, 0.0f); return u; }
 __forceinline const Vec3& Fwd() { static Vec3 f(0.0f, 0.0f, 1.0f); return f; }
@@ -52,10 +55,7 @@ struct __declspec(align(16)) Vec4 {
     __forceinline Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     __forceinline void SetZero() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void SetCross(const Vec4& a, const Vec4& b) {
-        x = a.y * b.z - b.y * a.z;
-        y = a.z * b.x - b.z * a.x;
-        z = a.x * b.y - b.x * a.y;
-        w = 0.0f;
+        float nx = a.y * b.z - b.y * a.z; float ny = a.z * b.x - b.z * a.x; float nz = a.x * b.y - b.x * a.y; x = nx; y = ny; z = nz; w = 0.0f;
     }
     __forceinline float LengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline void Normalize3() {
@@ -67,6 +67,8 @@ struct __declspec(align(16)) Vec4 {
 void __cdecl SetVec4(Vec4* d, const Vec3* s);              // 0x609fd0
 void __cdecl CopyVec3(Vec3* d, const Vec3* s);             // 0x609fb0
 
+struct hkBoolT { char m; __forceinline hkBoolT(bool b) : m((char)b) {} __forceinline operator bool() const { return m != 0; } };
+__forceinline hkBoolT IsOnH(char c) { return c == 1; }
 struct Mat3 {
     Vec3 a, b, c;
     Mat3() {}
@@ -75,7 +77,7 @@ struct Mat3 {
         b.x = g_zeroF; b.y = g_oneF; b.z = g_zeroF;
         c.x = g_zeroF; c.y = g_zeroF; c.z = g_oneF;
     }
-    __forceinline Vec3 Rotated(const Vec3& v) const { Vec3 r; r.x = a.x * v.x + b.x * v.y + c.x * v.z; r.y = a.y * v.x + b.y * v.y + c.y * v.z; r.z = a.z * v.x + b.z * v.y + c.z * v.z; return r; }
+    __forceinline Vec3 Rotated(const Vec3& v) const { float x = v.x, y = v.y, z = v.z; Vec3 r; r.x = a.x * x + b.x * y + c.x * z; r.y = a.y * x + b.y * y + c.y * z; r.z = a.z * x + b.z * y + c.z * z; return r; }
     Mat3* SetFromEuler(const Vec3& e);                      // 0x4f11a0
     __forceinline void Rotate(Vec3& r, const Vec3& v) const {
         r.x = a.x * v.x + b.x * v.y + c.x * v.z;
@@ -167,7 +169,7 @@ struct WorldLock {
 struct Elem { Vec3 pos; float rest[4]; };
 struct Ring {
     Vec3* data; int cap; int a, b; int idx;
-    __forceinline void Push(Vec3 v) { data[idx] = v; int n = ++idx; idx = n != cap ? n : 0; }
+    __forceinline void Push(Vec3 v) { int i = idx; data[i] = v; int n = i + 1; int c = cap; idx = n != c ? n : 0; }
     Vec3* Sum(Vec3* out, Vec3 init) const;                              // 0x7ac360
 };
 
@@ -293,9 +295,315 @@ __forceinline void CountDown(CharCtl* s, float dt) {
     s->m_da8 = s->m_da8 - dt;
     if (s->m_da8 <= 0.01f) {
         if (s->m_da8 < 0.0f) s->m_da8 = 0.0f;
-        s->m_dac++;
-        s->m_da8 = s->m_d98 + s->m_da8;
+        s->m_dac++; s->m_da8 = s->m_d98 + s->m_da8;
     }
+}
+
+namespace aim {
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
+    volatile HandleEntry* q = p;
+    void* o = q->obj;
+    unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+struct AxisScale { float normal, active, reverse; };
+struct AimParams { float b, c, a; AxisScale scale; };
+struct AltParams {
+    char pad[0xfc];
+    AimParams ground, air;
+};
+struct ModeParams {
+    char pad[0xc0];
+    AimParams first;
+    char padD8[0x100 - 0xd8];
+    AimParams second;
+    float Obj_GetFloatFromArray(int, bool);
+};
+struct SpecialParams {
+    char pad[0xb8];
+    float b, a;
+    AxisScale scale;
+    char padCC[8];
+    float c;
+};
+struct BaseParams {
+    float a, b;
+    AxisScale scale;
+};
+struct Config {
+    char pad[0x4f0];
+    BaseParams normal, fast;
+    int pad518;
+    BaseParams air, fixed;
+    char pad544[0x55c - 0x544];
+    float normalC, fastC, airC;
+    char pad568[0x684 - 0x568];
+    float scale1, scale0;
+    float Obj_GetFloatFromTable0x864(int);
+};
+struct Obj { int Obj_GetField4C8ByHandle(); };
+struct Slot { Obj* HandleTable_Lookup(); };
+struct Modifiers { char pad[0x3c]; float a, c, b; };
+struct ModHandle { unsigned id; Modifiers* HandleTable_ResolveHandle(); };
+struct ModTable { char pad[0x1c]; ModHandle* entries; };
+struct Ctrl {
+    char pad[0x1c];
+    unsigned config;
+    char pad20[0x494 - 0x20];
+    int index;
+    char pad498[0x8a0 - 0x498];
+    float blend;
+    char pad8a4[0x8c4 - 0x8a4];
+    bool special;
+    char pad8c5[0x984 - 0x8c5];
+    float level;
+    char pad988[0xc5c - 0x988];
+    float speed;
+    char padc60[0xcc0 - 0xc60];
+    float x, y, z;
+    int padccc;
+    float timer, duration;
+    char padcd8[0xcf0 - 0xcd8];
+    bool fixed;
+    char padcf1;
+    bool fast;
+    char padcf3[0xcfc - 0xcf3];
+    bool grounded;
+    char padcfd[0xd08 - 0xcfd];
+    float total, remaining;
+    char padd10[0xd20 - 0xd10];
+    float factor1, padd24, factor2;
+    char padd2c[0xe08 - 0xd2c];
+    unsigned modifiers;
+
+    AltParams* Obj_TryCallIfAvailable(int);
+    bool Obj_IsStateNotThree(int);
+    bool Class_GetFlag2C(int);
+    void* Table_LookupPairHandle(int);
+    bool Check_SubobjectReady();
+    bool Table_IsEntryActive();
+    Slot* Slots_GetCurrentPtr();
+    void Ctrl_ComputeAimParams(float&, float&, float&, float&, float&, int);
+};
+
+__declspec(noinline) void Ctrl::Ctrl_ComputeAimParams(float& a, float& b, float& c, float& dx, float& dy, int)
+{
+    Config* cfg = (Config*)Resolve(&g_HandleTable[config & 0xffff], config);
+    dy = -z;
+    dx = x;
+    bool reverse = false;
+    if (z < 0.0f) reverse = true;
+    bool useAlt = level > 0.05f;
+    AltParams* alt = Obj_TryCallIfAvailable(4);
+    if (!alt) useAlt = false;
+    bool useMode = Obj_IsStateNotThree(19);
+    bool second = Class_GetFlag2C(19);
+    ModeParams* mode = 0;
+    if (useMode) mode = (ModeParams*)Table_LookupPairHandle(19);
+    if (Check_SubobjectReady()) {
+        useMode = false;
+        second = false;
+    }
+
+    if (grounded) {
+        if (useAlt && !fixed) {
+            a = alt->ground.a;
+            c = alt->ground.c;
+            b = alt->ground.b;
+            if (Table_IsEntryActive()) {
+                float value = dx;
+                dx = alt->ground.scale.active * value;
+                if (reverse) dy *= alt->ground.scale.reverse;
+                else dy *= alt->ground.scale.normal;
+            } else if (reverse) {
+                float value = dx;
+                dx = alt->ground.scale.reverse * value;
+                dy *= alt->ground.scale.reverse;
+            } else {
+                float value = dx;
+                dx = alt->ground.scale.normal * value;
+                dy *= alt->ground.scale.normal;
+            }
+        } else if (useMode && !fixed) {
+            if (!second) {
+                a = mode->first.a;
+                c = mode->first.c;
+                b = mode->first.b;
+                if (Table_IsEntryActive()) {
+                    dx *= mode->first.scale.active;
+                    if (reverse) dy *= mode->first.scale.reverse;
+                    else dy *= mode->first.scale.normal;
+                } else if (reverse) {
+                    dx *= mode->first.scale.reverse;
+                    dy *= mode->first.scale.reverse;
+                } else {
+                    dx *= mode->first.scale.normal;
+                    dy *= mode->first.scale.normal;
+                }
+            } else {
+                a = mode->second.a;
+                c = mode->second.c;
+                b = mode->second.b;
+                if (Table_IsEntryActive()) {
+                    dx *= mode->second.scale.active;
+                    if (reverse) dy *= mode->second.scale.reverse;
+                    else dy *= mode->second.scale.normal;
+                } else if (reverse) {
+                    dx *= mode->second.scale.reverse;
+                    dy *= mode->second.scale.reverse;
+                } else {
+                    dx *= mode->second.scale.normal;
+                    dy *= mode->second.scale.normal;
+                }
+            }
+        } else if (fast) {
+            a = cfg->fast.a;
+            if (speed < cfg->fast.a) {
+                c = cfg->fastC;
+                b = cfg->fast.b;
+            } else {
+                c = cfg->normalC;
+                b = cfg->normal.b;
+            }
+            if (Table_IsEntryActive()) {
+                dx *= cfg->fast.scale.active;
+                if (reverse) dy *= cfg->fast.scale.reverse;
+                else dy *= cfg->fast.scale.normal;
+            } else if (reverse) {
+                dx *= cfg->fast.scale.reverse;
+                dy *= cfg->fast.scale.reverse;
+            } else {
+                dx *= cfg->fast.scale.normal;
+                dy *= cfg->fast.scale.normal;
+            }
+        } else if (fixed) {
+            a = cfg->fixed.a;
+            c = 1.0f;
+            b = cfg->fixed.b;
+            if (Table_IsEntryActive()) {
+                dx *= cfg->fixed.scale.active;
+                if (reverse) dy *= cfg->fixed.scale.reverse;
+                else dy *= cfg->fixed.scale.normal;
+            } else {
+                dx = 0.0f;
+                if (reverse) dy *= cfg->fixed.scale.reverse;
+                else dy *= cfg->fixed.scale.normal;
+            }
+        } else {
+            a = cfg->normal.a;
+            c = cfg->normalC;
+            if (total != 0.0f) {
+                float t = remaining / total;
+                b = (1.0f - t) * cfg->fast.b + cfg->normal.b * t;
+            } else {
+                b = cfg->normal.b;
+            }
+            if (Table_IsEntryActive()) {
+                dx *= cfg->normal.scale.active;
+                if (reverse) dy *= cfg->normal.scale.reverse;
+                else dy *= cfg->normal.scale.normal;
+            } else if (reverse) {
+                dx *= cfg->normal.scale.reverse;
+                dy *= cfg->normal.scale.reverse;
+            } else {
+                dx *= cfg->normal.scale.normal;
+                dy *= cfg->normal.scale.normal;
+            }
+        }
+    } else if (useAlt) {
+        alt = Obj_TryCallIfAvailable(4);
+        a = alt->air.a;
+        c = alt->air.c;
+        b = alt->air.b;
+        if (Table_IsEntryActive()) {
+            dx *= alt->air.scale.active;
+            if (reverse) dy *= alt->air.scale.reverse;
+            else dy *= alt->air.scale.normal;
+        } else if (reverse) {
+            dx *= alt->air.scale.reverse;
+            dy *= alt->air.scale.reverse;
+        } else {
+            dx *= alt->air.scale.normal;
+            dy *= alt->air.scale.normal;
+        }
+    } else if (special) {
+        SpecialParams* spec = (SpecialParams*)Table_LookupPairHandle(11);
+        a = spec->a;
+        c = spec->c;
+        b = spec->b;
+        if (Table_IsEntryActive()) {
+            dx *= spec->scale.active;
+            if (reverse) dy *= spec->scale.reverse;
+            else dy *= spec->scale.normal;
+        } else if (reverse) {
+            dx *= spec->scale.reverse;
+            dy *= spec->scale.reverse;
+        } else {
+            dx *= spec->scale.normal;
+            dy *= spec->scale.normal;
+        }
+    } else {
+        a = cfg->air.a;
+        c = cfg->airC;
+        b = cfg->air.b;
+        if (Table_IsEntryActive()) {
+            dx *= cfg->air.scale.active;
+            if (reverse) dy *= cfg->air.scale.reverse;
+            else dy *= cfg->air.scale.normal;
+        } else if (reverse) {
+            dx *= cfg->air.scale.reverse;
+            dy *= cfg->air.scale.reverse;
+        } else {
+            dx *= cfg->air.scale.normal;
+            dy *= cfg->air.scale.normal;
+        }
+    }
+
+    float factor = 1.0f;
+    if (!useAlt) factor = (1.0f - blend) * cfg->scale0 + cfg->scale1 * blend;
+    Slot* slot = Slots_GetCurrentPtr();
+    if (!useAlt && slot) {
+        Obj* obj = slot->HandleTable_Lookup();
+        if (obj) {
+            if (useMode) {
+                if (grounded)
+                    factor *= mode->Obj_GetFloatFromArray(obj->Obj_GetField4C8ByHandle(), second);
+                else
+                    factor *= mode->Obj_GetFloatFromArray(obj->Obj_GetField4C8ByHandle(), false);
+            } else {
+                factor *= cfg->Obj_GetFloatFromTable0x864(obj->Obj_GetField4C8ByHandle());
+            }
+        }
+    }
+    factor = factor1 * factor;
+    factor *= factor2;
+    a *= factor;
+
+    ModTable* table = (ModTable*)Resolve(&g_HandleTable[modifiers & 0xffff], modifiers);
+    if (table) {
+        Modifiers* mod = table->entries[index].HandleTable_ResolveHandle();
+        if (mod) {
+            a *= mod->a;
+            c *= mod->c;
+            b *= mod->b;
+        }
+    }
+    if (timer > 0.0f) {
+        float t = 1.0f - timer / duration;
+        if (t < 0.0f) c = 0.01f;
+        else if (t <= 0.33f) c *= 0.18f;
+    }
+}
+
 }
 
 // FUNCTION: 007b6a20 ?Update@CharCtl@@QAEXM@Z
@@ -306,16 +614,14 @@ void CharCtl::Update(float dt)
     Info* info = m_infoH.Get();
     Vec3 want;
     {
-    Vec3 dir = info->mat.Rotated(Vec3(m_cc0, 0.0f, m_cc8));
-    want = m_bd0;
-    want.y = 0.0f;
-    if (NearEqualI(want, Zero(), Tol())) want = dir;
+    Vec3 dir(info->mat.Rotated(Vec3(m_cc0, 0.0f, m_cc8)));
+    want = m_bd0.Flat2();
+    if (NearEqualI(want, Zero(), Tol())) { want.z = dir.z; want.y = dir.y; want.x = dir.x; }
     if (m_d88 > 0.0f) {
         m_d88 = m_d88 - dt;
         m_cf0 = 0;
     } else if (!dir.NearEqual(Zero(), Tol())) {
-        Vec3 na = dir.Normalized();
-        dir = want.Normalized();
+        Vec3 na = dir; na.Unit(); dir = want; dir.Unit();
         Turn(na, dir);
     } else if (m_cf0) {
         StopTurn();
@@ -333,7 +639,7 @@ void CharCtl::Update(float dt)
     hkCharacterProxy* rb = proxy->m_proxy;
     float a, b, c, dx, dy;
     float speed = cfg->f568;
-    ComputeAimParams(a, b, c, dx, dy, 1);
+    ((aim::Ctrl*)this)->Ctrl_ComputeAimParams(a, b, c, dx, dy, 1);
     float mag = sqrtf(dy * dy + dx * dx) * a;
     if (mag < 0.1) { dx = 0.0f; dy = 0.0f; }
     Obj6a* tgt = m_targets[m_target].Get();
@@ -349,7 +655,7 @@ void CharCtl::Update(float dt)
         ud.b249 = m_8e9;
         SetVec4(&ud.v214, &m_8dc);
     }
-    ud.mat.a = info->mat.a; ud.mat.b = info->mat.b; ud.mat.c = info->mat.c; ud.mat.pos = info->mat.pos;
+    ud.mat = info->mat;
     if (m_8c4) {
         Tune* t = Lookup(0xb);
         if (m_c6c.y > 0.0f) speed = cfg->f568 * t->fd8; else speed = cfg->f568 * t->fd0;
@@ -377,7 +683,7 @@ void CharCtl::Update(float dt)
     }
     input.m_deltaTime = dt;
     input.m_invDeltaTime = (float)(1.0 / dt);
-    if (input.m_wantJump == 1 && m_ce0 != Zero2()) {
+    if (IsOnH(input.m_wantJump) && m_ce0 != Zero2()) {
         SetVec4(&input.m_velocity, &m_ce0);
     } else {
         input.m_velocity = *rb->Velocity();
@@ -425,9 +731,7 @@ void CharCtl::Update(float dt)
         Vec3 e;
         e = Vec3(0.0f, m_yaw, 0.0f);
         m.SetFromEuler(e);
-        Vec3 r;
-        m.Rotate(r, Fwd());
-        SetVec4(&input.m_forward, &r);
+        Vec3 r = m.Rotated(Fwd()); SetVec4(&input.m_forward, &r);
     }
     if (m_cf0) {
         SurfaceInfo surf;
@@ -438,7 +742,7 @@ void CharCtl::Update(float dt)
             WorldLock lock;
             rb->checkSupportWithCollector(down, surf, col);
         }
-                CopyVec3(&proxy->f100, (Vec3*)&surf.normal);
+        CopyVec3(&proxy->f100, (Vec3*)&surf.normal);
         if (surf.state == 2) proxy->fad = 1; else proxy->fad = 0;
         m_ring.Push(Up());
         Vec4 up; SetVec4(&up, &Up());
@@ -446,7 +750,7 @@ void CharCtl::Update(float dt)
         Vec4 side; side.SetCross(up, n);
         Vec4 fw; fw.SetCross(n, side);
         if (fw.LengthSquared3() > 0.001f) fw.Normalize3();
-        float dot = want.Dot(m_d70);
+        float dot = m_d70.Dot(want);
         input.m_forward = fw;
         input.m_surfaceNormal = n;
         SetVec4(&input.m_surfaceVelocity, &m_d7c);
@@ -468,7 +772,7 @@ void CharCtl::Update(float dt)
             WorldLock lock;
             rb->checkSupportWithCollector(down, surf, col);
         }
-                CopyVec3(&proxy->f100, (Vec3*)&surf.normal);
+        CopyVec3(&proxy->f100, (Vec3*)&surf.normal);
         bool supported = surf.state == 2;
         input.m_onGround = supported;
         if (m_d00) {
@@ -482,7 +786,7 @@ void CharCtl::Update(float dt)
             supported = false;
             input.m_onGround = supported;
         }
-        proxy->fad = supported;
+        proxy->fad = input.m_onGround ? 1 : 0;
         if (input.m_onGround) {
             input.m_surfaceNormal = surf.normal;
             input.m_surfaceVelocity = surf.velocity;
@@ -541,9 +845,8 @@ void CharCtl::Update(float dt)
             CountDown(this, dt);
         }
     } else if (m_dac < m_pathCount) {
-            Body* bd = GetBody(m_infoH.Get());
-            Elem* e = &m_path[m_dac];
-            Vec3 d = e->pos - bd->pos;
+            const Vec3& bp = GetBody(m_infoH.Get())->pos;
+            Vec3 d = m_path[m_dac].pos - bp;
             if (m_dac == 0) {
                 m_d9c.x = d.x;
                 m_d9c.z = d.z;
@@ -552,7 +855,7 @@ void CharCtl::Update(float dt)
             } else {
                 d = d - m_d9c;
         float k = (float)(1.0 / m_da8);
-        d.x *= k; d.y *= k; d.z *= k;
+        d.Scale(k);
                 SetVec4(&output.m_velocity, &d);
                 if (m_dd0) UpdateOffset(cfg, d);
                 CountDown(this, dt);
@@ -566,8 +869,7 @@ void CharCtl::Update(float dt)
     CopyVec3(&proxy->f6c, (Vec3*)&output.m_velocity);
     CopyVec3(&proxy->f78, (Vec3*)&output.m_inputVelocity);
     if (!hasTarget) OnTargetLost();
-    Matrix m;
-    m.a = info->mat.a; m.b = info->mat.b; m.c = info->mat.c; m.pos = info->mat.pos;
+    Matrix m = info->mat;
     Vec3 e;
     e.x = 0.0f; e.y = m_yaw2; e.z = 0.0f;
     m.SetFromEuler(e);
