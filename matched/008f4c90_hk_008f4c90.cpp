@@ -1,4 +1,6 @@
-// STATUS: PARTIAL, 3 wrong rows (was 12): the zero of the 64-bit handle compare for actor->prop is made in eax instead of ebx
+// STATUS: MATCH
+// FILLER: equal arms around c.source = actor, cl joins them after it has given out registers. The two byte tests emit nothing; they give
+// FILLER: origin the register edi before the list position gets one
 // FUNCTION: 008f4c90
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
@@ -153,15 +155,15 @@ ActorRef ref; Actor* const own = ref.LoadOwner(owner); if (!ref.LoadSelf(own->se
 for (TargetRef** it = own->targetsBegin; it != own->targetsEnd; ) { TargetRef* entry = *it; ++it;Actor* const actor = entry->actor.LookupEarly();        if (!actor) continue;
         { // own scope from here to the end of the pass, as in the original
         Prop* prop = actor->prop.Lookup();
-        if (actor->IsHidden(prop)) continue;
-if (actor == self) continue;        if (actor->IsDead()) continue;
+        const bool hidden = actor->IsHidden(prop); if (hidden) continue; // named: its test keeps the zero of the handle compare in ebx
+        if (actor == self) continue;        if (actor->IsDead()) continue;
         if (actor->IsCloaked(prop) && !self->SeesCloaked()) continue;
         if (actor->state == 6) continue;
         if (actor->team.Relation(self->team) != mode) continue;
 
         TargetCandidate c;
         c.actor = actor;
-        c.source = actor;
+        if (((const char*)&origin)[3] || ((const char*)&origin)[7]) c.source = actor; else c.source = actor; // FILLER: equal arms, see the header
         c.visible = actor->IsVisible(prop) != 0;
         c.charged = actor->charge >= 1.0f;
         Vec3 pos; { const Xform* x = c.actor->xform.Ptr(); pos.x = x->pos.x; pos.y = x->pos.y; pos.z = x->pos.z; }
