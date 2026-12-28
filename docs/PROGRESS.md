@@ -64,13 +64,14 @@ Recent pace: **1 functions/hour** (at this pace the remaining 170 would take ~7 
 
 ## Who is working on what
 
-_As of 2026-12-28 23:21 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-28 23:46 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | Bryman360 | 6: hard_2214, hard_2245, hard_2251, hard_2261, hard_2262, hard_2263 | 183 |
 | BumJamas2 | - | 46 |
 | FiveDollarBagel | 2: hard_2099, hard_2187 | 3 |
+| briank9 | 2: hard_1082, hard_1166 | 0 |
 
 ## Latest matches
 
