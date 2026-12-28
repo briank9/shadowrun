@@ -1,4 +1,4 @@
-// STATUS: 87.0% both rotations nearly exact, dt/cfg slots right; left: landing block (which registers and slots hold main/other/variant), a few SSE2 role swaps
+// STATUS: 87.4% both rotations nearly exact, timers and meter exact but for one addend; left: landing block (the original keeps main, other and cfg in their slots and loads them at each use), a few SSE2 role swaps
 // DOES: [Animation] Per-tick update of a character: clears flag bits older than a quarter second, advances timers and blends, turns the velocity into the new facing, moves the body, sets the ground/air/glide sound levels, posts footsteps, and plays the soft, medium or hard landing with its event.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
@@ -79,7 +79,17 @@ struct Clock { char pad[0x30]; double time, prev, dt; };
 extern Clock* g_clock;
 struct Info { char pad[0x90]; Matrix mat; };
 struct Ref { unsigned id; Info* Get(); };
-struct Meter { bool active; float time,duration,value; void Interpolate(); };
+struct Meter { bool active; float time,duration,value; void Interpolate();
+    __forceinline bool Done() const { return time >= duration; }
+    __forceinline void Tick(float dt) {
+        if (time < duration) {
+            time += dt;
+            active = true;
+        }
+        _ReadWriteBarrier();
+        if (active) Interpolate();
+    }
+ };
 struct Curve {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -190,6 +200,9 @@ __forceinline void Expire(volatile unsigned& mask, double* times, int count) {
             if (age > 0.25) mask = bits & ~bit;
         }
     }
+}
+__forceinline bool Tick(float& elapsed, float duration, float dt) {
+    return duration != 0.0f && (elapsed += dt) >= duration;
 }
 __forceinline int LandingVariant(int mode) {
     int value = 1;
@@ -364,20 +377,15 @@ void Biped::vf2C(Frame* frame) {
     }
     BaseUpdate(frame);
     if (!TestFlag(8)) return;
-    float dt = J_((float)g_clock->dt);
+    float dt = (float)g_clock->dt;
     if (fabsf(dt) <= g_epsilon) return;
     HandleState(cfg);
     TickState(dt);
-    bool b_ = durationA != 0.0f && (elapsedA += dt) >= durationA; if (b_) durationA = 0.0f;
-    if (durationB != 0.0f && (elapsedB += dt) >= durationB) durationB = 0.0f;
+    if (Tick(elapsedA,durationA,dt)) durationA = 0.0f;
+    if (Tick(elapsedB,durationB,dt)) durationB = 0.0f;
     Meter* m = &meter;
-    if (!(meter.time >= meter.duration)) {
-        if (m->time < m->duration) {
-            m->time += dt;
-            m->active = true;
-        }
-        _ReadWriteBarrier();
-        if (m->active) m->Interpolate();
+    if (!meter.Done()) {
+        m->Tick(dt);
         float v = m->value; weight = v;
     }
     if (softTime > 0) {
@@ -454,7 +462,8 @@ void Biped::vf2C(Frame* frame) {
         int smode = g_session->mode;
         if (smode == 1 && ctrl && ctrl->type->IsA(g_playerType) &&
             (ctrl->Moving() || climbing)) {
-            Vec3 v(velocity.x,velocity.y,velocity.z);
+            Vec3 v;
+            v.x = velocity.x; v.y = velocity.y; v.z = velocity.z;
             if (!climbing) v.y = 0;
             bool moving = !Near(v.x,g_epsilon) || !Near(v.y,0.0f) || !Near(v.z,g_epsilon);
             if (moving) {
