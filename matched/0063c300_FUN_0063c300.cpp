@@ -1,4 +1,4 @@
-// STATUS: 0.0% (scratch: polymorphic ctor storing one int)
+// STATUS: MATCH (rescored Dec 28 by current check.py; old note: 0.0% (scratch: polymorphic ctor storing one int))
 // DOES: [Network] Creates the base part of a network message with its number.
 // NAME: Netlib::Message::Message
 class PolyInt {
