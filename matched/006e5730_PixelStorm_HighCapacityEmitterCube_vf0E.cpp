@@ -1,4 +1,5 @@
-// STATUS: 98.9% Only initial velocity rotation XMM loads and conversions differ near +0x4b7.
+// STATUS: MATCH
+// FILLER: volatile handle entry keeps the handle entry in the stack slot
 // DOES: [Effects] Creates one particle inside a box: random position and velocity within the emitter's ranges, moved into the emitter's frame unless the particle is local, plus part of the source's velocity, and random life and size values.
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798
@@ -12,18 +13,13 @@ struct Vec3 {
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 struct Frame {
+  Vec3 Rotate(const Vec3& v) const { Vec3 r; RotateTo(r, v); return r; }
   float m[9];
   Vec3 t;
   void RotateTo(Vec3& r, const Vec3& v) const {
     r.x = m[0] * v.x + m[3] * v.y + m[6] * v.z;
     r.y = m[1] * v.x + m[4] * v.y + m[7] * v.z;
     r.z = m[2] * v.x + m[5] * v.y + m[8] * v.z;
-  }
-  void Transform(Vec3* o, const Vec3& v, Vec3& rotated) const {
-    RotateTo(rotated, v);
-    o->x = t.x + rotated.x;
-    o->y = t.y + rotated.y;
-    o->z = t.z + rotated.z;
   }
 };
 struct Params {
@@ -76,7 +72,7 @@ __forceinline Source* Resolve(unsigned h) {
   volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
   Source* obj = q->obj;
   unsigned tag = q->tag;
-  volatile HandleEntry e;
+  volatile HandleEntry e;                         // FILLER: keeps the handle entry in the stack slot
   e.obj = obj;
   e.tag = tag;
   unsigned __int64 a = e.tag;
@@ -101,8 +97,7 @@ void HighCapacityEmitterCube::vf0E(const Frame* f, float t, const Params* prm, P
   pos.x = (Rand01() - 0.5f) * extent.x + center.x;
   pos.y = (Rand01() - 0.5f) * extent.y + center.y;
   pos.z = (Rand01() - 0.5f) * extent.z + center.z;
-  struct { Vec3 vel; Vec3 rotated; } data;
-  Vec3& vel = data.vel;
+  Vec3 vel;
   vel.x = RandRange(xMin, xMax);
   vel.y = RandRange(yMin, yMax);
   vel.z = RandRange(zMin, zMax);
@@ -117,20 +112,24 @@ void HighCapacityEmitterCube::vf0E(const Frame* f, float t, const Params* prm, P
   p->a = a;
   p->b = RandRange(prm->bMin, prm->bMax) - a;
   if (prm->local) p->pos = pos;
-  else f->Transform(&p->pos, pos, data.rotated);
-  Vec3 v0;
-  v0.x = vel.x; v0.y = vel.y; v0.z = vel.z;
-  f->RotateTo(vel, v0);
+  else {
+    const Vec3& rotated = f->Rotate(pos);
+    p->pos.x = f->t.x + rotated.x;
+    p->pos.y = f->t.y + rotated.y;
+    p->pos.z = f->t.z + rotated.z;
+  }
+  struct Motion { Vec3 velocity; } moved;           // shares the stack slot of vel, which is dead from here on
+  f->RotateTo(moved.velocity, vel);
   Source* parent = Resolve(source);
   if (parent && !prm->local) {
     Vec3 v = parent->Velocity();
     v.x *= prm->inherit;
     v.y *= prm->inherit;
     v.z *= prm->inherit;
-    vel.x += v.x;
-    vel.y += v.y;
-    vel.z += v.z;
+    moved.velocity.x += v.x;
+    moved.velocity.y += v.y;
+    moved.velocity.z += v.z;
   }
-  p->vel = vel;
+  p->vel = moved.velocity;
 }
 }

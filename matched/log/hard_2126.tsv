@@ -1,0 +1,1 @@
+00b63610	100.0	167	51	/O2 /Gy /GS- RTM	MATCH: improved from 99.1%. FILLER: the container case tests the shape type once more (MOPP or BV_TREE against the collections) with the same virtual call in both arms; the arms merge after register allocation, so the type gets one more reference and takes eax. Testing only one of the two types is not enough (97.5%)

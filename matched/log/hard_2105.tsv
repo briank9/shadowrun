@@ -1,0 +1,1 @@
+006e5730	100.0	185	172	default	MATCH: improved from 98.9%. The rotated velocity is its own local (member of a one-member struct) that takes over the stack slot of the first velocity; the input is read lazily without a copy; Rotate returns by value for the position

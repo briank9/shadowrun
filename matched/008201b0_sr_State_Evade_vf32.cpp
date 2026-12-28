@@ -1,4 +1,5 @@
-// STATUS: 91.2% 604/604 bytes. Left: one push edi sits after the local static guard instead of before Lookup
+// STATUS: MATCH
+// FILLER: both arms of the first destination test are the same; cl joins them after it has given out registers, which puts push edi before the call of Lookup
 // DOES: [AI] Updates a bot that is evading: moves it toward a safe destination and tries an evade action or a facing cue on the way.
 struct Vec3 {
     float x, y, z;
@@ -108,7 +109,7 @@ bool State_Evade::vf32()
         return true;
     Actor* a = actor.Lookup();
     a->evading = true;
-    if (destination == Vec3::Max())
+    if (mode ? destination == Vec3::Max() : destination == Vec3::Max())  // FILLER: equal arms, see the header
         return true;
     Controller* controller = a->controller;
     if (controller->level < 5) {
