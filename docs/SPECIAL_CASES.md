@@ -33,13 +33,14 @@ The rule, all four must hold:
 
 ### Left out because of this rule
 
-Decided by the maintainer on 2026-12-27: the rule stays as it is. These functions match in `matched/`, but so far only with `volatile` on something that is not shared, so they are missing in `game/`. The first three need it on a temporary copy of an entry of the handle table that only the function itself sees. That may be what the original did, or only a trick that gives the same bytes. If nobody finds a more natural way to write them, this is decided again before `game/` is finished.
+Decided by the maintainer on 2026-12-27: the rule stays as it is. These functions match in `matched/`, but so far only with `volatile` on something that is not shared, so they are missing in `game/`. The first four need it on a temporary copy of an entry of the handle table that only the function itself sees. That may be what the original did, or only a trick that gives the same bytes. If nobody finds a more natural way to write them, this is decided again before `game/` is finished.
 
 | Function | What it does | Needs `volatile` on |
 |---|---|---|
 | 0x00574800 `ChunkyPrimitive::Load` | loads a 3D shape made of pieces | a temporary copy of a table entry |
 | 0x00568af0 `TextPrimitive::DrawNow` | draws text on the screen | a temporary copy of a table entry |
 | 0x00576b20 `IndexedPrimitive::Draw` | draws an indexed 3D shape | a temporary copy of a table entry |
+| 0x005617c0 destructor of `Mode` | destroys a drawing mode (a set of shader choices) | a temporary copy of a table entry |
 | 0x005750d0 `ProgressiveIndexedPrimitive::DrawStep` | draws one level of detail of a shape | an argument |
 
 ## Bugs of the original

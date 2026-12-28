@@ -5662,3 +5662,17 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Hoisted stores:** a used named reference (`const T& e = local;`) holds a store in place that cl would hoist above `__CIsqrt`; moving the statement does not (00be6010).
 - **cl 13.10 (Wwise reverbs 00a014d0, 009fa290, 009e99e0):** the reload order after the ring copy depends on the surrounding code; declaration order, loop forms, compare direction and parameter order do not move it.
 - **Leads:** 0065c120: an 8-byte Serial compared through a by-value helper makes all but one compare exact. 00987d80: start from the plain form (86.2%, 13 wrong rows). 00a41d60: address of fwd.z must be 0 or 1 mod 4. 00ad7790: the needed numbers are in its log.
+
+## LESSONS FROM CONTRIBUTOR PRs #2783-#2785 (2026-12-27)
+
+- **Real neighbours in front, again (00a9cd90, 95.3 -> 100):** 00a9b120, 00a9bd70 and 00a9c840 in front, stock `buildOrthonormal(normal, b.rot)`, and the vector copied by name (x, y, z, w) from a reference to the accessor result.
+- **Order of value numbers instead of dummy constants (0054bab0, 00bc4cc0, both 96.6 -> 100 without filler):**
+  - Reach a quaternion only through `q[i]`, in its constructor and in the setter: that frees low numbers for the result matrix.
+  - `*this *= 1.0f / Length()` (the scale as a float parameter) numbers the scale after x; a local `inv` gets its number before x. In `x*x + y*y + z*z` z is numbered first, then y.
+  - Write the position into the local matrix first, then use one uniform `Multiply(out, a, b)`: the dead stores vanish and the operand order comes right.
+  - `(float)exp(x)` instead of `expf(x)` shifts the address temporaries by 2 (mod 4) and flips the operand order of the whole product.
+- **Only one row of a product in the other order (0096c5f0):** look for a border between packs of 32 plus the wrap at 2048: compare `id1 + 2*id2` mod 2048 for the two terms.
+- **References bound late (00b26bb0):** binding `mi` and `ma` after their convert calls, not before, fixed all x87 operand pairs. A visible body of the callee with `a.m_min[i]` passed directly fixes the load order before the call.
+- **Load in a loop (006ae9b0):** through a named inline getter it stays in the loop; through the member cl moves it in front.
+- **Zero for a handle compare (008f4c90):** it is made before the low compare only if a zero is used again in a later block, even when that use is folded away: `const bool hidden = actor->IsHidden(prop); if (hidden) continue;`.
+- **Leads:** 00bed6f0: `for (i = n-1, p = i-1; i >= 0; --i, --p)` gives exactly the right slots. 00b63610: one more real reference to the shape type before the switch gives it eax. 009ab6a0: the original jumps straight to the exit after PushPair. 00969950: the original has ifs, not a switch.
