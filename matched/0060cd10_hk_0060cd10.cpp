@@ -1,7 +1,8 @@
-// STATUS: 99.8% only the 2nd rdtsc temp slot differs ([esp+0x14] vs [esp+0x18]); the original timer temp likely came from inline-asm rdtsc. One shared volatile t fixed the 1st.
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT
-#include <intrin.h>
-#pragma intrinsic(__rdtsc)
+// DOES: [Physics] Casts a group of nearby rays through the physics world: computes one box around all rays, prepares the broad phase cache for it once, then casts each ray with its own hit collector.
+// NAME: hkpWorldRayCaster::castRayGroup
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls_195b8f8;
 extern unsigned long g_tls_195b754;
@@ -121,15 +122,18 @@ public:
 // FUNCTION: 0060cd10
 void hkpWorldRayCaster::castRayGroup(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput* inputArray, int numRays, const hkpCollisionFilter* filter, hkpRayHitCollector* collectorBase, int collectorStriding)
 {
-    volatile unsigned int t;
     {
         HkMonStream* m = (HkMonStream*)TlsGetValue(g_tls_195b8f8);
         if (m->m_current < m->m_end) {
             HkTimerCmd* h = (HkTimerCmd*)m->m_current;
             h->m_name = g_f30464;
-            _ReadWriteBarrier();
-            t = (unsigned int)__rdtsc();
-            h->m_time = t;
+            unsigned int ticks;
+            // INLINE ASM: Havok timer
+            __asm {
+                rdtsc
+                mov dword ptr [ticks], eax
+            }
+            h->m_time = ticks;
             m->m_current = (char*)(h + 1);
         }
     }
@@ -165,9 +169,13 @@ void hkpWorldRayCaster::castRayGroup(const hkpBroadPhase& broadphase, const hkpW
         if (m->m_current < m->m_end) {
             HkTimerCmd* h = (HkTimerCmd*)m->m_current;
             h->m_name = g_f2f250;
-            _ReadWriteBarrier();
-            t = (unsigned int)__rdtsc();
-            h->m_time = t;
+            unsigned int ticks;
+            // INLINE ASM: Havok timer
+            __asm {
+                rdtsc
+                mov dword ptr [ticks], eax
+            }
+            h->m_time = ticks;
             m->m_current = (char*)(h + 1);
         }
     }
