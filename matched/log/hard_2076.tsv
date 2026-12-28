@@ -1,0 +1,1 @@
+004e0f40	100.0	305	158	default	MATCH: improved from 89.6%; id is assigned in both arms (if (objId == 0) id = RegisterGameObjId() ... else id = objId) and the test reads the parameter; the old no-code use of obj is gone, no filler

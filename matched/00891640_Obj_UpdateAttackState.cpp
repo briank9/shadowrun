@@ -1,4 +1,6 @@
-// STATUS: 83.2% - full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
+// STATUS: MATCH
+// FILLER: volatile read of the local obj makes cl reload it from its stack slot
+// FILLER: volatile handle entry in Resolve: the entry is written to the stack and read back
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Combat] Decides each frame whether a carried weapon may fire: checks its owner, trigger, timers and ammunition, spends the ammunition and starts the firing state, or tells the player that it is empty.
 struct Pair {
@@ -28,7 +30,7 @@ __forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
     HandleEntry* q = p;
     void* o = q->obj;
     unsigned t = q->tag;
-    volatile HandleEntry e;
+    volatile HandleEntry e;  // FILLER: volatile entry, see the header
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
@@ -152,20 +154,25 @@ bool Order::Obj_UpdateAttackState()
     }
     if (p->CanActivateFeature() && ComputeRelativePos(p)) goto stop;
     amount = 0;
-    if (!(obj->cost
-          ? ((b = budget.Get()) != 0 && (used = b->SelectMaskedMin((*(Item* volatile*)&obj)->cost, 0)) != 0)
-             && (amount += used / obj->cost, b->ClampAndConsume(used, 0), true)
-          : (amount = 1, true))) {
-      if (b->Value() <= 0) {
-        Item* itemDef = ref->Get();
-        Pair& team = itemDef->team;
-        if (team != g_NoTeam) {
-        OrderFormsrEvent* ev = new OrderFormsrEvent(team, p->GetKind(), 3, 0, 0, 0, 0, Order_Callback);
-        ev->Send(0, this, this, 0, 0, 0, 0, 1, 0);
-        ev->Post();
+    OrderFormsrEvent* ev = 0;
+    if (obj->cost) {
+        // FILLER: the volatile read makes cl reload obj from its stack slot
+        if ((b = budget.Get()) != 0 && (used = b->SelectMaskedMin((*(Item* volatile*)&obj)->cost, 0)) != 0) {
+            amount += used / obj->cost;
+            b->ClampAndConsume(used, 0);
+        } else {
+            if (b->Value() > 0) goto stop;
+            Item* itemDef = ref->Get();
+            Pair& team = itemDef->team;
+            if (!(team != g_NoTeam)) goto stop;
+            ev = new OrderFormsrEvent(team, p->GetKind(), 3, 0, 0, 0, 0, Order_Callback);
+            ev->Send(0, this, this, 0, 0, 0, 0, 1, 0);
         }
-      }
-      goto stop;
+    } else {
+        amount = 1;
+    }
+    if (ev) {
+        ev->Post();
         goto stop;
     }
     if ((obj->flags & 1) && mode == 1) pending = false;
