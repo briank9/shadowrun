@@ -1,4 +1,4 @@
-// STATUS: 54.2% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy, 36 insndiff rows left: inside[0] cached in edx instead of re-read from [esp+0x90] (pushes the second mask's y bit to memory, -5 bytes), t/s slot swap in the crossing interpolation, x87 order in the z row of the point transform and the edge test, manifold loop test rotation
+// STATUS: 54.3% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy, 37 rows of an exact diff left (38 insndiff rows): inside[0] cached in edx instead of re-read from [esp+0x90] (pushes the second mask's y bit to memory), one slot pair in the triangle setup, x87 order in the z row of the point transform and the edge test, manifold loop test rotation
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkCollideCapsuleUtilCapsVsTri
@@ -32,6 +32,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void mul4(const hkSimdReal& rs) { x *= rs; y *= rs; z *= rs; w *= rs; }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a(0) + b(0) * r; (*this)(1) = a(1) + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = a(3) + b(3) * r; }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
+    __forceinline void setInterpolate4S(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
         set(v1(1) * v2(2) - v1(2) * v2(1), v1(2) * v2(0) - v1(0) * v2(2), v1(0) * v2(1) - v1(1) * v2(0), 0.0f);
     }
@@ -190,7 +191,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
                         hkReal ne = -ej;
                         points[1].m_separatingNormal.setAddMul4(edgeNormal, normal, ne);
                         points[1].m_separatingNormal.normalize3();
-                        hkVector4 cp; cp.setInterpolate4(capsAPoints[0], capsAPoints[1], t2);
+                        hkVector4 cp; cp.setInterpolate4S(capsAPoints[0], capsAPoints[1], t2);
                         hkReal dist = -hkMath::sqrt(dist2);
                         points[1].m_position.setAddMul4(cp, points[1].m_separatingNormal, triBRadius - dist);
                         points[1].setDistance(dist - radiusSum);
@@ -249,8 +250,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
         }
 EDGES:
         {
-            int bit = 8;
-            for (int e = 0; e < 3; e++, bit >>= 1) {
+            for (int e = 0, bit = 8; e < 3; bit >>= 1, e++) {
                 if (!edgesOnly) {
                     if ((inside[pointIdx].getMask() & bit) != 0) continue;
                 } else {
