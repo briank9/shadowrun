@@ -5722,3 +5722,19 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **`lea eax,[esi+ecx]`:** came right with a member function that holds a local reference to the array, not with a free function that takes the array (00b1cd70).
 - **Unwind table as evidence (00405aa0):** a funclet that calls another function than the normal path means an inline destructor (`~T() { Release(); }`). A state without an action came only from an object in dead code.
 - **Call before or after the pushes (0075cf20):** an inline method around a virtual call moves the call before the argument pushes, a direct call stays after them.
+
+## LESSONS FROM CONTRIBUTOR PRs #2806-#2824 (2026-12-28)
+
+- **Order of declarations (00afb2e0, 54.3 -> 68.3; 00a6ecb0, 29.6 -> 57.6):** when a value stays in a register that the original spills, first try the order of the locals right after the branch (`int pointIdx = 0;` before the vector setup). With equal use counts the local with the higher symbol number comes first in the slot list, so swapping two declarations can change the frame size. In a `for` initialiser two constant stores come out in the order written.
+- **Havok timer (00a6ecb0):** a scope class with constructor and destructor, as in 00a66730 and 00a52e30. Each branch has its own `dx`, `dz` and writes the normal itself, as in the stock .inl.
+- **`x += y` per field (008f7160, 007c1570)** gave the operand order that `x = x + y` and `x = y + x` did not; it did nothing in 00ad7790.
+- **Scopes and slots:** a local whose address goes to a call stays live through its whole `{ }`; a scope around it lets the slot be shared (008f7160, 00b13700, 007b6a20). A flag alone in its slot while two others share one means three flags in the source. HandleEntry needs its 64-bit view as in `game/source/HandleTable.h`; look there first when a handle copy is 4 bytes off.
+- **`cvtpd2ps` then `movaps` (0090f600):** one double converted for two uses; write the expression twice instead of keeping a float local.
+- **Returned small class (00c0c220):** `cmp byte ptr [eax], N` means the unnamed result is used directly; a named one gives `cmp [esp+N]`.
+- **Two tests of one value (0065c120):** `IsUnset()` (64-bit) then `IsSet()` (two 32-bit) are threaded and the second test disappears; the same spelling in both keeps it.
+- **Calls and references:** equal calls in both arms are joined before registers are given out and do not count as references; a condition that reads through the pointer does (00969950). Destructor calls of two arms merge only when their instructions are identical (007b6a20).
+- **Symbol numbers:** they come in pages of 32. The key of a product is the larger number + 2 x the smaller, mod 2048 (004fb030). An extra local copy of a parameter in an inlined function costs one number per call; naming a reference normally only moves numbers (00a3d7a0). Unused locals get no number in cl 13.10 (00a014d0).
+- **Pad scans are only for diagnosis:** if offsets 0 to 31 give nothing better, the count is right and the cause is the structure (00bf3cb0, 00b09ac0, 00be6010, 00c1f810).
+- **Visible callee bodies backfire** where the original reloads after the call: it did not see those bodies (00c18080).
+- **cl 13.10 (009f07d0, 009ec730, 009fd1f0):** open problem: the original stores n = min(uLeft, 32) to the stack in both arms, ours keeps it in a register. `uLeft -= n` stands at the loop top. `uFrames - uDone` written twice in a minimum differs from a named rest.
+- **The score can lie:** alignment alone moves large functions by 10 points and more. Never move a statement to a place where the original does not have it, even if the score rises (00969950, 009f07d0); note it as a lead.
