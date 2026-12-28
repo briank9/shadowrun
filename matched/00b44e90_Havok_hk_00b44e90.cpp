@@ -1,4 +1,4 @@
-// STATUS: 80.0% (2293/2287 bytes), 31 instruction rows differ; base pose bound as a reference and the control as a pointer fix the translation add in setMul; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the first dot3, the scale product, two products of setInterpolate4, and the x product of the dot addMul4 in the last rotation helper copy (the 6 extra bytes start there).
+// STATUS: 95.8% (2287/2287 bytes), 17 instruction rows differ (insndiff); the last rotation helper copy uses the stock Havok body (setBroadcast, setAddMul4, named-temp addMul4 by value, stock dot3, vector addMul4) which fixes the 6 extra bytes; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the setMul scale product, two products of setInterpolate4, one product order near the loop increment
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Works out a target position and rotation for each physics body of a skeleton from its local pose, blending toward where the parent body really is.
 // FUNCTION: 00b44e90 ?BuildTargets@@YAXPBUhkQsTransform@@ABUBodySet@@PBUControl@@ABU1@PAUTarget@@@Z
@@ -19,6 +19,17 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkSimdReal nx = b.z * a(1) - a(2) * b(1); const hkSimdReal ny = a.z * b(0) - b.z * a.x; const hkSimdReal nz = b(1) * a.x - b.x * a.y; x = nx; y = ny; z = nz; w = 0.0f; }
     __forceinline void set4(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
     __forceinline void setRotatedDir(const hkQuaternion& q, const hkVector4& d);
+    __forceinline void setRotatedDirS(const hkQuaternion& q, const hkVector4& d);
+    __forceinline void sSetMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void sAddMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void sAddMul4R(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void sAddMul4v(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+    __forceinline void sSetAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+    __forceinline void sSetBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+    __forceinline void sSet(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void sSetCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1); const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); this->sSet(nx, ny, nz, 0.0f); }
+    __forceinline hkSimdReal sDot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void sSetAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
     hkReal value(int i) const { return (*this)(i); }
 };
 struct hkQuaternion {
@@ -42,6 +53,17 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& q, const hkVecto
     setAdd4(result, result);
 }
 
+__forceinline void hkVector4::setRotatedDirS(const hkQuaternion& q, const hkVector4& d)
+{
+    hkVector4 minusHalf = hkQuadRealMinusHalf;
+    hkVector4 qreal; qreal.sSetBroadcast(q.m_vec, 3);
+    hkVector4 q2minus1; q2minus1.sSetAddMul4(minusHalf, qreal, qreal);
+    hkVector4 ret; ret.sSetMul4(d, q2minus1);
+    ret.sAddMul4(q.getImag().sDot3(d), q.getImag());
+    hkVector4 imagCrossDir; imagCrossDir.setCross(q.getImag(), d);
+    ret.sAddMul4v(imagCrossDir, qreal);
+    setAdd4(ret, ret);
+}
 struct hkQsTransform {
     hkVector4 translation;
     hkQuaternion rotation;
@@ -115,7 +137,7 @@ static __declspec(noinline) void BuildTargets(const hkQsTransform* locals, const
 
         // Shift the body origin to its center of mass.
         hkVector4 offset;
-        offset.setRotatedDir(rotation, set.bodies[i]->centerOfMassLocal);
+        offset.setRotatedDirS(rotation, set.bodies[i]->centerOfMassLocal);
         position.setAdd4(position, offset);
         target.position.set4(position);
         target.rotation.m_vec.set4(rotation.m_vec);
