@@ -89,7 +89,7 @@ matched/00af5a70_Phys_BvTreeQuery.cpp	52b0bada41fb	00af5a70	Havok::Phys_BvTreeQu
 matched/00af6b00_FUN_00af6b00.cpp	aec0cb87ca8e	00af6b00	Havok::FUN_00af6b00	100.0	2032
 matched/00b1b430_Physics_BroadPhaseUpdate.cpp	6bc0653b1afd	00b1b430	Havok::Physics_BroadPhaseUpdate	100.0	2138
 matched/00b1ca00_hkMultiThreadedSimulation_vf0C.cpp	a2534256fc9a	00b1ca00	hkMultiThreadedSimulation::vf0C	100.0	869
-matched/00b1cd70_hkMultiThreadedSimulation_vf0E.cpp	181e73710822	00b1cd70	hkMultiThreadedSimulation::vf0E	99.1	2060
+matched/00b1cd70_hkMultiThreadedSimulation_vf0E.cpp	ca9e93f5410b	00b1cd70	hkMultiThreadedSimulation::vf0E	100.0	2060
 matched/00b20e50_hk3AxisSweep_vf0E.cpp	c91adfc53deb	00b20e50	hk3AxisSweep::vf0E	100.0	439
 matched/00b29a60_Hk_PlanesToVertices.cpp	c93148fb06c0	00b29a60	Havok::Hk_PlanesToVertices	100.0	1414
 matched/00b34dc0_AABB_ComputeGridBounds.cpp	8f4effc5f457	00b34dc0	Havok::AABB_ComputeGridBounds	100.0	947
