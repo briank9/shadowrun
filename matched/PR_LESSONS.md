@@ -4,6 +4,24 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2837: Log: 0095bc00 requeue (symbol-count bands, no gain over 79.1%)
+
+- **0095bc00: the symbol-count effect is not periodic mod 32 below the base.** The best layout peaks at +29 diagnostic pads and again at about +61. Removing 3 counted symbols lands in a lower band (694 rows differ, against 663 at +29), with code identical to the 78.9% file. So the better layouts need more counted symbols, not fewer.
+- **0095bc00: parameters count like locals.** Turning a local into a parameter (Resolve's q, numBones) or a free function into a member (`Mul` with `this`) leaves both count and code unchanged.
+- **0095bc00: each float local in an inlined helper counts once per inlined copy.** In SetIdentity, one/zero count −2 per local, with 2 calls. The earlier "code cost" of folding them was the count band, not codegen.
+- **0095bc00: PR 2836 is a local peak.** All 128 combinations of the remaining count edits on it score 78.7–79.1%, and pads 1–31 all score lower.
+
+## PR 2834: Logs: 00afb2e0, 00b09ac0, 00bf3cb0 (incl. filler passes, no match)
+
+- **00bf3cb0: J_ joins at the call site don't reach the four remaining operand pairs.** J_ on applyImpulse's `a`/`b` gives identical code. Pointer joins (`J_(&u)`, `*J_(&impulse)`, `J_(&t)->upper`) add 10–150 rows.
+- **00bf3cb0: per-call template copies of the helpers break the code.** Even when the copies are identical, the code breaks (106 rows, −4 B). One of the pairs is in the backward loop's `_setRotatedDir`, not the forward one as the header says.
+- **00b09ac0: about 520 filler variants fixed nothing.** We tried site-only helper copies, J_ joins at 177 positions, pass-through accessors, named copies and pads.
+  - The dot and edge-cross rows never move.
+  - The B-direction y row and the B transform trade rows against each other.
+  - The v0/v1 slot swap never flips.
+  - The canonicaliser sorts the dot3 source and term order: an explicit y-first dot still comes out x-first.
+- **00afb2e0 and the first 00b09ac0 round:** see the lessons in PR 2827.
+
 ## PR 2832: 0095bc00 UpdateFootIk 78.9% (documented volatile Resolve; 9.4% without)
 
 - **0095bc00: locals in inlined helpers count once per inlined copy.** This is true at any depth, for locals that are used or assigned more than once (`one`/`zero` in SetIdentity, setBroadcast's `r`). Locals that are assigned once and used once mostly don't count, though some int ones do (`hh`, `parent`). This corrects the earlier note in PR 2817.
