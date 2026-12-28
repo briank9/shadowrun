@@ -1,11 +1,13 @@
-// STATUS: 98.1% Camera update, same size. The two blend flags are one local struct { bool pos, angles; } (pos stays in bl), so blendAngles no longer shares a dword with lookAt: lookAt and eye now sit where the original has them. Left: the original keeps blendAngles in a 4-byte slot just below aim (aim and the slot after it are 4 bytes off), one add with swapped registers in the orbit case, a.x loaded too early in one inlined point transform
+// STATUS: MATCH
 // DOES: [Camera] Updates a scripted camera each frame: advances its value tracks, works out position and look-at target from objects, offsets or an animation, blends the angles and writes the camera transform.
 // NAME: Camera_Update
+// FILLER: J_() around positionObject.Get() in case 2: operand order of difference.y + at.y; without it 99.8%, three rows
 // The return at 0097ae48 is followed by alignment and a 5-entry jump table at 0097ae4c.
 // Together these occupy 4240 bytes, including the 4217 bytes in big.tsv.
 // Camera animation. Advance the tracks, resolve position and target, then
 // update the orientation and write the camera's world transform.
 extern const float g_zero,g_one;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Clock { char pad[0x40]; double delta; };
 extern Clock* g_clock;                                           // 0126deec
 
@@ -184,6 +186,7 @@ void Camera::AdvanceFloatFields()
     __declspec(align(16)) Transform output;
     Vec3 eye = Vec3::Zero();
     Euler angles = Euler::Zero();
+    Object* obj;
     switch (positionMode) {
     case 1: {
         Object* obj = positionObject.Get();
@@ -201,19 +204,20 @@ void Camera::AdvanceFloatFields()
         break;
     }
     case 2: {
-        Object* obj = positionObject.Get();
+        obj = J_(positionObject.Get());   // FILLER: one more numbered temp, so that at.y is loaded before difference.y below
         if (!obj) {
         eye.x = lastPosition.x;
         eye.y = lastPosition.y;
         eye.z = lastPosition.z;
         }
         else if (offset.Done() && orbit) {
-            // Rotate the saved offset around the previous target.
-            Vec3 difference = lastPosition - lastTarget;
-            Euler step(velocity.y*dt,velocity.x*dt,velocity.z*dt);
+            const Vec3& from = lastPosition;
+            const Vec3& at = lastTarget;
+            Vec3 difference = from - at;
+            const Vec3& speed = velocity;
+            Euler step(speed.y*dt,speed.x*dt,speed.z*dt);
             Vec3 delta = difference;
             output.SetRotation(step).Rotate(delta,difference);
-            const Vec3& at = lastTarget;
             eye.x = difference.x+at.x;
             eye.y = difference.y+at.y;
             eye.z = difference.z+at.z;
@@ -221,7 +225,7 @@ void Camera::AdvanceFloatFields()
         } else {
             const Vec3& v = offset.Offset();
             const Transform& m = obj->World();
-            if (positionLocal) m.Place(eye,v);
+            if (positionLocal) m.Apply(eye,v);
             else m.Translate(eye,v);
             if (offset.Done() && !orbit) {
                 orbit = true;
@@ -231,6 +235,8 @@ void Camera::AdvanceFloatFields()
         break;
     }
     case 0:
+        eye = position.Get();
+        break;
     case 4:
         eye = position.Get();
         break;
@@ -239,14 +245,13 @@ void Camera::AdvanceFloatFields()
     bool lookAt = false;
     switch (targetMode) {
     case 1: {
-        Object* obj = targetObject.Get();
+        obj = targetObject.Get();
         if (!obj) aim = lastTarget;
         else {
             const Vec3& v = targetOffset.Get();
             const Transform& m = obj->World();
-            if (targetLocal) m.Apply(aim,v);
-            else m.Translate(aim,v);
-            lookAt = true;
+            if (targetLocal) { m.Apply(aim,v); lookAt = true; }
+            else { m.Translate(aim,v); lookAt = true; }
         }
         break;
     }
@@ -263,26 +268,26 @@ void Camera::AdvanceFloatFields()
         Euler prior;
         prior.FromMatrix(world);
         prior.Wrap();
-        struct { bool pos, angles; } blend = { false, false };
+        bool blendPos = false, blendAngles = false;
         {
         Vec3 current;
         Quat q2;
         if (smooth) {
             anim->Sample(eye,angles);
-            blend.pos = true;
-            blend.angles = true;
-            if (eye.Near(previous,Vec3(0.01f,0.01f,0.01f))) blend.pos = false;
+            blendPos = true;
+            blendAngles = true;
+            if (eye.Near(previous,Vec3(0.01f,0.01f,0.01f))) blendPos = false;
             if (Abs(angles.y-prior.y) <= 0.01f && Abs(angles.x-prior.x) <= 0.01f &&
                 FloatNear(angles.z,prior.z,0.01f))
-                blend.angles = false;
+                blendAngles = false;
         }
         anim->Advance(dt,wrap);
         anim->GetTransform(current,q2);
         angles.FromQuat(q2);
         eye = current;
         }
-        if (blend.pos) eye.Lerp(eye,previous,0.95f);
-        if (blend.angles) {
+        if (blendPos) eye.Lerp(eye,previous,0.95f);
+        if (blendAngles) {
             Euler now = angles;
             angles.LerpWrapped(now,prior,0.95f);
         }

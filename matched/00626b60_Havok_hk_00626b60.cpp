@@ -1,4 +1,4 @@
-// STATUS: 62.1% frame 0x238 equal; left: slots of the low locals (vector of the quaternion product 0x40 too high), operand order in the 3x4 product and in the last normalize
+// STATUS: 76.9% (88 of 1324 rows wrong; was 200 at 62.1%) frame 0x238 equal; left: a few low stack slots 4 bytes too high, operand order in the 3x4 product, the quaternion product and the last normalize
 // DOES: [Animation] Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller).
 // NAME: RagdollCtrl::Drive (made up)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -17,7 +17,6 @@ struct hkBool {
 struct __declspec(align(16)) hkQuadReal { float x, y, z, w; };
 extern const hkQuadReal hkQuadRealMinusHalf;
 #include <math.h>
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   union { hkReal v[4]; struct { hkReal x,y,z,w; }; };
@@ -93,14 +92,14 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   const hkReal qreal = quat.m_vec(3);
   hkVector4 q2minus1;
   for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
-  hkVector4 ret;
-  ret.setMul4(direction, q2minus1);
+  hkQuadReal ret;
+  ret.x = direction(0) * q2minus1(0); ret.y = direction(1) * q2minus1(1); ret.z = direction(2) * q2minus1(2); ret.w = direction(3) * q2minus1(3);
   const Scalar imagDotDir = quat.getImag().dot3(direction);
-  ret.addMul4(imagDotDir, quat.getImag());
+  ret.x += imagDotDir * quat.m_vec(0); ret.y += imagDotDir * quat.m_vec(1); ret.z += imagDotDir * quat.m_vec(2); ret.w += imagDotDir * quat.m_vec(3);
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
-  ret.addMul4(qreal, imagCrossDir);
-  setAdd4(ret, ret);
+  ret.x += qreal * imagCrossDir(0); ret.y += qreal * imagCrossDir(1); ret.z += qreal * imagCrossDir(2); ret.w += qreal * imagCrossDir(3);
+  v[0] = ret.x + ret.x; v[1] = ret.y + ret.y; v[2] = ret.z + ret.z; v[3] = ret.w + ret.w;
 }
 
 
@@ -157,6 +156,7 @@ template <typename T> __forceinline void hkDeallocateStack(T* p) {
 template <typename T> class hkLocalBuffer {
 public:
     T* m_data;
+    int m_size;
     __forceinline hkLocalBuffer(int n) { m_data = hkAllocateStack<T>(n); }
     __forceinline ~hkLocalBuffer() { hkDeallocateStack(m_data); }
     __forceinline T& operator[](int i) { return m_data[i]; }
@@ -194,7 +194,7 @@ struct Vec3 {
     __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     __forceinline Vec3& operator=(const Vec3& s) { x = s.x; y = s.y; z = s.z; return *this; }
 };
-struct Mat3x4 {
+struct __declspec(align(16)) Mat3x4 {
     Vec3 r[3], t;
     __forceinline Mat3x4() {}
     __forceinline Mat3x4(const Mat3x4& o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; t = o.t; }

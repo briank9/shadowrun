@@ -1,4 +1,5 @@
-// STATUS: 99.3% only stack slots differ: owner vs state-3 delta, contact vs otherPos, ray info vs two GetKind temps (scope/use-count tweaks did nothing)
+// STATUS: MATCH
+// FILLER: volatile handle entry in Resolve: the entry is written to the stack and read back
 // DOES: [Magic] Per-frame update of the grapple: runs the cooldown, moves the tip and ray-tests its path, then pulls the player to the hit point or the hit character to the player.
 #include <math.h>
 
@@ -22,10 +23,10 @@ struct Vec3 {
     static float Abs(float f) {
         union Bits { unsigned u; float f; } v,r; v.f=f; r.u=v.u&0x7fffffff; return r.f;
     }
-    __forceinline bool Near(const Vec3& v,const Vec3& tolerance) const {
+    // 004a8f40: cl inlines two of the three uses itself and calls the third; the visible body tells it that delta stays unchanged
+    bool NearEqual(const Vec3& v,const Vec3& tolerance) const {
         return Abs(x-v.x)<=tolerance.x && Abs(y-v.y)<=tolerance.y && Abs(z-v.z)<=tolerance.z;
     }
-    bool NearEqual(const Vec3&,const Vec3&) const; // 0x4a8f40
 };
 extern const float g_epsilon,g_zero;
 __forceinline const Vec3& Vec3::Epsilon() { static Vec3 v(g_epsilon,g_epsilon,g_epsilon); return v; }
@@ -67,6 +68,7 @@ struct Kind {
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(const unsigned& h) {
+    // FILLER: volatile entry, see the header
     volatile HandleEntry* p = &g_HandleTable[h & 0xffff];
     void* obj = p->obj;
     unsigned tag = p->tag;
@@ -234,7 +236,7 @@ void Grapple::vf16(float dt) {
     if (state == 2) {
         Vec3 delta = point - position;
         distance = 0;
-        if (!delta.Near(Vec3::Zero(),Vec3::Epsilon()))
+        if (!delta.NearEqual(Vec3::Zero(),Vec3::Epsilon()))
             distance = delta.Length();
         Vec3 velocity = (position - previous) / dt;
         if (velocity.LengthSquared() <= 10.0f) elapsed += dt;
@@ -290,7 +292,7 @@ void Grapple::vf16(float dt) {
             Vec3 contact;
             ray.GetPoint(&contact);
             Vec3 delta = contact - point;
-            if (!delta.Near(Vec3::Zero(),Vec3::Epsilon()) && delta.LengthSquared() > 0.01f) {
+            if (!delta.NearEqual(Vec3::Zero(),Vec3::Epsilon()) && delta.LengthSquared() > 0.01f) {
                 state = 0;
                 Post(player,cfg->interrupted,player,player->GetKind().value,0);
             }
