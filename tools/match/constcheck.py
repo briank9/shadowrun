@@ -226,7 +226,7 @@ def check_obj(src, obj, pe, table, partial=False):
     coff = COFF(obj)
     syms = obj_symbols(coff)
     rows, notes = [], []
-    for va, sc, fsym, olen, elen in score_obj(obj, [v for v, _ in funcs], pe, table):
+    for va, sc, fsym, olen, elen in score_obj(obj, [v for v, _ in funcs], pe, table, dict(funcs)):
         want = dict(funcs).get(va)
         if want and want in coff.symbols:
             fsym = want

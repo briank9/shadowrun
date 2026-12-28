@@ -80,7 +80,7 @@ def extract(src, obj, pe, table):
     funcs, _ = parse(src)
     coff = COFF(obj)
     out = []
-    for va, sc, fsym, olen, elen in score_obj(obj, [v for v, _ in funcs], pe, table):
+    for va, sc, fsym, olen, elen in score_obj(obj, [v for v, _ in funcs], pe, table, dict(funcs)):
         want = dict(funcs).get(va)
         if want and want in coff.symbols: fsym = want
         if sc != 100.0 or not fsym:

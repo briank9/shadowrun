@@ -78,6 +78,7 @@ class COFF:
             self.sections.append({'name': name, 'data': d[rawptr:rawptr + size] if rawptr else b'\0' * size,
                                   'relocs': rels, 'flags': flags})
         self.symbols, i = {}, 0
+        self._starts = None
         self.symlist = {}
         self.undefined = set()
         while i < nsym:
@@ -99,6 +100,9 @@ class COFF:
         without it the function runs to the next function symbol in the same section."""
         sec, start = self.symbols[name]
         s = self.sections[sec]
-        nxt = min([v for n, (sc, v) in self.symbols.items() if sc == sec and v > start] + [len(s['data'])])
+        if self._starts is None:      # the starts of each section once, not for every function again
+            self._starts = {}
+            for sc, v in self.symbols.values(): self._starts.setdefault(sc, set()).add(v)
+        nxt = min([v for v in self._starts[sec] if v > start] + [len(s['data'])])
         rel = {va - start: (t, self.symlist.get(sym, '?')) for va, sym, t in s['relocs'] if start <= va < nxt}
         return s['data'][start:nxt], rel

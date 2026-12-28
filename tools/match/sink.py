@@ -105,8 +105,9 @@ def _compile_many(srcs, flags, timeout, vcvars):
     return out
 
 
-def score_obj(obj, targets, pe, table):
-    """-> [(va, score, symbol, ours_len, exe_len)] scored like check.py"""
+def score_obj(obj, targets, pe, table, want={}):
+    """-> [(va, score, symbol, ours_len, exe_len)] scored like check.py. want: {va: symbol} from the FUNCTION lines; that symbol is
+    tried first and the others only if it is no match (a file of game/ has thousands of functions)."""
     coff = COFF(obj)
     syms = coff.functions()
     res = []
@@ -115,7 +116,9 @@ def score_obj(obj, targets, pe, table):
         eb0, em0 = pe.func_bytes(va, size); eb0 = trim(eb0)
         nxt = next_start(va)
         best = (-1.0, None, 0, len(eb0))
-        for s in syms:
+        w = want.get(va)
+        for s in ([w] if w else []) + syms:
+            if best[0] == 100.0 and best[1] == w: break
             try: ob, orel = coff.func_bytes(s)
             except Exception: continue
             ob = trim(ob); e, m = eb0, em0
