@@ -69,7 +69,7 @@ _As of 2026-12-28 06:07 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | BumJamas2 | 1: hard_2048 | 161 |
-| Bryman360 | 22: hard_1745, hard_2031, hard_2070, hard_2095, hard_2101, hard_2108, hard_2113, hard_2116, hard_2117, hard_2127, hard_2132, hard_2134 ... | 102 |
+| Bryman360 | 25: hard_1745, hard_2031, hard_2070, hard_2074, hard_2095, hard_2101, hard_2108, hard_2113, hard_2116, hard_2117, hard_2121, hard_2122 ... | 102 |
 | Steve | - | 1 |
 
 ## Latest matches
