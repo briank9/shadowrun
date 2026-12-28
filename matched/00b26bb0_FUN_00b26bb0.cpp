@@ -1,12 +1,12 @@
-// STATUS: 98.0% same size; left: the x87 operand order of one multiply (scale times x in the first quantize), one load order before the yz finds, the registers of the third bit test
+// STATUS: 98.8% same size, no filler; left: the third bit test only (the handle stays in edx and the 0 goes to ebx in the original; ours reloads the handle and uses edx for both)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::queryAabbSub
 // DOES: [Physics] Collects every collision broad phase object whose bounds overlap a given box, as handle pairs or as raw nodes.
 // The box is quantized as in 00b1fc70, the x interval becomes a bit field (as in 00b1f490) and the nodes are tested four bits at a time (as in 00b26970).
-// SEEN: compiled with SP1 like the rest of the class (the old RTM tag was wrong). Open: the x87 stack order of the four-way minimum,
-// the start offset of the node pointer in the last loop (solved: written out per bit with a named handle, as in 00b26970, the base is 0x24).
-// CORRECTION: it is RTM after all. With RTM the plain setMin4/setMax4 class code of 00b1fc70 gives the x87 clamp exactly.
+// SEEN: RTM, not SP1: with RTM the plain setMin4/setMax4 class code of 00b1fc70 gives the x87 clamp exactly.
+// The node pointer of the last loop has the base 0x24 only when the four bits are written out with a named handle, as in 00b26970.
+// The body of find (00b1f110) has to be visible, as in 00b20630; that fixes the load order before its calls.
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -65,7 +65,17 @@ struct hkpBpEndPoint { hkUint16 m_value; hkUint16 m_nodeIndex; };
 struct hkpBpAxis {
     hkArray<hkpBpEndPoint> m_endPoints;
     void insert(const hkpBpNode* nodes, hkUint32 nodeIndex, hkUint32 minValue, hkUint32 maxValue, hkUint16& minOut, hkUint16& maxOut);   // 0xb1fa50
-    const hkpBpEndPoint* find(const hkpBpEndPoint* first, const hkpBpEndPoint* last, hkUint32 value) const;   // 0xb1f110
+    __declspec(noinline) const hkpBpEndPoint* find(const hkpBpEndPoint* first, const hkpBpEndPoint* last, hkUint16 value) const   // 0xb1f110
+    {
+        while (last - first > 16)
+        {
+            const hkpBpEndPoint* mid = first + ((last - first) >> 1);
+            if (mid->m_value < value) first = mid;
+            else last = mid;
+        }
+        while (first->m_value < value) ++first;
+        return first;
+    }
     void removeAt(int minPos, int maxPos);   // 0xb1f430
 };
 struct hkpBpMarker { hkUint16 m_nodeIndex; hkUint16 m_value; hkArray<hkUint16> m_overlappingObjects; };
@@ -137,9 +147,11 @@ __forceinline void convertToUint16WithClip(const hkVector4& in, const hkVector4&
 __forceinline void hkp3AxisSweep::convertAabb(const hkAabb& aabb, hkAabbUint32& aabbOut) const
 {
     const hkVector4& limit = g_quantMax; hkVector4 zero; zero.setZero4();  
-    struct Q { hkIntUnion64 mi, ma; } q; hkIntUnion64& mi = q.mi; hkIntUnion64& ma = q.ma;
-    convertToUint16WithClip(aabb.m_min, m_offsetLow, m_scale, zero, limit, mi);
-    convertToUint16WithClip(aabb.m_max, m_offsetHigh, m_scale, zero, limit, ma);
+    struct Q { hkIntUnion64 mi, ma; } q;
+    convertToUint16WithClip(aabb.m_min, m_offsetLow, m_scale, zero, limit, q.mi);
+    hkIntUnion64& mi = q.mi;
+    convertToUint16WithClip(aabb.m_max, m_offsetHigh, m_scale, zero, limit, q.ma);
+    hkIntUnion64& ma = q.ma;
     aabbOut.m_min[0] = mi.u16[0] & 0xfffe;
     aabbOut.m_min[1] = mi.u16[1] & 0xfffe;
     aabbOut.m_min[2] = mi.u16[2] & 0xfffe;
@@ -177,8 +189,8 @@ void hkp3AxisSweep::queryAabbSub(const hkAabb& aabb, int nodesOnly, hkArray<hkpB
     for (; ep->m_value < a.m_min[0]; ep++) flipBit(bitField, ep->m_nodeIndex);
     for (; ep->m_value < a.m_max[0]; ep++) { if (!(ep->m_value & 1)) flipBit(bitField, ep->m_nodeIndex); }
     hkpBroadPhaseHandle* key = 0; hkpBpBounds query;
-    { const hkpBpAxis& ax = m_axis[1]; hkUint32 lo = a.m_min[1]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_y = hkUint16(ax.find(b + 1, last, lo) - b); query.max_y = hkUint16(ax.find(b + 1, last, a.m_max[1]) - (b + 1)); }
-    { const hkpBpAxis& ax = m_axis[2]; hkUint32 lo = a.m_min[2]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_z = hkUint16(ax.find(b + 1, last, lo) - b); query.max_z = hkUint16(ax.find(b + 1, last, a.m_max[2]) - (b + 1)); }
+    { const hkpBpAxis& ax = m_axis[1]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_y = hkUint16(ax.find(b + 1, last, a.m_min[1]) - b); query.max_y = hkUint16(ax.find(b + 1, last, a.m_max[1]) - (b + 1)); }
+    { const hkpBpAxis& ax = m_axis[2]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_z = hkUint16(ax.find(b + 1, last, a.m_min[2]) - b); query.max_z = hkUint16(ax.find(b + 1, last, a.m_max[2]) - (b + 1)); }
     {
         const hkpBpNode* nodes = m_nodes.begin(); const hkUint32* bits = bitField; const hkUint32* end = bits + (m_nodes.getSize() >> 5) + 1; for (; bits < end; nodes += 32, bits++)
         {
