@@ -33205,7 +33205,7 @@ matched/007b5850_sr_Biped_vf02.cpp	1ed1ec11d120	007b5850	sr::Biped::vf02	100.0	3
 matched/007b59c0_CharacterPhantomCollector_ctor_dtor.cpp	17a4c5bd6ee6	007b59c0	Havok::CharacterPhantomCollector::ctor_dtor	100.0	3640
 matched/007b6800_Handles_CallVtbl64Both.cpp	46061bd8a197	007b6800	Handles_CallVtbl64Both	100.0	402
 matched/007b69a0_Timers_PruneExpired.cpp	edf0296b5cfd	007b69a0	Timers_PruneExpired	100.0	117
-matched/007b6a20_CharacterPhantomCollector_ctor.cpp	16e4f6984ae8	007b6a20	Havok::CharacterPhantomCollector::ctor_dtor	48.6	8469
+matched/007b6a20_CharacterPhantomCollector_ctor.cpp	bd382e4ca526	007b6a20	Havok::CharacterPhantomCollector::ctor_dtor	48.7	8469
 matched/007b8b40_Havok_hk_008f4910_dup.cpp	dc9da4e9e5b2	007b8b40	Havok::hk_008f4910_dup	100.0	50
 matched/007b8b80_Obj_InitSentinelDword.cpp	d3603109310f	007b8b80	Obj_InitSentinelDword	100.0	45
 matched/007b8bb0_FUN_007b8bb0.cpp	95afd5d34f01	007b8bb0	FUN_007b8bb0	100.0	50
@@ -57013,7 +57013,7 @@ matched/00af9f60_Havok_FUN_00af9f60.cpp	04405cdb26b8	00af9f60	Havok_FUN_00af9f60
 matched/00af9fa0_Geom_CapsulePairDistance.cpp	48156e971c14	00af9fa0	Havok::FUN_00af9fa0	100.0	3334
 matched/00afacb0_Mat44_Invert.cpp	43790628508e	00afacb0	Havok::Mat44_Invert	100.0	672
 matched/00afaf50_Math_SweepSpheresTime.cpp	0b980dcbd224	00afaf50	Havok::Math_SweepSpheresTime	100.0	898
-matched/00afb2e0_Havok_FUN_00afb2e0.cpp	7cd0c2fce6dc	00afb2e0	Havok::FUN_00afb2e0	68.3	4900
+matched/00afb2e0_Havok_FUN_00afb2e0.cpp	47492971028a	00afb2e0	Havok::FUN_00afb2e0	68.4	4900
 matched/00afc610_Mat4_TransformVec4Array.cpp	b65998cfdab3	00afc610	Havok::Mat4_TransformVec4Array	100.0	333
 matched/00afc760_Havok_FUN_00afc760.cpp	6d224fc0a35f	00afc760	Havok_FUN_00afc760	100.0	12
 matched/00afc770_Havok_FUN_00afc770.cpp	dcaa9fe8922a	00afc770	Havok_FUN_00afc770	100.0	10
