@@ -1,4 +1,5 @@
-// STATUS: 70.5% all control flow matches; left: anim/a in edi/ebp swapped (flips only when the 8 compares of a in the hold block after Classify go; a's refs elsewhere and anim's refs do not matter), reload of p (orig reloads at each later use, ours at the end of the PlayMove block where run in bl clobbers ebx), x/y load order in SetNorm. Truer but shorter version (68.6%, 93 rows with edi/ebp swapped back vs 104): matched/scratch/h1739_pbase2.cpp = p as the reassigned second parameter (fixes p and dot slots in case 9) + dot = 0.0f before SetNorm in case 8 (fixes the zero path and the case 8 dot slot)
+// STATUS: 70.7% (was 70.5%; 151 rows wrong instead of 172) all control flow, jump tables and stack slots match; left: anim/a in edi/ebp swapped (about 100 of the rows; flips when anim has about 4 more references in the m_prev == 7 block), q reloaded at the end of the PlayMove block instead of at each later use, x/y order in SetNorm
+// NOTE: the dot product is kept in the z of the copied direction (t.z, d.z): this puts it and both vectors at their stack slots
 // DOES: [Animation] Switches a character to a new movement state and starts the matching animation, chosen from its aim pitch and turn angle, movement direction and speed, and the animation already playing.
 // NAME: sr::Biped::vf37
 // SIZE: 4432
@@ -119,7 +120,7 @@ struct BipedBase {
     virtual void v34();
     virtual void v35();
     virtual void v36();
-    virtual int vf37(int a, int b);
+    virtual int vf37(int a, P2* b);
     virtual void v38();
     virtual void v39();
     virtual void v40();
@@ -230,7 +231,7 @@ struct Biped : public BipedBase {
     char F7afa30();
     void PickTurn(Anim* anim);
     void PlayMove(Anim* anim, bool run, const Vec3& h, float dot, const Vec3& dir, Obj734* o);
-    int vf37(int a, int b);
+    int vf37(int a, P2* b);
 };
 
 __forceinline void Biped::PickTurn(Anim* anim) {
@@ -280,15 +281,15 @@ __forceinline void Biped::PlayMove(Anim* anim, bool run, const Vec3& h, float do
         else anim->Dispatch(0x54, 0x2e);
 }
 // FUNCTION: 00969950
-int Biped::vf37(int state, int arg) {
+int Biped::vf37(int state, P2* p) {
     void* obj = Resolve(&g_HandleTable[m_1c.h & 0xffff], m_1c.h);
     if (IsBelow(obj) && state != 8 && state != 9 && state != 4)
         return m_state;
     if (m_state == 4 || state == 4)
-        return BipedBase::vf37(state, arg);
+        return BipedBase::vf37(state, p);
     if (state == 8) {
-        P2* p = m_a0.Get();
-        if (p && p->HasPending())
+        P2* q = m_a0.Get();
+        if (q && q->HasPending())
             state = 9;
     }
     m_prev = m_state;
@@ -401,27 +402,23 @@ bool hold = true; if (diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x
             }
             break;
         case 9: {
-            float vx = m_2c0.x;
-            float vy = m_2c0.y;
-            float vz = m_2c0.z;
-            Vec3 t(vx, vy, vz);
-            Vec3 dir(vx, vy, vz);
-            float dot;
+            Vec3 t(m_2c0);
+            Vec3 dir(t);
             if (t.LengthSq() < g_eps) {
-                dot = 0.0f;
+                t.z = 0.0f;
             } else {
-                Facing(dot);
+                Facing(t.z);
             }
             Obj734* o = m_1c.ResolveE();
-            P2* p = m_a0.Get();
+            P2* q = m_a0.Get();
             bool done = false;
-            if (!p->IsSet() && !m_60c) {
+            if (!q->IsSet() && !m_60c) {
                 m_610 = 0.1f;
                 if (m_cfc) {
-                    p->Zero();
+                    q->Zero();
                     m_608 = 0.6f;
                 } else {
-                    p->Zero();
+                    q->Zero();
                     m_608 = 0.0f;
                 }
                 if (m_cfc) {
@@ -431,7 +428,7 @@ bool hold = true; if (diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x
                     if (m_2d4 == 0x13 || m_2d4 == 0xc || m_2d4 == 0x11 || m_2d0 == 1 ||
                         (double)m_2cc >= (double)o->f734 || h.LengthSq() < 0.1)
                         run = false;
-PlayMove(anim, run, h, dot, dir, o);
+PlayMove(anim, run, h, t.z, dir, o);
                 } else {
                     m_610 = 0.2f;
                 }
@@ -449,13 +446,13 @@ PlayMove(anim, run, h, dot, dir, o);
                     Ovr* ov = m_35c[m_364].Get();
                     ov->SetState(0x18, 1);
                 }
-                Sub8c* s = p->f8c;
+                Sub8c* s = q->f8c;
                 s->f11c = 1;
                 s->f120 = 4;
                 s->f124 = 1;
             }
-            if (p->IsSet()) {
-                Sub8c* s = p->f8c;
+            if (q->IsSet()) {
+                Sub8c* s = q->f8c;
                 if (s->f60) {
                     if ((double)s->f6c > (double)m_608) anim->Update(0x2e);
                 } else anim->Update(0x2f);
@@ -465,16 +462,15 @@ PlayMove(anim, run, h, dot, dir, o);
         case 8: {
             if (IsDown(anim->GetB()) || IsDown(anim->GetA())) break;
             Vec3 d = m_2c0;
-            float dot;
             if (d.LengthSq() < g_eps) {
                 SetNorm(m_dd4, Vec3(0.0f, -1.0f, 0.0f));
-                dot = 0.0f;
+                d.z = 0.0f;
             } else {
                 SetNorm(m_dd4, d);
-                Facing(dot);
+                Facing(d.z);
             }
             Obj734* o = m_1c.ResolveE();
-            if (dot >= 0.0f) {
+            if (d.z >= 0.0f) {
                 m_dd4.Flip();
                 if (m_2d4 == 0x13) anim->Update(0x2c);
                 else if (m_2d4 == 0xc) anim->Update(0x30);
