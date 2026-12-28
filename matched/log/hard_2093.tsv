@@ -1,0 +1,1 @@
+004f8da0	100.0	134	155	default	MATCH: improved from 97.2%. The plane normal in three named floats (y, x, z order) and the origin in a plain struct filled member by member (direction keeps its copy constructor) put the direction conversions right before their products

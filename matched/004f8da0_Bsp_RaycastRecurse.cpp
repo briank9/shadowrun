@@ -1,9 +1,10 @@
-// STATUS: 97.4% const Vec& direction = ray->direction lets cl hoist the invariant loads (y/z products of the first dot now right); left: x product order and prologue store order (origin copy before the direction hoist), 15 wrong rows
+// STATUS: MATCH
 // DOES: [Physics] Traces a moving sphere through a level's binary space tree: at each dividing plane it goes to the side or sides the path touches and calls a visitor for every end region reached; stops at the first hit.
 struct Vec {
     float x, y, z;
     Vec(const Vec& v) { y = v.y; x = v.x; z = v.z; }
 };
+struct Point { float x, y, z; };
 struct Ray { Vec direction; float pad; Vec origin; };
 struct Plane { float x, y, z, w; };
 struct Node {
@@ -36,13 +37,17 @@ struct Trace {
 // FUNCTION: 004f8da0
 bool Trace::Bsp_RaycastRecurse(Node* node, Visitor* visitor, float lo, float hi)
 {
-    const Vec& direction = ray->direction;
-    Vec origin = ray->origin;
+    Vec direction = ray->direction;
+    Point origin;
+    origin.y = ray->origin.y;
+    origin.x = ray->origin.x;
+    origin.z = ray->origin.z;
     World* world = tree;
     for (;;) {
         const Plane& plane = world->planes[node->plane];
-        float delta = direction.x * plane.x + direction.y * plane.y + direction.z * plane.z;
-        float distance = origin.x * plane.x + origin.y * plane.y + origin.z * plane.z + plane.w;
+        const float ny = plane.y, nx = plane.x, nz = plane.z;
+        float delta = direction.x * nx + direction.y * ny + direction.z * nz;
+        float distance = origin.x * nx + origin.y * ny + origin.z * nz + plane.w;
         if (delta < -g_epsilon) {
             float inverse = 1.0f / delta;
             float split = -distance * inverse;

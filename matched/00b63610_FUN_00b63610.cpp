@@ -1,4 +1,5 @@
-// STATUS: 99.1% (scratch registers of the first rows rotated)
+// STATUS: MATCH
+// FILLER: the type test around getContainer() emits no code (cl joins the equal arms); it gives the shape type its register eax
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Adds the volume, mass, centre and inertia of a shape (with all its child shapes) to a running total.
@@ -130,6 +131,8 @@ struct hkCapsuleShape : hkConvexShape { float m_pad[3]; hkVector4 m_a, m_b; };
 struct hkConvexTranslateShape : hkConvexShape { int m_pad; const hkShape* m_child; int m_pad2; hkVector4 m_translation; };
 struct hkConvexTransformShape : hkConvexShape { int m_pad; const hkShape* m_child; int m_pad2; hkTransform m_transform; };
 struct hkTransformShape : hkShape { int m_pad; const hkShape* m_child; int m_pad2[6]; hkTransform m_transform; };
+struct hkBvTreeShape : hkShape {};
+struct hkShapeCollection : hkShape {};
 struct hkBvShape : hkShape { int m_pad[2]; const hkShape* m_child; };
 struct hkMultiSphereShape : hkShape { int m_numSpheres; int m_pad[3]; hkVector4 m_spheres[8]; };
 
@@ -231,7 +234,10 @@ void computeShapeMassPropertiesRecursive(const hkShape* shape, const hkTransform
     case SHAPE_TRIANGLE_COLLECTION:
     case SHAPE_BV_TREE:
     case SHAPE_USER_COLLECTION: {
-        const hkShapeContainer* container = shape->getContainer();
+        const hkShapeContainer* container;
+        // FILLER: see the header
+        if (shape->m_type == SHAPE_MOPP || shape->m_type == SHAPE_BV_TREE) container = ((const hkBvTreeShape*)shape)->getContainer();
+        else container = ((const hkShapeCollection*)shape)->getContainer();
         __declspec(align(16)) char buffer[512];
         for (unsigned key = container->getFirstKey(); key != 0xffffffff; key = container->getNextKey(key)) {
             const hkShape* child = container->getChildShape(key, buffer);
