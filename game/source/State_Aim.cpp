@@ -1,11 +1,14 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Aim.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x00802400-0x00802987 in the exe.
-// Not here yet: Update (0x00802990). The version in matched/ uses __declspec(noalias); nobody has tried it without that here so far.
+// The functions are at 0x00802400-0x00802e1d in the exe.
 #include "State_Aim.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
+#include "AngleVector.h"
+#include "MovePoint.h"
+#include "Squad.h"
 #include "SrAI.h"
+#include "VectorTolerance.h"
 
 namespace sr
 {
@@ -99,6 +102,93 @@ double State_Aim::GetDesire()
 void State_Aim::RegisterClass()
 {
     s_class = new Adept::ReceiverClassData(L"sr::State_Aim", gaia::State::s_class, kClassGroupShadowrun, 284, 2, s_versions, Create, 0, 0);
+}
+
+// By value: the exe reads the time before it takes a delay.
+static inline double GetTime(srAI* owner) { return owner->GetOwnTime(); }
+
+// Turns the character to a given point, to its target, or, while the target is hidden, along the way to it or to a place of the group.
+// FUNCTION: 00802990 ?Update@State_Aim@sr@@UAE_NXZ
+bool State_Aim::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    Angles angles;
+    if (owner->GetDirectionToPoint(angles))
+    {
+        Turn((const Vec3&)angles);
+        return true;
+    }
+    gaia::Threat* target = owner->GetVisibleTarget(false);
+    if (target)
+    {
+        if (!target->IsVisible() && target->GetUnknown441())
+        {
+            Vec3 place = target->GetPlace().position;
+            if (owner->GetOwnTime() >= m_lookTime)
+            {
+                gaia::Squad* squad = owner->GetSquad().Get();
+                gaia::MovePoint* point = 0;
+                if (!owner->GetStimulus()->WasHurtWithin(2.0f) && squad)
+                    point = squad->PickLookPlace(owner);
+                if (point)
+                {
+                    m_looksAtTarget = false;
+                    m_lookPlace = point->GetPosition();
+                    m_lookTime = GetTime(owner) + RandomBetween(point->GetDelay());
+                }
+                else
+                {
+                    m_looksAtTarget = true;
+                    m_lookTime = GetTime(owner) + RandomBetween(m_lookDelay);
+                }
+            }
+            if (!m_looksAtTarget)
+                place = m_lookPlace;
+            Vec3 from = owner->GetTransform().position;
+            if ((m_follower.m_to - place).LengthSquared() > 2.0f || (m_follower.m_from - from).LengthSquared() > 2.0f)
+                m_follower.Cancel();
+            int state = m_follower.GetState();
+            if (state == 2)
+            {
+                Vec3 direction;
+                m_follower.GetDirection(from, direction);
+                if (!((const ToleranceVec3&)direction).IsNear(gaia::GetNoOffset(), GetTolerance()))
+                    Turn(direction);
+            }
+            else if (state == 3)
+                m_follower.Start(owner, from, place, target->GetPathFlags());
+            else
+                Turn((const Vec3&)target->GetOwnerOffset().GetAngles());
+            srAIEntity* entity = owner->GetSrEntity();
+            if (entity->m_stance <= 2)
+            {
+                gaia::Threat* ally = owner->GetFirstAlly();
+                if (ally && ally->GetKind() == 2 && 2.0 > ally->GetUnknown480() && ally->IsVisible() && ally->GetOffset().m_distanceSquared < 64.0f)
+                {
+                    float yaw = ally->GetOffset().GetUnknownAngles().yaw;
+                    if (yaw > 0.785398185f && 1.57079637f >= yaw)
+                    {
+                        entity->PlayAction(0x26, 0, 1, 1.0f, 1.0f);
+                        return true;
+                    }
+                    if (-0.785398185f > yaw && yaw >= -1.57079637f)
+                    {
+                        entity->PlayAction(0x25, 0, 1, 1.0f, 1.0f);
+                        return true;
+                    }
+                }
+            }
+        }
+        else
+        {
+            Angles direction = target->GetOffset().GetAngles();
+            Turn((const Vec3&)direction);
+        }
+    }
+    return true;
 }
 }
 // INLINE: 008024d0 ??$IsA@VState_Aim@sr@@@Node@@QBE_NXZ

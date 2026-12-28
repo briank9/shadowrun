@@ -61,6 +61,7 @@ public:
     const SharedWString& GetOwnName() const { return m_name; }
     // INLINE: 00598530 ?GetUnknown2C@State@gaia@@QBEMXZ
     float GetUnknown2C() const { return m_unknown2C; }
+    void SetUnknown3C(bool value) { m_unknown3C = value; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279d74
 

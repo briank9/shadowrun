@@ -6,12 +6,39 @@
 #include "AIMovement.h"
 #include "Array.h"
 #include "FloatRange.h"
+#include "GaiaHeap.h"
+#include "ObjectList.h"
+#include "ResourceId.h"
+#include "SrWeapon.h"
 
 namespace sr
 {
 class Biped;
 class srAI;
 class WeaponModel;
+class Projectile;
+
+// How many it has, and the most it can have. The name is ours.
+struct Stock
+{
+    int m_count;
+    int m_max;
+};
+
+// The two kinds of things that lie near a character. The names are ours.
+struct NearbyWeapon
+{
+    ObjectHandle<Weapon> m_weapon;                                // +0x00
+    int                       m_unknown04[3];                          // +0x04
+    float                     m_distanceSquared;                       // +0x10
+};
+struct NearbyItem
+{
+    int                       m_unknown00;                             // +0x00
+    ObjectHandle<Projectile>  m_item;                                  // +0x04
+    int                       m_unknown08[2];                          // +0x08
+    float                     m_distanceSquared;                       // +0x10
+};
 
 class srAIEntity : public gaia::AIEntity
 {
@@ -41,6 +68,27 @@ public:
     void SetPoints(const Array<Vec3>& points, const float& value);     // 0x00954790
     void ClearLockTarget();                                            // 0x00952cb0
     bool HasMagicOrTech(const int& item);                              // 0x00952b20
+
+    // Of the weapon in the hand and the other one.
+    const WeaponModel* GetWeaponModel(int i) const { return (&m_weapon)[i]; }
+    // Weapons, and items such as grenades, that lie near the character.
+    // INLINE: 00814420 ?GetNumNearbyWeapons@srAIEntity@sr@@QBEHXZ
+    int GetNumNearbyWeapons() const { return m_nearbyWeapons.size(); }
+    // INLINE: 00814450 ?GetWeaponDistance@srAIEntity@sr@@QBEMH@Z
+    float GetWeaponDistance(int i) const { return m_nearbyWeapons[i].m_distanceSquared; }
+    // INLINE: 008144f0 ?GetNearbyWeapon@srAIEntity@sr@@QBEPAVWeapon@2@H@Z
+    Weapon* GetNearbyWeapon(int i) const { return m_nearbyWeapons[i].m_weapon.LookUp(); }
+    // INLINE: 008158e0 ?GetNumNearbyItems@srAIEntity@sr@@QBEHXZ
+    int GetNumNearbyItems() const { return m_nearbyItems.size(); }
+    // INLINE: 00815910 ?GetItemDistance@srAIEntity@sr@@QBEMH@Z
+    float GetItemDistance(int i) const { return m_nearbyItems[i].m_distanceSquared; }
+    // INLINE: 00815a20 ?GetNearbyItem@srAIEntity@sr@@QBEPAVProjectile@2@H@Z
+    Projectile* GetNearbyItem(int i) const { return m_nearbyItems[i].m_item.LookUp(); }
+    // INLINE: 00814cc0 ?NoteUnreachable@srAIEntity@sr@@QAEXPBVWeapon@2@@Z
+    void NoteUnreachable(const Weapon* weapon) { m_unreachableWeapons += weapon; }
+    void NoteUnreachable(const Projectile* item);                      // 0x008163a0  inline in Bot_Ammo.cpp
+    // The nearest weapon within 50 metres that has rounds for the weapon in that hand, or 0. The name is a guess.
+    Weapon* FindRoundsFor(int weapon);                            // 0x00953540
 
     ObjectHandle<Biped> m_biped;                                       // +0x1d0
     srAI*               m_srOwner;                                     // +0x1d4
@@ -74,7 +122,7 @@ public:
     bool                m_hasAction;                                   // +0x232
     char                m_unknown233[0x21];                            // +0x233
     const WeaponModel*  m_weapon;                                      // +0x254  the settings of the weapon in the hand
-    int                 m_unknown258;                                  // +0x258
+    const WeaponModel*  m_otherWeapon;                                 // +0x258  those of the other weapon
     float               m_accuracy;                                    // +0x25c
     // Rounds of the two weapons: beside the magazines, and the most they can have.
     int                 m_reserves[2];                                 // +0x260
@@ -92,7 +140,16 @@ public:
     bool                m_unknown29E;                                  // +0x29e
     bool                m_unknown29F;                                  // +0x29f
     bool                m_unknown2A0;                                  // +0x2a0
-    char                m_unknown2A1[0x7c];                            // +0x2a1
+    char                m_unknown2A1[7];                               // +0x2a1
+    ResourceId          m_weaponIds[2];                                // +0x2a8  of the two weapons
+    char                m_unknown2B8[0x20];                            // +0x2b8
+    std::vector<NearbyWeapon, GaiaAllocator<NearbyWeapon> > m_nearbyWeapons;   // +0x2d8
+    std::vector<NearbyItem, GaiaAllocator<NearbyItem> >     m_nearbyItems;     // +0x2e8
+    // To which it has found no way.
+    ObjectList<Weapon> m_unreachableWeapons;                      // +0x2f8
+    ObjectList<Projectile>  m_unreachableItems;                        // +0x308
+    Weapon*        m_weaponToTake;                                // +0x318  a command
+    char                m_unknown31C;                                  // +0x31c
     bool                m_unknown31D;                                  // +0x31d
     bool                m_unknown31E;                                  // +0x31e
     bool                m_unknown31F;                                  // +0x31f
@@ -107,16 +164,19 @@ public:
     char                m_unknown328[8];                               // +0x328
     int                 m_numAMGrenades;                               // +0x330  the name is a guess
     int                 m_unknown334;                                  // +0x334
-    int                 m_numGrenades;                                 // +0x338  the name is a guess
-    int                 m_unknown33C[3];                               // +0x33c
+    Stock               m_grenades;                                    // +0x338  the name is a guess
+    int                 m_unknown340[2];                               // +0x340
     int                 m_unknown348;                                  // +0x348  a command
     char                m_unknown34C[0xc];                             // +0x34c
     float               m_essence;                                     // +0x358
-    char                m_unknown35C[0x2c];                            // +0x35c
+    char                m_unknown35C[0xc];                             // +0x35c
+    int                 m_unknown368;                                  // +0x368
+    char                m_unknown36C[0x1c];                            // +0x36c
     int                 m_slots[5];                                    // +0x388  0 while the slot is free
     char                m_unknown39C[0x61];                            // +0x39c
     bool                m_hasMinion;                                   // +0x3fd
-    char                m_unknown3FE[6];                               // +0x3fe
+    char                m_unknown3FE[2];                               // +0x3fe
+    float               m_unknown400;                                  // +0x400  how near it goes to a body for Resurrection
     bool                m_unknown404;                                  // +0x404
     char                m_unknown405[7];                               // +0x405
     int                 m_unknown40C;                                  // +0x40c
@@ -127,7 +187,8 @@ public:
     int                 m_unknown434;                                  // +0x434
     char                m_unknown438[0x12];                            // +0x438
     bool                m_unknown44A;                                  // +0x44a
-    char                m_unknown44B[3];                               // +0x44b
+    char                m_unknown44B[2];                               // +0x44b
+    bool                m_unknown44D;                                  // +0x44d
     bool                m_unknown44E;                                  // +0x44e
     bool                m_unknown44F;                                  // +0x44f
     Vec3                m_wanderPlace;                                 // +0x450  a new home for State_Wander; the name is a guess

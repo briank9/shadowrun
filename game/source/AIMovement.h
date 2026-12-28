@@ -36,7 +36,10 @@ public:
     int IsGettingAhead() const;                                        // 0x005f03c0
     const AIMap::Cell& GetStart() const;                               // 0x005eff70
 
+    AIMap::Cell GetPointCell();                                        // 0x005f16e0  of the present path point
     int GetState() const { return m_state; }
+    // The way it goes at present, which can be the one around something.
+    AIMap::PathFinder* GetPath() const { return m_state == 6 ? m_detour : m_path; }
     // INLINE: 005bd9d0 ?GetMode@AIMovement@gaia@@QBEHXZ
     int GetMode() const { return m_mode; }
     // INLINE: 005bd9e0 ?GetUnknown6C@AIMovement@gaia@@QBE_NXZ

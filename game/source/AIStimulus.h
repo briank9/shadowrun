@@ -37,7 +37,7 @@ public:
     virtual bool Vf04(float unknown1, float unknown2);                 // 0x005f5f80
     virtual Threat* GetLastAttacker();                                 // 0x005f6890
     virtual bool Vf06(unsigned short id);                    // 0x005f5fd0
-    virtual int  Vf07(int unknown);                                    // 0x005f5fc0
+    virtual int  Vf07();                                               // 0x005f5fc0
     virtual float Vf08();                                              // 0x005f6e40
     virtual float Vf09();                                              // 0x005f6e50
     virtual void OnHit(Threat* threat);                                // 0x005f5f50
@@ -67,13 +67,16 @@ public:
     // INLINE: 00836bf0 ?GetAlarmTime@AIStimulus@gaia@@QBENXZ
     double GetAlarmTime() const { return m_alarmTime; }
 
+    // The object that hurt it last. The name is a guess.
+    unsigned short GetAttackerId() const { return m_attackerId; }
     const DangerZones& GetDangerZones() const { return m_dangerZones; }
 
 private:
     MoverAI* m_owner;                                                  // +0x08
     char     m_unknown0C[0x14];                                        // +0x0c
     double   m_alarmTime;                                              // +0x20
-    char     m_unknown28[0x24];                                        // +0x28
+    char     m_unknown28[0x22];                                        // +0x28
+    unsigned short m_attackerId;                                       // +0x4a
     DangerZones m_dangerZones;                                         // +0x4c
     char     m_unknown5C[0xc];                                         // +0x5c
 };

@@ -29,6 +29,7 @@ public:
 
 private:
     void Turn(const Vec3& direction);                                  // 0x00810ab0
+    void SearchLookPoint();                                            // 0x00810cc0
 
     char           m_unknown40[8];                                     // +0x40
     AIPathFollower m_follower;                                         // +0x48

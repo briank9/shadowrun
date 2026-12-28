@@ -24,6 +24,8 @@ public:
 
     void SetUnknown1C0(float value);                                   // 0x005f4b40
     void SetAlignment(const TeamId& team);                             // 0x005f4b60
+    void ClearUnknown191();                                            // 0x005f4b20
+    void SetUnknown19B();                                              // 0x005f4b90
     void ForgetCommands();                                             // 0x005f4ba0
     const Vec3& GetVelocity() const { return m_velocity; }
     const int& GetSize() const { return m_size; }
@@ -98,8 +100,11 @@ public:
     char                        m_unknown180[4];                       // +0x180
     float                       m_unknown184;                          // +0x184
     float                       m_unknown188;                          // +0x188
-    char                        m_unknown18C[7];                       // +0x18c
+    char                        m_unknown18C[5];                       // +0x18c
+    bool                        m_unknown191;                          // +0x191
+    char                        m_unknown192;                          // +0x192
     bool                        m_hasUnknown188;                       // +0x193
-    char                        m_unknown194[0x3c];                    // +0x194
+    char                        m_unknown194[0x34];                    // +0x194
+    double                      m_unknown1C8;                          // +0x1c8
 };
 }

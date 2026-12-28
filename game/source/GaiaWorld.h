@@ -33,6 +33,8 @@ public:
     virtual void Vf5A();
     virtual void Vf5B();
 
+    ObjectList<Node>& GetUnknown198() { return m_unknown198; }
+
     static Adept::EntityClassData* s_class;                            // 0x01279c4c
 
 private:

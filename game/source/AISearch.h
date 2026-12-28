@@ -57,8 +57,18 @@ public:
     void Delete();                                                     // 0x005d5ad0
     void Cancel();                                                     // 0x005d4120
 
+    // Why there is no path, 0 while nothing has gone wrong.
+    int GetError() const { return m_error; }
+    // 2: has a path, 3: none and does nothing
+    int GetState() const { return m_state; }
+
 private:
-    double m_unknown000[0xab8 / 8];                                    // +0x000
+    double m_unknown000[0x160 / 8];                                    // +0x000
+    int    m_unknown160;                                               // +0x160
+    int    m_state;                                                    // +0x164
+    double m_unknown168[(0xa68 - 0x168) / 8];                          // +0x168
+    int    m_error;                                                    // +0xa68
+    char   m_unknownA6C[0x4c];                                         // +0xa6c
 };
 
 // What a search for a place has to look for.
@@ -69,7 +79,7 @@ public:
     ~SearchRequest();                                                  // 0x005fbd50
 
     // mode: the kind of place. The place has to be in both areas, as far as they are given.
-    void Begin(const Vec3& from, const Vec3& to, int size, int mode, const TeamId& team, const PathFlags& flags, AreaOfOperation* area,
+    void Begin(const Vec3& from, const Vec3& to, AIMap::ObjectSize size, int mode, const TeamId& team, const PathFlags& flags, AreaOfOperation* area,
                AreaOfOperation* mainArea, AIMap::PositionList* obstacles, float distance, int unknown);   // 0x005fc050
 
     const AIMap::Cell& GetGoal() const { return m_goal; }

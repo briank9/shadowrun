@@ -6,7 +6,14 @@
 
 struct AngleRange
 {
-    AngleRange() : m_low(0.0f), m_high(0.0f) {}
+    // One after the other: only so the constructor of State_Look has its order.
+    AngleRange()
+    {
+        float& low = m_low;
+        low = 0.0f;
+        float& high = m_high;
+        high = 0.0f;
+    }
     AngleRange(float low, float high) : m_low(low), m_high(high) {}
 
     void Set(const float& low, const float& high)

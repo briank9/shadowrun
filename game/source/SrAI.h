@@ -15,6 +15,7 @@ namespace sr
 {
 class Biped;
 class LoadOutPref;
+class ObeyCommandList;
 class srAIStimulus;
 class srEncounter;
 class srPlatoon;
@@ -24,6 +25,7 @@ class srSquad;
 class srAI : public gaia::MoverAI
 {
     friend class State_Fire;                                           // GetDesire reads m_entity itself
+    friend class State_Panic;                                          // Enter reads m_emotion itself
 
 public:
     static void RegisterClass();                                       // 0x00779620
@@ -130,13 +132,18 @@ public:
     float ApplySquadWeight(gaia::State* state, float desire, const Vec3& place);   // 0x00774780
     // What the state is about to start its way with.
     void TellSquad(gaia::State* state, gaia::AIMap::PositionList& obstacles);   // 0x00774860
-    // Somebody to follow or obey.
-    bool HasMaster();                                                  // 0x00773640
-    void SetMaster(gaia::AI* master);                                  // 0x007736a0
+    // The orders of a script, see State_Obey.
+    bool HasOrders();                                                  // 0x00773640
+    void SetOrders(ObeyCommandList* orders);                           // 0x007736a0
+    const ObjectHandle<ObeyCommandList>& GetOrders() const { return m_orders; }
     // For a summoned minion: the character of its magician.
     void SetMagician(Adept::Entity* magician, srPlayer* player);       // 0x00775040
     Adept::Entity* GetMagician();                                      // 0x00775100
 
+    bool HasUnknown368();                                              // 0x00770060
+    // The name is a guess.
+    // INLINE: 00838060 ?GetNearDistance@srAI@sr@@QBEMXZ
+    float GetNearDistance() const { return m_distances.m_low; }
     void SetUnknown40C(int value);                                     // 0x007700a0
     void SetUnknown348(int value);                                     // 0x00770080
 
@@ -147,10 +154,12 @@ public:
     void SetUpCharacter(Biped* character);                             // 0x00777f40
     void SetLoadOutPref(LoadOutPref* pref);                            // 0x007794a0
     void ReleaseLoadOutPref();                                         // 0x00770f80
-    float GetWeight(const ResourceId& item);                           // 0x00778540
+    float GetWeight(ResourceId item);                                  // 0x00778540
+    float GetWeight(const Weapon* weapon);                        // 0x007785b0
 
     // The character of a player has an AI, too.
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
+    const ObjectHandle<gaia::AreaOfOperation>& GetMapArea() const { return m_mapArea; }
     // INLINE: 0076fce0 ?GetSrEntity@srAI@sr@@QBEPAVsrAIEntity@2@XZ
     srAIEntity* GetSrEntity() const { return (srAIEntity*)m_entity; }
     srAIStimulus* GetSrStimulus() const { return (srAIStimulus*)m_stimulus; }
@@ -232,6 +241,6 @@ protected:
     bool                      m_seesArtifact;                          // +0x48c
     ObjectHandle<gaia::AI>    m_artifactOwner;                         // +0x490
     ObjectList<srPlayer>      m_noticedPlayers;                        // +0x494
-    ObjectHandle<srAI>        m_master;                                // +0x4a4
+    ObjectHandle<ObeyCommandList> m_orders;                                // +0x4a4
 };
 }

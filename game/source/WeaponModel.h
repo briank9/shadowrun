@@ -54,6 +54,8 @@ public:
     // How bots shoot with it.
     const WeaponSettings548& GetBotSettings() const { return m_unknown548; }
     // The distances from which bots shoot with it. The name is a guess.
+    // How full the reserve has to be: below the lower limit a bot badly wants rounds, above the upper one none. The name is a guess.
+    const FloatRange& GetBotRounds() const { return m_unknown548.m_unknown38; }
     const FloatRange& GetBotRange() const { return m_unknown548.m_unknown18; }
 
     // The effects of a strike, by its number in the row. The last one counts for all higher numbers.

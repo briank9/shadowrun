@@ -104,7 +104,7 @@ public:
     bool IsHeld();                                                     // 0x008d0e10
     bool Arm(bool isForced);                                           // 0x008d0e70  true: it goes off after a time
     bool GetSetting3FC();                                              // 0x008d1120
-    int  CanBePickedUp();                                              // 0x008d1180
+    bool CanBePickedUp();                                              // 0x008d1180
     void GoOffNow(bool isForced, MaterialId material);                 // 0x008d42a0
     void FollowHolder();                                               // 0x008d43e0
     // Starts where the weapon says, with the speed that its settings and the shooter give.

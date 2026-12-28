@@ -81,10 +81,10 @@ bool AIMap_Data::CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to,
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
 // grid.
-// FUNCTION: 00594710 ?CanReach@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@0HH@Z
-bool AIMap_Data::CanReach(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2)
+// FUNCTION: 00594710 ?CanReach@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@0ABUFloatRange@@ABM@Z
+bool AIMap_Data::CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown)
 {
-    return FindGrid(from)->CanReach(from, to, unknown1, unknown2);
+    return FindGrid(from)->CanReach(from, to, range, unknown);
 }
 
 // Checks whether a jump from one place to another works out, and returns how far and how steep it is.
@@ -197,22 +197,22 @@ bool AIMap_Data::IsCellUsable(const AIMap::Cell* cell)
 }
 
 // Whether the cell carries only allowed marks, probably.
-// FUNCTION: 00594b70 ?CheckCellAt@AIMap_Data@gaia@@QAE_NABUVec3@@HHH@Z
-bool AIMap_Data::CheckCellAt(const Vec3& place, int size, int unknown1, int unknown2)
+// FUNCTION: 00594b70 ?CheckCellAt@AIMap_Data@gaia@@QAE_NABUVec3@@HHABUPathFlags@2@@Z
+bool AIMap_Data::CheckCellAt(const Vec3& place, int size, int marks, const PathFlags& flags)
 {
     AIMap::Cell cell;
     AIMap::FindCell(place, &cell, size);
     if (cell.Equals(g_noCell))
         return false;
-    return FindGrid(&cell)->CheckCell(&cell, unknown1, unknown2);
+    return FindGrid(&cell)->CheckCell(&cell, marks, flags);
 }
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
 // grid.
-// FUNCTION: 00594be0 ?CheckCell@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@HH@Z
-bool AIMap_Data::CheckCell(const AIMap::Cell* cell, int unknown1, int unknown2)
+// FUNCTION: 00594be0 ?CheckCell@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@HABUPathFlags@2@@Z
+bool AIMap_Data::CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags)
 {
-    return FindGrid(cell)->CheckCell(cell, unknown1, unknown2);
+    return FindGrid(cell)->CheckCell(cell, marks, flags);
 }
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
@@ -348,8 +348,8 @@ bool AIMap_Data::CanWalkStraight(const Vec3& from, const Vec3& to, int size, int
 }
 
 // Tests whether a bot can get from one place to another.
-// FUNCTION: 00595bd0 ?CanReach@AIMap_Data@gaia@@QAE_NABUVec3@@0HHH@Z
-bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2)
+// FUNCTION: 00595bd0 ?CanReach@AIMap_Data@gaia@@QAE_NABUVec3@@0HABUFloatRange@@ABM@Z
+bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& unknown)
 {
     AIMap::Cell fromCell;
     AIMap::FindCell(from, &fromCell, size);
@@ -357,7 +357,7 @@ bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, int unknow
     AIMap::FindCell(to, &toCell, size);
     if (fromCell.m_index == -1 || toCell.m_index == -1)
         return false;
-    return FindGrid(&fromCell)->CanReach(&fromCell, &toCell, unknown1, unknown2);
+    return FindGrid(&fromCell)->CanReach(&fromCell, &toCell, range, unknown);
 }
 
 // Tests whether the straight way between two points is free, also through the air, and avoids given areas.

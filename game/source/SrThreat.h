@@ -25,6 +25,8 @@ public:
     // Forgets the shot and the other thing that OnJustBeenShot takes back. The names are guesses.
     void ClearUnknown4DD() { m_unknown4D0[13] = false; m_unknown4D0[14] = false; }
     float GetHealthShare() const { return m_health / m_maxHealth; }
+    // The same, rounded by the caller.
+    double GetExactHealthShare() const { return m_health / m_maxHealth; }
 
 private:
     bool  m_unknown4D0[16];                                            // +0x4d0

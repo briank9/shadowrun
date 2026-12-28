@@ -31,6 +31,9 @@ struct FloatRange
     float GetRandom() const { return GetRandomFloat(m_low, m_high); }
     // 0 for the lower limit, 1 for the upper one.
     float Interpolate(float fraction) const { return (m_high - m_low) * fraction + m_low; }
+    // The other way round: how far the value is on the way from the lower limit to the upper one.
+    // INLINE: 00815870 ?GetFraction@FloatRange@@QBEMABM@Z
+    float GetFraction(const float& value) const { return (value - m_low) / (m_high - m_low); }
     // Works also when the limits are the wrong way round.
     bool Contains(const float& value) const;                           // 0x007a9850
 

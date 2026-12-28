@@ -477,12 +477,10 @@ bool Projectile::TakeHit(const Adept::ComponentModel* source, const HitData* hit
 bool Projectile::GetSetting3FC() { return GetProjectileModel().LookUp()->m_unknown3FC; }
 
 // Returns whether a projectile can be picked up: nobody holds it, a mark is clear and another one is set.
-// FUNCTION: 008d1180 ?CanBePickedUp@Projectile@sr@@QAEHXZ
-int Projectile::CanBePickedUp()
+// FUNCTION: 008d1180 ?CanBePickedUp@Projectile@sr@@QAE_NXZ
+bool Projectile::CanBePickedUp()
 {
-    if (!IsHeld() && !m_isArmed && m_unknown454)
-        return true;
-    return false;
+    return !IsHeld() && !m_isArmed && m_unknown454;
 }
 
 // Turns the name of a kind of projectile, such as fragmentationGrenade, into its number (0 to 6); returns false for unknown names.

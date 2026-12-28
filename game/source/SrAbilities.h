@@ -14,6 +14,8 @@ class Resurrection : public Magic
 {
 public:
     static void SaveNew(IO::Stream* stream, const Adept::ComponentModel* model);   // 0x00865880
+    // Also through several others that brought each other back; "depth" counts them.
+    bool IsResurrectedBy(const Biped* character, const Biped* other, int depth);   // 0x00867540
 
     static Adept::ComponentClassData* s_class;                         // 0x01959cb8
 };

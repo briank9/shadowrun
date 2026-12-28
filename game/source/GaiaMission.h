@@ -43,6 +43,7 @@ public:
     // The number of all areas of the kind when the area is not among them.
     int GetAreaIndex(AreaOfOperation* area, int kind);
     const Areas& GetAreas() const { return m_areas[0]; }
+    const Areas& GetAreas(int kind) const { return m_areas[kind]; }
     // The area of the kind that contains the place or is near enough.
     AreaOfOperation* FindAreaAt(const Vec3& place, float distance, int kind);
     void CollectAreasAt(const Vec3& place, ObjectList<AreaOfOperation>& areas, float distance, int kind);

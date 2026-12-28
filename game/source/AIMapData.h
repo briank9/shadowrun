@@ -11,8 +11,12 @@
 class TextLines;
 class hkSimpleShapePhantom;
 
+struct FloatRange;
+
 namespace gaia
 {
+struct PathFlags;
+
 class MovePoint;
 
 // One of the eight directions in which a cell has a neighbour.
@@ -68,7 +72,7 @@ public:
     void ClearCellMarks(const AIMap::Cell* cell);                      // 0x005da3a0
     bool GetNeighbour(const AIMap::Cell* cell, int direction, AIMap::Cell* neighbour, int unknown);   // 0x005da6c0
     bool IsCellUsable(const AIMap::Cell* cell);                        // 0x005da8e0
-    bool CheckCell(const AIMap::Cell* cell, int unknown1, int unknown2);   // 0x005daa10
+    bool CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags);   // 0x005daa10
     bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);   // 0x005daad0
     bool IsLedgeNear(const AIMap::Cell* cell, CompassDirection direction);   // 0x005dabf0
     bool FindStandingLayer(const AIMap::Cell* cell, AIMap::Cell* found, int unknown1, int unknown2);   // 0x005dbb80
@@ -83,7 +87,7 @@ public:
     bool CanSecondJump(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, int unknown3);   // 0x005df1b0
     int  FindNearestNode(AreaOfOperation* area, const Vec3& place, int size);   // 0x005dfee0
     bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);   // 0x005e1de0
-    bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2);   // 0x005e2930
+    bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown);   // 0x005e2930
     bool FindJumpPoints(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, float unknown3, int unknown4, int unknown5, int unknown6);   // 0x005e2d30
     bool FindFreeStretch(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, int unknown3, int unknown4);   // 0x005e3f10
     bool IsStraightWayFree(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);   // 0x005e4600
@@ -281,8 +285,8 @@ public:
     bool CanStep(const AIMap::Cell* cell, int direction, int unknown1, int unknown2);
     bool IsAtEdge(const AIMap::Cell* cell, int direction);
     bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);
-    bool CheckCell(const AIMap::Cell* cell, int unknown1, int unknown2);
-    bool CheckCellAt(const Vec3& place, int size, int unknown1, int unknown2);
+    bool CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags);
+    bool CheckCellAt(const Vec3& place, int size, int marks, const PathFlags& flags);
     bool IsCellUsable(const AIMap::Cell* cell);
     bool IsPlaceUsable(const Vec3& place, int size);
     bool IsLedgeNear(const Vec3& place, int size, const Angles& direction);
@@ -296,8 +300,8 @@ public:
     bool IsWayFree(const Vec3& place, int size, float yaw, float distance);
     bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);
     bool CanWalkStraight(const Vec3& from, const Vec3& to, int size, int unknown);
-    bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2);
-    bool CanReach(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2);
+    bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown);
+    bool CanReach(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& unknown);
     // Also through the air. The name is a guess: whether the place can be seen from the position, or is reached.
     bool IsPlaceReached(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);
     bool IsPlaceReached(const Vec3& position, const Vec3& place, int size, int unknown);

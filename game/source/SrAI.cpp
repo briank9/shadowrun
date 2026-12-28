@@ -46,6 +46,9 @@ void srAI::FinishStep()
     MoverAI::FinishStep();
 }
 
+// FUNCTION: 00770060 ?HasUnknown368@srAI@sr@@QAE_NXZ
+bool srAI::HasUnknown368() { return GetSrEntity()->m_unknown368 != 0; }
+
 // FUNCTION: 00770080 ?SetUnknown348@srAI@sr@@QAEXH@Z
 void srAI::SetUnknown348(int value)
 {
@@ -341,7 +344,7 @@ bool srAI::Vf8C()
     return player->IsA<humanPlayer>() ? true : false;
 }
 
-// Whether the AI has nothing to fight or to do: not while it follows somebody or an enemy is near.
+// Whether the AI has nothing to fight or to do: not while it has orders or an enemy is near.
 // FUNCTION: 00773330 ?Vf3C@srAI@sr@@UAE_NXZ
 bool srAI::Vf3C()
 {
@@ -349,7 +352,7 @@ bool srAI::Vf3C()
         return true;
     if (Vf37())
         return MoverAI::Vf3C();
-    if (m_master.Get())
+    if (m_orders.Get())
         return false;
     if (!IsNobodyAlive())
     {
@@ -360,20 +363,20 @@ bool srAI::Vf3C()
     return MoverAI::Vf3C();
 }
 
-// Tells whether the AI has somebody to follow or obey.
-// FUNCTION: 00773640 ?HasMaster@srAI@sr@@QAE_NXZ
-bool srAI::HasMaster()
+// Tells whether a script has given the AI orders that are not carried out yet.
+// FUNCTION: 00773640 ?HasOrders@srAI@sr@@QAE_NXZ
+bool srAI::HasOrders()
 {
-    return m_master.LookUp() != 0;
+    return m_orders.LookUp() != 0;
 }
 
-// Sets whom the AI follows. When it had somebody before, the present state starts again.
-// FUNCTION: 007736a0 ?SetMaster@srAI@sr@@QAEXPAVAI@gaia@@@Z
-void srAI::SetMaster(gaia::AI* master)
+// Gives the AI a list of orders to carry out, or takes it away. When it had one before, the present state starts again.
+// FUNCTION: 007736a0 ?SetOrders@srAI@sr@@QAEXPAVObeyCommandList@2@@Z
+void srAI::SetOrders(ObeyCommandList* orders)
 {
-    gaia::AI* oldMaster = m_master.LookUp();
-    m_master = (srAI*)master;
-    if (oldMaster && master)
+    ObeyCommandList* oldOrders = m_orders.LookUp();
+    m_orders = orders;
+    if (oldOrders && orders)
     {
         m_lower->Shutdown();
         m_lower->Enter();

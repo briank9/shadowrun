@@ -18,6 +18,7 @@ namespace sr
 {
 class BipedGlue;
 class BipedModel;
+class Magic;
 class Projectile;
 class srPlayer;
 class MagicModel;

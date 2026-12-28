@@ -429,6 +429,25 @@
 | `source/Reflexes.cpp`, `AntiMagicTech.cpp`, `Hologram.cpp` | 12, 9 and 22 (three techs) | all match; left out: 0x008642e0, 0x008647d0 |
 | `source/Gust.cpp`, `Ghost.cpp` | 12 and 19 (two magics) | all match |
 | `source/Hearing.cpp`, `Zoom.cpp`, `Glider.cpp`, `Gecko.cpp` | 9, 8, 14 and 9 (four techs) | all match |
+| `source/State_Obey.cpp` | 18 (AI behaviour: obeys the orders of a script) | all match; left out: - |
+| `source/State_Tree.cpp` | 19 (AI behaviour: goes to a Tree of Life) | all match; left out: Update 0x0083d570 |
+| `source/State_Strangle.cpp` | 13 (AI behaviour: leaves the strangling crystals) | all match; left out: - |
+| `source/State_Cover.cpp` | 18 (AI behaviour: stays behind cover) | all match; left out: Update 0x00801d40 |
+| `source/State_Look.cpp` | 15 (AI behaviour: looks around) | all match; left out: 0x00805170, Update 0x00805560 |
+| `source/State_Charge.cpp` | 18 (AI behaviour: runs at the target) | all match; left out: GetDesire 0x0083fe40, Update 0x00840480 |
+| `source/State_Panic.cpp` | 21 (AI behaviour: runs away in panic) | all match; left out: Update 0x00821950 |
+| `source/State_MoveToFire.cpp` | 97 (AI behaviour: goes to a firing place) | all match; left out: Update 0x0083ae30, template copies |
+| `source/Bot_Weapon.cpp` | 18 (AI behaviour: takes a weapon from the ground) | all match; left out: Update 0x00814d10, OnNoPath 0x00814f90 |
+| `source/Bot_Search.cpp` | 18 (AI behaviour: searches a lost target) | all match; left out: Update 0x0080b000 |
+| `source/Bot_Strangle.cpp` | 13 (AI behaviour: uses Strangle) | all match; left out: 0x00807980 |
+| `source/Bot_Ammo.cpp` | 18 (AI behaviour: fetches ammunition) | all match; left out: Update 0x008163f0 |
+| `source/Bot_Heal.cpp` | 18 (AI behaviour: goes to be healed) | all match; left out: OnNoPath 0x00809b10, Update 0x0080a480 |
+| `source/Bot_Guard.cpp` | 19 (AI behaviour: guards a place) | all match; left out: Update 0x0080d030 |
+| `source/Bot_Close.cpp` | 17 (AI behaviour: goes close to the target) | all match; left out: StartMove 0x0080bb90, Update 0x0080bdd0 |
+| `source/Bot_Tree.cpp` | 19 (AI behaviour: uses Tree of Life) | all match; left out: Update 0x008089b0 |
+| `source/Bot_Flag.cpp` | 18 (AI behaviour: the artifact) | all match; left out: OnNoPath 0x008137d0, StartMove 0x008139f0, Update 0x00813f20 |
+| `source/Bot_Resurrection.cpp` | 17 (AI behaviour: brings back the dead) | all match; left out: OnNoPath 0x008167c0, StartMove 0x00817110, Update 0x00817570 |
+| `source/Bot_TakeCover.cpp` | 19 (AI behaviour: goes behind cover) | all match; left out: Update 0x008101b0 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -948,3 +967,18 @@
 - `x > (double)0.05f` gives `comisd` with 0.05000000074505806.
 - When a loop has to go over pointers with `*i++`, write `Listener** listener = i++; (*listener)->F();`.
 - A range with a default constructor that sets 0 keeps zero stores that a plain struct loses.
+- A called destructor/_Tidy at the end of a long function where ours has it inlined: cl's inlining limit grows with the size of the caller itself, so a loop of the exe's function sat in an inline helper. Put the loop into a __forceinline helper (Bot_Tree::StartMove, State_Tree::StartMove).
+- Colouring of the registers (owner in edi or ebp) hangs on the number of inline accessors: State_Panic::Enter only fits when two of the members (m_emotion, m_objectId) are read directly (friend) and not through GetEmotion()/GetObjectId().
+- comisd operands in Bot_Ammo::GetDesire: compared as a class with one double (copy constructor + operator>).
+- m_x = handle of an object: `m_next = pointer` (test for 0 inside) shared by "found" and "not found" instead of an if with two assignments (Bot_Weapon::GetDesire).
+- Two equal ifs in both branches of an if/else survive only when the second one is written `if (done) {} else return`.
+- A store to a local variable whose address goes to a function of the same file is dropped when that function never READS the
+- "return owner->ApplySquadWeight(this, weight, GetNowhere());" stands written out at each place in Bot_TakeCover::GetDesire: a
+- A const double& argument needs a copy of the time: an inline function that returns the double by value (GetTime(owner)); a cast is not enough.
+- GetNearestNode(area, place, current->m_size): fetch the entity and the map into locals first, the size only in the call.
+- Whole body in `if (target) { ... }` or an early `return`: the scheduling changes even in earlier blocks. Both forms are worth a try when only the order of instructions differs (Bot_MoveToUncover::StartSearch 89.8 to 97.8%, Bot_Flag::StartMove 95.8 to 98.4%).
+- `const Matrix4x3& place = owner->GetTransform();` as a reference local in front of `obstacles.Add(PositionInfo(place.position, ...))`: the call comes before the arguments are pushed (State_MoveToFire, all its moves).
+- The numbers of the EH states follow the order of the blocks in the source: a block with the lower number stands first, also when the exe has it last (State_MoveToFire::StartMoveFree).
+- No local for an entity whose fields are read several times: `owner->GetSrEntity()->` at each place keeps the loads apart (Bot_Aim::Update).
+- `mov edx, [stack slot]; push edx` of a slot that was written as a byte: the parameter is a bool, not an int (MoverAI::RequestSightCheck).
+- An allocate() with the overflow test and a second bad_alloc: plain std::allocator with the global operator new, not HeapAllocator (FiringPlace).

@@ -117,7 +117,7 @@ void State_Search::StartSearch()
     gaia::AIEntity* entity = owner->GetEntity();
     const Matrix4x3& to = owner->GetTransform();
     const Matrix4x3& from = owner->GetTransform();
-    request.Begin(from.position, to.position, entity->GetSize(), 11, owner->GetTeam(), owner->GetPathFlags(), 0, 0, 0, m_radius, 0);
+    request.Begin(from.position, to.position, gaia::AIMap::AsObjectSize(entity->GetSize()), 11, owner->GetTeam(), owner->GetPathFlags(), 0, 0, 0, m_radius, 0);
     gaia::AIEntity* now = owner->GetEntity();
     m_search->Submit(request, now->GetUnknown20(), now->GetUnknown14C());
 }
