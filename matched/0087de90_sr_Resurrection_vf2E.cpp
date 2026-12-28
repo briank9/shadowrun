@@ -1,6 +1,7 @@
-// STATUS: 99.3% only the order of the reloads at the top of the retry loop (direction z, y before direction x, start y, x)
+// STATUS: MATCH
 // DOES: [Magic] Finds the place for a magic: walks back from the target towards the caster in one metre steps until there is ground below, otherwise uses the target point or cancels.
-// NOTE: both arms build the point themselves, so cl hoists the conversions and merges the tails. The multiply by the one metre step length keeps the distance in its own slot (0x74) as in the original; with a plain copy cl shares the slot with t and drops the store (52%).
+// NOTE: both arms build the point themselves, so cl hoists the conversions and merges the tails.
+// FILLER: the multiply by the one metre step length keeps the distance in its own slot (0x74); with a plain copy cl shares the slot with t and drops the store (52%). metre and flat are static constants, not literals: each adds one address, and that turns the order of the five reloads at the loop head by one place
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -126,12 +127,13 @@ void Resurrection::vf2E(const Vec3* pos, const Vec3* dir, bool force, int id)
             unit->GetPosOut(&tmp);
             Vec3 p(tmp.x, tmp.y, tmp.z);
             Vec3 d(pos->x - p.x, pos->y - p.y, pos->z - p.z);
-            const float metre = 1.0f;
+            static const float metre = 1.0f;                           // FILLER: see the header
+            static const float flat = 0.0f;                            // FILLER: see the header
             float len = d.Length();
             float t = 1.0f;
             bool done = false;
             while (!done) {
-                float step = (float)(t * metre);
+                float step = (float)(t * metre);                       // FILLER: the multiply by 1 keeps the slot of the distance
                 Vec3 hit;
                 Vec3 to;
                 Vec3 from;
@@ -144,7 +146,7 @@ void Resurrection::vf2E(const Vec3* pos, const Vec3* dir, bool force, int id)
                     from.x = d.x * s + p.x; from.y = d.y * s + p.y; from.z = d.z * s + p.z;
                 }
                 Vec3 normal(0.0f, 1.0f, 0.0f);
-                to.x = from.x + 0.0f; to.y = from.y - 5.0f; to.z = from.z + 0.0f;
+                to.x = from.x + flat; to.y = from.y - 5.0f; to.z = from.z + flat;
                 bool flag;
                 if (Raycast(&from, &to, 2, 0, &hit, &normal, &flag) && !flag) {
                     fbc = true;

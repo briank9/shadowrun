@@ -1,7 +1,7 @@
-// STATUS: PARTIAL (25.4%) block order mostly right; 521 of 1,634 rows differ with stack slots masked (841 with slots), frame 0x3d8 instead of 0x3f8
-// left: the 0.0f constant lives in xmm3 in the original and in xmm1 here, which shifts most SSE registers; frame 0x20 too small, cause not known; age is read from memory in the original
+// STATUS: 94.6% (7959 of 7959 bytes) exact length and frame, all slots right, 40 of 1634 rows wrong. Left: operand order in the position rows of the first and last matrix product and in the blend of the two camera places
 // NOTE: FitsWorld is a made-up name for the inline box test; its locals must end before linearCast, the original never stores the last mx values
 // DOES: [Camera] Per-frame update of the character-follow camera: springs the view angles toward the look direction, blends two camera poses, pulls the camera in with a Havok linear cast, then writes the camera matrix.
+// NOTE: HandleEntry is the volatile type of game/source/HandleTable.h; the write lock is that of game/source/World.h; Mat3, Mat43 and Transform are the 16 byte aligned matrices of game/source/GameMath.h
 // NAME: CamCtrl::Update (made up)
 // FUNCTION: 0x008f7160
 #pragma warning(disable:4291)
@@ -13,28 +13,52 @@ extern const float g_one;
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3() {}
+    __forceinline float& operator[](int i) { return (&x)[i]; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
     __forceinline Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    __forceinline Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    __forceinline Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
 };
+template<class T> __forceinline T TMin(T a, T b) { return a < b ? a : b; }
+template<class T> __forceinline T TMax(T a, T b) { return a > b ? a : b; }
+struct hkBool { char m; __forceinline hkBool() {} __forceinline hkBool(bool b) { m = (char)b; } __forceinline operator bool() const { return m != 0; } };
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline hkVector4() {}
     __forceinline hkVector4(const hkVector4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = TMin(a.x, b.x); y = TMin(a.y, b.y); z = TMin(a.z, b.z); w = TMin(a.w, b.w); }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = TMax(a.x, b.x); y = TMax(a.y, b.y); z = TMax(a.z, b.z); w = TMax(a.w, b.w); }
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
 };
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat& Slerp(const Quat& a, const Quat& b, float t);
 };
-struct Mat3 {
-    float m[9];
-    Vec3 t;
+struct __declspec(align(16)) Mat3 {
+    Vec3 x, y, z;
     __forceinline Mat3() {}
+    __forceinline explicit Mat3(const Quat& q) { FromQuat(q); }
+    __forceinline explicit Mat3(const Vec3& a) { SetFromEulerAngles(a); }
     Mat3* SetFromEulerAngles(const Vec3& a);
     Mat3* FromQuat(const Quat& q);
+    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
+    __forceinline float* operator[](int i) { return &(&x)[i].x; }
 };
-struct Transform { Vec3 a, b, c, d; };
+struct __declspec(align(16)) Mat43 {
+    Vec3 x, y, z, position;
+    __forceinline Mat43() {}
+    __forceinline Mat43(const Quat& q, const Vec3& p) : position(p) { FromQuat(q); }
+    Mat3* FromQuat(const Quat& q);
+    Mat3* SetFromEulerAngles(const Vec3& a);
+    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
+    __forceinline float* operator[](int i) { return &(&x)[i].x; }
+};
+struct __declspec(align(16)) Transform { Vec3 x, y, z, position; 
+    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
+    __forceinline float* operator[](int i) { return &(&x)[i].x; }
+};
 struct __declspec(align(16)) Xf16 {
     hkVector4 a, b, c, d;
     __forceinline Xf16() {}
@@ -42,19 +66,10 @@ struct __declspec(align(16)) Xf16 {
 };
 inline void* operator new(unsigned int, void* p) { return p; }
 struct __declspec(align(16)) hkTransform { Xf16 x; };
-template<class T> __forceinline T TMin(T a, T b) { return a < b ? a : b; }
-template<class T> __forceinline T TMax(T a, T b) { return a > b ? a : b; }
 struct __declspec(align(16)) hkAabb {
     hkVector4 mn, mx;
     __forceinline void includePoint(const hkVector4& p) {
-        if (p.x < mn.x) mn.x = p.x;
-        if (p.y < mn.y) mn.y = p.y;
-        if (p.z < mn.z) mn.z = p.z;
-        if (p.w < mn.w) mn.w = p.w;
-        if (!(mx.x > p.x)) mx.x = p.x;
-        if (!(mx.y > p.y)) mx.y = p.y;
-        if (!(mx.z > p.z)) mx.z = p.z;
-        if (!(mx.w > p.w)) mx.w = p.w;
+        mn.setMin4(mn, p); mx.setMax4(mx, p);
     }
 };
 
@@ -74,6 +89,11 @@ struct AngleSpring {
     float velX, velY, pad_14;
     float tgtX, tgtY, tgtZ;
     float stiff, damp, maxStep;
+    __forceinline float getX() const { return curX; }
+    __forceinline float getY() const { return curY; }
+    __forceinline void getCur(float& a, float& b) const { a = curX; b = curY; }
+    __forceinline void setParams(float a, float b) { stiff = a; damp = b; }
+    __forceinline void setTarget(float a, float b, float c) { tgtX = a; tgtY = b; tgtZ = c; }
     void update(float dt);
 };
 struct Fader {
@@ -82,6 +102,9 @@ struct Fader {
     float max;
     float val;
     void update();
+    __forceinline bool done() const { return cur >= max; }
+    __forceinline void step(float dt) { if (cur < max) { cur = cur + dt; active = 1; } }
+    __forceinline void tick(float dt) { if (cur < max) { cur = cur + dt; active = 1; } if (active) update(); }
 };
 struct Blend {
     void SetScaledField(float w);
@@ -89,6 +112,9 @@ struct Blend {
 };
 struct PosObj { char pad[0xb4]; Vec3 pos; };
 struct Handle { int d; PosObj* Get(); };
+struct GameTime { double t; __forceinline explicit GameTime(double d) : t(d) {} __forceinline GameTime operator-(const GameTime& o) const { return GameTime(t - o.t); } };
+struct Clock { char pad[0x30]; double now; };
+extern Clock* g_clock;
 struct Sub1c { int d; int Key(); };
 struct Thing { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void Activate(); };
 #pragma pack(push, 4)
@@ -226,8 +252,6 @@ struct Mgr {
     bool IsOn();
 };
 extern Mgr* g_mgr;
-struct Clock { char pad[0x30]; double now; };
-extern Clock* g_clock;
 
 const Vec3* Singleton_GetGlobalTable();
 const Vec3& Static_GetInitBlock();
@@ -271,56 +295,113 @@ struct hkClosestCdPointCollector : hkCdPointCollector {
     int keyB;
     hkClosestCdPointCollector() { rootA = 0; dist = 3.40282e+38f; earlyOut = 3.40282e+38f; }
     virtual ~hkClosestCdPointCollector() {}
-    bool hasHit() const { return rootA != 0; }
+    __forceinline hkBool hasHit() const { return rootA != 0; }
 };
 struct hkWorld {
     char pad[0x54];
     hkBroadPhase* bp;
     void linearCast(const hkCollidable* c, const hkLinearCastInput* in, hkCdPointCollector* hit, hkCdPointCollector* start);
 };
-struct SyncPool { void Release(); };
+// Havok::World and its write lock, as in game/source/World.h and game/source/MultiReadLock.h
+class MultiReadLock {
+public:
+    long EnterWrite();                                                 // 0x00bbb660
+    long LeaveWrite();                                                 // 0x00bbb6a0
+    long GetWriteDepth() const { return m_writeDepth; }
+private:
+    char  m_section[0x18];
+    long  m_writeDepth;                                                // +0x18
+    void* m_noWriterEvent;
+    long  m_readers;
+};
 struct Game {
     char pad[0x130];
-    SyncPool pool;
-    char pad131[0x154 - 0x131];
-    hkWorld* world;
+    MultiReadLock m_lock;                                              // +0x130
+    hkWorld* world;                                                    // +0x154
+    // Both ways do the same; see World.h.
+    void LeaveWrite()
+    {
+        if (m_lock.GetWriteDepth() == 1)
+            m_lock.LeaveWrite();
+        else
+            m_lock.LeaveWrite();
+    }
 };
 extern Game* g_game;
 struct WorldLock {
     char d;
-    WorldLock();
-    __forceinline ~WorldLock() { g_game->pool.Release(); }
+    WorldLock();                                                       // 0x0060e590
+    __forceinline ~WorldLock() { g_game->LeaveWrite(); }
 };
 
 __forceinline void Compose(Transform& o, const Mat3& A, const Mat3& B, const Vec3& p, const Vec3& t)
 {
-    o.a.x = B.m[1] * A.m[3] + B.m[2] * A.m[6] + B.m[0] * A.m[0];
-    o.b.x = B.m[4] * A.m[3] + B.m[5] * A.m[6] + B.m[3] * A.m[0];
-    o.c.x = B.m[7] * A.m[3] + B.m[8] * A.m[6] + B.m[6] * A.m[0];
-    o.d.x = p.y * A.m[3] + p.z * A.m[6] + p.x * A.m[0] + t.x;
-    o.a.y = B.m[1] * A.m[4] + B.m[2] * A.m[7] + B.m[0] * A.m[1];
-    o.b.y = B.m[4] * A.m[4] + B.m[5] * A.m[7] + B.m[3] * A.m[1];
-    o.c.y = B.m[7] * A.m[4] + B.m[8] * A.m[7] + B.m[6] * A.m[1];
-    o.d.y = p.y * A.m[4] + p.z * A.m[7] + p.x * A.m[1] + t.y;
-    o.a.z = B.m[1] * A.m[5] + B.m[2] * A.m[8] + B.m[0] * A.m[2];
-    o.b.z = B.m[4] * A.m[5] + B.m[5] * A.m[8] + B.m[3] * A.m[2];
-    o.c.z = B.m[7] * A.m[5] + B.m[8] * A.m[8] + B.m[6] * A.m[2];
-    o.d.z = p.y * A.m[5] + p.z * A.m[8] + p.x * A.m[2] + t.z;
+    o[0][0] = B[0][0] * A[0][0] + B[0][1] * A[1][0] + B[0][2] * A[2][0];
+    o[1][0] = B[1][0] * A[0][0] + B[1][1] * A[1][0] + B[1][2] * A[2][0];
+    o[2][0] = B[2][0] * A[0][0] + B[2][1] * A[1][0] + B[2][2] * A[2][0];
+    o[3][0] = p.x * A[0][0] + p.y * A[1][0] + p.z * A[2][0] + t.x;
+    o[0][1] = B[0][0] * A[0][1] + B[0][1] * A[1][1] + B[0][2] * A[2][1];
+    o[1][1] = B[1][0] * A[0][1] + B[1][1] * A[1][1] + B[1][2] * A[2][1];
+    o[2][1] = B[2][0] * A[0][1] + B[2][1] * A[1][1] + B[2][2] * A[2][1];
+    o[3][1] = p.x * A[0][1] + p.y * A[1][1] + p.z * A[2][1] + t.y;
+    o[0][2] = B[0][0] * A[0][2] + B[0][1] * A[1][2] + B[0][2] * A[2][2];
+    o[1][2] = B[1][0] * A[0][2] + B[1][1] * A[1][2] + B[1][2] * A[2][2];
+    o[2][2] = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
+    o[3][2] = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
 }
-
+__forceinline void ComposeP(Transform& o, const Mat3& A, const Mat3& B, const Vec3& p, const Vec3& t)
+{
+    o[0][0] = B[0][0] * A[0][0] + B[0][1] * A[1][0] + B[0][2] * A[2][0];
+    o[1][0] = B[1][0] * A[0][0] + B[1][1] * A[1][0] + B[1][2] * A[2][0];
+    o[2][0] = B[2][0] * A[0][0] + B[2][1] * A[1][0] + B[2][2] * A[2][0];
+    o[3][0] = p[0] * A[0][0] + p[1] * A[1][0] + p[2] * A[2][0] + t.x;
+    o[0][1] = B[0][0] * A[0][1] + B[0][1] * A[1][1] + B[0][2] * A[2][1];
+    o[1][1] = B[1][0] * A[0][1] + B[1][1] * A[1][1] + B[1][2] * A[2][1];
+    o[2][1] = B[2][0] * A[0][1] + B[2][1] * A[1][1] + B[2][2] * A[2][1];
+    o[3][1] = p[0] * A[0][1] + p[1] * A[1][1] + p[2] * A[2][1] + t.y;
+    o[0][2] = B[0][0] * A[0][2] + B[0][1] * A[1][2] + B[0][2] * A[2][2];
+    o[1][2] = B[1][0] * A[0][2] + B[1][1] * A[1][2] + B[1][2] * A[2][2];
+    o[2][2] = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
+    o[3][2] = p[0] * A[0][2] + p[1] * A[1][2] + p[2] * A[2][2] + t.z;
+}
+__forceinline void Compose5(Transform& o, const Mat43& a, const Mat3& b, const Vec3& t)
+{
+    o[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    o[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    o[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    o[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + t.x;
+    o[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    o[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    o[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    o[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + t.y;
+    o[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    o[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    o[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    o[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + t.z;
+}
+__forceinline void XfPoint(Vec3& r, const Vec3& p, const Mat3& A, const Vec3& t)
+{
+    r.x = p.x * A[0][0] + p.y * A[1][0] + p.z * A[2][0] + t.x;
+    r.y = p.x * A[0][1] + p.y * A[1][1] + p.z * A[2][1] + t.y;
+    r.z = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
+}
+__forceinline Vec3 XfPointV(const Vec3& p, const Mat3& A, const Vec3& t) { Vec3 r; XfPoint(r, p, A, t); return r; }
+__forceinline void Rot(Vec3& r, const Vec3& p, const Mat3& A)
+{
+    r.x = p.x * A[0][0] + p.y * A[1][0] + p.z * A[2][0];
+    r.y = p.x * A[0][1] + p.y * A[1][1] + p.z * A[2][1];
+    r.z = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2];
+}
 __forceinline void Lerp(Vec3& r, const Vec3& a, const Vec3& b, float t)
 {
     float s = g_one - t;
-    r.x = a.x * s + b.x * t;
-    r.y = a.y * s + b.y * t;
-    r.z = a.z * s + b.z * t;
+    r[0] = a[0] * s + b[0] * t;
+    r[1] = a[1] * s + b[1] * t;
+    r[2] = a[2] * s + b[2] * t;
 }
 
-__forceinline int Max2i(int a, int b) { return a > b ? a : b; }
-__forceinline float Min2(float a, float b) { return a < b ? a : b; }
-__forceinline float Max2(float a, float b) { return a > b ? a : b; }
 
-__forceinline bool FitsWorld(hkWorld* world, const hkCollidable* coll, const Xf16& xf, const hkVector4& to)
+__forceinline hkBool FitsWorld(hkWorld* world, const hkCollidable* coll, const Xf16& xf, const hkVector4& to)
 {
             hkAabb wa;
             world->bp->getExtents(wa.mn, wa.mx);
@@ -333,19 +414,55 @@ __forceinline bool FitsWorld(hkWorld* world, const hkCollidable* coll, const Xf1
             a1.includePoint(a2.mx);
             int mask;
             {
-                int x = a1.mn.x >= wa.mn.x ? 8 : 0;
-                int y = a1.mn.y >= wa.mn.y ? 4 : 0;
-                int z = a1.mn.z >= wa.mn.z ? 2 : 0;
-                int w = a1.mn.w >= wa.mn.w ? 1 : 0;
+                int x = wa.mn.x <= a1.mn.x ? 8 : 0;
+                int y = wa.mn.y <= a1.mn.y ? 4 : 0;
+                int z = wa.mn.z <= a1.mn.z ? 2 : 0;
+                int w = wa.mn.w <= a1.mn.w ? 1 : 0;
                 mask = w | z | y | x;
             }
-            int x1 = wa.mx.x >= a1.mx.x ? 8 : 0;
-            int y1 = wa.mx.y >= a1.mx.y ? 4 : 0;
-            int z1 = wa.mx.z >= a1.mx.z ? 2 : 0;
-            int w1 = wa.mx.w >= a1.mx.w ? 1 : 0;
+            int x1 = a1.mx.x <= wa.mx.x ? 8 : 0;
+            int y1 = a1.mx.y <= wa.mx.y ? 4 : 0;
+            int z1 = a1.mx.z <= wa.mx.z ? 2 : 0;
+            int w1 = a1.mx.w <= wa.mx.w ? 1 : 0;
             int m1 = w1 | z1 | y1 | x1;
             return ((m1 & mask) & 0xe) == 0xe;
 }
+extern const float g_zero, g_epsilon, g_halfPi, g_two;
+inline bool Near(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_epsilon;
+}
+
+__declspec(noinline) Angles& Angles::FromVector(const Vec3& v)
+{
+    float zero = g_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    distance = sqrtf(v.y * v.y + horizontalSq);
+    if (Near(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return *this;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (Near(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -g_halfPi : g_halfPi;
+        return *this;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!Near(v.x, zero) || !Near(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!Near(v.y, zero) || !Near(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return *this;
+}
+
+
+
+__forceinline bool Less(const double& a, const double& b) { return a < b; }
 struct CamCtrl {
     char pad0[0xc];
     unsigned handle;                 // 0x0c
@@ -356,7 +473,8 @@ struct CamCtrl {
     int pad9c[2];
     float fa4, fa8;                  // 0xa4
     Vec3 offset;                     // 0xac
-    char padb8[0xd0 - 0xb8];
+    Vec3 saved;                      // 0xb8
+    char padc4[0xd0 - 0xc4];
     char fd0;                        // 0xd0
     char fd1;
     unsigned char fd2;               // 0xd2
@@ -380,7 +498,7 @@ struct CamCtrl {
     float rate;                      // 0x194
     float delay;                     // 0x198
     float rate2;                     // 0x19c
-    char pad1a0[8];
+    float f1a0; char pad1a4[4];
     float f1a8, f1ac, f1b0, f1b4, f1b8, f1bc;
 
     Char* ResolveOrCreateLinked();
@@ -388,9 +506,52 @@ struct CamCtrl {
     bool IsHandleEqual(Char* c);
     bool CanActivateChild();
     void Track(float dt, Vec3* tgt, unsigned char f, float* a, float* b, Vec3* out);
-    void SetStateWithDelay(bool on, float d);
+    __declspec(noinline) void SetStateWithDelay(bool on, float d);
     void Update(float dt, float dt2);
 };
+
+struct Cam2H { char pad[0x11c]; unsigned handle; char pad_120[0xf9c - 0x120]; int mode; };
+__forceinline Cam2H* ResolveMid(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Cam2H* o = (Cam2H*)q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = (Target*)o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return (Cam2H*)e.obj;
+  return 0;
+}
+__forceinline Cam2H* ResolvePre(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Cam2H* o = (Cam2H*)q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = (Target*)o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return (Cam2H*)e.obj;
+  return 0;
+}
+void CamCtrl::SetStateWithDelay(bool on, float d)
+{
+  Cam2H* e = ResolveMid(&g_HandleTable[handle & 0xffff], handle);
+  Cam2H* o = ResolvePre(&g_HandleTable[e->handle & 0xffff], e->handle);
+  if (on) {
+    if (state != 1) {
+      state = 1;
+      count = 3;
+      if (d > 0.0f) rate = d;
+      else rate = f1a0;
+    }
+  } else {
+    fd0 = true;
+    fd1 = false;
+    if (o) o->mode = 2;
+    offset = Vec3(saved.x, saved.y, saved.z);
+  }
+}
 
 // FUNCTION: 008f7160
 void CamCtrl::Update(float dt, float dt2)
@@ -420,12 +581,13 @@ void CamCtrl::Update(float dt, float dt2)
     bool eq = IsHandleEqual(ch);
     bool use = false;
     bool below = ch->IsBelow(ch->s1c.Key());
-    double age = g_clock->now - ch->time;
+    double now = g_clock->now;
+    double age = now - ch->time;
     if (eq && ch->IsActive(ch->s1c.Key())) {
         use = true;
     } else {
-        if (f1b8 > f1bc) use = true;
-        if (below && 2.0 > age) use = false;
+        if (f1bc < f1b8) use = true;
+        if (below && Less(age, 2.0f)) use = false;
     }
     PosObj* po = ch->h60.Get();
     if (CanActivateChild()) {
@@ -438,8 +600,10 @@ void CamCtrl::Update(float dt, float dt2)
     }
     if (state == 1) {
         timer = 0.0f;
-        blend -= rate * dt2;
-        blend = 0.0f > blend ? 0.0f : blend;
+        float v = blend - rate * dt2;
+        blend = v;
+        if (v < 0.0f) v = 0.0f;
+        blend = v;
         --count;
         int c = count; count = c < 0 ? 0 : c;
         if (blend <= 0.0f && count <= 0) {
@@ -464,6 +628,7 @@ void CamCtrl::Update(float dt, float dt2)
         }
         f124 = 0;
     }
+    
     Transform m;
     if (fd0 == 0 && blendA != 0 && blendB != 0) {
         hkWorld* world = g_game->world;
@@ -484,15 +649,14 @@ void CamCtrl::Update(float dt, float dt2)
                 ang.FromVector(v);
                 yaw = ang.yaw;
             } else {
-                if (4.0f <= age) {
-                    ang.pitch = 0.0f;
-                } else {
+                if (!(4.0f > age)) goto flat;
                     float vx = ch->vel.x, vy = ch->vel.y, vz = ch->vel.z;
-                    v = Vec3(vx * -1.0f, vy * -1.0f, vz * -1.0f);
+                    v.x = vx * -1.0f; v.y = vy * -1.0f; v.z = vz * -1.0f;
                     ang.FromVector(v);
-                    if ((float)fabs(v.y) > 0.85f) ang.pitch = 0.0f;
-                    else yaw = ang.yaw;
-                }
+                    if ((float)fabs(v.y) > 0.85f) {
+                    flat:
+                        ang.pitch = 0.0f;
+                    } else yaw = ang.yaw;
             }
             angles.x = ang.pitch;
             angles.y = yaw;
@@ -501,14 +665,14 @@ void CamCtrl::Update(float dt, float dt2)
         Angle wy;
         wy.v = f148 + yaw;
         wy.Normalize();
-        spring.stiff = stiff;
-        spring.damp = damp;
+        spring.setParams(stiff, damp);
         spring.tgtX = ang.pitch;
         spring.tgtY = wy.v;
         spring.tgtZ = ang.distance;
         spring.update(dt2);
-        float pitch = spring.curX;
-        yaw = spring.curY;
+        const AngleSpring& cs = spring;
+        float pitch = cs.curX;
+        yaw = cs.curY;
         float t = (pitch + 1.5707964f) / 3.1415927f;
         t = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
         t = 1.0f - t;
@@ -540,12 +704,10 @@ void CamCtrl::Update(float dt, float dt2)
         Mat3 B;
         B.FromQuat(qa);
         Transform m0;
-        Compose(m0, A, B, pos, base);
+        ComposeP(m0, A, B, pos, base);
         Vec3 to;
-        float tx = A.m[3] * pos2.y + A.m[6] * pos2.z + A.m[0] * pos2.x + base.x;
-        float ty = A.m[4] * pos2.y + A.m[7] * pos2.z + A.m[1] * pos2.x + base.y;
-        float tz = A.m[5] * pos2.y + A.m[8] * pos2.z + A.m[2] * pos2.x + base.z;
-        to.x = tx; to.y = ty; to.z = tz;
+        
+        to = XfPointV(pos2, A, base);
         Vec3 lp;
         if (phantom != 0) {
             WorldLock lock;
@@ -576,33 +738,26 @@ void CamCtrl::Update(float dt, float dt2)
             Lerp(lp, pos, pos2, 1.0f);
             q.Slerp(qa, qb, 1.0f);
         }
-        Mat3 C;
-        C.t = lp;
-        C.FromQuat(q);
-        Compose(m, A, C, C.t, base);
+        Mat43 C(q, lp);
+        Compose5(m, C, A, base);
+        cam->SetMatrix(&m);
     } else {
         Vec3 op = po->pos;
-        Mat3 R;
-        R.SetFromEulerAngles(angles);
+        Mat3 R(angles);
         Singleton_GetGlobalTable();
-        Vec3 e2;
-        e2.x = 0.0f; e2.y = angles.y; e2.z = 0.0f;
-        Mat3 Y;
-        Y.SetFromEulerAngles(e2);
+        Vec3 e2(0.0f, angles.y, 0.0f);
+        Mat3 Y(e2);
         Vec3 pos2, pos;
-        pos2.x = offset.x * Y.m[0] + offset.y * Y.m[3] + offset.z * Y.m[6];
-        pos2.y = offset.x * Y.m[1] + offset.y * Y.m[4] + offset.z * Y.m[7];
-        pos2.z = offset.x * Y.m[2] + offset.y * Y.m[5] + offset.z * Y.m[8];
+        Rot(pos2, offset, Y);
         pos = *Singleton_GetGlobalTable();
         pos.y = ch->EyeHeight() + pos.y;
         pos.x = pos.x + pos2.x;
         pos.y = pos2.y + pos.y;
         pos.z = pos.z + pos2.z;
-        Mat3 G;
-        G.SetFromEulerAngles(Static_GetInitBlock());
+        Mat3 G(Static_GetInitBlock());
         Compose(m, G, R, op, pos);
+        cam->SetMatrix(&m);
     }
-    cam->SetMatrix(&m);
     if (cam->mode > 2) {
         Info* inf = Connect_EnsureInitAndGet();
         float ra, rb, fov, aspect;
@@ -612,14 +767,11 @@ void CamCtrl::Update(float dt, float dt2)
     if (CanActivateChild())
         e.obj->Update(dt);
     cam->Commit(-1);
-    if (fader.cur < fader.max) {
-        if (fader.max > fader.cur) {
-            fader.cur = fader.cur + dt;
-            fader.active = 1;
-        }
-        if (fader.active)
-            fader.update();
-        cam->Class_SetFieldAndNotifyAll(fader.val, 0);
+    if (!fader.done()) {
+        Fader& fd = fader;
+        fd.step(dt);
+        if (fader.active) fd.update();
+        cam->Class_SetFieldAndNotifyAll(fd.val, 0);
     }
     if (mgr->IsOn())
         mgr->listener->Notify(cam, dt);
