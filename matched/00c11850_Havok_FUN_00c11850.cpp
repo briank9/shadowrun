@@ -1,4 +1,4 @@
-// STATUS: 21.5% cases as in sister 00bf6bb0, outer loops and integration rewritten; frame 0xd64 right; 1,777 of 5,738 rows differ (was 3,702), 523 of them more than x87 operand order
+// STATUS: 21.6% cases as in sister 00bf6bb0, outer loops and integration rewritten; frame 0xd64 right; 1,777 of 5,738 rows differ (was 3,702), 523 of them more than x87 operand order; the int3 of an unknown schema type now falls into the end of the micro step, and an unknown body type in the integration loop no longer traps, both as in the original
 // DOES: [Physics] Havok constraint solver: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // left: case 15/16 block sits inside the second pair copy in the original, order of x87 loads, compare through the pointer returned by hkGetSchemaType (cmp [eax])
 // FLAGS: /O2 /Gy
@@ -724,7 +724,7 @@ switch (*schemas) {
                 case 23:
                 default:
                     __debugbreak();
-                    break;
+                    goto L_endMicro;
 }
             }
 L_endMicro:
@@ -776,7 +776,6 @@ L_integ:
             case 2:
                 break;
             default:
-                __debugbreak();
                 continue;
             }
             break;
