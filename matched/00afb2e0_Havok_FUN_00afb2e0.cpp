@@ -1,4 +1,4 @@
-// STATUS: 68.3% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy; pointIdx declared before dA puts inside[0] in memory as in the original (mask area exact). 22 insndiff rows left, 2 bytes long: x87 order in the z row of the point transform, the edge test and the manifold distance sum, and the manifold loop reloads combined after the call ([esp+0x1c]) where the original reloads it at the loop head from [esp+0x18]
+// STATUS: 68.4% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy; pointIdx declared before dA puts inside[0] in memory as in the original (mask area exact). 21 rows left (30 with stack slots), 2 bytes long: x87 order in the z row of the point transform, the edge test and the manifold distance sum, and the manifold loop reloads combined after the call ([esp+0x1c]) where the original reloads it at the loop head from [esp+0x18]
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkCollideCapsuleUtilCapsVsTri
@@ -27,10 +27,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
-    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
-    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1(0); y = v0.y - v1.y; z = v0(2) - v1.z; w = v0.w - v1.w; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v(3); }
     __forceinline void mul4(const hkSimdReal& rs) { x *= rs; y *= rs; z *= rs; w *= rs; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a(0) + b(0) * r; (*this)(1) = a(1) + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = a(3) + b(3) * r; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a.x + b(0) * r; (*this)(1) = a(1) + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = b(3) * r + a(3); }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
     __forceinline void setInterpolate4S(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
@@ -236,8 +236,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
     for (; pointIdx < 2; points++, pointIdx++) {
         if (inside[pointIdx].allAreSet(hkVector4Comparison::MASK_XYZ)) {
             if (inside[pointIdx].anyIsSet(hkVector4Comparison::MASK_W)) {
-                hkReal d = -triBRadius - dots[pointIdx].w;
-                points[0].m_position.setAddMul4(capsAPoints[pointIdx], normal, d);
+                points[0].m_position.setAddMul4(capsAPoints[pointIdx], normal, (-triBRadius - dots[pointIdx].w));
                 points[0].m_separatingNormal.setNeg4(normal);
                 points[0].setDistance(-dots[pointIdx].w - radiusSum);
             } else {
