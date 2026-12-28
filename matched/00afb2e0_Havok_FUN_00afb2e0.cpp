@@ -1,4 +1,4 @@
-// STATUS: 39.8% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): natural source with a comparison class, 57 insndiff rows left: x87 operand order in the plane directions, inside[0] kept in edx instead of memory, term order in the edge test
+// STATUS: 54.2% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy, 36 insndiff rows left: inside[0] cached in edx instead of re-read from [esp+0x90] (pushes the second mask's y bit to memory, -5 bytes), t/s slot swap in the crossing interpolation, x87 order in the z row of the point transform and the edge test, manifold loop test rotation
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkCollideCapsuleUtilCapsVsTri
@@ -13,10 +13,8 @@ struct hkMath {
 struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(hkReal r) : m_real(r) {} __forceinline operator hkReal() const { return m_real; } };
 struct hkVector4Comparison {
     enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14, MASK_XYZW = 15 };
-    __forceinline void setAnd(hkVector4Comparison a, hkVector4Comparison b) { m_mask = a.m_mask & b.m_mask; }
     __forceinline int allAreSet(Mask m) const { return (m_mask & m) == m; }
     __forceinline int anyIsSet(Mask m) const { return m_mask & m; }
-    __forceinline int anyIsSet() const { return m_mask; }
     __forceinline int getMask() const { return m_mask; }
     __forceinline int getMask(Mask m) const { return m_mask & m; }
     int m_mask;
@@ -28,7 +26,6 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
@@ -36,10 +33,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a(0) + b(0) * r; (*this)(1) = a(1) + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = a(3) + b(3) * r; }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
-        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-        set(nx, ny, nz, 0.0f);
+        set(v1(1) * v2(2) - v1(2) * v2(1), v1(2) * v2(0) - v1(0) * v2(2), v1(0) * v2(1) - v1(1) * v2(0), 0.0f);
     }
     __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
     __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
@@ -111,8 +105,9 @@ static __forceinline void calcTrianglePlaneDirections(const hkVector4* tri, cons
 }
 static __forceinline void transformPoints(const hkTransform& t, const hkVector4* in, int n, hkVector4* out)
 {
+    hkTransform unaliased = t;
     int i = n - 1;
-    do { out[i]._setTransformedPos(t, in[i]); } while (--i >= 0);
+    do { out[i]._setTransformedPos(unaliased, in[i]); } while (--i >= 0);
 }
 // FUNCTION: 00afb2e0
 void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4* triVertices, hkReal triBRadius,
@@ -138,9 +133,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
     hkVector4 vCheck; vCheck.set(checkRadius, checkRadius, checkRadius, checkRadius);
     hkVector4Comparison outside0 = vCheck.compareLessThan4(dots[0]);
     hkVector4Comparison outside1 = vCheck.compareLessThan4(dots[1]);
-    hkVector4Comparison both;
-    both.setAnd(outside0, outside1);
-    if (both.anyIsSet()) {
+    if (outside0.getMask() & outside1.getMask()) {
         return;
     }
     if (dots[0].w < -checkRadius && dots[1].w < -checkRadius) {
@@ -261,16 +254,14 @@ EDGES:
                 if (!edgesOnly) {
                     if ((inside[pointIdx].getMask() & bit) != 0) continue;
                 } else {
-                    int m1 = inside[1].getMask() & bit;
-                    if (inside[0].getMask() & m1) continue;
+                    if (inside[0].getMask() & inside[1].getMask() & bit) continue;
                 }
                 {
                     const hkVector4& B = triVertices[vertexToEdgeLut[e + 2]];
                     hkVector4 dB; dB.setSub4(triVertices[vertexToEdgeLut[e]], B);
                     int r = closestLineSegLineSeg(capsAPoints[0], dA, B, dB, result);
                     const hkReal maxD = points[0].getDistance() + radiusSum;
-                    hkReal d2 = result.m_distanceSquared;
-                    if (d2 < maxD * maxD) {
+                    if (result.m_distanceSquared < maxD * maxD) {
                         if (r & (1 << pointIdx)) {
                             if (!edgesOnly) {
                                 continue;
