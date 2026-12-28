@@ -28,6 +28,7 @@ Condition_BindingMenu::Condition_BindingMenu(ClassData* classData) : gaia::Condi
 // FUNCTION: 00899b30 ??_GCondition_BindingMenu@sr@@UAEPAXI@Z
 Condition_BindingMenu::~Condition_BindingMenu() {}
 
+// Creates a new mission script condition about the selection wheel.
 // FUNCTION: 00899ae0 ?Create@Condition_BindingMenu@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_BindingMenu::Create(HandlePool pool) { return new (pool) Condition_BindingMenu(s_class); }
 

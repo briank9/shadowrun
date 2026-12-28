@@ -27,6 +27,7 @@ Action_Vocalization::~Action_Vocalization() {}
 // FUNCTION: 00828530 ??0Action_Vocalization@sr@@QAE@PAVClassData@@@Z
 Action_Vocalization::Action_Vocalization(ClassData* classData) : gaia::Action(classData) { m_kind = kNone; }
 
+// Creates a new mission script action that makes a character speak.
 // FUNCTION: 00828590 ?Create@Action_Vocalization@sr@@SAPAXW4HandlePool@@@Z
 void* Action_Vocalization::Create(HandlePool pool) { return new (pool) Action_Vocalization(s_class); }
 

@@ -26,6 +26,7 @@ public:
 
     void Add(const int& number);                                       // 0x00476050
     void Remove(FinishedRequest* request);                         // 0x00486ee0
+    RequestReference GetFirst();                                       // 0x004b52b0  an empty one when there is none
     RequestReference Pop();                                            // 0x004b5380  an empty one at the end
     void Clear();                                                      // 0x004b5090
     bool AreAllDone();                                                 // 0x004b51e0  the name is a guess

@@ -23,12 +23,22 @@ struct TeamId
         kNoTeam     = 0xfe
     };
 
-    TeamId(unsigned value);
+    TeamId(unsigned value = 0xff);
 
     int IsNeutralByNumber(const TeamId& other) const;
     bool IsEnemyByNumber(const TeamId& other) const;
     bool IsAllyByNumber(const TeamId& other) const;
     bool IsNoTeam() const;
+
+    // The numbers from 10 to 98 stand for parts of team 0, those from 100 to 198 for parts of team 1.
+    bool HasSubgroup(const TeamId& other) const
+    {
+        if (m_value == 0 && other.m_value >= 10 && other.m_value < 99)
+            return true;
+        if (m_value == 1 && other.m_value >= 100 && other.m_value < 199)
+            return true;
+        return false;
+    }
 
     // These look into the table of the relations first; the numbers decide when it says nothing about the two teams.
     bool IsNeutral(const TeamId& other) const;

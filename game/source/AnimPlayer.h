@@ -1,5 +1,5 @@
 // Plays the clips of one animation on a skeleton. The type information does not name this class; its name is ours.
-// The larger functions are at 0x004bf430-0x004bfa50.
+// The larger functions are at 0x004bf430-0x004c9360.
 #pragma once
 
 #include <math.h>
@@ -64,6 +64,8 @@ public:
     AnimPlayer(const Clip* clip, RigParts* rigs, RedirectionEntries* entries);   // 0x004bf9c0
     AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries, RedirectionEntries* partEntries);   // 0x004bfa00
 
+    AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries);   // 0x004c6fc0
+
     // Connects the clips with the skeletons.
     void Bind(const Clip* clip, RigParts* rigs, RedirectionEntries* entries);   // 0x004bf430
     void Bind(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries, RedirectionEntries* partEntries);   // 0x004bf5e0
@@ -72,6 +74,10 @@ public:
 
     // The pose of the skeleton with the given number at the present time. 0 when it has no clip. The last argument is always 1.
     ChannelData* SamplePose(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel, int unknown);   // 0x004c7090
+
+    // The pose at the present frame.
+    ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel);   // 0x004c7060
+    ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int frame, int rig, bool isFirstChannel, int unknown1, int unknown2);   // 0x004c5c20
 
     // INLINE: 004b26c0 ?ResetUnknown4C@AnimPlayer@FasaAnim@@QAEXXZ
     void ResetUnknown4C() { m_unknown4C = -1; }

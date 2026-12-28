@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Bitstream.h"
+#include "DyconetIdentifier.h"
 #include "LiveApi.h"
 #include "NetMemory.h"
 
@@ -170,6 +171,8 @@ public:
     }
 
     TrunkPortAddress() {}
+    // INLINE: 00666f80 ??0TrunkPortAddress@Netlib@@QAE@ABUTrunkIndex@1@ABV?$bintOf@K_K$0CA@@1@ABV?$bintOf@GK$0BA@@1@@Z
+    TrunkPortAddress(const TrunkIndex& trunk, const IpAddressNumber& address, const PortNumber& port) : m_trunk(trunk), m_address(address), m_port(port) {}
     // INLINE: 0063d420 ??0TrunkPortAddress@Netlib@@QAE@ABV01@@Z
     // INLINE: 00641040 ??4TrunkPortAddress@Netlib@@QAEAAV01@ABV01@@Z
     TrunkPortAddress& operator=(const TrunkPortAddress& other)
@@ -180,6 +183,15 @@ public:
         m_port = other.m_port;
         return *this;
     }
+    // INLINE: 00667120 ??8TrunkPortAddress@Netlib@@QBE_NABV01@@Z
+    bool operator==(const TrunkPortAddress& other) const
+    {
+        return !(m_port != other.m_port) && !(m_address != other.m_address) && m_trunk.m_value == other.m_trunk.m_value;
+    }
+    // INLINE: 00666f70 ?GetAddress@TrunkPortAddress@Netlib@@QBEABV?$bintOf@K_K$0CA@@2@XZ
+    const IpAddressNumber& GetAddress() const { return m_address; }
+    // INLINE: 00666fb0 ?GetTrunk@TrunkPortAddress@Netlib@@QBEABUTrunkIndex@2@XZ
+    const TrunkIndex& GetTrunk() const { return m_trunk; }
     // Forgets only the trunk.
     // INLINE: 0063eb00 ?Clear@TrunkPortAddress@Netlib@@QAEXXZ
     void Clear()
@@ -192,4 +204,11 @@ public:
     IpAddressNumber m_address;                                         // +0x48
     PortNumber      m_port;                                            // +0x50
 };
+
+// INLINE: 00667160 ??0PortAddress@Netlib@@QAE@ABVTrunkPortAddress@1@@Z
+inline PortAddress::PortAddress(const TrunkPortAddress& other)
+{
+    m_port = other.m_port;
+    m_address = other.m_address;
+}
 }

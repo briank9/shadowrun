@@ -103,6 +103,8 @@ public:
                     int numMessages, const MessageEntry* messages, CreateFunction create, CreateAtFunction createAt);
     virtual ~EntityClassData();
 
+    CreateAtFunction GetCreateAtFunction() const { return m_createAt; }
+
     // Looks into the base classes as well, but not beyond Entity.
     EntityProperty* FindProperty(int number);                          // 0x0052f030
 

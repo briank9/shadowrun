@@ -21,12 +21,16 @@ public:
 
     // For values that older files do not hold.
     bool IsFromVersion(unsigned version) const { return (m_value & 0xfff00000) >= version << 20; }
+    // INLINE: 0046d9d0 ?GetVersion@ClassKey@@QBEIXZ
+    unsigned GetVersion() const { return m_value >> 20; }
     unsigned GetValue() const { return m_value; }
     ClassKey& Set(unsigned group, unsigned number, unsigned version)
     {
         m_value = ((version << 8) | group) << 12 | number;
         return *this;
     }
+    unsigned GetGroup() const { return (m_value >> 12) & 0xff; }
+    unsigned GetNumber() const { return m_value & 0xfff; }
 
 private:
     unsigned m_value;
@@ -55,6 +59,7 @@ public:
     static void RegisterClass();                                       // 0x00488f00
     static void UnregisterClass();                                     // 0x00488c70
     const SharedWString& GetName() const { return m_name; }
+    const ClassData* FindRecursive(const SharedWString& name) const;   // 0x00488ce0  itself or a class derived from it
     ClassData* Find(const ClassKey& key) const;                        // 0x00488d50  0 when there is no such class
     ClassData* FindByName(const SharedWString& name);                  // 0x00488ce0  this one or one derived from it
     bool IsDerivedFrom(const ClassData* other) const;                  // 0x00488ca0  also true for the class itself

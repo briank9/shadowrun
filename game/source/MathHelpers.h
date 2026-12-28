@@ -4,14 +4,25 @@
 
 #include "GameMath.h"
 
-// INLINE: 004b4440 ??$Clamp@H@@YAHHHH@Z
-// INSTANTIATE: template int Clamp<int>(int, int, int);
-// INLINE: 00408bb0 ??$Clamp@M@@YAMMMM@Z
-// INSTANTIATE: template float Clamp<float>(float, float, float);
-template <class T> inline T Clamp(T value, T low, T high)
-{
-    return value < low ? low : (value > high ? high : value);
-}
+// INLINE: 004b4440 ?Clamp@@YAHHHH@Z
+// INSTANTIATE: int (*useClampInt)(int, int, int) = Clamp;
+inline int Clamp(int value, int low, int high) { return value < low ? low : (value > high ? high : value); }
+// INLINE: 00408bb0 ?Clamp@@YAMMMM@Z
+// INSTANTIATE: float (*useClampFloat)(float, float, float) = Clamp;
+inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
+inline double Clamp(double value, double low, double high) { return value < low ? low : (value > high ? high : value); }
+// For limits of another type. This one is a template and the others are not: only that explains which of them cl puts into the
+// functions of AnimState.cpp.
+template <class T, class L, class H> inline T Clamp(T value, L low, H high) { return Clamp(value, (T)low, (T)high); }
+
+// INLINE: 00488590 ?IsNearZero@@YA_NMM@Z
+// INSTANTIATE: bool (*useIsNearZero)(float, float) = IsNearZero;
+inline bool IsNearZero(float value, float tolerance) { return fabsf(value) <= tolerance; }
+bool IsNear(float a, float b, float tolerance);                         // 0x00402b50
+// t: 0 for a, 1 for b.
+// INLINE: 004a48c0 ?Interpolate@@YAMMMM@Z
+// INSTANTIATE: float (*useInterpolate)(float, float, float) = Interpolate;
+inline float Interpolate(float a, float b, float t) { return (1.0 - t) * a + b * t; }
 
 inline float Min(float a, float b) { return a > b ? b : a; }
 inline float Max(float a, float b) { return a < b ? b : a; }

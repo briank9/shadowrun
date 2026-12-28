@@ -220,3 +220,7 @@ void Cachable::UnregisterClass()
 }
 
 }
+// INLINE: 0049b880 ??0Iterator@ResourceCache@IO@@QAE@PAV12@@Z
+// INLINE: 0049b8d0 ??EIterator@ResourceCache@IO@@QAEAAV012@XZ
+// INLINE: 0049c2a0 ?Remove@Iterator@ResourceCache@IO@@QAEXXZ
+// INLINE: 0049d720 ??_GResourceCache@IO@@QAEPAXI@Z

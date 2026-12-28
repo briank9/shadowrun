@@ -29,6 +29,7 @@ Condition_Equipment::Condition_Equipment(ClassData* classData) : gaia::Condition
 // FUNCTION: 0089c420 ??_GCondition_Equipment@sr@@UAEPAXI@Z
 Condition_Equipment::~Condition_Equipment() {}
 
+// Creates a new mission script condition about magic, tech and items.
 // FUNCTION: 0089c3d0 ?Create@Condition_Equipment@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_Equipment::Create(HandlePool pool) { return new (pool) Condition_Equipment(s_class); }
 

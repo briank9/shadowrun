@@ -155,6 +155,7 @@ void HighCapacityRenderer::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
     m_numParticles = count;
 }
 
+// Creates the settings of an effect with very many particles with standard values.
 // FUNCTION: 006b6290 ??0HighCapacityRenderer@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityRenderer::HighCapacityRenderer(ClassData* classData) : BakedModule(classData)
 {
@@ -208,6 +209,7 @@ HighCapacityRenderer::HighCapacityRenderer(ClassData* classData) : BakedModule(c
     m_isRare = false;
 }
 
+// Destroys the settings of an effect with very many particles.
 // FUNCTION: 006b6510 ??1HighCapacityRenderer@PixelStorm@@UAE@XZ
 // FUNCTION: 006b6740 ??_GHighCapacityRenderer@PixelStorm@@UAEPAXI@Z
 HighCapacityRenderer::~HighCapacityRenderer()

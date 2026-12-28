@@ -23,6 +23,13 @@ public:
     virtual void SaveToResource(IO::Resource* resource, ErrorList* errors, int unknown);
     virtual void SaveNewEntity(IO::Stream* stream);
 
+    // The file with what is drawn.
+    const ResourceId& GetElementId() const { return m_unknown48; }
+    const int& GetStartState() const { return m_unknown50; }
+    const int& GetFlags() const { return m_unknown54; }
+    // Yes or no settings, see Entity::m_settings.
+    unsigned GetSettings() const { return m_unknown58; }
+
     static EntityModelClassData* s_class;                              // 0x01279294
 
 private:

@@ -192,11 +192,8 @@ void Condition_OnScreen::WatchSingleObject(Adept::Entity* object)
 void Condition_OnScreen::PrepareStep()
 {
     AICoreObject::PrepareStep();
-    Matrix4x3 view;
-    const Matrix4x3& result = m_viewer.GetTransform(view, m_trigger->GetOwner().LookUp());
-    m_viewPoint.x = result.position.x;
-    m_viewPoint.y = result.position.y;
-    m_viewPoint.z = result.position.z;
+    Matrix4x3 place;
+    SetViewer(m_viewer.GetTransform(place, m_trigger->GetOwner().LookUp()));
     if (GetTargetKind() == kValueObject)
         WatchSingleObject(GetTarget());
     else

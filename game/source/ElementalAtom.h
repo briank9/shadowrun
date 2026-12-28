@@ -40,7 +40,7 @@ public:
     // Makes the drawing steps.
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope) = 0;
     // Does one of them.
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass) = 0;
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket) = 0;
 
     static NodeClassData* s_class;                                     // 0x01279bd4
 

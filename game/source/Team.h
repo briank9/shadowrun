@@ -47,6 +47,9 @@ public:
     void AddPlayer(const Player* player);
     void RemovePlayer(const Player* player);
 
+    ObjectList<Player>& GetPlayers() { return m_players; }
+    const TeamId& GetId() const { return m_id; }
+    long GetScore() const { return m_score; }
     void ResetScore();
     void SetState(const TeamState& state);
     // The caller deletes it.

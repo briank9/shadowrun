@@ -22,10 +22,12 @@ void Action_Magic::UnregisterClass()
     s_class = 0;
 }
 
+// Destroys the script action for magic with its script value.
 // FUNCTION: 00826440 ??1Action_Magic@sr@@UAE@XZ
 // FUNCTION: 00826580 ??_GAction_Magic@sr@@UAEPAXI@Z
 Action_Magic::~Action_Magic() {}
 
+// Creates the script action for magic with an empty script value.
 // FUNCTION: 00826520 ??0Action_Magic@sr@@QAE@PAVClassData@@@Z
 Action_Magic::Action_Magic(ClassData* classData) : gaia::Action(classData) {}
 

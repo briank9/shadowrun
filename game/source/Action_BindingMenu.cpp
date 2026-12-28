@@ -32,6 +32,7 @@ Action_BindingMenu::Action_BindingMenu(ClassData* classData) : gaia::Action(clas
 // FUNCTION: 00823d70 ??_GAction_BindingMenu@sr@@UAEPAXI@Z
 Action_BindingMenu::~Action_BindingMenu() {}
 
+// Creates a new mission script action that allows or forbids the selection wheel.
 // FUNCTION: 00823d30 ?Create@Action_BindingMenu@sr@@SAPAXW4HandlePool@@@Z
 void* Action_BindingMenu::Create(HandlePool pool) { return new (pool) Action_BindingMenu(s_class); }
 

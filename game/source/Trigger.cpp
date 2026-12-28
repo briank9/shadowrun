@@ -340,7 +340,7 @@ void Trigger::CollectCauseCharacters(ObjectList<AI>& characters)
             characters += (AI*)object;
         else if (object->IsA(Adept::Entity::s_class))
         {
-            AI* character = ((Adept::Entity*)object)->GetAI().LookUp();
+            AI* character = (AI*)((Adept::Entity*)object)->GetAI().LookUp();
             if (character)
                 characters += character;
         }

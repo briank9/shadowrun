@@ -10,6 +10,18 @@ class Node;
 namespace Anim
 {
 class AnimMultiHolder;
+class AnimStateEngine;
+
+// The numbers of the states come from the files of the animations.
+enum AnimStateId
+{
+    kNoState = -1,
+    kNoOldState = -2,
+    kAnyState = -3
+};
+
+// Brings a position that has run past the beginning or the end back into the animation.
+float WrapPosition(float position);                                    // 0x004a4910
 
 // Most names of the functions are guesses.
 class AnimState : public NodeLite
@@ -20,6 +32,7 @@ public:
 
     AnimState(ClassData* classData);                                   // 0x004a6f20
     // INLINE: 004a3960 ??1AnimState@Anim@@UAE@XZ
+    // INLINE: 004a48e0 ??_GAnimState@Anim@@UAEPAXI@Z
     virtual ~AnimState() {}
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x004a6fb0
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x004a70b0
@@ -53,7 +66,18 @@ public:
     // Whether the other state must not replace this one.
     virtual bool BlocksState(AnimState* other);                        // 0x004a3970
 
+    // The engine that the state belongs to.
+    void SetOwner(const Node* owner) { m_owner = owner; }
+
+    bool IsPlaying();                                                  // 0x004a3a40
+    bool IsPaused();                                                   // 0x004a3aa0
+    // Whether the state has passed a position since its last Update, also when it started again from the beginning in between.
+    // restTime gets the time that has gone by since then.
+    bool HasPassed(float position, float* restTime);                   // 0x004a4a40
+
     static NodeLiteClassData* s_class;                                 // 0x012779d0
+
+    friend class AnimStateEngine;
 
 protected:
     bool               m_flag1;                                        // +0x08
@@ -68,7 +92,7 @@ protected:
     bool               m_canReplaceEqual;                              // +0x18  states with the same priority give way
     bool               m_unknown19;                                    // +0x19
     FacialPose         m_facialPose;                                   // +0x1c
-    ObjectHandle<Node> m_unknown20;                                    // +0x20
+    ObjectHandle<Node> m_owner;                                        // +0x20
 };
 
 // A state that plays one animation, or whatever stands for one.
@@ -107,9 +131,12 @@ public:
 
     static NodeLiteClassData* s_class;                                 // 0x012779d4
 
+    friend class AnimStateEngine;
+    friend class AnimTransition;
+
 protected:
     BlenderNodeBase* m_animation;                                      // +0x24
-    int              m_id;                                             // +0x28  the number of the state
+    AnimStateId      m_id;                                             // +0x28
     bool             m_isAtEnd;                                        // +0x2c
     bool             m_isLoop;                                         // +0x2d
     bool             m_unknown2E;                                      // +0x2e

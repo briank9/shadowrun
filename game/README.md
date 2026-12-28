@@ -156,6 +156,31 @@
 | `source/Layer.cpp` | 8 (PixelStorm: base class of the layers of an effect) | all match; left out: the empty 0x006b9dd0 |
 | `source/BakedModule.cpp` | 11 (PixelStorm: base class of the layers that take a prepared resource) | all match; left out: the empty 0x006b9050 |
 | `source/HighCapacityRenderer.cpp` | 11 (PixelStorm: draws many simple particles) | all match; left out: the empty 0x006b5980 and copies of small header functions, 0x006b59e0, 0x006b59f0, 0x006b5d70 |
+| `source/AI.cpp` | 68 (class `gaia::AI`, the base of everything that thinks) and 68 inline functions in its header | all match; left out: 0x005cac20, 0x005c6410, 0x005c7e50, 0x005c7fe0 |
+| `source/MoverAI.cpp`, `MoverAIThreats.cpp` | 98 (class `MoverAI`: an AI that moves a character, sees, hears and remembers opponents) and inline functions in the headers | all match; left out: 0x005c0020, 0x005c0d30, 0x005c16f0, 0x005c2290, 0x005c3480, 0x005c3e50, 0x005c4a50, 0x005c4e00, 0x005c5400 |
+| `source/MissCineCoreAI.cpp` | 13 (class `MissCineCoreAI`: what the AI of missions and cinemas has in common: timers and variables) | all match; left out: 0x005b9640 |
+| `source/ScriptTimer.cpp`, `ScriptVariable.cpp` | 13 (timers and numbers of the scripts) | all match |
+| `source/State_Migrate.cpp` | 15 (AI behaviour: goes to another area) and inline functions | all match; left out: 0x00599c00 |
+| `source/Encounter.cpp` | 24 (class `Encounter`: a fight with its platoons) | all match |
+| `source/EncounterList.cpp` | 6 (class `EncounterList`: a file with encounters) | all match; left out: 0x0059a9f0 |
+| `source/Platoon.cpp` | 29 (class `Platoon`: a group of squads) | all match |
+| `source/Squad.cpp` | 39 (class `Squad`: a group of characters; creates them and holds their places) | all match; left out: 0x005a4160, 0x005a7e00 |
+| `source/MovePoint.cpp` | 6 (class `MovePoint`: a place that a squad uses) | all match |
+| `source/AreaOfOperation.cpp` | 18 (class `AreaOfOperation`: a named area made of boxes) | all match |
+| `source/AreaOpFile.cpp` | 7 (class `AreaOpFile`: a file with areas) | all match |
+| `source/GameTypeMapReference.cpp` | 9 (which maps belong to a kind of match) | all match |
+| `source/AdeptCinema.cpp` | 18 (Adept: class `Cinema`, a scene that plays by itself) | all match |
+| `source/AdeptMission.cpp` | 21 (Adept: class `Mission`: drop zones, cinemas and scripts of a level) | all match |
+| `source/AdeptGameType.cpp` | 68 (Adept: class `GameType`, the rules of a match; also the box around a turned box) | all match |
+| `source/AdeptGameTypeRounds.cpp` | 68 (Adept: class `GameTypeRounds`, a match in rounds with its states) | all match |
+| `source/Entity.cpp` | 82 (Adept: class `Entity`, everything that stands in a level) | all match |
+| `source/Application.cpp` | 50 (Adept: class `Application`: states of the program, pause, saved game, tasks) | all match |
+| `source/ElementalDrawBucket.cpp`, `ElementalStyle.cpp` | the drawing steps and their sorting, the class Style and the drawing with the passes of a shader | all match; left out: 0x005640f0 |
+| `source/ElementalMode.cpp`, `ElementalVertexDeclaration.cpp`, `ElementalBaseTexture.cpp` | the shaders of a way of drawing, the list of all shaders, the values of a corner point, textures with a small and a full version | all match; left out: 0x005617c0 |
+| `source/ReadThread.cpp`, `CachableRequest.cpp` | the thread that reads files with its orders, the request for a file whose object goes into the cache | all match |
+| `source/AnimStateEngine.cpp` | changes between the animation states of a character | all match; left out: 0x004b15d0, 0x004b17a0 |
+| `source/AnimState.cpp` | classes `AnimState`, `AnimHolderState`, `AnimTransition`, `AnimAction`; most of it without optimization, see [SPECIAL_CASES.md](../docs/SPECIAL_CASES.md) | all match; left out: 0x004a49c0 |
+| `source/AnimLimitedSpeedBlender.cpp` | a blender that plays a clip when it goes over to a faster animation; half of it without optimization | all match |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -196,6 +221,14 @@
 | `source/BandwidthHistory.cpp` | 12 (how much this computer could send in earlier matches) | all match |
 | `source/HostingHistory.cpp` | 7 (how well this user has hosted earlier matches) | all match |
 | `source/RegistryKey.cpp` | 23 (the registry of Windows) | all match |
+| `source/PCWindow.cpp` | 73 (the window, the mouse pointer and the monitors; left out: 0x006738d0) | all match |
+| `source/PCSystem.cpp` | 14 (installer, Media Center, the games list of Windows) | all match |
+| `source/RollingAverage.cpp` | 10 (sums and averages over the last seconds; left out: 0x0066a0a0) | all match |
+| `source/Sprocket.cpp` | 49 (packets and the sockets with their thread) | all match |
+| `source/Trunk.cpp` | 8 (bundles the connections of one socket; left out: 0x00667280) | all match |
+| `source/LiveTask.cpp` | 12 (requests to LIVE that run in the background) | all match |
+| `source/QosListener.cpp` | 5 (answers machines that test the connection) | all match |
+| `source/NetTime.cpp` | 6 (times and dates of the network) | all match |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 | `source/Stream.cpp` | 35 (classes `IO::Stream` and `IO::DynamicStream`: bytes, single bits, packed numbers, lines of text) | all match; left out: 0x0048fe10 |
 | `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
@@ -496,6 +529,110 @@
 - A class whose destructor writes the vtable is not `novtable`, also when it is only a base class (Layer, BakedModule). Module, Emitter and HighCapacityEmitter are.
 - The size of the class (Create) and the last argument but one of NodeClassData (the newest version: 2 for {0, 1, 2}, 9 for ten versions) belong to the check.
 - **Compare names across all files, not only the ones just checked.** The bytes of `Layer` matched with SharedString, too; only the callee 0x00490460 (the SharedWString version of ReadValue) showed that the name is a SharedWString.
+- Texts that are only put together for a log message stay in the code as unused `SharedWString` objects.
+- `SharedWString name; name = m_name;` and `SharedWString name(m_name);` differ in where the exception state is set.
+- A small function of a header whose body cl can see but does not inline (`SharedWString::operator+=`) tells cl that the object does not leak: then it drops tests and loads after the call. Give such functions their body.
+- `Box result = bounds; return result;` gives the copy that the exe makes; returning the variable itself builds it in place.
+- The order of `position` and rotation in `Matrix4x3::Set` decides the stack slots; a call of `SetRotation` alone does not.
+- A plain struct is copied with `movq`, members that are floats one by one with `movss`, a struct with an own `operator=` on 4-byte values with `fld`/`fstp`. Look at the copy to see what the class has.
+- The count of a file loop declared in the block of the `SharedWString` it is read with shares its stack slot with the counts of later blocks.
+- A vector whose elements hold an object with a virtual destructor has a direct call of that destructor in its clean-up.
+- cl jumps from `~vector` to `_Tidy`: the function in the exe is `_Tidy`.
+- `GameMemory.h` has to come before a class with a virtual destructor, or the deleting destructor calls the wrong `operator delete`.
+- INLINE lines of functions that few files use belong at the end of one .cpp, because every file that includes the header checks them.
+- `float factor = 1.0 / divisor` (double division) is the division of a vector by a number.
+- A function that is called in the exe where cl inlines it can stand in a file of its own (`MoverAIThreats.cpp`).
+- The exe has `a - b` for vectors in two forms (`GetDifference` in `GameMath.h` is the second) and the loop of `Array::Resize` in two forms (`ResizeByPointer`).
+- `check_game.py` does not notice a call of the wrong function of the same shape. Compare the call targets too (`refs.py`, `callcheck.py`): an apparent bug of the original was only a wrong name here.
+- A small struct is copied as a block (`movq`) only when none of its members has a copy constructor of its own.
+- Read the class of an element by its neighbours: the "Transform" of DropZone is really middle and radius, rotation and half size of a box.
+- Load functions differ: GameType, Mission and Cinema match only with an early `if (errors->HasErrors()) return;`, GameTypeRounds and
+  Entity only with the rest inside `if (!errors->HasErrors()) { }`.
+- Fill an array of handles with `ObjectHandle<X>& h = m_array[i]; h = (X*)CreateFromStream(...)`.
+- ResourceId() has to set its 64 bits at once (`m_value(0)`): filling an array then becomes rep movsd (0051d0d0). SkeletonGlue::Load
+  then needs a local for the new body (`hkRigidBody* body = new ...; m_bodies[i] = body;`), or two registers of an address swap places.
+- End of FindObject: `unsigned __int64 both = entry.m_both; return a == b ? (void*)(unsigned)both : 0;`. With m_object as the result
+  FindTeam and GetLeadingTeam differ, with if/return PickSpawnPoint, and without the local SkeletonGlue::CastRay (00613580).
+- A change in a header that everybody uses has to be checked with all files, not only with the new ones: SkeletonGlue and nine animation
+  files showed differences that no new file had.
+- `return x == 0;` gives neg/sbb or xor/sete, `if (x == 1) return true; return false;` gives cmp/sete without the xor (0052a620, 0052b3d0).
+- A second iterator over a list goes into a block of its own.
+- Put the project headers in front of `<vector>`: GameMemory.h switches the checked iterators off.
+- `v[1] = 0.0f` through an `operator[]` that returns a reference keeps the vector in memory, `v.y = 0.0f` does not (0052a040). It
+  replaces the never executed call in matched/0052a040.
+- A difference whose second vector is a copy (`GetDifference(const Vec3& a, Vec3 b)`) also keeps that vector in memory (0052a320, 0052a4a0).
+- A getter that returns `const int&` instead of `int` moves the next registers by one (0052ac70, 0052adf0). A plain getter for a member
+  can do the same where the direct access does not match: `GetParent() == g_physicsWorld` replaces the `o ? o : o` of matched/0052c2a0.
+- Take a member that is used behind an `if` as a reference in front of the `if` when the exe loads its address before the jump (0052c2a0).
+- `new (heapReference) X` has no operator delete that fits, so cl writes no exception state for it. When the exe has none around a `new`,
+  the class does not have an operator new of its own (004ca690, 004cb170).
+- A static of a type without its own copy constructor is copied as a block with movq (0052be60).
+- An `mov [ecx], vtable` in front of the jump to the destructor of the base class: the class has a written destructor `virtual ~X() {}`.
+- Pointers to member functions are 16 bytes long when the class was only declared before (ApplicationState). Fill such a table with
+  `= { &X::a, ... }`; a constructor uses more stack. The function that fills a static member is called `??__E?name@...@@YAXXZ`.
+- A class with virtual functions and a double: the first member stands at +8, not at +4 (GameClock).
+- A register that lives over a call to a function of the same file depends on the registers which that function uses: finish the called
+  function first (PickSpawnPoint and the constructor of Box matched only after Box::SetAround did).
+- Free inline functions come into the second compile only with `// INSTANTIATE: T (*g_name)(args) = &function;`.
+- Node::GetReferenceByName gets a wide text (0052b560 compares with L"m"). NodeLite keeps SharedString for the same slot, because its
+  empty function (004a15f0) has the destructor of the text in place, which only SharedString has in game/ so far.
+- A 64-bit number loaded with the high half in ecx and the low half in eax before a call: an inline function that takes the id by reference and copies both halves into two named ints (ResourceSet::Contains, 0x00561990).
+- `float* distance = &list[i][j].m_distance; stream->ReadBytes(distance, 4);` instead of the address in the call decides the registers of a whole loop (0x00562230).
+- `int level = n; if (level < k) { for (; level < k; ++level) }`: the extra test keeps a second copy of n on the stack (0x00562230).
+- A named object pointer before a call (`Resource* resource = (Resource*)x->m_stream; resource->F(1);`) gives `mov eax,[..]` / `mov ecx,eax` (0x00546740).
+- An array of 256 entries plus "read, then copy" was an inline function of the other class (VertexLayout::GetFormat, 0x00510d20): that explains the late store of the count in 0x00578170. Look for a stand-alone copy before trying barriers.
+- `if (x == 0) return 0; return x->F();` gives the tail call with `jne`; the form with `?:` gives `je` (0x00578260).
+- A map behind a small class of its own (ModeTable, 0x14 bytes, two unknown ints set to 0): the constructor 0x00564810 and the operator 0x00564480 show it.
+- Quicksort: a `__forceinline` split function and a `__forceinline` recursive function with a function pointer. cl puts both into the callers, even through the pointer, and still writes the stand-alone copies.
+- `for (int i = 1; j = i, command = commands[i], i < count; ++i)` is the insertion sort that reads one entry past the end (0x0057dfd0).
+- Pointer and counter in one `for (…; ++i, ++command)` with a local count give the loop that counts down (0x0057e0b0).
+- A function that gives back its argument decides the order of loading in its caller (DrawBucket::Add).
+- `float squared = …; (float)sqrt(squared) * zoom` fixes the order in which x and y are loaded (0x00560770, replaces a FILLER in matched/).
+- A `mov edi, edi` behind a loop can come from a second loop that cl found to be dead, here from a call with zeros as arguments (0x00562f10, replaces a FILLER in matched/).
+- `new ((HeapReference&)g_heap) X` with the plain operator new leaves out the state for the clean-up.
+- INSTANTIATE and INLINE lines for a template may stand at the end of the .cpp: then other files with the same header do not fail.
+- `#pragma optimize("", off)` stands once and holds up to the end of the file. cl writes templates and functions it makes itself (`??_G`,
+  implicit destructors) at the end of the file, so they come out unoptimized too. Inline functions of headers that are not templates
+  stand in front of the switch and stay optimized; they are not put into unoptimized functions.
+- Without optimization the stack places of the locals depend on the **names** of the locals. `names.py` shows the order for a list of
+  names, `ren.py` finds better names with the same order. A local with the name of another one in an outer scope hides it: check that.
+- Dead places on the stack of an unoptimized function show extra locals of inline functions. `T& entry = array[i]; x = entry;` is such
+  a place: only the functions where the program reads through a reference have it.
+- Whether cl puts small functions of a template into unoptimized code depends on `__forceinline`: Array and FixedArray (operator[],
+  GetSize, Resize) need it. A copy that is called can still exist beside it.
+- `while (i--)` and `while (i) { --i; ... }` are the same with optimization and different without.
+- `??_G` of an unoptimized class must be a `// FUNCTION:` line in the .cpp; the compile with dllexport makes others.
+- `const float& deltaTime = parameter;` can turn the order in which two numbers are loaded (0x004acba0).
+- When a callee stands in the same file, cl knows which registers it leaves alone and keeps a number on the x87 stack across the call.
+  If the exe stores and reads it again, make the callee an `inline` function of a header (0x004c0220 with 0x004bef60).
+- The loop shape shows how the program counted: `for (j = 1; j < 9; j += 4) x[i + j - 1]`, and `int k = i + j;` first (0x004c3d80).
+- A copy constructor that is written out (Vec4) makes copies go through the x87 registers; the implicit one does not.
+- Overloads of a virtual function stand in the vtable in reverse order. An implicit destructor leaves no vtable store.
+- `template Clamp` and plain inline `Clamp` differ: only the plain ones stay out of the unoptimized part.
+- Functions that only return their argument are often `CastNode<T>`, one for each T.
+- An enum type for a number in a file explains extra int temporaries when it is saved.
+- Some functions depend on how the shared headers are written, not only on what they do: 0x0060ddf0 (RayCaster) on the number of names in
+  GameMath.h, 0x0048c4e0 (File), 0x00620b50 (RagDoll) and 0x005b73e0 (Trigger) on the form of ~SharedWString. A test that puts back one
+  changed header at a time finds the cause in a few minutes.
+- A match does not show a wrong name of a variable. Look at the MORE THAN ONE lines of the refs files: they showed a wrong base class in
+  AnimAction::RegisterClass. The "across files" lines showed the same for two calls in AnimTransition::AddPose.
+- Name a local instead of a temporary (`SharedString plain(text); name = FromUtf8(plain);`) when the order of the destructors is off.
+- A pointer to a singleton goes into a local (`UserManager* users = s_instance;`) when it is tested and then used.
+- `void* parent = GetDesktopWindow();` as a line of its own puts the call before the pushes.
+- `strncpy_s`, `wcsncpy_s`, `wcsncat_s` with an array use the templates of the C library; their copies stand in the exe.
+- A plain `std::vector<T>` with the inline global new/delete of GameMemory.h (before `<vector>`) gives the copies of the exe; instantiating the class needs a default constructor of T.
+- `PacketTime& time = packet->m_timeSent; time = GetNow().m_value;` changes which register takes the upper half.
+- A small constructor `SocketBuffer buffer(data, size)` instead of two assignments settled the whole of a function with 4257 bytes.
+- `const PortNumber& port = number;` keeps a store to the frame that otherwise disappears; no volatile is needed for that.
+- `NetTime sum(milliseconds); sum.m_value = (sum.m_value + time.m_value) & 0xffffffff;` for a sum of times: with the milliseconds first.
+- Log lines through NETLIB_LOG made the barrier in 0x00666560 and the filler in 0x00664490 and 0x006650c0 unnecessary.
+- Comparing with `!(a != b)` through operator!= of the parts decided how often a loop was unrolled (0x00667520).
+- `packet->SetTo(PortAddress(x))`, a temporary, gives no check of the stack; a variable of that kind does.
+- Placement new without EH frame: the class has its own `operator new(unsigned, void* place)`, not that of `<new>`.
+- A function that is called although it only returns a number (GetHeaderSize) must not stand in a header: define it in its .cpp.
+- `add eax, -N` / `adc edx, -1` instead of `sub` / `sbb`: the parameter that takes the difference is unsigned __int64, not __int64.
+- `mov eax,[x]` and then `cmp eax, N` for one single test of a member: the member was volatile (LiveRequest::m_result, written by LIVE).
+- The byte check does not see a call to the wrong function. The line "across files" of verify_copy.sh does: it found LogBitUsage in place of SetIdle in Sprocket::Receive.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

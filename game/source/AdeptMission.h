@@ -1,48 +1,61 @@
-// A mission and its cut scenes. Only what the files here use so far.
+// A mission: the cut scenes and objects of a map.
 #pragma once
 
-#include "Node.h"
+#include "AdeptCinema.h"
 #include "ObjectHandle.h"
-#include "ObjectList.h"
-
-namespace gaia { class MissCineCoreAI; }
+#include <vector>
 
 namespace Adept
 {
-class Receiver;
+class DropZone;
+class FDataAggregate;
 
-class Cinema : public Node
-{
-public:
-    // Arguments and results of these are only filled in where the files here use them.
-    virtual void LoadObjects() = 0;
-    virtual void UnloadObjects() = 0;
-    virtual void AddObject(Receiver* object);                          // 0x0051b750
-    virtual void RemoveObject(Receiver* object);                       // 0x0051b5a0
-    virtual bool Contains(Receiver* object);                           // 0x0051b3a0
-
-    // The group of all AI objects of the cut scene.
-    // INLINE: 005a93d0 ?GetCoreAI@Cinema@Adept@@QBEABV?$ObjectHandle@VMissCineCoreAI@gaia@@@@XZ
-    const ObjectHandle<gaia::MissCineCoreAI>& GetCoreAI() const { return m_coreAI; }
-
-private:
-    char                               m_unknown0C[0x2c];              // +0x0c
-    ObjectHandle<gaia::MissCineCoreAI> m_coreAI;                       // +0x38
-};
-
+// Most names of the members are guesses.
 class Mission : public Node
 {
 public:
+    static void RegisterClass();
+    static void UnregisterClass();
+
+    Mission(ClassData* classData);
+    virtual ~Mission();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void NotifyCinemas();
+    virtual void Update();
+    virtual bool IsNoCinemaRunning();
+    virtual void SaveState(IO::Stream* stream, ErrorList* errors);
+    virtual void LoadState(IO::Stream* stream, ErrorList* errors);
+    virtual void CloseCinemas();
+    // Arguments and results of the pure one are only filled in where the files here use them.
+    virtual void LoadScript() = 0;
+    virtual void StartCinema(const SharedWString& name);               // 0x0051ca50
+    virtual void EndCinema(const SharedWString& name);                 // 0x0051c4a0  the main one without a name
+
+    Cinema* FindCinema(const SharedWString& name);                     // 0x0051c380
     Cinema* FindCinema(Receiver* object);                              // 0x0051c430  the one in which the object takes part
-    // The group of all AI objects of the mission.
-    // INLINE: 005a93c0 ?GetCoreAI@Mission@Adept@@QBEABV?$ObjectHandle@VMissCineCoreAI@gaia@@@@XZ
-    const ObjectHandle<gaia::MissCineCoreAI>& GetCoreAI() const { return m_coreAI; }
+    void RemoveObject(Receiver* object);                               // 0x0051c670  from its cut scene
+    void RemoveCinema(Cinema* cinema);                                 // 0x0051bec0  it does not run any longer
+    void EndCinemas();                                                 // 0x0051c540
+    void LoadCinemas();                                                // 0x0051cab0
+
+    int GetNumDropZones() const { return m_dropZones.GetSize(); }
+    // 0 when it is gone.
+    DropZone* GetDropZone(int i) const { return m_dropZones[i].LookUp(); }
+
+    static NodeClassData* s_class;                                     // 0x0127934c
 
 private:
-    char                               m_unknown0C[0x24];              // +0x0c
-    ObjectList<Cinema>                 m_cinemas;                      // +0x30  those that are running
-    char                               m_unknown40[0x130];             // +0x40
-    ObjectHandle<gaia::MissCineCoreAI> m_coreAI;                       // +0x170
+    ObjectHandle<Cinema>                               m_mainCinema;        // +0x0c
+    ObjectList<Cinema>                                 m_runningCinemas;    // +0x10
+    std::vector<ResourceId, HeapAllocator<ResourceId> > m_cinemaFiles;      // +0x20
+    ObjectList<Cinema>                                 m_cinemas;           // +0x30  all that are loaded
+    Array<ObjectHandle<DropZone> >                     m_dropZones;         // +0x40
+    Array<ResourceId>                                  m_unknown48;         // +0x48
+    ResourceId                                         m_unknown50;         // +0x50
+    ObjectHandle<Node>                                 m_unknown58;         // +0x58
+    ResourceId                                         m_unknown60;         // +0x60
+    FDataAggregate*                                    m_banks;             // +0x68
 };
 }
 extern Adept::Mission* g_mission;                                      // 0x01279348

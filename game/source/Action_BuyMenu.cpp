@@ -22,6 +22,7 @@ void Action_BuyMenu::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the mission script action for the buy screen with its standard values.
 // FUNCTION: 00824140 ??0Action_BuyMenu@sr@@QAE@PAVClassData@@@Z
 Action_BuyMenu::Action_BuyMenu(ClassData* classData) : gaia::Action(classData), m_page(kWeapons), m_command(kForbid) { m_index = 0; }
 
@@ -29,6 +30,7 @@ Action_BuyMenu::Action_BuyMenu(ClassData* classData) : gaia::Action(classData), 
 // FUNCTION: 00824260 ??_GAction_BuyMenu@sr@@UAEPAXI@Z
 Action_BuyMenu::~Action_BuyMenu() {}
 
+// Creates a new mission script action for the buy screen.
 // FUNCTION: 00824210 ?Create@Action_BuyMenu@sr@@SAPAXW4HandlePool@@@Z
 void* Action_BuyMenu::Create(HandlePool pool) { return new (pool) Action_BuyMenu(s_class); }
 

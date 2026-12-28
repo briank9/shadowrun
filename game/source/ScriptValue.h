@@ -38,6 +38,7 @@ class ScriptValue
 {
 public:
     ScriptValue();                                                     // 0x00586510
+    ScriptValue(const SharedWString& text);                            // 0x005864f0
     ~ScriptValue();                                                    // 0x005865e0
 
     bool IsBlank() const { return m_text.IsBlank(); }
@@ -49,6 +50,10 @@ public:
     float GetNumber(AI* owner);                                        // 0x00587ab0
     void CollectCharacters(ObjectList<AI>& characters, Adept::Receiver* owner);     // 0x00587d60
     void CollectObjects(ObjectList<Adept::Entity>& objects, Adept::Receiver* owner); // 0x005881c0
+    // Also forgets the object, the kind and the number that were found for the old text.
+    void SetText(const SharedWString& text);                           // 0x00585c70
+    // INLINE: 005c8520 ?Clear@ScriptValue@gaia@@QAEXXZ
+    void Clear() { SetText(L""); }
     // The text is looked up again the next time.
     void ForgetObject() { m_kind = kValueUnknown; }
     // The result is out. Whether the original returns a matrix by value instead cannot be seen.

@@ -29,6 +29,7 @@ Condition_BuyMenu::Condition_BuyMenu(ClassData* classData) : gaia::Condition(cla
 // FUNCTION: 00899fe0 ??_GCondition_BuyMenu@sr@@UAEPAXI@Z
 Condition_BuyMenu::~Condition_BuyMenu() {}
 
+// Creates a new mission script condition about the buy menu.
 // FUNCTION: 00899f90 ?Create@Condition_BuyMenu@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_BuyMenu::Create(HandlePool pool) { return new (pool) Condition_BuyMenu(s_class); }
 

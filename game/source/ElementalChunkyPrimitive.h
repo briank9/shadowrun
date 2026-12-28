@@ -20,7 +20,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00574800
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual int CollectTextures(TextureList* textures);
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
     virtual void AddShapeStatistics(ShapeStatistics* statistics);
 
     static NodeClassData* s_class;                                     // 0x01279b9c

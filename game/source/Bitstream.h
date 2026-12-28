@@ -682,6 +682,10 @@ public:
     unsigned GetSize() const { return m_size; }
     // INLINE: 00630e10 ?GetPosition@Bitstream@Netlib@@QBEIXZ
     unsigned GetPosition() const { return m_position; }
+    // INLINE: 00667100 ?SetLogsUsage@Bitstream@Netlib@@QAEX_N@Z
+    void SetLogsUsage(bool logs) { m_logsUsage = logs; }
+    // INLINE: 00667110 ?SetCountsUsage@Bitstream@Netlib@@QAEX_N@Z
+    void SetCountsUsage(bool counts) { m_countsUsage = counts; }
     // INLINE: 00643900 ?IsBroken@Bitstream@Netlib@@QBE_NXZ
     bool IsBroken() const { return m_isBroken; }
 

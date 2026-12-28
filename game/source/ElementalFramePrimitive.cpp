@@ -45,18 +45,18 @@ Matrix4x3* FramePrimitive::GetPlace() { return &m_place; }
 
 // Draws a flat picture frame when it has any triangles.
 // FUNCTION: 00575ee0 ?DrawStep@FramePrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
-void FramePrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+void FramePrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
     if (m_numIndices > 0)
     {
-        Shader* shader = command->m_shaderBall->m_shader.GetByCall();
-        int unknown1;
-        int unknown2 = StartPass(command, pass, &unknown1);
-        VertexDeclaration* declaration = shader->m_vertexDeclaration.GetByCall();
+        Style* style = command->m_shaderBall->m_style.GetByCall();
+        bool isNew;
+        const ShaderPass* pass = StartPass(command, bucket, &isNew);
+        VertexDeclaration* declaration = style->m_vertexDeclaration.GetByCall();
         DirectX::g_device->SetVertexLayout(declaration->m_layout);
         SetVertexBuffers(declaration);
         DirectX::g_device->SetIndexBuffer(m_indexBuffer->m_buffer, m_firstVertex);
-        DrawTriangles(snapshot, unknown1, command, unknown2, pass, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
+        DrawTriangles(snapshot, isNew, command, pass, bucket, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
     }
 }
 
@@ -71,11 +71,11 @@ void FramePrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
     ShaderBall* shaderBall = m_shaderBall.Get();
     if (shaderBall)
     {
-        Technique* technique = shaderBall->ChooseTechnique(snapshot, scope);
-        if (technique && shaderBall->AddTextures(snapshot, scope))
+        Mode* mode = shaderBall->ChooseMode(snapshot, scope);
+        if (mode && shaderBall->AddTextures(snapshot, scope))
         {
-            technique = technique->ChooseSimpler(snapshot, scope);
-            AddDrawCommand(snapshot, scope, shaderBall, technique);
+            Shader* shader = mode->ChooseShader(snapshot, scope);
+            AddDrawCommand(snapshot, scope, shaderBall, shader);
         }
     }
 }

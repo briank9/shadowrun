@@ -45,6 +45,8 @@ public:
 
     // The value of the animation that is nearest to the present place.
     float GetNearestValue();
+    int GetNumSlots() const { return m_slots.GetSize(); }
+    BlendSlot* GetSlot(int i) { return m_slots[i]; }
 
     static NodeLiteClassData* s_class;                                 // 0x012779e8
 

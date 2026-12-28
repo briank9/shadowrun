@@ -1,8 +1,12 @@
 // The parts of a level, which hold its objects.
 #pragma once
 
+namespace Elemental { class Element; }
+
 namespace Adept
 {
+class Entity;
+
 // Only what the files here use.
 class Cell
 {
@@ -16,8 +20,14 @@ public:
     virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
     virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
     virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24();
+    virtual void RemoveEntity(Entity* entity);
     virtual void SetState(int state);
+    virtual void Vf26(); virtual void Vf27(); virtual void Vf28(); virtual void Vf29();
+    virtual void Vf2A();
+    // 0 when the place is in none.
+    virtual Cell* FindCell(Elemental::Element* element, int unknown);
+    virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E();
+    virtual void AddEntity(Entity* entity);
 
     // kStateOn is what the world sets for its main cell; what the two bits mean is not known.
     enum { kStateOff = 0, kStateOn = 0x30 };

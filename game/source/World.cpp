@@ -17,6 +17,7 @@
 #include "ShapeNote.h"
 #include "ShapeProbe.h"
 #include "Thread.h"
+#include "Application.h"
 #include "ViewCamera.h"
 #include "WorkQueue.h"
 #include "Havok/hkCharacterProxy.h"
@@ -384,7 +385,7 @@ void World::Step(float time)
     }
 
     // The visual debugger looks from the same place as the player.
-    Matrix4x3 camera = g_view->GetCameraHandle().LookUp()->GetPlacement();
+    Matrix4x3 camera = ((ViewCamera*)g_application->GetCamera(0).LookUp())->GetPlacement();
     Vec3 position = camera.position;
     Vec3 direction = camera.z;
     Vec3 up = camera.y;

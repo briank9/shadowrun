@@ -69,6 +69,7 @@ void EffectRandom::Fill()
     }
 }
 
+// Prepares the random numbers of the particle effects and the factor that turns them into a fraction.
 // FUNCTION: 006e6230 ?Startup@EffectRandom@@SAXXZ
 void EffectRandom::Startup()
 {

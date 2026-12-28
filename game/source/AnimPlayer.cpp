@@ -1,15 +1,19 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // AnimPlayer.cpp - the name is ours, the exe does not give the original one away.
-// Plays the clips of one animation on a skeleton. The functions are at 0x004bf430-0x004bfa41.
+// Plays the clips of one animation on a skeleton. The functions are at 0x004bf3c0-0x004c7083.
 #include "AnimPlayer.h"
 #include "CachableAnim.h"
 #include "GameAssert.h"
+#include "PoseMath.h"
 #include "RedirectionEntry.h"
 
 // INLINE: 004be820 ??0?$FixedArray@UClipBinding@FasaAnim@@$01@@QAE@XZ
 // INLINE: 004be280 ?GetSize@?$SizedArray@URedirectionEntry@FasaAnim@@@FasaAnim@@QBEHXZ
 // INLINE: 004be290 ??A?$Array@URedirectionEntry@FasaAnim@@@@QAEAAURedirectionEntry@FasaAnim@@H@Z
 // INLINE: 004be840 ??A?$SizedArray@URedirectionEntry@FasaAnim@@@FasaAnim@@QAEAAURedirectionEntry@1@H@Z
+// INLINE: 004c5bc0 ??1?$Array@URedirectionEntry@FasaAnim@@@@QAE@XZ
+// INLINE: 004c5bf0 ??1?$SizedArray@URedirectionEntry@FasaAnim@@@FasaAnim@@QAE@XZ
+// INLINE: 004c6fb0 ??0?$SizedArray@URedirectionEntry@FasaAnim@@@FasaAnim@@QAE@XZ
 // INLINE: 004be850 ??1?$NodeReference@VRig@FasaAnim@@@@QAE@XZ
 
 namespace FasaAnim
@@ -146,4 +150,133 @@ AnimPlayer::AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntri
 {
     Bind(animation, rigs, bodyEntries, partEntries);
 }
+
+// Mixes four pairs of rotations. t: 0 for the first ones of the pairs, 1 for the second ones.
+// FUNCTION: 004c0220 ?MixRotations@FasaAnim@@YAXABUQuaternion@@0AAU2@001001001ABM@Z
+void MixRotations(const Quaternion& a0, const Quaternion& b0, Quaternion& result0,
+                  const Quaternion& a1, const Quaternion& b1, Quaternion& result1,
+                  const Quaternion& a2, const Quaternion& b2, Quaternion& result2,
+                  const Quaternion& a3, const Quaternion& b3, Quaternion& result3, const float& t)
+{
+    float part = t;
+    PoseRotation q0;
+    q0.SetMix(a0, b0, part);
+    PoseRotation q1;
+    q1.SetMix(a1, b1, part);
+    PoseRotation q2;
+    q2.SetMix(a2, b2, part);
+    PoseRotation q3;
+    q3.SetMix(a3, b3, part);
+    result0 = q0;
+    result1 = q1;
+    result2 = q2;
+    result3 = q3;
 }
+
+// FUNCTION: 004c3d80 ?CopyPose@FasaAnim@@YAXPAVChannelData@1@PBV21@@Z
+void CopyPose(ChannelData* pose, const ChannelData* other)
+{
+    const Quaternion* rotations = other->GetRotations();
+    const Vec4* positions = other->GetPositions();
+    const Vec4* vectors = other->GetVectors();
+    const float* numbers = other->GetNumbers();
+    const PoseEvent* events = other->GetEvents();
+    Quaternion* newRotations = pose->GetRotations();
+    Vec4* newPositions = pose->GetPositions();
+    Vec4* newVectors = pose->GetVectors();
+    float* newNumbers = pose->GetNumbers();
+    PoseEvent* newEvents = pose->GetEvents();
+
+    Prefetch(rotations);
+    Prefetch(newRotations);
+    for (int i = 0; i < other->m_numRotations; i += 8)
+    {
+        Prefetch(newRotations + i + 8);
+        Prefetch(rotations + i + 8);
+        for (int j = 0; j < 8; ++j)
+            newRotations[i + j] = rotations[i + j];
+    }
+    for (int i = 0; i < other->m_numPositions; i += 8)
+    {
+        Prefetch(newPositions + i + 8);
+        Prefetch(positions + i + 8);
+        for (int j = 1; j < 9; j += 4)
+        {
+            newPositions[i + j - 1] = positions[i + j - 1];
+            newPositions[i + j] = positions[i + j];
+            newPositions[i + j + 1] = positions[i + j + 1];
+            newPositions[i + j + 2] = positions[i + j + 2];
+        }
+    }
+    for (int i = 0; i < other->m_numVectors; i += 8)
+    {
+        Prefetch(newVectors + i + 8);
+        Prefetch(vectors + i + 8);
+        for (int j = 1; j < 9; j += 4)
+        {
+            newVectors[i + j - 1] = Vec4(vectors[i + j - 1]);
+            newVectors[i + j] = Vec4(vectors[i + j]);
+            newVectors[i + j + 1] = Vec4(vectors[i + j + 1]);
+            newVectors[i + j + 2] = Vec4(vectors[i + j + 2]);
+        }
+    }
+    for (int i = 0; i < other->m_numNumbers; i += 32)
+    {
+        Prefetch(newNumbers + i + 32);
+        Prefetch(numbers + i + 32);
+        for (int j = 3; j < 35; j += 4)
+        {
+            int k = i + j;
+            newNumbers[k - 3] = numbers[k - 3];
+            newNumbers[k - 2] = numbers[k - 2];
+            newNumbers[k - 1] = numbers[k - 1];
+            newNumbers[k] = numbers[k];
+        }
+    }
+
+    pose->m_numEvents = other->m_numEvents;
+    int i = 0;
+    for (; i < other->m_numEvents - 2; i += 2)
+    {
+        Prefetch(newEvents + i + 2);
+        Prefetch(events + i + 2);
+        newEvents[i] = events[i];
+        newEvents[i + 1] = events[i + 1];
+    }
+    for (; i < other->m_numEvents; ++i)
+        newEvents[i] = events[i];
+}
+
+// FUNCTION: 004c6fc0 ??0AnimPlayer@FasaAnim@@QAE@PAVCachableAnim@1@PAU?$SizedArray@URigPart@FasaAnim@@@1@PAU?$SizedArray@URedirectionEntry@FasaAnim@@@1@@Z
+AnimPlayer::AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries)
+{
+    RedirectionEntries none;
+    Bind(animation, rigs, bodyEntries, &none);
+}
+
+// FUNCTION: 004c7060 ?SampleFrame@AnimPlayer@FasaAnim@@QAEPAVChannelData@2@PAV32@0H_N@Z
+ChannelData* AnimPlayer::SampleFrame(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel)
+{
+    return SampleFrame(first, second, m_frame, rig, isFirstChannel, 0, 0);
+}
+}
+
+// Calculations that nothing calls, see PoseMath.h.
+// INLINE: 004be2b0 ?Prefetch@FasaAnim@@YAXPBX@Z
+// INSTANTIATE: void (*usePrefetch)(const void*) = FasaAnim::Prefetch;
+// INLINE: 004be3b0 ?SelectBySign@FasaAnim@@YAMMMM@Z
+// INSTANTIATE: float (*useSelectBySign)(float, float, float) = FasaAnim::SelectBySign;
+// INLINE: 004be410 ?Mix@FasaAnim@@YAMMMM@Z
+// INSTANTIATE: float (*useMixNumbers)(float, float, float) = FasaAnim::Mix;
+// INLINE: 004be870 ?UnpackRotation@FasaAnim@@YAPAUQuaternion@@PAU2@PBF@Z
+// INSTANTIATE: Quaternion* (*useUnpackRotation)(Quaternion*, const short*) = FasaAnim::UnpackRotation;
+// INLINE: 004be950 ?HalvesToVec4@FasaAnim@@YA?AUVec4@@PBG@Z
+// INSTANTIATE: Vec4 (*useHalvesToVec4)(const unsigned short*) = FasaAnim::HalvesToVec4;
+// INLINE: 004beb50 ?Add@FasaAnim@@YA?AUVec4@@ABU2@0@Z
+// INSTANTIATE: Vec4 (*useAdd)(const Vec4&, const Vec4&) = FasaAnim::Add;
+// INLINE: 004bebe0 ?Multiply@FasaAnim@@YA?AUVec4@@ABU2@0@Z
+// INSTANTIATE: Vec4 (*useMultiply)(const Vec4&, const Vec4&) = FasaAnim::Multiply;
+// INLINE: 004bec70 ?MultiplyAndAdd@FasaAnim@@YA?AUVec4@@ABU2@00@Z
+// INSTANTIATE: Vec4 (*useMultiplyAndAdd)(const Vec4&, const Vec4&, const Vec4&) = FasaAnim::MultiplyAndAdd;
+// INLINE: 004bed30 ?Mix@FasaAnim@@YA?AUVec4@@ABU2@00@Z
+// INSTANTIATE: Vec4 (*useMixVectors)(const Vec4&, const Vec4&, const Vec4&) = FasaAnim::Mix;

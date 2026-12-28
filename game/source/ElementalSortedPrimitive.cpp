@@ -50,14 +50,14 @@ void SortedPrimitive::UnregisterClass()
 
 // Draws a shape whose corner points are kept in memory and handed to the graphics card at each drawing.
 // FUNCTION: 00572ef0 ?DrawStep@SortedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
-void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
-    Shader* shader = command->m_shaderBall->m_shader.Get();
-    int unknown1;
-    int unknown2 = StartPass(command, pass, &unknown1);
-    DirectX::g_device->SetVertexLayout(shader->m_vertexDeclaration.Get()->m_layout);
+    Style* style = command->m_shaderBall->m_style.Get();
+    bool isNew;
+    const ShaderPass* pass = StartPass(command, bucket, &isNew);
+    DirectX::g_device->SetVertexLayout(style->m_vertexDeclaration.Get()->m_layout);
     void* memory;
-    StartTriangles(snapshot, unknown1, command, unknown2, pass, m_type, m_numVertices, &memory, m_vertexSize);
+    StartTriangles(snapshot, isNew, command, pass, bucket, m_type, m_numVertices, &memory, m_vertexSize);
     if (memory)
     {
         memcpy_s(memory, m_vertexSize * m_numVertices, m_vertices.GetData(), m_vertices.GetSize());
@@ -82,11 +82,11 @@ void* SortedPrimitive::Create(HandlePool pool) { return new (pool) SortedPrimiti
 void SortedPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
 {
     ShaderBall* shaderBall = m_shaderBall.Get();
-    Technique* technique = shaderBall->ChooseTechnique(snapshot, scope);
-    if (technique && shaderBall->AddTextures(snapshot, scope))
+    Mode* mode = shaderBall->ChooseMode(snapshot, scope);
+    if (mode && shaderBall->AddTextures(snapshot, scope))
     {
-        technique = technique->ChooseSimpler(snapshot, scope);
-        AddDrawCommand(snapshot, scope, shaderBall, technique);
+        Shader* shader = mode->ChooseShader(snapshot, scope);
+        AddDrawCommand(snapshot, scope, shaderBall, shader);
     }
 }
 
@@ -99,9 +99,9 @@ void SortedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
     ShaderBall* shaderBall = m_shaderBall.Get();
     if (shaderBall)
     {
-        Shader* shader = shaderBall->m_shader.GetByCall();
-        if (shader)
-            shader->AddShapeStatistics(statistics);
+        Style* style = shaderBall->m_style.GetByCall();
+        if (style)
+            style->AddShapeStatistics(statistics);
     }
 }
 

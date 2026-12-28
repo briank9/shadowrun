@@ -8,7 +8,9 @@
 #include "DyconetMessages.h"
 #include "GameSession.h"
 #include "KeyPair.h"
+#include "NetMath.h"
 #include "NetworkManager.h"
+#include "RollingAverage.h"
 
 namespace Netlib
 {
@@ -121,28 +123,6 @@ inline void Clamp(float& value, const float& low, const float& high)
     else if (value > high)
         value = high;
 }
-// INLINE: 0063e900 ?Min@Netlib@@YAABIABI0@Z
-// INSTANTIATE: const unsigned& (*g_useMin)(const unsigned&, const unsigned&) = &Netlib::Min;
-inline const unsigned& Min(const unsigned& a, const unsigned& b) { return a < b ? a : b; }
-// INLINE: 0063e920 ?Max@Netlib@@YAABIABI0@Z
-// INSTANTIATE: const unsigned& (*g_useMax)(const unsigned&, const unsigned&) = &Netlib::Max;
-inline const unsigned& Max(const unsigned& a, const unsigned& b) { return a > b ? a : b; }
-
-// The average of the last results of something that is measured again and again.
-class RollingAverage
-{
-public:
-    RollingAverage();                                                  // 0x0066a230
-    ~RollingAverage();                                                 // 0x00669f50  empty
-    bool HasValues() const;                                            // 0x00669f60
-    int GetAverage() const;                                            // 0x00669f70
-    void Clear();                                                      // 0x00669fc0
-    void SetPeriod(int milliseconds);                                  // 0x0066a020
-    void Add(int value);                                               // 0x0066a270
-
-private:
-    __int64 m_unknown00[50];                                           // +0x00
-};
 
 // What the clocks of this machine said when the difference to the clock of the authority was measured.
 struct ClockSample

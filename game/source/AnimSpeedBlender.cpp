@@ -8,6 +8,7 @@
 #include "MathHelpers.h"
 #include "Stream.h"
 
+// CHECKED ELSEWHERE: 004ab490 (its constructor calls the one of AnimSpeedBlender, which stands here)
 namespace Anim
 {
 NodeLiteClassData* SpeedBlendHolderSlot::s_class;
@@ -54,6 +55,19 @@ void SpeedBlendHolderSlot::UnregisterClass()
     delete s_class;
     s_class = 0;
 }
+
+// FUNCTION: 004ad550 ??0SpeedBlendHolderSlot@Anim@@QAE@PAVClassData@@@Z
+SpeedBlendHolderSlot::SpeedBlendHolderSlot(ClassData* classData) : BlendBaseSlot(classData)
+{
+    m_weight = 0.0f;
+    m_speed = 0.0f;
+    m_startSpeed = 0.0f;
+    m_endSpeed = 0.0f;
+}
+
+// FUNCTION: 004ad580 ??1SpeedBlendHolderSlot@Anim@@UAE@XZ
+// FUNCTION: 004ad780 ??_GSpeedBlendHolderSlot@Anim@@UAEPAXI@Z
+SpeedBlendHolderSlot::~SpeedBlendHolderSlot() {}
 
 // FUNCTION: 004ad590 ?UnregisterClass@TransitionSpeedBlendHolderSlot@Anim@@SAXXZ
 void TransitionSpeedBlendHolderSlot::UnregisterClass()

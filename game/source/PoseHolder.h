@@ -28,6 +28,8 @@ public:
     virtual void PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigParts* rigs,
                                FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries);
 
+    bool GetUnknown84() const { return m_unknown84; }
+
     static NodeLiteClassData* s_class;                                 // 0x01277a64
 
 private:

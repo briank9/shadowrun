@@ -18,6 +18,8 @@ class DyconetConnection;
 class Sprocket;
 class AbstractMessageClass;
 class MessengerMessage;
+class PortAddress;
+struct MachineName;
 
 
 // The random numbers of Windows.
@@ -318,6 +320,8 @@ public:
     void Shutdown();                                                   // 0x00662cb0  empty
     // INLINE: 00630f10 ?Get@UnknownService@Netlib@@SAAAV12@XZ
     static UnknownService& Get() { return s_instance; }
+    // The name of the machine with this address, or the address as a text.
+    void GetName(const PortAddress& address, MachineName& name);       // 0x00662f60
 
 private:
     static UnknownService s_instance;                                  // 0x0153ef88
@@ -327,6 +331,9 @@ private:
 class QosListener
 {
 public:
+    enum { kMaxDataSize = 128 };
+
+    QosListener();                                                     // 0x00668dc0
     void Start(const KeyPart<8>& session);                             // 0x00668dd0
     void Stop();                                                       // 0x006689c0
     void SetEnabled(bool isEnabled);                                   // 0x00668800
@@ -339,7 +346,11 @@ public:
 private:
     static QosListener s_instance;                                     // 0x010fc8e0
 
-    bool m_isActive;                                                   // +0x00
+    bool          m_isActive;                                          // +0x00
+    KeyPart<8>    m_session;                                           // +0x01
+    bool          m_isEnabled;                                         // +0x0b
+    unsigned char m_data[kMaxDataSize];                                // +0x0c
+    unsigned      m_dataSize;                                          // +0x8c
 };
 
 // Sends the results of a match to LIVE.

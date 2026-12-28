@@ -440,11 +440,11 @@ void TextPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
     ShaderBall* shaderBall = m_shaderBall.Get();
     if (!shaderBall)
         return;
-    Technique* technique = shaderBall->ChooseTechnique(snapshot, scope);
-    if (technique && shaderBall->AddTextures(snapshot, scope))
+    Mode* mode = shaderBall->ChooseMode(snapshot, scope);
+    if (mode && shaderBall->AddTextures(snapshot, scope))
     {
-        technique = technique->ChooseSimpler(snapshot, scope);
-        AddDrawCommand(snapshot, scope, shaderBall, technique);
+        Shader* shader = mode->ChooseShader(snapshot, scope);
+        AddDrawCommand(snapshot, scope, shaderBall, shader);
     }
 }
 
@@ -586,7 +586,7 @@ void TextPrimitive::WriteVertices(Vertex* vertices, const float* place, const fl
 }
 
 // FUNCTION: 00568730 ?DrawStep@TextPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
-void TextPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+void TextPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
     m_player = snapshot->m_player;
     const wchar_t* text = 0;
@@ -611,15 +611,15 @@ void TextPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
     parameter = command->Find(snapshot, kTextColor);
     if (parameter)
         parameter->GetAddress(snapshot, &color);
-    Shader* shader = command->m_shaderBall->m_shader.GetByCall();
-    if (!shader->m_vertexDeclaration.GetByCall())
+    Style* style = command->m_shaderBall->m_style.GetByCall();
+    if (!style->m_vertexDeclaration.GetByCall())
         return;
-    int unknown1;
-    int unknown2 = StartPass(command, pass, &unknown1);
-    VertexDeclaration* declaration = shader->m_vertexDeclaration.GetByCall();
+    bool isNew;
+    const ShaderPass* pass = StartPass(command, bucket, &isNew);
+    VertexDeclaration* declaration = style->m_vertexDeclaration.GetByCall();
     DirectX::g_device->SetVertexLayout(declaration->m_layout);
     void* vertices;
-    StartTriangles(snapshot, unknown1, command, unknown2, pass, m_type, (unsigned short)(count * 6), &vertices, m_vertexSize);
+    StartTriangles(snapshot, isNew, command, pass, bucket, m_type, (unsigned short)(count * 6), &vertices, m_vertexSize);
     if (vertices)
     {
         WriteVertices((Vertex*)vertices, &place->x, &scale->x, &color->x, text);

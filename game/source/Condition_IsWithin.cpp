@@ -177,7 +177,7 @@ void Condition_IsWithin::NoteObjects()
         ++i;
         if (m_countsOnlyActive)
         {
-            AI* ai = object->GetAI().LookUp();
+            AI* ai = (AI*)object->GetAI().LookUp();
             if (ai && ai->Vf4A())
             {
                 const Matrix4x3& transform = object->Vf49(0);

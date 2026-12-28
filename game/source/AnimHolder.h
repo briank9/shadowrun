@@ -44,6 +44,8 @@ public:
 
     static NodeLiteClassData* s_class;                                 // 0x01277a54
 
+    friend class AnimStateEngine;
+
 protected:
     ResourceId                              m_animationId;             // +0x08
     SharedString                            m_unknown10;               // +0x10
@@ -87,6 +89,15 @@ public:
     virtual int Update(float deltaTime, float* mixedSpeed);
     virtual void Vf1A();
     virtual void Vf1B();
+
+    // INLINE: 004a3830 ?SetSpeedRange@AnimSpeedHolder@Anim@@QAEXMM@Z
+    void SetSpeedRange(float min, float max)
+    {
+        m_loadedMinSpeed = min;
+        m_loadedMaxSpeed = max;
+    }
+    // The pointer stays.
+    void SetWantedSpeed(const float* speed) { m_wantedSpeed = speed; }
 
     static NodeLiteClassData* s_class;                                 // 0x01277a58
 

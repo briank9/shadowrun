@@ -15,14 +15,40 @@ public:
             delete[] m_data;
     }
 
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
     T* GetData() { return m_data; }
-    int GetSize() const { return m_size; }
+    __forceinline int GetSize() const { return m_size; }
     int GetNumBytes() const { return m_size * sizeof(T); }
 
     // Keeps the entries that fit.
     __forceinline void Resize(int size)
+    {
+        if (size != m_size)
+        {
+            if (size > 0)
+            {
+                T* data = new (g_gameHeapReference) T[size];
+                if (m_data)
+                {
+                    int i = size < m_size ? size : m_size;
+                    while (i--)
+                        data[i] = m_data[i];
+                    delete[] m_data;
+                }
+                m_data = data;
+            }
+            else
+            {
+                delete[] m_data;
+                m_data = 0;
+            }
+            m_size = size;
+        }
+    }
+
+    // The same. The exe has the loop in two forms; this one fits gaia::Squad and gaia::AreaOfOperation.
+    __forceinline void ResizeByPointer(int size)
     {
         if (size == m_size)
             return;
@@ -35,7 +61,9 @@ public:
                 while (i)
                 {
                     --i;
-                    data[i] = m_data[i];
+                    T* from = &m_data[i];
+                    T* to = &data[i];
+                    *to = *from;
                 }
                 delete[] m_data;
             }
@@ -120,6 +148,13 @@ public:
         int last = m_size;
         Resize(last + 1);
         m_data[last] = value;
+    }
+
+    // Makes sure that there is an entry with the number.
+    __forceinline void GrowTo(int i)
+    {
+        if (i >= m_size)
+            Resize(i + 1);
     }
 
     // Keeps not more than the given number of entries.

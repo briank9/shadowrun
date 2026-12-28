@@ -21,12 +21,14 @@ void HighCapacityEmitterRibbonBone::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter that draws ribbons between two bones, for very many particles.
 // FUNCTION: 006e0da0 ??0HighCapacityEmitterRibbonBone@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterRibbonBone::HighCapacityEmitterRibbonBone(ClassData* classData) : HighCapacityEmitter(classData)
 {
     m_box = EmitterBox(Vec3::Zero(), Vec3::Zero());
 }
 
+// Destroys the settings of an emitter that draws ribbons between two bones, for very many particles.
 // FUNCTION: 006e0e70 ??1HighCapacityEmitterRibbonBone@PixelStorm@@UAE@XZ
 // FUNCTION: 006e19a0 ??_GHighCapacityEmitterRibbonBone@PixelStorm@@UAEPAXI@Z
 HighCapacityEmitterRibbonBone::~HighCapacityEmitterRibbonBone() {}
@@ -42,6 +44,7 @@ void HighCapacityEmitterRibbonBone::GetReach(Vec3& out, const HighCapacityRender
 // FUNCTION: 006e1970 ?Create@HighCapacityEmitterRibbonBone@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterRibbonBone::Create(HandlePool pool) { return new (pool) HighCapacityEmitterRibbonBone(s_class); }
 
+// Loads the settings of an emitter that draws ribbons between two bones, for very many particles.
 // FUNCTION: 006e0a20 ?Load@HighCapacityEmitterRibbonBone@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterRibbonBone::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -55,6 +58,7 @@ void HighCapacityEmitterRibbonBone::Load(IO::Stream* stream, const ClassKey& key
     }
 }
 
+// Saves the settings of an emitter that draws ribbons between two bones, for very many particles.
 // FUNCTION: 006e09c0 ?Save@HighCapacityEmitterRibbonBone@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterRibbonBone::Save(IO::Stream* stream, ErrorList* errors)
 {

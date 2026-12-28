@@ -12,9 +12,9 @@ public:
     }
     ~FixedArray() {}
 
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-    int GetSize() const { return m_size; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline int GetSize() const { return m_size; }
     // A size that is too large is ignored.
     void SetSize(unsigned size)
     {

@@ -72,6 +72,14 @@ public:
     void SetParentHandle(Element* parent) { m_parent = parent; }
     void ClearParent() { m_parent = 0; }
     const Matrix4x3& GetWorldPlace() const { return m_worldPlace; }
+    const ObjectHandle<Element>& GetParentHandle() const { return m_parent; }
+    // The names of these three are ours.
+    // INLINE: 00529c40 ?GetLoadState@Element@Elemental@@QBEIXZ
+    unsigned GetLoadState() const { return m_flags & kLoadState; }
+    // The top one of an object of the game holds the object there.
+    void SetOwner(void* owner) { m_userCount = (int)owner; }
+    // INLINE: 0052a6f0 ?KeepPlace@Element@Elemental@@QAEXXZ
+    void KeepPlace() { m_unknown78 = (const Vec3&)m_bounds.m_ball; }
 
     static NodeClassData* s_class;                                     // 0x012799bc
 

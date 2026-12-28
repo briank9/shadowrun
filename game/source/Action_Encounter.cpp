@@ -66,13 +66,13 @@ void Action_Encounter::RemoveMembers()
     switch (GetTargetKind())
     {
     case kValueEncounter:
-        ((Encounter*)target)->PassScriptOrder(0);
+        ((Encounter*)target)->PassScriptOrder(false);
         break;
     case kValuePlatoon:
-        ((Platoon*)target)->PassScriptOrder(0);
+        ((Platoon*)target)->PassScriptOrder(false);
         break;
     case kValueSquad:
-        ((Squad*)target)->PassScriptOrder(0);
+        ((Squad*)target)->PassScriptOrder(false);
         break;
     }
 }
@@ -85,13 +85,13 @@ void Action_Encounter::KillMembers()
     switch (GetTargetKind())
     {
     case kValueSquad:
-        ((Squad*)target)->PassScriptOrder(1);
+        ((Squad*)target)->PassScriptOrder(true);
         break;
     case kValuePlatoon:
-        ((Platoon*)target)->PassScriptOrder(1);
+        ((Platoon*)target)->PassScriptOrder(true);
         break;
     case kValueEncounter:
-        ((Encounter*)target)->PassScriptOrder(1);
+        ((Encounter*)target)->PassScriptOrder(true);
         break;
     }
 }

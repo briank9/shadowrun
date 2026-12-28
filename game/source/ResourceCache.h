@@ -121,9 +121,7 @@ private:
 // INLINE: 0049b7c0 ??Eiterator@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE?AV012@H@Z
 // INLINE: 0049b7e0 ?allocate@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@@@QAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@I@Z
 // INLINE: 0049b830 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@2@D@Z
-// INLINE: 0049b880 ??0Iterator@ResourceCache@IO@@QAE@PAV12@@Z
 // INLINE: 0049b8c0 ?IsAtEnd@Iterator@ResourceCache@IO@@QBE_NXZ
-// INLINE: 0049b8d0 ??EIterator@ResourceCache@IO@@QAEAAV012@XZ
 // INLINE: 0049b8f0 ?find@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABUResourceId@@@Z
 // INLINE: 0049b960 ?destroy@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@@@QAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@@Z
 // INLINE: 0049b9c0 ?_Buynode@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@2@XZ
@@ -131,7 +129,6 @@ private:
 // INLINE: 0049bfe0 ?_Init@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@IAEXXZ
 // INLINE: 0049c010 ?_Insert@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@2@ABU?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@2@@Z
 // INLINE: 0049c200 ?clear@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAEXXZ
-// INLINE: 0049c2a0 ?Remove@Iterator@ResourceCache@IO@@QAEXXZ
 // INLINE: 0049c300 ??0?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE@ABU?$less@UResourceId@@@1@ABV?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@@Z
 // INLINE: 0049c330 ?insert@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@2@@Z
 // INLINE: 0049c410 ?erase@?$_Tree@V?$_Tmap_traits@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z
@@ -141,7 +138,6 @@ private:
 // INLINE: 0049d0c0 ??0?$map@UResourceId@@V?$NodeReference@VCachable@IO@@@@U?$less@UResourceId@@@std@@V?$HeapAllocator@U?$pair@$$CBUResourceId@@V?$NodeReference@VCachable@IO@@@@@std@@@@@std@@QAE@XZ
 // INLINE: 0049d520 ??0ResourceCache@IO@@QAE@XZ
 // INLINE: 0049d560 ??1ResourceCache@IO@@QAE@XZ
-// INLINE: 0049d720 ??_GResourceCache@IO@@QAEPAXI@Z
 extern ResourceCache* g_resourceCache;                                 // 0x0127795c
 
 }

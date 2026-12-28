@@ -21,7 +21,6 @@ public:
 
     static NodeLiteClassData* s_class;                                 // 0x012779e4
 
-protected:
     BlenderNodeBase* m_animation;                                      // +0x08
 };
 }

@@ -2,7 +2,6 @@
 #pragma once
 
 #include "AICoreObject.h"
-#include "World.h"
 
 namespace Adept
 {
@@ -18,8 +17,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
     // Only a few of the names are known. These are the versions for objects that have no use for them.
-    // INLINE: 0050ad80 ?RegisterWithWorld@AIInterface@Adept@@UAEXXZ
-    virtual void RegisterWithWorld() { g_physicsWorld->AddUnknown118(this); }
+    virtual void RegisterWithWorld();
     // INLINE: 0050acc0 ?Vf36@AIInterface@Adept@@UAEXXZ
     virtual void Vf36() {}
     // INLINE: 0050acd0 ?Vf37@AIInterface@Adept@@UAE_NXZ

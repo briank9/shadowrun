@@ -5,7 +5,7 @@
 #include "Action_Misc.h"
 #include "ErrorList.h"
 #include "Stream.h"
-#include "AdeptGameType.h"
+#include "GaiaGameType.h"
 
 namespace gaia
 {
@@ -55,10 +55,10 @@ void Action_Misc::FinishStep()
         {
         case kUnknown4:
         case kUnknown5:
-            g_gameType->Vf7C(m_command == kUnknown5);
+            ((gaiaGameType*)g_gameType)->Vf7C(m_command == kUnknown5);
             break;
         case kUnknown3:
-            g_gameType->Vf26(true);
+            g_gameType->EndMatch(true);
             break;
         }
         m_isDone = true;

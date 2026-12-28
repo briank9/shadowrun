@@ -1,20 +1,88 @@
-// Drawing with the states of a pass. Names are ours.
+// What a surface needs to be drawn: the values of its corner points and the shaders for each way of drawing (the modes). Also the
+// drawing with the passes of a shader. The name of the class comes from the exe, the others are ours.
 #pragma once
 
+#include "Cachable.h"
+#include "ElementalMode.h"
 #include "ElementalPrimitive.h"
 #include "ElementalSnapshot.h"
+#include "ElementalVertexDeclaration.h"
+#include "HeapAllocator.h"                                             // has to come before <map>, it switches the checked iterators off
+#include "NodeReference.h"
+#include <map>
 
 namespace Elemental
 {
-// Sets the states of the pass. What it returns goes to DrawTriangles; both values are not understood.
-int StartPass(DrawCommand* command, int pass, int* unknown);           // 0x00562db0
+// The modes of a style by their numbers.
+class ModeTable
+{
+public:
+    typedef std::map<int, ObjectHandle<Mode>, std::less<int>, HeapAllocator<std::pair<const int, ObjectHandle<Mode> > > > Modes;
+
+    ModeTable() : m_unknown0C(0), m_unknown10(0) {}
+    ~ModeTable() {}
+
+    int GetSize() const { return m_modes.size(); }
+    ObjectHandle<Mode>& operator[](const int& number) { return m_modes[number]; }
+    void Set(const int& number, const ObjectHandle<Mode>& mode) { m_modes[number] = mode; }
+
+    // Goes through all of them.
+    class Iterator
+    {
+    public:
+        Iterator(ModeTable* table) : m_table(table)
+        {
+            m_place = table->m_modes.begin();
+            m_end = table->m_modes.end();
+        }
+        bool IsAtEnd() const { return m_place == m_end; }
+        void operator++() { ++m_place; }
+        const int& GetNumber() const { return m_place->first; }
+        const ObjectHandle<Mode>& GetMode() const { return m_place->second; }
+
+    private:
+        ModeTable*      m_table;                                       // +0x00
+        Modes::iterator m_place;                                       // +0x04
+        Modes::iterator m_end;                                         // +0x08
+    };
+
+private:
+    Modes m_modes;                                                     // +0x00
+    int   m_unknown0C;                                                 // +0x0c
+    int   m_unknown10;                                                 // +0x10
+};
+
+class Style : public IO::Cachable
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
+
+    Style(ClassData* classData);
+    virtual ~Style();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void AddShapeStatistics(ShapeStatistics* statistics);
+
+    static NodeClassData* s_class;                                     // 0x01279b10
+
+    NodeReference<VertexDeclaration> m_vertexDeclaration;              // +0x40
+
+private:
+    ResourceId m_vertexDeclarationId;                                  // +0x48
+    ModeTable  m_modes;                                                // +0x50
+};
+
+// Gets the effect of the shader ready for one pass and returns the pass. isNew: another effect or pass was in use before.
+const ShaderPass* StartPass(DrawCommand* command, int bucket, bool* isNew);   // 0x00562db0
 
 // Draws from the memory of the graphics card that is set at the moment.
-void DrawTriangles(Snapshot* snapshot, int unknown1, DrawCommand* command, int unknown2, int pass, PrimitiveType type,
+void DrawTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                    int firstVertex, int numVertices, int firstIndex, int numIndices);   // 0x00563280
 
 // The same for corner points that are written into memory which the call gives out: 0 when there is none.
-void StartTriangles(Snapshot* snapshot, int unknown1, DrawCommand* command, int unknown2, int pass, PrimitiveType type,
+void StartTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                     int numVertices, void** memory, int vertexSize);   // 0x00563510
 void EndTriangles(DrawCommand* command);                               // 0x00562860
 }

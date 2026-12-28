@@ -268,7 +268,7 @@ bool Camera::ProjectPoint(const Vec3& point, Vec3& screen) const
         return false;
     Vec4 projected, out;
     ::TransformPoint(projected, local, m_views[0].m_projection);
-    Transform(out, projected, m_viewportMatrix);
+    ::Transform(out, projected, m_viewportMatrix);
     screen = Vec3(out.x / out.w, out.y / out.w, out.z / out.w);
     return true;
 }
@@ -283,7 +283,7 @@ void Camera::ProjectAnyPoint(const Vec3& point, Vec3& screen) const
     ::TransformPoint(local, point, view);
     Vec4 projected, out;
     ::TransformPoint(projected, local, m_views[0].m_projection);
-    Transform(out, projected, m_viewportMatrix);
+    ::Transform(out, projected, m_viewportMatrix);
     if (out.w == 0.0f)
     {
         screen = Vec3(0.0f, 0.0f, 0.0f);

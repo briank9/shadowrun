@@ -5,7 +5,7 @@
 //   0x00573690, 0x005736d0, 0x005736e0, 0x00574070  tiny functions that nobody can place, or that cl writes
 #include "ElementalChunkyPrimitive.h"
 #include "ElementalElement.h"
-#include "ElementalShader.h"
+#include "ElementalStyle.h"
 #include "ElementalShaderBall.h"
 #include "ErrorList.h"
 #include "NodeReferenceCode.h"
@@ -78,9 +78,9 @@ void ChunkyPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
     ShaderBall* shaderBall = m_shaderBall.Get();
     if (shaderBall)
     {
-        Shader* shader = shaderBall->m_shader.GetByCall();
-        if (shader)
-            shader->AddShapeStatistics(statistics);
+        Style* style = shaderBall->m_style.GetByCall();
+        if (style)
+            style->AddShapeStatistics(statistics);
     }
 }
 

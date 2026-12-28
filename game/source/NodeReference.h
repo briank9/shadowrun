@@ -52,7 +52,11 @@ public:
         return false;
     }
 
-protected:
+    // The upper half of the handle, which counts the objects that had this place in the table.
+    unsigned short GetCount() const { return (unsigned short)(m_value >> 16); }
+
+    // 0: empty. A function IsEmpty would be nicer (the exe has copies of one), but one more name here changes the code of
+    // Havok::GroupRayCaster (0x0060ddf0).
     unsigned m_value;
 };
 
@@ -80,4 +84,28 @@ public:
         Assign(other);
         return *this;
     }
+};
+
+// The same with the functions in place. The original surely has only one class and leaves the choice to cl.
+template <class T>
+class InlineNodeReference
+{
+public:
+    InlineNodeReference() : m_value(0) {}
+    __forceinline ~InlineNodeReference()
+    {
+        CountedNode* object = (CountedNode*)FindObject(m_value);
+        if (object && InterlockedDecrement(&object->m_userCount) == 0)
+            object->Node::Release();
+    }
+    __forceinline void Clear()
+    {
+        CountedNode* object = (CountedNode*)FindObject(m_value);
+        if (object && InterlockedDecrement(&object->m_userCount) == 0)
+            object->Node::Release();
+        m_value = 0;
+    }
+
+private:
+    unsigned m_value;                                                  // +0x00
 };

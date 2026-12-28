@@ -21,6 +21,7 @@ void HighCapacityEmitterSphere::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter with the shape of a ball, for very many particles.
 // FUNCTION: 006e4580 ??0HighCapacityEmitterSphere@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterSphere::HighCapacityEmitterSphere(ClassData* classData) : HighCapacityEmitter(classData)
 {
@@ -57,9 +58,11 @@ void HighCapacityEmitterSphere::GetReach(Vec3& out, const HighCapacityRenderer* 
     out = Vec3(out.x + way.x, out.y + way.y, out.z + way.z);
 }
 
+// Creates empty settings of an emitter in the shape of a sphere, for very many particles, by class number.
 // FUNCTION: 006e46b0 ?Create@HighCapacityEmitterSphere@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterSphere::Create(HandlePool pool) { return new (pool) HighCapacityEmitterSphere(s_class); }
 
+// Loads the settings of an emitter in the shape of a sphere, for very many particles.
 // FUNCTION: 006e4790 ?Load@HighCapacityEmitterSphere@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterSphere::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -77,6 +80,7 @@ void HighCapacityEmitterSphere::Load(IO::Stream* stream, const ClassKey& key, Er
     }
 }
 
+// Saves the settings of an emitter in the shape of a sphere, for very many particles.
 // FUNCTION: 006e48e0 ?Save@HighCapacityEmitterSphere@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterSphere::Save(IO::Stream* stream, ErrorList* errors)
 {

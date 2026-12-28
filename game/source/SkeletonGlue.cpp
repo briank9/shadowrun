@@ -272,7 +272,8 @@ void SkeletonGlue::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
             info.m_motionType = hkRigidBodyCinfo::kMotionKeyframed;
             info.m_collisionFilterInfo = layer;
             info.m_shape = shape;
-            m_bodies[i] = new hkRigidBody(info);
+            hkRigidBody* body = new hkRigidBody(info);
+            m_bodies[i] = body;
             m_bodies[i]->AddProperty(kPropertyBone, m_bodies.GetKey(i));
         }
     }

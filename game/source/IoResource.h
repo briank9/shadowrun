@@ -3,6 +3,8 @@
 
 #include "DynamicStream.h"
 
+class NodeReferenceBase;
+
 namespace IO
 {
 class Resource : public Stream
@@ -25,6 +27,7 @@ public:
     const char* GetName() const { return m_name; }
     // Puts new data into the package in place of the old.
     void Replace(Stream* data);                                        // 0x00489700
+    void Unknown004899c0(int unknown);                                 // 0x004899c0
 
     virtual const ResourceId& GetResourceId() const;                   // 0x004899b0
     virtual Stream* ReadBytes(void* data, int size);                      // 0x0048fbc0
@@ -40,6 +43,9 @@ private:
 
 struct LoadRequest
 {
+    // For an object of the cache: the reference that waits for it.
+    NodeReferenceBase* GetReference() const { return (NodeReferenceBase*)m_context2; }
+
     int     m_unknown00;                                               // +0x00
     int     m_number;                                                  // +0x04  of its entry in a table of all requests
     Stream* m_stream;                                                  // +0x08  what was loaded

@@ -19,7 +19,10 @@ public:
     SharedString(const SharedString& other) : m_text(other.m_text)
     {
         if (m_text)
-            InterlockedIncrement(GetCounter());
+        {
+            long* counter = GetCounter();
+            InterlockedIncrement(counter);
+        }
     }
     ~SharedString()
     {
@@ -87,14 +90,23 @@ public:
     }
     // Whether there is nothing but spaces and tabs.
     bool IsBlank() const;                                              // 0x00466df0
-    // Cuts the name of the file off a path.
+    // For paths: cut off the name of the file, or everything in front of it.
     void TrimToFolder();                                               // 0x00469260
+    void TrimToFileName();                                             // 0x00469300
 
 private:
     long* GetCounter() const { return (long*)m_text - 1; }
 
     char* m_text;
 };
+
+// INLINE: 0046a300 ??H@YA?AVSharedString@@ABV0@PBD@Z
+inline SharedString operator+(const SharedString& a, const char* b) { return SharedString(a.GetText(), b); }
+// INLINE: 0046a2d0 ??H@YA?AVSharedString@@ABV0@0@Z
+inline SharedString operator+(const SharedString& a, const SharedString& b) { return SharedString(a.GetText(), b.GetText()); }
+
+// INSTANTIATE: SharedString (*g_addTexts1)(const SharedString&, const char*) = &operator+;
+// INSTANTIATE: SharedString (*g_addTexts2)(const SharedString&, const SharedString&) = &operator+;
 
 // Works like printf. 0x004123b0
 inline void Format(SharedString& out, const char* format, ...)

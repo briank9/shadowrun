@@ -17,7 +17,8 @@ public:
     static void* Create(HandlePool pool);
     // Makes a component from the settings with the given number. With a stream it only writes there what the component
     // would read, and returns 0.
-    static Component* CreateFromModel(IO::Stream* stream, const ResourceId& model, ErrorList* errors, HandlePool pool);
+    static Component* CreateFromModel(IO::Stream* stream, const ResourceId& model, ErrorList* errors, HandlePool pool,
+                                      const ClassData* classData);     // the class is not used
     // Writes what Load reads, for a component that is made from the given settings.
     static void SaveNew(IO::Stream* stream, const ComponentModel* model);
 

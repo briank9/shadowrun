@@ -3,7 +3,8 @@
 
 // Other threads create and destroy objects (new and ~Node) while one looks into the table, so both members are volatile. The local
 // copy in FindObject is of the same type; the exe keeps it in memory, too. An entry is also one 64-bit number: without that the copy
-// stands at another place on the stack in RigidBodyGlue::DriveToObject. The name is a guess.
+// stands at another place on the stack in RigidBodyGlue::DriveToObject, and with m_object as the result GameType::FindTeam and
+// GetLeadingTeam differ. The name is a guess.
 struct HandleEntry
 {
     union
@@ -57,7 +58,6 @@ __forceinline void* FindObject(const unsigned& handle)
     entry.m_handle = current;
     unsigned __int64 a = entry.m_handle;
     unsigned __int64 b = wanted;
-    if (a == b)
-        return entry.m_object;
-    return 0;
+    unsigned __int64 both = entry.m_both;                              // the lower half is the object
+    return a == b ? (void*)(unsigned)both : 0;
 }

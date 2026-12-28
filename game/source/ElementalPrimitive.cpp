@@ -23,15 +23,15 @@ void Primitive::UnregisterClass()
 }
 
 // Creates a drawing step for this shape and files it for every pass that its material asks for.
-// FUNCTION: 00564d00 ?AddDrawCommand@Primitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@PAVShaderBall@2@PAUTechnique@2@@Z
-void Primitive::AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, ShaderBall* shaderBall, Technique* technique)
+// FUNCTION: 00564d00 ?AddDrawCommand@Primitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@PAVShaderBall@2@PAVShader@2@@Z
+void Primitive::AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, ShaderBall* shaderBall, Shader* shader)
 {
-    DrawCommand* command = snapshot->NewDrawCommand(scope, this, shaderBall, technique);
+    DrawCommand* command = snapshot->NewDrawCommand(scope, this, shaderBall, shader);
     if (command)
     {
         command->EnsureSorted(snapshot);
-        for (int i = 0; i < technique->m_passes.GetSize(); ++i)
-            AddToBucket(snapshot, command, technique->m_passes[i].m_bucket);
+        for (int i = 0; i < shader->m_passes.GetSize(); ++i)
+            AddToBucket(snapshot, command, shader->m_passes[i].m_bucket);
     }
 }
 
@@ -47,8 +47,8 @@ bool Primitive::AddParameters(Snapshot* snapshot, DrawCommand* command, Paramete
     sizes.w = scale / m_textureSizes.w;
     command->AddVector4(snapshot, kTextureSizes, sizes);
     command->AddVector4(snapshot, kUnknown0D, m_unknown90);
-    if (command->m_technique->m_isMix)
-        command->AddFloat(snapshot, kMix, command->m_technique->m_mix);
+    if (command->m_shader->m_isMix)
+        command->AddFloat(snapshot, kMix, command->m_shader->m_mix);
     return true;
 }
 

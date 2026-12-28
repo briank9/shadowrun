@@ -4,6 +4,7 @@
 #include <math.h>
 
 extern const float g_epsilon;                                          // 0x00f1b174  0.0001
+extern const float g_half;                                             // 0x00f1b188
 extern const float g_zero;                                             // 0x00f1b18c
 extern const float g_one;                                              // 0x00f1b190
 extern const float g_two;                                              // 0x00f1b194
@@ -21,8 +22,10 @@ struct Vec3
 {
     float x, y, z;
 
+
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    explicit Vec3(float value) : x(value), y(value), z(value) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 
@@ -37,6 +40,7 @@ struct Vec3
         y += factor * v.y;
         z += factor * v.z;
     }
+    Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     Vec3& operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
     void SetCross(const Vec3& a, const Vec3& b)
     {
@@ -52,6 +56,8 @@ struct Vec3
         difference.z = z - v.z;
         return difference;
     }
+    bool operator==(const Vec3& v) const { return x == v.x && y == v.y && z == v.z; }
+    bool operator!=(const Vec3& v) const { return !(*this == v); }     // 0x005a3ec0
     // Whether the vectors differ by no more than the tolerance, axis by axis.
     // 0x004a8f40
     bool IsNear(const Vec3& v, const Vec3& tolerance) const
@@ -97,7 +103,14 @@ struct Vec3
     }
 };
 
+// The same as a - b for places where that does not match: the exe has the code in two forms.
+inline Vec3 GetDifference(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline Vec3 operator*(const Vec3& v, float factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
+inline Vec3 operator/(const Vec3& v, float divisor)
+{
+    float factor = 1.0 / divisor;
+    return Vec3(factor * v.x, factor * v.y, factor * v.z);
+}
 
 // t: 0 for a, 1 for b.
 inline void Interpolate(Vec3& out, const Vec3& a, const Vec3& b, float t)
@@ -193,6 +206,16 @@ struct __declspec(align(16)) Matrix4x3
         (*this)[1][0] = zero; (*this)[1][1] = one; (*this)[1][2] = zero;
         (*this)[2][0] = zero; (*this)[2][1] = zero; (*this)[2][2] = one;
         (*this)[3][0] = zero; (*this)[3][1] = zero; (*this)[3][2] = zero;
+    }
+    // No rotation.
+    Matrix4x3& SetPlace(const Vec3& place)
+    {
+        float zero = g_zero, one = g_one;
+        x = Vec3(one, zero, zero);
+        y = Vec3(zero, one, zero);
+        z = Vec3(zero, zero, one);
+        position = place;
+        return *this;
     }
     // Takes out what the rounding of many steps has done to the axes.
     void Orthonormalize()
@@ -299,9 +322,29 @@ struct Angles
 
     // Puts the length of the vector into roll.
     Angles& SetFromDirection(const Vec3& direction);                   // 0x00598270
+    // The same with roll 0.
+    Angles& LookAlong(const Vec3& direction);                          // 0x004e6980
+
+    // The exe has a second one like Zero, with a variable of its own. The name is ours.
+    // INLINE: 004e72e0 ?None@Angles@@SAABU1@XZ
+    static const Angles& None()
+    {
+        static const Angles zero(0.0f, 0.0f, 0.0f);                    // 0x01279060
+        return zero;
+    }
 
     float pitch, yaw, roll;
 };
+
+// A single angle.
+struct Angle
+{
+    explicit Angle(float value) : m_value(value) {}
+
+    float m_value;
+};
+// The short way round, from -pi to pi.
+Angle operator-(const Angle& a, const Angle& b);                       // 0x00bc22f0
 
 // Three axes.
 struct __declspec(align(16)) Matrix3x3
@@ -311,7 +354,35 @@ struct __declspec(align(16)) Matrix3x3
     Matrix3x3& SetFromAngles(const Angles& angles);                    // 0x004f11a0
 };
 
+struct Transform;
 struct Box
 {
     Vec3 min, max;
+
+    // Makes the box so large that the other one fits in as well.
+    void Include(const Box& box)
+    {
+        min.x = min.x < box.min.x ? min.x : box.min.x;
+        min.y = min.y < box.min.y ? min.y : box.min.y;
+        min.z = min.z < box.min.z ? min.z : box.min.z;
+        max.x = max.x > box.max.x ? max.x : box.max.x;
+        max.y = max.y > box.max.y ? max.y : box.max.y;
+        max.z = max.z > box.max.z ? max.z : box.max.z;
+    }
+
+    Box() {}
+    // INLINE: 004e6ae0 ??0Box@@QAE@ABUTransform@@@Z
+    explicit Box(const Transform& area) { SetAround(area); }
+
+    // The upright box around a turned one. The position holds the middle and the radius of a ball, the scale half of the size.
+    // Without a size the box goes around the ball.
+    Box& SetAround(const Transform& area);                             // 0x004e5c50
+    // INLINE: 004e6130 ?GetCenter@Box@@QBEXAAUVec3@@@Z
+    void GetCenter(Vec3& center) const
+    {
+        float half = g_half;
+        center.x = (min.x + max.x) * half;
+        center.y = (min.y + max.y) * half;
+        center.z = (min.z + max.z) * half;
+    }
 };

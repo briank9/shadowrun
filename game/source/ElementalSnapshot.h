@@ -6,15 +6,22 @@
 #include "Color.h"
 #include "DirectXBuffers.h"
 #include "ElementalView.h"
+#include "Node.h"
+#include "ResourceId.h"
 #include "Vec4.h"
+
+namespace DirectX { class Effect; }
 
 namespace Elemental
 {
 class Atom;
+class BaseTexture;
 class Camera;
 class CameraState;
 class Element;
 class ShaderBall;
+class Shader;
+struct ShaderPass;
 class Snapshot;
 enum PrimitiveType { kTriangleList = 4 };
 
@@ -33,10 +40,13 @@ class Parameter
 public:
     // Where the value stands. There is a copy for each type.
     void GetAddress(Snapshot* snapshot, Matrix4x3** out);              // 0x0057f620
+    void GetAddress(Snapshot* snapshot, int** out);                    // 0x0057f6c0
     void GetAddress(Snapshot* snapshot, float** out);                  // 0x0057f6a0
     void GetAddress(Snapshot* snapshot, const Vec4** out);             // 0x0057f660
     void GetAddress(Snapshot* snapshot, const Color** out);            // 0x0057f680
     void GetAddress(Snapshot* snapshot, const wchar_t** out);          // 0x0057f700
+    // Gives the value to the effect. value: only its second number is used, the place as Direct3D knows it.
+    void Apply(Snapshot* snapshot, DirectX::Effect* effect, const ShaderPass* pass, const void* const* value);   // 0x0057f840
 };
 
 // The numbers of the values. Only those that the files here use.
@@ -49,6 +59,7 @@ enum ParameterNumber
     kUnknown0D          = 0x0d,
     kBoneMatrices       = 0x12,
     kTextureSizes       = 0x2e,
+    kEffectStep         = 0x31,
     kBlendShapeWeights  = 0x34,
     kText               = 0x3b,
     kMix                = 0x3f
@@ -74,12 +85,19 @@ public:
     int AddBoneMatrices(Snapshot* snapshot, int unknown, Matrix4x3** out, int count);   // 0x00551260
     Matrix4x3* GetPlaceSeenFromCamera(Matrix4x3* out, Snapshot* snapshot);   // 0x00554370
     const Matrix4x3* GetWorldPlace(Snapshot* snapshot);                // 0x00554220
+    // These two remember where they found the matrix.
+    const Matrix4x3* FindWorldPlace(Snapshot* snapshot);               // 0x00554c50
+    const Matrix4x3* FindView(Snapshot* snapshot);                     // 0x00554cd0
+    bool HasMatrices() const { return m_worldPlace != 0 && m_view != 0; }
     bool HasLights() const { return m_lights != 0; }
     // The name is a guess.
     bool IsLit(const Bounds* bounds);                                  // 0x005518f0
 
 private:
-    int   m_unknown00[8];                                              // +0x00
+    int   m_unknown00[4];                                              // +0x00
+    int   m_worldPlace;                                                // +0x10  where these two stand, 0: nowhere
+    int   m_view;                                                      // +0x14
+    int   m_unknown18[2];                                              // +0x18
     void* m_lights;                                                    // +0x20  a guess. -1: all of them
     int   m_unknown24[5];                                              // +0x24
 };
@@ -88,47 +106,47 @@ private:
 extern int g_setting0110128c;
 extern int g_setting01101278;
 
-// The shaders that were chosen for a drawing step. The name is a guess.
-struct Technique
-{
-    // INLINE: 00576390 ?DrawsDepth@Technique@Elemental@@QBE_NXZ
-    bool DrawsDepth() const { return m_drawsDepth; }
-    // INLINE: 005763a0 ?CastsShadowNow@Technique@Elemental@@QBE_NXZ
-    bool CastsShadowNow() const { return m_castsShadow && !g_setting0110128c && g_setting01101278; }
-    // Itself or a simpler one, depending on the distance.
-    Technique* ChooseSimpler(Snapshot* snapshot, ParameterScope* scope);   // 0x00560770
-
-    struct Pass
-    {
-        int m_bucket;                                                  // +0x00  0: is drawn at once
-        int m_unknown04[7];                                            // +0x04
-    };
-
-    int         m_unknown00[7];                                        // +0x00
-    float       m_mix;                                                 // +0x1c
-    bool        m_unknown20;                                           // +0x20
-    bool        m_isMix;                                               // +0x21  of two shaders
-    int         m_unknown24;                                           // +0x24
-    bool        m_drawsDepth;                                          // +0x28  this name and the next are guesses
-    bool        m_castsShadow;                                         // +0x29
-    Array<Pass> m_passes;                                              // +0x2c
-};
-
 // One step of drawing: a shape with everything that it needs.
 class DrawCommand : public ParameterScope
 {
 public:
+    // Gives the effect the values that the shader wants to have for the bucket.
+    void ApplyParameters(Snapshot* snapshot, DirectX::Effect* effect, const ShaderPass* pass, int bucket);   // 0x0057f890
+
     Atom*       m_atom;                                                // +0x38
     ShaderBall* m_shaderBall;                                          // +0x3c
-    Technique*  m_technique;                                           // +0x40
+    Shader*     m_shader;                                              // +0x40
+    BaseTexture* m_textures[16];                                       // +0x44  one for each place of the shader
+    unsigned    m_distanceKey;                                         // +0x84  for the sorting by distance
 };
 
+// Drawing steps that are drawn together, in an order of their own.
 class DrawBucket
 {
 public:
-    virtual ~DrawBucket();
+    enum Order { kByShader, kFarToNear, kNearToFar, kUnsorted };
 
-    void Add(DrawCommand* command);                                    // 0x0057e460
+    explicit DrawBucket(int number);                                   // 0x0057e2d0
+    virtual ~DrawBucket() {}                                           // 0x0057e3a0
+    virtual void Draw(Snapshot* snapshot);                             // 0x0057e070
+
+    void Sort(Snapshot* snapshot);                                     // 0x0057de20
+    void PrepareCommands(Snapshot* snapshot);                          // 0x0057e0b0
+    // Returns the step.
+    DrawCommand* Add(DrawCommand* command);                            // 0x0057e460
+    void SetOrder(Order order);                                        // 0x0057ea70
+    int GetCount() const { return m_count; }
+
+private:
+    static void SortByShader(DrawBucket* bucket, Snapshot* snapshot);
+    static void SortFarToNear(DrawBucket* bucket, Snapshot* snapshot);
+    static void SortNearToFar(DrawBucket* bucket, Snapshot* snapshot);
+    static void KeepOrder(DrawBucket* bucket, Snapshot* snapshot);
+
+    Array<DrawCommand*> m_commands;                                    // +0x04
+    int  m_count;                                                      // +0x0c
+    int  m_number;                                                     // +0x10
+    void (*m_sort)(DrawBucket* bucket, Snapshot* snapshot);            // +0x14
 };
 
 class Snapshot
@@ -147,7 +165,9 @@ public:
     void ClearTextures();                                              // 0x0055cc50
     ParameterScope* NewScope(ParameterScope* outer);                   // 0x005583f0
     // 0 when there is no room.
-    DrawCommand* NewDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Technique* technique);   // 0x0055c7c0
+    DrawCommand* NewDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Shader* shader);   // 0x0055c7c0
+    // A copy that belongs to this one. 0 when there is no room or its shape does not want to be drawn here.
+    DrawCommand* CopyDrawCommand(DrawCommand* command);                // 0x0055c930
     // Two steps without a material: one for the depth, one for the shadows. The names are guesses.
     void AddDepthCommand(ParameterScope* scope, void* vertexBuffer, void* indexBuffer, PrimitiveType type, unsigned short firstVertex,
                          unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices, unsigned char vertexSize);    // 0x0055cb30
@@ -181,6 +201,3 @@ public:
     Array<DrawBucket*> m_buckets;                                      // +0x2e0
 };
 }
-// INLINE: 00564c10 ??A?$Array@UPass@Technique@Elemental@@@@QAEAAUPass@Technique@Elemental@@H@Z
-// INLINE: 00564c20 ?GetSize@?$Array@UPass@Technique@Elemental@@@@QBEHXZ
-// INSTANTIATE: template class Array<Elemental::Technique::Pass>;

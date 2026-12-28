@@ -44,6 +44,7 @@ void BakedModule::RegisterClass()
 // FUNCTION: 006b9380 ??_GBakedModule@PixelStorm@@UAEPAXI@Z
 BakedModule::~BakedModule() {}
 
+// Saves the settings of a prepared particle layer.
 // FUNCTION: 006b9220 ?Save@BakedModule@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void BakedModule::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -59,6 +60,7 @@ void BakedModule::Save(IO::Stream* stream, ErrorList* errors)
 // FUNCTION: 006b9290 ?GetReferenceByName@BakedModule@PixelStorm@@UAEHVSharedString@@@Z
 int BakedModule::GetReferenceByName(SharedString name) { return 0; }
 
+// Creates the settings of a prepared particle layer.
 // FUNCTION: 006b92c0 ??0BakedModule@PixelStorm@@QAE@PAVClassData@@@Z
 BakedModule::BakedModule(ClassData* classData) : Layer(classData) { m_resource.Clear(); }
 

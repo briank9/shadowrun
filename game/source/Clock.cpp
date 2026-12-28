@@ -69,7 +69,8 @@ void Clock::Save(IO::Stream* stream)
     IO::Write(stream, m_pauseStart);
 }
 
-// INLINE: 00487c90 ??$Clamp@N@@YANNNN@Z
+// INLINE: 00487c90 ?Clamp@@YANNNN@Z
+// INSTANTIATE: double (*useClampDouble)(double, double, double) = Clamp;
 
 // Moves a clock on by the time since the last frame, within limits and at the speed of the game.
 // FUNCTION: 00487da0 ?Update@FrameClock@Generic@@QAEXXZ

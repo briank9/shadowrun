@@ -26,7 +26,7 @@ public:
     virtual float Vf0E();
     virtual int GetMemory(int* numVertices, int* numIndices);
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope);
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
     virtual void AddToBucket(Snapshot* snapshot, DrawCommand* command, int bucket);
     virtual bool AddParameters(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer);
     virtual void AddShapeStatistics(ShapeStatistics* statistics);

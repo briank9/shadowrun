@@ -4,8 +4,8 @@
 #include "PoseTree.h"
 #include "AnimationHeap.h"
 #include "AnimPlayer.h"
+#include "LockHolder.h"
 #include "Rig.h"
-#include "Thread.h"
 
 // The copies of the templates. Where two copies have the same bytes, the type is a guess from their order.
 // INLINE: 004b9490 ??0?$ObjectPool@VPoseNode@FasaAnim@@@@QAE@HH@Z
@@ -51,21 +51,6 @@ namespace FasaAnim
 static ObjectPool<PoseNode>* s_nodePool;                               // 0x01277b34
 static Generic::Lock         s_nodeLock;                               // 0x01277b38
 extern unsigned long         g_poseMemorySlot;                         // 0x01268e38
-
-// Like Generic::LockGuard, but it keeps the lock before it enters it.
-class NodeLockGuard
-{
-public:
-    NodeLockGuard(Generic::Lock* lock)
-    {
-        m_lock = lock;
-        lock->Enter();
-    }
-    ~NodeLockGuard() { m_lock->Leave(); }
-
-private:
-    Generic::Lock* m_lock;
-};
 
 // Hands out the four values of the pose memory of the present thread.
 // FUNCTION: 004b93e0 ?GetPoseMemory@FasaAnim@@YAXPAPAVChannelData@1@000@Z
@@ -136,7 +121,7 @@ PoseNode* PoseTree::GetFreeNode()
         m_freeNodes.SetSize(size - 1);
         return node;
     }
-    NodeLockGuard guard(&s_nodeLock);
+    Generic::LockHolder guard(&s_nodeLock);
     m_freeNodes.Grow(m_freeNodes.GetMinCapacity() + 10);
     m_freeNodes.SetSize(9);
     for (int i = 0; i < 9; i++)
@@ -228,7 +213,7 @@ void PoseNode::FreeAllChildren(PoseTree* tree)
 // FUNCTION: 004ba6b0 ??1PoseTree@FasaAnim@@QAE@XZ
 PoseTree::~PoseTree()
 {
-    NodeLockGuard guard(&s_nodeLock);
+    Generic::LockHolder guard(&s_nodeLock);
     int numChannels = m_channels.GetSize();
     for (int i = 0; i < numChannels; i++)
         delete m_channels[i];
@@ -256,7 +241,7 @@ PoseTree::PoseTree(RigParts* rigs)
     m_players.SetSize(0);
     m_channel = -1;
     m_rigs = rigs;
-    NodeLockGuard guard(&s_nodeLock);
+    Generic::LockHolder guard(&s_nodeLock);
     m_freeNodes.SetSize(20);
     for (int i = 0; i < 20; i++)
         m_freeNodes[i] = new PoseNode();
@@ -296,7 +281,7 @@ __forceinline bool PoseTree::MixChannels(int numChannels, int rig, ChannelData* 
         if (i == 0)
         {
             result->CopyPose(*channel);
-            FinishPose(result, channel);
+            CopyPose(result, channel);
         }
         else
             AddPose(node->m_weight, result, channel);
@@ -327,7 +312,7 @@ void PoseTree::Apply()
     for (int rig = 0; rig < numRigs; rig++)
     {
         result->ForgetEvents();
-        result->CopyPose(*(*m_rigs)[rig].m_rig->GetRestPose());
+        result->CopyPose(*(*m_rigs)[rig].m_rig->GetNeutralPose());
         if (MixChannels(numChannels, rig, channel, first, second, result))
         {
             ApplyCallback* callback = (*m_rigs)[rig].m_callback;

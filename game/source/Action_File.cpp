@@ -39,6 +39,7 @@ void Action_File::FinishStep()
         m_isDone = true;
 }
 
+// Creates a new mission script action for files.
 // FUNCTION: 00828a30 ?Create@Action_File@sr@@SAPAXW4HandlePool@@@Z
 void* Action_File::Create(HandlePool pool) { return new (pool) Action_File(s_class); }
 

@@ -1,6 +1,8 @@
 // A timer in a script of a mission.
 #pragma once
 
+namespace IO { class Stream; }
+
 namespace gaia
 {
 class Timer
@@ -12,6 +14,9 @@ public:
     void Stop();                                                       // 0x005cd3b0
     double GetTime();                                                  // 0x005cd450  without the pauses
     void Pause(bool isPaused);                                         // 0x005cd3d0  can be nested
+    double GetElapsed();                                               // 0x005cd430  the name is a guess
+    void Load(IO::Stream* stream);                                     // 0x005cd8b0
+    void Save(IO::Stream* stream);                                     // 0x005cd930
 
 private:
     double m_startTime;                                                // +0x00

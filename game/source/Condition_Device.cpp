@@ -27,6 +27,7 @@ Condition_Device::Condition_Device(ClassData* classData) : gaia::Condition(class
 // FUNCTION: 0089a9f0 ??_GCondition_Device@sr@@UAEPAXI@Z
 Condition_Device::~Condition_Device() {}
 
+// Creates a new mission script condition about a device.
 // FUNCTION: 0089a9b0 ?Create@Condition_Device@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_Device::Create(HandlePool pool) { return new (pool) Condition_Device(s_class); }
 

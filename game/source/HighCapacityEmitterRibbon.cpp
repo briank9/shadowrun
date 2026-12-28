@@ -20,6 +20,7 @@ void HighCapacityEmitterRibbon::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter of ribbons, for very many particles, with an empty box.
 // FUNCTION: 006e1b30 ??0HighCapacityEmitterRibbon@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterRibbon::HighCapacityEmitterRibbon(ClassData* classData) : HighCapacityEmitter(classData)
 {
@@ -41,6 +42,7 @@ void HighCapacityEmitterRibbon::GetReach(Vec3& out, const HighCapacityRenderer* 
 // FUNCTION: 006e1f60 ?Create@HighCapacityEmitterRibbon@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterRibbon::Create(HandlePool pool) { return new (pool) HighCapacityEmitterRibbon(s_class); }
 
+// Loads the settings of an emitter of ribbons, for very many particles.
 // FUNCTION: 006e1c20 ?Load@HighCapacityEmitterRibbon@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterRibbon::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -51,6 +53,7 @@ void HighCapacityEmitterRibbon::Load(IO::Stream* stream, const ClassKey& key, Er
     }
 }
 
+// Saves the settings of an emitter of ribbons, for very many particles.
 // FUNCTION: 006e1c70 ?Save@HighCapacityEmitterRibbon@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterRibbon::Save(IO::Stream* stream, ErrorList* errors)
 {

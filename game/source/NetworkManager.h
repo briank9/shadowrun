@@ -11,6 +11,8 @@
 #include "NetString.h"
 #include "NetTime.h"
 #include "NetworkAddress.h"
+#include "Sprocket.h"
+#include "Trunk.h"
 
 namespace Netlib
 {
@@ -28,68 +30,6 @@ struct PlatformKind
 
     enum { kPlatformWindows = 1, kPlatformUnknown = 2 };
     int m_value;
-};
-
-// One socket of Windows with the threads that serve it. The log calls it a sprocket.
-class Sprocket
-{
-public:
-    Sprocket(const char* name, bool isBroadcast);                      // 0x00664890
-    ~Sprocket();                                                       // 0x00663d00
-    void Open(const IpAddressNumber& address, const PortNumber& port); // 0x00666560
-    void Close();                                                      // 0x00664ab0
-    bool PopPacket(Packet*& packet);                                   // 0x00663980
-    // INLINE: 00630e20 ?IsOpen@Sprocket@Netlib@@QBE_NXZ
-    bool IsOpen() const { return m_isOpen; }
-    // INLINE: 0065f490 ?IsBroadcast@Sprocket@Netlib@@QBE_NXZ
-    bool IsBroadcast() const { return m_isBroadcast; }
-    // Both keep the packet when they can send it. Send deletes it in any case.
-    bool Broadcast(Packet* packet);                                    // 0x00664e20
-    bool Send(Packet* packet, bool unknown);                           // 0x00663da0
-
-private:
-    int  m_unknown0000[0xa864 / 4];                                    // +0x0000
-    bool m_isOpen;                                                     // +0xa864
-    bool m_unknownA865[2];                                             // +0xa865
-    bool m_isBroadcast;                                                // +0xa867
-    int  m_unknownA868[2];                                             // +0xa868
-};
-
-// Bundles the connections that go through one socket.
-class Trunk
-{
-public:
-    enum { kGame = 0 };
-
-    Trunk();                                                           // 0x006671a0
-    ~Trunk();                                                          // 0x00667020
-    // INLINE: 00630e60 ?Init@Trunk@Netlib@@QAEXHPAVSprocket@2@@Z
-    void Init(int number, Sprocket* sprocket)
-    {
-        m_number = number;
-        m_sprocket = sprocket;
-    }
-    // INLINE: 00630e70 ?IsOpen@Trunk@Netlib@@QBE_NXZ
-    bool IsOpen() const { return m_isOpen; }
-    const TrunkIndex& GetNumber() const { return m_number; }
-    const PortNumber& GetPort() const { return m_port; }
-    // INLINE: 0063ed40 ?GetKindText@Trunk@Netlib@@QBEPBDXZ
-    const char* GetKindText() const { return m_number.m_value == kGame ? "game" : "party"; }
-    void SendPackets();                                                // 0x00667280
-    static void ReadPacket(Packet* packet);                            // 0x00667610
-    void SetConnection(DyconetConnection* connection);                 // 0x00667200
-    // 0 when all 18 conduits are used.
-    Conduit* OpenConduit(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
-        void* firstDataPipe, void* secondDataPipe);                    // 0x00667040
-    void Close();                                                      // 0x00667220
-
-private:
-    Sprocket* m_sprocket;                                              // +0x00000
-    TrunkIndex m_number;                                               // +0x00004
-    PortNumber m_port;                                                 // +0x00008
-    int       m_unknown0000C[(0xab010 - 12) / 4];                      // +0x0000c
-    bool      m_isOpen;                                                // +0xab010
-    int       m_unknownAB014[3];                                       // +0xab014
 };
 
 class NetworkManager

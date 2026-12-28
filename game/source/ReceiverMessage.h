@@ -42,7 +42,17 @@ public:
         : ReceiverMessage(number, unknown08, unknown0C), m_data(data)
     {
     }
+    const T& GetData() const { return m_data; }
     virtual ReceiverMessage* Clone() const { return new ReceiverDataMessageOf(m_number, m_unknown08, m_unknown0C, m_data); }
+
+    // For the messages that are made once and used again and again.
+    void Set(int number, const T& data)
+    {
+        m_number = number;
+        m_unknown08 = 0;
+        m_unknown0C = 0;
+        m_data = data;
+    }
 
 private:
     T m_data;                                                          // +0x10

@@ -17,6 +17,9 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
+    // Hands all triggers over to another list.
+    void MoveTo(ObjectList<Trigger>& triggers);                        // 0x005b6890
+
     static NodeClassData* s_class;                                     // 0x01279d70
 
 private:

@@ -5,7 +5,7 @@
 #include "Action_Migrate.h"
 #include "ErrorList.h"
 #include "Stream.h"
-#include "AdeptMission.h"
+#include "GaiaMission.h"
 #include "MissCineCoreAI.h"
 #include "MoverAI.h"
 #include "NamedObjects.h"
@@ -65,11 +65,11 @@ void Action_Migrate::RegisterClass()
 void Action_Migrate::MoveCharacter(AI* character, Squad* squad)
 {
     character->SetSquad(squad);
-    Adept::Cinema* cinema = g_mission->FindCinema(character);
+    gaiaCinema* cinema = (gaiaCinema*)g_mission->FindCinema(character);
     if (cinema)
     {
         AI* cinemaGroup = cinema->GetCoreAI().Get();
-        AI* missionGroup = g_mission->GetCoreAI().Get();
+        AI* missionGroup = ((gaiaMission*)g_mission)->GetCoreAI().Get();
         SharedWString name = *character->GetName();
         if (!name.IsBlank())
         {
@@ -99,7 +99,7 @@ void Action_Migrate::MoveSquad(Squad* squad, AI* goal, ScriptValueKind goalKind)
     {
     case kValueEncounter:
     {
-        Platoon* platoon = ((Encounter*)goal)->FindPlatoon(squad->GetPlatoonHandle()->Get()->GetOwnName());
+        Platoon* platoon = ((Encounter*)goal)->FindPlatoon(squad->GetPlatoon().Get()->GetOwnName());
         MoveSquad(squad, platoon, kValuePlatoon);
         return;
     }

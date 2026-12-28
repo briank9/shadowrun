@@ -23,7 +23,8 @@ struct LiveRequest
 {
     enum { kPending = 997 };                                           // the number of Windows for "not finished yet"
 
-    unsigned long m_result;                                            // +0x00
+    // LIVE writes it in a thread of its own when the request is done, while the game asks for it again and again.
+    volatile unsigned long m_result;                                   // +0x00
     unsigned long m_resultSize;                                        // +0x04
     unsigned long m_context;                                           // +0x08
     void*         m_event;                                             // +0x0c

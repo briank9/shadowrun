@@ -22,9 +22,9 @@ void Messenger::Clear()
 
 // Creates an empty network packet with its own memory.
 // FUNCTION: 0065f4e0 ??0Packet@Netlib@@QAE@_N@Z
-Packet::Packet(bool isBroadcast) : Bitstream(kSize, kCapacity, 0), m_unknown178(0), m_isBroadcast(isBroadcast)
+Packet::Packet(bool hasDataSize) : Bitstream(kSize, kCapacity, 0), m_voiceSize(0), m_hasDataSize(hasDataSize)
 {
-    m_unknown48 = 0;
+    m_number = 0;
 }
 
 // FUNCTION: 0065f670 ?Init@Messenger@Netlib@@QAEXPAVSprocket@2@0@Z
@@ -92,7 +92,7 @@ void Messenger::ReadPacket(Packet* packet)
 bool Messenger::Broadcast(MessengerMessage& message)
 {
     bool isSent = false;
-    Packet* packet = new Packet(m_broadcast->IsBroadcast());
+    Packet* packet = new Packet(m_broadcast->UsesVoiceProtocol());
     if (packet)
     {
         packet->BeginWrite(false);
@@ -113,7 +113,7 @@ bool Messenger::Broadcast(MessengerMessage& message)
 bool Messenger::Send(MessengerMessage& message, const PortAddress& address)
 {
     bool isSent = false;
-    Packet* packet = new Packet(m_directed->IsBroadcast());
+    Packet* packet = new Packet(m_directed->UsesVoiceProtocol());
     if (packet)
     {
         packet->BeginWrite(false);

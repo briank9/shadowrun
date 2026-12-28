@@ -48,6 +48,12 @@ private:
     bool CheckObjects();                                               // 0x005af4c0, not in a file yet
     void RemoveUnusedObjects();
     void RemoveAllObjects();
+    void SetViewer(const Matrix4x3& transform)
+    {
+        m_viewPoint.x = transform.position.x;
+        m_viewPoint.y = transform.position.y;
+        m_viewPoint.z = transform.position.z;
+    }
     WatchedObject* WatchObject(const Matrix4x3& place, Adept::Receiver* object);
     void WatchObjects(ObjectList<AI>& objects);
     void WatchSingleObject(Adept::Entity* object);

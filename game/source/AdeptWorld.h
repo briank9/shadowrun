@@ -27,9 +27,11 @@ public:
     virtual void Vf3D(AIInterface* object);                            // 0x004f34c0
     void RemoveAIObject(AIInterface* object);                          // 0x004f3070
     void AddUnknown118(AIInterface* object);                           // 0x004f3550  into the list at +0x118, if it is not in it
-    virtual void SaveState();                                          // 0x004f3720
+    virtual void SaveState(IO::Stream* stream, ErrorList* errors);
+                                                               // 0x004f3720
     virtual void PrepareForLoadState();                                // 0x004f3920
-    virtual void LoadState();                                          // 0x004f3a40
+    virtual void LoadState(IO::Stream* stream, ErrorList* errors);
+                                                               // 0x004f3a40
     virtual void FinishLoadPlayers();                                  // 0x004f1410
     virtual void Vf50() = 0;
     virtual void SetMainCell(Cell* cell) = 0;
@@ -39,6 +41,10 @@ public:
     virtual void Vf54();                                               // 0x005936e0
     virtual void Step(float time) = 0;
     virtual void Vf56() = 0;
+
+    // INLINE: 00529c80 ?GetSecondCell@World@Adept@@QBEABV?$ObjectHandle@VCell@Adept@@@@XZ
+    const ObjectHandle<Cell>& GetSecondCell() const { return m_unknown98; }
+    const ObjectHandle<Cell>& GetMainCell() const { return m_mainCell; }
 
     static void SaveNew(IO::Stream* stream, const EntityModel* model); // 0x004f1850
 

@@ -9,7 +9,7 @@
 
 namespace Elemental
 {
-struct Technique;
+class Shader;
 
 // The numbers of one shape.
 struct ShapeStatistics
@@ -47,7 +47,7 @@ public:
 
     virtual void AddToBucket(Snapshot* snapshot, DrawCommand* command, int bucket);
     // Makes a drawing step and puts it into the bucket of each pass.
-    virtual void AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, ShaderBall* shaderBall, Technique* technique);
+    virtual void AddDrawCommand(Snapshot* snapshot, ParameterScope* scope, ShaderBall* shaderBall, Shader* shader);
     // INLINE: 005111d0 ?Vf16@Primitive@Elemental@@UAE_NXZ
     virtual bool Vf16() { return true; }
     // False when there is no room for the values.

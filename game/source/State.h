@@ -2,12 +2,15 @@
 #pragma once
 
 #include "AI.h"
+#include "Application.h"
 #include "AICoreObject.h"
 #include "ObjectHandle.h"
 #include "SharedWString.h"
 
 namespace gaia
 {
+class AreaOfOperation;
+
 class State : public Adept::AICoreObject
 {
 public:
@@ -38,20 +41,24 @@ public:
     // A state with a higher priority goes before all with a lower one.
     // INLINE: 00598570 ?GetPriority@State@gaia@@UBEHXZ
     virtual int GetPriority() const { return m_priority; }
-    // INLINE: 00599d90 ?GetDesire@State@gaia@@UAEMXZ
-    virtual float GetDesire() { return 0.0f; }
+    // INLINE: 00599d90 ?GetDesire@State@gaia@@UAENXZ
+    virtual double GetDesire() { return 0.0f; }
     // INLINE: 00598580 ?NotifyOwnPlace@State@gaia@@UAEXXZ
     virtual void NotifyOwnPlace() {}
     // INLINE: 00598590 ?Vf3D@State@gaia@@UAE_NXZ
     virtual bool Vf3D() { return false; }
-    // INLINE: 005985a0 ?GetArea@State@gaia@@UAEPAXXZ
-    virtual void* GetArea() { return &m_unknown38; }
+    // INLINE: 005985a0 ?GetArea@State@gaia@@UAEAAV?$ObjectHandle@VAreaOfOperation@gaia@@@@XZ
+    virtual ObjectHandle<AreaOfOperation>& GetArea() { return m_area; }
     // INLINE: 005985b0 ?Vf3F@State@gaia@@UAEXXZ
     virtual void Vf3F() {}
-    virtual void GetDebugText(SharedWString& text, int unknown);
+    virtual void GetDebugText(SharedWString& text, bool showsStates);
     // INLINE: 005985c0 ?Vf41@State@gaia@@UAEXHH@Z
     virtual void Vf41(int unknown1, int unknown2) {}
 
+    // How fast the character of the team moves in this state.
+    // INLINE: 00598540 ?GetSpeed@State@gaia@@QAEMABUTeamId@@@Z
+    float GetSpeed(const TeamId& team) { return g_application->GetFactor(3, team) * m_desireFactor; }
+    const SharedWString& GetOwnName() const { return m_name; }
     // INLINE: 00598530 ?GetUnknown2C@State@gaia@@QBEMXZ
     float GetUnknown2C() const { return m_unknown2C; }
 
@@ -65,7 +72,7 @@ protected:
     float            m_unknown2C;                                      // +0x2c
     float            m_desireFactor;                                   // +0x30  the name is a guess
     int              m_priority;                                       // +0x34
-    int              m_unknown38;                                      // +0x38  the handle of a named area in some states
+    ObjectHandle<AreaOfOperation> m_area;                              // +0x38  set in some states
     bool             m_unknown3C;                                      // +0x3c
 };
 }

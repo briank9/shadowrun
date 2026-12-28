@@ -33,12 +33,12 @@ void PatchPrimitive::UnregisterClass()
 
 // Draws the prepared triangles of a patch of the surface; does nothing when there are none.
 // FUNCTION: 00572870 ?DrawStep@PatchPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
-void PatchPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+void PatchPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
-    int unknown1;
-    int unknown2 = StartPass(command, pass, &unknown1);
+    bool isNew;
+    const ShaderPass* pass = StartPass(command, bucket, &isNew);
     if (m_isReady)
-        DrawTriangles(snapshot, unknown1, command, unknown2, pass, m_type, 0, m_numVertices, 0, m_numIndices);
+        DrawTriangles(snapshot, isNew, command, pass, bucket, m_type, 0, m_numVertices, 0, m_numIndices);
 }
 
 // FUNCTION: 005728d0 ?SetIsReady@PatchPrimitive@Elemental@@QAEXXZ

@@ -14,6 +14,9 @@ struct GameLogCategory
 };
 
 class GameLogSource;
+// The log for programs, see 0x00474780.
+extern bool g_hasBinaryLog;                                            // 0x01268d4c
+void StartNewBinaryLog();                                              // 0x00474780
 void LockGameLog();                                                    // 0x00471d60
 void UnlockGameLog();                                                  // 0x00471d80
 void WriteGameLog(GameLogSource* source, const char* format, ...);     // 0x00472900
@@ -27,6 +30,12 @@ public:
     bool IsOn() const { return m_category->IsOn(m_level); }
     void Print(const char* format) { WriteGameLog(this, format); }
     template <class A> void Print(const char* format, A a) { WriteGameLog(this, format, a); }
+    template <class A, class B> void Print(const char* format, A a, B b) { WriteGameLog(this, format, a, b); }
+    template <class A, class B, class C> void Print(const char* format, A a, B b, C c) { WriteGameLog(this, format, a, b, c); }
+    template <class A, class B, class C, class D, class E, class F> __forceinline void Print(const char* format, const A& a, const B& b, const C& c, const D& d, const E& e, const F& f)
+    {
+        WriteGameLog(this, format, a, b, c, d, e, f);
+    }
     template <class A, class B, class C, class D> void Print(const char* format, A a, B b, C c, D d) { WriteGameLog(this, format, a, b, c, d); }
 
 private:

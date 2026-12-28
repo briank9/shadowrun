@@ -21,6 +21,7 @@ void HighCapacityEmitterPointList::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter that uses a list of points, for very many particles.
 // FUNCTION: 006e20c0 ??0HighCapacityEmitterPointList@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterPointList::HighCapacityEmitterPointList(ClassData* classData) : HighCapacityEmitter(classData)
 {
@@ -58,9 +59,11 @@ void HighCapacityEmitterPointList::GetReach(Vec3& out, const HighCapacityRendere
     out = Vec3(out.x + way.x, out.y + way.y, out.z + way.z);
 }
 
+// Creates empty settings of an emitter that uses a list of points, for very many particles, by class number.
 // FUNCTION: 006e2210 ?Create@HighCapacityEmitterPointList@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterPointList::Create(HandlePool pool) { return new (pool) HighCapacityEmitterPointList(s_class); }
 
+// Loads the settings of an emitter that uses a list of points, for very many particles.
 // FUNCTION: 006e22f0 ?Load@HighCapacityEmitterPointList@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterPointList::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -82,6 +85,7 @@ void HighCapacityEmitterPointList::Load(IO::Stream* stream, const ClassKey& key,
     }
 }
 
+// Saves the settings of an emitter that uses a list of points, for very many particles.
 // FUNCTION: 006e2520 ?Save@HighCapacityEmitterPointList@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterPointList::Save(IO::Stream* stream, ErrorList* errors)
 {

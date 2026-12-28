@@ -22,6 +22,7 @@ void Layer::UnregisterClass()
 // FUNCTION: 006b9de0 ?CreateInstance@Layer@PixelStorm@@UAEPAVLayerInstance@2@HHH@Z
 LayerInstance* Layer::CreateInstance(int, int, int) { return 0; }
 
+// Loads the common settings of a layer of an effect.
 // FUNCTION: 006b9df0 ?Load@Layer@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Layer::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -47,6 +48,7 @@ void Layer::RegisterClass()
 // FUNCTION: 006b9f70 ??0Layer@PixelStorm@@QAE@PAVClassData@@@Z
 Layer::Layer(ClassData* classData) : Module(classData) {}
 
+// Destroys the settings of a layer of an effect.
 // FUNCTION: 006b9f90 ??1Layer@PixelStorm@@UAE@XZ
 // FUNCTION: 006b9fd0 ??_GLayer@PixelStorm@@UAEPAXI@Z
 Layer::~Layer() {}

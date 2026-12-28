@@ -20,6 +20,7 @@ void Action_Training::UnregisterClass()
     s_class = 0;
 }
 
+// Destroys the script action for training bots with its script value.
 // FUNCTION: 00824700 ??1Action_Training@sr@@UAE@XZ
 // FUNCTION: 00824a40 ??_GAction_Training@sr@@UAEPAXI@Z
 Action_Training::~Action_Training() {}
@@ -89,6 +90,7 @@ void Action_Training::GetLowerStateName(LowerState state, SharedWString& name)
     }
 }
 
+// Creates the script action for training bots with an empty script value.
 // FUNCTION: 008249c0 ??0Action_Training@sr@@QAE@PAVClassData@@@Z
 Action_Training::Action_Training(ClassData* classData) : gaia::Action(classData)
 {

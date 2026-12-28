@@ -29,7 +29,7 @@ public:
         return m_vertexSize * m_numVertices;
     }
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope);
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
     virtual void AddShapeStatistics(ShapeStatistics* statistics);
 
     static NodeClassData* s_class;                                     // 0x01279b98

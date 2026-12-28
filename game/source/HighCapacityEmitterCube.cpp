@@ -21,6 +21,7 @@ void HighCapacityEmitterCube::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter that starts very many particles inside a box.
 // FUNCTION: 006e5380 ??0HighCapacityEmitterCube@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterCube::HighCapacityEmitterCube(ClassData* classData)
     : HighCapacityEmitter(classData)
@@ -52,9 +53,11 @@ void HighCapacityEmitterCube::GetReach(Vec3& out, const HighCapacityRenderer* re
     out = Vec3(out.x + way.x, out.y + way.y, out.z + way.z);
 }
 
+// Creates an object of class PixelStorm::HighCapacityEmitterCube with its standard values.
 // FUNCTION: 006e54a0 ?Create@HighCapacityEmitterCube@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterCube::Create(HandlePool pool) { return new (pool) HighCapacityEmitterCube(s_class); }
 
+// Loads the settings of an emitter in the shape of a box, for very many particles.
 // FUNCTION: 006e5560 ?Load@HighCapacityEmitterCube@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterCube::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -69,6 +72,7 @@ void HighCapacityEmitterCube::Load(IO::Stream* stream, const ClassKey& key, Erro
     }
 }
 
+// Saves the settings of an emitter in the shape of a box, for very many particles.
 // FUNCTION: 006e5650 ?Save@HighCapacityEmitterCube@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterCube::Save(IO::Stream* stream, ErrorList* errors)
 {

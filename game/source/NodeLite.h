@@ -85,6 +85,9 @@ private:
     ClassData* m_class;                                                // +0x04
 };
 
+// For a node whose class was tested with IsA. The name is ours.
+template <class T> inline T* CastNode(NodeLite* node) { return (T*)node; }
+
 // Makes an object from a stream and loads it. 0 when the stream does not hold an object of the class or one derived from it.
 NodeLite* CreateNodeLite(IO::Stream* stream, ErrorList* errors, const ClassData* classData);
 // The same with the file that holds the object.

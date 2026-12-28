@@ -20,6 +20,7 @@ void HighCapacityEmitterBone::UnregisterClass()
     s_class = 0;
 }
 
+// Creates the settings of an emitter along the bones of a character, for very many particles.
 // FUNCTION: 006e3610 ??0HighCapacityEmitterBone@PixelStorm@@QAE@PAVClassData@@@Z
 HighCapacityEmitterBone::HighCapacityEmitterBone(ClassData* classData) : HighCapacityEmitter(classData)
 {
@@ -37,6 +38,7 @@ HighCapacityEmitterBone::HighCapacityEmitterBone(ClassData* classData) : HighCap
     m_speedZ.high = 1.0f;
 }
 
+// Destroys the settings of an emitter along the bones of a character, for very many particles.
 // FUNCTION: 006e36a0 ??1HighCapacityEmitterBone@PixelStorm@@UAE@XZ
 // FUNCTION: 006e4420 ??_GHighCapacityEmitterBone@PixelStorm@@UAEPAXI@Z
 HighCapacityEmitterBone::~HighCapacityEmitterBone() {}
@@ -53,6 +55,7 @@ void HighCapacityEmitterBone::GetReach(Vec3& out, const HighCapacityRenderer* re
 // FUNCTION: 006e43f0 ?Create@HighCapacityEmitterBone@PixelStorm@@SAPAXW4HandlePool@@@Z
 void* HighCapacityEmitterBone::Create(HandlePool pool) { return new (pool) HighCapacityEmitterBone(s_class); }
 
+// Loads the settings of an emitter along the bones of a character, for very many particles.
 // FUNCTION: 006e3150 ?Load@HighCapacityEmitterBone@PixelStorm@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void HighCapacityEmitterBone::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -71,6 +74,7 @@ void HighCapacityEmitterBone::Load(IO::Stream* stream, const ClassKey& key, Erro
     }
 }
 
+// Saves the settings of an emitter along the bones of a character, for very many particles.
 // FUNCTION: 006e3000 ?Save@HighCapacityEmitterBone@PixelStorm@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void HighCapacityEmitterBone::Save(IO::Stream* stream, ErrorList* errors)
 {

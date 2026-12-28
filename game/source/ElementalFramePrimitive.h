@@ -18,7 +18,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope);
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
     virtual void SetPlace(const Matrix4x3& place);
     virtual Matrix4x3* GetPlace();
 

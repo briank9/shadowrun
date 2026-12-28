@@ -47,6 +47,9 @@ public:
 
     // What is added next goes below the new node.
     PoseNode* OpenNode(float weight);                                  // 0x004ba020
+    // The same for a caller that does not need the node.
+    // INLINE: 004a28b0 ?OpenGroup@PoseTree@FasaAnim@@QAEXM@Z
+    void OpenGroup(float weight) { OpenNode(weight); }
     void CloseNode();                                                  // 0x004b9440
     // The same for a new channel, for example for another part of the body.
     void BeginChannel(float weight);                                   // 0x004ba7d0

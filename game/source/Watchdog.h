@@ -12,6 +12,16 @@ public:
     virtual ~WatchdogThread();
     virtual int Run();
 
+    // INLINE: 004c9f10 ?Activate@WatchdogThread@Adept@@QAEXXZ
+    void Activate()
+    {
+        m_unknown1D = true;
+        m_isActive = true;
+    }
+    // INLINE: 004c9f20 ?Deactivate@WatchdogThread@Adept@@QAEXXZ
+    void Deactivate() { m_isActive = false; }
+    bool IsActive() const { return m_isActive; }
+
 private:
     // The names of the first two are guesses. The application clears m_isActive from its own thread when its state changes
     // (0x004caa40), while Run looks at it.

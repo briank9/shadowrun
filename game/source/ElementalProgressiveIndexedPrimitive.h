@@ -20,7 +20,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual int GetMemory(int* numVertices, int* numIndices);
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);   // 0x005750d0
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);   // 0x005750d0
 
     static NodeClassData* s_class;                                     // 0x01279ba0
 

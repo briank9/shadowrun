@@ -1,55 +1,141 @@
-// The rules of the present game. Only what the files here use so far.
+// The rules of the present game.
 #pragma once
 
+#include "Array.h"
+#include "DisplayString.h"
+#include "ObjectHandle.h"
+#include "Receiver.h"
+#include "ResourceId.h"
+#include "SharedString.h"
 #include "TeamId.h"
+
+struct Angles;
+struct Vec3;
 
 namespace Adept
 {
+class FDataAggregate;
+class GameTypeMapReference;
+class Mission;
+class Player;
 class Team;
 
-// The names come from the functions in matched/. The addresses are those of gaia::gaiaGameType.
-class GameType
+// The number of a match. Two zeros without a match in the network.
+struct GameId
+{
+    __int64 m_unknown00;                                               // +0x00
+    __int64 m_unknown08;                                               // +0x08
+};
+
+// The names of the functions come from what the derived classes do, most are guesses. The functions without a name of their own
+// are named after their place in the vtable; their arguments are not understood.
+class GameType : public Receiver
 {
 public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B();
-    virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
-    virtual void Vf10(); virtual void Vf11(); virtual void Vf12(); virtual void Vf13();
-    virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17();
-    virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
-    virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24(); virtual void Vf25();
-    virtual void Vf26(bool unknown);                                   // 0x0051df70
-    virtual void Vf27(); virtual void Vf28(); virtual void Vf29(); virtual void Vf2A();
-    virtual void Vf2B(); virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E();
-    virtual void Vf2F(); virtual void Vf30(); virtual void Vf31(); virtual void Vf32();
-    virtual void Vf33();
-    virtual int GetNumTeams();                                         // 0x004e6f00
-    virtual void Vf35(); virtual void Vf36();
-    virtual void Vf37(); virtual void Vf38(); virtual void Vf39(); virtual void Vf3A();
-    virtual void Vf3B(); virtual void Vf3C(); virtual void Vf3D(); virtual void Vf3E();
-    virtual void Vf3F(); virtual void Vf40(); virtual void Vf41(); virtual void Vf42();
-    virtual void Vf43(); virtual void Vf44(); virtual void Vf45(); virtual void Vf46();
-    virtual void Vf47(); virtual void Vf48(); virtual void Vf49(); virtual void Vf4A();
-    virtual void Vf4B(); virtual void Vf4C(); virtual void Vf4D(); virtual void Vf4E();
-    virtual void Vf4F(); virtual void Vf50(); virtual void Vf51(); virtual void Vf52();
-    virtual void Vf53(); virtual void Vf54(); virtual void Vf55(); virtual void Vf56();
-    virtual void Vf57(); virtual void Vf58(); virtual void Vf59(); virtual void Vf5A();
-    virtual void Vf5B(); virtual void Vf5C(); virtual void Vf5D(); virtual void Vf5E();
-    virtual void Vf5F(); virtual void Vf60(); virtual void Vf61(); virtual void Vf62();
-    virtual void Vf63(); virtual void Vf64(); virtual void Vf65(); virtual void Vf66();
-    virtual void Vf67(); virtual void Vf68(); virtual void Vf69(); virtual void Vf6A();
-    virtual void Vf6B(); virtual void Vf6C(); virtual void Vf6D(); virtual void Vf6E();
-    virtual void Vf6F(); virtual void Vf70(); virtual void Vf71(); virtual void Vf72();
-    virtual void Vf73(); virtual void Vf74(); virtual void Vf75(); virtual void Vf76();
-    virtual void Vf77(); virtual void Vf78(); virtual void Vf79(); virtual void Vf7A();
-    virtual void Vf7B();
-    virtual void Vf7C(bool unknown);                                   // 0x00590e40
+    static void RegisterClass();
+    static void UnregisterClass();
 
+    GameType(ClassData* classData);
+    virtual ~GameType();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void Activate(ErrorList* errors);
+
+    // These hand the call on to the mission of the map.
+    virtual void NotifyCinemas();
+    virtual void UpdateMission();
+    virtual bool HasNoMission();
+    virtual void SaveState(IO::Stream* stream, ErrorList* errors);
+    virtual void LoadState(IO::Stream* stream, ErrorList* errors);
+    virtual void CloseCinemas();
+
+    virtual GameId GetGameId() = 0;
+    virtual bool CanRespawn(Player* player);
+    virtual bool MayRespawn(Player* player);
+    virtual void Vf1C(int unknown);
+    virtual void MarkForRespawn(Player* player);
+    virtual void Vf1E(int unknown);
+    virtual void Vf1F(int unknown1, int unknown2);
+    virtual void Vf20(int unknown1, int unknown2);
+    virtual void ApplyNetworkState();
+    virtual void CheckMatchWon();
+    virtual bool IsMatchOver();
+    virtual bool Vf24();
+    virtual void StartMatch();
+    virtual void EndMatch(bool unknown);
+    virtual void Vf27();
+    virtual void Vf28();
+    virtual bool Vf29(int unknown);
+    virtual bool CanRespawnInState(bool unknown);
+    virtual bool Vf2B();
+    virtual void ShowStatistics(bool isShown);
+    struct Unknown2D { int m_unknown00[20]; };
+    virtual int Vf2D(Unknown2D unknown);
+    virtual float Vf2E();
+    virtual int Vf2F();
+    virtual float Vf30();
+    virtual float Vf31();
+    virtual TeamId Vf32();
+    virtual TeamId Vf33();
+    virtual int GetNumTeams();
+    virtual bool Vf35();
+    virtual bool OrderStartWeapons(Player* player);
+    virtual void Vf37(int unknown1, int unknown2);
+    virtual bool Vf38(int unknown);
+    virtual void GiveRaceAbilities(Player* player, int unknown);
+    virtual bool CanBuy(Player* player);
+    virtual const ResourceId& Vf3B();
+    virtual void Vf3C(int unknown1, int unknown2, int unknown3);
+    virtual void RewardKill() = 0;
+    // The number of a value that the scripts can ask for, for GetValue.
+    virtual int FindValue(const SharedWString& name, int& number);
+    virtual float GetValue(int number, int unknown);
+    virtual Mission* GetMission() = 0;
+
+    virtual int GetNumMaps();
+    virtual const DisplayString& GetMapTitle(int map);
+    virtual const SharedString& Vf43(int map);
+    virtual void PickSpawnPoint(const TeamId& team, int unused, Vec3& position, Angles& angles, int unused2);
+    virtual void LoadMission(const SharedString& path) = 0;
+    virtual void LeaveMatch();
+    virtual bool HasSecondPackage(int map);
+    virtual bool HasPackage(int map);
+    virtual void Reset(bool isMaster);
+    virtual void StartNewMatch();
+
+    // The first one that is not the given one.
+    Team* GetOtherTeam(const Team* team) const;
     // 0 when there is none.
     Team* FindTeam(const TeamId& team);                                // 0x004e7010
+    Team* GetTeam(int i) const;
+    // The one with the highest score.
+    Team* GetLeadingTeam() const;
+    // Of the leading team and the other one.
+    int GetNumPlayers() const;
+    // Package and world, and the second package if there is one.
+    SharedString GetMapName(int map) const;
+
+    static ReceiverClassData* s_class;                                 // 0x01279058
+
+protected:
+    Array<ResourceId>                          m_texts;                // +0x1c  one file for each language
+    Array<ObjectHandle<GameTypeMapReference> > m_maps;                 // +0x24
+    bool                                       m_canRespawn;           // +0x2c
+    float                                      m_unknown30;            // +0x30
+    bool                                       m_hasTimeLimit;         // +0x34
+    float                                      m_timeLimit;            // +0x38
+    DisplayString                              m_title;                // +0x3c
+    TeamId                                     m_unknown40;            // +0x40
+    Array<ObjectHandle<Team> >                 m_teams;                // +0x44
+    double                                     m_time;                 // +0x50  what is left when there is a limit
+    bool                                       m_isRunning;            // +0x58
+    bool                                       m_isStarted;            // +0x59
+    bool                                       m_unknown5A;            // +0x5a
+    bool                                       m_isMaster;             // +0x5b  whether this machine runs the rules
+    bool                                       m_unknown5C;            // +0x5c
+    int                                        m_unknown60;            // +0x60
+    FDataAggregate*                            m_banks;                // +0x64
+    bool                                       m_unknown68;            // +0x68
 };
 }
 extern Adept::GameType* g_gameType;                                    // 0x0127905c

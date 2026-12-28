@@ -29,6 +29,7 @@ Condition_Player::Condition_Player(ClassData* classData) : gaia::Condition(class
 // FUNCTION: 0089b9b0 ??_GCondition_Player@sr@@UAEPAXI@Z
 Condition_Player::~Condition_Player() {}
 
+// Creates a new mission script condition about a player.
 // FUNCTION: 0089b970 ?Create@Condition_Player@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_Player::Create(HandlePool pool) { return new (pool) Condition_Player(s_class); }
 

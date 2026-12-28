@@ -33,6 +33,7 @@ Action_Control::Action_Control(ClassData* classData) : gaia::Action(classData)
 // FUNCTION: 0082cca0 ??_GAction_Control@sr@@UAEPAXI@Z
 Action_Control::~Action_Control() {}
 
+// Creates a new mission script action that blocks what a player may do.
 // FUNCTION: 0082cc60 ?Create@Action_Control@sr@@SAPAXW4HandlePool@@@Z
 void* Action_Control::Create(HandlePool pool) { return new (pool) Action_Control(s_class); }
 

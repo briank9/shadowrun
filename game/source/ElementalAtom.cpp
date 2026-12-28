@@ -1,10 +1,11 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // ElementalAtom.cpp - the name is ours, the exe does not give the original one away.
-// The base of all shapes that can be drawn. The functions are at 0x00577800-0x00577c01 in the exe. Not here:
-//   0x00577a00  loads an atom in the background: needs the cache of the file loading
+// The base of all shapes that can be drawn. The functions are at 0x00577800-0x00577c01 in the exe.
 #include "ElementalAtom.h"
 #include "ElementalElement.h"
 #include "ErrorList.h"
+#include "GameAssert.h"
+#include "ResourceCache.h"
 #include "Stream.h"
 
 namespace Elemental
@@ -44,5 +45,37 @@ void Atom::Save(IO::Stream* stream, ErrorList* errors)
 {
     IO::Cachable::Save(stream, errors);
     stream->WriteBytes(&m_bounds, sizeof(m_bounds));
+}
+
+// Runs when the file is there. The object goes into the cache, and into the reference that waits for it.
+// FUNCTION: 00577a00 ?OnFileLoaded@Atom@Elemental@@SAHPAUFinishedRequest@IO@@H@Z
+int Atom::OnFileLoaded(IO::FinishedRequest* request, int unknown)
+{
+    IO::LoadRequest* loaded = request->m_request;
+    IO::Resource* resource = (IO::Resource*)loaded->m_stream;
+    const ResourceId& id = resource->GetResourceId();
+    IO::ResourceCache::Iterator place(IO::g_resourceCache, id);
+    Atom* object;
+    if (!place.IsAtEnd())
+    {
+        object = (Atom*)place.GetReference().Get();
+    }
+    else
+    {
+        ErrorList errors;
+        object = (Atom*)CreateFromStream(resource, &errors, (HandlePool)4, Atom::s_class);
+        if (errors.HasErrors())
+        {
+            errors.Print();
+            if (Assert_Message(L"%S : failed load, check spew log", resource->GetName()))
+                __debugbreak();
+        }
+        IO::g_resourceCache->Set(resource->GetResourceId(), object);
+    }
+    loaded = request->m_request;
+    if (loaded->GetReference()->m_value == 0)
+        loaded->GetReference()->Assign(object);
+    request->Release();
+    return 0;
 }
 }

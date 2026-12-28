@@ -183,23 +183,23 @@ void* IndexedPrimitive::Create(HandlePool pool) { return new (pool) IndexedPrimi
 
 // Draws a shape now: chooses its shader, its corner points and the wanted list of triangles.
 // FUNCTION: 00576c90 ?DrawNow@IndexedPrimitive@Elemental@@IAEXPAVSnapshot@2@PAVDrawCommand@2@HPAVStaticIB@DirectX@@W4PrimitiveType@2@GGGG@Z
-void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int pass, DirectX::StaticIB* indexBuffer, PrimitiveType type,
+void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int bucket, DirectX::StaticIB* indexBuffer, PrimitiveType type,
                                unsigned short firstVertex, unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices)
 {
-    int unknown1;
-    int unknown2 = StartPass(command, pass, &unknown1);
-    VertexDeclaration* declaration = command->m_shaderBall->m_shader.Get()->m_vertexDeclaration.Get();
+    bool isNew;
+    const ShaderPass* pass = StartPass(command, bucket, &isNew);
+    VertexDeclaration* declaration = command->m_shaderBall->m_style.Get()->m_vertexDeclaration.Get();
     DirectX::g_device->SetVertexLayout(declaration->m_layout);
     SetVertexBuffers(declaration);
     DirectX::g_device->SetIndexBuffer(indexBuffer->m_buffer, firstVertex);
-    DrawTriangles(snapshot, unknown1, command, unknown2, pass, type, firstVertex, numVertices, firstIndex, numIndices);
+    DrawTriangles(snapshot, isNew, command, pass, bucket, type, firstVertex, numVertices, firstIndex, numIndices);
 }
 
 // Draws the object with its own index and vertex data.
 // FUNCTION: 00576db0 ?DrawStep@IndexedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
-void IndexedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int pass)
+void IndexedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
-    DrawNow(snapshot, command, pass, m_indexBuffer, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
+    DrawNow(snapshot, command, bucket, m_indexBuffer, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
 }
 
 // Adds the corner points and indices of a shape to the statistics and lets the material do the same.
@@ -211,9 +211,9 @@ void IndexedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
     ShaderBall* shaderBall = m_shaderBall.Get();
     if (shaderBall)
     {
-        Shader* shader = shaderBall->m_shader.GetByCall();
-        if (shader)
-            shader->AddShapeStatistics(statistics);
+        Style* style = shaderBall->m_style.GetByCall();
+        if (style)
+            style->AddShapeStatistics(statistics);
     }
 }
 

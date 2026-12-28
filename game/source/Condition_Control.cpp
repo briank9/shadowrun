@@ -29,6 +29,7 @@ Condition_Control::Condition_Control(ClassData* classData) : gaia::Condition(cla
 // FUNCTION: 0089ca60 ??_GCondition_Control@sr@@UAEPAXI@Z
 Condition_Control::~Condition_Control() {}
 
+// Creates a new mission script condition about the controls.
 // FUNCTION: 0089ca20 ?Create@Condition_Control@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_Control::Create(HandlePool pool) { return new (pool) Condition_Control(s_class); }
 

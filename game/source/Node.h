@@ -32,8 +32,9 @@ public:
     virtual void Vf0B(int unknown);                                    // 0x0046b930
     // The name of the file that the object comes from.
     virtual SharedString GetFileName();                                // 0x0046c680  "<empty>"
-    virtual int  GetReferenceByName(SharedString name);                // 0x0046c6b0  0
+    virtual int  GetReferenceByName(SharedWString name);               // 0x0046c6b0  0
 
+    const ClassData* GetClass() const { return m_class; }
     const SharedWString& GetClassName() const { return m_class->GetName(); }
     bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
     // The exe has a copy for many classes. That it is a template of this class is a guess.

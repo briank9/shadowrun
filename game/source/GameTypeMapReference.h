@@ -1,0 +1,55 @@
+// A map in the list of a mode of the game.
+#pragma once
+
+#include "Array.h"
+#include "ClassData.h"
+#include "DisplayString.h"
+#include "Node.h"
+#include "ResourceId.h"
+#include "SharedString.h"
+
+namespace Adept
+{
+// The names of the members come from how GameType uses them, most are guesses.
+class GameTypeMapReference : public Node
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
+
+    GameTypeMapReference(ClassData* classData);
+    virtual ~GameTypeMapReference();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+
+    void CopyFrom(const GameTypeMapReference& other);
+
+    const DisplayString& GetTitle() const { return m_title; }
+    const SharedString& GetPackage() const { return m_package; }
+    const SharedString& GetWorld() const { return m_world; }
+    const SharedString& GetSecondPackage() const { return m_secondPackage; }
+    const SharedString& GetUnknown38() const { return m_unknown38; }
+
+    static NodeClassData* s_class;                                     // 0x012793d8
+
+private:
+    Array<ResourceId> m_texts;                                         // +0x0c  one file for each language
+    SharedString      m_name;                                          // +0x14
+    SharedWString     m_unknown18;                                     // +0x18
+    SharedWString     m_unknown1C;                                     // +0x1c
+    SharedWString     m_unknown20;                                     // +0x20
+    DisplayString     m_title;                                         // +0x24
+    DisplayString     m_unknown28;                                     // +0x28
+    SharedString      m_package;                                       // +0x2c
+    SharedString      m_world;                                         // +0x30
+    SharedString      m_secondPackage;                                 // +0x34
+    SharedString      m_unknown38;                                     // +0x38
+    float             m_unknown3C;                                     // +0x3c
+    bool              m_unknown40;                                     // +0x40
+    bool              m_unknown41;                                     // +0x41
+    bool              m_unknown42;                                     // +0x42
+    int               m_unknown44;                                     // +0x44
+    int               m_unknown48;                                     // +0x48
+};
+}

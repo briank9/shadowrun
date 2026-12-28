@@ -21,11 +21,16 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
+    const TeamId& GetTeam() const { return m_team; }
+    const Vec3& GetTarget() const { return m_target; }
+    const Transform& GetArea() const { return m_area; }
+
     static NodeClassData* s_class;                                     // 0x012793dc
 
 private:
     TeamId    m_team;                                                  // +0x0c
-    Vec3      m_unknown10;                                             // +0x10
-    Transform m_transform;                                             // +0x20
+    Vec3      m_target;                                                // +0x10  where a new player looks to
+    // Not a place in the usual sense: the position holds the middle and the radius of a ball, the scale half of the size of the box in it.
+    Transform m_area;                                                  // +0x20
 };
 }

@@ -8,8 +8,8 @@ Allowed by the maintainer on 2026-12-27. The original was built with optimizatio
 
 | File | Range in the exe | State |
 |---|---|---|
-| `AnimState.cpp` | from about 0x004a3930 to 0x004a8bf0 (AnimHolderState, AnimTransition, AnimAction) | being built |
-| `AnimLimitedSpeedBlender.cpp` | parts of 0x004ab400 to 0x004ad4a0 | being built |
+| `AnimState.cpp` | 0x004a3a00-0x004a48b4 (without 0x004a3f10, an inline function of a header), 0x004a4a40-0x004a6e15, 0x004a7130-0x004a8aee | all functions match |
+| `AnimLimitedSpeedBlender.cpp` | 0x004ab530-0x004ab617, 0x004ab730-0x004ac517, 0x004ac9b0-0x004acadf | all functions match |
 
 ## `volatile`
 
@@ -21,6 +21,9 @@ Allowed by the maintainer on 2026-12-27 for variables that another thread change
 | handle table 0x011e8cf0 | `HandleTable.h` | every thread that creates or destroys an object |
 | `NodePool::m_firstFree`, `m_lastFree`, `m_nextSerial` (list of free places in the handle table) | `NodePool.h` | every thread that creates or destroys an object |
 | `s_position` and `s_randoms` (0x01100ce4, 0x019421d0), the random numbers of the effects | `EffectRandom.cpp` | every thread that takes a random number for an effect (seen from the `InterlockedCompareExchange` loop in 0x006e6090; the threads were not traced) |
+| `ReadCommand::m_state`, the state of an order to read a file | `ReadThread.h` | the reading thread; the threads that ask for files change it too and wait for it |
+| `g_cursorState` (0x0193da84), whether the mouse pointer is hidden | `PCWindow.cpp` | the game thread and the thread that loads |
+| `LiveRequest::m_result`, the result of a request to LIVE | `LiveApi.h` | the LIVE library (xlive.dll) when a request ends in the background; the writer is not in the exe |
 | log source pointer of the network library | `NetLog.h` | every thread that writes the same log line first |
 | log source pointer of the game log | `GameLog.h` | the same |
 | `WatchdogThread::m_isActive` (+0x1c) | `Watchdog.h` | the application, when its state changes |
@@ -34,7 +37,7 @@ The rule, all four must hold:
 
 ### Left out because of this rule
 
-Decided by the maintainer on 2026-12-27: the rule stays as it is. These functions match in `matched/`, but so far only with `volatile` on something that is not shared, so they are missing in `game/`. All but the last need it on a temporary copy of an entry of the handle table that only the function itself sees. That may be what the original did, or only a trick that gives the same bytes. If nobody finds a more natural way to write them, this is decided again before `game/` is finished.
+Decided by the maintainer on 2026-12-27: the rule stays as it is. These functions match in `matched/`, but so far only with `volatile` on something that is not shared, so they are missing in `game/`. Most of them need it on a temporary copy of an entry of the handle table that only the function itself sees. That may be what the original did, or only a trick that gives the same bytes. If nobody finds a more natural way to write them, this is decided again before `game/` is finished.
 
 | Function | What it does | Needs `volatile` on |
 |---|---|---|
@@ -43,6 +46,10 @@ Decided by the maintainer on 2026-12-27: the rule stays as it is. These function
 | 0x00576b20 `IndexedPrimitive::Draw` | draws an indexed 3D shape | a temporary copy of a table entry |
 | 0x005617c0 destructor of `Mode` | destroys a drawing mode (a set of shader choices) | a temporary copy of a table entry |
 | 0x006e26f0, 0x006e3750, 0x006e0f20: `StartParticle` of `HighCapacityEmitter::PointList`, `Bone` and `RibbonBone` | start a particle at a point of a list or a bone | a temporary copy of a table entry (the first two also need `__restrict`) |
+| 0x005c3480 `MoverAI::Update`, 0x005c4a50 `MoverAI::RebuildAreas`, 0x00599c00 `State_Migrate::Update` | step of the AI of a character, its areas, walking to another area | `AIMovement::m_state`, which only the AI step changes |
+| 0x005a4160 `Squad::SpawnFirstMembers` | creates the first members of a squad | a cast |
+| 0x004a49c0 | an animation function | a variable that is not shared |
+| 0x0066a0a0 `RollingAverage::Update` | sums over the last seconds | a local copy |
 | 0x005750d0 `ProgressiveIndexedPrimitive::DrawStep` | draws one level of detail of a shape | an argument |
 
 ## Bugs of the original

@@ -4,6 +4,8 @@
 #include "HeapAllocator.h"                                             // has to come before <list>, it switches the checked iterators off
 #include <list>
 
+extern HeapReference g_adeptHeapReference;                             // 0x01278cc4  tasks are made with new (g_adeptHeapReference)
+
 namespace Adept
 {
 // The name is a guess. The exe has no vtable of this class: its constructor does not set one.
@@ -20,30 +22,35 @@ public:
 class FryDeathRowTask : public BackgroundTask
 {
 public:
+    virtual ~FryDeathRowTask() {}
     virtual bool Run();
 };
 
 class RoutePacketsTask : public BackgroundTask
 {
 public:
+    virtual ~RoutePacketsTask() {}
     virtual bool Run();
 };
 
 class ManageTextureCacheTask : public BackgroundTask
 {
 public:
+    virtual ~ManageTextureCacheTask() {}
     virtual bool Run();
 };
 
 class ProcessAudioTask : public BackgroundTask
 {
 public:
+    virtual ~ProcessAudioTask() {}
     virtual bool Run();
 };
 
 class ProcessVoiceTask : public BackgroundTask
 {
 public:
+    virtual ~ProcessVoiceTask() {}
     virtual bool Run();
 };
 

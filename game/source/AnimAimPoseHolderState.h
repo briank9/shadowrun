@@ -28,6 +28,7 @@ public:
     virtual float GetLength() { return 0.0f; }
 
     void SetWeight(int pose, float weight);
+    Array<BlenderNodeBase*>& GetPoses() { return m_poses; }
 
     static NodeLiteClassData* s_class;                                 // 0x012779bc
 

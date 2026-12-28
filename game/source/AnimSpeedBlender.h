@@ -13,17 +13,8 @@ public:
     static void UnregisterClass();
     static NodeLite* Create();
 
-    // INLINE: 004ad550 ??0SpeedBlendHolderSlot@Anim@@QAE@PAVClassData@@@Z
-    SpeedBlendHolderSlot(ClassData* classData) : BlendBaseSlot(classData)
-    {
-        m_weight = 0.0f;
-        m_speed = 0.0f;
-        m_startSpeed = 0.0f;
-        m_endSpeed = 0.0f;
-    }
-    // INLINE: 004ad580 ??1SpeedBlendHolderSlot@Anim@@UAE@XZ
-    // INLINE: 004ad780 ??_GSpeedBlendHolderSlot@Anim@@UAEPAXI@Z
-    virtual ~SpeedBlendHolderSlot() {}
+    SpeedBlendHolderSlot(ClassData* classData);
+    virtual ~SpeedBlendHolderSlot();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
@@ -101,6 +92,16 @@ public:
 
     // The range of the chosen animation, or of all when none is chosen.
     void GetSpeedRange(float* start, float* end);
+    int GetNumSlots() const { return m_slots.GetSize(); }
+    SpeedBlendHolderSlot* GetSlot(int i) { return m_slots[i]; }
+    // INLINE: 004a3900 ?SetSpeedRange@AnimSpeedBlender@Anim@@QAEXMM@Z
+    void SetSpeedRange(float start, float end)
+    {
+        m_startSpeed = start;
+        m_endSpeed = end;
+    }
+    // The pointer stays.
+    void SetWantedSpeed(const float* speed) { m_wantedSpeed = speed; }
 
     static NodeLiteClassData* s_class;                                 // 0x01277a28
 

@@ -27,6 +27,7 @@ Condition_GameType::Condition_GameType(ClassData* classData) : gaia::Condition(c
 // FUNCTION: 0089a780 ??_GCondition_GameType@sr@@UAEPAXI@Z
 Condition_GameType::~Condition_GameType() {}
 
+// Creates a new mission script condition about the game mode.
 // FUNCTION: 0089a740 ?Create@Condition_GameType@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_GameType::Create(HandlePool pool) { return new (pool) Condition_GameType(s_class); }
 

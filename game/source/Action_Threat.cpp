@@ -20,9 +20,11 @@ void Action_Threat::UnregisterClass()
     s_class = 0;
 }
 
+// Creates a script action about a threat with an empty script value.
 // FUNCTION: 00825030 ??0Action_Threat@sr@@QAE@PAVClassData@@@Z
 Action_Threat::Action_Threat(ClassData* classData) : gaia::Action(classData) {}
 
+// Destroys the script action for opponents of the AI with its script value.
 // FUNCTION: 008250b0 ??1Action_Threat@sr@@UAE@XZ
 // FUNCTION: 008251b0 ??_GAction_Threat@sr@@UAEPAXI@Z
 Action_Threat::~Action_Threat() {}

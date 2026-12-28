@@ -50,7 +50,7 @@ void State::RegisterClass()
 
 // Creates the basic part of an AI behaviour with its standard values.
 // FUNCTION: 005b7f20 ??0State@gaia@@QAE@PAVClassData@@@Z
-State::State(ClassData* classData) : AICoreObject(classData), m_unknown38(0)
+State::State(ClassData* classData) : AICoreObject(classData)
 {
     if (m_name.IsBlank())
         m_name = GetClassName();
@@ -108,8 +108,8 @@ void State::Save(IO::Stream* stream, ErrorList* errors)
 }
 
 // Adds the name of the state and a fixed text to a text for the debug display.
-// FUNCTION: 005b81a0 ?GetDebugText@State@gaia@@UAEXAAVSharedWString@@H@Z
-void State::GetDebugText(SharedWString& text, int unknown)
+// FUNCTION: 005b81a0 ?GetDebugText@State@gaia@@UAEXAAVSharedWString@@_N@Z
+void State::GetDebugText(SharedWString& text, bool showsStates)
 {
     text += m_name.GetText();
     text += L"\n";

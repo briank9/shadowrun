@@ -28,6 +28,7 @@ Condition_Weapon::Condition_Weapon(ClassData* classData) : gaia::Condition(class
 // FUNCTION: 0089be90 ??_GCondition_Weapon@sr@@UAEPAXI@Z
 Condition_Weapon::~Condition_Weapon() {}
 
+// Creates a new mission script condition about weapons.
 // FUNCTION: 0089be40 ?Create@Condition_Weapon@sr@@SAPAXW4HandlePool@@@Z
 void* Condition_Weapon::Create(HandlePool pool) { return new (pool) Condition_Weapon(s_class); }
 

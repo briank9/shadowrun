@@ -38,6 +38,8 @@ public:
     // INLINE: 004a2200 ?SetSpeed@AnimAimPoseHolder@Anim@@UAEXM@Z
     virtual void SetSpeed(float speed) {}
 
+    Array<BlenderNodeBase*>& GetPoses() { return m_poses; }
+
     static NodeLiteClassData* s_class;                                 // 0x012779c0
 
 private:

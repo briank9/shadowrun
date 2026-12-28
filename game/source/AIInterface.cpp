@@ -3,6 +3,7 @@
 // The objects that the AI has to know. The functions are at 0x0050aa30-0x0050af50 in the exe.
 // Not here: an empty function (0x0050aa50).
 #include "AIInterface.h"
+#include "World.h"
 #include "ErrorList.h"
 
 namespace Adept
@@ -31,6 +32,9 @@ AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unkn
     if (g_physicsWorld)
         g_physicsWorld->Vf3D(this);
 }
+
+// FUNCTION: 0050ad80 ?RegisterWithWorld@AIInterface@Adept@@UAEXXZ
+void AIInterface::RegisterWithWorld() { g_physicsWorld->AddUnknown118(this); }
 
 // Destroys the connection of an object to the AI: takes it out of the list of the world, if there is one.
 // FUNCTION: 0050ad90 ??1AIInterface@Adept@@UAE@XZ

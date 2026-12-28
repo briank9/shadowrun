@@ -9,6 +9,7 @@
 #include "GameMath.h"
 #include "KeyNames.h"
 #include "PCInput.h"
+#include "PCWindow.h"
 #include "SharedString.h"
 
 extern "C"
@@ -162,9 +163,7 @@ extern int  g_keys[];                                                  // 0x0193
 extern int  g_directions[4];                                           // 0x010fcf80
 extern unsigned long g_axisObjects[6];             // 0x010fcfd4
 extern bool g_isVibrationOn;                                           // 0x010fcebd
-extern bool g_keepsCursorInside;                                       // 0x0193da73
 
-void UpdateCursor(int unknown);                                        // 0x00672140
 
 namespace PC
 {
@@ -554,7 +553,7 @@ void DInput::Update(float duration)
         }
         m_resetSoon = false;
     }
-    UpdateCursor(0);
+    UpdateCursor(false);
     if (m_acquireSoon)
     {
         AcquireAll();

@@ -42,8 +42,9 @@ Component::~Component() {}
 
 // ORIGINAL BUG: with a stream of the caller, the place in it is right afterwards only when the settings write nothing behind
 // their own number.
-// FUNCTION: 0052ec30 ?CreateFromModel@Component@Adept@@SAPAV12@PAVStream@IO@@ABUResourceId@@PAVErrorList@@W4HandlePool@@@Z
-Component* Component::CreateFromModel(IO::Stream* stream, const ResourceId& model, ErrorList* errors, HandlePool pool)
+// FUNCTION: 0052ec30 ?CreateFromModel@Component@Adept@@SAPAV12@PAVStream@IO@@ABUResourceId@@PAVErrorList@@W4HandlePool@@PBVClassData@@@Z
+Component* Component::CreateFromModel(IO::Stream* stream, const ResourceId& model, ErrorList* errors, HandlePool pool,
+                                      const ClassData* classData)
 {
     IO::DynamicStream ownStream(0x100);
     if (!stream)

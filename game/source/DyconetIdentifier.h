@@ -103,8 +103,28 @@ public:
     // INLINE: 0063eae0 ??0PortAddress@Netlib@@QAE@XZ
     PortAddress() {}
     PortAddress(PortNumber port, IpAddressNumber address) : m_port(port), m_address(address) {}
+    explicit PortAddress(const TrunkPortAddress& other);               // in NetworkAddress.h
     virtual void BuildText();                                          // 0x00652be0
     void ToSocketAddress(SocketAddress* result) const;                 // 0x00652c30
+
+    // Without the text.
+    PortAddress& operator=(const PortAddress& other)
+    {
+        m_text[0] = 0;
+        m_port = other.m_port;
+        m_address = other.m_address;
+        return *this;
+    }
+    void SetPort(PortNumber port)
+    {
+        m_port = port;
+        m_text[0] = 0;
+    }
+    void SetAddress(IpAddressNumber address)
+    {
+        m_address = address;
+        m_text[0] = 0;
+    }
 
     PortNumber      m_port;                                            // +0x44
     IpAddressNumber m_address;                                         // +0x48

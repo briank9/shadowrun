@@ -32,8 +32,10 @@ public:
     }
     // Only right when the sum is less than 49 days.
     void Add(const NetTime& other) { *(unsigned long*)&m_value += (unsigned long)other.m_value; }
-    // For a date.
+    // For a date: by the time of the west coast of America, and by that of Greenwich.
     void FormatDate(char* text, unsigned size) const;                  // 0x0066a3f0
+    void FormatUniversalDate(char* text, unsigned size) const;         // 0x0066a3d0
+    void FormatSeconds(unsigned __int64 seconds, char* text, unsigned size) const; // 0x0066a300  does not use the object
     void SetNow() { m_value = timeGetTime(); }
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }

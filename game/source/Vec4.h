@@ -10,6 +10,7 @@ struct __declspec(align(16)) Vec4
     Vec4() {}
     // INLINE: 00544410 ??0Vec4@@QAE@MMMM@Z
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    Vec4(const Vec4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
     // INLINE: 0051fc10 ??4Vec4@@QAEAAU0@ABU0@@Z
     Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 

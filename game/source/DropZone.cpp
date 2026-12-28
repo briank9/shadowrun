@@ -22,8 +22,8 @@ void DropZone::UnregisterClass()
 // FUNCTION: 0051f7b0 ??0DropZone@Adept@@QAE@PAVClassData@@@Z
 DropZone::DropZone(ClassData* classData) : Node(classData), m_team(0xff)
 {
-    m_unknown10 = Vec3::NullVector();
-    m_transform = Transform(Transform::NoPosition(), Transform::NoRotation(), Vec3::Zero());
+    m_target = Vec3::NullVector();
+    m_area = Transform(Transform::NoPosition(), Transform::NoRotation(), Vec3::Zero());
 }
 
 // FUNCTION: 0051f9c0 ?Load@DropZone@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
@@ -33,8 +33,8 @@ void DropZone::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::ReadValue(stream, m_team);
-        stream->ReadBytes(&m_unknown10, sizeof(m_unknown10));
-        stream->ReadBytes(&m_transform, sizeof(m_transform));
+        stream->ReadBytes(&m_target, sizeof(m_target));
+        stream->ReadBytes(&m_area, sizeof(m_area));
     }
 }
 
@@ -46,8 +46,8 @@ void DropZone::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::WriteValue(stream, m_team);
-        stream->WriteBytes(&m_unknown10, sizeof(m_unknown10));
-        stream->WriteBytes(&m_transform, sizeof(m_transform));
+        stream->WriteBytes(&m_target, sizeof(m_target));
+        stream->WriteBytes(&m_area, sizeof(m_area));
     }
 }
 

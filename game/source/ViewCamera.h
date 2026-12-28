@@ -36,14 +36,3 @@ private:
     char              m_unknownC0[0x384];                              // +0xc0
     CameraController* m_controller;                                    // +0x444
 };
-
-class View
-{
-public:
-    const ObjectHandle<ViewCamera>& GetCameraHandle() const { return m_camera; }
-
-private:
-    char                     m_unknown00[0x40];                        // +0x00
-    ObjectHandle<ViewCamera> m_camera;                                 // +0x40
-};
-extern View* g_view;                                                   // 0x01277b7c

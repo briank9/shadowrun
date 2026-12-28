@@ -3,19 +3,26 @@
 
 #include "AnimPlayer.h"
 #include "NodeReference.h"
+#include "RedirectionTable.h"
 #include "Rig.h"
 
 namespace FasaAnim
 {
-class RedirectionTable;
-
 struct RedirectionEntry
 {
+    // INLINE: 004bf3c0 ??1RedirectionEntry@FasaAnim@@QAE@XZ
+    // INLINE: 004c01c0 ??_ERedirectionEntry@FasaAnim@@QAEPAXI@Z
+    ~RedirectionEntry()
+    {
+        if (m_unknown14)
+            m_unknown14->Release();
+    }
+
     NodeReference<Rig> m_from;                                         // +0x00  the skeleton that the animation was made for
     bool               m_unknown04;                                    // +0x04
-    int                m_unknown08;                                    // +0x08
+    RedirectionTable*  m_table;                                        // +0x08
     NodeReference<Rig> m_to;                                           // +0x0c  the skeleton that it plays on
     bool               m_unknown10;                                    // +0x10
-    RedirectionTable*  m_table;                                        // +0x14  a guess
+    Node*              m_unknown14;                                    // +0x14  belongs to the entry
 };
 }

@@ -15,10 +15,14 @@ class SharedWString
 public:
     SharedWString() : m_text(0) {}
     SharedWString(const wchar_t* text);                                // 0x00467320
+    SharedWString(const wchar_t* first, const wchar_t* second);        // 0x004673a0  both joined
     SharedWString(const SharedWString& other) : m_text(other.m_text)
     {
         if (m_text)
-            InterlockedIncrement(GetCounter());
+        {
+            long* counter = GetCounter();
+            InterlockedIncrement(counter);
+        }
     }
     // The exe has one of its own at 0x0040114f.
     ~SharedWString()
@@ -26,7 +30,8 @@ public:
         if (m_text && InterlockedDecrement(GetCounter()) == 0)
         {
             long* counter = GetCounter();
-            Mem_FreeOrRelease(counter, g_gameHeap);
+            void* block = counter;
+            Mem_FreeOrRelease(block, g_gameHeap);
         }
     }
     SharedWString& operator=(const wchar_t* text);                     // 0x00467860
@@ -40,7 +45,10 @@ public:
         }
         m_text = other.m_text;
         if (m_text)
-            InterlockedIncrement(GetCounter());
+        {
+            long* counter = GetCounter();
+            InterlockedIncrement(counter);
+        }
         return *this;
     }
 
@@ -60,8 +68,15 @@ public:
     void TrimToFolder();                                               // 0x00469210
     void TrimToFileName();                                             // 0x004692b0
     void ReplaceBackslashes();                                         // 0x0046a030  by slashes
-    SharedWString& operator+=(const wchar_t* text);                    // 0x004010fa
+    // The exe has one of its own at 0x00402130.
+    SharedWString& operator+=(const wchar_t* text)
+    {
+        *this = SharedWString(m_text, text);
+        return *this;
+    }
     int IndexOf(wchar_t character) const;                              // 0x00586360  -1 when it is not there
+    int LastIndexOf(wchar_t character) const;                          // 0x005863a0
+    int Count(wchar_t character) const;                                // 0x005863f0
     // For changes in place with GetBuffer.
     void MakeOwnCopy()
     {
@@ -79,5 +94,35 @@ private:
     wchar_t* m_text;
 };
 SharedWString operator+(const SharedWString& a, const SharedWString& b);   // 0x00455500
+// INLINE: 005c11f0 ??H@YA?AVSharedWString@@ABV0@PB_W@Z
+// INSTANTIATE: SharedWString (*g_joinText)(const SharedWString&, const wchar_t*) = &operator+;
+inline SharedWString operator+(const SharedWString& a, const wchar_t* b)
+{
+    return SharedWString(a.GetText(), b);
+}
+// INLINE: 00429800 ??9@YA_NABVSharedWString@@PB_W@Z
+// INSTANTIATE: bool (*g_unequalTexts)(const SharedWString&, const wchar_t*) = &operator!=;
+inline bool operator!=(const SharedWString& a, const wchar_t* b)
+{
+    if (!a.GetText() && !b)
+        return false;
+    if (!a.GetText() || !b)
+        return true;
+    return wcscmp(a.GetText(), b) != 0;
+}
+inline bool operator!=(const SharedWString& a, const SharedWString& b)
+{
+    const wchar_t* textB = b.GetText();
+    const wchar_t* textA = a.GetText();
+    if (textA == 0)
+    {
+        if (textB == 0)
+            return false;
+        return true;
+    }
+    if (textB == 0)
+        return true;
+    return wcscmp(textA, textB) != 0;
+}
 // Works like printf.
 void Format(SharedWString& out, const wchar_t* format, ...);           // 0x00412400

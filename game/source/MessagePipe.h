@@ -10,7 +10,9 @@ namespace Netlib
 {
 class Conduit;
 class DyconetClient;
+class Packet;
 class PipeMessage;
+class String;
 class Trunk;
 
 // Messages that wait until they are sent or until all of them are there.
@@ -47,7 +49,7 @@ unsigned GetDefaultPacketSize();                                       // 0x0066
 
 struct CloseReason
 {
-    enum Value { kNone, kClientRemoved = 2 };
+    enum Value { kNone, kClientRemoved = 2, kTrunkClosed = 17 };
 
     CloseReason(Value value) : m_value(value) {}
 
@@ -60,6 +62,29 @@ class Conduit : public Moniker
 public:
     enum State { kConnected = 2 };
     enum { kUncontrolled = 0, kSlow = 1, kBandwidthFixed = 4 };
+
+    Conduit();                                                         // 0x0066c4a0  one that is not used
+    Conduit(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
+        void* firstDataPipe, void* secondDataPipe);                    // 0x0066c730
+    ~Conduit();                                                        // 0x0066b2d0
+    virtual void BuildText();
+    // The trunk has the memory for all its conduits.
+    static void* operator new(unsigned, void* place) { return place; }
+
+    // INLINE: 00666fc0 ?SetTrunk@Conduit@Netlib@@QAEXPAVTrunk@2@@Z
+    void SetTrunk(Trunk* trunk) { m_trunk = trunk; }
+    // INLINE: 00666fd0 ?HasDataToSend@Conduit@Netlib@@QBE_NXZ
+    bool HasDataToSend() const { return m_unknown017C || m_unknown01B8; }
+    // To this machine itself.
+    // INLINE: 00666ff0 ?IsLocal@Conduit@Netlib@@QBE_NXZ
+    bool IsLocal() const { return m_isLocal; }
+    // INLINE: 00667000 ?GetPacketSize@Conduit@Netlib@@QBEIXZ
+    unsigned GetPacketSize() const { return m_packetSize; }
+    // INLINE: 00667010 ?GetBitUsage@Conduit@Netlib@@QAEPAIXZ
+    unsigned* GetBitUsage() { return m_bitUsage; }
+    void Update();                                                     // 0x0066df20
+    void WritePacket(Packet* packet);                                  // 0x0066d1f0
+    void ReadPacket(Packet* packet);                                   // 0x0066f4c0
 
     // INLINE: 0063c580 ?GetAddress@Conduit@Netlib@@QBEABVNetworkTrunkPortAddress@2@XZ
     const NetworkTrunkPortAddress& GetAddress() const { return m_address; }
@@ -133,16 +158,24 @@ public:
     int                     m_unknown0168[2];                          // +0x0168
     int                     m_state;                                   // +0x0170
     int                     m_closeReason;                             // +0x0174  0 as long as the conduit is open
-    int                     m_unknown0178[25];                         // +0x0178
+    int                     m_unknown0178;                             // +0x0178
+    bool                    m_unknown017C;                             // +0x017c
+    int                     m_unknown0180[14];                         // +0x0180
+    bool                    m_unknown01B8;                             // +0x01b8
+    int                     m_unknown01BC[8];                          // +0x01bc
     int                     m_unknown01DC;                             // +0x01dc
     int                     m_bandwidthState;                          // +0x01e0
     int                     m_unknown01E4[101];                        // +0x01e4
     unsigned                m_throughput;                              // +0x0378
     int                     m_unknown037C[103];                        // +0x037c
     unsigned                m_bandwidth;                               // +0x0518  what it sends now
-    int                     m_unknown051C[7];                          // +0x051c
+    int                     m_unknown051C[3];                          // +0x051c
+    unsigned                m_packetSize;                              // +0x0528  in bytes
+    int                     m_unknown052C[3];                          // +0x052c
     unsigned                m_targetBandwidth;                         // +0x0538  what it should send
-    int                     m_unknown053C[0x485];                      // +0x053c
+    int                     m_unknown053C[12];                         // +0x053c
+    unsigned                m_bitUsage[30];                            // +0x056c  which part of the packets took how many bits
+    int                     m_unknown05E4[0x45b];                      // +0x05e4
     int                     m_clockSkew;                               // +0x1750
     int                     m_latency;                                 // +0x1754
     int                     m_unknown1758[4];                          // +0x1758
@@ -151,6 +184,7 @@ public:
     void*                   m_secondDataPipe;                          // +0x97f0
     void*                   m_firstDataPipe;                           // +0x97f4
     bool                    m_isUsed;                                  // +0x97f8
+    bool                    m_isLocal;                                 // +0x97f9
 };
 
 // Makes what the pipes of a connection carry besides the messages. The game has one of its own; the name is ours.

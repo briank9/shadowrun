@@ -33,7 +33,7 @@ public:
     virtual int CollectTextures(TextureList* textures);                // 0x005717c0
     virtual void AddStatistics(DrawStatistics* statistics);            // 0x00571850  only the first level
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope);      // 0x005718a0
-    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int pass);
+    virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
 
     static NodeClassData* s_class;                                     // 0x01279b8c
 
