@@ -215,6 +215,7 @@ void UserManager::AwardPicture(const LocalUserIndex& index, bool other)
     }
 }
 
+// Signs a user out. When they were the selected user, nobody is after this.
 // FUNCTION: 00630570 ?SignOut@UserManager@Netlib@@QAEXABULocalUserIndex@2@@Z
 void UserManager::SignOut(const LocalUserIndex& index)
 {

@@ -100,6 +100,7 @@ void Cinema::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Takes an object out of the list of those that take part in the cut scene.
 // FUNCTION: 0051b5a0 ?RemoveObject@Cinema@Adept@@UAEXPAVReceiver@2@@Z
 void Cinema::RemoveObject(Receiver* object) { m_objects -= object; }
 
@@ -110,6 +111,7 @@ Cinema::Cinema(ClassData* classData) : Node(classData)
     m_isMain = true;
 }
 
+// Adds an object to those that take part in the cut scene.
 // FUNCTION: 0051b750 ?AddObject@Cinema@Adept@@UAEXPAVReceiver@2@@Z
 void Cinema::AddObject(Receiver* object) { m_objects += object; }
 }

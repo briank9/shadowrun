@@ -17,6 +17,7 @@ void UserStorageManager::Startup()
     }
 }
 
+// Closes the file: drops the request that is going on and frees the data. Nothing is saved here.
 // FUNCTION: 00660110 ?Close@UserStorageFile@Netlib@@QAEXXZ
 void UserStorageFile::Close()
 {

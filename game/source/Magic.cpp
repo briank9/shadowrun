@@ -45,6 +45,7 @@ void Magic::UnregisterClass()
 // FUNCTION: 0087c490 ?SaveNew@Magic@sr@@SAXPAVStream@IO@@PBVComponentModel@Adept@@@Z
 void Magic::SaveNew(IO::Stream* stream, const Adept::ComponentModel* model) { Component::SaveNew(stream, model); }
 
+// Breaks the magic off. True when nothing is going on any more; false while the character is still casting.
 // FUNCTION: 0087c4b0 ?Cancel@Magic@sr@@UAE_NXZ
 bool Magic::Cancel()
 {
@@ -59,6 +60,7 @@ bool Magic::Cancel()
     return false;
 }
 
+// Stops the two lasting effects. The state of the magic does not change.
 // FUNCTION: 0087c4d0 ?Stop@Magic@sr@@UAEXXZ
 void Magic::Stop()
 {
@@ -75,21 +77,26 @@ void Magic::Vf1A() {}
 // FUNCTION: 0087c510 ?ActNow@Magic@sr@@UAEXPBUVec3@@0@Z
 void Magic::ActNow(const Vec3* place, const Vec3* up) {}
 
+// Stops the first lasting effect at once.
 // FUNCTION: 0087c520 ?StopLastingEffect1@Magic@sr@@UAEXXZ
 void Magic::StopLastingEffect1() { m_lastingEffect1.Stop(true); }
 
+// Stops the second lasting effect at once.
 // FUNCTION: 0087c530 ?StopLastingEffect2@Magic@sr@@UAEXXZ
 void Magic::StopLastingEffect2() { m_lastingEffect2.Stop(true); }
 
+// One of them has died or was destroyed: plays the effect for an object that is gone.
 // FUNCTION: 0087c540 ?OnObjectDead@Magic@sr@@UAEXPAVObject@2@@Z
 void Magic::OnObjectDead(Object* object) { PlayObjectGoneEffect(); }
 
+// One of them was removed: plays the effect for an object that is gone.
 // FUNCTION: 0087c550 ?OnObjectRemoved@Magic@sr@@UAEXPAVObject@2@@Z
 void Magic::OnObjectRemoved(Object* object) { PlayObjectGoneEffect(); }
 
 // FUNCTION: 0087c780 ?Save@Magic@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Magic::Save(IO::Stream* stream, ErrorList* errors) { Equipment::Save(stream, errors); }
 
+// Orders a new projectile of the given model at a place, with this magic as its source.
 // FUNCTION: 0087c790 ?FireProjectile@Magic@sr@@UAEXABUResourceId@@PBUMatrix4x3@@@Z
 void Magic::FireProjectile(const ResourceId& model, const Matrix4x3* place)
 {
@@ -226,6 +233,7 @@ void Magic::SetRechargeProgress(float progress)
     }
 }
 
+// Runs in a later step. Nothing happens any more when the character has died in the meantime.
 // FUNCTION: 0087ceb0 ?ActPending@Magic@sr@@UAEXXZ
 void Magic::ActPending()
 {
@@ -241,6 +249,7 @@ void Magic::ActPending()
     }
 }
 
+// The casting is over: starts the time for which the magic lasts, its effect and, if it has them, the lasting effects.
 // FUNCTION: 0087cf70 ?TakeEffect@Magic@sr@@UAEX_N@Z
 void Magic::TakeEffect(bool isAttached)
 {
@@ -537,6 +546,7 @@ void Magic::TellAim(const Vec3* from, const Vec3* to)
     }
 }
 
+// Tells the listeners, which bring it to the other machines, that the casting has begun.
 // FUNCTION: 0087e830 ?TellCastStart@Magic@sr@@IAEXXZ
 void Magic::TellCastStart()
 {
@@ -549,6 +559,7 @@ void Magic::TellCastStart()
     }
 }
 
+// Tells the listeners that the magic takes essence while it lasts.
 // FUNCTION: 0087e870 ?TellRunningCost@Magic@sr@@IAEXXZ
 void Magic::TellRunningCost()
 {
@@ -606,6 +617,8 @@ void Magic::Use(const Vec3& target)
         PlayFailedEffect(true);
 }
 
+// Ends the magic, plays its end effect and starts the time that it needs to recharge.
+// When the essence is to be returned, the character gets it back and waits only 0.1 seconds.
 // FUNCTION: 0087efd0 ?Finish@Magic@sr@@UAEXXZ
 void Magic::Finish()
 {
@@ -656,6 +669,7 @@ void Magic::AimAt(const Vec3* target)
     FireAlong(&from, &to);
 }
 
+// Shows the effect of the casting at the character, with their team. Nothing when the model has no such effect.
 // FUNCTION: 0087f300 ?PlayCastEffect@Magic@sr@@UAEX_N@Z
 void Magic::PlayCastEffect(bool isAttached)
 {
@@ -697,6 +711,7 @@ void Magic::PlayActiveEffect(bool isAttached)
     }
 }
 
+// Shows the effect of a cast that did not work, and notes its number for the character.
 // FUNCTION: 0087f640 ?PlayFailedEffect@Magic@sr@@UAEX_N@Z
 void Magic::PlayFailedEffect(bool isAttached)
 {
@@ -714,6 +729,7 @@ void Magic::PlayFailedEffect(bool isAttached)
     }
 }
 
+// Shows the effect at the end of the magic. Nothing when the model has no such effect.
 // FUNCTION: 0087f7d0 ?PlayEndEffect@Magic@sr@@UAEX_N@Z
 void Magic::PlayEndEffect(bool isAttached)
 {

@@ -34,11 +34,13 @@ private:
     void Reset();
     void ApplyTo(Adept::Entity* entity);
     void Teleport(Adept::Entity* entity);
+    // Removes an object from the game by condemning it.
     // INLINE: 0082fa00 ?Remove@Action_Model@sr@@AAEXPAVEntity@Adept@@@Z
     void Remove(Adept::Entity* entity) { entity->Condemn(); }
     void Kill(Object* object);
     void MoveToGroup(Adept::Entity* entity);                           // 0x00830280, not here yet
     void Follow(Object* object);                                       // 0x00830730, not here yet
+    // Unfastens an object: it no longer follows another one.
     // INLINE: 00830710 ?StopFollowing@Action_Model@sr@@AAEXPAVObject@2@@Z
     void StopFollowing(Object* object) { object->Follow(0, 0, false); }
     void Fasten(Object* object);                                       // 0x008308c0, not here yet

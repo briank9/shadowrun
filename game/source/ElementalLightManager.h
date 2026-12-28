@@ -7,6 +7,7 @@ namespace Adept { class RootJointElement; }
 
 namespace Elemental
 {
+class BaseTexture;
 class Element;
 class Light;
 
@@ -24,7 +25,9 @@ public:
     virtual void RemoveRecord(Element* element);
     virtual void UpdateRecord(Element* element);                       // after it has moved
     virtual void Vf06(int unknown); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B();
+    virtual void Vf08(); virtual void Vf09();
+    virtual Light* OnLightChanged(Light* light);
+    virtual void Vf0B();
     virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
     virtual void Vf10(); virtual void Vf11(); virtual void Vf12();
     // Both make a thing that the map data places and return it. The names are a guess.
@@ -36,7 +39,8 @@ public:
     virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
     virtual Node* CreateEnvMap(const Node* placement, bool unknown);
     virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24(); virtual void Vf25();
+    virtual void Vf24();
+    virtual BaseTexture* GetShadowTexture();                           // of the light whose shadow is drawn now; the name is a guess
     // For a saved game. The names are ours.
     virtual void SaveState(IO::Stream* stream, ErrorList* errors);
     virtual void PrepareForLoadState();

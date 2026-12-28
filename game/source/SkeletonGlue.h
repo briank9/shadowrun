@@ -102,6 +102,7 @@ private:
 // INLINE: 00614930 ??0?$KeyedList@PAVhkRigidBody@@H@@QAE@XZ
 // INLINE: 00614510 ??1?$KeyedList@PAVhkRigidBody@@H@@QAE@XZ
 // INLINE: 006126a0 ?GetKey@?$KeyedList@PAVhkRigidBody@@H@@QAEAAHH@Z
+// Finds the entry with the given key and returns its place, -1 when there is none.
 // INLINE: 00612450 ?Find@?$KeyedList@PAVhkRigidBody@@H@@QBEHABH@Z
 // INLINE: 006143b0 ?SetSize@?$KeyedList@PAVhkRigidBody@@H@@QAEXH@Z
 // INSTANTIATE: template class KeyedList<hkRigidBody*, int>;

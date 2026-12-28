@@ -10,6 +10,7 @@
 
 namespace Netlib
 {
+// Forgets all sessions and switches the history off; nothing is left to be saved.
 // FUNCTION: 00662500 ?Reset@HostingHistory@Netlib@@QAEXXZ
 void HostingHistory::Reset()
 {

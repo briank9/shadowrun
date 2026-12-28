@@ -119,6 +119,7 @@ void State_Berserk::Enter()
     m_startTime = (float)owner->GetOwnTime();
 }
 
+// Leaves the state. Somebody who was shooting and has not begun to calm down gets a little more time for it.
 // FUNCTION: 00822c70 ?Leave@State_Berserk@sr@@UAEXXZ
 void State_Berserk::Leave()
 {

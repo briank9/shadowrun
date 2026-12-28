@@ -38,6 +38,7 @@ void Bot_Strangle::UnregisterClass()
 // FUNCTION: 008079b0 ??_GBot_Strangle@sr@@UAEPAXI@Z
 Bot_Strangle::~Bot_Strangle() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00807970 ?Enter@Bot_Strangle@sr@@UAEXXZ
 void Bot_Strangle::Enter() { State::Enter(); }
 

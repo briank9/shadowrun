@@ -149,6 +149,7 @@ void State_Charge::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Leaves the state. When a certain action of the character is still going on, it is ended with another one.
 // FUNCTION: 0083fb00 ?Leave@State_Charge@sr@@UAEXXZ
 void State_Charge::Leave()
 {
@@ -192,6 +193,7 @@ void State_Charge::RegisterClass()
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
 }
 
+// Looks for a way to the target and avoids the place right at it. Close to it, within 3 metres, another kind of path is used.
 // FUNCTION: 00840290 ?StartMove@State_Charge@sr@@AAEXXZ
 void State_Charge::StartMove()
 {
@@ -212,6 +214,7 @@ void State_Charge::StartMove()
     }
 }
 
+// Enters the state: tells the allies about the target, runs off and shouts within half a second.
 // FUNCTION: 00840ad0 ?Enter@State_Charge@sr@@UAEXXZ
 void State_Charge::Enter()
 {

@@ -84,6 +84,7 @@ private:
     int                   m_depth;                                     // +0x1c  0 for a class without a base class
 };
 
+// Puts a class at the front of the list of the classes that are derived from this one.
 // INLINE: 00488d20 ?AddDerived@ClassData@@QAEXPAV1@@Z
 // INLINE: 0046da40 ?GetId@ClassData@@QBEABIXZ
 // INLINE: 0048dea0 ?GetVersions@ClassData@@QBEPBGXZ

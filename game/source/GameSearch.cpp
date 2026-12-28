@@ -55,6 +55,7 @@ void FriendGameSearch::UpdateQos()
         qosManager->Update();
 }
 
+// Begins the search: it is not done, and no round has started yet.
 // FUNCTION: 00654590 ?Start@CGameSearchBase@Netlib@@UAEXXZ
 void CGameSearchBase::Start()
 {
@@ -63,6 +64,7 @@ void CGameSearchBase::Start()
     m_isDone = false;
 }
 
+// Begins the search under the lock of the network library and notes it in the log.
 // FUNCTION: 006545b0 ?Start@GameSearch@Netlib@@UAEXXZ
 void GameSearch::Start()
 {
@@ -142,6 +144,7 @@ void FriendGameSearch::Abort()
     m_isDone = true;
 }
 
+// Begins the search under the lock of the network library and notes it in the log.
 // FUNCTION: 00654bf0 ?Start@FriendGameSearch@Netlib@@UAEXXZ
 void FriendGameSearch::Start()
 {
@@ -150,6 +153,8 @@ void FriendGameSearch::Start()
     NETLIB_LOG(1, "network:GameSearch", (source, "FriendGameSearch started"))
 }
 
+// Once the friends are known: goes on to ask for their matches, beginning with the first friend.
+// When the last request to LIVE is still going on, it ends the search instead and returns false.
 // FUNCTION: 00654cd0 ?BeginMatches@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::BeginMatches()
 {
@@ -190,6 +195,7 @@ bool FriendGameSearch::OnFriends()
     return false;
 }
 
+// Asks LIVE for the friends of the user. True when the list came at once and OnFriends could go on with it.
 // FUNCTION: 00656990 ?RequestFriends@FriendGameSearch@Netlib@@AAE_NXZ
 bool FriendGameSearch::RequestFriends()
 {
@@ -492,6 +498,7 @@ bool FriendGameSearch::EndRound()
     return true;
 }
 
+// Deletes all matches that were found and empties the list.
 // FUNCTION: 00657a80 ?DeleteAll@GameSearchResults@Netlib@@QAEXXZ
 void GameSearchResults::DeleteAll()
 {

@@ -35,6 +35,7 @@ void KeyedCurve::UnregisterClass()
     s_class = 0;
 }
 
+// Finds the piece in which the time lies and goes along its line.
 // FUNCTION: 006ecab0 ?Evaluate@KeyedCurve@PixelStorm@@UAEMM@Z
 float KeyedCurve::Evaluate(float time)
 {

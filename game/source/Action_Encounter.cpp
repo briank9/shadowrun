@@ -28,6 +28,7 @@ Action_Encounter::Action_Encounter(ClassData* classData) : Action(classData) { m
 // FUNCTION: 005a8fc0 ??_GAction_Encounter@gaia@@UAEPAXI@Z
 Action_Encounter::~Action_Encounter() {}
 
+// Sets the action back, so that it can run again.
 // FUNCTION: 005a8f20 ?Shutdown@Action_Encounter@gaia@@UAEXXZ
 void Action_Encounter::Shutdown()
 {

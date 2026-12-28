@@ -19,6 +19,7 @@ public:
     virtual ~Condition_Equipment();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Sets the condition back, as if nothing had happened yet.
     // INLINE: 0089c340 ?Shutdown@Condition_Equipment@sr@@UAEXXZ
     virtual void Shutdown()
     {

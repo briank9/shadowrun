@@ -26,6 +26,10 @@ namespace Elemental
 // All names are ours. In the files it takes 0x30 bytes, the last four of them are only filling.
 struct Bounds
 {
+    Bounds() {}
+    // The turned box of a place. The ball goes around it.
+    Bounds(const Matrix4x3& place, const Vec3& halfSize);              // 0x00548950
+
     Vec4       m_ball;                                                 // +0x00  the middle and the radius
     Quaternion m_rotation;                                             // +0x10
     Vec3       m_halfSize;                                             // +0x20

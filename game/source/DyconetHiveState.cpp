@@ -33,6 +33,7 @@ void Bitstream::Write(const ClientTransactionKind& kind) { WriteBits(*(const uns
 // FUNCTION: 00659320 ?Read@Bitstream@Netlib@@QAEXAAUClientTransactionKind@2@@Z
 void Bitstream::Read(ClientTransactionKind& kind) { ReadBits(*(unsigned long*)&kind, 3); }
 
+// Lets the connection clear everything that the machines share.
 // FUNCTION: 006593a0 ?Clear@DyconetHiveState@Netlib@@UAEXXZ
 void DyconetHiveState::Clear()
 {
@@ -215,6 +216,7 @@ User* DyconetHiveState::FindUser(const UserIndex& index)
     return result;
 }
 
+// Finds a player by their identifier, 0 when there is none.
 // FUNCTION: 0065a980 ?FindUser@DyconetHiveState@Netlib@@QAEPAVUser@2@ABVUserIdentifier@2@@Z
 User* DyconetHiveState::FindUser(const UserIdentifier& user)
 {
@@ -427,15 +429,19 @@ DyconetHive::~DyconetHive()
 
 typedef DyconetHiveState::UserMap UserMap;
 typedef DyconetHiveState::ClientMap ClientMap;
+// Finds the entry of a player by their identifier; End() when there is none.
 // FUNCTION: 0065a260 ?Find@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAE?AVIterator@12@ABVUserIdentifier@2@@Z
 template UserMap::Iterator UserMap::Find(const UserIdentifier&);
+// Empties the map. The machines themselves are not deleted.
 // FUNCTION: 0065a300 ?Clear@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAEXXZ
 template void ClientMap::Clear();
+// Finds the entry of a machine by its address; End() when there is none.
 // FUNCTION: 0065a360 ?Find@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAE?AVIterator@12@ABVNetworkTrunkPortAddress@2@@Z
 template ClientMap::Iterator ClientMap::Find(const NetworkTrunkPortAddress&);
 // Returns whether a list of users has the given one.
 // FUNCTION: 0065ba50 ?Contains@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAE_NABVUserIdentifier@2@@Z
 template bool UserMap::Contains(const UserIdentifier&);
+// Empties the map. The players themselves are not deleted.
 // FUNCTION: 0065bb20 ?Clear@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAEXXZ
 template void UserMap::Clear();
 // Adds a name with a value to the end of a linked list and returns its place.

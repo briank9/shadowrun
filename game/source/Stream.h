@@ -35,6 +35,7 @@ public:
     virtual const ResourceId& GetResourceId() const;
     // INLINE: 00484c30 ?GetRemaining@Stream@IO@@UBEIXZ
     virtual unsigned GetRemaining() const { return m_size - (m_current - m_data); }
+    // Goes to a place, counted in bytes from the beginning.
     // INLINE: 00484c40 ?Seek@Stream@IO@@UAEXI@Z
     virtual void Seek(unsigned place)
     {
@@ -47,6 +48,7 @@ public:
     // caller in Stream.cpp does not look at the result.
     // INLINE: 00484c60 ?Reserve@Stream@IO@@UAE_NI@Z
     virtual bool Reserve(unsigned size) { return GetRemaining() <= size; }
+    // Goes back by so many bytes.
     // INLINE: 00484c80 ?StepBack@Stream@IO@@UAEPAV12@H@Z
     virtual Stream* StepBack(int size)
     {
@@ -97,6 +99,13 @@ public:
         m_current += size;
         if (m_current > m_furthest)
             m_furthest = m_current;
+    }
+
+    // Back to the start.
+    void Rewind()
+    {
+        Seek(0);
+        m_usedBits = kNoBits;
     }
 
     // Goes on to the next place in memory that can be divided by 16.

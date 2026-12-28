@@ -47,6 +47,7 @@ void Camera::UnregisterClass()
 // FUNCTION: 0053d060 ?Load@Camera@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Camera::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors) { Group::Load(stream, ClassKey(key, s_class), errors); }
 
+// Ties camera and canvas to each other: the canvas gets to know this camera too.
 // FUNCTION: 0053d0a0 ?SetCanvas@Camera@Elemental@@QAEXPAVCanvas@2@@Z
 void Camera::SetCanvas(Canvas* canvas)
 {
@@ -64,7 +65,7 @@ void Camera::Draw(Snapshot*, ParameterScope*, int) {}
 // FUNCTION: 0053d110 ?Vf26@Camera@Elemental@@UAEXPAVSnapshot@2@@Z
 void Camera::Vf26(Snapshot*) {}
 
-// Probably: brings the camera up to date and then lets it do its drawing.
+// Prepares the lists of the snapshot and then calls Vf26, which does nothing for a plain camera.
 // FUNCTION: 0053d120 ?Vf28@Camera@Elemental@@UAEXPAVSnapshot@2@@Z
 void Camera::Vf28(Snapshot* snapshot)
 {
@@ -97,6 +98,7 @@ void Camera::SetProjection(float left, float right, float bottom, float top, flo
     D3DXMatrixPerspectiveOffCenterLH(&v->m_projection, left, right, bottom, top, nearDistance, farDistance);
 }
 
+// Always chooses the same test for what is outside of the view of the camera, TestOutside.
 // FUNCTION: 0053d970 ?ChooseVisibilityTest@Camera@Elemental@@UAEXXZ
 void Camera::ChooseVisibilityTest() { m_visibilityTest = (VisibilityTest)&Camera::TestOutside; }
 
@@ -354,9 +356,9 @@ Camera::Camera(ClassData* classData) : Group(classData)
     m_controller = 0;
     m_unknown448 = 0;
     m_canvas = 0;
-    if (DirectX::g_device)
+    if (DirectX::g_rasterizer)
     {
-        DirectX::g_device->GetViewport(&m_viewport);
+        DirectX::g_rasterizer->GetViewport(&m_viewport);
         UpdateViewportMatrix();
     }
     m_state.Clear();

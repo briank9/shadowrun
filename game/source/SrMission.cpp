@@ -80,6 +80,7 @@ void srMission::ResolvePlanAreas()
 
 // FindMinionPlace (0x008b69c0) is not here: its text does not give the original code yet.
 
+// Takes a seal that calls minions out of the list.
 // FUNCTION: 008b6d70 ?ForgetMinionSeal@srMission@sr@@QAEXPBVEntity@Adept@@@Z
 void srMission::ForgetMinionSeal(const Adept::Entity* seal) { m_minionSeals.RemoveObject(seal); }
 

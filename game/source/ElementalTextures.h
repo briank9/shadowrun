@@ -11,6 +11,7 @@ namespace Elemental
 // The textures that every shader can use. The class is not understood.
 struct StandardTextures
 {
+    // A locked place keeps its texture.
     // INLINE: 00546240 ?Set@StandardTextures@Elemental@@QAEXHPAVBaseTexture@2@@Z
     void Set(int number, BaseTexture* texture)
     {
@@ -52,4 +53,32 @@ struct ShaderTexture
 };
 
 struct TextureList : public Array<NodeReference<BaseTexture> > {};
+
+// A flat texture from a file. Only what the files here use.
+class Texture : public BaseTexture
+{
+public:
+    static Texture* Create(HandlePool pool);                           // 0x00568e60
+    virtual Version* CreateVersion();
+    virtual int GetMemory();
+};
+
+// A texture with a depth.
+class VolumeTexture : public BaseTexture
+{
+public:
+    static void RegisterClass();                                       // 0x0057dc60
+    static void UnregisterClass();                                     // 0x0057daa0
+    static void* Create(HandlePool pool);                              // 0x0057db70
+
+    explicit VolumeTexture(ClassData* classData);                      // 0x0057dae0
+    virtual ~VolumeTexture();                                          // 0x0057db50
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x0057dd60
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x0057dad0
+    virtual Version* CreateVersion();                                  // 0x0057dbb0
+    virtual int GetMemory();                                           // 0x0057db00
+    virtual void Vf14(int unknown);                                    // 0x0057db60
+
+    static NodeClassData* s_class;                                     // 0x01279be4
+};
 }

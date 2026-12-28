@@ -42,6 +42,7 @@ Collider::~Collider()
 // The copy of atanf from <math.h>:
 // INLINE: 006e9b40 _atanf
 
+// Prepares a new particle as Physics does and starts it with the size 0.
 // FUNCTION: 006e9b60 ?InitParticle@Collider@PixelStorm@@UAEXPBMPAMPAVComponent@2@PAUParticle@2@M@Z
 void Collider::InitParticle(const float* emitterValues, float* values, Component* component, Particle* particle, float time)
 {

@@ -56,6 +56,7 @@ struct LocalUserProperty
     // INLINE: 0063b280 ??1LocalUserProperty@Netlib@@QAE@XZ
     ~LocalUserProperty() {}
 
+    // Sets all of it and marks the property as not yet sent to LIVE.
     // INLINE: 0063b1d0 ?Set@LocalUserProperty@Netlib@@QAEXHKK@Z
     void Set(int index, unsigned long id, unsigned long value)
     {
@@ -66,6 +67,7 @@ struct LocalUserProperty
     }
     // INLINE: 0063b1f0 ?SetValue@LocalUserProperty@Netlib@@QAEXK@Z
     void SetValue(unsigned long value) { m_value = value; }
+    // Whether LIVE does not have this value yet.
     // INLINE: 0063b200 ?IsNew@LocalUserProperty@Netlib@@QBE_NXZ
     bool IsNew() const { return !m_isSent || m_value != m_sentValue; }
     void Send(const LocalUserIndex& user);                             // 0x0063b6a0
@@ -86,6 +88,7 @@ struct LocalUserContext
     // INLINE: 0063b2a0 ??1LocalUserContext@Netlib@@QAE@XZ
     ~LocalUserContext() {}
 
+    // Sets all of it and marks the context as not yet sent to LIVE.
     // INLINE: 0063b220 ?Set@LocalUserContext@Netlib@@QAEXHKK@Z
     void Set(int index, unsigned long id, unsigned long value)
     {
@@ -96,6 +99,7 @@ struct LocalUserContext
     }
     // INLINE: 0063b240 ?SetValue@LocalUserContext@Netlib@@QAEXK@Z
     void SetValue(unsigned long value) { m_value = value; }
+    // Whether LIVE does not have this value yet.
     // INLINE: 0063b250 ?IsNew@LocalUserContext@Netlib@@QBE_NXZ
     bool IsNew() const { return !m_isSent || m_value != m_sentValue; }
     void Send(const LocalUserIndex& user);                             // 0x0063b870
@@ -124,6 +128,7 @@ public:
     // After a match the skill is another one.
     void OnScoresWritten();                                            // 0x0063b2f0
     const wchar_t* GetName() const { return m_name.m_text; }
+    const UserIdentifier& GetUser() const { return m_user; }
 
     static LocalUser* Get(const LocalUserIndex& index) { return s_users[index.GetValue()]; }
     static LocalUser* s_users[LocalUserIndex::kNumUsers];              // 0x0153cdc0

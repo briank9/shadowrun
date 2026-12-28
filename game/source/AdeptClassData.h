@@ -66,6 +66,7 @@ public:
     static int GetNumber(int value) { return (value >> 15) & 0xfff; }
     // INLINE: 0052f490 ?GetNumber@EntityProperty@Adept@@QBEHXZ
     int GetNumber() const { return GetNumber(m_value); }
+    // Packs the kind, the place and the number of a property into one number: place in the low 15 bits, then number, then kind.
     // INLINE: 0050d140 ?Pack@EntityProperty@Adept@@SAHHGH@Z
     static int Pack(int type, unsigned short place, int number) { return ((type << 12 | number) << 15) | place; }
     // INLINE: 0050d160 ?GetPlace@EntityProperty@Adept@@SAGH@Z

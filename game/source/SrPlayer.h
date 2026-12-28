@@ -14,7 +14,6 @@
 
 namespace sr
 {
-class ControlsManager;
 class Biped;
 class BuyMenu;
 class ControlsManager;
@@ -176,6 +175,7 @@ public:
     SharedWString GetReasonText(int reason);
     // The character. The other classes know it as an entity only.
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
+    const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
     void SetMoney(int amount);                                         // 0x00756800
     void LoseEquipment();                                              // 0x0077ed10  the tech, magic and weapons
     void ResetForMatch();
@@ -277,7 +277,7 @@ public:
     int                     m_artifactRay;                             // +0x2c8
     unsigned                m_seenRayTarget;                           // +0x2cc  the handle of the character that is tested
     SeenVector              m_seenCharacters;                          // +0x2d0
-    ObjectHandle<ControlsManager> m_controls;                        // +0x2e0
+    ObjectHandle<ControlsManager> m_controls;                          // +0x2e0  what takes the commands of his buttons, only for a person here
     ObjectHandle<Biped>     m_unknown2E4;                              // +0x2e4
     // [0] is what his next character gets, [1] what he owns now.
     Array<bool>             m_hasTech[2];                              // +0x2e8
@@ -375,10 +375,17 @@ public:
     // Asks LIVE for a picture that the achievements give.
     void RequestPicture(int unknown);                                  // 0x007c6060
 
+    // Whether the option at +0xb4 of his profile is on.
+    bool HasSwappedSticks();                                         // 0x007c3200
+    // A stick or the mouse for the HUD, for example for the selection wheel; they return whether the HUD has used it.
+    bool MoveInHud(float x, float y, bool isMouse);                    // 0x007c52e0
+    bool LookInHud(float x, float y, bool isMouse);                    // 0x007c5390
     void ShowHud();                                                    // 0x007c5740
     bool IsMenuOpen();                                                 // 0x007c2d00
+    // Lets the player open the selection wheel again.
     // INLINE: 00823ba0 ?AllowWheel@humanPlayer@sr@@QAEXXZ
     void AllowWheel() { m_isWheelAllowed = true; }
+    // Keeps the player from opening the selection wheel.
     // INLINE: 00823bb0 ?ForbidWheel@humanPlayer@sr@@QAEXXZ
     void ForbidWheel() { m_isWheelAllowed = false; }
     // Returns whether the selection wheel is open; the results say what is chosen in it.

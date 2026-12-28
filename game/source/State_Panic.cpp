@@ -52,6 +52,7 @@ int State_Panic::GetControlMode() const { return 2; }
 // FUNCTION: 00820a50 ?OnReachedDestination@State_Panic@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Panic::OnReachedDestination(const Adept::ReceiverMessage* message) {}
 
+// There is no way to flee; Update has to do something else.
 // FUNCTION: 00820a60 ?OnNoPath@State_Panic@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Panic::OnNoPath(const Adept::ReceiverMessage* message) { m_hasNoPath = true; }
 

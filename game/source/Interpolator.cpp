@@ -37,6 +37,7 @@ void Interpolator<T>::Update()
 
 // INSTANTIATE: template class Interpolator<float>;
 // INSTANTIATE: template class Interpolator<Vec3>;
+// Works out the present value from the time that has gone by and the kind of curve. Once for numbers, once for vectors.
 // INLINE: 00bc8110 ?Update@?$Interpolator@M@@QAEXXZ
 // INLINE: 00bc8190 ?Update@?$Interpolator@UVec3@@@@QAEXXZ
 // The camera shots use these; only the explicit instantiation writes them out here.

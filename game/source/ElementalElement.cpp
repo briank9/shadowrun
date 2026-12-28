@@ -28,6 +28,7 @@ void Element::UnregisterClass()
     s_class = 0;
 }
 
+// Notes that the loading has started; the mark that it goes on is cleared.
 // FUNCTION: 00544070 ?StartLoading@Element@Elemental@@UAEXXZ
 void Element::StartLoading() { m_flags = (m_flags & ~kLoadGoesOn) | kLoadStarted; }
 

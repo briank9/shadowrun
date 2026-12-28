@@ -89,9 +89,11 @@ bool Player::Vf13() { return m_unknown104; }
 // FUNCTION: 0050ec60 ?Vf14@Player@Adept@@UAE_NXZ
 bool Player::Vf14() { return m_unknown105; }
 
+// Always -2; what the number stands for is not known.
 // FUNCTION: 0050ec70 ?Vf15@Player@Adept@@UAEHXZ
 int Player::Vf15() { return -2; }
 
+// Always -1; what the number stands for is not known.
 // FUNCTION: 0050ec80 ?Vf16@Player@Adept@@UAEHXZ
 int Player::Vf16() { return -1; }
 
@@ -237,6 +239,7 @@ void Player::AddCamera(const Node* camera)
 // INLINE: 0050efb0 ??0?$ArrayList@V?$ObjectHandle@VNode@@@@@@QAE@XZ
 // INLINE: 0050efc0 ?Resize@?$Array@V?$ObjectHandle@VNode@@@@@@QAEXHH@Z
 // INLINE: 0050f330 ?SetCount@?$ArrayList@V?$ObjectHandle@VNode@@@@@@QAEXH@Z
+// Adds a reference to a node at the end of a list.
 // INLINE: 0050f410 ?Add@?$ArrayList@V?$ObjectHandle@VNode@@@@@@QAEHABV?$ObjectHandle@VNode@@@@@Z
 // INSTANTIATE: template class ArrayList<ObjectHandle<Node> >;
 // INSTANTIATE: template class Array<ObjectHandle<Node> >;

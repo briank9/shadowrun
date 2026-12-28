@@ -19,12 +19,16 @@ DyconetMemberCollection* DyconetMemberCollection::s_instance;
 // FUNCTION: 006423a0 ?Handle@SetVoiceDestinationsMessage@Netlib@@UAEXXZ
 void SetVoiceDestinationsMessage::Handle() { m_pipe->GetClient()->GetConnection()->HandleSetVoiceDestinations(*this); }
 
+// Adds a change at the end of the list.
 // FUNCTION: 00645d70 ?PushBack@?$List@PAVTransaction@Netlib@@@Netlib@@QAEXABQAVTransaction@2@@Z
 template void List<Transaction*>::PushBack(Transaction* const&);
+// Empties the list. The changes themselves are not deleted.
 // FUNCTION: 00645dd0 ?Clear@?$List@PAVTransaction@Netlib@@@Netlib@@QAEXXZ
 template void List<Transaction*>::Clear();
+// Adds a connection at the end of the list.
 // FUNCTION: 00645e90 ?PushBack@?$List@PAVDyconetConnection@Netlib@@@Netlib@@QAEXABQAVDyconetConnection@2@@Z
 template void List<DyconetConnection*>::PushBack(DyconetConnection* const&);
+// Empties the list. The connections themselves are not deleted.
 // FUNCTION: 00645ef0 ?Clear@?$List@PAVDyconetConnection@Netlib@@@Netlib@@QAEXXZ
 template void List<DyconetConnection*>::Clear();
 
@@ -100,24 +104,31 @@ template void DyconetMessengerMessage::Forward<DyconetTimeSyncResponseMessage, &
 // FUNCTION: 0064de30 ??$Forward@VDyconetKeepAliveMessage@Netlib@@$1?HandleKeepAlive@DyconetConnection@2@QAEXAAV12@@Z@DyconetMessengerMessage@Netlib@@QAEXAAVDyconetKeepAliveMessage@1@@Z
 template void DyconetMessengerMessage::Forward<DyconetKeepAliveMessage, &DyconetConnection::HandleKeepAlive>(DyconetKeepAliveMessage&);
 
+// Brings the request to join to the connection of its session. Dropped when this machine has no such connection.
 // FUNCTION: 0064deb0 ?Handle@DyconetJoinRequestMessage@Netlib@@UAEXXZ
 void DyconetJoinRequestMessage::Handle() { Forward<DyconetJoinRequestMessage, &DyconetConnection::HandleJoinRequest>(*this); }
 
+// Brings the request to leave to the connection of its session. Dropped when this machine has no such connection.
 // FUNCTION: 0064ded0 ?Handle@DyconetLeaveRequestMessage@Netlib@@UAEXXZ
 void DyconetLeaveRequestMessage::Handle() { Forward<DyconetLeaveRequestMessage, &DyconetConnection::HandleLeaveRequest>(*this); }
 
+// Brings the news of having been thrown out to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 0064def0 ?Handle@DyconetBootMessage@Netlib@@UAEXXZ
 void DyconetBootMessage::Handle() { Forward<DyconetBootMessage, &DyconetConnection::HandleBoot>(*this); }
 
+// Brings the question for the time to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 0064df10 ?Handle@DyconetTimeSyncRequestMessage@Netlib@@UAEXXZ
 void DyconetTimeSyncRequestMessage::Handle() { Forward<DyconetTimeSyncRequestMessage, &DyconetConnection::HandleTimeSyncRequest>(*this); }
 
+// Brings the answer to a request to leave to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 0064df30 ?Handle@DyconetLeaveResponseMessage@Netlib@@UAEXXZ
 void DyconetLeaveResponseMessage::Handle() { Forward<DyconetLeaveResponseMessage, &DyconetConnection::HandleLeaveResponse>(*this); }
 
+// Brings the answer with the time to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 0064df50 ?Handle@DyconetTimeSyncResponseMessage@Netlib@@UAEXXZ
 void DyconetTimeSyncResponseMessage::Handle() { Forward<DyconetTimeSyncResponseMessage, &DyconetConnection::HandleTimeSyncResponse>(*this); }
 
+// Brings the sign of life to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 0064df70 ?Handle@DyconetKeepAliveMessage@Netlib@@UAEXXZ
 void DyconetKeepAliveMessage::Handle() { Forward<DyconetKeepAliveMessage, &DyconetConnection::HandleKeepAlive>(*this); }
 
@@ -144,9 +155,11 @@ template void DyconetMessengerMessage::Forward<DyconetRequestBootMessage, &Dycon
 // FUNCTION: 00651230 ??$Forward@VDyconetJoinResponseMessage@Netlib@@$1?HandleJoinResponse@DyconetConnection@2@QAEXAAV12@@Z@DyconetMessengerMessage@Netlib@@QAEXAAVDyconetJoinResponseMessage@1@@Z
 template void DyconetMessengerMessage::Forward<DyconetJoinResponseMessage, &DyconetConnection::HandleJoinResponse>(DyconetJoinResponseMessage&);
 
+// Brings the wish to throw a machine out to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 00651280 ?Handle@DyconetRequestBootMessage@Netlib@@UAEXXZ
 void DyconetRequestBootMessage::Handle() { Forward<DyconetRequestBootMessage, &DyconetConnection::HandleRequestBoot>(*this); }
 
+// Brings the answer to a request to join to the connection of its session. Dropped when there is no such connection.
 // FUNCTION: 006512a0 ?Handle@DyconetJoinResponseMessage@Netlib@@UAEXXZ
 void DyconetJoinResponseMessage::Handle() { Forward<DyconetJoinResponseMessage, &DyconetConnection::HandleJoinResponse>(*this); }
 }

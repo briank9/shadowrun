@@ -76,7 +76,9 @@ private:
 
 // INLINE: 005aeb10 ?capacity@?$vector@PAUWatchedObject@Condition_OnScreen@gaia@@V?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@@std@@QBEIXZ
 // INLINE: 005aeb30 ??0?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@QAE@XZ
+// Copies the pointer to a watched object into the memory of a list.
 // INLINE: 005aed80 ?construct@?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@QAEXPAPAUWatchedObject@Condition_OnScreen@gaia@@ABQAU234@@Z
+// Nothing to do: a pointer needs no destructor.
 // INLINE: 005aeda0 ?destroy@?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@QAEXPAPAUWatchedObject@Condition_OnScreen@gaia@@@Z
 // INLINE: 005aee60 ??9?$_Vector_const_iterator@PAUWatchedObject@Condition_OnScreen@gaia@@V?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@@std@@QBE_NABV01@@Z
 // INLINE: 005af320 ?_Destroy@?$vector@PAUWatchedObject@Condition_OnScreen@gaia@@V?$HeapAllocator@PAUWatchedObject@Condition_OnScreen@gaia@@@@@std@@IAEXPAPAUWatchedObject@Condition_OnScreen@gaia@@0@Z

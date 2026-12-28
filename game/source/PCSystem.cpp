@@ -54,6 +54,7 @@ private:
         // INLINE: 00673ed0 ??1Data@ComString@@QAE@XZ
         // INLINE: 00673f00 ??_GData@ComString@@QAEPAXI@Z
         ~Data() { Free(); }
+        // Gives back one use. The text is deleted with the last one; returns how many are left.
         // INLINE: 00673f40 ?Release@Data@ComString@@QAEKXZ
         unsigned long Release()
         {
@@ -62,6 +63,7 @@ private:
                 delete this;
             return references;
         }
+        // Frees both forms of the text.
         // INLINE: 00673d50 ?Free@Data@ComString@@QAEXXZ
         void Free()
         {
@@ -76,6 +78,7 @@ private:
         long     m_references;                                         // +0x08
     };
 
+    // Lets go of the text; empty after this.
     // INLINE: 00673f90 ?Free@ComString@@AAEXXZ
     void Free()
     {

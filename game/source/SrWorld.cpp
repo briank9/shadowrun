@@ -194,6 +194,7 @@ void srWorld::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Runs before a saved game is loaded: the marks of shots on the walls go away.
 // FUNCTION: 008f9b00 ?PrepareForLoadState@srWorld@sr@@UAEXXZ
 void srWorld::PrepareForLoadState()
 {
@@ -293,6 +294,7 @@ void srWorld::Vf57()
     }
 }
 
+// Runs a step of all emitters of the map. The list is locked meanwhile.
 // FUNCTION: 008fa390 ?UpdateEmitters@srWorld@sr@@AAEXXZ
 void srWorld::UpdateEmitters()
 {

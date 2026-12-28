@@ -39,12 +39,14 @@ double State_Evade::GetDesire()
     return 0.0f;
 }
 
+// The character is out of danger: the state is done.
 // FUNCTION: 0081fe60 ?OnReachedDestination@State_Evade@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Evade::OnReachedDestination(const Adept::ReceiverMessage* message)
 {
     m_isDone = true;
 }
 
+// There is no way out: the state is done as well.
 // FUNCTION: 0081fe70 ?OnNoPath@State_Evade@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Evade::OnNoPath(const Adept::ReceiverMessage* message)
 {
@@ -111,6 +113,7 @@ void State_Evade::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// Leaves the state and lets the character move freely again.
 // FUNCTION: 00820410 ?Leave@State_Evade@sr@@UAEXXZ
 void State_Evade::Leave()
 {
@@ -158,6 +161,7 @@ void State_Evade::FindWayOut()
 // FUNCTION: 008207b0 ?Create@State_Evade@sr@@SAPAXW4HandlePool@@@Z
 void* State_Evade::Create(HandlePool pool) { return new (pool) State_Evade(s_class); }
 
+// Enters the state, notes the time and looks for the danger. The character only runs when they are inside the zone.
 // FUNCTION: 008207e0 ?Enter@State_Evade@sr@@UAEXXZ
 void State_Evade::Enter()
 {

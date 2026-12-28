@@ -41,8 +41,8 @@ void CameraState::Use()
 {
     if (s_current != this)
     {
-        DirectX::g_device->SetRenderState(kColorWriteMask, m_colorWriteMask);
-        DirectX::g_device->SetRenderState(kFillMode, m_fillMode);
+        DirectX::g_rasterizer->SetRenderState(kColorWriteMask, m_colorWriteMask);
+        DirectX::g_rasterizer->SetRenderState(kFillMode, m_fillMode);
         s_current = this;
     }
 }

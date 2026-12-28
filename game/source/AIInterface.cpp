@@ -33,6 +33,7 @@ AIInterface::AIInterface(ClassData* classData) : AICoreObject(classData), m_unkn
         g_physicsWorld->Vf3D(this);
 }
 
+// Puts the object on the list of those that the world releases after the next step of the AI.
 // FUNCTION: 0050ad80 ?RegisterWithWorld@AIInterface@Adept@@UAEXXZ
 void AIInterface::RegisterWithWorld() { g_physicsWorld->ReleaseLater(this); }
 

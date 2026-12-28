@@ -18,6 +18,7 @@ class GameClientTransaction;
 class GameUser;
 class GameUserTransaction;
 class GameJoinResponseMessage;
+class VoteCastMessage;
 
 // Two players, one against the other.
 struct UserPair
@@ -33,6 +34,8 @@ struct CastVote
 {
     Netlib::UserIdentifier m_user;                                     // +0x00
     int                    m_choice;                                   // +0x50
+
+    CastVote(const Netlib::UserIdentifier& user, int choice) : m_user(user), m_choice(choice) {}
 };
 
 class GameConnection : public Netlib::DyconetConnection
@@ -45,10 +48,11 @@ public:
     virtual void Update();                                             // 0x0068c370
     // INLINE: 0068acc0 ?GetMaxPlayers@GameConnection@PCNetwork@@UAEIXZ
     virtual unsigned GetMaxPlayers() { return m_maxPlayers; }
+    // Returns the flag at +0x1151. GameConnection itself only sets it to false.
     // INLINE: 0068acd0 ?Vf08@GameConnection@PCNetwork@@UAE_NXZ
     virtual bool Vf08() { return m_unknown1151; }
     virtual unsigned long GetBandwidthNeeds();                         // 0x00681490
-    virtual bool IsValidAuthority(Netlib::DyconetClient* client, int unknown); // 0x00685a70
+    virtual bool IsValidAuthority(Netlib::DyconetClient* client, bool isLeaving); // 0x00685a70
     virtual void Initialize(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
         Netlib::DataPipeFactory* dataPipes, int trunk);                // 0x0068bac0
     virtual void Shutdown();                                           // 0x00688930
@@ -83,6 +87,7 @@ public:
     void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
         Netlib::DataPipeFactory* dataPipes, Netlib::TrunkIndex trunk, Netlib::KeyPair keys); // 0x0068bba0
 
+    // Changes the state of the match as the transaction says.
     // INLINE: 006a0180 ?Apply@GameConnection@PCNetwork@@QAEXAAVGameStateTransaction@2@@Z
     void Apply(GameStateTransaction& transaction) { m_gameState.OnTransaction(transaction); }
     // What the machine that shares a change with the others does after it, and whether it does so at all.
@@ -121,13 +126,15 @@ public:
     // Notes that a player and his party have had a vote against another one.
     void NoteVote(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x0068c540
 
+    // Shares the players out to the teams again when that was asked for. Returns whether it did.
+    bool RebalanceTeams();                                             // 0x00688a60
     // How many players each of the teams has.
     void CountUsers(unsigned* numUsers, unsigned numTeams);            // 0x00684cc0
 
     static GameConnection* Get();
     unsigned long GetClientBits() const { return m_unknown1148; }
     unsigned long GetOtherClientBits() const { return m_unknown114C; }
-    GameState& GetGameState() { return m_gameState; }
+    GameState& GetGameState();                                         // 0x00680cd0
 
     void OnJoinResponse(GameJoinResponseMessage* message);             // 0x00680ce0
 
@@ -140,6 +147,7 @@ public:
 
     // The votes to throw out a player. Two players can have only one vote.
     bool HasVoted(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x00688c20
+    void HandleVoteCast(VoteCastMessage* message);                     // 0x0068c6c0
     void UpdateVote();                                                 // 0x0068bc90
 
     std::vector<UserPair, HeapAllocator<UserPair> > m_votePairs;       // +0xf88  pairs of players that had a vote
@@ -171,6 +179,7 @@ class GameHiveState : public Netlib::DyconetHiveState
 public:
     void Apply(GameUserTransaction& transaction);                      // 0x0069cab0
     void Apply(GameClientTransaction& transaction);                    // 0x0069e5a0
+    // Hands the transaction to the connection of the game, which changes the state of the match.
     // INLINE: 006a0190 ?Apply@GameHiveState@PCNetwork@@QAEXAAVGameStateTransaction@2@@Z
     void Apply(GameStateTransaction& transaction) 
     {
@@ -200,12 +209,14 @@ public:
         GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
         connection->OnTransaction(transaction);
     }
+    // Asks the connection of the game whether this change of a user is allowed.
     // INLINE: 0069ba80 ?AuthorizeTransaction@GameHive@PCNetwork@@QAE_NAAVGameUserTransaction@2@@Z
     bool AuthorizeTransaction(GameUserTransaction& transaction) 
     {
         GameConnection* connection = dynamic_cast<GameConnection*>(m_connection);
         return connection->AuthorizeTransaction(transaction);
     }
+    // Asks the connection of the game whether this change of a machine is allowed.
     // INLINE: 0069e100 ?AuthorizeTransaction@GameHive@PCNetwork@@QAE_NAAVGameClientTransaction@2@@Z
     bool AuthorizeTransaction(GameClientTransaction& transaction) 
     {

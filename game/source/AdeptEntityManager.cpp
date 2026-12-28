@@ -89,6 +89,7 @@ World* FindWorld(const SharedWString& name)
     return 0;
 }
 
+// Takes an object out of the list of all objects. The list is locked meanwhile, since several threads use it.
 // FUNCTION: 004eb5d0 ?RemoveEntity@EntityManager@Adept@@UAEXPAVEntity@2@@Z
 void EntityManager::RemoveEntity(Entity* entity)
 {
@@ -112,6 +113,7 @@ void EntityManager::RemoveOrder(OrderForm* order)
     m_orderLock.Leave();
 }
 
+// Deletes all orders for new objects that are still waiting.
 // FUNCTION: 004ebaa0 ?DeleteOrders@EntityManager@Adept@@UAEXXZ
 void EntityManager::DeleteOrders()
 {
@@ -347,6 +349,7 @@ void EntityManager::UpdateLocalPlayers()
     }
 }
 
+// Finds the player with the given id, 0 when there is none.
 // FUNCTION: 004ec640 ?FindPlayer@EntityManager@Adept@@QAEPAVPlayer@2@PBVPlayerIdentifier@2@@Z
 Player* EntityManager::FindPlayer(const PlayerIdentifier* id)
 {

@@ -3,6 +3,7 @@
 // The class Style, and drawing with the passes of a shader. The functions are at 0x00562810-0x00564bc1 in the exe.
 // Not here:
 //   0x005640f0  Save: our version calls the step to the next mode, the exe has it in the loop itself
+#include "ElementalRasterizer.h"
 #include "ElementalStyle.h"
 #include "DirectXEffect.h"
 #include "ElementalRenderTargets.h"
@@ -13,7 +14,6 @@
 #include "ResourceCache.h"
 #include "Stream.h"
 
-extern DirectX::Device* g_rasterizer;                                  // 0x01279be8  the same as DirectX::g_device
 
 namespace Elemental
 {
@@ -33,7 +33,7 @@ void Style::AddShapeStatistics(ShapeStatistics* statistics) {}
 
 // Ends what StartTriangles began.
 // FUNCTION: 00562860 ?EndTriangles@Elemental@@YAXPAVDrawCommand@1@@Z
-void EndTriangles(DrawCommand* command) { DirectX::g_device->EndVertices(); }
+void EndTriangles(DrawCommand* command) { DirectX::g_rasterizer->EndVertices(); }
 
 // Gets the effect of the shader ready for one pass and returns the pass. isNew: another effect or pass was in use before.
 // FUNCTION: 00562db0 ?StartPass@Elemental@@YAPBUShaderPass@1@PAVDrawCommand@1@HPA_N@Z
@@ -132,7 +132,7 @@ void StartStep(Snapshot* snapshot, int step, bool isNew, bool hasMoreSteps, Dire
 void DrawVertices(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type,
                   int firstVertex, int count)
 {
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     DirectX::Effect* effect = command->m_shader->m_effect;
     if (pass->m_isSimple)
     {
@@ -155,7 +155,7 @@ void DrawTrianglesWithValues(Snapshot* snapshot, bool isNew, DrawCommand* comman
                              Parameter** parameters, const void* const** values, const int* textureNumbers, BaseTexture** textures,
                              int type, int firstVertex, int numVertices, int firstIndex, int numIndices)
 {
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     DirectX::Effect* effect = command->m_shader->m_effect;
     if (pass->m_isSimple)
     {
@@ -186,7 +186,7 @@ void DrawTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const S
 // FUNCTION: 005632d0 ?DrawUnknown2C@Elemental@@YAXPAVSnapshot@1@_NPAVDrawCommand@1@PBUShaderPass@1@HHH@Z
 void DrawUnknown2C(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type, int count)
 {
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     DirectX::Effect* effect = command->m_shader->m_effect;
     if (pass->m_isSimple)
     {
@@ -206,7 +206,7 @@ void DrawUnknown2C(Snapshot* snapshot, bool isNew, DrawCommand* command, const S
 // FUNCTION: 00563380 ?DrawUnknown2D@Elemental@@YAXPAVSnapshot@1@_NPAVDrawCommand@1@PBUShaderPass@1@HHH@Z
 void DrawUnknown2D(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type, int count)
 {
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     DirectX::Effect* effect = command->m_shader->m_effect;
     if (pass->m_isSimple)
     {
@@ -226,7 +226,7 @@ void DrawUnknown2D(Snapshot* snapshot, bool isNew, DrawCommand* command, const S
 void DrawFromMemory(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type,
                     unsigned count, const void* vertices, int vertexSize)
 {
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     DirectX::Effect* effect = command->m_shader->m_effect;
     if (pass->m_isSimple)
     {
@@ -249,7 +249,7 @@ void StartTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const 
                     int numVertices, void** memory, int vertexSize)
 {
     DirectX::Effect* effect = command->m_shader->m_effect;
-    DirectX::Device* rasterizer = g_rasterizer;
+    DirectX::Rasterizer* rasterizer = g_rasterizer;
     if (pass->m_isSimple)
     {
         StartSimplePass(snapshot, isNew, command, pass, effect);

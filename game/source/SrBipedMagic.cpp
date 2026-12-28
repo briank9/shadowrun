@@ -72,6 +72,7 @@ void Biped::UpdateSmokeTransparency(BipedModel* model)
     SetCarriedItemsColor((const Vec4&)color);
 }
 
+// Whether a number of the model is above zero; what it stands for is not known.
 // FUNCTION: 007d1470 ?Vf7A@Biped@sr@@UAE_NPBVObjectModel@2@@Z
 bool Biped::Vf7A(const ObjectModel* model)
 {
@@ -361,6 +362,8 @@ float Biped::GetEssenceLimit()
 // FUNCTION: 007d4280 ?GetFullEssence@Biped@sr@@UAEMXZ
 float Biped::GetFullEssence() { return (float)LookUpModel()->m_unknown65C; }
 
+// Gives the character essence, up to what the held back part leaves free. False when they are full already.
+// While the essence does not come back yet (m_essenceDelay), nothing is added, unless the second argument is true.
 // FUNCTION: 007d42e0 ?AddEssence@Biped@sr@@UAE_NM_N@Z
 bool Biped::AddEssence(float amount, bool unknown)
 {
@@ -480,6 +483,7 @@ void Biped::ResetMagicValues()
     m_failedMagic = 20;
 }
 
+// Whether a number of the model is above zero; what it stands for is not known. Without a model it takes the own one.
 // FUNCTION: 007d4fa0 ?Vf7B@Biped@sr@@UAE_NPBVObjectModel@2@@Z
 bool Biped::Vf7B(const ObjectModel* objectModel)
 {
@@ -559,6 +563,7 @@ void Biped::StopAllTech(int)
     }
 }
 
+// Runs when the character is deleted: every tech removes what it has put into the world.
 // FUNCTION: 007d6110 ?ReleaseAllTech@Biped@sr@@QAEXXZ
 void Biped::ReleaseAllTech()
 {
@@ -674,6 +679,7 @@ bool Biped::UseTech(BipedModel* model, int tech)
     return false;
 }
 
+// Switches a tech of the character on, if they have it. A script does this.
 // FUNCTION: 007d8500 ?SwitchTechOn@Biped@sr@@QAEXH@Z
 void Biped::SwitchTechOn(int tech)
 {
@@ -682,6 +688,7 @@ void Biped::SwitchTechOn(int tech)
         found->SetOn(true, false);
 }
 
+// Switches a tech of the character off, if they have it. A script does this.
 // FUNCTION: 007d8550 ?SwitchTechOff@Biped@sr@@QAEXH@Z
 void Biped::SwitchTechOff(int tech)
 {
@@ -690,6 +697,7 @@ void Biped::SwitchTechOff(int tech)
         found->SetOn(false, false);
 }
 
+// Finds a tech of the character by its number, 0 when they do not have it.
 // FUNCTION: 007d85a0 ?FindTech@Biped@sr@@QBEPAVTech@2@H@Z
 Tech* Biped::FindTech(int tech) const
 {
@@ -731,6 +739,8 @@ void Biped::SetMagicRecharge(int magic, float share)
         found->SetRechargeProgress(share);
 }
 
+// Uses a magic of the character. False when they are dead, do not have it or cannot cast just now.
+// While they are smoke (magic 4), it only ends that.
 // FUNCTION: 007d8700 ?CastMagic@Biped@sr@@QAE_NPAVBipedModel@2@HABUVec3@@@Z
 bool Biped::CastMagic(BipedModel* model, int magic, const Vec3& target)
 {
@@ -777,6 +787,7 @@ void Biped::UseMagic(int magic, const Vec3& target)
         found->Use(target);
 }
 
+// Finds a magic of the character by its number, 0 when they do not have it.
 // FUNCTION: 007d8860 ?FindMagic@Biped@sr@@QBEPAVMagic@2@H@Z
 Magic* Biped::FindMagic(int magic) const
 {

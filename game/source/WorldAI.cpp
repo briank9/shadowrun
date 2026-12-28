@@ -107,6 +107,7 @@ void WorldAI::UnregisterClass()
     s_class = 0;
 }
 
+// Runs the step of the base class; always returns true.
 // FUNCTION: 005bb500 ?Update@WorldAI@gaia@@UAE_NXZ
 bool WorldAI::Update()
 {

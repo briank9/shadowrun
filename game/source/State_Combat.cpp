@@ -37,6 +37,7 @@ State_Combat::State_Combat(ClassData* classData) : gaia::State(classData)
 // FUNCTION: 008370b0 ??_GState_Combat@sr@@UAEPAXI@Z
 State_Combat::~State_Combat() {}
 
+// Has nothing of its own to do; always returns true.
 // FUNCTION: 00837020 ?Update@State_Combat@sr@@UAE_NXZ
 bool State_Combat::Update()
 {

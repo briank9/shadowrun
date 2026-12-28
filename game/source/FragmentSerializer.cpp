@@ -18,6 +18,7 @@ void Fragment::SetData(const void* data, unsigned numBits)
 // FUNCTION: 006706f0 ??0Fragment@Netlib@@QAE@PBXI@Z
 Fragment::Fragment(const void* data, unsigned numBits) { SetData(data, numBits); }
 
+// Starts with a new packet. No fragment has been written yet, so the first number stands there in full.
 // FUNCTION: 00670730 ?Begin@FragmentSerializer@Netlib@@QAEXPAVPacket@2@@Z
 void FragmentSerializer::Begin(Packet* packet)
 {

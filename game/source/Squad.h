@@ -56,6 +56,7 @@ public:
     virtual ObjectList<AreaOfOperation>& GetAlertAreas() { return m_alertAreas; }
     // INLINE: 005a7760 ?GetArea@Squad@gaia@@UAEAAV?$ObjectHandle@VAreaOfOperation@gaia@@@@XZ
     virtual ObjectHandle<AreaOfOperation>& GetArea() { return m_area; }
+    // Forgets the area; used when there is no way to it.
     // INLINE: 0080a750 ?ForgetArea@Squad@gaia@@QAEXXZ
     void ForgetArea() { m_area = 0; }
 

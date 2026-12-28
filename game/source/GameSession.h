@@ -218,6 +218,7 @@ private:
     void UpdateDelete(bool wait);
     void UpdateStartReport(bool wait);
     void UpdateEndReport(bool wait);
+    // Remembers the last player from another machine and whether they were added or removed.
     // INLINE: 006359c0 ?NotePlayer@GameSession@Netlib@@AAEX_NABVUserIdentifier@2@0@Z
     void NotePlayer(bool isNew, const UserIdentifier& user, bool isAdded)
     {

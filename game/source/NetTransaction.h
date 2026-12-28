@@ -37,20 +37,25 @@ public:
 // INLINE: 006588b0 ??0Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@PAU012@0@Z
 // INLINE: 00658900 ??0Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@PAUElement@12@@Z
 // INLINE: 00658920 ??9Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBE_NABV012@@Z
+// The first kind of change, or End() when there is none.
 // INLINE: 00658940 ?Begin@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@XZ
 // INLINE: 00658950 ??CIterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBEPAUElement@12@XZ
 // INLINE: 00658960 ?GetValue@Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBEAAPAVAbstractTransactionClass@3@XZ
 // INLINE: 00658970 ??8Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBE_NABV012@@Z
+// Goes on to the next kind of change.
 // INLINE: 00658990 ?MoveNext@Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAEXXZ
 // INLINE: 006589a0 ??0Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@ABV?$bintOf@EK$07@2@ABQAVAbstractTransactionClass@2@PAU012@2@Z
 // INLINE: 006589d0 ??2Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@SAPAXI@Z
 // INLINE: 006589f0 ??3Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@SAXPAX@Z
 // INLINE: 00658b30 ??0?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@XZ
+// The place after the last kind of change.
 // INLINE: 00658b70 ?End@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@XZ
+// Takes a kind of change out of the map and returns the place after it.
 // INLINE: 00658bf0 ?Erase@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@V312@@Z
 // INLINE: 00658b80 ??EIterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AV012@XZ
 // INLINE: 00658800 ??4?$bintOf@EK$07@Netlib@@QAEAAV01@ABV01@@Z
 // INLINE: 00658810 ??E?$bintOf@EK$07@Netlib@@QAE?AV01@H@Z
+// Makes the number unset again.
 // INLINE: 00658830 ?Clear@?$bintOf@EK$07@Netlib@@QAEXXZ
 // INLINE: 00658910 ??$Transfer@V?$bintOf@EK$07@Netlib@@@Bitstream@Netlib@@QAEXAAV?$bintOf@EK$07@1@@Z
 // INSTANTIATE: typedef Netlib::Map<Netlib::MessageNumber, Netlib::AbstractTransactionClass*> TransactionClassMap;
@@ -148,6 +153,7 @@ public:
 
     // INLINE: 006404d0 ??0InitializeDyconetHiveTransaction@Netlib@@QAE@XZ
     InitializeDyconetHiveTransaction() : Transaction(Class::Get()) {}
+    // Has nothing but the common part.
     // INLINE: 00640550 ??1InitializeDyconetHiveTransaction@Netlib@@UAE@XZ
     // INLINE: 006405a0 ??_GInitializeDyconetHiveTransaction@Netlib@@UAEPAXI@Z
     // INLINE: 00640540 ?Serialize@InitializeDyconetHiveTransaction@Netlib@@UAEXAAVBitstream@2@@Z
@@ -218,6 +224,7 @@ struct BandwidthTestState
     bool IsUnset() const { return (unsigned)m_value >= kNone; }
     BandwidthTestState(Value value) : m_value(value) {}
     bool operator==(const BandwidthTestState& other) const { return m_value == other.m_value; }
+    // Sets the state back to none.
     // INLINE: 00659710 ?Clear@BandwidthTestState@Netlib@@QAEXXZ
     void Clear() { m_value = kNone; }
     // INLINE: 00659720 ?GetText@BandwidthTestState@Netlib@@QBEPBDXZ
@@ -255,6 +262,7 @@ public:
         return transaction;
     }
 
+    // Creates the change that tells which other machines a machine can reach, how long that takes and what its router allows.
     // INLINE: 0065a4e0 ?CreateConnectivity@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@KKABUClientNatType@2@@Z
     static DyconetClientTransaction* CreateConnectivity(const DyconetConnectionIndex& client, unsigned long connectivity, unsigned long latency, const ClientNatType& natType)
     {
@@ -266,6 +274,7 @@ public:
         transaction->m_natType = natType;
         return transaction;
     }
+    // Creates the change that tells how much a machine can send.
     // INLINE: 0065a560 ?CreateBandwidth@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@V?$bintOf@_K_K$0CA@@2@@Z
     static DyconetClientTransaction* CreateBandwidth(const DyconetConnectionIndex& client, PacketTime bandwidth)
     {
@@ -275,6 +284,7 @@ public:
         transaction->m_bandwidth = bandwidth;
         return transaction;
     }
+    // Creates the change that tells how reliable a machine was as a host.
     // INLINE: 0065a5d0 ?CreateReliability@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@M@Z
     static DyconetClientTransaction* CreateReliability(const DyconetConnectionIndex& client, float reliability)
     {
@@ -341,6 +351,7 @@ public:
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594b0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x006594e0
 
+    // Creates the change that adds a machine to the session.
     // INLINE: 00646c20 ?CreateAdd@DyconetConnectionTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIdentifier@2@ABW4JoinKind@2@ABVString@2@ABVNetworkTrunkPortAddress@2@ABVDyconetConnectionIndex@2@@Z
     static DyconetConnectionTransaction* CreateAdd(const DyconetConnectionIdentifier& client, const JoinKind& joinKind, const String& name,
         const NetworkTrunkPortAddress& address, const DyconetConnectionIndex& index)
@@ -354,6 +365,7 @@ public:
         transaction->m_index = index;
         return transaction;
     }
+    // Creates the change that removes a machine from the session.
     // INLINE: 00646ce0 ?CreateRemove@DyconetConnectionTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIdentifier@2@ABVNetworkTrunkPortAddress@2@@Z
     static DyconetConnectionTransaction* CreateRemove(const DyconetConnectionIdentifier& client, const NetworkTrunkPortAddress& address)
     {
@@ -363,6 +375,7 @@ public:
         transaction->m_address = address;
         return transaction;
     }
+    // Creates the change that tells how far the test of the bandwidth is.
     // INLINE: 00646d60 ?CreateBandwidthTestState@DyconetConnectionTransaction@Netlib@@SAPAV12@ABUBandwidthTestState@2@@Z
     static DyconetConnectionTransaction* CreateBandwidthTestState(const BandwidthTestState& state)
     {
@@ -371,6 +384,7 @@ public:
         transaction->m_bandwidthTestState = state;
         return transaction;
     }
+    // Creates the change that tells which machine is tested next.
     // INLINE: 00646db0 ?CreateBandwidthTestCandidate@DyconetConnectionTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@@Z
     static DyconetConnectionTransaction* CreateBandwidthTestCandidate(const DyconetConnectionIndex& candidate)
     {
@@ -442,6 +456,7 @@ public:
 
     static UserTransaction* CreateAdd(const UserIdentifier& user, const UserIndex& index, const DyconetConnectionIndex& client,
         const LocalUserIndex& localIndex, const UserName& name, const UserSkill& skill, unsigned long mutes); // 0x0065e3e0
+    // Creates the change that removes a player from the session.
     // INLINE: 00646f70 ?CreateRemove@UserTransaction@Netlib@@SAPAV12@ABVUserIdentifier@2@@Z
     static UserTransaction* CreateRemove(const UserIdentifier& user)
     {
@@ -450,6 +465,7 @@ public:
         transaction->m_user = user;
         return transaction;
     }
+    // Creates the change that tells whom a player does not want to hear.
     // INLINE: 004d4df0 ?CreateMutes@UserTransaction@Netlib@@SAPAV12@ABVUserIdentifier@2@K@Z
     static UserTransaction* CreateMutes(const UserIdentifier& user, unsigned long mutes)
     {

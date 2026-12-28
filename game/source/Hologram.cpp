@@ -30,6 +30,7 @@ void Hologram::UnregisterClass()
 // FUNCTION: 00864a70 ?SaveNew@Hologram@sr@@SAXPAVStream@IO@@PBVComponentModel@Adept@@@Z
 void Hologram::SaveNew(IO::Stream* stream, const Adept::ComponentModel* model) { Tech::SaveNew(stream, model); }
 
+// Stops the tech and clears a flag whose meaning is not known.
 // FUNCTION: 00864a90 ?Stop@Hologram@sr@@UAEXXZ
 void Hologram::Stop()
 {
@@ -96,6 +97,7 @@ void Hologram::EndTime(Biped* owner)
     m_timeLeft = 0.0f;
 }
 
+// Takes the false pictures away, then switches off as every tech does.
 // FUNCTION: 00864e70 ?SwitchOffAndRecharge@Hologram@sr@@UAEXH@Z
 void Hologram::SwitchOffAndRecharge(int unknown)
 {
@@ -103,6 +105,7 @@ void Hologram::SwitchOffAndRecharge(int unknown)
     Tech::SwitchOffAndRecharge(unknown);
 }
 
+// Takes the false pictures away and switches off, but only when it is on.
 // FUNCTION: 00864ed0 ?SwitchOff@Hologram@sr@@UAEXH@Z
 void Hologram::SwitchOff(int unknown)
 {
@@ -121,6 +124,7 @@ Hologram::Hologram(ClassData* classData) : Tech(classData)
     m_startPlace.CopyFrom(Elemental::GetIdentityMatrix());
 }
 
+// Runs when the character is deleted: the false pictures go, too.
 // FUNCTION: 00864f50 ?Vf23@Hologram@sr@@UAEXXZ
 void Hologram::Vf23() { RemoveImages(); }
 
@@ -268,6 +272,7 @@ void Hologram::SetOnFromNetwork(bool isOn, int unknown)
     Tech::SetOnFromNetwork(isOn, unknown);
 }
 
+// Shows the false pictures. Only the machine that controls the character does this.
 // FUNCTION: 008656c0 ?SwitchOn@Hologram@sr@@UAEXH@Z
 void Hologram::SwitchOn(int unknown)
 {

@@ -48,6 +48,7 @@ public:
     // INLINE: 006798e0 ??_GShadowrunMemory@@UAEPAXI@Z
     virtual ~ShadowrunMemory() {}
     virtual void Startup();                                            // 0x0067b740
+    // Notes that the memory is no longer in use.
     // INLINE: 006798d0 ?Shutdown@ShadowrunMemory@@UAEXXZ
     virtual void Shutdown() { m_isStarted = false; }
     virtual void* Allocate(unsigned size, Netlib::MemoryTag tag);      // 0x0067b770
@@ -77,6 +78,7 @@ public:
     virtual void Write(int level, const char* category, const char* text); // 0x0067b590
     virtual void Flush();                                              // 0x006799b0
     virtual void SetLevel(const char* category, int level, int unknown); // 0x0067b680
+    // Nothing of its own, only the function of the base class.
     // INLINE: 006799c0 ?InheritLevel@ShadowrunLogger@@UAEXPBD@Z
     virtual void InheritLevel(const char* category) { Netlib::Logger::InheritLevel(category); }
 };

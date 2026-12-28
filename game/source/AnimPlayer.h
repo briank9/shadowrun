@@ -87,6 +87,7 @@ public:
     ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel);   // 0x004c7060
     ChannelData* SampleFrame(ChannelData* first, ChannelData* second, int frame, int rig, bool isFirstChannel, int unknown1, int unknown2);   // 0x004c5c20
 
+    // Sets a value back to its start, -1; what it is for is not known.
     // INLINE: 004b26c0 ?ResetUnknown4C@AnimPlayer@FasaAnim@@QAEXXZ
     void ResetUnknown4C() { m_unknown4C = -1; }
     // How far the time is behind the last end; 0 before the first one.
@@ -166,6 +167,7 @@ public:
         for (int i = 0; i < m_clipTimes.GetSize(); i++)
             m_clipTimes[i] = m_time;
     }
+    // Goes back to the start of the animation; withClips also moves the clips there.
     // INLINE: 004b3310 ?GoToStart@AnimPlayer@FasaAnim@@QAEX_N@Z
     void GoToStart(bool withClips)
     {
@@ -173,6 +175,7 @@ public:
         if (withClips)
             SetClipTimes();
     }
+    // Goes to the end of the animation; withClips also moves the clips there.
     // INLINE: 004b3350 ?GoToEnd@AnimPlayer@FasaAnim@@QAEX_N@Z
     void GoToEnd(bool withClips)
     {

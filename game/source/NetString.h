@@ -47,6 +47,7 @@ class MacAddress : public ByteBlock<8>
 public:
     MacAddress() {}
     MacAddress(int size, const void* data) : ByteBlock<8>(size, data) {}
+    // Adds the address to a text: eight bytes as hexadecimal numbers with colons between them.
     // INLINE: 0062f910 ?AppendTo@MacAddress@Netlib@@QBEXAAVString@2@@Z
     void AppendTo(String& out) const
     {
@@ -79,6 +80,7 @@ public:
 // A number of 128 bits, in the text form of Windows.
 struct Guid
 {
+    // Reads the number from a text of the form {8-4-4-4-12}. Any other text changes nothing.
     // INLINE: 0062f810 ?Parse@Guid@Netlib@@QAEAAU12@PBD@Z
     Guid& Parse(const char* text)
     {
@@ -90,6 +92,7 @@ struct Guid
         }
         return *this;
     }
+    // Adds the number to a text as five hexadecimal numbers in braces.
     // INLINE: 0062f8c0 ?AppendTo@Guid@Netlib@@QBEXAAVString@2@@Z
     void AppendTo(String& out) const
     {

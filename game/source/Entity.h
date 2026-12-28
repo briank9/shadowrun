@@ -115,6 +115,7 @@ public:
     bool IsInPhysics() const { return (m_flags >> 8) & 1; }
     // INLINE: 00618690 ?SetInPhysics@Entity@Adept@@QAEXXZ
     void SetInPhysics() { m_flags |= 0x100; }
+    // Notes that the object is not in the physics world any more.
     // INLINE: 006186a0 ?ClearInPhysics@Entity@Adept@@QAEXXZ
     void ClearInPhysics() { m_flags &= ~0x100; }
     // Whether the world waits for the object to come to rest, 0: no. The names are a guess.

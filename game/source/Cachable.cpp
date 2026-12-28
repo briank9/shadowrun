@@ -25,6 +25,7 @@ class PackageSet;                                                      // see 0x
 // Gives up everything in the cache, or only what is in the given packages.
 void FreeUnusedResources(PackageSet* packages);                        // 0x0049c630, not done yet
 
+// Like NewRequest, with a second value for the function that is called at the end. Creates the request when none is given.
 // FUNCTION: 0049ab20 ?NewRequest2@IO@@YA?AVRequestReference@1@HP6AHPAUFinishedRequest@1@@ZPAX2PAULoadRequest@1@@Z
 RequestReference NewRequest2(int priority, int (*function)(FinishedRequest*), void* context, void* context2, LoadRequest* request)
 {
@@ -96,6 +97,7 @@ RequestReference GetOrRequest(const ResourceId& id, int priority, void* context,
     return request;
 }
 
+// Lets go of the object. With keep, the reference then goes on counting for it. Returns true when the object is gone.
 // INLINE: 0049b050 ?Release@NodeReferenceBase@@QAE_N_N@Z
 // INLINE: 0049ab90 ?empty@?$list@PAVCachable@IO@@V?$HeapAllocator@PAVCachable@IO@@@@@std@@QBE_NXZ
 // INLINE: 0049b6c0 ?_Incsize@?$list@PAVCachable@IO@@V?$HeapAllocator@PAVCachable@IO@@@@@std@@IAEXI@Z
@@ -222,5 +224,6 @@ void Cachable::UnregisterClass()
 }
 // INLINE: 0049b880 ??0Iterator@ResourceCache@IO@@QAE@PAV12@@Z
 // INLINE: 0049b8d0 ??EIterator@ResourceCache@IO@@QAEAAV012@XZ
+// Takes the entry at which the iterator stands out of the cache and goes on to the next one.
 // INLINE: 0049c2a0 ?Remove@Iterator@ResourceCache@IO@@QAEXXZ
 // INLINE: 0049d720 ??_GResourceCache@IO@@QAEPAXI@Z

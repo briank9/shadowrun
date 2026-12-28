@@ -137,6 +137,7 @@ double Bot_Close::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state. Looks up its owner, but does nothing with it.
 // FUNCTION: 0080b960 ?Leave@Bot_Close@sr@@UAEXXZ
 void Bot_Close::Leave()
 {

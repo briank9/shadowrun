@@ -68,6 +68,7 @@ int EndEngineBasics()
     return s_numUsers;
 }
 
+// Ends the thread that reads files and deletes its object.
 // FUNCTION: 00674a60 ?EndReadThread@@YAXXZ
 void EndReadThread()
 {

@@ -61,6 +61,8 @@ void DyconetConnection::SetTargetBandwidth(unsigned bandwidth)
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: target bandwidth = %ukbps", GetName(), m_targetBandwidth / 1000))
 }
 
+// Begins to test how much can be sent. The first target is 256 kbit/s, or the estimate from earlier tests if there are any;
+// then the steps are smaller, too.
 // FUNCTION: 0064cba0 ?StartBandwidthTest@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::StartBandwidthTest()
 {

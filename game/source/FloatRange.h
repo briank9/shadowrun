@@ -41,6 +41,7 @@ struct FloatRange
     float m_high;
 };
 
+// A random number between the two ends of a range.
 // INLINE: 004b2600 ?RandomBetween@@YAMUFloatRange@@@Z
 // INSTANTIATE: float (*useRandomBetween)(FloatRange) = RandomBetween;
 inline float RandomBetween(FloatRange range)

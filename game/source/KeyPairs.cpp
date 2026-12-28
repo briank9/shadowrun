@@ -44,6 +44,7 @@ void KeyPair::BuildText()
     #undef NETLIB_BYTES
 }
 
+// Empties the map with all its keys.
 // FUNCTION: 00639f60 ?Clear@?$Map@U?$KeyPart@$07@Netlib@@UKeyPairEntry@2@@Netlib@@QAEXXZ
 template void Map<KeyPart<8>, KeyPairEntry>::Clear();
 // Finds a session key in the list of registered keys.
@@ -207,6 +208,7 @@ void KeyPairs::AddRegistered(KeyPair& pair)
     Add(pair, false);
 }
 
+// Takes the keys out again when a session has ended.
 // FUNCTION: 0063acc0 ?Unregister@KeyPairs@Netlib@@QAEXAAVKeyPair@2@@Z
 void KeyPairs::Unregister(KeyPair& pair)
 {

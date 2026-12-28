@@ -120,6 +120,24 @@ public:
             m_data = 0;
         }
     }
+    // The same. The exe has it in two forms; this one, with the size of the other as a reference, fits sr::PlayerProfiles.
+    __forceinline void CopyFromByReference(const Array& other)
+    {
+        if (this != &other)
+        {
+            const int& size = other.m_size;
+            if (size > 0)
+            {
+                Assign(other.m_data, size);
+            }
+            else if (m_data)
+            {
+                delete[] m_data;
+                m_size = 0;
+                m_data = 0;
+            }
+        }
+    }
     __forceinline Array& operator=(const Array& other)
     {
         if (this != &other)

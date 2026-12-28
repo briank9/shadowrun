@@ -30,9 +30,11 @@ void StartupGameSessions()
 {
 }
 
+// Asks for the end of the report to LIVE; Update does the rest. Used at the end of a round.
 // FUNCTION: 00634c70 ?EndReportSoon@GameSession@Netlib@@QAEXXZ
 void GameSession::EndReportSoon() { m_endReportSoon = true; }
 
+// The same once more; used when a round is reset.
 // FUNCTION: 00634c80 ?EndReportWhenSent@GameSession@Netlib@@QAEXXZ
 void GameSession::EndReportWhenSent() { m_endReportSoon = true; }
 
@@ -176,6 +178,7 @@ void GameSession::UpdateMigrate(bool wait)
     m_migrateTask.Reset();
 }
 
+// Looks whether LIVE is done with deleting the session, and writes the result to the log. wait: does not return before that.
 // FUNCTION: 006345a0 ?UpdateDelete@GameSession@Netlib@@AAEX_N@Z
 void GameSession::UpdateDelete(bool wait)
 {
@@ -565,6 +568,8 @@ void PlayerQueue::Clear()
     m_session = 0;
 }
 
+// Deletes the session: drops its keys, no longer answers connection tests and asks LIVE to forget it.
+// UpdateDelete looks for the answer. A session that LIVE does not know needs no request.
 // FUNCTION: 00636510 ?Delete@GameSession@Netlib@@AAEXXZ
 void GameSession::Delete()
 {
@@ -662,6 +667,7 @@ void GameSession::Create(void* unknown, const int& kind, int user, bool unknown1
     Init(unknown, kind, user, unknown1, answersTests, true);
 }
 
+// Enters the session of another machine, whose keys and address must be known. Leaves the present one first.
 // FUNCTION: 00636880 ?Join@GameSession@Netlib@@QAEXPAXABHHABVNetworkAddress@2@ABVKeyPair@2@_N43@Z
 void GameSession::Join(void* unknown, const int& kind, int user, const NetworkAddress& host, const KeyPair& session, bool unknown1,
                        bool answersTests, const KeyPair& key)
@@ -721,6 +727,7 @@ void ShutdownGameSessions()
             GameSession::Get(i).Shutdown();
 }
 
+// Runs one step for each of the game sessions.
 // FUNCTION: 00636b40 ?UpdateGameSessions@Netlib@@YAXXZ
 void UpdateGameSessions()
 {

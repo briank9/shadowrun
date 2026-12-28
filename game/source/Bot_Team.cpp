@@ -39,6 +39,7 @@ Bot_Team::Bot_Team(ClassData* classData) : gaia::State(classData)
 // FUNCTION: 008151a0 ??_GBot_Team@sr@@UAEPAXI@Z
 Bot_Team::~Bot_Team() {}
 
+// Enters the state: 1.5 metres are close enough, and the old times are so long ago that new places are chosen at once.
 // FUNCTION: 008150a0 ?Enter@Bot_Team@sr@@UAEXXZ
 void Bot_Team::Enter()
 {

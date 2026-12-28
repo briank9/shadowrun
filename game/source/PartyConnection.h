@@ -2,11 +2,13 @@
 // are those of the exe, most names of the functions are ours.
 #pragma once
 
+#include "Array.h"
 #include "DyconetConnection.h"
 #include "DyconetHive.h"
 #include "NetListInline.h"
 #include "NetSearchListInline.h"
 #include "PartyState.h"
+#include "UserName.h"
 
 namespace PCNetwork
 {
@@ -14,6 +16,35 @@ class PartyClientTransaction;
 class PartyUserTransaction;
 
 class GameJoinResponseMessage;
+class PartyMemberJoinAcknowledgeMessage;
+class PartyUser;
+
+// News about a player of the party, or something to do with him.
+struct PartyEvent
+{
+    // INLINE: 0068fae0 ??0PartyEvent@PCNetwork@@QAE@XZ
+    PartyEvent() : m_name(L"") { m_kind = 0; }
+    // INLINE: 0068fb20 ??0PartyEvent@PCNetwork@@QAE@HPB_W@Z
+    PartyEvent(int kind, const wchar_t* name) : m_name(name) { m_kind = kind; }
+    void operator=(const PartyEvent& other)
+    {
+        m_kind = other.m_kind;
+        m_name = other.m_name;
+    }
+
+    int              m_kind;                                           // +0x00
+    Netlib::UserName m_name;                                           // +0x04
+};
+
+// The last pieces of news that the menu has not seen yet.
+struct PartyEventQueue
+{
+    enum { kSize = 20 };
+
+    Array<PartyEvent> m_events;                                        // +0x00
+    unsigned          m_first;                                         // +0x08
+    unsigned          m_count;                                         // +0x0c
+};
 
 class PartyConnection : public Netlib::DyconetConnection
 {
@@ -37,8 +68,8 @@ public:
 
     // Whether the player of this machine leads the party.
     bool IsLeader();                                                   // 0x00693710
-    // Whether the player is among those that come from the party of before (a guess).
-    bool IsKnownPlayer(const Netlib::UserName& name);                  // 0x00690bd0
+    // Whether the player with this name is in the party and leads it.
+    bool IsLeaderName(const Netlib::UserName& name);                  // 0x00690bd0
     enum { kPlayerAdded = 1, kPlayerRemoved = 2 };
     // For the menu.
     void AddEvent(int kind, const Netlib::UserName& name);             // 0x00690cf0
@@ -48,6 +79,7 @@ public:
     void SaveOldGameKeys();                                            // 0x00690da0
     void HandleGameJoinResponse(GameJoinResponseMessage* message);     // 0x00695a60
 
+    // Makes the change to what the party shares.
     // INLINE: 006a0b60 ?Apply@PartyConnection@PCNetwork@@QAEXAAVPartyStateTransaction@2@@Z
     void Apply(PartyStateTransaction& transaction) { m_partyState.OnTransaction(transaction); }
     void OnTransaction(PartyStateTransaction& transaction);            // 0x0068d250
@@ -55,8 +87,57 @@ public:
     bool AuthorizeTransaction(PartyClientTransaction& transaction);    // 0x0068e600
     bool AuthorizeTransaction(PartyUserTransaction& transaction);      // 0x0068e3e0
 
-    PartyState m_partyState;                                           // +0xf88
-    // More follows, it is known to the code of the connection only.
+    // Opens a party on this machine.
+    void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes, int trunk); // 0x0068dc90
+    void Reset();                                                      // 0x0068db00
+    void SetUnknown1340(int value);                                    // 0x0068cdb0
+    void SetDataPipes(Netlib::DataPipeFactory* dataPipes);             // 0x0068cdc0
+    PartyState* GetPartyState();                                       // 0x0068cdd0
+    // Tells LIVE how many players may join: no more than still fit into the match.
+    void UpdateMaxPlayers();                                           // 0x0068cde0
+    void SetJoinResult(int result);                                    // 0x0068ce50
+    // For the menu, once each. Return whether there was something.
+    bool TakeJoinResult(int* result);                                  // 0x0068ce60
+    bool TakeEvent(PartyEvent& event);                                 // 0x0068de30
+    PartyUser* FindPartyUser(const Netlib::UserIdentifier& user);      // 0x0068cee0
+    bool IsReady();                                                    // 0x0068cff0
+    Netlib::UserIdentifier GetLocalUser();                             // 0x006912e0
+    // Something that the next Update does with a player, such as throwing him out.
+    void AddJob(int kind, const Netlib::UserName& name);               // 0x006937e0
+    void HandleMemberJoinAcknowledge(PartyMemberJoinAcknowledgeMessage* message);   // 0x0068d0c0
+
+    enum JoinResult { kNoResult, kPartyFull = 2, kPartyFailed, kGameFull, kGameFailed };
+
+    PartyState                      m_partyState;                      // +0xf88
+    Netlib::UserIdentifier          m_unknown1270;                     // +0x1270
+    int                             m_joinResult;                      // +0x12c0
+    PartyEventQueue                 m_events;                          // +0x12c4
+    Array<PartyEvent>               m_jobs;                            // +0x12d4
+    bool                            m_unknown12DC;                     // +0x12dc  the menu sets it
+    bool                            m_hasOldGameKeys;                  // +0x12dd
+    Netlib::KeyPair                 m_oldGameKeys;                     // +0x12e0
+    int                             m_unknown1340;                     // +0x1340
+    int                             m_unknown1344;                     // +0x1344
+    Netlib::KeyPair                 m_unknown1348;                     // +0x1348
+    Netlib::NetworkTrunkPortAddress m_unknown13A8;                     // +0x13a8
+    Netlib::KeyPair                 m_unknown1460;                     // +0x1460
+    Netlib::NetworkTrunkPortAddress m_unknown14C0;                     // +0x14c0
+    bool                            m_unknown1578;                     // +0x1578
+    Netlib::DyconetConnectionIdentifier m_unknown1580;                 // +0x1580  a new one for each party
+    Netlib::Nonce                   m_unknown15D0;                     // +0x15d0
+    Netlib::Nonce                   m_unknown15D8;                     // +0x15d8
+    Netlib::Nonce                   m_unknown15E0;                     // +0x15e0
+    int                             m_unknown15E8;                     // +0x15e8
+    int                             m_unknown15EC;                     // +0x15ec
+    int                             m_unknown15F0;                     // +0x15f0
+    unsigned                        m_numMembersExpected;              // +0x15f4  before the leader goes on
+    unsigned                        m_numMembersJoined;                // +0x15f8
+    bool                            m_unknown15FC;                     // +0x15fc
+    bool                            m_unknown15FD;                     // +0x15fd
+    int                             m_unknown1600;                     // +0x1600
+    int                             m_unknown1604;                     // +0x1604
+    bool                            m_unknown1608;                     // +0x1608
+    Netlib::UserIdentifier          m_unknown1610;                     // +0x1610
 };
 
 // What the machines of a party share, as the changes of the party see it. No object is made as one of these; the names are ours.
@@ -65,6 +146,7 @@ class PartyHiveState : public Netlib::DyconetHiveState
 public:
     void Apply(PartyUserTransaction& transaction);                     // 0x006a17b0
     void Apply(PartyClientTransaction& transaction);                   // 0x006a0fa0
+    // Finds the connection of the party and lets it make the change.
     // INLINE: 006a0b70 ?Apply@PartyHiveState@PCNetwork@@QAEXAAVPartyStateTransaction@2@@Z
     void Apply(PartyStateTransaction& transaction) 
     {
@@ -76,6 +158,7 @@ public:
 class PartyHive : public Netlib::DyconetHive
 {
 public:
+    // Tells the connection of the party about a change of what the party shares.
     // INLINE: 006a06b0 ?OnTransaction@PartyHive@PCNetwork@@QAEXAAVPartyStateTransaction@2@@Z
     void OnTransaction(PartyStateTransaction& transaction) 
     {
@@ -86,18 +169,21 @@ public:
     void OnTransaction(PartyClientTransaction& transaction) {}
     // INLINE: 006a12f0 ?OnTransaction@PartyHive@PCNetwork@@QAEXAAVPartyUserTransaction@2@@Z
     void OnTransaction(PartyUserTransaction& transaction) {}
+    // Asks the connection of the party whether a change of what the party shares is allowed.
     // INLINE: 006a06e0 ?AuthorizeTransaction@PartyHive@PCNetwork@@QAE_NAAVPartyStateTransaction@2@@Z
     bool AuthorizeTransaction(PartyStateTransaction& transaction) 
     {
         PartyConnection* connection = dynamic_cast<PartyConnection*>(m_connection);
         return connection->AuthorizeTransaction(transaction);
     }
+    // Asks the connection of the party whether a change of a machine is allowed.
     // INLINE: 006a0cf0 ?AuthorizeTransaction@PartyHive@PCNetwork@@QAE_NAAVPartyClientTransaction@2@@Z
     bool AuthorizeTransaction(PartyClientTransaction& transaction) 
     {
         PartyConnection* connection = dynamic_cast<PartyConnection*>(m_connection);
         return connection->AuthorizeTransaction(transaction);
     }
+    // Asks the connection of the party whether a change of a player is allowed.
     // INLINE: 006a1300 ?AuthorizeTransaction@PartyHive@PCNetwork@@QAE_NAAVPartyUserTransaction@2@@Z
     bool AuthorizeTransaction(PartyUserTransaction& transaction) 
     {

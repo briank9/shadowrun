@@ -10,6 +10,7 @@ public:
 
     // Whether it comes true. Until the time is over the answer stays the same.
     bool Roll(const float& time, float factor);                        // 0x00bc24f0
+    // The same for a time with double precision.
     // INLINE: 005a4070 ?Roll@TimedChance@@QAE_NABNM@Z
     bool Roll(const double& time, float factor) { return Roll((float)time, factor); }
 

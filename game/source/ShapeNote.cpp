@@ -64,6 +64,7 @@ void Havok_FreeShapeNote(hkShape* shape)
     }
 }
 
+// Reads the note of a shape, if the file has one, and ties it to the shape.
 // FUNCTION: 0062e030 ?Havok_LoadShapeNote@@YAXPAVStream@IO@@PAVhkShape@@PAVErrorList@@@Z
 void Havok_LoadShapeNote(IO::Stream* stream, hkShape* shape, ErrorList*)
 {
@@ -84,6 +85,7 @@ void Havok_LoadShapeNote(IO::Stream* stream, hkShape* shape, ErrorList*)
         shape->SetUserData(0);
 }
 
+// Writes the note of a shape. A shape without one only gets a mark that says so.
 // FUNCTION: 0062e150 ?Havok_SaveShapeNote@@YAXPAVStream@IO@@PBVhkShape@@@Z
 void Havok_SaveShapeNote(IO::Stream* stream, const hkShape* shape)
 {

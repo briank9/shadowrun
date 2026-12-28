@@ -103,6 +103,8 @@ public:
     // For paths: cut off the name of the file, or everything in front of it.
     void TrimToFolder();                                               // 0x00469260
     void TrimToFileName();                                             // 0x00469300
+    // The same path without steps back to the folder above; the name is a guess.
+    SharedString GetShortPath() const;                                 // 0x0046a350
 
 private:
     long* GetCounter() const { return (long*)m_text - 1; }

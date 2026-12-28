@@ -200,6 +200,7 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 
 }
 
+// Creates a copy of the message, to be kept until it is its turn.
 // INLINE: 004ca450 ?Clone@ReceiverMessage@Adept@@UBEPAV12@XZ
 // INLINE: 004ef280 ?Get@?$ObjectHandle@VReceiver@Adept@@@@QBEPAVReceiver@Adept@@XZ
 // INSTANTIATE: template class ObjectHandle<Adept::Receiver>;
@@ -230,7 +231,9 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 // INLINE: 004eee70 ??0?$_Vector_const_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QAE@PAPAVReceiverMessage@Adept@@@Z
 // INLINE: 004eee80 ??0?$_Vector_const_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QAE@PAPAVReceiverTapEntry@Adept@@@Z
 // INLINE: 004eee90 ??9?$_Vector_const_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QBE_NABV01@@Z
+// The most entries that a list could ever have.
 // INLINE: 004eeeb0 ?max_size@?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@QBEIXZ
+// The most entries that a list could ever have.
 // INLINE: 004eeec0 ?max_size@?$HeapAllocator@PAVReceiverMessage@Adept@@@@QBEIXZ
 // INLINE: 004eeed0 ??G?$_Vector_const_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QBEHABV01@@Z
 // INLINE: 004eeee0 ??G?$_Vector_const_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QBEHABV01@@Z
@@ -270,9 +273,11 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 // INLINE: 004ef390 ??0?$_Vector_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QAE@PAPAVReceiverTapEntry@Adept@@@Z
 // INLINE: 004ef3a0 ?max_size@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QBEIXZ
 // INLINE: 004ef3b0 ?_Xlen@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@KAXXZ
+// Gives the memory of a list back to the heap of the game.
 // INLINE: 004ef410 ?deallocate@?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@QAEXPAPAVReceiverTapEntry@Adept@@I@Z
 // INLINE: 004ef420 ?max_size@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QBEIXZ
 // INLINE: 004ef430 ?_Xlen@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@KAXXZ
+// Gives the memory of a list back to the heap of the game.
 // INLINE: 004ef490 ?deallocate@?$HeapAllocator@PAVReceiverMessage@Adept@@@@QAEXPAPAVReceiverMessage@Adept@@I@Z
 // INLINE: 004ef4a0 ??G?$_Vector_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@1@@Z
 // INLINE: 004ef4b0 ??G?$_Vector_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@1@@Z
@@ -298,7 +303,9 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 // INLINE: 004ef8a0 ?_Tidy@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@IAEXXZ
 // INLINE: 004ef8d0 ?_Destroy@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@IAEXPAPAVReceiverMessage@Adept@@0@Z
 // INLINE: 004ef8e0 ?_Tidy@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@IAEXXZ
+// Gets memory for a list of messages; used when such a list grows.
 // INLINE: 004ef910 ?allocate@?$HeapAllocator@PAVReceiverMessage@Adept@@@@QAEPAPAVReceiverMessage@Adept@@I@Z
+// Gets memory for a list of listeners; used when such a list grows.
 // INLINE: 004ef960 ?allocate@?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@QAEPAPAVReceiverTapEntry@Adept@@I@Z
 // INLINE: 004ef9b0 ??H?$_Vector_const_iterator@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QBE?AV01@H@Z
 // INLINE: 004ef9d0 ??H?$_Vector_const_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QBE?AV01@H@Z
@@ -332,6 +339,7 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 // INLINE: 004f0110 ??$_Umove@PAPAVReceiverTapEntry@Adept@@@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@IAEPAPAVReceiverTapEntry@Adept@@PAPAV23@00@Z
 // INLINE: 004f0480 ??0?$LockedList@PAVReceiverMessage@Adept@@@@QAE@XZ
 // INLINE: 004f0490 ??0?$LockedList@PAVReceiverTapEntry@Adept@@@@QAE@XZ
+// Empties the list while it is locked. The entries themselves are not deleted.
 // INLINE: 004f04a0 ?Clear@?$LockedList@PAVReceiverTapEntry@Adept@@@@QAEXXZ
 // INLINE: 004f04f0 ?_Ufill@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@IAEPAPAVReceiverMessage@Adept@@PAPAV34@IABQAV34@@Z
 // INLINE: 004f0520 ?_Ufill@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@IAEPAPAVReceiverTapEntry@Adept@@PAPAV34@IABQAV34@@Z
@@ -341,5 +349,7 @@ void Receiver::Listen(int number, ReceiverClassData* classData)
 // INLINE: 004f0c70 ?insert@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QAE?AV?$_Vector_iterator@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@2@V32@ABQAVReceiverTapEntry@Adept@@@Z
 // INLINE: 004f0df0 ?push_back@?$vector@PAVReceiverMessage@Adept@@V?$HeapAllocator@PAVReceiverMessage@Adept@@@@@std@@QAEXABQAVReceiverMessage@Adept@@@Z
 // INLINE: 004f0e40 ?push_back@?$vector@PAVReceiverTapEntry@Adept@@V?$HeapAllocator@PAVReceiverTapEntry@Adept@@@@@std@@QAEXABQAVReceiverTapEntry@Adept@@@Z
+// Adds a message at the end while the list is locked.
 // INLINE: 004f0e90 ?Add@?$LockedList@PAVReceiverMessage@Adept@@@@QAEXABQAVReceiverMessage@Adept@@@Z
+// Adds a listener at the end while the list is locked.
 // INLINE: 004f0f00 ?Add@?$LockedList@PAVReceiverTapEntry@Adept@@@@QAEXABQAVReceiverTapEntry@Adept@@@Z

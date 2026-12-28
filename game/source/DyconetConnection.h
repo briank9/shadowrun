@@ -51,6 +51,7 @@ struct DisconnectReason
     bool operator==(const DisconnectReason& other) const { return m_value == other.m_value; }
     // INLINE: 0063de70 ??9DisconnectReason@Netlib@@QBE_NABU01@@Z
     bool operator!=(const DisconnectReason& other) const { return m_value != other.m_value; }
+    // Sets the reason back to none.
     // INLINE: 0063de90 ?Clear@DisconnectReason@Netlib@@QAEXXZ
     void Clear() { m_value = kNone; }
     // INLINE: 0063dea0 ?GetText@DisconnectReason@Netlib@@QBEPBDXZ
@@ -102,9 +103,11 @@ struct RecoveryReason
 // How the wish to leave ends: the values of LeaveResult.
 enum { kLeaveSuccess, kLeaveNotAuthority, kLeaveAddressInUse, kLeaveMigrationInProgress };
 
+// Returns a whole number without its sign.
 // INLINE: 0063e8b0 ?Absolute@Netlib@@YAHABH@Z
 // INSTANTIATE: int (*g_useAbsolute)(const int&) = &Netlib::Absolute;
 inline int Absolute(const int& value) { return value < 0 ? -value : value; }
+// Keeps a number between a lower and an upper limit; changes it in place.
 // INLINE: 0063e8c0 ?Clamp@Netlib@@YAXAAMABM1@Z
 // INSTANTIATE: void (*g_useClamp)(float&, const float&, const float&) = &Netlib::Clamp;
 inline void Clamp(float& value, const float& low, const float& high)
@@ -134,6 +137,7 @@ struct ClockSample
         m_skew = other.m_skew;
         return *this;
     }
+    // Sets the sample back to zero.
     // INLINE: 0063ee50 ?Clear@ClockSample@Netlib@@QAEXXZ
     void Clear()
     {
@@ -167,6 +171,7 @@ struct SlotReservation
         end.Add(m_time);
         return end;
     }
+    // Makes the reservation empty: no places and no machine.
     // INLINE: 0063ed80 ?Clear@SlotReservation@Netlib@@QAEXXZ
     void Clear()
     {
@@ -215,7 +220,7 @@ public:
     virtual unsigned GetMaxPlayers();
     virtual bool Vf08();
     virtual unsigned long GetBandwidthNeeds();
-    virtual bool IsValidAuthority(DyconetClient* client, int unknown);
+    virtual bool IsValidAuthority(DyconetClient* client, bool isLeaving);
     virtual void Initialize(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType,
         DataPipeFactory* dataPipes, int trunk);
     virtual void Shutdown();
@@ -261,6 +266,7 @@ public:
     // INLINE: 0063c790 ?GetLocalClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@XZ
     DyconetClient* GetLocalClient() const { return m_localClient; }
     NetTime GetLocalTime() const;                                      // in DyconetConnectionInline.h
+    // Asks for a new decision on who sends voices to whom.
     // INLINE: 006591d0 ?RequestVoiceUpdate@DyconetConnection@Netlib@@QAEXXZ
     void RequestVoiceUpdate() { m_needsVoiceUpdate = true; }
     // INLINE: 0063c7c0 ?IsBandwidthUnlimited@DyconetConnection@Netlib@@QBEHXZ
@@ -287,6 +293,7 @@ public:
     void SetTestData(const Bitstream* data);
     bool IsAuthority() const;                                          // 0x0063d190
     int GetLatency() const;
+    // The average of the measured differences, or the present one while there is no average yet.
     // INLINE: 0063d1d0 ?GetTargetClockSkew@DyconetConnection@Netlib@@QBEHXZ
     int GetTargetClockSkew() const
     {
@@ -319,8 +326,7 @@ public:
     User* FindUser(const UserIdentifier& user) const;
     User* FindUserByIndex(const UserIndex& index) const;               // 0x0064cd70
     DyconetHiveState::UserMap& GetUsers() const;
-    // INLINE: 00641520 ?GetNumUsers@DyconetConnection@Netlib@@QBEHXZ
-    int GetNumUsers() const { return m_hive->GetState()->GetUsers().GetSize(); }
+    int GetNumUsers() const;                                           // 0x00641520
     bool HasClient(const NetworkTrunkPortAddress& address) const;
     DyconetClient* FindClient(const NetworkTrunkPortAddress& address) const;
     bool HasClient(const DyconetConnectionIdentifier& identifier) const;
@@ -346,7 +352,7 @@ public:
     void BootClient(DyconetClient* client, const BootReason& reason);  // 0x0064e0d0
     void RequestBoot(DyconetClient* client, const BootReason& reason); // 0x00648e40
     void RequestClientLeave(const DyconetConnectionIndex& client);     // 0x0064e850
-    DyconetClient* PickBestAuthority(int unknown, bool ignoresCurrent); // 0x006491c0
+    DyconetClient* PickBestAuthority(bool isLeaving, bool ignoresCurrent); // 0x006491c0
     void UpdateClockSkew(PacketTime sent, PacketTime received, PacketTime requestSent, PacketTime requestReceived); // 0x00649b90
     int CountExtraBandwidthClients() const;                            // 0x0064b580
     void AddLocalTransaction(DyconetHiveTransaction* transaction);     // 0x0064b460

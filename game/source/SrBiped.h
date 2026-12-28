@@ -401,6 +401,7 @@ public:
     Biped* GetWatched();                                               // 0x008f6910
     // INLINE: 008eb120 ?GetNumHits@Biped@sr@@QBEHXZ
     int GetNumHits() const { return m_numHits; }
+    // Counts one more hit.
     // INLINE: 008eb130 ?CountHit@Biped@sr@@QAEXXZ
     void CountHit() { m_numHits++; }
     Node* FindMarkerByName(const SharedString& name);                  // 0x0096e1e0

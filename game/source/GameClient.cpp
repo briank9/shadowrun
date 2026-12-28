@@ -23,7 +23,7 @@ GameClient::GameClient(GameConnection* connection, const Netlib::DyconetConnecti
     m_flags = 0;
     m_applicationState = ApplicationState::kUnknown;
     m_roundPhase = RoundPhase::kInit;
-    m_unknownBB4 = 0;
+    m_history = 0;
     m_gameConnection = connection;
     Netlib::Trunk* trunk = connection->m_trunk;
     m_trunk = trunk;
@@ -47,6 +47,7 @@ GameClient::~GameClient()
     GAME_LOG_TO(1, "gameClient", (source, "game client removed: trunk %s", m_address.GetText()));
 }
 
+// Whether this machine is ready; the log shows it as "ready".
 // FUNCTION: 0069e260 ?Vf02@GameClient@PCNetwork@@UAE_NXZ
 bool GameClient::Vf02() { return m_flagBits.m_isReady; }
 
@@ -211,48 +212,56 @@ void GameClient::SetPrimed(bool isPrimed)
     m_gameConnection->AddLocalTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kPrimed, isPrimed));
 }
 
+// Tells all machines, as the host, whether this one has loaded.
 // FUNCTION: 0069ed10 ?SetLoaded@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::SetLoaded(bool isLoaded)
 {
     m_gameConnection->AddLocalTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kLoaded, isLoaded));
 }
 
+// Asks the host to note whether this machine has loaded.
 // FUNCTION: 0069ed40 ?RequestLoaded@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::RequestLoaded(bool isLoaded)
 {
     m_gameConnection->SubmitTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kLoaded, isLoaded));
 }
 
+// Tells all machines, as the host, whether this one has loaded the map.
 // FUNCTION: 0069ed70 ?SetMapLoaded@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::SetMapLoaded(bool isLoaded)
 {
     m_gameConnection->AddLocalTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kMapLoaded, isLoaded));
 }
 
+// Asks the host to note whether this machine has loaded the map.
 // FUNCTION: 0069eda0 ?RequestMapLoaded@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::RequestMapLoaded(bool isLoaded)
 {
     m_gameConnection->SubmitTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kMapLoaded, isLoaded));
 }
 
+// Tells all machines, as the host, whether this one is running the match.
 // FUNCTION: 0069edd0 ?SetRunning@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::SetRunning(bool isRunning)
 {
     m_gameConnection->AddLocalTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kRunning, isRunning));
 }
 
+// Asks the host to note whether this machine is running the match.
 // FUNCTION: 0069ee00 ?RequestRunning@GameClient@PCNetwork@@QAEX_N@Z
 void GameClient::RequestRunning(bool isRunning)
 {
     m_gameConnection->SubmitTransaction(GameClientTransaction::CreateFlag(m_index, GameClientTransaction::kRunning, isRunning));
 }
 
+// Asks the host to note in which state the program of this machine is.
 // FUNCTION: 0069ee30 ?RequestApplicationState@GameClient@PCNetwork@@QAEXUApplicationState@2@@Z
 void GameClient::RequestApplicationState(ApplicationState state)
 {
     m_gameConnection->SubmitTransaction(GameClientTransaction::CreateApplicationState(m_index, state));
 }
 
+// Asks the host to note in which phase of the round this machine is.
 // FUNCTION: 0069ee60 ?RequestRoundPhase@GameClient@PCNetwork@@QAEXURoundPhase@2@@Z
 void GameClient::RequestRoundPhase(RoundPhase phase)
 {

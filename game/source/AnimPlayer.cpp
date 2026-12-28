@@ -283,6 +283,7 @@ void MixRotations(const Quaternion& a0, const Quaternion& b0, Quaternion& result
     result3 = q3;
 }
 
+// Copies a whole pose into another one: rotations, positions, vectors, numbers and events. Both must have room for the same bones.
 // FUNCTION: 004c3d80 ?CopyPose@FasaAnim@@YAXPAVChannelData@1@PBV21@@Z
 void CopyPose(ChannelData* pose, const ChannelData* other)
 {
@@ -364,6 +365,7 @@ AnimPlayer::AnimPlayer(CachableAnim* animation, RigParts* rigs, RedirectionEntri
     Bind(animation, rigs, bodyEntries, &none);
 }
 
+// Works out the pose for the present frame of the player.
 // FUNCTION: 004c7060 ?SampleFrame@AnimPlayer@FasaAnim@@QAEPAVChannelData@2@PAV32@0H_N@Z
 ChannelData* AnimPlayer::SampleFrame(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel)
 {

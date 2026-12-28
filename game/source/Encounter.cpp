@@ -23,9 +23,11 @@ void Encounter::UnregisterClass()
     s_class = 0;
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 0059b1b0 ?RemoveMember@Encounter@gaia@@UAEXPAVAI@2@@Z
 void Encounter::RemoveMember(AI* member) { AI::RemoveMember(member); }
 
+// Leaves the choice to the list of the places where characters may come to life.
 // FUNCTION: 0059b1c0 ?FindSpawnPlace@Encounter@gaia@@QAEXABUTeamId@@AAUVec3@@AAUAngles@@ABV?$Array@V?$ObjectHandle@VNode@@@@@@HH@Z
 void Encounter::FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, const Array<ObjectHandle<Node> >& places, int unknown1,
                                int unknown2)
@@ -33,12 +35,15 @@ void Encounter::FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, 
     m_spawnPlaces->FindPlace(team, place, angles, places, unknown1, unknown2);
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 0059b1d0 ?EnterStartStates@Encounter@gaia@@UAEXXZ
 void Encounter::EnterStartStates() { AI::EnterStartStates(); }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 0059b1e0 ?FinishStart@Encounter@gaia@@UAEXXZ
 void Encounter::FinishStart() { AI::FinishStart(); }
 
+// Begins a step. When it is the turn of the encounter, the places where characters may come to life are looked at anew.
 // FUNCTION: 0059b1f0 ?PrepareStep@Encounter@gaia@@UAEXXZ
 void Encounter::PrepareStep()
 {
@@ -47,6 +52,7 @@ void Encounter::PrepareStep()
         m_spawnPlaces->Update();
 }
 
+// Runs the step of the base class. Also asks whether it is its turn, but does nothing with the answer.
 // FUNCTION: 0059b220 ?Update@Encounter@gaia@@UAE_NXZ
 bool Encounter::Update()
 {
@@ -55,6 +61,7 @@ bool Encounter::Update()
     return true;
 }
 
+// Ends the step as the base class does. Also asks whether it is its turn, but does nothing with the answer.
 // FUNCTION: 0059b240 ?FinishStep@Encounter@gaia@@UAEXXZ
 void Encounter::FinishStep()
 {
@@ -188,6 +195,7 @@ void Encounter::UpdateChildNames()
     }
 }
 
+// Finds a platoon of the encounter by its own name, 0 when there is none.
 // FUNCTION: 0059bc90 ?FindPlatoon@Encounter@gaia@@QAEPAVPlatoon@2@ABVSharedWString@@@Z
 Platoon* Encounter::FindPlatoon(const SharedWString& name)
 {

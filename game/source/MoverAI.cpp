@@ -84,6 +84,7 @@ const Matrix4x3& MoverAI::GetTransform()
     return m_entity->m_transform;
 }
 
+// Returns the second place of the character that the link keeps; how it differs from GetTransform is not known.
 // FUNCTION: 005bdab0 ?Vf74@MoverAI@gaia@@UAEABUMatrix4x3@@XZ
 const Matrix4x3& MoverAI::Vf74()
 {
@@ -95,12 +96,14 @@ void MoverAI::GetDebugText(SharedWString& text, bool showsStates)
 {
 }
 
+// Lets go of the character. Used when the AI gets another one.
 // FUNCTION: 005bdad0 ?ReleaseCharacter@MoverAI@gaia@@UAEXXZ
 void MoverAI::ReleaseCharacter()
 {
     m_entity->ReleaseCharacter();
 }
 
+// Turns the character into a direction.
 // FUNCTION: 005bdae0 ?TurnTo@MoverAI@gaia@@UAEXABUVec3@@@Z
 void MoverAI::TurnTo(const Vec3& direction)
 {
@@ -128,24 +131,28 @@ bool MoverAI::IsActiveThisStep()
     return AI::IsActiveThisStep();
 }
 
+// The velocity of the character.
 // FUNCTION: 005bdb60 ?Vf76@MoverAI@gaia@@UAEABUVec3@@XZ
 const Vec3& MoverAI::Vf76()
 {
     return m_entity->m_velocity;
 }
 
+// A vector of the character whose meaning is not known.
 // FUNCTION: 005bdb70 ?Vf75@MoverAI@gaia@@UAEABUVec3@@XZ
 const Vec3& MoverAI::Vf75()
 {
     return m_entity->m_unknown10C;
 }
 
+// A number of the character whose meaning is not known.
 // FUNCTION: 005bdb80 ?Vf78@MoverAI@gaia@@UAEMXZ
 float MoverAI::Vf78()
 {
     return m_entity->m_unknown2C;
 }
 
+// A number of the character whose meaning is not known.
 // FUNCTION: 005bdb90 ?Vf77@MoverAI@gaia@@UAEMXZ
 float MoverAI::Vf77()
 {
@@ -207,6 +214,7 @@ AIMovement* MoverAI::GetMovement()
     return m_movement;
 }
 
+// The message that sets the team of the character: hands the new one on to them.
 // FUNCTION: 005bdce0 ?OnSetAlignment@MoverAI@gaia@@UAEXPBVReceiverMessage@Adept@@@Z
 void MoverAI::OnSetAlignment(const Adept::ReceiverMessage* message)
 {
@@ -214,6 +222,7 @@ void MoverAI::OnSetAlignment(const Adept::ReceiverMessage* message)
     m_entity->SetAlignment(team);
 }
 
+// An animation of the character has ended; tells the states that are active now.
 // FUNCTION: 005bdd10 ?OnAnimDone@MoverAI@gaia@@UAEXPBVReceiverMessage@Adept@@@Z
 void MoverAI::OnAnimDone(const Adept::ReceiverMessage* message)
 {
@@ -223,6 +232,7 @@ void MoverAI::OnAnimDone(const Adept::ReceiverMessage* message)
         m_upper->Vf3F();
 }
 
+// The character has just got clear of a body; tells the stimulus of the AI.
 // FUNCTION: 005bdd50 ?OnJustClearedBody@MoverAI@gaia@@UAEXPBVReceiverMessage@Adept@@@Z
 void MoverAI::OnJustClearedBody(const Adept::ReceiverMessage* message)
 {
@@ -310,6 +320,7 @@ float MoverAI::GetMoodShare(int mood)
     return 0.0f;
 }
 
+// Hands a number on to the character; what it means is not known.
 // FUNCTION: 005be000 ?Vf64@MoverAI@gaia@@UAEXM@Z
 void MoverAI::Vf64(float unknown)
 {
@@ -378,6 +389,7 @@ void MoverAI::FinishStep()
     AI::FinishStep();
 }
 
+// Creates the note about a character. Classes with notes of their own kind have their own version.
 // FUNCTION: 005bed10 ?CreateThreatFromCharacter@MoverAI@gaia@@UAEPAVThreat@2@PAVAI@2@@Z
 Threat* MoverAI::CreateThreatFromCharacter(AI* character)
 {
@@ -391,6 +403,7 @@ Threat* MoverAI::CreateThreatFromPlace(const Vec3& place, const TeamId& team, fl
     return new Threat(this, place, team, radius, level);
 }
 
+// Creates the note about an object, such as a grenade. radius: how far its danger reaches.
 // FUNCTION: 005bee40 ?CreateThreatFromObject@MoverAI@gaia@@UAEPAVThreat@2@PAVEntity@Adept@@MM@Z
 Threat* MoverAI::CreateThreatFromObject(Adept::Entity* object, float radius, float unknown)
 {
@@ -708,6 +721,7 @@ void MoverAI::SetScriptTarget(AI* target)
     m_scriptTargetCharacter = target;
 }
 
+// Pays attention to somebody again that Ignore had left out.
 // FUNCTION: 005c0890 ?StopIgnoring@MoverAI@gaia@@QAEXPAVAI@2@@Z
 void MoverAI::StopIgnoring(AI* character)
 {
@@ -1094,6 +1108,7 @@ void MoverAI::PrepareStep()
         UpdateTargets();
 }
 
+// Deletes all that the AI has noted about others, for example when it dies.
 // FUNCTION: 005c3160 ?ClearThreats@MoverAI@gaia@@QAEXXZ
 void MoverAI::ClearThreats()
 {
@@ -1170,6 +1185,7 @@ void MoverAI::SetCharacter(Adept::Entity* character)
     }
 }
 
+// From now on the AI pays no attention to this character. Nothing happens when that is so already.
 // FUNCTION: 005c3dc0 ?Ignore@MoverAI@gaia@@QAEXPAVAI@2@@Z
 void MoverAI::Ignore(AI* character)
 {
@@ -1177,6 +1193,7 @@ void MoverAI::Ignore(AI* character)
         m_ignored += character;
 }
 
+// Adds a copy of a box to the area; the area deletes it later.
 // FUNCTION: 005c4160 ?AddBox@AreaOfOperation@gaia@@QAEXABUOrientedBox@@@Z
 void AreaOfOperation::AddBox(const Box& box)
 {
@@ -1262,6 +1279,8 @@ void MoverAI::SetSquad(Squad* squad)
     }
 }
 
+// Notes that there is a character. When there was a note already, that one counts and is returned.
+// linkedThreat: another note that belongs to it for a time. A sleeping AI notes nothing and returns 0.
 // FUNCTION: 005c50f0 ?NoteCharacter@MoverAI@gaia@@QAEPAVThreat@2@PAVAI@2@PAV32@M@Z
 Threat* MoverAI::NoteCharacter(AI* character, Threat* linkedThreat, float time)
 {
@@ -1278,6 +1297,7 @@ Threat* MoverAI::NoteCharacter(AI* character, Threat* linkedThreat, float time)
     return 0;
 }
 
+// The same for an object, without a linked note.
 // FUNCTION: 005c51f0 ?NoteObject@MoverAI@gaia@@QAEPAVThreat@2@PAVEntity@Adept@@MM@Z
 Threat* MoverAI::NoteObject(Adept::Entity* object, float radius, float unknown)
 {
@@ -1615,8 +1635,10 @@ bool MoverAI::IsPlaceInArea(const Vec3& place)
 // INLINE: 005be5a0 ??_9MoverAI@gaia@@$BII@AE
 // INLINE: 005be5b0 ??_9MoverAI@gaia@@$BJI@AE
 // INLINE: 005bea10 ??0?$ReceiverDataMessageOf@USoundData@gaia@@@Adept@@QAE@HHHABUSoundData@gaia@@@Z
+// Creates a copy of a message about a sound, to be kept until it is its turn.
 // INLINE: 005bf9f0 ?Clone@?$ReceiverDataMessageOf@USoundData@gaia@@@Adept@@UBEPAVReceiverMessage@2@XZ
 // INLINE: 005c23b0 ??0?$ReceiverDataMessageOf@UHitData@MoverAI@gaia@@@Adept@@QAE@HHHABUHitData@MoverAI@gaia@@@Z
+// Creates a copy of a message about a hit, to be kept until it is its turn.
 // INLINE: 005c2400 ?Clone@?$ReceiverDataMessageOf@UHitData@MoverAI@gaia@@@Adept@@UBEPAVReceiverMessage@2@XZ
 // INSTANTIATE: template class Adept::ReceiverDataMessageOf<gaia::SoundData>;
 // INSTANTIATE: template class Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>;

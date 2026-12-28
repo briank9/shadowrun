@@ -22,6 +22,7 @@ public:
     static void* operator new(unsigned int size);                      // 0x004b98e0
     static void operator delete(void* block);                          // 0x004b9550
 
+    // Starts a node with its weight; it has neither a parent nor an animation yet.
     // INLINE: 004b9410 ?Start@PoseNode@FasaAnim@@QAEXM@Z
     void Start(float weight)
     {

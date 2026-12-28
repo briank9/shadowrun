@@ -40,6 +40,7 @@ void srAI::SelectGoals(bool isFirst)
 {
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00770050 ?FinishStep@srAI@sr@@UAEXXZ
 void srAI::FinishStep()
 {
@@ -66,6 +67,7 @@ void srAI::GetDebugText(SharedWString& text, bool showsStates)
 {
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00770100 ?OnKilled@srAI@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void srAI::OnKilled(const Adept::ReceiverMessage* message)
 {
@@ -134,6 +136,7 @@ bool srAI::CanUseSlot(int slot)
     return GetSrEntity()->m_slots[slot] == 0;
 }
 
+// Whether the character may use tech now: they are not busy with one, and the last use is more than a second ago.
 // FUNCTION: 00770e90 ?CanUseTech@srAI@sr@@QAE_NH@Z
 bool srAI::CanUseTech(int tech)
 {
@@ -199,6 +202,7 @@ void srAI::CreateStimulus()
     m_stimulus = new srAIStimulus(this);
 }
 
+// Creates the moods. The characters of Shadowrun have a class of their own for them.
 // FUNCTION: 007711f0 ?CreateEmotion@srAI@sr@@UAEXXZ
 void srAI::CreateEmotion()
 {
@@ -212,6 +216,7 @@ void srAI::CreateBlackboard()
     m_blackboard = new srAIBlackboard(this);
 }
 
+// Adds a state and keeps the one for the hologram at hand.
 // FUNCTION: 00771320 ?AddState@srAI@sr@@UAEXPAVState@gaia@@@Z
 void srAI::AddState(gaia::State* state)
 {
@@ -247,6 +252,7 @@ void srAI::Shutdown()
     m_hologramState = 0;
 }
 
+// Runs when the AI has died: also forgets the artifact and who carries it.
 // FUNCTION: 007725b0 ?Vf36@srAI@sr@@UAEXXZ
 void srAI::Vf36()
 {
@@ -326,6 +332,7 @@ bool srAI::Vf4A()
     return player->Vf36();
 }
 
+// Passes the call on to the player that the AI plays for, if there is one.
 // FUNCTION: 00773190 ?Vf4B@srAI@sr@@UAEXXZ
 void srAI::Vf4B()
 {
@@ -503,6 +510,7 @@ Adept::Entity* srAI::GetMagician()
     return player->GetBiped().Get();
 }
 
+// Sets a flag whose meaning is not known.
 // FUNCTION: 00779100 ?Vf47@srAI@sr@@UAEXXZ
 void srAI::Vf47()
 {
@@ -521,6 +529,7 @@ bool srAI::Vf45()
     return m_unknown2E5;
 }
 
+// Sets the flag that Vf45 returns; its meaning is not known.
 // FUNCTION: 00779130 ?Vf48@srAI@sr@@UAEXXZ
 void srAI::Vf48()
 {

@@ -57,9 +57,11 @@ void Projectile::UnregisterClass()
     s_class = 0;
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 008cee30 ?ApplyPlacementMarks@Projectile@sr@@UAEPAVCell@Adept@@PAV34@H@Z
 Adept::Cell* Projectile::ApplyPlacementMarks(Adept::Cell* cell, int options) { return Object::ApplyPlacementMarks(cell, options); }
 
+// Stops the effect of the flight at once.
 // FUNCTION: 008cee40 ?StopEffect@Projectile@sr@@QAEXXZ
 void Projectile::StopEffect() { m_effect.Stop(true); }
 
@@ -73,6 +75,7 @@ void Projectile::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 // FUNCTION: 008cf1d0 ?Save@Projectile@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Projectile::Save(IO::Stream* stream, ErrorList* errors) { Object::Save(stream, errors); }
 
+// Also stops the effect of the flight at once.
 // FUNCTION: 008cf1e0 ?Shutdown@Projectile@sr@@UAEXXZ
 void Projectile::Shutdown()
 {

@@ -181,6 +181,7 @@ void World::SetMainCell(Adept::Cell* cell)
     }
 }
 
+// The object no longer wants to be updated before each step of the physics.
 // FUNCTION: 0060efc0 ?RemoveUpdateBeforeStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::RemoveUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
 {
@@ -188,6 +189,7 @@ void World::RemoveUpdateBeforeStep(const Adept::Entity* object, Glue* glue)
     glue->m_isUpdatedBeforeStep = false;
 }
 
+// The object no longer wants to be updated after each step of the physics.
 // FUNCTION: 0060efe0 ?RemoveUpdateAfterStep@World@Havok@@QAEXPBVEntity@Adept@@PAVGlue@2@@Z
 void World::RemoveUpdateAfterStep(const Adept::Entity* object, Glue* glue)
 {

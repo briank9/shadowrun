@@ -17,6 +17,7 @@ static const unsigned long kLowestTarget = BandwidthHistory::kLowest;
 template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
 template <class T> inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }
 
+// Forgets all results and switches the history off; nothing is left to be saved.
 // FUNCTION: 00661af0 ?Reset@BandwidthHistory@Netlib@@QAEXXZ
 void BandwidthHistory::Reset()
 {

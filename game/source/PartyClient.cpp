@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// CHECKED ELSEWHERE: 0063c2d0 (it calls operator delete, whose body cl knows here)
 // One machine of the party. 0x006a0ca0-0x006a1266 in the exe.
 #include "PartyClient.h"
 
@@ -7,6 +8,7 @@
 
 namespace PCNetwork
 {
+// Tells the hive of the party about the change. The function called there does nothing in the end.
 // FUNCTION: 006a0d20 ?OnApplied@PartyClientTransaction@PCNetwork@@UAEXPAVDyconetHive@Netlib@@@Z
 void PartyClientTransaction::OnApplied(Netlib::DyconetHive* hive) { static_cast<PartyHive*>(hive)->OnTransaction(*this); }
 
@@ -72,6 +74,7 @@ void PartyClientTransaction::Serialize(Netlib::Bitstream& stream)
     }
 }
 
+// Adds the state of the machine in the party to what every session has to say about a machine.
 // FUNCTION: 006a1200 ?CollectFullState@PartyClient@PCNetwork@@UAEXPAV?$List@PAVTransaction@Netlib@@@Netlib@@@Z
 void PartyClient::CollectFullState(Netlib::List<Netlib::Transaction*>* transactions)
 {

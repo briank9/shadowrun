@@ -68,6 +68,7 @@ typedef Map<MessageNumber, AbstractTransactionClass*> ClassMap;
 // Adds a pair of values to the end of a linked list and returns its place.
 // FUNCTION: 00658b90 ?Insert@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@ABV?$bintOf@EK$07@2@ABQAVAbstractTransactionClass@2@@Z
 template ClassMap::Iterator ClassMap::Insert(const MessageNumber&, AbstractTransactionClass* const&);
+// Empties the map. The kinds of changes themselves are not deleted.
 // FUNCTION: 00658cb0 ?Clear@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAEXXZ
 template void ClassMap::Clear();
 // Finds a key in a linked list and returns the entry through the first argument, or the end mark.
@@ -100,6 +101,7 @@ void TransactionClassCollection::Add(AbstractTransactionClass* transactionClass)
     m_nextNumber++;
 }
 
+// Finds a kind of change by its number, 0 when there is none.
 // FUNCTION: 00658ec0 ?Find@TransactionClassCollection@Netlib@@QAEPAVAbstractTransactionClass@2@ABV?$bintOf@EK$07@2@@Z
 AbstractTransactionClass* TransactionClassCollection::Find(const MessageNumber& number)
 {

@@ -186,6 +186,7 @@ bool srGameTypeCTF::IsArtifactAtHome() { return m_isAtHome; }
 // FUNCTION: 00767b20 ?GetCarrierKillMoney@srGameTypeCTF@sr@@UAEHXZ
 int srGameTypeCTF::GetCarrierKillMoney() { return m_carrierKillMoney; }
 
+// True until one second after the artifact was last at its place.
 // FUNCTION: 00767b30 ?WasArtifactAtHome@srGameTypeCTF@sr@@UAE_NXZ
 bool srGameTypeCTF::WasArtifactAtHome()
 {
@@ -307,6 +308,7 @@ bool srGameTypeCTF::IsArtifactCarried()
     return false;
 }
 
+// Runs in the time for buying: also shows the markers of the mode; the artifact has not been moved yet.
 // FUNCTION: 00768690 ?StepBuyTime@srGameTypeCTF@sr@@UAEXXZ
 void srGameTypeCTF::StepBuyTime()
 {

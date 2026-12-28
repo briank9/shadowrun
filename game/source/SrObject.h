@@ -70,6 +70,7 @@ public:
     virtual void Activate(ErrorList* errors);                          // 0x008e2da0
     // INLINE: 007bc690 ?GetName@Object@sr@@UAEPBVSharedWString@@XZ
     virtual const SharedWString* GetName() { return &m_name; }
+    // Returns the address of a member; its meaning is not known.
     // INLINE: 007f98b0 ?Vf09@Object@sr@@UAEHXZ
     virtual int  Vf09() { return (int)&m_unknown32C; }
     virtual void Vf0A(int name);                                       // 0x008db710  the new name, see NamedObjects

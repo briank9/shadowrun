@@ -93,6 +93,7 @@ double State_Search::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state and lets the character move freely again.
 // FUNCTION: 0083e300 ?Leave@State_Search@sr@@UAEXXZ
 void State_Search::Leave()
 {
@@ -129,6 +130,7 @@ void State_Search::RegisterClass()
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
 }
 
+// Enters the state. In the moods 1 and 5 the character first shows the mood 6. Then the search begins.
 // FUNCTION: 0083e620 ?Enter@State_Search@sr@@UAEXXZ
 void State_Search::Enter()
 {

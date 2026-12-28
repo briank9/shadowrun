@@ -53,9 +53,9 @@ void FramePrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int buck
         bool isNew;
         const ShaderPass* pass = StartPass(command, bucket, &isNew);
         VertexDeclaration* declaration = style->m_vertexDeclaration.GetByCall();
-        DirectX::g_device->SetVertexLayout(declaration->m_layout);
+        DirectX::g_rasterizer->SetVertexLayout(declaration->m_layout);
         SetVertexBuffers(declaration);
-        DirectX::g_device->SetIndexBuffer(m_indexBuffer->m_buffer, m_firstVertex);
+        DirectX::g_rasterizer->SetIndexBuffer(m_indexBuffer->m_buffer, m_firstVertex);
         DrawTriangles(snapshot, isNew, command, pass, bucket, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
     }
 }

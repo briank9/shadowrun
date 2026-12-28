@@ -56,6 +56,7 @@ private:
     enum LookMode { kLooksFreely = 0, kLooksAtObject = 1, kLooksAtMovingPoint = 4, kLooksAtPoint = 5 };
 
     int GetCurve(int easing);
+    // Takes over a place without changing how the camera moves.
     // INLINE: 009788d0 ?CopyPlace@CameraShot@sr@@AAEXABUMatrix4x3@@@Z
     void CopyPlace(const Matrix4x3& place) { m_place = place; }
 

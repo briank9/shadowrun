@@ -55,6 +55,7 @@ bool Biped::IsJumping()
     return true;
 }
 
+// The character has left the ground; this counts as a jump for the next 0.3 seconds.
 // FUNCTION: 007a9510 ?LeaveGround@Biped@sr@@QAEXXZ
 void Biped::LeaveGround()
 {
@@ -89,6 +90,7 @@ double Biped::GetUnknown990Part()
     return elapsed / m_unknown998;
 }
 
+// Notes the time at which a player has got this character.
 // FUNCTION: 007a9600 ?NoteBinding@Biped@sr@@QAEXXZ
 void Biped::NoteBinding()
 {
@@ -143,9 +145,11 @@ bool Biped::IsSeenInside() const
 // FUNCTION: 007a9710 ?GetPlayerName@Biped@sr@@QBEPBVSharedWString@@XZ
 const SharedWString* Biped::GetPlayerName() const { return &m_playerName; }
 
+// Allows one kind of action again. A script does this.
 // FUNCTION: 007a9720 ?AllowAction@Biped@sr@@QAEXH@Z
 void Biped::AllowAction(int action) { m_blockedActions &= ~(1u << action); }
 
+// Forbids one kind of action. A script does this.
 // FUNCTION: 007a9740 ?BlockAction@Biped@sr@@QAEXH@Z
 void Biped::BlockAction(int action) { m_blockedActions |= 1u << action; }
 
@@ -276,6 +280,7 @@ void Biped::Vf70(const Adept::ComponentModel* objectModel, const HitData* hit)
     }
 }
 
+// Returns the present speed.
 // FUNCTION: 007ab3c0 ?Vf48@Biped@sr@@UAEMXZ
 float Biped::Vf48()
 {
@@ -283,6 +288,7 @@ float Biped::Vf48()
     return sqrtf(velocity.y * velocity.y + velocity.x * velocity.x + velocity.z * velocity.z);
 }
 
+// Returns where a part of the character is; without a part, a place that the character keeps by itself.
 // FUNCTION: 007ab400 ?Vf49@Biped@sr@@UAEABUMatrix4x3@@PAVElement@Elemental@@@Z
 const Matrix4x3& Biped::Vf49(Elemental::Element* element)
 {
@@ -340,6 +346,7 @@ bool Biped::IsBodyVisibleInView(int view)
 // FUNCTION: 007ab650 ?SetUnknownBEC@Biped@sr@@QAEXPBVEntity@Adept@@@Z
 void Biped::SetUnknownBEC(const Adept::Entity* object) { m_unknownBEC = object; }
 
+// Sets the mark for a control and the time of its use. Does nothing when isUsed is false.
 // FUNCTION: 007ab680 ?MarkControl@Biped@sr@@QAEXH_N@Z
 void Biped::MarkControl(int control, bool isUsed)
 {
@@ -350,6 +357,7 @@ void Biped::MarkControl(int control, bool isUsed)
     }
 }
 
+// The same for an item: a magic, a tech, gliding or climbing.
 // FUNCTION: 007ab6b0 ?MarkItem@Biped@sr@@QAEXH_N@Z
 void Biped::MarkItem(int item, bool isUsed)
 {
@@ -360,6 +368,7 @@ void Biped::MarkItem(int item, bool isUsed)
     }
 }
 
+// The same for a tech.
 // FUNCTION: 007ab6e0 ?MarkTech@Biped@sr@@QAEXH_N@Z
 void Biped::MarkTech(int tech, bool isUsed)
 {
@@ -373,6 +382,7 @@ void Biped::MarkTech(int tech, bool isUsed)
 // FUNCTION: 007acaf0 ?SetAimDirection@Biped@sr@@QAEXABUVec3@@@Z
 void Biped::SetAimDirection(const Vec3& direction) { m_aimDirection = direction; }
 
+// Returns the address of the name: that of the player, or the name kept here while there is no player.
 // FUNCTION: 007acf70 ?Vf09@Biped@sr@@UAEHXZ
 int Biped::Vf09() { return m_player.LookUp() != 0 ? (int)&m_player.Get()->m_name : (int)&m_playerName; }
 
@@ -967,9 +977,11 @@ bool Biped::IsMovedByNetwork() { return m_unknownFA8; }
 // FUNCTION: 007bc770 ?GetEssence@Biped@sr@@UAEMXZ
 float Biped::GetEssence() { return m_essence.Get(); }
 
+// How much of the essence is held back for tech.
 // FUNCTION: 007bc7c0 ?VfB8@Biped@sr@@UAEHXZ
 int Biped::VfB8() { return m_unknown940.Get(); }
 
+// The rest of the essence that is held back.
 // FUNCTION: 007bc800 ?VfB9@Biped@sr@@UAEHXZ
 int Biped::VfB9() { return m_unknown958.Get(); }
 

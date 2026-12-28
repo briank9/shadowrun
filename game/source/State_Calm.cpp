@@ -32,6 +32,7 @@ State_Calm::State_Calm(ClassData* classData) : gaia::State(classData)
 // FUNCTION: 00836d00 ??_GState_Calm@sr@@UAEPAXI@Z
 State_Calm::~State_Calm() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00836c80 ?Leave@State_Calm@sr@@UAEXXZ
 void State_Calm::Leave() { State::Leave(); }
 

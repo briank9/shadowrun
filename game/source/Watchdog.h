@@ -12,6 +12,7 @@ public:
     virtual ~WatchdogThread();
     virtual int Run();
 
+    // Lets the thread watch the game.
     // INLINE: 004c9f10 ?Activate@WatchdogThread@Adept@@QAEXXZ
     void Activate()
     {

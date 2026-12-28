@@ -203,9 +203,11 @@ GameState GameTypeRounds::GetNextState(GameState state)
     }
 }
 
+// Goes on to the state that follows the present one, for example from the buy time to the running round.
 // FUNCTION: 0051d8c0 ?GoToNextState@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::GoToNextState() { SetState(GetNextState(m_state), false); }
 
+// Begins a new match by going to the state that resets the game.
 // FUNCTION: 0051d8e0 ?StartNewMatch@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::StartNewMatch() { SetState(kGameReset, true); }
 
@@ -329,6 +331,7 @@ bool GameTypeRounds::CanRespawnInState(bool unknown)
     return false;
 }
 
+// Begins the overtime of the round.
 // FUNCTION: 0051da40 ?StartOvertime@GameTypeRounds@Adept@@QAEXXZ
 void GameTypeRounds::StartOvertime() { SetState(kGameOvertime, false); }
 
@@ -400,6 +403,7 @@ void GameTypeRounds::EnterAfterRound() { ++m_round; }
 // FUNCTION: 0051dc40 ?EnterReset@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::EnterReset() {}
 
+// Runs at the beginning of the last state of the match: the end is not over yet.
 // FUNCTION: 0051dc50 ?EnterEnd@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::EnterEnd() { m_isEndOver = false; }
 
@@ -466,6 +470,7 @@ void GameTypeRounds::NotifyCinemas()
     }
 }
 
+// Marks the game as not running.
 // FUNCTION: 0051de40 ?Vf27@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::Vf27() { m_state = kGameNotRunning; }
 
@@ -511,6 +516,7 @@ void GameTypeRounds::StepBuyTime()
         GoToNextState();
 }
 
+// In a running round, the machine that runs the rules looks whether somebody has won.
 // FUNCTION: 0051e0e0 ?StepRunning@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::StepRunning()
 {
@@ -518,6 +524,7 @@ void GameTypeRounds::StepRunning()
         DecideRound();
 }
 
+// In overtime, the machine that runs the rules looks whether somebody has won.
 // FUNCTION: 0051e100 ?StepOvertime@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::StepOvertime()
 {
@@ -533,6 +540,7 @@ void GameTypeRounds::StepRoundOver()
         GoToNextState();
 }
 
+// Shows the scores until the time of the state is up; then the machine that runs the rules goes on.
 // FUNCTION: 0051e150 ?StepScores@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::StepScores()
 {
@@ -540,6 +548,7 @@ void GameTypeRounds::StepScores()
         GoToNextState();
 }
 
+// The reset takes one step only; then the machine that runs the rules goes on to the next state.
 // FUNCTION: 0051e180 ?StepReset@GameTypeRounds@Adept@@UAEXXZ
 void GameTypeRounds::StepReset()
 {

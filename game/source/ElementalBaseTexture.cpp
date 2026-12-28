@@ -15,7 +15,6 @@
 #include "SharedString.h"
 
 bool Stub_ReturnFalse(int unknown);                                    // 0x00531500
-extern int g_unknown01279744;                                          // 0 when full versions are not to be loaded
 namespace IO { SharedString GetFileName(const ResourceId& id); }       // 0x0048a2b0
 
 namespace Elemental
@@ -46,7 +45,7 @@ void BaseTexture::UnregisterClass()
 }
 
 // Also takes over its size, format and number of levels.
-// FUNCTION: 00545780 ?SetFullVersion@BaseTexture@Elemental@@QAEXPAVVersion@12@@Z
+// FUNCTION: 00545780 ?SetFullVersion@BaseTexture@Elemental@@QAEXPAVDXBaseTexture@DirectX@@@Z
 void BaseTexture::SetFullVersion(Version* version)
 {
     m_full = version;
@@ -67,7 +66,7 @@ void BaseTexture::SetFullVersion(Version* version)
 void RemoveTexture(int place)
 {
     g_boundTextures[place] = 0;
-    DirectX::g_device->SetTexture(place, 0);
+    DirectX::g_rasterizer->SetTexture(place, 0);
 }
 
 // From here on the small version is used. Files that were asked for are forgotten.
@@ -109,9 +108,9 @@ BaseTexture::BaseTexture(ClassData* classData) : IO::Cachable(classData)
 BaseTexture::~BaseTexture()
 {
     if (m_full)
-        InterlockedPushEntrySList(&DirectX::g_unusedBuffers, new (g_elementalHeapReference) UnusedVersion(m_full));
+        InterlockedPushEntrySList(&DirectX::g_unusedResources, new (g_elementalHeapReference) UnusedVersion(m_full));
     if (m_small)
-        InterlockedPushEntrySList(&DirectX::g_unusedBuffers, new (g_elementalHeapReference) UnusedVersion(m_small));
+        InterlockedPushEntrySList(&DirectX::g_unusedResources, new (g_elementalHeapReference) UnusedVersion(m_small));
 }
 
 // Runs when the file is there. The full version takes the place of the small one.
@@ -145,7 +144,7 @@ void BaseTexture::Bind(int place)
     if (g_boundTextures[place] != this)
     {
         g_boundTextures[place] = this;
-        DirectX::g_device->SetTexture(place, GetCurrent()->m_texture);
+        DirectX::g_rasterizer->SetTexture(place, GetCurrent()->m_texture);
     }
 }
 
@@ -249,7 +248,7 @@ void SetStandardTexture(BaseTexture* texture, int number)
 // FUNCTION: 00546740 ?LoadFullVersion@BaseTexture@Elemental@@UAEX_N@Z
 void BaseTexture::LoadFullVersion(bool isUrgent)
 {
-    if (m_full == 0 && m_numLevels > 0 && g_unknown01279744 != 0)
+    if (m_full == 0 && m_numLevels > 0 && DirectX::g_direct3D != 0)
     {
         IO::RequestReference request = m_requests.GetFirst();
         if (request.m_request == 0)

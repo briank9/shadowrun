@@ -15,7 +15,12 @@ public:
     // Finishes the target before it.
     virtual void SetTarget(Snapshot* snapshot, int target, int isCleared);    // 0x0053b520  the last name is a guess
 
+    // The part of the picture that is drawn into is that of the target again.
+    void RestoreViewport();                                            // 0x0053a8f0
+
     unsigned GetScreenWidth() const { return m_screen->width; }
+    // Chooses between two versions of some shaders.
+    bool GetUnknown3D() const { return m_unknown3D; }
 
 private:
     struct Screen
@@ -26,6 +31,8 @@ private:
 
     int     m_unknown04;                                               // +0x04
     Screen* m_screen;                                                  // +0x08
+    char    m_unknown0C[0x31];                                         // +0x0c
+    bool    m_unknown3D;                                               // +0x3d
 };
 }
 extern Elemental::RenderTargetManager* g_renderTargetManager;          // 0x01279898

@@ -82,6 +82,7 @@ void Application::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
 // FUNCTION: 004ca140 ?Save@Application@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Application::Save(IO::Stream* stream, ErrorList* errors) { Receiver::Save(stream, errors); }
 
+// Clears the flag that Vf1D sets. What it is for is not known.
 // FUNCTION: 004ca150 ?Vf18@Application@Adept@@UAEXXZ
 void Application::Vf18() { m_unknown24 = false; }
 
@@ -108,6 +109,7 @@ void Application::PrepareForSave() {}
 // FUNCTION: 004ca1e0 ?FinishLoad@Application@Adept@@UAEXXZ
 void Application::FinishLoad() {}
 
+// The message to load the quick-saved game: the loading itself follows in the next steps.
 // FUNCTION: 004ca1f0 ?OnLoadQuickGame@Application@Adept@@QAEXPBVReceiverMessage@2@@Z
 void Application::OnLoadQuickGame(const ReceiverMessage* message)
 {
@@ -196,9 +198,11 @@ ApplicationState Application::s_noState =
     &Application::EnterNoState, &Application::LeaveNoState, &Application::RunNoState, &Application::DrawNoState
 };
 
+// Adds a task to those that run in the background.
 // FUNCTION: 004ca330 ?AddTask@Application@Adept@@QAEXPAVBackgroundTask@2@@Z
 void Application::AddTask(BackgroundTask* task) { m_tasks->Add(task); }
 
+// Takes a task out of those that run in the background.
 // FUNCTION: 004ca340 ?RemoveTask@Application@Adept@@QAEXPAVBackgroundTask@2@@Z
 void Application::RemoveTask(BackgroundTask* task) { m_tasks->Remove(task); }
 
@@ -208,9 +212,11 @@ void Application::DrawState() { (this->*m_state->m_draw)(); }
 // FUNCTION: 004ca370 ?Vf31@Application@Adept@@UAEXXZ
 void Application::Vf31() {}
 
+// Calls a function of the input that does nothing in its base class.
 // FUNCTION: 004ca380 ?Vf32@Application@Adept@@UAEXXZ
 void Application::Vf32() { g_input->Vf09(); }
 
+// Only for the classes of the games: warns that they have to write this function themselves.
 // FUNCTION: 004ca390 ?MustBeOverridden@Application@Adept@@UAEXXZ
 void Application::MustBeOverridden()
 {
@@ -249,6 +255,7 @@ void Application::RequestSave(int number)
     Receive(&message);
 }
 
+// The message to save the quick-saved game: notes the time and that the saving is due.
 // FUNCTION: 004ca8d0 ?OnSaveQuickGame@Application@Adept@@QAEXPBVReceiverMessage@2@@Z
 void Application::OnSaveQuickGame(const ReceiverMessage* message)
 {

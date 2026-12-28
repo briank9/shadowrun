@@ -448,6 +448,30 @@
 | `source/Bot_Flag.cpp` | 18 (AI behaviour: the artifact) | all match; left out: OnNoPath 0x008137d0, StartMove 0x008139f0, Update 0x00813f20 |
 | `source/Bot_Resurrection.cpp` | 17 (AI behaviour: brings back the dead) | all match; left out: OnNoPath 0x008167c0, StartMove 0x00817110, Update 0x00817570 |
 | `source/Bot_TakeCover.cpp` | 19 (AI behaviour: goes behind cover) | all match; left out: Update 0x008101b0 |
+| `source/DeviceBinding.cpp` | 37 (which key, button or stick does what; the binding classes of DirectX) | all match |
+| `source/ControllerProfile.cpp` | 46 (class `sr::ControllerProfile`: turns keys, mouse and sticks into the actions of a player) | all match |
+| `source/SightCaster.cpp` | 18 (what the player looks at) | all match |
+| `source/PlayerProfile.cpp` | 54 (class `sr::PlayerProfile`: the settings and numbers of one player) | all match; left out: 0x00740de0, 0x00741750, 0x007418c0, 0x00741e10, 0x00742c90 |
+| `source/PlayerProfiles.cpp` | 46 (the profiles at this machine: load, save, volumes, controls) | all match; left out: 0x00738230 |
+| `source/SrConfig.cpp` | 66 (class `sr::srConfig`: the file with the settings of the game) | all match |
+| `source/VideoSettings.cpp` | 126 (the settings of the screen, 91 of them copies of `std::vector` and `std::sort`) | all match; left out: 0x006f4e00, 0x006f7490 |
+| `source/DirectXRasterizer.cpp` | 35 (class `DirectX::Rasterizer`, the base of everything that draws with Direct3D: start and end of a picture, states, buffers, drawing) | all match; left out: 0x00534900 and 0x00535130 (match only with volatile members of `LookupMap`), 0x005354b0 and 0x00535460 (not written) |
+| `source/DirectXTextures.cpp` | 23 (textures, surfaces and render targets of the rasterizer) | all match; left out: 0x00535a00, 0x005357c0 |
+| `source/DirectXIndexBuffer.cpp` | 13 (index buffers, fixed and filled anew while drawing) | all match |
+| `source/DirectXVertexBuffer.cpp` | 19 (vertex buffers, fixed and filled anew while drawing) | all match |
+| `source/DirectXShaders.cpp` | 32 (vertex shaders, pixel shaders, vertex formats and effects of the rasterizer) | all match; left out: 0x005378f0 |
+| `source/DirectXEffect.cpp` | 21 (class `DirectX::Effect` and what describes its parts) | all match |
+| `source/ElementalRasterizer.cpp` | 11 (class `RasterizerElemental`: passes, standard textures) | all match; left out: the empty 0x0057eab0, 0x0057eac0 |
+| `source/RasterizerPC9.cpp` | 23 (class `PC::RasterizerPC9`: the Direct3D 9 device of the game) | all match; left out: 0x00678260, 0x00678280, 0x00678290 (tiny, nobody can place them) |
+| `source/NullRasterizer.cpp` | 3, and 76 empty ones in the header (class `PC::NullRasterizer`: draws nothing) | all match |
+| `source/ElementalShader.cpp` | 20 (class `Elemental::Shader`: loading, techniques, parameters) | all match; ambiguous copies left out |
+| `source/ShaderDescription.cpp` | 14 (what a shader needs: parameters, textures, passes) | all match; left out: 0x00580480 |
+| `source/ElementalConstantTable.cpp` | 12 (class `ConstantTable`: names and numbers of shader parameters) | all match; left out: the constructor 0x0057d6a0 (as 0x00534900) |
+| `source/ElementalVolumeTexture.cpp` | 11 (class `VolumeTexture`) | all match |
+| `source/ElementalLight.cpp` | 61 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x00548c50, 0x00549f80, 0x0054d410, 0x0054f0c0 (not written), 0x0054bab0, 0x0054b710, 0x0054d0f0 (do not match), 0x0054c310 |
+| `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
+| `source/PartyConnection.cpp` | 36 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
+| `source/GameConnectionChecks.cpp` | 5 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -982,3 +1006,28 @@
 - No local for an entity whose fields are read several times: `owner->GetSrEntity()->` at each place keeps the loads apart (Bot_Aim::Update).
 - `mov edx, [stack slot]; push edx` of a slot that was written as a byte: the parameter is a bool, not an int (MoverAI::RequestSightCheck).
 - An allocate() with the overflow test and a second bad_alloc: plain std::allocator with the global operator new, not HeapAllocator (FiringPlace).
+- Static functions that are used in the same file get their arguments in registers; a float result in xmm0 also means a static function of the file.
+- A `mov ecx, this` before a call that needs no object: the function is a normal member, not a static one.
+- `char text[4]` in a class makes cl add a stack check to every function with a local of that class; a single `char` does not.
+- `iterator end = list.end();` before the loop changes the whole stack frame of a function with an aligned frame.
+- `if (!list.empty()) { ...; return x; } return 0;` puts the return of 0 at the end; the early return puts it in front.
+- `if (a && b) no = false; else no = true;` is not the same as `no = !(a && b);`.
+- `std::vector<X>` with the normal allocator: `allocate`, `reserve` and `_Insert_n` of the exe tell which allocator was used; the small copies fit both.
+- A value read through the copy of the base class loads 64-bit constants through registers.
+- A small struct, or a reference to it, changes the places on the stack; so do the scope of locals and small inline functions that read a value.
+- `const int& size = other.m_size;` in the copy of an Array fits PlayerProfiles.
+- `flags >>= n; return flags & 1;` in a local decides between eax and ecx; `flag ? 1 : 0` as an index gives setne, the plain bool gives movzx.
+- `key.IsFromVersion(n)` compares with a mask, `key.GetVersion() >= n` shifts first.
+- The bindings of DirectX come from the heap at 0x0127968c, not from g_gameHeap; the bytes are the same, only the address check shows it.
+- Any function that callers call but that our cl inlines stood in another .cpp: declare it in the class, define it there, or in an ...Inline.h file for the files that did inline it (GetNumUsers 0x00641520, PartyState::Reset 0x006a07c0).
+- A function named like a virtual one of a base class becomes virtual by accident. The check of the file itself does not see it, only callers do (Light::Restart / Node::Restart). matched/scratch/game_pcnet4/vchk.py compares the markers of a class with its table in the exe.
+- An index of a text table that sits in other registers: a small inline function that takes the kind by value (0x00685a70). It replaces the FILLER and the volatile of the matched text.
+- Print of GAME_LOG with several arguments is not inlined in long functions: GAME_LOG_TO.
+- A comparison `cmp al, [other]` instead of `mov al, [other]; cmp [own], al`: use getters by value.
+- `game->f()` over a pointer to the base class keeps the virtual call; the same call on the global object itself is direct.
+- `UserIdentifier none; none.Clear();` where the copy of an empty identifier shows two sets of the unset value.
+- A temporary of an align(16) type in a constructor aligns the stack frame: assign the members singly.
+- `Base* self = this; self->Virtual()` for a virtual call at the end of a constructor.
+- Any volatile access turns off the sharing of stack slots. Placement new on a heap reference gives no exception state.
+- The checker does not compare the targets of calls to functions without a marker: compare the lists of calls by hand.
+- Read the "across files" lines of verify_copy.sh: they found a call to FindUser where the exe calls FindPartyUser, a wrong heap for ShaderDescription, a wrong overload of HasClient and two wrong types of NodeReference, all in functions that "match".

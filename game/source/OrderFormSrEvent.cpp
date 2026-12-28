@@ -52,6 +52,8 @@ OrderFormsrEvent* StartEffectAt(const ResourceId& effect, const Matrix4x3& place
     return order;
 }
 
+// Orders an effect that starts at an object and takes its team and material. isAttached: the effect moves with the object.
+// Returns the order, or 0 when there is no such effect.
 // FUNCTION: 007fc760 ?StartEffectOn@sr@@YAPAVOrderFormsrEvent@1@ABUResourceId@@PAVEntity@Adept@@_N@Z
 OrderFormsrEvent* StartEffectOn(const ResourceId& effect, Adept::Entity* object, bool isAttached)
 {

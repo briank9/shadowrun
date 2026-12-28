@@ -122,6 +122,7 @@ void SegmentSet::WriteVertices(int first, int count, const Vec3* end1, const Vec
     }
 }
 
+// Makes the place of a beam empty: no ends, no objects and no time left.
 // FUNCTION: 008862c0 ?ClearBeam@SegmentSet@sr@@AAEXH@Z
 void SegmentSet::ClearBeam(int i)
 {
@@ -228,7 +229,7 @@ void SegmentSet::DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand*
     const Elemental::ShaderPass* pass = Elemental::StartPass(command, bucket, &isNew);
     DirectX::VertexLayout* layout = style->m_vertexDeclaration.Get()->m_layout;
     int vertexSize = layout->GetVertexSize();
-    DirectX::g_device->SetVertexLayout(layout);
+    DirectX::g_rasterizer->SetVertexLayout(layout);
     Elemental::DrawFromMemory(snapshot, isNew, command, pass, bucket, Elemental::kTriangleList, m_lastUsed * 2 + 2,
                               m_vertices.GetData(), vertexSize);
 }
@@ -236,6 +237,7 @@ void SegmentSet::DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand*
 // FUNCTION: 00886d00 ??0SegmentSet@sr@@QAE@PAVClassData@@@Z
 SegmentSet::SegmentSet(ClassData* classData) : Elemental::Primitive(classData) { Reset(); }
 
+// Returns the value at +0xc8. What it is for is not known.
 // FUNCTION: 00886d90 ?Vf0E@SegmentSet@sr@@UAEMXZ
 float SegmentSet::Vf0E() { return m_unknownC8; }
 

@@ -48,12 +48,14 @@ public:
     virtual void ReadSearchResult(const LiveSearchResult& result);
     virtual void OnQosResult(const LiveHostQuality* quality);
 
+    // The host has answered; hands on how good the connection to it is.
     // INLINE: 00653500 ?OnProbed@LiveAdvertisedGame@Netlib@@QAEXPBULiveHostQuality@@@Z
     void OnProbed(const LiveHostQuality* quality)
     {
         m_isProbed = true;
         OnQosResult(quality);
     }
+    // The test of the connection is over; hands on how good it is.
     // INLINE: 00653510 ?OnPinged@LiveAdvertisedGame@Netlib@@QAEXPBULiveHostQuality@@@Z
     void OnPinged(const LiveHostQuality* quality)
     {

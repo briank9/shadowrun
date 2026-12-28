@@ -32,6 +32,7 @@ Bot_Aim::~Bot_Aim()
         m_search->Delete();
 }
 
+// Leaves the state, but only when it is active.
 // FUNCTION: 00810780 ?Leave@Bot_Aim@sr@@UAEXXZ
 void Bot_Aim::Leave()
 {

@@ -36,6 +36,7 @@ void MessageCollection::Add(AbstractMessageClass* messageClass)
     m_classes.PushBack(messageClass);
 }
 
+// Finds a kind of message by its number, 0 when there is none.
 // FUNCTION: 00667ba0 ?Find@MessageCollection@Netlib@@QAEPAVAbstractMessageClass@2@V?$bintOf@KK$07@2@@Z
 AbstractMessageClass* MessageCollection::Find(bintOf<unsigned long, unsigned long, 8> number)
 {
@@ -86,8 +87,10 @@ void MessageCollection::Remove(AbstractMessageClass* messageClass)
 // The functions of the list.
 // FUNCTION: 006679d0 ?Erase@?$List@PAVAbstractMessageClass@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
 template List<AbstractMessageClass*>::Iterator List<AbstractMessageClass*>::Erase(Iterator);
+// Adds a kind of message at the end of the list.
 // FUNCTION: 00667a90 ?PushBack@?$List@PAVAbstractMessageClass@Netlib@@@Netlib@@QAEXABQAVAbstractMessageClass@2@@Z
 template void List<AbstractMessageClass*>::PushBack(AbstractMessageClass* const&);
+// Empties the list. The kinds themselves are not deleted.
 // FUNCTION: 00667af0 ?Clear@?$List@PAVAbstractMessageClass@Netlib@@@Netlib@@QAEXXZ
 template void List<AbstractMessageClass*>::Clear();
 // Searches a linked list for a 4-byte value and gives out an iterator to the entry, or to the end when it is not found.

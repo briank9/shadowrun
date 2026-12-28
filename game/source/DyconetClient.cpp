@@ -14,6 +14,7 @@
 
 namespace Netlib
 {
+// Passes the call on to the conduit of the machine, if it is in use.
 // FUNCTION: 00659510 ?KeepAlive@DyconetClient@Netlib@@QAEXKK@Z
 void DyconetClient::KeepAlive(unsigned long number, unsigned long duration)
 {
@@ -130,6 +131,7 @@ void DyconetClient::SetVoiceDestinations(const DyconetConnectionIndex* destinati
         m_voiceDestinations[i] = destinations[i];
 }
 
+// Builds the text that stands for this machine in the log: the kind of its trunk, its number and its name.
 // FUNCTION: 00659d30 ?BuildText@DyconetClient@Netlib@@UAEXXZ
 void DyconetClient::BuildText()
 {

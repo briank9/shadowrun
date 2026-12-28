@@ -29,6 +29,7 @@ void ShadowrunLogger::Write(int level, const char* category, const char* text)
     }
 }
 
+// Writes the lines out that are still waiting.
 // FUNCTION: 006799b0 ?Flush@ShadowrunLogger@@UAEXXZ
 void ShadowrunLogger::Flush()
 {

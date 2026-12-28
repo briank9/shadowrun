@@ -43,6 +43,7 @@ public:
         Nonce::Randomize();
         m_text[0] = 0;
     }
+    // Makes the identifier unset and empties its text.
     // INLINE: 0063c270 ?Clear@DyconetConnectionIdentifier@Netlib@@QAEXXZ
     void Clear()
     {

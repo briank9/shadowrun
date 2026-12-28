@@ -66,6 +66,7 @@ bool ProcessVoiceTask::Run()
     return false;
 }
 
+// Runs every task once. A task may take itself out of the list while it runs. Always returns false.
 // FUNCTION: 004ee6f0 ?Run@BackgroundTasks@Adept@@UAE_NXZ
 bool BackgroundTasks::Run()
 {
@@ -98,6 +99,7 @@ BackgroundTasks::~BackgroundTasks()
     }
 }
 
+// Adds a task at the end of the list. The caller keeps it alive.
 // FUNCTION: 004ee9c0 ?Add@BackgroundTasks@Adept@@QAEXPAVBackgroundTask@2@@Z
 void BackgroundTasks::Add(BackgroundTask* task) { m_tasks.push_back(task); }
 }

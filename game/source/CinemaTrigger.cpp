@@ -31,6 +31,7 @@ CinemaTrigger::CinemaTrigger(ClassData* classData) : Trigger(classData) {}
 // FUNCTION: 005b31a0 ??_GCinemaTrigger@gaia@@UAEPAXI@Z
 CinemaTrigger::~CinemaTrigger() {}
 
+// For sorting: 1 when the first action begins before the second, else 0.
 // FUNCTION: 005b2d90 ?ComesEarlier@gaia@@YAHPAVAction@1@0@Z
 int ComesEarlier(Action* a, Action* b)
 {
@@ -124,6 +125,7 @@ bool CinemaTrigger::Update()
     return true;
 }
 
+// Sorts the actions by the time at which they begin.
 // FUNCTION: 005b4600 ?SortActions@CinemaTrigger@gaia@@QAEXXZ
 void CinemaTrigger::SortActions() { std::sort(m_actions.begin(), m_actions.end(), ComesEarlier); }
 

@@ -30,6 +30,7 @@ void LocalUser::SetContext(int context, unsigned long value)
     m_hasNewContexts = true;
 }
 
+// Runs when the results of a match are at LIVE: the skill has to be asked for again.
 // FUNCTION: 0063b2f0 ?OnScoresWritten@LocalUser@Netlib@@QAEXXZ
 void LocalUser::OnScoresWritten()
 {

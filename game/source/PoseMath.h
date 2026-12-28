@@ -57,6 +57,7 @@ struct PoseRotation : public Quaternion
         NormalizeOrIdentity(g_epsilon);
         return *this;
     }
+    // The rotation that turns nothing.
     // INLINE: 004be6d0 ?NoRotation@PoseRotation@FasaAnim@@SAABUQuaternion@@XZ
     static const Quaternion& NoRotation()
     {

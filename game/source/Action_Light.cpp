@@ -45,7 +45,7 @@ void Action_Light::FinishStep()
                 light->ClearFlags(Elemental::Light::kFlagOn);
                 break;
             case kRestart:
-                light->Restart();
+                light->RestartPulse();
                 break;
             case kSetColor:
                 light->SetColor(m_color);

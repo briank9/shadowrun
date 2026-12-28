@@ -51,6 +51,7 @@ bool File::GetAsyncResult(AsyncFileAction* action, unsigned long* size, bool wai
     return isDone;
 }
 
+// Writes directly to the file, at the present place.
 // FUNCTION: 0048b090 ?WriteBytes@File@IO@@UAEPAVStream@2@PBXH@Z
 Stream* File::WriteBytes(const void* data, int size)
 {
@@ -73,6 +74,7 @@ __int64 GetFileTime(const char* path)
     return -1;
 }
 
+// Closes the search for files, if one is open.
 // FUNCTION: 0048b110 ?EndFileSearch@@YAXXZ
 void EndFileSearch()
 {
@@ -129,6 +131,7 @@ bool IsReadOnly(const SharedString& path)
 
 namespace IO
 {
+// Closes the file and forgets its path.
 // FUNCTION: 0048b2d0 ?Close@File@IO@@UAEXXZ
 void File::Close()
 {
@@ -142,6 +145,7 @@ void File::Close()
         m_path = 0;
 }
 
+// Reads directly from the file, at the present place. At its end fewer bytes come than were asked for.
 // FUNCTION: 0048b300 ?ReadBytes@File@IO@@UAEPAVStream@2@PAXH@Z
 Stream* File::ReadBytes(void* data, int size)
 {
@@ -184,6 +188,7 @@ bool IsSimplePath(const SharedString& path)
     return true;
 }
 
+// The same as CreateFileW, with a shared text for the path.
 // FUNCTION: 0048b410 ?OpenFile@@YAPAXABVSharedWString@@KKPAXKK1@Z
 void* OpenFile(const SharedWString& path, unsigned long access, unsigned long share, void* security, unsigned long creation,
                unsigned long attributes, void* likeFile)
@@ -217,6 +222,7 @@ template <class T> inline void Delete(T*& object)
     object = 0;
 }
 
+// Creates a copy of a text in small letters. For the folders of the game, so that paths can be compared.
 // FUNCTION: 0048b620 ?CreateLowerCopy@@YAXPAPAVSharedString@@ABV1@@Z
 static void CreateLowerCopy(SharedString** copy, const SharedString& text)
 {
@@ -224,6 +230,7 @@ static void CreateLowerCopy(SharedString** copy, const SharedString& text)
     (*copy)->ToLower();
 }
 
+// The same for wide texts.
 // FUNCTION: 0048b690 ?CreateLowerCopy@@YAXPAPAVSharedWString@@ABV1@@Z
 static void CreateLowerCopy(SharedWString** copy, const SharedWString& text)
 {

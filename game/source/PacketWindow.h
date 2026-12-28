@@ -26,6 +26,7 @@ public:
     PacketMask() : m_numPackets(0) {}
     unsigned GetNumPackets() const { return m_numPackets.m_value; }
 
+    // Sets the number of packets; none of them has arrived yet.
     // INLINE: 0066b7d0 ?Clear@PacketMask@Netlib@@QAEXI@Z
     void Clear(unsigned numPackets)
     {
@@ -58,6 +59,7 @@ public:
 
     // INLINE: 0066c3c0 ??0PacketWindow@Netlib@@QAE@XZ
     PacketWindow() { Clear(); }
+    // Forgets all packets and begins again with number 0.
     // INLINE: 0066b800 ?Clear@PacketWindow@Netlib@@QAEXXZ
     void Clear()
     {

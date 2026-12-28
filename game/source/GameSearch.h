@@ -24,6 +24,7 @@ public:
 
     LiveAdvertisedGame* Find(const KeyPart<8>& id);
     void Remove(const KeyPart<8>& id);
+    // Takes a match out of the results by the id of its session. The match itself is not deleted.
     // INLINE: 00656e10 ?Remove@GameSearchResults@Netlib@@QAEXPAVLiveAdvertisedGame@2@@Z
     void Remove(LiveAdvertisedGame* game)
     {
@@ -143,6 +144,7 @@ public:
     bool IsIdle() { return IsSearching() ? false : true; }
     // INLINE: 00652e70 ?GetQosManager@CGameSearchBase@Netlib@@QBEPAVCQosManagerBase@2@XZ
     CQosManagerBase* GetQosManager() const { return m_qosManager; }
+    // Begins to test the connections, if the search has something to test them with.
     // INLINE: 00653640 ?StartQos@CGameSearchBase@Netlib@@QAEXXZ
     void StartQos()
     {
@@ -150,6 +152,7 @@ public:
         if (qosManager)
             qosManager->Start();
     }
+    // Ends the tests of the connections, if there are any.
     // INLINE: 00653660 ?StopQos@CGameSearchBase@Netlib@@QAEXXZ
     void StopQos()
     {
@@ -157,6 +160,7 @@ public:
         if (qosManager)
             qosManager->Stop();
     }
+    // Drops all tests of connections, but more can follow.
     // INLINE: 006536a0 ?ClearQos@CGameSearchBase@Netlib@@QAEXXZ
     void ClearQos()
     {

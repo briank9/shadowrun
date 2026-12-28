@@ -9,6 +9,7 @@
 
 namespace PCNetwork
 {
+// Tells the hive of the party about the change. The function called there does nothing in the end.
 // FUNCTION: 006a1330 ?OnApplied@PartyUserTransaction@PCNetwork@@UAEXPAVDyconetHive@Netlib@@@Z
 void PartyUserTransaction::OnApplied(Netlib::DyconetHive* hive) { static_cast<PartyHive*>(hive)->OnTransaction(*this); }
 
@@ -46,11 +47,12 @@ PartyUser::PartyUser(Netlib::DyconetConnection* connection, const Netlib::UserIn
         if (voiceManager)
             voiceManager->AddPlayer(connection, this);
     }
-    if (m_partyConnection->IsJoined() && !m_partyConnection->IsKnownPlayer(name))
+    if (m_partyConnection->IsJoined() && !m_partyConnection->IsLeaderName(name))
         m_partyConnection->AddEvent(PartyConnection::kPlayerAdded, name);
     GAME_LOG(1, "party:status", ("party user added: %s GTAG#%S skill=%d", m_identifier.GetText(), m_name.m_text, m_skill.GetValue()));
 }
 
+// Creates the change that adds a player of the party.
 // FUNCTION: 006a1680 ?CreateFullTransaction@PartyUser@PCNetwork@@UAEPAVTransaction@Netlib@@XZ
 Netlib::Transaction* PartyUser::CreateFullTransaction()
 {

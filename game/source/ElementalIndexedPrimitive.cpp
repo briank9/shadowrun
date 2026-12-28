@@ -88,7 +88,7 @@ bool IndexedPrimitive::SetVertexBuffers(const VertexDeclaration* declaration)
                 if (!buffer)
                     areAllThere = false;
                 else
-                    DirectX::g_device->SetVertexBuffer(slot, buffer->m_buffer, buffer->m_vertexSize);
+                    DirectX::g_rasterizer->SetVertexBuffer(slot, buffer->m_buffer, buffer->m_vertexSize);
                 break;
             }
         }
@@ -131,7 +131,7 @@ void IndexedPrimitive::Save(IO::Stream* stream, ErrorList* errors)
     {
         stream->WriteBytes(&m_vertexStreams[i].m_kind, sizeof(m_vertexStreams[i].m_kind));
         // Of the buffer, not of the shape.
-        unsigned short numVertices = (unsigned short)m_vertexStreams[i].m_buffer->m_size;
+        unsigned short numVertices = m_vertexStreams[i].m_buffer->m_numVertices;
         stream->WriteBytes(&numVertices, sizeof(numVertices));
         unsigned char vertexSize = m_vertexStreams[i].m_buffer->m_vertexSize;
         stream->WriteBytes(&vertexSize, sizeof(vertexSize));
@@ -189,9 +189,9 @@ void IndexedPrimitive::DrawNow(Snapshot* snapshot, DrawCommand* command, int buc
     bool isNew;
     const ShaderPass* pass = StartPass(command, bucket, &isNew);
     VertexDeclaration* declaration = command->m_shaderBall->m_style.Get()->m_vertexDeclaration.Get();
-    DirectX::g_device->SetVertexLayout(declaration->m_layout);
+    DirectX::g_rasterizer->SetVertexLayout(declaration->m_layout);
     SetVertexBuffers(declaration);
-    DirectX::g_device->SetIndexBuffer(indexBuffer->m_buffer, firstVertex);
+    DirectX::g_rasterizer->SetIndexBuffer(indexBuffer->m_buffer, firstVertex);
     DrawTriangles(snapshot, isNew, command, pass, bucket, type, firstVertex, numVertices, firstIndex, numIndices);
 }
 

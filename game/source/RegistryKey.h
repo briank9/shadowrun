@@ -14,6 +14,7 @@ public:
     long GetStatus() const { return m_status; }
     // INLINE: 00674110 ?GetKey@RegistryKey@@QBEPAXXZ
     void* GetKey() const { return m_key; }
+    // Notes that the key was changed, when the last call worked.
     // INLINE: 00674220 ?UpdateChanged@RegistryKey@@QAEXXZ
     void UpdateChanged()
     {
@@ -50,7 +51,7 @@ public:
     char*         m_buffer;                                            // +0x0c
     unsigned long m_bufferSize;                                        // +0x10
     int           m_isChanged;                                         // +0x14
-    char          m_emptyText[4];                                      // +0x18
+    char          m_emptyText;                                         // +0x18  only its zero
 };
 
 // Goes through the values of a key.

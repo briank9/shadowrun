@@ -183,6 +183,7 @@ public:
     void SetUnknown1C0(float value);
     // Where the character wants to look, as long as the time of it has not run out.
     float GetNoticeRadius() const { return m_noticeRadius; }
+    // Asks the character to look at a place for the given time.
     // INLINE: 00802ec0 ?LookAt@MoverAI@gaia@@QAEXABUVec3@@ABM@Z
     void LookAt(const Vec3& place, const float& time)
     {
@@ -202,6 +203,7 @@ public:
     void SetScriptTarget(AI* target);
     void StopIgnoring(AI* character);
     void Ignore(AI* character);
+    // Pays attention to everybody again.
     // INLINE: 00825160 ?StopIgnoringAll@MoverAI@gaia@@QAEXXZ
     void StopIgnoringAll() { m_ignored.Clear(); }
     bool KnowsThreatAt(Vec3 place);

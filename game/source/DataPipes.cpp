@@ -11,6 +11,7 @@ namespace Netlib
 // FUNCTION: 0066a6d0 ??0GameDataPipe@Netlib@@QAE@XZ
 GameDataPipe::GameDataPipe() : m_conduit(0), m_isOpen(false) {}
 
+// Opens the pipe for a machine and its conduit.
 // FUNCTION: 0066a6f0 ?Open@GameDataPipe@Netlib@@UAEXPAVDyconetClient@2@PAVConduit@2@@Z
 void GameDataPipe::Open(DyconetClient* client, Conduit* conduit)
 {
@@ -19,6 +20,7 @@ void GameDataPipe::Open(DyconetClient* client, Conduit* conduit)
     m_isOpen = true;
 }
 
+// Closes the pipe and forgets the machine and its conduit.
 // FUNCTION: 0066a710 ?Close@GameDataPipe@Netlib@@UAEXXZ
 void GameDataPipe::Close()
 {
@@ -39,6 +41,7 @@ VoiceDataPipe::VoiceDataPipe()
     m_dataSize = 0;
 }
 
+// Closes the pipe and forgets the machine and its conduit.
 // FUNCTION: 0066a740 ?Close@VoiceDataPipe@Netlib@@UAEXXZ
 void VoiceDataPipe::Close()
 {

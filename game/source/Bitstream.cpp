@@ -187,6 +187,7 @@ static inline unsigned char GetLowBits(unsigned numBits)
     return (unsigned char)((unsigned char)(1 << numBits) - 1);
 }
 
+// Sets a number of bits to zero, from the given position on. Whole bytes in the middle are cleared at once.
 // FUNCTION: 0065cff0 ?ClearBits@Bitstream@Netlib@@QAEXII@Z
 void Bitstream::ClearBits(unsigned position, unsigned numBits)
 {
@@ -240,6 +241,7 @@ bool Bitstream::IsAnyBitSet(unsigned position, unsigned numBits) const
     return found != 0;
 }
 
+// Ends the writing: the present position becomes the size of the message.
 // FUNCTION: 0065d140 ?EndWrite@Bitstream@Netlib@@UAEXXZ
 void Bitstream::EndWrite()
 {
@@ -252,6 +254,7 @@ void Bitstream::ReadHeader()
 {
 }
 
+// Goes back to the beginning, reads the header and gets ready to read the rest.
 // FUNCTION: 0065d160 ?BeginRead@Bitstream@Netlib@@UAEXXZ
 void Bitstream::BeginRead()
 {

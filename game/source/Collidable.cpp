@@ -37,6 +37,7 @@ void Collidable::UnregisterClass()
 // FUNCTION: 00610ab0 ?SaveNew@Collidable@Havok@@SAXPAVStream@IO@@PBVEntityModel@Adept@@@Z
 void Collidable::SaveNew(IO::Stream* stream, const Adept::EntityModel* model) { Adept::Entity::SaveNew(stream, model); }
 
+// For objects that the network moves: forgets when the last position came.
 // FUNCTION: 00610bc0 ?Vf16@Collidable@Havok@@UAEXXZ
 void Collidable::Vf16()
 {
@@ -211,6 +212,7 @@ void Collidable::AddSpin(const Vec3& spin, float limit)
         glue->AddSpin(spin, limit);
 }
 
+// Gives the object a push, if it has a body in the physics. limit only counts when hasLimit is set.
 // FUNCTION: 00611540 ?ApplyImpulse@Collidable@Havok@@UAEXABUVec3@@_NM@Z
 void Collidable::ApplyImpulse(const Vec3& impulse, bool hasLimit, float limit)
 {
@@ -266,6 +268,7 @@ bool Collidable::IsMovable()
     return GetModelHandle().Get()->m_isMovable;
 }
 
+// Shows the effect of a hit, chosen by the material, at the place of the object. It points upwards.
 // FUNCTION: 00611b00 ?ShowHitEffect@Collidable@Havok@@QAEXHM@Z
 void Collidable::ShowHitEffect(int material, float strength)
 {

@@ -13,6 +13,7 @@ struct Vec2
         static const Vec2 zero(g_zero, g_zero);                        // 0x01279a7c
         return zero;
     }
+    // Both numbers are 1.
     // INLINE: 00566860 ?One@Vec2@@SAABU1@XZ
     static const Vec2& One()
     {

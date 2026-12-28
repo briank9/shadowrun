@@ -90,6 +90,7 @@ float PatchPrimitive::GetDivision(Snapshot* snapshot, ParameterScope* scope)
     return m_range * factor + m_base;
 }
 
+// Draws the surface; before the first time it marks the shape as ready.
 // FUNCTION: 00572bc0 ?Draw@PatchPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
 void PatchPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
 {

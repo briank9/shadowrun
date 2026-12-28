@@ -63,6 +63,7 @@ void GetPoseMemory(ChannelData** first, ChannelData** second, ChannelData** thir
     *fourth = memory->m_poses[3];
 }
 
+// Goes back up to the node above, so that the next one is added there.
 // FUNCTION: 004b9440 ?CloseNode@PoseTree@FasaAnim@@QAEXXZ
 void PoseTree::CloseNode()
 {
@@ -70,6 +71,7 @@ void PoseTree::CloseNode()
         m_node = m_node->m_parent;
 }
 
+// Ends the building of a channel; the next one begins at the top again.
 // FUNCTION: 004b9450 ?EndChannel@PoseTree@FasaAnim@@QAEXXZ
 void PoseTree::EndChannel() { m_node = 0; }
 
@@ -102,6 +104,7 @@ PoseNode::PoseNode()
 // FUNCTION: 004b9c60 ?DeletePoseNodePool@FasaAnim@@YAXXZ
 void DeletePoseNodePool() { delete s_nodePool; }
 
+// Puts the node on the list of the free ones.
 // FUNCTION: 004b9c80 ?AddFreeNode@PoseTree@FasaAnim@@QAEXPAVPoseNode@2@@Z
 void PoseTree::AddFreeNode(PoseNode* node)
 {

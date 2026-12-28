@@ -101,6 +101,7 @@ void EmitterCube::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::EmitterCube", Emitter::s_class, kClassGroupPixelStorm, 146, 0, s_versions, Create);
 }
 
+// Starts with an amount of 0.
 // FUNCTION: 006dca90 ?InitAmount@EmitterCube@PixelStorm@@UAEXPAVComponent@2@@Z
 void EmitterCube::InitAmount(Component* component) { component->SetAmount(0.0f); }
 
@@ -130,6 +131,7 @@ void EmitterCube::AddStepAmount(const float* values, Component* component, const
     *amount += step->m_time * perSecond;
 }
 
+// Sets the amount back to 0.
 // FUNCTION: 006dcba0 ?ClearAmount@EmitterCube@PixelStorm@@UAEXPAVComponent@2@@Z
 void EmitterCube::ClearAmount(Component* component) { component->SetAmount(0.0f); }
 

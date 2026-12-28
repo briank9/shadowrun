@@ -84,6 +84,7 @@ public:
     float GetItemDistance(int i) const { return m_nearbyItems[i].m_distanceSquared; }
     // INLINE: 00815a20 ?GetNearbyItem@srAIEntity@sr@@QBEPAVProjectile@2@H@Z
     Projectile* GetNearbyItem(int i) const { return m_nearbyItems[i].m_item.LookUp(); }
+    // Notes a weapon that the character cannot get to, so that they do not try again.
     // INLINE: 00814cc0 ?NoteUnreachable@srAIEntity@sr@@QAEXPBVWeapon@2@@Z
     void NoteUnreachable(const Weapon* weapon) { m_unreachableWeapons += weapon; }
     void NoteUnreachable(const Projectile* item);                      // 0x008163a0  inline in Bot_Ammo.cpp

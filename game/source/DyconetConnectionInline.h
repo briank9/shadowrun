@@ -14,9 +14,13 @@ inline bool DyconetConnection::IsTestingBandwidth() const { return m_isTestingBa
 // INLINE: 0063d860 ?IsBandwidthTestFinished@DyconetConnection@Netlib@@QBE_NXZ
 inline bool DyconetConnection::IsBandwidthTestFinished() const { return m_isBandwidthTestFinished; }
 
+// INLINE: 00641520 ?GetNumUsers@DyconetConnection@Netlib@@QBEHXZ
+inline int DyconetConnection::GetNumUsers() const { return m_hive->GetState()->GetUsers().GetSize(); }
+
 // INLINE: 0063c7a0 ?GetLocalTime@DyconetConnection@Netlib@@QBE?AVNetTime@2@XZ
 inline NetTime DyconetConnection::GetLocalTime() const { return GetNow(); }
 
+// The clock that all machines of the session share: the own one plus the measured difference. Unset while not joined.
 // INLINE: 00641480 ?GetSessionTime@DyconetConnection@Netlib@@QBE?AVNetTime@2@XZ
 inline NetTime DyconetConnection::GetSessionTime() const
 {
@@ -35,6 +39,7 @@ inline void DyconetConnection::SetState(const State& state)
     m_state = state;
 }
 
+// Notes the time as well, so that a move to another host can run out of time.
 // INLINE: 006423c0 ?SetMigrationState@DyconetConnection@Netlib@@QAEXABW4MigrationState@12@@Z
 inline void DyconetConnection::SetMigrationState(const MigrationState& state)
 {
@@ -45,12 +50,14 @@ inline void DyconetConnection::SetMigrationState(const MigrationState& state)
 
 inline unsigned long GetTimeBetween(NetTime end, const NetTime& start) { return (end - start).GetMilliseconds(); }
 
+// In milliseconds, since the last SetState.
 // INLINE: 00649190 ?GetTimeInState@DyconetConnection@Netlib@@QBEKXZ
 inline unsigned long DyconetConnection::GetTimeInState() const
 {
     return GetTimeBetween(GetNow(), m_stateTime);
 }
 
+// Deletes the kept changes that are older than the given number, or all of them when the number is unset.
 // INLINE: 0063ebf0 ?DiscardTransactions@Hive@Netlib@@QAEXABV?$bintOf@_K_K$0CA@@2@@Z
 inline void Hive::DiscardTransactions(const TransactionNumber& number)
 {

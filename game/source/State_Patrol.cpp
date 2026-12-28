@@ -120,12 +120,14 @@ void State_Patrol::RegisterClass()
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
 }
 
+// The character has come to a point of the patrol: goes on to the next one.
 // FUNCTION: 008034f0 ?OnReachedDestination@State_Patrol@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Patrol::OnReachedDestination(const Adept::ReceiverMessage* message)
 {
     PickNextPoint();
 }
 
+// There is no way to this point of the patrol: tries the next one.
 // FUNCTION: 00803500 ?OnNoPath@State_Patrol@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Patrol::OnNoPath(const Adept::ReceiverMessage* message)
 {

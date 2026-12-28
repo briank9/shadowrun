@@ -29,8 +29,10 @@ struct Vec3
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 
+    // The dot product of two vectors.
     // INLINE: 00614d30 ?Dot@Vec3@@QBEMABU1@@Z
     float Dot(const Vec3& v) const { return v.y * y + v.x * x + v.z * z; }
+    // The square of the length, which saves the root.
     // INLINE: 00614d60 ?LengthSquared@Vec3@@QBEMXZ
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
@@ -317,6 +319,7 @@ struct Angles
     float& operator[](int axis) { return (&pitch)[axis]; }
     // INLINE: 0049f870 ??AAngles@@QBEABMH@Z
     const float& operator[](int axis) const { return (&pitch)[axis]; }
+    // Angles that turn nothing.
     // INLINE: 0049f800 ?Zero@Angles@@SAABU1@XZ
     static const Angles& Zero()
     {

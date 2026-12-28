@@ -33,10 +33,12 @@
 // INLINE: 0061b2a0 ?GetData@?$hkArray@D@@QAEPADXZ
 // INLINE: 0061b2b0 ?GetSize@?$hkArray@VhkQsTransform@@@@QBEHXZ
 // INLINE: 0061b2c0 ?GetCapacity@?$hkArray@D@@QBEHXZ
+// Makes room for at least so many bytes.
 // INLINE: 0061b2d0 ?Reserve@?$hkArray@D@@QAEXH@Z
 // INLINE: 0061b300 ??A?$hkArray@VhkQsTransform@@@@QAEAAVhkQsTransform@@H@Z
 // INLINE: 0061b310 ?GetSize@?$hkArray@PAVhkConstraintMotor@@@@QBEHXZ
 // INLINE: 0061b320 ?GetCapacity@?$hkArray@VhkQsTransform@@@@QBEHXZ
+// Makes room for at least so many transforms.
 // INLINE: 0061b330 ?Reserve@?$hkArray@VhkQsTransform@@@@QAEXH@Z
 // INLINE: 0061b360 ?GetData@?$hkArray@D@@QBEPBDXZ
 // INLINE: 0061b370 ??A?$hkArray@VhkQsTransform@@@@QBEABVhkQsTransform@@H@Z
@@ -46,6 +48,7 @@
 // INLINE: 0061b3b0 ??0?$hkArray@VhkQsTransform@@@@QAE@XZ
 // INLINE: 0061b3d0 ??A?$hkArray@PAVhkConstraintMotor@@@@QAEAAPAVhkConstraintMotor@@H@Z
 // INLINE: 0061b3e0 ?GetSize@?$hkArray@PAVhkRigidBody@@@@QBEHXZ
+// Returns the place of a motor in the array, -1 when it is not in it.
 // INLINE: 0061b3f0 ?IndexOf@?$hkLocalArray@PAVhkConstraintMotor@@@@QBEHABQAVhkConstraintMotor@@@Z
 // INLINE: 0061b440 ?GetCapacity@?$hkArray@PAVhkConstraintMotor@@@@QBEHXZ
 // INLINE: 0061ca20 ?GetSize@?$hkArray@PAVhkConstraintInstance@@@@QBEHXZ
@@ -59,7 +62,9 @@
 // INLINE: 0061cb40 ??0?$hkArray@PAVhkRigidBody@@@@QAE@XZ
 // INLINE: 0061cb70 ?SetSize@?$hkArray@VhkQsTransform@@@@QAEXH@Z
 // INLINE: 0061cba0 ?GetData@?$hkArray@PAVhkConstraintMotor@@@@QAEPAPAVhkConstraintMotor@@XZ
+// Adds a motor at the end; a full array grows first.
 // INLINE: 0061cbe0 ?PushBack@?$hkArray@PAVhkConstraintMotor@@@@QAEXABQAVhkConstraintMotor@@@Z
+// Makes the array empty, but keeps its memory.
 // INLINE: 0061cdb0 ?Clear@?$hkArray@D@@QAEXXZ
 // INLINE: 0061cdc0 ?SetSize@?$hkArray@D@@QAEXHABD@Z
 // INLINE: 0061ce20 ?SetSizeUnchecked@?$hkArray@D@@QAEXH@Z
@@ -82,7 +87,9 @@
 // INLINE: 00622380 ??_G?$hkArray@D@@QAEPAXI@Z
 // INLINE: 00625e90 ??0?$hkLocalArray@PAVhkConstraintMotor@@@@QAE@H@Z
 // INLINE: 00625f30 ??1?$hkLocalArray@PAVhkConstraintMotor@@@@QAE@XZ
+// Gives the memory back, unless the array uses memory that belongs to somebody else.
 // INLINE: 006202c0 ?FreeMemory@?$hkArray@D@@AAEXXZ
+// Gives the memory back, unless the array uses memory that belongs to somebody else.
 // INLINE: 006205d0 ?FreeMemory@?$hkArray@VhkQsTransform@@@@AAEXXZ
 // INLINE: 0061cbc0 ??$IsA@VRagDoll@Havok@@@Node@@QBE_NXZ
 // INSTANTIATE: template class hkArray<char>;
@@ -163,6 +170,8 @@ void RagDoll::MakeBodyDynamicForBone(hkRigidBody* body, int bone)
         body->GetWorld()->UpdateCollisionFilterOnEntity(body, 0, 1);
 }
 
+// Lets forces move the body instead of the animation, and brings its collision filter up to date.
+// Does nothing when all that is so already.
 // FUNCTION: 0061dfc0 ?MakeBodyDynamic@RagDoll@Havok@@AAEXPAVhkRigidBody@@@Z
 void RagDoll::MakeBodyDynamic(hkRigidBody* body)
 {
@@ -234,6 +243,7 @@ void RagDoll::GetPlacement(Matrix4x3& out, int joint) const
     }
 }
 
+// Pushes the bodies of the trunk; the limbs follow. The limit is not used.
 // FUNCTION: 0061fc80 ?ApplyImpulse@RagDoll@Havok@@QAEXABUVec3@@_NM@Z
 void RagDoll::ApplyImpulse(const Vec3& impulse, bool, float)
 {

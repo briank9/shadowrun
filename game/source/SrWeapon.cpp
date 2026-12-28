@@ -46,6 +46,7 @@ void Weapon::SetUnknown40C() { m_unknown40C = true; }
 // FUNCTION: 00887840 ?CountDownShotTimer@Weapon@sr@@QAEXM@Z
 void Weapon::CountDownShotTimer(float time) { CountDown(time); }
 
+// The next shot begins with the first pellet again.
 // FUNCTION: 008878c0 ?ResetPellets@Weapon@sr@@QAEXXZ
 void Weapon::ResetPellets() { m_pellet = 0; }
 
@@ -95,6 +96,7 @@ void Weapon::ResetSpin()
     m_spinDownEffect.Stop(false);
 }
 
+// Allows the next strike; runs when the trigger is let go.
 // FUNCTION: 008879e0 ?AllowStrike@Weapon@sr@@QAEXXZ
 void Weapon::AllowStrike() { m_canStrikeAgain = true; }
 
@@ -171,6 +173,7 @@ void Weapon::Activate(ErrorList* errors)
     Object::Activate(errors);
 }
 
+// Breaks off reloading: the weapon is idle again. Does nothing in other states.
 // FUNCTION: 008886b0 ?StopReload@Weapon@sr@@QAEXXZ
 void Weapon::StopReload()
 {
@@ -212,6 +215,7 @@ bool Weapon::IsReloading()
     return false;
 }
 
+// Breaks off reloading: the weapon is idle again. Does nothing in other states.
 // FUNCTION: 00888790 ?CancelReload@Weapon@sr@@QAEXXZ
 void Weapon::CancelReload()
 {
@@ -298,6 +302,7 @@ WeaponUse::WeaponUse()
     m_start = Vec3::Origin();
 }
 
+// Removes the weapon. When it could be picked up, its effect is told so.
 // FUNCTION: 00889920 ?Condemn@Weapon@sr@@UAEXXZ
 void Weapon::Condemn()
 {
@@ -310,6 +315,7 @@ void Weapon::Condemn()
     }
 }
 
+// Deletes the weapon. When it could be picked up, its effect is told so.
 // FUNCTION: 00889950 ?Delete@Weapon@sr@@UAEXXZ
 void Weapon::Delete()
 {
@@ -565,6 +571,7 @@ bool Weapon::UsesAmmo()
     return true;
 }
 
+// Whether the model of the weapon can be used to strike.
 // FUNCTION: 0088d730 ?CanStrike@Weapon@sr@@QAE_NXZ
 bool Weapon::CanStrike() { return GetWeaponModel()->m_unknown4CD; }
 
@@ -647,6 +654,7 @@ Node* Weapon::FindMarker(const SharedString& name)
     return 0;
 }
 
+// Finds a marker of the outside model by its name, 0 when there is none or the name is that of a joint.
 // FUNCTION: 0088e210 ?FindOutsideMarker@Weapon@sr@@UAEPAVNode@@ABVSharedString@@@Z
 Node* Weapon::FindOutsideMarker(const SharedString& name)
 {
@@ -930,6 +938,7 @@ void Weapon::FinishReloadStep(const WeaponModel* model)
 // FUNCTION: 00891da0 ?FinishReload@Weapon@sr@@QAEXXZ
 void Weapon::FinishReload() { FinishReloadStep(GetWeaponModel()); }
 
+// Takes all rounds away, those in the magazine and the others.
 // FUNCTION: 00892090 ?TakeAllAmmo@Weapon@sr@@QAEXXZ
 void Weapon::TakeAllAmmo() { GetAmmo()->SetRounds(0, 0); }
 

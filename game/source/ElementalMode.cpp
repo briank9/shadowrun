@@ -22,7 +22,7 @@ static const unsigned short s_versions[] = { 0, 1, 2, 3 };                 // 0x
 
 // Creates an empty drawing mode with three pairs of values.
 // FUNCTION: 00560540 ??0Mode@Elemental@@QAE@PAVClassData@@@Z
-Mode::Mode(ClassData* classData) : Node(classData), m_number(0), m_unknown28(false), m_unknown29(false) {}
+Mode::Mode(ClassData* classData) : Node(classData), m_number(0), m_drawsDepth(false), m_castsShadow(false) {}
 
 // For each level the shaders and their distances. Of a shader itself only the number is written (see Load).
 // FUNCTION: 005605c0 ?Save@Mode@Elemental@@UAEXPAVStream@IO@@PAVErrorList@@@Z
@@ -42,8 +42,8 @@ void Mode::Save(IO::Stream* stream, ErrorList* errors)
                 return;
         }
     }
-    stream->WriteBytes(&m_unknown28, sizeof(m_unknown28));
-    stream->WriteBytes(&m_unknown29, sizeof(m_unknown29));
+    stream->WriteBytes(&m_drawsDepth, sizeof(m_drawsDepth));
+    stream->WriteBytes(&m_castsShadow, sizeof(m_castsShadow));
 }
 
 // FUNCTION: 005606d0 ?Create@Mode@Elemental@@SAPAXW4HandlePool@@@Z
@@ -53,7 +53,7 @@ void* Mode::Create(HandlePool pool) { return new (pool) Mode(s_class); }
 // FUNCTION: 00560700 ?GetFirstShader@Mode@Elemental@@QAEPAVShader@2@XZ
 Shader* Mode::GetFirstShader()
 {
-    Shader* shader = m_choices[g_setting0110128c][0].m_shader.LookUp();
+    Shader* shader = m_choices[g_shaderDetail][0].m_shader.LookUp();
     shader->m_mix = 1.0f;
     return shader;
 }
@@ -62,7 +62,7 @@ Shader* Mode::GetFirstShader()
 // FUNCTION: 00560770 ?ChooseShader@Mode@Elemental@@QAEPAVShader@2@PAVSnapshot@2@PAVParameterScope@2@@Z
 Shader* Mode::ChooseShader(Snapshot* snapshot, ParameterScope* scope)
 {
-    int count = m_choices[g_setting0110128c].GetSize();
+    int count = m_choices[g_shaderDetail].GetSize();
     if (count > 1)
     {
         Matrix4x3 place;
@@ -72,7 +72,7 @@ Shader* Mode::ChooseShader(Snapshot* snapshot, ParameterScope* scope)
         float last = 0.0f;
         for (int i = 0; i < count - 1; ++i)
         {
-            const Choice& choice = m_choices[g_setting0110128c][i];
+            const Choice& choice = m_choices[g_shaderDetail][i];
             if (distance < choice.m_distance)
             {
                 Shader* shader = choice.m_shader.LookUp();
@@ -81,11 +81,11 @@ Shader* Mode::ChooseShader(Snapshot* snapshot, ParameterScope* scope)
             }
             last = choice.m_distance;
         }
-        Shader* shader = m_choices[g_setting0110128c][count - 1].m_shader.LookUp();
+        Shader* shader = m_choices[g_shaderDetail][count - 1].m_shader.LookUp();
         shader->m_mix = 0.0f;
         return shader;
     }
-    Shader* shader = m_choices[g_setting0110128c][count - 1].m_shader.Get();
+    Shader* shader = m_choices[g_shaderDetail][count - 1].m_shader.Get();
     shader->m_mix = 1.0f;
     return shader;
 }
@@ -196,10 +196,10 @@ void Mode::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             m_choices[level] = m_choices[0];
     }
     if (key.IsFromVersion(1))
-        stream->ReadBytes(&m_unknown28, sizeof(m_unknown28));
+        stream->ReadBytes(&m_drawsDepth, sizeof(m_drawsDepth));
     if (key.IsFromVersion(2))
-        stream->ReadBytes(&m_unknown29, sizeof(m_unknown29));
+        stream->ReadBytes(&m_castsShadow, sizeof(m_castsShadow));
     else
-        m_unknown29 = m_unknown28;
+        m_castsShadow = m_drawsDepth;
 }
 }

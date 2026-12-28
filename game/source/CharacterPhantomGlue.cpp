@@ -42,6 +42,7 @@ void CharacterPhantomGlue::UnregisterClass()
     s_class = 0;
 }
 
+// The first part of a step of the ragdoll, if the character has one: it follows their animation.
 // FUNCTION: 00628310 ?DriveRagDoll@CharacterPhantomGlue@Havok@@UAEXABUMatrix4x3@@PAVCollidable@2@M@Z
 void CharacterPhantomGlue::DriveRagDoll(const Matrix4x3& transform, Collidable* object, float deltaTime)
 {
@@ -49,6 +50,7 @@ void CharacterPhantomGlue::DriveRagDoll(const Matrix4x3& transform, Collidable* 
         m_ragDoll->FollowAnimation(transform, object, deltaTime);
 }
 
+// The second part of a step of the ragdoll, if the character has one.
 // FUNCTION: 00628340 ?UpdateRagDoll@CharacterPhantomGlue@Havok@@UAEXPAVCollidable@2@M@Z
 void CharacterPhantomGlue::UpdateRagDoll(Collidable* object, float deltaTime)
 {
@@ -475,6 +477,8 @@ CharacterPhantomGlue::~CharacterPhantomGlue()
 // FUNCTION: 0062c4e0 ?Vf32@CharacterPhantomGlue@Havok@@UAE_NH@Z
 bool CharacterPhantomGlue::Vf32(int) { return false; }
 
+// Tests a ray against the shape of one object. The ray is first brought into the space of that object.
+// For a rigid body the place at the present time of the physics counts.
 // FUNCTION: 0062c4f0 ?CastRay@CharacterPhantomGlue@Havok@@UAEXABUhkCollidable@@AAUhkShapeRayCastInput@@ABURay@2@AAVhkRayHitCollector@@@Z
 void CharacterPhantomGlue::CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector)
 {

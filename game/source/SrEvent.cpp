@@ -368,6 +368,7 @@ srEvent::srEvent(ClassData* classData) : PixelStorm::Event(classData)
 // FUNCTION: 007fd820 ?Vf5A@srEvent@sr@@UAEHXZ
 int srEvent::Vf5A() { return 11; }
 
+// The strength of the damage, multiplied by a number that is not understood.
 // FUNCTION: 007fd830 ?Vf5B@srEvent@sr@@UAEMXZ
 float srEvent::Vf5B() { return m_damageStrength * m_unknownE8; }
 

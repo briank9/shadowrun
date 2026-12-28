@@ -136,6 +136,7 @@ double Bot_Guard::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state and sets a flag of the character that Bot_MoveToFire and Bot_MoveToUncover look at.
 // FUNCTION: 0080c8e0 ?Leave@Bot_Guard@sr@@UAEXXZ
 void Bot_Guard::Leave()
 {
@@ -217,6 +218,8 @@ void Bot_Guard::StartMove()
     }
 }
 
+// Enters the state and goes to the place to be guarded.
+// For some platoons (Vf80, not understood) it clears the flag of the character that Leave sets again.
 // FUNCTION: 0080cf70 ?Enter@Bot_Guard@sr@@UAEXXZ
 void Bot_Guard::Enter()
 {

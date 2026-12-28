@@ -16,6 +16,7 @@ public:
 
     Trunk();                                                           // 0x006671a0
     ~Trunk();                                                          // 0x00667020
+    // Sets the number of the trunk and its socket.
     // INLINE: 00630e60 ?Init@Trunk@Netlib@@QAEXHPAVSprocket@2@@Z
     void Init(int number, Sprocket* sprocket)
     {

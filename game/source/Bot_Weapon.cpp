@@ -38,6 +38,7 @@ void Bot_Weapon::UnregisterClass()
 // FUNCTION: 00814480 ??_GBot_Weapon@sr@@UAEPAXI@Z
 Bot_Weapon::~Bot_Weapon() {}
 
+// Enters the state; it has neither chosen nor taken a weapon yet.
 // FUNCTION: 00814350 ?Enter@Bot_Weapon@sr@@UAEXXZ
 void Bot_Weapon::Enter()
 {
@@ -46,6 +47,7 @@ void Bot_Weapon::Enter()
     m_isWanted = false;
 }
 
+// Leaves the state and forgets the weapon it wanted.
 // FUNCTION: 00814370 ?Leave@Bot_Weapon@sr@@UAEXXZ
 void Bot_Weapon::Leave()
 {

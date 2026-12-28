@@ -75,7 +75,7 @@ void VertexDeclaration::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
     DirectX::VertexFormat format;
     IO::ReadArray(stream, format.m_elements);
     if (format.m_elements.GetSize() != 0)
-        DirectX::g_device->CreateVertexLayout(&format, layout);
+        DirectX::g_rasterizer->CreateVertexLayout(&format, layout);
 }
 
 // Reads the values back from Direct3D.

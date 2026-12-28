@@ -47,12 +47,14 @@ void Tech::TakeRunningEssence(Biped* owner, float cost, float deltaTime)
 // FUNCTION: 00880180 ?Vf17@Tech@sr@@UAEXXZ
 void Tech::Vf17() {}
 
+// Whether the tech has recharged.
 // FUNCTION: 00880190 ?CanSwitchOn@Tech@sr@@UAE_NXZ
 bool Tech::CanSwitchOn()
 {
     return m_rechargeTime == 0.0f;
 }
 
+// Whether the tech has been on long enough to be switched off again.
 // FUNCTION: 008801b0 ?CanSwitchOff@Tech@sr@@UAE_NXZ
 bool Tech::CanSwitchOff()
 {
@@ -98,6 +100,7 @@ void Tech::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // FUNCTION: 008802d0 ?Save@Tech@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Tech::Save(IO::Stream* stream, ErrorList* errors) { Equipment::Save(stream, errors); }
 
+// Switches the tech off, if it is on; it has to recharge then.
 // FUNCTION: 008802e0 ?Stop@Tech@sr@@UAEXXZ
 void Tech::Stop()
 {
@@ -206,6 +209,7 @@ void Tech::ShowScreenEffect()
     }
 }
 
+// Hides the picture that the tech shows on the screen and, for a human player, takes it off their screen.
 // FUNCTION: 00880870 ?HideScreenEffect@Tech@sr@@UAEXXZ
 void Tech::HideScreenEffect()
 {

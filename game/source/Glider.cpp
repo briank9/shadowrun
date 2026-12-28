@@ -59,6 +59,7 @@ void Glider::RegisterClass()
                                            Create);
 }
 
+// Removes the wings from the world, if there are any.
 // FUNCTION: 00874af0 ?RemoveWings@Glider@sr@@AAEXXZ
 void Glider::RemoveWings()
 {

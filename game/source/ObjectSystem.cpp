@@ -36,6 +36,7 @@ NamedObjects* GetNamedObjects() { return g_namedObjects; }
 // FUNCTION: 0048e0c0 ?GetNumObjectSystemUsers@@YAHXZ
 int GetNumObjectSystemUsers() { return s_numUsers; }
 
+// The first call starts the system with its basic classes; later ones only count. Returns how many users there are.
 // FUNCTION: 0048e0e0 ?StartObjectSystem@@YAHXZ
 int StartObjectSystem()
 {

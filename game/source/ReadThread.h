@@ -181,6 +181,7 @@ public:
     // The last argument of these three is not used.
     void Add(ReadCommand* command, int priority, int unknown);
     int  ChangePriority(ReadCommand* command, int from, int to, int unknown);
+    // Does not return before the command is done. Looks again at least every 10 milliseconds.
     // INLINE: 004bcc70 ?WaitFor@ReadThread@IO@@QAEXPBVReadCommand@2@H@Z
     __forceinline void WaitFor(const ReadCommand* command, int unknown)
     {
@@ -189,6 +190,7 @@ public:
     }
     // Returns whether it was still possible.
     int  Cancel(ReadCommand* command);
+    // Waits until some command is done, but not longer than the given time.
     // INLINE: 004bc9c0 ?WaitForEvent@ReadThread@IO@@QAEKKH@Z
     unsigned long WaitForEvent(unsigned long milliseconds, int unknown)
     {

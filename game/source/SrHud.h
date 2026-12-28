@@ -67,6 +67,7 @@ public:
     }
     // INLINE: 00826c90 ?SetUnknown84@HUDPanel@sr@@QAEXH@Z
     void SetUnknown84(int value) { m_unknown84 = value; }
+    // Starts the way of the element to its target at the present time.
     // INLINE: 00826ca0 ?StartMove@HUDPanel@sr@@QAEXXZ
     void StartMove()
     {
@@ -93,9 +94,11 @@ private:
 };
 
 // The HUD of one player.
+class HUDBinding;
 class HUDWindow : public Node
 {
 public:
+    HUDBinding* GetWheel();                                            // 0x0078cc10  0 when there is none
     HUDPanel* FindPanel(int number);                                   // 0x0078e260
     // The areas have numbers from 0 to 2. A duration of -1 stands for the usual one.
     void AddMessage(int area, const SharedWString& text, const Vec4& color1, const Vec4& color2, double size, bool unknown,
@@ -121,7 +124,13 @@ private:
     ObjectHandle<HUDElement> m_slideShow;                              // +0x70
     char                     m_unknown74[4];                           // +0x74
     ObjectHandle<HUDElement> m_hintLine;                               // +0x78
-    char                     m_unknown7C[0x2f4];                       // +0x7c
+    char                     m_unknown7C[0x12c];                       // +0x7c
+
+public:
+    // The names of the mouse buttons and of the keys that have no sign of their own.
+    DisplayString            m_keyNames[114];                          // +0x1a8
+
+private:
     DisplayString            m_oneRoundText;                           // +0x370  "%d round for %s"; a guess
     DisplayString            m_roundsText;                             // +0x374
 };

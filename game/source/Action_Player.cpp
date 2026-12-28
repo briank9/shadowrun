@@ -5,13 +5,13 @@
 #include "Action_Player.h"
 #include "ErrorList.h"
 #include "MoverAI.h"
+#include "PlayerProfiles.h"
 #include "Requests.h"
 #include "SrAI.h"
 #include "SrBiped.h"
 #include "SrObjectKinds.h"
 #include "SrOrderFormWeapon.h"
 #include "SrPlayer.h"
-#include "SrPlayerProfiles.h"
 #include "SrClassGroup.h"
 
 namespace sr
@@ -108,7 +108,7 @@ void Action_Player::FinishStep()
             if (character->Vf37() && m_kind < kGiveWeapon)
             {
                 srPlayer* player = ((srAI*)character)->GetPlayer().LookUp();
-                int number = player->GetNumber();
+                Netlib::LocalUserIndex number = player->GetNumber();
                 PlayerProfile* profile = g_playerProfiles.GetProfile(number);
                 switch (m_kind)
                 {
@@ -127,32 +127,32 @@ void Action_Player::FinishStep()
                 case kSwitchCharacter:
                     player->SwitchCharacter((Biped*)m_character.GetObjectOfKind(GetOwner().Get(), gaia::kValueObject));
                     break;
-                case kToggleSetting18:
+                case kTurnStickUpDownInOtherView:
                     if (profile)
                     {
-                        int value = profile->GetUnknown18() == 0;
-                        g_playerProfiles.SetUnknown18(number, value);
+                        int value = profile->GetStickUpDownInOtherView() == 0;
+                        g_playerProfiles.SetStickUpDownInOtherView(number, value);
                     }
                     break;
-                case kToggleSetting20:
+                case kTurnStickUpDown:
                     if (profile)
                     {
-                        int value = profile->GetUnknown20() == 0;
-                        g_playerProfiles.SetUnknown20(number, value);
+                        int value = profile->GetStickUpDown() == 0;
+                        g_playerProfiles.SetStickUpDown(number, value);
                     }
                     break;
-                case kToggleSetting1C:
+                case kTurnStickLeftRightInOtherView:
                     if (profile)
                     {
-                        int value = profile->GetUnknown1C() == 0;
-                        g_playerProfiles.SetUnknown1C(number, value);
+                        int value = profile->GetStickLeftRightInOtherView() == 0;
+                        g_playerProfiles.SetStickLeftRightInOtherView(number, value);
                     }
                     break;
-                case kToggleSetting24:
+                case kTurnStickLeftRight:
                     if (profile)
                     {
-                        int value = profile->GetUnknown24() == 0;
-                        g_playerProfiles.SetUnknown24(number, value);
+                        int value = profile->GetStickLeftRight() == 0;
+                        g_playerProfiles.SetStickLeftRight(number, value);
                     }
                     break;
                 }

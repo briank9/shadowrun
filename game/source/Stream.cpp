@@ -136,6 +136,7 @@ void Stream::EndReadBits()
     }
 }
 
+// Reads one bit, the lowest one of a byte first. After the last bit it already gets the next byte, if there is one.
 // FUNCTION: 0048f860 ?ReadBit@Stream@IO@@QAEPAV12@AAE@Z
 Stream* Stream::ReadBit(unsigned char& bit)
 {
@@ -160,6 +161,7 @@ Stream* Stream::ReadBit(unsigned char& bit)
     return this;
 }
 
+// Writes one bit; everything but 0 counts as 1.
 // FUNCTION: 0048f8e0 ?WriteBit@Stream@IO@@QAEPAV12@ABE@Z
 Stream* Stream::WriteBit(const unsigned char& bit)
 {
@@ -186,6 +188,7 @@ Stream* Stream::WriteBits(const void* data, int size, unsigned numBits)
     return this;
 }
 
+// Reads up to numBits bits into data, whose size bytes are set to 0 before.
 // FUNCTION: 0048f9d0 ?ReadBits@Stream@IO@@QAEPAV12@PAXHI@Z
 Stream* Stream::ReadBits(void* data, int size, unsigned numBits)
 {
@@ -238,6 +241,7 @@ Stream* Stream::ReadBytes(void* data, int size)
     return this;
 }
 
+// Reads a line. One of 1-byte characters is converted to wide ones. False at the end and when the line is too long.
 // FUNCTION: 0048fc00 ?ReadLine@Stream@IO@@UAE_NPAPA_WI_N@Z
 bool Stream::ReadLine(wchar_t** line, unsigned maxLength, bool isWide)
 {

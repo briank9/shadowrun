@@ -68,6 +68,7 @@ public:
     ~QosLookup() { Release(); }
 
     bool Init(LiveAdvertisedGame* game);                               // 0x00653ec0
+    // Asks LIVE to test the connection to the host with the given number of probes. False when LIVE refuses.
     // INLINE: 00652f60 ?Begin@QosLookup@Netlib@@QAE_NI@Z
     bool Begin(unsigned numProbes)
     {
@@ -75,6 +76,7 @@ public:
             return true;
         return false;
     }
+    // Asks LIVE to test the connection with the usual number of probes. False when LIVE refuses.
     // INLINE: 00654050 ?Start@QosLookup@Netlib@@QAE_NXZ
     bool Start()
     {
@@ -88,6 +90,7 @@ public:
     }
     void Update();                                                     // 0x006552c0
     void Finish();                                                     // 0x006540a0
+    // Marks the test as failed and frees the results.
     // INLINE: 00652f40 ?Fail@QosLookup@Netlib@@QAEXXZ
     void Fail()
     {
@@ -96,6 +99,7 @@ public:
             XNetQosRelease(m_quality);
         m_quality = 0;
     }
+    // Frees the results and makes the object ready for another match. Always returns true.
     // INLINE: 00652e90 ?Release@QosLookup@Netlib@@QAE_NXZ
     bool Release()
     {

@@ -43,6 +43,7 @@ OrderForm::OrderForm(const ResourceId& model, HandlePool pool, IO::Stream* strea
     m_callback = callback;
 }
 
+// Takes the order out of the list of the entity manager and deletes it.
 // FUNCTION: 00bc8590 ?Cancel@OrderForm@Adept@@UAEXXZ
 void OrderForm::Cancel()
 {
@@ -50,6 +51,7 @@ void OrderForm::Cancel()
     delete this;
 }
 
+// Hands the order over to the entity manager. The caller must not use it any more after that.
 // FUNCTION: 00bc85c0 ?Submit@OrderForm@Adept@@UAEXXZ
 void OrderForm::Submit()
 {
@@ -57,6 +59,7 @@ void OrderForm::Submit()
     manager->AddOrder(this);
 }
 
+// Lets the entity manager create the object now.
 // FUNCTION: 00bc85d0 ?CarryOut@OrderForm@Adept@@UAEXXZ
 void OrderForm::CarryOut()
 {

@@ -29,6 +29,7 @@ void CQosManager::Start()
     m_isStarted = true;
 }
 
+// Ends all tests and starts no more.
 // FUNCTION: 00653070 ?Stop@CQosManager@Netlib@@UAEXXZ
 void CQosManager::Stop()
 {
@@ -114,9 +115,11 @@ bool CMessageBasedQosManager::Contains(LiveAdvertisedGame* game)
     return false;
 }
 
+// Lets the tests begin.
 // FUNCTION: 00653400 ?Start@CMessageBasedQosManager@Netlib@@UAEXXZ
 void CMessageBasedQosManager::Start() { m_isStarted = true; }
 
+// Ends all tests and starts no more.
 // FUNCTION: 00653410 ?Stop@CMessageBasedQosManager@Netlib@@UAEXXZ
 void CMessageBasedQosManager::Stop()
 {
@@ -282,6 +285,7 @@ bool CQosManager::Add(LiveAdvertisedGame* game)
     return isAdded;
 }
 
+// Finds the test that is going on for a match, 0 when there is none.
 // FUNCTION: 00655550 ?Find@CQosManager@Netlib@@AAEPAVQosLookup@2@PAVLiveAdvertisedGame@2@@Z
 QosLookup* CQosManager::Find(LiveAdvertisedGame* game)
 {
@@ -528,6 +532,7 @@ void CMessageBasedQosManager::Update()
     }
 }
 
+// Ends the test that is going on and gives all of them back to the pool, waiting ones as well.
 // FUNCTION: 00655ff0 ?Clear@CMessageBasedQosManager@Netlib@@UAEXXZ
 void CMessageBasedQosManager::Clear()
 {

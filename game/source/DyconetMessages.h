@@ -117,8 +117,10 @@ public:
     // INLINE: 00643a00 ??_GDyconetJoinRequestMessage@Netlib@@QAEPAXI@Z
     // INSTANTIATE: void DeleteJoinRequest(Netlib::DyconetJoinRequestMessage* object) { delete object; }
     virtual void Handle();                                             // 0x0064deb0
+    // Deletes the message. All messages of this kind go back to the memory of the network library.
     // INLINE: 00646840 ?Release@DyconetJoinRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: who wants to join, from which machine and address, in which way, and how many places they need.
     // INLINE: 00646730 ?SerializePacket@DyconetJoinRequestMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -175,8 +177,10 @@ public:
     {
     }
     virtual void Handle();                                             // 0x0064ded0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063f150 ?Release@DyconetLeaveRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: the machine that wants to leave and its address.
     // INLINE: 0063f0a0 ?SerializePacket@DyconetLeaveRequestMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -214,8 +218,10 @@ public:
     {
     }
     virtual void Handle();                                             // 0x0064def0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063f320 ?Release@DyconetBootMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: the machine that is thrown out, its address and the reason.
     // INLINE: 0063f250 ?SerializePacket@DyconetBootMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -256,8 +262,10 @@ public:
     {
     }
     virtual void Handle();                                             // 0x00651280
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063f490 ?Release@DyconetRequestBootMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: the machine that shall be thrown out and the reason.
     // INLINE: 0063f3e0 ?SerializePacket@DyconetRequestBootMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -291,6 +299,7 @@ public:
     // INLINE: 0063f4b0 ??0DyconetTimeSyncRequestMessage@Netlib@@QAE@ABU?$KeyPart@$07@1@@Z
     DyconetTimeSyncRequestMessage(const KeyPart<8>& session) : DyconetMessengerMessage(Class::Get(), session) {}
     virtual void Handle();                                             // 0x0064df10
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063f530 ?Release@DyconetTimeSyncRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -339,6 +348,7 @@ public:
         m_authorityIndex = authorityIndex;
     }
     virtual void Handle();                                             // 0x006512a0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00646980 ?Release@DyconetJoinResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
     virtual void SerializePacket(Packet& packet)
@@ -415,8 +425,10 @@ public:
         m_result = result;
     }
     virtual void Handle();                                             // 0x0064df30
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063faa0 ?Release@DyconetLeaveResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: the machine that wanted to leave and the answer.
     // INLINE: 0063f9f0 ?SerializePacket@DyconetLeaveResponseMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -453,8 +465,10 @@ public:
     {
     }
     virtual void Handle();                                             // 0x0064df50
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063fbe0 ?Release@DyconetTimeSyncResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: when the question was sent and when it arrived. With both the asking machine sets its clock.
     // INLINE: 0063fb50 ?SerializePacket@DyconetTimeSyncResponseMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -491,8 +505,10 @@ public:
     {
     }
     virtual void Handle();                                             // 0x0064df70
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063fd80 ?Release@DyconetKeepAliveMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
+    // Reads or writes the message: the machine, the number of the message and how long the connection shall be kept.
     // INLINE: 0063fcb0 ?SerializePacket@DyconetKeepAliveMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {
@@ -529,6 +545,7 @@ public:
     DyconetHiveTransactionRequestMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe), m_transaction(0) {}
     // INLINE: 0063fda0 ??0DyconetHiveTransactionRequestMessage@Netlib@@QAE@PAVMessagePipe@1@PAVTransaction@1@@Z
     DyconetHiveTransactionRequestMessage(MessagePipe* pipe, Transaction* transaction) : PipeMessage(Class::Get(), pipe), m_transaction(transaction) {}
+    // Reads or writes the message with the change that is asked for. When reading, the number in front says which kind to create.
     // INLINE: 00640aa0 ?Serialize@DyconetHiveTransactionRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -543,6 +560,7 @@ public:
             m_transaction->Serialize(stream);
     }
     virtual void Handle();                                             // 0x0064d0a0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 0063d020 ?Release@DyconetHiveTransactionRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
     // INLINE: 0063d000 ??1DyconetHiveTransactionRequestMessage@Netlib@@UAE@XZ
@@ -576,6 +594,7 @@ public:
         : PipeMessage(Class::Get(), pipe), m_unknown10(unknown10), m_unknown14(unknown14)
     {
     }
+    // Reads or writes the message; what its two values say is not known.
     // INLINE: 0063fe60 ?Serialize@TransferAuthorityRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -610,6 +629,7 @@ public:
     TransferAuthorityResponseMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 0063fef0 ??0TransferAuthorityResponseMessage@Netlib@@QAE@PAVMessagePipe@1@UTransferResult@1@@Z
     TransferAuthorityResponseMessage(MessagePipe* pipe, TransferResult result) : PipeMessage(Class::Get(), pipe), m_result(result) {}
+    // Reads or writes the message: whether the machine takes over, or why not.
     // INLINE: 0063ff50 ?Serialize@TransferAuthorityResponseMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -641,6 +661,7 @@ public:
     ChangeAuthorityMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 0063ffc0 ??0ChangeAuthorityMessage@Netlib@@QAE@ABVKeyPair@1@@Z
     ChangeAuthorityMessage(const KeyPair& keys) : PipeMessage(Class::Get()), m_keys(keys) {}
+    // Reads or writes the message: the keys of the session under its new authority.
     // INLINE: 00640040 ?Serialize@ChangeAuthorityMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -673,6 +694,7 @@ public:
     // INLINE: 006400b0 ??0RequestLeaveMessage@Netlib@@QAE@PAVMessagePipe@1@@Z
     RequestLeaveMessage(MessagePipe* pipe) : PipeMessage(Class::Get(), pipe) {}
     virtual void Handle();                                             // 0x0064d100
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00640100 ?Release@RequestLeaveMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -722,6 +744,7 @@ public:
     ClientMigrationResponse(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 006403a0 ??0ClientMigrationResponse@Netlib@@QAE@PAVMessagePipe@1@_N@Z
     ClientMigrationResponse(MessagePipe* pipe, bool isSuccess) : PipeMessage(Class::Get(), pipe), m_isSuccess(isSuccess) {}
+    // Reads or writes the message: whether the machine has managed the move to the new authority.
     // INLINE: 006403d0 ?Serialize@ClientMigrationResponse@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {

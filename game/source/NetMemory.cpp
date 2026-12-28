@@ -11,6 +11,7 @@ int __cdecl memcmp(const void* first, const void* second, unsigned size);
 
 namespace Netlib
 {
+// Copies a block of memory; the two places may overlap.
 // FUNCTION: 00636b70 ?MemoryCopy@Netlib@@YAXPAXPBXI@Z
 void MemoryCopy(void* to, const void* from, unsigned size)
 {

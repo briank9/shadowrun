@@ -150,6 +150,7 @@ TeamRelation GetTeamRelation(int team, int otherTeam)
     return first.IsEnemyByNumber(otherTeam) ? kRelationEnemy : kRelationAlly;
 }
 
+// Forgets all relations between teams that were set one by one, so that only the usual ones count.
 // FUNCTION: 004ea2b0 ?ClearTeamRelations@@YAXXZ
 void ClearTeamRelations() { s_relations->clear(); }
 

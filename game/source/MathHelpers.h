@@ -4,9 +4,11 @@
 
 #include "GameMath.h"
 
+// Keeps a whole number between a lower and an upper limit.
 // INLINE: 004b4440 ?Clamp@@YAHHHH@Z
 // INSTANTIATE: int (*useClampInt)(int, int, int) = Clamp;
 inline int Clamp(int value, int low, int high) { return value < low ? low : (value > high ? high : value); }
+// Keeps a number between a lower and an upper limit.
 // INLINE: 00408bb0 ?Clamp@@YAMMMM@Z
 // INSTANTIATE: float (*useClampFloat)(float, float, float) = Clamp;
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }

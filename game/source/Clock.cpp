@@ -69,6 +69,7 @@ void Clock::Save(IO::Stream* stream)
     IO::Write(stream, m_pauseStart);
 }
 
+// Keeps a number between a lower and an upper limit.
 // INLINE: 00487c90 ?Clamp@@YANNNN@Z
 // INSTANTIATE: double (*useClampDouble)(double, double, double) = Clamp;
 

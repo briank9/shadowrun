@@ -145,6 +145,7 @@ void AnimMultiHolder::PickNext()
     }
 }
 
+// Stops all animations of the set, not only the one that was picked.
 // FUNCTION: 004a2d30 ?Stop@AnimMultiHolder@Anim@@UAEXXZ
 void AnimMultiHolder::Stop()
 {

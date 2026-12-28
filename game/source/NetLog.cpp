@@ -99,6 +99,7 @@ int Print(char (&text)[kSize], const char* format, ...)
     return vsprintf_s(text, kSize, format, arguments);
 }
 
+// Like sprintf, but never writes more than the buffer can hold.
 // INLINE: 00633380 ?PrintInto@Netlib@@YAHPADIPBD0@Z
 
 // Creates a log channel with a name and a second text; it is switched on and has level 3.
@@ -188,6 +189,7 @@ void LogCategory::InheritLevel()
     HandLevelsDown();
 }
 
+// Writes a line of at most 255 characters to the log, under the category and level of source. Nothing without a logger.
 // FUNCTION: 006337a0 ?Log@Netlib@@YAXPAVLogSource@1@PBDZZ
 void Log(LogSource* source, const char* format, ...)
 {

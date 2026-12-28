@@ -1,7 +1,6 @@
 // The connection to the other machines of the match: what is special for a match in each step, the changes of the state of the match
 // and the reports about its rounds. The functions are at 0x00680c70-0x0068c830 in the exe, among those of the messages and the votes.
-// Not here: the check of changes by other machines (0x00682830, 0x006851c0), the last checks for an authority (0x00685a70) and the
-// votes (0x0068bc90, 0x0068c540, 0x0068c6c0).
+// The checks of changes by other machines and the votes are in GameConnectionChecks.cpp. Not here: the end of a vote (0x0068bc90).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // CHECKED ELSEWHERE: 0063c2d0 (it calls operator delete, whose body cl knows here)
 #include "GameConnection.h"
@@ -29,6 +28,10 @@ GameUser* GameConnection::FindUser(const Netlib::UserIdentifier& user)
 }
 
 // The answer to the wish to join a match is for the party.
+// FUNCTION: 00680cd0 ?GetGameState@GameConnection@PCNetwork@@QAEAAVGameState@2@XZ
+GameState& GameConnection::GetGameState() { return m_gameState; }
+
+// Hands the answer to a request to join to the party, which made the request.
 // FUNCTION: 00680ce0 ?OnJoinResponse@GameConnection@PCNetwork@@QAEXPAVGameJoinResponseMessage@2@@Z
 void GameConnection::OnJoinResponse(GameJoinResponseMessage* message) { g_partyConnection.HandleGameJoinResponse(message); }
 
@@ -66,6 +69,7 @@ GameClient* GameConnection::FindClient(const Netlib::DyconetConnectionIndex& ind
     return dynamic_cast<GameClient*>(Netlib::DyconetConnection::FindClient(index));
 }
 
+// Called when a machine has joined: notes its bit in the lists of machines and tells the game.
 // FUNCTION: 00680e00 ?OnClientAdded@GameConnection@PCNetwork@@UAEXPAVDyconetClient@Netlib@@@Z
 void GameConnection::OnClientAdded(Netlib::DyconetClient* client)
 {
@@ -78,6 +82,7 @@ void GameConnection::OnClientAdded(Netlib::DyconetClient* client)
     sr::OnGameClientAdded((GameClient*)client);
 }
 
+// Called when a machine has left: tells the game and clears its bit in the lists of machines.
 // FUNCTION: 00680f50 ?OnClientRemoved@GameConnection@PCNetwork@@UAEXPAVDyconetClient@Netlib@@@Z
 void GameConnection::OnClientRemoved(Netlib::DyconetClient* client)
 {
@@ -90,6 +95,7 @@ void GameConnection::OnClientRemoved(Netlib::DyconetClient* client)
         m_unknown114C &= others;
 }
 
+// Forgets everything that the host had sent, also the state of the match.
 // FUNCTION: 00681060 ?ClearDistributedState@GameConnection@PCNetwork@@UAEXXZ
 void GameConnection::ClearDistributedState()
 {
@@ -203,12 +209,15 @@ Netlib::DyconetClient* GameConnection::CreateClient(const Netlib::DyconetConnect
     return new GameClient(this, identifier, index, address, joinKind, name, isAuthority, isLocal);
 }
 
+// Whether everybody may join the match.
 // FUNCTION: 00682cf0 ?IsPublic@GameConnection@PCNetwork@@QBE_NXZ
 bool GameConnection::IsPublic() const { return m_matchType.m_value == 0; }
 
+// Whether it is a private match.
 // FUNCTION: 00682d00 ?IsPrivate@GameConnection@PCNetwork@@QBE_NXZ
 bool GameConnection::IsPrivate() const { return m_matchType.m_value == 1; }
 
+// Whether the match runs on a dedicated server.
 // FUNCTION: 00682d10 ?IsDedicated@GameConnection@PCNetwork@@QBE_NXZ
 bool GameConnection::IsDedicated() const { return m_matchType.m_value == 2; }
 
@@ -221,6 +230,7 @@ void GameConnection::OnAuthorityChanged()
     sr::OnGameHostChanged();
 }
 
+// Leaves the match; a round that is still played is reset first.
 // FUNCTION: 00682d60 ?Leave@GameConnection@PCNetwork@@UAEXABUDisconnectReason@Netlib@@@Z
 void GameConnection::Leave(const Netlib::DisconnectReason& reason)
 {
@@ -357,6 +367,7 @@ void GameConnection::RequestMoveHost(bool isMoving)
     SubmitTransaction(GameStateTransaction::CreateMoveHost(isMoving));
 }
 
+// Asks the host to start a vote. The meaning of the flag is not known.
 // FUNCTION: 0068ae70 ?RequestVote@GameConnection@PCNetwork@@QAEXMABVUserIdentifier@Netlib@@0_N@Z
 void GameConnection::RequestVote(float time, const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second, bool unknown)
 {
@@ -393,6 +404,7 @@ void GameConnection::ClearNextMap()
     AddLocalTransaction(GameStateTransaction::CreateNextMap(GameState::MapNumber()));
 }
 
+// Sends the list of the last maps to all machines, as the host.
 // FUNCTION: 0068af90 ?SetRecentMaps@GameConnection@PCNetwork@@QAEXPBV?$bintOf@_K_K$0CA@@Netlib@@@Z
 void GameConnection::SetRecentMaps(const GameState::MapNumber* maps)
 {
@@ -414,6 +426,7 @@ void GameConnection::RequestMap(ResourceId map, const SharedString& mapFile, con
     SubmitTransaction(GameStateTransaction::CreateMap(map, mapFile, referenceFile, number));
 }
 
+// Sends the number of the next map to all machines, as the host.
 // FUNCTION: 0068b030 ?SetNextMap@GameConnection@PCNetwork@@QAEXV?$bintOf@_K_K$0CA@@Netlib@@@Z
 void GameConnection::SetNextMap(GameState::MapNumber number)
 {
@@ -427,24 +440,28 @@ void GameConnection::SetPartyMode(const PartyMode& mode)
     AddLocalTransaction(GameStateTransaction::CreatePartyMode(mode));
 }
 
+// Sends the state of the server to all machines, as the host.
 // FUNCTION: 0068b080 ?SetServerState@GameConnection@PCNetwork@@QAEXABUServerState@2@@Z
 void GameConnection::SetServerState(const ServerState& state)
 {
     AddLocalTransaction(GameStateTransaction::CreateServerState(state));
 }
 
+// Starts or stops the countdown on all machines, as the host.
 // FUNCTION: 0068b0a0 ?SetCountdown@GameConnection@PCNetwork@@QAEX_NM@Z
 void GameConnection::SetCountdown(bool isRunning, float delay)
 {
     AddLocalTransaction(GameStateTransaction::CreateCountdown(isRunning, delay));
 }
 
+// Sends to all machines how many extra lives a team has, as the host.
 // FUNCTION: 0068b0d0 ?SetExtraLives@GameConnection@PCNetwork@@QAEXKUTeamId@@@Z
 void GameConnection::SetExtraLives(unsigned long numLives, TeamId team)
 {
     AddLocalTransaction(GameStateTransaction::CreateExtraLives(numLives, team));
 }
 
+// Sends to all machines which team has won and why, as the host.
 // FUNCTION: 0068b100 ?SetWinner@GameConnection@PCNetwork@@QAEXKUTeamId@@@Z
 void GameConnection::SetWinner(unsigned long reason, TeamId team)
 {
@@ -540,7 +557,6 @@ void GameConnection::Update()
 // Copies of inline functions that stand among these in the exe.
 // INLINE: 00680c70 ?GetClientBits@GameConnection@PCNetwork@@QBEKXZ
 // INLINE: 00680c80 ?GetOtherClientBits@GameConnection@PCNetwork@@QBEKXZ
-// INLINE: 00680cd0 ?GetGameState@GameConnection@PCNetwork@@QAEAAVGameState@2@XZ
 // INLINE: 0068a020 ?CreateCountdown@GameStateTransaction@PCNetwork@@SAPAV12@_NM@Z
 // INLINE: 0068a0b0 ?CreateNumPlaces@GameStateTransaction@PCNetwork@@SAPAV12@E@Z
 // INLINE: 0068a130 ?CreateMaxPlayers@GameStateTransaction@PCNetwork@@SAPAV12@E@Z

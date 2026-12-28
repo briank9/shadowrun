@@ -141,6 +141,7 @@ template void List<PlayerResult>::PushBack(const PlayerResult&);
 // Removes one entry from a linked list and returns the next one.
 // FUNCTION: 00668020 ?Erase@?$List@UPlayerResult@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
 template List<PlayerResult>::Iterator List<PlayerResult>::Erase(Iterator);
+// Empties the list of results.
 // FUNCTION: 00668070 ?Clear@?$List@UPlayerResult@Netlib@@@Netlib@@QAEXXZ
 template void List<PlayerResult>::Clear();
 }

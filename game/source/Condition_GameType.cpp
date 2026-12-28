@@ -55,6 +55,7 @@ void Condition_GameType::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_state);
 }
 
+// The condition is met when the game is in the wanted state at the end of the step.
 // FUNCTION: 0089a930 ?FinishStep@Condition_GameType@sr@@UAEXXZ
 void Condition_GameType::FinishStep()
 { m_isMet = ((Adept::GameTypeRounds*)g_gameType)->GetState() == m_state; }

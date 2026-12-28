@@ -39,6 +39,7 @@ private:
     // The exe has a copy of these two that nobody calls. That they belong to this class is a guess.
     // INLINE: 00609e20 ?AllocateFromHeap@CustomMemory@@AAEPAXH@Z
     void* AllocateFromHeap(int size) { return Mem_AllocWithTlsHeap(size, g_physicsHeap); }
+    // Gives a block back to the heap of the physics. The size is not needed.
     // INLINE: 00609e40 ?FreeToHeap@CustomMemory@@AAEXPAXH@Z
     void FreeToHeap(void* block, int size) { Mem_FreeOrRelease(block, g_physicsHeap); }
 

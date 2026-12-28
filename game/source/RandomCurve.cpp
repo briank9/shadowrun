@@ -45,6 +45,7 @@ void BinaryCurve::UnregisterClass()
 // FUNCTION: 006ec0d0 ??0BinaryCurve@PixelStorm@@QAE@PAVClassData@@@Z
 BinaryCurve::BinaryCurve(ClassData* classData) : Curve(classData) {}
 
+// The first value in the first half of the time, the second one after that.
 // FUNCTION: 006ec0f0 ?Evaluate@BinaryCurve@PixelStorm@@UAEMM@Z
 float BinaryCurve::Evaluate(float time)
 {

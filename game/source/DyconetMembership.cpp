@@ -14,8 +14,8 @@
 namespace Netlib
 {
 // Picks the machine that suits best as the host for the bandwidth needed.
-// FUNCTION: 006491c0 ?PickBestAuthority@DyconetConnection@Netlib@@QAEPAVDyconetClient@2@H_N@Z
-DyconetClient* DyconetConnection::PickBestAuthority(int unknown, bool ignoresCurrent)
+// FUNCTION: 006491c0 ?PickBestAuthority@DyconetConnection@Netlib@@QAEPAVDyconetClient@2@_N0@Z
+DyconetClient* DyconetConnection::PickBestAuthority(bool isLeaving, bool ignoresCurrent)
 {
     unsigned bandwidth = GetBandwidthNeeds();
     DyconetClient* best = 0;
@@ -43,7 +43,7 @@ DyconetClient* DyconetConnection::PickBestAuthority(int unknown, bool ignoresCur
         element.MoveNext();
         if (client->IsLocal())
             continue;
-        if (!IsValidAuthority(client, unknown))
+        if (!IsValidAuthority(client, isLeaving))
         {
             NETLIB_LOG(1, "pick-best-authority", (source, "not using %s, not valid for migration", client->GetText()))
             NETLIB_LOG(1, "srm:auth", (source, "nu:%s", client->GetText()))
@@ -334,6 +334,7 @@ void DyconetConnection::AddLocalTransaction(DyconetHiveTransaction* transaction)
     transaction->Release();
 }
 
+// Finds a player by their number in the session, 0 when there is none.
 // FUNCTION: 0064cd70 ?FindUserByIndex@DyconetConnection@Netlib@@QBEPAVUser@2@ABVUserIndex@2@@Z
 User* DyconetConnection::FindUserByIndex(const UserIndex& index) const
 {

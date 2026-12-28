@@ -33,6 +33,7 @@ void State_Surprise::Shutdown()
 // FUNCTION: 008221e0 ??_GState_Surprise@sr@@UAEPAXI@Z
 State_Surprise::~State_Surprise() {}
 
+// Leaves the state and forgets a value whose meaning is not known.
 // FUNCTION: 00822100 ?Leave@State_Surprise@sr@@UAEXXZ
 void State_Surprise::Leave()
 {

@@ -109,6 +109,7 @@ public:
     virtual void StopLastingEffect1();
     virtual void StartLastingEffect2();
     virtual void StopLastingEffect2();
+    // Switches the lasting effects on; both may start at once.
     // INLINE: 00867060 ?StartLasting@Magic@sr@@UAEXXZ
     virtual void StartLasting()
     {
@@ -119,6 +120,7 @@ public:
             m_lastingPause2 = 0.0f;
         }
     }
+    // Switches the lasting effects off, so that they do not start again.
     // INLINE: 00867080 ?StopLasting@Magic@sr@@UAEXXZ
     virtual void StopLasting()
     {

@@ -102,6 +102,9 @@ public:
 
     // INLINE: 0069b7a0 ?IsLocal@GameUser@PCNetwork@@QBE_NXZ
     bool IsLocal() const { return m_isLocal; }
+    bool IsLoaded() const { return m_isLoaded; }
+    bool IsBound() const { return m_isBound; }
+    bool HasFever() const { return m_hasFever; }
 
     // After a match.
     void ClearMatch();                                                 // 0x0069b9c0

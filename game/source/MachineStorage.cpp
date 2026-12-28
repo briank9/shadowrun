@@ -24,6 +24,7 @@ void MachineStorageFile::Open(MachineStorageSet* owner, int index, int fileIndex
     NETLIB_LOG(1, "machine-storage", (source, "opened machine storage file %d", m_index))
 }
 
+// Frees the data of one computer; the entry itself stays.
 // FUNCTION: 00660fd0 ?FreeRecord@MachineStorageFile@Netlib@@QAEXPAUMachineRecord@2@@Z
 void MachineStorageFile::FreeRecord(MachineRecord* record)
 {
@@ -61,6 +62,7 @@ void UserStorageFile::SetData(unsigned size, const void* data)
     }
 }
 
+// Frees the data of all computers, if the file was loaded.
 // FUNCTION: 006611c0 ?FreeRecords@MachineStorageFile@Netlib@@QAEXXZ
 void MachineStorageFile::FreeRecords()
 {
@@ -269,6 +271,7 @@ void MachineStorage::Shutdown()
     m_set.Close();
 }
 
+// Runs once in each step and keeps the files up to date.
 // FUNCTION: 00661a00 ?Update@MachineStorage@Netlib@@QAEXXZ
 void MachineStorage::Update()
 {

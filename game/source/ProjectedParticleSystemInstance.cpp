@@ -9,6 +9,7 @@
 #include "ErrorList.h"
 #include "SrClassGroup.h"
 
+// The direction of the x axis.
 // INLINE: 007f6010 ?XAxis@@YAABUVec3@@XZ
 inline const Vec3& XAxis()
 {

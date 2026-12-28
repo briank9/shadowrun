@@ -12,6 +12,10 @@
 
 namespace DirectX { class Effect; }
 
+// Settings of the graphics.
+extern int g_shaderDetail;                                             // 0x0110128c  0 is the best one, see Rasterizer::CompileEffect
+extern int g_numShadowPictures;                                        // 0x01101278
+
 namespace Elemental
 {
 class Atom;
@@ -101,10 +105,6 @@ private:
     void* m_lights;                                                    // +0x20  a guess. -1: all of them
     int   m_unknown24[5];                                              // +0x24
 };
-
-// Two settings of the graphics that are not understood.
-extern int g_setting0110128c;
-extern int g_setting01101278;
 
 // One step of drawing: a shape with everything that it needs.
 class DrawCommand : public ParameterScope

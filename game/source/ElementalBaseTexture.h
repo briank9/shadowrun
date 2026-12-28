@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Cachable.h"
+#include "DirectXTexture.h"
 #include "ResourceId.h"
 
 namespace DirectX { class Effect; }
@@ -16,26 +17,7 @@ class __declspec(novtable) BaseTexture : public IO::Cachable
 {
 public:
     // A texture as Direct3D knows it.
-    class Version
-    {
-    public:
-        virtual ~Version();
-        virtual int GetDepth();
-        virtual int GetNumLevels();
-        virtual void Vf03();
-        virtual void Vf04();
-        virtual void Create(IO::Stream* stream, unsigned short width, unsigned short height, unsigned short depth,
-                            unsigned short numLevels, int unknown1, int format, int unknown2);
-        virtual void Write(IO::Stream* stream, int format, bool unknown1, int level, int unknown2);
-        virtual void SetOwner(BaseTexture* texture);                   // the name is a guess
-
-        int GetFormat();                                               // 0x00bcca10
-        int GetWidth();                                                // 0x00bcc980
-        int GetHeight();                                               // 0x00bcc9b0
-        int GetPixelSize();                                            // 0x00bcc9e0
-
-        void* m_texture;                                               // +0x04
-    };
+    typedef DirectX::DXBaseTexture Version;
 
     static void RegisterClass();
     static void UnregisterClass();

@@ -31,6 +31,7 @@ void AreaOfOperation::UnregisterClass()
     s_class = 0;
 }
 
+// Forgets which teams are in the area; the mission finds that out anew in each step.
 // FUNCTION: 0059d610 ?ClearTeams@AreaOfOperation@gaia@@QAEXXZ
 void AreaOfOperation::ClearTeams()
 {
@@ -198,9 +199,11 @@ void AreaOfOperation::Save(IO::Stream* stream, ErrorList* errors)
     IO::Write(stream, m_mainPoint);
 }
 
+// Whether a point is in one of the boxes of the area. margin makes the boxes larger on all sides.
 // FUNCTION: 0059fd60 ?Contains@AreaOfOperation@gaia@@QAE_NABUVec3@@M@Z
 bool AreaOfOperation::Contains(const Vec3& position, float margin) { return BoxesContain(m_boxes, position, margin); }
 
+// Deletes all boxes of the area.
 // FUNCTION: 005a0480 ?Clear@AreaOfOperation@gaia@@QAEXXZ
 void AreaOfOperation::Clear()
 {
@@ -356,8 +359,10 @@ void AreaOfOperation::LinkAreas(Areas* lists)
 // INLINE: 0059e2a0 ?_Lrotate@?$_Tree@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 0059e2f0 ?_Rrotate@?$_Tree@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 0059e600 ??$_Uninit_copy@PAUEntry@AreaOfOperation@gaia@@PAU123@V?$HeapAllocator@UEntry@AreaOfOperation@gaia@@@@@std@@YAPAUEntry@AreaOfOperation@gaia@@PAU123@00AAV?$HeapAllocator@UEntry@AreaOfOperation@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// Gets memory for a list of 4-byte entries; used when such a list grows.
 // INLINE: 0059e6a0 ?allocate@?$HeapAllocator@PAUOrientedBox@@@@QAEPAPAUOrientedBox@@I@Z
 // INLINE: 0059e710 ??$_Unchecked_move_backward@PAPAUOrientedBox@@PAPAU1@@stdext@@YAPAPAUOrientedBox@@PAPAU1@00@Z
+// Gets memory for a list of 16-byte entries; used when such a list grows.
 // INLINE: 0059ea50 ?allocate@?$HeapAllocator@UEntry@AreaOfOperation@gaia@@@@QAEPAUEntry@AreaOfOperation@gaia@@I@Z
 // INLINE: 0059ec10 ??$_Uninit_fill_n@PAUEntry@AreaOfOperation@gaia@@IU123@V?$HeapAllocator@UEntry@AreaOfOperation@gaia@@@@@std@@YAXPAUEntry@AreaOfOperation@gaia@@IABU123@AAV?$HeapAllocator@UEntry@AreaOfOperation@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0059f850 ?_Buynode@?$_Tree@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VSharedWString@@PAVAreaOfOperation@gaia@@UIsTextLess@3@V?$GaiaAllocator@U?$pair@$$CBVSharedWString@@PAVAreaOfOperation@gaia@@@std@@@@$0A@@std@@@2@XZ

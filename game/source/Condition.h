@@ -19,6 +19,7 @@ public:
     virtual ~Condition();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Sets the condition back: it is met or not, as the mission file says for the start.
     // INLINE: 005ac1e0 ?Shutdown@Condition@gaia@@UAEXXZ
     virtual void Shutdown() { m_isMet = m_isMetAtStart; }
     // INLINE: 005ac1a0 ?GetName@Condition@gaia@@UAEPBVSharedWString@@XZ

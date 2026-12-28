@@ -57,6 +57,7 @@ long SetText(ComValue* value, const char* text, unsigned length)
 
 namespace IO
 {
+// Counts one more user of the object, as COM wants it, and returns their number.
 // FUNCTION: 004b5e40 ?AddRef@ClientUser@IO@@UAGKXZ
 unsigned long __stdcall ClientUser::AddRef()
 {

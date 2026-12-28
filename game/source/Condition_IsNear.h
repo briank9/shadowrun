@@ -68,6 +68,7 @@ private:
 // INLINE: 005ad360 ?capacity@?$vector@UPlace@Condition_IsNear@gaia@@V?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@@std@@QBEIXZ
 // INLINE: 005ad380 ??0?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@QAE@XZ
 // INLINE: 005ad440 ??$_Iter_random@PAUPlace@Condition_IsNear@gaia@@PAU123@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUPlace@Condition_IsNear@gaia@@0@Z
+// Nothing to do: a place needs no destructor.
 // INLINE: 005ad470 ?destroy@?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@QAEXPAUPlace@Condition_IsNear@gaia@@@Z
 // INLINE: 005adca0 ?_Buy@?$vector@UPlace@Condition_IsNear@gaia@@V?$HeapAllocator@UPlace@Condition_IsNear@gaia@@@@@std@@IAE_NI@Z
 // INLINE: 005add60 ??$_Copy_opt@PAUPlace@Condition_IsNear@gaia@@PAU123@Urandom_access_iterator_tag@std@@@std@@YAPAUPlace@Condition_IsNear@gaia@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z

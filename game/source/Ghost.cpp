@@ -44,6 +44,7 @@ void* Ghost::Create(HandlePool pool) { return new (pool) Ghost(s_class); }
 // FUNCTION: 00868e30 ?SaveNew@Ghost@sr@@SAXPAVStream@IO@@PBVComponentModel@Adept@@@Z
 void Ghost::SaveNew(IO::Stream* stream, const Adept::ComponentModel* model) { Magic::SaveNew(stream, model); }
 
+// Shows the casting for a character that another machine controls.
 // FUNCTION: 00868e50 ?StartCastFromNetwork@Ghost@sr@@UAEXXZ
 void Ghost::StartCastFromNetwork()
 {
@@ -134,6 +135,7 @@ void Ghost::Finish()
     Magic::Finish();
 }
 
+// Makes the character solid again and stops the magic with its effects.
 // FUNCTION: 008692d0 ?Stop@Ghost@sr@@UAEXXZ
 void Ghost::Stop()
 {

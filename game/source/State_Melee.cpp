@@ -26,6 +26,7 @@ void State_Melee::UnregisterClass()
 // FUNCTION: 00804390 ??_GState_Melee@sr@@UAEPAXI@Z
 State_Melee::~State_Melee() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00804290 ?Leave@State_Melee@sr@@UAEXXZ
 void State_Melee::Leave() { State::Leave(); }
 

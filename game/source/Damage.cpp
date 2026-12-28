@@ -43,6 +43,7 @@ namespace sr
 {
 NodeClassData* Damage::s_class;
 
+// The direction that points straight up.
 // INLINE: 0053d440 ?UpDirection@sr@@YAABUVec3@@XZ
 // INSTANTIATE: const Vec3& (*useUpDirection)() = sr::UpDirection;
 inline const Vec3& UpDirection()

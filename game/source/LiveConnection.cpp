@@ -275,6 +275,7 @@ void LiveConnection::SetPresence(const UserIdentifier& user, const unsigned& val
     SetContext(user, kPresence, value);
 }
 
+// Asks LIVE to tell about the connection and about accepted invitations, and looks whether the machine is connected already.
 // FUNCTION: 006394d0 ?Startup@LiveConnection@Netlib@@QAEXH@Z
 void LiveConnection::Startup(int unknownLimit)
 {
@@ -298,6 +299,7 @@ void LiveConnection::Startup(int unknownLimit)
     m_unknown450 = unknownLimit < 50 ? unknownLimit : 50;
 }
 
+// Wants no more news from LIVE, drops all requests and forgets what was to be shown about the users.
 // FUNCTION: 006395a0 ?Shutdown@LiveConnection@Netlib@@QAEXXZ
 void LiveConnection::Shutdown()
 {

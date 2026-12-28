@@ -101,6 +101,7 @@ public:
     DyconetMessengerMessage(AbstractMessageClass* messageClass) : MessengerMessage(messageClass) {}
     // INLINE: 0063ee80 ??0DyconetMessengerMessage@Netlib@@QAE@PAVAbstractMessageClass@1@ABU?$KeyPart@$07@1@@Z
     DyconetMessengerMessage(AbstractMessageClass* messageClass, const KeyPart<8>& session) : MessengerMessage(messageClass), m_session(session) {}
+    // Reads or writes the id of the session after the common part. Messages with more content call this first.
     // INLINE: 0063eee0 ?SerializePacket@DyconetMessengerMessage@Netlib@@UAEXAAVPacket@2@@Z
     virtual void SerializePacket(Packet& packet)
     {

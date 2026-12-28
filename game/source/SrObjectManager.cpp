@@ -13,7 +13,8 @@
 #include "GameLog.h"
 #include "NetLock.h"
 #include "NodePool.h"
-#include "SrGameConnection.h"
+#include "GameClient.h"
+#include "GameConnection.h"
 #include "SrWeapon.h"
 #include "World.h"
 
@@ -37,9 +38,11 @@ public:
 
 typedef std::list<WeaponUseMessage*, HeapAllocator<WeaponUseMessage*> > WeaponUses;
 
+// Clears the flag at +0x10c; without it Vf06 sends no changes to the other machines.
 // FUNCTION: 0071da20 ?Vf1C@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf1C() { m_unknown10C = false; }
 
+// Clears the flag at +0x10c; without it Vf06 sends no changes to the other machines.
 // FUNCTION: 0071da30 ?Vf1E@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf1E() { m_unknown10C = false; }
 
@@ -74,6 +77,7 @@ void ObjectManager::Vf25(int time, int unknown)
     GAME_LOG(0, "timetrack", ("--------------------------NotifyTimeReset : %d", time, unknown));
 }
 
+// Condemns all objects of a pool that are not meant to stay after a round.
 // FUNCTION: 0071e7a0 ?DeletePoolObjects@ObjectManager@sr@@QAEXH@Z
 void ObjectManager::DeletePoolObjects(int number)
 {
@@ -93,7 +97,7 @@ void ObjectManager::DeletePoolObjects(int number)
 void ObjectManager::Vf06()
 {
     if (!m_unknown10C || g_gameConnection.m_state != Netlib::DyconetConnection::kJoined ||
-        g_gameConnection.GetMatchData()->m_phase != PCNetwork::MatchData::kPlaying)
+        g_gameConnection.GetGameState().m_serverState.m_value != PCNetwork::ServerState::kRunning)
         return;
     WorldUpdateHistory* history;
     if (m_decidesTeams)
@@ -102,7 +106,7 @@ void ObjectManager::Vf06()
     }
     else
     {
-        history = g_serverClient->m_history;
+        history = g_gameConnection.m_localGameClient->m_history;
         if (!history)
             return;
     }
@@ -181,7 +185,7 @@ void ObjectManager::Vf24()
         entity->Vf16();
     }
 
-    Netlib::DyconetClient* own = g_ownClient;
+    Netlib::DyconetClient* own = g_gameConnection.m_hostGameClient;
     ObjectListBase::Iterator j(m_players);
     j.First();
     while (Adept::Player* player = (Adept::Player*)j.GetObject())
@@ -238,8 +242,8 @@ void ObjectManager::DeleteTrackedObjects()
 void ObjectManager::Vf1A()
 {
     Netlib::NetworkLockHolder lock;
-    if (g_network && g_gameConnection.m_state != Netlib::DyconetConnection::kDisconnected && g_serverClient &&
-        g_serverClient->CanTakePart())
+    if (g_network && g_gameConnection.m_state != Netlib::DyconetConnection::kDisconnected && g_gameConnection.m_localGameClient &&
+        g_gameConnection.m_localGameClient->IsRunning())
         UseWeapons();
 }
 
@@ -256,9 +260,11 @@ ObjectManager::~ObjectManager()
     delete m_history;
 }
 
+// Sets the flag at +0x7c. What it is for is not known.
 // FUNCTION: 00723f00 ?Vf07@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf07() { m_unknown7C = true; }
 
+// Clears the flag at +0x7c. What it is for is not known.
 // FUNCTION: 00723f10 ?Vf08@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf08() { m_unknown7C = false; }
 
@@ -271,6 +277,7 @@ void ObjectManager::Vf1F() {}
 // FUNCTION: 00723f40 ?Vf20@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf20() {}
 
+// Sets the flag at +0x170. Called when a game mode is activated; nothing in this file reads the flag.
 // FUNCTION: 00723f50 ?Vf04@ObjectManager@sr@@UAEXXZ
 void ObjectManager::Vf04() { m_unknown170 = true; }
 

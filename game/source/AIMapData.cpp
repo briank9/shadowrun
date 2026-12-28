@@ -63,12 +63,14 @@ void AIMap_Data::SetCellCode(const AIMap::Cell* cell, int code)
     FindGrid(cell)->SetCellCode(cell, code);
 }
 
+// Clears the marks of a cell in the grid that the cell belongs to.
 // FUNCTION: 00594690 ?ClearCellMarks@AIMap_Data@gaia@@QAEXPBUCell@AIMap@2@@Z
 void AIMap_Data::ClearCellMarks(const AIMap::Cell* cell)
 {
     FindGrid(cell)->ClearCellMarks(cell);
 }
 
+// Gives back one use of an area; equal areas are stored only once and count their users.
 // FUNCTION: 005946b0 ?ReleaseArea@AIMap_Data@gaia@@QAEXH@Z
 void AIMap_Data::ReleaseArea(int i) { m_areas[i].Release(); }
 
@@ -668,9 +670,12 @@ void AIMap_Data::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 // INLINE: 005943c0 ??0Entry@AICoverRating@gaia@@QAE@XZ
 // INLINE: 00594420 ?IsUsed@AICoverRating@gaia@@QBE_NXZ
 // INLINE: 005944d0 ?IsUsed@AIMapArea@gaia@@QBE_NXZ
+// Takes one from the number of users of the area.
 // INLINE: 005944e0 ?Release@AIMapArea@gaia@@QAEXXZ
 // INLINE: 005945e0 ??A?$GaiaArray@VAICoverRating@gaia@@@@QAEAAVAICoverRating@gaia@@H@Z
+// Changes the number of areas and keeps the old ones, as far as they fit.
 // INLINE: 00594e80 ?Resize@?$GaiaArray@VAIMapArea@gaia@@@@QAEXH@Z
+// Changes the number of cover ratings and keeps the old ones, as far as they fit.
 // INLINE: 00594f50 ?Resize@?$GaiaArray@VAICoverRating@gaia@@@@QAEXH@Z
 // INLINE: 00595100 ??3hkSimpleClosestContactCollector@@SAXPAX@Z
 // INLINE: 00595140 ??_GhkSimpleClosestContactCollector@@UAEPAXI@Z

@@ -25,6 +25,7 @@ class CustomAabbPhantom : public hkAabbPhantom
 public:
     // INLINE: 00882b40 ??0CustomAabbPhantom@@QAE@ABVhkAabb@@I@Z
     CustomAabbPhantom(const hkAabb& box, unsigned filterInfo) : hkAabbPhantom(box, filterInfo) {}
+    // Something has entered the area. Havok may tell so more than once, so what is in the list already is left out.
     // INLINE: 008831c0 ?AddCollidable@CustomAabbPhantom@@UAEXPAUhkCollidable@@@Z
     virtual void AddCollidable(hkCollidable* collidable)
     {
@@ -38,6 +39,7 @@ public:
         if (place < 0)
             hkAabbPhantom::AddCollidable(collidable);
     }
+    // Nothing of its own, only the function of the base class.
     // INLINE: 00882b60 ?RemoveCollidable@CustomAabbPhantom@@UAEXPAUhkCollidable@@@Z
     virtual void RemoveCollidable(hkCollidable* collidable) { hkAabbPhantom::RemoveCollidable(collidable); }
 };
@@ -51,6 +53,7 @@ public:
         : hkCachingShapePhantom(shape, transform, filterInfo)
     {
     }
+    // Something has come near the shape. What is in the list already is left out.
     // INLINE: 00883200 ?AddCollidable@CustomCachingShapePhantom@@UAEXPAUhkCollidable@@@Z
     virtual void AddCollidable(hkCollidable* collidable)
     {
@@ -59,6 +62,7 @@ public:
                 return;
         hkCachingShapePhantom::AddCollidable(collidable);
     }
+    // Nothing of its own, only the function of the base class.
     // INLINE: 00882bb0 ?RemoveCollidable@CustomCachingShapePhantom@@UAEXPAUhkCollidable@@@Z
     virtual void RemoveCollidable(hkCollidable* collidable) { hkCachingShapePhantom::RemoveCollidable(collidable); }
 };

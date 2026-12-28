@@ -50,6 +50,7 @@ public:
 
     void Remove();                                                     // 0x005f4ae0  the name is a guess
 
+    // Marks the character as blocked for its AI; see MoverAI::SetBlocked.
     // INLINE: 005bd9a0 ?Block@AIEntity@gaia@@QAEXXZ
     void Block() { m_isBlocked = true; }
     // INLINE: 005bd9b0 ?SetUnknown188@AIEntity@gaia@@QAEXM@Z

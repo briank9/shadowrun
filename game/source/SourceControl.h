@@ -211,6 +211,7 @@ public:
     bool HasErrors() const { return m_errors.GetSize() > 0; }
     // INLINE: 0048b240 ?HasWarnings@ClientUser@IO@@QBE_NXZ
     bool HasWarnings() const { return m_warnings.GetSize() > 0; }
+    // Forgets the answers of the last command.
     // INLINE: 0048d3b0 ?Clear@ClientUser@IO@@QAEXXZ
     void Clear()
     {

@@ -79,6 +79,7 @@ void SimpleMesh::RemoveFromMap()
     sector->RemoveMesh(this);
 }
 
+// Moves the mesh: it leaves the map and comes back into it at the new place.
 // FUNCTION: 008ea2d0 ?MoveTo@SimpleMesh@sr@@UAEXABUMatrix4x3@@H@Z
 void SimpleMesh::MoveTo(const Matrix4x3& place, int kind)
 {

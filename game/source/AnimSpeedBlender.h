@@ -81,8 +81,10 @@ public:
                                FasaAnim::RedirectionEntries* bodyEntries, FasaAnim::RedirectionEntries* partEntries);
     virtual void SetSpeed(float speed);
     virtual int Update(float deltaTime, float* speed);
+    // Marks the blender: its animations shall not get very slow.
     // INLINE: 004ab4e0 ?Vf1A@AnimSpeedBlender@Anim@@UAEXXZ
     virtual void Vf1A() { m_isNeverSlow = true; }
+    // Marks the speed as fixed.
     // INLINE: 004ab4f0 ?Vf1B@AnimSpeedBlender@Anim@@UAEXXZ
     virtual void Vf1B() { m_isSpeedFixed = true; }
     virtual bool GetTransition(TransitionFrames& frames);

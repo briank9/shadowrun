@@ -12,11 +12,15 @@
 #include "Application.h"
 #include "ErrorList.h"
 #include "GaiaMission.h"
+#include "GameClient.h"
+#include "GameConnection.h"
 #include "GameLog.h"
 #include "LocalUser.h"
 #include "NetLock.h"
 #include "ObjectModel.h"
 #include "OrderFormSrEvent.h"
+#include "PCNetworkManager.h"
+#include "PlayerProfiles.h"
 #include "SrOrderFormWeapon.h"
 #include "SpawnPlaces.h"
 #include "SrAI.h"
@@ -30,11 +34,9 @@
 #include "Dialogue.h"
 #include "SrEncounterCalls.h"
 #include "SrHudCalls.h"
-#include "SrMatchConnection.h"
 #include "SrMission.h"
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
-#include "SrPlayerSettings.h"
 #include "SrProfileListCalls.h"
 #include "SrSitAware.h"
 #include "SrWeapon.h"
@@ -67,6 +69,7 @@ void srGameType::UnregisterClass()
     s_class = 0;
 }
 
+// Sets the number at +0x2cc; numbers above 4 are ignored. What it is for is not known.
 // FUNCTION: 007505b0 ?Vf71@srGameType@sr@@UAEXH@Z
 void srGameType::Vf71(int unknown)
 {
@@ -79,7 +82,7 @@ void srGameType::Vf71(int unknown)
 void srGameType::SendExtraLives(int lives, TeamId team)
 {
     if (g_gameConnection.IsJoined())
-        g_gameConnection.SetUnknown68B0D0(lives, team);
+        g_gameConnection.SetExtraLives(lives, team);
 }
 
 // Passes two arguments on to a function of the game session (0x193e520) while it is in a match (state 7).
@@ -87,21 +90,26 @@ void srGameType::SendExtraLives(int lives, TeamId team)
 void srGameType::SendRoundEnd(int reason, TeamId winner)
 {
     if (g_gameConnection.IsJoined())
-        g_gameConnection.SetUnknown68B100(reason, winner);
+        g_gameConnection.SetWinner(reason, winner);
 }
 
+// Sets the number at +0x2c0. While it is above 0, the team at +0x2c4 may come back to life.
 // FUNCTION: 00750610 ?Vf6E@srGameType@sr@@UAEXH@Z
 void srGameType::Vf6E(int unknown) { m_unknown2C0 = unknown; }
 
+// Sets the team at +0x2c4: the one that may come back to life.
 // FUNCTION: 00750620 ?Vf6F@srGameType@sr@@UAEXH@Z
 void srGameType::Vf6F(int unknown) { m_unknown2C4.m_value = unknown; }
 
+// Sets the team at +0x2c8: the one that has won the round.
 // FUNCTION: 00750630 ?Vf70@srGameType@sr@@UAEXH@Z
 void srGameType::Vf70(int unknown) { m_unknown2C8.m_value = unknown; }
 
+// Only calls the function of the base class.
 // FUNCTION: 00750650 ?Vf27@srGameType@sr@@UAEXXZ
 void srGameType::Vf27() { gaia::gaiaGameType::Vf27(); }
 
+// Runs while the scores are shown: shows them again when the statistics screen is no longer on top.
 // FUNCTION: 00750660 ?StepScores@srGameType@sr@@UAEXXZ
 void srGameType::StepScores()
 {
@@ -126,6 +134,7 @@ void srGameType::StepEnd()
     }
 }
 
+// Begins the time between two rounds and takes back the longer time for buying.
 // FUNCTION: 007506d0 ?EnterReset@srGameType@sr@@UAEXXZ
 void srGameType::EnterReset()
 {
@@ -187,7 +196,7 @@ void srGameType::SetState(Adept::GameState state, bool unknown)
 {
     Netlib::NetworkLockHolder lock;
     if (g_gameConnection.IsJoined())
-        g_gameConnection.SetState(state, (float)GetTime(), unknown, m_round);
+        g_gameConnection.SetPhase(state, (float)GetTime(), unknown, m_round);
 }
 
 // Ends the running round with a given winning team.
@@ -210,6 +219,7 @@ unsigned srGameType::GetObjectiveMoney(const srPlayer* player)
         + player->m_defenderTimeMoney + player->m_flagScoreMoney + player->m_attackerTimeMoney + player->m_lastDefenderMoney;
 }
 
+// The money that the player got for all kinds of kills and for his part in them.
 // FUNCTION: 007508f0 ?GetKillMoney@srGameType@sr@@UAEHPBVsrPlayer@2@@Z
 int srGameType::GetKillMoney(const srPlayer* player)
 {
@@ -217,24 +227,29 @@ int srGameType::GetKillMoney(const srPlayer* player)
         + player->m_lifeKillMoney + player->m_killMoney + player->m_killingBlowMoney;
 }
 
+// The money that the player got for bringing others back to life and for healing with trees.
 // FUNCTION: 00750930 ?GetHelpMoney@srGameType@sr@@UAEHPBVsrPlayer@2@@Z
 int srGameType::GetHelpMoney(const srPlayer* player)
 {
     return player->m_resurrectCascadeMoney + player->m_treeHealMoney + player->m_resurrectMoney;
 }
 
+// The money noted for hurting or killing his own people, all three kinds together.
 // FUNCTION: 00750950 ?GetFriendlyFireMoney@srGameType@sr@@UAEHPBVsrPlayer@2@@Z
 int srGameType::GetFriendlyFireMoney(const srPlayer* player)
 {
     return player->m_friendlyKillMoney + player->m_friendlyThresholdMoney + player->m_friendlyFireMoney;
 }
 
+// What the player got as a present, with the sign turned round.
 // FUNCTION: 00750970 ?GetReceivedMoney@srGameType@sr@@UAEHPBVsrPlayer@2@@Z
 int srGameType::GetReceivedMoney(const srPlayer* player) { return -player->m_receivedMoney; }
 
+// What the player gave away, with the sign turned round.
 // FUNCTION: 00750980 ?GetGivenMoney@srGameType@sr@@UAEHPBVsrPlayer@2@@Z
 int srGameType::GetGivenMoney(const srPlayer* player) { return -player->m_givenMoney; }
 
+// The time of the match that all machines share.
 // FUNCTION: 00750990 ?GetTime@srGameType@sr@@UAENXZ
 double srGameType::GetTime() { return m_networkTime; }
 
@@ -256,9 +271,9 @@ void srGameType::Reset(bool isMaster)
         }
         if (g_gameConnection.IsJoined())
         {
-            NewGameId id;
+            PCNetwork::NewMatchId id;
             id.Make();
-            g_gameConnection.SetGameId(id);
+            g_gameConnection.SetMatchId(id);
         }
     }
     m_hasBots = false;
@@ -280,7 +295,7 @@ void srGameType::Reset(bool isMaster)
 void srGameType::LeaveMatch()
 {
     Netlib::NetworkLockHolder lock;
-    if (g_gameConnection.IsJoined() && g_unknown193F672)
+    if (g_gameConnection.IsJoined() && g_gameConnection.m_isInRound)
     {
         Adept::GameId id = GetGameId();
         GAME_LOG(1, "game:status", ("GAMEID#%0I64x%0I64x client going to post game cleanup when still inround ", id.m_unknown00, id.m_unknown08))
@@ -364,6 +379,7 @@ void srGameType::ResumeAI()
     }
 }
 
+// Updates the mission and, while a round is played, the object that watches the situation of the teams.
 // FUNCTION: 00752030 ?UpdateMission@srGameType@sr@@UAEXXZ
 void srGameType::UpdateMission()
 {
@@ -402,6 +418,7 @@ bool srGameType::CanBuy(Adept::Player* player)
     return true;
 }
 
+// As in the base class, but never while the statistics are shown.
 // FUNCTION: 00752110 ?CanRespawnInState@srGameType@sr@@UAE_N_N@Z
 bool srGameType::CanRespawnInState(bool unknown)
 {
@@ -410,6 +427,7 @@ bool srGameType::CanRespawnInState(bool unknown)
     return gaia::gaiaGameType::CanRespawnInState(unknown);
 }
 
+// False while the statistics are shown, otherwise the answer of the base class.
 // FUNCTION: 00752130 ?Vf6D@srGameType@sr@@UAE_NXZ
 bool srGameType::Vf6D()
 {
@@ -418,6 +436,7 @@ bool srGameType::Vf6D()
     return gaia::gaiaGameType::Vf6D();
 }
 
+// False while the statistics are shown, otherwise the answer of the base class.
 // FUNCTION: 00752150 ?Vf2B@srGameType@sr@@UAE_NXZ
 bool srGameType::Vf2B()
 {
@@ -426,6 +445,7 @@ bool srGameType::Vf2B()
     return gaia::gaiaGameType::Vf2B();
 }
 
+// Sends all bots that are not extra ones into their encounters.
 // FUNCTION: 00752170 ?RequestSetupBots@srGameType@sr@@UAEXXZ
 void srGameType::RequestSetupBots()
 {
@@ -459,8 +479,8 @@ void srGameType::EnterState(Adept::GameState state)
     gaia::gaiaGameType::EnterState(state);
     if (g_gameConnection.IsJoined())
     {
-        PCNetwork::GameClient* server = g_serverClient;
-        server->SendState(m_state);
+        PCNetwork::GameClient* client = g_gameConnection.m_localGameClient;
+        client->RequestRoundPhase((PCNetwork::RoundPhase::Value)m_state);
     }
 }
 
@@ -472,11 +492,12 @@ void srGameType::EnterRunning()
     if (m_isMaster)
     {
         m_shallBalance = true;
-        if (g_gameConnection.IsFirstKind())
+        if (g_gameConnection.IsPublic())
             m_unknown148 = 1;
     }
 }
 
+// At the end of the time for buying: hides the scores when they are shown.
 // FUNCTION: 00752300 ?LeaveBuyTime@srGameType@sr@@UAEXXZ
 void srGameType::LeaveBuyTime()
 {
@@ -549,6 +570,7 @@ void srGameType::PickSpawnPoint(const TeamId& team, int unused, Vec3& position, 
     gaia::gaiaGameType::PickSpawnPoint(team, unused, position, angles, unused2);
 }
 
+// Adds to the number at +0x478 of the player, which is sent with his statistics. What it counts is not known.
 // FUNCTION: 00752710 ?Vf1F@srGameType@sr@@UAEXPAVPlayer@Adept@@H@Z
 void srGameType::Vf1F(Adept::Player* player, int amount)
 {
@@ -556,6 +578,7 @@ void srGameType::Vf1F(Adept::Player* player, int amount)
         ((srPlayer*)player)->m_unknown478 += amount;
 }
 
+// Adds to the number at +0x47c of the player, which is sent with his statistics. What it counts is not known.
 // FUNCTION: 00752730 ?Vf20@srGameType@sr@@UAEXPAVPlayer@Adept@@H@Z
 void srGameType::Vf20(Adept::Player* player, int amount)
 {
@@ -607,6 +630,7 @@ void srGameType::MarkForRespawn(Adept::Player* player)
         ((srPlayer*)player)->m_unknown239 = false;
 }
 
+// What the mode says about a race. 0: there is no race with this number.
 // FUNCTION: 007528a0 ?GetRaceDataAt@srGameType@sr@@QAEPAVsrGameTypeRaceData@2@H@Z
 srGameTypeRaceData* srGameType::GetRaceDataAt(int i)
 {
@@ -633,9 +657,9 @@ void srGameType::EnterEnd()
     m_unknown250 = false;
     ResetCountdowns();
     SetStatisticsPage(m_unknownE1);
-    PCNetwork::Network* network = (PCNetwork::Network*)g_network;
-    network->Unknown67C1A0();
-    network->SetUnknown138(180000);
+    PCNetwork::PCNetworkManager* network = (PCNetwork::PCNetworkManager*)g_network;
+    network->PauseUpload();
+    network->SetUploadLimit(180000);
     GetApplication()->StartNewLog();
     for (int i = 0; i < GetNumTeams(); i++)
     {
@@ -653,7 +677,7 @@ void srGameType::StepReset()
     if (g_gameConnection.IsJoined())
     {
         m_isMaster = g_gameConnection.IsAuthority();
-        if (g_gameConnection.Unknown688A60() && (m_isTeamStateKnown || !g_gameConnection.m_state || g_gameConnection.m_kind.m_value != 1))
+        if (g_gameConnection.RebalanceTeams() && (m_isTeamStateKnown || !g_gameConnection.m_state || g_gameConnection.m_kind.m_value != 1))
             GoToNextState();
     }
 }
@@ -800,9 +824,11 @@ void srGameType::CallForAllPlayers(int unknown)
     }
 }
 
+// Adds to the points from which the handicap of a player is worked out.
 // FUNCTION: 007530e0 ?AddHandicap@srGameType@sr@@QAEXPAVsrPlayer@2@HH@Z
 void srGameType::AddHandicap(srPlayer* player, int amount, int unused) { player->m_unknown244 += amount; }
 
+// The same for a player who is given by his identifier.
 // FUNCTION: 00753100 ?AddHandicap@srGameType@sr@@QAEXABVPlayerIdentifier@Adept@@HH@Z
 void srGameType::AddHandicap(const Adept::PlayerIdentifier& player, int amount, int unused)
 {
@@ -810,6 +836,7 @@ void srGameType::AddHandicap(const Adept::PlayerIdentifier& player, int amount, 
     found->m_unknown244 += amount;
 }
 
+// The same for all players of a team.
 // FUNCTION: 00753120 ?AddTeamHandicap@srGameType@sr@@QAEXPAVTeam@Adept@@HH@Z
 void srGameType::AddTeamHandicap(Adept::Team* team, int amount, int unused)
 {
@@ -823,6 +850,7 @@ void srGameType::AddTeamHandicap(Adept::Team* team, int amount, int unused)
     }
 }
 
+// Sets the points of the handicap and the lives of a player to 0.
 // FUNCTION: 00753160 ?ResetHandicap@srGameType@sr@@QAEXPAVsrPlayer@2@@Z
 void srGameType::ResetHandicap(srPlayer* player)
 {
@@ -830,6 +858,7 @@ void srGameType::ResetHandicap(srPlayer* player)
     player->m_numLives = 0;
 }
 
+// The same for a player who is given by his identifier.
 // FUNCTION: 00753180 ?ResetHandicap@srGameType@sr@@QAEXABVPlayerIdentifier@Adept@@@Z
 void srGameType::ResetHandicap(const Adept::PlayerIdentifier& player)
 {
@@ -855,6 +884,7 @@ void srGameType::ResetTeamHandicap(Adept::Team* team)
     }
 }
 
+// The points of the player divided by the first divisor of the mode; 0 when that is not set.
 // FUNCTION: 007532f0 ?GetHandicap@srGameType@sr@@QAEHPBVsrPlayer@2@@Z
 int srGameType::GetHandicap(const srPlayer* player)
 {
@@ -888,6 +918,7 @@ int srGameType::GetHandicapBonus(srPlayer* player)
     return bonus;
 }
 
+// The points of the player divided by the second divisor of the mode; 0 when that is not set.
 // FUNCTION: 007533a0 ?GetSecondHandicap@srGameType@sr@@QAEHPBVsrPlayer@2@@Z
 int srGameType::GetSecondHandicap(const srPlayer* player)
 {
@@ -1108,6 +1139,7 @@ srGameTypeRaceData* srGameType::FindRaceData(ResourceId look)
     return 0;
 }
 
+// The extra money for the race with this look; 0 when the mode does not know the race.
 // FUNCTION: 00755200 ?GetRaceMoney@srGameType@sr@@QAEHABUResourceId@@@Z
 int srGameType::GetRaceMoney(const ResourceId& look)
 {
@@ -1124,8 +1156,8 @@ Adept::GameId srGameType::GetGameId()
     Netlib::NetworkLockHolder lock;
     if (!g_gameConnection.IsJoined())
         return Adept::GameId();
-    PCNetwork::MatchData* data = g_gameConnection.GetMatchData();
-    return data->GetGameId();
+    PCNetwork::GameState* state = &g_gameConnection.GetGameState();
+    return state->GetGameId();
 }
 
 // -1 when the shop does not sell it.
@@ -1280,6 +1312,7 @@ void srGameType::PlayTimedSounds()
     }
 }
 
+// Makes all sounds that are played at a certain time ready for the next round.
 // FUNCTION: 007569d0 ?ResetTimedSounds@srGameType@sr@@QAEXXZ
 void srGameType::ResetTimedSounds()
 {
@@ -1291,12 +1324,14 @@ void srGameType::ResetTimedSounds()
     }
 }
 
+// The money of a player who is given by his identifier.
 // FUNCTION: 00756a00 ?GetPlayerMoney@srGameType@sr@@UAEIABVPlayerIdentifier@Adept@@@Z
 unsigned srGameType::GetPlayerMoney(const Adept::PlayerIdentifier& player)
 {
     return ((srPlayer*)g_entityManager->FindPlayer(&player))->m_money.Get();
 }
 
+// Gives an amount to each player of a team who is still there.
 // FUNCTION: 00756a50 ?GiveTeamMoney@srGameType@sr@@QAEXPAVTeam@Adept@@HHH@Z
 void srGameType::GiveTeamMoney(Adept::Team* team, int amount, int reason, int count)
 {
@@ -1341,9 +1376,11 @@ PCNetwork::RaceIdentifier srGameType::FindRaceByNumber(int race)
     return PCNetwork::RaceIdentifier();
 }
 
+// The entry at +0x78 of the race with this look. The race must exist.
 // FUNCTION: 007577b0 ?GetRaceUnknown78@srGameType@sr@@QAE?AUResourceId@@U3@@Z
 ResourceId srGameType::GetRaceUnknown78(ResourceId look) { return FindRaceData(look)->m_unknown78; }
 
+// What the mode says about the race of a character; its model decides.
 // FUNCTION: 007577e0 ?GetRaceData@srGameType@sr@@QAEPAVsrGameTypeRaceData@2@PAVEntity@Adept@@@Z
 srGameTypeRaceData* srGameType::GetRaceData(Adept::Entity* character)
 {
@@ -1668,24 +1705,31 @@ bool srGameType::IsCarrier(const Biped* character) { return false; }
 // FUNCTION: 0075a2f0 ?UseExtraLife@srGameType@sr@@UAEXPAVPlayer@Adept@@@Z
 void srGameType::UseExtraLife(Adept::Player* player) {}
 
+// The file of the shop.
 // FUNCTION: 0075a300 ?Vf3B@srGameType@sr@@UAEABUResourceId@@XZ
 const ResourceId& srGameType::Vf3B() { return m_shopFile; }
 
+// Returns the number at +0x2a0, whose use is not known.
 // FUNCTION: 0075a310 ?Vf2E@srGameType@sr@@UAEMXZ
 float srGameType::Vf2E() { return m_unknown2A0; }
 
+// Returns the number at +0x2a4, whose use is not known.
 // FUNCTION: 0075a320 ?Vf2F@srGameType@sr@@UAEHXZ
 int srGameType::Vf2F() { return m_unknown2A4; }
 
+// Returns the number at +0x2a8, whose use is not known.
 // FUNCTION: 0075a330 ?Vf30@srGameType@sr@@UAEMXZ
 float srGameType::Vf30() { return m_unknown2A8; }
 
+// Returns the number at +0x2ac, whose use is not known.
 // FUNCTION: 0075a340 ?Vf31@srGameType@sr@@UAEMXZ
 float srGameType::Vf31() { return m_unknown2AC; }
 
+// Returns the flag at +0x2b0, whose use is not known.
 // FUNCTION: 0075a350 ?Vf94@srGameType@sr@@UAE_NXZ
 bool srGameType::Vf94() { return m_unknown2B0; }
 
+// Returns the number at +0x2b4 in the states 3 and 4 of the mode, otherwise the one at +0x2b8.
 // FUNCTION: 0075a360 ?Vf95@srGameType@sr@@UAEMXZ
 float srGameType::Vf95()
 {
@@ -1797,6 +1841,7 @@ int srGameType::CountAlive(const TeamId& team)
     return 0;
 }
 
+// Counts the persons in a team who are still there.
 // FUNCTION: 0075b0b0 ?CountHumans@srGameType@sr@@QAEHPAVTeam@Adept@@@Z
 int srGameType::CountHumans(Adept::Team* team)
 {
@@ -1863,6 +1908,7 @@ int srGameType::CountPlayers(const TeamId& team)
     return 0;
 }
 
+// Counts the bots in a team.
 // FUNCTION: 0075b240 ?CountBots@srGameType@sr@@QAEHPAVTeam@Adept@@@Z
 int srGameType::CountBots(Adept::Team* team)
 {
@@ -2069,12 +2115,12 @@ void srGameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         if (m_unknown299)
         {
             for (int i = 0; i < 2; i++)
-                g_gameConnection.RequestBotCount(i, 0);
+                g_gameConnection.RequestNumBots(i, 0);
         }
         else
         {
             for (int i = 0; i < 2; i++)
-                g_gameConnection.RequestBotCount(i, 1);
+                g_gameConnection.RequestNumBots(i, 1);
         }
         for (int i = 0; i < 2; i++)
             g_gameConnection.RequestBotRace(i, 0);
@@ -2109,10 +2155,10 @@ void srGameType::ResetHandicaps()
     int numTeams = GetNumTeams();
     for (int i = 0; i < numTeams; i++)
         ResetTeamHandicap(GetTeam(i));
-    if (g_gameConnection.IsJoined() && g_gameConnection.IsSecondKind() && !Netlib::UserManager::s_instance->GetSelectedUser().IsNobody())
+    if (g_gameConnection.IsJoined() && g_gameConnection.IsPrivate() && !Netlib::UserManager::s_instance->GetSelectedUser().IsNobody())
     {
         Netlib::LocalUserIndex user = Netlib::UserManager::s_instance->GetSelectedUser();
-        if (Netlib::LocalUser::s_users[user.GetValue()] && !g_playerProfiles.GetProfile(user)->m_unknown104)
+        if (Netlib::LocalUser::s_users[user.GetValue()] && !g_playerProfiles.GetProfile(user)->HasHandicap())
             return;
     }
     Adept::Team* leader = GetLeadingTeam();

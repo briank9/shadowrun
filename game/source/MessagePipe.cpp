@@ -20,6 +20,7 @@ MessagePipe::MessagePipe()
 // FUNCTION: 0066a540 ??1MessagePipe@Netlib@@QAE@XZ
 MessagePipe::~MessagePipe() {}
 
+// Opens the pipe for a machine. Start gets its queues ready.
 // FUNCTION: 0066a5b0 ?Open@MessagePipe@Netlib@@QAEXPAVDyconetClient@2@@Z
 void MessagePipe::Open(DyconetClient* client)
 {
@@ -27,6 +28,7 @@ void MessagePipe::Open(DyconetClient* client)
     m_isOpen = true;
 }
 
+// Closes the pipe and forgets the machine. Stop has to end the queues before.
 // FUNCTION: 0066a5d0 ?Close@MessagePipe@Netlib@@QAEXXZ
 void MessagePipe::Close()
 {
@@ -34,6 +36,7 @@ void MessagePipe::Close()
     m_isOpen = false;
 }
 
+// Starts the queues for the pieces of the messages that go out and that come in.
 // FUNCTION: 0066a5e0 ?Start@MessagePipe@Netlib@@QAEXXZ
 void MessagePipe::Start()
 {
@@ -41,6 +44,7 @@ void MessagePipe::Start()
     m_inbound.Start();
 }
 
+// Stops both queues, unless they have stopped already.
 // FUNCTION: 0066a600 ?Stop@MessagePipe@Netlib@@QAEXXZ
 void MessagePipe::Stop()
 {
@@ -167,6 +171,7 @@ void MessagePipe::ReadPacket(PacketTime packetNumber, Packet* packet)
     }
 }
 
+// Builds the text that stands for this pipe in the log: the kind of its trunk and the name of the machine.
 // FUNCTION: 0066ae40 ?BuildText@MessagePipe@Netlib@@UAEXXZ
 void MessagePipe::BuildText()
 {

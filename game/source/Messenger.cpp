@@ -13,6 +13,7 @@ namespace Netlib
 extern PortNumber    g_defaultPort;                                    // 0x010f55f8
 extern MessageNumber g_messengerMessage;                               // 0x010f5604  the first byte of a packet for the messenger
 
+// Runs when the ports are closed: no more messages can be sent.
 // FUNCTION: 0065f4b0 ?Clear@Messenger@Netlib@@QAEXXZ
 void Messenger::Clear()
 {
@@ -27,6 +28,7 @@ Packet::Packet(bool hasDataSize) : Bitstream(kSize, kCapacity, 0), m_voiceSize(0
     m_number = 0;
 }
 
+// Sets the two sockets: one for messages to a single machine, one for those to all machines in the local network.
 // FUNCTION: 0065f670 ?Init@Messenger@Netlib@@QAEXPAVSprocket@2@0@Z
 void Messenger::Init(Sprocket* directed, Sprocket* broadcast)
 {
@@ -109,6 +111,7 @@ bool Messenger::Broadcast(MessengerMessage& message)
     return isSent;
 }
 
+// Sends a message in a packet of its own to one address. Whether it arrives, nobody checks. False when it was not sent.
 // FUNCTION: 0065fc30 ?Send@Messenger@Netlib@@QAE_NAAVMessengerMessage@2@ABVPortAddress@2@@Z
 bool Messenger::Send(MessengerMessage& message, const PortAddress& address)
 {

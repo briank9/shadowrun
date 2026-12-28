@@ -314,6 +314,7 @@ void CustomMemory::NotImplemented07(int, int)
         __debugbreak();
 }
 
+// Gives the manager a block of memory that it did not get by itself, and that it must not free either.
 // FUNCTION: 0060a5e0 ?AddBlock@CustomMemory@@UAEXPAXHH@Z
 void CustomMemory::AddBlock(void* block, int size, int tag)
 {
@@ -435,6 +436,7 @@ void Convert(hkQuaternion& out, const Quaternion& in)
     out.m_vector.w = in.w;
 }
 
+// Turns a box of Havok into one of the game.
 // FUNCTION: 0060a040 ?Convert@@YAXAAUBox@@ABVhkAabb@@@Z
 void Convert(Box& out, const hkAabb& in)
 {

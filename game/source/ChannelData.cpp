@@ -234,4 +234,5 @@ void ChannelData::Assign(const ChannelData& other)
 }
 
 // INLINE: 004712c0 ??0Quaternion@@QAE@MMMM@Z
+// The rotation that turns nothing.
 // INLINE: 00471310 ?NoRotation@Transform@@SAABUQuaternion@@XZ

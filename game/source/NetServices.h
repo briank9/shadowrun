@@ -223,6 +223,7 @@ public:
     // INLINE: 00662170 ??0BandwidthHistory@Netlib@@QAE@XZ
     BandwidthHistory() : m_isEnabled(false), m_isChanged(false) {}
     void Update();                                                     // 0x006622e0
+    // Forgets all results, to be saved as an empty list. Does nothing before the data has been read.
     // INLINE: 00661ac0 ?Clear@BandwidthHistory@Netlib@@QAEXXZ
     void Clear()
     {
@@ -274,6 +275,7 @@ public:
     // INLINE: 00662910 ??0HostingHistory@Netlib@@QAE@XZ
     HostingHistory() : m_isEnabled(false), m_user(LocalUserIndex::kNobody), m_isChanged(false), m_isHosting(false) {}
     void Update();                                                     // 0x00662c00
+    // Forgets all sessions, to be saved as an empty list. Does nothing before the file has been read.
     // INLINE: 006624d0 ?Clear@HostingHistory@Netlib@@QAEXXZ
     void Clear()
     {

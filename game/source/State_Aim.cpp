@@ -27,6 +27,7 @@ void State_Aim::UnregisterClass()
 // FUNCTION: 008025e0 ??_GState_Aim@sr@@UAEPAXI@Z
 State_Aim::~State_Aim() {}
 
+// Leaves the state, but only when it is active.
 // FUNCTION: 00802480 ?Leave@State_Aim@sr@@UAEXXZ
 void State_Aim::Leave()
 {

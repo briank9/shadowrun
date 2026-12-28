@@ -12,6 +12,7 @@
 // INLINE: 00492030 ?SetCount@?$ArrayList@VSharedString@@@@QAEXH@Z
 // INLINE: 004921d0 ??1?$ArrayList@VSharedString@@@@QAE@XZ
 // INLINE: 004922c0 ??0?$ArrayList@VSharedString@@@@QAE@XZ
+// Adds a name at the end of the list.
 // INLINE: 004922d0 ?Add@?$ArrayList@VSharedString@@@@QAEHABVSharedString@@@Z
 
 class FolderListing

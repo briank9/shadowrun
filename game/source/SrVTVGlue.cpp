@@ -48,9 +48,11 @@ void VTVGlue::Vf33(int unknown1, int unknown2) {}
 // FUNCTION: 007f9530 ?CastRay@VTVGlue@sr@@UAEXABUhkCollidable@@AAUhkShapeRayCastInput@@ABURay@@AAVhkRayHitCollector@@@Z
 void VTVGlue::CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector) {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 007f9540 ?AddToWorld@VTVGlue@sr@@UAEXPAVWorld@Havok@@PAVCollidable@4@@Z
 void VTVGlue::AddToWorld(Havok::World* world, Havok::Collidable* object) { Havok::CharacterPhantomGlue::AddToWorld(world, object); }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 007f9550 ?RemoveFromWorld@VTVGlue@sr@@UAEXPAVWorld@Havok@@PAVCollidable@4@@Z
 void VTVGlue::RemoveFromWorld(Havok::World* world, Havok::Collidable* object)
 {
@@ -63,9 +65,11 @@ void VTVGlue::SetTransform(const Matrix4x3& transform, const Vec3& velocity, con
     Havok::CharacterPhantomGlue::SetTransform(transform, velocity, spin, keepBody);
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 007f9580 ?OnContactPointAdded@VTVGlue@sr@@UAEXABUhkRootCdPoint@@@Z
 void VTVGlue::OnContactPointAdded(const hkRootCdPoint& point) { Havok::CharacterPhantomGlue::OnContactPointAdded(point); }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 007f9590 ?ProcessConstraints@VTVGlue@sr@@UAEXABV?$hkArray@UhkRootCdPoint@@@@AAUhkSimplexSolverInput@@@Z
 void VTVGlue::ProcessConstraints(const hkArray<hkRootCdPoint>& points, hkSimplexSolverInput& input)
 {

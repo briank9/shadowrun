@@ -5,9 +5,11 @@
 
 namespace Netlib
 {
+// The smaller one of two numbers.
 // INLINE: 0063e900 ?Min@Netlib@@YAABIABI0@Z
 // INSTANTIATE: const unsigned& (*g_useMin)(const unsigned&, const unsigned&) = &Netlib::Min;
 inline const unsigned& Min(const unsigned& a, const unsigned& b) { return a < b ? a : b; }
+// The larger one of two numbers.
 // INLINE: 0063e920 ?Max@Netlib@@YAABIABI0@Z
 // INSTANTIATE: const unsigned& (*g_useMax)(const unsigned&, const unsigned&) = &Netlib::Max;
 inline const unsigned& Max(const unsigned& a, const unsigned& b) { return a > b ? a : b; }

@@ -53,6 +53,7 @@ inline const Netlib::LocalUserIndex& PlayerAchievements::GetUserIndex() const
     return *(const Netlib::LocalUserIndex*)&m_player->GetNumber();
 }
 
+// The achievements up to the last one of the training stay as they are. Does nothing when keeps is true.
 // FUNCTION: 00976690 ?Restore@PlayerAchievements@sr@@AAEX_N@Z
 void PlayerAchievements::Restore(bool keeps)
 {

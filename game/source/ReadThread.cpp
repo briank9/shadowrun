@@ -43,6 +43,7 @@ ReadCommand::~ReadCommand() { InterlockedDecrement(&s_numCommands); }
 // FUNCTION: 004bca80 ?Begin@ReadCommand@IO@@UAEHXZ
 int ReadCommand::Begin() { return m_state.ChangeStep(ReadState::kChosen, ReadState::kReading); }
 
+// The thread that reads calls this when the data is there.
 // FUNCTION: 004bcad0 ?Finish@ReadCommand@IO@@UAEHXZ
 int ReadCommand::Finish() { return m_state.ChangeStep(ReadState::kReading, ReadState::kRead); }
 
@@ -53,6 +54,7 @@ int ReadCommand::IsFollowedBy(const ReadCommand* other) const
     return m_file == other->m_file && m_place + m_size == other->m_place && m_data + m_size == other->m_data;
 }
 
+// Adds to the number of users, or takes away from it, and returns the new one. Several threads may do so at once.
 // FUNCTION: 004bcb60 ?AddUsers@ReadState@IO@@QCEHH@Z
 int ReadState::AddUsers(int count) volatile
 {

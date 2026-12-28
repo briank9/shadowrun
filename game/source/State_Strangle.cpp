@@ -29,6 +29,7 @@ void State_Strangle::UnregisterClass()
 // FUNCTION: 0083cb30 ??_GState_Strangle@sr@@UAEPAXI@Z
 State_Strangle::~State_Strangle() {}
 
+// Enters the state; the magic has not been cast yet.
 // FUNCTION: 0083cab0 ?Enter@State_Strangle@sr@@UAEXXZ
 void State_Strangle::Enter()
 {

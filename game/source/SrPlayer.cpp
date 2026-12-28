@@ -8,7 +8,9 @@
 #include "AdeptGameType.h"
 #include "AdeptMission.h"
 #include "ErrorList.h"
+#include "GameClient.h"
 #include "GameClock.h"
+#include "GameConnection.h"
 #include "GameLog.h"
 #include "FloatRange.h"
 #include "ElementalCamera.h"
@@ -29,7 +31,6 @@
 #include "SrGameType.h"
 #include "SrObjectManager.h"
 #include "SrGameTypeSP.h"
-#include "SrMatchConnection.h"
 #include "SrMission.h"
 #include "SrOrderFormWeapon.h"
 #include "SrSeenCharacter.h"
@@ -77,6 +78,7 @@ void srPlayer::UnregisterClass()
     s_class = 0;
 }
 
+// Marks the player as removed and lets go of the object; the last one who lets go deletes it.
 // FUNCTION: 0077bc40 ?SetAbandonedByNetwork@srPlayer@sr@@QAEXXZ
 void srPlayer::SetAbandonedByNetwork()
 {
@@ -158,6 +160,7 @@ int srPlayer::FindUsedItemSlot()
     return m_quickSlots[1][2].m_item == -1 ? 3 : 2;
 }
 
+// The place (0 to 2) of an item among the three quick slots of this life. Also 2 when it is in none of them.
 // FUNCTION: 0077be40 ?FindQuickSlotOfKind@srPlayer@sr@@QAEHH@Z
 int srPlayer::FindQuickSlotOfKind(int kind)
 {
@@ -168,6 +171,7 @@ int srPlayer::FindQuickSlotOfKind(int kind)
     return (m_quickSlots[1][2].m_item != kind) + 2;
 }
 
+// Whether neither tech, magic nor an item is in this quick slot.
 // FUNCTION: 0077be80 ?IsQuickSlotFree@srPlayer@sr@@QAE_NH@Z
 bool srPlayer::IsQuickSlotFree(int slot)
 {
@@ -208,9 +212,11 @@ void srPlayer::SendQuickSlot(int slot, int tech, int magic, int item)
     GetObjectManager()->SendQuickSlot(this, slot, tech, magic, item);
 }
 
+// Counts one more thing that the player has bought.
 // FUNCTION: 0077bf90 ?CountPurchase@srPlayer@sr@@QAEXXZ
 void srPlayer::CountPurchase() { ++m_numPurchases; }
 
+// Takes back one bought thing from the count.
 // FUNCTION: 0077bfa0 ?UncountPurchase@srPlayer@sr@@QAEXXZ
 void srPlayer::UncountPurchase() { --m_numPurchases; }
 
@@ -271,6 +277,7 @@ void srPlayer::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // FUNCTION: 0077cb30 ?Save@srPlayer@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srPlayer::Save(IO::Stream* stream, ErrorList* errors) { Adept::Player::Save(stream, errors); }
 
+// The flag of the base class at +0x104, but always false for a player who has left. The achievements only count while it is true.
 // FUNCTION: 0077cb40 ?Vf13@srPlayer@sr@@UAE_NXZ
 bool srPlayer::Vf13()
 {
@@ -316,6 +323,7 @@ void srPlayer::SetPose(const Vec3& position, const Angles& angles, int unknown)
         character->MoveTo(transform, false);
 }
 
+// Notes a weapon and its ammunition for one of the four places, for this life or for the next.
 // FUNCTION: 0077cd10 ?SetSavedWeapon@srPlayer@sr@@UAEXABUResourceId@@HHE_N@Z
 void srPlayer::SetSavedWeapon(const ResourceId& weapon, int clip, int reserve, unsigned char slot, bool isForNextLife)
 {
@@ -327,6 +335,7 @@ void srPlayer::SetSavedWeapon(const ResourceId& weapon, int clip, int reserve, u
     m_reserves[slot][index] = reserve;
 }
 
+// When isChosen is set: raises the flag at +0x1e0 and clears the resource number at +0x1d8. What they are for is not known.
 // FUNCTION: 0077cd70 ?ChooseSpawnPlace@srPlayer@sr@@QAEXH@Z
 void srPlayer::ChooseSpawnPlace(int isChosen)
 {
@@ -430,6 +439,7 @@ void srPlayer::RequestRemoveMagic()
     }
 }
 
+// Whether the player owns this tech in this life.
 // FUNCTION: 0077d040 ?HasTech@srPlayer@sr@@QAEEH@Z
 unsigned char srPlayer::HasTech(int tech) { return m_hasTech[1][tech - kFirstTech]; }
 
@@ -798,7 +808,7 @@ void srPlayer::UpdateCharacterControl()
     if (character && character->IsControlledHere() && character->IsLoose())
     {
         Netlib::NetworkLockHolder lock;
-        if (g_gameConnection.IsJoined() && g_serverClient->IsUnknownB28())
+        if (g_gameConnection.IsJoined() && g_gameConnection.m_localGameClient->IsRunning())
             g_physicsWorld->MoveToMainCell(character);
     }
 }
@@ -1474,9 +1484,11 @@ void srPlayer::MarkSeen(const Biped* character)
     }
 }
 
+// Forgets how long the artifact was carried.
 // FUNCTION: 00782710 ?ClearArtifactTimes@srPlayer@sr@@QAEXXZ
 void srPlayer::ClearArtifactTimes() { m_artifactTimes.clear(); }
 
+// Forgets the noted damage.
 // FUNCTION: 00782720 ?ClearDamage@srPlayer@sr@@QAEXXZ
 void srPlayer::ClearDamage() { m_damage.clear(); }
 
@@ -1526,6 +1538,7 @@ void srPlayer::SetQuickSlot(int slot, int tech, int magic, int item)
     SetQuickSlotItem(slot, item);
 }
 
+// Adds up the noted times with the artifact.
 // FUNCTION: 007839d0 ?GetArtifactTime@srPlayer@sr@@QAENXZ
 double srPlayer::GetArtifactTime()
 {
@@ -1535,6 +1548,7 @@ double srPlayer::GetArtifactTime()
     return time;
 }
 
+// Adds up the noted damage.
 // FUNCTION: 00783a10 ?GetDamage@srPlayer@sr@@QAEMXZ
 float srPlayer::GetDamage()
 {
@@ -1603,6 +1617,7 @@ bool srPlayer::Vf36()
     return m_unknown208;
 }
 
+// Clears the flag at +0x208, which is set when the player gets a character and also runs out by itself.
 // FUNCTION: 00784320 ?Vf37@srPlayer@sr@@UAEXXZ
 void srPlayer::Vf37() { m_unknown208 = false; }
 
@@ -1636,6 +1651,7 @@ void srPlayer::Vf4C() {}
 // FUNCTION: 007843c0 ?OnEssenceMissing@srPlayer@sr@@UAEXH@Z
 void srPlayer::OnEssenceMissing(int cost) {}
 
+// The weapon noted for one of the four places, for this life or for the next.
 // FUNCTION: 007843d0 ?GetSavedWeapon@srPlayer@sr@@UAE?AUResourceId@@EE@Z
 ResourceId srPlayer::GetSavedWeapon(unsigned char slot, unsigned char isForNextLife)
 {
@@ -1725,7 +1741,9 @@ void srPlayer::OnCharacterAdded(const Biped* character)
 // INLINE: 00781580 ?allocate@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@I@Z
 // INLINE: 007815d0 ?_Incsize@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@IAEXI@Z
 // INLINE: 00781670 ?allocate@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@@@QAEPAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@I@Z
+// Copies a share of a player, a time, into the memory of a list.
 // INLINE: 00781700 ?construct@?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@QAEXPAU?$Share@N@srPlayer@sr@@ABU234@@Z
+// Copies a share of a player into the memory of a list.
 // INLINE: 00781750 ?construct@?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@QAEXPAU?$Share@M@srPlayer@sr@@ABU234@@Z
 // INLINE: 007818e0 ??$_Uninit_copy@PAPAUSeenCharacter@sr@@PAPAU12@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@YAPAPAUSeenCharacter@sr@@PAPAU12@00AAV?$HeapAllocator@PAUSeenCharacter@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 007829d0 ?_Buynode@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@IAEPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@XZ

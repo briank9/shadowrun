@@ -59,6 +59,7 @@ void Entity::Vf1D() { m_flags |= kIsSwitchedOn | kIsWaiting; }
 // FUNCTION: 00529440 ?Vf31@Entity@Adept@@UAEXHHHH@Z
 void Entity::Vf31(int unknown1, int unknown2, int unknown3, int unknown4) {}
 
+// Runs when the object is no longer hidden or its parts are loaded: tells its parent, if there is one, by UpdateWaiting.
 // FUNCTION: 00529450 ?Vf39@Entity@Adept@@UAEXXZ
 void Entity::Vf39()
 {
@@ -243,6 +244,7 @@ __forceinline float GetDistance(const Vec3& a, Vec3 b)
     return sqrtf((float)sum);
 }
 
+// The distance between the positions of the two objects.
 // FUNCTION: 0052a320 ?DistanceTo@Entity@Adept@@UAEMPAV12@@Z
 float Entity::DistanceTo(Entity* entity)
 {
@@ -261,6 +263,7 @@ float Entity::DistanceSquaredTo(Entity* entity, bool isFlat)
     return between.LengthSquared();
 }
 
+// Whether the object is hidden.
 // FUNCTION: 0052a620 ?Vf3A@Entity@Adept@@UAE_NXZ
 bool Entity::Vf3A()
 {
@@ -269,6 +272,7 @@ bool Entity::Vf3A()
     return false;
 }
 
+// Notes which AI belongs to the object.
 // FUNCTION: 0052a630 ?Vf3D@Entity@Adept@@UAEXPAVAIInterface@2@@Z
 void Entity::Vf3D(AIInterface* object) { m_ai = object; }
 
@@ -804,18 +808,23 @@ const Vec3& Entity::GetVelocity() { return GetNoVelocity(); }
 // FUNCTION: 0052bed0 ?GetSpin@Entity@Adept@@UAEABUVec3@@XZ
 const Vec3& Entity::GetSpin() { return GetNoVelocity(); }
 
+// Always the zero vector; objects that move have their own version.
 // FUNCTION: 0052bee0 ?Vf44@Entity@Adept@@UAE?AUVec3@@XZ
 Vec3 Entity::Vf44() { return GetNoVelocity(); }
 
+// Always the zero vector; objects that move have their own version.
 // FUNCTION: 0052bf00 ?Vf45@Entity@Adept@@UAEABUVec3@@XZ
 const Vec3& Entity::Vf45() { return GetNoVelocity(); }
 
+// Always the zero vector; objects that move have their own version.
 // FUNCTION: 0052bf10 ?Vf46@Entity@Adept@@UAEABUVec3@@XZ
 const Vec3& Entity::Vf46() { return GetNoVelocity(); }
 
+// Always the zero vector; objects that move have their own version.
 // FUNCTION: 0052bf20 ?Vf47@Entity@Adept@@UAEABUVec3@@XZ
 const Vec3& Entity::Vf47() { return GetNoVelocity(); }
 
+// Returns where a part of the object is in the world; without a part, the place of the main one.
 // FUNCTION: 0052bf30 ?Vf49@Entity@Adept@@UAEABUMatrix4x3@@PAVElement@Elemental@@@Z
 const Matrix4x3& Entity::Vf49(Elemental::Element* element)
 {

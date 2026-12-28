@@ -437,6 +437,7 @@ void Biped::SetCrouching(bool isCrouching)
     }
 }
 
+// Counts the time down, but keeps it at 0.3 as long as the animation has more than 0.3 of the say over the body.
 // FUNCTION: 007b2e40 ?UpdateFallTime@Biped@sr@@QAEXM@Z
 void Biped::UpdateFallTime(float time)
 {

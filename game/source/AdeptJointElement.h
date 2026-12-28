@@ -78,6 +78,7 @@ public:
     const ResourceId& GetFile() const { return m_file; }
     const ResourceId& GetRigId() const { return m_rigId; }
     void SetUnknown208(bool value) { m_unknown208 = value; }
+    // Clears a flag whose meaning is not known; Ghost calls it when it stops.
     // INLINE: 00868d60 ?ClearUnknown270@RootJointElement@Adept@@QAEXXZ
     void ClearUnknown270() { m_unknown270 = false; }
 
