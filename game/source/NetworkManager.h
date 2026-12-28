@@ -14,6 +14,9 @@
 
 namespace Netlib
 {
+class Conduit;
+class DyconetClient;
+class TrunkPortAddress;
 
 // Not certain: what kind of computer this is. It is always 1 here and goes to the others with the data of a session.
 struct PlatformKind
@@ -38,10 +41,17 @@ public:
     bool PopPacket(Packet*& packet);                                   // 0x00663980
     // INLINE: 00630e20 ?IsOpen@Sprocket@Netlib@@QBE_NXZ
     bool IsOpen() const { return m_isOpen; }
+    // INLINE: 0065f490 ?IsBroadcast@Sprocket@Netlib@@QBE_NXZ
+    bool IsBroadcast() const { return m_isBroadcast; }
+    // Both keep the packet when they can send it. Send deletes it in any case.
+    bool Broadcast(Packet* packet);                                    // 0x00664e20
+    bool Send(Packet* packet, bool unknown);                           // 0x00663da0
 
 private:
     int  m_unknown0000[0xa864 / 4];                                    // +0x0000
     bool m_isOpen;                                                     // +0xa864
+    bool m_unknownA865[2];                                             // +0xa865
+    bool m_isBroadcast;                                                // +0xa867
     int  m_unknownA868[2];                                             // +0xa868
 };
 
@@ -68,6 +78,9 @@ public:
     void SendPackets();                                                // 0x00667280
     static void ReadPacket(Packet* packet);                            // 0x00667610
     void SetConnection(DyconetConnection* connection);                 // 0x00667200
+    // 0 when all 18 conduits are used.
+    Conduit* OpenConduit(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
+        void* firstDataPipe, void* secondDataPipe);                    // 0x00667040
     void Close();                                                      // 0x00667220
 
 private:

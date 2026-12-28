@@ -32,6 +32,12 @@ public:
         const Nonce* value = &other;
         return m_value == value->m_value;
     }
+    // INLINE: 00659080 ??9DyconetConnectionIdentifier@Netlib@@QBE_NABV01@@Z
+    bool operator!=(const DyconetConnectionIdentifier& other) const
+    {
+        const Nonce* value = &other;
+        return m_value != value->m_value;
+    }
     void Randomize()
     {
         Nonce::Randomize();
@@ -86,6 +92,9 @@ public:
         return m_value == value->m_value;
     }
 };
+
+// INLINE: 006590b0 ??0DyconetConnectionIndex@Netlib@@QAE@ABV01@@Z
+// INSTANTIATE: Netlib::DyconetConnectionIndex CopyIndex(const Netlib::DyconetConnectionIndex& index) { return index; }
 
 // The address of a machine as an IP address and a port.
 class PortAddress : public Moniker

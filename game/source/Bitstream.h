@@ -126,6 +126,7 @@ public:
     }
     // INLINE: 0062fce0 ??0UserIdentifier@Netlib@@QAE@_N@Z
     explicit UserIdentifier(bool random) : Nonce(random) {}
+    explicit UserIdentifier(const Nonce& value) { m_value = value.m_value; }
     virtual void BuildText();                                          // 0x00402f00
 
     // Without the text.
@@ -153,10 +154,27 @@ public:
 class UserIndex : public bintOf<unsigned long, unsigned long, 5>, public Moniker
 {
 public:
+    UserIndex() {}
+    // INLINE: 00659860 ??0UserIndex@Netlib@@QAE@K@Z
+    explicit UserIndex(unsigned long value) : bintOf<unsigned long, unsigned long, 5>(value) {}
+    // INLINE: 00659880 ??EUserIndex@Netlib@@QAE?AV01@XZ
+    UserIndex operator++()
+    {
+        bintOf<unsigned long, unsigned long, 5>::operator++();
+        m_text[0] = 0;
+        return *this;
+    }
     bool operator==(const UserIndex& other) const
     {
         const bintOf<unsigned long, unsigned long, 5>* value = &other;
         return m_value == value->m_value;
+    }
+    // Without the text.
+    void operator=(const UserIndex& other)
+    {
+        const bintOf<unsigned long, unsigned long, 5>* value = &other;
+        bintOf<unsigned long, unsigned long, 5>::operator=(*value);
+        m_text[0] = 0;
     }
     virtual void BuildText();                                          // 0x004d4070
 };
@@ -183,6 +201,8 @@ public:
         m_isUnset = true;
         memset(m_data, 0, kNumBytes);
     }
+    // INLINE: 00660d60 ??8?$ByteBlock@$07@Netlib@@QBE_NABV01@@Z
+    bool operator==(const ByteBlock& other) const { return sizeof(m_data) == sizeof(other.m_data) && memcmp(m_data, other.m_data, kNumBytes) == 0; }
 
     bool          m_isUnset;                                           // +0x00
     unsigned char m_data[kNumBytes];                                   // +0x01
@@ -190,17 +210,21 @@ public:
 
 // Kinds that take 2 or 3 bits. What they hold is a guess from the messages in which they stand.
 enum UnknownKind {};
-enum NatKind {};
+struct LocalUserIndex;
+struct UserName;
+struct UserTransactionKind;
 enum JoinKind {};
 enum AdvertisedKind {};
 
 // How strictly the router of a machine shuts others out, as the machines tell each other. LiveConnection has a type of its own for it.
 struct ClientNatType
 {
-    enum Value { kNone = 3 };
+    enum Value { kOpen, kModerate, kStrict, kNone };
 
     // INLINE: 0063e5e0 ??0ClientNatType@Netlib@@QAE@XZ
     ClientNatType() : m_value(kNone) {}
+    ClientNatType(Value value) : m_value(value) {}
+    const char* GetText() const;                                       // in LiveConnection.h, with the texts of NatType
     // INLINE: 0063e5f0 ??8ClientNatType@Netlib@@QBE_NABU01@@Z
     bool operator==(const ClientNatType& other) const { return m_value == other.m_value; }
 
@@ -460,10 +484,10 @@ public:
     // INSTANTIATE: template void Netlib::Bitstream::Read(Netlib::MessageNumber&);
     // INSTANTIATE: template void Netlib::Bitstream::Peek(Netlib::MessageNumber&);
 
-    // INLINE: 0062f770 ?Write@Bitstream@Netlib@@QAEXABW4NatKind@2@@Z
-    __declspec(noinline) void Write(const NatKind& kind) { WriteBits(*(const unsigned long*)&kind, 3); }
-    // INLINE: 0062f780 ?Read@Bitstream@Netlib@@QAEXAAW4NatKind@2@@Z
-    __declspec(noinline) void Read(NatKind& kind) { ReadBits(*(unsigned long*)&kind, 3); }
+    // INLINE: 0062f770 ?Write@Bitstream@Netlib@@QAEXABULocalUserIndex@2@@Z
+    __declspec(noinline) void Write(const LocalUserIndex& index) { WriteBits(*(const unsigned long*)&index, 3); }
+    // INLINE: 0062f780 ?Read@Bitstream@Netlib@@QAEXAAULocalUserIndex@2@@Z
+    __declspec(noinline) void Read(LocalUserIndex& index) { ReadBits(*(unsigned long*)&index, 3); }
     // INLINE: 0062fa00 ?Write@Bitstream@Netlib@@QAEXABW4UnknownKind@2@@Z
     void Write(const UnknownKind& kind) { WriteBits(*(const unsigned long*)&kind, 2); }
     // INLINE: 0062fa10 ?Read@Bitstream@Netlib@@QAEXAAW4UnknownKind@2@@Z
@@ -547,6 +571,12 @@ public:
     void Read(ClientTransactionKind& kind);                            // 0x00659320
     void Write(const ConnectionTransactionKind& kind);                 // 0x006592f0
     void Read(ConnectionTransactionKind& kind);                        // 0x00659300
+    void Write(const UserTransactionKind& kind);                       // 0x0065e210
+    void Read(UserTransactionKind& kind);                              // 0x0065e220
+    void Write(const UserName& name);                                  // 0x0065e320
+    void Read(UserName& name);                                         // 0x0065e350
+    void WriteArray(const wchar_t* text, int size);                    // 0x0065e240
+    void ReadArray(wchar_t* text, int size);                           // 0x0065e270
     void Write(const BandwidthTestState& state);                       // 0x0065edd0
     void Read(BandwidthTestState& state);                              // 0x0065ede0
 
@@ -573,7 +603,7 @@ public:
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z
     template <int kNumBytes>
-    void WriteBlock(const ByteBlock<kNumBytes>& block) { WriteBytes(block.m_data, kNumBytes); }
+    __declspec(noinline) void WriteBlock(const ByteBlock<kNumBytes>& block) { WriteBytes(block.m_data, kNumBytes); }
     // INLINE: 0062fc20 ??$ReadBlock@$07@Bitstream@Netlib@@QAEXAAV?$ByteBlock@$07@1@@Z
     template <int kNumBytes>
     void ReadBlock(ByteBlock<kNumBytes>& block)

@@ -288,6 +288,8 @@ public:
     // INLINE: 0063c790 ?GetLocalClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@XZ
     DyconetClient* GetLocalClient() const { return m_localClient; }
     NetTime GetLocalTime() const;                                      // in DyconetConnectionInline.h
+    // INLINE: 006591d0 ?RequestVoiceUpdate@DyconetConnection@Netlib@@QAEXXZ
+    void RequestVoiceUpdate() { m_needsVoiceUpdate = true; }
     // INLINE: 0063c7c0 ?IsBandwidthUnlimited@DyconetConnection@Netlib@@QBEHXZ
     int IsBandwidthUnlimited() const { return m_bandwidthMode == kBandwidthUnlimited; }
     // INLINE: 0063c7d0 ?IsBandwidthDynamic@DyconetConnection@Netlib@@QBEHXZ
@@ -381,6 +383,12 @@ public:
     bool AuthorizeTransaction(const DyconetConnectionTransaction& transaction) const;
     bool AuthorizeTransaction(const DyconetClientTransaction& transaction) const;
     bool AuthorizeTransaction(const UserTransaction& transaction) const;
+
+    // After a change was made. All four are empty.
+    void OnTransaction(const InitializeDyconetHiveTransaction& transaction); // 0x0063d220
+    void OnTransaction(const DyconetConnectionTransaction& transaction); // 0x0063d400
+    void OnTransaction(const DyconetClientTransaction& transaction);   // 0x0063d410
+    void OnTransaction(const UserTransaction& transaction);            // 0x0063d230
 
     void HandleJoinRequest(DyconetJoinRequestMessage& message);        // 0x0064a9e0
     void HandleJoinResponse(DyconetJoinResponseMessage& message);      // 0x0064e270

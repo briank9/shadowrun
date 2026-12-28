@@ -113,6 +113,16 @@ void DyconetConnection::SetHasLastPlayer(bool hasLastPlayer)
         m_session->SetHasLastPlayer(hasLastPlayer);
 }
 
+// FUNCTION: 0063d220 ?OnTransaction@DyconetConnection@Netlib@@QAEXABVInitializeDyconetHiveTransaction@2@@Z
+void DyconetConnection::OnTransaction(const InitializeDyconetHiveTransaction&)
+{
+}
+
+// FUNCTION: 0063d230 ?OnTransaction@DyconetConnection@Netlib@@QAEXABVUserTransaction@2@@Z
+void DyconetConnection::OnTransaction(const UserTransaction&)
+{
+}
+
 // FUNCTION: 0063d240 ?OnClientAdded@DyconetConnection@Netlib@@UAEXPAVDyconetClient@2@@Z
 void DyconetConnection::OnClientAdded(DyconetClient* client)
 {
@@ -123,6 +133,16 @@ void DyconetConnection::OnClientAdded(DyconetClient* client)
 void DyconetConnection::OnClientRemoved(DyconetClient* client)
 {
     NETLIB_LOG(1, "dyconet:status", (source, "%s: removed member %s", m_name.GetText(), client->GetText()))
+}
+
+// FUNCTION: 0063d400 ?OnTransaction@DyconetConnection@Netlib@@QAEXABVDyconetConnectionTransaction@2@@Z
+void DyconetConnection::OnTransaction(const DyconetConnectionTransaction&)
+{
+}
+
+// FUNCTION: 0063d410 ?OnTransaction@DyconetConnection@Netlib@@QAEXABVDyconetClientTransaction@2@@Z
+void DyconetConnection::OnTransaction(const DyconetClientTransaction&)
+{
 }
 
 // FUNCTION: 0063d460 ?Vf10@DyconetConnection@Netlib@@UAEXXZ

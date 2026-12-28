@@ -59,6 +59,8 @@ public:
     void Clear();
     Iterator Find(const Key& key);
     Iterator Insert(const Key& key, const Value& value);
+    bool Contains(const Key& key);
+    void Remove(const Key& key);
     // Makes an empty value when the key is not there yet.
     Value& operator[](const Key& key);
 

@@ -32,6 +32,8 @@ public:
     }
     // Only right when the sum is less than 49 days.
     void Add(const NetTime& other) { *(unsigned long*)&m_value += (unsigned long)other.m_value; }
+    // For a date.
+    void FormatDate(char* text, unsigned size) const;                  // 0x0066a3f0
     void SetNow() { m_value = timeGetTime(); }
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }

@@ -15,6 +15,8 @@ public:
 
     // INLINE: 00642d60 ??0StartReplicationRequestMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
     StartReplicationRequestMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
+    // INLINE: 006598c0 ??0StartReplicationRequestMessage@Netlib@@QAE@PAVMessagePipe@1@@Z
+    StartReplicationRequestMessage(MessagePipe* pipe) : PipeMessage(Class::Get(), pipe) {}
     // INLINE: 00642d80 ?Serialize@StartReplicationRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream) { PipeMessage::Serialize(stream); }
     virtual void Handle();                                             // 0x006587b0
@@ -34,6 +36,8 @@ public:
 
     // INLINE: 00643050 ??0StartReplicationResponseMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
     StartReplicationResponseMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
+    // INLINE: 006598f0 ??0StartReplicationResponseMessage@Netlib@@QAE@PAVMessagePipe@1@ABV?$bintOf@_K_K$0CA@@1@@Z
+    StartReplicationResponseMessage(MessagePipe* pipe, const TransactionNumber& number) : PipeMessage(Class::Get(), pipe), m_number(number) {}
     // INLINE: 00646180 ?Serialize@StartReplicationResponseMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -49,6 +53,9 @@ public:
     // INLINE: 006430a0 ??3StartReplicationResponseMessage@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryReplicationMessage); }
 
+    // INLINE: 00659130 ?GetNumber@StartReplicationResponseMessage@Netlib@@QBEABV?$bintOf@_K_K$0CA@@2@XZ
+    const TransactionNumber& GetNumber() const { return m_number; }
+
     TransactionNumber m_number;                                        // +0x10  a guess: the first change that will come
 };
 
@@ -59,11 +66,14 @@ public:
 
     // INLINE: 006431d0 ??0StopReplicationRequestMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
     StopReplicationRequestMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
+    // INLINE: 00659930 ??0StopReplicationRequestMessage@Netlib@@QAE@_NPAVMessagePipe@1@@Z
+    StopReplicationRequestMessage(bool isMigrationInProgress, MessagePipe* pipe)
+        : PipeMessage(Class::Get(), pipe), m_isMigrationInProgress(isMigrationInProgress) {}
     // INLINE: 006432a0 ?Serialize@StopReplicationRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
         PipeMessage::Serialize(stream);
-        stream.Transfer(m_unknown10);
+        stream.Transfer(m_isMigrationInProgress);
     }
     virtual void Handle();                                             // 0x006587d0
     // INLINE: 00643310 ?Release@StopReplicationRequestMessage@Netlib@@UAEXXZ
@@ -74,7 +84,10 @@ public:
     // INLINE: 006432f0 ??3StopReplicationRequestMessage@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryReplicationMessage); }
 
-    bool m_unknown10;                                                  // +0x10
+    // INLINE: 00659140 ?IsMigrationInProgress@StopReplicationRequestMessage@Netlib@@QBE_NXZ
+    bool IsMigrationInProgress() const { return m_isMigrationInProgress; }
+
+    bool m_isMigrationInProgress;                                      // +0x10
 };
 
 class StopReplicationResponseMessage : public PipeMessage
@@ -84,6 +97,8 @@ public:
 
     // INLINE: 00643430 ??0StopReplicationResponseMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
     StopReplicationResponseMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
+    // INLINE: 00659960 ??0StopReplicationResponseMessage@Netlib@@QAE@PAVMessagePipe@1@@Z
+    StopReplicationResponseMessage(MessagePipe* pipe) : PipeMessage(Class::Get(), pipe) {}
     // INLINE: 00643450 ?Serialize@StopReplicationResponseMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream) { PipeMessage::Serialize(stream); }
     virtual void Handle();                                             // 0x006587e0
@@ -96,6 +111,14 @@ public:
     static void operator delete(void* block) { Free(block, kMemoryReplicationMessage); }
 };
 
+// INLINE: 00658780 ?Begin@?$List@PAVTransaction@Netlib@@@Netlib@@QAE?AVIterator@12@XZ
+// INLINE: 006587f0 ??0Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAE@PAUElement@12@@Z
+// INLINE: 006588a0 ??DIterator@?$List@PAVTransaction@Netlib@@@Netlib@@QBEAAPAVTransaction@2@XZ
+// INLINE: 006588d0 ?MoveNext@Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAEXXZ
+// INLINE: 006588e0 ??9Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QBE_NABV012@@Z
+// INLINE: 00658b60 ??EIterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAE?AV012@XZ
+// INSTANTIATE: template Netlib::List<Netlib::Transaction*>::Iterator Netlib::List<Netlib::Transaction*>::Begin(); template class Netlib::List<Netlib::Transaction*>::Iterator;
+
 // Changes, one after the other.
 class ReplicationMessage : public PipeMessage
 {
@@ -103,7 +126,9 @@ public:
     typedef PipeMessageClass<ReplicationMessage> Class;
 
     // INLINE: 0064de50 ??0ReplicationMessage@Netlib@@QAE@PAVAbstractMessageClass@1@PAVMessagePipe@1@@Z
-    ReplicationMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe), m_unknown10(true) {}
+    ReplicationMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe), m_isIncremental(true) {}
+    // INLINE: 0065bc20 ??0ReplicationMessage@Netlib@@QAE@PAVMessagePipe@1@_N@Z
+    ReplicationMessage(MessagePipe* pipe, bool isIncremental) : PipeMessage(Class::Get(), pipe), m_isIncremental(isIncremental) {}
     virtual void Serialize(Bitstream& stream);                         // 0x00658f00
     virtual void Handle();                                             // 0x006587a0
     // INLINE: 00652af0 ?Release@ReplicationMessage@Netlib@@UAEXXZ
@@ -116,8 +141,18 @@ public:
     // INLINE: 006437d0 ??3ReplicationMessage@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryReplicationMessage); }
 
-    bool               m_unknown10;                                    // +0x10
-    TransactionNumber  m_firstNumber;                                  // +0x18  a guess
+    // INLINE: 00659150 ?GetTransactions@ReplicationMessage@Netlib@@QAEAAV?$List@PAVTransaction@Netlib@@@2@XZ
+    List<Transaction*>& GetTransactions() { return m_transactions; }
+    // INLINE: 00659160 ?IsIncremental@ReplicationMessage@Netlib@@QBE_NXZ
+    bool IsIncremental() const { return m_isIncremental; }
+    // INLINE: 00659170 ?GetNextNumber@ReplicationMessage@Netlib@@QBEABV?$bintOf@_K_K$0CA@@2@XZ
+    const TransactionNumber& GetNextNumber() const { return m_nextNumber; }
+
+    // INLINE: 00659990 ?SetNextNumber@ReplicationMessage@Netlib@@QAEXABV?$bintOf@_K_K$0CA@@2@@Z
+    void SetNextNumber(const TransactionNumber& number) { m_nextNumber = number; }
+
+    bool               m_isIncremental;                                // +0x10  not everything, only the last changes
+    TransactionNumber  m_nextNumber;                                   // +0x18  what the receiver has with these changes
     List<Transaction*> m_transactions;                                 // +0x20
 };
 }

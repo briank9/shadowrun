@@ -81,7 +81,7 @@
 | `source/ClassTable.cpp` | 3, and 38 inline ones (table of all classes by group and number) | all match |
 | `source/ClassData.cpp` | 8 (class `ClassData`, what the game knows about a class) | all match |
 | `source/ObjectSystem.cpp` | 7 (start and stop of the object system, names of the class groups) | all match |
-| `source/NodeReference.cpp` | 4 (class `NodeReference`) | all match |
+| `source/NodeReference.cpp` | 3 (class `NodeReference`) | all match |
 | `source/Cachable.cpp` | 14, and 57 inline ones (class `Cachable`, objects from files that are shared) | all match; left out: 0x0049c630 |
 | `source/Clock.cpp` | 9 (classes `Generic::Clock` and `Generic::FrameClock`) | all match |
 | `source/LoaderThread.cpp` | 7 (classes `IO::LoaderThread` and `IO::LoaderRequestQueue`) | all match |
@@ -103,6 +103,15 @@
 | `source/MinionModel.cpp` | 9 (sr: the magic that summons a minion) | all match; left out: the empty 0x007e36f0. |
 | `source/ElementalCamera.cpp`, `ElementalCameraState.cpp`, `ElementalCanvas.cpp`, `ElementalRoot.cpp` | 69 (cameras, their settings, the picture of a camera in a render target, the uppermost element) | all match; left out: 0x00540ac0, 0x00542480, 0x0053e3a0, 0x0053f4b0, 0x00541320 |
 | `source/ElementalChunkyPrimitive.cpp`, `ElementalTextPrimitive.cpp` | 33 (shapes made of pieces, texts with the signs of buttons) | all match; left out: 0x00574800, 0x00568af0 |
+| `source/Emitter.cpp` | 8 (PixelStorm: base class of what makes particles; makes them and hands them to the physics) | all match; left out: the empty 0x006dfec0 |
+| `source/Singleton.cpp` | 13 (PixelStorm: one particle) | all match; left out: the empty 0x006dc250 |
+| `source/Trail.cpp` | 13 (PixelStorm: particles along the way of the effect) | all match; left out: the empty 0x006db290 |
+| `source/Beam.cpp` | 11 (PixelStorm: particles between the effect and its target) | all match; left out: the empty 0x006dad40 |
+| `source/EmitterCube.cpp` | 13 (PixelStorm: particles that start in a box) | all match; left out: the empty 0x006dc690 |
+| `source/Fountain.cpp` | 12 (PixelStorm: particles that start in an ellipsoid) | all match; left out: the empty 0x006de230 and 0x006de760 (`StartParticle`, close) |
+| `source/DebrisEmitter.cpp` | 8 (PixelStorm: pieces that start at the points of a list) | all match; left out: the empty 0x006dd570 and 0x006dd8d0 (`StartParticle`, close) |
+| `source/Explosion.cpp` | 12 (PixelStorm: particles that start in a ball) | all match; left out: the empty 0x006df110 and 0x006df570 (`StartParticle`, close) |
+| `source/HighCapacityEmitter.cpp` | 6 (PixelStorm: base class of the emitters for many simple particles) | all match; left out: the empty 0x006e5f10 |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -133,6 +142,16 @@
 | `source/BandwidthTester.cpp` | 13 (tests how much each machine can send; 8 small functions left out, listed in the notes) | all match |
 | `source/PCInput.cpp` | 66 (controllers, keyboard and mouse of the PC version) | all match |
 | `source/KeyNames.cpp` | 7 (names of the keys in the language of the keyboard) | all match |
+| `source/Hive.cpp` | 20 (sends the changes of the common state to all machines) | all match |
+| `source/DyconetHiveState.cpp` | 45 (the common state of a session: machines, players, common values) | all match |
+| `source/DyconetClient.cpp` | 23 (one machine of a session; left out: 0x0065c120) | all match |
+| `source/User.cpp` | 13 (a player of a session and the messages about him) | all match |
+| `source/Messenger.cpp` | 6 (messages that stand alone in a packet) | all match |
+| `source/UserStorage.cpp` | 8 (the files of a user at LIVE; left out: 0x0065ff70) | all match |
+| `source/MachineStorage.cpp` | 14 (what the game remembers about each computer of a user) | all match |
+| `source/BandwidthHistory.cpp` | 12 (how much this computer could send in earlier matches) | all match |
+| `source/HostingHistory.cpp` | 7 (how well this user has hosted earlier matches) | all match |
+| `source/RegistryKey.cpp` | 23 (the registry of Windows) | all match |
 | headers of the network library | 245 more inline functions, 152 of them of the messages (`Bitstream.h`) | all match; left out: 0x0062faa0, 0x0062fab0, 0x0062fb70, 0x00631700 (nobody can place them), 0x0062fb20 (second copy of `PrintInto`) |
 | `source/Stream.cpp` | 35 (classes `IO::Stream` and `IO::DynamicStream`: bytes, single bits, packed numbers, lines of text) | all match; left out: 0x0048fe10 |
 | `source/File.cpp` | 40 (class `IO::File`, paths and folders, checking files out from Source Depot and SourceSafe) | all match; left out: 0x0048d200 (two registers swapped here, it matches in `matched/`) |
@@ -382,6 +401,32 @@
 - Two named references before a vector subtraction change the order of the float code (0x005ad9e0).
 - Whether the exe shows a call or an inlined body can depend on the body being visible in this file: NodeReferenceCode.h.
 - matched/scratch/game_elemental2/va.py tries several rewordings of a function in one go: `python3 -B va.py <File> <addresses> <variants.py>`.
+- **Locals share a place on the stack only when the called function has a visible body.** A local whose address goes to a function without a body in the file keeps its own place. Put the body of small functions like the constructor `AngleVector` (0x005d9200) into the header: cl 2005 did not inline it here, but the frame gets as small as in the exe. This replaces `noalias` in matched/.
+- **The order of the two operands of a multiplication does not follow the text.** In long inlined functions it changed when a named reference or a local was added, taken away or moved before the place (`const Matrix4x3& localPlace = ...`, `Vec3& position = ...` before or after the matrix product, `Element* effect = ...`). Try these before other wordings; a self-assignment as FILLER in matched/ (`dir.x = dir.x`) can be replaced that way.
+- Search from the matched text, too: change it step by step to the form in game/ and see which step breaks it. That is quicker than going from the game form to the match.
+- Two `if (...) break;` with plain getters are not the same as one `bool IsFull()` with both conditions.
+- A rotation that is copied as a block is an array of numbers (`float m[3][3]`), not three Vec3 with their own copy functions.
+- `Map::Find` is `while (element != End() && element->m_key != key)`, with the operator!= of the kind of the key and the element on the left.
+- An operator!= that returns bool but gives `mov eax,1` / `xor eax,eax` works on a pointer to the base: `const Nonce* value = &other; return m_value != value->m_value;`.
+- An `int3` and a cleanup function without any visible object: the class has an operator new that is only `{ __debugbreak(); return 0; }`, and somebody calls `new X(...)`. The constructor disappears, its cleanup stays.
+- Only the lower half of a 64-bit number is read: `(unsigned long)x.m_value`, not a function that returns all 64 bits.
+- `value ? 64000 : (unsigned long)m_value` in one expression can take the place of `volatile`.
+- `X* x = GetX();` once or `GetX()->...` each time decides the order of the registers; try both.
+- A file that must call an inline function of a header must not see its body: include the header with the declaration only.
+- The other way round: a function that does nothing (`OnTransaction`) disappears from all inline functions of the file that defines it. Such inline functions belong in a header of their own (DyconetHiveInline.h).
+- A loop that tests at the top and jumps back (`cmp / jae / ... / jmp`) is `for (LocalUserIndex index(0); index.IsUser(); ++index)`. No filler is needed.
+- Two counters that both go up by the size of an element: `Manager& manager = Manager::Get();` as a line inside the loop, then `manager.IsOpen(index)` and `manager.GetStorage(index)`. The same line keeps the test of a flag and the address of the element apart.
+- Two pointers that go through a list together (`lea`, then `add ebx, 1; add ebp, 0x20` before the work): `for (; i < n;) { Record& record = records[i++]; ... }`.
+- `const LocalUserIndex& index = owner->GetIndex(); LocalUserIndex user = index;` leaves an `add eax, 0x50` whose result nobody uses.
+- `Memory* memory = Memory::Get(); memory->Free(...)` instead of the short function `Free(...)`: the pointer to the block is then read after the test.
+- A size that is worked out first and then passed on (`unsigned numBytes = ...; Bitstream stream(numBytes, 0, 0);`) does its last `shr` before the pushes.
+- `sizeof(a) == sizeof(b) && memcmp(...) == 0` differs from `memcmp(...) == 0` alone, although the first part is always true.
+- A UserIdentifier that is made in the call (`Open(UserIdentifier(id), index)`) gives no check of the stack, a variable of that kind does.
+- `Nonce id(false);` is a number that is not set.
+- `unsigned long nameSize = m_nameCapacity;` just before the call, instead of the member in the call, orders the loads of the other arguments.
+- `static const unsigned long kLowestTarget` with `Max(kLowestTarget, x)`: the number stands in the memory because the function takes references.
+- 0x00637540 also breaks when LiveApi.h gets new functions; new ones for one class go into the header of that class (UserStorage.h).
+- One table in the exe that two kinds use (the texts of NatType and ClientNatType): declare it once, and give the second kind only a function that reads it.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

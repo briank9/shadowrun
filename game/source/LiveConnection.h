@@ -32,6 +32,8 @@ struct NatType
     unsigned m_value;
 };
 
+inline const char* ClientNatType::GetText() const { return NatType::s_texts[m_value]; }
+
 // A number about a user that LIVE shows to others, such as what he is doing. It is one of a fixed row of texts.
 struct UserContext
 {

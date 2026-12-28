@@ -30,6 +30,8 @@ public:
     // Smooth noise: the sum of several layers, each twice as fine as the one before.
     float GetNoise(const float* values, float minimum, float range, float time) const;
 
+    bool TurnsToVelocity() const { return m_turnsToVelocity; }
+
     static NodeClassData* s_class;                                     // 0x01942bc8
 
 private:
@@ -43,7 +45,7 @@ private:
     float     m_noisePersistence;                                      // +0x4c  how strong each layer is against the one before
     float     m_noiseFrequency;                                        // +0x50
     int       m_noiseLayers;                                           // +0x54
-    bool      m_unknown58;                                             // +0x58
+    bool      m_turnsToVelocity;                                       // +0x58  a new particle points to where it flies
 
 protected:
     unsigned char m_particleSize;                                      // +0x59  in floats

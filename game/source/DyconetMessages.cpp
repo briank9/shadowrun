@@ -233,13 +233,13 @@ namespace Netlib
 // INLINE: 00640960 ??$Transfer@UBandwidthTestState@Netlib@@@Bitstream@Netlib@@QAEXAAUBandwidthTestState@1@@Z
 // INLINE: 004d4ce0 ??$Transfer@K@Bitstream@Netlib@@QAEXAAK@Z
 // INLINE: 004d4d00 ??$Transfer@VUserIdentifier@Netlib@@@Bitstream@Netlib@@QAEXAAVUserIdentifier@1@@Z
-// INLINE: 004d4d10 ??$Transfer@W4NatKind@Netlib@@@Bitstream@Netlib@@QAEXAAW4NatKind@1@@Z
+// INLINE: 004d4d10 ??$Transfer@ULocalUserIndex@Netlib@@@Bitstream@Netlib@@QAEXAAULocalUserIndex@1@@Z
 // INSTANTIATE: #define TRANSFER(T) template void Netlib::Bitstream::Transfer<T>(T&);
 // INSTANTIATE: TRANSFER(Netlib::KeyPart<8>) TRANSFER(Netlib::DyconetConnectionIdentifier) TRANSFER(Netlib::NetworkTrunkPortAddress) TRANSFER(Netlib::BootReason)
 // INSTANTIATE: TRANSFER(Netlib::JoinKind) TRANSFER(Netlib::String) TRANSFER(Netlib::JoinResult) TRANSFER(Netlib::PacketTime) TRANSFER(Netlib::LeaveResult)
 // INSTANTIATE: TRANSFER(Netlib::TransferResult) TRANSFER(Netlib::KeyPair) TRANSFER(Netlib::ClientTransactionKind) TRANSFER(Netlib::NetTime) TRANSFER(Netlib::ClientNatType)
 // INSTANTIATE: TRANSFER(float) TRANSFER(Netlib::ConnectionTransactionKind) TRANSFER(Netlib::BandwidthTestState)
-// INSTANTIATE: TRANSFER(unsigned long) TRANSFER(Netlib::UserIdentifier) TRANSFER(Netlib::NatKind)
+// INSTANTIATE: TRANSFER(unsigned long) TRANSFER(Netlib::UserIdentifier) TRANSFER(Netlib::LocalUserIndex)
 
 // INLINE: 00640440 ??0?$bintOf@_K_K$0CA@@Netlib@@QAE@XZ
 // INSTANTIATE: template Netlib::bintOf<unsigned __int64, unsigned __int64, 32>::bintOf();

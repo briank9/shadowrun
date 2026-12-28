@@ -73,7 +73,7 @@ void Image::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     m_scale = m_scale / width;
     // ORIGINAL BUG: the middle of the colours has nothing to do with the width; it is only right for pictures 256 wide.
     m_middle = width * 0.5;
-    m_pixels = (unsigned char*)operator new(m_height * m_width * 4);
+    m_pixels = new unsigned char[m_height * m_width * 4];
     m_pixelsCopy = m_pixels;
     for (int i = 0; i < m_height * m_width * 4; ++i)
         IO::Read(stream, m_pixels[i]);

@@ -6,5 +6,14 @@
 // roll holds the length.
 struct AngleVector : Vec3
 {
-    explicit AngleVector(const Angles& angles);                        // 0x005d9200
+    // INLINE: 005d9200 ??0AngleVector@@QAE@ABUAngles@@@Z
+    explicit AngleVector(const Angles& angles)
+    {
+        float pitch = angles.pitch;
+        y = -angles.roll * sinf(pitch);
+        float side = cosf(pitch) * angles.roll;
+        float yaw = angles.yaw;
+        x = sinf(yaw) * side;
+        z = cosf(yaw) * side;
+    }
 };

@@ -5,9 +5,12 @@
 
 #include "Bitstream.h"
 #include "KeyPair.h"
+#include "MachineStorage.h"
 #include "NetMemory.h"
 #include "NetSearchList.h"
 #include "NetTime.h"
+#include "Packet.h"
+#include "UserStorage.h"
 
 namespace Netlib
 {
@@ -15,9 +18,7 @@ class DyconetConnection;
 class Sprocket;
 class AbstractMessageClass;
 class MessengerMessage;
-class PortAddress;
 
-class Packet : public Bitstream {};
 
 // The random numbers of Windows.
 class Random
@@ -42,6 +43,9 @@ private:
     void* m_provider;
 };
 
+// INLINE: 0065f4c0 ?GetValue@?$bintOf@KK$07@Netlib@@QBEKXZ
+// INSTANTIATE: template unsigned long Netlib::bintOf<unsigned long, unsigned long, 8>::GetValue() const;
+
 // All kinds of messages.
 class MessageCollection
 {
@@ -53,6 +57,7 @@ public:
     static MessageCollection* Get();                                   // 0x006678f0
     void Add(AbstractMessageClass* messageClass);                      // 0x00667b70  gives it a number
     void Remove(AbstractMessageClass* messageClass);                   // 0x00667d00
+    AbstractMessageClass* Find(bintOf<unsigned long, unsigned long, 8> number); // 0x00667ba0
 
     // INLINE: 00631780 ??2MessageCollection@Netlib@@SAPAXI@Z
     static void* operator new(unsigned size) { return Allocate(size, kMemoryMessageCollection); }
@@ -91,9 +96,12 @@ private:
 class Messenger
 {
 public:
+    // INLINE: 0065f660 ??0Messenger@Netlib@@QAE@XZ
+    Messenger() { m_isReady = false; }
     void Init(Sprocket* directed, Sprocket* broadcast);                // 0x0065f670
     void Clear();                                                      // 0x0065f4b0
     void ReadPacket(Packet* packet);                                   // 0x0065f690
+    bool Broadcast(MessengerMessage& message);                         // 0x0065fa90
     bool Send(MessengerMessage& message, const PortAddress& address);  // 0x0065fc30
     // INLINE: 00630e50 ?Get@Messenger@Netlib@@SAAAV12@XZ
     static Messenger& Get() { return s_instance; }
@@ -101,7 +109,10 @@ public:
 private:
     static Messenger s_instance;                                       // 0x010f91ac
 
-    int m_unknown00[4];
+    bool       m_isReady;                                              // +0x00
+    Sprocket*  m_broadcast;                                            // +0x04
+    Sprocket*  m_directed;                                             // +0x08
+    PortNumber m_port;                                                 // +0x0c
 };
 
 struct BandwidthResult
@@ -183,39 +194,18 @@ private:
     BandwidthResults m_results;                                        // +0x08
 };
 
-// The files of the users on LIVE.
-class UserStorageManager
-{
-public:
-    void Startup();                                                    // 0x0065ff60
-    void Update();                                                     // 0x00660c30
-    void Shutdown();                                                   // 0x00660bd0
-    // INLINE: 00630ed0 ?Get@UserStorageManager@Netlib@@SAAAV12@XZ
-    static UserStorageManager& Get() { return s_instance; }
-
-private:
-    static UserStorageManager s_instance;                              // 0x010f91c0
-};
-
-// The notes about this machine in a file.
-class MachineStorage
-{
-public:
-    void Startup();                                                    // 0x00661270
-    void Update();                                                     // 0x00661a00
-    void Shutdown();                                                   // 0x006619e0
-    // INLINE: 00630ee0 ?Get@MachineStorage@Netlib@@SAAAV12@XZ
-    static MachineStorage& Get() { return s_instance; }
-
-private:
-    static MachineStorage s_instance;                                  // 0x010fc768
-};
-
 // How well a bandwidth has worked.
 struct BandwidthReport
 {
+    BandwidthReport() {}
+    // INLINE: 006621b0 ??0BandwidthReport@Netlib@@QAE@ABU01@@Z
+    BandwidthReport(const BandwidthReport& other)
+        : m_date(other.m_date), m_bandwidth(other.m_bandwidth), m_isSuccess(other.m_isSuccess)
+    {
+    }
+
     NetTime  m_date;                                                   // +0x00
-    unsigned m_bandwidth;                                              // +0x08  in bits per second
+    unsigned long m_bandwidth;                                         // +0x08  in bits per second
     bool     m_isSuccess;                                              // +0x0c
 };
 
@@ -223,32 +213,101 @@ struct BandwidthReport
 class BandwidthHistory
 {
 public:
+    enum { kMaxReports = 200, kVersion = 0x2020, kStep = 16000, kLowest = 64000, kFirst = 128000 };
+
+    // INLINE: 00662170 ??0BandwidthHistory@Netlib@@QAE@XZ
+    BandwidthHistory() : m_isEnabled(false), m_isChanged(false) {}
     void Update();                                                     // 0x006622e0
+    // INLINE: 00661ac0 ?Clear@BandwidthHistory@Netlib@@QAEXXZ
+    void Clear()
+    {
+        if (m_isEnabled)
+        {
+            MemorySet(m_reports, 0, sizeof(m_reports));
+            m_numReports = 0;
+            m_isChanged = true;
+        }
+    }
+    void Reset();                                                      // 0x00661af0
+    void Read(MachineStorageFile* file);                               // 0x00661c30
+    void Write(MachineStorageFile* file);                              // 0x006621d0
+    void UpdateTarget();                                               // 0x00661ed0
     // INLINE: 0063ceb0 ?IsEnabled@BandwidthHistory@Netlib@@QBE_NXZ
     bool IsEnabled() const { return m_isEnabled; }
     unsigned GetTarget() const;                                        // 0x00661b20  in bits per second
     unsigned GetNextTarget() const;                                    // 0x00661b30
+    // How many of the tests that say something about a bandwidth went well, from 0 to 1.
+    float GetSuccessRatio(unsigned long bandwidth) const;              // 0x00661b40
+    // How many tests failed up to a bandwidth, for each test that went well.
+    float GetFailureRatio(unsigned long bandwidth) const;              // 0x00661bc0
     bool IsNextTargetSafe() const;                                     // 0x00661ea0
     void AddReport(const BandwidthReport& report);                     // 0x00662330
+    // INLINE: 00661a10 ?GetNumBits@BandwidthHistory@Netlib@@SGII@Z
+    static unsigned __stdcall GetNumBits(unsigned numReports) { return numReports * 96 + 65; }
+    // INLINE: 00661a20 ?GetNumBytes@BandwidthHistory@Netlib@@SGII@Z
+    static unsigned __stdcall GetNumBytes(unsigned numReports) { return (GetNumBits(numReports) + 7) >> 3; }
     // INLINE: 00630ef0 ?Get@BandwidthHistory@Netlib@@SAAAV12@XZ
     static BandwidthHistory& Get() { return s_instance; }
 
 private:
     static BandwidthHistory s_instance;                                // 0x0153e260
 
-    bool m_isEnabled;                                                  // +0x00
+    bool            m_isEnabled;                                       // +0x00  after the data of this computer has been read
+    bool            m_isChanged;                                       // +0x01
+    unsigned long   m_target;                                          // +0x04
+    unsigned        m_numSuccesses;                                    // +0x08
+    unsigned long   m_numReports;                                      // +0x0c
+    BandwidthReport m_reports[kMaxReports];                            // +0x10
 };
 
 // The notes about matches that this machine has hosted.
 class HostingHistory
 {
 public:
+    enum { kMaxSessions = 200, kVersion = 0x4040, kFileIndex = 1 };
+
+    // INLINE: 00662910 ??0HostingHistory@Netlib@@QAE@XZ
+    HostingHistory() : m_isEnabled(false), m_user(LocalUserIndex::kNobody), m_isChanged(false), m_isHosting(false) {}
     void Update();                                                     // 0x00662c00
+    // INLINE: 006624d0 ?Clear@HostingHistory@Netlib@@QAEXXZ
+    void Clear()
+    {
+        if (m_isEnabled)
+        {
+            MemorySet(m_sessions, 0, sizeof(m_sessions));
+            m_numSessions = 0;
+            m_isChanged = true;
+        }
+    }
+    void Reset();                                                      // 0x00662500
+    void Read(UserStorageFile* file);                                  // 0x00662730
+    void Write(UserStorageFile* file);                                 // 0x00662b10
+    void UpdateReliability();                                          // 0x00662530
+    // A session counts as failed until it has ended as it should.
+    void OnSessionStarted();                                           // 0x00662930
+    void OnSessionEnded();                                             // 0x00662a30
+    // INLINE: 006592d0 ?IsEnabled@HostingHistory@Netlib@@QBE_NXZ
+    bool IsEnabled() const { return m_isEnabled; }
+    // INLINE: 006592e0 ?GetReliability@HostingHistory@Netlib@@QBEMXZ
+    float GetReliability() const { return m_reliability; }             // from 0 to 1
+    // INLINE: 006624a0 ?GetNumBits@HostingHistory@Netlib@@SGII@Z
+    static unsigned __stdcall GetNumBits(unsigned numSessions) { return numSessions + 65; }
+    // INLINE: 006624b0 ?GetNumBytes@HostingHistory@Netlib@@SGII@Z
+    static unsigned __stdcall GetNumBytes(unsigned numSessions) { return (GetNumBits(numSessions) + 7) >> 3; }
     // INLINE: 00630f00 ?Get@HostingHistory@Netlib@@SAAAV12@XZ
     static HostingHistory& Get() { return s_instance; }
 
 private:
     static HostingHistory s_instance;                                  // 0x010fc7f0
+
+    bool           m_isEnabled;                                        // +0x00  after the file of the user has been read
+    LocalUserIndex m_user;                                             // +0x04
+    bool           m_isChanged;                                        // +0x08
+    unsigned long  m_numSessions;                                      // +0x0c
+    bool           m_sessions[kMaxSessions];                           // +0x10  true for one that ended as it should
+    bool           m_isHosting;                                        // +0xd8
+    float          m_reliability;                                      // +0xdc
+    unsigned       m_numGood;                                          // +0xe0
 };
 
 // Not known what it is for: it does nothing but clear its first value.

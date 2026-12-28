@@ -5,13 +5,23 @@
 
 namespace PixelStorm
 {
+// Three axes, each a row.
+struct ParticleRotation
+{
+    float Get(int row, int column) const { return m_numbers[row][column]; }
+    // Turns the axis a to the direction and the two others with it.
+    void PointAxis(const Vec3& direction, int a, int b, int c);        // 0x006d8170
+
+    float m_numbers[3][3];
+};
+
 struct Particle
 {
     float m_age;                                                       // +0x00  0 to 1
     float m_ageStep;                                                   // +0x04  1 / lifetime; below 0 when the particle is gone
     float m_phase;                                                     // +0x08  0 to 1: where in the life of the emitter it was made
     float m_group;                                                     // +0x0c  only Flocking: the number of its target or -1
-    char  m_unknown10[0x24];                                           // +0x10
+    ParticleRotation m_rotation;                                       // +0x10
     Vec3  m_position;                                                  // +0x34
     float m_size;                                                      // +0x40
     Vec3  m_velocity;                                                  // +0x44
@@ -30,6 +40,7 @@ enum ParticleValue
     kValuePhase,
     kValueRandom,
     kValueTarget = 5,                                                  // three values, a place in the world
-    kValueRow = 14                                                     // only seen in Image
+    kValueRow = 14,                                                    // Image reads it; the emitter puts the number of the particle there
+    kNumParticleValues = 16
 };
 }

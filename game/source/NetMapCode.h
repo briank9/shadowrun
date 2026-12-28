@@ -1,4 +1,4 @@
-// The functions of Map that the callers never contain themselves. Only NetMap.cpp includes this.
+// The functions of Map that most callers do not contain themselves. The files with the functions of a map include this.
 #pragma once
 
 #include "NetMap.h"
@@ -14,7 +14,7 @@ template<class Key, class Value> void Map<Key, Value>::Clear()
 template<class Key, class Value> typename Map<Key, Value>::Iterator Map<Key, Value>::Find(const Key& key)
 {
     Iterator element = Begin();
-    while (element != End() && !(key == element->m_key))
+    while (element != End() && element->m_key != key)
         element.MoveNext();
     return element;
 }
@@ -28,6 +28,16 @@ template<class Key, class Value> typename Map<Key, Value>::Iterator Map<Key, Val
     next->m_previous = element;
     ++m_size;
     return Iterator(element);
+}
+
+template<class Key, class Value> bool Map<Key, Value>::Contains(const Key& key)
+{
+    return Find(key) != End();
+}
+
+template<class Key, class Value> void Map<Key, Value>::Remove(const Key& key)
+{
+    Erase(Find(key));
 }
 
 template<class Key, class Value> Value& Map<Key, Value>::operator[](const Key& key)

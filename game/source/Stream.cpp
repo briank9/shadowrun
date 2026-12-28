@@ -389,7 +389,7 @@ DynamicStream::DynamicStream(unsigned size) : Stream(size)
 DynamicStream::DynamicStream(const DynamicStream& other) : Stream(other.m_size)
 {
     m_capacity = other.m_capacity;
-    char* data = (char*)operator new(m_capacity);
+    char* data = new char[m_capacity];
     m_data = data;
     m_furthest = data;
     m_size = other.m_size;
@@ -413,7 +413,7 @@ bool DynamicStream::Reserve(unsigned size)
     if (m_capacity < newSize)
     {
         m_capacity = newSize * 2;
-        char* data = (char*)operator new(m_capacity);
+        char* data = new char[m_capacity];
         memcpy_s(data, m_capacity, m_data, m_size);
         Mem_FreeOrRelease(m_data, g_gameHeap);
         m_data = data;

@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // NodeReference.cpp - the name is ours. In the exe these functions stand in different places, so they surely were in headers.
-// References that keep an object alive.
+// References that keep an object alive. One more function, Assign for another reference (0x0049b540), is in NodeReferenceCode.h.
 #include "NodeReference.h"
 
 // Gives up a counted reference to an object behind a handle; the object is destroyed with the last one.
@@ -39,5 +39,3 @@ NodeReferenceBase::NodeReferenceBase(const NodeReferenceBase& other)
 }
 
 // Makes a reference point to the same object as another one.
-// FUNCTION: 0049b540 ?Assign@NodeReferenceBase@@QAEAAV1@ABV1@@Z
-NodeReferenceBase& NodeReferenceBase::Assign(const NodeReferenceBase& other) { return Assign((Node*)FindObject(other.m_value)); }

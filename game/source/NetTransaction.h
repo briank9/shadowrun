@@ -5,6 +5,8 @@
 
 #include "Bitstream.h"
 #include "DyconetIdentifier.h"
+#include "LocalUser.h"
+#include "NetMap.h"
 #include "NetMessageMemory.h"
 #include "NetString.h"
 #include "NetTime.h"
@@ -32,10 +34,37 @@ public:
     int           m_unknown0C;                                         // +0x0c
 };
 
+// INLINE: 006588b0 ??0Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@PAU012@0@Z
+// INLINE: 00658900 ??0Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@PAUElement@12@@Z
+// INLINE: 00658920 ??9Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBE_NABV012@@Z
+// INLINE: 00658940 ?Begin@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@XZ
+// INLINE: 00658950 ??CIterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBEPAUElement@12@XZ
+// INLINE: 00658960 ?GetValue@Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBEAAPAVAbstractTransactionClass@3@XZ
+// INLINE: 00658970 ??8Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QBE_NABV012@@Z
+// INLINE: 00658990 ?MoveNext@Iterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAEXXZ
+// INLINE: 006589a0 ??0Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@ABV?$bintOf@EK$07@2@ABQAVAbstractTransactionClass@2@PAU012@2@Z
+// INLINE: 006589d0 ??2Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@SAPAXI@Z
+// INLINE: 006589f0 ??3Element@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@SAXPAX@Z
+// INLINE: 00658b30 ??0?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE@XZ
+// INLINE: 00658b70 ?End@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@XZ
+// INLINE: 00658bf0 ?Erase@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AVIterator@12@V312@@Z
+// INLINE: 00658b80 ??EIterator@?$Map@V?$bintOf@EK$07@Netlib@@PAVAbstractTransactionClass@2@@Netlib@@QAE?AV012@XZ
+// INLINE: 00658800 ??4?$bintOf@EK$07@Netlib@@QAEAAV01@ABV01@@Z
+// INLINE: 00658810 ??E?$bintOf@EK$07@Netlib@@QAE?AV01@H@Z
+// INLINE: 00658830 ?Clear@?$bintOf@EK$07@Netlib@@QAEXXZ
+// INLINE: 00658910 ??$Transfer@V?$bintOf@EK$07@Netlib@@@Bitstream@Netlib@@QAEXAAV?$bintOf@EK$07@1@@Z
+// INSTANTIATE: typedef Netlib::Map<Netlib::MessageNumber, Netlib::AbstractTransactionClass*> TransactionClassMap;
+// INSTANTIATE: template TransactionClassMap::Map(); template TransactionClassMap::Iterator TransactionClassMap::Begin(); template TransactionClassMap::Iterator TransactionClassMap::End(); template TransactionClassMap::Iterator TransactionClassMap::Erase(TransactionClassMap::Iterator);
+// INSTANTIATE: template class TransactionClassMap::Iterator; template struct TransactionClassMap::Element;
+// INSTANTIATE: template class Netlib::bintOf<unsigned char, unsigned long, 8>; template void Netlib::Bitstream::Transfer<Netlib::MessageNumber>(Netlib::MessageNumber&);
+
 // All kinds of changes.
 class TransactionClassCollection
 {
 public:
+    // INLINE: 00658e00 ??0TransactionClassCollection@Netlib@@QAE@XZ
+    // INLINE: 00658e30 ??1TransactionClassCollection@Netlib@@QAE@XZ
+    TransactionClassCollection() { m_nextNumber = 0; }
     void Remove(AbstractTransactionClass* transactionClass);           // 0x00658e40
     void Add(AbstractTransactionClass* transactionClass);              // 0x00658e60  gives it a number
     AbstractTransactionClass* Find(const MessageNumber& number);       // 0x00658ec0
@@ -45,7 +74,10 @@ public:
 private:
     static TransactionClassCollection s_instance;                      // 0x010f9068
 
-    int m_unknown00;                                                   // +0x00
+    typedef Map<MessageNumber, AbstractTransactionClass*> ClassMap;
+
+    MessageNumber m_nextNumber;                                        // +0x00
+    ClassMap      m_classes;                                           // +0x04
 };
 
 class Transaction
@@ -181,12 +213,19 @@ struct BandwidthTestState
 {
     enum Value { kOff, kReady, kTesting, kNone };
 
+    // INLINE: 00659700 ??0BandwidthTestState@Netlib@@QAE@XZ
     BandwidthTestState() : m_value(kNone) {}
     bool IsUnset() const { return (unsigned)m_value >= kNone; }
     BandwidthTestState(Value value) : m_value(value) {}
     bool operator==(const BandwidthTestState& other) const { return m_value == other.m_value; }
+    // INLINE: 00659710 ?Clear@BandwidthTestState@Netlib@@QAEXXZ
+    void Clear() { m_value = kNone; }
+    // INLINE: 00659720 ?GetText@BandwidthTestState@Netlib@@QBEPBDXZ
+    const char* GetText() const { return s_texts[m_value]; }
 
     Value m_value;
+
+    static const char* s_texts[];                                      // 0x010f9178
 };
 
 // What a machine has found out about its connections.
@@ -213,6 +252,36 @@ public:
         transaction->m_numTests = numTests;
         transaction->m_time = time;
         transaction->m_estimate = estimate;
+        return transaction;
+    }
+
+    // INLINE: 0065a4e0 ?CreateConnectivity@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@KKABUClientNatType@2@@Z
+    static DyconetClientTransaction* CreateConnectivity(const DyconetConnectionIndex& client, unsigned long connectivity, unsigned long latency, const ClientNatType& natType)
+    {
+        DyconetClientTransaction* transaction = new DyconetClientTransaction;
+        transaction->m_kind = ClientTransactionKind::kConnectivity;
+        transaction->m_client = client;
+        transaction->m_connectivity = connectivity;
+        transaction->m_latency = latency;
+        transaction->m_natType = natType;
+        return transaction;
+    }
+    // INLINE: 0065a560 ?CreateBandwidth@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@V?$bintOf@_K_K$0CA@@2@@Z
+    static DyconetClientTransaction* CreateBandwidth(const DyconetConnectionIndex& client, PacketTime bandwidth)
+    {
+        DyconetClientTransaction* transaction = new DyconetClientTransaction;
+        transaction->m_kind = ClientTransactionKind::kBandwidth;
+        transaction->m_client = client;
+        transaction->m_bandwidth = bandwidth;
+        return transaction;
+    }
+    // INLINE: 0065a5d0 ?CreateReliability@DyconetClientTransaction@Netlib@@SAPAV12@ABVDyconetConnectionIndex@2@M@Z
+    static DyconetClientTransaction* CreateReliability(const DyconetConnectionIndex& client, float reliability)
+    {
+        DyconetClientTransaction* transaction = new DyconetClientTransaction;
+        transaction->m_kind = ClientTransactionKind::kReliability;
+        transaction->m_client = client;
+        transaction->m_reliability = reliability;
         return transaction;
     }
 
@@ -316,6 +385,23 @@ public:
     // INLINE: 00640a10 ??3DyconetConnectionTransaction@Netlib@@SAXPAX@Z
     static void operator delete(void* block) { Free(block, kMemoryDyconetConnectionTransaction); }
 
+    // INLINE: 00659200 ?GetKind@DyconetConnectionTransaction@Netlib@@QBEABUConnectionTransactionKind@2@XZ
+    const ConnectionTransactionKind& GetKind() const { return m_kind; }
+    // INLINE: 00659210 ?GetJoinKind@DyconetConnectionTransaction@Netlib@@QBEABW4JoinKind@2@XZ
+    const JoinKind& GetJoinKind() const { return m_joinKind; }
+    // INLINE: 00659220 ?GetName@DyconetConnectionTransaction@Netlib@@QBEABVString@2@XZ
+    const String& GetName() const { return m_name; }
+    // INLINE: 00659230 ?GetAddress@DyconetConnectionTransaction@Netlib@@QBEABVNetworkTrunkPortAddress@2@XZ
+    const NetworkTrunkPortAddress& GetAddress() const { return m_address; }
+    // INLINE: 00659240 ?GetClient@DyconetConnectionTransaction@Netlib@@QBEABVDyconetConnectionIdentifier@2@XZ
+    const DyconetConnectionIdentifier& GetClient() const { return m_client; }
+    // INLINE: 00659250 ?GetIndex@DyconetConnectionTransaction@Netlib@@QBEABVDyconetConnectionIndex@2@XZ
+    const DyconetConnectionIndex& GetIndex() const { return m_index; }
+    // INLINE: 00659260 ?GetCandidate@DyconetConnectionTransaction@Netlib@@QBEABVDyconetConnectionIndex@2@XZ
+    const DyconetConnectionIndex& GetCandidate() const { return m_candidate; }
+    // INLINE: 00659270 ?GetBandwidthTestState@DyconetConnectionTransaction@Netlib@@QBEABUBandwidthTestState@2@XZ
+    const BandwidthTestState& GetBandwidthTestState() const { return m_bandwidthTestState; }
+
     ConnectionTransactionKind   m_kind;                                // +0xd0
     JoinKind                    m_joinKind;                            // +0xd4
     String                      m_name;                                // +0xd8
@@ -336,6 +422,8 @@ struct UserTransactionKind
 };
 
 // The skill of a player with fewer bits, for the lists of the matches.
+// INLINE: 0065e230 ?GetValue@?$bintOf@KK$05@Netlib@@QBEKXZ
+// INSTANTIATE: template unsigned long Netlib::bintOf<unsigned long, unsigned long, 6>::GetValue() const;
 typedef bintOf<unsigned long, unsigned long, 6> UserSkill;
 
 // Which players take part, and what is known about them.
@@ -345,13 +433,15 @@ public:
     typedef TransactionClass<UserTransaction> Class;
 
     // INLINE: 004d4bd0 ??0UserTransaction@Netlib@@QAE@XZ
-    UserTransaction() : DyconetHiveTransaction(Class::Get()), m_natKind((NatKind)4), m_name(UserName::kEmpty) {}
+    UserTransaction() : DyconetHiveTransaction(Class::Get()), m_localIndex(LocalUserIndex::kNobody), m_name(UserName::kEmpty) {}
     // INLINE: 004d4d80 ??_GUserTransaction@Netlib@@UAEPAXI@Z
     virtual void Serialize(Bitstream& stream);
     virtual void Apply(DyconetHiveState* state);                       // 0x0065b7a0
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594d0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x00659500
 
+    static UserTransaction* CreateAdd(const UserIdentifier& user, const UserIndex& index, const DyconetConnectionIndex& client,
+        const LocalUserIndex& localIndex, const UserName& name, const UserSkill& skill, unsigned long mutes); // 0x0065e3e0
     // INLINE: 00646f70 ?CreateRemove@UserTransaction@Netlib@@SAPAV12@ABVUserIdentifier@2@@Z
     static UserTransaction* CreateRemove(const UserIdentifier& user)
     {
@@ -382,11 +472,22 @@ public:
     // INLINE: 0063cea0 ?GetClient@UserTransaction@Netlib@@QBEABVDyconetConnectionIndex@2@XZ
     const DyconetConnectionIndex& GetClient() const { return m_client; }
 
+    // INLINE: 00659280 ?GetLocalIndex@UserTransaction@Netlib@@QBEABULocalUserIndex@2@XZ
+    const LocalUserIndex& GetLocalIndex() const { return m_localIndex; }
+    // INLINE: 00659290 ?GetUserName@UserTransaction@Netlib@@QBEABUUserName@2@XZ
+    const UserName& GetUserName() const { return m_name; }
+    // INLINE: 006592a0 ?GetSkill@UserTransaction@Netlib@@QBEABV?$bintOf@KK$05@2@XZ
+    const UserSkill& GetSkill() const { return m_skill; }
+    // INLINE: 006592b0 ?GetMutes@UserTransaction@Netlib@@QBEKXZ
+    unsigned long GetMutes() const { return m_mutes; }
+    // INLINE: 006592c0 ?GetIndex@UserTransaction@Netlib@@QBEABVUserIndex@2@XZ
+    const UserIndex& GetIndex() const { return m_index; }
+
     UserTransactionKind    m_kind;                                     // +0xd0
     UserIdentifier         m_user;                                     // +0xd8
     UserIndex              m_index;                                    // +0x128
     DyconetConnectionIndex m_client;                                   // +0x170  the machine of the player
-    NatKind                m_natKind;                                  // +0x1b8
+    LocalUserIndex         m_localIndex;                               // +0x1b8  which player of his machine he is
     UserName               m_name;                                     // +0x1bc
     UserSkill              m_skill;                                    // +0x1fc
     unsigned long          m_mutes;                                    // +0x200  one bit for each player that he does not want to hear

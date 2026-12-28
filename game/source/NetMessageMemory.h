@@ -27,6 +27,7 @@ enum MessageMemoryUse
     kMemoryDyconetTimeSyncResponseMessage = 0x30,
     kMemoryTransaction = 0x38,
     kMemoryTransactionClass = 0x39,
+    kMemoryDyconetHiveState = 0x40,
     kMemoryDyconetHive = 0x43,
     kMemoryInitializeDyconetHiveTransaction = 0x45,
     kMemoryDyconetClientTransaction = 0x46,

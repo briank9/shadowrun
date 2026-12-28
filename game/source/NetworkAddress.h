@@ -120,6 +120,11 @@ public:
     {
         return m_address == other.m_address && m_trunk.m_value == other.m_trunk.m_value && m_port.m_value == other.m_port.m_value;
     }
+    // INLINE: 006599b0 ??9NetworkTrunkPortAddress@Netlib@@QBE_NABV01@@Z
+    bool operator!=(const NetworkTrunkPortAddress& other) const
+    {
+        return !(other.m_address == m_address && m_trunk.m_value == other.m_trunk.m_value && m_port.m_value == other.m_port.m_value);
+    }
     // INLINE: 0063ae30 ?IsUnset@NetworkTrunkPortAddress@Netlib@@QBE_NXZ
     bool IsUnset() const { return m_address.IsUnset() || m_trunk.IsNone() || m_port.IsUnset(); }
     // INLINE: 00639800 ?GetAddress@NetworkTrunkPortAddress@Netlib@@QBEABVNetworkAddress@2@XZ

@@ -13,6 +13,11 @@ namespace Netlib
 template <class T> class List;
 class DyconetConnection;
 class DyconetHive;
+class ReplicationMessage;
+class StartReplicationRequestMessage;
+class StartReplicationResponseMessage;
+class StopReplicationRequestMessage;
+class StopReplicationResponseMessage;
 
 // What a machine has answered to the question whether it has followed to the new authority.
 struct MigrationResponse
@@ -24,6 +29,8 @@ struct MigrationResponse
 
     Value m_value;
 };
+
+unsigned CountBits(const unsigned long& bits);                         // 0x00659780
 
 class DyconetClient : public Moniker
 {
@@ -44,8 +51,23 @@ public:
     void KeepAlive(unsigned long number, unsigned long duration);      // 0x00659510
     void SetVoiceDestinations(const DyconetConnectionIndex* destinations); // 0x00659c90
     bool IsReplicating() const;                                        // 0x00659540  the changes come and go
-    void StopReplication(bool unknown);                                // 0x0065c380
+    void StopReplication(bool isMigrationInProgress);                               // 0x0065c380
+    bool IsStopping() const;                                           // 0x00659550
     void StartReplication();                                           // 0x00659d70  asks the machine for its changes
+
+    // Sends the changes that the machine does not have yet, or everything when they are not kept any more.
+    void SendTransactions();                                           // 0x0065c120
+    void HandleReplication(ReplicationMessage& message);               // 0x0065c4d0
+    void HandleStartRequest(StartReplicationRequestMessage& message);  // 0x00659e80
+    void HandleStartResponse(StartReplicationResponseMessage& message); // 0x00659fa0
+    void HandleStopRequest(StopReplicationRequestMessage& message);    // 0x0065a090
+    void HandleStopResponse(StopReplicationResponseMessage& message);  // 0x00659560
+    // INLINE: 00659a20 ?SetConnectivity@DyconetClient@Netlib@@QAEXK@Z
+    void SetConnectivity(unsigned long connectivity)
+    {
+        m_connectivity = connectivity;
+        m_numReachable = CountBits(m_connectivity);
+    }
 
     // INLINE: 00640450 ??2DyconetClient@Netlib@@SAPAXI@Z
     static void* operator new(unsigned size) { return Allocate(size, kMemoryDyconetClient); }
@@ -54,6 +76,8 @@ public:
 
     // INLINE: 0063cbf0 ?GetConnection@DyconetClient@Netlib@@QBEPAVDyconetConnection@2@XZ
     DyconetConnection* GetConnection() const { return m_connection; }
+    // INLINE: 006591e0 ?GetJoinKind@DyconetClient@Netlib@@QBEABW4JoinKind@2@XZ
+    const JoinKind& GetJoinKind() const { return m_joinKind; }
     // INLINE: 0063cc00 ?GetAddress@DyconetClient@Netlib@@QBEABVNetworkTrunkPortAddress@2@XZ
     const NetworkTrunkPortAddress& GetAddress() const { return m_address; }
     // INLINE: 0063cc10 ?GetMachineName@DyconetClient@Netlib@@QBEABVString@2@XZ
@@ -89,6 +113,7 @@ public:
     // INLINE: 0063cd20 ?GetVoiceDestinations@DyconetClient@Netlib@@QBEPBVDyconetConnectionIndex@2@XZ
     const DyconetConnectionIndex* GetVoiceDestinations() const { return m_voiceDestinations; }
 
+    bool IsAuthority() const { return m_isAuthority; }
     bool IsLocal() const { return m_isLocal; }
     unsigned long GetConnectivity() const { return m_connectivity; }
 
@@ -102,24 +127,26 @@ public:
     NetTime                     m_unknown1A8;                          // +0x1a8
     bool                        m_isLocal;                             // +0x1b0
     bool                        m_isAuthority;                         // +0x1b1
-    NetTime                     m_unknown1B8;                          // +0x1b8
+    NetTime                     m_connectivityTime;                    // +0x1b8  when it has looked at that the last time
     unsigned long               m_connectivity;                        // +0x1c0  one bit for each machine that it can reach
     unsigned long               m_numReachable;                        // +0x1c4  how many bits that are
     ClientNatType               m_natType;                             // +0x1c8
     PacketTime                  m_latency;                             // +0x1d0  to all other machines on average, in milliseconds
-    NetTime                     m_unknown1D8;                          // +0x1d8
+    NetTime                     m_bandwidthTime;                       // +0x1d8
     PacketTime                  m_bandwidth;                           // +0x1e0
     NetTime                     m_testTime;                            // +0x1e8  of its bandwidth test
     unsigned long               m_numTests;                            // +0x1f0
     unsigned long               m_estimate;                            // +0x1f4  how much it can send
-    NetTime                     m_unknown1F8;                          // +0x1f8
+    NetTime                     m_reliabilityTime;                     // +0x1f8
     float                       m_reliability;                         // +0x200  as a host, from 0 to 1
     DyconetConnectionIndex      m_voiceDestinations[DyconetConnectionIndex::kMax]; // +0x204
     Conduit*                    m_conduit;                             // +0xb04
     MessagePipe*                m_pipe;                                // +0xb08
-    void*                       m_unknownB0C;                          // +0xb0c
-    void*                       m_unknownB10;                          // +0xb10
-    bool                        m_unknownB14[3];                       // +0xb14
+    void*                       m_firstDataPipe;                       // +0xb0c
+    void*                       m_secondDataPipe;                      // +0xb10
+    bool                        m_isStopping;                          // +0xb14  waits for the answer to the request to stop
+    bool                        m_isStarting;                          // +0xb15
+    bool                        m_isReplicating;                       // +0xb16
     TransactionNumber           m_lastTransaction;                     // +0xb18  the last change that the machine has (a guess)
     MigrationResponse           m_migrationResponse;                   // +0xb20
 };

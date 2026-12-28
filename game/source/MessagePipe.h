@@ -11,6 +11,7 @@ namespace Netlib
 class Conduit;
 class DyconetClient;
 class PipeMessage;
+class Trunk;
 
 // Messages that wait until they are sent or until all of them are there.
 class MessageBuffer
@@ -43,6 +44,15 @@ public:
 
 unsigned GetMaxPacketSize();                                           // 0x006632f0  1300 bytes
 unsigned GetDefaultPacketSize();                                       // 0x00663970  180 bytes
+
+struct CloseReason
+{
+    enum Value { kNone, kClientRemoved = 2 };
+
+    CloseReason(Value value) : m_value(value) {}
+
+    Value m_value;
+};
 
 // The connection to one machine.
 class Conduit : public Moniker
@@ -94,13 +104,29 @@ public:
     // INLINE: 0063c690 ?IsBad@Conduit@Netlib@@QBE_NXZ
     bool IsBad() const { return m_isBad; }
 
+    void Start();                                                      // 0x0066dbf0
+    void Stop(CloseReason reason);                                     // 0x0066dcf0
+    void Release();                                                    // 0x0066b980
+    void KeepAlive(unsigned long number, unsigned long duration);      // 0x0066c290
+    // INLINE: 00659180 ?GetTrunk@Conduit@Netlib@@QBEPAVTrunk@2@XZ
+    Trunk* GetTrunk() const { return m_trunk; }
+    // INLINE: 00659190 ?GetPipe@Conduit@Netlib@@QAEPAVMessagePipe@2@XZ
+    MessagePipe* GetPipe() { return &m_pipe; }
+    // INLINE: 006591a0 ?GetFirstDataPipe@Conduit@Netlib@@QBEPAXXZ
+    void* GetFirstDataPipe() const { return m_firstDataPipe; }
+    // INLINE: 006591b0 ?GetSecondDataPipe@Conduit@Netlib@@QBEPAXXZ
+    void* GetSecondDataPipe() const { return m_secondDataPipe; }
+    // INLINE: 006591c0 ?IsUsed@Conduit@Netlib@@QBE_NXZ
+    bool IsUsed() const { return m_isUsed; }
+
     void StopBandwidthControl();                                       // 0x0066bf70
     void StartBandwidthControl(unsigned bandwidth, bool unknown);      // 0x0066bfc0
     void SetTargetBandwidth(unsigned bandwidth, unsigned step);        // 0x0066c030
 
     int                     m_numStrikes;                              // +0x0044  how often it was much slower than it should be
     bool                    m_isBad;                                   // +0x0048
-    int                     m_unknown004C[2];                          // +0x004c
+    Trunk*                  m_trunk;                                   // +0x004c
+    int                     m_unknown0050;                             // +0x0050
     NetworkTrunkPortAddress m_address;                                 // +0x0054
     int                     m_unknown010C;                             // +0x010c
     TrunkPortAddress        m_trunkAddress;                            // +0x0110
@@ -121,6 +147,10 @@ public:
     int                     m_latency;                                 // +0x1754
     int                     m_unknown1758[4];                          // +0x1758
     MessagePipe             m_pipe;                                    // +0x1768
+    int                     m_unknown97EC;                             // +0x97ec
+    void*                   m_secondDataPipe;                          // +0x97f0
+    void*                   m_firstDataPipe;                           // +0x97f4
+    bool                    m_isUsed;                                  // +0x97f8
 };
 
 // Makes what the pipes of a connection carry besides the messages. The game has one of its own; the name is ours.

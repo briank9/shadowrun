@@ -4,9 +4,9 @@
 // Not here: the empty 0x006eaf80.
 #include "Physics.h"
 #include "Component.h"
-#include "Emitter.h"
 #include "ErrorList.h"
 #include "RandomFloat.h"
+#include "Renderer.h"
 #include "Stream.h"
 
 namespace PixelStorm
@@ -28,7 +28,7 @@ void Physics::UnregisterClass()
 Physics::Physics(ClassData* classData)
     : Module(classData), m_function40(0), m_function44(0), m_function48(0)
 {
-    m_unknown58 = false;
+    m_turnsToVelocity = false;
     m_particleSize = kSmallParticle;
     m_noisePersistence = 1.0f;
     m_noiseFrequency = 1.0f;
@@ -108,7 +108,7 @@ void Physics::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         return;
     m_particleSize = kSmallParticle;
     IO::Read(IO::Read(IO::Read(stream, m_noisePersistence), m_noiseFrequency), m_noiseLayers);
-    IO::Read(stream, m_unknown58);
+    IO::Read(stream, m_turnsToVelocity);
     m_function40 = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
     if (errors->HasErrors())
         return;
@@ -126,7 +126,7 @@ void Physics::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::Write(IO::Write(IO::Write(stream, m_noisePersistence), m_noiseFrequency), m_noiseLayers);
-        IO::Write(stream, m_unknown58);
+        IO::Write(stream, m_turnsToVelocity);
         m_function40->SaveWithLength(stream, errors);
         m_function44->SaveWithLength(stream, errors);
         m_function48->SaveWithLength(stream, errors);
@@ -139,10 +139,10 @@ void Physics::InitParticle(const float* emitterValues, float* values, Component*
 {
     values[kValueRandom] = RandomFloat();
     particle->m_age = 0.0f;
-    // ORIGINAL BUG: no check whether the emitter is still there.
-    Emitter* emitter = component->GetEmitter();
-    float minimum = emitter->GetPhaseMinimum()->Evaluate(emitterValues);
-    float range = emitter->GetPhaseMaximum()->Evaluate(emitterValues) - minimum;
+    // ORIGINAL BUG: no check whether the renderer is still there.
+    Renderer* renderer = component->GetRenderer();
+    float minimum = renderer->GetPhaseMinimum()->Evaluate(emitterValues);
+    float range = renderer->GetPhaseMaximum()->Evaluate(emitterValues) - minimum;
     float noise = GetNoise(emitterValues, minimum, range, time);
     float phase;
     if (noise < 0.0f)
@@ -157,7 +157,7 @@ void Physics::InitParticle(const float* emitterValues, float* values, Component*
     }
     particle->m_phase = phase;
     values[kValuePhase] = phase;
-    float lifetime = emitter->GetLifetime()->Evaluate(values);
+    float lifetime = renderer->GetLifetime()->Evaluate(values);
     if (lifetime < 0.033333335f)
         lifetime = 0.033333335f;                                       // one frame
     particle->m_ageStep = 1.0 / lifetime;
