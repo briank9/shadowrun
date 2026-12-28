@@ -23,7 +23,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c9c
 
-protected:
+public:
     float m_unknownB8;                                                 // +0xb8
     float m_unknownBC;                                                 // +0xbc
     float m_unknownC0[3];                                              // +0xc0
@@ -34,7 +34,7 @@ protected:
     float m_unknownDC;                                                 // +0xdc
     float m_unknownE0;                                                 // +0xe0
     int m_unknownE4;                                                   // +0xe4
-    float m_unknownE8;                                                 // +0xe8
-    ResourceId m_wingModel;                                            // +0xf0  a guess
+    float m_openDelay;                                                // +0xe8  from the jump on
+    ResourceId m_wingModel;                                            // +0xf0
 };
 }

@@ -5,6 +5,7 @@
 // Not here: the empty 0x007e0800.
 #include "VisionModel.h"
 #include "ErrorList.h"
+#include "SrClassGroup.h"
 #include "TextureRequests.h"
 #include "SrAbilities.h"
 #include "Stream.h"

@@ -410,6 +410,25 @@
 | `source/SrLocalUser.cpp` | 8 (class `sr::SrLocalUser` and the names of the properties at LIVE) | all match |
 | `source/SrMission.cpp`, `SrMissionDeathMatch.cpp`, `SrMissionExtraction.cpp`, `SrMissionCTF.cpp` | 14, 8, 12 and 12 (the maps of the modes) | all match; left out: 0x008b69c0 |
 | `source/SrWorld.cpp` | 21 (class `sr::srWorld`) | all match; left out: 0x008f9bf0, 0x008fa440 |
+| `source/SrBiped.cpp` | 97 (class `sr::Biped`, the character: the small functions, what it carries, markers in the body, effects on it) | all match; left out: see the next two lines |
+| `source/SrBipedMove.cpp` | 18 (class `sr::Biped`: moving, looking, jumping, crouching, falling, the flashlight) | all match; left out: 0x007ad770, 0x007adf50, 0x007ae6e0, 0x007ad6c0, 0x007aec50, 0x007bacb0, 0x007b6a20, 0x007b97d0 and those not tried yet |
+| `source/SrBipedMagic.cpp` | 70 (class `sr::Biped`: essence, tech, magic, hard skin; also two functions of `sr::BipedStep`) | all match; left out: 0x007b5850, 0x007d46b0, 0x007d61e0, 0x007d7db0, the four that ask over the network and those not tried yet |
+| `source/SrWeapon.cpp` | 95 (class `sr::Weapon`: the small functions, start and end, reload, sounds, values for the display) | all match; left out: 0x0088f550, 0x00891640, 0x0088a1f0, 0x0088aaf0, 0x0088c460, 0x0088d7f0, 0x00896190, 0x00889d20 |
+| `source/SrWeaponCarry.cpp` | 10 (class `sr::Weapon`: into the hand, away, onto the ground) | all match |
+| `source/SrWeaponStep.cpp` | 1 (class `sr::Weapon`: what happens in every step) | matches |
+| `source/SrWeaponFire.cpp` | 10 (class `sr::Weapon`: shooting and striking) | all match; left out: 0x00897f20, 0x008935f0, 0x00897a00 |
+| `source/SrWeaponAim.cpp` | 3 (class `sr::Weapon`: zoom and aim) | all match |
+| `source/SrOrderFormWeapon.cpp` | 4 (class `sr::OrderFormWeapon`: the order for a new weapon) | all match |
+| `source/SrComponent.cpp` | 9 (class `sr::Component`: the base of what a character can do) | all match |
+| `source/Equipment.cpp` | 10 (class `sr::Equipment`: the base of magic, tech and ammunition) | all match; left out: small 0x00881320, 0x00881500-0x0088158a, 0x00881540, 0x00881660 |
+| `source/Tech.cpp`, `Tech.h` | 41 (class `sr::Tech`: the base of all tech) | all match; left out: small 0x00880270 |
+| `source/Magic.cpp`, `Magic.h` | 65 (class `sr::Magic`: the base of all magic) | all match; left out: 0x0087d8a0, 0x0087de90, 0x0087e980 and parts of its list of listeners |
+| `source/Phenomena.cpp`, `Phenomena.h` | 88 (class `sr::Phenomena`: an area around an object that acts on others) | all match; left out: 0x00884ba0 and small pieces of its map |
+| `source/ForcePhenomena.cpp`, `TransferPhenomena.cpp` | 9 and 9 (areas that push, and areas that hurt, heal or take essence) | all match |
+| `source/Ammo.cpp` | 38 (class `sr::Ammo`: the ammunition of a weapon) | all match; left out: 0x008632d0 |
+| `source/Reflexes.cpp`, `AntiMagicTech.cpp`, `Hologram.cpp` | 12, 9 and 22 (three techs) | all match; left out: 0x008642e0, 0x008647d0 |
+| `source/Gust.cpp`, `Ghost.cpp` | 12 and 19 (two magics) | all match |
+| `source/Hearing.cpp`, `Zoom.cpp`, `Glider.cpp`, `Gecko.cpp` | 9, 8, 14 and 9 (four techs) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -900,3 +919,32 @@
 - `a > b ? 1 : 0` in a bool function gives mov eax,1 / xor eax,eax; `if (!(x <= 0.0))` is not the same as `x > 0.0`.
 - `int lead = a - b; int behind = lead / 2;` instead of `a -= b;`.
 - An index over a small helper (`m_effects[ToIndex(team)]`, returns the number) can move the instructions of a whole switch.
+- A `struct` that holds two positions in maps (`LookupMap::Result`) gives other stack places than two locals. 0x007d61e0 went from 60 % to 99.6 % with two locals.
+- When a small function matches in one .cpp and not in another, look whether the function that it calls stands in the same .cpp: cl then knows which registers that one leaves alone (0x007b16c0 calls 0x007ac950). Move the called function, or use `CHECKED ELSEWHERE`.
+- Small functions of the same .cpp are put in place by cl. When the exe calls them, the caller belongs to another .cpp.
+- `int none = g_noResource.m_low;` as a local when the exe keeps half of the number in a register; `ResourceId x = list[i];` when it copies both halves first.
+- Return a vector through a `Vec3& out` argument when the exe reads the static values again after the call.
+- `Vec3 result; result = Vec3(...); return result;` instead of `return Vec3(...)` when the exe has a copy more (0x007aeff0, 0x007af190).
+- `const Matrix4x3* place = &GetTransform();` keeps the pointer in eax, a reference does not.
+- `float change = rate * time; x -= change;` and `double part = a * rest; out = part + b * share;` fix the order of the operands of sums.
+- `return x > 0.0f;` gives `mov eax, 1` / `xor eax, eax`; an `if` with two returns gives `mov al, 1`.
+- A test that the exe makes with `not al; test al, 1` can be written `((unsigned char)~(bits >> n) & 1) == 0`, when the inline function for the same bit does not give it (0x007ad000).
+- 0.67 stands in the exe as the double 0.6699999868869781, not as 0.67f; only the check of the constants sees that.
+- Functions that differ only in the target of a call "match" too: the check does not look at the name behind a call. Compare the list of `refs.py` with the addresses in the headers (`matched/scratch/game_sr_f2/t/addr.py` does that for a list of files). In this stretch it found eight mistakes, for example GetRoundsInClip and GetClipSize the wrong way round, StartUpdateBeforeStep instead of StopUpdateBeforeStep, and the quick slots of tech and magic swapped.
+- `a() == b()` and `a() || b()` with the operands swapped can give the same bytes with other targets, see the line above.
+- If the exe calls a function whose body is in the same file, cl knows which registers it uses. Then the body has to be visible (`AnglesCode.h` for `SetFromDirection`: 52% to 100% in `Gust::ActAt`) or has to stand in another file (`Hologram::IsRunning`).
+- A length whose terms are read from memory first and converted then (`movss`, `cvtps2pd`) takes the vector by value: `GetLength(Vec3 v)`. With `const Vec3&` cl uses `cvtss2sd` with memory.
+- In a function with a reference argument, `argument->member` and `m_member->member` are different values for cl (`mov edi,esi`). `NamedObjectIterator::Start` has to use its argument for `begin()` and the member for the end: 31% to 97%.
+- `element->GetWorldPlace()` written out each time and one `const Matrix4x3& place` give other orders of `movss` (`Hearing::Update`: 97% to 100%).
+- A `const T&` kept as a local variable and `object->member` written twice are different, too (`Glider::Vf17`: 45% to 100%).
+- An object with a destructor whose exception state is set before the first real step has an empty constructor and a function that starts it.
+- Named local for the result of `Get()` when the exe calls it before it pushes the other arguments.
+- `return x == 0.0f` gives the 27 byte form; `bool can = a < b; return can;` gives `setb`; a `bool` parameter that is tested with `test bl,bl` must be bool in all callers.
+- `throw()` at an external function (`Matrix4x3::CopyFrom`, `GetIdentityMatrix`) takes exception states out of constructors.
+- A constructor that assigns all in its body, not in the list, keeps two zero stores.
+- A `Vec3` given by value to a small static setter forces the copy.
+- `v[0]` in place of `v.x` changes the order of sums.
+- A destructor that is not declared leaves no vtable store in the deleting destructor.
+- `x > (double)0.05f` gives `comisd` with 0.05000000074505806.
+- When a loop has to go over pointers with `*i++`, write `Listener** listener = i++; (*listener)->F();`.
+- A range with a default constructor that sets 0 keeps zero stores that a plain struct loses.

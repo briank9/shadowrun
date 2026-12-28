@@ -24,11 +24,11 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c74
 
-protected:
+public:
     Vec3 m_unknownB8;                                                  // +0xb8
-    float m_unknownC4;                                                 // +0xc4
-    bool m_unknownC8;                                                  // +0xc8
-    ResourceId m_unknownD0;                                            // +0xd0
-    bool m_unknownD8;                                                  // +0xd8
+    float m_duration;                                                  // +0xc4
+    bool m_isTimed;                                                    // +0xc8
+    ResourceId m_image;                                                // +0xd0
+    bool m_showsOwner;                                                 // +0xd8
 };
 }

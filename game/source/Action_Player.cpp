@@ -197,7 +197,7 @@ void Action_Player::FinishStep()
                         if (!biped->HasWeaponOfType(m_weapon))
                         {
                             OrderFormWeapon* order = new OrderFormWeapon(m_weapon, (HandlePool)1, 0, 0, 0, biped,
-                                                                         OrderFormWeapon::OnCreated);
+                                                                         OrderFormWeapon::GiveWeapon);
                             order->SetOwner(biped, 7);
                             order->Submit();
                         }
@@ -207,7 +207,7 @@ void Action_Player::FinishStep()
                         char slot = biped->FindWeaponByType(m_weapon);
                         if (slot != 7)
                         {
-                            Weapon* weapon = biped->GetWeaponSlot(slot)->m_weapon.Get();
+                            Weapon* weapon = biped->GetWeaponSlot(slot)->Get();
                             if (weapon)
                             {
                                 biped->DropWeaponInSlot(slot);

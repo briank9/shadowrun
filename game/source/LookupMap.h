@@ -22,6 +22,13 @@ public:
             m_position = map->find(key);
             m_end = map->end();
         }
+        // The first entry; for a way through the whole map with Next.
+        Result(Map* map)
+        {
+            m_map = map;
+            m_position = map->begin();
+            m_end = map->end();
+        }
         // That there is a destructor is a guess: without it cl builds Find into the functions that call it.
         ~Result() {}
         Result& operator=(const Result& other)
@@ -45,6 +52,7 @@ public:
             return true;
         }
         bool IsAtEnd() const { return m_position == m_end; }
+        void Next() { ++m_position; }
 
     private:
         Map*                   m_map;                                  // +0x00
@@ -70,7 +78,34 @@ public:
 
     LookupMap() : m_unknown0C(0), m_unknown10(0) {}
 
+    // The same as Result for a map that is not changed.
+    class ConstResult
+    {
+    public:
+        ConstResult(const Map* map, const K& key)
+        {
+            m_map = map;
+            m_position = map->find(key);
+            m_end = map->end();
+        }
+        ~ConstResult() {}
+        const V& GetValue() const { return m_position->second; }
+        bool IsAtEnd() const { return m_position == m_end; }
+
+    private:
+        const Map*                   m_map;                            // +0x00
+        typename Map::const_iterator m_position;                       // +0x04
+        typename Map::const_iterator m_end;                            // +0x08
+    };
+
     Result Find(const K& key) { return Result(this, key); }
+    Result GetAll() { return Result(this); }
+    ConstResult Find(const K& key) const { return ConstResult(this, key); }
+    bool Contains(const K& key) const
+    {
+        ConstResult found = Find(key);
+        return !found.IsAtEnd();
+    }
     void Set(const K& key, const V& value) { (*this)[key] = value; }
     // The place moves on to the next entry.
     void Remove(Iterator& position) { position.Erase(); }

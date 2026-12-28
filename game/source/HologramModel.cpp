@@ -44,11 +44,11 @@ void HologramModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
                 __debugbreak();
         }
         IO::Read(stream, m_unknownB8);
-        IO::Read(stream, m_unknownC8);
-        IO::Read(stream, m_unknownC4);
-        IO::Read(stream, m_unknownD0);
+        IO::Read(stream, m_isTimed);
+        IO::Read(stream, m_duration);
+        IO::Read(stream, m_image);
         if (key.IsFromVersion(11))
-            IO::Read(stream, m_unknownD8);
+            IO::Read(stream, m_showsOwner);
     }
 }
 
@@ -60,10 +60,10 @@ void HologramModel::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::Write(stream, m_unknownB8);
-        IO::Write(stream, m_unknownC8);
-        IO::Write(stream, m_unknownC4);
-        IO::Write(stream, m_unknownD0);
-        IO::Write(stream, m_unknownD8);
+        IO::Write(stream, m_isTimed);
+        IO::Write(stream, m_duration);
+        IO::Write(stream, m_image);
+        IO::Write(stream, m_showsOwner);
     }
 }
 
@@ -72,9 +72,9 @@ void HologramModel::Save(IO::Stream* stream, ErrorList* errors)
 HologramModel::HologramModel(ClassData* classData) : TechModel(classData)
 {
     m_unknownB8 = Vec3(0.0f, 0.0f, 0.0f);
-    m_unknownC8 = false;
-    m_unknownC4 = 0.0f;
-    m_unknownD8 = true;
+    m_isTimed = false;
+    m_duration = 0.0f;
+    m_showsOwner = true;
 }
 
 // Creates an object of its class: gets 224 bytes and a handle, then runs the constructor with the class data; returns null when there

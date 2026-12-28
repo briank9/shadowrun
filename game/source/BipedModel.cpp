@@ -348,7 +348,7 @@ void BipedModel::Save(IO::Stream* stream, ErrorList* errors)
     stream->WriteBytes(&m_unknown3E0.m_unknown70, sizeof(m_unknown3E0.m_unknown70));
     stream->WriteBytes(&m_unknown3E0.m_unknown80, sizeof(m_unknown3E0.m_unknown80));
     IO::Write(stream, m_unknown3E0.m_unknown90);
-    IO::Write(stream, m_unknown338);
+    IO::Write(stream, m_race);
     IO::Write(stream, m_unknown490);
     IO::Write(stream, m_unknown990);
     for (int i = 0; i < 5; ++i)
@@ -441,7 +441,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     bool has5d4;
     IO::Read(stream, has5d4);
     if (has5d4)
-        m_unknown5D4 = PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
+        m_unknown5D4 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
     else
         m_unknown5D4 = 0;
     if (key.IsFromVersion(21))
@@ -449,7 +449,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         bool has5d8;
         IO::Read(stream, has5d8);
         if (has5d8)
-            m_unknown5D8 = PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
+            m_unknown5D8 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
         else
             m_unknown5D8 = 0;
     }
@@ -574,7 +574,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         int old2;
         IO::Read(stream, old2);
     }
-    m_unknown5E4 = PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
+    m_unknown5E4 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
     IO::Read(stream, n);
     m_moveSpeeds.Resize(n);
     for (i = 0; i < n; i++)
@@ -839,7 +839,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     }
     m_unknown3E0.m_unknown20 = m_unknown3E0.m_unknown00;
     m_unknown3E0.m_unknown30 = m_unknown3E0.m_unknown10;
-    IO::Read(stream, m_unknown338);
+    IO::Read(stream, m_race);
     if (key.IsFromVersion(37))
         IO::Read(stream, m_unknown490);
     if (key.IsFromVersion(38))
@@ -860,8 +860,8 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         IO::Read(stream, m_unknown6B8);
     if (key.IsFromVersion(53))
     {
-        m_unknown6A0 = PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
-        m_unknown6A4 = PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
+        m_unknown6A0 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
+        m_unknown6A4 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
         IO::Read(stream, m_unknown73C);
         IO::Read(stream, m_unknown73D);
         IO::Read(stream, m_unknown73E);
@@ -881,7 +881,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     }
     if (key.IsFromVersion(58))
         IO::Read(stream, m_unknown808);
-    if (m_unknown338 == 3)
+    if (m_race == 3)
     {
         m_unknown6C4 = 3.75f;
         m_unknown6C8 = 0.7f;

@@ -195,7 +195,7 @@ struct __declspec(align(16)) Matrix4x3
     const float* operator[](int row) const { return &(&x)[row].x; }
     float* operator[](int row) { return &(&x)[row].x; }
 
-    Matrix4x3& CopyFrom(const Matrix4x3& matrix);                      // 0x00514b80  the name is ours
+    Matrix4x3& CopyFrom(const Matrix4x3& matrix) throw();              // 0x00514b80  the name is ours
     void Set(const Quaternion& q, const Vec3& place)
     {
         position = place;
@@ -226,6 +226,8 @@ struct __declspec(align(16)) Matrix4x3
         y.Normalize();
         z.SetCross(x, y);
     }
+    // The same as SetRotation, for the places where the exe calls it.
+    Matrix4x3& SetRotationByCall(const Quaternion& q);                 // 0x004e5a50
     void SetRotation(const Quaternion& q)
     {
         float two = g_two;

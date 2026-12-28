@@ -26,6 +26,8 @@ public:
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c98
 
 protected:
+    friend class Biped;
+
     float m_unknownB8;                                                 // +0xb8
     float m_unknownBC;                                                 // +0xbc
     float m_unknownC0;                                                 // +0xc0

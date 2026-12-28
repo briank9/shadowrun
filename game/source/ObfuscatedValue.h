@@ -49,6 +49,8 @@ public:
         return value;
     }
     long Set(T value) { return LiveProtectedStore(m_lowKey, m_highKey, value); }
+    // For numbers that are not integers: stores the bits as they are.
+    void SetBits(T value) { LiveProtectedStore(m_lowKey, m_highKey, *(const unsigned*)&value); }
 };
 }
 

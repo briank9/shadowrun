@@ -7,6 +7,7 @@
 #include "AdeptVoiceManager.h"
 #include "SrOrderFormWeapon.h"
 #include "UserManager.h"
+#include "OrderFormSrEvent.h"
 
 void AllowLogUpload();                                                 // 0x004733b0  the name is a guess
 

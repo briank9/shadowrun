@@ -229,10 +229,10 @@ bool CreateSrEvent(OrderFormsrEvent* order, srEvent* effect, void* context)
                 {
                     if (IsMarkerName(name))
                     {
-                        if (Node* part = ((Weapon*)target)->FindOwnMarker(name))
+                        if (Node* part = ((Weapon*)target)->FindOutsideMarker(name))
                             marker = part;
                     }
-                    else if (Node* part = ((Weapon*)target)->FindOwnJoint(name))
+                    else if (Node* part = ((Weapon*)target)->FindOutsideJoint(name))
                         joint = part;
                 }
             }
@@ -291,8 +291,8 @@ void srEvent::StartSubEffect(const SubEffect& effect, PixelStorm::EffectReferenc
         OrderFormsrEvent* order = new OrderFormsrEvent(effect.m_effect, m_material, (HandlePool)3, 0, &m_element.Get()->GetWorldPlace(),
                                                        &reference, 0, CreateSrEvent);
         if (effect.m_isAttached)
-            order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), m_joint.Get(), m_jointOwner.Get(), m_part.Get(),
-                                  m_partOwner.Get(), IsInPhysics(), &m_offset);
+            order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), m_marker.Get(), m_joint.Get(), m_secondMarker.Get(),
+                                  m_secondJoint.Get(), IsInPhysics(), &m_offset);
         else
             order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), 0, 0, 0, 0, IsInPhysics(), 0);
         order->Submit();

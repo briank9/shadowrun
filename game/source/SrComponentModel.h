@@ -22,7 +22,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cc8
 
-protected:
+public:
     Array<ResourceId> m_nameTables;                                    // +0x48  one table of texts for each language
     DisplayString m_name;                                              // +0x50
 };

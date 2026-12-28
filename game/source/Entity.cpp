@@ -782,8 +782,8 @@ float Entity::Vf41() { return 0.0f; }
 // FUNCTION: 0052be20 ?Vf48@Entity@Adept@@UAEMXZ
 float Entity::Vf48() { return 0.0f; }
 
-// FUNCTION: 0052be30 ?Vf4A@Entity@Adept@@UAEXXZ
-void Entity::Vf4A() { Vf49(0); }
+// FUNCTION: 0052be30 ?Vf4A@Entity@Adept@@UAEABUMatrix4x3@@XZ
+const Matrix4x3& Entity::Vf4A() { return Vf49(0); }
 
 // FUNCTION: 0052be40 ?Vf4B@Entity@Adept@@UAEHXZ
 int Entity::Vf4B() { return 0; }

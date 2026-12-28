@@ -448,7 +448,7 @@ void srGameTypeExtraction::NotifyCinemas()
             m_lastCarried = g_gameClock->GetExactTime();
             Biped* character = artifact->GetHolder().Get();
             srPlayer* player = character->GetPlayer().Get();
-            character->m_unknownBB8 = false;
+            character->SetHasTimedEffect(false);
             if (player)
             {
                 player->AddArtifactTime(g_gameClock->GetExactFrameTime());
@@ -472,7 +472,7 @@ void srGameTypeExtraction::NotifyCinemas()
                     }
                     if (m_firstCarrier == player->GetId())
                         player->AddMoney(0, 29, 0);
-                    if (character->HasLastingEffect() && character->m_unknown988)
+                    if (character->HasLastingEffect() && character->IsUnknown988())
                         player->AddMoney(0, 36, 0);
                     gaia::MoverAI* ai = (gaia::MoverAI*)player->GetAI().Get();
                     if (ai && ai->HasEnemiesNear(0, 20.0f, 4) && !ai->GetStimulus()->WasHurtWithin(10.0f))

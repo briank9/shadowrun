@@ -13,6 +13,16 @@ public:
     int GetSize() const { return m_size; }
     T& operator[](int i) { return m_entries[i]; }
     const T& operator[](int i) const { return m_entries[i]; }
+    // -1: not in the list
+    int FindEntry(const T& entry) const
+    {
+        for (int i = 0; i < m_size; i++)
+        {
+            if (m_entries[i] == entry)
+                return i;
+        }
+        return -1;
+    }
 
 protected:
     int      m_size;                                                   // +0x00

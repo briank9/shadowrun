@@ -22,9 +22,9 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c70
 
-protected:
-    ResourceId m_unknownB8;                                            // +0xb8
-    int m_unknownC0;                                                   // +0xc0
-    float m_unknownC4;                                                 // +0xc4
+public:
+    ResourceId m_projectile;                                           // +0xb8
+    int m_number;                                                      // +0xc0
+    float m_pause;                                                     // +0xc4
 };
 }

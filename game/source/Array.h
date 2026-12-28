@@ -19,6 +19,8 @@ public:
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     T* GetData() { return m_data; }
     __forceinline int GetSize() const { return m_size; }
+    // cl reads the number later than with GetSize: after a call that stands in front of it.
+    const int& GetSizeReference() const { return m_size; }
     int GetNumBytes() const { return m_size * sizeof(T); }
 
     // Keeps the entries that fit.

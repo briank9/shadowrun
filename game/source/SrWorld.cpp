@@ -12,6 +12,7 @@
 #include "ErrorList.h"
 #include "OrderFormSrEvent.h"
 #include "SimpleMeshModel.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "SrGameType.h"
@@ -85,8 +86,9 @@ void srWorld::UnregisterClass()
     s_class = 0;
 }
 
-// FUNCTION: 008f9550 ?SaveState@srWorld@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
-void srWorld::SaveState(IO::Stream* stream, ErrorList* errors) { gaia::gaiaWorld::SaveState(stream, errors); }
+// Only calls the function of the base class.
+// FUNCTION: 008f9550 ?ApplyPlacementMarks@srWorld@sr@@UAEPAVCell@Adept@@PAV34@H@Z
+Adept::Cell* srWorld::ApplyPlacementMarks(Adept::Cell* cell, int options) { return gaia::gaiaWorld::ApplyPlacementMarks(cell, options); }
 
 // FUNCTION: 008f95d0 ?Save@srWorld@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srWorld::Save(IO::Stream* stream, ErrorList* errors) { gaia::gaiaWorld::Save(stream, errors); }
@@ -264,9 +266,9 @@ void srWorld::Vf57()
             continue;
         Biped* character = (Biped*)object;
         bool isLying = character->IsLyingOrDying(character->LookUpModel());
-        if (!isLying || character->m_unknown989)
+        if (!isLying || character->IsUnknown989())
         {
-            if (!character->m_unknown988)
+            if (!character->IsUnknown988())
                 continue;
             if (character->GetOwnerBiped().LookUp() && !character->GetOwnerBiped().Get()->IsDead(character->GetObjectModel()))
                 continue;
@@ -283,10 +285,10 @@ void srWorld::Vf57()
         ++j;
         if (!weapon->IsCarried())
         {
-            if (weapon->IsSwitchedOn())
-                weapon->SetSwitchedOn(false);
-            if (weapon->IsTriggerHeld())
-                weapon->SetTriggerHeld(true);
+            if (weapon->IsActive())
+                weapon->SetActive(false);
+            if (weapon->HasFireEffect())
+                weapon->EndFireEffect(true);
         }
     }
 }

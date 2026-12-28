@@ -6,6 +6,7 @@
 #include "TransferPhenomenaModel.h"
 #include "ErrorList.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr
@@ -32,13 +33,13 @@ TransferPhenomenaModel::~TransferPhenomenaModel() {}
 // FUNCTION: 007e5880 ??0TransferPhenomenaModel@sr@@QAE@PAVClassData@@@Z
 TransferPhenomenaModel::TransferPhenomenaModel(ClassData* classData) : PhenomenaModel(classData)
 {
-    m_unknownD0 = g_noResource;
-    m_unknownC0 = false;
-    m_unknownD8 = 0.5f;
-    m_unknownDC = 1.0f;
-    m_unknownC1 = true;
-    m_unknownE4 = true;
-    m_unknownE0 = 2.0f;
+    m_sourceDamage = g_noResource;
+    m_usesDistance = false;
+    m_nearDistance = 0.5f;
+    m_farDistance = 1.0f;
+    m_actsWhenFull = true;
+    m_isFromCenter = true;
+    m_radius = 2.0f;
 }
 
 // FUNCTION: 007e5910 ?Create@TransferPhenomenaModel@sr@@SAPAXW4HandlePool@@@Z
@@ -60,25 +61,25 @@ void TransferPhenomenaModel::Load(IO::Stream* stream, const ClassKey& key, Error
     if (!errors->HasErrors())
     {
         if (key.IsFromVersion(13))
-            IO::Read(stream, m_unknownC4);
+            IO::Read(stream, m_damages);
         else
         {
             ResourceId id;
             IO::Read(stream, id);
-            m_unknownC4.Resize(1);
-            m_unknownC4[0] = id;
+            m_damages.Resize(1);
+            m_damages[0] = id;
         }
-        IO::Read(stream, m_unknownD0);
-        IO::Read(stream, m_unknownD8);
-        IO::Read(stream, m_unknownDC);
-        IO::Read(stream, m_unknownE0);
-        IO::Read(stream, m_unknownC0);
+        IO::Read(stream, m_sourceDamage);
+        IO::Read(stream, m_nearDistance);
+        IO::Read(stream, m_farDistance);
+        IO::Read(stream, m_radius);
+        IO::Read(stream, m_usesDistance);
         if (!key.IsFromVersion(19))
             IO::Read(stream, unused);
         if (key.IsFromVersion(8))
-            IO::Read(stream, m_unknownC1);
+            IO::Read(stream, m_actsWhenFull);
         if (key.IsFromVersion(10))
-            IO::Read(stream, m_unknownE4);
+            IO::Read(stream, m_isFromCenter);
     }
 }
 
@@ -88,14 +89,14 @@ void TransferPhenomenaModel::Save(IO::Stream* stream, ErrorList* errors)
     PhenomenaModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownC4);
-        IO::Write(stream, m_unknownD0);
-        IO::Write(stream, m_unknownD8);
-        IO::Write(stream, m_unknownDC);
-        IO::Write(stream, m_unknownE0);
-        IO::Write(stream, m_unknownC0);
-        IO::Write(stream, m_unknownC1);
-        IO::Write(stream, m_unknownE4);
+        IO::Write(stream, m_damages);
+        IO::Write(stream, m_sourceDamage);
+        IO::Write(stream, m_nearDistance);
+        IO::Write(stream, m_farDistance);
+        IO::Write(stream, m_radius);
+        IO::Write(stream, m_usesDistance);
+        IO::Write(stream, m_actsWhenFull);
+        IO::Write(stream, m_isFromCenter);
     }
 }
 }

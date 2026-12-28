@@ -135,10 +135,10 @@ public:
     virtual float Vf77(const ObjectModel* model);                      // 0x008da1e0
     virtual void NotifyMakerDead();                                    // 0x008dc930
     virtual void NotifyMakerRemoved();                                 // 0x008dc9e0
-    // INLINE: 007f97f0 ?Vf7A@Object@sr@@UAE_NH@Z
-    virtual bool Vf7A(int) { return false; }
-    // INLINE: 007f9800 ?Vf7B@Object@sr@@UAE_NH@Z
-    virtual bool Vf7B(int) { return false; }
+    // INLINE: 007f97f0 ?Vf7A@Object@sr@@UAE_NPBVObjectModel@2@@Z
+    virtual bool Vf7A(const ObjectModel*) { return false; }
+    // INLINE: 007f9800 ?Vf7B@Object@sr@@UAE_NPBVObjectModel@2@@Z
+    virtual bool Vf7B(const ObjectModel*) { return false; }
     // INLINE: 007f9810 ?Vf7C@Object@sr@@UAEMXZ
     virtual float Vf7C() { return 0.0f; }
     virtual float GetNormalHealth();                                   // 0x008dcef0  the name is a guess
@@ -150,8 +150,8 @@ public:
     virtual float Vf80() { return 1.0f; }
     // INLINE: 007f9850 ?Vf81@Object@sr@@UAEMXZ
     virtual float Vf81() { return 0.0f; }
-    // INLINE: 007f9860 ?Vf82@Object@sr@@UAEXH@Z
-    virtual void Vf82(int) {}
+    // INLINE: 007f9860 ?Vf82@Object@sr@@UAEXM@Z
+    virtual void Vf82(float) {}
     virtual void UpdateLowHealthEffect();                              // 0x008e23d0
     // Essence is what magic and tech are paid with; only characters have it. The object tells the sound its share.
     // INLINE: 007f9870 ?GetEssence@Object@sr@@UAEMXZ
@@ -185,6 +185,7 @@ public:
     bool  PickRandomJoint(Adept::JointElement** joint, int* index, Vec3* position);   // 0x008dc3e0
     void  StopLastingEffect();                                         // 0x008dc8c0
     void  ForgetOwner();                                               // 0x008dd180
+    const double& GetTimeOfCreation() const { return m_timeOfCreation; }
     void  ApplyPose(FasaAnim::ChannelData* pose);                      // 0x008dd1a0
     MaterialId GetGroundMaterial();                                    // 0x008de190
     void  SetAnimationState(int state);                                // 0x008df2e0
@@ -207,6 +208,9 @@ public:
         m_followedMarker = marker;
         m_unknown332 = unknown;
     }
+    // Both for things that are held at a marker of the object that they follow, like the wings of the glider.
+    void SetFollowedMarker(const Node* marker) { m_followedMarker = marker; }
+    void SetUnknown333(bool value) { m_unknown333 = value; }
     // INLINE: 00825b50 ?SetUnknown349@Object@sr@@QAEX_N@Z
     void SetUnknown349(bool value) { m_unknown349 = value; }
     void SetUnknown348(bool value) { m_unknown348 = value; }

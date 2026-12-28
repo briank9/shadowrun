@@ -75,6 +75,7 @@ public:
     virtual int GetBone(int body);
 
     int GetNumBodies() const { return m_bodies.GetSize(); }
+    const KeyedList<hkRigidBody*, int>& GetBodyList() const { return m_bodies; }
     hkRigidBody* const* GetBodies() const { return &m_bodies[0]; }
     // The same as GetBone, in place.
     int GetBoneOfBody(int body) { return m_bodies.GetKey(body); }

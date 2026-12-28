@@ -8,6 +8,7 @@
 #include "Havok/hkCollidable.h"
 #include "ShapeNote.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr
@@ -37,7 +38,7 @@ void PhenomenaModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
     {
         IO::Read(stream, m_unknownA8);
         IO::Read(stream, m_unknownB4);
-        IO::Read(IO::Read(stream, m_area.m_box), m_area.m_unknown18);
+        IO::Read(IO::Read(stream, m_area.m_box), m_area.m_layer);
         IO::Read(stream, m_unknown78);
         IO::Read(stream, m_unknown80);
         if (!key.IsFromVersion(14))
@@ -73,7 +74,7 @@ void PhenomenaModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
             IO::Read(stream, m_unknownA4);
         }
         if (key.IsFromVersion(13))
-            IO::Read(stream, m_unknownB8);
+            IO::Read(stream, m_usesContactScale);
     }
 }
 
@@ -86,7 +87,7 @@ void PhenomenaModel::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(stream, m_unknownA8);
         IO::Write(stream, m_unknownB4);
-        IO::Write(IO::Write(stream, m_area.m_box), m_area.m_unknown18);
+        IO::Write(IO::Write(stream, m_area.m_box), m_area.m_layer);
         IO::Write(stream, m_unknown78);
         IO::Write(stream, m_unknown80);
         IO::Write(stream, m_unknownB6);
@@ -112,7 +113,7 @@ void PhenomenaModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown98);
         IO::Write(stream, m_unknownA0);
         IO::Write(stream, m_unknownA4);
-        IO::Write(stream, m_unknownB8);
+        IO::Write(stream, m_usesContactScale);
     }
 }
 
@@ -137,7 +138,7 @@ PhenomenaModel::PhenomenaModel(ClassData* classData) : ComponentModel(classData)
     m_unknownB5 = false;
     m_unknownB0 = 0;
     m_shape = 0;
-    m_unknownB8 = false;
+    m_usesContactScale = false;
     m_isShapeFromFile = false;
 }
 

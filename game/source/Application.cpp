@@ -323,7 +323,7 @@ void Application::UpdateServices(float time)
     g_input->Update(time);
     Netlib::NotificationManager::Get()->Update();
     if (s_time > 1.5f)
-        Netlib::UserManager::s_instance->UpdateSignIn();
+        Netlib::UserManager::s_instance->Update();
     else
         s_time += time;
 }

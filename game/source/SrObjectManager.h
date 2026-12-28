@@ -15,6 +15,8 @@ class Projectile;
 class srPlayer;
 class Weapon;
 
+class Biped;
+
 class ObjectManager : public Adept::EntityManager
 {
 public:
@@ -47,6 +49,7 @@ public:
     virtual void Vf25(int time, int unknown);                                               // 0x0071e5b0
 
     // Only the server does that: the change goes to all machines.
+    void ReportLanding(Biped* biped, float damage);                    // 0x007209b0  tells the server; the name is ours
     void QueueChange(WorldChange* change);                             // 0x007249d0
     void UseWeapons();                                                 // 0x00721260  what the other machines have reported
     // Both delete objects that do not outlive a round: those of one pool of handles, or those in the list.

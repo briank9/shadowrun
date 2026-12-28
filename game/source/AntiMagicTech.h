@@ -1,0 +1,35 @@
+// The tech that throws grenades against magic by itself.
+#pragma once
+
+#include "Tech.h"
+
+namespace sr
+{
+class ProjectileModel;
+
+class AntiMagicTech : public Tech
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
+
+    AntiMagicTech(ClassData* classData);
+    virtual ~AntiMagicTech();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Throws them, some when he gets the tech and later one after each pause.
+    virtual void Vf17();                                               // 0x008642e0
+
+    static Adept::ComponentClassData* s_class;                         // 0x01959cb0
+
+private:
+    // Throws so many at once.
+    void Throw(int number);                                            // 0x008647d0
+
+    float                          m_pauseTime;                        // +0x48
+    float                          m_startTime;                        // +0x4c
+    bool                           m_isStarting;                       // +0x50
+    NodeReference<ProjectileModel> m_projectile;                       // +0x54
+};
+}

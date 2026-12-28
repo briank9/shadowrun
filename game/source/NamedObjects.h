@@ -27,7 +27,11 @@ public:
     void Rename(Adept::Receiver* object, const SharedWString& name);   // 0x004b8060
 
 private:
-    int m_unknown[14];                                                 // two sorted tables and a lock
+    friend class NamedObjectIterator;
+
+    int  m_names[3];                                                   // +0x00  a map from the names to the objects
+    char m_section[0x18];                                              // +0x0c  CRITICAL_SECTION
+    int  m_unknown24[5];                                               // +0x24  with a second table
 };
 extern NamedObjects* g_namedObjects;                                   // 0x01277b18
 NamedObjects* GetNamedObjects();                                       // 0x0048df10

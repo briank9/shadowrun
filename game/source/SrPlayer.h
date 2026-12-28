@@ -14,8 +14,10 @@
 
 namespace sr
 {
+class ControlsManager;
 class Biped;
 class BuyMenu;
+class ControlsManager;
 class HUDBuy;
 class HUDNavPoint;
 class HUDWindow;
@@ -103,7 +105,7 @@ public:
     virtual bool IsCharacterSeen(const Node* character);               // 0x00782240
     virtual void OnCharacterAdded(const Biped* character);             // 0x007866d0
     virtual void Vf4C();                                               // 0x007843b0
-    virtual void Vf4D(int unknown);                                    // 0x007843c0
+    virtual void OnEssenceMissing(int cost);                           // 0x007843c0  the name is a guess
     virtual void RequestPurchaseWeapon(const ResourceId& weapon, int unknown, int slot);   // 0x0077e7e0
     virtual void RequestPurchaseAmmo(int unknown1, int unknown2);      // 0x0077bc90
     virtual bool HasWeapon(const ResourceId& weapon);                  // 0x0077e870
@@ -275,7 +277,7 @@ public:
     int                     m_artifactRay;                             // +0x2c8
     unsigned                m_seenRayTarget;                           // +0x2cc  the handle of the character that is tested
     SeenVector              m_seenCharacters;                          // +0x2d0
-    ObjectHandle<Node>      m_unknown2E0;                              // +0x2e0
+    ObjectHandle<ControlsManager> m_controls;                        // +0x2e0
     ObjectHandle<Biped>     m_unknown2E4;                              // +0x2e4
     // [0] is what his next character gets, [1] what he owns now.
     Array<bool>             m_hasTech[2];                              // +0x2e8
@@ -394,12 +396,17 @@ public:
     int GetNavPointNumber(int index) const { return m_navPointNumbers[index]; }
     // INLINE: 00826a70 ?SetNavPointNumber@humanPlayer@sr@@QAEXHH@Z
     void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
+    const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
+
+    void SetUpScreen();                                                // 0x007c80c0  the name is ours
 
     static ClassData* s_class;                                         // 0x01957a30
 
 private:
-    char                    m_unknown548[0x6c];                        // +0x548
+    int                     m_unknown548[2];                           // +0x548
+    ObjectHandle<Biped>     m_unknown550;                              // +0x550  another character near him, perhaps
+    char                    m_unknown554[0x60];                        // +0x554
     int                     m_navPointNumbers[50];                     // +0x5b4  how many there are is a guess
     char                    m_unknown67C;                              // +0x67c
     bool                    m_isWheelAllowed;                          // +0x67d

@@ -46,14 +46,14 @@ void GameConnection::Vf10()
     sr::OnGameJoined(this);
 }
 
-// FUNCTION: 00680d40 ?HasClient@GameConnection@PCNetwork@@QAE_NABVNetworkTrunkPortAddress@Netlib@@@Z
-bool GameConnection::HasClient(const Netlib::NetworkTrunkPortAddress& address) { return Netlib::DyconetConnection::HasClient(address); }
+// FUNCTION: 00680d40 ?HasClient@GameConnection@PCNetwork@@QAE_NABVDyconetConnectionIdentifier@Netlib@@@Z
+bool GameConnection::HasClient(const Netlib::DyconetConnectionIdentifier& client) { return Netlib::DyconetConnection::HasClient(client); }
 
-// Finds a machine of the match by its address and returns it as an object of the game class, or null.
-// FUNCTION: 00680d50 ?FindClient@GameConnection@PCNetwork@@QAEPAVGameClient@2@ABVNetworkTrunkPortAddress@Netlib@@@Z
-GameClient* GameConnection::FindClient(const Netlib::NetworkTrunkPortAddress& address)
+// Finds a machine of the match by its identifier and returns it as an object of the game class, or null.
+// FUNCTION: 00680d50 ?FindClient@GameConnection@PCNetwork@@QAEPAVGameClient@2@ABVDyconetConnectionIdentifier@Netlib@@@Z
+GameClient* GameConnection::FindClient(const Netlib::DyconetConnectionIdentifier& client)
 {
-    return dynamic_cast<GameClient*>(Netlib::DyconetConnection::FindClient(address));
+    return dynamic_cast<GameClient*>(Netlib::DyconetConnection::FindClient(client));
 }
 
 // FUNCTION: 00680d80 ?HasClient@GameConnection@PCNetwork@@QAE_NABVDyconetConnectionIndex@Netlib@@@Z

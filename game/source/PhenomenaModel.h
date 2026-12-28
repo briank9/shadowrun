@@ -10,17 +10,19 @@ class hkShape;
 
 namespace sr
 {
+enum { kNoLayer = 0x1f };
+
 struct PhenomenaBox
 {
     PhenomenaBox() {}
-    PhenomenaBox(const Vec3& min, const Vec3& max, int unknown) : m_unknown18(unknown)
+    PhenomenaBox(const Vec3& min, const Vec3& max, int layer) : m_layer(layer)
     {
         m_box.max = max;
         m_box.min = min;
     }
 
     Box m_box;                                                         // +0x00
-    int m_unknown18;                                                  // +0x18
+    int m_layer;                                                       // +0x18  of the shape in the physics world, kNoLayer: it has none
 };
 
 // The game registers it under the name sr::Phenomena::Model.
@@ -39,7 +41,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cc4
 
-protected:
+public:
     PhenomenaBox m_area;                                               // +0x58
     ResourceId m_unknown78;                                            // +0x78
     ResourceId m_unknown80;                                            // +0x80
@@ -56,6 +58,6 @@ protected:
     bool m_unknownB5;                                                  // +0xb5
     bool m_unknownB6;                                                  // +0xb6
     bool m_isShapeFromFile;                                            // +0xb7
-    bool m_unknownB8;                                                  // +0xb8
+    bool m_usesContactScale;                                                  // +0xb8
 };
 }

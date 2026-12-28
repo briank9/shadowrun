@@ -97,7 +97,7 @@ public:
     Vec3 GetTargetDirection(const Matrix4x3& place);                   // 0x008cfe30
     Havok::Collidable* GetStuckTo();                                   // 0x008d0310  0 when it does not stick to anything
     // Its damage and what else it carries, once.
-    void GoOff(const Vec3* place, const Vec3* up, int unknown, Havok::World* world);  // 0x008d0350
+    void GoOff(const Vec3* place, const Vec3* up, bool isForced, Havok::World* world);   // 0x008d0350
     void End(const Matrix4x3& place, bool withFirstEffect);            // 0x008d03a0
     void UpdateFilter();                                               // 0x008d0830
     void SetHolder(Biped* holder, int unknown);                        // 0x008d09d0
@@ -105,15 +105,19 @@ public:
     bool Arm(bool isForced);                                           // 0x008d0e70  true: it goes off after a time
     bool GetSetting3FC();                                              // 0x008d1120
     int  CanBePickedUp();                                              // 0x008d1180
-    void GoOffNow(int unknown, MaterialId material);                   // 0x008d42a0
+    void GoOffNow(bool isForced, MaterialId material);                 // 0x008d42a0
     void FollowHolder();                                               // 0x008d43e0
     // Starts where the weapon says, with the speed that its settings and the shooter give.
     void StartFlight(const Node* weapon, const Biped* shooter, int mode);             // 0x008d58b0
     void SetPhenomenaGroup(unsigned short group);                      // 0x008d5740
 
+    const ObjectHandle<Adept::Entity>& GetShooter() const { return m_shooter; }
+
     static Adept::EntityClassData* s_class;                            // 0x01959ea8
 
 private:
+    friend class Magic;
+
     // The usual callback of an order for a projectile.
     static bool PlaceProjectile(Adept::OrderForm* order, Node* object, void* context);   // 0x008d5e60
 

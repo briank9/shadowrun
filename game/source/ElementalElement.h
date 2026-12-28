@@ -77,6 +77,10 @@ public:
     // The names of these three are ours.
     // INLINE: 00529c40 ?GetLoadState@Element@Elemental@@QBEIXZ
     unsigned GetLoadState() const { return m_flags & kLoadState; }
+    unsigned GetVisibilityTest() const { return m_flags & kVisibility; }
+    void SetUnknownFlag4() { m_flags |= 4; }
+    unsigned GetUnknownFlag400() const { return m_flags & 0x400; }
+    void SetUnknownFlag400() { m_flags |= 0x400; }
     // The top one of an object of the game holds the object there.
     void SetOwner(void* owner) { m_userCount = (int)owner; }
     // INLINE: 0052a6f0 ?KeepPlace@Element@Elemental@@QAEXXZ
@@ -88,6 +92,14 @@ public:
             ChooseVisibilityTest();
         }
     }
+    // Its joints have moved; for a skeleton. The name is ours.
+    void UpdateAllPlaces()
+    {
+        m_flags |= kHasMoved;
+        UpdatePlaces(~0u);
+    }
+    // Two bits of kVisibility.
+    void SetVisibility(unsigned bits);                                 // 0x00547d60  the name is ours
     void KeepPlace() { m_unknown78 = (const Vec3&)m_bounds.m_ball; }
 
     static NodeClassData* s_class;                                     // 0x012799bc

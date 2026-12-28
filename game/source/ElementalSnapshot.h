@@ -32,7 +32,7 @@ inline void TransformPoint(Vec3& out, const Vec4& point, const Matrix4x3& matrix
     out.z = matrix[1][2] * point.y + matrix[0][2] * point.x + matrix[2][2] * point.z + matrix[3][2];
 }
 
-const Matrix4x3& GetIdentityMatrix();                                  // 0x005451f0
+const Matrix4x3& GetIdentityMatrix() throw();                          // 0x005451f0
 
 // One value that a shader gets.
 class Parameter

@@ -1,6 +1,7 @@
 // The HUD. Only what the script actions use; the names of the members are guesses.
 #pragma once
 
+#include "DisplayString.h"
 #include "GameClock.h"
 #include "GameMath.h"
 #include "Node.h"
@@ -109,6 +110,9 @@ public:
     // Which texts the player sees when there are two kinds of them; probably for the controller or the keyboard.
     // INLINE: 00826a50 ?UsesOtherTexts@HUDWindow@sr@@QBE_NXZ
     bool UsesOtherTexts() const { return m_usesOtherTexts; }
+    // For ammunition that the player gets.
+    DisplayString& GetOneRoundText() { return m_oneRoundText; }
+    DisplayString& GetRoundsText() { return m_roundsText; }
 
 private:
     char                     m_unknown0C[0x4c];                        // +0x0c
@@ -117,7 +121,12 @@ private:
     ObjectHandle<HUDElement> m_slideShow;                              // +0x70
     char                     m_unknown74[4];                           // +0x74
     ObjectHandle<HUDElement> m_hintLine;                               // +0x78
+    char                     m_unknown7C[0x2f4];                       // +0x7c
+    DisplayString            m_oneRoundText;                           // +0x370  "%d round for %s"; a guess
+    DisplayString            m_roundsText;                             // +0x374
 };
+
+class humanPlayer;
 
 class HudRenderer
 {
@@ -125,6 +134,8 @@ public:
     // The HUD of the first player at this machine that has one.
     HUDWindow* GetFirstWindow();                                       // 0x00442090
     void SetVisible(bool isVisible);                                   // 0x006f8a20
+    // The number of the file for the size of this screen.
+    int ChooseVariant(Array<ResourceId>& files, humanPlayer* player);  // 0x006f88f0
 };
 extern HudRenderer* g_hudRenderer;                                     // 0x01942c18
 

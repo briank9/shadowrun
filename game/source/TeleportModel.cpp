@@ -7,6 +7,7 @@
 #include "ErrorList.h"
 #include "ElementalRequests.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr

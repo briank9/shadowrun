@@ -10,6 +10,7 @@
 #include "GameLog.h"
 #include "NetLock.h"
 #include "RandomNumber.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "Dialogue.h"
@@ -652,7 +653,7 @@ void srGameTypeDeathMatch::NotifyCinemas()
             {
                 m_lastCarried = g_gameClock->GetExactTime();
                 srPlayer* player = artifact->GetHolder().Get()->GetPlayer().Get();
-                artifact->GetHolder().Get()->m_unknownBB8 = false;
+                artifact->GetHolder().Get()->SetHasTimedEffect(false);
                 if (player)
                 {
                     player->AddArtifactTime(g_gameClock->GetExactFrameTime());

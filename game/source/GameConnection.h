@@ -75,8 +75,8 @@ public:
     // Players and machines, as objects of the game.
     bool HasUser(const Netlib::UserIdentifier& user);                  // 0x00680c90
     GameUser* FindUser(const Netlib::UserIdentifier& user);            // 0x00680ca0
-    bool HasClient(const Netlib::NetworkTrunkPortAddress& address);    // 0x00680d40
-    GameClient* FindClient(const Netlib::NetworkTrunkPortAddress& address); // 0x00680d50
+    bool HasClient(const Netlib::DyconetConnectionIdentifier& client); // 0x00680d40
+    GameClient* FindClient(const Netlib::DyconetConnectionIdentifier& client); // 0x00680d50
     bool HasClient(const Netlib::DyconetConnectionIndex& index);       // 0x00680d80
     GameClient* FindClient(const Netlib::DyconetConnectionIndex& index); // 0x00680d90
     // Opens a match on this machine.

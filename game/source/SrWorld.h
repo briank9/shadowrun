@@ -23,7 +23,7 @@ public:
     // Also sets which kinds of bodies collide with each other.
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual void SaveState(IO::Stream* stream, ErrorList* errors);
+    virtual Adept::Cell* ApplyPlacementMarks(Adept::Cell* cell, int options);
     virtual void PrepareForLoadState();
     virtual Node* CreatePlacedObject(const Adept::ComponentPlacement* placement, void* unknown);
     virtual Node* CreatePlacedThing(const Node* placement, void* unknown);

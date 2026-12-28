@@ -209,7 +209,7 @@ void Element::RemoveFromParent() { m_parent.LookUp()->RemoveChild(static_cast<Ch
 
 // Returns the matrix for no movement and no rotation.
 // FUNCTION: 005451f0 ?GetIdentityMatrix@Elemental@@YAABUMatrix4x3@@XZ
-const Matrix4x3& GetIdentityMatrix()
+const Matrix4x3& GetIdentityMatrix() throw()
 {
     struct Value : Matrix4x3
     {

@@ -7,6 +7,7 @@
 #include "HeapAllocator.h"
 #include "NodeReference.h"
 #include "ObjectModel.h"
+#include "Curve.h"
 #include "Pixy.h"
 #include "SettingsAngle.h"
 #include "SrBipedParts.h"
@@ -132,6 +133,9 @@ namespace sr
 enum BipedKind { kBipedKind0 = 0 };
 enum BipedAbility { kBipedAbility0 = 0 };
 
+class Biped;
+class Weapon;
+
 // The game registers it under the name sr::Biped::Model.
 class BipedModel : public ObjectModel
 {
@@ -148,7 +152,12 @@ public:
 
     static Adept::EntityModelClassData* s_class;                       // 0x01957cdc
 
+    const int& GetRace() const { return m_race; }
+
 protected:
+    friend class Biped;
+    friend class Weapon;
+
     struct TextLess
     {
         bool operator()(const SharedWString& a, const SharedWString& b) const { return wcscmp(a.GetText(), b.GetText()) < 0; }
@@ -157,7 +166,7 @@ protected:
     typedef std::map<BipedAbility, ResourceId, std::less<BipedAbility>, HeapAllocator<std::pair<const BipedAbility, ResourceId> > > NumberMap;
     typedef std::map<SharedWString, float, TextLess, HeapAllocator<std::pair<const SharedWString, float> > > ValueMap;
 
-    int m_unknown338;                                                  // +0x338
+    int m_race;                                                        // +0x338
     BipedPlacement m_unknown340;                                       // +0x340
     BipedPlacement m_unknown3E0;                                       // +0x3e0
     ResourceId m_unknown480;                                           // +0x480
@@ -210,11 +219,11 @@ protected:
     ObjectHandle<AIControlsManager> m_controls;                        // +0x5c8
     float m_unknown5CC;                                                // +0x5cc
     float m_unknown5D0;                                                // +0x5d0
-    PixelStorm::Pixy* m_unknown5D4;                                    // +0x5d4
-    PixelStorm::Pixy* m_unknown5D8;                                    // +0x5d8
+    PixelStorm::Curve* m_unknown5D4;                                   // +0x5d4
+    PixelStorm::Curve* m_unknown5D8;                                   // +0x5d8
     float m_unknown5DC;                                                // +0x5dc
     float m_unknown5E0;                                                // +0x5e0
-    PixelStorm::Pixy* m_unknown5E4;                                    // +0x5e4
+    PixelStorm::Curve* m_unknown5E4;                                   // +0x5e4
     ResourceId m_unknown5E8;                                           // +0x5e8
     ResourceId m_unknown5F0;                                           // +0x5f0
     ResourceId m_unknown5F8;                                           // +0x5f8
@@ -245,8 +254,8 @@ protected:
     float m_unknown694;                                                // +0x694
     float m_unknown698;                                                // +0x698
     float m_unknown69C;                                                // +0x69c
-    PixelStorm::Pixy* m_unknown6A0;                                    // +0x6a0
-    PixelStorm::Pixy* m_unknown6A4;                                    // +0x6a4
+    PixelStorm::Curve* m_unknown6A0;                                   // +0x6a0
+    PixelStorm::Curve* m_unknown6A4;                                   // +0x6a4
     float m_unknown6A8;                                                // +0x6a8
     float m_unknown6AC;                                                // +0x6ac
     float m_unknown6B0;                                                // +0x6b0

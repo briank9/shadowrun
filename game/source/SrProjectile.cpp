@@ -17,6 +17,7 @@
 #include "SrAbilities.h"
 #include "SrClassGroup.h"
 #include "SrSpareObjects.h"
+#include "Upwards.h"
 #include "World.h"
 #include "Havok/hkWorldObject.h"
 
@@ -34,12 +35,6 @@ static __forceinline bool IsSharedHandle(const Node* object)
     index.m_value = object->GetHandleIndex();
     index.GetPlace(&pool, &place);
     return pool == 1;
-}
-
-inline const Vec3& UpDirection()
-{
-    static const Vec3 up(0.0f, 1.0f, 0.0f);                          // 0x0127994c
-    return up;
 }
 
 // The same as a number, 0: it is not of that part. Written out: one of the users needs it so.
@@ -257,17 +252,17 @@ Havok::Collidable* Projectile::GetStuckTo()
 }
 
 // Probably: Sets off once what the projectile carries, such as the damage of an explosion, at a place.
-// FUNCTION: 008d0350 ?GoOff@Projectile@sr@@QAEXPBUVec3@@0HPAVWorld@Havok@@@Z
-void Projectile::GoOff(const Vec3* place, const Vec3* up, int unknown, Havok::World* world)
+// FUNCTION: 008d0350 ?GoOff@Projectile@sr@@QAEXPBUVec3@@0_NPAVWorld@Havok@@@Z
+void Projectile::GoOff(const Vec3* place, const Vec3* up, bool isForced, Havok::World* world)
 {
     if (m_canGoOff)
     {
         Magic* carried = m_carried.Get();
         if (carried)
         {
-            m_unknown425 = unknown;
+            m_unknown425 = isForced;
             m_canGoOff = false;
-            carried->ActAt(place, up, unknown, world);
+            carried->ActAt(place, up, isForced, world);
         }
     }
 }
@@ -569,14 +564,14 @@ const Vec3& Projectile::Vf46() { return m_worldMotion.m_linear; }
 const Vec3& Projectile::Vf47() { return m_worldMotion.m_angular; }
 
 // Goes off where it is and ends.
-// FUNCTION: 008d42a0 ?GoOffNow@Projectile@sr@@QAEXHUMaterialId@@@Z
-void Projectile::GoOffNow(int unknown, MaterialId material)
+// FUNCTION: 008d42a0 ?GoOffNow@Projectile@sr@@QAEX_NUMaterialId@@@Z
+void Projectile::GoOffNow(bool isForced, MaterialId material)
 {
     m_hitMaterial = material;
-    Vec3 up = UpDirection();
+    Vec3 up = Upwards();
     const Matrix4x3& transform = m_element.LookUp()->GetWorldPlace();
     Vec3 place = transform.position;
-    GoOff(&place, &up, unknown, g_physicsWorld);
+    GoOff(&place, &up, isForced, g_physicsWorld);
     End(transform, m_unknown3CF);
 }
 

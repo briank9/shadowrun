@@ -1,21 +1,30 @@
-// An order for a weapon that goes into the hands of a character. Only what the game types use of it. The class name is that of the exe.
+// The order for a weapon that a character shall get.
 #pragma once
 
 #include "GameMemory.h"
+#include "ObjectHandle.h"
 #include "OrderForm.h"
-
-extern void* g_shadowrunHeap;                                          // 0x01942e4c  the name is ours
 
 namespace sr
 {
-class OrderFormWeapon : public Adept::OrderForm
+class Biped;
+
+class OrderFormWeapon : public Adept::OrderFormWithPlacement
 {
 public:
-    OrderFormWeapon(const ResourceId& model, HandlePool pool, IO::Stream* stream, const Matrix4x3* place, Adept::OrderReceipt* receipt, void* context,
-                    Callback callback);                                // 0x00888c50
-    void SetOwner(Adept::Entity* character, unsigned char slot);       // 0x00888c90
-    static bool OnCreated(Adept::OrderForm* order, Node* object, void* context);   // 0x00891e00  hands the weapon to the character
+    OrderFormWeapon();                                                 // 0x00888bf0
+    OrderFormWeapon(const ResourceId& model, HandlePool pool, IO::Stream* stream, const Matrix4x3* place, Adept::OrderReceipt* receipt,
+                    void* context, Callback callback);                 // 0x00888c50
+    // INLINE: 00888c20 ??_GOrderFormWeapon@sr@@UAEPAXI@Z
 
-    char m_unknown20[0x50];                                            // +0x20
+    // Slot 7: any.
+    void SetOwner(const Biped* owner, unsigned char slot);             // 0x00888c90
+
+    // Hands the new weapon to the character, who comes as the context.
+    static bool GiveWeapon(Adept::OrderForm* order, Node* object, void* context);     // 0x00891e00
+
+private:
+    ObjectHandle<Biped> m_owner;                                       // +0x60  nobody reads it
+    unsigned char       m_slot;                                        // +0x64
 };
 }

@@ -43,6 +43,14 @@ struct Axis
 // The exe has TurnAxis as a function of Matrix4x3.
 struct DirectionFrame : Matrix4x3
 {
+    // The axes of the world; the place is not set.
+    DirectionFrame()
+    {
+        float one = g_one, zero = g_zero;
+        x = Vec3(one, zero, zero);
+        y = Vec3(zero, one, zero);
+        z = Vec3(zero, zero, one);
+    }
     explicit DirectionFrame(const Vec3& place)
     {
         float one = g_one, zero = g_zero;

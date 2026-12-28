@@ -27,6 +27,8 @@ class srAI : public gaia::MoverAI
 
 public:
     static void RegisterClass();                                       // 0x00779620
+    // Empties the list of the load-outs that characters of the AI use already.
+    static void ClearLoadOutsInUse();                                  // 0x00779340
     static void UnregisterClass();                                     // 0x007793d0
     static void* Create(HandlePool pool);                              // 0x00779440
 

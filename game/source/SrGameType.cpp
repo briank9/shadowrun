@@ -19,7 +19,9 @@
 #include "OrderFormSrEvent.h"
 #include "SrOrderFormWeapon.h"
 #include "SpawnPlaces.h"
+#include "SrAI.h"
 #include "SrApplicationCalls.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrBotPlayer.h"
 #include "SrBuyMenu.h"
@@ -1401,15 +1403,15 @@ bool srGameType::OrderStartWeapons(Adept::Entity* character)
             }
             if (first != g_noResource)
             {
-                OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(first, (HandlePool)1, 0, 0, 0, character, OrderFormWeapon::OnCreated);
-                order->SetOwner(character, 0);
+                OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(first, (HandlePool)1, 0, 0, 0, character, OrderFormWeapon::GiveWeapon);
+                order->SetOwner((Biped*)character, 0);
                 order->Submit();
                 wasOrdered = true;
             }
             if (second != g_noResource)
             {
-                OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(second, (HandlePool)1, 0, 0, 0, character, OrderFormWeapon::OnCreated);
-                order->SetOwner(character, 1);
+                OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(second, (HandlePool)1, 0, 0, 0, character, OrderFormWeapon::GiveWeapon);
+                order->SetOwner((Biped*)character, 1);
                 order->Submit();
                 wasOrdered = true;
             }
@@ -1578,7 +1580,7 @@ bool srGameType::ResetEconomy(srPlayer* player, bool keepsMoney, bool losesEquip
 // FUNCTION: 00759e20 ??0srGameType@sr@@QAE@PAVClassData@@@Z
 srGameType::srGameType(ClassData* classData) : gaia::gaiaGameType(classData)
 {
-    ClearTeamRelations();
+    srAI::ClearLoadOutsInUse();
     m_sitAware = 0;
     m_shallBalance = false;
     m_livesByLead[0] = 0.0f;
@@ -2134,10 +2136,10 @@ bool srGameType::IsOwnCharacter(Adept::Entity* character)
 {
     if (character && character->IsA(Biped::s_class))
     {
-        WeaponSlot* slot = ((Biped*)character)->GetCurrentWeaponSlot();
+        const ObjectHandle<Weapon>* slot = ((Biped*)character)->GetWeaponInHand();
         if (slot)
         {
-            Weapon* weapon = slot->m_weapon.Get();
+            Weapon* weapon = slot->Get();
             if (weapon && GetCarriedThing(0).Get() == weapon)
                 return true;
         }

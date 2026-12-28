@@ -69,6 +69,7 @@ public:
     const CollidableModel* GetCollidableModel() const { return GetModelHandle().Get(); }
     const ObjectHandle<Glue>& GetGlueHandle() const { return m_glue; }
     // Only notes the glue; SetGlue also puts it into the world.
+    void SetMovedByNetwork(bool value) { m_isMovedByNetwork = value; }
     void TakeGlue(const Glue* glue) { m_glue = glue; }
 
     static Adept::EntityClassData* s_class;                            // 0x01279f44

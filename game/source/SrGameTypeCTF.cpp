@@ -11,6 +11,7 @@
 #include "GameLog.h"
 #include "NetLock.h"
 #include "RandomNumber.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "Dialogue.h"

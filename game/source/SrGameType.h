@@ -176,6 +176,7 @@ public:
     void ResetHandicap(const Adept::PlayerIdentifier& player);
     void ResetTeamHandicap(Adept::Team* team);
     void ResetHandicaps();                                             // 0x00753200
+    bool HasNoLastingEffects() const { return m_unknown29B; }          // for human players
     int GetHandicap(const srPlayer* player);
     int GetHandicapBonus(srPlayer* player);
     int GetSecondHandicap(const srPlayer* player);

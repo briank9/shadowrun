@@ -8,6 +8,8 @@
 
 namespace Adept
 {
+class Site;
+
 // One joint of a skeleton.
 // The class SourceElement between it and Elemental::Child is left out here.
 class JointElement : public Elemental::Child
@@ -26,8 +28,21 @@ public:
     // INLINE: 00612650 ?GetChild@JointElement@Adept@@QBEPAV12@G@Z
     JointElement* GetChild(unsigned short i) const { return m_children[i]; }
     void SetColor(const Vec4& color) { m_color = color; }
+    void SetUnknown28C(float unknown1, float unknown2);                // 0x00512280
+    const Vec4& GetColor() const { return m_color; }
+    // How far the weapon that it shows is charged, 0 to 1; for the shaders.
+    void SetCharge(float charge) { m_charge = charge; }
     // One of its parts, -1: all of them; 0xffff: none. Said to be a material, or the views in which the part can be seen.
     void SetPartNumber(unsigned short number, int part);               // 0x00517ec0
+
+    // For the view with this number.
+    bool IsVisibleInView(int view) const { return (m_hiddenViews & (1 << view)) == 0 && m_hiddenViews != 0xff; }
+    SharedString GetName() const;                                      // 0x005183e0
+
+    void CountJoints(unsigned char& joints, unsigned char& markers, unsigned char& bones);   // 0x005182a0  with all below it
+    // Puts itself and all below it into the lists, from the given numbers on.
+    void CollectNamesAndSites(unsigned char& joint, unsigned char& marker, Array<SharedString>& names, Array<JointElement*>& joints,
+                              Array<Site*>& markers);                  // 0x00518d30
 
     static NodeClassData* s_class;                                     // 0x01279334
 
@@ -35,10 +50,12 @@ private:
     int            m_unknown150[0x0d];                                 // +0x150
     int            m_index;                                            // +0x184
     int            m_bone;                                             // +0x188  its number in the list of bones, or -1
-    int            m_unknown18C[0x12];                                 // +0x18c
+    int            m_unknown18C[0x11];                                 // +0x18c
+    char           m_unknown1D0[2];                                    // +0x1d0
+    unsigned char  m_hiddenViews;                                      // +0x1d2  one bit for each view, 0xff: hidden in all
     JointElement** m_children;                                         // +0x1d4
     int            m_numChildren;                                      // +0x1d8
-    int            m_unknown1DC;                                       // +0x1dc
+    float          m_charge;                                           // +0x1dc
     Vec4           m_color;                                            // +0x1e0  the name is a guess
 };
 
@@ -61,6 +78,13 @@ public:
     const ResourceId& GetFile() const { return m_file; }
     const ResourceId& GetRigId() const { return m_rigId; }
     void SetUnknown208(bool value) { m_unknown208 = value; }
+    // INLINE: 00868d60 ?ClearUnknown270@RootJointElement@Adept@@QAEXXZ
+    void ClearUnknown270() { m_unknown270 = false; }
+
+    void BuildJointLists();                                            // 0x00516960
+    // Both give the other one a parent; the difference is not known.
+    void AddElement(RootJointElement* element);                        // 0x005115c0
+    void AddOtherElement(RootJointElement* element);                   // 0x005115e0
 
     static NodeClassData* s_class;                                     // 0x01279330
 
@@ -79,6 +103,15 @@ private:
     Matrix4x3* m_worldPlacements;                                      // +0x250
     int        m_unknown254[3];                                        // +0x254
     Matrix4x3* m_localPlacements;                                      // +0x260
-    int        m_unknown264[7];                                        // +0x264
+    int        m_unknown264[3];                                        // +0x264
+    bool       m_unknown270;                                           // +0x270
+    int        m_unknown274[3];                                        // +0x274
+};
+
+// The root of a weapon, which can have the other models of the weapon below it.
+class WeaponElement : public RootJointElement
+{
+public:
+    static NodeClassData* s_class;                                     // 0x01279328
 };
 }

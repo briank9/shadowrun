@@ -95,7 +95,7 @@ public:
     virtual const Vec3& Vf47();                                        // 0x0052bf20
     virtual float Vf48();                                              // 0x0052be20
     virtual const Matrix4x3& Vf49(Elemental::Element* element);        // 0x0052bf30  the place of a part, 0 for the main one
-    virtual void Vf4A();                                               // 0x0052be30
+    virtual const Matrix4x3& Vf4A();                                   // 0x0052be30  the same for the main part
     virtual int Vf4B();                                                // 0x0052be40
 
     // INLINE: 004eaeb0 ?IsRemoved@Entity@Adept@@QBE_NXZ

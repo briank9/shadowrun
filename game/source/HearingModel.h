@@ -23,8 +23,8 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c8c
 
-protected:
-    float m_unknownB8;                                                 // +0xb8
+public:
+    float m_radius;                                                    // +0xb8
     Vec3 m_unknownBC;                                                  // +0xbc
     float m_unknownC8;                                                 // +0xc8
 };
