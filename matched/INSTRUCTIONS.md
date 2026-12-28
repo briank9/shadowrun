@@ -5692,3 +5692,12 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Prefetch size: only `uSize = (a < b ? a : b)` gives the original head (009ec730).
 - **Small forms:** `flag = cond && p->x;` compares before the store (00405aa0). `if (!(c)) small; else big;` moves the small block out of line (008f7160). `sete al; test al,al` before a jump is an inline function that returns hkBool. Two different spellings of a float parameter (`float`, `const float&`) can change places as the better one after other edits: test again at the end (007c1570).
 - **hkGetSchemaType functions (00bf6bb0, 00c02460, 00c0c220):** after the case 15 loop the original goes back to the switch; the files on main fall into L_pair2 (warning in both files). The helper bodies of the matched 00bf35d0 fit all three; the place of L_pair2 is the main thing left.
+
+## LESSONS FROM CONTRIBUTOR PRs #2794-#2795 (2026-12-28)
+
+- **Equal arms vanish late (008201b0, 00b63610):** cl joins equal arms of an `if` or `?:` only after it has given out registers. Before that they count as references and early uses. That explains "one more reference that disappears later". Look for a natural reason first (a type test, a small inner switch with two labels); equal arms alone are a marked filler.
+- **One slot for two locals (006e5730, 98.9 -> 100):** two locals whose lives do not overlap can share a stack slot. What looked like "rotate in place" was an input and a second result local. The result has to stay in memory, for example as the member of a one-member struct.
+- **No copy of the input (006e5730):** when the original loads a component just before its use, the source has no copy; `v0 = vel` always pulls the load up.
+- **Named floats order the products (004f8da0, 97.4 -> 100):** the normal in named floats moves the conversions right before their products; the declaration order picks the first term. A local filled by a copy constructor and one filled member by member are scheduled differently; both forms can be needed in one function.
+- **Slot inside a dead vector (00969950):** the source may reuse a component (`t.z`, `d.z`) as a local float.
+- **Length off by about -87 bytes (0075cf20):** a helper is no longer inlined. Add `__forceinline` before judging the form.
