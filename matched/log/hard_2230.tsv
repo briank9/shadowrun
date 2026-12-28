@@ -1,0 +1,1 @@
+00405aa0	98.6	180	48875	default	automatic rewording search (nightsearch.py), 48875 forms: no gain: the best form has 115 rows with exact offsets instead of 129, but 73 instead of 44 with offsets masked and 90.3% by bytes, so it is a trade. It drops the locals deviceId and mode and reads the tag before the object.

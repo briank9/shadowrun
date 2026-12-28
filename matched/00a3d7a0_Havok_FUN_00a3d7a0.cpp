@@ -1,4 +1,4 @@
-// STATUS: 98.9% natural form, exact length and frame; left: operand order of 6 products in the rotation of the last loop and the first chain end, 2 sums, 1 load
+// STATUS: 99.1% natural form, exact length and frame; left: x87 operand order of 6 products and 1 sum
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -34,7 +34,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void normalize3() { this->mul4( this->lengthInverse3() ); }
   void setTransformedPos(const struct hkQsTransform& t, const hkVector4& v);
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
-    (*this)(0) = a(0) + m0(0) * m1(0); (*this)(1) = a(1) + m0(1) * m1(1); (*this)(2) = a(2) + m0(2) * m1(2); (*this)(3) = a(3) + m0(3) * m1(3); }
+    (*this)(0) = a(0) + m0(0) * m1(0); (*this)(1) = a(1) + m0(1) * m1(1); (*this)(2) = a.z + m0(2) * m1(2); (*this)(3) = a(3) + m0(3) * m1(3); }
   __forceinline void setBroadcast(const hkVector4& v, int i) {
     hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
