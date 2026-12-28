@@ -1,0 +1,1 @@
+00b44e90	96.5	12614	41	/O2 /Gy	improved from 95.8%: operand orders in setAdd4, setMul4, addMul4, sAddMul4R and sDot3, found by tools/match/nightsearch.py; the search found nothing better in 2 slices

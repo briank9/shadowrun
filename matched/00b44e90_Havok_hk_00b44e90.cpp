@@ -1,4 +1,4 @@
-// STATUS: 95.8% (2287/2287 bytes), 17 instruction rows differ (insndiff); the last rotation helper copy uses the stock Havok body (setBroadcast, setAddMul4, named-temp addMul4 by value, stock dot3, vector addMul4) which fixes the 6 extra bytes; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the setMul scale product, two products of setInterpolate4, one product order near the loop increment
+// STATUS: 96.5% (2287/2287 bytes), fewer operand orders wrong after an automatic search (Dec 28); the last rotation helper copy uses the stock Havok body (setBroadcast, setAddMul4, named-temp addMul4 by value, stock dot3, vector addMul4) which fixes the 6 extra bytes; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the setMul scale product, two products of setInterpolate4, one product order near the loop increment
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Works out a target position and rotation for each physics body of a skeleton from its local pose, blending toward where the parent body really is.
 // FUNCTION: 00b44e90 ?BuildTargets@@YAXPBUhkQsTransform@@ABUBodySet@@PBUControl@@ABU1@PAUTarget@@@Z
@@ -10,9 +10,9 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void setAll(hkReal s) { x = s; y = s; z = s; w = s; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = b.x + a.x; y = a.y + b.y; z = a.z + b.z; w = a(3) + b.w; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = b.x * a(0); y = a(1) * b.y; z = b.z * a(2); w = a.w * b(3); }
-    __forceinline void addMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a(0) + x; y = s * a(1) + y; z = z + (s * a(2)); w = w + s * a.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = b.x + a.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a(0) * b.x; y = a(1) * b.y; z = b.z * a(2); w = a.w * b(3); }
+    __forceinline void addMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a(0) + x; y = s * a(1) + y; z = z + (s * a(2)); w = w + s * a(3); }
     __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkSimdReal& s) { const hkReal u = 1.0f - s; x = (u * a.x) + (s * b.x); y = u * a.y + s * b.y; z = u * a.z + s * b(2); w = (u * a.w) + (s * b.w); }
     __forceinline hkSimdReal dot3(const hkVector4& a) const { return a.x * x + y * a.y + a.z * z; }
@@ -22,13 +22,13 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setRotatedDirS(const hkQuaternion& q, const hkVector4& d);
     __forceinline void sSetMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void sAddMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
-    __forceinline void sAddMul4R(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void sAddMul4R(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x += a.x * r; y += r * a.y; z += r * a.z; w += r * a.w; }
     __forceinline void sAddMul4v(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
     __forceinline void sSetAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
     __forceinline void sSetBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
     __forceinline void sSet(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void sSetCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1); const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); this->sSet(nx, ny, nz, 0.0f); }
-    __forceinline hkSimdReal sDot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkSimdReal sDot3(const hkVector4& a) const { return (x * a.x) + (a.y * y) + (z * a.z); }
     __forceinline void sSetAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
     hkReal value(int i) const { return (*this)(i); }
 };

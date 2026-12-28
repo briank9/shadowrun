@@ -1,4 +1,4 @@
-// STATUS: 82.1% all calls, the loop shape and every stack slot identical; left: x87 operand order of the cross product and of w * w in the loops > 0 arm
+// STATUS: 82.8% all calls, the loop shape and every stack slot identical; left: x87 operand order of the cross product and of w * w in the loops > 0 arm
 // COMPILER: RTM
 // NOTE: the three -0.5 words and end.rotation z/w are held in locals across the loop, and the QsTransform
 //       multiply is written out for the two arms with shared temps, to get the original loop shape
@@ -24,7 +24,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a(3) + m0.w * m1.w; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
     const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
@@ -107,7 +107,7 @@ __forceinline void rotP(hkVector4& ret, hkVector4& out, const hkQuaternion& quat
 #define v2 direction
 
     const hkReal nx = v1(1)*v2(2) - qz*v2(1); cr.y = qz*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); cr.x = nx; cr.z = nz; cr.w = 0.0f; }
-  ret.x += cr.x * qw; ret.y += cr.y * qw; ret.z += cr.z * qw; ret.w += cr.w * qw;   out.setAdd4( ret, ret );
+  ret(0) += cr.x * qw; ret.y += cr.y * qw; ret.z += cr.z * qw; ret.w += cr.w * qw;   out.setAdd4( ret, ret );
 }
 __forceinline void mul_p(hkVector4& ret, hkQsTransform& o, const hkQsTransform& t1, const hkQsTransform& t2, int m0, int m1, int m2, double qz, double qw)
 {

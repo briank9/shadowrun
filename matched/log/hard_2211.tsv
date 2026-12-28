@@ -1,0 +1,1 @@
+00a424a0	82.8	12992	40	RTM /O2 /Gy /EHs-c- /GS-	improved from 82.1%: a(3) in setAddMul4 and ret(0) in the last sum, found by tools/match/nightsearch.py; still 4 bytes too long
