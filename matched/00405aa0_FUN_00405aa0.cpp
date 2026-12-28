@@ -1,4 +1,4 @@
-// STATUS: 98.4% Startup, frame loop and shutdown. Left: slot of the camera state handle (kept too low, moves its neighbours), one compare before a store in the aspect check
+// STATUS: 98.6% Startup, frame loop and shutdown. Left: stack slots only: the camera state handle needs a slot of its own, and a 12-byte local without code widens the slot of the handle scratch
 // DOES: [Engine] Runs the whole game: reads the command line and config, starts all systems and threads, creates the window, cameras and game object, runs the frame loop, then shuts everything down in reverse order.
 // NAME: Game_Run
 #include <math.h>
@@ -495,12 +495,10 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                 render.height = display->height;
                 float ratio = float(display->width) / float(display->height);
                 render.wide = ratio > 1.5f;
-                if (render.wide) {
-                    if (fabsf(ratio - 1.7777778f) <= 0.1) {
-                        aspect = true;
-                        if (!display->aspect) aspect = false;
-                    } else aspect = false;
-                } else aspect = false;
+                if (render.wide)
+                    aspect = (fabsf(ratio - 1.7777778f) <= 0.1) && display->aspect;
+                else
+                    aspect = false;
                 render.widescreen = render.wide;
                 render.fullscreen = cmd && FindSubstring(cmd, mediaArg) ? true : display->fullscreen;
                 if (cmd && FindSubstring(cmd, safeArg)) {
