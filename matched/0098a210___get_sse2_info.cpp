@@ -1,4 +1,5 @@
 // STATUS: 19.7% - unneeded volatile removed; CPUID intrinsics differ from handwritten CRT register saves and layout
+// DOES: [CRT] C runtime helper: tells whether the processor and Windows support SSE2.
 // FLAGS: /O2 /Gy /Oi /Oy-
 #include <intrin.h>
 #pragma intrinsic(__readeflags, __writeeflags, __cpuid)

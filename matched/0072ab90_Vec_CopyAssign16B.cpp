@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/0072ab90_Array_Assign_0x40.cpp matches 100%.
 // STATUS: 9.1% partial
+// DOES: [Core] Copies an array of 64-byte records, unless it is the same array.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

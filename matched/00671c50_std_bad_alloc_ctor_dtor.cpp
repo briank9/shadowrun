@@ -1,6 +1,7 @@
 // STATUS: PARTIAL (16.8%)
 #include <float.h>
 // STATUS: 11.7% body exact except the inline-asm FPU precision guard (fnstcw [0x193da38] / or 0x300 / fldcw) that shifts everything
+// DOES: [Time] Start-up: makes the two global clocks of the game, the running one and the one that moves on by frames.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

@@ -1,4 +1,5 @@
 // STATUS: 11.9% x87 fnstcw/fldcw guard to a game global (0x193da38) around QPC and fild/fmul = inline asm macro; not expressible in C
+// DOES: [Time] Pauses a clock. The first pause notes the time at which it stands and tells the clocks that depend on it; further ones are only counted.
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* p);
 extern double g_perfScale;                       // 0x193da40
 

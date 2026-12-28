@@ -1,4 +1,5 @@
 // STATUS: 2.6% baseline verified (3 variants tested: 0.0-2.6%; fnstcw/fldcw macro)
+// DOES: [Time] Returns the time of a clock in seconds; while it is paused, the time at which it was stopped.
 // FUNCTION: 00671f90
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* p);
 extern double g_perfScale;                       // 0x193da40

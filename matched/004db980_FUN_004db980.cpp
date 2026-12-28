@@ -1,4 +1,5 @@
 // OLD VERSION, kept for reference, do not work on it: matched/004db980_Vec3_ScaleInv.cpp matches 100%.
+// DOES: [Math] Divides the vector by a number.
 // FUNCTION: 004db980
 // NAME: FUN_004db980
 // SIZE: 103

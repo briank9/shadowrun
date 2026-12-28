@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/004ca8f0_Adept_ReceiverDataMessageOf_int_ctor_dtor.cpp matches 100%.
 // STATUS: 98.2% partial (clone of matched sister, similar.py)
+// DOES: [Objects] Sends an object a message that carries the whole number 1 (virtual function 14).
 // FUNCTION: 004ca8f0
 extern char ReceiverDataMessageTmp_vftable[];
 

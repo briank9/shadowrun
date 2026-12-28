@@ -1,4 +1,5 @@
 // STATUS: 28.6%
+// DOES: [Core] Error handler of another function: releases the 16 byte elements it had already built and throws the error on.
 // FLAGS: /O1 /Gy /Gz
 struct Buf { int d[4]; };
 

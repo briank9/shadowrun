@@ -1,3 +1,4 @@
+// DOES: [Core] Error handler of another function: frees the memory block it had allocated and throws the error on.
 // FUNCTION: 004824e9
 extern void* g_ctx;
 extern void __stdcall LogErr(void* a, void* b);

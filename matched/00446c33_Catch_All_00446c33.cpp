@@ -1,4 +1,5 @@
 // STATUS: 33.3%
+// DOES: [Core] Error handler of another function: destroys the elements it had built, frees their memory and throws the error on.
 // FLAGS: /O1 /Gy /Gz
 void __cdecl Array_DestroyElemRange(void* p, int n);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);

@@ -1,6 +1,7 @@
 // OLD VERSION, kept for reference, do not work on it: matched/00c1b840_Havok_FUN_00c1b840.cpp matches 100%.
 // FLAGS: /O2 /Gy
 // STATUS: 98.2% operand order of element 8 (0x20) still differs; flips of single elements did not change it
+// DOES: [Math] Adds a matrix to another.
 // FUNCTION: 00c1b840
 void Add12(float* a, const float* b) {
     a[0] = a[0] + b[0];

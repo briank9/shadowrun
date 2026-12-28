@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/00ad10e0_hk_00ad10e0.cpp matches 100%.
 // STATUS: 15.6%
+// DOES: [Physics] Checks in fixed time spans whether all bodies of an island hardly move, so that it may fall asleep.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00ad10e0 ?hk_00ad10e0@Obj_00ad10e0@@QAE?AUhkBool@@PBM@Z
 

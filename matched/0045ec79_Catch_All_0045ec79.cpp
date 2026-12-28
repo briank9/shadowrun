@@ -1,4 +1,5 @@
 // STATUS: 8.8% EH catch funclet reading the parent frame; standalone approximation only
+// DOES: [Core] Error handler of another function: clears the 24 byte elements it had already built and throws the error on.
 // FLAGS: /O2 /Gy
 struct Holder;
 void __cdecl Holder_Clear(void* p);
