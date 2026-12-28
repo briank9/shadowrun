@@ -1,0 +1,1 @@
+009f07d0	29.0	120	2342	1310 /O2 /Gy /arch:SSE	automatic rewording search (nightsearch.py), 2342 forms: no gain: i != 5 in the two tap loops and fCutoff by const reference give 183 instead of 193 masked rows, but the code gets 11 bytes too short (19407, original 19419), other taps get worse and the byte score falls to 26.0%. e0 read after e1 gives one row (192).

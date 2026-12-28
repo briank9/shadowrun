@@ -1,4 +1,4 @@
-// STATUS: 48.6% frame size exact, 32 bytes longer; 377 instruction rows differ with stack slots ignored (was 394), 499 with slots (was 507)
+// STATUS: 48.7% frame size exact, 32 bytes longer; 356 instruction rows differ with stack slots ignored, 472 with slots (363 and 479 before, same counter)
 // left: the original loads cfg from the stack at every use, which leaves edi to info and ebx to proxy after the path block, here cfg and proxy take them; register order of the first rotation; the second rotation; one collector destructor call that the original merges
 // NOTE: not sure of: cfg as a reference to the returned pointer, and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -19,13 +19,13 @@ struct Vec3 {
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     __forceinline Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
     __forceinline Vec3 operator*(float s) const { Vec3 r; r.x = x * s; r.y = y * s; r.z = z * s; return r; }
-    __forceinline Vec3& Unit() { float scale = 1.0f / sqrtf(x * x + y * y + z * z); x *= scale; y *= scale; z *= scale; return *this; }
+    __forceinline Vec3& Unit() { float scale = 1.0f / sqrtf(x * x + y * y + z * z); y *= scale; x *= scale; z *= scale; return *this; }
     __forceinline Vec3 Flat2() const { Vec3 r(*this); r.y = 0.0f; return r; }
     __forceinline bool operator!=(const Vec3& o) const { return x != o.x || y != o.y || z != o.z; }
     float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     bool NearEqual(const Vec3& o, const Vec3& tol) const;   // 0x4a8f40
     float LengthSquared();                                  // 0x4a9020
-    __forceinline void Scale(float s) { x *= s; y *= s; z *= s; }
+    __forceinline void Scale(float s) { y *= s; x *= s; z *= s; }
     __forceinline Vec3 Normalized() const {
         float lsq = x * x + y * y + z * z;
         float len = (float)sqrt((double)lsq);
@@ -55,7 +55,7 @@ struct __declspec(align(16)) Vec4 {
     __forceinline Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     __forceinline void SetZero() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void SetCross(const Vec4& a, const Vec4& b) {
-        float nx = a.y * b.z - b.y * a.z; float ny = a.z * b.x - b.z * a.x; float nz = a.x * b.y - b.x * a.y; x = nx; y = ny; z = nz; w = 0.0f;
+        float nx = b.z * a.y - b.y * a.z; float ny = a.z * b.x - b.z * a.x; float nz = a.x * b.y - b.x * a.y; x = nx; z = nz; y = ny; w = 0.0f;
     }
     __forceinline float LengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline void Normalize3() {
