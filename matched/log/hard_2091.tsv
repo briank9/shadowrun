@@ -1,0 +1,1 @@
+00b09ac0	99.1	600	1	/O2 /Gy	unchanged: pad scan 0-31 of const int pads at the top of Compute (sink.py, one run): base (0) is the best offset (56 insn differ), +1 gives 58, +2..+8 give 63-79, +9..+31 give 100-122 and change the length; no count shift to chase, stopped early as directed
