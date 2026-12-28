@@ -18,3 +18,7 @@ inline float Max(float a, float b) { return a < b ? b : a; }
 
 // The same as IsNearZero with the number itself; the exe uses both.
 inline bool IsAlmostZero(float value) { return fabsf(value) <= 0.0001f; }
+
+// Not the same as fabsf: that one changes the registers of FollowPoint::Follow.
+inline float Abs(float value) { return (float)fabs(value); }
+inline float Difference(float a, float b) { return a - b; }

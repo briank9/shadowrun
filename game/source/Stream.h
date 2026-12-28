@@ -98,6 +98,9 @@ public:
             m_furthest = m_current;
     }
 
+    // Goes on to the next place in memory that can be divided by 16.
+    void Align() { Skip(-(int)m_current & 15); }
+
     // Writes the text and a line break, without a zero at the end.
     void WriteLine(const SharedWString& line, int unknown);
 
@@ -164,6 +167,8 @@ inline Stream* WriteValue(Stream* stream, const ResourceId& value) { return stre
 
 inline Stream* ReadValue(Stream* stream, Vec3& value) { return stream->ReadBytes(&value, sizeof(value)); }
 inline Stream* WriteValue(Stream* stream, const Vec3& value) { return stream->WriteBytes(&value, sizeof(value)); }
+inline Stream* ReadValue(Stream* stream, Angles& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const Angles& value) { return stream->WriteBytes(&value, sizeof(value)); }
 
 // These stand in CollidableModel.cpp, where the material is the only type of four bytes that no file before it uses.
 // INLINE: 0061a8a0 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAUMaterialId@@@Z

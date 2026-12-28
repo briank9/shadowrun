@@ -69,6 +69,12 @@
 | `source/AdeptPlayer.cpp` | 41 (Adept: class `Player`) | all match |
 | `source/DropZone.cpp` | 7 (Adept: class `DropZone`, where a team comes into the level) | all match |
 | `source/Team.cpp` | 17 (Adept: class `Team`: players, colors, name and score) | all match |
+| `source/FollowRotation.cpp` | 9 (a rotation that follows another one) | all match |
+| `source/FollowPoint.cpp` | 9 (a point that follows another one) | all match |
+| `source/RedirectionTable.cpp` | 8 (class `FasaAnim::RedirectionTable`: fits the animations of one skeleton to another one) | all match |
+| `source/PoseTree.cpp` | 20 (`FasaAnim`: the poses that are mixed to the pose of a character) | all match; left out: 0x004ba8b0 |
+| `source/CachableAnim.cpp` | 9 (class `FasaAnim::CachableAnim`: loads and saves animations) | all match; left out: 0x004bbde0 |
+| `source/AnimPlayer.cpp` | 6 (plays the clips of one animation) | all match; left out: 0x004c7090 (SamplePose, not tried) |
 | `source/NodeLite.cpp` | 11 (class `NodeLite`: small objects that a file can hold) | all match |
 | `source/BlenderNodeBase.cpp` | 11 (class `Anim::BlenderNodeBase`) | all match |
 | `source/AnimHolder.cpp` | 46 (classes `Anim::AnimHolder`, `AnimSpeedHolder`, `AnimTimeHolder`: one animation) | all match |
@@ -310,6 +316,16 @@
 - Read a global into a local before the comparison when the exe loads it before the jump (0050e980).
 - cl copies a Vec4 with its own copy constructor as one block (movdqa). When the exe copies four floats, hand over x, y, z, w (0051f7b0).
 - `assign.py` proposes names by order only when nothing else is known. For empty functions and getters these are mostly wrong; such lines were left out.
+- `(float)fabs(x)` in an inline function and `fabsf(x)` give different code (FollowPoint::Follow: 54.8% to 100%).
+- In a long function write the comparisons with zero out; a helper with two parameters changed the order (FollowRotation).
+- A list writer that takes `const int& size` and copies it to a local reads the size once, before the loop (RedirectionTable::Save).
+- An if with a return and an if/else are not the same: PoseTree::OpenNode went from 57.5% to 100% with if/else and one return at the end. matched/ needed `x ? x : x` for it.
+- Two inline functions for the same thing (SetSize that calls Reserve, Resize written out) differ in the order of base and index ([ebx+edi] or [edi+ebx]); the constructor of PoseTree needs both.
+- A class with its own operator new but the general operator delete gives an EH frame at `new`; `new (heap) T` with a HeapReference has none. IO::Resource has its own operator new (heap 0x01268e30).
+- A guard class that stores the pointer to the lock before it calls Enter gives the order of PoseTree's lock (NodeLockGuard).
+- Take the pointer from the entry into a local first (`AnimPlayer* player = node->m_player; player->SamplePose(...)`): 90.6% to 100%.
+- Three floats of a small struct written out one by one or copied with operator= move the stores around them (AnimPlayer::Bind).
+- inl.py lists for a stretch which inline functions of a file have the same bytes. That finds the names of template copies quickly.
 - `volatile` only stands at the declaration of a variable that other threads really change, with a comment that says so: the stop flag of `Generic::Thread`, the global handle table 0x011e8cf0 and the pointer in the log macro. Never to force a match.
 - A 100% match does not notice a wrong call target or a wrong text: check the address behind each name as well (`tools/match/refcheck.py`).
 - A function with variable arguments cannot be inlined, but cl still sees through it when its body stands in the header. That replaces the `noalias` trick for `Format` (0x0048b9b0, 0x0048d430); the same holds for `SharedString::Allocate`.

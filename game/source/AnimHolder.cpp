@@ -72,7 +72,7 @@ void AnimHolder::PrepareClip(const FasaAnim::Clip* clip, FasaAnim::RigParts* rig
     else
         m_player->Bind(clip, rigs, entries);
     m_player->SetForward(m_isForward);
-    m_flag16 &= clip->m_unknown0C > 0;
+    m_flag16 &= clip->m_unknown08.GetSize() > 0;
     m_player->SetFlag38(m_flag16);
     Reset();
 }

@@ -101,5 +101,7 @@ void DisplayStringTable::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 }
+// INLINE: 004b89d0 ?GetData@?$Array@H@@QAEPAHXZ
+// INSTANTIATE: template int* Array<int>::GetData();
 // INLINE: 004b89e0 ?GetNumBytes@?$Array@H@@QBEHXZ
 // INSTANTIATE: template int Array<int>::GetNumBytes() const;

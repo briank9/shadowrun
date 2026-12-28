@@ -6,55 +6,38 @@
 #include "FixedArray.h"
 #include "GameMemory.h"
 #include "ResourceId.h"
+#include "SizedArray.h"
 
 namespace FasaAnim
 {
 class CachableAnim;
+class ApplyCallback;
+class ChannelData;
 class Rig;
 struct Clip;
 struct RedirectionEntry;
 
-// How long a clip is. The names of the last two are not known.
+// How long a clip is and how fast it runs.
 struct ClipLength
 {
     ClipLength& operator=(const ClipLength& other)
     {
         m_seconds = other.m_seconds;
-        m_unknown04 = other.m_unknown04;
-        m_unknown08 = other.m_unknown08;
+        m_frameSeconds = other.m_frameSeconds;
+        m_framesPerSecond = other.m_framesPerSecond;
         return *this;
     }
 
     float m_seconds;                                                   // +0x00
-    float m_unknown04;                                                 // +0x04
-    float m_unknown08;                                                 // +0x08
-};
-
-// One set of bones with its movement. An animation has up to two: the body, and a thing that is held or worn.
-struct Clip
-{
-    ResourceId m_rigId;                                                // +0x00  the skeleton that it was made for
-    int        m_unknown08;                                            // +0x08
-    int        m_unknown0C;                                            // +0x0c
-    ClipLength m_length;                                               // +0x10
-    int        m_numFrames;                                            // +0x1c
-    char       m_unknown20[0xa8];                                      // +0x20
-};
-
-// An array that says how long it is in front of its data. The name is ours.
-template <class T>
-struct SizedArray
-{
-    int m_size;                                                        // +0x00
-    int m_unknown04;                                                   // +0x04
-    T*  m_data;                                                        // +0x08
+    float m_frameSeconds;                                              // +0x04
+    float m_framesPerSecond;                                           // +0x08
 };
 
 // The skeletons of a character.
 struct RigPart
 {
-    int  m_unknown00;                                                  // +0x00
-    Rig* m_rig;                                                        // +0x04
+    ApplyCallback* m_callback;                                         // +0x00  gets the pose
+    Rig*           m_rig;                                              // +0x04
 };
 typedef SizedArray<RigPart>          RigParts;
 // Which bone of one skeleton belongs to which one of another.
@@ -64,6 +47,11 @@ struct ClipBinding
 {
     // INLINE: 004be2a0 ??0ClipBinding@FasaAnim@@QAE@XZ
     ClipBinding() : m_clip(0), m_entry(0) {}
+    void Clear()
+    {
+        m_clip = 0;
+        m_entry = 0;
+    }
 
     const Clip*             m_clip;                                    // +0x00
     const RedirectionEntry* m_entry;                                   // +0x04
@@ -81,6 +69,9 @@ public:
     void Bind(CachableAnim* animation, RigParts* rigs, RedirectionEntries* bodyEntries, RedirectionEntries* partEntries);   // 0x004bf5e0
     // Lets go of the clips for the skeleton, for example of a weapon that is put away.
     void ReleaseClipsOf(Rig* rig);                                     // 0x004bf900
+
+    // The pose of the skeleton with the given number at the present time. 0 when it has no clip. The last argument is always 1.
+    ChannelData* SamplePose(ChannelData* first, ChannelData* second, int rig, bool isFirstChannel, int unknown);   // 0x004c7090
 
     // INLINE: 004b26c0 ?ResetUnknown4C@AnimPlayer@FasaAnim@@QAEXXZ
     void ResetUnknown4C() { m_unknown4C = -1; }

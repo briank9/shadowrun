@@ -66,6 +66,8 @@ struct Vec3
         y *= scale;
         z *= scale;
     }
+    float& operator[](int axis) { return (&x)[axis]; }
+    const float& operator[](int axis) const { return (&x)[axis]; }
     static const Vec3& Zero()
     {
         static const Vec3 zero(g_zero, g_zero, g_zero);                // 0x012779f8
@@ -280,6 +282,20 @@ struct Angles
     Angles() {}
     Angles(float a, float b, float c) : pitch(a), yaw(b), roll(c) {}
     explicit Angles(const Vec3& direction) { SetFromDirection(direction); }
+    // INLINE: 0049f7e0 ??0Angles@@QAE@ABU0@@Z
+    Angles(const Angles& a) : pitch(a.pitch), yaw(a.yaw), roll(a.roll) {}
+    // INLINE: 0049f920 ??4Angles@@QAEXABU0@@Z
+    void operator=(const Angles& a) { pitch = a.pitch; yaw = a.yaw; roll = a.roll; }
+    // INLINE: 0049f860 ??AAngles@@QAEAAMH@Z
+    float& operator[](int axis) { return (&pitch)[axis]; }
+    // INLINE: 0049f870 ??AAngles@@QBEABMH@Z
+    const float& operator[](int axis) const { return (&pitch)[axis]; }
+    // INLINE: 0049f800 ?Zero@Angles@@SAABU1@XZ
+    static const Angles& Zero()
+    {
+        static const Angles zero(g_zero, g_zero, g_zero);              // 0x01277994
+        return zero;
+    }
 
     // Puts the length of the vector into roll.
     Angles& SetFromDirection(const Vec3& direction);                   // 0x00598270

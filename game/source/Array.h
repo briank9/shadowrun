@@ -105,6 +105,16 @@ public:
             m_data[i] = value;
     }
 
+    void Clear()
+    {
+        if (m_size)
+        {
+            delete[] m_data;
+            m_data = 0;
+            m_size = 0;
+        }
+    }
+
     void Append(const T& value)
     {
         int last = m_size;

@@ -1,13 +1,22 @@
 // A file from the packages of the game, and the job that loads one in the background.
 #pragma once
 
-#include "Stream.h"
+#include "DynamicStream.h"
 
 namespace IO
 {
 class Resource : public Stream
 {
 public:
+    static void* operator new(unsigned int size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_ioHeapReference.m_heap);
+        if (block == 0)
+            throw std::bad_alloc();
+        return block;
+    }
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
     // The last two arguments are not understood.
     Resource(const ResourceId& id, int unknown1, int unknown2);        // 0x00489c90
     virtual ~Resource();                                               // 0x00489820  closes the file
