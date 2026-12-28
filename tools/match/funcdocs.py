@@ -13,11 +13,16 @@ LINE = re.compile(r'^\s*//\s*(DOES|NAME|SEEN|STATUS):\s*(.*?)\s*$')
 
 
 def read(path):
-    d = {}
+    d, last = {}, ''
     with open(path, encoding='utf-8', errors='replace') as f:
         for l in f:
             m = LINE.match(l)
-            if m: d.setdefault(m[1], m[2])
+            if m:
+                if m[1] == 'DOES' and 'DOES' in d: print(f'WARNING {os.path.basename(path)}: a second DOES line, only the first one is used')
+                d.setdefault(m[1], m[2])
+            elif last == 'DOES' and re.match(r'^\s*//\s+[a-z(]', l) and not re.search(r'[.!?)]\s*$', d['DOES']):
+                print(f'WARNING {os.path.basename(path)}: the DOES text goes on in the next line, it must be one line')
+            last = m[1] if m else ''
     return d
 
 
@@ -27,6 +32,7 @@ def main():
         d = read(p)
         if 'DOES' not in d: continue
         b = os.path.basename(p); m = re.match(r'\[([^\]]+)\]\s*(.*)', d['DOES'])
+        if not m: print(f'WARNING {b}: no [Area] in the DOES line')
         area, text = (m[1], m[2]) if m else ('Other', d['DOES'])
         name = d.get('NAME') or b[9:-4]
         state = 'matched' if d.get('STATUS', '').startswith('MATCH') else 'in progress'
