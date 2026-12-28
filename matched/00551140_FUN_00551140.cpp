@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a shader parameter whose value lies in a block that is already in the store, and counts it in its group.
 // NAME: ParameterScope_AddInBlock_00551140

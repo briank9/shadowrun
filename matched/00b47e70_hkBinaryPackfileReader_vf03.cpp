@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Files] Returns the main object of a Havok file, completed, when its class is the expected one.
 // NAME: hkBinaryPackfileReader_getContentsWithRegistry

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells the listeners of the world and of both bodies about a new contact point.
 // NAME: hkReportContactMgr_FireAdded_00aca7a0

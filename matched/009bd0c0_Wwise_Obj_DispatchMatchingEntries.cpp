@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Makes the settings of source and effect of a playing sound follow the same game parameters as those of the sound object.

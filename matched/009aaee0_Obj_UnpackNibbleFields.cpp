@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads the values of a sound state from bank data: volume, LFE volume, pitch, low-pass and how each is meant.

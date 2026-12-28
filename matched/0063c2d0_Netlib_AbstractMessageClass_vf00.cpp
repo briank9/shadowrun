@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Destroys the description of a kind of message and frees its memory when asked to.
 // NAME: Netlib::AbstractMessageClass::DeletingDestructor
 // FUNCTION: 0063c2d0

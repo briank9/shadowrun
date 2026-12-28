@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ac4060
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a phantom: tells its listeners and frees its lists.

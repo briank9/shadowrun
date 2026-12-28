@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b85456
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Marks all timers of a menu element for removal.

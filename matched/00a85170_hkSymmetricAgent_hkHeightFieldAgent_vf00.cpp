@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the swapped form of a hkHeightFieldAgent and frees its memory if asked to.
 // NAME: hkSymmetricAgent_hkHeightFieldAgent_DeletingDestructor_00a85170

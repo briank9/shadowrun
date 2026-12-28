@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a4aa60
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Core] Creates an output stream for messages that writes into a given buffer; the writer itself takes the last 32 bytes of that buffer.

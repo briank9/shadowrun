@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Rendering] Calls virtual function 25 of an object with zero when bits 3 and 4 of its flags are both clear or only bit 3 is set; entry 2 of a table of six such functions (0x10f2da8).
 // NAME: Element_UpdateWhenIdle_00544960
 // FUNCTION: 00544960

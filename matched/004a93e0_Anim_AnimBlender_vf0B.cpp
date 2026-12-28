@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] Lets go of all clips in a blender that belong to a given model, for example a weapon.
 // NAME: Anim::AnimBlender::ReleaseClipsOf
 // FUNCTION: 004a93e0

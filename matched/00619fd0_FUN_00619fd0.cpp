@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Deletes two global objects of the physics part when the game ends; the second one is a sorted tree with a lock.
 // NAME: HavokManager_ReleaseGlobals

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Copies the first byte of every entry of an array member to the entries of another one, whose entries may differ in size.
 // NAME: hkVersion_CopyByteOfArray_00a98ca0

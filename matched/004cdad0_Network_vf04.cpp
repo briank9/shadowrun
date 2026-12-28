@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS /MD
 // DOES: [Network] Starts the game as a client: writes "client started" to the log and calls virtual function 6 of the network.
 // NAME: Adept::Network::StartClient

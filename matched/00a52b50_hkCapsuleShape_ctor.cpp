@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a capsule shape (type 7) from its two end points and its radius.
 struct RO { virtual void v0(); unsigned short sz; short rc; RO() : rc(1) {} };

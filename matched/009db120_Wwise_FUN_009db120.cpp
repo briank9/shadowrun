@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stores a copy of the name of a stream; returns 0x34 when there is no memory.

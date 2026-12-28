@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Starts or changes one of the two volume fades of a playing sound, for pausing or for starting and stopping.

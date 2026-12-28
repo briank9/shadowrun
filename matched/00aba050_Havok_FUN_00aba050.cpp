@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a path made of straight pieces: open, with a smoothing of 0.01.
 // NAME: hkLinearParametricCurve_ctor_00aba050

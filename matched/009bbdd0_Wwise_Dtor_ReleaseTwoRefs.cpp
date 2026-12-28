@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x009bbdd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

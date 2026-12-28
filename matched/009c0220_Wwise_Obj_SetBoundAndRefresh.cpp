@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Makes a layer fade its sounds by another game parameter: signs off from the old one and on to the new one.

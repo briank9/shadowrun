@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Copies all transforms in local space into a pose and marks the model space of every bone as out of date.
 // NAME: hkaPose_setPoseLocalSpace

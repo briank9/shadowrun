@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Text] Compares at most a number of characters of two texts without regard to capitals.
 // NAME: hkString_strNcasecmp_00a4df30

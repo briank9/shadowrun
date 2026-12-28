@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class Netlib::DyconetLeaveRequestMessage back to the memory object of the network library (memory category 0x2a).
 // NAME: Netlib::DyconetLeaveRequestMessage::Release
 // FUNCTION: 0063f150

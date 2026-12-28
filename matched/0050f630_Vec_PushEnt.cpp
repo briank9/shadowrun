@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0050f630
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Adds an object to the end of a list of object references.

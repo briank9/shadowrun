@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b1f920
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Two boxes no longer overlap: adds the pair to the list of ended ones, or takes the object out of the list of a marker.

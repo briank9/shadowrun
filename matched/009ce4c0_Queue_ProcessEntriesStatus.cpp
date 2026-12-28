@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Asks both sources of a voice for their first data and creates the steps for them; returns 0x3f while one has to wait, 2 on failure.

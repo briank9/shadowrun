@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Startup] Clean-up at the end of the program: destroys the global sr::SrLiveConnection at 019430d0, the connection of this machine to LIVE.
 // NAME: SrLiveConnection_Cleanup

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FUNCTION: 00b777a4
 // FLAGS: /O1 /Gy /EHsc /Oy- /MD
 // DOES: [UI] Property setter "BrushFlags" of an image: passes the value on to its brush.

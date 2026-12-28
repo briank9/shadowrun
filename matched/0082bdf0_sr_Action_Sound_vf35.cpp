@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Empties the global table (0x1959648) of the sounds that mission scripts started.
 // NAME: sr::Action_Sound::ClearNames

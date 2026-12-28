@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Reads the pose of one bone of a ragdoll from its body.
 // NAME: hkaRagdollInstance_getBoneWorldSpace_00b43fb0

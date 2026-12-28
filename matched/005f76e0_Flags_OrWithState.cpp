@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [AI] Sets marks of the emotion; when the new mark is higher than all present ones, also notes the number of the character that caused it.
 // NAME: gaia::AIEmotion::AddFlags

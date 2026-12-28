@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Rendering] Asks the object at offset 0xc with the value at offset 0x18 and keeps its answer as a byte at offset 0x15.
 // NAME: Elemental::Canvas::RefreshState
 // FUNCTION: 00543480

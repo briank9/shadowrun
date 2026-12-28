@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Makes an array of object references long enough for a given position; the old entries stay.
 // NAME: HandleArray_Grow_007054a0
 // FUNCTION: 007054a0

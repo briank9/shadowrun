@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Gives out the kind of reaction to a contact from the object at offset 8 when it has one, otherwise 3.
 // NAME: CollisionResponse_Get_0062dfe0
 // FUNCTION: 0062dfe0

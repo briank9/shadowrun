@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0058aa50
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Returns whether two records of ten numbers are equal; used for the settings of the AI map.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Shared] Looks an entry up; when it is not there, calls a second function with the same two arguments (the label says it reports an error).
 // FUNCTION: 009851d0
 struct Cache {

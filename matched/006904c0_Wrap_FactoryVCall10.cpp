@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Gives the memory of a message of class PCNetwork::PartyRequestKickMessage back to the memory object of the network library (memory category 0x76).
 // NAME: PCNetwork::PartyRequestKickMessage::Release
 // FUNCTION: 006904c0

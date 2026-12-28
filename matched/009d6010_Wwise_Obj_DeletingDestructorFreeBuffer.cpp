@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Destroys a source for ADPCM data in memory, with its buffer, and frees its memory if asked to.

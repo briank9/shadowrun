@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Passes a switch on to the animation of a state, if there is one.
 // NAME: Anim::AnimHolderState::ForwardFlagToAnim

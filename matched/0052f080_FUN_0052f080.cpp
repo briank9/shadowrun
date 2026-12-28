@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0052f080 ??_ESlot@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Memory] Destroys an array of small records and frees its memory.

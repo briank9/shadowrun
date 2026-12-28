@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a63180
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a list of shapes and gives the references to all of them back.

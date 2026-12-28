@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] An animation of the character has ended: does nothing while his health is used up, otherwise calls virtual function 77 with 0 and goes on as for every object.
 // NAME: sr::Biped::OnAnimationFinished
 // FUNCTION: 00959770

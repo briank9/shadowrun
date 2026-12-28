@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Adds a copy of an 8-byte entry at the start of a list and returns it, or null.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba334c
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Math] Gets the first memory of a list of points: room for 50 points from the short-lived block.

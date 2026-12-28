@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Returns whether a text is missing, empty or holds only spaces and tabs.
 // NAME: SharedString_IsBlank
 struct StrHolder {

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Files] Reads a whole Havok file with the usual list of classes to complete.
 // NAME: hkPackfileReader_loadEntireFileDefault_00b49c80
 // FUNCTION: 00b49c80

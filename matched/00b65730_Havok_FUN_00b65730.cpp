@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // DOES: [Physics] Copy constructor of the atoms of a joint (Probably: a ragdoll joint).
 // NAME: hkRagdollConstraintAtoms_copyCtor_00b65730

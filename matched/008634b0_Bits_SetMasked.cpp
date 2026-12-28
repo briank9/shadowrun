@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x008634b0
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Weapons] Stores a number in hidden form, together with the difference to its old value; the first time the old value comes from the protected memory of the LIVE library.

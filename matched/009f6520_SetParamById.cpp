@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009f6520
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Changes one setting of the equalizer by its number (kind, gain, frequency, width and switch of three bands, and the output volume) and marks it as changed, under the lock.

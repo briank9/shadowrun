@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Frees all parts of the reverb effect (echo filters, delay lines, low-pass filters) and the effect itself.

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds the smallest run of free blocks that is large enough, joins neighbouring free runs on the way, and marks its blocks as used.

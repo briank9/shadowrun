@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells all listeners that the world is being destroyed.
 // NAME: hkWorldCallbackUtil_fireWorldDeleted

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [App] Frees two global records of registered AI classes and deletes the class object of gaia::MoverAI when the game ends.
 // NAME: WorldAI_ReleaseClassObjects
 // FUNCTION: 005bea60

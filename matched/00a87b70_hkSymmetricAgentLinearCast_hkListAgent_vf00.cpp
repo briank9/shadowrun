@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a87b70 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the swapped form of a hkListAgent and frees its memory if asked to.

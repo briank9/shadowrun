@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Leaves the lock that a guard object holds and counts its users down; called when a function ends.
 // NAME: LockGuard_Release_0049b150
 // FUNCTION: 0049b150

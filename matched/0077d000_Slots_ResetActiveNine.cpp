@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Magic] Asks the server to take away every one of the nine spells that the player has.
 // NAME: srPlayer_RemoveAllMagic
 // FUNCTION: 0077d000

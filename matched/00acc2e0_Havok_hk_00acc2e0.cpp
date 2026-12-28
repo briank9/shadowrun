@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells the contact listeners of a body about a new contact point.
 // NAME: hkEntityCallbackUtil_fireContactPointAdded

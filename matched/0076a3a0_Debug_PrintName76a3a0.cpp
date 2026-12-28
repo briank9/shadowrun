@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0076a3a0
 // FLAGS: /O2 /Gy
 // DOES: [Input] Gives the name of a player command by its number, such as "dpad_up", "shoot", "jump" or "buy"; returns no for an unknown number.

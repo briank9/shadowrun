@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b3c140
 // NAME: Havok::Vec3_CopyFloats
 // SIZE: 126

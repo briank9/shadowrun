@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009dc6e0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Works out whether a stream still needs data (not at the end, buffers not full enough) and counts it at the device as waiting or not; wakes the thread or puts it to sleep.

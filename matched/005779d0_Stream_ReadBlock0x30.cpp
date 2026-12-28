@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Saves the base part of a drawable shape, then the block of 48 bytes at offset 0x40.
 // NAME: Elemental::Primitive::SaveBase_005779d0
 // FUNCTION: 005779d0

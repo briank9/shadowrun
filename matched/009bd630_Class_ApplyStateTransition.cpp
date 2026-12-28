@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009bd630
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Starts a playing instance: with a fade if there is one, paused if wanted; puts the order into the list for the mixer.

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Changes a state group to another state: finds the fade times for this change, sets the values of the new state for all sounds that use the group and lets them glide there; can also change at once.

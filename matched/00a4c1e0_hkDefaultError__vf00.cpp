@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Debug] Destroys the error reporter and frees its memory if asked to.
 // NAME: hkDefaultError_DeletingDestructor

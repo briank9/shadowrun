@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Fills the menu message 0x10 with four numbers, the old and the new size of the parent.
 // NAME: XuiMessage_Init10

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005c84c0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Copies a range of 8-byte records to new memory and returns the end.

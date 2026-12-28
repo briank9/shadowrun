@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates the bot behaviour for getting ammunition with its standard values.
 // NAME: sr::Bot_Ammo::Bot_Ammo

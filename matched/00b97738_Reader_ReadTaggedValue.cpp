@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b97738
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Reads a number of a menu file that takes 1, 2, 3 or 5 bytes, depending on its size.

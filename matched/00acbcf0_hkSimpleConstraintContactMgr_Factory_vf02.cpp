@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates the usual contact manager for two bodies.
 // NAME: hkSimpleConstraintContactMgr_Factory_createContactMgr

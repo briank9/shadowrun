@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Adds an entry to a list at the right place by its key, smallest first; returns 1, or an error when there is no room.

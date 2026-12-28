@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a mesh shape that keeps its own data and gives all stored parts back.
 // NAME: hkStorageMeshShape_dtor

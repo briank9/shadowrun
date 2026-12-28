@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Collects the volume, LFE volume, pitch and low-pass values that count for a sound: own values, random parts, sound states, game parameters, fades and layers, then those of the objects and buses above.

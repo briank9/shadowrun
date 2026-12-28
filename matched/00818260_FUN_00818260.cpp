@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates the bot behaviour for turning into smoke with its standard values.
 // NAME: sr::Bot_Ghost::Bot_Ghost

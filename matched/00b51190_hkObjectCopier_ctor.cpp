@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Reflection] Constructor of the object that copies objects from one memory layout to another; notes whether bytes must be swapped.
 // NAME: hkObjectCopier_ctor
 // FUNCTION: 00b51190

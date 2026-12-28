@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a value of the kind 2 (matrix) to a group of shader parameters.
 // NAME: ParameterScope::AddMatrix4x4_00552780

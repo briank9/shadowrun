@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates a message about a hit on an AI character: three numbers of the message and a copy of the hit data.
 // NAME: Adept::ReceiverDataMessageOf::Construct_HitData

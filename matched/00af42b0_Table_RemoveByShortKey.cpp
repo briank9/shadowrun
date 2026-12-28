@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Removes the contact point with a given number from the list of an agent.
 // NAME: hkPredGskAgent3_removePoint

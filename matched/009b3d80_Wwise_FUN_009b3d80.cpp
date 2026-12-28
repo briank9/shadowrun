@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Switches the effect of a bus off or on in the mixer; for the bus of the environment effects also in the environment manager.

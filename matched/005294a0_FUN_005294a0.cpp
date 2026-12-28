@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 // DOES: [Math] Sets each of three numbers to 1 minus the number of another vector.
 // NAME: Vec3_OneMinus

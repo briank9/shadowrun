@@ -1,4 +1,4 @@
-// STATUS: 0% first attempt
+// STATUS: MATCH
 // DOES: [Reflection] Writes the value of an enum member, which can take 1, 2 or 4 bytes.
 // NAME: hkClassMember_setEnumValue_00a50310
 int __cdecl Havok_GetStoreSize(void);

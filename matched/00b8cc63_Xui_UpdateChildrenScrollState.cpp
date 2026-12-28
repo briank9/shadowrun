@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b8cc63
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Switches the two arrows of a slider on or off, depending on whether the value can still get smaller or larger.

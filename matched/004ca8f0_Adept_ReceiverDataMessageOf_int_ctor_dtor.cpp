@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004ca8f0
 // FLAGS: /O2 /Gy
 // DOES: [Objects] Sends an object a message that carries the whole number 1 (virtual function 14).

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // DOES: [Math] Multiplies two vectors part by part.
 // NAME: XMVectorMultiply

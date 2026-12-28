@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Goes through a list under the lock of the playing instances and passes three values to the handlers of the entries with a given key; returns 1 when none was there.

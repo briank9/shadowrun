@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00716ff0
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Gives the name of a drawing step by its number (0 to 24), such as "immediate", "zfill", "shadowmap" or "hud"; returns no for an unknown number.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Runtime] Destroys a COM error object: releases its error information and frees the message text.
 // NAME: _com_error::~_com_error
 // FUNCTION: 0098a4c0

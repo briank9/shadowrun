@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 007c2980
 // NAME: GammaRamp_ApplyAndSave
 // SIZE: 111

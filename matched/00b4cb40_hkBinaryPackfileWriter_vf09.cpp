@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Sets the section in which all objects of a class are written.
 // NAME: hkPackfileWriter_setSectionForClass

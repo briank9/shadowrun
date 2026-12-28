@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x0062fd50
 // 0062fd50  FUN_0062fd50
 // FLAGS: /O2 /Gy /EHsc /MD

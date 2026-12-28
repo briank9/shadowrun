@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Ends the output of a bus: destroys its effect and the effect's settings and memory, and frees the mixing buffer.

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Works out the settings of the positioning that follow game parameters, for one game object, and stores them in a copy for a playing sound.

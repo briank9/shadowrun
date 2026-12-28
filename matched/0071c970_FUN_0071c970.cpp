@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Shuts down and deletes the global manager for dedicated servers.
 // NAME: DSManager_Release

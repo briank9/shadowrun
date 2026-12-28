@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a93cc0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
 // DOES: [Physics] Collision test of the swapped agent: calls hkBvAgent_processCollision (00a93000) with the two bodies in the other order, then turns the direction of every new contact point round and moves its position to the other surface; virtual function 05 in the vtable 00fcee70 and 1 more class.

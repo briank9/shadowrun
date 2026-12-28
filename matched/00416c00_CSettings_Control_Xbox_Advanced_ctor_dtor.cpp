@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Destroys the screen with the advanced controller settings and forgets the global pointer to it.
 // NAME: CSettings_Control_Xbox_Advanced::Destroy
 // FUNCTION: 00416c00

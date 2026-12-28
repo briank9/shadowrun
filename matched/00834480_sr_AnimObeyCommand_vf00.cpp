@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to play an animation and frees its memory when asked to.
 // NAME: sr::AnimObeyCommand::DeletingDestructor
 // FUNCTION: 0x00834480

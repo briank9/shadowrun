@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Debug] Constructor of the object that hands debug drawings on, with a lock for several threads.
 // NAME: hkDebugDisplay_ctor

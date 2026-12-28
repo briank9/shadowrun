@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives a playing sound its own copy of the positioning settings, with the values that follow game parameters worked out.

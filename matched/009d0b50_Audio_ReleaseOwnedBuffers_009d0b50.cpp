@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009d0b50
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Ends the last mixing step: frees its buffers and the effect of the main bus with its settings and memory.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00802ec0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [AI] Stores a point and one more number at offset 0x218 of the object.

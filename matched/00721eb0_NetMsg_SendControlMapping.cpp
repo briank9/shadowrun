@@ -1,4 +1,4 @@
-﻿// STATUS: MATCH
+// STATUS: MATCH
 // DOES: [Economy] Asks the server to add or remove a spell of a player, with the button it belongs to.
 // NAME: Net_SendAdjustMagicInventory
 namespace Netlib {

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Constructor of a named object from a pair of object and class.
 // NAME: hkNamedVariant_ctorVariant_00b499b0

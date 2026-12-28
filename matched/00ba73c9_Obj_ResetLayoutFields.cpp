@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba73c9
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Clears +0x00, +0x04, +0x08, +0x0c, +0x10, +0x14, +0x18, +0x1c, +0x20, +0x22, +0x24, +0x26 and +0x28 of the object; used by Thunk_ResetLayoutFields and 1 more function.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Particles] Creates the settings for drawing particles, with four empty fields at the end.
 // NAME: PixelStorm::BillboardRenderer::BillboardRenderer_006d5260
 // FUNCTION: 006d5260

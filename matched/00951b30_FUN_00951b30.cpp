@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Network] Reads a number value of a match from a LIVE search result and gives it out as a pair of value and mark "not set".
 // NAME: SearchResult_GetNumberPair_00951b30

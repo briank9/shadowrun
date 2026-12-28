@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Switches off the callback of all bank orders with a given key: in the list of waiting orders and in the one that runs.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a11380
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Multiplies all channels of a buffer by the output volume.

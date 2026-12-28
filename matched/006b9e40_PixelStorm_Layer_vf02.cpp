@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Saves the settings of one layer of an effect: the base part and a name at offset 0x40.
 // NAME: PixelStorm::Layer::Save
 // FUNCTION: 006b9e40

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to wait and frees its memory when asked to.
 // NAME: sr::PauseObeyCommand::DeletingDestructor
 // FUNCTION: 0x008341b0

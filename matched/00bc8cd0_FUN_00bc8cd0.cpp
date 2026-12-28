@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Math] Sets a sample of a position: position, speed, time step, time and number.
 // NAME: PositionSample_Set

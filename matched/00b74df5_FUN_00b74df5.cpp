@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Gets short-lived memory from a 4096-byte block, or from the ordinary memory when it is full.
 // NAME: XuiTempPool_Alloc

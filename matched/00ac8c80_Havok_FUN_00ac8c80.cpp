@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Compares two pairs by the numbers of their bodies, for sorting.
 // NAME: hkCompare_PairUid_00ac8c80

@@ -1,4 +1,4 @@
-// STATUS: 0% first attempt
+// STATUS: MATCH
 // DOES: [Math] Returns a fixed vector of four zeros; sets it up the first time.
 // NAME: Vec4_GetZero_0050a0d0
 extern unsigned int g_flags_1279260;

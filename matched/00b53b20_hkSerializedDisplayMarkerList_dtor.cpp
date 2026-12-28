@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b53b20
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a list of display markers and gives the references to all of them back.

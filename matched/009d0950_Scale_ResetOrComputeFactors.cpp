@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Sets the volumes of the last mixing step to those of the main bus, or to normal when it has an effect of its own to wait for; does nothing while it runs.

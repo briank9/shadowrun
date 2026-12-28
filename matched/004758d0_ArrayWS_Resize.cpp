@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004758d0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Changes the size of an array of shared texts and keeps the old entries that still fit.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00974730
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Gives an array room for a number of 128-byte records; the old contents are lost.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Destroys a scripted order to an AI character to guard and frees its memory when asked to.
 // NAME: sr::GuardObeyCommand::DeletingDestructor
 // FUNCTION: 0x008343d0

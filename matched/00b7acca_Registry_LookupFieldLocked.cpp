@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Finds a registered menu class by its name, guarded for several threads.
 // NAME: XuiFindClassLocked

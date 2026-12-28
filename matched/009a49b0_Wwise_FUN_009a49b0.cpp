@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Tells something that follows a game parameter about a new value, in the way its kind asks for: a general notice, the new value of an effect setting, or an update of the layers.

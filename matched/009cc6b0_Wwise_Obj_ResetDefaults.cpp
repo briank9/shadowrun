@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Sets the mixing values of a voice to their start: volumes zero, two empty low-pass filters, no environments.

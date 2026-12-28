@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives the queue of orders its first two blocks of 2048 bytes; returns 1, or 0x34 when the memory runs out.

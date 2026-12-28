@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Changes the value of a property of an object of the world and returns the old one, or 0.
 // NAME: hkWorldObject_editProperty_00ac1980

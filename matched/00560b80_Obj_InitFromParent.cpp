@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Enters the lock of an object and takes a copy of the pointer it protects.
 // NAME: LockedPointer_Construct_00560b80

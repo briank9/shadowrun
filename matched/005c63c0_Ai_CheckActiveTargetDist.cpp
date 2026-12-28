@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005c63c0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [AI] Tells whether a place lies in the area an AI character should be in now; yes when it has no such area.

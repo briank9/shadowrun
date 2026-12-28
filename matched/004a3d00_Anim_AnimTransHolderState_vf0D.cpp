@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Lets the animation of a state, if there is one, add its pose with a given strength.
 // NAME: Anim::AnimHolderState::AddPose

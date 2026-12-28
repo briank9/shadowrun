@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Changes the setting with the number 38 (0x26) in the positioning of a sound object and tells the playing sounds; returns 2 when it has no positioning.

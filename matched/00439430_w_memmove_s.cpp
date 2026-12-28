@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Copies a range of 4-byte values and returns the end of the copy.
 // NAME: Dwords_CopyRange_00439430
 // FUNCTION: 00439430

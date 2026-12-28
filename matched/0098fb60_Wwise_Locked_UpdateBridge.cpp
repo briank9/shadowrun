@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Empties the queue of orders without carrying them out; for an event that waits, its playing id and its reference are given up.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Makes an array of 8-byte values long enough for a given position; the old entries stay.
 // NAME: Array8_Grow_007a4f20
 // FUNCTION: 007a4f20

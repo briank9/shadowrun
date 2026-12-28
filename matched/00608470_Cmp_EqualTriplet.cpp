@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00608470
 // FLAGS: /O2 /Gy
 // DOES: [AI] Returns whether two groups of three whole numbers are different.

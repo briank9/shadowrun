@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a51070
 // SYMBOL: ??0Outer@@QAE@HE@Z
 // FLAGS: /O2 /Gy /EHsc /MD

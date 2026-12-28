@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Changes the size of an array of 16-byte records and keeps the old entries that still fit.
 // NAME: Array16_Resize_007407b0
 // FUNCTION: 007407b0

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a list of vectors (kind 5) to a group of shader parameters.
 // NAME: ParameterScope::AddVectorList

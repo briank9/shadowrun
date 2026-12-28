@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0070a5d0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Makes an array of 240-byte records long enough for a given position; the old entries stay.

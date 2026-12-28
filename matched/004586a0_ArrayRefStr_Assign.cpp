@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004586a0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Copies a whole array of shared texts from another array; the old contents are lost.

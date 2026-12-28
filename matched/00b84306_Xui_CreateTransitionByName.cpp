@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b84306
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Starts the transition "TransBackFrom" of a scene, with which it leaves when going back; it is destroyed afterwards.

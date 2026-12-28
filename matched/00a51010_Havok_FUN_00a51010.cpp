@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a51010 ??0Outer@@QAE@PAXHE@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Core] Constructor of an archive that writes into a given memory buffer.

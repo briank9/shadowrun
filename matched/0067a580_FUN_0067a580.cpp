@@ -1,4 +1,4 @@
-// STATUS: 0.0 pending
+// STATUS: MATCH
 // DOES: [Core] Returns 0 for a value below 128 and 1 for all others.
 // NAME: Utf8_IsLongCharacter_0067a580
 struct CmpHolder {

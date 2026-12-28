@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates a copy of the motor for another body.
 // NAME: hkMotorAction_clone

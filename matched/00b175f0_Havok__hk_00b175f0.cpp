@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Forgets the stored nearest direction of an agent and calls the function for it of its kind.
 // NAME: hkAgentNnMachine_InvalidateTimOfAgent

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Core] Creates a clock that goes on once per frame, with two start values.
 // NAME: Generic::FrameClock::FrameClock

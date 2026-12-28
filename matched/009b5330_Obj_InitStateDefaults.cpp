@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Enters a bus into the table of buses and prepares its two lists for the lowering of other buses (up to 100 entries each).

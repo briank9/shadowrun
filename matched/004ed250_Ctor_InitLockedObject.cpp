@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Creates an empty linked list with a lock of its own and a counter for it.
 // NAME: LockedList_Construct_004ed250

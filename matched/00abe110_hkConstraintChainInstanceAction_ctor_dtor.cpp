@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a chain of constraints from its data; creates its action, which holds the bodies together.
 // NAME: hkConstraintChainInstance_ctor

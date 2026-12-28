@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [App] Puts a one-byte entry at the front of the global list behind 0x12790d0; used when the classes are registered.
 // NAME: ClassLibrary_AddUser_004f6d50

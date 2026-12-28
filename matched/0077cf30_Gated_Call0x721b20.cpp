@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] On the server: tells all machines which spell or item this player has on a button; does nothing elsewhere.
 // NAME: srPlayer_BroadcastBinding

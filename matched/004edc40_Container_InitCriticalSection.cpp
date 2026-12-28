@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Core] Creates an empty linked list with a lock of its own and a counter for it.
 // NAME: LockedList_Construct_004edc40
 // FUNCTION: 004edc40

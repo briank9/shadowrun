@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Constructor of a network connection from a socket, or with a new TCP socket when none is given.
 extern "C" int __stdcall socket(int, int, int);

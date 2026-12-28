@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
 // DOES: [Physics] Destroys a collector of touching body pairs and gives its list back to the memory of the thread.
 // NAME: hkAllCdBodyPairCollector::~hkAllCdBodyPairCollector

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Goes through the paused actions that fit a sound object and a game object: counts their pauses down, and lets those go on that are no longer paused.

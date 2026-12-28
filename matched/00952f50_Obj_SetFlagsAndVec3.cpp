@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00952f50
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [AI] Stores a point at offset 0x34c for the AI and sets the marks that say it is to be used.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b85e96
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Stores data of a type of their own (type 10) with their functions as a property value.

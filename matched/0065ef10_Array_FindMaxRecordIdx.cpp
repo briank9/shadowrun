@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // DOES: [Network] Finds the position of the largest result in a list of bandwidth tests.
 // NAME: BandwidthResults_FindBest
 struct Ent { unsigned __int64 key; unsigned pad[2]; };

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Creates an entry from a copy of the network address of a machine and three more numbers.
 // NAME: ClientEntry_Construct_0065a3f0

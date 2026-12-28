@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Passes three numbers on to a slider of the menu library, probably its range and value.
 // NAME: XuiSlider_SetRange_004275e0
 // FUNCTION: 004275e0

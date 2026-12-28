@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] When a searching bot has reached a place, sets the time of its next step: the present time plus a small random share.
 // NAME: sr::Bot_Search::OnReachedDestination

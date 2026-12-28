@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a hkRemoveTerminalsMoppModifier and frees its memory if asked to.
 // NAME: hkRemoveTerminalsMoppModifier_DeletingDestructor

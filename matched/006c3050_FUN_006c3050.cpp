@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Creates an object of class PixelStorm::EffectElement with its standard values.
 // NAME: PixelStorm::EffectElement::Create

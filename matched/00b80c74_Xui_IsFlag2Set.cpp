@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b80c74
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Tells whether a menu control takes input without the focus (property "UnfocusedInput").

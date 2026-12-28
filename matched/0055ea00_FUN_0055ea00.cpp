@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0055ea00 ??_EItemB@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Memory] Destroys an array of 24-byte records and frees its memory.

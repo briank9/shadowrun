@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Gives out the first corner point of a sphere: zero.
 // NAME: hkSphereShape_getFirstVertex

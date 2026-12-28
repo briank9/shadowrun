@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Math] Sets a matrix of four rows and four columns to "no change" (identity).
 // NAME: Matrix4x4_SetIdentity
 // FUNCTION: 005043c0

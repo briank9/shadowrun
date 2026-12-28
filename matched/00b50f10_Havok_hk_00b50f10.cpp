@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b50f10
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // DOES: [Files] Returns the class description for the layout of another platform and makes a changed copy at its first use.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the base part of the springs and frees its list.
 // NAME: hkVehicleSuspension_dtor

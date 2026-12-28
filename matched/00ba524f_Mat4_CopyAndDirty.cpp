@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba524f
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Rendering] Sets the matrix of the element to draw; passes it to the shader during a frame.

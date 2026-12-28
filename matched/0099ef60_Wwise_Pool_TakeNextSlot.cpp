@@ -1,4 +1,4 @@
-// STATUS: 100.0%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Adds an empty entry of 4 bytes to the end of an array of the sound engine, with more memory when it is full; returns its address, or zero when that fails.

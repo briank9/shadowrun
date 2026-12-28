@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Audio] Destroys an area with a sound and frees its memory when asked to.
 // NAME: gaia::CSoundArea::DeletingDestructor
 // FUNCTION: 0058d700

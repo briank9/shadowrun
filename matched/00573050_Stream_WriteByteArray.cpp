@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // DOES: [Files] Writes an array of bytes to a stream: first the number, then every byte.
 // NAME: Stream_WriteByteArray

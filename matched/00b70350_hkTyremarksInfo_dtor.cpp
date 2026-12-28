@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b70350
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the tyre marks of a car and gives those of all wheels back.

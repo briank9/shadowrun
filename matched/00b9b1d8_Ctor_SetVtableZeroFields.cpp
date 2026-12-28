@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b9b1d8
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Constructor of an undo record for inserted text.

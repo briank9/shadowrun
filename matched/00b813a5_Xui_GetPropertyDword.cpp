@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b813a5
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Returns the name (property "Id") of a menu element.

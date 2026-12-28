@@ -1,4 +1,4 @@
-// STATUS: WIP
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Counts up the value at +0x3a of the argument; used by Wwise_Obj_SetOwnedHandleAndFlags and 3 more functions.

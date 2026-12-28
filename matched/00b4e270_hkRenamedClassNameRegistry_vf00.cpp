@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a hkRenamedClassNameRegistry and frees its memory if asked to.
 // NAME: hkRenamedClassNameRegistry_DeletingDestructor_00b4e270

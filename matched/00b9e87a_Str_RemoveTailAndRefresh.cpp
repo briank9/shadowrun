@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b9e87a
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Undo record of deleted text: deletes the text again and puts the text cursor there.

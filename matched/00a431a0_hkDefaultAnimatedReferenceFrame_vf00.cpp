@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Destroys the movement data of an animation and frees its memory if asked to.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

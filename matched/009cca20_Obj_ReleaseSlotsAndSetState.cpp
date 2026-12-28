@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Pauses all steps of a running voice; a voice that is not running is stopped instead and the monitor told (0x3f7).

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0089d990
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [AI] Returns a value of a mission script by its number; number 23 asks the game type whether a character is its own, all others go to the base class.

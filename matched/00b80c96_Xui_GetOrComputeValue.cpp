@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b80c96
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Returns the font of a text presenter and loads it from its name, size and style at the first use.

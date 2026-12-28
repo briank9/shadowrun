@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005eff90
 // FLAGS: /O2 /Gy
 // DOES: [AI] Returns whether the lowest four switches of two values are equal.

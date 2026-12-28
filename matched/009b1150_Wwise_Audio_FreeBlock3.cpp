@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Destroys a linked list whose entries need clean-up: empties it, destroys and frees the nodes outside the prepared block, then the block itself.

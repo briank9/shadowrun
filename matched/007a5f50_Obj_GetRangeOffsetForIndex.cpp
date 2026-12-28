@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Lights] Returns the marks at offset 0xe4 of a light record; for the entry at offset 0xa8 or the one after it, adds the number at offset 0xa4.
 // NAME: LightRecord_GetFlagsFor
 // FUNCTION: 007a5f50

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [AI] Works out the place of a key in a hash table from the key, a fixed number and the size of the table.
 // NAME: HashTable_BucketOf_00602850

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Ends the contact with the given number: finds it among the present contacts and handles it with virtual function 38.
 // NAME: Havok::RigidBodyGlue::OnContactRemoved

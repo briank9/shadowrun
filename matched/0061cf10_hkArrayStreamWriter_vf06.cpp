@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Files] Moves the writing position of a Havok writer into memory: from the start, from the present place or from the end; makes the array longer when needed.
 // NAME: hkArrayStreamWriter::Seek

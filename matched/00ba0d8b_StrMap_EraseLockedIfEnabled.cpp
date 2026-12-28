@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Files] Throws a package out of the cache by its name, under the lock.
 // NAME: XuiPackageCache_RemoveLocked

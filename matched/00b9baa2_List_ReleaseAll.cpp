@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b9baa2
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Frees all records of the undo list of an edit field.

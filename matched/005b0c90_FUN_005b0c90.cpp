@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Core] Copies a record of 16 bytes to a new place.
 // NAME: Record16_Construct_005b0c90

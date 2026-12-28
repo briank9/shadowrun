@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Adds a list of values of four numbers (kind 7, colours) to a group of shader parameters.
 // NAME: ParameterScope::AddColorList

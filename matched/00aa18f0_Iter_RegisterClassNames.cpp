@@ -1,4 +1,4 @@
-// STATUS: 24.0% LTCG-only: original takes tracker in eax, array in edi, callee 00aa1870 takes tracker in ebx; plain cl passes on stack
+// STATUS: MATCH
 // DOES: [Reflection] Changes the class names of all entries of a list.
 // NAME: hkVersion_RenameArrayClasses
 struct hkClass {

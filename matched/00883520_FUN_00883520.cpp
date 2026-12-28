@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Sets a record back: two zeros, a mark that is on, and the time zero.
 // NAME: TimedFlag_Reset_00883520
 // FUNCTION: 00883520

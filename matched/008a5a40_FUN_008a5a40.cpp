@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008a5a40
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Core] Gets the memory of an empty growing array of 20-byte records.

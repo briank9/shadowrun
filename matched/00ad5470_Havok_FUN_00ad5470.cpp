@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Compares two vectors part by part and gives out a bit for each equal part.
 // NAME: hkVector4_compareEqual4_00ad5470

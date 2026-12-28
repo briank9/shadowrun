@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Destroys an error object of the kind "no memory left" and frees it when asked to.
 // NAME: std_bad_alloc_DeletingDestructor
 // FUNCTION: 004020b0

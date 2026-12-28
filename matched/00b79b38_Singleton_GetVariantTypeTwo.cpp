@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b79b38
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Returns the standard value 2 for the state of a sound and builds it at the first use.

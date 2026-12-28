@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Tests a bit in a property mask of a menu file; the mask is 1, 2 or 4 bytes long.
 // NAME: XuiFileMask_TestBit

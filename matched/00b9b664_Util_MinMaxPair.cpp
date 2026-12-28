@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Hands out the two ends of the selection of an edit field, the smaller one first.
 // NAME: XuiMultilineEdit_GetSelectionRange

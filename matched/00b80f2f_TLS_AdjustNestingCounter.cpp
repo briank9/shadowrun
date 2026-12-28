@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b80f2f
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Adds 1 to or takes 1 from the nesting counter of the menu library for this thread.

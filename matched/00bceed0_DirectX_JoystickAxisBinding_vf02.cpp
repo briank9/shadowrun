@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Returns the scaled value of a pair of inputs as one axis, with the limits of the binding.
 // NAME: DirectX_JoystickAxisBinding_GetValue

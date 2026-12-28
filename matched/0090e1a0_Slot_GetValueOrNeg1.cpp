@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [HUD] Returns a value (offset 0x28) of the entry that is chosen in the selection wheel, or -1 when nothing is chosen.
 // NAME: WheelSelection_GetThirdValue_0090e1a0
 // FUNCTION: 0090e1a0

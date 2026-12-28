@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Animation] Destroys the animation engine of a weapon and frees its memory when asked to.
 // NAME: sr::WeaponAnimStateEngine::DeletingDestructor
 // FUNCTION: 008c4700

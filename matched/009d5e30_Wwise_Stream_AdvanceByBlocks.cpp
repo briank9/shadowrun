@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Moves the place in an ADPCM sound forward by whole blocks without playing, with loops; gives out how many samples were skipped.

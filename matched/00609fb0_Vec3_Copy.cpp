@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00609fb0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Physics] Copies the first three numbers of a Havok vector to a vector of the game.

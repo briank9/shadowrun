@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Usual answer of a listener when an object is destroyed: treats it as taken out of the world if it still has one.
 // NAME: hkPhantomListener_deletedCallback_00b58d10
 // FUNCTION: 00b58d10

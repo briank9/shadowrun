@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Clears the contact point with the given number.
 // NAME: hkGskfAgent_removePoint

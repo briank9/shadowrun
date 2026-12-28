@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Effects] Returns the player of one of the four local users, for whom an effect is shown.
 // NAME: sr::srEvent::GetViewPlayer
 struct S { int x; S(int v) : x(v) {} };

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 // DOES: [Animation] Must not be called any more: only stops in the debugger with the text "DON'T CALL STOP ANYMORE!!!!"; the test behind it is always off.
 // NAME: Anim::AnimTransition::Stop

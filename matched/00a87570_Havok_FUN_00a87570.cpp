@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of the agent for a list of shapes: gets the memory for its stored agents.
 // NAME: hkListAgent_ctor_00a87570

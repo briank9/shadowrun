@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Objects] Creates an object in the world at a place, turned by three angles.
 // NAME: Adept::World::CreateEntityByAngles
 // FUNCTION: 004f2450

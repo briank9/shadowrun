@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a4cd90
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Containers] Gives out the value stored under a 4-byte key; returns 0, or 1 when it is missing.

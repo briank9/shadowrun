@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009cfd20
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Mixes one input channel into six output channels, each with its own gliding volume.

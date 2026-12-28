@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Registers a game object with the sound engine (order type 5), with a copy of its name when one is given; the number 0 is refused.

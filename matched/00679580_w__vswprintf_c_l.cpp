@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Builds a wide text by a format in a given buffer.
 // NAME: WideText_Format_00679580
 #include <stdarg.h>

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009911b0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds an action in the lists of waiting and paused actions, takes it out and puts its node back into the reserve.

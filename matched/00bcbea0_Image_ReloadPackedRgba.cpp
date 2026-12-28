@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Rendering] Creates a square texture of one colour, after giving back the old one.
 // NAME: DXTexture_CreateSolid
 // FUNCTION: 00bcbea0

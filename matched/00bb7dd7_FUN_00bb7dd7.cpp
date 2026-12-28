@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
 // DOES: [Compression] Reads input data for the packing and adds it to the check sum (zlib).
 // NAME: read_buf

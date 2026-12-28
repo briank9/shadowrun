@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Enters the bridge that lets agents of the older kind (objects) work as agents of the newer kind (tables of functions).
 // NAME: hkAgent3Bridge_register

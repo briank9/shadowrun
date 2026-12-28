@@ -1,4 +1,4 @@
-// STATUS: first draft (unlisted_3237)
+// STATUS: MATCH
 // DOES: [Effects] Clears the two global marks at 0x1941a94 and 0x1941a95 (shocks that the player feels).
 // NAME: PixelStorm_ClearFeedbackMarks
 extern char g_1941a94;

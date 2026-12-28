@@ -1,4 +1,4 @@
-// STATUS: first draft (unlisted_3233)
+// STATUS: MATCH
 // DOES: [Network] Returns the 64-bit value at offset 0xc8 of the object.
 // NAME: Object_GetId_006805c0
 struct S {

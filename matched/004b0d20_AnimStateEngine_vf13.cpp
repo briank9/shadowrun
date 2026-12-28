@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004b0d20
 // FLAGS: /O2 /Gy /EHsc /MD /GS
 // DOES: [Animation] Returns a number as text; probably the name of a trigger for messages.

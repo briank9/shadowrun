@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Physics] Gives an object the link to its physics body, connects both and puts the body into the physics world when the object is active.
 // NAME: Havok::Collidable::SetGlue

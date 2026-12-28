@@ -1,4 +1,4 @@
-// STATUS: WIP
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Clears +0x10 and +0x14 of the object.

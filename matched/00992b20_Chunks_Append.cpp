@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00992b20
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Adds an order to the queue; when it does not fit into the present block of 2048 bytes, the next one is used or a new one is made.

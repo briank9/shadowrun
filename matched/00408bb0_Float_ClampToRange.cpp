@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00408bb0
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Math] Limits a number to a range: returns the lower or upper limit when it lies outside.

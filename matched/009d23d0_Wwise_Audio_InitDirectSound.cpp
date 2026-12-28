@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Opens DirectSound for a window, creates the primary buffer and checks what the sound card can do.

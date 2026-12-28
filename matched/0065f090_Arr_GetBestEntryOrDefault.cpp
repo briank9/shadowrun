@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Returns the value of the best entry in a list of bandwidth tests, or an unset value for an empty list.
 // NAME: BandwidthResults_GetBest

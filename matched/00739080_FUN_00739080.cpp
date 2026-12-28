@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Creates an empty record with a user identifier, further unset values and the number 4.
 // NAME: PlayerSlotRecord_Construct_00739080

@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH (50/50B; 16-byte struct { double a; int b; int c; } passed by value to __stdcall State_SetByFlag)
+// STATUS: MATCH (50/50B; 16-byte struct { double a; int b; int c; } passed by value to __stdcall State_SetByFlag)
 // DOES: [Core] Changes the number of entries of a list of 16-byte records; new entries are empty.
 // NAME: Record16Vector_ResizeEmpty_0074f3f0
 struct Arg16 {

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] Copies the matrix at offset 0xc0 to three places of a model part and clears the mark that it is out of date.
 // NAME: Adept::JointElement::ApplyTransform
 // FUNCTION: 00515fe0

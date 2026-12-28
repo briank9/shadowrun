@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Memory] Frees the two memory blocks at offsets 0x50 and 0x58 of the object.
 // NAME: TwoBuffers_Free_007b17c0
 // FUNCTION: 007b17c0

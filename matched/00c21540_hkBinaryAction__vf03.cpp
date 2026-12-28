@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Adds both bodies of an action to a list.
 // NAME: hkBinaryAction_GetEntities

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a6b4d0
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Asks all filters of the list whether a part of a shape may be touched; all must agree.

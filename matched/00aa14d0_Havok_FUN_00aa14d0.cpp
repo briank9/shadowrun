@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // FUNCTION: 00aa14d0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // DOES: [Reflection] For loading older Havok files, class hkMeshBinding: turns the single bone mapping into a list with one entry.

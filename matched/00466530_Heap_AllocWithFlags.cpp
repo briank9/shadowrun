@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00466530
 // FLAGS: /O2 /Gy
 // DOES: [Memory] Gets a block from a heap and fills it with zeros when bit 30 of the options is set.

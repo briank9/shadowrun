@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /GS
 // DOES: [Physics] Takes the body of an object out of the physics world, if it is in it, and then releases the object.
 // NAME: Havok::Collidable::Release

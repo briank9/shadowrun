@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 006f0a70 ??_EItemC@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Memory] Destroys an array of server records (640 bytes each) and frees its memory.

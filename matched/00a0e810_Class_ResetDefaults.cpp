@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a0e810
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Constructor of the tone generator: silent, normal volume, no filters.

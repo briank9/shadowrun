@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a122f0
 // FLAGS: /O2 /Gy /arch:SSE
 // DOES: [Audio] Fills the delay lines of the limiter with zeros and clears the measured levels.

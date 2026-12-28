@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Physics] Tells whether a box lies completely inside another one.
 // NAME: hkAabb_Contains_008f0cb0
 // FUNCTION: 008f0cb0

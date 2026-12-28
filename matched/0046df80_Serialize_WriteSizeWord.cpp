@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH (int zero = 0; int n = size + 8; Sub* r = s->GetSub(n, 4); r->Write(&zero, 4);)
+// STATUS: MATCH (int zero = 0; int n = size + 8; Sub* r = s->GetSub(n, 4); r->Write(&zero, 4);)
 // FLAGS: /O2 /Gy
 // DOES: [Files] Asks the stream for an object by a key made from the given number plus 8, and writes a zero of 4 bytes to it: the version number in front of the data of a class.
 // NAME: Stream_WriteVersionZero_0046df80

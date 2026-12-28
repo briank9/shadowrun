@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gives out what the next transfer needs: the file, the place in it, the size (at most that of the device) and whether it is the first piece; notes the start time.

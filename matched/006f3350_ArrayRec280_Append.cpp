@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 006f3350
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Adds one entry to the end of an array of 640-byte records.

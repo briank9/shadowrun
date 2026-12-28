@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009cc940
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Stops all steps of both sources of a voice; returns the last error.

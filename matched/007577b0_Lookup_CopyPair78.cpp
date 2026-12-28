@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 007577b0
 // FLAGS: /O2 /Gy
 // DOES: [Player] Finds the entry that belongs to a pair of numbers and returns the pair at its offset 0x78.

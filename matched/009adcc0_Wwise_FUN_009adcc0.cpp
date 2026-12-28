@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Adds a sound to the play list of a container, with its weight, and forgets what was played; a sound that is already there is refused (0x23) in one of the modes.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Carries out a change of the text, puts its record on the undo list and forgets the redo list.
 // NAME: XuiMultilineEdit_DoChange

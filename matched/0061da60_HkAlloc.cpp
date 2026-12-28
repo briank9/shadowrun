@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0061da60
 // FLAGS: /O2 /Gy
 // DOES: [Memory] Gets a memory block of the given size from the Havok memory of the running thread.

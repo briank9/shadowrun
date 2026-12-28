@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004922d0
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Core] Adds a shared text to the end of a growable list and returns its position.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Starts the combat behaviour of an AI character: sets its movement and posture, by the item in hand and its former posture, and starts an animation in one case.
 // NAME: sr::State_Combat::Enter

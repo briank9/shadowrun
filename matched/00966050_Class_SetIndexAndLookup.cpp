@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] Chooses an entry of the list at offset 0x7f8 of the settings (0 changes nothing) and notes its number and its value.
 // NAME: sr::Biped::SetMotionVariant_00966050
 // FUNCTION: 00966050

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Receives the present value of a fade (pitch, volume, LFE volume, low-pass or mute), stores it, tells the sound object the difference and, at the end, forgets the fade.

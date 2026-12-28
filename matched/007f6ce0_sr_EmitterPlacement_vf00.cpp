@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Effects] Destroys the placement of an emitter with its name, and frees its memory when asked to.
 // NAME: sr::EmitterPlacement::DeletingDestructor
 // FUNCTION: 0x007f6ce0

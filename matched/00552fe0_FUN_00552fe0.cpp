@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Takes room for one or more matrices of the kind 0 in a group of shader parameters and returns its address, or null when the store is full.
 // NAME: ParameterScope::ReserveMatrices_00552fe0

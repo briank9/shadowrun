@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Destroys the reader for binary Havok files: gives the change record, class list and loaded data back.
 // NAME: hkBinaryPackfileReader_dtorBody

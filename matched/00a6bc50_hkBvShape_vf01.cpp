@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FUNCTION: 00a6bc50
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Physics] Reports the shape and its bounding shape to the memory statistics.

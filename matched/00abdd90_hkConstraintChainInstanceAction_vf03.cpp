@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Gives out the list of bodies of the chain.
 // NAME: hkConstraintChainInstanceAction_getEntities

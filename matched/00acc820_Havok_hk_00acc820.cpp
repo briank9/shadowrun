@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells the contact listeners of the world about a new contact point.
 // NAME: hkWorldCallbackUtil_fireContactPointAdded

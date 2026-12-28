@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Game logic] For the kinds 1 and 2 of the condition: looks up whether the sound has ended and notes the answer.
 // NAME: sr::Condition_Sound::UpdateState_0089a560
 // FUNCTION: 0089a560

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Animation] Prepares all aim poses of a set for a skeleton.
 // NAME: Anim::AnimAimPoseHolder::Prepare
 // FUNCTION: 004a2070

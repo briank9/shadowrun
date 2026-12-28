@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Adds a layer to the list of a sound object and works its values out anew; returns 1, or 0x34 without memory.

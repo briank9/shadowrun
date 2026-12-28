@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Constructor of a record with four zeros and three usual values (use not known).
 // NAME: XuiRenderParams_ctorDefaults_00b74b10

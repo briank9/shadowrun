@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Constructor of the settings for compressing an animation: the usual tolerances, 8 bits and the largest block size.
 // NAME: WaveletCompressionParams_ctor_00a3c0d0

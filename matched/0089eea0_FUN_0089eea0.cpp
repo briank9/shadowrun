@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates an object of class sr::AIControlsManager, the controls of an AI character.
 // NAME: sr::AIControlsManager::Create

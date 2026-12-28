@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00654370
 // FLAGS: /O2 /Gy
 // DOES: [Network] Starts a connection test with own messages: clears the measured values and marks it as running, under the network lock.

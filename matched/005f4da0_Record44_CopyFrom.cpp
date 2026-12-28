@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Copies eleven numbers, the used part of a matrix.
 // NAME: Float11_Copy_005f4da0

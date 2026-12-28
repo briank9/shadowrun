@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the usual gearbox and frees its two lists.
 // NAME: hkVehicleDefaultTransmission_dtor

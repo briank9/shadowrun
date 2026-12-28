@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Finds the party connection of an object with a dynamic cast and lets its party state carry out a change.
 // NAME: PartyClient_CallPartyState_006a0b70

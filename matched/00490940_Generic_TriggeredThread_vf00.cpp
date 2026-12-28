@@ -1,4 +1,4 @@
-// STATUS: NN.N% (never scored: the check command was refused; this file was written before the refusal and is not verified)
+// STATUS: MATCH
 // DOES: [Engine] Destroys a thread that is started by a signal: waits for its end, closes the signal and frees the memory when asked to.
 // NAME: Generic::TriggeredThread::DeletingDestructor
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);

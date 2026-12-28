@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Looks for the main containers in a list of objects and fills in the missing classes of their entries.
 // NAME: hkVersion_FixRootContainers_00aa07e0

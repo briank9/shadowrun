@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkConvexPieceShape (type 15) with a radius.
 // NAME: hkConvexPieceShape_ctor

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkStorageMeshShape from another mesh shape: copies its values and stores a copy of every part.
 // NAME: hkStorageMeshShape_ctorCopy

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] For loading older Havok files, class hkbBlendingTransitionEffect: copies the flags value.
 // NAME: hkVersion_BlendingTransitionEffect_Flags

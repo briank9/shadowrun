@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x005117f0
 // 005117f0  Adept::WeaponElement::vf1A
 // FLAGS: /O2 /Gy /EHsc /MD

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /hotpatch
 // DOES: [Text] Builds a text by a format and further values in a buffer of limited size; sizes above 0x7fffffff are refused.
 extern "C" long __stdcall _StringVPrintfWorkerA_16(char* pszDest, unsigned cbDest, const char* pszFormat, char* args);

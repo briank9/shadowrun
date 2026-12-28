@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Effects] Ends an effect at once: sets its state to 4 and removes all its particles.
 // NAME: PixelStorm::Event::Kill
 // FUNCTION: 006a5b40

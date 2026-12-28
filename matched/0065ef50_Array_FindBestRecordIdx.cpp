@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // DOES: [Network] Finds the position of the entry with the smallest key in a list of bandwidth tests.
 // NAME: BandwidthResults_FindSmallest
 struct Ent { unsigned __int64 key; unsigned pad[2]; };

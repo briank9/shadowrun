@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Ends the link of a setting to a game parameter; for all objects, the fixed value of the setting goes to the playing sounds again.

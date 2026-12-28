@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Saves the settings of a part of an object: the base part, a list of pairs and a number.
 // NAME: sr::ComponentModel::Save
 // FUNCTION: 007e6900

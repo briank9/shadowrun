@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00825030
 // FLAGS: /O2 /Gy /EHsc /MD /GS
 // DOES: [AI] Creates a script action about a threat with an empty script value.

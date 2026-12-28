@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [Font] Hands out the six measures of a font of the built-in font engine; virtual function 0E in the vtable 00ff38c0.
 // NAME: XuiBuiltinFontRenderer_GetFontMetrics

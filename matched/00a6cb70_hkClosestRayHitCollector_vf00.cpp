@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Keeps a hit of a ray when it is nearer than the best one so far: normal, share of the way, shape keys and body.
 // NAME: hkClosestRayHitCollector_addRayHit

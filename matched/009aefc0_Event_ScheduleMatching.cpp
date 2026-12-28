@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Marks the playbacks of a switch container as paused, for one game object or for all, and tells the monitor (code 0x16).

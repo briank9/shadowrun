@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Containers] Frees the array inside a node of a cache and makes it empty.
 // NAME: CacheNode_FreeArray
 // FUNCTION: 00bc1750

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Appends a part to the chain: the points in both bodies and the length of the spring.
 // NAME: hkStiffSpringChainData_addConstraintInfoInBodySpace

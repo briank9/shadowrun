@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /GS
 // DOES: [Physics] Moves an object to a new place and gives its physics body the same place and speeds.
 // NAME: Havok::Collidable::MoveTo

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Sends a ray through the world and reports hits to a collector.
 // NAME: hkWorldRayCaster_castRay
 // FUNCTION: 00aa4610

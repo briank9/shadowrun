@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // DOES: [Math] Works out the dot product of two 2D vectors and puts it into all four parts.
 // NAME: XMVector2Dot

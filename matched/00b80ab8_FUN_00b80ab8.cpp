@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Turns a keyboard key into the matching key code of the menus (arrows, Enter, Backspace, A, B, X, Y, brackets, ...).
 // NAME: XuiInput_MapKeyboardKey

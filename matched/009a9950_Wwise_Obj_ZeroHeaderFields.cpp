@@ -2,7 +2,7 @@
 // NAME: Wwise::ContinuationItem_ctor
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-// STATUS: 55.2%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a9950

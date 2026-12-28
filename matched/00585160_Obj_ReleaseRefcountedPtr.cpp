@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Memory] Destroys an array whose length stands in front of it, or only frees its memory when it is empty.
 // NAME: AlignedArray_Delete_00585160
 // FUNCTION: 00585160

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [AI] Creates an object of class sr::Bot_Ghost, the bot behaviour for turning into smoke.
 // NAME: sr::Bot_Ghost::Create

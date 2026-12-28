@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0053b5c0 ??_EItemA@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Rendering] Destroys an array of render target records (160 bytes each) and frees its memory.

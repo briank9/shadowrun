@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Gives out the middle of the box shape: zero.
 // NAME: hkBoxShape_getCentre

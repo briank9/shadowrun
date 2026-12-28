@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a4b3e0
 // 00a4b3e0  Havok::FUN_00a4b3e0
 // FLAGS: /O2 /Gy /EHsc /MD

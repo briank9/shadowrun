@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // 00b9fc52 variant 3: _byteswap_ushort intrinsic
 // FLAGS: /O1 /Gy
 // DOES: [UI] Returns the 16-bit value at +0x14 of the object with its two bytes in the other order.

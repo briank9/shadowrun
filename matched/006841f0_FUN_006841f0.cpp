@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Network] Creates a copy of a record with a user identifier and a name block.
 // NAME: IdentifierRecord_Construct_006841f0

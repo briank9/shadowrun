@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Fills a number of new 24-byte entries with copies of one record.
 // NAME: Record24_FillN_008a4f70
 // FUNCTION: 008a4f70

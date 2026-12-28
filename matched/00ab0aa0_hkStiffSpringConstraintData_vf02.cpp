@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether the length of the stiff spring is above zero.
 // NAME: hkStiffSpringConstraintData_isValid

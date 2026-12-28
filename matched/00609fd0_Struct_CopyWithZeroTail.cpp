@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /fp:fast
 // DOES: [Physics] Copies a vector of the game to a Havok vector and sets the fourth number to zero.
 // NAME: Vec3_CopyToHkVector

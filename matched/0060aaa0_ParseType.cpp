@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0060aaa0
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Turns the name of a Havok body quality, such as "debrisQuality" or "bulletQuality", into its number; an unknown name changes nothing.

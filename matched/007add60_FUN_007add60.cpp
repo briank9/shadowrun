@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Lights] Clears the mark 0x400 of the flashlight of a character and forgets the light, while the light manager exists.
 // NAME: Biped_ClearFlashlightMark_007add60

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Per-frame update of a platoon of bots: runs the update of the base class and, when a condition holds, looks for the character it has to look after.
 // NAME: sr::srPlatoon::Update
 // FUNCTION: 00846b60

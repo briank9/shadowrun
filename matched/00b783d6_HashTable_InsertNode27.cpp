@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // DOES: [UI] Takes an entry out of a table with 27 slots and frees it.
 // NAME: XuiHashTable_Remove

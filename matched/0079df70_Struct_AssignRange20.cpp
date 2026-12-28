@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Fills a range of 20-byte records with copies of one record.
 // NAME: Record20_FillRange_0079df70
 // FUNCTION: 0079df70

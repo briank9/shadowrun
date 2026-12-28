@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009f7cc0
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Changes one of the nine settings of the second reverb effect by its number, under the lock.

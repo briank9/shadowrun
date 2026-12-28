@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys the simulation that handles exact hits: gives its resource manager back.
 // NAME: hkContinuousSimulation_dtorBody

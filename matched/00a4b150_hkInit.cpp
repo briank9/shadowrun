@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Starts the Havok base system once: sets the global memory object and the memory object of the thread, creates the file and error objects and all global single objects; a second call returns 1.
 // NAME: hkInit

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FUNCTION: 00a562a0
 // FLAGS: /O2 /Gy /EHsc /GS- /MD
 // DOES: [Physics] Works out the box around a turned box and looks for the triangles in it.

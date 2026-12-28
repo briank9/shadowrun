@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ac1ae0
 // NAME: hkWorldObject::vf01
 // SIZE: 125

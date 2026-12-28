@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads the speed of the high-resolution clock, keeps it as ticks per millisecond and clears the time measurement values.

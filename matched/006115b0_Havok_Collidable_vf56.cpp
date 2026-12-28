@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Physics] Gives an object that has a physics body a push at a certain point.
 // NAME: Havok::Collidable::ApplyImpulseAtPoint

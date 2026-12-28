@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Reads the head of a PCM sound file, checks it, works out the loop for the wanted number of repetitions and tells the stream about it.

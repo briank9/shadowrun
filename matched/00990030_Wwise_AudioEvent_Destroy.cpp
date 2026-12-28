@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Destroys a waiting action: tells the monitor, takes it off its action object, gives up its playing id and frees the memory.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkBallSocketChainData and frees its memory if asked to.
 // NAME: hkBallSocketChainData_DeletingDestructor_00ac07e0

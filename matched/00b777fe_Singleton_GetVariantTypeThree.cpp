@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b777fe
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Returns the standard value 1 (number without sign) for menu properties and builds it at the first use.

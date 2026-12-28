@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Menus] Answers 1 and 1 to a question of the menu library; the same for all screens.
 // NAME: CXUIBaseScene::GetDefaultPair
 // FUNCTION: 00427830

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // v1: /O1 /Gy (COM/XLive region uses /O1 /Gy!)
 // FLAGS: /O1 /Gy
 // DOES: [UI] Returns the number at +0x114 of a menu element (use not known).

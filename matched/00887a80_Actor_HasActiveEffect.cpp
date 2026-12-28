@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Weapons] Returns whether the barrel of a weapon turns or is just speeding up.
 // NAME: sr::Weapon::IsSpinning
 // FUNCTION: 00887a80

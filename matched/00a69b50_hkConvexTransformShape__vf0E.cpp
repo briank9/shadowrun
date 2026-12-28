@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Gives out the middle of the inner shape after its transform.
 // NAME: hkConvexTransformShape_getCentre

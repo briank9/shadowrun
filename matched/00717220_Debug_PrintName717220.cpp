@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00717220
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Gives the name of a texture of the shaders by its number, such as "colortexture" or "normalmaptexture"; returns no for an unknown number.

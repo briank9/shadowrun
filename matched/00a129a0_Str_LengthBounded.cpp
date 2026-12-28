@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /hotpatch /Gy
 // DOES: [Text] Works out the length of a wide text but looks at most at a given number of characters; returns an error when the end was not found.
 typedef unsigned short wch;

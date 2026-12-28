@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Files] Constructor of the helper that lists all objects of a loaded Havok file.
 // NAME: PackfileObjectsCollector_ctor

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Physics] Gives out three zeros as the speed of an object; what it reads from the body before that is not used.
 // NAME: SkeletonGlue_GetVelocity_0076eac0
 // v3: tmp[2] at offset 0 (not +4) so lea eax, [esp+4] matches!

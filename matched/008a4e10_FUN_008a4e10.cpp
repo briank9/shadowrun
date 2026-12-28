@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Gives out the address of one entry of an array of 24-byte records.
 // NAME: Record24_GetAddress_008a4e10
 // FUNCTION: 008a4e10

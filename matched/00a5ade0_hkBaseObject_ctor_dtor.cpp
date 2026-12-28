@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys the stored data of a part of a mesh that consists of shapes: frees its arrays.
 // NAME: hkStorageExtendedMeshShape_ShapeSubpartStorage_dtor

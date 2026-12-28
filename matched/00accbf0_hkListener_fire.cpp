@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells all listeners that the contacts of a step have been worked out.
 // NAME: hkWorldCallbackUtil_firePostCollideCallback

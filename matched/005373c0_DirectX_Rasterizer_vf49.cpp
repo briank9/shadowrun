@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005373c0
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Creates a vertex format on the graphics card (Direct3D CreateVertexDeclaration).

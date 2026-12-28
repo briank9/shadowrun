@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008ffbd0
 // FLAGS: /O2 /Gy
 // DOES: [HUD] Probably: gives the entry with the given number a new object or, without an object, only a new place.

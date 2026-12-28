@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // DOES: [Physics] Destroys a shape phantom that remembers its neighbours, and frees its memory when asked to.
 // NAME: CustomCachingShapePhantom::DeletingDestructor
 // FUNCTION: 008835c0

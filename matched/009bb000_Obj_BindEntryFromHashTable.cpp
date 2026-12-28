@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Finds a sound state by its id and uses it as the values of a sound object for the given state; returns 0x10 when the state does not exist.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Makes a copy of a spring motor.
 // NAME: hkSpringDamperConstraintMotor_clone

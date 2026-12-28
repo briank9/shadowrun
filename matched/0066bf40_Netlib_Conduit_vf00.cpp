@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Builds the name of a connection for the log, "CON#game#..." or "CON#party#...".
 // NAME: Netlib::Conduit::BuildName

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0098c590
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Unloads a sound bank and waits until that is done: puts the order into the queue with an event object and gives out the result.

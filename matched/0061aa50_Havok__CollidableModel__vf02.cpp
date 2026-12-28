@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Files] Saves the settings of an object with a physics body: the base class, the list of its collision data, two numbers and two switches.
 // NAME: Havok::CollidableModel::Save

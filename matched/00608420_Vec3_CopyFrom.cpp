@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [AI] Copies three whole numbers.
 // NAME: Int3_Copy_00608420
 // FUNCTION: 00608420

@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Takes the place and the direction of a sequence over from a finished playback and moves it on to the next entry; at the ends it turns round or starts again.

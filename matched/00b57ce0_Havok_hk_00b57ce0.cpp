@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Takes a body out of the list; tells whether it was there.
 // NAME: hkDisableEntityCollisionFilter_removeEntity_00b57ce0

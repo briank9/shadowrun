@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkConvexVerticesShape with its corner points and planes.
 // NAME: hkConvexVerticesShape_dtor

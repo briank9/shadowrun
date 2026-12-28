@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Makes a copy of a motor that holds a position.
 // NAME: hkPositionConstraintMotor_clone

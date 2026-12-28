@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Network] Counts how many entries of one row (16 bytes per row) are marked, up to the length of the row.
 // NAME: Table_CountMarked_0074a210
 struct Tab74 {

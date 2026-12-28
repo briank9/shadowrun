@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Files] Copies the whole contents of one stream to another, 2048 bytes at a time.
 // NAME: Stream_CopyAll

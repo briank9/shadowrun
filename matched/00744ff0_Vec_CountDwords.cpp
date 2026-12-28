@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Returns the number of entries of the list at offset 0x94.
 // NAME: DwordVector_GetCount_00744ff0
 // FUNCTION: 00744ff0

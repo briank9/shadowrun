@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tells whether the solver buffer has room for a number of further bodies (0x80 bytes each).
 // NAME: hkSolverBuffer_HasRoom

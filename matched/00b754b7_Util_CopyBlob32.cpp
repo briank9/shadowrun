@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b754b7
 // FLAGS: /O1 /Gy /GS-
 // DOES: [UI] Copies a record of 32 bytes and sets its size field.

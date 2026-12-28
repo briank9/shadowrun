@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Math] Finds the largest of three numbers; gives out its place and a bit for it.

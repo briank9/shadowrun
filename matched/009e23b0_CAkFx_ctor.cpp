@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009e23b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE

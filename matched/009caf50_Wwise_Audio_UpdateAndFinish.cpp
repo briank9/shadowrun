@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Does the work of the mixer for one step: handles the orders, tells the monitor when the output ran dry (at most every 8 steps), mixes the needed frames and removes what is finished.

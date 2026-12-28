@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Fills a buffer of 8 bytes from a fixed text and turns its bits over with the key at offset 0x10.
 // NAME: Key_Unscramble_00786e80

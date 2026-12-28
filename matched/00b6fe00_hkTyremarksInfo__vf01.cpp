@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Reports the points of all tyre marks to the memory statistics.
 // NAME: hkTyremarksInfo_calcContentStatistics

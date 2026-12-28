@@ -1,4 +1,4 @@
-// STATUS: 100.0%  (matched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Tells whether a sound that is about to start could be heard: its volume, for all speakers and environments, against the lowest volume in use.

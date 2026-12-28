@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00abe030
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Takes a chain of constraints out of the world, with its action.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Physics] Destroys a hkVehicleDefaultBrake and frees its memory if asked to.
 // NAME: hkVehicleDefaultBrake_DeletingDestructor_00b6ec20

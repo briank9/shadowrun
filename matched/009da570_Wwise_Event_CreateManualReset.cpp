@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Prepares a stream that fills its buffers by itself and waits for the transfers: base part, then an event object; returns 1, or 2 on failure.

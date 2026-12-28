@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Memory] Returns the size of a block of the main heap.
 // NAME: Mem_GetBlockSize
 struct S { int x; S(int v) : x(v) {} };

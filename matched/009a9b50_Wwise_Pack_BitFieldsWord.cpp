@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Packs the format of sound data into two values: sample rate, channels, bits per sample, block size and two more marks.

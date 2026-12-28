@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a4ad20
 // FLAGS: /O2 /Gy
 // DOES: [Debug] Gives the time measurement of this thread a buffer of another size; the old one is freed when it was its own.

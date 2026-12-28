@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Audio] Probably: lets the announcer speak once about this player when his own check allows it, and notes that.
 // NAME: sr::humanPlayer::OnSpectating
 // FUNCTION: 007c2ff0

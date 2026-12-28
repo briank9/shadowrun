@@ -1,4 +1,4 @@
-// STATUS: 100.0% MATCH
+// STATUS: MATCH
 // DOES: [Core] Lets the handle at offset 8 point to the given object, or to nothing.
 // NAME: Handle_SetFromObject_0088f100
 struct Src88f100 { int pad_0; int value; };

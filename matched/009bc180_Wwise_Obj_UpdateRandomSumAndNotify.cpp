@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Works out the first delay or offset with its random part and, the first time, starts the path of a playing sound.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Gets the memory for a delay line of the given length and fills it with zeros; returns 1, or 2 without memory.

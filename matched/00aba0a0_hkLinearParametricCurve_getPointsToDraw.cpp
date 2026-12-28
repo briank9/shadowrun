@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Gives out the points of a path, for drawing.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

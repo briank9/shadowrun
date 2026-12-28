@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Math] Returns the first odd prime number at or above the argument; used by Wwise::Table_BuildPrimeIndexes.

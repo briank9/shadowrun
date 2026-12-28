@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Corrects the contact normal at two edges of a triangle.
 // NAME: TriangleEdge_CorrectNormal

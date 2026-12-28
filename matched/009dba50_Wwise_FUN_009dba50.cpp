@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Fills the record that tells the monitor about a stream (id, priority, size, buffered bytes and bytes transferred since the last time).

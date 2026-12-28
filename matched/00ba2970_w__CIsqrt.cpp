@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oi /Oy- /Gy
 // DOES: [Math] Returns the length of a vector in the plane.
 // NAME: XuiVec2_Length

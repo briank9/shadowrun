@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Core] Turns a byte into a wide text with ten as the base.
 // NAME: SharedWString_FromByte
 // FUNCTION: 00488b80

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Takes the mute of a sound back for a game object, unless the sound is on the list of exceptions; the fade time has a random part.

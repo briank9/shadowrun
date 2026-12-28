@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Network] Constructor of a network connection: connects its reader and writer to itself and starts the network once.
 // NAME: hkSocket_ctor

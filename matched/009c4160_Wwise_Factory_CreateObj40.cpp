@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Creates an action that mutes a sound or takes that back (codes 0x6000 and 0x7000), or returns null.

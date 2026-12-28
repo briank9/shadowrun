@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Containers] Prepares a list: gets the memory for the first nodes from a pool, creates their data and links them as a reserve; stores the least and largest number of nodes.

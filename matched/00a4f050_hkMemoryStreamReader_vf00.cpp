@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Destroys a hkMemoryStreamReader and frees its memory if asked to.
 // NAME: hkMemoryStreamReader_DeletingDestructor_00a4f050

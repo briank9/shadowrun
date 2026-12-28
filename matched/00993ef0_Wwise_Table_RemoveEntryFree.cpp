@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Removes the curve that fits three values from a list, frees its points and tells the game parameters about it.

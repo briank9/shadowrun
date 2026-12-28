@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Text] Tells whether a text object ends with a given text.
 // NAME: hkString_endsWith

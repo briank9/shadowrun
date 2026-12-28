@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00704530
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Rendering] Probably: returns the resource for one numbered part of an object: that of its own entry, else the one from a list at offset 0xe4 (and remembers it in the entry), else the default one. Also gives out the number that belongs to the entry, or -1.

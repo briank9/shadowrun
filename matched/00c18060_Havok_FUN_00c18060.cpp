@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Sets the four parts of a vector.
 // NAME: hkVector4_Set_00c18060

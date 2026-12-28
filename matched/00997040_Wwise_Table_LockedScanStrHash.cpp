@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Looks a wide name up in the name tables of all loaded banks, under the lock; returns the id, or -1.

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ba0ca7
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Files] Empties and frees the cache of open menu packages, under its lock.

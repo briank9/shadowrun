@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Rendering] Cuts a texture that shows square slices side by side into the slices of a volume texture.
 // NAME: D3D_StripToVolumeTexture
 // FUNCTION: 00bd1300

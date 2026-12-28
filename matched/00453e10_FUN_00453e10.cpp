@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Menus] Order of two entries of the server list: first those with the mark of bit 6, then those with bit 5 clear.
 // NAME: ServerEntry_SortByFlag5Down_00453e10

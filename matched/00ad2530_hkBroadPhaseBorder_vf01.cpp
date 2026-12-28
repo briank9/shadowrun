@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Takes the border off the world when the world is destroyed and gives up its reference.
 // NAME: hkBroadPhaseBorder_worldDeletedCallback

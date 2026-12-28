@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00bb24e1
 // FLAGS: /O1 /Gy /GS-
 // DOES: [Font] Drops one user of a sized font; the last one frees it.

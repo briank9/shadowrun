@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Rendering] Chooses up to four vertex buffers of a list for the next drawing, one per stream; stops at the first empty entry.
 // NAME: DirectX::Rasterizer::SetVertexStreams

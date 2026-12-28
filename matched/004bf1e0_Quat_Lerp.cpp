@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 004bf1e0
 // FLAGS: /O2 /Gy /arch:SSE2
 // DOES: [Math] Mixes two rotations (quaternions) in a straight line and brings the result to length 1.

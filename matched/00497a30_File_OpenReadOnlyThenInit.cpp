@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // DOES: [Files] Opens a file and creates its buffer.
 // NAME: IO::BufferedFile::Open_00497a30
 // FUNCTION: 00497a30

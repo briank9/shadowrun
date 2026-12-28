@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a hkVelocityConstraintMotor as a copy of another one.
 // NAME: hkVelocityConstraintMotor_ctorCopy_00ab0850

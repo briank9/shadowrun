@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Reflection] Looks up a member of an object by its name and hands out the access to it.
 // NAME: hkClassAccessor_GetMember

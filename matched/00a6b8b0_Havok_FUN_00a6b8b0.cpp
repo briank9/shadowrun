@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of an empty list of collision filters.
 // NAME: hkCollisionFilterList_ctor_00a6b8b0

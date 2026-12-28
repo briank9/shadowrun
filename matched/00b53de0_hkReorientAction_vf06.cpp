@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Creates a copy of the action for another body.
 // NAME: hkReorientAction_clone

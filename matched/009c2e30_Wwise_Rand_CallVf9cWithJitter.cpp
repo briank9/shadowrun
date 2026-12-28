@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // DOES: [Audio] Sets the low-pass filter of a sound for one game object, with the random part, the curve and the fade time of the action.

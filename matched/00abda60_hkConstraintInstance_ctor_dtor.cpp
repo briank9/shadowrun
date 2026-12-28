@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Constructor of a constraint between two bodies from its data and priority; takes references to all of them.
 // NAME: hkConstraintInstance_ctor

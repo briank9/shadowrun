@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 008c7f50
 // FLAGS: /O2 /Gy /EHsc /MD /GS
 // DOES: [Animation] Returns the number of an animation state of an object as text; its name for messages.
