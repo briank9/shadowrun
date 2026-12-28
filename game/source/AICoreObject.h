@@ -25,6 +25,7 @@ struct TookDamageMessageData
 struct MessagePlace
 {
     MessagePlace& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    MessagePlace& operator=(const MessagePlace& other) { x = other.x; y = other.y; z = other.z; return *this; }
 
     float x, y, z;
 };

@@ -76,7 +76,10 @@ public:
 
     int GetNumBodies() const { return m_bodies.GetSize(); }
     hkRigidBody* const* GetBodies() const { return &m_bodies[0]; }
+    // The same as GetBone, in place.
+    int GetBoneOfBody(int body) { return m_bodies.GetKey(body); }
     bool GetUnknown3C() const { return m_unknown3C; }
+    void SetUnknown3C(bool value) { m_unknown3C = value; }
 
     static ClassData* s_class;                                         // 0x01279f48
 

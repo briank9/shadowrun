@@ -50,6 +50,7 @@ public:
     ObjectList<Player>& GetPlayers() { return m_players; }
     const TeamId& GetId() const { return m_id; }
     long GetScore() const { return m_score; }
+    const Vec4& GetColor() const { return m_color; }
     void ResetScore();
     void SetState(const TeamState& state);
     // The caller deletes it.

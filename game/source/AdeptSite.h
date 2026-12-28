@@ -5,7 +5,7 @@
 #include "GameMath.h"
 #include "Node.h"
 #include "ObjectHandle.h"
-#include "SharedWString.h"
+#include "SharedString.h"
 
 namespace Adept
 {
@@ -17,12 +17,17 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00528400
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00528460
 
+    Matrix4x3& GetPlace() { return m_place; }
+    // Has the type of a wide text, but all who use it take it for a narrow one.
+    // INLINE: 00889880 ?GetName@Site@Adept@@QBE?AVSharedString@@XZ
+    SharedString GetName() const { return m_name; }
+
     static NodeClassData* s_class;                                     // 0x01279400
 
 private:
     Matrix4x3          m_place;                                        // +0x10  as seen from the joint
     ObjectHandle<Node> m_unknown40;                                    // +0x40
     int                m_unknown44;                                    // +0x44
-    SharedWString      m_name;                                         // +0x48
+    SharedString       m_name;                                         // +0x48
 };
 }

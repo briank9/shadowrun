@@ -17,11 +17,12 @@ class OrderForm;
 // Kept by the one who placed an order: whether the object is still to come, and the object once it is there. The name is a guess.
 struct OrderReceipt
 {
+    OrderReceipt() : m_isWaiting(false), m_order(0) {}
     void SetOrder(OrderForm* order);                                   // 0x00bc84c0
 
-    bool       m_isWaiting;                                            // +0x00
-    OrderForm* m_order;                                                // +0x04  0 when it is done
-    unsigned   m_object;                                               // +0x08  its handle
+    bool               m_isWaiting;                                    // +0x00
+    OrderForm*         m_order;                                        // +0x04  0 when it is done
+    ObjectHandle<Node> m_object;                                       // +0x08
 };
 
 class OrderForm

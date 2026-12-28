@@ -24,7 +24,6 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01959510
 
-protected:
     ResourceId m_meshId;                                               // +0x48
     IO::Resource* m_mesh;                                              // +0x50
     float m_unknown54;                                                 // +0x54

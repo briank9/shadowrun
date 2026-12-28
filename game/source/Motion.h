@@ -8,6 +8,7 @@
 struct Motion
 {
     Motion() {}
+    Motion(const Motion& other) throw();                               // 0x00bc4a10
     Motion& operator=(const Motion& other);                            // 0x00bc4a40
 
     Vec3 m_linear;                                                     // +0x00

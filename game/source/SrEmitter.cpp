@@ -59,7 +59,7 @@ void srEmitter::StartEffect()
         Matrix4x3 place;
         ((Matrix3x3&)place).SetFromAngles(m_angles);
         place.position = m_position;
-        OrderFormsrEvent* order = new OrderFormsrEvent(m_effect, material, 3, 0, place, &m_reference, 0, CreateSrEvent);
+        OrderFormsrEvent* order = new OrderFormsrEvent(m_effect, material, (HandlePool)3, 0, &place, &m_reference, 0, CreateSrEvent);
         order->Submit();
     }
 }

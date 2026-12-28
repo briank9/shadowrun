@@ -116,7 +116,7 @@ void Action_Effect::StartOnObject(Adept::Entity* object)
     order->AttachToObject(object, object, m_unknown90, 0);
     order->SetTeam(object->GetTeam());
     if (!m_part.IsBlank())
-        order->SetPart(((Object*)object)->FindPart(m_part));
+        order->SetPart(((Object*)object)->FindMarker(m_part));
     order->SetCallback(OnEffectReady, this);
     order->Submit();
     m_order = order;

@@ -1,7 +1,10 @@
 // What is drawn of an object: a skeleton of joints with meshes.
 #pragma once
 
+#include "Array.h"
 #include "ElementalElement.h"
+#include "ResourceId.h"
+#include "Vec4.h"
 
 namespace Adept
 {
@@ -22,6 +25,11 @@ public:
     int GetBone() const { return m_bone; }
     // INLINE: 00612650 ?GetChild@JointElement@Adept@@QBEPAV12@G@Z
     JointElement* GetChild(unsigned short i) const { return m_children[i]; }
+    void SetColor(const Vec4& color) { m_color = color; }
+    // One of its parts, -1: all of them; 0xffff: none. Said to be a material, or the views in which the part can be seen.
+    void SetPartNumber(unsigned short number, int part);               // 0x00517ec0
+
+    static NodeClassData* s_class;                                     // 0x01279334
 
 private:
     int            m_unknown150[0x0d];                                 // +0x150
@@ -30,7 +38,8 @@ private:
     int            m_unknown18C[0x12];                                 // +0x18c
     JointElement** m_children;                                         // +0x1d4
     int            m_numChildren;                                      // +0x1d8
-    int            m_unknown1DC[5];                                    // +0x1dc
+    int            m_unknown1DC;                                       // +0x1dc
+    Vec4           m_color;                                            // +0x1e0  the name is a guess
 };
 
 // The root, which holds the places of all joints. Those of the root itself are the ones of its JointElement.
@@ -44,10 +53,27 @@ public:
 
     const Elemental::Bounds& GetWorldBounds() const { return m_bounds; }
     const Matrix4x3* GetJointLocalPlacements() const { return m_localPlacements; }
+    Matrix4x3* GetJointLocalPlacements() { return m_localPlacements; }
+    int GetBoneNumber(int joint) const { return m_boneNumbers[joint]; }
     int GetNumJoints() const { return m_numJoints; }
+    // Of its blend shapes; the name is a guess.
+    Array<float>& GetWeights() { return m_weights; }
+    const ResourceId& GetFile() const { return m_file; }
+    const ResourceId& GetRigId() const { return m_rigId; }
+    void SetUnknown208(bool value) { m_unknown208 = value; }
+
+    static NodeClassData* s_class;                                     // 0x01279330
 
 private:
-    int        m_unknown1F0[0x13];                                     // +0x1f0
+    int          m_unknown1F0[4];                                      // +0x1f0
+    Array<float> m_weights;                                            // +0x200
+    bool         m_unknown208;                                         // +0x208
+    int          m_unknown20C;                                         // +0x20c
+    ResourceId   m_file;                                               // +0x210  the name is a guess
+    int          m_unknown218[2];                                      // +0x218
+    ResourceId   m_rigId;                                              // +0x220  of its skeleton
+    int          m_unknown228[4];                                      // +0x228
+    int*         m_boneNumbers;                                        // +0x238  of the joints; the name is a guess
     int        m_numJoints;                                            // +0x23c
     int        m_unknown240[4];                                        // +0x240
     Matrix4x3* m_worldPlacements;                                      // +0x250

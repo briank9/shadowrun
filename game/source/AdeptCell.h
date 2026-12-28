@@ -2,6 +2,7 @@
 #pragma once
 
 class NodeClassData;
+struct Vec3;
 namespace Elemental { class Element; }
 
 namespace Adept
@@ -28,7 +29,8 @@ public:
     virtual void Vf2A();
     // 0 when the place is in none.
     virtual Cell* FindCell(Elemental::Element* element, int unknown);
-    virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E();
+    virtual Cell* FindCellAt(const Vec3& place);                       // 0x004cf4c0  the name is ours
+    virtual void Vf2D(); virtual void Vf2E();
     virtual void AddEntity(Entity* entity);
 
     // kStateOn is what the world sets for its main cell; what the two bits mean is not known.

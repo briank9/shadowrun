@@ -32,9 +32,9 @@ void StaticMeshModel::SaveNewEntity(IO::Stream* stream) { SimpleMesh::SaveNew(st
 // FUNCTION: 007f5230 ??0StaticMeshModel@sr@@QAE@PAVClassData@@@Z
 StaticMeshModel::StaticMeshModel(ClassData* classData) : SimpleMeshModel(classData)
 {
-    m_unknown58 = g_noResource;
-    m_unknown60 = g_noResource;
-    m_unknown68 = g_noResource;
+    m_shape0 = g_noResource;
+    m_shape1 = g_noResource;
+    m_shape2 = g_noResource;
 }
 
 // The settings with the given number, loaded when they are not there yet. 0 after an error.
@@ -54,8 +54,8 @@ void StaticMeshModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     SimpleMeshModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknown58);
-        IO::Read(IO::Read(stream, m_unknown60), m_unknown68);
+        IO::Read(stream, m_shape0);
+        IO::Read(IO::Read(stream, m_shape1), m_shape2);
     }
 }
 
@@ -65,8 +65,8 @@ void StaticMeshModel::Save(IO::Stream* stream, ErrorList* errors)
     SimpleMeshModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknown58);
-        IO::Write(IO::Write(stream, m_unknown60), m_unknown68);
+        IO::Write(stream, m_shape0);
+        IO::Write(IO::Write(stream, m_shape1), m_shape2);
     }
 }
 

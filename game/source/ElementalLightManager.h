@@ -17,7 +17,9 @@ public:
     virtual void Vf00();
     // Gives a lit object or a light a place in the lists. The last four arguments are not understood.
     virtual unsigned AddRecord(Adept::RootJointElement* element, int unknown1, int unknown2, int unknown3, int unknown4);   // 0x007a7260
-    virtual void Vf02(); virtual void Vf03();
+    // For a thing that somebody holds: it is lit like the other one. The names are guesses.
+    virtual void AttachRecord(Element* element, Element* parent);
+    virtual void DetachRecord(Element* element);
     // Both are for an element that has a record.
     virtual void RemoveRecord(Element* element);
     virtual void UpdateRecord(Element* element);                       // after it has moved

@@ -103,8 +103,17 @@ public:
     // for the end of the animation.
     bool PlaySingle(const ResourceId& id, const FasaAnim::Clip* clip, FasaAnim::RigParts* rigs, FasaAnim::RedirectionEntries* bodyEntries,
                     FasaAnim::RedirectionEntries* partEntries, float startTime, float endTime, int numBlendFrames, bool isLoop);
+    // Tries to load an animation, or whatever else the file holds. Returns false when there were errors. The second argument is not
+    // used.
+    bool Preload(const ResourceId& id, int unknown);                   // 0x004b1f20
     float GetSinglePosition();
     void SetSinglePosition(float position);
+    // Every other state may replace the present one now. The name is a guess.
+    void ReleaseState()
+    {
+        AnimHolderState* state = m_state;
+        state->GiveWay();
+    }
 
     static NodeClassData* s_class;                                     // 0x01277a2c
 
@@ -139,7 +148,4 @@ protected:
     bool                    m_flag4;                                   // +0x6b
     int                     m_unknown6C;                               // +0x6c
 };
-
-// Tries to load an animation, or whatever else the file holds. Returns false when there were errors. The second argument is not used.
-bool __stdcall PreloadAnimation(const ResourceId& id, int unknown);    // 0x004b1f20
 }

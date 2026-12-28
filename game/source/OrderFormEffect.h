@@ -1,43 +1,64 @@
-// The order for an effect: which one, where, on what surface and how strong. Only what the files here use.
+// The order for an effect: which one, where, on what surface, how strong, and what it is attached to. The name of the class comes
+// from the exe.
 #pragma once
 
 #include "GameMath.h"
 #include "MaterialId.h"
-#include "ResourceId.h"
+#include "OrderForm.h"
+#include "TeamId.h"
 
-namespace Adept { class Cell; }
 class Node;
 
 namespace PixelStorm
 {
-// The class Adept::OrderForm lies in front of this one; its functions are the first five here.
-class OrderFormEffect
+class Event;
+
+// The stream of the base class is never used here. A context is only handed to the callback.
+class OrderFormEffect : public Adept::OrderFormWithPlacement
 {
 public:
-    // Sets up the effect when the order is carried out. Its arguments are not filled in.
-    typedef void (*CreateFunction)();
-
-    // What the 0 arguments of the callers mean is not known.
-    OrderFormEffect(const ResourceId& effect, const MaterialId& material, int unknown2, int unknown3, const Matrix4x3& place,
-                    void* unknown5, int unknown6, CreateFunction create);   // 0x006a91a0
-    virtual ~OrderFormEffect();
-    virtual void SubmitAndDelete();                                    // 0x00bc8590
-    virtual void Submit();                                             // 0x00bc85c0  the receiver keeps the order
-    virtual void Vf03();                                               // 0x00bc85d0
-    virtual void Vf04();                                               // 0x00bc84e0
-    virtual void Vf05();                                               // 0x006a90f0
-    // What the effect is attached to: the cell, several objects and joints, and a place relative to them.
-    virtual void SetAttachments(Adept::Cell* cell, Node* unknown1, Node* unknown2, Node* unknown3, Node* unknown4, Node* unknown5,
-                                Node* unknown6, bool unknown7, const Matrix4x3* place);   // 0x006a9100
-    virtual void Vf07();                                               // 0x006aac90
-    virtual void Vf08();                                               // 0x006aac30
+    // Without a place (0) the effect stands at the origin. The receipt can be 0, too.
+    OrderFormEffect(const ResourceId& effect, const MaterialId& material, HandlePool pool, IO::Stream* stream, const Matrix4x3* place,
+                    Adept::OrderReceipt* receipt, void* context, Callback callback);   // 0x006a91a0
+    virtual bool IsObsolete();                                         // 0x006a90f0
+    // The object that the effect follows, the one that caused it, and the joint or the element that it is attached to, each with the
+    // object that the part belongs to. All of them can be 0. The place is relative to the part. The names are guesses.
+    virtual void SetAttachments(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element, Node* elementOwner,
+                                bool isAttached, const Matrix4x3* offset);   // 0x006a9100
+    virtual void SetAttachmentsWith(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element,
+                                    Node* elementOwner, Node* unknown, bool isAttached, const Matrix4x3* offset);   // 0x006aac90
+    virtual void SetObject(Node* object, Node* maker, bool isAttached, const Matrix4x3* offset);   // 0x006aac30
     virtual void SetDirection(const Vec3& direction);                  // 0x006a4d80
-    virtual void Vf0A();                                               // 0x006a4db0
+    virtual void SetUnknown9C(const Vec3& value);                      // 0x006a4db0
     virtual void SetStrength(float strength);                          // 0x006a9140
+    // Works out how each player sees the effect.
+    virtual void ChooseViews(Event* effect, bool unknown);             // 0x006a4de0
 
-private:
-    int m_unknown04[0x37];                                             // +0x04
+protected:
+    ObjectHandle<Node> m_cell;                                         // +0x60
+    ObjectHandle<Node> m_object;                                       // +0x64
+    ObjectHandle<Node> m_maker;                                        // +0x68
+    ObjectHandle<Node> m_joint;                                        // +0x6c
+    ObjectHandle<Node> m_element;                                      // +0x70
+    ObjectHandle<Node> m_jointOwner;                                   // +0x74
+    ObjectHandle<Node> m_elementOwner;                                 // +0x78
+    ObjectHandle<Node> m_unknown7C;                                    // +0x7c
+    bool               m_isSeenOutside;                                // +0x80  these three are set by ChooseViews
+    bool               m_isSeenInside;                                 // +0x81
+    bool               m_isSeenOneWay;                                 // +0x82
+    bool               m_isAttached;                                   // +0x83
+public:
+    TeamId             m_team;                                         // +0x84
+    MaterialId         m_material;                                     // +0x88
+protected:
+    Vec3               m_direction;                                    // +0x8c
+    float              m_strength;                                     // +0x98
+    Vec3               m_unknown9C;                                    // +0x9c
+    bool               m_hasUnknown9C;                                 // +0xa8
+    bool               m_hasOffset;                                    // +0xa9
+    Matrix4x3          m_offset;                                       // +0xb0
 };
 
-void CreateEffect();                                                   // 0x006aad60  sets up the effect of an order; the usual CreateFunction
+// Sets up the effect of an order; the usual callback.
+bool CreateEffect(Adept::OrderForm* order, Node* object, void* context);   // 0x006aad60
 }

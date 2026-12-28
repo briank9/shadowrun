@@ -12,6 +12,7 @@
 #include "AnglesOfMatrix.h"
 #include "HitData.h"
 #include "MoverAI.h"
+#include "ObjectModel.h"
 #include "SrBiped.h"
 #include "SrObjectKinds.h"
 #include "SrPlayer.h"

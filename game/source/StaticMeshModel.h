@@ -23,9 +23,8 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x0195950c
 
-protected:
-    ResourceId m_unknown58;                                            // +0x58
-    ResourceId m_unknown60;                                            // +0x60
-    ResourceId m_unknown68;                                            // +0x68
+    ResourceId m_shape0;                                               // +0x58  the physics shapes for the three kinds of collision
+    ResourceId m_shape1;                                               // +0x60
+    ResourceId m_shape2;                                               // +0x68
 };
 }

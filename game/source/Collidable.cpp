@@ -273,8 +273,8 @@ void Collidable::ShowHitEffect(int material, float strength)
     Matrix4x3 place = GetTransform();
     MaterialId id(material);
     PixelStorm::OrderFormEffect* order =
-        new PixelStorm::OrderFormEffect(model->m_hitEffect, id, 3, 0, place, 0, 0, PixelStorm::CreateEffect);
-    order->SetAttachments(GetCell(), 0, 0, 0, 0, 0, 0, false, 0);
+        new PixelStorm::OrderFormEffect(model->m_hitEffect, id, (HandlePool)3, 0, &place, 0, 0, PixelStorm::CreateEffect);
+    order->SetAttachments((Node*)GetCell(), 0, 0, 0, 0, 0, 0, false, 0);
     Vec3 up(0.0f, 1.0f, 0.0f);
     order->SetDirection(up);
     order->SetStrength(strength);

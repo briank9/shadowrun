@@ -20,12 +20,13 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void SaveNewEntity(IO::Stream* stream);
 
+    float GetSpeed() const { return m_speed; }
+
     static Adept::EntityModelClassData* s_class;                       // 0x01957ccc
 
-protected:
-    Vec3 m_unknown338;                                                 // +0x338
-    float m_unknown344;                                                // +0x344
-    float m_unknown348;                                                // +0x348
-    float m_unknown34C;                                                // +0x34c
+    Vec3  m_movement;                                                  // +0x338  from the place where the device is on to the other one
+    float m_speed;                                                     // +0x344
+    float m_speedUpTime;                                               // +0x348  in seconds
+    float m_slowDownTime;                                              // +0x34c
 };
 }

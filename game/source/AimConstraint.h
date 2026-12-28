@@ -23,8 +23,15 @@ public:
                   float unknown2, const Angles& unknown3, const Angles& unknown4, const Angles& unknown5);   // 0x0097c830
 
     // Lets the constraint fade out, if it works.
+    // False when it has faded out.
+    bool Advance(float deltaTime);                                     // 0x0097b520
     void End();                                                        // 0x0097aee0
 
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+    const SharedWString& GetName() const { return m_name; }
+
 private:
-    char m_unknown00[0xb0];                                            // +0x00
+    int           m_unknown00;                                         // +0x00
+    SharedWString m_name;                                              // +0x04
+    char          m_unknown08[0xa8];                                   // +0x08
 };

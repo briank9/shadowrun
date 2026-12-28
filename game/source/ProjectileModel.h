@@ -23,7 +23,7 @@ public:
 
     static Adept::EntityModelClassData* s_class;                       // 0x01957cd0
 
-protected:
+public:
     ResourceId m_unknown338;                                           // +0x338
     ResourceId m_unknown340;                                           // +0x340
     ResourceId m_unknown348;                                           // +0x348

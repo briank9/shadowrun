@@ -50,6 +50,13 @@ public:
         return *this;
     }
 
+    // Before a change: a text of its own when others share it.
+    void MakeOwn()
+    {
+        if (*GetCounter() > 1)
+            *this = m_text;
+    }
+
     const char* GetText() const { return m_text; }
     char* GetBuffer() { return m_text; }
     unsigned GetLength() const
@@ -80,6 +87,9 @@ public:
     }
     // The part with the given number; the separators stand between the parts.
     SharedString GetPart(int number, const char* separators) const;    // 0x00469ab0
+    // The text from the first place where the other one stands in it, 0 when it is not there.
+    SharedString FindText(const char* text) const;                     // 0x00469d70
+    SharedString FindText(const SharedString& text) const;             // 0x00469e40
     void ToLower();                                                    // 0x00468fd0
     // With the body here cl sees that it does not keep the address of the text.
     // INLINE: 0045cc40 ?Append@SharedString@@QAEAAV1@PBD@Z
@@ -90,8 +100,6 @@ public:
     }
     // Whether there is nothing but spaces and tabs.
     bool IsBlank() const;                                              // 0x00466df0
-    // The rest from the first place on where the other text stands, or none.
-    SharedString FindTail(const char* text) const;                     // 0x00469d70
     // For paths: cut off the name of the file, or everything in front of it.
     void TrimToFolder();                                               // 0x00469260
     void TrimToFileName();                                             // 0x00469300
@@ -140,6 +148,7 @@ inline bool operator!=(const SharedString& a, const char* b)
     return true;
 }
 inline bool operator==(const SharedString& a, const char* b) { return !(a != b); }
+inline bool operator==(const SharedString& a, const SharedString& b) { return !(a != b.GetText()); }
 
 // A list of names.
 class SharedStringList

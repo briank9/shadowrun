@@ -264,7 +264,7 @@ Entity* World::CreateEntity(const ResourceId& model, Argument<Vec3> position, Ar
 Entity* World::CreateEntity(const SharedWString& file, Argument<Vec3> position, Argument<Angles> angles, HandlePool pool)
 {
     SharedString name = ToUtf8(file);
-    if (name.FindTail(".model").GetText())
+    if (name.FindText(".model").GetText())
     {
         IO::Resource resource(name.GetText(), 0, 1);
         if (resource.IsFound() && resource.GetNumBytes() > 0)
@@ -318,7 +318,7 @@ Entity* World::CreateEntityWithHandle(const ResourceId& model, Argument<Vec3> po
 Entity* World::CreateEntityWithHandle(const SharedWString& file, Argument<Vec3> position, Argument<Angles> angles, HandleIndex index)
 {
     SharedString name = ToUtf8(file);
-    if (name.FindTail(".model").GetText())
+    if (name.FindText(".model").GetText())
     {
         IO::Resource resource(name.GetText(), 0, 1);
         if (resource.IsFound() && resource.GetNumBytes() > 0)

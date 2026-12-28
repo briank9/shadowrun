@@ -36,6 +36,12 @@ struct ClipLength
 // The skeletons of a character.
 struct RigPart
 {
+    void Set(ApplyCallback* callback, Rig* rig)
+    {
+        m_rig = rig;
+        m_callback = callback;
+    }
+
     ApplyCallback* m_callback;                                         // +0x00  gets the pose
     Rig*           m_rig;                                              // +0x04
 };

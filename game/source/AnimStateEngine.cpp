@@ -1044,8 +1044,8 @@ void AnimStateEngine::RegisterClass()
 }
 
 // Loads a resource ahead of time and returns whether that worked without errors.
-// FUNCTION: 004b1f20 ?PreloadAnimation@Anim@@YG_NABUResourceId@@H@Z
-bool __stdcall PreloadAnimation(const ResourceId& id, int unknown)
+// FUNCTION: 004b1f20 ?Preload@AnimStateEngine@Anim@@QAE_NABUResourceId@@H@Z
+bool AnimStateEngine::Preload(const ResourceId& id, int unknown)
 {
     if (id != g_noResource)
     {

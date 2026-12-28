@@ -102,10 +102,7 @@ bool OrderFormWithPlacement::PlaceObject(OrderForm* order, Node* object, void* c
     OrderReceipt* receipt = form->m_receipt;
     if (receipt)
     {
-        if (object)
-            receipt->m_object = object->GetHandle();
-        else
-            receipt->m_object = 0;
+        receipt->m_object = object;
         receipt->m_isWaiting = false;
         receipt->m_order = 0;
     }

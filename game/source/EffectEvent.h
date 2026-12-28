@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Entity.h"
+#include "OrderForm.h"
 
 namespace PixelStorm
 {
@@ -28,25 +29,32 @@ public:
 
     void Stop();                                                       // 0x006a4cf0  the effect ends when its particles are gone
 
+    bool IsEndless();                                                  // 0x006a8eb0  it runs until somebody stops it
+    // Often the color of a team; the name is a guess.
+    void SetColor(const Vec3& color) { m_color = color; }
+    void SetUnknown18C(float x, float y, float z)
+    {
+        m_unknown18C.x = x;
+        m_unknown18C.y = y;
+        m_unknown18C.z = z;
+    }
+
     static Adept::EntityClassData* s_class;                            // 0x01941a18
 
 private:
-    char m_unknown88[0x230 - 0x88];                                    // +0x88
+    char m_unknown88[0x18c - 0x88];                                    // +0x88
+    Vec3 m_unknown18C;                                                 // +0x18c
+    char m_unknown198[0xc];                                            // +0x198
+    Vec3 m_color;                                                      // +0x1a4
+    char m_unknown1B0[0x230 - 0x1b0];                                  // +0x1b0
 };
 
 // An effect that somebody wants to stop later. The order for the effect fills it in; until all files of the effect are loaded only
 // the order is there. All names are ours.
-class EffectReference
+class EffectReference : public Adept::OrderReceipt
 {
 public:
-    class WaitingOrder
-    {
-    public:
-        virtual ~WaitingOrder();
-        virtual void Cancel();
-    };
-
-    EffectReference() : m_isWaiting(false), m_order(0) {}
+    EffectReference() {}
     ~EffectReference()
     {
         if (m_isWaiting)
@@ -58,10 +66,10 @@ public:
                 m_order = 0;
             }
         }
-        else if (Event* effect = m_effect.Get())
+        else if (Event* effect = GetHandle().Get())
         {
             effect->Release();
-            m_effect = 0;
+            m_object = 0;
         }
     }
 
@@ -71,11 +79,6 @@ public:
     void Stop(bool forget);                                            // 0x007fb8d0
 
     bool IsWaiting() const { return m_isWaiting; }
-    const ObjectHandle<Event>& GetHandle() const { return m_effect; }
-
-private:
-    bool                m_isWaiting;                                   // +0x00
-    WaitingOrder*       m_order;                                       // +0x04
-    ObjectHandle<Event> m_effect;                                      // +0x08
+    const ObjectHandle<Event>& GetHandle() const { return (const ObjectHandle<Event>&)m_object; }
 };
 }

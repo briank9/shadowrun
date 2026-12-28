@@ -56,6 +56,10 @@ public:
     ChannelData& CopyPose(const ChannelData& other);                   // 0x00471220
     void ForgetEvents() { m_numEvents = 0; }
 
+    // The memory of all five lists, and where in it one of them begins. For code that reads several at once.
+    char* GetData() const { return m_data; }
+    int GetPlace(int list) const { return m_places[list]; }
+
     Quaternion* GetRotations() const { return (Quaternion*)(m_data + m_places[0]); }
     Vec4* GetPositions() const { return (Vec4*)(m_data + m_places[1]); }
     Vec4* GetVectors() const { return (Vec4*)(m_data + m_places[2]); }

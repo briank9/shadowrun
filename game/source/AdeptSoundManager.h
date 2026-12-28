@@ -2,9 +2,14 @@
 #pragma once
 
 namespace gaia { class CSoundArea; }
+struct Matrix4x3;
+struct Vec3;
+
 namespace Adept
 {
 class WSoundInstance;
+
+class Entity;
 
 class WSoundManager
 {
@@ -16,6 +21,12 @@ public:
     void Update();                                                     // 0x004e3480
     void PauseAll();                                                   // 0x004e1ef0
     void ResumeAll();                                                  // 0x004e1f60
+    // Every object that has sounds of its own. The names are guesses.
+    void AddObject(const Entity* object);                              // 0x004e3f20
+    void RemoveObject(const Entity* object);                           // 0x004dfc50
+    // A value that the sounds of an object react to.
+    void SetValue(const wchar_t* name, float value, const Entity* object);   // 0x004da2a0
+    void SetPlace(const Entity* object, const Matrix4x3* place, const Vec3* velocity);   // 0x004ddfd0
 };
 }
 extern Adept::WSoundManager* g_soundManager;                           // 0x01279030

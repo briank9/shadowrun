@@ -60,7 +60,23 @@ class Phenomena : public Component
 public:
     static void SaveNew(IO::Stream* stream, const Adept::ComponentModel* model);   // 0x00882c20
 
+    // An area that acts on the objects in it, for example gas. The names are guesses.
+    bool IsReady();                                                    // 0x00882c30  always true in this version
+    // Puts its shape into the physics world or takes it out.
+    void SetActive(bool isActive);                                     // 0x00883250
+    // The object that it does not act on.
+    void SetOwner(Object* object);                                     // 0x00883810
+    void FollowObject(Object* object);                                 // 0x008839e0
+    void Act(float deltaTime, Object* object);                         // 0x00884ba0
+    bool IsActing() const { return m_isActing; }
+    void* GetShape() const { return m_shape; }
+
     static Adept::ComponentClassData* s_class;                         // 0x01959d18
+
+private:
+    bool  m_isActing;                                                  // +0x28
+    char  m_unknown29[0x47];                                           // +0x29
+    void* m_shape;                                                     // +0x70
 };
 
 class ForcePhenomena : public Phenomena

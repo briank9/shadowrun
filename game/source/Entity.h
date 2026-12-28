@@ -20,6 +20,8 @@ class Cell;
 class EntityModel;
 class RootJointElement;
 
+const Vec3& GetNoVelocity();                                           // 0x0052be60
+
 // The names of the virtual functions come from what they do. Types of arguments are only sure where the files here use them.
 class Entity : public Component
 {
@@ -105,6 +107,7 @@ public:
     unsigned GetWaitBits() const { return m_flags & 0x7000000; }
     // The object whose step has to come first, if there is one.
     const ObjectHandle<Entity>& GetLeader() const { return m_leader; }
+    void SetLeader(const Entity* leader) { m_leader = leader; }
     unsigned GetStepNumber() const { return m_stepNumber; }
 
     // The object belongs to a physics glue; the name is a guess.
@@ -211,7 +214,11 @@ private:
     ObjectHandle<Entity>           m_leader;                           // +0x6c  its step comes first; the name is a guess
     unsigned                       m_stepNumber;                       // +0x70  of its last step, counted over all objects
     int                            m_unknown74;                        // +0x74
+
+protected:
     int                            m_state;                            // +0x78
+
+private:
     int                            m_lastState;                        // +0x7c
     TeamId                         m_team;                             // +0x80
     ObjectHandle<AIInterface>      m_ai;                               // +0x84  the AI of a character

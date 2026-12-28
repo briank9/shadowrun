@@ -86,7 +86,8 @@ public:
     virtual bool CanBuy(Player* player);
     virtual const ResourceId& Vf3B();
     virtual void Vf3C(int unknown1, int unknown2, int unknown3);
-    virtual void RewardKill() = 0;
+    // With 1 it was a thing that was destroyed. The arguments are guesses.
+    virtual void RewardKill(Entity* entity, int unknown) = 0;
     // The number of a value that the scripts can ask for, for GetValue.
     virtual int FindValue(const SharedWString& name, int& number);
     virtual float GetValue(int number, int unknown);

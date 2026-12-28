@@ -79,6 +79,13 @@ public:
 
     friend class AnimStateEngine;
 
+    // The name is a guess.
+    void GiveWay()
+    {
+        m_priority = 0;
+        m_unknown19 = false;
+    }
+
 protected:
     bool               m_flag1;                                        // +0x08
     bool               m_flag2;                                        // +0x09
@@ -128,6 +135,7 @@ public:
 
     // INLINE: 004a1220 ?GetAnimation@AnimHolderState@Anim@@QBEPAVBlenderNodeBase@2@XZ
     BlenderNodeBase* GetAnimation() const { return m_animation; }
+    bool IsLoop() const { return m_isLoop; }
 
     static NodeLiteClassData* s_class;                                 // 0x012779d4
 

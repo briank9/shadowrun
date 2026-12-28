@@ -26,6 +26,9 @@ public:
     // INLINE: 004b8ec0 ?GetList3@RedirectionTable@FasaAnim@@QBEPAFXZ
     short* GetList3() const { return (short*)(m_data + m_place3); }
 
+    const ResourceId& GetFirstRigId() const { return m_firstRigId; }
+    const ResourceId& GetSecondRigId() const { return m_secondRigId; }
+
     static NodeClassData* s_class;                                     // 0x01277b30
 
 private:

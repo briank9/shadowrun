@@ -19,7 +19,7 @@ static const unsigned short s_versions[] = { 0, 7, 8, 10, 11, 13, 14, 15, 16, 19
 // The names of the bones, joints and marks of all skeletons. More are added while the game runs.
 enum { kNumFixedBoneNames = 94, kMaxBoneNames = 128, kNumBoneSlots = 512 };
 static int s_numBoneNames = kNumFixedBoneNames;                        // 0x01102b60
-static char* s_boneNames[kMaxBoneNames] =                              // 0x01102b68
+char* g_boneNames[kMaxBoneNames] =                              // 0x01102b68
 {
     "j_barrel", "j_bolt", "j_clip", "j_generic_1", "j_generic_2", "j_jaw", "j_l_ankle", "j_l_ankle_above",
     "j_l_elbow", "j_l_femur", "j_l_femur_above", "j_l_fo", "j_l_ha", "j_l_humerous", "j_l_humerous_rest",
@@ -73,7 +73,7 @@ void ObjectModel::UnregisterClass()
     delete s_class;
     s_class = 0;
     for (int i = kNumFixedBoneNames; i < s_numBoneNames; i++)
-        delete[] s_boneNames[i];
+        delete[] g_boneNames[i];
     for (int i = 0; i < kNumBoneSlots; i++)
     {
         if (s_boneSlots[i].m_hash)

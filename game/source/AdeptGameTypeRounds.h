@@ -99,6 +99,7 @@ public:
     void StartOvertime();
     double GetTimeInState();
     double GetTimeSinceStart();
+    void AllowExtraBuyTime() { m_hasExtraBuyTime = true; }
 
     static ReceiverClassData* s_class;                                 // 0x01279350
 

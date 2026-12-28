@@ -66,6 +66,12 @@ void CharacterPhantomGlue::SetUnknownAC(bool value)
 // FUNCTION: 00628380 ?GetVelocities@CharacterPhantomGlue@Havok@@UAEXAAUVec3@@0@Z
 void CharacterPhantomGlue::GetVelocities(Vec3& velocity, Vec3&) { Convert(velocity, m_proxy->GetLinearVelocity()); }
 
+// FUNCTION: 006283a0 ?ProcessConstraints@CharacterPhantomGlue@Havok@@UAEXABV?$hkArray@UhkRootCdPoint@@@@AAUhkSimplexSolverInput@@@Z
+void CharacterPhantomGlue::ProcessConstraints(const hkArray<hkRootCdPoint>&, hkSimplexSolverInput&) {}
+
+// FUNCTION: 006283b0 ?OnContactPointAdded@CharacterPhantomGlue@Havok@@UAEXABUhkRootCdPoint@@@Z
+void CharacterPhantomGlue::OnContactPointAdded(const hkRootCdPoint&) {}
+
 // FUNCTION: 006283f0 ?IsRagDollActive@CharacterPhantomGlue@Havok@@QBE_NXZ
 bool CharacterPhantomGlue::IsRagDollActive() const { return m_ragDoll ? m_ragDoll->IsActive() : false; }
 

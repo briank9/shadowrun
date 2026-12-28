@@ -703,7 +703,7 @@ void Squad::SpawnMember(bool isLeader)
     else
         order = OrderFormAI::Create(this, OnMemberCreated, m_memberId, place, angles, 0, encounter->GetTeam(), 0, g_noResource, 0, 0, 0, 0);
     order->SetLeader(isLeader);
-    order->Start();
+    order->Submit();
     ++m_numSpawned;
     ++m_numOrdered;
 }

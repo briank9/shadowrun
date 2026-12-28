@@ -65,10 +65,8 @@ public:
     virtual void GetObjectTransform(Collidable* object, Matrix4x3& out);   // 0x00628ca0, not in CharacterPhantomGlue.cpp yet
 
     // What CharacterListener hears.
-    // INLINE: 006283a0 ?ProcessConstraints@CharacterPhantomGlue@Havok@@UAEXABV?$hkArray@UhkRootCdPoint@@@@AAUhkSimplexSolverInput@@@Z
-    virtual void ProcessConstraints(const hkArray<hkRootCdPoint>&, hkSimplexSolverInput&) {}
-    // INLINE: 006283b0 ?OnContactPointAdded@CharacterPhantomGlue@Havok@@UAEXABUhkRootCdPoint@@@Z
-    virtual void OnContactPointAdded(const hkRootCdPoint&) {}
+    virtual void ProcessConstraints(const hkArray<hkRootCdPoint>&, hkSimplexSolverInput&);
+    virtual void OnContactPointAdded(const hkRootCdPoint&);
     // INLINE: 006283c0 ?OnContactPointRemoved@CharacterPhantomGlue@Havok@@UAEXABUhkRootCdPoint@@@Z
     virtual void OnContactPointRemoved(const hkRootCdPoint&) {}
     // INLINE: 006283d0 ?OnCharacterInteraction@CharacterPhantomGlue@Havok@@UAEXPAVhkCharacterProxy@@0ABVhkContactPoint@@@Z

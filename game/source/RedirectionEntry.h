@@ -18,6 +18,9 @@ struct RedirectionEntry
             m_unknown14->Release();
     }
 
+    // The poses of the first skeleton for the second one are worked out here.
+    void Prepare(RedirectionTable* table, Rig* rig);                   // 0x0047cea0
+
     NodeReference<Rig> m_from;                                         // +0x00  the skeleton that the animation was made for
     bool               m_unknown04;                                    // +0x04
     RedirectionTable*  m_table;                                        // +0x08

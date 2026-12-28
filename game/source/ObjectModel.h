@@ -5,6 +5,8 @@
 
 namespace sr
 {
+class Object;
+
 // The game registers it under the name sr::Object::Model.
 class ObjectModel : public Havok::CollidableModel
 {
@@ -25,7 +27,13 @@ public:
 
     static Adept::EntityModelClassData* s_class;                       // 0x01957ce0
 
+    // The object goes away after a time.
+    bool IsKilledLater() const { return m_unknown88; }
+    float GetTimeToLive() const { return m_unknown94; }
+
 protected:
+    friend class Object;
+
     bool m_unknown88;                                                  // +0x88
     bool m_unknown89;                                                  // +0x89
     bool m_unknown8A;                                                  // +0x8a
@@ -67,4 +75,10 @@ protected:
     int m_unknown130;                                                  // +0x130
     int m_boneIndices[128];                                            // +0x134  by name number: the bone of the skeleton, -2: not known
 };
+
+// 0x007f41f0  the number of the name, -1 for one that is not in the list
+int GetBoneNumber(const SharedString& name);
+
+// The names that the bone numbers stand for: 94 fixed ones, the others come from the files.
+extern char* g_boneNames[];                                            // 0x01102b68
 }

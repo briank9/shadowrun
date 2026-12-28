@@ -8,6 +8,7 @@
 namespace sr
 {
 class BipedModel;
+class Projectile;
 class srPlayer;
 class Weapon;
 
@@ -44,7 +45,8 @@ public:
     virtual void DropWeaponInternal();                                 // 0x00945240
     virtual bool HasWeaponOfType(const ResourceId& type);              // 0x009404a0
     virtual char FindWeaponByType(const ResourceId& type);             // 0x00940420
-    virtual void VfA9();                                               // 0x00941ac0
+    // Throws what it held, for the direction and the place. Returns the turned offset of the hand.
+    virtual Vec3 Throw(Projectile* projectile, Vec3 angles, Vec3 position);          // 0x00941ac0
     virtual void VfAA();                                               // 0x007d3620
     virtual void RegeneratesEssence();                                 // 0x007d4110
     virtual void IsEssenceFull();                                      // 0x007d44c0
@@ -91,9 +93,6 @@ public:
     void UseMagic(int magic, const Vec3& target);                      // 0x007d8810
     void StopMagic(int magic);                                         // 0x007d87c0
 
-    void SetUnknown348(bool value) { m_unknown348 = value; }
-    // INLINE: 00825b50 ?SetUnknown349@Biped@sr@@QAEX_N@Z
-    void SetUnknown349(bool value) { m_unknown349 = value; }
     // The last magic that did not work.
     // INLINE: 0089c3b0 ?GetFailedMagic@Biped@sr@@QBEHXZ
     int GetFailedMagic() const { return m_failedMagic; }
@@ -106,13 +105,16 @@ public:
 
     static void SaveNew(IO::Stream* stream, const Adept::EntityModel* model);         // 0x007aced0
 
+    // Projectiles that it can pick up or holds.
+    void ForgetProjectile(int unknown, const Projectile* projectile);  // 0x00943850
+    // The place from where it throws, turned to where it looks.
+    void GetThrowTransform(Matrix4x3& transform);                      // 0x007af4c0
+    Vec3 GetThrowPosition();                                           // 0x009438d0
+
     static Adept::EntityClassData* s_class;                            // 0x019579e8
 
 private:
-    char                   m_unknown338[0x10];                         // +0x338
-    bool                   m_unknown348;                               // +0x348
-    bool                   m_unknown349;                               // +0x349  has to do with how the character aims
-    char                   m_unknown34A[0x5b6];                        // +0x34a
+    char                   m_unknown350[0x5b0];                        // +0x350
     int                    m_failedMagic;                              // +0x900
     char                   m_unknown904[0x3f8];                        // +0x904
     bool                   m_isOnGround;                               // +0xcfc

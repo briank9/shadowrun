@@ -359,6 +359,15 @@
 | `source/State_Minion.cpp`, `State_Hologram.cpp` | 31 (AI behaviour of summoned minions and of holograms) | all match; left out: 0x008005d0, 0x00800950, 0x008011f0 |
 | `source/Bot_Combat.cpp`, `Bot_Glider.cpp`, `Bot_Ghost.cpp`, `Bot_Gust.cpp`, `Bot_Hologram.cpp`, `Bot_Minion.cpp` | 62 (what bots do with weapon, glider and magic) | all match |
 | `source/Bot_Team.cpp` | 14 (a bot holds a place for its team) | all match; left out: 0x008155d0 |
+| `source/SrObject.cpp` | 83 (class `sr::Object`: the base of all things in the game) | all match; left out: 0x008dc3e0, 0x008e00d0, 0x008e34c0, 0x008e3870, 0x008e4320, 0x008e4880, 0x008e53c0, 0x008e5680, 0x008e5f90, 0x008e7400, 0x008e7790 |
+| `source/AttachedList.cpp` | 1 (a list of things that hang on an object) | matches |
+| `source/SrDevice.cpp` | 14 (class `sr::Device`: things that can be switched on) | all match |
+| `source/SrDebrisMesh.cpp`, `SrSimpleMesh.cpp`, `SrStaticMesh.cpp` | 11, 15 and 11 (objects that are only a mesh) | all match; left out: 0x008e8270, 0x008e8560, 0x008e8610, 0x008e8bd0, 0x008e9aa0 |
+| `source/SrObjectManager.cpp` | 24 (class `sr::ObjectManager`: the list of all objects) | all match; left out are the functions that need the messages of the network, and 0x00723650 |
+| `source/ObjectAnimStateEngine.cpp` | 22 (the animation states of an object) | all match |
+| `source/SrVTV.cpp`, `SrVTVGlue.cpp` | 11 and 21 (classes `sr::VTV` and `sr::VTVGlue`: a vehicle and its body) | all match; left out: 0x007f9570, 0x007f97d0 |
+| `source/SrProjectile.cpp` | 54 (class `sr::Projectile`: rockets, grenades, thrown weapons) | all match; left out: 0x008cf830, 0x008cfb30, 0x008cfe30, 0x008d09d0, 0x008d1820, 0x008d3b90, 0x008d4590, 0x008d5490, 0x008d58b0 |
+| `source/OrderFormAI.cpp`, `OrderFormEffect.cpp`, `OrderFormObject.cpp`, `OrderFormProjectile.cpp` | 5, 9, 5 and 9 (the orders for these kinds of objects) | all match; left out: 0x008de670 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -789,3 +798,14 @@
 - `m_threats.end()` kept in a local before the loop is visible in the code (CountTargets).
 - A state file starts with UnregisterClass and ends with Register; Create stands before Register. The map gives Create/Register of one class to the next one.
 - RandomFraction() is a function of the exe (0x004662a0); the inline form is RandomFloat() in RandomFloat.h. FloatRange.h had an inline function with the name of the first.
+- A bool that goes through memory (`mov byte [esp+x],1/0`, then a load) can be the result of a comparison that is passed through `inline const bool& AsReference(const bool& value) { return value; }`.
+- `ObjectListBase::Iterator i(list)` where `ObjectList<T>::Iterator` gives a second copy.
+- An empty virtual function that a derived class calls with a jmp must have its body in the .cpp, not in the header.
+- A small function that cl puts in place but the exe calls belongs to another .cpp. So the orders for projectiles are a file of their own.
+- With `new` in a function that is put in place, the caller gets an exception frame. An unexpected frame shows such a function.
+- If a store to `[esp+x]` (the state for exceptions) stands between the zeros of a member, that member has members with constructors of their own. `OrderReceipt` got a constructor and a real `ObjectHandle<Node>` for that reason.
+- Values that are copied one by one, all through the same register (`mov al` ... `mov al`), went through small setters with the value as argument. Direct assignments change the register each time.
+- `if (object) handle = ObjectHandle<T>(*object); else handle = ObjectHandle<T>();` uses the register of the pointer again, `handle = object` takes the next one.
+- A struct that is copied number by number and not in blocks of 8 bytes has a member with a written `operator=`.
+- An argument with a memory access is read before the object of the call is found. A local pointer for the object turns that round.
+- `unsigned char` as the type of a yes/no function keeps `mov al,al` and a second `movzx`.

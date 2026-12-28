@@ -53,6 +53,13 @@ public:
         m_unknown0C = 0;
         m_data = data;
     }
+    void Set(int number, int unknown08, int unknown0C, const T& data)
+    {
+        m_number = number;
+        m_unknown08 = unknown08;
+        m_unknown0C = unknown0C;
+        m_data = data;
+    }
 
 private:
     T m_data;                                                          // +0x10

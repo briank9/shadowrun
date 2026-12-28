@@ -30,10 +30,10 @@ DeviceModel::~DeviceModel() {}
 void DeviceModel::SaveNewEntity(IO::Stream* stream) { Device::SaveNew(stream, this); }
 
 // FUNCTION: 007e69d0 ??0DeviceModel@sr@@QAE@PAVClassData@@@Z
-DeviceModel::DeviceModel(ClassData* classData) : ObjectModel(classData), m_unknown338(Vec3::Origin()),
-    m_unknown348(0.0f), m_unknown34C(0.0f)
+DeviceModel::DeviceModel(ClassData* classData) : ObjectModel(classData), m_movement(Vec3::Origin()),
+    m_speedUpTime(0.0f), m_slowDownTime(0.0f)
 {
-    m_unknown344 = 1.0f;
+    m_speed = 1.0f;
 }
 
 // FUNCTION: 007e6a70 ?Create@DeviceModel@sr@@SAPAVEntityModel@Adept@@W4HandlePool@@@Z
@@ -52,10 +52,10 @@ void DeviceModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     ObjectModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknown338);
-        IO::Read(stream, m_unknown348);
-        IO::Read(stream, m_unknown34C);
-        IO::Read(stream, m_unknown344);
+        IO::Read(stream, m_movement);
+        IO::Read(stream, m_speedUpTime);
+        IO::Read(stream, m_slowDownTime);
+        IO::Read(stream, m_speed);
     }
 }
 
@@ -65,10 +65,10 @@ void DeviceModel::Save(IO::Stream* stream, ErrorList* errors)
     ObjectModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknown338);
-        IO::Write(stream, m_unknown348);
-        IO::Write(stream, m_unknown34C);
-        IO::Write(stream, m_unknown344);
+        IO::Write(stream, m_movement);
+        IO::Write(stream, m_speedUpTime);
+        IO::Write(stream, m_slowDownTime);
+        IO::Write(stream, m_speed);
     }
 }
 }

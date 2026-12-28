@@ -142,9 +142,10 @@ public:
     virtual void Vf21() = 0;                                           // 0x007211d0
     // INLINE: 004eab60 ?Vf22@EntityManager@Adept@@UAEXXZ
     virtual void Vf22() {}
-    virtual void Vf23() = 0;                                           // 0x00726e60
+    // The name comes from what sr::Object does with it.
+    virtual void SetEntityGroup(Entity* entity, int group) = 0;        // 0x00726e60
     virtual void Vf24() = 0;                                           // 0x00723220
-    virtual void Vf25() = 0;                                           // 0x0071e5b0
+    virtual void Vf25(int time, int unknown) = 0;                      // 0x0071e5b0
 
     // Condemns all objects that go away before a saved game is loaded.
     void CondemnObjects();
@@ -164,6 +165,9 @@ public:
     Player* GetLocalPlayer(const int& number) const { return m_localPlayers[number]; }
 
     unsigned GetMilliseconds() const { return m_milliseconds; }
+    // Whether the object is of one of the kinds whose changes the server sends to the other players. The name is ours; perhaps it is
+    // a function of sr::ObjectManager.
+    bool IsSentObject(const Entity* object);                           // 0x0071f370
 
     // INLINE: 004eaf60 ?GetPlayers@EntityManager@Adept@@QAEAAV?$ObjectList@VPlayer@Adept@@@@XZ
     ObjectList<Player>& GetPlayers() { return m_players; }
@@ -175,10 +179,11 @@ public:
     }
 
 private:
-    typedef std::list<OrderForm*, HeapAllocator<OrderForm*> > OrderList;
-
     static void EnterCells(EntityStep* step);
     static void UpdateLights(Elemental::LightManager* manager);
+
+protected:
+    typedef std::list<OrderForm*, HeapAllocator<OrderForm*> > OrderList;
 
     bool                 m_usesThreads;                                // +0x04
     Generic::Lock        m_orderLock;                                  // +0x08
