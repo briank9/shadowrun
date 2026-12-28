@@ -48,11 +48,11 @@ void EffectReference::Stop(bool forget)
 }
 }
 
+// True on a server without a picture. The name is ours.
+extern bool g_isDedicatedServer;                                       // 0x01942c0c
+
 namespace sr
 {
-// Whether the game makes no decals; the name is ours.
-extern bool g_hasNoDecals;                                             // 0x01942c0c
-
 Adept::EntityClassData* srEvent::s_class;
 static const unsigned short s_versions[] = { 0 };                      // 0x00f4e488
 
@@ -67,7 +67,7 @@ void srEvent::UnregisterClass()
 // FUNCTION: 007fa100 ?QueueDecal@srEvent@sr@@UAEXABUResourceId@@@Z
 void srEvent::QueueDecal(const ResourceId& decal)
 {
-    if (!g_hasNoDecals && decal != g_noResource && !(m_material.m_value & 0x80000000))
+    if (!g_isDedicatedServer && decal != g_noResource && !(m_material.m_value & 0x80000000))
     {
         DecalQueue* decals = g_frameData->m_decals;
         decals->Push(decal, m_element.Get()->GetWorldPlace());

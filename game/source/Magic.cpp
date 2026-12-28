@@ -168,7 +168,7 @@ void Magic::SetOwner(Biped* owner)
     {
         if (!element)
         {
-            element = ((HudRendererCalls*)g_hudRenderer)->CreateElement(model->m_screenEffect, user);
+            element = g_hudRenderer->LoadElement(model->m_screenEffect, (humanPlayer*)user);
             m_screenEffect = element;
             if (!element)
                 return;

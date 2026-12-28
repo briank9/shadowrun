@@ -39,6 +39,16 @@ public:
     int MeasureText(const wchar_t* text, float* width, float* height, int onlyFirstLine);
     float MeasureWidth(const wchar_t* text);
 
+    void SetPlace(Vec3 place) { m_place = place; }
+    void SetColor(const Vec4& color) { m_color = color; }
+    SharedWString& GetText() { return m_text; }
+    // Both stretch the letters.
+    void SetScale(const float& width, const float& height)
+    {
+        m_width = width;
+        m_height = height;
+    }
+
     static NodeClassData* s_class;                                     // 0x01279b38
 
     struct Glyph

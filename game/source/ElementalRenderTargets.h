@@ -18,17 +18,21 @@ public:
     // The part of the picture that is drawn into is that of the target again.
     void RestoreViewport();                                            // 0x0053a8f0
 
-    unsigned GetScreenWidth() const { return m_screen->width; }
     // Chooses between two versions of some shaders.
     bool GetUnknown3D() const { return m_unknown3D; }
-
-private:
     struct Screen
     {
-        char     unknown00[0x104];                                     // +0x00
+        char     unknown00[0x64];                                      // +0x00
+        unsigned backBufferWidth;                                      // +0x64  in pixels
+        unsigned backBufferHeight;                                     // +0x68
+        char     unknown6C[0x98];                                      // +0x6c
         unsigned width;                                                // +0x104  in pixels
     };
 
+    const Screen* GetScreen() const { return m_screen; }
+    unsigned GetScreenWidth() const { return m_screen->width; }
+
+private:
     int     m_unknown04;                                               // +0x04
     Screen* m_screen;                                                  // +0x08
     char    m_unknown0C[0x31];                                         // +0x0c

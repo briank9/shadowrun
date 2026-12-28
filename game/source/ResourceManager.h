@@ -14,6 +14,12 @@ public:
     bool IsLoadingSavedGame() const { return m_isLoadingSavedGame; }
     void SetLoadingSavedGame(bool isLoading) { m_isLoadingSavedGame = isLoading; }
 
+    // Returns a number for ClosePackage. The last three arguments are not understood.
+    int OpenPackage(const SharedString& name, int unknown1, int unknown2, int unknown3);   // 0x004840d0
+    void ClosePackage(int package);                                    // 0x004838b0
+    // A critical section of Windows.
+    void* GetLock() { return m_unknown04; }
+
 private:
     char m_unknown04[0x1c];                                            // +0x04
     bool m_isLoadingSavedGame;                                         // +0x20

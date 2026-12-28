@@ -37,6 +37,7 @@ public:
             return *this;
         }
         bool IsAtEnd() const { return m_current == m_end; }
+        bool IsNowhere() const { return m_dictionary == 0 || m_current == m_dictionary->m_map.end(); }
         void operator++() { ++m_current; }
         const Key& GetKey() const { return m_current->first; }
         Value& GetValue() const { return m_current->second; }
@@ -50,8 +51,12 @@ public:
     Dictionary() : m_unknown0C(0), m_unknown10(0) {}
     Iterator Begin() { return Iterator(this); }
     Iterator Find(const Key& key) { return Iterator(this, key); }
+    // The same two for the places where the exe calls them, see ObjectHandle::Get.
+    Iterator BeginByCall();
+    Iterator FindByCall(const Key& key);
     void Set(const Key& key, const Value& value) { m_map[key] = value; }
     int GetCount() const { return m_map.size(); }
+    void Clear() { m_map.clear(); }
 
 private:
     Map m_map;                                                         // +0x00

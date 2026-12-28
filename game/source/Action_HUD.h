@@ -11,7 +11,7 @@ class Action_HUD : public gaia::Action
 public:
     enum Kind { kNone = 0, kShowHud = 1, kHideHud = 2, kShowSlideShow = 3, kHideSlideShow = 4, kSetSlideShowColor = 5,
         kShowPicture = 6, kHidePicture = 7, kShowPictures = 8, kAddNavPoint = 9, kRemoveNavPoint = 10, kShowText = 11,
-        kShowPanel = 12, kHidePanel = 13, kMovePanel = 14, kShowColoredText = 15, kShowSizedText = 16 };
+        kShowPanel = 12, kHidePanel = 13, kFlashPanel = 14, kShowColoredText = 15, kShowSizedText = 16 };
     // The numbers of the panels are not known.
     enum Panel { kPanelOne = 1 };
     enum TextPlace { kFirstAreaPlain = 0, kHintLine = 1, kFirstArea = 2, kSecondArea = 3, kThirdArea = 4 };
@@ -39,13 +39,13 @@ private:
     void AddNavPoint();
     void RemoveNavPoint();
     void SetPanelVisible(bool isVisible);
-    void MovePanel();
+    void FlashPanel();
 
     Panel             m_panel;                                         // +0x58
     Kind              m_kind;                                          // +0x5c
     NavPointKind      m_navPointKind;                                  // +0x60
     TextPlace         m_textPlace;                                     // +0x64
-    float             m_unknown68;                                     // +0x68  for the pictures and as the place of a panel
+    float             m_unknown68;                                     // +0x68  this and the next two: times for the pictures or for a flashing panel
     float             m_unknown6C;                                     // +0x6c
     float             m_unknown70;                                     // +0x70
     float             m_unknown74;                                     // +0x74
@@ -61,7 +61,7 @@ private:
     Vec4              m_textColor1;                                    // +0x190
     Vec4              m_textColor2;                                    // +0x1a0
     int               m_firstPicture;                                  // +0x1b0
-    int               m_lastPicture;                                   // +0x1b4  also a number for a panel that moves
+    int               m_lastPicture;                                   // +0x1b4  or how often a panel flashes
     int               m_textSize;                                      // +0x1b8
 };
 }

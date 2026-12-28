@@ -195,11 +195,11 @@ void Tech::ShowScreenEffect()
         HUDElement* element = m_screenEffect.Get();
         if (!element)
         {
-            element = ((HudRendererCalls*)g_hudRenderer)->CreateElement(model->m_screenEffect, user);
+            element = g_hudRenderer->LoadElement(model->m_screenEffect, (humanPlayer*)user);
             m_screenEffect = element;
             element->SetVisible(false);
         }
-        if (!((HUDElementCalls*)element)->IsInScreen())
+        if (!element->IsVisible())
         {
             srPlayer* human = player.Get();
             if (human && human->IsHuman())
@@ -349,7 +349,7 @@ Tech::~Tech()
     if (element)
     {
         Biped* owner = (Biped*)m_owner.Get();
-        if (((HUDElementCalls*)element)->IsInScreen())
+        if (element->IsVisible())
         {
             srPlayer* player = owner->GetPlayer().Get();
             if (player && player->IsHuman())

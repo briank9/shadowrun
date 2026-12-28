@@ -63,6 +63,8 @@ public:
         m_handles.push_back(handle);
         return *this;
     }
+    // The same with the handle of an object.
+    void AddHandle(const unsigned& handle) { m_handles.insert(m_handles.end(), handle); }
     ObjectList& operator-=(const T* object)
     {
         RemoveObject(object);

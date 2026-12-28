@@ -73,6 +73,8 @@ public:
     const ParameterPlace* FindParameter(int number);                   // 0x00579130
     const TextureSlot* FindTexture(int number);                        // 0x00579180
 
+    int GetBucket(int pass) const { return m_passes[pass].m_bucket; }
+
     static NodeClassData* s_class;                                     // 0x01279bdc
 
     ResourceId  m_id;                                                  // +0x10  of the compiled effect, also the key in the list of all shaders

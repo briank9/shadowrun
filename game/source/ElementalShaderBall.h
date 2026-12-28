@@ -28,6 +28,8 @@ public:
     bool AddTextures(Snapshot* snapshot, ParameterScope* scope);       // 0x0055e760
     // The texture for the value of a shader with the given number. 0 when there is none.
     BaseTexture* FindTexture(int number);                              // 0x0055e630
+    // The ones that are missing. It also asks for the full versions.
+    void LoadTextures();                                               // 0x0055eff0
 
     // Loads the style when it is not there. False after an error.
     bool LoadStyle(ErrorList* errors);                                 // 0x0055e970

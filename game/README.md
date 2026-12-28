@@ -472,6 +472,14 @@
 | `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
 | `source/PartyConnection.cpp` | 36 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
 | `source/GameConnectionChecks.cpp` | 5 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
+| `source/HudRenderer.cpp`, `HudDrawItem.h` | 88 (sr: collects what the panels of the HUD draw and draws it in the other thread) | all match; left out: 0x006f7cc0, 0x006f7ed0, 0x006fa3c0, 0x006fa850. |
+| `source/HUDBitmap.cpp` | 38 (sr: the pictures of the HUD, `HUDPicture`, `HUDBitmap`, and the orders in `HudDrawItem`) | all match |
+| `source/HUDWindow.cpp` | 174 (sr: the HUD of one player with fonts, icons, colors and texts) | all match; left out: 0x0078e2d0 (Draw), 0x00792500 (LoadFonts), 0x0078ae90-0x0078aef0. |
+| `source/HUDElement.cpp` | 23 (sr: the base of all panels) | all match; left out: 0x0079d140 (GetPlaceInside). |
+| `source/HUDElementList.cpp`, `source/HUDWindowList.cpp` | 18 (sr: the files of one panel or window for the different screens) | all match |
+| `source/HUDNavPoint.cpp` | 90 (sr: the markers in the world) | all match; left out: 0x008fe360 (DrawNames), 0x008feca0 (DrawMarker). |
+| `source/HUDSinglePlayer.cpp` | 16 (sr: the line with hints) | all match |
+| `source/XUIResource.cpp` | 13 (sr: the names of the files of the menus) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1031,3 +1039,19 @@
 - Any volatile access turns off the sharing of stack slots. Placement new on a heap reference gives no exception state.
 - The checker does not compare the targets of calls to functions without a marker: compare the lists of calls by hand.
 - Read the "across files" lines of verify_copy.sh: they found a call to FindUser where the exe calls FindPartyUser, a wrong heap for ShaderDescription, a wrong overload of HasClient and two wrong types of NodeReference, all in functions that "match".
+- A local that is declared before the call of the base `Load` gives the temporary `ClassKey` its own place on the stack; declared after it both share one.
+- A critical section without an EH frame in the exe: Enter and Leave are called by hand, there is no guard object.
+- `new ((HeapReference&)x) T` gives no EH frame; an operator new of the class, or one that takes `void*`, does.
+- A `std::vector` of a struct with one pointer and a constructor is copied with a loop and `push_back` gets a temporary. A vector of plain pointers uses memmove_s.
+- An index that is passed by reference to a small search function (`FindFile(files, int& i)`) fixed the choice of registers in `HudRenderer::ChooseVariant`.
+- A setter with `const float&` gives fld/fstp, one with `float` gives movss. A setter with `Vec3 place` by value makes the copy on the stack.
+- An accessor that returns the string by reference (`GetText()`) keeps the call of `SharedWString::operator=`; the member itself gets it built in.
+- `__declspec(align(16))` on a local struct gives the aligned stack frame.
+- Two numbers of a `Vec2` copied one by one (`Set`, `Vec2 a(b.x, b.y)`) or both at once (assignment) are different code; the exe has both.
+- A search in a map that returns the value or 0 matched as a small inline function that gets the iterator (`GetBitmap(icons.FindByCall(key))`), with the test for "nowhere" in a function of its own. Written out in the caller, the two ways out change places.
+- `list.insert(list.end(), x)` and `list.push_back(x)` differ in the choice of stack places of a large function (`HUDWindow::Load`: 41% to 100%).
+- Three dictionaries for each of three kinds: members `m_smallTechIcons, m_largeTechIcons, ...` matched, `m_techIcons[3]` did not (an array is built with the vector constructor iterator).
+- The type of an argument that is only passed on matters: `OnButton(..., bool)` matched, with `int` two registers were swapped. The four-byte push does not show it.
+- When `delete p` follows a write to `*p`, cl leaves out the test for 0. `DeleteMarker` therefore clears the object by hand before the delete; a destructor that does it keeps the test.
+- Equal functions: the INLINE lines that `inl.sh` gives by order can carry the wrong type. `refs.py` compares every call of our code with the address that game/ gives for the name; it found a wrong address (`HUDTextContainer::Clear` is 0x009075a0) and eleven wrong type names.
+- An explicit instantiation of a class template makes every member, also those that this type never uses: `return 0` in a member of `Dictionary` broke MissCineCoreAI, whose values are not pointers. Special helpers belong outside the class.

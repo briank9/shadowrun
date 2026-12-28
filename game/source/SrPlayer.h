@@ -9,6 +9,7 @@
 #include "Array.h"
 #include "HeapAllocator.h"
 #include "ObfuscatedValue.h"
+#include "ObjectList.h"
 #include "ResourceId.h"
 #include "SharedWString.h"
 
@@ -18,6 +19,8 @@ class Biped;
 class BuyMenu;
 class ControlsManager;
 class HUDBuy;
+class HUDElement;
+class CameraManager;
 class HUDNavPoint;
 class HUDWindow;
 struct SeenCharacter;
@@ -52,6 +55,8 @@ struct SavedStats
 class srPlayer : public Adept::Player
 {
 public:
+    ObjectHandle<ControlsManager>& GetControls() { return m_controls; }
+    const ObjectHandle<CameraManager>& GetCamera() const { return m_camera; }
     static void RegisterClass();
     static void UnregisterClass();
 
@@ -277,8 +282,8 @@ public:
     int                     m_artifactRay;                             // +0x2c8
     unsigned                m_seenRayTarget;                           // +0x2cc  the handle of the character that is tested
     SeenVector              m_seenCharacters;                          // +0x2d0
-    ObjectHandle<ControlsManager> m_controls;                          // +0x2e0  what takes the commands of his buttons, only for a person here
-    ObjectHandle<Biped>     m_unknown2E4;                              // +0x2e4
+    ObjectHandle<ControlsManager> m_controls;                          // +0x2e0
+    ObjectHandle<CameraManager> m_camera;                              // +0x2e4
     // [0] is what his next character gets, [1] what he owns now.
     Array<bool>             m_hasTech[2];                              // +0x2e8
     Array<bool>             m_hasMagic[2];                             // +0x2f8
@@ -405,6 +410,8 @@ public:
     void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
     const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
+    // Panels that only the HUD of this player shows.
+    ObjectList<HUDElement>& GetPanels() { return m_panels; }
 
     void SetUpScreen();                                                // 0x007c80c0  the name is ours
 
@@ -420,5 +427,6 @@ private:
     char                    m_unknown67E[0xe];                         // +0x67e
     int                     m_wheelMagic;                              // +0x68c
     ObjectHandle<HUDWindow> m_window;                                  // +0x690
+    ObjectList<HUDElement>  m_panels;                                  // +0x694
 };
 }

@@ -140,6 +140,8 @@ public:
     static ReceiverClassData* s_class;                                 // 0x01277ba0
     static ApplicationState s_noState;                                 // 0x01277bc0
 
+    // INLINE: 006f7ca0 ?GetState@Application@Adept@@QBEPAUApplicationState@2@XZ
+    ApplicationState* GetState() const { return m_state; }
     int GetUnknown20() const { return m_unknown20; }
 
 private:

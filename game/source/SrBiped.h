@@ -398,7 +398,6 @@ public:
     bool IsUnknown9CA(const ObjectModel* model);                       // 0x007ab1b0  a flag of the model
     void ClearPlayer(srPlayer* player);                                // 0x007adf40
     void ClearDamageHistory();                                         // 0x007b3aa0
-    Biped* GetWatched();                                               // 0x008f6910
     // INLINE: 008eb120 ?GetNumHits@Biped@sr@@QBEHXZ
     int GetNumHits() const { return m_numHits; }
     // Counts one more hit.

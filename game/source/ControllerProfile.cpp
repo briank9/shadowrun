@@ -981,343 +981,343 @@ const wchar_t* GetActionSigns(int, const wchar_t* name, wchar_t* signs, int size
         signs[0] = 17;
         break;
     case 176:
-        CopyText(signs, size, window->m_keyNames[0].GetText());
+        CopyText(signs, size, window->GetKeyName(0).GetText());
         break;
     case 177:
-        CopyText(signs, size, window->m_keyNames[1].GetText());
+        CopyText(signs, size, window->GetKeyName(1).GetText());
         break;
     case 178:
-        CopyText(signs, size, window->m_keyNames[2].GetText());
+        CopyText(signs, size, window->GetKeyName(2).GetText());
         break;
     case 179:
-        CopyText(signs, size, window->m_keyNames[3].GetText());
+        CopyText(signs, size, window->GetKeyName(3).GetText());
         break;
     case 180:
-        CopyText(signs, size, window->m_keyNames[4].GetText());
+        CopyText(signs, size, window->GetKeyName(4).GetText());
         break;
     case 181:
-        CopyText(signs, size, window->m_keyNames[5].GetText());
+        CopyText(signs, size, window->GetKeyName(5).GetText());
         break;
     case 182:
-        CopyText(signs, size, window->m_keyNames[6].GetText());
+        CopyText(signs, size, window->GetKeyName(6).GetText());
         break;
     case 183:
-        CopyText(signs, size, window->m_keyNames[7].GetText());
+        CopyText(signs, size, window->GetKeyName(7).GetText());
         break;
     case 174:
-        CopyText(signs, size, window->m_keyNames[9].GetText());
+        CopyText(signs, size, window->GetKeyName(9).GetText());
         break;
     case 175:
-        CopyText(signs, size, window->m_keyNames[10].GetText());
+        CopyText(signs, size, window->GetKeyName(10).GetText());
         break;
     case 26:
-        CopyText(signs, size, window->m_keyNames[11].GetText());
+        CopyText(signs, size, window->GetKeyName(11).GetText());
         break;
     case 27:
-        CopyText(signs, size, window->m_keyNames[12].GetText());
+        CopyText(signs, size, window->GetKeyName(12).GetText());
         break;
     case 28:
-        CopyText(signs, size, window->m_keyNames[13].GetText());
+        CopyText(signs, size, window->GetKeyName(13).GetText());
         break;
     case 29:
-        CopyText(signs, size, window->m_keyNames[14].GetText());
+        CopyText(signs, size, window->GetKeyName(14).GetText());
         break;
     case 30:
-        CopyText(signs, size, window->m_keyNames[15].GetText());
+        CopyText(signs, size, window->GetKeyName(15).GetText());
         break;
     case 31:
-        CopyText(signs, size, window->m_keyNames[16].GetText());
+        CopyText(signs, size, window->GetKeyName(16).GetText());
         break;
     case 32:
-        CopyText(signs, size, window->m_keyNames[17].GetText());
+        CopyText(signs, size, window->GetKeyName(17).GetText());
         break;
     case 33:
-        CopyText(signs, size, window->m_keyNames[18].GetText());
+        CopyText(signs, size, window->GetKeyName(18).GetText());
         break;
     case 34:
-        CopyText(signs, size, window->m_keyNames[19].GetText());
+        CopyText(signs, size, window->GetKeyName(19).GetText());
         break;
     case 35:
-        CopyText(signs, size, window->m_keyNames[20].GetText());
+        CopyText(signs, size, window->GetKeyName(20).GetText());
         break;
     case 36:
-        CopyText(signs, size, window->m_keyNames[21].GetText());
+        CopyText(signs, size, window->GetKeyName(21).GetText());
         break;
     case 37:
-        CopyText(signs, size, window->m_keyNames[22].GetText());
+        CopyText(signs, size, window->GetKeyName(22).GetText());
         break;
     case 38:
-        CopyText(signs, size, window->m_keyNames[23].GetText());
+        CopyText(signs, size, window->GetKeyName(23).GetText());
         break;
     case 39:
-        CopyText(signs, size, window->m_keyNames[24].GetText());
+        CopyText(signs, size, window->GetKeyName(24).GetText());
         break;
     case 40:
-        CopyText(signs, size, window->m_keyNames[25].GetText());
+        CopyText(signs, size, window->GetKeyName(25).GetText());
         break;
     case 41:
-        CopyText(signs, size, window->m_keyNames[26].GetText());
+        CopyText(signs, size, window->GetKeyName(26).GetText());
         break;
     case 42:
-        CopyText(signs, size, window->m_keyNames[27].GetText());
+        CopyText(signs, size, window->GetKeyName(27).GetText());
         break;
     case 43:
-        CopyText(signs, size, window->m_keyNames[28].GetText());
+        CopyText(signs, size, window->GetKeyName(28).GetText());
         break;
     case 44:
-        CopyText(signs, size, window->m_keyNames[29].GetText());
+        CopyText(signs, size, window->GetKeyName(29).GetText());
         break;
     case 45:
-        CopyText(signs, size, window->m_keyNames[30].GetText());
+        CopyText(signs, size, window->GetKeyName(30).GetText());
         break;
     case 46:
-        CopyText(signs, size, window->m_keyNames[31].GetText());
+        CopyText(signs, size, window->GetKeyName(31).GetText());
         break;
     case 47:
-        CopyText(signs, size, window->m_keyNames[32].GetText());
+        CopyText(signs, size, window->GetKeyName(32).GetText());
         break;
     case 48:
-        CopyText(signs, size, window->m_keyNames[33].GetText());
+        CopyText(signs, size, window->GetKeyName(33).GetText());
         break;
     case 49:
-        CopyText(signs, size, window->m_keyNames[34].GetText());
+        CopyText(signs, size, window->GetKeyName(34).GetText());
         break;
     case 50:
-        CopyText(signs, size, window->m_keyNames[35].GetText());
+        CopyText(signs, size, window->GetKeyName(35).GetText());
         break;
     case 51:
-        CopyText(signs, size, window->m_keyNames[36].GetText());
+        CopyText(signs, size, window->GetKeyName(36).GetText());
         break;
     case 52:
-        CopyText(signs, size, window->m_keyNames[37].GetText());
+        CopyText(signs, size, window->GetKeyName(37).GetText());
         break;
     case 53:
-        CopyText(signs, size, window->m_keyNames[38].GetText());
+        CopyText(signs, size, window->GetKeyName(38).GetText());
         break;
     case 54:
-        CopyText(signs, size, window->m_keyNames[39].GetText());
+        CopyText(signs, size, window->GetKeyName(39).GetText());
         break;
     case 55:
-        CopyText(signs, size, window->m_keyNames[40].GetText());
+        CopyText(signs, size, window->GetKeyName(40).GetText());
         break;
     case 56:
-        CopyText(signs, size, window->m_keyNames[41].GetText());
+        CopyText(signs, size, window->GetKeyName(41).GetText());
         break;
     case 57:
-        CopyText(signs, size, window->m_keyNames[42].GetText());
+        CopyText(signs, size, window->GetKeyName(42).GetText());
         break;
     case 58:
-        CopyText(signs, size, window->m_keyNames[43].GetText());
+        CopyText(signs, size, window->GetKeyName(43).GetText());
         break;
     case 59:
-        CopyText(signs, size, window->m_keyNames[44].GetText());
+        CopyText(signs, size, window->GetKeyName(44).GetText());
         break;
     case 60:
-        CopyText(signs, size, window->m_keyNames[45].GetText());
+        CopyText(signs, size, window->GetKeyName(45).GetText());
         break;
     case 61:
-        CopyText(signs, size, window->m_keyNames[46].GetText());
+        CopyText(signs, size, window->GetKeyName(46).GetText());
         break;
     case 62:
-        CopyText(signs, size, window->m_keyNames[47].GetText());
+        CopyText(signs, size, window->GetKeyName(47).GetText());
         break;
     case 63:
-        CopyText(signs, size, window->m_keyNames[48].GetText());
+        CopyText(signs, size, window->GetKeyName(48).GetText());
         break;
     case 64:
-        CopyText(signs, size, window->m_keyNames[49].GetText());
+        CopyText(signs, size, window->GetKeyName(49).GetText());
         break;
     case 65:
-        CopyText(signs, size, window->m_keyNames[50].GetText());
+        CopyText(signs, size, window->GetKeyName(50).GetText());
         break;
     case 66:
-        CopyText(signs, size, window->m_keyNames[51].GetText());
+        CopyText(signs, size, window->GetKeyName(51).GetText());
         break;
     case 67:
-        CopyText(signs, size, window->m_keyNames[52].GetText());
+        CopyText(signs, size, window->GetKeyName(52).GetText());
         break;
     case 68:
-        CopyText(signs, size, window->m_keyNames[53].GetText());
+        CopyText(signs, size, window->GetKeyName(53).GetText());
         break;
     case 69:
-        CopyText(signs, size, window->m_keyNames[54].GetText());
+        CopyText(signs, size, window->GetKeyName(54).GetText());
         break;
     case 70:
-        CopyText(signs, size, window->m_keyNames[55].GetText());
+        CopyText(signs, size, window->GetKeyName(55).GetText());
         break;
     case 71:
-        CopyText(signs, size, window->m_keyNames[56].GetText());
+        CopyText(signs, size, window->GetKeyName(56).GetText());
         break;
     case 72:
-        CopyText(signs, size, window->m_keyNames[57].GetText());
+        CopyText(signs, size, window->GetKeyName(57).GetText());
         break;
     case 73:
-        CopyText(signs, size, window->m_keyNames[58].GetText());
+        CopyText(signs, size, window->GetKeyName(58).GetText());
         break;
     case 74:
-        CopyText(signs, size, window->m_keyNames[59].GetText());
+        CopyText(signs, size, window->GetKeyName(59).GetText());
         break;
     case 75:
-        CopyText(signs, size, window->m_keyNames[60].GetText());
+        CopyText(signs, size, window->GetKeyName(60).GetText());
         break;
     case 76:
-        CopyText(signs, size, window->m_keyNames[61].GetText());
+        CopyText(signs, size, window->GetKeyName(61).GetText());
         break;
     case 77:
-        CopyText(signs, size, window->m_keyNames[62].GetText());
+        CopyText(signs, size, window->GetKeyName(62).GetText());
         break;
     case 78:
-        CopyText(signs, size, window->m_keyNames[63].GetText());
+        CopyText(signs, size, window->GetKeyName(63).GetText());
         break;
     case 79:
-        CopyText(signs, size, window->m_keyNames[64].GetText());
+        CopyText(signs, size, window->GetKeyName(64).GetText());
         break;
     case 80:
-        CopyText(signs, size, window->m_keyNames[65].GetText());
+        CopyText(signs, size, window->GetKeyName(65).GetText());
         break;
     case 81:
-        CopyText(signs, size, window->m_keyNames[66].GetText());
+        CopyText(signs, size, window->GetKeyName(66).GetText());
         break;
     case 82:
-        CopyText(signs, size, window->m_keyNames[67].GetText());
+        CopyText(signs, size, window->GetKeyName(67).GetText());
         break;
     case 84:
-        CopyText(signs, size, window->m_keyNames[68].GetText());
+        CopyText(signs, size, window->GetKeyName(68).GetText());
         break;
     case 85:
-        CopyText(signs, size, window->m_keyNames[69].GetText());
+        CopyText(signs, size, window->GetKeyName(69).GetText());
         break;
     case 86:
-        CopyText(signs, size, window->m_keyNames[70].GetText());
+        CopyText(signs, size, window->GetKeyName(70).GetText());
         break;
     case 87:
-        CopyText(signs, size, window->m_keyNames[71].GetText());
+        CopyText(signs, size, window->GetKeyName(71).GetText());
         break;
     case 88:
-        CopyText(signs, size, window->m_keyNames[72].GetText());
+        CopyText(signs, size, window->GetKeyName(72).GetText());
         break;
     case 89:
-        CopyText(signs, size, window->m_keyNames[73].GetText());
+        CopyText(signs, size, window->GetKeyName(73).GetText());
         break;
     case 90:
-        CopyText(signs, size, window->m_keyNames[74].GetText());
+        CopyText(signs, size, window->GetKeyName(74).GetText());
         break;
     case 91:
-        CopyText(signs, size, window->m_keyNames[75].GetText());
+        CopyText(signs, size, window->GetKeyName(75).GetText());
         break;
     case 92:
-        CopyText(signs, size, window->m_keyNames[76].GetText());
+        CopyText(signs, size, window->GetKeyName(76).GetText());
         break;
     case 93:
-        CopyText(signs, size, window->m_keyNames[77].GetText());
+        CopyText(signs, size, window->GetKeyName(77).GetText());
         break;
     case 94:
-        CopyText(signs, size, window->m_keyNames[78].GetText());
+        CopyText(signs, size, window->GetKeyName(78).GetText());
         break;
     case 95:
-        CopyText(signs, size, window->m_keyNames[79].GetText());
+        CopyText(signs, size, window->GetKeyName(79).GetText());
         break;
     case 96:
-        CopyText(signs, size, window->m_keyNames[80].GetText());
+        CopyText(signs, size, window->GetKeyName(80).GetText());
         break;
     case 97:
-        CopyText(signs, size, window->m_keyNames[81].GetText());
+        CopyText(signs, size, window->GetKeyName(81).GetText());
         break;
     case 98:
-        CopyText(signs, size, window->m_keyNames[82].GetText());
+        CopyText(signs, size, window->GetKeyName(82).GetText());
         break;
     case 99:
-        CopyText(signs, size, window->m_keyNames[83].GetText());
+        CopyText(signs, size, window->GetKeyName(83).GetText());
         break;
     case 100:
-        CopyText(signs, size, window->m_keyNames[84].GetText());
+        CopyText(signs, size, window->GetKeyName(84).GetText());
         break;
     case 101:
-        CopyText(signs, size, window->m_keyNames[85].GetText());
+        CopyText(signs, size, window->GetKeyName(85).GetText());
         break;
     case 102:
-        CopyText(signs, size, window->m_keyNames[86].GetText());
+        CopyText(signs, size, window->GetKeyName(86).GetText());
         break;
     case 103:
-        CopyText(signs, size, window->m_keyNames[87].GetText());
+        CopyText(signs, size, window->GetKeyName(87).GetText());
         break;
     case 104:
-        CopyText(signs, size, window->m_keyNames[88].GetText());
+        CopyText(signs, size, window->GetKeyName(88).GetText());
         break;
     case 105:
-        CopyText(signs, size, window->m_keyNames[89].GetText());
+        CopyText(signs, size, window->GetKeyName(89).GetText());
         break;
     case 106:
-        CopyText(signs, size, window->m_keyNames[90].GetText());
+        CopyText(signs, size, window->GetKeyName(90).GetText());
         break;
     case 107:
-        CopyText(signs, size, window->m_keyNames[91].GetText());
+        CopyText(signs, size, window->GetKeyName(91).GetText());
         break;
     case 108:
-        CopyText(signs, size, window->m_keyNames[92].GetText());
+        CopyText(signs, size, window->GetKeyName(92).GetText());
         break;
     case 110:
-        CopyText(signs, size, window->m_keyNames[93].GetText());
+        CopyText(signs, size, window->GetKeyName(93).GetText());
         break;
     case 111:
-        CopyText(signs, size, window->m_keyNames[94].GetText());
+        CopyText(signs, size, window->GetKeyName(94).GetText());
         break;
     case 112:
-        CopyText(signs, size, window->m_keyNames[95].GetText());
+        CopyText(signs, size, window->GetKeyName(95).GetText());
         break;
     case 113:
-        CopyText(signs, size, window->m_keyNames[96].GetText());
+        CopyText(signs, size, window->GetKeyName(96).GetText());
         break;
     case 114:
-        CopyText(signs, size, window->m_keyNames[97].GetText());
+        CopyText(signs, size, window->GetKeyName(97).GetText());
         break;
     case 121:
-        CopyText(signs, size, window->m_keyNames[98].GetText());
+        CopyText(signs, size, window->GetKeyName(98).GetText());
         break;
     case 131:
-        CopyText(signs, size, window->m_keyNames[99].GetText());
+        CopyText(signs, size, window->GetKeyName(99).GetText());
         break;
     case 132:
-        CopyText(signs, size, window->m_keyNames[100].GetText());
+        CopyText(signs, size, window->GetKeyName(100).GetText());
         break;
     case 141:
-        CopyText(signs, size, window->m_keyNames[113].GetText());
+        CopyText(signs, size, window->GetKeyName(113).GetText());
         break;
     case 143:
-        CopyText(signs, size, window->m_keyNames[101].GetText());
+        CopyText(signs, size, window->GetKeyName(101).GetText());
         break;
     case 144:
-        CopyText(signs, size, window->m_keyNames[102].GetText());
+        CopyText(signs, size, window->GetKeyName(102).GetText());
         break;
     case 145:
-        CopyText(signs, size, window->m_keyNames[103].GetText());
+        CopyText(signs, size, window->GetKeyName(103).GetText());
         break;
     case 146:
-        CopyText(signs, size, window->m_keyNames[104].GetText());
+        CopyText(signs, size, window->GetKeyName(104).GetText());
         break;
     case 147:
-        CopyText(signs, size, window->m_keyNames[111].GetText());
+        CopyText(signs, size, window->GetKeyName(111).GetText());
         break;
     case 148:
-        CopyText(signs, size, window->m_keyNames[105].GetText());
+        CopyText(signs, size, window->GetKeyName(105).GetText());
         break;
     case 149:
-        CopyText(signs, size, window->m_keyNames[106].GetText());
+        CopyText(signs, size, window->GetKeyName(106).GetText());
         break;
     case 150:
-        CopyText(signs, size, window->m_keyNames[107].GetText());
+        CopyText(signs, size, window->GetKeyName(107).GetText());
         break;
     case 151:
-        CopyText(signs, size, window->m_keyNames[108].GetText());
+        CopyText(signs, size, window->GetKeyName(108).GetText());
         break;
     case 152:
-        CopyText(signs, size, window->m_keyNames[112].GetText());
+        CopyText(signs, size, window->GetKeyName(112).GetText());
         break;
     case 153:
-        CopyText(signs, size, window->m_keyNames[109].GetText());
+        CopyText(signs, size, window->GetKeyName(109).GetText());
         break;
     case 154:
-        CopyText(signs, size, window->m_keyNames[110].GetText());
+        CopyText(signs, size, window->GetKeyName(110).GetText());
         break;
     default:
         FormatNumber(numberText, button);
@@ -1452,7 +1452,7 @@ void ControllerProfile::ApplyLook(ControlsManager* controls)
                 HUDWindow* window = player->GetWindow().Get();
                 if (window)
                 {
-                    HUDBinding* wheel = window->GetWheel();
+                    HUDBinding* wheel = (HUDBinding*)window->GetBindingWheel();
                     float radius = wheel->GetRadius();
                     Vec2 middle = wheel->GetScreenPosition();
                     Vec3 offset = Vec3(m_cursor.x, m_cursor.y, 0.0f) - Vec3(middle.x, middle.y, 0.0f);
@@ -1712,7 +1712,7 @@ void ControllerProfile::Update(ControlsManager* controls, bool isEnabled, PixelS
             HUDWindow* window = player->GetWindow().LookUp();
             if (window)
             {
-                HUDBinding* wheel = window->GetWheel();
+                HUDBinding* wheel = (HUDBinding*)window->GetBindingWheel();
                 Vec2 place = wheel->GetScreenPosition();
                 Vec3 position;
                 position.x = place.x;

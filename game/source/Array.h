@@ -3,6 +3,9 @@
 
 #include "GameMemory.h"
 
+// Has a form of its own for Vec2, which it copies number by number.
+template<class T> inline void CopyEntry(T& to, const T& from) { to = from; }
+
 template <class T>
 class Array
 {
@@ -66,6 +69,34 @@ public:
                     T* from = &m_data[i];
                     T* to = &data[i];
                     *to = *from;
+                }
+                delete[] m_data;
+            }
+            m_data = data;
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+        m_size = size;
+    }
+
+    // The same with CopyEntry, for lists of Vec2.
+    __forceinline void ResizeByCopy(int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            T* data = new (g_gameHeapReference) T[size];
+            if (m_data)
+            {
+                int i = size < m_size ? size : m_size;
+                while (i)
+                {
+                    --i;
+                    CopyEntry(data[i], m_data[i]);
                 }
                 delete[] m_data;
             }

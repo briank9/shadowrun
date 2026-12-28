@@ -56,4 +56,14 @@ struct __declspec(align(16)) Vec4
         static const Vec4 one(g_one, g_one, g_one, g_one);             // 0x01279b20
         return one;
     }
+    static const Vec4& Red()
+    {
+        static const Vec4 red(1.0f, 0.0f, 0.0f, 1.0f);                 // 0x019420d0
+        return red;
+    }
+    static const Vec4& Blue()
+    {
+        static const Vec4 blue(0.0f, 0.0f, 1.0f, 1.0f);                // 0x0195a150
+        return blue;
+    }
 };

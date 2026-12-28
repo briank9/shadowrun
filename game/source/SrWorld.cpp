@@ -5,6 +5,7 @@
 #include "SrWorld.h"
 #include "AI.h"
 #include "GameAssert.h"
+#include "HudRenderer.h"
 #include "CollisionFilter.h"
 #include "ComponentPlacement.h"
 #include "ElementalCamera.h"
@@ -47,12 +48,6 @@ Adept::Entity* SpawnCharacter(const ResourceId& model, const Vec3& position, con
                               bool isStarted, const ResourceId& unknown1, Elemental::Element* element, const SharedWString& name,
                               const SharedWString& aiName, bool unknown2);               // 0x0077b070
 }
-class HudRenderer
-{
-public:
-    void DrawWindows();                                                // 0x006f8b80
-};
-extern HudRenderer* g_hudRenderer;                                     // 0x01942c18
 extern sr::srLightManager* g_srLightManager;                           // 0x01942c1c
 
 // Something that Elemental gets when the class is made; what it is, is not known.
@@ -332,7 +327,7 @@ void srWorld::Vf5A()
             }
         }
     }
-    g_hudRenderer->DrawWindows();
+    sr::g_hudRenderer->DrawWindows();
 }
 
 // Forgets the emitters; another thread may use the list, so it takes the lock.
