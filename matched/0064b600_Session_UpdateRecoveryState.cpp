@@ -1,422 +1,614 @@
-// STATUS: 98.9% only stack slots differ: fast/total (later step/rate) sit 8 bytes below the shared 8-byte conversion temp, orig above it; plus one `mov eax,esi` in the reserve ternary; VOL_, J_ and the volatile iterator read are stand-ins
+// STATUS: MATCH
 // DOES: [Network] Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly,
 // grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients.
 // NAME: DyconetConnection::UpdateRecoveryState (guess)
-template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// FILLER: a compiled-out log line that only takes the first guard bit of the function's statics
+// The classes are those of game/source (DyconetConnection.h, DyconetClient.h, MessagePipe.h, NetMap.h, NetTime.h, NetLog.h), cut down.
 // Real size 5021 bytes through the return at 0064c99c. The function table lists 4994.
-struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
-CS* __cdecl GetCS(void);                         // 0x633280
+namespace Netlib
+{
+void MemorySet(void* block, unsigned char value, unsigned size);       // 0x00636b80
 
-struct LogCfg { char pad_0[0x20c]; int level; };
-struct LogObj {
-    int pad_0;
-    LogCfg* cfg;                                 // +4
-    int level;                                   // +8
-    void Assign(int, const char*);               // 0x633920
-    LogObj(int a, const char* n) { Assign(a, n); }
+struct LogCategory { char m_pad[0x20c]; int m_level; int GetLevel() const { return m_level; } };
+class LogSource
+{
+public:
+    LogSource(int level, const char* category);                        // 0x00633920
+    bool IsOn() const { return m_level >= m_category->GetLevel(); }
+
+    int          m_unknown00;
+    LogCategory* m_category;
+    int          m_level;
 };
-void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
-#define ENSURE_LOG(var, g, lvl, name) \
-    if (var == 0) { \
-        GetCS()->Enter(); \
-        var = g; \
-        if (var == 0) { \
-            static LogObj s(lvl, name); \
-            var = &s; \
-            g = var; \
-        } \
-        GetCS()->Leave(); \
+void Log(LogSource* source, const char* format, ...);                  // 0x006337a0
+class Logger
+{
+public:
+    void Lock();                                                       // 0x006332a0
+    void Unlock();                                                     // 0x006332b0
+    static Logger* Get();                                              // 0x00633280
+};
+// The pointer is volatile: another thread can set it first, so it is read again under the lock.
+#define NETLIB_LOG(level, category, arguments)                         \
+    {                                                                  \
+        static Netlib::LogSource* volatile s_source;                   \
+        Netlib::LogSource* source = s_source;                          \
+        if (!source)                                                   \
+        {                                                              \
+            Netlib::Logger::Get()->Lock();                             \
+            source = s_source;                                         \
+            if (!source)                                               \
+            {                                                          \
+                static Netlib::LogSource s_theSource(level, category); \
+                source = &s_theSource;                                 \
+                s_source = source;                                     \
+            }                                                          \
+            Netlib::Logger::Get()->Unlock();                           \
+        }                                                              \
+        if (source->IsOn())                                            \
+            Netlib::Log arguments;                                     \
     }
 
-static LogObj *g_mark, *g_bad, *g_recover, *g_goodRapid, *g_rapid;
-static LogObj *g_limit, *g_goodSlow, *g_slow, *g_backoff;
+template <class T, class Storage, int kNumBits> class bintOf
+{
+public:
+    static Storage GetUnset() { return (Storage)1 << (sizeof(Storage) * 8 - 1); }
+    bintOf& operator=(const bintOf& other) { m_value = other.m_value; return *this; }
+    T GetValue() const { return (T)m_value; }
+    bool IsUnset() const { return m_value == GetUnset(); }
 
-unsigned PacketSize();                                 // 0x6632f0
-unsigned DefaultPacketSize();                          // 0x663970
-void w_memset(void*, int, unsigned);
+    Storage m_value;
+};
+typedef bintOf<unsigned __int64, unsigned __int64, 32> PacketTime;
+class NetDuration
+{
+public:
+    NetDuration() {}
+    unsigned long GetMilliseconds() const { return (unsigned long)m_value; }
+
+    unsigned __int64 m_value;
+};
+class NetTime : public bintOf<unsigned __int64, unsigned __int64, 63>
+{
+public:
+    NetTime& operator=(const NetTime& other) { m_value = other.m_value; return *this; }
+    bool IsUnset() const;                                              // 0x0042a820
+};
+inline NetDuration operator-(const NetTime& a, const NetTime& b)
+{
+    NetDuration d;
+    d.m_value = (a.m_value - b.m_value) & 0xffffffff;
+    return d;
+}
+
 inline const unsigned& Min(const unsigned& a, const unsigned& b) { return a < b ? a : b; }
-inline const unsigned& MinR(const unsigned& a, const unsigned& b) { return b < a ? b : a; }
 inline const unsigned& Max(const unsigned& a, const unsigned& b) { return a > b ? a : b; }
 
-struct State {
-    int value;
-    State(int n) : value(n) {}
-    State(const State& other) : value(other.value) {}
+class Moniker
+{
+public:
+    virtual void BuildText();
+    const char* GetText();                                             // 0x004d3430
+
+    char m_text[64];                                                   // +0x04
 };
-struct Stamp {
-    union { unsigned __int64 value; struct { unsigned lo, hi; }; };
-    bool IsDefault();
-    Stamp() {}
-    
-    
-    Stamp Since(const Stamp& t) const { Stamp d; d.value = (value - t.value) & 0xffffffff; return d; }
-    unsigned Elapsed(const Stamp& t) const { return Since(t).lo; }
-};
-struct Conduit {
-    char pad0[0x44];
-    int strikes;
-    int Strikes() const { return strikes; }
-    bool bad;
-    char pad49[0x170 - 0x49];
-    int state;
-    char pad174[0x1dc - 0x174];
-    int flags, mode;
-    char pad1e4[0x378 - 0x1e4];
-    unsigned throughput;
-    char pad37c[0x518 - 0x37c];
-    unsigned bandwidth;
-    char pad51c[0x538 - 0x51c];
-    unsigned desired;
-    const char* Name();                                // 0x4d3430
-    void InitBufferSizes();                            // 0x66bf70
-    void InitDefaultBounds(unsigned, bool);             // 0x66bfc0
-    void AdjustWindowSize(unsigned, unsigned);          // 0x66c030
-};
-struct Transport { char pad0[0x8078]; Conduit* channel; };
-struct ClientIndex {
-    char pad0[0x44];
-    int value;
-};
-struct Client {
-    char pad0[0xdc];
-    int index;
-    char padE0[0x1b0 - 0xe0];
-    bool local, authority;
-    char pad1b2[0x1e0 - 0x1b2];
-    unsigned target, targetHigh;
-    char pad1e8[0x204 - 0x1e8];
-    ClientIndex slots[32];
-    Conduit* conduit;
-    Transport* transport;
-};
-struct Node { char pad0[0xb8]; Client* client; Node* next; int padC0; };
-struct ClientList {
-    char pad0[0x18c];
-    Node* first;
-    int pad190;
-    Node end;
-    unsigned count;
-    bool Contains(const ClientIndex*);
-    Client* Find(const ClientIndex*);
-};
-struct Manager { int pad0[2]; ClientList* clients; };
-namespace Netlib {
-struct DyconetInterface {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual bool CanRecover();
-};
-struct DyconetConnection : DyconetInterface {
-    char pad4[0x6f8 - 4];
-    const char* name;
-    const char* Name() const { return name; }
-    char pad6fc[0x710 - 0x6fc];
-    Stamp now;
-    char pad718[0xaf8 - 0x718];
-    bool local;
-    char padAf9[0xca8 - 0xaf9];
-    Client* authority;
-    char padCac[0xe28 - 0xcac];
-    Manager* manager;
-    char padE2c[0xe7c - 0xe2c];
-    int enabled;
-    int mode;
-    int flags;
-    char padE88[0xe98 - 0xe88];
-    unsigned target, recoveryCount, current, knownBad, knownGood;
-    bool good;
-    Stamp goodSince;
-    bool congested;
-    int padEbc;
-    Stamp congestedSince, lastReduction;
-    char padEd0[0xef0 - 0xed0];
-    bool adaptive;
-    void SetRecoveryState(State, State);                // 0x642190
-    void Session_UpdateRecoveryState();
+class DyconetConnectionIndex : public Moniker, public bintOf<unsigned long, unsigned long, 5> {};
+
+template<class Key, class Value> class Map
+{
+public:
+    struct Element
+    {
+        Key      m_key;
+        Value    m_value;
+        Element* m_next;
+        Element* m_previous;
+    };
+    class Iterator
+    {
+    public:
+        Iterator(Element* element) : m_element(element) {}
+        Value& GetValue() const { return m_element->m_value; }
+        bool operator!=(const Iterator& other) const { return m_element != other.m_element; }
+        void MoveNext() { m_element = m_element->m_next; }
+
+        Element* m_element;
+    };
+    unsigned GetSize() const { return m_size; }
+    Iterator Begin() { return Iterator(m_first.m_next); }
+    Iterator End() { return Iterator(&m_last); }
+
+    Element m_first;
+    Element m_last;
+    int     m_size;
 };
 
-// FUNCTION: 0064b600
-void DyconetConnection::Session_UpdateRecoveryState()
+unsigned GetMaxPacketSize();                                           // 0x006632f0
+unsigned GetDefaultPacketSize();                                       // 0x00663970
+
+class Conduit : public Moniker
 {
-    bool adaptiveEnabled = adaptive;
-    if (!adaptiveEnabled) {
-        // The first live log uses guard bit 2. A compiled-out log reserves bit 1.
-        static const bool trace = false;
-        if (trace) { static LogObj event(0, "dyconet:bandwidth"); }
-        if (enabled && CanRecover()) {
-            if (mode != 4 && !local && mode != 6)
-                SetRecoveryState(6, 4);
-        } else if (mode != 5) {
-            SetRecoveryState(5, 4);
-        }
+public:
+    enum { kConnected = 2 };
+    enum { kUncontrolled = 0, kSlow = 1, kBandwidthFixed = 4 };
+
+    int IsConnected() const { return m_state == kConnected; }
+    void SetUnknown01DC(int value) { m_unknown01DC = value; }
+    unsigned GetBandwidth() const { return m_bandwidth; }
+    unsigned GetTargetBandwidth() const { return m_targetBandwidth; }
+    static unsigned GetMaxBandwidth() { return GetMaxPacketSize() * 240; }
+    static unsigned GetMinBandwidth() { return GetDefaultPacketSize() * 16; }
+    unsigned GetThroughput() const { return m_throughput; }
+    int GetNumStrikes() const { return m_numStrikes; }
+    void AddStrike() { ++m_numStrikes; }
+    void RemoveStrikes(int number)
+    {
+        m_numStrikes -= number;
+        if (m_numStrikes < 0)
+            m_numStrikes = 0;
     }
-    Node* it;
-    ClientList* clients = manager->clients;
-    if (mode == 5) {
-        for (it = clients->first; it != &clients->end; it = it->next) {
-            Client* client = it->client;
-            if (client->local) continue;
-            Conduit* channel = client->transport->channel;
-            channel->flags = flags;
-            if (channel->mode != 0)
-                channel->InitBufferSizes();
+    void SetBad() { m_isBad = true; }
+    bool IsBad() const { return m_isBad; }
+    void StopBandwidthControl();                                       // 0x0066bf70
+    void StartBandwidthControl(unsigned bandwidth, bool unknown);      // 0x0066bfc0
+    void SetTargetBandwidth(unsigned bandwidth, unsigned step);        // 0x0066c030
+
+    int      m_numStrikes;                                             // +0x044
+    bool     m_isBad;                                                  // +0x048
+    char     m_pad04C[0x170 - 0x4c];
+    int      m_state;                                                  // +0x170
+    char     m_pad174[0x1dc - 0x174];
+    int      m_unknown01DC;                                            // +0x1dc
+    int      m_bandwidthState;                                         // +0x1e0
+    char     m_pad1E4[0x378 - 0x1e4];
+    unsigned m_throughput;                                             // +0x378
+    char     m_pad37C[0x518 - 0x37c];
+    unsigned m_bandwidth;                                              // +0x518
+    char     m_pad51C[0x538 - 0x51c];
+    unsigned m_targetBandwidth;                                        // +0x538
+};
+class MessagePipe
+{
+public:
+    Conduit* GetConduit() const { return m_conduit; }
+
+    char     m_pad0000[0x8078];
+    Conduit* m_conduit;                                                // +0x8078
+};
+class DyconetClient
+{
+public:
+    bool IsLocal() const { return m_isLocal; }
+    bool IsConnected() const { return m_conduit->IsConnected() != 0; }
+    MessagePipe* GetPipe() const { return m_pipe; }
+    Conduit* GetConduit() const { return m_conduit; }
+    const DyconetConnectionIndex* GetVoiceDestinations() const { return m_voiceDestinations; }
+
+    char                   m_pad000[0x98];
+    DyconetConnectionIndex m_index;                                    // +0x098
+    char                   m_pad0E0[0x1b0 - 0xe0];
+    bool                   m_isLocal;                                  // +0x1b0
+    bool                   m_isAuthority;                              // +0x1b1
+    char                   m_pad1B2[0x1e0 - 0x1b2];
+    PacketTime             m_bandwidth;                                // +0x1e0
+    char                   m_pad1E8[0x204 - 0x1e8];
+    DyconetConnectionIndex m_voiceDestinations[32];                    // +0x204
+    Conduit*               m_conduit;                                  // +0xb04
+    MessagePipe*           m_pipe;                                     // +0xb08
+};
+struct NetworkTrunkPortAddress { char m_pad[0xb8]; };
+class DyconetHiveState
+{
+public:
+    typedef Map<NetworkTrunkPortAddress, DyconetClient*> ClientMap;
+    ClientMap& GetClients() { return m_clients; }
+    bool HasClient(const DyconetConnectionIndex& index) const;         // 0x0065a700
+    DyconetClient* FindClient(const DyconetConnectionIndex& index) const; // 0x0065a760
+
+    char      m_pad000[0xd0];
+    ClientMap m_clients;                                               // +0x0d0
+};
+class DyconetHive
+{
+public:
+    DyconetHiveState* GetState() const { return m_state; }
+
+    int               m_unknown00[2];
+    DyconetHiveState* m_state;                                         // +0x08
+};
+
+struct RecoveryState
+{
+    enum Value { kRecovery, kRapidGrowth, kSlowAdjustment, kTargetReached, kFixed, kStopped, kOnlyToAuthority, kNone = 7 };
+    RecoveryState(Value value) : m_value(value) {}
+    bool operator!=(const RecoveryState& other) const { return m_value != other.m_value; }
+    bool operator==(const RecoveryState& other) const { return m_value == other.m_value; }
+
+    Value m_value;
+};
+struct RecoveryReason
+{
+    enum Value { kRecovered, kTargetReached, kBandwidthExceeded, kRapidGrowthLimitReached, kNewTargetSet, kNone };
+    RecoveryReason(Value value) : m_value(value) {}
+
+    Value m_value;
+};
+struct String { const char* GetText() const { return m_text; } int m_unknown00; const char* m_text; };
+
+class DyconetConnection
+{
+public:
+    enum { kMaxClients = 32 };
+
+    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
+    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
+    virtual bool CanRecover();
+
+    const char* GetName() const { return m_name.GetText(); }
+    bool IsTestingBandwidth() const { return m_isTestingBandwidth; }
+    void SetRecoveryState(RecoveryState state, RecoveryReason reason); // 0x00642190
+    void UpdateRecoveryState();
+
+    char           m_pad008[0x6f4 - 8];
+    String         m_name;                                             // +0x6f4
+    char           m_pad6FC[0x710 - 0x6fc];
+    NetTime        m_now;                                              // +0x710
+    char           m_pad718[0xaf8 - 0x718];
+    bool           m_isAuthority;                                      // +0xaf8
+    char           m_padAF9[0xca8 - 0xaf9];
+    DyconetClient* m_authority;                                        // +0xca8
+    char           m_padCAC[0xe28 - 0xcac];
+    DyconetHive*   m_hive;                                             // +0xe28
+    char           m_padE2C[0xe7c - 0xe2c];
+    int            m_bandwidthMode;                                    // +0xe7c
+    RecoveryState  m_recoveryState;                                    // +0xe80
+    int            m_unknownE84;                                       // +0xe84
+    char           m_padE88[0xe98 - 0xe88];
+    unsigned       m_targetBandwidth;                                  // +0xe98
+    unsigned       m_numRecoveries;                                    // +0xe9c
+    unsigned       m_currentBandwidth;                                 // +0xea0
+    unsigned       m_knownBad;                                         // +0xea4
+    unsigned       m_knownGood;                                        // +0xea8
+    bool           m_isGood;                                           // +0xeac
+    NetTime        m_goodTime;                                         // +0xeb0
+    bool           m_isCongested;                                      // +0xeb8
+    NetTime        m_congestedTime;                                    // +0xec0
+    NetTime        m_lastReduction;                                    // +0xec8
+    NetTime        m_updateTime;                                       // +0xed0
+    char           m_padED8[0xef0 - 0xed8];
+    bool           m_isTestingBandwidth;                               // +0xef0
+};
+
+// FUNCTION: 0064b600 ?UpdateRecoveryState@DyconetConnection@Netlib@@QAEXXZ
+void DyconetConnection::UpdateRecoveryState()
+{
+    if (!IsTestingBandwidth())
+    {
+        if (false) // FILLER: a log line that is compiled out takes the first guard bit, the exe starts with the second
+            NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s", GetName()))
+        if (m_bandwidthMode && CanRecover())
+        {
+            if (m_recoveryState != RecoveryState::kFixed && !m_isAuthority && m_recoveryState != RecoveryState::kOnlyToAuthority)
+                SetRecoveryState(RecoveryState::kOnlyToAuthority, RecoveryReason::kNewTargetSet);
+        }
+        else if (m_recoveryState != RecoveryState::kStopped)
+            SetRecoveryState(RecoveryState::kStopped, RecoveryReason::kNewTargetSet);
+    }
+    DyconetHiveState::ClientMap& clients = m_hive->GetState()->GetClients();
+    if (m_recoveryState == RecoveryState::kStopped)
+    {
+        for (DyconetHiveState::ClientMap::Iterator element = clients.Begin(); element != clients.End(); element.MoveNext())
+        {
+            if (!element.GetValue()->IsLocal())
+            {
+                Conduit* conduit = element.GetValue()->GetPipe()->GetConduit();
+                conduit->SetUnknown01DC(m_unknownE84);
+                if (conduit->m_bandwidthState != 0)
+                    conduit->StopBandwidthControl();
+            }
         }
         return;
     }
-    if (mode == 4) {
-        unsigned rate = target;
-        if (clients->count > 1) rate /= clients->count - 1;
-        if (rate > PacketSize() * 240) rate = PacketSize() * 240;
-        for (it = clients->first; it != &clients->end; it = it->next) {
-            Client* client = it->client;
-            if (client->local) continue;
-            Conduit* channel = client->transport->channel;
-            channel->flags = flags;
-            if (channel->mode != 4 || channel->bandwidth != rate)
-                channel->InitDefaultBounds(rate, true);
+    if (m_recoveryState == RecoveryState::kFixed)
+    {
+        unsigned bandwidth = m_targetBandwidth;
+        if (clients.GetSize() > 1)
+            bandwidth /= clients.GetSize() - 1;
+        if (bandwidth > Conduit::GetMaxBandwidth())
+            bandwidth = Conduit::GetMaxBandwidth();
+        for (DyconetHiveState::ClientMap::Iterator element = clients.Begin(); element != clients.End(); element.MoveNext())
+        {
+            if (!element.GetValue()->IsLocal())
+            {
+                Conduit* conduit = element.GetValue()->GetPipe()->GetConduit();
+                conduit->SetUnknown01DC(m_unknownE84);
+                if (conduit->m_bandwidthState != Conduit::kBandwidthFixed || conduit->GetBandwidth() != bandwidth)
+                    conduit->StartBandwidthControl(bandwidth, true);
+            }
         }
         return;
     }
-    if (mode == 6) {
+    if (m_recoveryState == RecoveryState::kOnlyToAuthority)
+    {
         unsigned source = 64000;
-        if (*(unsigned __int64*)&authority->target != 0x8000000000000000ull)
-            source = authority->target;
-        unsigned rate = unsigned(float(source) * 0.85);
-        if (clients->count > 1) rate /= clients->count - 1;
-        if (rate > PacketSize() * 240) rate = PacketSize() * 240;
-        for (it = clients->first; it != &clients->end; it = it->next) {
-            Client* client = it->client;
-            if (client->local) continue;
-            Conduit* channel = client->transport->channel;
-            channel->flags = flags;
-            if (client->authority) {
-                if (channel->mode != 4 || channel->bandwidth != rate)
-                    channel->InitDefaultBounds(rate, false);
-            } else if (channel->mode != 0) {
-                channel->InitBufferSizes();
+        if (m_authority->m_bandwidth.m_value != 0x8000000000000000ull)
+            source = (unsigned)m_authority->m_bandwidth.m_value;
+        unsigned bandwidth = unsigned(float(source) * 0.85f);
+        if (clients.GetSize() > 1)
+            bandwidth /= clients.GetSize() - 1;
+        if (bandwidth > Conduit::GetMaxBandwidth())
+            bandwidth = Conduit::GetMaxBandwidth();
+        for (DyconetHiveState::ClientMap::Iterator element = clients.Begin(); element != clients.End(); element.MoveNext())
+        {
+            DyconetClient* client = element.GetValue();
+            if (!client->IsLocal())
+            {
+                Conduit* conduit = client->GetPipe()->GetConduit();
+                conduit->SetUnknown01DC(m_unknownE84);
+                if (client->m_isAuthority)
+                {
+                    if (conduit->m_bandwidthState != Conduit::kBandwidthFixed || conduit->GetBandwidth() != bandwidth)
+                        conduit->StartBandwidthControl(bandwidth, false);
+                }
+                else if (conduit->m_bandwidthState != 0)
+                    conduit->StopBandwidthControl();
             }
         }
         return;
     }
 
-    // Measure the remote connections before updating the bandwidth state.
-    bool healthy = true;
-    bool overloaded = false;
+    bool isGood = true;
+    bool isCongested = false;
     unsigned total = 0;
-    float threshold = mode == 1 ? 0.8f : 0.95f;
+    float threshold = m_recoveryState == RecoveryState::kRapidGrowth ? 0.8f : 0.95f;
     unsigned count = 0, slow = 0, fast = 0, bad = 0;
-
-    for (it = clients->first; it != &clients->end; it = it->next) {
-        Client* client = it->client;
-        if (client->local) continue;
-        Conduit* channel = client->transport->channel;
-        if (channel->state != 2) continue;
-        if (channel->mode != 0) {
-            if (channel->bad) {
-                total += channel->desired;
+    DyconetHiveState::ClientMap::Iterator element = clients.Begin();
+    for (; element != clients.End(); element.MoveNext())
+    {
+        if (element.GetValue()->IsLocal())
+            continue;
+        Conduit* conduit = element.GetValue()->GetPipe()->GetConduit();
+        if (!conduit->IsConnected())
+            continue;
+        if (conduit->m_bandwidthState != 0)
+        {
+            if (conduit->IsBad())
+            {
+                total += conduit->GetTargetBandwidth();
                 ++bad;
-            } else {
-                total += channel->throughput;
-                if (channel->bandwidth >= channel->desired * 0.95f)
+            }
+            else
+            {
+                total += conduit->GetThroughput();
+                if (conduit->GetBandwidth() >= conduit->GetTargetBandwidth() * 0.95f)
                     ++fast;
-                if (channel->bandwidth < channel->desired) healthy = false;
-                if (channel->mode == 1) ++slow;
+                if (conduit->GetBandwidth() < conduit->GetTargetBandwidth())
+                    isGood = false;
+                if (conduit->m_bandwidthState == Conduit::kSlow)
+                    ++slow;
             }
         }
         ++count;
     }
-    if (total < current * threshold) healthy = false;
-    if (slow > count / 2) {
-        overloaded = true;
-        healthy = false;
+    if (total < m_currentBandwidth * threshold)
+        isGood = false;
+    if (slow > count / 2)
+    {
+        isCongested = true;
+        isGood = false;
     }
-    if (good != healthy) {
-Stamp& t = goodSince;
-good = healthy;
-t = now;
+    if (m_isGood != isGood)
+    {
+        m_isGood = isGood;
+        m_goodTime = m_now;
     }
-    if (congested != overloaded) {
-Stamp& t = congestedSince;
-congested = overloaded;
-t = now;
+    if (m_isCongested != isCongested)
+    {
+        m_isCongested = isCongested;
+        m_congestedTime = m_now;
     }
-    if (fast > count / 2 && (mode == 3 || mode == 2 || mode == 1 || mode == 0)) {
-        for (it = clients->first; it != &clients->end; it = it->next) {
-            Client* client = ((Node* volatile&)it)->client;
-            if (client->local) continue;
-            Conduit* c = client->conduit;
-            if (c->state != 2 || c->bad || c->mode == 0) continue;
-            unsigned actual = c->bandwidth;
-            unsigned expected = c->desired;
-            if (float(actual) < float(expected) * 0.8 || c->mode == 1) {
-                LogObj* p = g_mark;
-                ++c->strikes;
-                ENSURE_LOG(p, g_mark, 1, "conduit:status")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: marking bad connection : %d", c->Name(), c->Strikes());
-                if (c->strikes >= 60) {
-                    LogObj* q = g_bad;
-                    ENSURE_LOG(q, g_bad, 2, "conduit:status")
-                    int lv = q->cfg->level;
-                    if (q->level >= lv)
-                        Log_FormatMessage(q, "%s: conduit Set to bad connection", c->Name());
-                    ++bad;
-                    c->bad = true;
+    if (fast > count / 2 && (m_recoveryState == RecoveryState::kTargetReached || m_recoveryState == RecoveryState::kSlowAdjustment
+        || m_recoveryState == RecoveryState::kRapidGrowth || m_recoveryState == RecoveryState::kRecovery))
+    {
+        for (element = clients.Begin(); element != clients.End(); element.MoveNext())
+        {
+            if (!element.GetValue()->IsLocal())
+            {
+                Conduit* conduit = element.GetValue()->GetConduit();
+                if (conduit->IsConnected() && !conduit->IsBad() && conduit->m_bandwidthState != 0)
+                {
+                    if (float(conduit->GetBandwidth()) < float(conduit->GetTargetBandwidth()) * 0.8f || conduit->m_bandwidthState == Conduit::kSlow)
+                    {
+                        conduit->AddStrike();
+                        NETLIB_LOG(1, "conduit:status", (source, "%s: marking bad connection : %d", conduit->GetText(), conduit->GetNumStrikes()))
+                        if (conduit->GetNumStrikes() >= 60)
+                        {
+                            NETLIB_LOG(2, "conduit:status", (source, "%s: conduit Set to bad connection", conduit->GetText()))
+                            ++bad;
+                            conduit->SetBad();
+                        }
+                    }
+                    else if (conduit->GetNumStrikes() > 0)
+                    {
+                        conduit->RemoveStrikes(10);
+                        NETLIB_LOG(1, "conduit:status", (source, "%s: conduit recovering bad connection : %d", conduit->GetText(), conduit->GetNumStrikes()))
+                    }
                 }
-            } else if (c->strikes > 0) {
-                c->strikes -= 10;
-                if (c->strikes < 0) c->strikes = 0;
-                LogObj* p = g_recover;
-                ENSURE_LOG(p, g_recover, 1, "conduit:status")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: conduit recovering bad connection : %d", c->Name(), c->Strikes());
             }
         }
     }
     unsigned regular = count - bad;
-    if (mode == 3 && congested) SetRecoveryState(0, 2);
-    if (mode == 1) {
-        if (congested) SetRecoveryState(0, 2);
-        if (good && now.Elapsed(goodSince) >= 3000) {
-            if (knownGood < total) {
-                LogObj* p = g_goodRapid;
-                knownGood = total;
-                ENSURE_LOG(p, g_goodRapid, 0, "dyconet:bandwidth")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: new known good throughput %dkbps", Name(), knownGood / 1000);
+    if (m_recoveryState == RecoveryState::kTargetReached && m_isCongested)
+        SetRecoveryState(RecoveryState::kRecovery, RecoveryReason::kBandwidthExceeded);
+    if (m_recoveryState == RecoveryState::kRapidGrowth)
+    {
+        if (m_isCongested)
+            SetRecoveryState(RecoveryState::kRecovery, RecoveryReason::kBandwidthExceeded);
+        if (m_isGood && (m_now - m_goodTime).GetMilliseconds() >= 3000)
+        {
+            if (m_knownGood < total)
+            {
+                m_knownGood = total;
+                NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: new known good throughput %dkbps", GetName(), m_knownGood / 1000))
             }
-            unsigned limit = target;
-            if (adaptive && knownBad > 0) {
-                unsigned cap = unsigned(float(knownBad) * 0.8);
-                if (limit > cap) limit = cap;
+            unsigned limit = m_targetBandwidth;
+            if (IsTestingBandwidth() && m_knownBad > 0)
+            {
+                unsigned cap = unsigned(float(m_knownBad) * 0.8f);
+                if (limit > cap)
+                    limit = cap;
             }
-            if (current >= limit) {
-                if (current >= target) SetRecoveryState(2, 3);
-            } else {
-                unsigned step = unsigned(float(target) * 0.2);
-Stamp& t = goodSince; unsigned next = current + step;
-t.lo = now.lo; next = next > limit ? limit : next; t.hi = now.hi;
-                if (next != current) {
-                    LogObj* p = J_(g_rapid);
-                    current = next;
-                    ENSURE_LOG(p, g_rapid, 0, "dyconet:bandwidth")
-                    int lv = p->cfg->level;
-                    if (p->level >= lv)
-                        Log_FormatMessage(p, "%s: rapid growth - new current bandwidth %fkbps (grow step = %d, growth limt=%d)",
-                                          Name(), float(current) / 1000.0, step, limit);
+            if (m_currentBandwidth >= limit)
+            {
+                if (m_currentBandwidth >= m_targetBandwidth)
+                    SetRecoveryState(RecoveryState::kSlowAdjustment, RecoveryReason::kRapidGrowthLimitReached);
+            }
+            else
+            {
+                unsigned step = unsigned(float(m_targetBandwidth) * 0.2f);
+                unsigned next = m_currentBandwidth + step;
+                if (next > limit)
+                    next = limit;
+                m_goodTime = m_now;
+                if (next != m_currentBandwidth)
+                {
+                    m_currentBandwidth = next;
+                    NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: rapid growth - new current bandwidth %fkbps (grow step = %d, growth limt=%d)",
+                        GetName(), float(m_currentBandwidth) / 1000.0, step, limit))
                 }
             }
         }
     }
-    if (mode == 2) {
-        if (congested) {
-            if (knownBad == 0 || knownBad > current) {
-                LogObj* p = g_limit;
-                knownBad = current;
-                ENSURE_LOG(p, g_limit, 0, "dyconet:bandwidth")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: new known bad throughput %dkbps", Name(), knownBad / 1000);
+    if (m_recoveryState == RecoveryState::kSlowAdjustment)
+    {
+        if (m_isCongested)
+        {
+            if (m_knownBad == 0 || m_knownBad > m_currentBandwidth)
+            {
+                m_knownBad = m_currentBandwidth;
+                NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: new known bad throughput %dkbps", GetName(), m_knownBad / 1000))
             }
-            SetRecoveryState(0, 2);
-        } else if (good && now.Elapsed(goodSince) >= 5000) {
-            if (knownGood < total) {
-                LogObj* p = g_goodSlow;
-                knownGood = total;
-                ENSURE_LOG(p, g_goodSlow, 0, "dyconet:bandwidth")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: new known good throughput %dkbps", Name(), knownGood / 1000);
+            SetRecoveryState(RecoveryState::kRecovery, RecoveryReason::kBandwidthExceeded);
+        }
+        else if (m_isGood && (m_now - m_goodTime).GetMilliseconds() >= 5000)
+        {
+            if (m_knownGood < total)
+            {
+                m_knownGood = total;
+                NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: new known good throughput %dkbps", GetName(), m_knownGood / 1000))
             }
-            unsigned limit = target;
-            if (adaptive && knownBad > 0) {
-                unsigned cap = unsigned(float(knownBad) * 0.85);
-                if (limit > cap) limit = cap;
+            unsigned limit = m_targetBandwidth;
+            if (IsTestingBandwidth() && m_knownBad > 0)
+            {
+                unsigned cap = unsigned(float(m_knownBad) * 0.85f);
+                if (limit > cap)
+                    limit = cap;
             }
-            unsigned maxRate = PacketSize() * 240 * regular + bad * 50000;
-            if (limit > maxRate) limit = maxRate;
-            if (current >= target) {
-                SetRecoveryState(3, 1);
-            } else if (current < limit) {
-Stamp& t = goodSince;
-                unsigned next = unsigned(float(current) * 1.05);
-                
-t = now;                if (next > limit) next = limit;
-                if (next != current) {
-                    LogObj* p = g_slow;
-                    current = next;
-                    ENSURE_LOG(p, g_slow, 0, "dyconet:bandwidth")
-                    int lv = p->cfg->level;
-                    if (p->level >= lv)
-                        Log_FormatMessage(p, "%s: slow adjustement - new current bandwidth %fkbps (growth limit = %d)",
-                                          Name(), float(current) / 1000.0, limit);
+            unsigned maxBandwidth = Conduit::GetMaxBandwidth() * regular + bad * 50000;
+            if (limit > maxBandwidth)
+                limit = maxBandwidth;
+            if (m_currentBandwidth >= m_targetBandwidth)
+                SetRecoveryState(RecoveryState::kTargetReached, RecoveryReason::kTargetReached);
+            else if (m_currentBandwidth < limit)
+            {
+                unsigned next = unsigned(float(m_currentBandwidth) * 1.05f);
+                m_goodTime = m_now;
+                if (next > limit)
+                    next = limit;
+                if (next != m_currentBandwidth)
+                {
+                    m_currentBandwidth = next;
+                    NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: slow adjustement - new current bandwidth %fkbps (growth limit = %d)",
+                        GetName(), float(m_currentBandwidth) / 1000.0, limit))
                 }
             }
         }
     }
-    if (mode == 0) {
-        if (congested && (lastReduction.IsDefault() || now.Elapsed(lastReduction) >= 5000)) {
-            unsigned next = unsigned(float(current) * 0.9);
-            if (next < 64000) next = 64000;
-            { Stamp& t = lastReduction; t = now; }
-            if (next != current) {
-                LogObj* p = g_backoff;
-                current = next;
-                ENSURE_LOG(p, g_backoff, 0, "dyconet:bandwidth")
-                int lv = p->cfg->level;
-                if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: recovery - new current bandwidth %fkbps", Name(), float(current) / 1000.0);
+    if (m_recoveryState == RecoveryState::kRecovery)
+    {
+        if (m_isCongested && (m_lastReduction.IsUnset() || (m_now - m_lastReduction).GetMilliseconds() >= 5000))
+        {
+            unsigned next = unsigned(float(m_currentBandwidth) * 0.9f);
+            if (next < 64000)
+                next = 64000;
+            m_lastReduction = m_now;
+            if (next != m_currentBandwidth)
+            {
+                m_currentBandwidth = next;
+                NETLIB_LOG(0, "dyconet:bandwidth", (source, "%s: recovery - new current bandwidth %fkbps", GetName(), float(m_currentBandwidth) / 1000.0))
             }
         }
-        if (good && now.Elapsed(goodSince) >= 3000) SetRecoveryState(2, 0);
+        if (m_isGood && (m_now - m_goodTime).GetMilliseconds() >= 3000)
+            SetRecoveryState(RecoveryState::kSlowAdjustment, RecoveryReason::kRecovered);
     }
 
-    // Distribute the updated bandwidth, reserving extra capacity once per selected client.
-    unsigned rate = current;
+    unsigned rate = m_currentBandwidth;
     unsigned step;
-    if (mode == 4) step = unsigned(float(current) * 0.2);
-    else if (mode == 1) step = unsigned(float(target) * 0.2);
-    else step = unsigned(float(target) * 0.05);
+    if (m_recoveryState == RecoveryState::kFixed)
+        step = unsigned(float(m_currentBandwidth) * 0.2f);
+    else if (m_recoveryState == RecoveryState::kRapidGrowth)
+        step = unsigned(float(m_targetBandwidth) * 0.2f);
+    else
+        step = unsigned(float(m_targetBandwidth) * 0.05f);
     unsigned reserve = 0;
     unsigned extra = 0;
-    bool selected[32];
-    w_memset(selected, 0, sizeof(selected));
-    if (count > 0) {
-        if (local) {
+    bool selected[kMaxClients];
+    MemorySet(selected, 0, sizeof(selected));
+    if (count > 0)
+    {
+        if (m_isAuthority)
+        {
             extra = 5500;
-            ClientIndex* slot = authority->slots;
-for (int i = 0; i < 32; ++i, ++slot) { if (slot->value != (int)0x80000000u && manager->clients->Contains(slot)) {
- Client* client = manager->clients->Find(slot);
- if (client && !client->local) { int index = slot->value; if (client->conduit->state == 2 && !selected[index]) { VOL_(selected[index]) = true; reserve += extra; } } } }
+            const DyconetConnectionIndex* destinations = m_authority->GetVoiceDestinations();
+            for (int i = 0; i < kMaxClients; ++i)
+            {
+                if (!destinations[i].IsUnset() && m_hive->GetState()->HasClient(destinations[i]))
+                {
+                    DyconetClient* client = m_hive->GetState()->FindClient(destinations[i]);
+                    if (client && !client->IsLocal())
+                    {
+                        int index = destinations[i].GetValue();
+                        if (client->IsConnected() && !selected[index])
+                        {
+                            selected[index] = true;
+                            reserve += extra;
+                        }
+                    }
+                }
+            }
         }
-        rate = (reserve < current ? current - reserve : 0u) / count;
+        rate = (reserve < m_currentBandwidth ? m_currentBandwidth - reserve : 0) / count;
         step /= count;
     }
-    rate = Min(rate, PacketSize() * 240);
-    rate = Max(rate, DefaultPacketSize() * 16);
+    rate = Min(rate, Conduit::GetMaxBandwidth());
+    rate = Max(rate, Conduit::GetMinBandwidth());
     unsigned limited = rate;
-    if (rate > 50000 && regular != 0) {
+    if (rate > 50000 && regular != 0)
+    {
         limited = 50000;
         rate += unsigned(double(float((rate - limited) * bad)) / float(regular));
     }
-    for (it = clients->first; it != &clients->end; it = it->next) {
-        Client* client = it->client;
-        if (client->local) continue;
-        Conduit* c = client->transport->channel;
-        if (client->conduit->state != 2) continue;
+    for (element = clients.Begin(); element != clients.End(); element.MoveNext())
+    {
+        DyconetClient* client = element.GetValue();
+        if (client->IsLocal())
+            continue;
+        Conduit* conduit = client->GetPipe()->GetConduit();
+        if (!client->IsConnected())
+            continue;
         unsigned bandwidth = rate;
-        if (selected[client->index])
-            bandwidth = MinR(PacketSize() * 240, rate + extra);
-        if (c->bad) {
-            if (c->mode != 4 || c->desired != bandwidth) c->InitDefaultBounds(limited, true);
-        } else {
-            if (c->mode == 4 || c->mode == 0 || c->desired != bandwidth)
-                c->AdjustWindowSize(bandwidth, step);
+        if (selected[client->m_index.GetValue()])
+        {
+            unsigned boosted = rate + extra;
+            bandwidth = Min(boosted, Conduit::GetMaxBandwidth());
         }
+        if (conduit->IsBad())
+        {
+            if (conduit->m_bandwidthState != Conduit::kBandwidthFixed || conduit->GetTargetBandwidth() != bandwidth)
+                conduit->StartBandwidthControl(limited, true);
+        }
+        else if (conduit->m_bandwidthState == Conduit::kBandwidthFixed || conduit->m_bandwidthState == 0 || conduit->GetTargetBandwidth() != bandwidth)
+            conduit->SetTargetBandwidth(bandwidth, step);
     }
 }
 }
