@@ -1,4 +1,4 @@
-// STATUS: 97.2% only the order of the direction and plane loads in the first dot product differs (8 instructions)
+// STATUS: 97.4% const Vec& direction = ray->direction lets cl hoist the invariant loads (y/z products of the first dot now right); left: x product order and prologue store order (origin copy before the direction hoist), 15 wrong rows
 // DOES: [Physics] Traces a moving sphere through a level's binary space tree: at each dividing plane it goes to the side or sides the path touches and calls a visitor for every end region reached; stops at the first hit.
 struct Vec {
     float x, y, z;
@@ -36,7 +36,7 @@ struct Trace {
 // FUNCTION: 004f8da0
 bool Trace::Bsp_RaycastRecurse(Node* node, Visitor* visitor, float lo, float hi)
 {
-    Vec direction = ray->direction;
+    const Vec& direction = ray->direction;
     Vec origin = ray->origin;
     World* world = tree;
     for (;;) {
