@@ -1,4 +1,4 @@
-// STATUS: 98.5% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots and both matrix products right. Left: 27 rows, operand order in the scale and add of the three movement vectors and of the angles
+// STATUS: 98.9% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots, both matrix products and the angles right. Left: 21 rows, operand order in the scale and add of the three movement vectors
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -272,8 +272,8 @@ void FlyGhost::vf00(View* view, double elapsed) {
             delta.yaw = yaw.Read() * 3.1415926292538643 * dt;
             axis = pitch.Read();
             delta.pitch = sensitivity * 100.0 * 0.01745329238474369 * axis * dt;
-            angles.yaw = delta.yaw + angles.yaw;
             angles.pitch += delta.pitch;
+            angles.yaw += delta.yaw;
             angles.roll = delta.roll;
             angles.WrapToTau();
         } else {

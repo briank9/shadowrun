@@ -1,4 +1,4 @@
-// STATUS: 94.6% (7959 of 7959 bytes) exact length and frame, all slots right, 40 of 1634 rows wrong. Left: operand order in the position rows of the first and last matrix product and in the blend of the two camera places
+// STATUS: 97.7% (7959 of 7959 bytes) exact length, frame and all stack slots, first matrix product exact, 56 of 1634 rows wrong. Left: operand order in the blend of the two camera places (both calls) and in the position row of the last matrix product
 // NOTE: FitsWorld is a made-up name for the inline box test; its locals must end before linearCast, the original never stores the last mx values
 // DOES: [Camera] Per-frame update of the character-follow camera: springs the view angles toward the look direction, blends two camera poses, pulls the camera in with a Havok linear cast, then writes the camera matrix.
 // NOTE: HandleEntry is the volatile type of game/source/HandleTable.h; the write lock is that of game/source/World.h; Mat3, Mat43 and Transform are the 16 byte aligned matrices of game/source/GameMath.h
@@ -240,7 +240,8 @@ struct Target {
     Linked* link;                    // 0x110
     void Update(float dt);
 };
-struct HandleEntry { Target* obj; unsigned tag; };
+// An entry is also one 64-bit number, as in game/source/HandleTable.h; that puts the local copy at its place on the stack.
+struct HandleEntry { union { struct { Target* obj; unsigned tag; }; unsigned __int64 both; }; };
 extern HandleEntry g_HandleTable[];
 
 struct Listener { virtual void Notify(Camera* c, double dt); };
@@ -348,21 +349,6 @@ __forceinline void Compose(Transform& o, const Mat3& A, const Mat3& B, const Vec
     o[1][2] = B[1][0] * A[0][2] + B[1][1] * A[1][2] + B[1][2] * A[2][2];
     o[2][2] = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
     o[3][2] = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
-}
-__forceinline void ComposeP(Transform& o, const Mat3& A, const Mat3& B, const Vec3& p, const Vec3& t)
-{
-    o[0][0] = B[0][0] * A[0][0] + B[0][1] * A[1][0] + B[0][2] * A[2][0];
-    o[1][0] = B[1][0] * A[0][0] + B[1][1] * A[1][0] + B[1][2] * A[2][0];
-    o[2][0] = B[2][0] * A[0][0] + B[2][1] * A[1][0] + B[2][2] * A[2][0];
-    o[3][0] = p[0] * A[0][0] + p[1] * A[1][0] + p[2] * A[2][0] + t.x;
-    o[0][1] = B[0][0] * A[0][1] + B[0][1] * A[1][1] + B[0][2] * A[2][1];
-    o[1][1] = B[1][0] * A[0][1] + B[1][1] * A[1][1] + B[1][2] * A[2][1];
-    o[2][1] = B[2][0] * A[0][1] + B[2][1] * A[1][1] + B[2][2] * A[2][1];
-    o[3][1] = p[0] * A[0][1] + p[1] * A[1][1] + p[2] * A[2][1] + t.y;
-    o[0][2] = B[0][0] * A[0][2] + B[0][1] * A[1][2] + B[0][2] * A[2][2];
-    o[1][2] = B[1][0] * A[0][2] + B[1][1] * A[1][2] + B[1][2] * A[2][2];
-    o[2][2] = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
-    o[3][2] = p[0] * A[0][2] + p[1] * A[1][2] + p[2] * A[2][2] + t.z;
 }
 __forceinline void Compose5(Transform& o, const Mat43& a, const Mat3& b, const Vec3& t)
 {
@@ -662,6 +648,7 @@ void CamCtrl::Update(float dt, float dt2)
             angles.y = yaw;
             angles.z = 0.0f;
         }
+        {
         Angle wy;
         wy.v = f148 + yaw;
         wy.Normalize();
@@ -669,6 +656,7 @@ void CamCtrl::Update(float dt, float dt2)
         spring.tgtX = ang.pitch;
         spring.tgtY = wy.v;
         spring.tgtZ = ang.distance;
+        }
         spring.update(dt2);
         const AngleSpring& cs = spring;
         float pitch = cs.curX;
@@ -704,7 +692,7 @@ void CamCtrl::Update(float dt, float dt2)
         Mat3 B;
         B.FromQuat(qa);
         Transform m0;
-        ComposeP(m0, A, B, pos, base);
+        Compose(m0, A, B, pos, base);
         Vec3 to;
         
         to = XfPointV(pos2, A, base);
@@ -750,10 +738,10 @@ void CamCtrl::Update(float dt, float dt2)
         Vec3 pos2, pos;
         Rot(pos2, offset, Y);
         pos = *Singleton_GetGlobalTable();
-        pos.y = ch->EyeHeight() + pos.y;
-        pos.x = pos.x + pos2.x;
-        pos.y = pos2.y + pos.y;
-        pos.z = pos.z + pos2.z;
+        pos.y += ch->EyeHeight();
+        pos.x += pos2.x;
+        pos.y += pos2.y;
+        pos.z += pos2.z;
         Mat3 G(Static_GetInitBlock());
         Compose(m, G, R, op, pos);
         cam->SetMatrix(&m);
