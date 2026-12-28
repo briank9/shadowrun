@@ -1,4 +1,4 @@
-// STATUS: 22.7% no filler, frame 0xd64 right; wrong rows counted per schema case 1,178 -> 1,172 (stack slots masked 555 -> 549). Solver helpers ported from the matched sister 00bf35d0; type of the next schema by value; add3clobberW by index; impulse by const reference; linear products in getRelVelP as body velocity * jacobian; unknown body type in the integration loop no longer traps (the original has no int3 there)
+// STATUS: 23.6% no filler, frame 0xd64 right; 1,505 rows differ in a minimal diff of the whole function (907 with slots masked); wrong rows counted per schema case 1,178 -> 1,172 (stack slots masked 555 -> 549). Solver helpers ported from the matched sister 00bf35d0; type of the next schema by value; add3clobberW by index; impulse by const reference; linear products in getRelVelP as body velocity * jacobian; unknown body type in the integration loop no longer traps (the original has no int3 there)
 // left: original order is copy 1, copy 2 head (both > 0 path), case 15, copy 2 rest, case 20, here copy 2 stays whole after copy 1; x87 operand order; scalar slots 4 bytes low because the type temporaries sort before lastStep in the original; cmp [esp+N] where the original has cmp byte [eax]
 // DOES: [Physics] Havok constraint solver with a start check: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // FLAGS: /O2 /Gy
@@ -29,7 +29,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void mul4f(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void setAbs4(const hkVector4& a) { x = hkMath_fabs(a.x); y = hkMath_fabs(a.y); z = hkMath_fabs(a.z); w = hkMath_fabs(a.w); }
-    __forceinline void assign(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+    __forceinline void assign(const hkVector4& a) { x = a(0); y = a.y; z = a.z; w = a.w; }
   __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
   __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
 };
@@ -295,7 +295,7 @@ static __forceinline int isOk4(const hkVector4& v)
     return p | o | n | m;
 }
 
-static __forceinline void integrateAcc(Acc* a, const SolverInfo* info, bool lastStep, hkReal tau, const hkVector4& g)
+static __forceinline void integrateAcc(Acc* a, const SolverInfo* info, bool lastStep, const hkReal& tau, const hkVector4& g)
 {
     hkVector4 dl; dl.setSub4(a->m_lin, a->m_sumLin);
     hkVector4 da; da.setSub4(a->m_ang, a->m_sumAng);
@@ -693,8 +693,7 @@ L_endMicro:
                 int c1 = cmpLess4(absAng, 1000000.0);
                 int c2 = c1 & c0;
                 int f0 = isOk4(a->m_lin);
-                int f1 = isOk4(a->m_ang);
-                int ok = f1 & f0 & c2;
+                int ok = (isOk4(a->m_ang)) & f0 & c2;
                 if ((ok & 0xe) != 0xe) {
                     a->m_lin.assign(g_vec_1164200);
                     a->m_ang.assign(g_vec_1164200);
