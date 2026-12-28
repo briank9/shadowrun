@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (744 wrong rows of 1846, 124 with stack slots masked; check.py 11.4%, as slots and 5 missing bytes shift the rest; frame 0x4e4 exact, 7165 of 7170 bytes); no filler
+// STATUS: PARTIAL (check.py 11.5%; 682 wrong rows of 1846 where the version before had 691 by the same count; frame 0x4e4 exact, slots and a few missing bytes shift the rest); no filler
 // Left: x87 operand order of the first two cross products, of the vertex loop and of the rotated normal (it depends on
 // cl's running symbol numbers), the order of the first stores, the numbering of the small stack slots.
 // DOES: [Physics] Finds the time inside the step at which two fast moving convex objects first touch, steps forward carefully until the gap closes, refines the moment, and reports contact point, normal and closing speed as a time of impact.
@@ -323,9 +323,9 @@ static __forceinline void initMotion(Motion& m, const hkpAgent3ProcessInput& in)
     m.m_numPoints2 = n;
     m.m_points = hkAllocateStack<hkSphere>(n);
     shapeA->getCollisionSpheres(m.m_points);
-    const double wB = m.m_angB.w;
-    hkReal wA = m.m_angA.w;
+    const hkReal wB = m.m_angB.w;
     hkReal qB = mB->m_objectRadius * wB * wB;
+    const hkReal wA = m.m_angA.w;
     hkReal qA = mA->m_objectRadius * wA * wA;
     m.m_quad = qB + qA;
     m.m_invQuad = 1.0f / (m.m_quad + 1.1920928955078125e-7f);
@@ -335,7 +335,7 @@ static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a)
 static __forceinline void blendB(hkVector4& c, const hkVector4& a, const hkVector4& b, hkReal rt) { const hkReal s = 1.0f - rt; c.x = s * a.x + rt * b.x; c(1) = s * a.y + rt * b(1); c.z = s * a(2) + rt * b.z; }
 
 
-static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = b.z * a(1) - b.y * a(2); o.y = b.x * a(2) - b.z * a(0); o.z = b.y * a.x - b.x * a(1); o.w = 0.0f; }
+static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = a(1) * b(2) - a(2) * b(1); o.y = a(2) * b(0) - a(0) * b(2); o.z = a(0) * b(1) - a(1) * b(0); o.w = 0.0f; }
 static __forceinline void cross_2(hkVector4& o, const hkVector4& a, const hkVector4& b) { const hkReal nx = a.y * b.z - a.z * b.y; const double ny = a(2) * b.x - a.x * b.z; const hkReal nz = a.x * b.y - a.y * b.x; o.x = nx; o.y = ny; o.z = nz; o.w = 0.0f; }
 static __forceinline hkReal len_3(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z)); }
 static __forceinline hkReal len_4(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v(2) * v.z)); }
