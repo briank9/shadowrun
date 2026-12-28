@@ -1,4 +1,5 @@
 // STATUS: 21.7% frame 0xcc4 right; 789 of 4,9xx rows differ by sink (was 817), no filler. Ported from 00c02460/00c0c220: next type by value (`const SchemaTypeEnum next = hkGetSchemaType(p); schemas += N; if (next.m_v != N)`), case 15 as for(;;) with `signed char t` plus case 17 `goto L_next2`, the 0x11 test after case 15 removed, setMulF scalar by const ref
+// NOTE: KNOWN WRONG BEHAVIOUR after the case 15 loop: the original goes back to the switch (bf7931: jmp bf6c00), this text falls into L_pair2 and solves the next schema as a pair. Correct forms score lower so far.
 // DOES: [Physics] Runs one Havok solver step over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies.
 // NOTE: the 0x11 test is gone; as in 00c02460 the original seems to place case 20 between the case 15 loop and the second pair copy.
 // left: loop ends compare through the returned pointer (cmp [eax]) in the original, the 0x11 test above, case 1/3 tail (written as goto it matches), order of x87 loads
