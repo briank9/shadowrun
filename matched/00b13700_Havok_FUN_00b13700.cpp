@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (check.py 16.3%; 176 of 1846 rows differ with exact stack offsets, 112 with offsets masked; frame 0x4e4 exact, slot groups right); no filler
+// STATUS: PARTIAL (check.py 16.4%; 160 of 1846 rows differ with exact stack offsets, 112 with offsets masked; frame 0x4e4 exact, slot groups right); no filler
 // Left: x87 operand order in the first cross product, the vertex loop, the rotated normal and the two blended centres of
 // mass (it depends on cl's symbol numbers), and the order of the first stores.
 // DOES: [Physics] Finds the time inside the step at which two fast moving convex objects first touch, steps forward carefully until the gap closes, refines the moment, and reports contact point, normal and closing speed as a time of impact.
@@ -341,7 +341,7 @@ static __forceinline hkReal len_3(const hkVector4& v) { return sqrtf((v.x * v.x)
 static __forceinline hkReal len_4(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v(2) * v.z)); }
 static __forceinline hkReal dot_5(const hkVector4& a, const hkVector4& b) { return a(0) * b(0) + a(1) * b(1) + a(2) * b.z; }
 static __forceinline void rot_6(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal& v0 = v.x; const hkReal& v1 = v.y; const hkReal& v2 = v.z; o.x = v0 * c0.x + v1 * c1.x + v2 * c2.x; o.y = v0 * c0.y + v1 * c1.y + v2 * c2.y; o.z = v0 * c0.z + v1 * c1.z + v2 * c2.z; o.w = 0.0f; }
-static __forceinline void tin_7(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal v0 = v.x - t.m_translation.x; const hkReal v1 = v.y - t.m_translation.y; const hkReal v2 = v.z - t.m_translation.z; o.x = c0.x * v0 + c0.y * v1 + c0.z * v2; o.y = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
+static __forceinline void tin_7(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal v0 = v.x - t.m_translation.x; const hkReal v1 = v.y - t.m_translation.y; const hkReal v2 = v.z - t.m_translation.z; o.x = c0.x * v0 + c0.y * v1 + c0.z * v2; o(1) = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
 static __forceinline void rin_8(hkVector4& o, const hkRotation& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o(0) = t(0,0) * v0 + t(1,0) * v1 + t(2,0) * v2; o.y = t(0,1) * v0 + t(1,1) * v1 + t(2,1) * v2; o.z = t(0,2) * v0 + t(1,2) * v1 + t(2,2) * v2; o.w = 0.0f; }
 __forceinline void close_9(const hkpGsk& g, const hkVector4& out, hkVector4& p) { if (g.m_dimA == 1) p = g.m_verticesA[0]; else if (g.m_dimB == 1) p.setAddMul4(g.m_verticesBinA[0], out, out.w); else p = g.m_pointA; }
 static __forceinline void trp_10(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o.x = c1.x * v1 + c0.x * v0 + c2.x * v2 + t.m_translation.x; o(1) = c0(1) * v0 + c1(1) * v1 + c2.y * v2 + t.m_translation.y; o.z = c0.z * v0 + c1.z * v1 + c2.z * v2 + t.m_translation.z; o.w = 0.0f; }
@@ -619,7 +619,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             motion2.m_numPoints = ns;
             motion2.m_points = hkAllocateStack<hkSphere>(ns);
             sh->getCollisionSpheres(motion2.m_points);
-            hkReal qA = msA->m_objectRadius * motion2.m_angA.w * motion2.m_angA.w; hkReal qB = msB->m_objectRadius * motion2.m_angB.w * motion2.m_angB.w; motion2.m_quad = qA + qB;
+            hkReal qB = msB->m_objectRadius * motion2.m_angB.w * motion2.m_angB.w; hkReal qA = msA->m_objectRadius * motion2.m_angA.w * motion2.m_angA.w; motion2.m_quad = qA + qB;
             motion2.m_invQuad = 1.0f / (motion2.m_quad + 1.1920928955078125e-07);
             motion2.m_normalB.setRotatedInverseDir(tB2, cp.m_separatingNormal);
             motion2.m_pointB.x = gsk.m_verticesB[0].x;

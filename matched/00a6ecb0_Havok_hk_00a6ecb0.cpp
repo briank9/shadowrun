@@ -1,4 +1,4 @@
-// STATUS: 57.6% all blocks and jumps right, frame size right, 44 of 1,777 rows differ with stack offsets masked, 119 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, four product or sum orders, where two spills are stored
+// STATUS: 57.7% all blocks and jumps right, frame size right, 35 of 1,777 rows differ with stack offsets masked, 107 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, three product or difference orders, where two spills are stored
 // DOES: [Physics] Casts a ray against a sampled height field: walks the grid cells and diagonals the ray crosses, compares its height with the field at each crossing, and reports every hit triangle with its normal to the collector
 // NOTE: Havok's timer and its float to int rounding are inline asm in the original too; no other asm.
 // FUNCTION: 00a6ecb0
@@ -83,7 +83,7 @@ struct hkV4 {
     __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
     __forceinline void setInterpolate4(const hkV4& a, const hkV4& b, hkReal rt) {
         const hkReal t = rt; const hkReal s = 1.0f - t;
-        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+        y = s * a.y + t * b.y; x = s * a.x + t * b(0); z = s * a.z + t * b.z; w = s * a.w + t * b.w;
     }
     __forceinline hkReal lengthInverse3() const { const hkReal l = (x * x) + (y * y) + (z * z); return l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
@@ -147,7 +147,7 @@ __forceinline void setupAxis(const hkVector4& from, const hkVector4& to, int i, 
             tMax[i] = (hkReal(cell[i]) - from(i)) * inv;
         }
 }
-__forceinline hkBool computeHit(hkBool reportPenetratingStartPosition, hkReal maxExtraPenetration, const hkReal& h, const hkReal& pw, const hkReal& t, const hkReal& prevH, const hkReal& prevY, const hkReal& prevT, const hkReal& fromW, hkReal& hitT)
+__forceinline hkBool computeHit(const hkBool& reportPenetratingStartPosition, hkReal maxExtraPenetration, const hkReal& h, const hkReal& pw, const hkReal& t, const hkReal& prevH, const hkReal& prevY, const hkReal& prevT, const hkReal& fromW, hkReal& hitT)
 {
         if (reportPenetratingStartPosition) {
             if (pw >= h) return false;
@@ -439,7 +439,8 @@ vertical:
             if (subX + subZ > 1.0) {
                 hkReal h11 = getHeightAt(x + 1, z + 1);
                 hkReal dx = h11 - h01; hkReal dz = h11 - h10;
-                height = h10 + subZ * dz + (subX - 1.0) * dx;
+                const double px = (subX - 1.0) * dx;
+                height = h10 + subZ * dz + px;
                 output.m_normal(0) = -dx;
                 output.m_normal(2) = -dz;
                 tri = 1;

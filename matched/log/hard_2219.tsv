@@ -1,0 +1,1 @@
+00a3d7a0	99.1	180	42378	/O2 /Gy /GS-	automatic rewording search (nightsearch.py), 42378 forms: improved from 98.9%: rows with exact offsets 33 -> 29 (15 of the 29 are only label addresses). One edit: a.z instead of a(2) in the add-product helper. The search found it in one minute and nothing more in three hours. Left: 6 products and 1 sum in x87 operand order.
