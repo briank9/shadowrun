@@ -1,0 +1,1 @@
+00c09dc0	98.5	37	301	/O2 /Gy	improved from 98.2%: the relative-velocity vector helpers work on x, y, z only (w was never used) and the angular part uses mul3 in place; 8 wrong rows (4 pairs: 122, 244, 344, 383), was 10. Left: float local against accumulator member, needs the shared address temps of both applyImpulse calls moved mod 4
