@@ -1,79 +1,77 @@
-// STATUS: 96.6% improved from 96.4% by knobs (dead Pad x8 fixed loop spill slots); left: matrix SSE2 dest roles in m[0], m[4]/m[7]
-__forceinline float Pad(float a) { float q = a; return q; }
+// STATUS: MATCH
+// DOES: [Physics] Moves a body forward by one time step: position and rotation from velocity, acceleration and drag (exponential decay when there is drag), then combines the result with the start matrix.
 #include <math.h>
 #pragma intrinsic(exp, fabs)
-
 extern const float g_zero, g_epsilon;  // 0xf1b18c, 0xf1e3fc
 
 struct Vec3 {
-  float v[3];
+  float x, y, z;
   Vec3() {}
-  Vec3(float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
-  __forceinline float Get(int n) const { return v[n]; }
+  Vec3(float a, float b, float c) { (*this)[0] = a; (*this)[1] = b; (*this)[2] = c; }
+  Vec3& operator=(const Vec3& v) { (*this)[0] = v[0]; (*this)[1] = v[1]; (*this)[2] = v[2]; return *this; }
+  float& operator[](int n) { return (&x)[n]; }
+  const float& operator[](int n) const { return (&x)[n]; }
 };
-struct Motion {
-  Vec3 linear, angular;
-};
-struct Matrix {
-  float m[12];
-  __forceinline float Get(int n) const { return m[n]; }
+struct Motion { Vec3 linear, angular; };
+
+struct __declspec(align(16)) Matrix {
+  float m[4][3];
+  Matrix() {}
+  void SetPosition(const Vec3& p) { m[3][0] = p[0]; m[3][1] = p[1]; m[3][2] = p[2]; }
+  const float& operator()(int r, int c) const { return m[r][c]; }
   void SetFromEulerAngles(const Vec3&);   // 0x4f11a0
 };
 
-static __forceinline void Step(float dt, float& pos, float& vel,
-                              const float& vi, const float& a, const float& k)
+static __forceinline void Integrate(float dt, Vec3& delta, Vec3& output, const Vec3& input, const Vec3& accel, const Vec3& drag)
 {
-  if (fabsf(k) <= g_epsilon) {
-    float dv = a * dt;
-    pos = vi * dt + 0.5f * dv * dt;
-    vel = vi + dv;
-  } else {
-    float limit = a / k;
-    float initial = vi - limit;
-    float residual = initial * expf(-dt * k);
-    vel = limit + residual;
-    pos = limit * dt + (initial - residual) / k;
+  for (int i = 0; i < 3; ++i) {
+    const float k = drag[i];
+    if (fabsf(k) <= g_epsilon) {
+      float dv = accel[i] * dt;
+      delta[i] = input[i] * dt + 0.5f * dv * dt;
+      output[i] = input[i] + dv;
+    } else {
+      float limit = accel[i] / k;
+      float initial = input[i] - limit;
+      float residual = initial * (float)exp(-dt * k);
+      output[i] = limit + residual;
+      delta[i] = limit * dt + (initial - residual) / k;
+    }
   }
 }
 
-static __forceinline void Integrate(float dt, Vec3& delta, Vec3& output,
-                                   const Vec3& input, const Vec3& accel, const Vec3& drag)
+// First a, then b.
+__forceinline void Multiply(Matrix& out, const Matrix& a, const Matrix& b)
 {
-  for (int i = 0; i < 3; ++i) {
-    Step(dt, delta.v[i], output.v[i], input.v[i], accel.v[i], drag.Get(i));
-  }
+ out.m[0][0] = a(0, 0) * b(0, 0) + a(0, 1) * b(1, 0) + a(0, 2) * b(2, 0);
+ out.m[1][0] = a(1, 0) * b(0, 0) + a(1, 1) * b(1, 0) + a(1, 2) * b(2, 0);
+ out.m[2][0] = a(2, 0) * b(0, 0) + a(2, 1) * b(1, 0) + a(2, 2) * b(2, 0);
+ out.m[3][0] = a(3, 0) * b(0, 0) + a(3, 1) * b(1, 0) + a(3, 2) * b(2, 0) + b(3, 0);
+ out.m[0][1] = a(0, 0) * b(0, 1) + a(0, 1) * b(1, 1) + a(0, 2) * b(2, 1);
+ out.m[1][1] = a(1, 0) * b(0, 1) + a(1, 1) * b(1, 1) + a(1, 2) * b(2, 1);
+ out.m[2][1] = a(2, 0) * b(0, 1) + a(2, 1) * b(1, 1) + a(2, 2) * b(2, 1);
+ out.m[3][1] = a(3, 0) * b(0, 1) + a(3, 1) * b(1, 1) + a(3, 2) * b(2, 1) + b(3, 1);
+ out.m[0][2] = a(0, 0) * b(0, 2) + a(0, 1) * b(1, 2) + a(0, 2) * b(2, 2);
+ out.m[1][2] = a(1, 0) * b(0, 2) + a(1, 1) * b(1, 2) + a(1, 2) * b(2, 2);
+ out.m[2][2] = a(2, 0) * b(0, 2) + a(2, 1) * b(1, 2) + a(2, 2) * b(2, 2);
+ out.m[3][2] = a(3, 0) * b(0, 2) + a(3, 1) * b(1, 2) + a(3, 2) * b(2, 2) + b(3, 2);
 }
 
 // FUNCTION: 00bc4cc0
-void Integrator_ExpBlend(float dt, Matrix& result, Motion& velocity, const Matrix& base,
-                         const Motion& start, const Motion& accel, const Motion& drag)
+void Integrator_ExpBlend(float dt, Matrix& result, Motion& velocity, const Matrix& base, const Motion& start, const Motion& accel, const Motion& drag)
 {
-  const Vec3& angularStart = start.angular; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(dt)))))))); }
+  const Vec3& angularStart = start.angular;
   const Vec3& angularAccel = accel.angular;
   const Vec3& angularDrag = drag.angular;
   Vec3& angularVelocity = velocity.angular;
-  Vec3 offset(g_zero, g_zero, g_zero);
+  const float zero = g_zero;
+  Vec3 offset;
+  offset = Vec3(zero, zero, zero);
   Vec3 angles;
   Integrate(dt, offset, velocity.linear, start.linear, accel.linear, drag.linear);
   Integrate(dt, angles, angularVelocity, angularStart, angularAccel, angularDrag);
-
-  __declspec(align(16)) Matrix rotation;
+  Matrix rotation;
   rotation.SetFromEulerAngles(angles);
-  // Compose one column at a time. The accessor calls affect SSE2 operand scheduling.
-  Vec3 axis0(base.m[0], base.m[3], base.m[6]);
-  result.m[0] = rotation.Get(0) * axis0.Get(0) + rotation.m[1] * axis0.v[1] + rotation.m[2] * base.m[6];
-  result.m[3] = rotation.m[4] * base.Get(3) + rotation.m[3] * base.Get(0) + rotation.m[5] * base.Get(6);
-  result.m[6] = rotation.m[7] * base.Get(3) + rotation.m[6] * base.Get(0) + rotation.m[8] * base.Get(6);
-  result.m[9] = offset.v[1] * base.Get(3) + offset.v[0] * base.Get(0) + offset.v[2] * base.Get(6) + base.m[9];
-
-  result.m[1] = rotation.m[0] * base.m[1] + rotation.Get(1) * base.m[4] + rotation.m[2] * base.Get(7);
-  result.m[4] = rotation.m[3] * base.Get(1) + rotation.m[4] * base.Get(4) + rotation.m[5] * base.Get(7);
-  result.m[7] = rotation.m[6] * base.Get(1) + rotation.m[7] * base.Get(4) + rotation.m[8] * base.Get(7);
-  result.m[10] = offset.v[0] * base.Get(1) + offset.v[1] * base.Get(4) + offset.v[2] * base.Get(7) + base.m[10];
-
-  result.m[2] = rotation.Get(0) * base.m[2] + rotation.Get(1) * base.m[5] + rotation.Get(2) * base.m[8];
-  result.m[5] = rotation.Get(3) * base.m[2] + rotation.Get(4) * base.m[5] + rotation.Get(5) * base.m[8];
-  result.m[8] = rotation.Get(6) * base.m[2] + rotation.Get(7) * base.m[5] + rotation.Get(8) * base.m[8];
-  result.m[11] = offset.Get(0) * base.m[2] + offset.Get(1) * base.m[5] + offset.Get(2) * base.m[8] + base.m[11];
+  rotation.SetPosition(offset);
+  Multiply(result, rotation, base);
 }
-// DOES: [Physics] Moves a body forward by one time step: position and rotation from velocity, acceleration and drag (exponential decay when there is drag), then combines the result with the start matrix.

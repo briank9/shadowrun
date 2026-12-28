@@ -1,4 +1,4 @@
-// STATUS: 96.6% frame, slots, control flow, length and the whole matrix product right; left: in the scaling of the first row which operand of the x and z products comes first, and one addsd one row late
+// STATUS: MATCH
 // DOES: [Animation] Per-frame tick of a spinning object: runs its countdown, counts elapsed periods into the tick byte, then turns its transform about its axis by speed * dt, makes the rows orthonormal again and passes the result to SetTransform.
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt)
@@ -12,101 +12,72 @@ struct Vec3 {
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   void Copy(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
   Vec3& operator=(const Vec3& o) { Copy(o); return *this; }
-  float Gx() const { return x; } float Gy() const { return y; } float Gz() const { return z; }
   const float& operator[](int i) const { return (&x)[i]; }
   static const Vec3& Zero();
+  float& operator[](int i) { return (&x)[i]; }
   float Length() const { return sqrtf(x * x + y * y + z * z); }
-  __forceinline void Normalize() { float inv = 1.0f / Length(); x *= inv; y *= inv; z *= inv; }
-  __forceinline void SetNormalized(const Vec3& v) { float inv = 1.0f / v.Length(); x = v.x * inv; y = v.y * inv; z = v.z * inv; }
+  void operator*=(float s) { x *= s; y *= s; z *= s; }
+  __forceinline void Normalize() { *this *= 1.0f / Length(); }
   __forceinline void SetCross(const Vec3& a, const Vec3& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
 };
 inline __declspec(noinline) const Vec3& Vec3::Zero() { static Vec3 s(g_zero, g_zero, g_zero); return s; }   // 0x4a0620
 struct __declspec(align(16)) Quat {
   float x, y, z, w;
-  Quat() {}
+  const float& operator[](int i) const { return (&x)[i]; }
+  float& operator[](int i) { return (&x)[i]; }
   __forceinline Quat(const Vec3& axis, float angle) {
     float s = (float)sin(angle);
-    x = axis.x * s; y = axis.y * s; z = axis.z * s;
-    w = (float)cos(angle);
+    (*this)[0] = axis.x * s; (*this)[1] = axis.y * s; (*this)[2] = axis.z * s;
+    (*this)[3] = (float)cos(angle);
   }
 };
 struct __declspec(align(16)) Matrix {
-  float m[4][3];
+  Vec3 x, y, z, position;
+  const float* operator[](int r) const { return &(&x)[r].x; }
+  float* operator[](int r) { return &(&x)[r].x; }
+  Vec3& Row(int i) { return (&x)[i]; }
+  __declspec(noinline) Matrix& operator=(const Matrix& o) { x = o.x; y = o.y; z = o.z; position = o.position; return *this; }
   Matrix() {}
-  __declspec(noinline) Matrix& operator=(const Matrix& o) {   // 0x4ceb80
-    m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2]; m[1][0] = o.m[1][0];
-    m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2]; m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1];
-    m[2][2] = o.m[2][2]; m[3][0] = o.m[3][0]; m[3][1] = o.m[3][1]; m[3][2] = o.m[3][2];
-    return *this;
-  }
-  float Get(int r, int c) const { return m[r][c]; }
-  const float& operator()(int r, int c) const { return m[r][c]; }
-  const Vec3& Row(int i) const { return *(const Vec3*)m[i]; }
-  Vec3& Row(int i) { return *(Vec3*)m[i]; }
-  __forceinline Matrix(const Quat& q, const Vec3& pos) {
-    float two = g_two;
-    float xy = q.x * q.y;
-    float yz = q.y * q.z;
-    float zx = q.z * q.x;
-    float wx = q.w * q.x;
-    float wy = q.w * q.y;
-    float wz = q.w * q.z;
-    float ww = q.w * q.w;
-    float xx = q.x * q.x;
-    float yy = q.y * q.y;
-    float zz = q.z * q.z;
-    m[0][0] = ww + xx - yy - zz;
-    m[1][0] = two * (xy - wz);
-    m[2][0] = two * (zx + wy);
-    m[0][1] = two * (xy + wz);
-    m[1][1] = ww - xx + yy - zz;
-    m[2][1] = two * (yz - wx);
-    m[0][2] = two * (zx - wy);
-    m[1][2] = two * (yz + wx);
-    m[2][2] = ww - xx - yy + zz;
-    m[3][0] = pos.x; m[3][1] = pos.y; m[3][2] = pos.z;
-  }
   __forceinline void SetQuat(const Quat& q) {
     float two = g_two;
-    float xy = q.x * q.y;
-    float yz = q.y * q.z;
-    float zx = q.z * q.x;
-    float wx = q.w * q.x;
-    float wy = q.w * q.y;
-    float wz = q.w * q.z;
-    float ww = q.w * q.w;
-    float xx = q.x * q.x;
-    float yy = q.y * q.y;
-    float zz = q.z * q.z;
-    m[0][0] = xx + ww - yy - zz;
-    m[1][0] = (xy - wz) * two;
-    m[2][0] = (zx + wy) * two;
-    m[0][1] = (xy + wz) * two;
-    m[1][1] = ww - xx + yy - zz;
-    m[2][1] = (yz - wx) * two;
-    m[0][2] = (zx - wy) * two;
-    m[1][2] = (yz + wx) * two;
-    m[2][2] = ww - xx - yy + zz;
-
+    float xy = q[0] * q[1];
+    float zy = q[2] * q[1];
+    float zx = q[2] * q[0];
+    float wx = q[3] * q[0];
+    float wy = q[3] * q[1];
+    float wz = q[3] * q[2];
+    float ww = q[3] * q[3];
+    float xx = q[0] * q[0];
+    float yy = q[1] * q[1];
+    float zz = q[2] * q[2];
+    (*this)[0][0] = xx + ww - yy - zz;
+    (*this)[1][0] = (xy - wz) * two;
+    (*this)[2][0] = (zx + wy) * two;
+    (*this)[0][1] = (wz + xy) * two;
+    (*this)[1][1] = ww - xx + yy - zz;
+    (*this)[2][1] = (zy - wx) * two;
+    (*this)[0][2] = (zx - wy) * two;
+    (*this)[1][2] = (wx + zy) * two;
+    (*this)[2][2] = ww - xx - yy + zz;
   }
-  __forceinline void Mul(const Matrix& a, const Matrix& b) {
-    m[0][0] = a.Row(0)[0] * b.Row(0)[0] + a.Get(0, 1) * b.Get(1, 0) + a.Row(0)[2] * b.Get(2, 0);
-    Row(1).x = a.Row(1)[0] * b.Row(0)[0] + a.Row(1)[1] * b.Get(1, 0) + a.Row(1)[2] * b.Get(2, 0);
-    m[2][0] = a.Get(2, 0) * b.Row(0)[0] + a.Row(2)[1] * b.Get(1, 0) + a.Row(2)[2] * b.Get(2, 0);
-    m[3][0] = a.Get(3, 0) * b.Row(0)[0] + a(3, 1) * b.Get(1, 0) + a.Row(3)[2] * b.Get(2, 0) + b.Get(3, 0);
-    m[0][1] = a.Row(0)[0] * b.Row(0)[1] + a.Get(0, 1) * b.Row(1)[1] + a.Row(0)[2] * b.Row(2).y;
-    Row(1).y = a.Row(1)[0] * b.Row(0)[1] + a.Row(1)[1] * b.Row(1)[1] + a.Row(1)[2] * b.Row(2).y;
-    m[2][1] = a.Get(2, 0) * b.Row(0)[1] + a.Row(2)[1] * b.Row(1)[1] + a.Row(2)[2] * b.Row(2).y;
-    m[3][1] = a.Get(3, 0) * b.Row(0)[1] + a(3, 1) * b.Row(1)[1] + a.Row(3)[2] * b.Row(2).y + b.Row(3)[1];
-    m[0][2] = a.Row(0)[0] * b.Row(0)[2] + a.Get(0, 1) * b.Row(1)[2] + a.Row(0)[2] * b.Get(2, 2);
-    Row(1).z = a.Row(1)[0] * b.Row(0)[2] + a.Row(1)[1] * b.Row(1)[2] + a.Row(1)[2] * b.Get(2, 2);
-    m[2][2] = a.Get(2, 0) * b.Row(0)[2] + a.Row(2)[1] * b.Row(1)[2] + a.Row(2)[2] * b.Get(2, 2);
-    m[3][2] = a.Get(3, 0) * b.Row(0)[2] + a(3, 1) * b.Row(1)[2] + a.Row(3)[2] * b.Get(2, 2) + b.Get(3, 2);
-  }
-  __forceinline void Orthonormalize() {
-    Row(0).Normalize(); Row(1).SetNormalized(Row(1)); Row(2).SetCross(Row(0), Row(1));
-  }
+  __forceinline void Orthonormalize() { x.Normalize(); y.Normalize(); z.SetCross(x, y); }
 };
+// First a, then b.
+__forceinline void Multiply(Matrix& out, const Matrix& a, const Matrix& b)
+{
+  out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+  out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+  out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+  out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+  out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+  out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+  out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+  out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b[3][1];
+  out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+  out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+  out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+  out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
+}
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -152,9 +123,11 @@ void Spinner::Tick(float dt)
     Quat q(axis, speed * dt);
     Matrix m;
     m = *(const Matrix*)xform;
-    Matrix rot; rot.SetQuat(q); rot.Row(3) = Vec3::Zero();
+    Matrix rot;
+    rot.SetQuat(q);
+    rot.Row(3) = Vec3::Zero();
     Matrix out;
-    out.Mul(rot, m);
+    Multiply(out, rot, m);
     out.Orthonormalize();
     SetTransform(out);
     Update(-1);
