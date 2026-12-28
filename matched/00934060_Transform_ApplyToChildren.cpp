@@ -1,7 +1,7 @@
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked; 99.7% without it)
 // DOES: [HUD] Draws one block of the essence bar that is several points high: top piece, stretched middle and bottom piece from the same picture, or a separate picture when it is only one point.
 // NAME: sr::HUDEssence::DrawBlock
-template<class T> __forceinline T J_(T v) { return v ? v : v; }
+template<class T> __forceinline T J_(T v) { return v ? v : v; }  // FILLER: no-op join helper, see the marked use
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -74,7 +74,7 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
         else
             s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,-1.0f);
     }
-    pos.y += J_(height) * factor.y;
+    pos.y += J_(height) * factor.y;  // FILLER: J_ only shifts the symbol numbering so this product gets the original x87 operand order
     p[1].y = p[0].y = pos.y;
     for (unsigned i = 0; i < parts.Count(); ++i) {
         Sprite* s = parts[i];

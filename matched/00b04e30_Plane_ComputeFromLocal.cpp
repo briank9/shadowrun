@@ -1,4 +1,4 @@
-// STATUS: MATCH (c.y = c.y self-assign no-code knob + verbatim Havok _setRotatedInverseDir)
+// STATUS: MATCH (all four lanes of the unit axis zeroed, no filler + verbatim Havok _setRotatedInverseDir)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Works out the normal between an edge of one box and an edge of the other, in both spaces.
 // NAME: hkBoxBoxCollisionDetection_calcEdgeInfo_00b04e30
@@ -57,10 +57,9 @@ struct PlaneSource {
 void PlaneSource::ComputePlane(PlaneInfo* info) {
   const hkVector4& col = rot.getColumn(info->column);
   __declspec(align(16)) hkVector4 unit;
-  unit.x = unit.y = unit.z = 0.0f;
+  unit.x = unit.y = unit.z = unit.w = 0.0f;
   unit(info->axis) = 1.0f;
   __declspec(align(16)) hkVector4 c = col;
-  c.y = c.y;  // no-code self-assign: flips the row-0 x87 operand form
   __declspec(align(16)) hkVector4 n;
   n.setCross(unit, c);
   if (n.dot3(ref) < 0.0f) n.setNeg4(n);

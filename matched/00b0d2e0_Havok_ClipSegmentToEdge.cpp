@@ -1,6 +1,7 @@
-// STATUS: MATCH
+// STATUS: MATCH with filler (marked). Without the Pad chain: 99.4% (needs ~10-11 more counted symbols; no natural form found).
 // DOES: [Physics] Works out a contact point between a corner and an edge.
 // NAME: hkGskManifold_CalcPointEdge_00b0d2e0
+// FILLER: Pad helper, a no-code float copy; chained below only to add counted symbols.
 __forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {
@@ -61,7 +62,9 @@ static __declspec(noinline) int ClipSegmentToEdge(const Shape* s, const Edge* e,
     Vec4 cb, ca, ab, normal;
     cb.setSub3(c, b);
     ca.setSub3(c, a);
-    ab.setSub3(a, b); { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(s->v100.x * out->pos.x)))))))); }
+    ab.setSub3(a, b);
+    // FILLER: unused Pad chain, emits no code; adds ~10 named symbols so x87 operand order matches.
+    { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(s->v100.x * out->pos.x)))))))); }
     normal.setCross(cb, ca);
     Vec4 dots;
     dots.set(ca.dot(cb), ab.dot(cb), normal.dot(normal));
