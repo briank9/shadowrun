@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (99.2% of the bytes, 36 insndiff rows incl. the 19 jump-table/data rows, was 47), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t, point-point names r2 = m_radiusSumSqrd; left: case 6 setCross second product order and interpolate x, case 10 one fmul [ecx+0xc] slot, case 13 n.dot3(diff) sum order, mov edx/ebx after the removePoint call. Any further used local (float or int, anywhere, even in the tail) breaks it
+// STATUS: PARTIAL (99.6% of the bytes, 25 insndiff rows incl. the 19 jump-table/data rows, was 36), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x and dots.y, point-point names r2 = m_radiusSumSqrd, point-edge interpolates with the accessor form setInterpolate4_R, the loop body uses *cpp directly (no ContactPoint& cp); left: case 10 first interpolate w (fmul [ecx+0xc] slot), case 13 n.dot3(diff) x/y order, mov edx/ebx after the removePoint call. The count of used float locals is load-bearing: adding or removing one moves these rows
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -41,6 +41,11 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
         const hkReal r = t; const hkReal s = 1.0f - r;
         x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w;
+    }
+    // stock Havok accessor form (a(0), (*this)(0)); point-edge only, the other copies keep the member form
+    __forceinline void setInterpolate4_R(const hkVector4& a, const hkVector4& b, hkReal t) {
+        const hkReal r = t; const hkReal s = 1.0f - r;
+        (*this)(0) = s * a(0) + r * b(0); (*this)(1) = s * a(1) + r * b(1); (*this)(2) = s * a(2) + r * b(2); (*this)(3) = s * a(3) + r * b(3);
     }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) {
         const hkReal& s = r;
@@ -132,7 +137,7 @@ static __forceinline hkResult hkGsk_pointEdge(const hkpGskManifoldWork& work, co
     int mask = dots.compareLessThanZero4();
     if (work.m_radiusSumSqrd * len2 < 0.0f || (mask & 0xc)) return hkRes(1);
     hkReal t = dots.x / (dots.x + dots.y);
-    hkVector4 p; p.setInterpolate4(b, c, t);
+    hkVector4 p; p.setInterpolate4_R(b, c, t);
     diff.setSub4(a, p);
     return hkRes(0);
 }
@@ -206,7 +211,8 @@ static __forceinline hkResult hkGsk_edgeEdge(const hkpGskManifoldWork& work, con
     const hkReal dx = dots.x;
     hkReal t = dx / (dx - dots.z);
     pointA.setInterpolate4(a, b, t);
-    hkReal t2 = dots.y / (dots.y - dots.w);
+    const hkReal dy = dots.y;
+    hkReal t2 = dy / (dy - dots.w);
     hkVector4 q; q.setInterpolate4(c, d, t2);
     diff.setSub4(pointA, q);
     return hkRes(0);
@@ -250,7 +256,6 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
     if (i < manifold.m_numContactPoints)
     for (cpp = &manifold.m_contactPoints[i]; i < manifold.m_numContactPoints; i++, cpp++)
     {
-        hkpGskManifold::ContactPoint& cp = *cpp;
         hkpProcessCdPoint* resultPoint = output.m_firstFreeContactPoint;
         struct { hkVector4 pointA; hkVector4 diff; hkVector4 normal; } r;
         hkVector4& pointA = r.pointA;
@@ -258,27 +263,27 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
         hkVector4& normal = r.normal;
         hkResult fail;
 
-        switch (cp.m_dimA * 4 + cp.m_dimB)
+        switch (cpp->m_dimA * 4 + cpp->m_dimB)
         {
         case 0:
             goto removePoint;
         case 5:
-            fail = hkGsk_pointPoint(work, cp, pointA, diff, normal);
+            fail = hkGsk_pointPoint(work, *cpp, pointA, diff, normal);
             break;
         case 6:
-            fail = hkGsk_pointEdge(work, cp, pointA, diff, normal);
+            fail = hkGsk_pointEdge(work, *cpp, pointA, diff, normal);
             break;
         case 7:
-            fail = hkGsk_pointTriangle(work, cp, pointA, diff, normal);
+            fail = hkGsk_pointTriangle(work, *cpp, pointA, diff, normal);
             break;
         case 9:
-            fail = hkGsk_edgePoint(work, cp, pointA, diff, normal);
+            fail = hkGsk_edgePoint(work, *cpp, pointA, diff, normal);
             break;
         case 10:
-            fail = hkGsk_edgeEdge(work, cp, pointA, diff, normal);
+            fail = hkGsk_edgeEdge(work, *cpp, pointA, diff, normal);
             break;
         case 13:
-            fail = hkGsk_trianglePoint(work, cp, pointA, diff, normal);
+            fail = hkGsk_trianglePoint(work, *cpp, pointA, diff, normal);
             break;
         default:
             goto removePoint;
@@ -294,16 +299,16 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
                 resultPoint->m_contact.m_position.setAddMul4(pointA, normal, negDist);
                 resultPoint->m_contact.m_separatingNormal = normal;
                 resultPoint->m_contact.m_separatingNormal.w = dist;
-                resultPoint->m_contactPointId = cp.m_id;
+                resultPoint->m_contactPointId = cpp->m_id;
                 output.m_firstFreeContactPoint++;
                 continue;
             }
         }
 removePoint:
-        if (cp.m_id != 0xffff)
-            contactMgr->removeContactPoint(cp.m_id, *output.m_constraintOwner);
+        if (cpp->m_id != 0xffff)
+            contactMgr->removeContactPoint(cpp->m_id, *output.m_constraintOwner);
         manifold.m_numContactPoints--;
-        cp = manifold.m_contactPoints[manifold.m_numContactPoints];
+        *cpp = manifold.m_contactPoints[manifold.m_numContactPoints];
         i--;
         cpp--;
     }
