@@ -1,4 +1,4 @@
-// STATUS: 89.3% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact; 151 wrong rows with stack slots masked, before 168; all comb filters right; left: where the block count is subtracted from the rest (first delay block; one jump lands one row off because of it), low-pass operand orders, mix registers)
+// STATUS: 89.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact; 135 wrong rows with stack slots masked, before 161 by the same count; left: where the block count is subtracted from the rest (first delay block; one jump lands one row off because of it), low-pass operand orders, mix registers)
 // NAME: RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -292,8 +292,7 @@ struct StereoCombTank {
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
                 unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
-                unsigned long uLeft = uFrames - uDone;
-                uRun = (uAvail < uLeft ? uAvail : uLeft);
+                uRun = (uAvail < uFrames - uDone ? uAvail : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }

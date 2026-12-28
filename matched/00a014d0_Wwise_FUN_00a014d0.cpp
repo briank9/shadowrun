@@ -1,4 +1,4 @@
-// STATUS: 99.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; exact length, 26 wrong rows with stack slots masked, before 146; left: nine reloads one instruction early, operand order of eight index sums)
+// STATUS: 99.9% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; exact length, 15 wrong rows with stack slots masked, before 26; left: five reloads one instruction off, operand order of four index sums in the combs)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -12,6 +12,7 @@ struct AkBuf {
     float** ppData;
     unsigned long uMaxFrames;
     unsigned long uValidFrames;
+    __forceinline float* GetChannel(unsigned long i) { return ppData[i]; }
 };
 
 struct RvParams {
@@ -30,15 +31,16 @@ struct RvParams {
     float GetLevelB();   // 009e0f20
     float GetLevelC();   // 009e0e70
     float GetLevel();    // 009f68c0
-    __forceinline float Get1c() { Lock(); float f = m_f1c; Unlock(); return f; }
-    __forceinline float Get20() { Lock(); float f = m_f20; Unlock(); return powf(10.0f, f * 0.05f); }
-    __forceinline float Get24() { Lock(); float f = m_f24; Unlock(); return f; }
-    __forceinline float Get28() { Lock(); float f = m_f28; Unlock(); return f; }
-    __forceinline float Get2c() { Lock(); float f = m_f2c; Unlock(); return f; }
-    __forceinline float Get30() { Lock(); float f = m_f30; Unlock(); return f; }
-    __forceinline float Get34() { Lock(); float f = m_f34; Unlock(); return f; }
-    __forceinline float Get38() { Lock(); float f = m_f38; Unlock(); return f; }
-    __forceinline float Get3c() { Lock(); float f = m_f3c; Unlock(); return powf(10.0f, f * 0.05f); }
+    __forceinline float Read(const float& r) { Lock(); float f = r; Unlock(); return f; }
+    __forceinline float Get1c() { return Read(m_f1c); }
+    __forceinline float Get20() { return powf(10.0f, Read(m_f20) * 0.05f); }
+    __forceinline float Get24() { return Read(m_f24); }
+    __forceinline float Get28() { return Read(m_f28); }
+    __forceinline float Get2c() { return Read(m_f2c); }
+    __forceinline float Get30() { return Read(m_f30); }
+    __forceinline float Get34() { return Read(m_f34); }
+    __forceinline float Get38() { return Read(m_f38); }
+    __forceinline float Get3c() { return powf(10.0f, Read(m_f3c) * 0.05f); }
 };
 
 struct Ramp {
@@ -143,8 +145,7 @@ static __forceinline void PrefetchRing(const char* pStart, const char* p, const 
 }
 
 static __forceinline void PrefetchNext(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = uBytes;
-    if (uSize >= 0x400) uSize = 0x400;
+    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
     unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
     for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
     if (uFirst < uSize) {
@@ -347,7 +348,7 @@ struct RingBuf {
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
+        unsigned long uRem = (unsigned long)(m_pEnd - p);
         unsigned long uBlock;
         unsigned long uDone;
         if (uRem < uFrames) {
@@ -448,12 +449,12 @@ struct DelayFilter {
                     i = m_uIdx;
                     p[i] = m_pBufBase;
                     m_uRem = m_uStep[i];
-                    i++;
-                    m_uIdx = i;
-                    if (i == 5) m_uIdx = 0;
+                    m_uIdx = ++i;
+                    if (m_uIdx == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = uFrames - uDone;
-                uRem = m_uRem < uLeft ? m_uRem : uLeft;
+                uRem = m_uRem;
+                if (uRem >= uLeft) uRem = uLeft;
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
@@ -515,14 +516,14 @@ long RampRoomVerb71::Execute71(AkBuf* pBuf, bool bEOF) {
     m_rRev.SetTarget(m_pParams->Get20());
     m_rWidth.SetTarget(m_pParams->Get38());
     m_rCutoff.SetTarget(m_pParams->Get34());
-    float* p0 = pBuf->ppData[0];
-    float* p1 = pBuf->ppData[1];
-    float* p2 = pBuf->ppData[2];
-    float* p3 = pBuf->ppData[3];
-    float* p4 = pBuf->ppData[4];
-    float* p5 = pBuf->ppData[5];
-    float* p6 = pBuf->ppData[6];
-    float* p7 = pBuf->ppData[7];
+    float* p0 = pBuf->GetChannel(0);
+    float* p1 = pBuf->GetChannel(1);
+    float* p2 = pBuf->GetChannel(2);
+    float* p3 = pBuf->GetChannel(3);
+    float* p4 = pBuf->GetChannel(4);
+    float* p5 = pBuf->GetChannel(5);
+    float* p6 = pBuf->GetChannel(6);
+    float* p7 = pBuf->GetChannel(7);
     unsigned long uFrames = pBuf->uValidFrames;
     long eResult = 0x2d;
     if (bEOF) {
