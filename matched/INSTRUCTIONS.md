@@ -5767,3 +5767,21 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **Force the order of a sum with a named part:** `const double px = (subX - 1.0) * dx; height = h10 + subZ * dz + px;` made a whole block of 00a6ecb0 match; in one expression cl does the `subZ * dz` part first.
 - **`o(1)` for `o.y` in a transform helper** changes which of two equal stack slots a component gets (00b13700).
 - **nightsearch.py:** the gains come early; after the first slices hours of searching added little. Nothing better found so far for 00bed6f0, 0090f600, 008f7160, 004c1a00, 009e99e0, 009fa290, 00a014d0, 007c1570 (46,000 forms).
+
+## LESSONS FROM CONTRIBUTOR PRs #2840-#2841 (2026-12-28)
+
+- **Const element readers of the Havok maths that return `hkReal` by value** (`hkVector4::operator()(int) const`,
+  `hkMatrix3::operator()(int, int) const`) turned the last pair of x87 operands in two functions (00b28f10, 00a41d60). Try it, together with
+  a `dot3` written as `t(0) * a(0) + t(1) * a(1) + t(2) * a(2)`, before any long search when only fld/fmul pairs are left. The game's own
+  helpers differ from call to call: 00c09dc0 still wants a reference in one of them.
+- **Name the columns first** (`hkVector4& r0 = m.getColumn(0)`, r1, r2) when several `setCross` calls follow (00b28f10).
+- **The same statement can be written differently at each call** (00a41d60: two `add4` of a named reference, the third as
+  `sum.setAdd4(sum, right)` on a named reference to the result). When a search has versions whose only wrong pair is late, keep those and vary
+  only the statements after it: ten seconds after 240,000 general variants had failed.
+- **Keep every different set of wrong bytes alive, not only the best score**, and combine them (00b28f10, 00c09dc0).
+- **A length that gets closer can be a lost rounding step** (007b6a20): a named `float` local is a `cvtsd2ss`/`cvtss2sd` pair with
+  /arch:SSE2. Keep it when the exe has the pair, even if the search prefers the shorter code.
+- **Rows that were right before are the best test of a search result**: a lower number of wrong rows that breaks a part which already matched is a
+  step back (007b6a20, 009f07d0).
+- `// STATUS: MATCH` belongs in the first line of a finished file: funcdocs.py lists the file as "in progress" and `constcheck.py --all` skips
+  it without the line.
