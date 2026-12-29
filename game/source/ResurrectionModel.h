@@ -31,17 +31,19 @@ public:
 
 protected:
     ResourceId m_unknownF8;                                            // +0xf8
-    ResourceId m_unknown100;                                           // +0x100
+    friend class Resurrection;
+
+    ResourceId m_placeEffect;                                          // +0x100
     ResourceId m_unknown108;                                           // +0x108
-    ResourceId m_unknown110;                                           // +0x110
-    ResourceId m_unknown118;                                           // +0x118
-    ResourceId m_unknown120;                                           // +0x120
-    ResourceId m_unknown128;                                           // +0x128
-    SharedString m_unknown130;                                         // +0x130
-    SharedString m_unknown134;                                         // +0x134
-    float m_unknown138;                                                // +0x138
+    ResourceId m_bleedEffect2;                                         // +0x110
+    ResourceId m_bleedEffect1;                                         // +0x118
+    ResourceId m_bodyEffect;                                           // +0x120  where the dead one stands up
+    ResourceId m_beamEffect;                                           // +0x128  from the caster to him
+    SharedString m_casterPart;                                         // +0x130  a marker or joint, where the beam starts
+    SharedString m_bodyPart;                                           // +0x134  a marker, where it ends
+    float m_range;                                                     // +0x138
     float m_unknown13C;                                                // +0x13c
-    float m_unknown140;                                                // +0x140
+    float m_angle;                                                     // +0x140  how far from where he looks they may be
     int m_unknown144;                                                  // +0x144
     int m_unknown148;                                                  // +0x148
     int m_unknown14C;                                                  // +0x14c

@@ -252,7 +252,7 @@ void Bot_Resurrection::PrepareStep()
         return;
     Biped* character = (Biped*)owner->GetSrEntity()->GetCharacter();
     Resurrection* magic = (Resurrection*)character->GetMagic(6);
-    if (magic && magic->IsResurrectedBy(body, character, 0))
+    if (magic && magic->HasRevived(body, character, 0))
     {
         m_unreachable += body;
         m_body = 0;

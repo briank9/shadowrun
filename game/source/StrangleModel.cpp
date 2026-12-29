@@ -36,13 +36,13 @@ StrangleModel::StrangleModel(ClassData* classData) : MagicModel(classData)
 {
     m_unknown108 = 1.5f;
     m_unknown10C = 0.8f;
-    m_unknown110 = 0.5f;
-    m_unknown11C = 5.0f;
-    m_unknown100 = 5;
-    m_unknown104 = 20;
-    m_unknown120 = 0.17453292f;
-    m_unknown114.m_low = -0.3f;
-    m_unknown114.m_high = 0.0f;
+    m_spread = 0.5f;
+    m_radius = 5.0f;
+    m_maxCount = 5;
+    m_limit = 20;
+    m_tilt = 0.17453292f;
+    m_height.m_low = -0.3f;
+    m_height.m_high = 0.0f;
 }
 
 // Creates an object of its class: gets 296 bytes and a handle, then runs the constructor with the class data; returns null when there
@@ -65,14 +65,14 @@ void StrangleModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
     if (!errors->HasErrors())
     {
         IO::Read(stream, m_crystalModels);
-        IO::Read(stream, m_unknown100);
+        IO::Read(stream, m_maxCount);
         IO::Read(stream, m_unknown108);
         IO::Read(stream, m_unknown10C);
-        IO::Read(stream, m_unknown110);
-        IO::Read(stream, m_unknown11C);
-        IO::Read(stream, m_unknown104);
-        IO::Read(stream, m_unknown120);
-        IO::Read(stream, m_unknown114);
+        IO::Read(stream, m_spread);
+        IO::Read(stream, m_radius);
+        IO::Read(stream, m_limit);
+        IO::Read(stream, m_tilt);
+        IO::Read(stream, m_height);
     }
 }
 
@@ -84,14 +84,14 @@ void StrangleModel::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::Write(stream, m_crystalModels);
-        IO::Write(stream, m_unknown100);
+        IO::Write(stream, m_maxCount);
         IO::Write(stream, m_unknown108);
         IO::Write(stream, m_unknown10C);
-        IO::Write(stream, m_unknown110);
-        IO::Write(stream, m_unknown11C);
-        IO::Write(stream, m_unknown104);
-        IO::Write(stream, m_unknown120);
-        IO::Write(stream, m_unknown114);
+        IO::Write(stream, m_spread);
+        IO::Write(stream, m_radius);
+        IO::Write(stream, m_limit);
+        IO::Write(stream, m_tilt);
+        IO::Write(stream, m_height);
     }
 }
 }

@@ -11,12 +11,12 @@
 #include "HitData.h"
 #include "SrAnimStateEngines.h"
 #include "SrBipedModel.h"
-#include "SrBleedOutChange.h"
 #include "SrGameType.h"
-#include "SrAbilityCalls.h"
+#include "SrAbilities.h"
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
 #include "SrSitAware.h"
+#include "SrWorldChanges.h"
 
 namespace sr
 {
@@ -93,7 +93,7 @@ void Biped::Vf8A()
         player->m_unknown180.SetNumber(m_recentAttacker);
     Magic* resurrection = GetMagic(6);
     if (resurrection)
-        ((ResurrectionOfPlayer*)resurrection)->SetRecentAttacker(m_recentAttacker);
+        ((Resurrection*)resurrection)->SetAttackerOfAll(m_recentAttacker);
 }
 
 __forceinline void Biped::FindRecentAttacker(Adept::PlayerIdentifier& player, srPlayer* own, double duration) const
@@ -636,7 +636,7 @@ speak:
             if (otherPlayer)
                 m_unknownF40.CopyNumber(&otherPlayer->GetId());
         }
-        objects->QueueChange(new BipedBleedOutChange(this, 1, false, hit->m_effect2, hit->m_effect1, 2));
+        objects->QueueChange(new BipedBleedOutChange(this, true, false, hit->m_effect2, hit->m_effect1, 2));
     }
     if (!Object::TakeHit(source, hit))
         return false;
@@ -645,7 +645,7 @@ speak:
     if (m_zoom)
     {
         m_unknown828 = time;
-        EndZoom();
+        StopZoom();
     }
     return true;
 }

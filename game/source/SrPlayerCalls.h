@@ -1,4 +1,5 @@
-// Two functions of humanPlayer that are still missing in SrPlayer.h: the pictures over the whole screen, such as those of magic and tech.
+// Functions of srPlayer and humanPlayer that are still missing in SrPlayer.h, among them those for the pictures over the whole screen, such
+// as those of magic and tech.
 // The names of the functions are ours.
 #pragma once
 
@@ -7,6 +8,13 @@
 
 namespace sr
 {
+class srPlayerCalls : public srPlayer
+{
+public:
+    // Passes a character that he has noticed on to what controls the player.
+    void NoteSeen(Biped* target, float distance, float unknown);       // 0x007820f0
+};
+
 class humanPlayerCalls : public humanPlayer
 {
 public:

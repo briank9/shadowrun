@@ -117,6 +117,8 @@ public:
 
 private:
     friend class Magic;
+    friend class Teleport;
+    friend class TreeOfLife;
 
     // The usual callback of an order for a projectile.
     static bool PlaceProjectile(Adept::OrderForm* order, Node* object, void* context);   // 0x008d5e60

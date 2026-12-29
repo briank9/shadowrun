@@ -33,6 +33,7 @@ static __forceinline void SetBetween(Vec4& out, const Vec4& a, const Vec4& b, fl
     out.w = a.w * rest + b.w * share;
 }
 
+// The machine that controls him sets the value at +0x984.
 // FUNCTION: 007d0d10 ?SetSmokeAmountIfHere@Biped@sr@@QAEXM@Z
 void Biped::SetSmokeAmountIfHere(float value)
 {
@@ -121,6 +122,7 @@ void Biped::UpdateEssenceSound(BipedModel* model)
 // FUNCTION: 007d30f0 ?StartSparks@Biped@sr@@QAEXXZ
 void Biped::StartSparks() { m_unknown91C = LookUpModel()->m_unknown7A0.m_unknown1C.y; }
 
+// The flag at +0x344 in the settings of the weapon in his hand; false without a weapon.
 // FUNCTION: 007d35f0 ?GetUnknown344OfWeapon@Biped@sr@@QAE_NXZ
 bool Biped::GetUnknown344OfWeapon()
 {
@@ -179,6 +181,7 @@ bool Biped::VfAA(const BipedModel* model, HitData* hit, float cost)
 // FUNCTION: 007d3900 ?SetVitality@Biped@sr@@UAEXM@Z
 void Biped::SetVitality(float essence) { m_essence.Set(essence); }
 
+// Whether the settings let his skin harden.
 // FUNCTION: 007d3950 ?HasHardening@Biped@sr@@QAE_NPAVBipedModel@2@@Z
 bool Biped::HasHardening(BipedModel* model)
 {
@@ -187,6 +190,7 @@ bool Biped::HasHardening(BipedModel* model)
     return model->m_unknown674 > 0.0f;
 }
 
+// Whether the value at +0x6a8 of the settings is above 0.
 // FUNCTION: 007d3980 ?HasUnknown7D3980@Biped@sr@@QAE_NPAVBipedModel@2@@Z
 bool Biped::HasUnknown7D3980(BipedModel* model)
 {
@@ -512,6 +516,7 @@ bool Biped::ReleaseEssenceHold(int id)
     return false;
 }
 
+// 0 when he does not have it.
 // FUNCTION: 007d5e30 ?GetTech@Biped@sr@@QAEPAVTech@2@H@Z
 Tech* Biped::GetTech(int tech)
 {
@@ -531,6 +536,7 @@ const TechModel* Biped::GetTechModel(int tech)
     return 0;
 }
 
+// 0 when he does not have it.
 // FUNCTION: 007d5fb0 ?GetMagic@Biped@sr@@QAEPAVMagic@2@H@Z
 Magic* Biped::GetMagic(int magic)
 {
@@ -814,11 +820,12 @@ void Biped::StopGrapple()
         GetTech(17)->SwitchOff(0);
 }
 
+// The count that his Teleport magic keeps, 0 without the magic.
 // FUNCTION: 007d89a0 ?GetTeleportValue@Biped@sr@@QAEHXZ
 int Biped::GetTeleportValue()
 {
     if (HasMagic(1))
-        return ((Teleport*)GetMagic(1))->m_unknownF0;
+        return ((Teleport*)GetMagic(1))->GetCount();
     return 0;
 }
 
@@ -829,9 +836,9 @@ void Biped::ApplyRemoteTeleport(int value, Vec3 target)
     if (HasMagic(1))
     {
         Teleport* teleport = (Teleport*)GetMagic(1);
-        teleport->m_unknownF0 = value;
+        teleport->SetCount(value);
         Vec3 start = m_element.Get()->GetWorldPlace().position;
-        teleport->Start(start, target);
+        teleport->ShowEffects(start, target);
     }
 }
 

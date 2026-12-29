@@ -26,15 +26,15 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c84
 
-protected:
+public:
     Array<ResourceId> m_crystalModels;                                 // +0xf8
-    int m_unknown100;                                                  // +0x100
-    int m_unknown104;                                                  // +0x104
+    int m_maxCount;                                                    // +0x100  crystals of one cast
+    int m_limit;                                                       // +0x104  crystals of a team
     float m_unknown108;                                                // +0x108
     float m_unknown10C;                                                // +0x10c
-    float m_unknown110;                                                // +0x110
-    FloatRange m_unknown114;                                           // +0x114
-    float m_unknown11C;                                                // +0x11c
-    Radians m_unknown120;                                              // +0x120  an angle
+    float m_spread;                                                    // +0x110  how far a crystal is moved to the side at random
+    FloatRange m_height;                                               // +0x114  and along the ground's normal
+    float m_radius;                                                    // +0x11c  how far from the middle the rays end
+    Radians m_tilt;                                                    // +0x120  the most that a crystal leans
 };
 }

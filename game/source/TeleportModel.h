@@ -55,7 +55,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957ca8
 
-protected:
+public:
     ResourceId m_shaderBallId1;                                        // +0xf8
     ResourceId m_shaderBallId2;                                        // +0x100
     NodeReference<Elemental::ShaderBall> m_shaderBall1;                // +0x108
@@ -65,7 +65,7 @@ protected:
     float m_unknown118;                                                // +0x118
     float m_unknown11C;                                                // +0x11c
     float m_unknown120;                                                // +0x120
-    float m_unknown124;                                                // +0x124
+    int m_unknown124;                                                  // +0x124
     ResourceId m_unknown128;                                           // +0x128
     ResourceId m_unknown130;                                           // +0x130
     ResourceId m_unknown138;                                           // +0x138

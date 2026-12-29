@@ -37,7 +37,7 @@ MagicModel::MagicModel(ClassData* classData) : EquipmentModel(classData)
     float value = 0.0f;
     m_castTime = 0.5f;
     m_rechargeTime = 0.5f;
-    m_unknown84.SetKeyed(0);
+    m_essenceHold.SetKeyed(0);
     m_essenceCost.SetKeyed(1);
     m_quickSlotCost = 0.0f;
     m_runningEssenceCost.SetKeyed(value);
@@ -82,7 +82,7 @@ void MagicModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         {
             IO::Read(stream, m_essenceCost);
             IO::Read(stream, m_runningEssenceCost);
-            IO::Read(stream, m_unknown84);
+            IO::Read(stream, m_essenceHold);
         }
         else
         {
@@ -94,7 +94,7 @@ void MagicModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
             m_runningEssenceCost.Set(runningCost, id);
             unsigned number;
             IO::Read(stream, number);
-            m_unknown84.Set(number, id);
+            m_essenceHold.Set(number, id);
         }
         IO::Read(stream, m_castTime);
         IO::Read(stream, m_rechargeTime);
@@ -141,7 +141,7 @@ void MagicModel::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(stream, m_essenceCost);
         IO::Write(stream, m_runningEssenceCost);
-        IO::Write(stream, m_unknown84);
+        IO::Write(stream, m_essenceHold);
         IO::Write(stream, m_castTime);
         IO::Write(stream, m_rechargeTime);
         IO::Write(stream, m_unknown90);

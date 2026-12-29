@@ -71,6 +71,7 @@ void Tech::Toggle(int unknown)
         SwitchOn(unknown);
 }
 
+// Does nothing when it is already in that state.
 // FUNCTION: 00880230 ?SetOn@Tech@sr@@UAEX_NH@Z
 void Tech::SetOn(bool isOn, int unknown)
 {
@@ -400,13 +401,13 @@ void Tech::SetObjects(ObjectList<Object>& objects)
             }
         }
         if (!isKnown)
-            ForgetObject(object);
+            AddObject(object);
     }
     ObjectList<Object>::Iterator k(own);
     for (Object* object = k.Get(); object; object = k.Get())
     {
         ++k;
-        AddObject(object);
+        ForgetObject(object);
     }
 }
 }

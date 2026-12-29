@@ -43,6 +43,7 @@ void Biped::UnregisterClass()
     s_class = 0;
 }
 
+// From the wish to jump until the time of the jump is over.
 // FUNCTION: 007a94f0 ?IsJumping@Biped@sr@@QAE_NXZ
 bool Biped::IsJumping()
 {
@@ -116,12 +117,15 @@ void Biped::SetHealth(float health) { Object::SetHealth(health); }
 // FUNCTION: 007a9660 ?GetVelocity@Biped@sr@@UAEABUVec3@@XZ
 const Vec3& Biped::GetVelocity() { return m_unknownC9C.m_linear; }
 
+// The vector at +0xcb4; what it is for is not known.
 // FUNCTION: 007a9670 ?Vf45@Biped@sr@@UAEABUVec3@@XZ
 const Vec3& Biped::Vf45() { return m_unknownCB4; }
 
+// The linear part of the motion at +0xc6c.
 // FUNCTION: 007a9680 ?Vf46@Biped@sr@@UAEABUVec3@@XZ
 const Vec3& Biped::Vf46() { return m_unknownC6C.m_linear; }
 
+// The place at +0xe40; what it is for is not known.
 // FUNCTION: 007a9690 ?Vf4A@Biped@sr@@UAEABUMatrix4x3@@XZ
 const Matrix4x3& Biped::Vf4A() { return m_unknownE40; }
 
@@ -133,6 +137,7 @@ int Biped::CountThrowables() { return CountThrowables(0); }
 // FUNCTION: 007a96e0 ?CountThrowablesOfGroup1@Biped@sr@@QAEHXZ
 int Biped::CountThrowablesOfGroup1() { return CountThrowables(1); }
 
+// Whether one looks through his eyes.
 // FUNCTION: 007a96f0 ?IsSeenInside@Biped@sr@@QBE_NXZ
 bool Biped::IsSeenInside() const
 {
@@ -165,12 +170,10 @@ bool Biped::HasUsedItem(int item) { return (m_usedItems.m_used & (1u << item)) !
 // FUNCTION: 007a97c0 ?HasUsedTech@Biped@sr@@QAE_NH@Z
 bool Biped::HasUsedTech(int tech) { return (m_usedTech.m_used & (1u << tech)) != 0; }
 
-// FUNCTION: 007aab70 ?IsSmoke@Biped@sr@@QAEHXZ
-int Biped::IsSmoke()
+// FUNCTION: 007aab70 ?IsSmoke@Biped@sr@@QAE_NXZ
+bool Biped::IsSmoke()
 {
-    if (m_smokeAmount >= 1.0f)
-        return 1;
-    return 0;
+    return m_smokeAmount >= 1.0f;
 }
 
 // FUNCTION: 007aabb0 ?IsUnknownCCC@Biped@sr@@QAEHXZ
@@ -511,6 +514,7 @@ int Biped::GetUserIndex()
     return -1;
 }
 
+// Also chooses the first view.
 // FUNCTION: 007adf00 ?SetPlayer@Biped@sr@@QAEXPBVsrPlayer@2@@Z
 void Biped::SetPlayer(const srPlayer* player)
 {
@@ -953,18 +957,23 @@ bool Biped::CheckFallingDamage(const Vec3* velocity, BipedModel* model)
 // FUNCTION: 007a96b0 ?ReportLanding@Biped@sr@@QAEXM@Z
 void Biped::ReportLanding(float unknown) { ((ObjectManager*)g_entityManager)->ReportLanding(this, unknown); }
 
+// The value at +0x828.
 // FUNCTION: 007bc6a0 ?Vf99@Biped@sr@@UAENXZ
 double Biped::Vf99() { return m_unknown828; }
 
+// How far his skin has hardened.
 // FUNCTION: 007bc6b0 ?Vf7F@Biped@sr@@UAEMXZ
 float Biped::Vf7F() { return m_hardening; }
 
+// The value at +0x8ac.
 // FUNCTION: 007bc6c0 ?Vf81@Biped@sr@@UAEMXZ
 float Biped::Vf81() { return m_unknown8AC; }
 
+// The value at +0xb90.
 // FUNCTION: 007bc6d0 ?VfBC@Biped@sr@@UAENXZ
 double Biped::VfBC() { return m_unknownB90; }
 
+// The value at +0xd30.
 // FUNCTION: 007bc6e0 ?Vf7C@Biped@sr@@UAEMXZ
 float Biped::Vf7C() { return m_unknownD30; }
 

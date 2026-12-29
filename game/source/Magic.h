@@ -11,6 +11,12 @@
 #include "ObjectList.h"
 #include <vector>
 
+namespace Elemental
+{
+class Element;
+class ParameterScope;
+class Snapshot;
+}
 namespace Havok { class World; }
 
 namespace Elemental
@@ -148,17 +154,19 @@ public:
     virtual void AimAt(const Vec3* target);
     virtual void FireProjectile(const ResourceId& model, const Matrix4x3* place);
     // Which objects are his, for a machine that gets the list from another one. The names of these are guesses.
-    // INLINE: 008670a0 ?ForgetObject@Magic@sr@@UAEXPAVObject@2@@Z
-    virtual void ForgetObject(Object* object) {}
-    // INLINE: 00868920 ?AddObject@Magic@sr@@UAEXPAVObject@2@@Z
+    // INLINE: 008670a0 ?AddObject@Magic@sr@@UAEXPAVObject@2@@Z
     virtual void AddObject(Object* object) {}
+    // INLINE: 00868920 ?ForgetObject@Magic@sr@@UAEXPAVObject@2@@Z
+    virtual void ForgetObject(Object* object) {}
     // INLINE: 008670b0 ?CollectObjects@Magic@sr@@UAEHPAV?$ObjectList@VObject@sr@@@@@Z
     virtual int CollectObjects(ObjectList<Object>* objects) { return 0; }
     virtual void SetObjects(ObjectList<Object>& objects);
-    // INLINE: 00868930 ?Vf37@Magic@sr@@UAEXHHHH@Z
-    virtual void Vf37(int unknown1, int unknown2, int unknown3, int unknown4) {}
-    // INLINE: 00868940 ?Vf38@Magic@sr@@UAEXH@Z
-    virtual void Vf38(int unknown) {}
+    // Makes the object that the magic stands for there. The server has told all machines to do so.
+    // INLINE: 00868930 ?CreateObject@Magic@sr@@UAEXPBUVec3@@PBUAngles@@PAVObject@2@H@Z
+    virtual void CreateObject(const Vec3* place, const Angles* angles, Object* target, int group) {}
+    // Takes back what it did to the object, or makes the object vanish.
+    // INLINE: 00868940 ?RemoveObject@Magic@sr@@UAEXPAVObject@2@@Z
+    virtual void RemoveObject(Object* object) {}
     // Another machine has done it.
     virtual void StartCastFromNetwork();
     virtual void TakeRunningCostFromNetwork();

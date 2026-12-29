@@ -78,8 +78,9 @@ public:
     bool AddPlace(Snapshot* snapshot, const Matrix4x3& place, int unknown);   // 0x005530a0
     // The value may stand in an outer group. 0: there is none.
     Parameter* Find(Snapshot* snapshot, int number);                   // 0x00553f30
-    void AddFloat(Snapshot* snapshot, int number, float value);        // 0x00552a50
-    // These three return 0 when there is no room.
+    // These five return 0 when there is no room.
+    Parameter* AddFloat(Snapshot* snapshot, int number, float value);  // 0x00552a50
+    Parameter* AddInt(Snapshot* snapshot, int number, int value);      // 0x00552ab0
     Parameter* AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
     Parameter* AddColor(Snapshot* snapshot, int number, const Vec4& value);   // 0x00552560
     Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
@@ -97,8 +98,13 @@ public:
     // The name is a guess.
     bool IsLit(const Bounds* bounds);                                  // 0x005518f0
 
+    // The one that this one adds to.
+    ParameterScope* GetOuter() const { return m_outer; }
+
 private:
-    int   m_unknown00[4];                                              // +0x00
+    int   m_unknown00;                                                 // +0x00
+    ParameterScope* m_outer;                                           // +0x04
+    int   m_unknown08[2];                                              // +0x08
     int   m_worldPlace;                                                // +0x10  where these two stand, 0: nowhere
     int   m_view;                                                      // +0x14
     int   m_unknown18;                                                 // +0x18
@@ -166,8 +172,8 @@ public:
     void DrawIfVisible(Element* element, ParameterScope* scope);       // 0x00555780
     ParameterScope* NewCameraScope(Camera* camera);                    // 0x0055c9b0  0 when there is no room
     // For all that is drawn from now on, unless the place is locked.
-    void SetTexture(BaseTexture* texture, int number);                 // 0x0055cbf0
     void ClearTextures();                                              // 0x0055cc50
+    void SetTexture(BaseTexture* texture, int number);                 // 0x0055cbf0  only while nothing else holds this place
     ParameterScope* NewScope(ParameterScope* outer);                   // 0x005583f0
     // 0 when there is no room.
     DrawCommand* NewDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Shader* shader);   // 0x0055c7c0

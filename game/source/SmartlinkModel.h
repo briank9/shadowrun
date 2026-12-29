@@ -27,6 +27,8 @@ public:
 
 protected:
     friend class Biped;
+    friend class Smartlink;
+    friend class SmartlinkElement;
 
     float m_unknownB8;                                                 // +0xb8
     float m_unknownBC;                                                 // +0xbc
@@ -34,20 +36,20 @@ protected:
     float m_unknownC4;                                                 // +0xc4
     float m_unknownC8;                                                 // +0xc8
     float m_unknownCC;                                                 // +0xcc
-    ResourceId m_unknownD0;                                            // +0xd0
+    ResourceId m_shaderBallId;                                            // +0xd0
     Vec2 m_unknownD8;                                                  // +0xd8
-    SharedString m_boneName;                                           // +0xe0  a guess
-    int m_unknownE4;                                                   // +0xe4
-    float m_unknownE8;                                                 // +0xe8
-    float m_unknownEC;                                                 // +0xec
-    float m_unknownF0;                                                 // +0xf0
-    float m_unknownF4;                                                 // +0xf4
-    float m_unknownF8;                                                 // +0xf8
-    float m_unknownFC;                                                 // +0xfc
-    float m_unknown100;                                                // +0x100
-    float m_unknown104;                                                // +0x104
-    ResourceId m_unknown108;                                           // +0x108
-    ResourceId m_unknown110;                                           // +0x110
-    Vec3 m_unknown118;                                                 // +0x118
+    SharedString m_jointName;                                           // +0xe0  a guess
+    int m_numSegments;                                                   // +0xe4
+    float m_radius;                                                 // +0xe8
+    float m_angle;                                                 // +0xec
+    float m_lockedRadius;                                                 // +0xf0
+    float m_lockedAngle;                                                 // +0xf4
+    float m_columnSpeed;                                                 // +0xf8
+    float m_lockedColumnSpeed;                                                 // +0xfc
+    float m_scrollSpeed;                                                // +0x100
+    float m_spinSpeed;                                                // +0x104
+    ResourceId m_lockEffect;                                           // +0x108
+    ResourceId m_weaponEffect;                                           // +0x110
+    Vec3 m_weaponEffectOffset;                                                 // +0x118
 };
 }

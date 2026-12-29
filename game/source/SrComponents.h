@@ -12,27 +12,13 @@
 #include "Magic.h"
 #include "SrClassGroup.h"
 #include "SrComponent.h"
+#include "Strangle.h"
 #include "Tech.h"
+#include "TreeOfLife.h"
 #include "Zoom.h"
 
 namespace sr
 {
-class Strangle : public Magic
-{
-public:
-    static void SaveNew(IO::Stream* stream, const Adept::ComponentModel* model);   // 0x008698b0
-
-    static Adept::ComponentClassData* s_class;                         // 0x01959cc4
-};
-
-class TreeOfLife : public Magic
-{
-public:
-    static void SaveNew(IO::Stream* stream, const Adept::ComponentModel* model);   // 0x0086dd50
-
-    static Adept::ComponentClassData* s_class;                         // 0x01959cc8
-};
-
 class Minion : public Magic
 {
 public:

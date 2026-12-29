@@ -180,6 +180,8 @@ public:
     // The object goes away after so many seconds.
     void  RemoveAfter(float seconds);                                  // 0x008da1a0
     void  KillAfter(float seconds);                                    // 0x008da1c0
+    // INLINE: 0086a040 ?GetGroup@Object@sr@@QBEHXZ
+    int GetGroup() const { return m_group; }
     void  RequestGroup(int group);                                     // 0x008da200
     int   FindBone(int name);                                          // 0x008dc2f0  one of the 128 names that the game knows
     // A joint other than the root that is near the middle of the object. False when it did not find one in three tries.
@@ -223,6 +225,8 @@ public:
     ObjectModel* GetObjectModel() const { return ((const ObjectHandle<ObjectModel>&)m_model).Get(); }
     ObjectModel* GetModelByCall() const { return (ObjectModel*)m_model.GetByCall(); }
 
+    int GetNumJoints() const { return m_joints.GetSize(); }
+    Adept::JointElement* GetJoint(int i) const { return m_joints[i]; }
     ObjectModel* LookUpModel() const { return ((const ObjectHandle<ObjectModel>&)m_model).LookUp(); }
 
     static Adept::EntityClassData* s_class;                            // 0x01959f38

@@ -45,10 +45,10 @@ public:
     virtual void OnObjectDead(Object* object);
     virtual void OnObjectRemoved(Object* object);
     // Which objects are his, for a machine that gets the list from another one. The names of these are guesses.
-    // INLINE: 00863a90 ?ForgetObject@Tech@sr@@UAEXPAVObject@2@@Z
-    virtual void ForgetObject(Object* object) {}
-    // INLINE: 00863aa0 ?AddObject@Tech@sr@@UAEXPAVObject@2@@Z
+    // INLINE: 00863a90 ?AddObject@Tech@sr@@UAEXPAVObject@2@@Z
     virtual void AddObject(Object* object) {}
+    // INLINE: 00863aa0 ?ForgetObject@Tech@sr@@UAEXPAVObject@2@@Z
+    virtual void ForgetObject(Object* object) {}
     // INLINE: 00863ab0 ?CollectObjects@Tech@sr@@UAEHPAV?$ObjectList@VObject@sr@@@@@Z
     virtual int CollectObjects(ObjectList<Object>* objects) { return 0; }
     virtual void SetObjects(ObjectList<Object>& objects);

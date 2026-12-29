@@ -38,6 +38,7 @@ struct ApplicationState
 class Application : public Receiver
 {
 public:
+    const ObjectHandle<Elemental::Root>& GetRoot() const { return m_root; }
     static void RegisterClass();
     static void UnregisterClass();
 

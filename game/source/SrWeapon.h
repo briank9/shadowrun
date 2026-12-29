@@ -243,7 +243,7 @@ public:
     void SetZoom(int zoom);                                            // 0x00895450
     int  GetZoom() const;                                              // 0x00887ac0
     HUDElement* GetHudElement();                                       // 0x0088e3e0
-    bool CastRay(const Vec3& from, const Vec3& direction, int group, Vec3* place, Adept::Entity** object, int layer, float length,
+    bool CastRay(const Vec3& from, const Vec3& direction, unsigned short group, Vec3* place, Adept::Entity** object, int layer, float length,
                         MaterialId* material, unsigned char* bone);    // 0x00890e90
     bool IsAimedAtFriend(Biped* biped);                                // 0x00891090
     // Finds out what a shot hits now. False: nobody holds the weapon.

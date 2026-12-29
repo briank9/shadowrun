@@ -23,8 +23,8 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c88
 
-protected:
-    ResourceId m_unknownF8;                                            // +0xf8
+public:
+    ResourceId m_treeModel;                                            // +0xf8  nothing happens without it
     int m_unknown100;                                                  // +0x100
 };
 }

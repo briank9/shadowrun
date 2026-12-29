@@ -121,6 +121,8 @@ public:
     virtual void RequestGift(int unknown1, int unknown2);              // 0x0077bc70
     virtual bool HasWeaponOfType(const ResourceId& type);              // 0x0077dff0
 
+    const Adept::PlayerIdentifier& GetUnknown180() const { return m_unknown180; }
+
     // The quick slot (0 to 2) with the item, 3 when none has it.
     int FindQuickSlotOfTech(int tech);                                 // 0x0077bd70
     int FindQuickSlotOfMagic(int magic);                               // 0x0077bdc0

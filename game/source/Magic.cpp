@@ -262,6 +262,7 @@ void Magic::TakeEffect(bool isAttached)
         StartLasting();
 }
 
+// What a cast costs, taken from the settings.
 // FUNCTION: 0087d020 ?GetEssenceCost@Magic@sr@@QAEMXZ
 float Magic::GetEssenceCost()
 {
@@ -787,13 +788,13 @@ void Magic::SetObjects(ObjectList<Object>& objects)
             }
         }
         if (!isKnown)
-            ForgetObject(object);
+            AddObject(object);
     }
     ObjectList<Object>::Iterator k(own);
     for (Object* object = k.Get(); object; object = k.Get())
     {
         ++k;
-        AddObject(object);
+        ForgetObject(object);
     }
 }
 

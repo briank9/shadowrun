@@ -26,8 +26,8 @@ public:
 public:
     KeyedNumber m_essenceCost;                                         // +0x78
     KeyedFloat m_runningEssenceCost;                                   // +0x7c
-    float m_quickSlotCost;                                               // +0x80
-    KeyedNumber m_unknown84;                                           // +0x84
+    float m_quickSlotCost;                                             // +0x80
+    KeyedNumber m_essenceHold;                                         // +0x84  held back as long as the objects of the magic exist
     float m_castTime;                                                  // +0x88
     float m_rechargeTime;                                              // +0x8c
     KeyedFloat m_unknown90;                                            // +0x90

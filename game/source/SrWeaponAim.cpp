@@ -37,8 +37,8 @@ public:
 
 // What a ray hits first. The caller gives 0 for all that he does not want to know. The part of a character is 0xff when the ray
 // has not hit one. ORIGINAL BUG: a place is also stored when the ray has hit nothing.
-// FUNCTION: 00890e90 ?CastRay@Weapon@sr@@QAE_NABUVec3@@0HPAU3@PAPAVEntity@Adept@@HMPAUMaterialId@@PAE@Z
-bool Weapon::CastRay(const Vec3& from, const Vec3& direction, int group, Vec3* place, Adept::Entity** object, int layer, float length,
+// FUNCTION: 00890e90 ?CastRay@Weapon@sr@@QAE_NABUVec3@@0GPAU3@PAPAVEntity@Adept@@HMPAUMaterialId@@PAE@Z
+bool Weapon::CastRay(const Vec3& from, const Vec3& direction, unsigned short group, Vec3* place, Adept::Entity** object, int layer, float length,
                      MaterialId* material, unsigned char* bone)
 {
     Vec3 to;

@@ -51,6 +51,17 @@ public:
     // Only the server does that: the change goes to all machines.
     void ReportLanding(Biped* biped, float damage);                    // 0x007209b0  tells the server; the name is ours
     void QueueChange(WorldChange* change);                             // 0x007249d0
+    // An object belongs to a magic of a character from now on, or not any more. The name is ours.
+    void QueueBindingChange(Biped* owner, int equipment, Object* object, bool isBound);    // 0x00726830
+    // The crystals of the magic Strangle: a team may only have some of them, the oldest one vanishes when there are too many.
+    void AddCrystal(Object* crystal, Biped* owner, int limit);         // 0x007275b0
+    void RemoveCrystal(Object* crystal, Biped* owner);                 // 0x00720700
+    // Tells all machines to make the object of a magic there. The name is ours.
+    void QueueMagicObject(Biped* owner, int magic, const Vec3& place, const Angles& angles, Object* target, int group);   // 0x00722800
+    // Gives a dead player a new character there; 0 when it does not work.
+    Biped* RespawnPlayer(srPlayer* player, const Vec3& position, const Angles& angles, bool isForced, int unknown);   // 0x00724b90
+    // Asks the server to carry out his resurrection magic.
+    void RequestResurrection(Biped* caster);                           // 0x0071e910
     void UseWeapons();                                                 // 0x00721260  what the other machines have reported
     // Both delete objects that do not outlive a round: those of one pool of handles, or those in the list.
     void DeletePoolObjects(int pool);                                  // 0x0071e7a0

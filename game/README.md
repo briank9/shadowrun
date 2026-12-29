@@ -494,6 +494,13 @@
 | `source/DialogueControlEntry.cpp` | 71 (rules for one dialogue line) | all match; left out: empty 0x008ad090, 4-byte stream Read/Write copies |
 | `source/DialogueControl.cpp` | 71 (table of dialogue control entries and text tables) | all match; left out: empty 0x008ad130 |
 | `source/VocalizationTable.cpp` | 150 (table of 246 voice vocalizations with sounds, texts, colors, and timings) | all match; left out: empty functions, 4-byte stream copies, 5-byte identity helpers, 0x008ae7c0, Vocalization ??_G 0x008ae860, non-scalar vector copies |
+| `source/Teleport.cpp`, `Teleport.h` | 21 (class `sr::Teleport`: the magic that jumps ahead) | all match |
+| `source/Vision.cpp`, `Vision.h` | 70 (class `sr::Vision`: the tech that shows characters through walls), 51 of them copies of containers | all match |
+| `source/Smartlink.cpp`, `Smartlink.h` | 20 (class `sr::Smartlink`: the tech that shows where the weapon points) | all match; left out: 0x008733d0, 0x00873cf0 |
+| `source/SmartlinkPrimitive.cpp`, `SmartlinkElement.cpp`, `SmartlinkElement.h` | 15 and 14 (the drawing of its beam) | all match |
+| `source/Resurrection.cpp`, `Resurrection.h` | 83 (class `sr::Resurrection`), 53 of them copies of containers | all match; left out: 0x00866120, 0x00867850, 0x00867f40 |
+| `source/Strangle.cpp`, `Strangle.h` | 188 (class `sr::Strangle`), 166 of them copies of containers | all match; left out: 0x0086c630 |
+| `source/TreeOfLife.cpp`, `TreeOfLife.h` | 65 (class `sr::TreeOfLife`), 41 of them copies of containers | all match; left out: 0x0086e480 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1085,3 +1092,16 @@
 - In `VocalizationTable::~VocalizationTable` (0x008af3b0), caching `Entries::iterator end = m_entries.end();` before the delete loop keeps the end pointer in `ebp` instead of reloading it after each `delete *it` call (194 -> 185 bytes, exact match).
 - `sr::Vocalization` has 4 bytes of padding at `+0x3c` because its six 16-byte color fields (`+0x40..+0x9f`) are 16-byte aligned `Vec4` values, not 4-byte aligned `Color` structs.
 - `sr::VocalizationTable`'s entry vector uses a `HeapAllocator<T>` subclass (`ShadowrunAllocator<T>`) that allocates from `g_shadowrunHeap` (`0x01942e4c`), matching the `GaiaAllocator` pattern in `GaiaHeap.h`.
+- A function that does not use `this` can still be a member: when a caller keeps ecx free and takes ebx in its place, it is no static function (`Strangle::Destroy`).
+- When the exe pushes the address of a local where cl pushes the result of a constructor, the text has a name: `SharedWString text(L"");`. If it is destroyed before the next line, it stands in its own block.
+- A string that is set to 0 before the call is an argument by reference, not a result (`MakeObjectName`).
+- `Vec3 position = GetPosition(object->GetTransform())` with a small static function reads x, y, z over the returned pointer; a copy written directly adds 0x24 first.
+- Mixed numbers: `unsigned id = model->GetId().m_low;` and then `value.Get(id)` gives another choice of registers than all in one line.
+- `model->m_array[i]` as the argument itself, not `models[i]` over a pointer taken before the loop.
+- A destructor with `iterator end = list.end();` before the loop keeps the end in a register.
+- A handle found by its index through a small struct with a member function (`BipedFinder`) keeps the registers of a loop.
+- Teleport: values are reached through `Array<>::operator[]`; a local for the owner before SetAttachments; getters for y and z only where the exe loads x later.
+- Vision::Update: a whole vector is assigned (`Vec3(0, 0, 1)`), not three members.
+- SmartlinkElement::Draw: `float spin = speed * time; spin = fmodf(spin, 6.2831853f);` takes the place of a volatile local.
+- Smartlink::SetTarget: ids compared by m_low and m_high; `bool isEnemy` as a local. CastRay takes the group as unsigned short.
+- Explicit instantiation (`INSTANTIATE:`) also works with private nested types.

@@ -168,7 +168,7 @@ public:
     void SetUnknown989();                                              // 0x007a9570
     double GetUnknown990Part();                                        // 0x007a9580  which part of a time has passed
     void NoteBinding();                                                // 0x007a9600
-    int  IsSmoke();                                                    // 0x007aab70
+    bool IsSmoke();                                                    // 0x007aab70
     int  IsUnknownCCC();                                               // 0x007aabb0
     int  IsUnknownCD0();                                               // 0x007aabd0
     bool IsUnknownCD0AtStart();                                        // 0x007aae00
@@ -294,6 +294,10 @@ public:
     float GetMagicRecharge(int magic);                                 // 0x007d8660
     void SetMagicRecharge(int magic, float share);                     // 0x007d86b0
     void StopGrapple();                                                // 0x007d8920
+    // Where a teleport would take him, from his movement and from where he looks.
+    Vec3 GetTeleportDirection();                                       // 0x007d6dd0
+    // Moves him as far as he can go. Both places are changed. False when it does not work.
+    bool TeleportAlong(const BipedModel* model, Vec3* direction, Vec3* target, bool unknown1, float unknown2, int unknown3);   // 0x007d75c0
     int  GetTeleportValue();                                           // 0x007d89a0
     void ApplyRemoteTeleport(int value, Vec3 target);                  // 0x007d8a20
     int  CountThrowables(int group);                                   // 0x00940f80
@@ -334,6 +338,8 @@ public:
     void ReportLanding(float unknown);                                 // 0x007a96b0
     bool GetUnknown9C9(const BipedModel* model) const;                 // 0x007ab1a0  only reads the byte of the model
     BipedModel* LookUpModel() const { return (BipedModel*)((const ObjectHandle<Adept::EntityModel>&)m_model).LookUp(); }
+    // The same for calls in which the arguments behind it are worked out first.
+    const NodeReference<BipedModel>& GetBipedModelReference() const { return (const NodeReference<BipedModel>&)m_model; }
     BipedModel* GetBipedModel() const { return (BipedModel*)m_model.GetByCall(); }
     bool IsOnGround() const { return m_isOnGround; }
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
@@ -349,6 +355,8 @@ public:
     float GetEssenceDelay() const { return m_essenceDelay; }
     // Where the model of the glider is.
     const ObjectHandle<Adept::Site>& GetGliderMarker() const { return m_unknown4E4[4]; }
+    const ObjectHandle<Adept::Site>& GetMarker(int i) const { return m_unknown4E4[i]; }
+    const Angles& GetThrowAngles() const { return m_unknown3B8; }
     const ObjectHandle<WeaponAnimStateEngine>& GetWeaponAnimation() const { return m_weaponAnimations[m_animationSet]; }
     const ObjectHandle<WeaponAnimStateEngine>& GetInsideWeaponAnimation() const { return m_insideWeaponAnimations[m_animationSet]; }
     void StopZoom();                                                   // 0x0093f770  the name is ours, as the next one
@@ -395,7 +403,6 @@ public:
     int  FindWeapon(const Weapon* weapon);                             // 0x009405c0  its slot, -1: none
     bool IsSmartlinkUsable();                                          // 0x00940b20
     float GetZoomFactor(int zoom);                                     // 0x00940b80
-    void EndZoom();                                                    // 0x0093f770
 
     // Which animation of a hit to use for a blow from there.
     void ChooseHitAnimation(Biped* from, bool unknown, int* kind, float* weight, unsigned* material);         // 0x00941ed0
@@ -453,6 +460,20 @@ public:
     int  GetMotionVariant() const { return m_motionVariant; }
     void SetCanAim(bool value) { m_unknown4E0 = value; }
     void SetUnknown904(bool value) { m_unknown904 = value; }
+    // A magic brings him back just now.
+    // INLINE: 00865aa0 ?ClearUnknown904@Biped@sr@@QAEXXZ
+    void ClearTimedEffect() { m_isProtected = false; }
+    void ClearUnknown904() { m_unknown904 = false; }
+    // INLINE: 00865ab0 ?GetUnknown904@Biped@sr@@QBE_NXZ
+    bool GetUnknown904() const { return m_unknown904; }
+    // INLINE: 00865ac0 ?SetUnknown998@Biped@sr@@QAEXM@Z
+    void SetUnknown998(float value) { m_unknown998 = value; }
+    void ClearUnknown924() { m_unknown924 = false; }
+    const Adept::PlayerIdentifier& GetRecentAttacker() const { return m_recentAttacker; }
+    // The player to whom it counts when he dies without being hit again.
+    // INLINE: 00865da0 ?SetUnknownF40@Biped@sr@@QAEXPBVPlayerIdentifier@Adept@@@Z
+    void SetUnknownF40(const Adept::PlayerIdentifier* player) { m_unknownF40.SetNumber(player); }
+    Adept::PlayerIdentifier& GetUnknownF40() { return m_unknownF40; }
     bool IsUnknown988() const { return m_unknown988; }
     bool IsUnknown989() const { return m_unknown989; }
     void SetAreaIndex(int index) { m_areaIndex = index; }
@@ -461,6 +482,10 @@ public:
     void SetProtected(bool value) { m_isProtected = value; }
     void SetTimedEffectTime(float time) { m_timedEffectTime = time; }
     Vec3 GetAimDirection() const { return m_aimDirection; }
+    Vec3 GetAimDirectionByCall() const;                                // 0x0077d520  the same
+    // Tells his anti-magic tech, if he has one that is at work, about the new character. The name is ours.
+    void PassAntiMagicTo(Biped* character);                            // 0x0093f4d0
+    void OrderStartWeapon();                                           // 0x0093f6b0
     void SetNextViewMode(int mode) { m_nextViewMode = mode; }
 
 private:
