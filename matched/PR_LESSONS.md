@@ -4,6 +4,12 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2846: log hard_2254 and hard_2223 (00bed6f0 99.7%, 00bf3cb0 99.6%)
+
+- **`00bf3cb0` (big finding):** dead `const float&` bindings in `add3clobberW` / `applyImpulse` / `_setMul3` act purely as a **global symbol-count offset mod 24**, independent of placement (`pre` / `midxy` / `midyz` / `post` produce identical code: `a3cw_pre_4` = +36 and `ai_preang_4` = +12 both give 14 differs; `ai_preang_8` = +24 and `sm3_pre_8` = +24 both return to 8 differs).
+- **`00bf3cb0`:** `dref_a3cw_2` (+18 total) flips Pair 3 (`angA.x` #3) at exact 5482/5482 B (confirming the 4 remaining pairs are tie-break orderings), but also flips 3 other `x` adds (`1063`, `1127`, `1177`). Asymmetric `(double)` casts on `mul4(hkSimdReal)` keep 5482 B / 8 differs; on `_setMul3`/`add3clobberW`/`setAdd4`/`horizontalAdd3` they add rounding/spills (106–215 differs). Pointer-store and compound `pin` regress (18–139 differs).
+- **`00bed6f0`:** both `orig` (`sub` order `vel, motor, 3*i`) and `ip_for_dec_i_p` (`sub` order `motor, 3*i, vel`) assign the 3 tied 4-ref IV slots in exact reverse order of their final `sub` instructions. Declaration order, `{}` scoping, local `struct` wrappers, `while`/`do-while`, `const`/`volatile`, and hoisting `s->m_*` never break the `last_ref` tie without reordering the `sub`s. `/O2 /Gy /Oi /Ot /GF` is byte-identical (99.7%, 2680 B); `/fp:fast` shrinks to 2258 B (27.3%).
+
 ## PR 2845: log hard_2209 (00be3ff0 99.60%, ~350 variants)
 
 - `aa_ml` (`add4` all `(*this)(i) += a(i)` + `mul4(v)` all `(*this)(i) *= a.i`) flips both `681/68b` `[eax+ecx]` rows (98.95%, 6 diffs), and `b_a4_m4v_allptr` does the same (99.15%, 6 diffs).

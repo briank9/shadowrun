@@ -33327,7 +33327,7 @@ matched/007c10c0_sr_FlyGhost_vf01.cpp	1d80af591f99	007c10c0	sr::FlyGhost::vf01	1
 matched/007c10d0_sr_FlyGhost_vf02.cpp	47d6239bb6b8	007c10d0	sr::FlyGhost::vf02	100.0	4
 matched/007c10e0_DirectX_JoystickSwitchBinding_ctor_dtor.cpp	7ce07f8a2478	007c10e0	DirectX::JoystickSwitchBinding::ctor_dtor	100.0	587
 matched/007c1330_Obj_ResetPoseAndEuler.cpp	c231a6e0deef	007c1330	Obj_ResetPoseAndEuler	100.0	566
-matched/007c1570_sr_FlyGhost_vf00.cpp	f1ec86b6279e	007c1570	sr::FlyGhost::vf00	99.5	4617
+matched/007c1570_sr_FlyGhost_vf00.cpp	0ee8f3c9bad4	007c1570	sr::FlyGhost::vf00	100.0	4617
 matched/007c2780_sr_FlyGhost_vf03.cpp	4f3f7200b926	007c2780	sr::FlyGhost::vf03	100.0	33
 matched/007c27b0_FUN_007c27b0.cpp	a6262c8dc305	007c27b0	FUN_007c27b0	100.0	43
 matched/007c27e0_Obj_SetOwnerFromHandleAndReset.cpp	c5c2e6fbb4c5	007c27e0	Obj_SetOwnerFromHandleAndReset	100.0	109
@@ -45901,8 +45901,8 @@ matched/0096b170_Class_CountPrefixMatches.cpp	a8475371da20	0096b170	Class_CountP
 matched/0096b3f0_Ai_CheckVisibilityAndDistance.cpp	2ae9dda6dff2	0096b3f0	Ai_CheckVisibilityAndDistance	100.0	847
 matched/0096b740_sr_Biped_vf93.cpp	310e6de7959c	0096b740	sr::Biped::vf93	100.0	627
 matched/0096b9c0_Anim_IsGroundedState.cpp	e50cf46cb6d1	0096b9c0	Anim_IsGroundedState	100.0	130
-matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	afac8607454d	0096ba50	Orient_ComputeRelativeMatrix	95.7	2968
-matched/0096c5f0_Light_ComputeShadingTerms.cpp	fc4c1af0dd35	0096c5f0	Light_ComputeShadingTerms	97.1	3141
+matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	df18a3de8757	0096ba50	Orient_ComputeRelativeMatrix	96.2	2968
+matched/0096c5f0_Light_ComputeShadingTerms.cpp	712056ccd624	0096c5f0	Light_ComputeShadingTerms	98.1	3141
 matched/0096d240_Obj_CopyVec4FromHandle.cpp	7f1236af9605	0096d240	Obj_CopyVec4FromHandle	100.0	169
 matched/0096d2f0_Wrap_00468cc0.cpp	6cf6829a6215	0096d2f0	Wrap_00468cc0	100.0	169
 matched/0096d3a0_Cam_UpdateFromTargetState.cpp	ded2774e865c	0096d3a0	Cam_UpdateFromTargetState	100.0	2726
@@ -53195,7 +53195,7 @@ matched/00a7dcd0_hkSphereTriangleAgent_vf02.cpp	9806ac222f39	00a7dcd0	hkSphereTr
 matched/00a7de30_hk_00a7de30.cpp	61788b3a7f7c	00a7de30	Havok::hk_00a7de30	100.0	349
 matched/00a7df90_FUN_00a7df90.cpp	c21886732b37	00a7df90	Havok::FUN_00a7df90	100.0	513
 matched/00a7e1a0_hkSphereTriangleAgent_vf03.cpp	35838b011cda	00a7e1a0	hkSphereTriangleAgent::vf03	100.0	654
-matched/00a7e430_Havok_hk_00a7e430.cpp	31c32cb7cd40	00a7e430	Havok::hk_00a7e430	99.0	684
+matched/00a7e430_Havok_hk_00a7e430.cpp	31c15c2833f7	00a7e430	Havok::hk_00a7e430	99.7	684
 matched/00a7e6e0_Havok_RegisterCollisionAgents.cpp	353a0ca0b1f1	00a7e6e0	Havok::Havok_RegisterCollisionAgents	100.0	129
 matched/00a7e770_Havok_FUN_00a7e770.cpp	22338f9a08d4	00a7e770	Havok_FUN_00a7e770	100.0	62
 matched/00a7e7b0_hkSymmetricAgentFlipCastCollector_ctor_dtor.cpp	e5da23ed5a3e	00a7e7b0	hkSymmetricAgentFlipCastCollector::ctor_dtor	100.0	252
@@ -56429,7 +56429,7 @@ matched/00ad5840_Havok_FUN_00ad5840.cpp	a986f257f6f1	00ad5840	Havok_FUN_00ad5840
 matched/00ad58b0_Island_CheckAllBodiesSettled.cpp	5c62076c6f1c	00ad58b0	Havok::Island_CheckAllBodiesSettled	100.0	262
 matched/00ad59c0_hk_00ad59c0.cpp	34111731a540	00ad59c0	Havok::hk_00ad59c0	100.0	1793
 matched/00ad60d0_Physics_ApplyForcesAndStep.cpp	31362bb8c8bb	00ad60d0	Havok::FUN_00ad60d0	100.0	5815
-matched/00ad7790_Joints_UpdateTransformsByType.cpp	be57fdfcb3c0	00ad7790	Havok::Joints_UpdateTransformsByType	98.2	1516
+matched/00ad7790_Joints_UpdateTransformsByType.cpp	882737585cc1	00ad7790	Havok::Joints_UpdateTransformsByType	100.0	1516
 matched/00ad7d80_Havok_FUN_00ad7d80.cpp	6543954059df	00ad7d80	Havok::FUN_00ad7d80	100.0	4392
 matched/00ad8eb0_Joint_UpdateSampleIfMoved.cpp	a5fcf362a018	00ad8eb0	Havok::Joint_UpdateSampleIfMoved	100.0	761
 matched/00ad91b0_Xform_ComputeOffset.cpp	b8e63a6e3852	00ad91b0	Havok::Xform_ComputeOffset	100.0	187
@@ -64082,7 +64082,7 @@ matched/00be3700_Physics_BuildBodyInertia.cpp	25d55a74bafc	00be3700	Havok::Physi
 matched/00be3960_Geom_BuildTangentFrame.cpp	8f64db6fb0a4	00be3960	Havok::Geom_BuildTangentFrame	100.0	386
 matched/00be3af0_Stream_WriteRecordType3.cpp	df3135124459	00be3af0	Havok::Stream_WriteRecordType3	100.0	109
 matched/00be3b60_Constraint_WriteAngleRow.cpp	b90ca45f0fa5	00be3b60	Havok::Constraint_WriteAngleRow	100.0	1158
-matched/00be3ff0_Constraint_BuildContactBatch.cpp	99fae0a2bf96	00be3ff0	Havok::Constraint_BuildContactBatch	99.6	2001
+matched/00be3ff0_Constraint_BuildContactBatch.cpp	e9e406a6eefa	00be3ff0	Havok::Constraint_BuildContactBatch	99.9	2001
 matched/00be47d0_Phys_SubmitJointRecord.cpp	89c2c6bff961	00be47d0	Havok::Phys_SubmitJointRecord	100.0	154
 matched/00be4870_Constraint_ComputeContactFrame.cpp	2ab895512628	00be4870	Havok::Constraint_ComputeContactFrame	100.0	1794
 matched/00be4f80_Constraint_ComputeContactNormals.cpp	f6d3c7d9430e	00be4f80	Havok::Constraint_ComputeContactNormals	100.0	2004
@@ -64161,7 +64161,7 @@ matched/00bef420_Havok_FUN_00bef420.cpp	7616d78a91ee	00bef420	Havok_FUN_00bef420
 matched/00bef430_Havok_FUN_00bef430.cpp	fc66ffb191f8	00bef430	Havok_FUN_00bef430	100.0	15
 matched/00bef440_Havok_FUN_00bef440.cpp	f85309225017	00bef440	Havok_FUN_00bef440	100.0	156
 matched/00bef4e0_Mat3_MultiplyBlockStore.cpp	241bcd609aed	00bef4e0	Havok::Mat3_MultiplyBlockStore	100.0	610
-matched/00bef750_Math_AccumulateMatrixRows.cpp	b3f12de1502e	00bef750	Havok::Math_AccumulateMatrixRows	99.8	1274
+matched/00bef750_Math_AccumulateMatrixRows.cpp	ecd9cdc9d3c2	00bef750	Havok::Math_AccumulateMatrixRows	100.0	1274
 matched/00befc50_Havok_FUN_00befc50.cpp	2b599f0ee6c5	00befc50	Havok_FUN_00befc50	100.0	29
 matched/00befc70_Havok_FUN_00befc70.cpp	af9c409343f6	00befc70	Havok_FUN_00befc70	100.0	3
 matched/00befc80_Havok_FUN_00befc80.cpp	2812c961db3e	00befc80	Havok_FUN_00befc80	100.0	3
@@ -64240,7 +64240,7 @@ matched/00c08ac0_Physics_ApplyContactImpulse.cpp	307eb2c86827	00c08ac0	Havok::Ph
 matched/00c08d30_Physics_ApplyScalarImpulsePair.cpp	32e95649c271	00c08d30	Havok::Physics_ApplyScalarImpulsePair	100.0	621
 matched/00c08fa0_Physics_ApplyClampedContactImpulse.cpp	783ef1e56aaf	00c08fa0	Havok::Physics_ApplyClampedContactImpulse	100.0	1934
 matched/00c09730_Physics_SolveConstraintPair.cpp	5d37b8124a40	00c09730	Havok::Physics_SolveConstraintPair	100.0	1679
-matched/00c09dc0_Contact_ResolvePenetration.cpp	4cdf1a67f161	00c09dc0	Havok::Contact_ResolvePenetration	99.1	1310
+matched/00c09dc0_Contact_ResolvePenetration.cpp	02672d8ce9ac	00c09dc0	Havok::Contact_ResolvePenetration	100.0	1310
 matched/00c0a2e0_Physics_ApplyClampedImpulsePair.cpp	eee9d18897aa	00c0a2e0	Havok::Physics_ApplyClampedImpulsePair	100.0	658
 matched/00c0a580_Physics_ApplyClampedImpulseScalar.cpp	b8201858f281	00c0a580	Havok::Physics_ApplyClampedImpulseScalar	100.0	416
 matched/00c0a720_Havok_FUN_00c0a720.cpp	b80f81a2c9ec	00c0a720	Havok_FUN_00c0a720	100.0	4
