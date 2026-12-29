@@ -2,6 +2,17 @@
 // FLAGS: /O2 /Gy
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
+// NOTE: LEAD, not used in the text below yet. One plain form of the chain helpers gives five of their out-of-line copies byte for byte, with SP1 and
+//   with RTM: 00bf2950, 00bf2d10, 00bf2e80 (applyImpulse) and 00bf2c30, 00bf32b0 (applyAngImpulse: the same without the two lines of la and lb).
+//     hkReal& applied = temp.m_impulseApplied;      // first statement; it takes one symbol number, which moves the x87 operand order further down
+//     hkVector4 ta; ta.setMul4(impulse, mA.m_invMasses); hkVector4 tb; tb.setMul4(impulse, mB.m_invMasses);
+//     hkVector4 la; la.setAll(ta.getW()); la.mul4(JAC.m_linear0); hkVector4 lb; lb.setAll(tb.getW()); lb.mul4(JAC.m_linear0);
+//     mA.m_linearVel.add3clobberW(la); mB.m_linearVel.sub3clobberW(lb);
+//     ta.mul4(JAC.m_angular[0]); tb.mul4(JAC.m_angular[1]);
+//     mA.m_angularVel.add3clobberW(ta); mB.m_angularVel.add3clobberW(tb);
+//     temp.m_impulseApplied += impulse;
+//   hkSimdReal is a plain float typedef there and every vector helper reads .x .y .z .w. Still open in this style: the pair 00bf2ff0 (14 rows),
+//   the pulley 00bf2ac0 (2 rows) and this whole function (146 rows, 6 bytes longer), so the older text below stays for now.
 typedef float hkReal;
 struct hkSimdReal {
   hkReal m_real;
