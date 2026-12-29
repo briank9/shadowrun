@@ -2,10 +2,10 @@
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
 #include "Havok.h"
+#include "RayCaster.h"
 #include "World.h"
 #include "CollisionFilter.h"
 #include "ShapeNote.h"
-#include "RayCaster.h"
 #include "Havok/hkRigidBody.h"
 #include "Havok/hkWorld.h"
 #include "CharacterPhantomGlue.h"

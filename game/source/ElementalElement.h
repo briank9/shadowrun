@@ -9,6 +9,8 @@
 // The number of the graphics library, see ClassData.h.
 enum { kClassGroupElemental = 7 };
 
+namespace sr { class srLightManager; struct LightRecord; }
+
 namespace Elemental
 {
 class Child;
@@ -107,6 +109,10 @@ public:
     static NodeClassData* s_class;                                     // 0x012799bc
 
 protected:
+    // Both work with the light, the bounds and the number of the record of every element.
+    friend class sr::srLightManager;
+    friend struct sr::LightRecord;
+
     // What the visibility tests answer.
     enum { kInside = 0, kPartlyInside = 1, kOutside = 2 };
     // Bits of m_flags.

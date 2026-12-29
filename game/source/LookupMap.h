@@ -70,6 +70,18 @@ public:
             m_position = map->find(key);
         }
         bool IsAtEnd() const { return m_position == m_map->end(); }
+        // From the first entry on.
+        Iterator(Map* map)
+        {
+            m_map = map;
+            m_position = map->begin();
+        }
+        V& GetValue() const { return m_position->second; }
+        Iterator& Next()
+        {
+            ++m_position;
+            return *this;
+        }
         // Goes on to the next entry.
         void Erase() { m_position = m_map->erase(m_position); }
 

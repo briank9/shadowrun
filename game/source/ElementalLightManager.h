@@ -1,49 +1,72 @@
-// Decides which lights shine on which objects.
+// Decides which lights shine on which objects. The name of the class comes from the exe, the other names are ours. The game has
+// its own version, sr::srLightManager in SrLightManager.h, which says more about what the functions do.
 #pragma once
 
 class Node;
 class SharedWString;
-namespace Adept { class RootJointElement; }
+struct Matrix4x4;
+struct ResourceId;
+struct Vec4;
 
 namespace Elemental
 {
+class Atom;
 class BaseTexture;
 class Element;
 class Light;
+class ParameterScope;
+class Snapshot;
 
-// Only what the files here use. The game has its own version, sr::srLightManager.
-class LightManager
+class __declspec(novtable) LightManager
 {
 public:
-    virtual void Vf00();
-    // Gives a lit object or a light a place in the lists. The last four arguments are not understood.
-    virtual unsigned AddRecord(Adept::RootJointElement* element, int unknown1, int unknown2, int unknown3, int unknown4);   // 0x007a7260
-    // For a thing that somebody holds: it is lit like the other one. The names are guesses.
+    LightManager();                                                    // 0x00543320  puts it into g_lightManager
+    virtual ~LightManager();                                           // 0x00543330
+    // Gives a lit object or a light a place in the lists and returns its number. The last four arguments are only marks for the record.
+    virtual unsigned AddRecord(Element* element, bool unknown1, bool unknown2, bool unknown3, bool unknown4);
+    // For a thing that somebody holds: it is lit like the other one.
     virtual void AttachRecord(Element* element, Element* parent);
     virtual void DetachRecord(Element* element);
     // Both are for an element that has a record.
-    virtual void RemoveRecord(Element* element);
+    virtual bool RemoveRecord(Element* element);
     virtual void UpdateRecord(Element* element);                       // after it has moved
-    virtual void Vf06(int unknown); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09();
-    virtual Light* OnLightChanged(Light* light);
-    virtual void Vf0B();
-    virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F();
-    virtual void Vf10();
-    virtual Light* CreateLightOfKind(int kind);                        // the name is ours
-    virtual void Vf12();
+    // Update calls the two after it, once per picture.
+    virtual void Update(bool isAtOnce);
+    virtual void UpdateLights(bool isAtOnce);
+    virtual void UpdateLinks(bool isAtOnce);
+    virtual void UpdateEntityLighting();
+    virtual void OnLightChanged(Light* light);
+    virtual void SetUnknown2CC(Light* light);
+    virtual Light* GetUnknown2CC();
+    virtual void SetUnknown2C8(float value);
+    virtual void DrawProjectorPictures(Snapshot* snapshot);
+    virtual void DrawShafts(Snapshot* snapshot, ParameterScope* scope, int unknown);
+    virtual Light* CreateLightOfKind(int kind, bool castsShadow);
+    // Both also add the light.
+    virtual Light* AddLightOfKind(int kind);
+    virtual Light* AddLightOfKind2(int kind, bool castsShadow);
     // Both make a thing that the map data places and return it. The names are a guess.
-    virtual Node* CreateLight(const Node* placement, bool unknown);
-    virtual void Vf14(); virtual void Vf15();
+    virtual Node* CreateLight(const Node* placement, bool isCopied);
+    virtual Light* AddLight(Light* light);
+    virtual void RemoveLight(Light* light);
     virtual Light* FindLight(const SharedWString& name);
-    virtual void Vf17();
-    virtual void Vf18(); virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B();
-    virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F();
-    virtual Node* CreateEnvMap(const Node* placement, bool unknown);
-    virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24();
+    virtual Light* GetLight(int number);
+    virtual int GetNumLights();
+    virtual void Clear();
+    virtual void LoadLighting(const ResourceId& id);
+    // The object with this name was destroyed.
+    virtual void SwitchOffLights(const SharedWString& name);
+    virtual Atom* GetVolumeShape();
+    virtual bool Vf1D(bool unknown1, int unknown2, int unknown3);
+    virtual void ApplyLighting(Snapshot* snapshot, Element* element, ParameterScope* scope);
+    virtual void Vf1F(Snapshot* snapshot, ParameterScope* scope);
+    virtual Node* CreateEnvMap(const Node* placement, bool isCopied);
+    virtual Node* AddEnvMap(Node* map);
+    virtual void RemoveEnvMap(Node* map);
+    virtual Matrix4x4* GetUnknown04();
+    virtual Vec4* GetUnknown0C();
     virtual BaseTexture* GetShadowTexture();                           // of the light whose shadow is drawn now; the name is a guess
-    // For a saved game. The names are ours.
+    // For a saved game.
     virtual void SaveState(IO::Stream* stream, ErrorList* errors);
     virtual void PrepareForLoadState();
     virtual void LoadState(IO::Stream* stream, ErrorList* errors);

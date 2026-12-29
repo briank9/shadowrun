@@ -17,7 +17,7 @@
 #include "Havok.h"
 #include "HsvColor.h"
 #include "IoResource.h"
-#include "LightManager.h"
+#include "SrLightManager.h"
 #include "NamedObjects.h"
 #include "ObjectAnimStateEngine.h"
 #include "ObjectModel.h"
@@ -1111,8 +1111,8 @@ void Object::OnDestroyed()
     if (ObjectAnimStateEngine* states = m_animationStates.LookUp())
         states->ChangeState(4);
     const SharedWString* name = GetName();
-    if (name && g_lightManager)
-        g_lightManager->Vf1B(name);
+    if (name && g_srLightManager)
+        g_srLightManager->SwitchOffLights(*name);
 }
 
 // Starts or ends the effect that an object shows while its health is low.

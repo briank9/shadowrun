@@ -519,6 +519,10 @@
 | `source/Bot_Purchase.cpp` | 12 (AI behaviour: buys things) | all match; left out: 0x00812040, 0x008122c0, Update 0x00812600 |
 | `source/Threat.cpp`, `source/FloatRange.cpp` | 1 each | all match; Threat.cpp is only a start |
 | `source/SrLoadOutPref.cpp` | 176 (AI load-out preferences: weapon wishes, ability wishes and AI states) | all match; left out: LoadOutPref ctor 0x008a2560 with 0x008a20e0 and 0x008a2130, 14 small STL helper copies |
+| `source/LightingEnv.cpp` | 21 (class `sr::LightingEnv`: the baked lighting of a map, its pages, places and the tree of light probes), 59 inline copies | all match; left out: tiny copies that nobody can place, 0x007a2800, 0x007a2830, 0x007a28c0-0x007a2980, 0x007a3900 |
+| `source/SrLight.cpp` | 6 (class `sr::srLight`: the light of the game) | all match; left out: the empty 0x0079f480 |
+| `source/SrLightManager.cpp` | 102 (class `sr::srLightManager`: lists of lights, which lights shine on an element, light shafts, pictures of projectors, pages of the baked lighting; one small function of the map sectors), 68 inline copies | all match; left out: the constructor 0x0070acf0, 0x00708ad0 (UpdateMap), 0x00701f40, 0x007066b0, 0x00709ad0, 0x00706000, 0x007060a0 (not written or no match) |
+| `source/SrLightRecords.cpp` | 38 (`srLightManager`, second part: a record for each lit element, sorted by place, links between lights and elements, lines of sight, shader constants) | all match; left out: 0x007a8c50 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1157,3 +1161,16 @@
 - `LoadOutPref::States` is `std::vector<gaia::State*, GaiaAllocator<gaia::State*> >` (confirmed by the shared `_Insert_n` call at `0x005ca670`).
 - `LoadOutPref::Wish::Load` and `AbilityWish::Load` take signed `int version` (not `unsigned`) for signed `jl` comparisons; `AbilityWish::Load` and `AbilityWish::Save` are inline in `SrLoadOutPref.h`.
 - `LoadOutPref::Load` needs named `TeamId` locals (`TeamId team(...); m_team = team;`) and `key.GetVersion()` at each version check to match `0x008a2c70` (1262/1262 bytes).
+- Which registers and which order of loads cl picks depends on small inline functions: try a condition written out next to one hidden in a function (0x007a7750), and a reference to a member before it is changed (`int& count = m_count; count = place + 1;`, 0x007a7bc0).
+- The natural form can match where an earlier text needed tricks: two-dimensional indexing in the plain loop matched 0x006fd460, and one named product beside three unnamed ones replaced a volatile store in 0x006fee80.
+- `x - y` with parts copied by value: copy the member into a local Vec3 first.
+- A growing array: `if (page >= array.GetSize()) array.Resize(page + 1)` and GrowTo are different code; try both.
+- cl keeps nothing in registers over a call that it does not see. When too much is stored again after a call, the body must be visible (Box::SetAround, `BoxCode.h`). The other way round SetShaderBall must not have a visible body.
+- A block of its own `{ }` around a part of a function changes the order of the instructions.
+- `cmp eax` instead of `cmp al`: keep the bool in a local unsigned. `mov al; test al`: read the member through an inline function.
+- Assign in each branch instead of through a shared pointer.
+- cl 2005 cannot deduce a template argument that is a reference to an object; such names contain `$E?`.
+- A member function with an unused `this` shows as `ret N`: do not make it static.
+- The heap of an array is not seen by the byte check, only by the check of addresses (names_vs_addr.py). A script that names inline copies must compare the heap as well (auto3.py).
+- A class without a function of its own that creates it is registered with 0.
+- A member function that needs `==` of the entry belongs into a member template, or `template class ArrayList<...>` no longer compiles for entries without it.

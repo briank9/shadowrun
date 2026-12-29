@@ -41,6 +41,7 @@ public:
     Elemental::ShaderBall* GetShader180();
     // For the light in the air of a lamp.
     Elemental::ShaderBall* GetLightVolumeShader();
+    int GetNumLightVolumeLayers() const { return m_unknown90; }        // the name is a guess
     Elemental::ShaderBall* GetShader188();
     // Three steps of the work on the finished picture.
     Elemental::ShaderBall* GetShrinkShader();

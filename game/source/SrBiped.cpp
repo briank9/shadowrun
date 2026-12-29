@@ -12,7 +12,6 @@
 #include "ElementalLight.h"
 #include "GameClock.h"
 #include "HitData.h"
-#include "LightManager.h"
 #include "MathHelpers.h"
 #include "ObjectAnimStateEngine.h"
 #include "OrderFormSrEvent.h"
@@ -21,6 +20,7 @@
 #include "SrBipedModel.h"
 #include "SrControls.h"
 #include "SrGameType.h"
+#include "SrLightManager.h"
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
 #include "SrWeapon.h"
@@ -466,13 +466,13 @@ bool Biped::Heal(const ObjectModel* model, HitData* hit)
 // FUNCTION: 007adcb0 ?FindFlashlight@Biped@sr@@QAEXXZ
 void Biped::FindFlashlight()
 {
-    LightManager* manager = g_lightManager;
+    srLightManager* manager = g_srLightManager;
     if (manager)
     {
         if (!m_flashlight.Get())
         {
             SharedWString name(L"flashlight");
-            m_flashlight = manager->FindLight(&name);
+            m_flashlight = manager->FindLight(name);
         }
     }
 }
@@ -481,7 +481,7 @@ void Biped::FindFlashlight()
 // FUNCTION: 007add60 ?ForgetFlashlight@Biped@sr@@QAEXXZ
 void Biped::ForgetFlashlight()
 {
-    LightManager* manager = g_lightManager;
+    srLightManager* manager = g_srLightManager;
     Elemental::Light* light = m_flashlight.LookUp();
     if (manager && light)
     {

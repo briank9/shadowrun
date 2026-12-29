@@ -30,13 +30,6 @@ CollisionFilter::CollisionFilter() {}
 
 namespace sr
 {
-class srLightManager
-{
-public:
-    // Works out again which lights and sectors see each other.
-    void RebuildVisibility(int unknown);                               // 0x00708ad0  the name is ours
-    void RegisterMapParts();                                           // 0x00706140
-};
 class srEventModel
 {
 public:
@@ -48,8 +41,6 @@ Adept::Entity* SpawnCharacter(const ResourceId& model, const Vec3& position, con
                               bool isStarted, const ResourceId& unknown1, Elemental::Element* element, const SharedWString& name,
                               const SharedWString& aiName, bool unknown2);               // 0x0077b070
 }
-extern sr::srLightManager* g_srLightManager;                           // 0x01942c1c
-
 // Something that Elemental gets when the class is made; what it is, is not known.
 extern const void* g_unknown12799C0;                                   // 0x012799c0
 extern const int g_unknown10F2DA4[];                                   // 0x010f2da4

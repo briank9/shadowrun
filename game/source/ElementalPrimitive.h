@@ -7,6 +7,8 @@
 #include "ElementalSnapshot.h"
 #include "ResourceId.h"
 
+namespace sr { class srLightManager; }
+
 namespace Elemental
 {
 class Shader;
@@ -54,14 +56,15 @@ public:
     virtual bool AddParameters(Snapshot* snapshot, DrawCommand* command, ParameterScope* outer);
     virtual void AddShapeStatistics(ShapeStatistics* statistics) = 0;
 
-    // INLINE: 00565710 ?SetShaderBall@Primitive@Elemental@@QAEXPAVShaderBall@2@@Z
-    void SetShaderBall(ShaderBall* shaderBall) { m_shaderBall.Assign((Node*)shaderBall); }
+    void SetShaderBall(ShaderBall* shaderBall);                        // 0x00565710
     // INLINE: 00564ca0 ?GetShaderBall@Primitive@Elemental@@QAEAAV?$NodeReference@VShaderBall@Elemental@@@@XZ
     NodeReference<ShaderBall>& GetShaderBall() { return m_shaderBall; }
 
     static NodeClassData* s_class;                                     // 0x01279b18
 
 protected:
+    friend class sr::srLightManager;
+
     // The files that it still waits for.
     WaitingRequests* GetRequests() { return &m_requests; }
 

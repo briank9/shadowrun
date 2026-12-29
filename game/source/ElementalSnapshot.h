@@ -5,12 +5,15 @@
 #include "Array.h"
 #include "Color.h"
 #include "DirectXBuffers.h"
+#include "ElementalHeap.h"
 #include "ElementalView.h"
+#include "HeapArray.h"
 #include "Node.h"
 #include "ResourceId.h"
 #include "Vec4.h"
 
 namespace DirectX { class Effect; }
+namespace sr { struct LightList; }
 
 // Settings of the graphics.
 extern int g_shaderDetail;                                             // 0x0110128c  0 is the best one, see Rasterizer::CompileEffect
@@ -84,6 +87,10 @@ public:
     Parameter* AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
     Parameter* AddColor(Snapshot* snapshot, int number, const Vec4& value);   // 0x00552560
     Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
+    Parameter* AddMatrix(Snapshot* snapshot, int number, const Matrix4x4& value);   // 0x005524f0
+    Parameter* AddTexture(Snapshot* snapshot, int number, BaseTexture* texture);   // 0x00552b10
+    // For values that stay where they are.
+    Parameter* AddVectorsInPlace(Snapshot* snapshot, int number, const Vec4* values, int count);   // 0x00552e60
     // count < 0: all of them. 0 when there is no room.
     int AddVectors(Snapshot* snapshot, int number, Array<Vec4>* values, int count);   // 0x00553fc0
     // Gives out the place where the matrices are to be written. 0 when there is no room.
@@ -202,13 +209,22 @@ public:
     CameraState*   m_cameraState;                                      // +0x1f8
     bool           m_unknown1FC;                                       // +0x1fc
     Unknown16      m_unknown200;                                       // +0x200
-    int            m_unknown210[3];                                    // +0x210
+    sr::LightList* m_lights;                                           // +0x210  what shines on the thing that is drawn now
+    HeapArray<float, g_elementalHeapReference> m_lightStrengths;       // +0x214  to sort them
     int            m_player;                                           // +0x21c  goes to the names of the buttons in texts
     Array<View>    m_views;                                            // +0x220
     float          m_zoom;                                             // +0x228
     int            m_unknown22C[32];                                   // +0x22c
     int            m_unknown2AC;                                       // +0x2ac
-    int            m_unknown2B0[12];                                   // +0x2b0
+    int            m_unknown2B0[4];                                    // +0x2b0
+    bool           m_isLit;                                            // +0x2c0
+    bool           m_unknown2C1;                                       // +0x2c1
+    // For parts of the map: where they lie in the light maps, see sr::LightingEnv.
+    int            m_lightPage;                                        // +0x2c4
+    int            m_lightPage2;                                       // +0x2c8
+    int            m_lightPlaceList;                                   // +0x2cc
+    int            m_lightPlaceIndex;                                  // +0x2d0
+    unsigned __int64 m_lightPlaceId;                                   // +0x2d8
     Array<DrawBucket*> m_buckets;                                      // +0x2e0
 };
 }

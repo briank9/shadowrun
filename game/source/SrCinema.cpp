@@ -13,7 +13,7 @@
 #include "ErrorList.h"
 #include "GameAssert.h"
 #include "IoResource.h"
-#include "LightManager.h"
+#include "SrLightManager.h"
 #include "LocatorObject.h"
 #include "MissCineCoreAI.h"
 #include "MoverAI.h"
@@ -127,7 +127,7 @@ void srCinema::LoadObjects()
 // FUNCTION: 008b1190 ?UnloadObjects@srCinema@sr@@UAEXXZ
 void srCinema::UnloadObjects()
 {
-    LightManager* lightManager = g_lightManager;
+    srLightManager* lightManager = g_srLightManager;
     {
         ObjectList<Adept::Player>::Iterator position(g_entityManager->GetPlayers());
         for (Adept::Player* player = position.Get(); player != 0; player = position.Get())
@@ -148,7 +148,7 @@ void srCinema::UnloadObjects()
             if (object->IsA(Adept::Entity::s_class))
                 ((Adept::Entity*)object)->Condemn();
             else if (object->IsA(Elemental::Light::s_class))
-                lightManager->Vf15((Elemental::Light*)object);
+                lightManager->RemoveLight((Elemental::Light*)object);
             else if (object->IsA(StaticMesh::s_class))
                 object->Release();
             else if (object->IsA(gaia::AI::s_class))

@@ -160,25 +160,19 @@ void Light::RemoveMask(int number)
 }
 
 // Only a projector can have one.
-// FUNCTION: 00548160 ?HasShaftPicture@Light@Elemental@@QAEHXZ
-int Light::HasShaftPicture()
+// FUNCTION: 00548160 ?HasShaftPicture@Light@Elemental@@QAE_NXZ
+bool Light::HasShaftPicture()
 {
-    if (m_kind == kProjector)
-    {
-        if (m_unknown558.GetByCall())
-            return 1;
-    }
-    return 0;
+    return m_kind == kProjector && m_unknown558.GetByCall();
 }
 
 // Sets marks of a light and tells the light manager.
-// FUNCTION: 00548190 ?SetFlags@Light@Elemental@@QAEPAV12@I@Z
-Light* Light::SetFlags(unsigned flags)
+// FUNCTION: 00548190 ?SetFlags@Light@Elemental@@QAEXI@Z
+void Light::SetFlags(unsigned flags)
 {
     m_flags |= flags;
-    if (flags == kUnknown2000000)
-        return this;
-    return g_lightManager->OnLightChanged(this);
+    if (flags != kUnknown2000000)
+        g_lightManager->OnLightChanged(this);
 }
 
 // Clears marks of a light and tells the light manager; not for the mark 0x2000000.

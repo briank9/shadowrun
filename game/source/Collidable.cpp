@@ -5,6 +5,7 @@
 // Not here yet: ShowHitEffect 0x00611860, whose matched form needs filler; without it five addresses are added up in the other order.
 #include "Collidable.h"
 #include "AdeptEntityManager.h"
+#include "AdeptJointElement.h"
 #include "CollidableModel.h"
 #include "Contact.h"
 #include "DirectionFrame.h"

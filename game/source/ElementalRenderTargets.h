@@ -3,6 +3,7 @@
 
 namespace Elemental
 {
+class BaseTexture;
 class Snapshot;
 
 class RenderTargetManager
@@ -14,6 +15,7 @@ public:
     virtual void ChooseTarget(int target);                             // 0x0053a3b0
     // Finishes the target before it.
     virtual void SetTarget(Snapshot* snapshot, int target, int isCleared);    // 0x0053b520  the last name is a guess
+    virtual BaseTexture* GetTexture(int target);                       // what was drawn into it
 
     // The part of the picture that is drawn into is that of the target again.
     void RestoreViewport();                                            // 0x0053a8f0

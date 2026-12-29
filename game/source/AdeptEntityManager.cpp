@@ -67,7 +67,7 @@ void EntityManager::EnterCells(EntityStep* step)
 
 // Calls virtual function 6 of the given object with the value zero.
 // FUNCTION: 004eab10 ?UpdateLights@EntityManager@Adept@@CAXPAVLightManager@Elemental@@@Z
-void EntityManager::UpdateLights(Elemental::LightManager* manager) { manager->Vf06(0); }
+void EntityManager::UpdateLights(Elemental::LightManager* manager) { manager->Update(0); }
 
 // For qsort: first by the object that has to come before, then by the priority.
 // FUNCTION: 004eab20 ?CompareStepOrders@Adept@@YAHPBUStepOrder@1@0@Z
@@ -230,7 +230,7 @@ void EntityManager::FinishObjects()
     g_numSteps += numSteps;
     queue->Add((WorkQueue::Function)UpdateLights, g_lightManager);
     g_physicsWorld->Vf50();
-    g_lightManager->Vf09();
+    g_lightManager->UpdateEntityLighting();
     m_isFinishing = false;
     if (g_gameType)
         g_gameType->UpdateMission();

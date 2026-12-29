@@ -418,7 +418,7 @@ void Biped::UpdateSparkLight()
                 Elemental::Light* light = m_unknown920.Get();
                 if (!light)
                 {
-                    light = g_lightManager->CreateLightOfKind(6);
+                    light = g_lightManager->AddLightOfKind(6);
                     light->SetColor(Vec4::LastOne());
                     float radius = model->m_unknown7E0;
                     ((LightWithReach*)light)->m_reach = radius;

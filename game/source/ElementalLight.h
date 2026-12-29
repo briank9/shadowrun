@@ -96,7 +96,7 @@ struct LightEntry
 class Light : public Child
 {
 public:
-    enum Kind { kDirection = 1, kPoint = 2, kSpot = 3, kProjector = 4, kUnknown6 = 6 };
+    enum Kind { kAmbient = 0, kDirection = 1, kPoint = 2, kSpot = 3, kProjector = 4, kUnknown6 = 6 };
     // Bits of m_flags.
     enum
     {
@@ -126,7 +126,7 @@ public:
     virtual Light* CopyTo(Light* target);                              // 0x0054f0c0
 
     // Both tell the light manager.
-    Light* SetFlags(unsigned flags);                                   // 0x00548190
+    void SetFlags(unsigned flags);                                     // 0x00548190
     void ClearFlags(unsigned flags);                                   // 0x005481c0
     void RestartPulse();                                               // 0x00546c20  sets a time that is 0 to its first value
     void SetColor(const Vec4& color);                                  // 0x00555630
@@ -141,6 +141,22 @@ public:
     unsigned Flickers();                                               // 0x00547e80
     unsigned CastsShadow();                                            // 0x00547e90
     unsigned GetFlags();                                               // 0x00547ea0
+    // The same for the files into which cl puts them.
+    Kind GetKindInPlace() const { return m_kind; }
+    unsigned GetFlagsInPlace() const { return m_flags; }
+    void SetUsedColor(const Vec4& color) { m_usedColor = color; }
+    void SetRangeInPlace(const LightRange& range)
+    {
+        m_range = range;
+        UpdateFactors();
+        UpdateLocalBounds(true);
+    }
+    void SetOtherRangeInPlace(const LightRange& range)
+    {
+        m_otherRange = range;
+        UpdateFactors();
+        UpdateLocalBounds(true);
+    }
     float GetConeExponent();                                           // 0x00547eb0
     LightRange* GetOtherRange();                                       // 0x00547ec0
     float GetReach();                                                  // 0x00547ed0
@@ -150,7 +166,7 @@ public:
     void ConvertAngles(const LightRange& in, LightRange& out);          // 0x00548030
     LightMask* GetMask(int number, int unknown);                       // 0x00548100
     void RemoveMask(int number);                                       // 0x00548140
-    int HasShaftPicture();                                             // 0x00548160
+    bool HasShaftPicture();                                            // 0x00548160
     Vec4 GetColor(bool isOther);                                       // 0x005481f0
     Vec4 GetColorNow(bool isOther);                                    // 0x0054b140  the same
     __forceinline Vec4 GetUsedColor() const
@@ -202,8 +218,12 @@ public:
     static NodeClassData* s_class;                                     // 0x01279a78
 
 private:
+    friend class sr::srLightManager;
+    friend struct sr::LightRecord;
+
     Kind                  m_kind;                                      // +0x150
-    int                   m_unknown154[7];                             // +0x154
+    Box                   m_reach;                                     // +0x154  the part of the world that the light reaches
+    int                   m_unknown16C;                                // +0x16c
     Vec4                  m_color;                                     // +0x170
     Vec4                  m_usedColor;                                 // +0x180  the own one times the one of the parent
     LightRange            m_range;                                     // +0x190
@@ -282,6 +302,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01279ac4
 
 private:
+    friend class sr::srLightManager;
+
     int                        m_size;                                 // +0x150  in points
     NodeReference<BaseTexture> m_texture;                              // +0x154
     ResourceId                 m_textureId;                            // +0x158

@@ -10,6 +10,8 @@ class StaticIB;
 class StaticVB;
 }
 
+namespace sr { class srLightManager; }
+
 namespace Elemental
 {
 class VertexDeclaration;
@@ -39,6 +41,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01279bac
 
 protected:
+    friend class sr::srLightManager;
+
     // The corner points are split up into several buffers with different values.
     struct VertexStream
     {

@@ -145,4 +145,7 @@ Primitive::Primitive(ClassData* classData) : Atom(classData)
     m_unknownC8 = 1.0f;
     m_type = kTriangleList;
 }
+
+// FUNCTION: 00565710 ?SetShaderBall@Primitive@Elemental@@QAEXPAVShaderBall@2@@Z
+void Primitive::SetShaderBall(ShaderBall* shaderBall) { m_shaderBall.Assign((Node*)shaderBall); }
 }

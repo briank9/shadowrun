@@ -24,6 +24,15 @@ public:
         Reserve(count, m_count);
         m_count = count;
     }
+    // Room for this number of entries, not more. Those behind it are lost.
+    __forceinline void SetCapacity(int capacity)
+    {
+        if (m_count > capacity)
+            m_count = capacity;
+        if (m_entries.GetSize() > capacity)
+            m_entries.Resize(capacity);
+        m_minCapacity = capacity;
+    }
     // Returns the place of the entry.
     __forceinline int Add(const T& value)
     {
@@ -32,6 +41,23 @@ public:
         m_count = place + 1;
         m_entries[place] = value;
         return place;
+    }
+    // -1 when it is not there. A template, so that lists of entries without == can be instantiated.
+    template <class U> __forceinline int IndexOf(const U& value) const
+    {
+        for (int i = 0; i < m_count; ++i)
+        {
+            if (m_entries[i] == value)
+                return i;
+        }
+        return -1;
+    }
+    // The entries behind it move up.
+    __forceinline void RemoveAt(int place)
+    {
+        for (; place < m_count - 1; ++place)
+            m_entries[place] = m_entries[place + 1];
+        --m_count;
     }
 
 protected:
