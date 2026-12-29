@@ -1,4 +1,4 @@
-// STATUS: 99.4% natural form, exact length and frame; left: x87 operand order of 5 pairs (one in each of the first four transform products, one in the second normalize)
+// STATUS: 99.6% natural form, exact length and frame; left: x87 operand order of 4 pairs (one in the first, third and fourth transform product, one in the second normalize)
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -223,14 +223,12 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       const hkaSkeletonMapperData::ChainMapping& chain = mapping.m_chainMappings[c];
       const short startBoneA = chain.m_startBoneA;
       const short endBoneA = chain.m_endBoneA;
+      const hkQsTransform& a = poseAIn[startBoneA];
       const short startBoneB = chain.m_startBoneB;
       const short endBoneB = chain.m_endBoneB;
-      {
-        const hkQsTransform& a = poseAIn[startBoneA];
-        hkQsTransform& out = poseBInOut[startBoneB];
-        const hkQsTransform& b = chain.m_startAFromBTransform;
-        out.setMul(a, b);
-      }
+      hkQsTransform& out = poseBInOut[startBoneB];
+      const hkQsTransform& b = chain.m_startAFromBTransform;
+      out.setMul(a, b);
       hkLocalArray<short> bones(endBoneB - startBoneB + 1);
       getBoneChain(*mapping.m_skeletonB, startBoneB, endBoneB, bones);
       hkVector4 currentEnd;
