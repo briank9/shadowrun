@@ -9,13 +9,13 @@ namespace Netlib
 inline bool DyconetConnection::IsAuthority() const { return m_isAuthority; }
 // INLINE: 0063d490 ?GetHive@DyconetConnection@Netlib@@QBEPAVDyconetHive@2@XZ
 inline DyconetHive* DyconetConnection::GetHive() const { return m_hive; }
+// INLINE: 00641520 ?GetNumUsers@DyconetConnection@Netlib@@QBEHXZ
+inline int DyconetConnection::GetNumUsers() const { return m_hive->GetState()->GetUsers().GetSize(); }
 // INLINE: 0063d850 ?IsTestingBandwidth@DyconetConnection@Netlib@@QBE_NXZ
 inline bool DyconetConnection::IsTestingBandwidth() const { return m_isTestingBandwidth; }
 // INLINE: 0063d860 ?IsBandwidthTestFinished@DyconetConnection@Netlib@@QBE_NXZ
 inline bool DyconetConnection::IsBandwidthTestFinished() const { return m_isBandwidthTestFinished; }
 
-// INLINE: 00641520 ?GetNumUsers@DyconetConnection@Netlib@@QBEHXZ
-inline int DyconetConnection::GetNumUsers() const { return m_hive->GetState()->GetUsers().GetSize(); }
 
 // INLINE: 0063c7a0 ?GetLocalTime@DyconetConnection@Netlib@@QBE?AVNetTime@2@XZ
 inline NetTime DyconetConnection::GetLocalTime() const { return GetNow(); }

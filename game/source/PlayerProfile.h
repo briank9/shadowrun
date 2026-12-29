@@ -175,6 +175,24 @@ public:
         m_hasChanged = true;
     }
 
+    bool GetUnknown0C() const { return m_unknown0C; }
+    PCNetwork::MapPreferences GetExcludedMaps() const { return m_excludedMaps; }
+    PCNetwork::SizePreferences GetMatchSizes() const { return m_matchSizes; }
+
+    void SetHasChanged() { m_hasChanged = true; }
+    // INLINE: 0073b860 ?SetExcludedMaps@PlayerProfile@sr@@QAEXUMapPreferences@PCNetwork@@@Z
+    void SetExcludedMaps(PCNetwork::MapPreferences maps) { m_excludedMaps = maps; }
+    // INLINE: 0073b870 ?SetMatchSizes@PlayerProfile@sr@@QAEXUSizePreferences@PCNetwork@@@Z
+    void SetMatchSizes(PCNetwork::SizePreferences sizes) { m_matchSizes = sizes; }
+    // INLINE: 0073b880 ?SetRace@PlayerProfile@sr@@QAEXH@Z
+    void SetRace(int race) { m_race = race; }
+    // INLINE: 0073b890 ?SetBotSkill@PlayerProfile@sr@@QAEXHH@Z
+    void SetBotSkill(int skill, int team)
+    {
+        (&m_botSkills.m_ownTeam)[team] = skill;
+        m_hasChanged = true;
+    }
+
     static NodeClassData* s_class;                                     // 0x01953f74
 
     bool                       m_unknown0C;                            // +0x0c  goes into the search for a match
@@ -202,7 +220,7 @@ public:
     bool                       m_hasSendLimit;                         // +0xbc
     int                        m_sendLimit;                            // +0xc0  for the network
     PCNetwork::SizePreferences m_matchSizes;                           // +0xc4
-    int                        m_unknownC8;                            // +0xc8  0 to 7
+    int                        m_race;                                 // +0xc8  0 to 7, 0: not chosen
     int                        m_numVisits;                            // +0xcc
     SoundSettings              m_sound;                                // +0xd0
     int                        m_unknownEC;                            // +0xec  32 to 1024

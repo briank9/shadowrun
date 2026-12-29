@@ -5,7 +5,7 @@
 struct GameLogCategory
 {
     int  GetLevel() const { return m_level; }
-    bool IsOn(int level) const { return (m_isOn[0] || m_isOn[1] || m_isOn[2]) && level >= GetLevel(); }
+    bool IsOn(int level) const { bool on = m_isOn[0]; return (on || m_isOn[1] || m_isOn[2]) && level >= GetLevel(); }
 
     char m_unknown00[9];                                               // +0x00
     bool m_isOn[3];                                                    // +0x09  one for each place that the lines can go to
@@ -27,6 +27,7 @@ class GameLogSource
 public:
     GameLogSource(int level, const char* category);                    // 0x00473140
 
+    // INLINE: 0043e760 ?IsOn@GameLogSource@@QBE_NXZ
     bool IsOn() const { return m_category->IsOn(m_level); }
     void Print(const char* format) { WriteGameLog(this, format); }
     template <class A> void Print(const char* format, A a) { WriteGameLog(this, format, a); }

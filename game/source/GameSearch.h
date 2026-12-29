@@ -140,8 +140,16 @@ public:
     bool IsStarted() const { return m_isStarted; }
     // INLINE: 00652e60 ?IsDone@CGameSearchBase@Netlib@@QBE_NXZ
     bool IsDone() const { return m_isDone; }
-    // INLINE: 00653630 ?IsIdle@CGameSearchBase@Netlib@@QAE_NXZ
-    bool IsIdle() { return IsSearching() ? false : true; }
+    // INLINE: 00739050 ?GetNumFound@CGameSearchBase@Netlib@@QBEHXZ
+    int GetNumFound() const { return m_numFound; }
+    // INLINE: 00739060 ?GetNumTested@CGameSearchBase@Netlib@@QBEHXZ
+    int GetNumTested() const { return m_numTested; }
+    // INLINE: 00739070 ?GetNumUnjoinable@CGameSearchBase@Netlib@@QBEHXZ
+    int GetNumUnjoinable() const { return m_numUnjoinable; }
+    GameSearchResults& GetResults() { return m_results; }
+    // INLINE: 00739910 ?SetUser@CGameSearchBase@Netlib@@QAEXABVUserIdentifier@2@@Z
+    void SetUser(const UserIdentifier& user) { m_user = user; }
+    bool IsIdle();
     // INLINE: 00652e70 ?GetQosManager@CGameSearchBase@Netlib@@QBEPAVCQosManagerBase@2@XZ
     CQosManagerBase* GetQosManager() const { return m_qosManager; }
     // Begins to test the connections, if the search has something to test them with.
@@ -211,7 +219,7 @@ public:
                   unsigned short numContexts, const LiveContext* contexts);
 
 private:
-    enum { kMaxResults = 25, kMaxContexts = 2, kMaxProperties = 19 };
+    enum { kMaxResults = 25, kMaxContexts = 2, kMaxProperties = 32 };
 
     static GameSearch* s_instance;                                     // 0x0153da9c
 
@@ -224,7 +232,7 @@ private:
     unsigned short     m_numProperties;                                // +0x0d8
     unsigned short     m_numContexts;                                  // +0x0da
     LiveContext        m_contexts[kMaxContexts];                       // +0x0dc
-    LiveProperty       m_properties[kMaxProperties];                   // +0x0f0  the number of places is a guess
+    LiveProperty       m_properties[kMaxProperties];                   // +0x0f0
 };
 
 class FriendGameSearch : public CGameSearchBase

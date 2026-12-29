@@ -12,6 +12,12 @@ public:
     SrLocalUser(const Netlib::LocalUserIndex& index, const Netlib::UserIdentifier& user, const Netlib::UserName& name);
     virtual ~SrLocalUser();
 
+    // 0 when there is no such user.
+    static SrLocalUser* Get(const Netlib::LocalUserIndex& index);      // 0x00445b60
+
+    void SetRace(const PCNetwork::RaceIdentifier& race);               // 0x006eedd0
+    const PCNetwork::RaceIdentifier& GetRace() const { return m_race; }
+
 private:
     enum { kSkillTable = 0xfffe0000 };
 

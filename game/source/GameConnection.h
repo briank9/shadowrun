@@ -102,6 +102,9 @@ public:
     void SetMaxPlayers(unsigned char maxPlayers);                      // 0x0068add0
     void RequestCountdown(bool isRunning, float delay);                // 0x0068ae20
     void RequestMoveHost(bool isMoving);                               // 0x0068ae50
+    // Both are for a player of this machine: he wants a vote against another one, or votes in the one that runs.
+    void RequestVoteAgainst(const Netlib::UserIdentifier& user, const Netlib::UserIdentifier& other); // 0x00688ce0
+    void SendVote(const Netlib::UserIdentifier& user, const Netlib::UserIdentifier& other); // 0x00682d90
     void RequestVote(float time, const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second, bool unknown); // 0x0068ae70
     void RequestEndVote();                                             // 0x0068aea0
     void ClearMap();                                                   // 0x0068aec0
@@ -125,6 +128,11 @@ public:
 
     // Notes that a player and his party have had a vote against another one.
     void NoteVote(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x0068c540
+
+    // The skill of the players of the match; players without one do not count, and without any the result is not set.
+    Netlib::UserSkill GetAverageSkill();                               // 0x00684d30
+    Netlib::UserSkill GetMaxSkill();                                   // 0x00684db0
+    Netlib::UserSkill GetMinSkill();                                   // 0x00684e20
 
     // Shares the players out to the teams again when that was asked for. Returns whether it did.
     bool RebalanceTeams();                                             // 0x00688a60

@@ -18,6 +18,7 @@ public:
 
     // Makes a new one when another person has signed in. 0 when nobody is there.
     PlayerProfile* GetProfile(const Netlib::LocalUserIndex& user);
+    HardcodedProfileList* GetDefaults() const { return m_defaults; }
     PlayerProfile* FindDefault(const Netlib::UserIdentifier* user) const;
     PlayerProfile* FindDefault(const SharedWString& name) const;
     // Settings for a profile that has none.

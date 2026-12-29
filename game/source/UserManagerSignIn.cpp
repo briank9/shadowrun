@@ -57,7 +57,9 @@ void UserManager::UpdateSignIn()
                 unsigned converted;
                 mbstowcs_s(&converted, wideName, UserName::kSize, name, length + 1);
                 wideName[length] = 0;
-                UserName userName(wideName);
+                UserName userName(UserName::kEmpty);
+                wcsncpy_s(userName.m_text, wideName, UserName::kSize - 1);
+                userName.m_text[UserName::kSize - 1] = 0;
                 NETLIB_LOG(1, "network:status",
                               (source, "signing in user index=%d, identifier=%s, gamertag=%S", i, user.GetText(), userName.m_text))
                 SignIn(signedIn = i, state, user, userName, false);

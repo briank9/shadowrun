@@ -227,8 +227,8 @@ void PlayerProfile::Write(Netlib::Bitstream* stream)
     stream->Write(unknown0D);
     stream->Write(unused4);
     stream->Write(sizes);
-    unsigned long unknownC8 = m_unknownC8;
-    stream->Write(unknownC8);
+    unsigned long race = m_race;
+    stream->Write(race);
     unsigned long numVisits = m_numVisits;
     stream->Write(numVisits);
     unsigned char skill = (unsigned char)m_botSkills.m_ownTeam;
@@ -316,7 +316,7 @@ void PlayerProfile::Save(IO::Stream* stream, ErrorList* errors)
     IO::WriteValue(stream, m_unknownEC);
     value = m_excludedMaps.m_maps;
     IO::WriteValue(stream, value);
-    IO::WriteValue(stream, m_unknownC8);
+    IO::WriteValue(stream, m_race);
     IO::WriteValue(stream, m_numVisits);
     IO::WriteValue(stream, m_botSkills.m_ownTeam);
     IO::WriteValue(stream, m_favoriteServers);
@@ -353,7 +353,7 @@ void PlayerProfile::SetDefaults(bool withName)
     m_stickSensitivityX = 2;
     m_stickSensitivityY = 2;
     m_numVisits = 0;
-    m_unknownC8 = 1;
+    m_race = 1;
     m_lookAxes[0].m_upDown = 1;
     m_lookAxes[0].m_leftRight = 0;
     m_lookAxes[1].m_upDown = 1;
@@ -492,7 +492,7 @@ void PlayerProfile::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
         m_excludedMaps.m_maps = maps;
     }
     if (key.IsFromVersion(11))
-        IO::ReadValue(stream, m_unknownC8);
+        IO::ReadValue(stream, m_race);
     if (key.IsFromVersion(12))
         IO::ReadValue(stream, m_numVisits);
     if (key.IsFromVersion(14))

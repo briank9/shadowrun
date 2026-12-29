@@ -6,6 +6,9 @@ namespace sr
 class BotNameList
 {
 public:
+    int           m_unknown00;                                         // +0x00
+    unsigned long m_searchPhaseTime;                                   // +0x04  milliseconds for each phase of the search for a match
+
     int GetCount() const;                                              // 0x007bfcb0
     const wchar_t* GetAt(int i) const;                                 // 0x007bfcd0
 };

@@ -23,9 +23,17 @@ class PartyUser;
 struct PartyEvent
 {
     // INLINE: 0068fae0 ??0PartyEvent@PCNetwork@@QAE@XZ
-    PartyEvent() : m_name(L"") { m_kind = 0; }
+    PartyEvent()
+    {
+        m_name.Copy(L"");
+        m_kind = 0;
+    }
     // INLINE: 0068fb20 ??0PartyEvent@PCNetwork@@QAE@HPB_W@Z
-    PartyEvent(int kind, const wchar_t* name) : m_name(name) { m_kind = kind; }
+    PartyEvent(int kind, const wchar_t* name)
+    {
+        m_name.Copy(name);
+        m_kind = kind;
+    }
     void operator=(const PartyEvent& other)
     {
         m_kind = other.m_kind;
@@ -66,8 +74,16 @@ public:
     virtual void OnAuthorityChanged();                                 // 0x0068cf60
     virtual bool Vf1B();                                               // 0x00693640
 
+    // Whether something new can begin: always without a party, else only for its leader, while nothing is under way.
+    bool CanBegin();                                                   // 0x00694b10
     // Whether the player of this machine leads the party.
     bool IsLeader();                                                   // 0x00693710
+    // When the leader goes, another player becomes the leader.
+    using Netlib::DyconetConnection::Leave;
+    void Leave();                                                      // 0x00698ec0
+    void Kick(const Netlib::UserName& name);                           // 0x00698540
+    void MakeLeader(const Netlib::UserName& name);                     // 0x00698310
+    void SetUnknown12DC(bool value);                                   // 0x0068ce40
     // Whether the player with this name is in the party and leads it.
     bool IsLeaderName(const Netlib::UserName& name);                  // 0x00690bd0
     enum { kPlayerAdded = 1, kPlayerRemoved = 2 };

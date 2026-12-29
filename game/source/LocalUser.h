@@ -129,6 +129,7 @@ public:
     void OnScoresWritten();                                            // 0x0063b2f0
     const wchar_t* GetName() const { return m_name.m_text; }
     const UserIdentifier& GetUser() const { return m_user; }
+    SkillNumber GetSkill() const { return m_skill; }
 
     static LocalUser* Get(const LocalUserIndex& index) { return s_users[index.GetValue()]; }
     static LocalUser* s_users[LocalUserIndex::kNumUsers];              // 0x0153cdc0

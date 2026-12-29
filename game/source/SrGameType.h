@@ -184,6 +184,10 @@ public:
     // Entries of the table of the races; 0 when there is none.
     int  GetStartMoney() const { return m_startMoney; }
     int  GetRound() const { return m_round; }
+    // INLINE: 00951a60 ?GetUnevenSteps@srGameType@sr@@QBEHXZ
+    int  GetUnevenSteps() const { return m_unevenSteps; }
+    // INLINE: 00951a70 ?GetSmallSteps@srGameType@sr@@QBEHXZ
+    int  GetSmallSteps() const { return m_smallSteps; }
     bool IsMaster() const { return m_isMaster; }
     srGameTypeRaceData* GetRaceDataAt(int i);                          // 0x007528a0
     srGameTypeRaceData* FindRaceData(ResourceId look);                 // 0x007551b0

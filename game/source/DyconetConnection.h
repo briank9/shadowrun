@@ -286,6 +286,8 @@ public:
     // INLINE: 0063ee70 ?IsTargetReached@DyconetConnection@Netlib@@QBEHXZ
     int IsTargetReached() const { return m_recoveryState.m_value == RecoveryState::kTargetReached; }
     bool IsJoined() const { return m_state == kJoined; }
+    bool IsDisconnected() const { return m_state == kDisconnected; }
+    bool IsLeaving() const { return m_isLeaving; }
     int CanChangeClients() const { return m_migrationState == kNoMigration || m_migrationState == kMigrationRequested; }
 
     GameDataPipe* CreateGameDataPipe();
@@ -326,7 +328,7 @@ public:
     User* FindUser(const UserIdentifier& user) const;
     User* FindUserByIndex(const UserIndex& index) const;               // 0x0064cd70
     DyconetHiveState::UserMap& GetUsers() const;
-    int GetNumUsers() const;                                           // 0x00641520
+    int GetNumUsers() const;                                           // 0x00641520  in DyconetConnectionInline.h
     bool HasClient(const NetworkTrunkPortAddress& address) const;
     DyconetClient* FindClient(const NetworkTrunkPortAddress& address) const;
     bool HasClient(const DyconetConnectionIdentifier& identifier) const;

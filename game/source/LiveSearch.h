@@ -7,7 +7,7 @@
 // One host in the answer to a test of connections; LiveConnectionQuality has them from m_flags on.
 struct LiveHostQuality
 {
-    enum { kIsComplete = 1, kWasReached = 2 };
+    enum { kIsComplete = 1, kWasReached = 2, kHasData = 8 };
 
     unsigned char  m_flags;                                            // +0x00
     unsigned char  m_reserved;                                         // +0x01

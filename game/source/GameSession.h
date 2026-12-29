@@ -123,6 +123,7 @@ struct SessionKind
     enum { kLan = 0, kLive = 1, kAlone = 3, kUnset = 4 };
 
     SessionKind() : m_value(kUnset) {}
+    SessionKind(int value) : m_value(value) {}
     // INLINE: 00633a80 ?IsLan@SessionKind@Netlib@@QBE_NXZ
     bool IsLan() const { return m_value == kLan; }
     // INLINE: 00633a90 ?IsLive@SessionKind@Netlib@@QBE_NXZ

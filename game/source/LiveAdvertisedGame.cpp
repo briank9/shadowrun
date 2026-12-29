@@ -86,7 +86,13 @@ void LiveAdvertisedGame::ReadSearchResult(const LiveSearchResult& result)
 // FUNCTION: 00654540 ?IsUnjoinable@LiveAdvertisedGame@Netlib@@UAE_NXZ
 bool LiveAdvertisedGame::IsUnjoinable()
 {
-    return !(m_state == 1 && (m_kind.m_value == AdvertisedGameKind::kUnknown0 || m_kind.m_value == AdvertisedGameKind::kUnknown1));
+    return !(m_state == 1 && (m_kind.m_value == MatchType::kPublic || m_kind.m_value == MatchType::kPrivate));
+}
+
+// FUNCTION: 00654570 ?SetName@LiveAdvertisedGame@Netlib@@QAEXPB_W@Z
+void LiveAdvertisedGame::SetName(const wchar_t* name)
+{
+    wcscpy_s(m_name.m_text, name);
 }
 
 // Adds the name of a friend to the end of the search list, unless the same name is already in it.

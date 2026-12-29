@@ -35,6 +35,8 @@ public:
         }
     }
 
+    // INLINE: 0073b8b0 ?IsUnknownUser@UserManager@Netlib@@QBE_NABVUserIdentifier@2@@Z
+    bool IsUnknownUser(const UserIdentifier& user) const { return FindSignedInUser(user).IsNobody(); }
     LocalUserIndex FindSignedInUser(const UserIdentifier& user) const;// 0x0062ffe0
     LocalUserIndex FindOnlineUser(const UserIdentifier& user) const;// 0x006300b0
     bool IsSignedIn(const LocalUserIndex& index) const;

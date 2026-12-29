@@ -501,6 +501,11 @@
 | `source/Resurrection.cpp`, `Resurrection.h` | 83 (class `sr::Resurrection`), 53 of them copies of containers | all match; left out: 0x00866120, 0x00867850, 0x00867f40 |
 | `source/Strangle.cpp`, `Strangle.h` | 188 (class `sr::Strangle`), 166 of them copies of containers | all match; left out: 0x0086c630 |
 | `source/TreeOfLife.cpp`, `TreeOfLife.h` | 65 (class `sr::TreeOfLife`), 41 of them copies of containers | all match; left out: 0x0086e480 |
+| `source/GameStatus.cpp` | 9 (class `sr::GameStatus`: what a match tells about itself, over the network and at LIVE) | all match |
+| `source/SrLiveConnection.cpp` | 2 (class `sr::SrLiveConnection`: invitations and the answers of hosts) | all match |
+| `source/SrGameSearch.cpp` | 25 (the quick match, the search for matches of friends, and how the matches are rated) | all match |
+| `source/XUICommands.cpp` | 77 (the orders of the menus and the two queues in which they wait; 33 of them copies of `std::deque`) | all match; left out: some copies of `std::deque` that also fit other addresses |
+| `source/SrApplicationMenus.cpp` | 36 (the functions with which the menus give an order) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1105,3 +1110,12 @@
 - SmartlinkElement::Draw: `float spin = speed * time; spin = fmodf(spin, 6.2831853f);` takes the place of a volatile local.
 - Smartlink::SetTarget: ids compared by m_low and m_high; `bool isEnemy` as a local. CastRay takes the group as unsigned short.
 - Explicit instantiation (`INSTANTIATE:`) also works with private nested types.
+- A class with a constructor as a by-value argument: the implicit conversion `f(LocalUserIndex::kNobody)` builds the value in the argument slot (`push ecx; mov eax, esp; mov [eax], 4`), the written `f(LocalUserIndex(LocalUserIndex::kNobody))` gives `mov eax, 4; push eax`. Both occur in the exe.
+- `GetValue()` instead of `.m_value` changes the rotation of the registers.
+- Unnamed temporaries do not share a place on the stack, named locals in separate blocks do.
+- When an inline constructor calls a function that is only declared, cl gives it the address with `lea` again; when cl sees the body, it pushes the register it already has. A class (UserName) can need the one form and its derived class (FriendName) the other.
+- `std::deque<T*>` with the standard allocator has allocate and _Allocate functions with a length check; the allocator of the engine does not.
+- `no_docs.py` wants the file names without `.cpp` or `.h`; with the ending it finds nothing and always reports 0.
+- `CHECKED ELSEWHERE` is needed for 0x0063c2d0 and 0x00656d30 in every file that includes GameConnection.h and does not use them.
+- A byte match does not show a wrong name behind an address: six orders of XUICommands.cpp first used the wrong queue, and one lookup and one heap had another address, all with 100% of the bytes. `refs.py` (a name with MORE THAN ONE address) and `names_vs_addr.py` found them.
+- NotificationManager.cpp (0x00637540) depends on the number of names in LiveApi.h; new functions of LIVE need a header of their own.

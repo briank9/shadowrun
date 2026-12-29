@@ -105,6 +105,9 @@ void PCNetworkManager::StopSearch()
     m_foundGames.RemoveUser();
 }
 
+// FUNCTION: 00679e10 ?GetVersionChecksum@PCNetworkManager@PCNetwork@@QBEGXZ
+unsigned short PCNetworkManager::GetVersionChecksum() const { const unsigned short& checksum = m_version.GetChecksum(); return checksum; }
+
 // Hands a message over to the one who takes its kind, when that kind is taken at this time.
 // FUNCTION: 00679e40 ?NotifyApp@PCNetworkManager@PCNetwork@@UAEXHEPAXPAVBitstream@Netlib@@H@Z
 void PCNetworkManager::NotifyApp(int time, unsigned char type, void* sender, Netlib::Bitstream* message, int unknown)

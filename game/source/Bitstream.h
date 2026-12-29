@@ -34,6 +34,8 @@ struct ServerState;
 struct SizePreferences;
 }
 
+namespace sr { class GameStatus; }
+
 namespace Netlib
 {
 // A number that takes only so many bits in a message. The highest bit of the memory alone means that it is not set.
@@ -169,6 +171,7 @@ public:
         m_text[0] = 0;
     }
     unsigned __int64 GetNumber() const { return m_value; }
+    bool HasNumber(unsigned __int64 number) const;                      // 0x00711f40
     // The number of somebody at LIVE.
     void SetNumber(unsigned __int64 value)
     {
@@ -726,6 +729,8 @@ public:
     void Read(PCNetwork::GameClientTransactionKind& kind);
     void Write(const PCNetwork::PartyClientTransactionKind& kind);
     void Read(PCNetwork::PartyClientTransactionKind& kind);
+    void Write(const sr::GameStatus& status);                          // 0x00952880
+    void Read(sr::GameStatus& status);                                 // 0x00951c90
 
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z

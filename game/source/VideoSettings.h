@@ -62,6 +62,20 @@ public:
     bool GetDefaultWaitsForScreen() const { return true; }
     // INLINE: 006f4f40 ?GetDefaultNumSamples@VideoSettings@sr@@QBEHXZ
     int GetDefaultNumSamples() const { return 0; }
+    // INLINE: 0073b5b0 ?SetIsFullScreen@VideoSettings@sr@@QAEX_N@Z
+    void SetIsFullScreen(bool value) { m_isFullScreen = value; }
+    // INLINE: 0073b5c0 ?SetHasDetailedModels@VideoSettings@sr@@QAEX_N@Z
+    void SetHasDetailedModels(bool value) { m_hasDetailedModels = value; }
+    // INLINE: 0073b5d0 ?SetHasLargeTextures@VideoSettings@sr@@QAEX_N@Z
+    void SetHasLargeTextures(bool value) { m_hasLargeTextures = value; }
+    // INLINE: 0073b5e0 ?SetHasGoodShaders@VideoSettings@sr@@QAEX_N@Z
+    void SetHasGoodShaders(bool value) { m_hasGoodShaders = value; }
+    // INLINE: 0073b5f0 ?SetHasShadows@VideoSettings@sr@@QAEX_N@Z
+    void SetHasShadows(bool value) { m_hasShadows = value; }
+    // INLINE: 0073b600 ?SetWaitsForScreen@VideoSettings@sr@@QAEX_N@Z
+    void SetWaitsForScreen(bool value) { m_waitsForScreen = value; }
+    // INLINE: 0073b610 ?SetNumSamples@VideoSettings@sr@@QAEXH@Z
+    void SetNumSamples(int value) { m_numSamples = value; }
     void SetGamma(float gamma);
     float GetGamma() const;
     void SetUnknown28(int value);

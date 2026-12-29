@@ -17,6 +17,12 @@ GameSearch*       GameSearch::s_instance;
 FriendGameSearch* FriendGameSearch::s_instance;
 
 // Tells whether the search for matches is still running.
+// FUNCTION: 00653630 ?IsIdle@CGameSearchBase@Netlib@@QAE_NXZ
+bool CGameSearchBase::IsIdle()
+{
+    return IsSearching() ? false : true;
+}
+
 // FUNCTION: 006536c0 ?IsSearching@GameSearch@Netlib@@UAE_NXZ
 bool GameSearch::IsSearching()
 {
@@ -244,14 +250,14 @@ bool FriendGameSearch::TakeMatch()
             {
                 if (qosManager->Contains(game))
                     game->AddFriend(name);
-                else if (game->GetKind().m_value == AdvertisedGameKind::kUnknown1)
+                else if (game->GetKind().m_value == MatchType::kPrivate)
                     qosManager->Add(game);
             }
             else
             {
                 LiveAdvertisedGame* created = CreateForFriend(keys, *m_answer->m_results, name);
                 LiveAdvertisedGame* added = created;
-                if (created && created->GetKind().m_value == AdvertisedGameKind::kUnknown1)
+                if (created && created->GetKind().m_value == MatchType::kPrivate)
                 {
                     ++m_numFound;
                     created->AddFriend(name);
