@@ -1,6 +1,11 @@
 // Plays the sounds of the game. Only what the files here use so far.
 #pragma once
 
+#include <vector>
+
+#include "HeapAllocator.h"
+
+class SharedWString;
 namespace gaia { class CSoundArea; }
 struct Matrix4x3;
 struct Vec3;
@@ -19,6 +24,8 @@ public:
     // Posts the event with this name after "Play_". 0 without a name.
     WSoundInstance* Play(const wchar_t* name, int unknown);            // 0x004e1d30
     void Update();                                                     // 0x004e3480
+    // Plays a sequence of spoken-line sound tokens one after another.
+    void PlaySequence(const std::vector<SharedWString, HeapAllocator<SharedWString> >& names);  // 0x004e35c0
     // How loud the kinds of sounds are, from 0 to 10.
     void SetMusicVolume(float volume);                                 // 0x004da1c0
     void SetEffectsVolume(float volume);                               // 0x004da1e0

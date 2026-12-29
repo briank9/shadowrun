@@ -47,6 +47,8 @@ public:
     virtual bool WasArtifactAtHome();
     virtual int GetCarryingTeam();
 
+    const DisplayString& GetCarrierText() const { return m_ownGoalText; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x01954164
 
 private:
@@ -73,8 +75,12 @@ private:
     bool                      m_isNearHome;                            // +0x40d
     ObjectHandle<Weapon> m_artifact;                              // +0x410
     ResourceId                m_artifactModel;                         // +0x418
+
+public:
     double                    m_atHomeUntil;                           // +0x420  one second after the last picture with it there
     int                       m_carryingTeam;                          // +0x428
+
+private:
     DisplayString             m_artifactText;                          // +0x42c
     DisplayString             m_ownGoalText;                           // +0x430
     DisplayString             m_otherGoalText;                         // +0x434

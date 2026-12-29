@@ -523,6 +523,24 @@
 | `source/SrLight.cpp` | 6 (class `sr::srLight`: the light of the game) | all match; left out: the empty 0x0079f480 |
 | `source/SrLightManager.cpp` | 102 (class `sr::srLightManager`: lists of lights, which lights shine on an element, light shafts, pictures of projectors, pages of the baked lighting; one small function of the map sectors), 68 inline copies | all match; left out: the constructor 0x0070acf0, 0x00708ad0 (UpdateMap), 0x00701f40, 0x007066b0, 0x00709ad0, 0x00706000, 0x007060a0 (not written or no match) |
 | `source/SrLightRecords.cpp` | 38 (`srLightManager`, second part: a record for each lit element, sorted by place, links between lights and elements, lines of sight, shader constants) | all match; left out: 0x007a8c50 |
+| `source/HUDGameType.cpp` | 14 (sr: the clock, the points, the ammunition and the messages of a mode) and 15 inline copies | all match; left out: 0x00903c80 (DrawAreaName). |
+| `source/HUDElemental.cpp` | 10 (sr: bitmaps that are only loaded and saved) and 1 inline copies | all match |
+| `source/HUDResurrection.cpp` | 11 (sr: the progress of a resurrection) and 1 inline copies | all match |
+| `source/HUDCinema.cpp` | 15 (sr: pictures over the whole screen that fade in, change and fade out) and 1 inline copies | all match |
+| `source/HUDTextContainer.cpp` | 20 (sr: the lines with messages) and 1 inline copies | all match |
+| `source/HUDHologram.cpp` | 10 (sr: the frame around the view of a hologram) and 1 inline copies | all match |
+| `source/HUDVision.cpp` | 12 (sr: the marks and the flash of the vision through walls) and 3 inline copies | all match; left out: 0x00909bf0 (Draw). |
+| `source/HUDHit.cpp` | 10 (sr: the direction from which a hit came) and 1 inline copies | all match |
+| `source/HUDReticle.cpp` | 11 (sr: the reticle of the weapon and the name of the aimed player) and 6 inline copies | all match |
+| `source/HUDHealth.cpp` | 16 (sr: the bar for health) and 2 inline copies | all match |
+| `source/HUDSitAware.cpp` | 12 (sr: the four texts at the edges of the screen) and 1 inline copies | all match; left out: 0x0091c5b0 (Draw). |
+| `source/HUDEssence.cpp` | 13 (sr: the points of essence) and 2 inline copies | all match |
+| `source/HUDPause.cpp` | 15 (sr: the panel while the game is paused) and 20 inline copies | all match |
+| `source/HUDControl.cpp` | 10 (sr: the three quick slots and the throwables) and 38 inline copies | all match |
+| `source/HUDBinding.cpp` | 36 (sr: the wheel that puts magic and tech into the quick slots) and 1 inline copies | all match; left out: 0x00911680 (LoadNames), 0x0090f600 (DrawSegment). |
+| `source/BitmapRange.cpp` | 1 (sr: a small function of its own file, because cl would put it into the callers) and 0 inline copies | all match |
+| `source/Dialogue.cpp` | 20 (spoken-line manager: voices, rules, queue, events) | all match; left out: TakeVoice 0x008a7570, Announce 0x008aa390, TriggerLine 0x008aa690, Update 0x008aaff0, OnKill 0x008ab530 |
+| `source/DialogueText.cpp` | 5 (spoken-line text formatting, sound token expansion, playback) | all match; left out: FindAreaForPlaceholder 0x008a4980, FormatLine 0x008a7c80 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1174,3 +1192,20 @@
 - The heap of an array is not seen by the byte check, only by the check of addresses (names_vs_addr.py). A script that names inline copies must compare the heap as well (auto3.py).
 - A class without a function of its own that creates it is registered with 0.
 - A member function that needs `==` of the entry belongs into a member template, or `template class ArrayList<...>` no longer compiles for entries without it.
+- Draw functions of the panels are decided by the order of loads. Products written out (`Vec2 title(m_titlePlace.x * scale.x, ...)`) and the same product in a small function give different orders; mix both, one place at a time (HUDBinding::Draw needed three written out and the others not).
+- `const float& x = offset.x; place.x += x; place.y += offset.y;` turns one pair of loads around (HUDPause::DrawBitmaps); `float& x = offset.x; x *= scale.x;` another one (HUDControl).
+- The operand order of a commutative float product depends on how deep the inline functions are nested (`Vec4::Mix` calls `MixInPlace`).
+- `Vec2 a = b;` copies with integer moves or movq, `a.Set(b)` number by number with floats. A type whose copy constructor sets the numbers in its BODY gives fld/fstp as a parameter by value (`CopiedPlace.h`).
+- Members that are only loaded and saved: the copy constructor in a vector shows the type. fld/fstp = float, mov = int (HUDControl::Part).
+- Passing the storage in and returning a reference to it (`const BitmapRange& GetRange(BitmapRange& range)`) explains zero stores that nobody reads.
+- A named `SharedWString text(...)` instead of a temporary changes the registers of the whole function.
+- `for (int i = 0; i < 7; ++i) { Entry* entry = &table[i]; ...` ends with an address compare and `jl`; a loop over a pointer counts down.
+- A local copy of a member pointer before its first use swaps esi and edi (HUDBinding::OnButton).
+- A `bool` parameter whose dead stack place is not used again is really a bool; an `int` one is used again for a float.
+- Two copies of the same constant (red, blue, white, zero) in the exe are two functions with a static each. The byte check does not see which one is used, `refs.py` of game_hud2 does ("DECL STATIC").
+- `??__E` (fills a static table at the start) and `??__F` (destroys it at the end): tables of equal size give equal bytes, look at the pushed address for the right one.
+- Data of 16 byte alignment inside a static table: `__declspec(align(16))` explains the unknown padding members.
+- Which allocator a vector has is not seen by the byte check of the functions that call it. `HeapAllocator` has allocate as a member (thiscall, 76 bytes, heap 0x011e86e4), the usual `std::allocator` calls `std::_Allocate` (139 bytes with the check of the count, heap 0x011e86d8). All panels but HUDPause and HUDBuy have `std::vector<HUDBitmap*>` with the usual one. With the right one the copies of `_Insert_n`, `_Uninit_copy` and of the copy constructor match that did not before (HUDControl::Part).
+- Equal copies for several element types follow each other in the exe in one fixed order (here HUDBitmap, Marker, Look). A search by bytes gives the names in the wrong order; the callers decide (t/kn.py, t/cal.py of game_hud2).
+- `ObjectHandle<T>::Get()` is the out-of-line call, whereas `LookUp()` is the inlined `FindObject`. In `Dialogue::ExpandSoundName`, replacing `entity->GetElement()` with `(Elemental::Element*)entity->GetElementHandle().Get()` and `gameType->GetCarriedThing(0).Get()` closed an 88-byte diff and matched 100%.
+- Keep inline constructors in shared headers free of `ObjectHandle<T>(const T&)` on forward-declared types (`DialogueControlEntry`), or other translation units that only include the header without the full class definition will fail to compile.

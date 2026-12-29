@@ -2,6 +2,7 @@
 #pragma once
 
 #include "GameMemory.h"
+#include "GameClock.h"
 #include <vector>
 #include "GameMath.h"
 #include "HeapAllocator.h"
@@ -37,13 +38,31 @@ public:
     }
     void Remove(int number);                                           // 0x00900230
     bool HasObject(const Adept::Entity* object);                       // 0x008ffab0
+    bool HasMarker(int number) { return FindMarker(number) != 0; }
     int FindObject(const Adept::Entity* object);                       // 0x008ffb40  the number of its marker, or 0
     bool IsObjectDead(int number);                                     // 0x008ffa10
 
     // For a marker that is surely there.
-    void StartFlashing(int number, double duration, double period, const Vec4& color);   // 0x008ff8b0
+    // For the given time the color goes to the other one and back, one way takes one period.
+    // INLINE: 008ff8b0 ?StartFlashing@HUDNavPoint@sr@@QAEXHNNABUVec4@@@Z
+    void StartFlashing(int number, double duration, double period, const Vec4& color)
+    {
+        Marker* marker = LookUpMarker(number);
+        marker->m_flashStart = g_gameClock->GetExactTime();
+        marker->m_flashDuration = duration;
+        marker->m_flashPeriod = period;
+        marker->m_flashColor = color;
+    }
     void SetText(int number, const SharedWString& text);               // 0x008ff920
     void SetColors(int number, const Vec4& color, const Vec4& textColor, const Vec4& distanceColor);   // 0x008ff990
+
+    // The same color for all three.
+    void SetColor(int number, const Vec4& color) { SetColors(number, color, color, color); }
+    void DrawMarker(int number)
+    {
+        Marker* marker = FindMarker(number);
+        DrawMarker(marker, 1.0f);
+    }
 
     static NodeClassData* s_class;                                     // 0x0195a14c
 
@@ -81,10 +100,10 @@ private:
     {
         Vec2 m_textPlace;                                              // +0x00
         Vec2 m_place;                                                  // +0x08
-        std::vector<HUDBitmap*, HeapAllocator<HUDBitmap*> > m_bitmaps; // +0x10  one over the other
+        std::vector<HUDBitmap*> m_bitmaps; // +0x10  one over the other
     };
-    typedef std::vector<Marker*, HeapAllocator<Marker*> > Markers;
-    typedef std::vector<Look*, HeapAllocator<Look*> > Looks;
+    typedef std::vector<Marker*> Markers;
+    typedef std::vector<Look*> Looks;
 
     Marker* FindMarker(int number);                                    // 0x008ff880
     // The same for the functions of the exe that have it built in.
@@ -98,8 +117,17 @@ private:
         return 0;
     }
     void DeleteMarker(Marker* marker);                                 // 0x00900020
+    // Whose names are shown.
+    enum NameMode
+    {
+        kNamesForSpectators,
+        kNamesOfSeen,                                                  // not those of the enemies
+        kNamesOfAllSeen
+    };
     void DrawNames();                                                  // 0x008fe360
     void DrawMarker(Marker* marker, float opacity);                    // 0x008feca0
+
+    static int s_nameMode;                                             // 0x0195a148
 
     Markers    m_markers;                                              // +0xb0
     Looks      m_looks;                                                // +0xc0

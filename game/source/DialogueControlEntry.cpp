@@ -29,21 +29,21 @@ void DialogueControlEntry::UnregisterClass()
 DialogueControlEntry::DialogueControlEntry(ClassData* classData)
     : Node(classData)
 {
-    m_unknown0C = 0;
-    m_unknown10 = 0;
-    m_unknown14 = 0;
-    m_unknown18 = 0;
-    m_unknown1C = 0.0f;
-    m_unknown20 = -1;
-    m_unknown24 = false;
-    m_unknown25 = false;
-    m_unknown28 = 0;
-    m_unknown2C = 0;
-    m_unknown30 = 0;
+    m_event = 0;
+    m_priority = 0;
+    m_vocalization = 0;
+    m_speakerRole = 0;
+    m_weight = 0.0f;
+    m_countRule = -1;
+    m_needsRace = false;
+    m_allowDead = false;
+    m_race = 0;
+    m_artifactState = 0;
+    m_relationship = 0;
     m_unknown34 = 0;
-    m_unknown38 = 0;
-    m_unknown3C = 0;
-    m_unknown40 = 0.0f;
+    m_speakerCategory = 0;
+    m_targetCategory = 0;
+    m_cooldown = 0.0f;
     m_unknown48 = 0;
     m_unknown44 = 0;
     m_unknown4C = 0;
@@ -72,29 +72,29 @@ void DialogueControlEntry::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
     Node::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknown0C);
-        IO::Read(stream, m_unknown10);
-        IO::Read(stream, m_unknown14);
-        IO::Read(stream, m_unknown18);
-        IO::Read(stream, m_unknown1C);
-        IO::Read(stream, m_unknown20);
-        IO::Read(stream, m_unknown28);
-        IO::Read(stream, m_unknown30);
+        IO::Read(stream, m_event);
+        IO::Read(stream, m_priority);
+        IO::Read(stream, m_vocalization);
+        IO::Read(stream, m_speakerRole);
+        IO::Read(stream, m_weight);
+        IO::Read(stream, m_countRule);
+        IO::Read(stream, m_race);
+        IO::Read(stream, m_relationship);
         IO::Read(stream, m_unknown34);
-        IO::Read(stream, m_unknown38);
-        IO::Read(stream, m_unknown3C);
-        IO::Read(stream, m_unknown40);
+        IO::Read(stream, m_speakerCategory);
+        IO::Read(stream, m_targetCategory);
+        IO::Read(stream, m_cooldown);
         IO::Read(stream, m_unknown48);
         IO::Read(stream, m_unknown44);
         IO::Read(stream, m_unknown4C);
         if (key.IsFromVersion(2))
         {
-            IO::Read(stream, m_unknown2C);
-            IO::Read(stream, m_unknown24);
+            IO::Read(stream, m_artifactState);
+            IO::Read(stream, m_needsRace);
         }
         if (key.IsFromVersion(3))
         {
-            IO::Read(stream, m_unknown25);
+            IO::Read(stream, m_allowDead);
         }
     }
 }
@@ -106,24 +106,24 @@ void DialogueControlEntry::Save(IO::Stream* stream, ErrorList* errors)
     Node::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknown0C);
-        IO::Write(stream, m_unknown10);
-        IO::Write(stream, m_unknown14);
-        IO::Write(stream, m_unknown18);
-        IO::Write(stream, m_unknown1C);
-        IO::Write(stream, m_unknown20);
-        IO::Write(stream, m_unknown28);
-        IO::Write(stream, m_unknown30);
+        IO::Write(stream, m_event);
+        IO::Write(stream, m_priority);
+        IO::Write(stream, m_vocalization);
+        IO::Write(stream, m_speakerRole);
+        IO::Write(stream, m_weight);
+        IO::Write(stream, m_countRule);
+        IO::Write(stream, m_race);
+        IO::Write(stream, m_relationship);
         IO::Write(stream, m_unknown34);
-        IO::Write(stream, m_unknown38);
-        IO::Write(stream, m_unknown3C);
-        IO::Write(stream, m_unknown40);
+        IO::Write(stream, m_speakerCategory);
+        IO::Write(stream, m_targetCategory);
+        IO::Write(stream, m_cooldown);
         IO::Write(stream, m_unknown48);
         IO::Write(stream, m_unknown44);
         IO::Write(stream, m_unknown4C);
-        IO::Write(stream, m_unknown2C);
-        IO::Write(stream, m_unknown24);
-        IO::Write(stream, m_unknown25);
+        IO::Write(stream, m_artifactState);
+        IO::Write(stream, m_needsRace);
+        IO::Write(stream, m_allowDead);
     }
 }
 }

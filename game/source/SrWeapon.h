@@ -90,6 +90,8 @@ private:
 
 class Weapon : public Object
 {
+    friend class HUDReticle;
+
 public:
     // Whom the strike that goes on has hit already, by the numbers of the objects and by their bodies.
     typedef LookupMap<unsigned, int> StruckObjects;
@@ -204,6 +206,8 @@ public:
     bool AddClip();                                                    // 0x00890860
     bool AddAmmo(int rounds, bool tellsPlayer);                        // 0x008908c0
     bool CanTakeAmmo();                                                // 0x00890b30
+    // 100: no spread.
+    float GetSteadiness() const { return m_steadiness.Get(); }
     int  GetMaxReserve();                                              // 0x00890b90
     int  GetClipSize();                                                // 0x00890bf0
     int  GetTotalRounds();                                             // 0x00890c50

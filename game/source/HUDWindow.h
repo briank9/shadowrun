@@ -56,6 +56,8 @@ public:
     void SetArea(const Vec2& first, const Vec2& last);                 // 0x0078ba90
     // INLINE: 00789120 ?GetSize@HUDWindow@sr@@QBEABUVec2@@XZ
     const Vec2& GetSize() const { return m_size; }
+    const Vec2& GetCenter() const { return m_center; }
+    const Vec2& GetOrigin() const { return m_first; }
     // From the layout, which is made for 1280 x 720, to the screen.
     void LayoutPoint(const Vec2& point, int horizontal, int vertical, Vec2& place, const Vec2& scale);   // 0x0078bb50
     void LayoutPoint(const Vec2& point, int horizontal, int vertical, Vec2& place);   // 0x0078cdd0
@@ -80,14 +82,14 @@ public:
     // They give the input to all panels and return whether one of them has used it.
     bool OnNumberKey(void* key);                                       // 0x0078e590
     bool OnButton(int button, float unknown1, float unknown2, bool isUnknown3);   // 0x0078e610
-    bool OnStickMoved(float x, float y, int unknown);                  // 0x0078e6a0
-    bool OnMouseMoved(float x, float y, int unknown);                  // 0x0078e730
+    bool OnStickMoved(float x, float y, bool isMouse);                  // 0x0078e6a0
+    bool OnMouseMoved(float x, float y, bool isMouse);                  // 0x0078e730
 
     // The areas have numbers from 0 to 2. A duration of -1 stands for the usual one.
-    void AddMessage(int area, const SharedWString& text, const Vec4& color1, const Vec4& color2, double size, bool unknown,
+    void AddMessage(int area, const SharedWString& text, const Vec4& color1, const Vec4& color2, double period, bool isHeld,
                     double duration);                                  // 0x0078e7c0
-    void AddMessageStandardSize(int area, const SharedWString& text, const Vec4& color, bool unknown, double duration);   // 0x0078e860
-    void AddMessageSimple(int area, const SharedWString& text, bool unknown, double duration);   // 0x0078e900
+    void AddMessageStandardSize(int area, const SharedWString& text, const Vec4& color, bool isHeld, double duration);   // 0x0078e860
+    void AddMessageSimple(int area, const SharedWString& text, bool isHeld, double duration);   // 0x0078e900
     void ClearMessages(int area);                                      // 0x0078e990
 
     HUDBitmap* GetTechIconSmall(int tech);                             // 0x00790980
@@ -143,15 +145,17 @@ private:
     ObjectHandle<HUDElement>  m_bindingWheel;                          // +0x80
     std::vector<FontReference, HeapAllocator<FontReference> > m_fonts;   // +0x84
     std::vector<FontIds, HeapAllocator<FontIds> > m_fontIds;           // +0x94  for each language
+
+public:
     // The texts of the panels. What each one is for can only be seen where it is used.
     DisplayString m_text000, m_text001, m_text002, m_text003, m_text004, m_text005, m_text006, m_text007;   // +0xa4
     DisplayString m_text008, m_text009, m_text010, m_text011, m_text012, m_text013, m_text014, m_text015;   // +0xc4
-    DisplayString m_text016, m_text017, m_text018, m_text019, m_text020, m_text021, m_text022, m_text023;   // +0xe4
+    DisplayString m_lowAmmoText, m_noAmmoText, m_text018, m_text019, m_shotText, m_text021, m_text022, m_text023;   // +0xe4
     DisplayString m_text024, m_text025, m_text026, m_text027, m_text028, m_text029, m_text030, m_text031;   // +0x104
     DisplayString m_text032, m_text033, m_text034, m_text035, m_text036, m_text037, m_text038, m_text039;   // +0x124
-    DisplayString m_text040, m_text041, m_text042, m_text043, m_text044, m_text045, m_text046, m_text047;   // +0x144
-    DisplayString m_text048, m_text049, m_text050, m_text051, m_text052, m_text053, m_text054, m_text055;   // +0x164
-    DisplayString m_text056, m_text057, m_text058, m_text059, m_text060, m_text061, m_text062, m_text063;   // +0x184
+    DisplayString m_text040, m_text041, m_text042, m_text043, m_text044, m_text045, m_text046, m_watchedText;   // +0x144
+    DisplayString m_deadText, m_resurrectionText, m_effectText, m_otherEffectText, m_text052, m_text053, m_heldText, m_buyTimeText;   // +0x164
+    DisplayString m_roundOverText, m_startingText, m_waitingText, m_overtimeText, m_unknownC4Text, m_text061, m_text062, m_text063;   // +0x184
     DisplayString m_text064, m_text065, m_text066, m_text067, m_text068, m_text069, m_text070, m_text071;   // +0x1a4
     DisplayString m_text072, m_text073, m_text074, m_text075, m_text076, m_text077, m_text078, m_text079;   // +0x1c4
     DisplayString m_text080, m_text081, m_text082, m_text083, m_text084, m_text085, m_text086, m_text087;   // +0x1e4
@@ -167,6 +171,8 @@ private:
     DisplayString m_text160, m_text161, m_text162, m_text163, m_text164, m_text165, m_text166, m_text167;   // +0x324
     DisplayString m_text168, m_text169, m_text170, m_text171, m_text172, m_text173, m_text174, m_text175;   // +0x344
     DisplayString m_text176, m_text177, m_text178, m_text179, m_text180;   // +0x364
+
+private:
     ResourceId                m_unknown378;                            // +0x378
     // The icons: small, large and for the buy menu.
     AbilityIcons              m_smallTechIcons;                        // +0x380

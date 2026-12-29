@@ -231,12 +231,12 @@ HUDElement::HUDElement(ClassData* classData) : Node(classData)
 }
 
 // The base uses no input; panels that react to it return true.
-// FUNCTION: 0079e620 ?OnStickMoved@HUDElement@sr@@UAE_NMMH@Z
-bool HUDElement::OnStickMoved(float x, float y, int unknown) { return false; }
+// FUNCTION: 0079e620 ?OnStickMoved@HUDElement@sr@@UAE_NMM_N@Z
+bool HUDElement::OnStickMoved(float x, float y, bool isMouse) { return false; }
 
 // The base uses no input.
-// FUNCTION: 0079e630 ?OnMouseMoved@HUDElement@sr@@UAE_NMMH@Z
-bool HUDElement::OnMouseMoved(float x, float y, int unknown) { return false; }
+// FUNCTION: 0079e630 ?OnMouseMoved@HUDElement@sr@@UAE_NMM_N@Z
+bool HUDElement::OnMouseMoved(float x, float y, bool isMouse) { return false; }
 
 // The base uses no input.
 // FUNCTION: 0079e640 ?OnButton@HUDElement@sr@@UAE_NHMM_N@Z

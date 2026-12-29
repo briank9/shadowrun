@@ -213,6 +213,7 @@ public:
     unsigned GetAbilityPrice(int item);                                // 0x00755730
     unsigned GetWeaponPrice(ResourceId weapon);                        // 0x00755820
     unsigned GetAmmoPrice(ResourceId weapon);                          // 0x007558c0
+    const ResourceId& GetAnnouncerVoice() const { return m_unknown370; }
 
     // The amount can be shared with the player who is given, or with the maker of the character.
     void GiveMoney(srPlayer* player, int amount, int score, bool isShared, int reason, const Adept::PlayerIdentifier& partner, int damageType,
@@ -346,6 +347,12 @@ protected:
 public:
     bool                     m_unknown29B;                             // +0x29b  the world looks at it
     const TeamId& GetRoundWinner() const { return m_unknown2C8; }
+    float GetUnknown1F8() const { return m_unknown1F8; }
+    bool GetUnknown20A() const { return m_unknown20A; }
+    // The extra lives and who gets them.
+    int  GetExtraLives() const { return m_unknown2C0; }
+    const TeamId& GetExtraLivesTeam() const { return m_unknown2C4; }
+    unsigned GetEndReason() const { return m_unknown2CC; }
 
 protected:
     bool                     m_unknown29C;                             // +0x29c
@@ -366,12 +373,18 @@ protected:
     ResourceId               m_secondStartWeapon;                      // +0x2e0
     int                      m_unevenSteps;                            // +0x2e8  how often the teams had different sizes
     int                      m_smallSteps;                             // +0x2ec  and how often there were too few players
+
+public:
+    // The names of the texts for the end of a round by the number of the team that has won, one pair for each reason; see
+    // HUDGameType::DrawRoundResult, which uses them directly.
+    SharedWString            m_endTexts0[2];                           // +0x2f0
+    SharedWString            m_endTexts1[2];                           // +0x2f8
+    SharedWString            m_endTexts2[2];                           // +0x300
+    SharedWString            m_endTexts3[2];                           // +0x308
+    SharedWString            m_endTexts4[2];                           // +0x310
+
+protected:
     // Names of sounds, one for each team.
-    SharedWString            m_teamSounds0[2];                         // +0x2f0
-    SharedWString            m_teamSounds1[2];                         // +0x2f8
-    SharedWString            m_teamSounds2[2];                         // +0x300
-    SharedWString            m_teamSounds3[2];                         // +0x308
-    SharedWString            m_teamSounds4[2];                         // +0x310
     SharedWString            m_teamSounds5[2];                         // +0x318
     SharedWString            m_unknown320;                             // +0x320
     SharedWString            m_unknown324;                             // +0x324

@@ -37,6 +37,8 @@ class Weapon;
 // The game registers it under the name sr::Weapon::Model.
 class WeaponModel : public ObjectModel
 {
+    friend class HUDReticle;
+
 public:
     // What the numbers of these mean is not known.
     enum Kind { kKind0 = 0 };
@@ -68,6 +70,8 @@ public:
     static Adept::EntityModelClassData* s_class;                       // 0x01957cd4
 
     WeaponKind GetKind() const { return m_kind; }
+    // Whether the HUD marks the enemy in the crosshair, see HUDNavPoint::DrawNames.
+    bool GetUnknown4CC() const { return m_unknown4CC; }
 
 protected:
     friend class Biped;
@@ -93,7 +97,11 @@ protected:
     int m_unknown35C;                                                  // +0x35c
     int m_unknown360;                                                  // +0x360
     int m_unknown364;                                                  // +0x364
-    int m_unknown368;                                                  // +0x368
+
+public:
+    int m_lowAmmo;                                                     // +0x368  with so many rounds in the clip the player is warned
+
+protected:
     Kind m_unknown36C;                                                 // +0x36c
     FloatRange m_unknown370;                                           // +0x370
     float m_unknown378;                                                // +0x378

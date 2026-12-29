@@ -52,6 +52,7 @@ public:
     const Vec2& GetLastCorner() const { return m_lastCorner; }
     // INLINE: 00789230 ?GetSize@HUDPicture@sr@@QBEABUVec2@@XZ
     const Vec2& GetSize() const { return m_size; }
+    bool HasShaderBall() const { return m_id != g_noResource; }
     // INLINE: 00789240 ?GetOffset@HUDPicture@sr@@QBEABUVec2@@XZ
     const Vec2& GetOffset() const { return m_offset; }
     // INLINE: 00789250 ?IsLoaded@HUDPicture@sr@@QBE_NXZ
@@ -99,6 +100,17 @@ public:
     {
         Draw(place, g_hudScale, window, horizontal, vertical, value);
     }
+    // Begins at the place, in its normal size.
+    void Draw(const Vec2& place, HUDWindow* window, float value) { Draw(place, g_hudScale, window, kHUDStart, kHUDStart, value); }
+    void Draw(const Vec2& place, const Vec4& color, HUDWindow* window, float value)
+    {
+        Draw(place, g_hudScale, color, kHUDStart, kHUDStart, window, value);
+    }
+    const Vec2& GetSize() const { return m_picture.GetSize(); }
+    bool IsLoaded() const { return m_picture.IsLoaded(); }
+    int GetColor() const { return m_color; }
+    // Whether there is a picture at all.
+    bool HasShaderBall() const { return m_picture.HasShaderBall(); }
     // Between four corners.
     void DrawCorners(const Vec2& a, const Vec2& b, const Vec2& c, const Vec2& d, const Vec4& color, HUDWindow* window,
                      float value);                                     // 0x00789d50

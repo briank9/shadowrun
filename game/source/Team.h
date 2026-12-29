@@ -63,7 +63,11 @@ private:
     ObjectList<Player> m_players;                                      // +0x1c
     TeamId             m_id;                                           // +0x2c
     Vec4               m_color;                                        // +0x30
+
+public:
     Vec4               m_color2;                                       // +0x40  newer than the first one
+
+private:
     DisplayString      m_name;                                         // +0x50
     long               m_score;                                        // +0x54
     int                m_unknown58;                                    // +0x58

@@ -101,6 +101,8 @@ public:
     double GetTimeSinceStart();
     void AllowExtraBuyTime() { m_hasExtraBuyTime = true; }
 
+    bool IsUnknownC4() const { return m_unknownC4; }
+
     static ReceiverClassData* s_class;                                 // 0x01279350
 
 protected:

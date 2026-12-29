@@ -43,24 +43,24 @@ public:
     void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);  // 0x008aedf0
     void Save(IO::Stream* stream, ErrorList* errors);                  // 0x008aef60
 
-    ResourceId    m_unknown00;                                         // +0x00  sound for mode 2
-    ResourceId    m_unknown08;                                         // +0x08  sound for mode 1
-    ResourceId    m_unknown10;                                         // +0x10  sound for default mode
-    DisplayString m_unknown18;                                         // +0x18  first text for mode 2
-    DisplayString m_unknown1C;                                         // +0x1c  first text for mode 1
-    DisplayString m_unknown20;                                         // +0x20  first text for default mode
-    DisplayString m_unknown24;                                         // +0x24  second text for mode 2
-    DisplayString m_unknown28;                                         // +0x28  second text for mode 1
-    DisplayString m_unknown2C;                                         // +0x2c  second text for default mode
-    DisplayString m_unknown30;                                         // +0x30
-    int           m_unknown34;                                         // +0x34
-    int           m_unknown38;                                         // +0x38
-    Vec4          m_unknown40;                                         // +0x40
-    Vec4          m_unknown50;                                         // +0x50
-    Vec4          m_unknown60;                                         // +0x60
-    Vec4          m_unknown70;                                         // +0x70
-    Vec4          m_unknown80;                                         // +0x80
-    Vec4          m_unknown90;                                         // +0x90
+    ResourceId    m_sound2;                                            // +0x00  sound for mode 2
+    ResourceId    m_sound1;                                            // +0x08  sound for mode 1
+    ResourceId    m_sound0;                                            // +0x10  sound for default mode
+    DisplayString m_text2;                                             // +0x18  HUD text for mode 2
+    DisplayString m_text1;                                             // +0x1c  HUD text for mode 1
+    DisplayString m_text0;                                             // +0x20  HUD text for default mode
+    DisplayString m_sounds2;                                           // +0x24  sound token list for mode 2
+    DisplayString m_sounds1;                                           // +0x28  sound token list for mode 1
+    DisplayString m_sounds0;                                           // +0x2c  sound token list for default mode
+    DisplayString m_markerCaption;                                     // +0x30
+    int           m_markerType;                                        // +0x34
+    float         m_textPeriod;                                          // +0x38  of the change between its two colors; the name follows HUDWindow::AddMessage
+    Vec4          m_firstColor2;                                       // +0x40
+    Vec4          m_secondColor2;                                      // +0x50
+    Vec4          m_firstColor1;                                       // +0x60
+    Vec4          m_secondColor1;                                      // +0x70
+    Vec4          m_firstColor0;                                       // +0x80
+    Vec4          m_secondColor0;                                      // +0x90
     int           m_unknownA0;                                         // +0xa0
     int           m_unknownA4;                                         // +0xa4
     int           m_unknownA8;                                         // +0xa8

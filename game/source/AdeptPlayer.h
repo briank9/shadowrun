@@ -5,10 +5,13 @@
 #include "ArrayList.h"
 #include "ClassData.h"
 #include "DyconetIdentifier.h"
+#include "GameClock.h"
 #include "Node.h"
 #include "ObjectHandle.h"
 #include "PlayerIdentifier.h"
 #include "TeamId.h"
+
+namespace Elemental { class Camera; }
 
 namespace Adept
 {
@@ -71,7 +74,12 @@ public:
     // INLINE: 004eaf50 ?GetNumber@Player@Adept@@QBEABHXZ
     const int& GetNumber() const { return m_unknown100; }
 
+    // Less than a second has gone by since the time at +0x120.
+    bool IsUnknown120New() const { return g_gameClock->GetExactTime() - m_unknown120 < 1.0; }
+
     const ArrayList<ObjectHandle<Node> >& GetCameras() const { return m_cameras; }
+    // 0 when there are not so many.
+    Elemental::Camera* GetView(int index);                             // 0x006bb330
 
     // The character that he plays.
     const ObjectHandle<Entity>& GetCharacter() const { return m_character; }

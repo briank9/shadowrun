@@ -65,6 +65,8 @@ public:
     void ForgetObject() { m_kind = kValueUnknown; }
     // The result is out. Whether the original returns a matrix by value instead cannot be seen.
     const Matrix4x3& GetTransform(Matrix4x3& out, AI* owner);          // 0x005f5a20
+    // Makes it a number, without a name.
+    void SetPlainNumber(float number);                                 // 0x00585950
     void SetNumber(float number, AI* owner);                           // 0x00587c10
 
 private:

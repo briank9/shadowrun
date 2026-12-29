@@ -401,6 +401,10 @@ public:
     // Keeps the player from opening the selection wheel.
     // INLINE: 00823bb0 ?ForbidWheel@humanPlayer@sr@@QAEXXZ
     void ForbidWheel() { m_isWheelAllowed = false; }
+    // Opens or closes the selection wheel, when the type of the game allows it.
+    void SetWheelOpen(bool isOpen);                                    // 0x007c4db0
+    // Puts what is chosen in the wheel into a quick slot, or empties the slot when it is there already.
+    void AssignWheelToQuickSlot(int slot);                             // 0x007c4fb0
     // Returns whether the selection wheel is open; the results say what is chosen in it.
     bool GetWheelSelection(bool* isMagic, bool* isOther, bool* isNothing);   // 0x007c4cf0
     // The magic that the player has just used with the selection wheel, for a third of a second; 20 stands for none.
@@ -416,6 +420,8 @@ public:
     int GetNavPointNumber(int index) const { return m_navPointNumbers[index]; }
     // INLINE: 00826a70 ?SetNavPointNumber@humanPlayer@sr@@QAEXHH@Z
     void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
+    // The numbers of the markers that the game type has made for him, see AddMarkers of the modes.
+    int GetGameMarker(int index) const { return m_gameMarkers[index]; }
     const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
     // Panels that only the HUD of this player shows.
@@ -429,7 +435,8 @@ public:
 private:
     int                     m_unknown548[2];                           // +0x548
     ObjectHandle<Biped>     m_unknown550;                              // +0x550  another character near him, perhaps
-    char                    m_unknown554[0x60];                        // +0x554
+    char                    m_unknown554[0x10];                        // +0x554
+    int                     m_gameMarkers[20];                         // +0x564  what the game type has marked
     int                     m_navPointNumbers[50];                     // +0x5b4  how many there are is a guess
     char                    m_unknown67C;                              // +0x67c
     bool                    m_isWheelAllowed;                          // +0x67d

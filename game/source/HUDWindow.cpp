@@ -381,8 +381,8 @@ bool HUDWindow::OnButton(int button, float unknown1, float unknown2, bool isUnkn
 }
 
 // After the first panel that uses the movement the others are not asked any more. A hidden window uses nothing.
-// FUNCTION: 0078e6a0 ?OnStickMoved@HUDWindow@sr@@QAE_NMMH@Z
-bool HUDWindow::OnStickMoved(float x, float y, int unknown)
+// FUNCTION: 0078e6a0 ?OnStickMoved@HUDWindow@sr@@QAE_NMM_N@Z
+bool HUDWindow::OnStickMoved(float x, float y, bool isMouse)
 {
     bool isUsed = false;
     if (m_isVisible)
@@ -391,7 +391,7 @@ bool HUDWindow::OnStickMoved(float x, float y, int unknown)
         while (HUDElement* panel = i.Get())
         {
             ++i;
-            if (isUsed || panel->OnStickMoved(x, y, unknown))
+            if (isUsed || panel->OnStickMoved(x, y, isMouse))
                 isUsed = true;
         }
     }
@@ -399,8 +399,8 @@ bool HUDWindow::OnStickMoved(float x, float y, int unknown)
 }
 
 // After the first panel that uses the movement the others are not asked any more. A hidden window uses nothing.
-// FUNCTION: 0078e730 ?OnMouseMoved@HUDWindow@sr@@QAE_NMMH@Z
-bool HUDWindow::OnMouseMoved(float x, float y, int unknown)
+// FUNCTION: 0078e730 ?OnMouseMoved@HUDWindow@sr@@QAE_NMM_N@Z
+bool HUDWindow::OnMouseMoved(float x, float y, bool isMouse)
 {
     bool isUsed = false;
     if (m_isVisible)
@@ -409,7 +409,7 @@ bool HUDWindow::OnMouseMoved(float x, float y, int unknown)
         while (HUDElement* panel = i.Get())
         {
             ++i;
-            if (isUsed || panel->OnMouseMoved(x, y, unknown))
+            if (isUsed || panel->OnMouseMoved(x, y, isMouse))
                 isUsed = true;
         }
     }
@@ -418,7 +418,7 @@ bool HUDWindow::OnMouseMoved(float x, float y, int unknown)
 
 // The first panel for texts whose area has the number gets the message.
 // FUNCTION: 0078e7c0 ?AddMessage@HUDWindow@sr@@QAEXHABVSharedWString@@ABUVec4@@1N_NN@Z
-void HUDWindow::AddMessage(int area, const SharedWString& text, const Vec4& color1, const Vec4& color2, double size, bool unknown,
+void HUDWindow::AddMessage(int area, const SharedWString& text, const Vec4& color1, const Vec4& color2, double period, bool isHeld,
                            double duration)
 {
     ObjectList<HUDElement>::Iterator i(m_panels);
@@ -427,7 +427,7 @@ void HUDWindow::AddMessage(int area, const SharedWString& text, const Vec4& colo
         ++i;
         if (panel->IsA<HUDTextContainer>() && ((HUDTextContainer*)panel)->GetArea() == area)
         {
-            ((HUDTextContainer*)panel)->AddMessage(text, color1, color2, size, unknown, duration);
+            ((HUDTextContainer*)panel)->AddMessage(text, color1, color2, period, isHeld, duration);
             return;
         }
     }
@@ -435,7 +435,7 @@ void HUDWindow::AddMessage(int area, const SharedWString& text, const Vec4& colo
 
 // The same in one color and without a size; the panel chooses the size.
 // FUNCTION: 0078e860 ?AddMessageStandardSize@HUDWindow@sr@@QAEXHABVSharedWString@@ABUVec4@@_NN@Z
-void HUDWindow::AddMessageStandardSize(int area, const SharedWString& text, const Vec4& color, bool unknown, double duration)
+void HUDWindow::AddMessageStandardSize(int area, const SharedWString& text, const Vec4& color, bool isHeld, double duration)
 {
     ObjectList<HUDElement>::Iterator i(m_panels);
     while (HUDElement* panel = i.Get())
@@ -443,7 +443,7 @@ void HUDWindow::AddMessageStandardSize(int area, const SharedWString& text, cons
         ++i;
         if (panel->IsA<HUDTextContainer>() && ((HUDTextContainer*)panel)->GetArea() == area)
         {
-            ((HUDTextContainer*)panel)->AddMessage(text, color, unknown, duration);
+            ((HUDTextContainer*)panel)->AddMessage(text, color, isHeld, duration);
             return;
         }
     }
@@ -451,7 +451,7 @@ void HUDWindow::AddMessageStandardSize(int area, const SharedWString& text, cons
 
 // The same with only the text; the panel chooses color and size.
 // FUNCTION: 0078e900 ?AddMessageSimple@HUDWindow@sr@@QAEXHABVSharedWString@@_NN@Z
-void HUDWindow::AddMessageSimple(int area, const SharedWString& text, bool unknown, double duration)
+void HUDWindow::AddMessageSimple(int area, const SharedWString& text, bool isHeld, double duration)
 {
     ObjectList<HUDElement>::Iterator i(m_panels);
     while (HUDElement* panel = i.Get())
@@ -459,7 +459,7 @@ void HUDWindow::AddMessageSimple(int area, const SharedWString& text, bool unkno
         ++i;
         if (panel->IsA<HUDTextContainer>() && ((HUDTextContainer*)panel)->GetArea() == area)
         {
-            ((HUDTextContainer*)panel)->AddMessage(text, unknown, duration);
+            ((HUDTextContainer*)panel)->AddMessage(text, isHeld, duration);
             return;
         }
     }
@@ -597,17 +597,17 @@ void HUDWindow::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_text012);
         IO::Write(stream, m_text013);
         IO::Write(stream, m_text014);
-        IO::Write(stream, m_text016);
+        IO::Write(stream, m_lowAmmoText);
         IO::Write(stream, m_text015);
-        IO::Write(stream, m_text017);
+        IO::Write(stream, m_noAmmoText);
         IO::Write(stream, m_text018);
         IO::Write(stream, m_text019);
-        IO::Write(stream, m_text020);
-        IO::Write(stream, m_text050);
-        IO::Write(stream, m_text049);
-        IO::Write(stream, m_text051);
-        IO::Write(stream, m_text047);
-        IO::Write(stream, m_text048);
+        IO::Write(stream, m_shotText);
+        IO::Write(stream, m_effectText);
+        IO::Write(stream, m_resurrectionText);
+        IO::Write(stream, m_otherEffectText);
+        IO::Write(stream, m_watchedText);
+        IO::Write(stream, m_deadText);
         IO::Write(stream, m_text021);
         IO::Write(stream, m_text022);
         IO::Write(stream, m_text023);
@@ -637,13 +637,13 @@ void HUDWindow::Save(IO::Stream* stream, ErrorList* errors)
         m_bitmap->SaveWithLength(stream, errors);
         IO::Write(stream, m_text052);
         IO::Write(stream, m_text053);
-        IO::Write(stream, m_text054);
-        IO::Write(stream, m_text055);
-        IO::Write(stream, m_text056);
-        IO::Write(stream, m_text057);
-        IO::Write(stream, m_text058);
-        IO::Write(stream, m_text059);
-        IO::Write(stream, m_text060);
+        IO::Write(stream, m_heldText);
+        IO::Write(stream, m_buyTimeText);
+        IO::Write(stream, m_roundOverText);
+        IO::Write(stream, m_startingText);
+        IO::Write(stream, m_waitingText);
+        IO::Write(stream, m_overtimeText);
+        IO::Write(stream, m_unknownC4Text);
         IO::Write(stream, m_text061);
         IO::Write(stream, m_text062);
         IO::Write(stream, m_text063);
@@ -1150,26 +1150,26 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         }
         if (key.GetVersion() >= 22)
         {
-            IO::Read(stream, m_text016);
+            IO::Read(stream, m_lowAmmoText);
             IO::Read(stream, m_text015);
-            IO::Read(stream, m_text017);
+            IO::Read(stream, m_noAmmoText);
         }
         if (key.GetVersion() >= 24)
             IO::Read(stream, m_text018);
         if (key.GetVersion() >= 26)
             IO::Read(stream, m_text019);
         if (key.GetVersion() >= 20)
-            IO::Read(stream, m_text020);
+            IO::Read(stream, m_shotText);
         if (key.GetVersion() >= 17)
-            IO::Read(stream, m_text050);
+            IO::Read(stream, m_effectText);
         if (key.GetVersion() >= 23)
-            IO::Read(stream, m_text049);
+            IO::Read(stream, m_resurrectionText);
         if (key.GetVersion() >= 21)
-            IO::Read(stream, m_text051);
+            IO::Read(stream, m_otherEffectText);
         if (key.GetVersion() >= 19)
         {
-            IO::Read(stream, m_text047);
-            IO::Read(stream, m_text048);
+            IO::Read(stream, m_watchedText);
+            IO::Read(stream, m_deadText);
         }
         if (key.GetVersion() >= 18)
         {
@@ -1212,13 +1212,13 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         {
             IO::Read(stream, m_text052);
             IO::Read(stream, m_text053);
-            IO::Read(stream, m_text054);
-            IO::Read(stream, m_text055);
-            IO::Read(stream, m_text056);
-            IO::Read(stream, m_text057);
-            IO::Read(stream, m_text058);
-            IO::Read(stream, m_text059);
-            IO::Read(stream, m_text060);
+            IO::Read(stream, m_heldText);
+            IO::Read(stream, m_buyTimeText);
+            IO::Read(stream, m_roundOverText);
+            IO::Read(stream, m_startingText);
+            IO::Read(stream, m_waitingText);
+            IO::Read(stream, m_overtimeText);
+            IO::Read(stream, m_unknownC4Text);
             IO::Read(stream, m_text061);
             IO::Read(stream, m_text062);
             IO::Read(stream, m_text063);
@@ -1374,21 +1374,21 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         m_text012.Load(m_textTables);
         m_text013.Load(m_textTables);
         m_text014.Load(m_textTables);
-        m_text016.Load(m_textTables);
+        m_lowAmmoText.Load(m_textTables);
         m_text015.Load(m_textTables);
-        m_text017.Load(m_textTables);
+        m_noAmmoText.Load(m_textTables);
         m_text018.Load(m_textTables);
         m_text019.Load(m_textTables);
-        m_text020.Load(m_textTables);
+        m_shotText.Load(m_textTables);
         m_text021.Load(m_textTables);
         m_text022.Load(m_textTables);
         m_text023.Load(m_textTables);
         m_text024.Load(m_textTables);
-        m_text050.Load(m_textTables);
-        m_text049.Load(m_textTables);
-        m_text051.Load(m_textTables);
-        m_text047.Load(m_textTables);
-        m_text048.Load(m_textTables);
+        m_effectText.Load(m_textTables);
+        m_resurrectionText.Load(m_textTables);
+        m_otherEffectText.Load(m_textTables);
+        m_watchedText.Load(m_textTables);
+        m_deadText.Load(m_textTables);
         m_text025.Load(m_textTables);
         m_text026.Load(m_textTables);
         m_text027.Load(m_textTables);
@@ -1413,13 +1413,13 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         m_text046.Load(m_textTables);
         m_text052.Load(m_textTables);
         m_text053.Load(m_textTables);
-        m_text054.Load(m_textTables);
-        m_text055.Load(m_textTables);
-        m_text056.Load(m_textTables);
-        m_text057.Load(m_textTables);
-        m_text058.Load(m_textTables);
-        m_text059.Load(m_textTables);
-        m_text060.Load(m_textTables);
+        m_heldText.Load(m_textTables);
+        m_buyTimeText.Load(m_textTables);
+        m_roundOverText.Load(m_textTables);
+        m_startingText.Load(m_textTables);
+        m_waitingText.Load(m_textTables);
+        m_overtimeText.Load(m_textTables);
+        m_unknownC4Text.Load(m_textTables);
         m_text061.Load(m_textTables);
         m_text062.Load(m_textTables);
         m_text063.Load(m_textTables);

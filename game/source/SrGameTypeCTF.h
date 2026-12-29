@@ -49,6 +49,12 @@ public:
     virtual bool MayGoToOvertime();
     virtual bool WasArtifactAtHome();
 
+    const TeamId& GetDefenders() const { return m_defendingTeam; }
+    bool IsPickedUp() const { return m_isPickedUp; }
+    bool IsReturned() const { return m_isReturned; }
+    bool IsDropped() const { return m_isDropped; }
+    const DisplayString& GetCarrierText() const { return m_artifactDefenderText2; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x0195417c
 
 private:
@@ -66,7 +72,11 @@ private:
     ResourceId                m_deliveryEffects[2];                    // +0x3a0
     ResourceId                m_timeOutEffects[2];                     // +0x3b0
     ResourceId                m_eliminationEffects[2];                 // +0x3c0
-    int                       m_unknown3D0;                            // +0x3d0
+
+public:
+    float                     m_unknown3D0;                            // +0x3d0
+
+private:
     // For the markers.
     DisplayString             m_artifactDefenderText;                  // +0x3d4
     DisplayString             m_artifactAttackerText;                  // +0x3d8
@@ -78,7 +88,11 @@ private:
     bool                      m_isAtHome;                              // +0x3f1
     bool                      m_isNearHome;                            // +0x3f2
     bool                      m_isReturnDue;                           // +0x3f3
+
+public:
     double                    m_atHomeUntil;                           // +0x3f8  one second after the last picture with it there
+
+private:
     // What happened to it in the last picture.
     bool                      m_isPickedUp;                            // +0x400
     bool                      m_isReturned;                            // +0x401

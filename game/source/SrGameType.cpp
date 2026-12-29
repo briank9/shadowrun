@@ -998,16 +998,16 @@ void srGameType::Save(IO::Stream* stream, ErrorList* errors)
     IO::WriteValue(stream, m_unknown2B0);
     IO::WriteValue(stream, m_unknown2B4);
     IO::WriteValue(stream, m_unknown2B8);
-    IO::WriteValue(stream, m_teamSounds0[0]);
-    IO::WriteValue(stream, m_teamSounds0[1]);
-    IO::WriteValue(stream, m_teamSounds1[0]);
-    IO::WriteValue(stream, m_teamSounds1[1]);
-    IO::WriteValue(stream, m_teamSounds2[0]);
-    IO::WriteValue(stream, m_teamSounds2[1]);
-    IO::WriteValue(stream, m_teamSounds3[0]);
-    IO::WriteValue(stream, m_teamSounds3[1]);
-    IO::WriteValue(stream, m_teamSounds4[0]);
-    IO::WriteValue(stream, m_teamSounds4[1]);
+    IO::WriteValue(stream, m_endTexts0[0]);
+    IO::WriteValue(stream, m_endTexts0[1]);
+    IO::WriteValue(stream, m_endTexts1[0]);
+    IO::WriteValue(stream, m_endTexts1[1]);
+    IO::WriteValue(stream, m_endTexts2[0]);
+    IO::WriteValue(stream, m_endTexts2[1]);
+    IO::WriteValue(stream, m_endTexts3[0]);
+    IO::WriteValue(stream, m_endTexts3[1]);
+    IO::WriteValue(stream, m_endTexts4[0]);
+    IO::WriteValue(stream, m_endTexts4[1]);
     IO::WriteValue(stream, m_teamSounds5[0]);
     IO::WriteValue(stream, m_teamSounds5[1]);
     IO::WriteValue(stream, m_unknown320);
@@ -2046,23 +2046,23 @@ void srGameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         IO::ReadValue(stream, m_unknown2B8);
     if (key.IsFromVersion(23))
     {
-        IO::ReadValue(stream, m_teamSounds0[0]);
-        IO::ReadValue(stream, m_teamSounds0[1]);
-        IO::ReadValue(stream, m_teamSounds1[0]);
-        IO::ReadValue(stream, m_teamSounds1[1]);
-        IO::ReadValue(stream, m_teamSounds2[0]);
-        IO::ReadValue(stream, m_teamSounds2[1]);
-        IO::ReadValue(stream, m_teamSounds3[0]);
-        IO::ReadValue(stream, m_teamSounds3[1]);
-        IO::ReadValue(stream, m_teamSounds4[0]);
-        IO::ReadValue(stream, m_teamSounds4[1]);
+        IO::ReadValue(stream, m_endTexts0[0]);
+        IO::ReadValue(stream, m_endTexts0[1]);
+        IO::ReadValue(stream, m_endTexts1[0]);
+        IO::ReadValue(stream, m_endTexts1[1]);
+        IO::ReadValue(stream, m_endTexts2[0]);
+        IO::ReadValue(stream, m_endTexts2[1]);
+        IO::ReadValue(stream, m_endTexts3[0]);
+        IO::ReadValue(stream, m_endTexts3[1]);
+        IO::ReadValue(stream, m_endTexts4[0]);
+        IO::ReadValue(stream, m_endTexts4[1]);
     }
     else
     {
-        IO::ReadValue(stream, m_teamSounds2[0]);
-        IO::ReadValue(stream, m_teamSounds2[1]);
-        IO::ReadValue(stream, m_teamSounds4[0]);
-        IO::ReadValue(stream, m_teamSounds4[1]);
+        IO::ReadValue(stream, m_endTexts2[0]);
+        IO::ReadValue(stream, m_endTexts2[1]);
+        IO::ReadValue(stream, m_endTexts4[0]);
+        IO::ReadValue(stream, m_endTexts4[1]);
         SharedWString unused;
         IO::ReadValue(stream, unused);
     }

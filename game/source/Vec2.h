@@ -13,6 +13,13 @@ struct Vec2
         static const Vec2 zero(g_zero, g_zero);                        // 0x01279a7c
         return zero;
     }
+    // The same value in another variable; HUDSitAware uses both.
+    // INLINE: 0091ceb0 ?SecondZero@Vec2@@SAABU1@XZ
+    static const Vec2& SecondZero()
+    {
+        static const Vec2 zero(0.0f, 0.0f);                            // 0x0195a1c8
+        return zero;
+    }
     // Both numbers are 1.
     // INLINE: 00566860 ?One@Vec2@@SAABU1@XZ
     static const Vec2& One()
@@ -26,6 +33,19 @@ struct Vec2
     {
         x = other.x;
         y = other.y;
+    }
+    Vec2& Move(const Vec2& way)
+    {
+        x += way.x;
+        y += way.y;
+        return *this;
+    }
+    // Writes a * factor into this one.
+    Vec2& SetScaled(const Vec2& a, float factor)
+    {
+        x = a.x * factor;
+        y = a.y * factor;
+        return *this;
     }
     // Writes a + b into this one.
     // INLINE: 00789150 ?SetSum@Vec2@@QAEAAU1@ABU1@0@Z

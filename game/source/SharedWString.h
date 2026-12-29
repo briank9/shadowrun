@@ -84,6 +84,8 @@ public:
         if (*GetCounter() > 1)
             *this = m_text;
     }
+    // Puts the decimal separator of the user in place of every dot between two digits.
+    void LocalizeDecimalSeparator();                                   // 0x004679f0
     void TrimEnd();                                                    // 0x00469030  without the spaces at the end
     bool IsBlank() const;                                              // 0x00466dc0  empty, or only spaces and tabs
 

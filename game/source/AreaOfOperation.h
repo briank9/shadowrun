@@ -81,6 +81,9 @@ public:
     // INLINE: 0058c340 ?GetScriptName@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
     const SharedWString& GetScriptName() const { return m_scriptName; }
 
+    // What the player reads.
+    const DisplayString& GetDisplayName() const { return m_text; }
+
     // INLINE: 0058c350 ?GetKind@AreaOfOperation@gaia@@QBEHXZ
     int GetKind() const { return m_kind; }
     // For the sound areas.
@@ -88,6 +91,8 @@ public:
     const SharedWString& GetSoundName() const { return m_soundName; }
     // INLINE: 0058c370 ?GetSoundSettings@AreaOfOperation@gaia@@QBEABVSharedWString@@XZ
     const SharedWString& GetSoundSettings() const { return m_soundSettings; }
+    const SharedWString& GetCalloutSound() const { return m_unknown14; }
+    const DisplayString& GetDisplayText() const { return m_text; }
     int GetNumNeighbours() const { return m_neighbours.GetSize(); }
     const Neighbour& GetNeighbour(int i) const { return m_neighbours[i]; }
 

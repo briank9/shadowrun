@@ -19,21 +19,21 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01959df8
 
-    int   m_unknown0C;                                                 // +0x0c
-    int   m_unknown10;                                                 // +0x10
-    int   m_unknown14;                                                 // +0x14
-    int   m_unknown18;                                                 // +0x18
-    float m_unknown1C;                                                 // +0x1c
-    int   m_unknown20;                                                 // +0x20
-    bool  m_unknown24;                                                 // +0x24
-    bool  m_unknown25;                                                 // +0x25
-    int   m_unknown28;                                                 // +0x28
-    int   m_unknown2C;                                                 // +0x2c
-    int   m_unknown30;                                                 // +0x30
+    int   m_event;                                                     // +0x0c
+    int   m_priority;                                                  // +0x10
+    int   m_vocalization;                                              // +0x14
+    int   m_speakerRole;                                               // +0x18  0: speaker, 1: target, 4: announcer
+    float m_weight;                                                    // +0x1c
+    int   m_countRule;                                                 // +0x20
+    bool  m_needsRace;                                                 // +0x24
+    bool  m_allowDead;                                                 // +0x25
+    int   m_race;                                                      // +0x28
+    int   m_artifactState;                                             // +0x2c
+    int   m_relationship;                                              // +0x30
     int   m_unknown34;                                                 // +0x34
-    int   m_unknown38;                                                 // +0x38
-    int   m_unknown3C;                                                 // +0x3c
-    float m_unknown40;                                                 // +0x40
+    int   m_speakerCategory;                                           // +0x38
+    int   m_targetCategory;                                            // +0x3c
+    float m_cooldown;                                                  // +0x40
     int   m_unknown44;                                                 // +0x44
     int   m_unknown48;                                                 // +0x48
     int   m_unknown4C;                                                 // +0x4c

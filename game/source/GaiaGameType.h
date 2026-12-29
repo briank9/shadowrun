@@ -66,6 +66,9 @@ public:
     const wchar_t* TakeBotName(const SharedWString& name);
     void AddBotName(const wchar_t* name);
 
+    // In the language of the player; 0 without a table of texts.
+    const wchar_t* FindText(const SharedWString& name);                // 0x00585920
+
     static Adept::ReceiverClassData* s_class;                          // 0x01279c44
 
 protected:

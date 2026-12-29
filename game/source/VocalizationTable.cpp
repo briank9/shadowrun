@@ -35,30 +35,30 @@ Vocalization::Vocalization() {}
 // FUNCTION: 008aedf0 ?Load@Vocalization@sr@@QAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void Vocalization::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
-    IO::Read(stream, m_unknown00);
-    IO::Read(stream, m_unknown08);
-    IO::Read(stream, m_unknown10);
-    IO::ReadValue(stream, m_unknown18);
-    IO::ReadValue(stream, m_unknown1C);
-    IO::ReadValue(stream, m_unknown20);
+    IO::Read(stream, m_sound2);
+    IO::Read(stream, m_sound1);
+    IO::Read(stream, m_sound0);
+    IO::ReadValue(stream, m_text2);
+    IO::ReadValue(stream, m_text1);
+    IO::ReadValue(stream, m_text0);
     if (key.IsFromVersion(1))
     {
-        IO::ReadValue(stream, m_unknown24);
-        IO::ReadValue(stream, m_unknown28);
-        IO::ReadValue(stream, m_unknown2C);
+        IO::ReadValue(stream, m_sounds2);
+        IO::ReadValue(stream, m_sounds1);
+        IO::ReadValue(stream, m_sounds0);
     }
     if (key.IsFromVersion(3))
     {
-        IO::Read(stream, m_unknown34);
-        IO::ReadValue(stream, m_unknown30);
+        IO::Read(stream, m_markerType);
+        IO::ReadValue(stream, m_markerCaption);
     }
-    IO::Read(stream, m_unknown38);
-    stream->ReadBytes(&m_unknown40, sizeof(m_unknown40));
-    stream->ReadBytes(&m_unknown50, sizeof(m_unknown50));
-    stream->ReadBytes(&m_unknown60, sizeof(m_unknown60));
-    stream->ReadBytes(&m_unknown70, sizeof(m_unknown70));
-    stream->ReadBytes(&m_unknown80, sizeof(m_unknown80));
-    stream->ReadBytes(&m_unknown90, sizeof(m_unknown90));
+    IO::Read(stream, m_textPeriod);
+    stream->ReadBytes(&m_firstColor2, sizeof(m_firstColor2));
+    stream->ReadBytes(&m_secondColor2, sizeof(m_secondColor2));
+    stream->ReadBytes(&m_firstColor1, sizeof(m_firstColor1));
+    stream->ReadBytes(&m_secondColor1, sizeof(m_secondColor1));
+    stream->ReadBytes(&m_firstColor0, sizeof(m_firstColor0));
+    stream->ReadBytes(&m_secondColor0, sizeof(m_secondColor0));
     IO::Read(stream, m_unknownA0);
     IO::Read(stream, m_unknownA4);
     IO::Read(stream, m_unknownA8);
@@ -69,24 +69,24 @@ void Vocalization::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
 // FUNCTION: 008aef60 ?Save@Vocalization@sr@@QAEXPAVStream@IO@@PAVErrorList@@@Z
 void Vocalization::Save(IO::Stream* stream, ErrorList* errors)
 {
-    IO::Write(stream, m_unknown00);
-    IO::Write(stream, m_unknown08);
-    IO::Write(stream, m_unknown10);
-    IO::WriteValue(stream, m_unknown18);
-    IO::WriteValue(stream, m_unknown1C);
-    IO::WriteValue(stream, m_unknown20);
-    IO::WriteValue(stream, m_unknown24);
-    IO::WriteValue(stream, m_unknown28);
-    IO::WriteValue(stream, m_unknown2C);
-    IO::Write(stream, m_unknown34);
-    IO::WriteValue(stream, m_unknown30);
-    IO::Write(stream, m_unknown38);
-    stream->WriteBytes(&m_unknown40, sizeof(m_unknown40));
-    stream->WriteBytes(&m_unknown50, sizeof(m_unknown50));
-    stream->WriteBytes(&m_unknown60, sizeof(m_unknown60));
-    stream->WriteBytes(&m_unknown70, sizeof(m_unknown70));
-    stream->WriteBytes(&m_unknown80, sizeof(m_unknown80));
-    stream->WriteBytes(&m_unknown90, sizeof(m_unknown90));
+    IO::Write(stream, m_sound2);
+    IO::Write(stream, m_sound1);
+    IO::Write(stream, m_sound0);
+    IO::WriteValue(stream, m_text2);
+    IO::WriteValue(stream, m_text1);
+    IO::WriteValue(stream, m_text0);
+    IO::WriteValue(stream, m_sounds2);
+    IO::WriteValue(stream, m_sounds1);
+    IO::WriteValue(stream, m_sounds0);
+    IO::Write(stream, m_markerType);
+    IO::WriteValue(stream, m_markerCaption);
+    IO::Write(stream, m_textPeriod);
+    stream->WriteBytes(&m_firstColor2, sizeof(m_firstColor2));
+    stream->WriteBytes(&m_secondColor2, sizeof(m_secondColor2));
+    stream->WriteBytes(&m_firstColor1, sizeof(m_firstColor1));
+    stream->WriteBytes(&m_secondColor1, sizeof(m_secondColor1));
+    stream->WriteBytes(&m_firstColor0, sizeof(m_firstColor0));
+    stream->WriteBytes(&m_secondColor0, sizeof(m_secondColor0));
     IO::Write(stream, m_unknownA0);
     IO::Write(stream, m_unknownA4);
     IO::Write(stream, m_unknownA8);
@@ -106,9 +106,9 @@ bool VocalizationTable::HasFirstText(int index, int mode)
 {
     switch (mode)
     {
-    case 1: return m_entries[index]->m_unknown1C.GetText() != 0;
-    case 2: return m_entries[index]->m_unknown18.GetText() != 0;
-    default: return m_entries[index]->m_unknown20.GetText() != 0;
+    case 1: return m_entries[index]->m_text1.GetText() != 0;
+    case 2: return m_entries[index]->m_text2.GetText() != 0;
+    default: return m_entries[index]->m_text0.GetText() != 0;
     }
 }
 
@@ -118,9 +118,9 @@ bool VocalizationTable::HasSecondText(int index, int mode)
 {
     switch (mode)
     {
-    case 1: return m_entries[index]->m_unknown28.GetText() != 0;
-    case 2: return m_entries[index]->m_unknown24.GetText() != 0;
-    default: return m_entries[index]->m_unknown2C.GetText() != 0;
+    case 1: return m_entries[index]->m_sounds1.GetText() != 0;
+    case 2: return m_entries[index]->m_sounds2.GetText() != 0;
+    default: return m_entries[index]->m_sounds0.GetText() != 0;
     }
 }
 
@@ -130,9 +130,9 @@ ResourceId VocalizationTable::GetSound(int index, int mode)
 {
     switch (mode)
     {
-    case 1: return m_entries[index]->m_unknown08;
-    case 2: return m_entries[index]->m_unknown00;
-    default: return m_entries[index]->m_unknown10;
+    case 1: return m_entries[index]->m_sound1;
+    case 2: return m_entries[index]->m_sound2;
+    default: return m_entries[index]->m_sound0;
     }
 }
 
@@ -231,18 +231,18 @@ void VocalizationTable::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
     {
         Vocalization* entry = new Vocalization;
         entry->Load(stream, key, errors);
-        entry->m_unknown18.Load(m_textTables);
-        entry->m_unknown1C.Load(m_textTables);
-        entry->m_unknown20.Load(m_textTables);
-        entry->m_unknown24.Load(m_textTables);
-        entry->m_unknown28.Load(m_textTables);
-        entry->m_unknown2C.Load(m_textTables);
-        entry->m_unknown30.Load(m_textTables);
+        entry->m_text2.Load(m_textTables);
+        entry->m_text1.Load(m_textTables);
+        entry->m_text0.Load(m_textTables);
+        entry->m_sounds2.Load(m_textTables);
+        entry->m_sounds1.Load(m_textTables);
+        entry->m_sounds0.Load(m_textTables);
+        entry->m_markerCaption.Load(m_textTables);
         m_entries.push_back(entry);
     }
-    m_entries[0]->m_unknown00 = g_noResource;
-    m_entries[0]->m_unknown08 = g_noResource;
-    m_entries[0]->m_unknown10 = g_noResource;
+    m_entries[0]->m_sound2 = g_noResource;
+    m_entries[0]->m_sound1 = g_noResource;
+    m_entries[0]->m_sound0 = g_noResource;
 }
 }
 

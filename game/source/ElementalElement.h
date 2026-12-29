@@ -49,6 +49,7 @@ public:
     virtual void UpdateOwnPlace(unsigned what);
     // INLINE: 004cf060 ?GetBounds@Element@Elemental@@UAEPAUBounds@2@H@Z
     virtual Bounds* GetBounds(int) { return &m_bounds; }
+    const Bounds& GetWorldBounds() const { return m_bounds; }
     // INLINE: 004cf160 ?SetBounds@Element@Elemental@@UAEXABUBounds@2@@Z
     virtual void SetBounds(const Bounds& bounds)
     {

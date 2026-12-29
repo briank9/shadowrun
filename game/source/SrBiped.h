@@ -301,6 +301,8 @@ public:
     int  GetTeleportValue();                                           // 0x007d89a0
     void ApplyRemoteTeleport(int value, Vec3 target);                  // 0x007d8a20
     int  CountThrowables(int group);                                   // 0x00940f80
+    // The text for the first one of this group, or 0.
+    const wchar_t* GetThrowableName(int group);                        // 0x00940e80
 
     // They note that it was used now, when asked to.
     void MarkControl(int control, bool isUsed);                        // 0x007ab680
@@ -359,6 +361,9 @@ public:
     float GetSmokeAmount() const { return m_smokeAmount; }
     // INLINE: 00797810 ?IsPartlySmoke@Biped@sr@@QBE_NXZ
     bool IsPartlySmoke() const { return m_smokeAmount > 0.05f; }
+    bool GetUnknown924() const { return m_unknown924; }
+    // Whether the slot in hand is one of the four of the weapons or empty hands on purpose; false for 7, none.
+    bool HasSlotInHand();                                              // 0x0093f050
     // INLINE: 0087c740 ?SetUnknown478@Biped@sr@@QAEXM@Z
     void SetUnknown478(float value) { m_unknown478 = value; }
     // INLINE: 0087c760 ?SetFailedMagic@Biped@sr@@QAEXH@Z

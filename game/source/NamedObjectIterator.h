@@ -17,6 +17,8 @@ public:
     typedef std::map<SharedWString, ObjectHandle<Adept::Receiver> > Map;
 
     NamedObjectIterator() {}
+    // For NamedObjects::Start.
+    explicit NamedObjectIterator(int) { m_objects = 0; }
     void Start(NamedObjects* objects)
     {
         m_objects = objects;

@@ -29,6 +29,7 @@ struct TeamId
     bool IsEnemyByNumber(const TeamId& other) const;
     bool IsAllyByNumber(const TeamId& other) const;
     bool IsNoTeam() const;
+    int GetNumber() const { return m_value; }
 
     // The numbers from 10 to 98 stand for parts of team 0, those from 100 to 198 for parts of team 1.
     bool HasSubgroup(const TeamId& other) const

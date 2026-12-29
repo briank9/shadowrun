@@ -1,6 +1,7 @@
 // Cameras. The name of the class comes from the exe, the other names are ours.
 #pragma once
 
+#include "GameClock.h"
 #include "ArrayList.h"
 #include "ElementalCameraState.h"
 #include "ElementalCanvas.h"
@@ -86,6 +87,9 @@ public:
     int ProjectBox(const Box& box, Vec3& low, Vec3& high) const;
     int ProjectBounds(const Bounds& bounds, Vec3& low, Vec3& high) const;
     int ProjectPointAsBox(const Vec3& point, Vec3& low, Vec3& high) const;
+
+    // For what moves on the screen by itself.
+    static const GameClock* GetClock() { return (const GameClock*)s_clock; }
 
     static NodeClassData* s_class;                                     // 0x01279920
 

@@ -51,6 +51,7 @@ public:
 
     // INLINE: 0076a260 ?GetPlayer@ControlsManager@sr@@QAEAAV?$ObjectHandle@VhumanPlayer@sr@@@@XZ
     ObjectHandle<humanPlayer>& GetPlayer() { return m_player; }
+    ControllerProfile* GetProfile() { return m_profile.Get(); }
 
     int                             m_unknown0C;                       // +0x0c
     ObjectHandle<humanPlayer>       m_player;                          // +0x10

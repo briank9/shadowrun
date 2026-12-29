@@ -1,20 +1,28 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HUDNavPoint.cpp - the name comes from the class, the exe does not give the original one away.
 // The markers in the world. The functions are at 0x008fccf0-0x00901a87 in the exe.
+// CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 #include "GameMemory.h"
 #include "HUDNavPoint.h"
+#include "BipedModel.h"
 #include "CameraManager.h"
 #include "ErrorList.h"
 #include "GameClock.h"
 #include "HUDWindow.h"
+#include "ElementalCamera.h"
+#include "HudRenderer.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "SrPlayer.h"
+#include "SrSeenCharacter.h"
+#include "SrWeapon.h"
 #include "Stream.h"
+#include "WeaponModel.h"
 
 namespace sr
 {
 NodeClassData* HUDNavPoint::s_class;
+int HUDNavPoint::s_nameMode;
 
 static const unsigned short s_versions[] = { 0, 4, 5, 6, 7 };          // 0x00f5e8c0
 
@@ -67,6 +75,180 @@ void HUDNavPoint::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// The name stands over the head of each character that the player may know about. Above it is an icon: for an ally whose time at
+// Player+0x120 is new, and for the enemy in the crosshair when the weapon in hand has the switch at +0x4cc. That one is another icon
+// while IsCharacterSeen of the enemy is true for the viewer, and it changes its color at the start of that.
+// ORIGINAL BUG: the test whether the place is off the screen asks for all four sides at once, so it is never true.
+// FUNCTION: 008fe360 ?DrawNames@HUDNavPoint@sr@@AAEXXZ
+void HUDNavPoint::DrawNames()
+{
+    bool isSpectator = false;
+    humanPlayer* player = m_window->GetPlayer().LookUp();
+    Elemental::Camera* view = player->GetCameras().GetCount() > 0 ? (Elemental::Camera*)player->GetCameras()[0].Get() : 0;
+    bool isTargetMarked = false;
+    if (!view)
+        return;
+    HudRenderer* renderer = g_hudRenderer;
+    CameraManager* camera = player->GetCamera().Get();
+    if (!camera)
+        return;
+    Biped* viewer;
+    if (player->IsDead())
+    {
+        isSpectator = true;
+        viewer = camera->GetWatched();
+    }
+    else
+    {
+        viewer = player->GetBiped().Get();
+        if (viewer->GetWeaponInHand())
+        {
+            Weapon* weapon = viewer->GetWeaponInHand()->Get();
+            if (weapon)
+                isTargetMarked = ((const NodeReference<WeaponModel>&)weapon->GetModelReference()).GetByCall()->GetUnknown4CC();
+        }
+    }
+    Elemental::Bounds bounds;
+    srPlayer::SeenVector::iterator end = player->m_seenCharacters.end();
+    for (srPlayer::SeenVector::iterator i = player->m_seenCharacters.begin(); i != end; ++i)
+    {
+        Biped* biped = (*i)->m_character.LookUp();
+        if (!biped || biped == viewer)
+            continue;
+        bool isShown = false;
+        bool isAlly = false;
+        bool isTarget = false;
+        bool seesViewer = false;
+        double seenSince = -1.0;
+        if ((*i)->IsSeen())
+        {
+            isAlly = biped->GetTeam().IsAlly(viewer->GetTeam());
+            isTarget = biped->GetTeam().IsEnemy(viewer->GetTeam());
+            Adept::Entity* aimed = camera->GetAimedObject().Get();
+            if (!aimed || !aimed->IsA(Biped::s_class) || aimed != biped)
+                isTarget = false;
+            if (aimed && aimed->IsA(Object::s_class))
+            {
+                Object* object = (Object*)aimed;
+                if (object->IsDead(object->GetModelByCall()) || (*i)->m_direction.m_unknown00[3] > 900.0)
+                    isTarget = false;
+            }
+            srPlayer* other = biped->GetPlayer().Get();
+            if (other)
+            {
+                seesViewer = other->IsCharacterSeen(viewer);
+                seenSince = other->GetTimeSeenSince(viewer);
+            }
+        }
+        switch (s_nameMode)
+        {
+        case kNamesForSpectators:
+            if (player->IsDead())
+            {
+                if ((*i)->IsSeen())
+                    isShown = true;
+                if (biped->GetTeam().IsEnemy(player->GetTeam()))
+                    isShown = false;
+            }
+            else
+                isShown = false;
+            break;
+        case kNamesOfSeen:
+            if ((*i)->IsSeen() || (*i)->IsShown())
+                isShown = true;
+            if (biped->IsDead(biped->GetBipedModel()))
+                isShown = false;
+            if (isSpectator)
+                isShown = true;
+            if (biped->GetTeam().IsEnemy(player->GetTeam()))
+                isShown = false;
+            break;
+        case kNamesOfAllSeen:
+            isShown = true;
+            if (!(*i)->m_isSeen && !(*i)->m_isShownByVision)
+                isShown = false;
+            if (biped->IsDead(biped->GetBipedModel()))
+                isShown = false;
+            break;
+        }
+        SharedWString name;
+        srPlayer* owner = biped->GetPlayer().Get();
+        if (!owner)
+            name = *biped->GetPlayerName();
+        else
+            name = owner->m_name;
+        Vec3 head(0, 0, 0);
+        const Adept::RootJointElement* element = biped->GetElement();
+        bounds = element->GetWorldBounds();
+        head = (const Vec3&)bounds.m_ball;
+        head.y += bounds.m_halfSize.y;
+        Vec3 low;
+        Vec3 high;
+        if (view->ProjectPointAsBox(head, low, high))
+        {
+            Vec2 point(high.x, high.y);
+            if (point.x < -1.0f && point.x > 1.0f && point.y < -1.0f && point.y > 1.0f)
+            {
+                float x = (float)fabs(point.x), y = (float)fabs(point.y);
+                float larger = x > y ? x : y;
+                point.x /= larger;
+                point.y /= larger;
+            }
+            Vec2 screen;
+            screen = renderer->FromClipSpace(point);
+            Vec2 place;
+            place.SetSum(screen, Vec2::Zero());
+            if (isShown)
+                m_window->DrawText(m_nameFont, place, name, m_nameColor, 2, 1.0f);
+            if (owner)
+            {
+                Vec2 size;
+                m_window->MeasureText(m_nameFont, name, size, 1.0f);
+                Vec2 top;
+                top.x = place.x;
+                top.y = place.y - size.y;
+                if (isAlly && owner->IsUnknown120New())
+                {
+                    if (m_friendIcon)
+                        m_friendIcon->Draw(top, m_window, -1.0f);
+                }
+                else if (isTargetMarked && isTarget)
+                {
+                    if (seesViewer)
+                    {
+                        if (m_activeIcon)
+                        {
+                            float time = (float)(g_gameClock->GetExactTime() - seenSince);
+                            if (time < m_pulseDuration)
+                            {
+                                float part = time / (m_pulsePeriod * 2.0f);
+                                part -= (int)part;
+                                if (part < 0.5f)
+                                    part *= 2.0f;
+                                else
+                                    part = 1.0f - (part - 0.5f) * 2.0f;
+                                float rest = 1.0f - part;
+                                Vec4 color;
+                                double x = (double)m_activeColor2.x * part; x += (double)m_activeColor.x * rest; color.x = (float)x;
+                                double y = (double)m_activeColor2.y * part; y += (double)m_activeColor.y * rest; color.y = (float)y;
+                                double z = (double)m_activeColor2.z * part; z += (double)m_activeColor.z * rest; color.z = (float)z;
+                                double w = (double)m_activeColor2.w * part; w += (double)m_activeColor.w * rest; color.w = (float)w;
+                                m_activeIcon->Draw(top, color, m_window, -1.0f);
+                            }
+                            else
+                                m_activeIcon->Draw(top, m_activeColor, m_window, -1.0f);
+                        }
+                    }
+                    else if (m_idleIcon)
+                        m_idleIcon->Draw(top, m_idleColor, m_window, -1.0f);
+                }
+            }
+        }
+        else
+            continue;
+    }
+}
+
 // 0 when no marker has the number.
 // FUNCTION: 008ff880 ?FindMarker@HUDNavPoint@sr@@AAEPAUMarker@12@H@Z
 HUDNavPoint::Marker* HUDNavPoint::FindMarker(int number)
@@ -77,17 +259,6 @@ HUDNavPoint::Marker* HUDNavPoint::FindMarker(int number)
             return *i;
     }
     return 0;
-}
-
-// For the given time the color goes to the other one and back, one way takes one period. HUDGameType::Draw calls it.
-// FUNCTION: 008ff8b0 ?StartFlashing@HUDNavPoint@sr@@QAEXHNNABUVec4@@@Z
-void HUDNavPoint::StartFlashing(int number, double duration, double period, const Vec4& color)
-{
-    Marker* marker = LookUpMarker(number);
-    marker->m_flashStart = g_gameClock->GetExactTime();
-    marker->m_flashDuration = duration;
-    marker->m_flashPeriod = period;
-    marker->m_flashColor = color;
 }
 
 // The text that DrawMarker writes beside the picture.
@@ -375,16 +546,6 @@ int HUDNavPoint::Add(Adept::Receiver* object, const SharedWString& text, const V
     return m_nextNumber - 1;
 }
 }
-// INLINE: 008fcd10 ?size@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QBEIXZ
-// INLINE: 008fcd30 ??A?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAEAAPAVHUDBitmap@sr@@I@Z
-// INLINE: 008fcd40 ?size@?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QBEIXZ
-// INLINE: 008fcd60 ??A?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QAEAAPAULook@HUDNavPoint@sr@@I@Z
-// INLINE: 008fcda0 ?capacity@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QBEIXZ
-// INLINE: 008fce30 ??8?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QBE_NABV01@@Z
-// INLINE: 008fce80 ?capacity@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QBEIXZ
-// INLINE: 008fcf00 ??G?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QBEHABV01@@Z
-// INLINE: 008fcf60 ??Y?$_Vector_const_iterator@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QAEAAV01@H@Z
-// INLINE: 008fcf80 ??Y?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QAEAAV01@H@Z
 // INLINE: 008fcfc0 ??$_Copy_opt@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd050 ??$_Copy_opt@PAPAULook@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd0c0 ??$_Fill@PAPAULook@HUDNavPoint@sr@@PAU123@@std@@YAXPAPAULook@HUDNavPoint@sr@@0ABQAU123@@Z
@@ -392,57 +553,89 @@ int HUDNavPoint::Add(Adept::Receiver* object, const SharedWString& text, const V
 // INLINE: 008fd170 ??$_Copy_backward_opt@PAPAULook@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd1a0 ??$_Copy_backward_opt@PAPAVHUDBitmap@sr@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVHUDBitmap@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd240 ??$_Fill_n@PAPAVHUDBitmap@sr@@IPAV12@@std@@YAXPAPAVHUDBitmap@sr@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 008fd270 ??$_Uninit_copy@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00AAV?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 008fd2a0 ??$_Uninit_copy@PAPAULook@HUDNavPoint@sr@@PAPAU123@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00AAV?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd300 ??$_Fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fd350 ??8const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
 // Copies of templates that this file uses.
-// INLINE: 008fd690 ?deallocate@?$HeapAllocator@PAVHUDBitmap@sr@@@@QAEXPAPAVHUDBitmap@sr@@I@Z
-// INLINE: 008fd710 ?deallocate@?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@QAEXPAPAUMarker@HUDNavPoint@sr@@I@Z
-// INLINE: 008fd720 ??G?$_Vector_const_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QBEHABV01@@Z
-// INLINE: 008fd760 ??Y?$_Vector_const_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 008fd690 ?deallocate@?$allocator@PAVHUDBitmap@sr@@@std@@QAEXPAPAVHUDBitmap@sr@@I@Z
+// INLINE: 008fd710 ?deallocate@?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@QAEXPAPAUMarker@HUDNavPoint@sr@@I@Z
 // INLINE: 008fd780 ??9const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
-// INLINE: 008fd7c0 ??Y?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QAEAAV01@H@Z
-// INLINE: 008fd950 ??$_Fill@PAPAUMarker@HUDNavPoint@sr@@PAU123@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@0ABQAU123@@Z
-// INLINE: 008fd990 ??$fill@PAPAULook@HUDNavPoint@sr@@PAU123@@std@@YAXPAPAULook@HUDNavPoint@sr@@0ABQAU123@@Z
+// INLINE: 008fd950 ??$fill@PAPAULook@HUDNavPoint@sr@@PAU123@@std@@YAXPAPAULook@HUDNavPoint@sr@@0ABQAU123@@Z
+// INLINE: 008fd990 ??$fill@PAPAUMarker@HUDNavPoint@sr@@PAU123@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@0ABQAU123@@Z
 // INLINE: 008fdae0 ??$_Copy_backward_opt@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdb40 ??$_Move_backward_opt@PAPAULook@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdba0 ??$_Fill_n@PAPAVHUDBitmap@sr@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVHUDBitmap@sr@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdc60 ??$_Fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@Urandom_access_iterator_tag@std@@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdce0 ??9const_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
 // INLINE: 008fdf40 ??1Marker@HUDNavPoint@sr@@QAE@XZ
-// INLINE: 008fe030 ?_Tidy@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@IAEXXZ
-// INLINE: 008fe110 ??H?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QBE?AV01@H@Z
 // INLINE: 008fe130 ??$_Move_backward_opt@PAPAVHUDBitmap@sr@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVHUDBitmap@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fe160 ??$_Move_backward_opt@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fe1c0 ??$_Fill_n@PAPAULook@HUDNavPoint@sr@@IPAU123@Urandom_access_iterator_tag@std@@@std@@YAXPAPAULook@HUDNavPoint@sr@@IABQAU123@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 008fe220 ??$_Uninit_copy@PAPAVHUDBitmap@sr@@PAPAV12@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@YAPAPAVHUDBitmap@sr@@PAPAV12@00AAV?$HeapAllocator@PAVHUDBitmap@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 008fe250 ??$unchecked_uninitialized_copy@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@stdext@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00AAV?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@Z
-// INLINE: 008fe280 ??$unchecked_uninitialized_copy@PAPAULook@HUDNavPoint@sr@@PAPAU123@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@stdext@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00AAV?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@Z
 // INLINE: 008fe2b0 ??$unchecked_fill_n@PAPAVHUDBitmap@sr@@IPAV12@@stdext@@YAXPAPAVHUDBitmap@sr@@IABQAV12@@Z
-// INLINE: 008fe2e0 ??$_Uninit_copy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@PAPAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@0@0PAPAU123@AAV?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fe310 ??_GMarker@HUDNavPoint@sr@@QAEPAXI@Z
-// INLINE: 008ffc40 ?_Tidy@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@IAEXXZ
-// INLINE: 008ffc70 ?_Tidy@?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@IAEXXZ
-// INLINE: 008ffca0 ?erase@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@2@V32@@Z
-// INLINE: 008ffdd0 ?erase@?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@2@V32@0@Z
 // INLINE: 008ffea0 ??$unchecked_fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@@stdext@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@@Z
 // INLINE: 008ffed0 ??$unchecked_fill_n@PAPAULook@HUDNavPoint@sr@@IPAU123@@stdext@@YAXPAPAULook@HUDNavPoint@sr@@IABQAU123@@Z
-// INLINE: 008fffc0 ??$unchecked_uninitialized_copy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@PAPAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@stdext@@YAPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@0PAPAU123@AAV?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@Z
 // INLINE: 008ffff0 ??1Look@HUDNavPoint@sr@@QAE@XZ
-// INLINE: 009002d0 ??0?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAE@XZ
-// INLINE: 00900330 ??0?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QAE@XZ
-// INLINE: 009003b0 ??$_Uninit_fill_n@PAPAVHUDBitmap@sr@@IPAV12@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@YAXPAPAVHUDBitmap@sr@@IABQAV12@AAV?$HeapAllocator@PAVHUDBitmap@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 009003e0 ??$_Uninit_fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@AAV?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00900410 ??$_Ucopy@PAPAUMarker@HUDNavPoint@sr@@@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@PAPAU234@00@Z
-// INLINE: 00900450 ??$_Ucopy@PAPAULook@HUDNavPoint@sr@@@?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@IAEPAPAULook@HUDNavPoint@sr@@PAPAU234@00@Z
-// INLINE: 009004d0 ??$_Uninit_fill_n@PAPAULook@HUDNavPoint@sr@@IPAU123@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@YAXPAPAULook@HUDNavPoint@sr@@IABQAU123@AAV?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 009007e0 ??0Look@HUDNavPoint@sr@@QAE@XZ
 // INLINE: 009007f0 ??_GLook@HUDNavPoint@sr@@QAEPAXI@Z
-// INLINE: 00900870 ?_Ufill@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@IAEPAPAVHUDBitmap@sr@@PAPAV34@IABQAV34@@Z
-// INLINE: 00900c20 ?_Ufill@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@PAPAU345@IABQAU345@@Z
-// INLINE: 00900c50 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@PAPAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@stdext@@YAPAPAVHUDBitmap@sr@@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@0PAPAV12@AAV?$HeapAllocator@PAVHUDBitmap@sr@@@@@Z
-// INLINE: 00900ff0 ?insert@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@2@V32@ABQAVHUDBitmap@sr@@@Z
-// INLINE: 00901040 ?insert@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@2@V32@ABQAUMarker@HUDNavPoint@sr@@@Z
-// INLINE: 00901250 ??$_Ucopy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@@?$vector@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$HeapAllocator@PAUMarker@HUDNavPoint@sr@@@@@1@0PAPAU234@@Z
-// INLINE: 00901440 ?resize@?$vector@PAULook@HUDNavPoint@sr@@V?$HeapAllocator@PAULook@HUDNavPoint@sr@@@@@std@@QAEXIPAULook@HUDNavPoint@sr@@@Z
+// INLINE: 00751610 ?IsUnknown120New@Player@Adept@@QBE_NXZ
+// INLINE: 008fdd00 ?Draw@HUDBitmap@sr@@QAEXABUVec2@@PAVHUDWindow@2@M@Z
+// INLINE: 008fdd30 ?Draw@HUDBitmap@sr@@QAEXABUVec2@@ABUVec4@@PAVHUDWindow@2@M@Z
+// INLINE: 008fcd10 ?size@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QBEIXZ
+// INLINE: 008fcd30 ??A?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAEAAPAVHUDBitmap@sr@@I@Z
+// INLINE: 008fcd40 ?size@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QBEIXZ
+// INLINE: 008fcd60 ??A?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAEAAPAULook@HUDNavPoint@sr@@I@Z
+// INLINE: 008fcda0 ?capacity@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QBEIXZ
+// INLINE: 008fce30 ??8?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 008fce80 ?capacity@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QBEIXZ
+// INLINE: 008fcf00 ??G?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QBEHABV01@@Z
+// INLINE: 008fcf60 ??Y?$_Vector_const_iterator@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 008fcf80 ??Y?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 008fd270 ??$_Uninit_copy@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00AAV?$allocator@PAUMarker@HUDNavPoint@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 008fd2a0 ??$_Uninit_copy@PAPAULook@HUDNavPoint@sr@@PAPAU123@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00AAV?$allocator@PAULook@HUDNavPoint@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 008fd720 ??G?$_Vector_const_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QBEHABV01@@Z
+// INLINE: 008fd760 ??Y?$_Vector_const_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 008fd7c0 ??Y?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 008fe110 ??H?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QBE?AV01@H@Z
+// INLINE: 008fe220 ??$_Uninit_copy@PAPAVHUDBitmap@sr@@PAPAV12@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@YAPAPAVHUDBitmap@sr@@PAPAV12@00AAV?$allocator@PAVHUDBitmap@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 008fe250 ??$unchecked_uninitialized_copy@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@stdext@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00AAV?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@Z
+// INLINE: 008fe280 ??$unchecked_uninitialized_copy@PAPAULook@HUDNavPoint@sr@@PAPAU123@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@stdext@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00AAV?$allocator@PAULook@HUDNavPoint@sr@@@std@@@Z
+// INLINE: 008fe2e0 ??$_Uninit_copy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@PAPAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@2@@std@@YAPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@0@0PAPAU123@AAV?$allocator@PAUMarker@HUDNavPoint@sr@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 008ffdd0 ?erase@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAE?AV?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@2@V32@0@Z
+// INLINE: 008fffc0 ??$unchecked_uninitialized_copy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@PAPAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@2@@stdext@@YAPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@0PAPAU123@AAV?$allocator@PAUMarker@HUDNavPoint@sr@@@5@@Z
+// INLINE: 009002d0 ??0?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAE@XZ
+// INLINE: 00900330 ??0?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QAE@XZ
+// INLINE: 009003b0 ??$_Uninit_fill_n@PAPAVHUDBitmap@sr@@IPAV12@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@YAXPAPAVHUDBitmap@sr@@IABQAV12@AAV?$allocator@PAVHUDBitmap@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 009003e0 ??$_Uninit_fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@AAV?$allocator@PAUMarker@HUDNavPoint@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00900410 ??$_Ucopy@PAPAUMarker@HUDNavPoint@sr@@@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@PAPAU234@00@Z
+// INLINE: 00900450 ??$_Ucopy@PAPAULook@HUDNavPoint@sr@@@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@IAEPAPAULook@HUDNavPoint@sr@@PAPAU234@00@Z
+// INLINE: 009004d0 ??$_Uninit_fill_n@PAPAULook@HUDNavPoint@sr@@IPAU123@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@YAXPAPAULook@HUDNavPoint@sr@@IABQAU123@AAV?$allocator@PAULook@HUDNavPoint@sr@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00900870 ?_Ufill@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@PAPAU345@IABQAU345@@Z
+// INLINE: 00900c20 ?_Ufill@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@IAEPAPAULook@HUDNavPoint@sr@@PAPAU345@IABQAU345@@Z
+// INLINE: 00900c50 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@PAPAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@2@@stdext@@YAPAPAVHUDBitmap@sr@@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@0PAPAV12@AAV?$allocator@PAVHUDBitmap@sr@@@4@@Z
+// INLINE: 00900ff0 ?insert@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@2@V32@ABQAVHUDBitmap@sr@@@Z
+// INLINE: 00901040 ?insert@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@2@V32@ABQAUMarker@HUDNavPoint@sr@@@Z
+// INLINE: 00901250 ??$_Ucopy@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@V?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@1@0PAPAU234@@Z
+// INLINE: 00901440 ?resize@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAEXIPAULook@HUDNavPoint@sr@@@Z
+// INLINE: 008ffca0 ?erase@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@2@V32@@Z
+// INLINE: 008fd570 ?_Xlen@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@KAXXZ
+// INLINE: 008fd630 ?_Xlen@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@KAXXZ
+// INLINE: 008fd6b0 ?_Xlen@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@KAXXZ
+// INLINE: 008fd870 ??$_Allocate@PAVHUDBitmap@sr@@@std@@YAPAPAVHUDBitmap@sr@@IPAPAV12@@Z
+// INLINE: 008fd9b0 ??$_Allocate@PAUMarker@HUDNavPoint@sr@@@std@@YAPAPAUMarker@HUDNavPoint@sr@@IPAPAU123@@Z
+// INLINE: 008fda50 ??$_Allocate@PAULook@HUDNavPoint@sr@@@std@@YAPAPAULook@HUDNavPoint@sr@@IPAPAU123@@Z
+// INLINE: 008fe190 ??$_Unchecked_move_backward@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@@stdext@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00@Z
+// INLINE: 008ffce0 ?_Buy@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@IAE_NI@Z
+// INLINE: 008ffd80 ?_Buy@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAE_NI@Z
+// INLINE: 008ffe20 ?_Buy@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@IAE_NI@Z
+// INLINE: 00900490 ??$_Umove@PAPAUMarker@HUDNavPoint@sr@@@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEPAPAUMarker@HUDNavPoint@sr@@PAPAU234@00@Z
+// INLINE: 00900840 ?_Ufill@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@IAEPAPAVHUDBitmap@sr@@PAPAV34@IABQAV34@@Z
+// INLINE: 009008a0 ?_Insert_n@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@IAEXV?$_Vector_iterator@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@2@IABQAVHUDBitmap@sr@@@Z
+// INLINE: 00900a60 ?_Insert_n@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEXV?$_Vector_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@2@IABQAUMarker@HUDNavPoint@sr@@@Z
+// INLINE: 00901090 ?_Insert_n@?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@IAEXV?$_Vector_iterator@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@2@IABQAULook@HUDNavPoint@sr@@@Z
+// INLINE: 009012b0 ?reserve@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAEXI@Z
+// INLINE: 008fd970 ??$fill@PAPAVHUDBitmap@sr@@PAV12@@std@@YAXPAPAVHUDBitmap@sr@@0ABQAV12@@Z
+// INLINE: 008fdfd0 ?_Tidy@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@IAEXXZ
+// INLINE: 008fe030 ?_Tidy@?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@IAEXXZ
+// INLINE: 008ffc40 ??1?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAE@XZ
+// INLINE: 008ffc70 ??1?$vector@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QAE@XZ
+// INLINE: 00900340 ??1?$vector@PAULook@HUDNavPoint@sr@@V?$allocator@PAULook@HUDNavPoint@sr@@@std@@@std@@QAE@XZ

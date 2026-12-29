@@ -32,30 +32,30 @@ void DialogueControl::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         IO::WriteValue(stream, m_textTables);
-        IO::WriteValue(stream, m_unknown24);
-        IO::WriteValue(stream, m_unknown28);
-        IO::WriteValue(stream, m_unknown2C);
-        IO::WriteValue(stream, m_unknown30);
-        IO::WriteValue(stream, m_unknown34);
-        IO::WriteValue(stream, m_unknown38);
-        IO::WriteValue(stream, m_unknown3C);
-        IO::WriteValue(stream, m_unknown40);
-        IO::WriteValue(stream, m_unknown44);
-        IO::WriteValue(stream, m_unknown48);
-        IO::WriteValue(stream, m_unknown4C);
-        IO::WriteValue(stream, m_unknown50);
-        IO::WriteValue(stream, m_unknown54);
-        IO::WriteValue(stream, m_unknown58);
-        IO::WriteValue(stream, m_unknown5C);
-        IO::WriteValue(stream, m_unknown60);
-        IO::WriteValue(stream, m_unknown64);
-        IO::WriteValue(stream, m_unknown68);
-        IO::WriteValue(stream, m_unknown6C);
-        IO::WriteValue(stream, m_unknown70);
-        IO::WriteValue(stream, m_unknown74);
-        IO::WriteValue(stream, m_unknown78);
-        IO::WriteValue(stream, m_unknown7C);
-        IO::WriteValue(stream, m_unknown80);
+        IO::WriteValue(stream, m_countText0);
+        IO::WriteValue(stream, m_countText1);
+        IO::WriteValue(stream, m_countText2);
+        IO::WriteValue(stream, m_countText3);
+        IO::WriteValue(stream, m_countText4);
+        IO::WriteValue(stream, m_countText5);
+        IO::WriteValue(stream, m_countText6);
+        IO::WriteValue(stream, m_countText7);
+        IO::WriteValue(stream, m_countText8);
+        IO::WriteValue(stream, m_countText9);
+        IO::WriteValue(stream, m_countText10);
+        IO::WriteValue(stream, m_countTextMany);
+        IO::WriteValue(stream, m_raceSingular1);
+        IO::WriteValue(stream, m_raceSingular3);
+        IO::WriteValue(stream, m_raceSingular4);
+        IO::WriteValue(stream, m_raceSingular2);
+        IO::WriteValue(stream, m_raceSingular5);
+        IO::WriteValue(stream, m_raceSingular6);
+        IO::WriteValue(stream, m_racePlural1);
+        IO::WriteValue(stream, m_racePlural3);
+        IO::WriteValue(stream, m_racePlural4);
+        IO::WriteValue(stream, m_racePlural2);
+        IO::WriteValue(stream, m_racePlural5);
+        IO::WriteValue(stream, m_racePlural6);
         IO::WriteValue(stream, m_unknown84);
         IO::WriteValue(stream, m_unknown88);
         IO::WriteValue(stream, m_unknown8C);
@@ -111,30 +111,30 @@ void DialogueControl::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         m_textTables.ResizeByPointer(11);
         IO::Read(stream, m_textTables[0]);
     }
-    IO::ReadValue(stream, m_unknown24);
-    IO::ReadValue(stream, m_unknown28);
-    IO::ReadValue(stream, m_unknown2C);
-    IO::ReadValue(stream, m_unknown30);
-    IO::ReadValue(stream, m_unknown34);
-    IO::ReadValue(stream, m_unknown38);
-    IO::ReadValue(stream, m_unknown3C);
-    IO::ReadValue(stream, m_unknown40);
-    IO::ReadValue(stream, m_unknown44);
-    IO::ReadValue(stream, m_unknown48);
-    IO::ReadValue(stream, m_unknown4C);
-    IO::ReadValue(stream, m_unknown50);
-    IO::ReadValue(stream, m_unknown54);
-    IO::ReadValue(stream, m_unknown58);
-    IO::ReadValue(stream, m_unknown5C);
-    IO::ReadValue(stream, m_unknown60);
-    IO::ReadValue(stream, m_unknown64);
-    IO::ReadValue(stream, m_unknown68);
-    IO::ReadValue(stream, m_unknown6C);
-    IO::ReadValue(stream, m_unknown70);
-    IO::ReadValue(stream, m_unknown74);
-    IO::ReadValue(stream, m_unknown78);
-    IO::ReadValue(stream, m_unknown7C);
-    IO::ReadValue(stream, m_unknown80);
+    IO::ReadValue(stream, m_countText0);
+    IO::ReadValue(stream, m_countText1);
+    IO::ReadValue(stream, m_countText2);
+    IO::ReadValue(stream, m_countText3);
+    IO::ReadValue(stream, m_countText4);
+    IO::ReadValue(stream, m_countText5);
+    IO::ReadValue(stream, m_countText6);
+    IO::ReadValue(stream, m_countText7);
+    IO::ReadValue(stream, m_countText8);
+    IO::ReadValue(stream, m_countText9);
+    IO::ReadValue(stream, m_countText10);
+    IO::ReadValue(stream, m_countTextMany);
+    IO::ReadValue(stream, m_raceSingular1);
+    IO::ReadValue(stream, m_raceSingular3);
+    IO::ReadValue(stream, m_raceSingular4);
+    IO::ReadValue(stream, m_raceSingular2);
+    IO::ReadValue(stream, m_raceSingular5);
+    IO::ReadValue(stream, m_raceSingular6);
+    IO::ReadValue(stream, m_racePlural1);
+    IO::ReadValue(stream, m_racePlural3);
+    IO::ReadValue(stream, m_racePlural4);
+    IO::ReadValue(stream, m_racePlural2);
+    IO::ReadValue(stream, m_racePlural5);
+    IO::ReadValue(stream, m_racePlural6);
     if (key.IsFromVersion(3))
     {
         IO::ReadValue(stream, m_unknown84);
@@ -142,30 +142,30 @@ void DialogueControl::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         IO::ReadValue(stream, m_unknown8C);
         IO::ReadValue(stream, m_unknown90);
     }
-    m_unknown24.Load(m_textTables);
-    m_unknown28.Load(m_textTables);
-    m_unknown2C.Load(m_textTables);
-    m_unknown30.Load(m_textTables);
-    m_unknown34.Load(m_textTables);
-    m_unknown38.Load(m_textTables);
-    m_unknown3C.Load(m_textTables);
-    m_unknown40.Load(m_textTables);
-    m_unknown44.Load(m_textTables);
-    m_unknown48.Load(m_textTables);
-    m_unknown4C.Load(m_textTables);
-    m_unknown50.Load(m_textTables);
-    m_unknown54.Load(m_textTables);
-    m_unknown58.Load(m_textTables);
-    m_unknown5C.Load(m_textTables);
-    m_unknown60.Load(m_textTables);
-    m_unknown64.Load(m_textTables);
-    m_unknown68.Load(m_textTables);
-    m_unknown6C.Load(m_textTables);
-    m_unknown70.Load(m_textTables);
-    m_unknown74.Load(m_textTables);
-    m_unknown78.Load(m_textTables);
-    m_unknown7C.Load(m_textTables);
-    m_unknown80.Load(m_textTables);
+    m_countText0.Load(m_textTables);
+    m_countText1.Load(m_textTables);
+    m_countText2.Load(m_textTables);
+    m_countText3.Load(m_textTables);
+    m_countText4.Load(m_textTables);
+    m_countText5.Load(m_textTables);
+    m_countText6.Load(m_textTables);
+    m_countText7.Load(m_textTables);
+    m_countText8.Load(m_textTables);
+    m_countText9.Load(m_textTables);
+    m_countText10.Load(m_textTables);
+    m_countTextMany.Load(m_textTables);
+    m_raceSingular1.Load(m_textTables);
+    m_raceSingular3.Load(m_textTables);
+    m_raceSingular4.Load(m_textTables);
+    m_raceSingular2.Load(m_textTables);
+    m_raceSingular5.Load(m_textTables);
+    m_raceSingular6.Load(m_textTables);
+    m_racePlural1.Load(m_textTables);
+    m_racePlural3.Load(m_textTables);
+    m_racePlural4.Load(m_textTables);
+    m_racePlural2.Load(m_textTables);
+    m_racePlural5.Load(m_textTables);
+    m_racePlural6.Load(m_textTables);
     m_unknown84.Load(m_textTables);
     m_unknown88.Load(m_textTables);
     m_unknown8C.Load(m_textTables);
@@ -179,5 +179,12 @@ void DialogueControl::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         m_entries.push_back(entry);
         entry->m_index = i;
     }
+}
+
+// Returns the number of rule entries in the dialogue control table.
+// FUNCTION: 008a4820 ?GetEntryCount@DialogueControl@sr@@QBEHXZ
+int DialogueControl::GetEntryCount() const
+{
+    return (int)m_entries.size();
 }
 }

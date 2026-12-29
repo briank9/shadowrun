@@ -57,7 +57,7 @@ WeaponModel::WeaponModel(ClassData* classData) : ObjectModel(classData), m_unkno
     m_unknown35C = 0;
     m_unknown360 = 0;
     m_unknown364 = 0;
-    m_unknown368 = 2;
+    m_lowAmmo = 2;
     m_unknown3AC = 0.02617994f;
     m_unknown3B0 = 20.0f;
     m_unknown3B4 = 3.0f;
@@ -311,7 +311,7 @@ void WeaponModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown35C);
         IO::Write(stream, m_unknown360);
         IO::Write(stream, m_unknown364);
-        IO::Write(stream, m_unknown368);
+        IO::Write(stream, m_lowAmmo);
         IO::Write(stream, m_unknown468);
         IO::Write(stream, m_unknown4B8);
         IO::Write(stream, m_unknown348);
@@ -588,9 +588,9 @@ void WeaponModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
             m_unknown364 = 0;
         }
         if (key.IsFromVersion(48))
-            IO::Read(stream, m_unknown368);
+            IO::Read(stream, m_lowAmmo);
         else
-            m_unknown368 = 2;
+            m_lowAmmo = 2;
         if (key.IsFromVersion(38))
             IO::Read(stream, m_unknown468);
         else

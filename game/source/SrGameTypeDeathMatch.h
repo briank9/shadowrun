@@ -43,6 +43,8 @@ public:
     virtual short GetArtifactIndex();
     virtual void TakeArtifact(unsigned short index);
 
+    const TeamId& GetCarriers() const { return m_carryingTeam; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x0195414c
 
 private:

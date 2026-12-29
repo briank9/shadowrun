@@ -31,8 +31,8 @@ public:
     // Without a color the pictures take their own ones. isCentered: the place counts from the middle of the window.
     virtual void DrawPictures(const Vec4* color, bool isCentered);     // 0x0079d730
     // All of them return whether the panel has used the input.
-    virtual bool OnStickMoved(float x, float y, int unknown);          // 0x0079e620
-    virtual bool OnMouseMoved(float x, float y, int unknown);          // 0x0079e630
+    virtual bool OnStickMoved(float x, float y, bool isMouse);          // 0x0079e620
+    virtual bool OnMouseMoved(float x, float y, bool isMouse);          // 0x0079e630
     virtual bool OnButton(int button, float unknown1, float unknown2, bool isUnknown3);   // 0x0079e640
     virtual bool OnNumberKey(void* key);                               // 0x0079e650
     // For HUDWindow::FindPanel.

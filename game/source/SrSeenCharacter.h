@@ -32,6 +32,7 @@ struct SeenCharacter
 {
     SeenCharacter(const Biped* character);
 
+    bool IsSeen() const { return m_isSeen; }
     // INLINE: 0077c870 ?IsShown@SeenCharacter@sr@@QBE_NXZ
     bool IsShown() const { return m_isSeen || m_isShownByVision; }
 

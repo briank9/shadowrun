@@ -31,6 +31,9 @@ public:
     bool IsRunning() const;
     // Where the mirror image is.
     Vec3 GetPosition() const;
+    // In seconds; not above 0 when there is no image or its time has no limit.
+    // INLINE: 00908f00 ?GetTimeLeft@Hologram@sr@@QBEMXZ
+    float GetTimeLeft() const { return m_timeLeft; }
 
     static Adept::ComponentClassData* s_class;                         // 0x01959cb4
 

@@ -119,9 +119,9 @@ void sitAware::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     if (key.IsFromVersion(2))
     {
         IO::ReadValue(stream, m_unknown28);
-        IO::ReadValue(stream, m_unknown2C);
+        IO::ReadValue(stream, m_commentDistance);
         IO::ReadValue(stream, m_unknown34);
-        IO::ReadValue(stream, m_unknown30);
+        IO::ReadValue(stream, m_allyCommentDistance);
         IO::ReadValue(stream, m_lightHit);
         IO::ReadValue(stream, m_heavyHit);
         IO::ReadValue(stream, m_hitByOther);
@@ -145,9 +145,9 @@ void sitAware::Save(IO::Stream* stream, ErrorList* errors)
     for (int i = 0; i < count; i++)
         IO::WriteValue(stream, m_callOutThresholds[i]);
     IO::WriteValue(stream, m_unknown28);
-    IO::WriteValue(stream, m_unknown2C);
+    IO::WriteValue(stream, m_commentDistance);
     IO::WriteValue(stream, m_unknown34);
-    IO::WriteValue(stream, m_unknown30);
+    IO::WriteValue(stream, m_allyCommentDistance);
     IO::WriteValue(stream, m_lightHit);
     IO::WriteValue(stream, m_heavyHit);
     IO::WriteValue(stream, m_hitByOther);
@@ -380,10 +380,10 @@ void sitAware::ShowMessageStandardSizeToTeam(const Adept::Player* sender, int ar
     }
 }
 
-// Shows a message with custom colors and size to local human players who have not muted the sender.
+// Shows a message with two colors and the period of their change to local human players who have not muted the sender.
 // FUNCTION: 008ba490 ?ShowMessageToTeam@sitAware@sr@@QAEXPBVPlayer@Adept@@HABVSharedWString@@ABUVec4@@2N_NN@Z
 void sitAware::ShowMessageToTeam(const Adept::Player* sender, int area, const SharedWString& text, const Vec4& color1,
-                                 const Vec4& color2, double size, bool unknown, double duration)
+                                 const Vec4& color2, double period, bool isHeld, double duration)
 {
     Adept::GameType* gameType = g_gameType;
     int numTeams = gameType->GetNumTeams();
@@ -401,7 +401,7 @@ void sitAware::ShowMessageToTeam(const Adept::Player* sender, int area, const Sh
             {
                 HUDWindow* window = ((humanPlayer*)player)->GetWindow().LookUp();
                 if (window)
-                    window->AddMessage(area, text, color1, color2, size, unknown, duration);
+                    window->AddMessage(area, text, color1, color2, period, isHeld, duration);
             }
         }
     }
@@ -471,11 +471,11 @@ sitAware::sitAware(ClassData* classData) : Node(classData)
 {
     g_sitAware = this;
     m_callOutDelay = 3.0;
-    m_unknown2C = 400.0f;
+    m_commentDistance = 400.0f;
     m_unknown34 = 400.0f;
     m_isDialogueLoaded = false;
     m_unknown28 = 3;
-    m_unknown30 = 900.0f;
+    m_allyCommentDistance = 900.0f;
     m_callOutThresholds.resize(kNumCallOutKinds, 3.0);
     m_lightHit.m_high = 25.0f;
     m_lightHit.m_low = 10.0f;

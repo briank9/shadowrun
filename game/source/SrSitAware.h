@@ -91,7 +91,7 @@ public:
     void ShowMessageStandardSizeToTeam(const Adept::Player* sender, int area, const SharedWString& text, const Vec4& color,
                                        bool unknown, double duration);
     void ShowMessageToTeam(const Adept::Player* sender, int area, const SharedWString& text, const Vec4& color1,
-                           const Vec4& color2, double size, bool unknown, double duration);
+                           const Vec4& color2, double period, bool isHeld, double duration);
 
     // Notes the present time in HUD panel 6 of the character's player.
     void StampPanel6(const Biped* character);
@@ -121,8 +121,8 @@ public:
     ObjectHandle<srPlayer>   m_localPlayer;                            // +0x1c
     double                   m_callOutDelay;                           // +0x20  how long until a player calls out again
     int                      m_unknown28;                              // +0x28
-    float                    m_unknown2C;                              // +0x2c
-    float                    m_unknown30;                              // +0x30
+    float                    m_commentDistance;                           // +0x2c  up to here somebody comments on a kill or a sighting
+    float                    m_allyCommentDistance;                    // +0x30  the same for characters of the own team; more than m_commentDistance
     float                    m_unknown34;                              // +0x34
     // The damage of one hit that lets a character speak a line. The names are guesses.
     FloatRange               m_lightHit;                               // +0x38
