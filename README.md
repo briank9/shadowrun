@@ -44,8 +44,8 @@
   Two exceptions are listed separately and never added to the numbers: Havok's own two-instruction `rdtsc` timer and
   float rounding ([every use](docs/INLINE_ASM.md)).
 - **Middleware included.** The statically linked Havok 4.5 physics/animation and Wwise sound code count like game code.
-  Only compiler-generated exception funclets and linker thunks are left out of the totals. Havok 5.1 public headers in
-  `ref/havok-5.1/` help with class layouts.
+  Only compiler-generated exception funclets and linker thunks are left out of the totals. The Havok 4.5 code of the Halo 3
+  decompilation in `ref/halo3-havok/` (its own license) helps with the structure.
 - **Always re-verified.** Every commit runs `tools/match/progress.py`, which recompiles the changed files and
   regenerates the numbers and the charts on this page. Nothing here is typed by hand.
 

@@ -76,7 +76,7 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
   `https://download.microsoft.com/download/9/0/f/90f019ac-8243-48d3-91cf-81fc4093ecfd/1830_usa_ddk.iso`. Install the DDK, or
   only copy the files out of `common/X86dBINS.cab` (its `.inf` lists the real names). Point `SR_VCVARS_4035` at a .bat file
   that puts the folder with that `cl.exe` first in PATH. Without it, skip these few functions.
-- **Havok reference**: headers of Havok 5.1 are in `ref/havok-5.1/` (read its README for the 4.5 name mapping).
+- **Havok reference**: Havok 4.5, the version in the exe, as decompiled for Halo 3 is in `ref/halo3-havok/` (read its README first).
 - **Check the compiler version**: run `cl` in a VS2005 command prompt and read the version number.
   `14.00.50727.762` is SP1: all set. `14.00.50727.42` is RTM: install Visual Studio 2005 Service Pack 1. Before
   installing it, keep a copy of the RTM `VC` folder if you can, and afterwards re-run `check.py` on every match you

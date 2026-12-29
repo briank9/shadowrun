@@ -142,8 +142,16 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   in the DSP/mixer range 0x009e0000-0x00a12820 also try `// FLAGS: /O2 /Gy /arch:SSE`. check.py then compiles with the
   2003 compiler (SR_VCVARS_1310 = its vcvars32.bat). Signs of 2003 code anywhere: `inc`/`dec` under /O2,
   `call dword ptr [reg+N]` vcalls. This matched 55 Wwise partials at once; Wwise is no longer "out of reach".
-- HAVOK reference headers: `ref/havok-5.1/` (Havok 5.1.0; the exe has 4.5.0, see ref/havok-5.1/README.md for the
-  hkp/hka name mapping). Use them for layouts and inline helpers; write your own minimal declarations in matched files.
+- HAVOK reference: `ref/halo3-havok/` (since 2026-12-29), Havok **4.5**, the version of our exe, as decompiled for Halo 3. Read its
+  README first, then open the file with the same name as Havok's (`hkSolver.cpp`, `hkSphereTriangleAgent.cpp` ...). Classes are called
+  `phys_*` there. Learn the structure and write your own code; never paste. Older lines that name `ref/havok-5.1` mean headers that
+  are no longer in this repo.
+  - What it settles: order of statements and declarations, scopes, one shared local or several, case order, gotos, what a helper returns.
+    00b2ca40 matched because a direction vector is worked out BEFORE four counters are declared; in 00b26bb0 one shared pair object
+    before the loop took it from 98.8% to 99.4%.
+  - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
+  - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
+    returns face, edge or miss there). Measure one structural change at a time.
 - Log addresses as bare 8-hex digits (00681720), never with a 0x prefix.
 
 ## Flags
@@ -3512,7 +3520,7 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 ## SEARCH PR_LESSONS.md BEFORE YOU START (Dec 23; hundreds of lessons from pull requests, most of them by Bryman360)
 matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request, by address and instruction pattern. Before you start, and again when you are stuck:
 `grep -n -i -A3 "<address>\|<pattern, e.g. fst qword>" matched/PR_LESSONS.md`. What came up again and again there:
-- STOCK SOURCE FIRST (Havok): search ref/havok-5.1 for the member or helper name, look up what it does and in which order, and write your own code with the real types (hkArray, hkVector4, hkTransform, hkBool, operator new); dozens matched on the first or second compile. Otherwise port a matched sister or the next function in the exe.
+- STOCK SOURCE FIRST (Havok): search ref/halo3-havok for the member or helper name, look up what it does and in which order, and write your own code with the real types (hkArray, hkVector4, hkTransform, hkBool, operator new); dozens matched on the first or second compile. Otherwise port a matched sister or the next function in the exe.
 - /GS- IN THE FIRST FLAG SWEEP for Havok: it changes registers even when no cookie is emitted (00b25db0 3.1% -> MATCH). FLAGS and COMPILER lines of old files can be wrong, both ways.
 - WRONG ARGUMENT SPLIT: right size, but 2-3 registers rotated around a call -> read the `ret N` of the NEXT callee; the pushes may belong to it.
 - RANK BY MASKED INSTRUCTION DIFF (registers and [esp+N] masked), per block, not by byte score: right versions often score 20-30% until the length is exact.
@@ -3552,7 +3560,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Load of `[obj+N]` hoisted above float stores to a local -> read the object through a `T* __restrict` local. One early or late member load far from any call -> run the noalias sweep on small math callees too (`Vec3::LengthSquared`, 007697e0).
 - `mov edx,[a]; mov eax,[a+4]; mov [b],edx`, ours loads and stores one at a time -> copy the struct from a `const T* __restrict` source (00ab5250).
 - `total += tmp` swapped only in `.x` -> change the `.x` accessor in the last earlier write, one call site at a time (00bed6f0).
-- x87 length loads in the wrong order (x, y, z expected) -> the operand order of the stock vector helpers (look it up in ref/havok-5.1) first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
+- x87 length loads in the wrong order (x, y, z expected) -> the operand order of the stock vector helpers (ref/halo3-havok does not show it: its math is vector code; look at matched sisters) first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
 - OPEN, matched/scratch/hard_near6/notes.md: 00bed6f0 three slots rotated (count the missing uses as in PRs 2442 and 2452); 00ab5250 `mov ecx,[ebp+c]; mov ecx,[ecx]` for the second getter argument; 00b2ca40 (RTM) esi and edi swapped in the first 260 instructions.
 
 ## LESSONS: SPINNING OBJECT, SHAPE SWEEP AND THREAT CHECK (Dec 23; 0054bab0 17.2 -> 96.1%, 007d75c0 29.5 -> 79.2%, 005cf3a0 3.7 -> 37.5%)
@@ -3628,7 +3636,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - cmov or a duplicated virtual call at the end -> one `if (owner) owner->AddEvent(dst);` after the search. Zero masked differences and only slots permuted -> align(8) on the handle copy, then reuse one local for two unrelated values (006aad60).
 
 ## RULE: HAVOK HEADERS ARE FOR LOOKING THINGS UP (Dec 23)
-- ref/havok-5.1/README.md: use the headers for layouts, names and what the inline helpers do. Do not `#include` them and do not paste header text (code blocks or comments) into matched files. Earlier lines here that said "verbatim" were wrong. Write your own code and declare only what the file needs.
+- ref/halo3-havok/README.md: use the files for structure, layouts and what the inline helpers do. Do not `#include` them and do not paste header text (code blocks or comments) into matched files. Earlier lines here that said "verbatim" were wrong. Write your own code and declare only what the file needs.
 
 ## LESSONS: PULLEY JOINT AND JOINT MOTORS (Dec 23; 00be4f80 7.0 -> 100%, 00be4870 6.9 -> 99.9%, 00be3ff0 8.2 -> 91.2%)
 - Two float results share stack slots with temporaries, the original gives them their own -> one-element arrays (`hkReal angle[1]`) or a one-float struct (00be3ff0, 20 -> 72% and the exact size).
