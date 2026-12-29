@@ -5816,3 +5816,18 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   Order of declaration, blocks, small structs and the kind of loop do not change that.
 - **`(*this)(i) += a(i)` in `add4` together with `(*this)(i) *= a(i)` in `mul4(v)`** turns `[ecx+eax]` into `[eax+ecx]` in a later copy
   (00be3ff0), but it moves the first product of a `dot3`.
+
+## LESSONS FROM CONTRIBUTOR PR #2847 (2026-12-28; 00c09dc0, 00bef750, 00ad7790 and 007c1570 MATCH)
+
+- **Only pairs of x87 operands are left: change the spelling per component and per call.** `x`, `a.x`, `a(0)` and `(*this)(0)` mean the same and
+  give another order. Give one call its own copy of the helper (`add3T`, `setMul4E`), so that the calls that are right stay right.
+  Together with it: `operator()(int) const` by value or by reference, `hkSimdReal(const hkReal&)` or `(hkReal)`, a reference as a name for ONE
+  operand before the call (`const hkVector4& massB = mB->m_invMasses;`), and the same for the target (00c09dc0, 00bef750).
+- **A store that no order of statements puts right can come from the type of the member**: 34 orders did nothing in 00ad7790, a real `hkBool`
+  with `operator=(bool)` instead of a byte did.
+- **`(double)` on one operand of a plain sum** (`z = (float)((double)z + v.z)`) in one of three `pos += direction * step`; the other two needed
+  a named reference and named components (007c1570).
+- **A version with more wrong bytes can be the better start** if they all lie in one place: 27 wrong bytes led to the match of 007c1570, the best
+  score (19) did not.
+- **Not tried with this yet, stuck mostly on the order of operands**: 00c1f810 (5 pairs), 00a9e7f0 (6 rows), 00a3d7a0 (6 products, 1 sum), 00c18080
+  (7 pairs), 00c1b840 (element 8), 00b44e90, 00bf5d30 (6 orders). Tried without success: 00bf3cb0, 00b09ac0, 00bf5330, 004c4340, 004c1a00, 008f7160.
