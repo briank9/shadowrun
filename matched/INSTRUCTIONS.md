@@ -5851,3 +5851,11 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **A helper that serves two calls with different forms gets a copy for one of them** (00b0eb80, 00bf3cb0; as in PR #2847).
 - **00be3ff0**: the last two wrong bytes (683, 68d) can be right, but then another place is wrong (9 bytes at best). The places move with the
   number of initialised locals in the inlined helpers; 12,000 combinations of extra locals gave no match, so filler does not solve it.
+
+## LESSONS FROM PR #2850 (2026-12-29; 00c1f810 and 00a9e7f0, RTM compiler, no match)
+
+- **When counting wrong rows, keep the stack offsets.** A comparison that strips them hides real differences: 00c1f810 has 4 swapped operand
+  pairs left, not 2 (0x1df, 0x7b2, 0x800, 0xf43).
+- **00c1f810**: unused locals of any kind and at any place move the same counter; 1 to 48 of them never give the bytes. Functions in front of it
+  do nothing. Do not repeat this.
+- **00a9e7f0**: the order in which `ny` and `nz` are declared decides the order in which they are written in the last `setCross`.
