@@ -1,4 +1,4 @@
-// STATUS: 99.6% exact length (5482), frame, calls, flow and stack slots equal; 8 rows left = 4 pairs of x87 operands loaded in the other order (y of the second vel1.mul4(damping), x of one forward _setMul3, angA.x and angB.y of the third applyImpulse)
+// STATUS: PARTIAL 99.7% exact length (5482), frame, calls, flow and stack slots equal; left: 3 pairs of x87 operands loaded in the other order (y of the second vel1.mul4(damping), x of one forward _setMul3, angB.y of the third applyImpulse)
 // FLAGS: /O2 /Gy
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
@@ -24,6 +24,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; }
   __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+  __forceinline void add3clobberWB(const hkVector4& a) { x += a.x; y += a.y; z += a(2); }
   __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
   __forceinline void mul3clobberW(const hkVector4& a) { (*this)(0) *= a(0); (*this)(1) *= a(1); z *= a.z; }
   __forceinline void setZero4() { x = y = z = w = 0; }
@@ -83,7 +84,7 @@ static __forceinline void applyImpulse(const hkReal s, const Jac& j, Body* ba, B
   hkVector4 la; la.setMul3clobberW(ta.getW(), jl); hkVector4 lb; lb.setMul3clobberW(tb.getW(), jl);
   ba->lin.add3clobberW(la); bb->lin.sub3clobberW(lb);
   ta.mul3clobberW(ja); tb.mul3clobberW(jb);
-  angA.add3clobberW(ta); angB.add3clobberW(tb);
+  angA.add3clobberW(ta); angB.add3clobberWB(tb);
   *acc += s;
 }
 // FUNCTION: 00bf3cb0
