@@ -200,6 +200,14 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - Shared label or separate endings? Look which case holds the merged ending in the exe. In 00c18080 it is the LAST friction case, so the shared
     label is right; with separate endings, as in the reference, cl keeps the copy in the first case (about 190 forms, all worse). Mixing the
     installed text with the reference's helpers block by block (810 combinations) brought nothing either: do not repeat these.
+  - VECTOR ADDS (00bf5d30, 95.6% to 99.8%): in a run of `a += b` the operand order of the y and z parts followed the number of temporaries, that
+    of x and the first products the symbol numbers. First vary the statement forms until all y and z rows are right, then the named references.
+  - Compare the same inlined helper between its calls. If call 1 is right and call 3 is not, it uses the wrong number of temporaries per call.
+  - Take an inlined helper word for word from its matched out-of-line copy (the 6 x 6 matrix product of 00c21ce0: 7 rows to 5).
+    Impulse helper: read the old sum first (`applied = temp; ... temp = applied + imp;`); `setAll(const hkReal&)` by reference.
+  - In a big function judge a spelling by the wrong rows of its own region, from the top down: a right form can make the total worse.
+  - The percent can mislead: 00b13700 went from 16.4% to 39.8% mostly because the length is now exact (147 to 141 wrong rows). About 4,400
+    spellings are used up there; the open question is one of structure (why the two bools are stored after the pointers are saved).
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
