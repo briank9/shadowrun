@@ -15,6 +15,7 @@
 
 namespace Netlib
 {
+// Asks the game for a pipe for its data; 0 when the game has not given any means to make pipes.
 // FUNCTION: 0063d030 ?CreateGameDataPipe@DyconetConnection@Netlib@@QAEPAVGameDataPipe@2@XZ
 GameDataPipe* DyconetConnection::CreateGameDataPipe()
 {
@@ -24,6 +25,7 @@ GameDataPipe* DyconetConnection::CreateGameDataPipe()
     return pipe;
 }
 
+// Asks the game for a pipe for the voices; 0 when the game has not given any means to make pipes.
 // FUNCTION: 0063d050 ?CreateVoiceDataPipe@DyconetConnection@Netlib@@QAEPAVVoiceDataPipe@2@XZ
 VoiceDataPipe* DyconetConnection::CreateVoiceDataPipe()
 {
@@ -71,8 +73,9 @@ unsigned long DyconetConnection::GetBandwidthNeeds()
     return 320000;
 }
 
-// FUNCTION: 0063d140 ?IsValidAuthority@DyconetConnection@Netlib@@UAE_NPAVDyconetClient@2@H@Z
-bool DyconetConnection::IsValidAuthority(DyconetClient* client, int unknown)
+// Here every machine will do. A match has more conditions, see GameConnectionChecks.cpp.
+// FUNCTION: 0063d140 ?IsValidAuthority@DyconetConnection@Netlib@@UAE_NPAVDyconetClient@2@_N@Z
+bool DyconetConnection::IsValidAuthority(DyconetClient* client, bool isLeaving)
 {
     return client != 0;
 }
@@ -99,6 +102,7 @@ bool DyconetConnection::Vf1B()
     return false;
 }
 
+// The average of the measured values, or the last value while there is no average yet.
 // FUNCTION: 0063d1a0 ?GetLatency@DyconetConnection@Netlib@@QBEHXZ
 int DyconetConnection::GetLatency() const
 {
@@ -107,6 +111,7 @@ int DyconetConnection::GetLatency() const
     return m_latency;
 }
 
+// Hands the mark on to the session at LIVE, if there is one. GetLastPlayer reads it there.
 // FUNCTION: 0063d200 ?SetHasLastPlayer@DyconetConnection@Netlib@@QAEX_N@Z
 void DyconetConnection::SetHasLastPlayer(bool hasLastPlayer)
 {
@@ -124,12 +129,14 @@ void DyconetConnection::OnTransaction(const UserTransaction&)
 {
 }
 
+// Only writes to the log that a machine has been added.
 // FUNCTION: 0063d240 ?OnClientAdded@DyconetConnection@Netlib@@UAEXPAVDyconetClient@2@@Z
 void DyconetConnection::OnClientAdded(DyconetClient* client)
 {
     NETLIB_LOG(1, "dyconet:status", (source, "%s: added member %s", m_name.GetText(), client->GetText()))
 }
 
+// Only writes to the log that a machine has been removed.
 // FUNCTION: 0063d320 ?OnClientRemoved@DyconetConnection@Netlib@@UAEXPAVDyconetClient@2@@Z
 void DyconetConnection::OnClientRemoved(DyconetClient* client)
 {
@@ -178,6 +185,7 @@ void DyconetConnection::SetBandwidthDynamic()
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: Bandwidth control set to be dynmanic", m_name.GetText()))
 }
 
+// From now on the given number of bits per second is used and no longer a measured one.
 // FUNCTION: 0063d640 ?SetBandwidthFixed@DyconetConnection@Netlib@@QAEXI@Z
 void DyconetConnection::SetBandwidthFixed(unsigned bandwidth)
 {
@@ -186,6 +194,7 @@ void DyconetConnection::SetBandwidthFixed(unsigned bandwidth)
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: Bandwidth control set to be fixed at %dkbps", m_name.GetText(), m_fixedBandwidth / 1000))
 }
 
+// How many machines the own one reaches, without itself.
 // FUNCTION: 0063d730 ?GetNumOtherClients@DyconetConnection@Netlib@@QBEIXZ
 unsigned DyconetConnection::GetNumOtherClients() const
 {
@@ -208,6 +217,7 @@ void DyconetConnection::StartBandwidthControl()
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: dynamic bandwidth control started, initial target %dkbps", m_name.GetText(), m_controlTarget))
 }
 
+// Marks the test of the bandwidth as stopped.
 // FUNCTION: 0063d870 ?StopBandwidthTest@DyconetConnection@Netlib@@QAEXXZ
 void DyconetConnection::StopBandwidthTest()
 {
@@ -221,6 +231,7 @@ bool DyconetConnection::HasUser(const UserIdentifier& user) const
     return m_hive->GetState()->HasUser(user);
 }
 
+// Finds a player of the session by their identifier, 0 when there is none.
 // FUNCTION: 0063d940 ?FindUser@DyconetConnection@Netlib@@QBEPAVUser@2@ABVUserIdentifier@2@@Z
 User* DyconetConnection::FindUser(const UserIdentifier& user) const
 {
@@ -246,6 +257,7 @@ void DyconetConnection::HandleSetVoiceDestinations(SetVoiceDestinationsMessage& 
         NETLIB_LOG(1, "dyconet:status", (source, "%s: authority rejecting voice destinations message", m_name.GetText()))
 }
 
+// Sets the reason for the end of the connection back to none.
 // FUNCTION: 0063eda0 ?ClearDisconnectReason@DyconetConnection@Netlib@@UAEXXZ
 void DyconetConnection::ClearDisconnectReason()
 {
@@ -414,6 +426,7 @@ bool DyconetConnection::HasClient(const NetworkTrunkPortAddress& address) const
     return m_hive->GetState()->HasClient(address);
 }
 
+// Finds a machine of the session by its address.
 // FUNCTION: 00641a30 ?FindClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@ABVNetworkTrunkPortAddress@2@@Z
 DyconetClient* DyconetConnection::FindClient(const NetworkTrunkPortAddress& address) const
 {
@@ -426,6 +439,7 @@ bool DyconetConnection::HasClient(const DyconetConnectionIdentifier& identifier)
     return m_hive->GetState()->HasClient(identifier);
 }
 
+// Finds a machine of the session by its identifier.
 // FUNCTION: 00641a50 ?FindClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@ABVDyconetConnectionIdentifier@2@@Z
 DyconetClient* DyconetConnection::FindClient(const DyconetConnectionIdentifier& identifier) const
 {
@@ -438,6 +452,7 @@ bool DyconetConnection::HasClient(const DyconetConnectionIndex& index) const
     return m_hive->GetState()->HasClient(index);
 }
 
+// Finds a machine of the session by its number.
 // FUNCTION: 00641a70 ?FindClient@DyconetConnection@Netlib@@QBEPAVDyconetClient@2@ABVDyconetConnectionIndex@2@@Z
 DyconetClient* DyconetConnection::FindClient(const DyconetConnectionIndex& index) const
 {
@@ -534,6 +549,7 @@ void DyconetConnection::Disconnect(DisconnectReason reason)
     }
 }
 
+// Begins to leave the session and notes the time and the reason. Does nothing when it is leaving already.
 // FUNCTION: 00642070 ?Leave@DyconetConnection@Netlib@@UAEXABUDisconnectReason@2@@Z
 void DyconetConnection::Leave(const DisconnectReason& reason)
 {
@@ -570,6 +586,8 @@ void DyconetConnection::StopBandwidthControl()
     NETLIB_LOG(1, "dyconet:bandwidth", (source, "%s: dynamic bandwidth control stopped", m_name.GetText()))
 }
 
+// The authority wants to give its task to this machine. Refuses when this machine is about to leave;
+// else it begins to take over the session and waits for that to finish.
 // FUNCTION: 00642400 ?HandleTransferAuthorityRequest@DyconetConnection@Netlib@@QAEXAAVTransferAuthorityRequestMessage@2@@Z
 void DyconetConnection::HandleTransferAuthorityRequest(TransferAuthorityRequestMessage& message)
 {
@@ -780,6 +798,7 @@ struct VoiceClient
     DyconetClient* m_client;                                           // +0x04
 };
 
+// Counts how many bits of a number are set.
 // INLINE: 0063c810 ?CountBits@Netlib@@YAII@Z
 // INSTANTIATE: unsigned (*g_useCountBits)(unsigned) = &Netlib::CountBits;
 inline unsigned CountBits(unsigned value)
@@ -803,6 +822,7 @@ struct VoiceRepeater
     // argument.
     // FUNCTION: 0063c850 ?Compare@VoiceRepeater@Netlib@@SAHPBX0@Z
     static int __cdecl Compare(const void* a, const void* b);
+    // Sorts the machines that could pass on voices for others, with the function Compare.
     // INLINE: 0063c860 ?Sort@VoiceRepeater@Netlib@@SAXPAU12@I@Z
     static void Sort(VoiceRepeater* repeaters, unsigned count) { qsort(repeaters, count, sizeof(VoiceRepeater), Compare); }
 
@@ -945,6 +965,7 @@ DyconetClient* DyconetConnection::GetVoiceRepeater(DyconetClient* source, Dycone
     return 0;
 }
 
+// Asks the authority to throw a machine out of the session. Goes to it as a single message, not through the pipe.
 // FUNCTION: 00648e40 ?RequestBoot@DyconetConnection@Netlib@@QAEXPAVDyconetClient@2@ABUBootReason@2@@Z
 void DyconetConnection::RequestBoot(DyconetClient* client, const BootReason& reason)
 {

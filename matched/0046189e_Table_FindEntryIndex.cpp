@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/00461880_Table_FindSlotIndex.cpp (159 bytes).
 // STATUS: 8.7% function was split at 0046189e after the key check in 00461880, includes full entry
+// DOES: [Data] Not a function of its own: a piece from the middle of the one at 00461880. Searches the entries of a table for a key in one of their four slots and returns the row and slot, or -1 and -1 when the key is 0 or not found.
 // The start of this function, including the null test, is listed separately at 00461880.
 struct Entry {
     int pad[5];

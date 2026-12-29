@@ -30,9 +30,11 @@ void Squad::UnregisterClass()
     s_class = 0;
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 005a3930 ?PrepareStep@Squad@gaia@@UAEXXZ
 void Squad::PrepareStep() { AI::PrepareStep(); }
 
+// Asks for new members and begins to count them anew.
 // FUNCTION: 005a3940 ?MarkSquads@Squad@gaia@@QAEXXZ
 void Squad::MarkSquads()
 {
@@ -187,6 +189,7 @@ void Squad::Vf7E(AI* dead)
     }
 }
 
+// How many members there are; before the first ones have come to life, the number that is planned.
 // FUNCTION: 005a4710 ?CountPlanned@Squad@gaia@@UAEHXZ
 int Squad::CountPlanned()
 {
@@ -276,6 +279,7 @@ int Squad::CountFreeFiringPlaces(AI* character)
     return count;
 }
 
+// A number of the platoon, 0 without one; what it means is not known.
 // FUNCTION: 005a50b0 ?Vf57@Squad@gaia@@UAEMXZ
 float Squad::Vf57()
 {
@@ -285,6 +289,7 @@ float Squad::Vf57()
     return 0.0f;
 }
 
+// Notes that a character has taken one of the firing places.
 // FUNCTION: 005a5110 ?TakeFiringPlace@Squad@gaia@@QAEXPAVAI@2@H@Z
 void Squad::TakeFiringPlace(AI* character, int index) { m_firingPlaceOwners[index] = character; }
 
@@ -523,6 +528,7 @@ AI* Squad::FindMember(const SharedWString& name)
     return 0;
 }
 
+// Counts the members that are alive.
 // FUNCTION: 005a63e0 ?CountAlive@Squad@gaia@@UAEHXZ
 int Squad::CountAlive()
 {
@@ -552,7 +558,7 @@ void Squad::Vf34()
         ++i;
         if (member->IsNobodyAlive())
         {
-            member->RegisterWithWorld();
+            member->ReleaseLater();
             Adept::Entity* character = member->GetEntity()->m_character.LookUp();
             if (character)
                 character->Condemn();
@@ -882,7 +888,9 @@ void Squad::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // INLINE: 005a4b30 ??$fill@PAPAVMovePoint@gaia@@PAV12@@std@@YAXPAPAVMovePoint@gaia@@0ABQAV12@@Z
 // INLINE: 005a4c50 ??$_Uninit_copy@V?$_Vector_iterator@PAVMovePoint@gaia@@V?$GaiaAllocator@PAVMovePoint@gaia@@@@@std@@PAPAVMovePoint@gaia@@V?$GaiaAllocator@PAVMovePoint@gaia@@@@@std@@YAPAPAVMovePoint@gaia@@V?$_Vector_iterator@PAVMovePoint@gaia@@V?$GaiaAllocator@PAVMovePoint@gaia@@@@@0@0PAPAV12@AAV?$GaiaAllocator@PAVMovePoint@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 005a4c80 ??$_Uninit_copy@PAV?$ObjectHandle@VAI@gaia@@@@PAV1@V?$GaiaAllocator@V?$ObjectHandle@VAI@gaia@@@@@@@std@@YAPAV?$ObjectHandle@VAI@gaia@@@@PAV1@00AAV?$GaiaAllocator@V?$ObjectHandle@VAI@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// Gets memory for a list of points to move to; used when such a list grows.
 // INLINE: 005a55a0 ?allocate@?$GaiaAllocator@PAVMovePoint@gaia@@@@QAEPAPAVMovePoint@gaia@@I@Z
+// Gets memory for a list of references to AI objects; used when such a list grows.
 // INLINE: 005a55f0 ?allocate@?$GaiaAllocator@V?$ObjectHandle@VAI@gaia@@@@@@QAEPAV?$ObjectHandle@VAI@gaia@@@@I@Z
 // INLINE: 005a5680 ??$_Unchecked_move_backward@PAPAVMovePoint@gaia@@PAPAV12@@stdext@@YAPAPAVMovePoint@gaia@@PAPAV12@00@Z
 // INLINE: 005a5740 ??$_Uninit_fill_n@PAV?$ObjectHandle@VAI@gaia@@@@IV1@V?$GaiaAllocator@V?$ObjectHandle@VAI@gaia@@@@@@@std@@YAXPAV?$ObjectHandle@VAI@gaia@@@@IABV1@AAV?$GaiaAllocator@V?$ObjectHandle@VAI@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z

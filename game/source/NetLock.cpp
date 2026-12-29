@@ -21,6 +21,7 @@ TimedLock::~TimedLock()
     DeleteCriticalSection((_RTL_CRITICAL_SECTION*)m_section);
 }
 
+// Leaves the lock once. It is free when that has happened as often as Enter.
 // FUNCTION: 006586e0 ?Leave@TimedLock@Netlib@@QAEXXZ
 void TimedLock::Leave()
 {

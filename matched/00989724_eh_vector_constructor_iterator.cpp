@@ -1,4 +1,5 @@
 // STATUS: 76.2% Object includes extra 24-byte finally funclet beyond 77-byte function boundary
+// DOES: [CRT] C runtime helper: builds all elements of an array; when one of them throws an error, the finished ones are destroyed again.
 // FLAGS: /O1 /Gy
 typedef void (__thiscall *ElementFn)(void*);
 extern void __stdcall UnwindArray(void*, unsigned, int, ElementFn);

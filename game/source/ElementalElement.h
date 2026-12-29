@@ -73,12 +73,18 @@ public:
     void ClearParent() { m_parent = 0; }
     const Matrix4x3& GetWorldPlace() const { return m_worldPlace; }
     const Vec3& GetMiddle() const { return (const Vec3&)m_bounds.m_ball; }
+    float GetRadius() const { return m_bounds.m_ball.w; }
     const ObjectHandle<Element>& GetParentHandle() const { return m_parent; }
     // The names of these three are ours.
     // INLINE: 00529c40 ?GetLoadState@Element@Elemental@@QBEIXZ
     unsigned GetLoadState() const { return m_flags & kLoadState; }
+    unsigned GetVisibilityTest() const { return m_flags & kVisibility; }
+    void SetUnknownFlag4() { m_flags |= 4; }
+    unsigned GetUnknownFlag400() const { return m_flags & 0x400; }
+    void SetUnknownFlag400() { m_flags |= 0x400; }
     // The top one of an object of the game holds the object there.
     void SetOwner(void* owner) { m_userCount = (int)owner; }
+    // Makes the element invisible, if it is not yet; its visibility test is then chosen anew.
     // INLINE: 0052a6f0 ?KeepPlace@Element@Elemental@@QAEXXZ
     void Hide()
     {
@@ -88,6 +94,14 @@ public:
             ChooseVisibilityTest();
         }
     }
+    // Its joints have moved; for a skeleton. The name is ours.
+    void UpdateAllPlaces()
+    {
+        m_flags |= kHasMoved;
+        UpdatePlaces(~0u);
+    }
+    // Two bits of kVisibility.
+    void SetVisibility(unsigned bits);                                 // 0x00547d60  the name is ours
     void KeepPlace() { m_unknown78 = (const Vec3&)m_bounds.m_ball; }
 
     static NodeClassData* s_class;                                     // 0x012799bc
@@ -163,12 +177,16 @@ public:
     virtual void SetBounds(const Bounds& bounds) { Element::SetBounds(bounds); }
 
     const Matrix4x3& GetLocalPlace() const { return m_localPlace; }
+    // Marks the object as moved. The place that is used now stays until the next update, see SetLocalPlaceAtOnce.
     // INLINE: 00404a10 ?SetLocalPlace@Child@Elemental@@QAEXABUMatrix4x3@@@Z
     void SetLocalPlace(const Matrix4x3& place)
     {
         m_flags = (m_flags & ~kHasIdentityPlace) | kHasMoved;
         m_localPlace = place;
     }
+
+    // Without a movement from the old place.
+    void SetLocalPlaceAtOnce(const Matrix4x3& place);                  // 0x00548a10
 
     static NodeClassData* s_class;                                     // 0x01279b34
 

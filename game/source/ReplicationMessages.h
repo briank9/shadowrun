@@ -17,9 +17,11 @@ public:
     StartReplicationRequestMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 006598c0 ??0StartReplicationRequestMessage@Netlib@@QAE@PAVMessagePipe@1@@Z
     StartReplicationRequestMessage(MessagePipe* pipe) : PipeMessage(Class::Get(), pipe) {}
+    // Has nothing but the common part.
     // INLINE: 00642d80 ?Serialize@StartReplicationRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream) { PipeMessage::Serialize(stream); }
     virtual void Handle();                                             // 0x006587b0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00642e80 ?Release@StartReplicationRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -38,6 +40,7 @@ public:
     StartReplicationResponseMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 006598f0 ??0StartReplicationResponseMessage@Netlib@@QAE@PAVMessagePipe@1@ABV?$bintOf@_K_K$0CA@@1@@Z
     StartReplicationResponseMessage(MessagePipe* pipe, const TransactionNumber& number) : PipeMessage(Class::Get(), pipe), m_number(number) {}
+    // Reads or writes the message: the number of a change, which may be unset.
     // INLINE: 00646180 ?Serialize@StartReplicationResponseMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -45,6 +48,7 @@ public:
         stream.TransferOptional(m_number);
     }
     virtual void Handle();                                             // 0x006587c0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 006430c0 ?Release@StartReplicationResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -69,6 +73,7 @@ public:
     // INLINE: 00659930 ??0StopReplicationRequestMessage@Netlib@@QAE@_NPAVMessagePipe@1@@Z
     StopReplicationRequestMessage(bool isMigrationInProgress, MessagePipe* pipe)
         : PipeMessage(Class::Get(), pipe), m_isMigrationInProgress(isMigrationInProgress) {}
+    // Reads or writes the message: whether the authority is moving to another machine.
     // INLINE: 006432a0 ?Serialize@StopReplicationRequestMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream)
     {
@@ -76,6 +81,7 @@ public:
         stream.Transfer(m_isMigrationInProgress);
     }
     virtual void Handle();                                             // 0x006587d0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00643310 ?Release@StopReplicationRequestMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -99,9 +105,11 @@ public:
     StopReplicationResponseMessage(AbstractMessageClass* messageClass, MessagePipe* pipe) : PipeMessage(messageClass, pipe) {}
     // INLINE: 00659960 ??0StopReplicationResponseMessage@Netlib@@QAE@PAVMessagePipe@1@@Z
     StopReplicationResponseMessage(MessagePipe* pipe) : PipeMessage(Class::Get(), pipe) {}
+    // Has nothing but the common part.
     // INLINE: 00643450 ?Serialize@StopReplicationResponseMessage@Netlib@@UAEXAAVBitstream@2@@Z
     virtual void Serialize(Bitstream& stream) { PipeMessage::Serialize(stream); }
     virtual void Handle();                                             // 0x006587e0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00643550 ?Release@StopReplicationResponseMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
 
@@ -111,9 +119,11 @@ public:
     static void operator delete(void* block) { Free(block, kMemoryReplicationMessage); }
 };
 
+// The first change in the list, or End() when there is none.
 // INLINE: 00658780 ?Begin@?$List@PAVTransaction@Netlib@@@Netlib@@QAE?AVIterator@12@XZ
 // INLINE: 006587f0 ??0Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAE@PAUElement@12@@Z
 // INLINE: 006588a0 ??DIterator@?$List@PAVTransaction@Netlib@@@Netlib@@QBEAAPAVTransaction@2@XZ
+// Goes on to the next change.
 // INLINE: 006588d0 ?MoveNext@Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAEXXZ
 // INLINE: 006588e0 ??9Iterator@?$List@PAVTransaction@Netlib@@@Netlib@@QBE_NABV012@@Z
 // INLINE: 00658b60 ??EIterator@?$List@PAVTransaction@Netlib@@@Netlib@@QAE?AV012@XZ
@@ -131,6 +141,7 @@ public:
     ReplicationMessage(MessagePipe* pipe, bool isIncremental) : PipeMessage(Class::Get(), pipe), m_isIncremental(isIncremental) {}
     virtual void Serialize(Bitstream& stream);                         // 0x00658f00
     virtual void Handle();                                             // 0x006587a0
+    // Deletes the message; its memory goes back to the network library.
     // INLINE: 00652af0 ?Release@ReplicationMessage@Netlib@@UAEXXZ
     virtual void Release() { delete this; }
     // INLINE: 0064dea0 ??1ReplicationMessage@Netlib@@QAE@XZ

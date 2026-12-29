@@ -1,7 +1,7 @@
-// Buffers on the graphics card. The names of the classes come from the exe. Only what the files here use; the merge should
-// join it with the real headers.
+// Buffers on the graphics card. The names of the classes come from the exe, those of functions and members are ours.
 #pragma once
 
+#include "DirectXRasterizer.h"
 #include "GameMemory.h"
 
 namespace IO { class Stream; }
@@ -11,95 +11,156 @@ extern "C" __declspec(dllimport) void* __stdcall InterlockedPushEntrySList(SLIST
 
 namespace DirectX
 {
-class StaticBuffer;
-struct VertexFormat;
-class VertexLayout;
+class DeferredDeleteable;
 
-// Buffers that nobody uses any more. The thread that draws deletes them.
-struct UnusedBuffer
+// Things that nobody uses any more. The thread that draws deletes them.
+struct UnusedResource
 {
-    void*         m_next;
-    StaticBuffer* m_buffer;
+    void*               m_next;
+    DeferredDeleteable* m_resource;
 };
-extern SLIST_HEADER g_unusedBuffers;                                   // 0x01279670
+extern SLIST_HEADER g_unusedResources;                                 // 0x01279670
+__forceinline void DeleteLater(DeferredDeleteable* resource)
+{
+    UnusedResource* entry = new UnusedResource;
+    entry->m_resource = resource;
+    InterlockedPushEntrySList(&g_unusedResources, entry);
+}
 
-class StaticBuffer
+// Things that may only be deleted by the thread that draws.
+class DeferredDeleteable
 {
 public:
-    virtual ~StaticBuffer();
+    // INLINE: 00536650 ??1DeferredDeleteable@DirectX@@UAE@XZ
+    // INLINE: 00536660 ??_GDeferredDeleteable@DirectX@@UAEPAXI@Z
+    virtual ~DeferredDeleteable() {}
+};
 
-    void Release()
-    {
-        if (--m_userCount == 0)
-        {
-            UnusedBuffer* entry = new UnusedBuffer;
-            entry->m_buffer = this;
-            InterlockedPushEntrySList(&g_unusedBuffers, entry);
-        }
-    }
-
-    void* m_buffer;                                                    // +0x04  the object of Direct3D
-    int   m_userCount;                                                 // +0x08
-    int   m_size;                                                      // +0x0c
+// How a buffer is opened for writing.
+enum LockFlags
+{
+    kLockForReading = 0x10,
+    kLockNormal     = 0x800,
+    kLockAppend     = 0x1800,                                          // the part was not used yet
+    kLockDiscard    = 0x2800                                           // everything in the buffer is given up
 };
 
 // Corner points.
-class StaticVB : public StaticBuffer
+class StaticVB : public DeferredDeleteable
 {
 public:
-    static StaticVB* CreateEmpty(unsigned numVertices, unsigned vertexSize);   // 0x00538cd0
-    void Load(IO::Stream* stream, unsigned unknown1, bool unknown2);   // 0x00538a50
+    StaticVB(unsigned short numVertices, unsigned char vertexSize);    // 0x00538aa0  nothing on the graphics card yet
+    StaticVB(unsigned short numVertices, unsigned char vertexSize, unsigned long usage, int pool);   // 0x00538ad0
+    StaticVB(IO::Stream* stream, unsigned short numVertices, unsigned char vertexSize, unsigned long usage, int pool);   // 0x00538b60
+    virtual ~StaticVB();                                               // 0x00538c00
+    virtual void Unlock();                                             // 0x00538a90
 
-    unsigned char m_vertexSize;                                        // +0x10
+    // The first and the last one also open it for writing.
+    static StaticVB* Create(void** data, unsigned short* first, unsigned short numVertices, unsigned char vertexSize,
+                            unsigned long usage, int pool);            // 0x00538f60
+    static StaticVB* CreateFromStream(IO::Stream* stream, unsigned short numVertices, unsigned char vertexSize,
+                                      unsigned long usage, int pool);  // 0x00538c70
+    static StaticVB* CreateEmpty(unsigned numVertices, unsigned vertexSize);   // 0x00538cd0
+    static StaticVB* Load(IO::Stream* stream, unsigned short* first, unsigned short* numVertices, unsigned long usage, int pool);   // 0x00538e10
+    void Save(IO::Stream* stream, unsigned short first, unsigned short count);   // 0x00538ee0
+
+    // Fills one that CreateEmpty made.
+    void Load(IO::Stream* stream, unsigned long usage, int pool);      // 0x00538a50
+    // Opens the next part that is not used yet.
+    void* Append(unsigned short* first, unsigned short count, unsigned long flags);   // 0x00538d40
+    void* Lock(unsigned short first, unsigned short count, unsigned long flags);   // 0x00538da0
+
+    // One user less. The last one puts the buffer on the list of those that are deleted later. Returns how many users are left.
+    // INLINE: 00531f40 ?Release@StaticVB@DirectX@@QAEHXZ
+    int Release()
+    {
+        if (--m_userCount == 0)
+        {
+            DeleteLater(this);
+            return 0;
+        }
+        return m_userCount;
+    }
+
+    Buffer*        m_buffer;                                           // +0x04
+    int            m_userCount;                                        // +0x08
+    unsigned short m_numVertices;                                      // +0x0c
+    unsigned short m_numUsed;                                          // +0x0e
+    unsigned char  m_vertexSize;                                       // +0x10
+};
+
+// For a place that may be empty.
+__forceinline void Release(StaticVB* buffer)
+{
+    if (buffer && --buffer->m_userCount == 0)
+        DeleteLater(buffer);
+}
+
+// Corner points that are written anew all the time.
+class DynamicVB : public StaticVB
+{
+public:
+    DynamicVB(unsigned short numVertices, unsigned char vertexSize);   // 0x00538980
+    virtual ~DynamicVB();                                              // 0x005389b0
+    virtual void Unlock();                                             // 0x00538a10
+
+    // Starts again at the front when it is full.
+    void* Append(unsigned short* first, unsigned short count);         // 0x005389c0
+
+    bool m_isLost;                                                     // +0x14  nothing in it is needed any more; the name is a guess
 };
 
 // The numbers of corner points, three for each triangle.
-class StaticIB : public StaticBuffer
+class StaticIB : public DeferredDeleteable
 {
 public:
-    static StaticIB* Load(IO::Stream* stream, unsigned short* first, unsigned short* count, int unknown1, int unknown2);   // 0x005369d0
+    StaticIB(unsigned short numIndices, unsigned long usage, int pool);   // 0x00536690
+    StaticIB(IO::Stream* stream, unsigned short numIndices, unsigned long usage, int pool);   // 0x00536730
+    virtual ~StaticIB();                                               // 0x005367d0
+
+    // The first one also opens it for writing.
+    static StaticIB* Create(unsigned short** data, unsigned short* first, unsigned short numIndices, unsigned long usage, int pool);   // 0x005368e0
+    static StaticIB* Load(IO::Stream* stream, unsigned short* first, unsigned short* count, int usage, int pool);   // 0x005369d0
     void Save(IO::Stream* stream, unsigned short first, unsigned short count);   // 0x00536ae0
+
+    // Opens the next part that is not used yet.
+    unsigned short* Append(unsigned short* first, unsigned short count);   // 0x00536840
+    unsigned short* Lock(unsigned short first, unsigned short count);  // 0x005368a0
+    void Unlock();                                                     // 0x00536640
+
+    int Release()
+    {
+        if (--m_userCount == 0)
+        {
+            DeleteLater(this);
+            return 0;
+        }
+        return m_userCount;
+    }
+
+    Buffer*        m_buffer;                                           // +0x04
+    int            m_userCount;                                        // +0x08
+    unsigned short m_numIndices;                                       // +0x0c
+    unsigned long  m_usage;                                            // +0x10
+    unsigned short m_numUsed;                                          // +0x14
 };
 
-// The part of the picture that is drawn into. Direct3D wants it in this form.
-struct Viewport
-{
-    unsigned m_x, m_y;                                                 // +0x00
-    unsigned m_width, m_height;                                        // +0x08
-    float    m_minDepth, m_maxDepth;                                   // +0x10
-};
-
-// The graphics card. Only what the files here use; names are ours.
-class Device
+// The same for numbers that are written anew all the time. The exe does not give the name away.
+class DynamicIndexBuffer
 {
 public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03(); virtual void Vf04();
-    virtual void Vf05(); virtual void Vf06(); virtual void Vf07(); virtual void Vf08(); virtual void Vf09();
-    virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E();
-    virtual void Vf0F(); virtual void Vf10(); virtual void Vf11(); virtual void Vf12(); virtual void Vf13();
-    virtual void Vf14(); virtual void Vf15(); virtual void Vf16(); virtual void Vf17(); virtual void Vf18();
-    virtual void Vf19(); virtual void Vf1A(); virtual void Vf1B(); virtual void Vf1C(); virtual void Vf1D();
-    virtual void Vf1E(); virtual void Vf1F(); virtual void Vf20(); virtual void Vf21(); virtual void Vf22();
-    virtual void Vf23(); virtual void SetIndexBuffer(void* buffer, int firstVertex);          // +0x90
-    virtual void Vf25(); virtual void SetVertexBuffer(int slot, void* buffer, int vertexSize); 
-    // The first argument is the type of the shapes. The last one is their number for the first and the second function.
-    virtual void DrawVertices(int type, int firstVertex, int count);
-    virtual void DrawTriangles(int type, int firstVertex, int numVertices, int firstIndex, int count);
-    virtual void DrawFromMemory(int type, unsigned count, const void* vertices, int vertexSize);
-    // Gives out memory for corner points, which are drawn at the end.
-    virtual void BeginVertices(int type, int count, int vertexSize, void** memory); virtual void EndVertices();
-    virtual void Vf2C(int unknown1, int unknown2, int unknown3); virtual void Vf2D(int unknown1, int unknown2, int unknown3, int unknown4);
-    virtual void SetRenderState(int state, int value); virtual void Vf2F(); virtual void Vf30(); virtual void Vf31();
-    virtual void Vf32(); virtual void SetTexture(int place, void* texture); virtual void Vf34(); virtual void Vf35(); virtual void Vf36();
-    virtual void Vf37(); virtual void Vf38(); virtual void Vf39(); virtual void Vf3A(); virtual void Vf3B();
-    virtual void Vf3C(); virtual void Vf3D(); virtual void Vf3E(); virtual void Vf3F(); virtual void Vf40();
-    virtual void Vf41(); virtual void Vf42(); virtual void Vf43(); virtual void Vf44(); virtual void Vf45();
-    virtual void Vf46(); virtual void Vf47(); virtual void Vf48();
-    virtual void CreateVertexLayout(VertexFormat* format, VertexLayout** layout); virtual void Vf4A();
-    virtual void SetVertexLayout(VertexLayout* layout);                  // +0x12c, the name is a guess
-    virtual void Vf4C(); virtual void Vf4D(); virtual void Vf4E(); virtual void Vf4F(); virtual void Vf50();
-    virtual void Vf51(); virtual void Vf52(); virtual void Vf53(); virtual void Vf54();
-    virtual void GetViewport(Viewport* viewport);                        // +0x154
+    explicit DynamicIndexBuffer(unsigned short numIndices);            // 0x00536510
+    ~DynamicIndexBuffer();                                             // 0x00536560
+
+    // Starts again at the front when it is full.
+    unsigned short* Append(unsigned short count, unsigned short* first);   // 0x005365a0
+
+private:
+    Buffer*        m_buffer;                                           // +0x00
+    int            m_userCount;                                        // +0x04
+    unsigned short m_numIndices;                                       // +0x08
+    unsigned short m_numUsed;                                          // +0x0a
+    bool           m_isLost;                                           // +0x0c
 };
-extern Device* g_device;                                               // 0x0127967c
+extern int g_numIndexBuffers;                                          // 0x01279838
 }

@@ -5785,3 +5785,24 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   step back (007b6a20, 009f07d0).
 - `// STATUS: MATCH` belongs in the first line of a finished file: funcdocs.py lists the file as "in progress" and `constcheck.py --all` skips
   it without the line.
+
+## LESSONS FROM CONTRIBUTOR PR #2842 (2026-12-28; the big Havok solvers 00c11850, 00bfc200, 00c0c220)
+
+- **Test the parameter order of inline helpers**: `setMul3clobberW(vector, scalar)` instead of `(scalar, vector)` was the only edit of 43 that
+  put rows right in 00c0c220 without breaking any. It changes the numbers of the symbols and no code.
+- **Values instead of references** for small vectors taken out of a result (`r0`, `r1` in 00c11850), and a comparison used directly in the `&`
+  chain instead of a named local (00bfc200).
+- **Count wrong rows, not only the byte score, in functions below about 50%**: one form of 00c11850 with 175 fewer wrong rows scored 7 points
+  lower, because its other length moves everything behind it.
+- **After a nightsearch.py run, take each edit out again on its own.** Most of the edits of a good version do nothing.
+
+## LESSONS FROM CONTRIBUTOR PRs #2843 AND #2844 (2026-12-28; 004fb030 MATCH, 00a6ecb0)
+
+- **Only two products of a sum are in the wrong order (`a * b + c * d`, SSE2)**: put `(double)` around the whole of ONE product, and try both:
+  `(float)(ay * a0.x + (double)(ax * a0.y) + ...)`. That turned the last four rows of 004fb030 (6,267 bytes, long at 99.9%) without an extra
+  byte. The cast on both products, on the wrong one or on a single factor changes nothing; `double` locals and `+=` make it worse.
+- **A local that is used once is not always free** (00a6ecb0): writing the fraction straight into the product put four rows right in one branch,
+  did nothing in the second and broke the third. Test such an edit branch by branch.
+- **When the code is one instruction too long or too short, compare with a minimal diff before you believe a large gain.** Row against row, a
+  dropped instruction looked like 317 -> 28 wrong rows; it was really 24 -> 28 (006ae9b0). The same way 00b13700 jumps to 39.6% with a wrong
+  order of additions.

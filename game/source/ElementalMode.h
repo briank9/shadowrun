@@ -45,9 +45,15 @@ public:
     };
 
     Array<Choice> m_choices[kNumLevels];                               // +0x0c  for each quality of the picture, sorted by distance
+    // INLINE: 00576390 ?DrawsDepth@Mode@Elemental@@QBE_NXZ
+    bool DrawsDepth() const { return m_drawsDepth; }
+    // Whether the mode casts shadows with the present quality of the picture.
+    // INLINE: 005763a0 ?CastsShadowNow@Mode@Elemental@@QBE_NXZ
+    bool CastsShadowNow() const { return m_castsShadow && !g_shaderDetail && g_numShadowPictures; }
+
     int           m_number;                                            // +0x24  its number in the Style
-    bool          m_unknown28;                                         // +0x28
-    bool          m_unknown29;                                         // +0x29
+    bool          m_drawsDepth;                                        // +0x28  this name and the next are guesses
+    bool          m_castsShadow;                                       // +0x29
 };
 }
 // INSTANTIATE: template class Array<Elemental::Mode::Choice>;

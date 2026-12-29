@@ -3,6 +3,9 @@
 
 #include "GameMemory.h"
 
+// Has a form of its own for Vec2, which it copies number by number.
+template<class T> inline void CopyEntry(T& to, const T& from) { to = from; }
+
 template <class T>
 class Array
 {
@@ -19,6 +22,8 @@ public:
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     T* GetData() { return m_data; }
     __forceinline int GetSize() const { return m_size; }
+    // cl reads the number later than with GetSize: after a call that stands in front of it.
+    const int& GetSizeReference() const { return m_size; }
     int GetNumBytes() const { return m_size * sizeof(T); }
 
     // Keeps the entries that fit.
@@ -77,6 +82,34 @@ public:
         m_size = size;
     }
 
+    // The same with CopyEntry, for lists of Vec2.
+    __forceinline void ResizeByCopy(int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            T* data = new (g_gameHeapReference) T[size];
+            if (m_data)
+            {
+                int i = size < m_size ? size : m_size;
+                while (i)
+                {
+                    --i;
+                    CopyEntry(data[i], m_data[i]);
+                }
+                delete[] m_data;
+            }
+            m_data = data;
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+        m_size = size;
+    }
+
     // Does not keep anything.
     __forceinline void SetSize(int size)
     {
@@ -116,6 +149,24 @@ public:
             delete[] m_data;
             m_size = 0;
             m_data = 0;
+        }
+    }
+    // The same. The exe has it in two forms; this one, with the size of the other as a reference, fits sr::PlayerProfiles.
+    __forceinline void CopyFromByReference(const Array& other)
+    {
+        if (this != &other)
+        {
+            const int& size = other.m_size;
+            if (size > 0)
+            {
+                Assign(other.m_data, size);
+            }
+            else if (m_data)
+            {
+                delete[] m_data;
+                m_size = 0;
+                m_data = 0;
+            }
         }
     }
     __forceinline Array& operator=(const Array& other)

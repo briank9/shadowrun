@@ -32,12 +32,12 @@ void AI::UnregisterClass()
     s_class = 0;
 }
 
-// Enters the AI in the world. It sleeps until something wakes it up.
-// FUNCTION: 005c6440 ?RegisterWithWorld@AI@gaia@@UAEXXZ
-void AI::RegisterWithWorld()
+// Puts the AI to sleep, then on the list of those that the world releases.
+// FUNCTION: 005c6440 ?ReleaseLater@AI@gaia@@UAEXXZ
+void AI::ReleaseLater()
 {
     Sleep();
-    AIInterface::RegisterWithWorld();
+    AIInterface::ReleaseLater();
 }
 
 // FUNCTION: 005c6470 ?Vf43@AI@gaia@@UAE_NXZ
@@ -56,9 +56,11 @@ bool AI::IsForced(int mode)
     return false;
 }
 
+// Ends the start of the AI, one step after EnterStartStates: from the next step on it thinks as usual.
 // FUNCTION: 005c64b0 ?FinishStart@AI@gaia@@UAEXXZ
 void AI::FinishStart() { m_isStartRunning = false; }
 
+// Shuts down the upper and the lower state that are active now; the states themselves stay in the list.
 // FUNCTION: 005c64c0 ?ResetStates@AI@gaia@@UAEXXZ
 void AI::ResetStates()
 {
@@ -68,9 +70,11 @@ void AI::ResetStates()
         m_upper->Shutdown();
 }
 
+// Blocks the AI. Every call needs its own Unblock.
 // FUNCTION: 005c6500 ?Block@AI@gaia@@QAEXXZ
 void AI::Block() { m_blockCount++; }
 
+// Takes back one call of Block; the count never goes below zero.
 // FUNCTION: 005c6510 ?Unblock@AI@gaia@@QAEXXZ
 void AI::Unblock()
 {
@@ -244,9 +248,11 @@ void AI::SetSquad(Squad* squad)
     m_squad = squad;
 }
 
+// Takes another AI out of the list of members, for example a character out of its squad.
 // FUNCTION: 005c7aa0 ?RemoveMember@AI@gaia@@UAEXPAV12@@Z
 void AI::RemoveMember(AI* member) { m_members -= member; }
 
+// Finds one of the states of this AI by its own name and returns its class, 0 when there is none or the name is empty.
 // FUNCTION: 005c7ab0 ?FindStateClass@AI@gaia@@QAEPBVClassData@@ABVSharedWString@@@Z
 const ClassData* AI::FindStateClass(const SharedWString& name)
 {
@@ -460,6 +466,7 @@ void AI::PrepareStates()
         m_upper->PrepareStep();
 }
 
+// Lets all states update what they know, also those that are not active. Runs in each step in which the AI thinks.
 // FUNCTION: 005c88c0 ?UpdateStateKnowledge@AI@gaia@@UAEXXZ
 void AI::UpdateStateKnowledge()
 {
@@ -785,6 +792,7 @@ bool AI::Contains(AI* member, bool isDeep)
     return m_members.Contains(member);
 }
 
+// Takes a state out of the list and clears its owner. The state is not deleted.
 // FUNCTION: 005c9b70 ?RemoveState@AI@gaia@@UAEXPAVState@2@@Z
 void AI::RemoveState(State* state)
 {
@@ -837,6 +845,7 @@ void AI::WakeUp()
     }
 }
 
+// Puts the AI and all its members to sleep. A sleeping AI does not think.
 // FUNCTION: 005c9d10 ?Sleep@AI@gaia@@UAEXXZ
 void AI::Sleep()
 {
@@ -849,6 +858,7 @@ void AI::Sleep()
     }
 }
 
+// Counts the living characters among all members, also those of the groups below this one.
 // FUNCTION: 005c9d80 ?CountAlive@AI@gaia@@UAEHXZ
 int AI::CountAlive()
 {
@@ -1003,6 +1013,7 @@ float AI::GetMoodShare(int mood)
     return sum / count;
 }
 
+// Adds another AI to the members, unless it is one already.
 // FUNCTION: 005caea0 ?AddMember@AI@gaia@@UAEXPAV12@@Z
 void AI::AddMember(AI* member)
 {
@@ -1169,6 +1180,7 @@ void AI::ChooseStates()
     }
 }
 
+// Adds a state at the end of the list and makes this AI its owner.
 // FUNCTION: 005cb870 ?AddState@AI@gaia@@UAEXPAVState@2@@Z
 void AI::AddState(State* state)
 {

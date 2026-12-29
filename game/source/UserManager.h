@@ -24,6 +24,7 @@ public:
     void Update();                                                 // 0x00630c70
 
     void ShowGuide(int unknown1, int unknown2);
+    // Calls the function that waits for the first user who is online. Only the first call does something.
     // INLINE: 0062fea0 ?CallFirstOnline@UserManager@Netlib@@QAEXXZ
     void CallFirstOnline()
     {
@@ -34,6 +35,8 @@ public:
         }
     }
 
+    // INLINE: 0073b8b0 ?IsUnknownUser@UserManager@Netlib@@QBE_NABVUserIdentifier@2@@Z
+    bool IsUnknownUser(const UserIdentifier& user) const { return FindSignedInUser(user).IsNobody(); }
     LocalUserIndex FindSignedInUser(const UserIdentifier& user) const;// 0x0062ffe0
     LocalUserIndex FindOnlineUser(const UserIdentifier& user) const;// 0x006300b0
     bool IsSignedIn(const LocalUserIndex& index) const;
@@ -77,6 +80,7 @@ public:
     static UserManager* s_instance;                                    // 0x01279fd8
 
     bool             m_isSignInChanged;                                // +0x000
+    // Whether the user is allowed to play over LIVE.
     // INLINE: 0062ff30 ?CanPlayOnline@UserManager@Netlib@@QBE_NABULocalUserIndex@2@@Z
     bool CanPlayOnline(const LocalUserIndex& index) const { return m_canPlayOnline[index.GetValue()]; }
     bool             m_canPlayOnline[kNumUsers];                       // +0x001

@@ -58,6 +58,7 @@ WrapperMessage::WrapperMessage(unsigned char type, const Netlib::DyconetConnecti
     m_type = type;
 }
 
+// Brings the message of the game to the network manager.
 // FUNCTION: 0067f9c0 ?Handle@WrapperMessage@PCNetwork@@UAEXXZ
 void WrapperMessage::Handle() { static_cast<PCNetworkManager*>(g_network)->Receive(this); }
 }

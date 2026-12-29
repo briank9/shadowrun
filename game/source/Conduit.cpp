@@ -238,6 +238,8 @@ Conduit::Conduit()
     m_isBad = false;
 }
 
+// Prepares the connection to a machine and opens its three pipes: messages, game data and voice; the last two may be missing.
+// It is still closed after this, Start begins to connect. The name of the machine is noted for the log.
 // FUNCTION: 0066c730 ?Open@Conduit@Netlib@@QAEXPAVDyconetClient@2@ABVString@2@ABVNetworkTrunkPortAddress@2@ABVTrunkPortAddress@2@PAVGameDataPipe@2@PAVVoiceDataPipe@2@@Z
 void Conduit::Open(DyconetClient* client, const String& name, const NetworkTrunkPortAddress& address, const TrunkPortAddress& trunkAddress,
     GameDataPipe* gameData, VoiceDataPipe* voiceData)
@@ -278,6 +280,7 @@ bool Conduit::IsActive()
     return isActive;
 }
 
+// A sent packet has arrived: counts its bits and tells the message pipe and the game data pipe.
 // FUNCTION: 0066c9a0 ?OnPacketArrived@Conduit@Netlib@@AAEXABV?$bintOf@_K_K$0CA@@2@@Z
 void Conduit::OnPacketArrived(const PacketNumber& packetNumber)
 {
@@ -474,6 +477,7 @@ void Conduit::SetState(State state)
     }
 }
 
+// Begins to connect. Counts how often that has happened.
 // FUNCTION: 0066dbf0 ?Start@Conduit@Netlib@@QAEXXZ
 void Conduit::Start()
 {

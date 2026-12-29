@@ -1,4 +1,5 @@
 // OLD VERSION, kept for reference, do not work on it: matched/009b5bf0_Wwise_Callbacks_DispatchPendingByType.cpp matches 100%.
+// DOES: [Audio] Tells all buses that this one lowers what to do now, by its state: start, pause or stop lowering.
 // FUNCTION: 009b5bf0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

@@ -36,6 +36,7 @@ int NextEffectRandom()
     return value;
 }
 
+// Frees the table of random numbers.
 // FUNCTION: 006e6150 ?Shutdown@EffectRandom@@SAXXZ
 void EffectRandom::Shutdown()
 {

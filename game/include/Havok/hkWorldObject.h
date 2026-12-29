@@ -109,6 +109,24 @@ public:
     // INLINE: 0061c8a0 ?GetTransform@hkMotion@@QBEABVhkTransform@@XZ
     const hkTransform& GetTransform() const { return m_transform; }
     float GetMass() const;                                             // 0x00aa3900  0 for one that cannot be moved
+    // How fast the place moves with the body.
+    // The copy in the exe (0x008c9480) comes from a file of Havok, where the sum has another order.
+    void GetPointVelocity(const hkVector4& point, hkVector4& velocity) const
+    {
+        hkVector4 arm;
+        arm.x = point.x - m_centerOfMass.x;
+        arm.y = point.y - m_centerOfMass.y;
+        arm.z = point.z - m_centerOfMass.z;
+        float x = m_angularVelocity.y * arm.z - m_angularVelocity.z * arm.y;
+        float y = m_angularVelocity.z * arm.x - m_angularVelocity.x * arm.z;
+        float z = m_angularVelocity.x * arm.y - m_angularVelocity.y * arm.x;
+        velocity.x = x;
+        velocity.y = y;
+        velocity.z = z;
+        velocity.w = 0.0f;
+        for (int i = 0; i < 4; ++i)
+            velocity(i) = m_linearVelocity(i) + velocity(i);
+    }
     // Where the body is at a time between the last two steps.
     void ApproximateTransformAt(float time, hkTransform& out);         // 0x00aa3940
 
@@ -136,7 +154,9 @@ public:
 private:
     signed char m_type;                                                // +0x08  see hkRigidBodyCinfo::MotionType
     hkTransform m_transform;                                           // +0x10
-    char      m_unknown50[0x40];                                       // +0x50
+    char      m_unknown50[0x10];                                       // +0x50
+    hkVector4 m_centerOfMass;                                          // +0x60  in the world
+    char      m_unknown70[0x20];                                       // +0x70
     hkVector4 m_centerOfMassLocal;                                     // +0x90
     char      m_unknownA0[0x40];                                       // +0xa0
     hkVector4 m_linearVelocity;                                        // +0xe0

@@ -193,9 +193,9 @@ void Action_HUD::SetPanelVisible(bool isVisible)
     }
 }
 
-// Lets the panel on the HUD of the chosen players move to another place and take another color.
-// FUNCTION: 00827b60 ?MovePanel@Action_HUD@sr@@AAEXXZ
-void Action_HUD::MovePanel()
+// Lets the picture of a panel on the HUD of the chosen players flash in a color.
+// FUNCTION: 00827b60 ?FlashPanel@Action_HUD@sr@@AAEXXZ
+void Action_HUD::FlashPanel()
 {
     ObjectList<gaia::AI> characters;
     CollectCharacters(characters);
@@ -211,11 +211,11 @@ void Action_HUD::MovePanel()
                 HUDWindow* window = player->GetWindow().LookUp();
                 if (window)
                 {
-                    HUDPanel* panel = window->FindPanel(m_panel);
-                    panel->SetTargetPlace(m_unknown68, m_unknown6C, m_unknown70);
-                    panel->SetUnknown84(m_lastPicture);
-                    panel->SetTargetColor(m_color);
-                    panel->StartMove();
+                    HUDElement* panel = window->FindPanel(m_panel);
+                    panel->SetFlashTimes(m_unknown68, m_unknown6C, m_unknown70);
+                    panel->SetNumFlashes(m_lastPicture);
+                    panel->SetFlashColor(m_color);
+                    panel->StartFlashing();
                 }
             }
         }
@@ -223,7 +223,7 @@ void Action_HUD::MovePanel()
 }
 
 // Mission script action for the HUD: shows or hides it, a panel of it or the pictures, shows a text, adds or removes a marker in
-// the world or moves a panel.
+// the world or lets a panel flash.
 // ORIGINAL BUG: the actions for the pictures do not check whether there is a HUD; without one the game reads from an address near
 // 0 and crashes.
 // FUNCTION: 00827d70 ?FinishStep@Action_HUD@sr@@UAEXXZ
@@ -232,10 +232,10 @@ void Action_HUD::FinishStep()
     Action::FinishStep();
     if (m_isDone)
         return;
-    HUDSlideShow* slideShow = 0;
+    HUDCinema* slideShow = 0;
     HUDElement* element = g_hudRenderer->GetFirstWindow()->GetSlideShow().Get();
     if (element)
-        slideShow = (HUDSlideShow*)element;
+        slideShow = (HUDCinema*)element;
     switch (m_kind)
     {
     case kShowHud:
@@ -279,8 +279,8 @@ void Action_HUD::FinishStep()
     case kHidePanel:
         SetPanelVisible(false);
         break;
-    case kMovePanel:
-        MovePanel();
+    case kFlashPanel:
+        FlashPanel();
         break;
     }
     m_isDone = true;

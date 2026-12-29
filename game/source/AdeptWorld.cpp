@@ -391,6 +391,7 @@ void World::Vf3D(AIInterface* object)
         m_aiObjects.m_objects += object;
 }
 
+// Puts an AI object on the list of those to be released, unless it is on it already.
 // FUNCTION: 004f3550 ?ReleaseLater@World@Adept@@QAEXPAVAIInterface@2@@Z
 void World::ReleaseLater(AIInterface* object)
 {
@@ -485,7 +486,7 @@ void World::PrepareForLoadState()
         while (AIInterface* object = i.Get())
         {
             ++i;
-            object->RegisterWithWorld();
+            object->ReleaseLater();
         }
     }
     ReleaseAIObjects();
@@ -530,11 +531,15 @@ World::World(ClassData* classData) : Entity(classData)
 
 // INLINE: 004f14e0 ?Get@?$NodeReference@VComponentModel@Adept@@@@QBEPAVComponentModel@Adept@@XZ
 // INLINE: 004f1690 ??1AIObjects@World@Adept@@QAE@XZ
+// Whether an object is in the list. References to objects that no longer exist are dropped on the way.
 // INLINE: 004f2c50 ?Contains@?$TidyObjectList@VAIInterface@Adept@@@@QAE_NPBVAIInterface@Adept@@@Z
+// Takes an object out of the list.
 // INLINE: 004f2d00 ?Remove@?$TidyObjectList@VAIInterface@Adept@@@@QAEXPBVAIInterface@Adept@@@Z
+// Goes on to the next object of the list that still exists.
 // INLINE: 004f2dd0 ?Next@Iterator@?$TidyObjectList@VAIInterface@Adept@@@@QAEAAV12@XZ
 // INLINE: 004f2f40 ??Z?$TidyObjectList@VAIInterface@Adept@@@@QAEAAV0@PBVAIInterface@Adept@@@Z
 // INLINE: 004f2f60 ??EIterator@?$TidyObjectList@VAIInterface@Adept@@@@QAEAAV01@XZ
+// Lets go of all objects and empties the list.
 // INLINE: 004f2f80 ?ReleaseAll@?$TidyObjectList@VAIInterface@Adept@@@@QAEXXZ
 // INLINE: 004f30d0 ??Y?$TidyObjectList@VAIInterface@Adept@@@@QAEAAV0@PBVAIInterface@Adept@@@Z
 // INLINE: 004f3140 ??Y?$ObjectList@VAI@gaia@@@@QAEAAV0@PBVAI@gaia@@@Z

@@ -56,9 +56,11 @@ void Singleton::RegisterClass()
 // FUNCTION: 006dc450 ?InitAmount@Singleton@PixelStorm@@UAEXPAVComponent@2@@Z
 void Singleton::InitAmount(Component* component) { component->SetAmount(1.0f); }
 
+// Starts with exactly one particle.
 // FUNCTION: 006dc470 ?AddStartAmount@Singleton@PixelStorm@@UAEXPBMPAVComponent@2@PBUComponentStep@2@@Z
 void Singleton::AddStartAmount(const float* values, Component* component, const ComponentStep* step) { component->SetAmount(1.0f); }
 
+// Sets the amount back to 0.
 // FUNCTION: 006dc490 ?ClearAmount@Singleton@PixelStorm@@UAEXPAVComponent@2@@Z
 void Singleton::ClearAmount(Component* component) { component->SetAmount(0.0f); }
 

@@ -73,6 +73,16 @@ void UserManager::ShowGuide(int, int)
     }
 }
 
+// Copies at most 31 characters and sets the rest to 0.
+// FUNCTION: 0062ff00 ??4UserName@Netlib@@QAEAAU01@PB_W@Z
+UserName& UserName::operator=(const wchar_t* text)
+{
+    memset(m_text, 0, sizeof(m_text));
+    wcsncpy_s(m_text, text, kSize - 1);
+    m_text[kSize - 1] = 0;
+    return *this;
+}
+
 // Stops watching for players who sign in or out.
 // FUNCTION: 0062ff40 ?Stop@UserManager@Netlib@@QAEXXZ
 void UserManager::Stop()
@@ -215,6 +225,7 @@ void UserManager::AwardPicture(const LocalUserIndex& index, bool other)
     }
 }
 
+// Signs a user out. When they were the selected user, nobody is after this.
 // FUNCTION: 00630570 ?SignOut@UserManager@Netlib@@QAEXABULocalUserIndex@2@@Z
 void UserManager::SignOut(const LocalUserIndex& index)
 {

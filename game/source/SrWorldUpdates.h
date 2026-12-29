@@ -6,6 +6,7 @@
 #include "GameMemory.h"
 #include "HeapAllocator.h"
 #include "ObjectHandle.h"
+#include "WeaponUse.h"
 #include <list>
 
 extern void* g_shadowrunHeap;                                          // 0x01942e4c
@@ -29,11 +30,7 @@ struct LockedUpdates
 };
 void DeleteUpdates(LockedUpdates* updates);                            // 0x0093ad00
 
-// A shot or a strike of a weapon that another machine has reported.
-struct WeaponUse
-{
-    int m_unknown00[0xe];                                              // +0x00
-};
+// Reports a shot or a strike of a weapon that another machine has made.
 class WeaponUseMessage
 {
 public:

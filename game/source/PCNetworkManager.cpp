@@ -73,6 +73,7 @@ void PCNetworkManager::OnStopped()
     m_unknown102 = false;
 }
 
+// Starts a game without other machines.
 // FUNCTION: 00679a50 ?StartSingle@PCNetworkManager@PCNetwork@@UAEXXZ
 void PCNetworkManager::StartSingle()
 {
@@ -96,12 +97,16 @@ void PCNetworkManager::ClearSearch()
     m_foundGames.Stop();
 }
 
+// One user less looks for matches in the local network.
 // FUNCTION: 00679ce0 ?StopSearch@PCNetworkManager@PCNetwork@@QAEXXZ
 void PCNetworkManager::StopSearch()
 {
     GAME_LOG(1, "network", ("stoping session enumeration"));
     m_foundGames.RemoveUser();
 }
+
+// FUNCTION: 00679e10 ?GetVersionChecksum@PCNetworkManager@PCNetwork@@QBEGXZ
+unsigned short PCNetworkManager::GetVersionChecksum() const { const unsigned short& checksum = m_version.GetChecksum(); return checksum; }
 
 // Hands a message over to the one who takes its kind, when that kind is taken at this time.
 // FUNCTION: 00679e40 ?NotifyApp@PCNetworkManager@PCNetwork@@UAEXHEPAXPAVBitstream@Netlib@@H@Z
@@ -134,6 +139,7 @@ void PCNetworkManager::FlushBeforeExit()
     }
 }
 
+// Runs once in each frame: receives and sends packets, and drops old wishes to join and matches that are gone.
 // FUNCTION: 00679fe0 ?Update@PCNetworkManager@PCNetwork@@UAE_NXZ
 bool PCNetworkManager::Update()
 {
@@ -185,6 +191,7 @@ void NameMessage(int type, const char* name)
     Adept::NetworkCounters::Get()->SetName(Adept::NetworkCounters::kFirstMessageType + type, text);
 }
 
+// This machine becomes the authority of the match.
 // FUNCTION: 0067bb30 ?Host@PCNetworkManager@PCNetwork@@QAEHABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@PAVDataPipeFactory@4@H_NVKeyPair@4@@Z
 int PCNetworkManager::Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
     Netlib::DataPipeFactory* dataPipes, int unknown, bool unknown1150, Netlib::KeyPair keys)

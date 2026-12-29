@@ -55,9 +55,11 @@ HavokError::HavokError()
 // FUNCTION: 0061a720 ?IsEnabled@HavokError@@UAE?AVhkBool@@H@Z
 hkBool HavokError::IsEnabled(int id) { return m_disabledIds.GetWithDefault(id, 0) == 0; }
 
+// Lets all messages through again that were switched off by their number.
 // FUNCTION: 0061a740 ?EnableAll@HavokError@@UAEXXZ
 void HavokError::EnableAll() { m_disabledIds.Clear(); }
 
+// Notes the number of the section that Havok begins; the name is not kept.
 // FUNCTION: 0061a750 ?BeginSection@HavokError@@UAEXHPBD@Z
 void HavokError::BeginSection(int id, const char*) { m_sections.PushBack(id); }
 

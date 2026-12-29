@@ -55,16 +55,16 @@ void AmmoModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     {
         if (key.IsFromVersion(6))
         {
-            IO::Read(IO::Read(stream, m_unknown58), m_maxReserve);
+            IO::Read(IO::Read(stream, m_startRounds), m_maxReserve);
             IO::Read(IO::Read(stream, m_clipSize), m_roundsPerReload);
         }
         else
         {
-            unsigned unknown58, maxReserve, clipSize, roundsPerReload;
-            IO::Read(IO::Read(stream, unknown58), maxReserve);
+            unsigned startRounds, maxReserve, clipSize, roundsPerReload;
+            IO::Read(IO::Read(stream, startRounds), maxReserve);
             IO::Read(IO::Read(stream, clipSize), roundsPerReload);
             unsigned id = m_id.m_low;
-            m_unknown58.Set(unknown58, id);
+            m_startRounds.Set(startRounds, id);
             m_maxReserve.Set(maxReserve, id);
             m_clipSize.Set(clipSize, id);
             m_roundsPerReload.Set(roundsPerReload, id);
@@ -75,9 +75,9 @@ void AmmoModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             IO::Read(stream, unused);
         }
         if (key.IsFromVersion(4))
-            IO::Read(stream, m_unknown68);
+            IO::Read(stream, m_fullRounds);
         else
-            m_unknown68 = 0;
+            m_fullRounds = 0;
     }
 }
 
@@ -87,9 +87,9 @@ void AmmoModel::Save(IO::Stream* stream, ErrorList* errors)
     ComponentModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(IO::Write(stream, m_unknown58), m_maxReserve);
+        IO::Write(IO::Write(stream, m_startRounds), m_maxReserve);
         IO::Write(IO::Write(stream, m_clipSize), m_roundsPerReload);
-        IO::Write(stream, m_unknown68);
+        IO::Write(stream, m_fullRounds);
     }
 }
 }

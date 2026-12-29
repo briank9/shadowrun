@@ -19,6 +19,12 @@ public:
     // Posts the event with this name after "Play_". 0 without a name.
     WSoundInstance* Play(const wchar_t* name, int unknown);            // 0x004e1d30
     void Update();                                                     // 0x004e3480
+    // How loud the kinds of sounds are, from 0 to 10.
+    void SetMusicVolume(float volume);                                 // 0x004da1c0
+    void SetEffectsVolume(float volume);                               // 0x004da1e0
+    void SetAnnouncerVolume(float volume);                             // 0x004da200
+    void SetSituationVolume(float volume);                             // 0x004da220
+    void SetCombatVolume(float volume);                                // 0x004da240
     void PauseAll();                                                   // 0x004e1ef0
     void ResumeAll();                                                  // 0x004e1f60
     // Every object that has sounds of its own. The names are guesses.

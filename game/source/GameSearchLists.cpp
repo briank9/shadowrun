@@ -22,18 +22,25 @@ template List<CMessageBasedQosProber*>::Iterator List<CMessageBasedQosProber*>::
 // Adds a copy of a 64-byte value to the end of a linked list.
 // FUNCTION: 00654f70 ?PushBack@?$List@UFriendName@Netlib@@@Netlib@@QAEXABUFriendName@2@@Z
 template void List<FriendName>::PushBack(const FriendName&);
+// Empties the list of friends.
 // FUNCTION: 00654fd0 ?Clear@?$List@UFriendName@Netlib@@@Netlib@@QAEXXZ
 template void List<FriendName>::Clear();
+// Adds a match at the end of the list.
 // FUNCTION: 00655020 ?PushBack@?$List@PAVLiveAdvertisedGame@Netlib@@@Netlib@@QAEXABQAVLiveAdvertisedGame@2@@Z
 template void List<LiveAdvertisedGame*>::PushBack(LiveAdvertisedGame* const&);
+// Empties the list. The matches themselves are not deleted.
 // FUNCTION: 00655080 ?Clear@?$List@PAVLiveAdvertisedGame@Netlib@@@Netlib@@QAEXXZ
 template void List<LiveAdvertisedGame*>::Clear();
+// Adds a test at the end of the list.
 // FUNCTION: 006550d0 ?PushBack@?$List@PAVQosLookup@Netlib@@@Netlib@@QAEXABQAVQosLookup@2@@Z
 template void List<QosLookup*>::PushBack(QosLookup* const&);
+// Empties the list. The tests themselves are not deleted.
 // FUNCTION: 00655130 ?Clear@?$List@PAVQosLookup@Netlib@@@Netlib@@QAEXXZ
 template void List<QosLookup*>::Clear();
+// Adds a test at the end of the list.
 // FUNCTION: 00655180 ?PushBack@?$List@PAVCMessageBasedQosProber@Netlib@@@Netlib@@QAEXABQAVCMessageBasedQosProber@2@@Z
 template void List<CMessageBasedQosProber*>::PushBack(CMessageBasedQosProber* const&);
+// Empties the list. The tests themselves are not deleted.
 // FUNCTION: 006551e0 ?Clear@?$List@PAVCMessageBasedQosProber@Netlib@@@Netlib@@QAEXXZ
 template void List<CMessageBasedQosProber*>::Clear();
 // Searches a linked list for a 4-byte value and gives out an iterator to the entry, or to the end when it is not found.

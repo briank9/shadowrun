@@ -75,6 +75,7 @@ void AtomList::AddStatistics(DrawStatistics* statistics)
         m_atoms[i].Get()->AddStatistics(statistics);
 }
 
+// Draws all shapes of the list, one after the other.
 // FUNCTION: 00572350 ?Draw@AtomList@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
 void AtomList::Draw(Snapshot* snapshot, ParameterScope* scope)
 {

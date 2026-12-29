@@ -52,6 +52,7 @@ void MirroredSession::FinishCreate(bool wait)
     m_createTask.Reset();
 }
 
+// Deletes the session at LIVE and forgets its players. Waits first if it is still being created.
 // FUNCTION: 00686920 ?Close@MirroredSession@@QAEXXZ
 void MirroredSession::Close()
 {

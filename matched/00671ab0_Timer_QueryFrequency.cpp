@@ -1,4 +1,5 @@
 // STATUS: 59.1% x87 control-word instructions represented by external precision helpers
+// DOES: [Time] Asks Windows for the speed of the precise clock and keeps it, together with its inverse, for the timers.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64*);
 extern unsigned g_savedControl;

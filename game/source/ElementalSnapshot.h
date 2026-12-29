@@ -12,6 +12,10 @@
 
 namespace DirectX { class Effect; }
 
+// Settings of the graphics.
+extern int g_shaderDetail;                                             // 0x0110128c  0 is the best one, see Rasterizer::CompileEffect
+extern int g_numShadowPictures;                                        // 0x01101278
+
 namespace Elemental
 {
 class Atom;
@@ -32,7 +36,7 @@ inline void TransformPoint(Vec3& out, const Vec4& point, const Matrix4x3& matrix
     out.z = matrix[1][2] * point.y + matrix[0][2] * point.x + matrix[2][2] * point.z + matrix[3][2];
 }
 
-const Matrix4x3& GetIdentityMatrix();                                  // 0x005451f0
+const Matrix4x3& GetIdentityMatrix() throw();                          // 0x005451f0
 
 // One value that a shader gets.
 class Parameter
@@ -74,8 +78,9 @@ public:
     bool AddPlace(Snapshot* snapshot, const Matrix4x3& place, int unknown);   // 0x005530a0
     // The value may stand in an outer group. 0: there is none.
     Parameter* Find(Snapshot* snapshot, int number);                   // 0x00553f30
-    void AddFloat(Snapshot* snapshot, int number, float value);        // 0x00552a50
-    // These three return 0 when there is no room.
+    // These five return 0 when there is no room.
+    Parameter* AddFloat(Snapshot* snapshot, int number, float value);  // 0x00552a50
+    Parameter* AddInt(Snapshot* snapshot, int number, int value);      // 0x00552ab0
     Parameter* AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
     Parameter* AddColor(Snapshot* snapshot, int number, const Vec4& value);   // 0x00552560
     Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
@@ -93,18 +98,22 @@ public:
     // The name is a guess.
     bool IsLit(const Bounds* bounds);                                  // 0x005518f0
 
+    // The one that this one adds to.
+    ParameterScope* GetOuter() const { return m_outer; }
+
 private:
-    int   m_unknown00[4];                                              // +0x00
+    int   m_unknown00;                                                 // +0x00
+    ParameterScope* m_outer;                                           // +0x04
+    int   m_unknown08[2];                                              // +0x08
     int   m_worldPlace;                                                // +0x10  where these two stand, 0: nowhere
     int   m_view;                                                      // +0x14
-    int   m_unknown18[2];                                              // +0x18
+    int   m_unknown18;                                                 // +0x18
+public:
+    int   m_kind;                                                      // +0x1c  chooses the shaders, 20 for smoke; a guess
+private:
     void* m_lights;                                                    // +0x20  a guess. -1: all of them
     int   m_unknown24[5];                                              // +0x24
 };
-
-// Two settings of the graphics that are not understood.
-extern int g_setting0110128c;
-extern int g_setting01101278;
 
 // One step of drawing: a shape with everything that it needs.
 class DrawCommand : public ParameterScope
@@ -162,7 +171,9 @@ public:
 
     void DrawIfVisible(Element* element, ParameterScope* scope);       // 0x00555780
     ParameterScope* NewCameraScope(Camera* camera);                    // 0x0055c9b0  0 when there is no room
+    // For all that is drawn from now on, unless the place is locked.
     void ClearTextures();                                              // 0x0055cc50
+    void SetTexture(BaseTexture* texture, int number);                 // 0x0055cbf0  only while nothing else holds this place
     ParameterScope* NewScope(ParameterScope* outer);                   // 0x005583f0
     // 0 when there is no room.
     DrawCommand* NewDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Shader* shader);   // 0x0055c7c0

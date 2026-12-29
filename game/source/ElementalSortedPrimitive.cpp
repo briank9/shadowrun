@@ -23,6 +23,7 @@ Stream* WriteArray(Stream* stream, Array<char>& array)
     return stream;
 }
 
+// Reads the number of bytes and then the bytes themselves.
 // FUNCTION: 00573350 ?ReadArray@IO@@YAPAVStream@1@PAV21@AAV?$Array@D@@@Z
 Stream* ReadArray(Stream* stream, Array<char>& array)
 {
@@ -55,7 +56,7 @@ void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int buc
     Style* style = command->m_shaderBall->m_style.Get();
     bool isNew;
     const ShaderPass* pass = StartPass(command, bucket, &isNew);
-    DirectX::g_device->SetVertexLayout(style->m_vertexDeclaration.Get()->m_layout);
+    DirectX::g_rasterizer->SetVertexLayout(style->m_vertexDeclaration.Get()->m_layout);
     void* memory;
     StartTriangles(snapshot, isNew, command, pass, bucket, m_type, m_numVertices, &memory, m_vertexSize);
     if (memory)

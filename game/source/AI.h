@@ -58,7 +58,7 @@ public:
     virtual bool Update();
     virtual void FinishStep();
     virtual void Vf34();
-    virtual void RegisterWithWorld();
+    virtual void ReleaseLater();
     virtual void Vf36();                                               // the AI has died
     // INLINE: 0059c3a0 ?Vf38@AI@gaia@@UAE_NXZ
     virtual bool Vf38() { return false; }
@@ -157,6 +157,7 @@ public:
     virtual void ResetStates();
     // INLINE: 0059c690 ?GetTransform@AI@gaia@@UAEABUMatrix4x3@@XZ
     virtual const Matrix4x3& GetTransform() { return GetNoPlace(); }
+    // A plain AI has no place of its own and returns the common empty one; MoverAI returns a real place.
     // INLINE: 0059c6a0 ?Vf74@AI@gaia@@UAEABUMatrix4x3@@XZ
     virtual const Matrix4x3& Vf74() { return GetNoPlace(); }
     // INLINE: 0059c600 ?Vf75@AI@gaia@@UAEABUVec3@@XZ
@@ -205,6 +206,7 @@ public:
     // Where a script has told the AI to go, and an object that goes with it.
     const Matrix4x3& GetScriptPlace(Matrix4x3& out);
     void SetScriptPlace(const ScriptValue* target, const AI* object);
+    // Ends what a script has forced on the AI: the place to go to and the lower and upper state.
     // INLINE: 008249a0 ?EndScriptOrders@AI@gaia@@QAEXXZ
     void EndScriptOrders()
     {
@@ -320,8 +322,11 @@ typedef std::vector<State*, HeapAllocator<State*> > StateList;
 // INLINE: 005c6870 ?_Xlen@?$vector@PAVState@gaia@@V?$GaiaAllocator@PAVState@gaia@@@@@std@@KAXXZ
 // INLINE: 005c74b0 ??$fill@PAPAVState@gaia@@PAV12@@std@@YAXPAPAVState@gaia@@0ABQAV12@@Z
 // INLINE: 005c74d0 ??$fill@PANN@std@@YAXPAN0ABN@Z
+// Gets memory for a number of doubles.
 // INLINE: 005c81d0 ?allocate@?$HeapAllocator@N@@QAEPANI@Z
+// Gets memory for a list of states from the heap of the game; used when such a list grows.
 // INLINE: 005c8280 ?allocate@?$HeapAllocator@PAVState@gaia@@@@QAEPAPAVState@gaia@@I@Z
+// The same for the lists of states that use the allocator of the AI.
 // INLINE: 005c82d0 ?allocate@?$GaiaAllocator@PAVState@gaia@@@@QAEPAPAVState@gaia@@I@Z
 // INLINE: 005c8380 ??$_Unchecked_move_backward@PAPAVState@gaia@@PAPAV12@@stdext@@YAPAPAVState@gaia@@PAPAV12@00@Z
 // INLINE: 005c83b0 ??$_Unchecked_move_backward@PANPAN@stdext@@YAPANPAN00@Z

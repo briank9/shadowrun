@@ -97,6 +97,7 @@ Condition_OnScreen::Condition_OnScreen(ClassData* classData) : Condition(classDa
     m_minimumTime = 0.0f;
 }
 
+// Frees the entries of all watched objects and empties the list. The objects themselves stay.
 // FUNCTION: 005afea0 ?RemoveAllObjects@Condition_OnScreen@gaia@@AAEXXZ
 void Condition_OnScreen::RemoveAllObjects()
 {

@@ -36,6 +36,26 @@ public:
         const TeamIdentifier& team, const RaceIdentifier& race, const MapPreferences& mapPreferences, const SizePreferences& sizePreferences,
         bool wantsToWatch, bool isLoaded, bool isBound, const Netlib::DyconetConnectionIdentifier& party, bool hasFever); // 0x006866e0
     static GameUserTransaction* CreateTeam(const Netlib::UserIdentifier& user, const TeamIdentifier& team); // 0x0069bfb0
+    // Tells the host which maps a player does not want.
+    // INLINE: 0073deb0 ?CreateMapPreferences@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABUMapPreferences@2@@Z
+    static GameUserTransaction* CreateMapPreferences(const Netlib::UserIdentifier& user, const MapPreferences& maps)
+    {
+        GameUserTransaction* transaction = new GameUserTransaction;
+        transaction->m_kind = kMapPreferences;
+        transaction->m_user = user;
+        transaction->m_mapPreferences = maps;
+        return transaction;
+    }
+    // Tells the host which sizes of matches a player wants.
+    // INLINE: 0073df20 ?CreateSizePreferences@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABUSizePreferences@2@@Z
+    static GameUserTransaction* CreateSizePreferences(const Netlib::UserIdentifier& user, const SizePreferences& sizes)
+    {
+        GameUserTransaction* transaction = new GameUserTransaction;
+        transaction->m_kind = kSizePreferences;
+        transaction->m_user = user;
+        transaction->m_sizePreferences = sizes;
+        return transaction;
+    }
 
     // INLINE: 0069b7b0 ?GetIndex@GameUserTransaction@PCNetwork@@QBEABVUserIndex@Netlib@@XZ
     const Netlib::UserIndex& GetIndex() const { return m_index; }
@@ -102,12 +122,18 @@ public:
 
     // INLINE: 0069b7a0 ?IsLocal@GameUser@PCNetwork@@QBE_NXZ
     bool IsLocal() const { return m_isLocal; }
+    bool IsLoaded() const { return m_isLoaded; }
+    bool IsBound() const { return m_isBound; }
+    bool HasFever() const { return m_hasFever; }
 
     // After a match.
     void ClearMatch();                                                 // 0x0069b9c0
     // A time measurement for the code of the game.
     void StartTimer();                                                 // 0x0069b9e0
     double GetTimer() const;                                           // 0x0069ba20
+    // Marks the time measurement as ended. GetTimer does not look at that.
+    // INLINE: 0073b850 ?StopTimer@GameUser@PCNetwork@@QAEXXZ
+    void StopTimer() { m_isTimerRunning = false; }
     // Whether he may change his team: not when that made the teams of a public match more uneven.
     bool CanChangeTeam();                                              // 0x0069bca0
     // Asks the authority.

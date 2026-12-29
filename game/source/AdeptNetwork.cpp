@@ -35,6 +35,7 @@ void StartNetworkLog()
         g_messageNames[i] = "UNKNOWN";
 }
 
+// Stops the counters of the network and the log output.
 // FUNCTION: 004cd880 ?StopNetworkLog@Adept@@YAXXZ
 void StopNetworkLog()
 {

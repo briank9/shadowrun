@@ -1,0 +1,10 @@
+// Names for the objects that characters make.
+#pragma once
+
+#include "SharedWString.h"
+
+namespace Adept { class AIInterface; }
+
+// The name of the maker, the kind of the object and the next free number, as in "name:tree12". Without a maker the first part is left
+// out. The name of the function is ours.
+void MakeObjectName(SharedWString& name, const SharedWString& kind, Adept::AIInterface* maker);    // 0x005c7e50

@@ -49,7 +49,7 @@ long RegistryKey::Flush()
 RegistryKey::RegistryKey(const char* path, void* parent, int create, unsigned long access)
     : m_key(0), m_status(0), m_isOpen(0), m_buffer(0), m_bufferSize(0), m_isChanged(0)
 {
-    m_emptyText[0] = 0;
+    m_emptyText = 0;
     if (access)
     {
         if (create)
@@ -81,6 +81,7 @@ void RegistryKey::SetKey(void* key)
     m_key = key;
 }
 
+// Writes a text value. Returns the error number of Windows; does nothing when the key is not open.
 // FUNCTION: 00674230 ?WriteText@RegistryKey@@QAEJPBD0@Z
 long RegistryKey::WriteText(const char* name, const char* value)
 {
@@ -143,6 +144,7 @@ long RegistryKey::WriteBinary(const char* name, const void* data, unsigned long 
     return m_status;
 }
 
+// Writes a number. Returns the error number of Windows; does nothing when the key is not open.
 // FUNCTION: 00674390 ?WriteNumber@RegistryKey@@QAEJPBDK@Z
 long RegistryKey::WriteNumber(const char* name, unsigned long value)
 {
@@ -154,6 +156,7 @@ long RegistryKey::WriteNumber(const char* name, unsigned long value)
     return m_status;
 }
 
+// Deletes a value of the key. Returns the error number of Windows.
 // FUNCTION: 006743d0 ?DeleteValue@RegistryKey@@QAEJPBD@Z
 long RegistryKey::DeleteValue(const char* name)
 {
@@ -323,6 +326,8 @@ unsigned long RegistryKey::ReadNumberOrText(const char* name, unsigned long defa
     return m_status ? defaultValue : value;
 }
 
+// Reads a text value into the buffer of this object and makes the buffer larger when it is too small.
+// Returns an empty text when that fails or the value has another type.
 // FUNCTION: 006747f0 ?ReadText@RegistryKey@@QAEPBDPBD@Z
 const char* RegistryKey::ReadText(const char* name)
 {
@@ -341,7 +346,7 @@ const char* RegistryKey::ReadText(const char* name)
     }
     if (m_status == 0 && size != 0)
         return m_buffer;
-    return m_emptyText;
+    return &m_emptyText;
 }
 
 // Reads a block of raw data from the Windows registry.

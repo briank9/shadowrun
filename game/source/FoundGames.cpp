@@ -8,6 +8,7 @@
 
 namespace PCNetwork
 {
+// Gives back one use of the list; the count never goes below zero.
 // FUNCTION: 0069d230 ?RemoveUser@FoundGameList@PCNetwork@@QAEXXZ
 void FoundGameList::RemoveUser()
 {
@@ -21,6 +22,7 @@ int FoundGameList::IsActive() const { return m_numUsers > 0; }
 // FUNCTION: 0069d380 ??0FoundGameList@PCNetwork@@QAE@XZ
 FoundGameList::FoundGameList() : m_nextNumber(1), m_numUsers(0) {}
 
+// Notes one more user of the list.
 // FUNCTION: 0069d3b0 ?AddUser@FoundGameList@PCNetwork@@QAEXXZ
 void FoundGameList::AddUser() { ++m_numUsers; }
 

@@ -16,6 +16,7 @@ class Root;
 
 namespace Adept
 {
+class AdeptShellData;
 class Application;
 class BackgroundTask;
 class BackgroundTasks;
@@ -37,6 +38,7 @@ struct ApplicationState
 class Application : public Receiver
 {
 public:
+    const ObjectHandle<Elemental::Root>& GetRoot() const { return m_root; }
     static void RegisterClass();
     static void UnregisterClass();
 
@@ -57,6 +59,7 @@ public:
     virtual void Vf1B();
     // INLINE: 004cb5c0 ?Vf1C@Application@Adept@@UAEXXZ
     virtual void Vf1C() {}
+    // Sets the flag at +0x24, which Vf18 clears. What it is for is not known.
     // INLINE: 004cb5d0 ?Vf1D@Application@Adept@@UAEXH@Z
     virtual void Vf1D(int unknown) { m_unknown24 = true; }
     // INLINE: 004cb5e0 ?Vf1E@Application@Adept@@UAEXHHHH@Z
@@ -70,7 +73,7 @@ public:
     // A factor of the difficulty.
     // INLINE: 004cb610 ?GetFactor@Application@Adept@@UAEMHABUTeamId@@@Z
     virtual float GetFactor(int kind, const TeamId& team) { return 0.0f; }
-    virtual void Vf24() = 0;
+    virtual AdeptShellData* GetShellData() = 0;
     virtual void ReleaseHeldObject();
     // INLINE: 004cb620 ?Vf26@Application@Adept@@UAEXH@Z
     virtual void Vf26(int unknown) {}
@@ -138,7 +141,11 @@ public:
     static ReceiverClassData* s_class;                                 // 0x01277ba0
     static ApplicationState s_noState;                                 // 0x01277bc0
 
+    // INLINE: 006f7ca0 ?GetState@Application@Adept@@QBEPAUApplicationState@2@XZ
+    ApplicationState* GetState() const { return m_state; }
     int GetUnknown20() const { return m_unknown20; }
+    // INLINE: 0073b830 ?IsStateChanging@Application@Adept@@QBE_NXZ
+    bool IsStateChanging() const { return m_requestedState != m_state; }
 
 private:
     // Bits for SetActivity. The names are guesses.

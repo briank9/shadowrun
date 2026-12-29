@@ -8,7 +8,9 @@
 #include "AdeptGameType.h"
 #include "AdeptMission.h"
 #include "ErrorList.h"
+#include "GameClient.h"
 #include "GameClock.h"
+#include "GameConnection.h"
 #include "GameLog.h"
 #include "FloatRange.h"
 #include "ElementalCamera.h"
@@ -18,16 +20,17 @@
 #include "HavokManager.h"
 #include "MoverAI.h"
 #include "NetLock.h"
+#include "BipedModel.h"
 #include "ObjectModel.h"
+#include "SrComponents.h"
+#include "WeaponModel.h"
 #include "SrBiped.h"
 #include "SrBuyMenu.h"
 #include "SrClassGroup.h"
 #include "Dialogue.h"
-#include "SrEquipmentCalls.h"
 #include "SrGameType.h"
 #include "SrObjectManager.h"
 #include "SrGameTypeSP.h"
-#include "SrMatchConnection.h"
 #include "SrMission.h"
 #include "SrOrderFormWeapon.h"
 #include "SrSeenCharacter.h"
@@ -35,6 +38,8 @@
 #include "SrWeapon.h"
 #include "SrWorldChanges.h"
 #include "World.h"
+
+void ToText(SharedWString& text, unsigned short value);                // 0x00488bb0
 
 namespace sr
 {
@@ -73,6 +78,7 @@ void srPlayer::UnregisterClass()
     s_class = 0;
 }
 
+// Marks the player as removed and lets go of the object; the last one who lets go deletes it.
 // FUNCTION: 0077bc40 ?SetAbandonedByNetwork@srPlayer@sr@@QAEXXZ
 void srPlayer::SetAbandonedByNetwork()
 {
@@ -154,6 +160,7 @@ int srPlayer::FindUsedItemSlot()
     return m_quickSlots[1][2].m_item == -1 ? 3 : 2;
 }
 
+// The place (0 to 2) of an item among the three quick slots of this life. Also 2 when it is in none of them.
 // FUNCTION: 0077be40 ?FindQuickSlotOfKind@srPlayer@sr@@QAEHH@Z
 int srPlayer::FindQuickSlotOfKind(int kind)
 {
@@ -164,6 +171,7 @@ int srPlayer::FindQuickSlotOfKind(int kind)
     return (m_quickSlots[1][2].m_item != kind) + 2;
 }
 
+// Whether neither tech, magic nor an item is in this quick slot.
 // FUNCTION: 0077be80 ?IsQuickSlotFree@srPlayer@sr@@QAE_NH@Z
 bool srPlayer::IsQuickSlotFree(int slot)
 {
@@ -204,9 +212,11 @@ void srPlayer::SendQuickSlot(int slot, int tech, int magic, int item)
     GetObjectManager()->SendQuickSlot(this, slot, tech, magic, item);
 }
 
+// Counts one more thing that the player has bought.
 // FUNCTION: 0077bf90 ?CountPurchase@srPlayer@sr@@QAEXXZ
 void srPlayer::CountPurchase() { ++m_numPurchases; }
 
+// Takes back one bought thing from the count.
 // FUNCTION: 0077bfa0 ?UncountPurchase@srPlayer@sr@@QAEXXZ
 void srPlayer::UncountPurchase() { --m_numPurchases; }
 
@@ -267,6 +277,7 @@ void srPlayer::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // FUNCTION: 0077cb30 ?Save@srPlayer@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srPlayer::Save(IO::Stream* stream, ErrorList* errors) { Adept::Player::Save(stream, errors); }
 
+// The flag of the base class at +0x104, but always false for a player who has left. The achievements only count while it is true.
 // FUNCTION: 0077cb40 ?Vf13@srPlayer@sr@@UAE_NXZ
 bool srPlayer::Vf13()
 {
@@ -283,7 +294,7 @@ void srPlayer::Vf2C(Biped* character)
     character->ClearPlayer(this);
     SetCharacter(0);
     if (Vf13())
-        character->m_playerKind = 4;
+        character->SetNextViewMode(Biped::kOutside);
 }
 
 // The player has left, but keeps his place. Only the server does that and tells the other machines.
@@ -312,6 +323,7 @@ void srPlayer::SetPose(const Vec3& position, const Angles& angles, int unknown)
         character->MoveTo(transform, false);
 }
 
+// Notes a weapon and its ammunition for one of the four places, for this life or for the next.
 // FUNCTION: 0077cd10 ?SetSavedWeapon@srPlayer@sr@@UAEXABUResourceId@@HHE_N@Z
 void srPlayer::SetSavedWeapon(const ResourceId& weapon, int clip, int reserve, unsigned char slot, bool isForNextLife)
 {
@@ -323,6 +335,7 @@ void srPlayer::SetSavedWeapon(const ResourceId& weapon, int clip, int reserve, u
     m_reserves[slot][index] = reserve;
 }
 
+// When isChosen is set: raises the flag at +0x1e0 and clears the resource number at +0x1d8. What they are for is not known.
 // FUNCTION: 0077cd70 ?ChooseSpawnPlace@srPlayer@sr@@QAEXH@Z
 void srPlayer::ChooseSpawnPlace(int isChosen)
 {
@@ -426,6 +439,7 @@ void srPlayer::RequestRemoveMagic()
     }
 }
 
+// Whether the player owns this tech in this life.
 // FUNCTION: 0077d040 ?HasTech@srPlayer@sr@@QAEEH@Z
 unsigned char srPlayer::HasTech(int tech) { return m_hasTech[1][tech - kFirstTech]; }
 
@@ -509,7 +523,7 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
     character->ClearDamageHistory();
     m_unknown130.Clear();
     m_unknown1D0 = false;
-    m_race = ((BipedModelCalls*)character->LookUpModel())->GetRace();
+    m_race = character->LookUpModel()->GetRace();
     SharedWString number;
     ToText(number, character->GetHandleIndex());
     SharedWString name;
@@ -531,8 +545,8 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
         if (gameType->Vf94())
         {
             float value = gameType->Vf95();
-            character->m_unknownBB8 = true;
-            character->m_unknownBBC = value;
+            character->SetProtected(true);
+            character->SetTimedEffectTime(value);
         }
         if (gameType->IsMaster())
             gameType->RestoreEquipment(this);
@@ -541,7 +555,7 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
             for (int i = 0; i < 4; ++i)
             {
                 int number = i;
-                Adept::Player* player = g_entityManager->FindLocalPlayer(number);
+                Adept::Player* player = g_entityManager->GetLocalPlayerByCall(number);
                 if (player && player->IsHuman())
                     g_gameType->CanRespawn(0);
             }
@@ -567,7 +581,7 @@ void srPlayer::BindCharacter(Biped* character, bool isNew)
         }
     }
     if (Vf13())
-        character->m_playerKind = Vf3B() ? 2 : 4;
+        character->SetNextViewMode(Vf3B() ? Biped::kInside : Biped::kOutside);
     if (m_quickSlots[1][0].m_tech != -1)
         character->TakeEssenceForTech(m_quickSlots[1][0].m_essence);
     if (m_quickSlots[1][1].m_tech != -1 && m_quickSlots[1][1].m_tech != m_quickSlots[1][0].m_tech)
@@ -606,7 +620,7 @@ void srPlayer::SetAbandoned()
             character->NotifyMakerDead();
             character->NotifyAllAbilities();
             character->RemoveAfter(0.25f);
-            character->m_unknown904 = true;
+            character->SetUnknown904(true);
         }
     }
     else
@@ -645,7 +659,7 @@ int srPlayer::GetOwnedWeaponRounds(const ResourceId& weapon)
         return 0;
     if (!HasWeaponOfType(weapon))
         return 0;
-    return character->GetWeaponSlot(character->FindWeaponByType(weapon))->m_weapon.Get()->GetTotalRounds();
+    return character->GetWeaponSlot(character->FindWeaponByType(weapon))->Get()->GetTotalRounds();
 }
 
 // Returns the type number of the weapon in the hand of a player, or -1.
@@ -658,9 +672,9 @@ int srPlayer::GetWeaponInHand()
     unsigned char slot = character->GetSlotInHand();
     if (character->HasWeaponInSlot(slot))
     {
-        Weapon* weapon = character->GetWeaponSlot(slot)->m_weapon.Get();
+        Weapon* weapon = character->GetWeaponSlot(slot)->Get();
         if (weapon)
-            return ((const ObjectHandle<WeaponModelCalls>&)weapon->GetModelReference()).Get()->GetKind();
+            return ((const ObjectHandle<WeaponModel>&)weapon->GetModelReference()).Get()->GetKind();
     }
     return -1;
 }
@@ -675,9 +689,9 @@ int srPlayer::GetOtherWeapon()
     unsigned char slot = 1 - character->GetSlotInHand();
     if (character->HasWeaponInSlot(slot))
     {
-        Weapon* weapon = character->GetWeaponSlot(slot)->m_weapon.Get();
+        Weapon* weapon = character->GetWeaponSlot(slot)->Get();
         if (weapon)
-            return ((const ObjectHandle<WeaponModelCalls>&)weapon->GetModelReference()).Get()->GetKind();
+            return ((const ObjectHandle<WeaponModel>&)weapon->GetModelReference()).Get()->GetKind();
     }
     return -1;
 }
@@ -720,7 +734,7 @@ void srPlayer::Update()
     sitAware* aware = g_sitAware;
     if (character && aware)
     {
-        BipedModelCalls* model = (BipedModelCalls*)character->GetObjectModel();
+        BipedModel* model = (BipedModel*)character->GetObjectModel();
         float health = (float)((character->GetHealth() - model->GetLowestHealth()) /
                                (character->GetFullHealth() - model->GetLowestHealth()));
         float limit = aware->m_lowHealth;
@@ -742,7 +756,7 @@ void srPlayer::Update()
         }
         m_unknown299 = false;
     }
-    if (character && character->m_unknown989 && m_isAiming)
+    if (character && character->IsUnknown989() && m_isAiming)
     {
         srPlayer* attacker = character->GetOwnerPlayer().Get();
         if (!attacker || attacker->IsDead())
@@ -794,7 +808,7 @@ void srPlayer::UpdateCharacterControl()
     if (character && character->IsControlledHere() && character->IsLoose())
     {
         Netlib::NetworkLockHolder lock;
-        if (g_gameConnection.IsJoined() && g_serverClient->IsUnknownB28())
+        if (g_gameConnection.IsJoined() && g_gameConnection.m_localGameClient->IsRunning())
             g_physicsWorld->MoveToMainCell(character);
     }
 }
@@ -832,7 +846,7 @@ void srPlayer::ClearQuickSlot(int slot)
     {
         if (tech != -1 && FindQuickSlotOfTech(tech) == 3)
         {
-            Tech* object = character->FindTech(tech);
+            Tech* object = character->GetTech(tech);
             if (object)
             {
                 object->SwitchOff(1);
@@ -841,7 +855,7 @@ void srPlayer::ClearQuickSlot(int slot)
         }
         if (magic != -1 && FindQuickSlotOfMagic(magic) == 3)
         {
-            Magic* object = character->FindMagic(magic);
+            Magic* object = character->GetMagic(magic);
             if (object)
                 object->Finish();
         }
@@ -854,7 +868,7 @@ void srPlayer::ClearQuickSlot(int slot)
 bool srPlayer::HasEssenceForMagic(int magic)
 {
     Biped* character = GetBiped().LookUp();
-    Magic* object = character ? character->FindMagic(magic) : 0;
+    Magic* object = character ? character->GetMagic(magic) : 0;
     if (!object)
         return false;
     float essence = character->GetEssence();
@@ -870,7 +884,7 @@ bool srPlayer::HasEssenceForTech(int tech)
     Biped* character = GetBiped().Get();
     if (!character)
         return false;
-    Tech* object = character->FindTech(tech);
+    Tech* object = character->GetTech(tech);
     if (!object)
         return false;
     float essence = character->GetFullEssence();
@@ -890,7 +904,7 @@ void srPlayer::UseQuickSlot(int slot)
     ObjectModel* model = character->GetObjectModel();
     if (m_quickSlots[1][slot].m_tech != -1)
     {
-        character->UseTech(model, m_quickSlots[1][slot].m_tech);
+        character->UseTech((BipedModel*)model, m_quickSlots[1][slot].m_tech);
         return;
     }
     if (m_quickSlots[1][slot].m_magic != -1)
@@ -899,7 +913,7 @@ void srPlayer::UseQuickSlot(int slot)
         noTarget.x = FLT_MAX;
         noTarget.y = FLT_MAX;
         noTarget.z = FLT_MAX;
-        character->CastMagic(model, m_quickSlots[1][slot].m_magic, noTarget);
+        character->CastMagic((BipedModel*)model, m_quickSlots[1][slot].m_magic, noTarget);
         return;
     }
     if (m_quickSlots[1][slot].m_item != -1)
@@ -1022,7 +1036,7 @@ void srPlayer::UpdateAim(Biped* character)
     if (m_artifactRay == -1 && character->GetMotionVariant() == 3 && g_gameClock->GetExactTime() - m_aimTestTime > 0.5)
     {
         Vec3 eye;
-        character->GetEyePosition(&eye);
+        character->GetEyePosition(eye);
         Vec3 direction = character->GetAimDirection();
         Vec3 end = Sum(eye, Scaled(Normalized(direction), 2.0f));
         Havok::Glue* glue = character->GetGlueHandle().Get();
@@ -1470,9 +1484,11 @@ void srPlayer::MarkSeen(const Biped* character)
     }
 }
 
+// Forgets how long the artifact was carried.
 // FUNCTION: 00782710 ?ClearArtifactTimes@srPlayer@sr@@QAEXXZ
 void srPlayer::ClearArtifactTimes() { m_artifactTimes.clear(); }
 
+// Forgets the noted damage.
 // FUNCTION: 00782720 ?ClearDamage@srPlayer@sr@@QAEXXZ
 void srPlayer::ClearDamage() { m_damage.clear(); }
 
@@ -1522,6 +1538,7 @@ void srPlayer::SetQuickSlot(int slot, int tech, int magic, int item)
     SetQuickSlotItem(slot, item);
 }
 
+// Adds up the noted times with the artifact.
 // FUNCTION: 007839d0 ?GetArtifactTime@srPlayer@sr@@QAENXZ
 double srPlayer::GetArtifactTime()
 {
@@ -1531,6 +1548,7 @@ double srPlayer::GetArtifactTime()
     return time;
 }
 
+// Adds up the noted damage.
 // FUNCTION: 00783a10 ?GetDamage@srPlayer@sr@@QAEMXZ
 float srPlayer::GetDamage()
 {
@@ -1599,6 +1617,7 @@ bool srPlayer::Vf36()
     return m_unknown208;
 }
 
+// Clears the flag at +0x208, which is set when the player gets a character and also runs out by itself.
 // FUNCTION: 00784320 ?Vf37@srPlayer@sr@@UAEXXZ
 void srPlayer::Vf37() { m_unknown208 = false; }
 
@@ -1629,9 +1648,10 @@ int srPlayer::Vf44() { return 2; }
 // FUNCTION: 007843b0 ?Vf4C@srPlayer@sr@@UAEXXZ
 void srPlayer::Vf4C() {}
 
-// FUNCTION: 007843c0 ?Vf4D@srPlayer@sr@@UAEXH@Z
-void srPlayer::Vf4D(int unknown) {}
+// FUNCTION: 007843c0 ?OnEssenceMissing@srPlayer@sr@@UAEXH@Z
+void srPlayer::OnEssenceMissing(int cost) {}
 
+// The weapon noted for one of the four places, for this life or for the next.
 // FUNCTION: 007843d0 ?GetSavedWeapon@srPlayer@sr@@UAE?AUResourceId@@EE@Z
 ResourceId srPlayer::GetSavedWeapon(unsigned char slot, unsigned char isForNextLife)
 {
@@ -1698,7 +1718,16 @@ void srPlayer::UseSavedEquipment()
     m_items[0] = m_items[1];
 }
 
+// Only the characters call these two.
+// FUNCTION: 007acb50 ?SetUnknown180@srPlayer@sr@@QAEXPBVPlayerIdentifier@Adept@@@Z
+void srPlayer::SetUnknown180(const Adept::PlayerIdentifier* player) { m_unknown180.SetNumber(player); }
+
+// FUNCTION: 007d22a0 ?SetUnknown130@srPlayer@sr@@QAEXPBVPlayerIdentifier@Adept@@@Z
+void srPlayer::SetUnknown130(const Adept::PlayerIdentifier* player) { m_unknown130.SetNumber(player); }
+
 // Starts a note about a character that came into the world.
+
+// Called when a character comes into the match: begins to keep account of it, unless it is his own.
 // FUNCTION: 007866d0 ?OnCharacterAdded@srPlayer@sr@@UAEXPBVBiped@2@@Z
 void srPlayer::OnCharacterAdded(const Biped* character)
 {
@@ -1721,7 +1750,9 @@ void srPlayer::OnCharacterAdded(const Biped* character)
 // INLINE: 00781580 ?allocate@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@I@Z
 // INLINE: 007815d0 ?_Incsize@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@IAEXI@Z
 // INLINE: 00781670 ?allocate@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@@@QAEPAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@I@Z
+// Copies a share of a player, a time, into the memory of a list.
 // INLINE: 00781700 ?construct@?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@QAEXPAU?$Share@N@srPlayer@sr@@ABU234@@Z
+// Copies a share of a player into the memory of a list.
 // INLINE: 00781750 ?construct@?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@QAEXPAU?$Share@M@srPlayer@sr@@ABU234@@Z
 // INLINE: 007818e0 ??$_Uninit_copy@PAPAUSeenCharacter@sr@@PAPAU12@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@YAPAPAUSeenCharacter@sr@@PAPAU12@00AAV?$HeapAllocator@PAUSeenCharacter@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 007829d0 ?_Buynode@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@IAEPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@XZ

@@ -34,6 +34,8 @@ struct ServerState;
 struct SizePreferences;
 }
 
+namespace sr { class GameStatus; }
+
 namespace Netlib
 {
 // A number that takes only so many bits in a message. The highest bit of the memory alone means that it is not set.
@@ -87,6 +89,7 @@ public:
 typedef bintOf<unsigned long, unsigned __int64, 32> IpAddressNumber;   // what they hold is a guess
 // INLINE: 00631660 ??0?$bintOf@GK$0BA@@Netlib@@QAE@XZ
 // INSTANTIATE: template Netlib::bintOf<unsigned short, unsigned long, 16>::bintOf();
+// Makes the number unset again.
 // INLINE: 00637b00 ?Clear@?$bintOf@GK$0BA@@Netlib@@QAEXXZ
 // INSTANTIATE: template void Netlib::bintOf<unsigned short, unsigned long, 16>::Clear();
 // INLINE: 00631770 ??0?$bintOf@EK$07@Netlib@@QAE@XZ
@@ -112,10 +115,13 @@ public:
             Randomize();
     }
     void Randomize();                                                  // 0x0062f9b0
+    // Makes the number unset again.
     // INLINE: 0062fcd0 ?Clear@Nonce@Netlib@@QAEXXZ
     void Clear() { m_value = kUnset; }
     bool IsUnset() const { return m_value == kUnset; }
-    int operator==(const Nonce& other) const { return m_value == other.m_value; }
+    const unsigned __int64& GetValue() const { return m_value; }
+    int operator==
+(const Nonce& other) const { return m_value == other.m_value; }
     // INLINE: 0062fcb0 ??9Nonce@Netlib@@QBEHABV01@@Z
     int operator!=(const Nonce& other) const { return m_value != other.m_value; }
 
@@ -165,12 +171,14 @@ public:
         m_text[0] = 0;
     }
     unsigned __int64 GetNumber() const { return m_value; }
+    bool HasNumber(unsigned __int64 number) const;                      // 0x00711f40
     // The number of somebody at LIVE.
     void SetNumber(unsigned __int64 value)
     {
         m_value = value;
         UpdateText();
     }
+    // Makes the identifier unset again.
     // INLINE: 0062fd40 ?Clear@UserIdentifier@Netlib@@QAEXXZ
     void Clear() { Nonce::Clear(); }
     int IsEqual(const Nonce* value) const { return m_value == value->m_value; }
@@ -223,6 +231,7 @@ public:
     }
     // INLINE: 00630d30 ?IsUnset@?$ByteBlock@$07@Netlib@@QBE_NXZ
     bool IsUnset() const { return m_isUnset; }
+    // Fills the bytes with zeros and marks them as unset.
     // INLINE: 00630d40 ?Clear@?$ByteBlock@$07@Netlib@@QAEXXZ
     void Clear()
     {
@@ -322,8 +331,10 @@ public:
         m_numReservedBits -= numBits;
         m_size += numBits;
     }
+    // Moves on to the beginning of the next whole byte, unless it stands at one already.
     // INLINE: 0066b190 ?MoveToByte@Bitstream@Netlib@@QAEXXZ
     void MoveToByte() { m_position = (m_position + 7) & ~7; }
+    // Moves on to the given position, if it is not there yet, and notes how many bits were left empty.
     // INLINE: 0066b1a0 ?PadTo@Bitstream@Netlib@@QAEXI@Z
     void PadTo(unsigned position)
     {
@@ -385,10 +396,13 @@ public:
     // The text only says what the value is.
     // INLINE: 0051fc50 ?ReadBits@Bitstream@Netlib@@QAEXPB_WAAJH@Z
     void ReadBits(const wchar_t* name, long& value, int numBits) { ReadBits(value, numBits); }
+    // Writes the lowest numBits bits of a number. The name is not used.
     // INLINE: 0051fc30 ?WriteBits@Bitstream@Netlib@@QAEXPB_WJH@Z
     void WriteBits(const wchar_t* name, long value, int numBits) { WriteBits(value, numBits); }
+    // Reads a number of numBits bits. The name is not used.
     // INLINE: 006a1fd0 ?ReadBits@Bitstream@Netlib@@QAEXPB_WAAKH@Z
     void ReadBits(const wchar_t* name, unsigned long& value, int numBits) { ReadBits(value, numBits); }
+    // Writes the lowest numBits bits of a number. The name is not used.
     // INLINE: 006a1fb0 ?WriteBits@Bitstream@Netlib@@QAEXPB_WKH@Z
     void WriteBits(const wchar_t* name, unsigned long value, int numBits) { WriteBits(value, numBits); }
     void ReadBits(void* data, int numBits);                            // 0x0065e0b0
@@ -405,12 +419,14 @@ public:
     void Peek(bool& value);                                            // 0x0065df30
     void Peek(unsigned long& value);                                   // 0x0065e050
     void Peek(unsigned short& value);                                  // 0x0065e070
+    // Reads a number and goes back to where it stood, so that the next Read gets it again.
     // INLINE: 0062eac0 ?PeekBits@Bitstream@Netlib@@QAEXAAKH@Z
     void PeekBits(unsigned long& value, int numBits)
     {
         ReadBits(value, numBits);
         MoveBack(numBits);
     }
+    // Reads a number of up to 64 bits and goes back to where it stood.
     // INLINE: 0062eae0 ?PeekBits@Bitstream@Netlib@@QAEXAA_KH@Z
     void PeekBits(unsigned __int64& value, int numBits)
     {
@@ -587,6 +603,7 @@ public:
     void Write(const DyconetConnectionIndex& index);
     void Read(DyconetConnectionIndex& index);
 
+    // Writes a row of bytes, one after the other.
     // INLINE: 0062fac0 ?WriteBytes@Bitstream@Netlib@@QAEXPBEI@Z
     void WriteBytes(const unsigned char* data, unsigned size)
     {
@@ -597,6 +614,7 @@ public:
             ++data;
         }
     }
+    // Reads a row of bytes, one after the other.
     // INLINE: 0062faf0 ?ReadBytes@Bitstream@Netlib@@QAEXPAEI@Z
     void ReadBytes(unsigned char* data, unsigned size)
     {
@@ -711,6 +729,8 @@ public:
     void Read(PCNetwork::GameClientTransactionKind& kind);
     void Write(const PCNetwork::PartyClientTransactionKind& kind);
     void Read(PCNetwork::PartyClientTransactionKind& kind);
+    void Write(const sr::GameStatus& status);                          // 0x00952880
+    void Read(sr::GameStatus& status);                                 // 0x00951c90
 
     // The mark that a block is unset is not written.
     // INLINE: 0062fbf0 ??$WriteBlock@$07@Bitstream@Netlib@@QAEXABV?$ByteBlock@$07@1@@Z

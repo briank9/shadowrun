@@ -9,6 +9,7 @@
 #include "Array.h"
 #include "HeapAllocator.h"
 #include "ObfuscatedValue.h"
+#include "ObjectList.h"
 #include "ResourceId.h"
 #include "SharedWString.h"
 
@@ -16,7 +17,10 @@ namespace sr
 {
 class Biped;
 class BuyMenu;
+class ControlsManager;
 class HUDBuy;
+class HUDElement;
+class CameraManager;
 class HUDNavPoint;
 class HUDWindow;
 struct SeenCharacter;
@@ -51,6 +55,8 @@ struct SavedStats
 class srPlayer : public Adept::Player
 {
 public:
+    ObjectHandle<ControlsManager>& GetControls() { return m_controls; }
+    const ObjectHandle<CameraManager>& GetCamera() const { return m_camera; }
     static void RegisterClass();
     static void UnregisterClass();
 
@@ -103,7 +109,7 @@ public:
     virtual bool IsCharacterSeen(const Node* character);               // 0x00782240
     virtual void OnCharacterAdded(const Biped* character);             // 0x007866d0
     virtual void Vf4C();                                               // 0x007843b0
-    virtual void Vf4D(int unknown);                                    // 0x007843c0
+    virtual void OnEssenceMissing(int cost);                           // 0x007843c0  the name is a guess
     virtual void RequestPurchaseWeapon(const ResourceId& weapon, int unknown, int slot);   // 0x0077e7e0
     virtual void RequestPurchaseAmmo(int unknown1, int unknown2);      // 0x0077bc90
     virtual bool HasWeapon(const ResourceId& weapon);                  // 0x0077e870
@@ -114,6 +120,8 @@ public:
     virtual ResourceId GetSavedWeapon(unsigned char slot, unsigned char isForNextLife);    // 0x007843d0
     virtual void RequestGift(int unknown1, int unknown2);              // 0x0077bc70
     virtual bool HasWeaponOfType(const ResourceId& type);              // 0x0077dff0
+
+    const Adept::PlayerIdentifier& GetUnknown180() const { return m_unknown180; }
 
     // The quick slot (0 to 2) with the item, 3 when none has it.
     int FindQuickSlotOfTech(int tech);                                 // 0x0077bd70
@@ -174,6 +182,7 @@ public:
     SharedWString GetReasonText(int reason);
     // The character. The other classes know it as an entity only.
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
+    const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
     void SetMoney(int amount);                                         // 0x00756800
     void LoseEquipment();                                              // 0x0077ed10  the tech, magic and weapons
     void ResetForMatch();
@@ -221,7 +230,11 @@ public:
     typedef std::list<Share<float>, HeapAllocator<Share<float> > >   DamageList;
     typedef std::vector<SeenCharacter*, HeapAllocator<SeenCharacter*> > SeenVector;
 
+    void SetUnknown130(const Adept::PlayerIdentifier* player);         // 0x007d22a0
+    void SetUnknown180(const Adept::PlayerIdentifier* player);         // 0x007acb50
+
     Adept::PlayerIdentifier m_unknown130;                              // +0x130
+
     Adept::PlayerIdentifier m_unknown180;                              // +0x180
     bool                    m_unknown1D0;                              // +0x1d0  he may come back into the round
     int                     m_unknown1D4;                              // +0x1d4
@@ -275,8 +288,8 @@ public:
     int                     m_artifactRay;                             // +0x2c8
     unsigned                m_seenRayTarget;                           // +0x2cc  the handle of the character that is tested
     SeenVector              m_seenCharacters;                          // +0x2d0
-    ObjectHandle<Node>      m_unknown2E0;                              // +0x2e0
-    ObjectHandle<Biped>     m_unknown2E4;                              // +0x2e4
+    ObjectHandle<ControlsManager> m_controls;                          // +0x2e0
+    ObjectHandle<CameraManager> m_camera;                              // +0x2e4
     // [0] is what his next character gets, [1] what he owns now.
     Array<bool>             m_hasTech[2];                              // +0x2e8
     Array<bool>             m_hasMagic[2];                             // +0x2f8
@@ -373,10 +386,17 @@ public:
     // Asks LIVE for a picture that the achievements give.
     void RequestPicture(int unknown);                                  // 0x007c6060
 
+    // Whether the option at +0xb4 of his profile is on.
+    bool HasSwappedSticks();                                         // 0x007c3200
+    // A stick or the mouse for the HUD, for example for the selection wheel; they return whether the HUD has used it.
+    bool MoveInHud(float x, float y, bool isMouse);                    // 0x007c52e0
+    bool LookInHud(float x, float y, bool isMouse);                    // 0x007c5390
     void ShowHud();                                                    // 0x007c5740
     bool IsMenuOpen();                                                 // 0x007c2d00
+    // Lets the player open the selection wheel again.
     // INLINE: 00823ba0 ?AllowWheel@humanPlayer@sr@@QAEXXZ
     void AllowWheel() { m_isWheelAllowed = true; }
+    // Keeps the player from opening the selection wheel.
     // INLINE: 00823bb0 ?ForbidWheel@humanPlayer@sr@@QAEXXZ
     void ForbidWheel() { m_isWheelAllowed = false; }
     // Returns whether the selection wheel is open; the results say what is chosen in it.
@@ -394,17 +414,25 @@ public:
     int GetNavPointNumber(int index) const { return m_navPointNumbers[index]; }
     // INLINE: 00826a70 ?SetNavPointNumber@humanPlayer@sr@@QAEXHH@Z
     void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
+    const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
+    // Panels that only the HUD of this player shows.
+    ObjectList<HUDElement>& GetPanels() { return m_panels; }
+
+    void SetUpScreen();                                                // 0x007c80c0  the name is ours
 
     static ClassData* s_class;                                         // 0x01957a30
 
 private:
-    char                    m_unknown548[0x6c];                        // +0x548
+    int                     m_unknown548[2];                           // +0x548
+    ObjectHandle<Biped>     m_unknown550;                              // +0x550  another character near him, perhaps
+    char                    m_unknown554[0x60];                        // +0x554
     int                     m_navPointNumbers[50];                     // +0x5b4  how many there are is a guess
     char                    m_unknown67C;                              // +0x67c
     bool                    m_isWheelAllowed;                          // +0x67d
     char                    m_unknown67E[0xe];                         // +0x67e
     int                     m_wheelMagic;                              // +0x68c
     ObjectHandle<HUDWindow> m_window;                                  // +0x690
+    ObjectList<HUDElement>  m_panels;                                  // +0x694
 };
 }

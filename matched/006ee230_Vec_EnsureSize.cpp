@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/006ee230_Vec_SetSize.cpp matches 100%.
 // STATUS: 16.8% partial
+// DOES: [Core] Reallocates a float array to a new capacity when that is smaller and keeps the values that fit.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

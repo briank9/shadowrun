@@ -133,6 +133,7 @@ void AnimState::Update(float deltaTime)
         m_lastPosition = GetPosition();
 }
 
+// Ends a pause. The kinds of states add more to it.
 // FUNCTION: 004a39f0 ?Reset@AnimState@Anim@@UAEXXZ
 void AnimState::Reset()
 {
@@ -156,6 +157,7 @@ float AnimState::GetFacialPoseStrength()
     return 1.0f;
 }
 
+// True when this state has the higher priority, or the same one and does not give way to its equals.
 // FUNCTION: 004a3970 ?BlocksState@AnimState@Anim@@UAE_NPAV12@@Z
 bool AnimState::BlocksState(AnimState* other)
 {
@@ -178,6 +180,7 @@ bool AnimState::BlocksState(AnimState* other)
 // at the end of the file, and so they cannot be put into the optimized functions above.
 #pragma optimize("", off)
 
+// Marks the state as playing and ends a pause.
 // FUNCTION: 004a3a00 ?Play@AnimState@Anim@@UAEXXZ
 void AnimState::Play()
 {
@@ -185,6 +188,7 @@ void AnimState::Play()
     m_isPaused = false;
 }
 
+// Marks the state as not playing; a pause ends, too.
 // FUNCTION: 004a3a20 ?Stop@AnimState@Anim@@UAEXXZ
 void AnimState::Stop()
 {
@@ -192,12 +196,14 @@ void AnimState::Stop()
     m_isPaused = false;
 }
 
+// Holds the state; Resume goes on.
 // FUNCTION: 004a3a60 ?Pause@AnimState@Anim@@UAEXXZ
 void AnimState::Pause()
 {
     m_isPaused = true;
 }
 
+// Goes on after Pause.
 // FUNCTION: 004a3a80 ?Resume@AnimState@Anim@@UAEXXZ
 void AnimState::Resume()
 {
@@ -294,6 +300,7 @@ float AnimHolderState::GetLength()
     return -1.0f;
 }
 
+// Starts the state with its whole animation, from 0 to 1.
 // FUNCTION: 004a3d80 ?Play@AnimHolderState@Anim@@UAEXXZ
 void AnimHolderState::Play()
 {
@@ -304,6 +311,7 @@ void AnimHolderState::Play()
         animation->SetPart(0.0f, 1.0f);
 }
 
+// Stops the state and sets it back.
 // FUNCTION: 004a3dd0 ?Stop@AnimHolderState@Anim@@UAEXXZ
 void AnimHolderState::Stop()
 {
@@ -311,6 +319,7 @@ void AnimHolderState::Stop()
     Reset();
 }
 
+// Hands the call on to the animation, if there is one. Animations that follow the speed then do not get very slow.
 // FUNCTION: 004a3df0 ?Vf1F@AnimHolderState@Anim@@UAEXXZ
 void AnimHolderState::Vf1F()
 {
@@ -319,6 +328,7 @@ void AnimHolderState::Vf1F()
         animation->Vf1A();
 }
 
+// Hands the call on to the animation, if there is one: its speed is then fixed.
 // FUNCTION: 004a3e20 ?Vf20@AnimHolderState@Anim@@UAEXXZ
 void AnimHolderState::Vf20()
 {
@@ -752,6 +762,7 @@ AnimHolderState* AnimTransition::GetNewState()
     return m_newState;
 }
 
+// Whether the change began without an old animation. For changes that began in the middle of another one, the first of them counts.
 // FUNCTION: 004a46c0 ?StartsFromNothing@AnimTransition@Anim@@QAE_NXZ
 bool AnimTransition::StartsFromNothing()
 {
@@ -842,6 +853,7 @@ void AnimTransition::Stop()
     } while (0);
 }
 
+// Pauses the change and also the one from which it began, if any.
 // FUNCTION: 004a4550 ?Pause@AnimTransition@Anim@@UAEXXZ
 void AnimTransition::Pause()
 {
@@ -925,6 +937,7 @@ float AnimTransition::GetRestTime()
     return m_restTime;
 }
 
+// Marks the change as finished. restTime: the time of the step that was not needed any more.
 // FUNCTION: 004a4690 ?Finish@AnimTransition@Anim@@UAEXM@Z
 void AnimTransition::Finish(float restTime)
 {

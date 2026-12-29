@@ -13,6 +13,7 @@ struct Vec2
         static const Vec2 zero(g_zero, g_zero);                        // 0x01279a7c
         return zero;
     }
+    // Both numbers are 1.
     // INLINE: 00566860 ?One@Vec2@@SAABU1@XZ
     static const Vec2& One()
     {
@@ -20,8 +21,50 @@ struct Vec2
         return one;
     }
 
+    // The same as an assignment. Some functions of the exe copy the two numbers one by one, others both at once.
+    void Set(const Vec2& other)
+    {
+        x = other.x;
+        y = other.y;
+    }
+    // Writes a + b into this one.
+    // INLINE: 00789150 ?SetSum@Vec2@@QAEAAU1@ABU1@0@Z
+    Vec2& SetSum(const Vec2& a, const Vec2& b)
+    {
+        x = a.x + b.x;
+        y = a.y + b.y;
+        return *this;
+    }
+    // Writes a * b into this one, x and y each for itself.
+    // INLINE: 007891a0 ?SetProduct@Vec2@@QAEAAU1@ABU1@0@Z
+    Vec2& SetProduct(const Vec2& a, const Vec2& b)
+    {
+        x = a.x * b.x;
+        y = a.y * b.y;
+        return *this;
+    }
+    // x and y each for itself.
+    // INLINE: 0079d080 ??XVec2@@QAEAAU0@ABU0@@Z
+    Vec2& operator*=(const Vec2& other)
+    {
+        x *= other.x;
+        y *= other.y;
+        return *this;
+    }
+    Vec2& operator+=(const Vec2& other)
+    {
+        x += other.x;
+        y += other.y;
+        return *this;
+    }
+    // INLINE: 0079d030 ??8Vec2@@QBE_NABU0@@Z
+    bool operator==(const Vec2& other) const { return x == other.x && y == other.y; }
+
     float x, y;
 };
+
+// For Array::ResizeByCopy.
+inline void CopyEntry(Vec2& to, const Vec2& from) { to.Set(from); }
 
 namespace IO
 {

@@ -53,6 +53,26 @@ public:
         {
         }
 
+        // 0x008c9830
+        HitData(const Vec3& from, const TeamId& team, float damage, int kind, Adept::Entity* attacker) : m_team(0xff), m_attacker(0)
+        {
+            m_from = from;
+            m_team = team;
+            m_damage = damage;
+            m_kind = kind;
+            m_attacker = attacker;
+        }
+        // 0x008c97f0, checked in SrBipedGlue.cpp
+        HitData& operator=(const HitData& other)
+        {
+            m_from = other.m_from;
+            m_team = other.m_team;
+            m_damage = other.m_damage;
+            m_attacker = other.m_attacker;
+            m_kind = other.m_kind;
+            return *this;
+        }
+
         Adept::MessagePlace         m_from;                            // +0x00
         TeamId                      m_team;                            // +0x0c
         float                       m_damage;                          // +0x10
@@ -175,7 +195,7 @@ public:
     bool CanJumpTo(const Vec3& place, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     // Tests with rays. They return the number of the test, or -1 with isSame when there is nothing to test.
     int RequestPlaceCheck(const Vec3& from, const Vec3& place, bool isUpright, bool* isSame);
-    int RequestSightCheck(const Vec3& from, const unsigned short& targetId, const Vec3& place, int unknown, bool* isSame);
+    int RequestSightCheck(const Vec3& from, const unsigned short& targetId, const Vec3& place, bool isUpright, bool* isSame);
     int GetSightCheckResult(int number);
     void ForgetCheck(int number);
 
@@ -183,6 +203,7 @@ public:
     void SetUnknown1C0(float value);
     // Where the character wants to look, as long as the time of it has not run out.
     float GetNoticeRadius() const { return m_noticeRadius; }
+    // Asks the character to look at a place for the given time.
     // INLINE: 00802ec0 ?LookAt@MoverAI@gaia@@QAEXABUVec3@@ABM@Z
     void LookAt(const Vec3& place, const float& time)
     {
@@ -202,6 +223,7 @@ public:
     void SetScriptTarget(AI* target);
     void StopIgnoring(AI* character);
     void Ignore(AI* character);
+    // Pays attention to everybody again.
     // INLINE: 00825160 ?StopIgnoringAll@MoverAI@gaia@@QAEXXZ
     void StopIgnoringAll() { m_ignored.Clear(); }
     bool KnowsThreatAt(Vec3 place);

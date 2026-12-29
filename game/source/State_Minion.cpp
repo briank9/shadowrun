@@ -49,6 +49,7 @@ void State_Minion::Leave() { State::Leave(); }
 // FUNCTION: 008001d0 ?OnReachedDestination@State_Minion@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Minion::OnReachedDestination(const Adept::ReceiverMessage* message) {}
 
+// There is no way to the place: chooses another one with the next step.
 // FUNCTION: 008001e0 ?OnNoPath@State_Minion@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Minion::OnNoPath(const Adept::ReceiverMessage* message)
 {

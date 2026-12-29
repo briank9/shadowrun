@@ -87,6 +87,7 @@ public:
         virtual ~PositionInfo();                                       // 0x005e6e10
         PositionInfo& operator=(const PositionInfo& other);            // 0x005e7470
         unsigned short GetObject() const { return m_object; }
+        const Vec3& GetPlace() const { return m_place; }
 
     private:
         Shape* m_shape;                                                // +0x04
@@ -96,6 +97,12 @@ public:
         unsigned short m_object;                                       // +0x1c  its place in the handle table, 0: none
         TeamId m_team;                                                 // +0x20
     };
+    // Which grid of the map is for an object. Most functions here get it as an int; the exe loads it like a structure. The names are ours.
+    struct ObjectSize
+    {
+        int m_value;
+    };
+    static const ObjectSize& AsObjectSize(const int& size) { return (const ObjectSize&)size; }
     class PositionList
     {
     public:
@@ -103,6 +110,8 @@ public:
         ~PositionList() {}
         void Add(const PositionInfo& position) { m_positions.push_back(position); }
         void Clear() { m_positions.clear(); }
+        int GetSize() const { return m_positions.size(); }
+        const PositionInfo& operator[](int i) const { return m_positions[i]; }
         // The one that belongs to the object.
         __forceinline void Remove(unsigned short object)
         {

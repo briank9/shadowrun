@@ -6,6 +6,8 @@
 #include "DyconetClient.h"
 #include "NetTransaction.h"
 
+namespace sr { class WorldUpdateHistory; }
+
 namespace PCNetwork
 {
 class GameConnection;
@@ -97,9 +99,16 @@ public:
     bool IsLoaded() const { return m_flagBits.m_isLoaded; }
     // INLINE: 0069e280 ?IsMapLoaded@GameClient@PCNetwork@@QBE_NXZ
     bool IsMapLoaded() const { return m_flagBits.m_isMapLoaded; }
+    // Whether the bit for running is set for this machine.
     // INLINE: 0069e290 ?IsRunning@GameClient@PCNetwork@@QBE_NXZ
-    bool IsRunning() const { return m_flagBits.m_isRunning; }
+    bool IsRunning() const
+    {
+        unsigned flags = m_flags;
+        flags >>= GameClientTransaction::kRunning;
+        return flags & 1;
+    }
     bool IsPrimed() const { return m_flagBits.m_isPrimed; }
+    // Whether the connection to this machine is active.
     // INLINE: 0069e0c0 ?IsActive@GameClient@PCNetwork@@QBE_NXZ
     bool IsActive() const { return m_conduit->IsActive(); }
     const ApplicationState& GetApplicationState() const { return m_applicationState; }
@@ -135,23 +144,29 @@ public:
     unsigned char    m_unknownB34[0x78];                               // +0xb34  only cleared here
     GameConnection*  m_gameConnection;                                 // +0xbac
     Netlib::Trunk*   m_trunk;                                          // +0xbb0
-    int              m_unknownBB4;                                     // +0xbb4
+    sr::WorldUpdateHistory* m_history;                                 // +0xbb4
     int              m_unknownBB8[2];                                  // +0xbb8
 };
 }
 
 namespace Netlib
 {
+// Writes the state in 3 bits.
 // INLINE: 0069df40 ?Write@Bitstream@Netlib@@QAEXABUApplicationState@PCNetwork@@@Z
 inline void Bitstream::Write(const PCNetwork::ApplicationState& state) { WriteBits(*(const unsigned long*)&state.m_value, 3); }
+// Reads the state from 3 bits.
 // INLINE: 0069df50 ?Read@Bitstream@Netlib@@QAEXAAUApplicationState@PCNetwork@@@Z
 inline void Bitstream::Read(PCNetwork::ApplicationState& state) { ReadBits(*(unsigned long*)&state.m_value, 3); }
+// Writes the phase in 4 bits.
 // INLINE: 0069df60 ?Write@Bitstream@Netlib@@QAEXABURoundPhase@PCNetwork@@@Z
 inline void Bitstream::Write(const PCNetwork::RoundPhase& phase) { WriteBits(*(const unsigned long*)&phase.m_value, 4); }
+// Reads the phase from 4 bits.
 // INLINE: 0069df70 ?Read@Bitstream@Netlib@@QAEXAAURoundPhase@PCNetwork@@@Z
 inline void Bitstream::Read(PCNetwork::RoundPhase& phase) { ReadBits(*(unsigned long*)&phase.m_value, 4); }
+// Writes the kind in 3 bits.
 // INLINE: 0069df80 ?Write@Bitstream@Netlib@@QAEXABUGameClientTransactionKind@PCNetwork@@@Z
 inline void Bitstream::Write(const PCNetwork::GameClientTransactionKind& kind) { WriteBits(*(const unsigned long*)&kind.m_value, 3); }
+// Reads the kind from 3 bits.
 // INLINE: 0069df90 ?Read@Bitstream@Netlib@@QAEXAAUGameClientTransactionKind@PCNetwork@@@Z
 inline void Bitstream::Read(PCNetwork::GameClientTransactionKind& kind) { ReadBits(*(unsigned long*)&kind.m_value, 3); }
 }

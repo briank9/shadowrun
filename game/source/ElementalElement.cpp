@@ -28,6 +28,7 @@ void Element::UnregisterClass()
     s_class = 0;
 }
 
+// Notes that the loading has started; the mark that it goes on is cleared.
 // FUNCTION: 00544070 ?StartLoading@Element@Elemental@@UAEXXZ
 void Element::StartLoading() { m_flags = (m_flags & ~kLoadGoesOn) | kLoadStarted; }
 
@@ -209,7 +210,7 @@ void Element::RemoveFromParent() { m_parent.LookUp()->RemoveChild(static_cast<Ch
 
 // Returns the matrix for no movement and no rotation.
 // FUNCTION: 005451f0 ?GetIdentityMatrix@Elemental@@YAABUMatrix4x3@@XZ
-const Matrix4x3& GetIdentityMatrix()
+const Matrix4x3& GetIdentityMatrix() throw()
 {
     struct Value : Matrix4x3
     {

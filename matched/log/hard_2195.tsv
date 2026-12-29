@@ -1,1 +1,2 @@
 004fb030	99.9	12100	0		unchanged, 4 wrong bytes (1595 15a3 15be 15c8). About 12,100 variants: product operand orders, forms of the writes to absolute.m[0], named and unnamed u.x/u.y/u.z, fabs against fabsf; everything that turns these four breaks 51 or more bytes elsewhere
+004fb030	100.0	140	4	/O2 /Gy /EHsc /arch:SSE2	MATCH (6267/6267 B): single (double)(ax * a0.y) cast in edge test 13 flips the two product loads/muls (4 rows at 1166-1177) with zero extra bytes or spills

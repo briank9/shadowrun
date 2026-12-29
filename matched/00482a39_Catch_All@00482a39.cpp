@@ -1,4 +1,5 @@
 // STATUS: 0.0% catch(...) funclet has no own COFF symbol (lives inside Parent); not matchable as a standalone function
+// DOES: [Core] Error handler of another function: releases the 16 byte elements it had already built and throws the error on.
 struct Buf { int d[4]; };
 
 struct Owner {

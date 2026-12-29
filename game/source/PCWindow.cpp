@@ -6,6 +6,7 @@
 #include <string.h>
 #include <vector>
 #include "PCWindow.h"
+#include "RasterizerPC9.h"
 #include "RegistryKey.h"
 #include "SharedString.h"
 #include "UserManager.h"
@@ -188,18 +189,21 @@ extern WindowFunction g_windowFunction;                                // 0x0193
 extern volatile int   g_cursorState;                                   // 0x0193da84  the cursor is hidden below 0
 extern Monitors*      g_monitors;                                      // 0x0193da88
 
+// The window hands its messages to this function until ClearWindowFunction.
 // FUNCTION: 00672050 ?SetWindowFunction@@YAXP6GJPAXIIJ@Z@Z
 void SetWindowFunction(WindowFunction function)
 {
     g_windowFunction = function;
 }
 
+// Messages to the window are no longer handed on to a function of somebody else.
 // FUNCTION: 00672060 ?ClearWindowFunction@@YAXXZ
 void ClearWindowFunction()
 {
     g_windowFunction = 0;
 }
 
+// Gets the lock ready that guards the cursor.
 // FUNCTION: 00672070 ?InitWindowLock@@YAXXZ
 void InitWindowLock()
 {
@@ -207,12 +211,12 @@ void InitWindowLock()
 }
 
 // Starts the graphics in a window that somebody else has made. Nobody calls it.
-// FUNCTION: 00672080 ?UseWindow@@YAXPAX0H_NH@Z
-void UseWindow(void* instance, void* window, int unknown, bool unknown2, int unknown3)
+// FUNCTION: 00672080 ?UseWindow@@YAXPAX0H_N1@Z
+void UseWindow(void* instance, void* window, int unknown, bool isSafe, bool isFullScreen)
 {
     InitializeCriticalSection(&g_cursorLock);
     g_window = window;
-    StartGraphics(window, unknown2, unknown3);
+    PC::RasterizerPC9::Create(window, isSafe, isFullScreen);
 }
 
 // Calculates how large the whole window must be so that its inside has a given size.
@@ -225,6 +229,7 @@ void GetWindowSize(int width, int height, int* windowWidth, int* windowHeight)
     *windowHeight = area.bottom - area.top;
 }
 
+// Deletes the lock again at the end of the game.
 // FUNCTION: 00672100 ?DeleteWindowLock@@YAXXZ
 void DeleteWindowLock()
 {
@@ -360,6 +365,7 @@ bool RunProgram(const char* command, bool showsWindow)
     return true;
 }
 
+// Brings the picture of the pointer up to date; calls UpdateCursor with true.
 // FUNCTION: 00672770 ?UpdateCursorPicture@@YA_NXZ
 bool UpdateCursorPicture()
 {
@@ -423,6 +429,7 @@ SharedWString GetErrorText(unsigned long error)
     return result;
 }
 
+// The name of the computer as Windows knows it, or "unavailable".
 // FUNCTION: 00672ad0 ?GetMachineName@@YAXAAVSharedWString@@@Z
 void GetMachineName(SharedWString& name)
 {

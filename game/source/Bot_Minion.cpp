@@ -25,6 +25,7 @@ void Bot_Minion::UnregisterClass()
 // FUNCTION: 008189b0 ??_GBot_Minion@sr@@UAEPAXI@Z
 Bot_Minion::~Bot_Minion() {}
 
+// Enters the state; nothing has been summoned yet.
 // FUNCTION: 00818980 ?Enter@Bot_Minion@sr@@UAEXXZ
 void Bot_Minion::Enter()
 {

@@ -8,8 +8,12 @@ class SharedWString;
 namespace Adept { class Entity; }
 namespace gaia { class AreaOfOperation; }
 
+class SharedWString;
+
 namespace sr
 {
+class Object;
+
 class Dialogue
 {
 public:

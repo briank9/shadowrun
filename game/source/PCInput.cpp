@@ -167,6 +167,7 @@ extern bool g_isVibrationOn;                                           // 0x010f
 
 namespace PC
 {
+// Gives the device back to DirectInput.
 // FUNCTION: 00674bd0 ?Release@DXController@PC@@UAEXXZ
 void DXController::Release()
 {
@@ -202,6 +203,7 @@ void DInput::GrowCursorArea(int right, int bottom)
     ClipCursor(&m_cursorArea);
 }
 
+// Lets the mouse pointer go wherever it could go before the game was started.
 // FUNCTION: 00674c80 ?RestoreCursorArea@DInput@PC@@QAEXXZ
 void DInput::RestoreCursorArea()
 {
@@ -229,6 +231,7 @@ bool DInput::IsInFront() const
     return true;
 }
 
+// Asks for all controllers to be switched on and read again.
 // FUNCTION: 00674d70 ?ResetControllers@DInput@PC@@UAEXXZ
 void DInput::ResetControllers()
 {
@@ -266,6 +269,7 @@ bool DInput::GetKeyName(int key, SharedWString* name)
     return false;
 }
 
+// DirectInput calls this for each part of a controller. Counts those with force feedback; 1 means go on.
 // FUNCTION: 00674e60 ?CountForceAxis@PC@@YGHPBUDeviceObject@@PAX@Z
 int __stdcall CountForceAxis(const DeviceObject* object, void* count)
 {
@@ -322,6 +326,7 @@ void DXController::StopVibration()
         SetVibration(0.0f, 0.0f);
 }
 
+// Something was pressed or moved: the controller is in use again.
 // FUNCTION: 00674fe0 ?ResetIdleTime@XInputController@PC@@UAEXXZ
 void XInputController::ResetIdleTime()
 {
@@ -341,6 +346,7 @@ void XInputController::SetVibration(float left, float right)
     }
 }
 
+// Switches both motors off.
 // FUNCTION: 00675050 ?StopVibration@XInputController@PC@@UAEXXZ
 void XInputController::StopVibration()
 {
@@ -385,6 +391,7 @@ void KeyboardMouseInputController::SetExclusive()
 {
 }
 
+// Something was pressed or moved: keyboard and mouse are in use again.
 // FUNCTION: 00675140 ?ResetIdleTime@KeyboardMouseInputController@PC@@UAEXXZ
 void KeyboardMouseInputController::ResetIdleTime()
 {
@@ -481,6 +488,7 @@ void DXController::SetAxis(int axis, long value, bool isMapped)
     }
 }
 
+// Asks DirectInput for the present state and turns buttons, axes, sliders and direction pads into the numbers of the game.
 // FUNCTION: 00675390 ?Update@DXController@PC@@UAE_NXZ
 bool DXController::Update()
 {
@@ -532,6 +540,7 @@ void DInput::AcquireAll()
     }
 }
 
+// Gives all devices free, for example when another window comes to the front.
 // FUNCTION: 00675980 ?UnacquireAll@DInput@PC@@UAEXXZ
 void DInput::UnacquireAll()
 {
@@ -539,6 +548,7 @@ void DInput::UnacquireAll()
         m_controllers[i]->Unacquire();
 }
 
+// Runs once in each frame: does what was asked for since the last one, then reads the devices if the game is in front.
 // FUNCTION: 006759b0 ?Update@DInput@PC@@UAEXM@Z
 void DInput::Update(float duration)
 {
@@ -688,6 +698,7 @@ void DInput::SetVibration(int controller, float left, float right)
     }
 }
 
+// Switches the motors of one controller off; nothing for a number that does not exist.
 // FUNCTION: 00675cf0 ?StopVibration@DInput@PC@@UAEXH@Z
 void DInput::StopVibration(int controller)
 {
@@ -789,6 +800,7 @@ void KeyboardMouseInputController::ReleaseExclusive()
     Acquire();
 }
 
+// Takes hold of both devices, the mouse for this window alone if wanted. False when Windows does not allow it.
 // FUNCTION: 00676170 ?Acquire@KeyboardMouseInputController@PC@@UAE_NXZ
 bool KeyboardMouseInputController::Acquire()
 {
@@ -1018,6 +1030,8 @@ KeyboardMouseInputController::KeyboardMouseInputController()
 
 static inline float Clamp(float value) { return value < 0.0f ? 0.0f : value > 1.0f ? 1.0f : value; }
 
+// Reads all keys, the movement of the mouse and its buttons. After ten minutes without input they count as idle.
+// When the mouse belongs to the game, the pointer is kept away from the border of the window.
 // FUNCTION: 00676e10 ?Update@KeyboardMouseInputController@PC@@UAE_NXZ
 bool KeyboardMouseInputController::Update()
 {

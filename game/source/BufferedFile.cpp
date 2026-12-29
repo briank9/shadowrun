@@ -22,6 +22,7 @@ BufferedFile::BufferedFile()
     m_bufferPlace = kNotUsed;
 }
 
+// Reads one character, from the buffer when it is there, else from the file. False at the end of the file.
 // FUNCTION: 00497400 ?ReadCharacter@BufferedFile@IO@@UAE_NPAD@Z
 bool BufferedFile::ReadCharacter(char* character)
 {
@@ -69,6 +70,7 @@ void BufferedFile::Close()
     m_buffer = 0;
 }
 
+// Gets the buffer. With size 0, a file that is read is loaded whole at once, and the buffer of one that is written grows with it.
 // FUNCTION: 00497510 ?CreateBuffer@BufferedFile@IO@@AAEXH@Z
 void BufferedFile::CreateBuffer(int size)
 {
@@ -101,6 +103,7 @@ void BufferedFile::CreateBuffer(int size)
         m_bufferPlace = 0;
 }
 
+// Copies from the buffer when all bytes are in it. Else it fills the buffer anew from here; larger pieces go past the buffer.
 // FUNCTION: 004975e0 ?ReadBytes@BufferedFile@IO@@UAEPAVStream@2@PAXH@Z
 Stream* BufferedFile::ReadBytes(void* data, int size)
 {
@@ -131,6 +134,8 @@ Stream* BufferedFile::ReadBytes(void* data, int size)
     return this;
 }
 
+// Writes into the buffer as long as the bytes fit; without a fixed size the buffer grows.
+// Else the old contents go to the file first; pieces larger than the buffer are written directly.
 // FUNCTION: 004976b0 ?WriteBytes@BufferedFile@IO@@UAEPAVStream@2@PBXH@Z
 Stream* BufferedFile::WriteBytes(const void* data, int size)
 {
@@ -178,6 +183,7 @@ Stream* BufferedFile::WriteBytes(const void* data, int size)
     return this;
 }
 
+// Reads a line of a text file with 1-byte characters and converts it to wide ones. False at the end and when the line is too long.
 // FUNCTION: 004977f0 ?ReadLine@BufferedFile@IO@@UAE_NPAPA_WI_N@Z
 bool BufferedFile::ReadLine(wchar_t** line, unsigned maxLength, bool isWide)
 {
@@ -242,6 +248,7 @@ BufferedFile::~BufferedFile()
     BufferedFile::Close();
 }
 
+// Opens the file and gets its buffer; bufferSize 0 stands for a buffer as large as the file.
 // FUNCTION: 00497a30 ?Open@BufferedFile@IO@@QAEXABVSharedWString@@KKKKHH@Z
 void BufferedFile::Open(const SharedWString& path, unsigned long access, unsigned long share, unsigned long creation,
                         unsigned long attributes, int isExclusive, int bufferSize)

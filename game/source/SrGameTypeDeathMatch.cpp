@@ -10,6 +10,7 @@
 #include "GameLog.h"
 #include "NetLock.h"
 #include "RandomNumber.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "Dialogue.h"
@@ -70,6 +71,7 @@ void srGameTypeDeathMatch::EnterRunning()
     m_firstCarrier.Clear();
 }
 
+// Asks each player for the equipment that was saved for them; runs before a match.
 // FUNCTION: 007617a0 ?RequestAllEquipment@srGameTypeDeathMatch@sr@@AAEXXZ
 void srGameTypeDeathMatch::RequestAllEquipment()
 {
@@ -303,6 +305,7 @@ short srGameTypeDeathMatch::GetArtifactIndex()
     return 0;
 }
 
+// A machine that does not run the rules learns here which object the artifact is.
 // FUNCTION: 00762460 ?TakeArtifact@srGameTypeDeathMatch@sr@@UAEXG@Z
 void srGameTypeDeathMatch::TakeArtifact(unsigned short index)
 {
@@ -561,6 +564,7 @@ void srGameTypeDeathMatch::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"sr::srGameTypeDeathMatch", srGameType::s_class, kClassGroupShadowrun, 520, 38, s_versions, Create, 0, 0);
 }
 
+// Runs in the time for buying: also shows the markers of the mode; the artifact has not been moved yet.
 // FUNCTION: 007639a0 ?StepBuyTime@srGameTypeDeathMatch@sr@@UAEXXZ
 void srGameTypeDeathMatch::StepBuyTime()
 {
@@ -652,7 +656,7 @@ void srGameTypeDeathMatch::NotifyCinemas()
             {
                 m_lastCarried = g_gameClock->GetExactTime();
                 srPlayer* player = artifact->GetHolder().Get()->GetPlayer().Get();
-                artifact->GetHolder().Get()->m_unknownBB8 = false;
+                artifact->GetHolder().Get()->SetProtected(false);
                 if (player)
                 {
                     player->AddArtifactTime(g_gameClock->GetExactFrameTime());

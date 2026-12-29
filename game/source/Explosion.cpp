@@ -77,6 +77,7 @@ void Explosion::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Explosion", Emitter::s_class, kClassGroupPixelStorm, 7, 0, s_versions, Create);
 }
 
+// Starts with an amount of 0.
 // FUNCTION: 006df440 ?InitAmount@Explosion@PixelStorm@@UAEXPAVComponent@2@@Z
 void Explosion::InitAmount(Component* component) { component->SetAmount(0.0f); }
 
@@ -106,6 +107,7 @@ void Explosion::AddStepAmount(const float* values, Component* component, const C
     *amount += step->m_time * perSecond;
 }
 
+// Sets the amount back to 0.
 // FUNCTION: 006df550 ?ClearAmount@Explosion@PixelStorm@@UAEXPAVComponent@2@@Z
 void Explosion::ClearAmount(Component* component) { component->SetAmount(0.0f); }
 }

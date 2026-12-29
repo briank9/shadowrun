@@ -20,6 +20,7 @@ struct NatType
     NatType(unsigned value) : m_value(value) {}
     // INLINE: 00637b40 ??9NatType@Netlib@@QBE_NABU01@@Z
     bool operator!=(const NatType& other) const { return m_value != other.m_value; }
+    // Sets the kind back to unknown.
     // INLINE: 00637b60 ?Clear@NatType@Netlib@@QAEXXZ
     void Clear() { m_value = kNatNull; }
     // Like LocalUserIndex::IsNobody.
@@ -118,6 +119,7 @@ struct Invitation
         m_host = host;
         m_isFromGame = isFromGame;
     }
+    // Empties the invitation: who sent it, for whom, and to which match.
     // INLINE: 00637e50 ?Clear@Invitation@Netlib@@QAEXXZ
     void Clear()
     {

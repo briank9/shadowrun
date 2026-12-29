@@ -7,6 +7,8 @@
 
 namespace sr
 {
+class Biped;
+
 struct ReflexesValues
 {
     MoveValues   m_unknown00;                                          // +0x00
@@ -36,9 +38,9 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c6c
 
-protected:
-    bool m_isUnknownB8;                                                // +0xb8
-    float m_unknownBC;                                                 // +0xbc
+public:
+    bool m_canSwitchOn;                                                // +0xb8
+    float m_duration;                                                  // +0xbc
     ReflexesValues m_unknownC0;                                        // +0xc0
     ReflexesValues m_unknown100;                                       // +0x100
 };
@@ -49,4 +51,3 @@ namespace IO
 Stream* ReadValue(Stream* stream, Array<float>& value);
 Stream* WriteValue(Stream* stream, const Array<float>& value);
 }
-// INLINE: 007dd640 ?GetNumBytes@?$Array@M@@QBEHXZ

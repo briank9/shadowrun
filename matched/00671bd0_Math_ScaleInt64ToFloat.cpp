@@ -1,4 +1,5 @@
 // STATUS: 5.3% x87 control word save/restore (fnstcw, fldcw) not expressible in C without asm
+// DOES: [Time] Changes a count of the precise clock into seconds.
 extern double g_scale_40;                              // DAT_0193da40
 extern unsigned g_fpucw;                               // DAT_0193da38
 

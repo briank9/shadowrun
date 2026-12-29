@@ -93,6 +93,7 @@ double State_Search::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state and lets the character move freely again.
 // FUNCTION: 0083e300 ?Leave@State_Search@sr@@UAEXXZ
 void State_Search::Leave()
 {
@@ -117,7 +118,7 @@ void State_Search::StartSearch()
     gaia::AIEntity* entity = owner->GetEntity();
     const Matrix4x3& to = owner->GetTransform();
     const Matrix4x3& from = owner->GetTransform();
-    request.Begin(from.position, to.position, entity->GetSize(), 11, owner->GetTeam(), owner->GetPathFlags(), 0, 0, 0, m_radius, 0);
+    request.Begin(from.position, to.position, gaia::AIMap::AsObjectSize(entity->GetSize()), 11, owner->GetTeam(), owner->GetPathFlags(), 0, 0, 0, m_radius, 0);
     gaia::AIEntity* now = owner->GetEntity();
     m_search->Submit(request, now->GetUnknown20(), now->GetUnknown14C());
 }
@@ -129,6 +130,7 @@ void State_Search::RegisterClass()
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
 }
 
+// Enters the state. In the moods 1 and 5 the character first shows the mood 6. Then the search begins.
 // FUNCTION: 0083e620 ?Enter@State_Search@sr@@UAEXXZ
 void State_Search::Enter()
 {

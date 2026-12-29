@@ -1,4 +1,5 @@
 // STATUS: 9.4% catch(...) funclet of a parent function (uses the parent frame via ebp-0x14); no standalone source can reproduce it
+// DOES: [Core] Error handler of another function: frees the memory block it had allocated and throws the error on.
 // FUNCTION: 00449b2e
 void __stdcall Mem_FreeOrRelease(int p, void* q);
 extern void* g_catch_ptr;

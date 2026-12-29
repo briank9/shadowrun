@@ -14,6 +14,11 @@ public:
         m_value = (~bits & key) | (~key & bits);
     }
     void SetKeyed(const float& value) { m_value = *(const unsigned*)&value; }
+    __forceinline float Get(unsigned key) const
+    {
+        unsigned bits = (~key & m_value) | (~m_value & key);
+        return *(const float*)&bits;
+    }
 
 private:
     unsigned m_value;

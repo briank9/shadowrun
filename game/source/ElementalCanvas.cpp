@@ -38,6 +38,7 @@ Canvas::~Canvas() { delete m_snapshot; }
 // FUNCTION: 00543400 ?Create@Canvas@Elemental@@SAPAXW4HandlePool@@@Z
 void* Canvas::Create(HandlePool pool) { return new (pool) Canvas(s_class); }
 
+// Empties the snapshot. The mark for something to draw stays set after this.
 // FUNCTION: 00543460 ?Shutdown@Canvas@Elemental@@UAEXXZ
 void Canvas::Shutdown()
 {
@@ -45,9 +46,11 @@ void Canvas::Shutdown()
     m_hasDrawing = true;
 }
 
+// Collects what the camera sees and notes whether there is anything to draw.
 // FUNCTION: 00543480 ?Collect@Canvas@Elemental@@UAEXXZ
 void Canvas::Collect() { m_hasDrawing = m_camera->CollectDrawCommands(m_snapshot); }
 
+// Hands the snapshot to the camera.
 // FUNCTION: 005434a0 ?Vf0F@Canvas@Elemental@@UAEXXZ
 void Canvas::Vf0F() { m_camera->Vf28(m_snapshot); }
 

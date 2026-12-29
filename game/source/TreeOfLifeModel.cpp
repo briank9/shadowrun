@@ -35,7 +35,7 @@ void TreeOfLifeModel::SaveNewEntity(IO::Stream* stream) { TreeOfLife::SaveNew(st
 // FUNCTION: 007e02f0 ??0TreeOfLifeModel@sr@@QAE@PAVClassData@@@Z
 TreeOfLifeModel::TreeOfLifeModel(ClassData* classData) : MagicModel(classData), m_unknown100(1)
 {
-    m_unknownF8 = g_noResource;
+    m_treeModel = g_noResource;
 }
 
 // Creates an object of the class sr::TreeOfLifeModel: gets 264 bytes and a handle, then runs the constructor with the class data;
@@ -57,7 +57,7 @@ void TreeOfLifeModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
     MagicModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknownF8);
+        IO::Read(stream, m_treeModel);
         IO::Read(stream, m_unknown100);
     }
 }
@@ -69,7 +69,7 @@ void TreeOfLifeModel::Save(IO::Stream* stream, ErrorList* errors)
     MagicModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownF8);
+        IO::Write(stream, m_treeModel);
         IO::Write(stream, m_unknown100);
     }
 }

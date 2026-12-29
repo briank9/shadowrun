@@ -22,7 +22,11 @@ public:
 
     void SetMood(int mood);                                            // 0x005f7660  a dead one keeps its mood
     void AddFlags(bool flag1, bool flag2);                             // 0x005f76e0
+    // The highest of these causes that it has, or 0. The name is a guess.
+    int FindCause(unsigned causes) const;                         // 0x005f7720
+    void AddFlags(unsigned flags);                                     // 0x005f7760
     int GetMood() const { return m_mood; }
+    unsigned GetCauses() const { return m_causes; }
     unsigned GetFlags() const { return m_unknown1C[1]; }
     int GetUnknown0C() const { return m_unknown0C; }
     // INLINE: 00822110 ?GetCause@AIEmotion@gaia@@QBE?AW4MoodCause@2@XZ
@@ -32,7 +36,8 @@ private:
     int  m_unknown04;                                                  // +0x04
     int  m_mood;                                                       // +0x08
     int  m_unknown0C;                                                  // +0x0c
-    int  m_unknown10[2];                                               // +0x10
+    unsigned m_causes;                                                 // +0x10  a bit for each thing that has just happened to it
+    int  m_unknown14;                                                  // +0x14
     MoodCause m_cause;                                                 // +0x18
     int  m_unknown1C[4];                                               // +0x1c
 };

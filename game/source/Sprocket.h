@@ -44,6 +44,7 @@ public:
     bool IsEmpty() const { return m_next == m_first; }
     // INLINE: 00663590 ?IsFull@PacketQueue@Netlib@@QBE_NXZ
     bool IsFull() const { return ((m_next + 1) & (kSize - 1)) == m_first; }
+    // Adds a packet at the end. Nobody checks whether the ring is full.
     // INLINE: 006635b0 ?Push@PacketQueue@Netlib@@QAEXPAVPacket@2@@Z
     void Push(Packet* packet)
     {
@@ -52,6 +53,7 @@ public:
         m_next = (m_next + 1) & (kSize - 1);
         LeaveCriticalSection(&m_lock);
     }
+    // Takes the oldest packet out. The caller has to look first whether there is one.
     // INLINE: 006635f0 ?Pop@PacketQueue@Netlib@@QAEPAVPacket@2@XZ
     Packet* Pop()
     {
@@ -87,6 +89,7 @@ public:
     bool IsEmpty() const { return m_count == 0; }
     // INLINE: 00663440 ?IsFull@PacketSchedule@Netlib@@QBE_NXZ
     bool IsFull() const { return m_count == m_capacity; }
+    // Puts a packet into the row by its time. The one that is due first stands at the end.
     // INLINE: 00663450 ?Add@PacketSchedule@Netlib@@QAEXPAVPacket@2@VNetTime@2@@Z
     void Add(Packet* packet, NetTime time)
     {
@@ -113,6 +116,7 @@ public:
         }
         return packet;
     }
+    // Takes the packet out that is due first. time also gets when that is; there must be at least one packet.
     // INLINE: 006634f0 ?RemoveFirst@PacketSchedule@Netlib@@QAEPAVPacket@2@PAVNetTime@2@@Z
     Packet* RemoveFirst(NetTime* time)
     {

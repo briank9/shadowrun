@@ -240,6 +240,7 @@ TextPrimitive::TextPrimitive(ClassData* classData) : Primitive(classData)
     m_unknown120 = Vec4::LastOne();
 }
 
+// Returns the value at +0xc8. What it is for is not known.
 // FUNCTION: 00567020 ?Vf0E@TextPrimitive@Elemental@@UAEMXZ
 float TextPrimitive::Vf0E() { return m_unknownC8; }
 
@@ -585,6 +586,8 @@ void TextPrimitive::WriteVertices(Vertex* vertices, const float* place, const fl
     }
 }
 
+// Draws the text of a step that was put aside. Text, place, size and color come from the parameters of the step.
+// Every character takes two triangles. Without a text or a vertex format nothing is drawn.
 // FUNCTION: 00568730 ?DrawStep@TextPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVDrawCommand@2@H@Z
 void TextPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket)
 {
@@ -617,7 +620,7 @@ void TextPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bucke
     bool isNew;
     const ShaderPass* pass = StartPass(command, bucket, &isNew);
     VertexDeclaration* declaration = style->m_vertexDeclaration.GetByCall();
-    DirectX::g_device->SetVertexLayout(declaration->m_layout);
+    DirectX::g_rasterizer->SetVertexLayout(declaration->m_layout);
     void* vertices;
     StartTriangles(snapshot, isNew, command, pass, bucket, m_type, (unsigned short)(count * 6), &vertices, m_vertexSize);
     if (vertices)

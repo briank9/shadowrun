@@ -13,6 +13,18 @@ public:
     // INLINE: 00611dc0 ??1SampleHistory@@QAE@XZ
     ~SampleHistory() {}
 
+    // In the place of the oldest one.
+    void Add(const float& value)
+    {
+        int next = m_next;
+        m_values[next] = value;
+        next++;
+        m_next = next == m_values.GetSize() ? 0 : next;
+    }
+    float GetSum(float start) const;                                   // 0x008894b0
+    // INLINE: 0088f120 ?GetAverage@SampleHistory@@QBEMXZ
+    float GetAverage() const { return GetSum(0.0f) / m_values.GetSizeReference(); }
+
 private:
     Array<float> m_values;                                             // +0x00
     Array<float> m_unknown08;                                          // +0x08  as long as the first one

@@ -74,6 +74,7 @@ public:
         *this = SharedWString(m_text, text);
         return *this;
     }
+    SharedWString& operator+=(wchar_t character);                      // 0x00455840
     int IndexOf(wchar_t character) const;                              // 0x00586360  -1 when it is not there
     int LastIndexOf(wchar_t character) const;                          // 0x005863a0
     int Count(wchar_t character) const;                                // 0x005863f0
@@ -87,6 +88,8 @@ public:
     bool IsBlank() const;                                              // 0x00466dc0  empty, or only spaces and tabs
 
     friend bool operator==(const SharedWString& a, const SharedWString& b) { return !(a != b.m_text); }
+
+    friend struct AlertScene;
 
 private:
     long* GetCounter() const { return (long*)((char*)m_text - 4); }

@@ -75,6 +75,7 @@ public:
     virtual int GetBone(int body);
 
     int GetNumBodies() const { return m_bodies.GetSize(); }
+    const KeyedList<hkRigidBody*, int>& GetBodyList() const { return m_bodies; }
     hkRigidBody* const* GetBodies() const { return &m_bodies[0]; }
     // The same as GetBone, in place.
     int GetBoneOfBody(int body) { return m_bodies.GetKey(body); }
@@ -87,6 +88,8 @@ private:
     // Moves all bodies to the pose that the skeleton has when its root is at the given place, at once or with a speed
     // that brings them there within the given time.
     void MoveBodies(const Matrix4x3& root, bool withSpeed, float time);
+
+protected:
 
     bool                         m_isPartOfPhysics;                    // +0x20  the bodies are in the world of Havok and not only there for rays; the name is a guess
     KeyedList<hkRigidBody*, int> m_bodies;                             // +0x24  the key is the number of the bone
@@ -101,6 +104,7 @@ private:
 // INLINE: 00614930 ??0?$KeyedList@PAVhkRigidBody@@H@@QAE@XZ
 // INLINE: 00614510 ??1?$KeyedList@PAVhkRigidBody@@H@@QAE@XZ
 // INLINE: 006126a0 ?GetKey@?$KeyedList@PAVhkRigidBody@@H@@QAEAAHH@Z
+// Finds the entry with the given key and returns its place, -1 when there is none.
 // INLINE: 00612450 ?Find@?$KeyedList@PAVhkRigidBody@@H@@QBEHABH@Z
 // INLINE: 006143b0 ?SetSize@?$KeyedList@PAVhkRigidBody@@H@@QAEXH@Z
 // INSTANTIATE: template class KeyedList<hkRigidBody*, int>;

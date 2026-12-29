@@ -33,6 +33,7 @@ void* DebrisMesh::Create(HandlePool pool) { return new (pool) DebrisMesh(s_class
 // FUNCTION: 008e81f0 ??_GDebrisMesh@sr@@UAEPAXI@Z
 DebrisMesh::~DebrisMesh() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 008e8180 ?RemoveFromMap@DebrisMesh@sr@@UAEXXZ
 void DebrisMesh::RemoveFromMap() { SimpleMesh::RemoveFromMap(); }
 

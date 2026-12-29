@@ -122,7 +122,7 @@ bool Bot_Grenade::Update()
 double Bot_Grenade::GetDesire()
 {
     srAI* owner = (srAI*)m_owner.LookUp();
-    if (owner->GetSrEntity()->m_numGrenades == 0)
+    if (owner->GetSrEntity()->m_grenades.m_count == 0)
         return 0.0f;
     if (owner->GetSrEntity()->m_unknown1E3 == true)
         return 0.0f;

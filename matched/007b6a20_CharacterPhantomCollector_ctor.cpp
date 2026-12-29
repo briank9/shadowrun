@@ -1,4 +1,5 @@
 // STATUS: 48.7% frame size exact, 32 bytes longer; 356 instruction rows differ with stack slots ignored, 472 with slots (363 and 479 before, same counter)
+// DOES: [Movement] Moves a character for one step: works out the wanted speed from the input and the path it follows, asks the physics how far it can go, and places and turns it.
 // left: the original loads cfg from the stack at every use, which leaves edi to info and ebx to proxy after the path block, here cfg and proxy take them; register order of the first rotation; the second rotation; one collector destructor call that the original merges
 // NOTE: not sure of: cfg as a reference to the returned pointer, and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD

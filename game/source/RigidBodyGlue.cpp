@@ -61,6 +61,7 @@ void RigidBodyGlue::SetFilter(World* world, unsigned layer, unsigned short group
     UpdateFilter(world);
 }
 
+// Takes the body out of the physics world and forgets its contacts.
 // FUNCTION: 006151f0 ?RemoveFromWorld@RigidBodyGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void RigidBodyGlue::RemoveFromWorld(World* world, Collidable* object)
 {
@@ -110,6 +111,7 @@ void RigidBodyGlue::ScaleVelocity(const Vec3& factors)
     body->Activate();
 }
 
+// Speeds the body up, by the length of the frame, but never above the limit.
 // FUNCTION: 00615450 ?AddVelocity@RigidBodyGlue@Havok@@UAEXABUVec3@@M@Z
 void RigidBodyGlue::AddVelocity(const Vec3& velocity, float limit)
 {
@@ -132,6 +134,7 @@ void RigidBodyGlue::AddVelocity(const Vec3& velocity, float limit)
     body->Activate();
 }
 
+// Lets the body spin faster, by the length of the frame, but never above the limit.
 // FUNCTION: 006155f0 ?AddSpin@RigidBodyGlue@Havok@@UAEXABUVec3@@M@Z
 void RigidBodyGlue::AddSpin(const Vec3& spin, float limit)
 {
@@ -186,6 +189,7 @@ void RigidBodyGlue::SetFixed(bool isFixed)
     m_isStatic = true;
 }
 
+// Nothing can move the body after this.
 // FUNCTION: 00615820 ?MakeFixed@RigidBodyGlue@Havok@@UAEXXZ
 void RigidBodyGlue::MakeFixed()
 {
@@ -259,6 +263,8 @@ void RigidBodyGlue::ReadBack(Collidable* object)
     }
 }
 
+// Puts the body where the object is, gives it the speed and spin of the object, and enters it in the physics world.
+// A body that wants to know about its contacts gets its listeners here.
 // FUNCTION: 00615ee0 ?AddToWorld@RigidBodyGlue@Havok@@UAEXPAVWorld@2@PAVCollidable@2@@Z
 void RigidBodyGlue::AddToWorld(World* world, Collidable* object)
 {

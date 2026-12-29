@@ -85,6 +85,7 @@ float State_Investigate::GetUnknown108() const
     return m_unknown108[0];
 }
 
+// Has nothing of its own to do; always returns true.
 // FUNCTION: 0083ba80 ?Update@State_Investigate@sr@@UAE_NXZ
 bool State_Investigate::Update()
 {
@@ -98,6 +99,7 @@ double State_Investigate::GetDesire()
     return 0.0f;
 }
 
+// The character has come to the place: the state is done, if m_unknown44 (not understood) is set.
 // FUNCTION: 0083bab0 ?OnReachedDestination@State_Investigate@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void State_Investigate::OnReachedDestination(const Adept::ReceiverMessage* message)
 {

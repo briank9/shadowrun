@@ -31,6 +31,7 @@ void Team::UnregisterClass()
     s_class = 0;
 }
 
+// Sets the score to 0 for a new match.
 // FUNCTION: 0051fbe0 ?ResetScore@Team@Adept@@QAEXXZ
 void Team::ResetScore() { m_score = 0; }
 

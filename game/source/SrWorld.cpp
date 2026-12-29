@@ -5,6 +5,7 @@
 #include "SrWorld.h"
 #include "AI.h"
 #include "GameAssert.h"
+#include "HudRenderer.h"
 #include "CollisionFilter.h"
 #include "ComponentPlacement.h"
 #include "ElementalCamera.h"
@@ -12,6 +13,7 @@
 #include "ErrorList.h"
 #include "OrderFormSrEvent.h"
 #include "SimpleMeshModel.h"
+#include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "SrGameType.h"
@@ -46,12 +48,6 @@ Adept::Entity* SpawnCharacter(const ResourceId& model, const Vec3& position, con
                               bool isStarted, const ResourceId& unknown1, Elemental::Element* element, const SharedWString& name,
                               const SharedWString& aiName, bool unknown2);               // 0x0077b070
 }
-class HudRenderer
-{
-public:
-    void DrawWindows();                                                // 0x006f8b80
-};
-extern HudRenderer* g_hudRenderer;                                     // 0x01942c18
 extern sr::srLightManager* g_srLightManager;                           // 0x01942c1c
 
 // Something that Elemental gets when the class is made; what it is, is not known.
@@ -85,8 +81,9 @@ void srWorld::UnregisterClass()
     s_class = 0;
 }
 
-// FUNCTION: 008f9550 ?SaveState@srWorld@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
-void srWorld::SaveState(IO::Stream* stream, ErrorList* errors) { gaia::gaiaWorld::SaveState(stream, errors); }
+// Only calls the function of the base class.
+// FUNCTION: 008f9550 ?ApplyPlacementMarks@srWorld@sr@@UAEPAVCell@Adept@@PAV34@H@Z
+Adept::Cell* srWorld::ApplyPlacementMarks(Adept::Cell* cell, int options) { return gaia::gaiaWorld::ApplyPlacementMarks(cell, options); }
 
 // FUNCTION: 008f95d0 ?Save@srWorld@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srWorld::Save(IO::Stream* stream, ErrorList* errors) { gaia::gaiaWorld::Save(stream, errors); }
@@ -192,6 +189,7 @@ void srWorld::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
 }
 
+// Runs before a saved game is loaded: the marks of shots on the walls go away.
 // FUNCTION: 008f9b00 ?PrepareForLoadState@srWorld@sr@@UAEXXZ
 void srWorld::PrepareForLoadState()
 {
@@ -264,9 +262,9 @@ void srWorld::Vf57()
             continue;
         Biped* character = (Biped*)object;
         bool isLying = character->IsLyingOrDying(character->LookUpModel());
-        if (!isLying || character->m_unknown989)
+        if (!isLying || character->IsUnknown989())
         {
-            if (!character->m_unknown988)
+            if (!character->IsUnknown988())
                 continue;
             if (character->GetOwnerBiped().LookUp() && !character->GetOwnerBiped().Get()->IsDead(character->GetObjectModel()))
                 continue;
@@ -283,14 +281,15 @@ void srWorld::Vf57()
         ++j;
         if (!weapon->IsCarried())
         {
-            if (weapon->IsSwitchedOn())
-                weapon->SetSwitchedOn(false);
-            if (weapon->IsTriggerHeld())
-                weapon->SetTriggerHeld(true);
+            if (weapon->IsActive())
+                weapon->SetActive(false);
+            if (weapon->HasFireEffect())
+                weapon->EndFireEffect(true);
         }
     }
 }
 
+// Runs a step of all emitters of the map. The list is locked meanwhile.
 // FUNCTION: 008fa390 ?UpdateEmitters@srWorld@sr@@AAEXXZ
 void srWorld::UpdateEmitters()
 {
@@ -328,7 +327,7 @@ void srWorld::Vf5A()
             }
         }
     }
-    g_hudRenderer->DrawWindows();
+    sr::g_hudRenderer->DrawWindows();
 }
 
 // Forgets the emitters; another thread may use the list, so it takes the lock.

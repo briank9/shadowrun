@@ -72,6 +72,7 @@ void MachineNameTable::GetName(const PortAddress& address, MachineName& name)
 // FUNCTION: 00662fd0 ?Contains@MachineNameTable@Netlib@@QBE_NABVPortAddress@2@@Z
 bool MachineNameTable::Contains(const PortAddress& address) const { return !Find(address).IsUnset(); }
 
+// Notes the name of a machine under its address, at most 32 of them. A new name replaces the old one.
 // FUNCTION: 00662ff0 ?Add@MachineNameTable@Netlib@@QAEXABVPortAddress@2@ABUMachineName@2@@Z
 void MachineNameTable::Add(const PortAddress& address, const MachineName& name)
 {

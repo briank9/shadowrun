@@ -553,6 +553,7 @@ void WatchService()
     manager.SendKeepAlive(kExtraTime);
 }
 
+// Closes both sockets and ends all that needs them. The library itself stays ready, so that the ports can be opened again.
 // FUNCTION: 00632ad0 ?ClosePorts@NetworkManager@Netlib@@QAEXXZ
 void NetworkManager::ClosePorts()
 {
@@ -606,6 +607,7 @@ void NetworkManager::Service()
         ClosePorts();
 }
 
+// Ends the network library: closes the ports, then ends its parts one by one. The log and the memory go last.
 // FUNCTION: 00632e20 ?Shutdown@Netlib@@YAXXZ
 void Shutdown()
 {

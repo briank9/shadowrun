@@ -117,7 +117,7 @@ public:
         m_unknown100 = false;
     }
     // Machines with other checksums do not fit together.
-    int GetVersionChecksum() const { return m_version.GetChecksum(); }
+    unsigned short GetVersionChecksum() const;                         // 0x00679e10
 
     // Sends a message. Without the first flag only while less than half of the space for messages is in use.
     void Send(GameClient* client, Adept::NetMessage* message, bool isImportant, int unknown1, int unknown2, Netlib::MessageReceipt* receipt); // 0x0067db50
@@ -139,6 +139,12 @@ public:
     void SetBandwidthUnlimited();                                      // 0x0067c0b0
     void SetBandwidthDynamic();                                        // 0x0067c0e0
     void SetBandwidth(bool isFixed, unsigned bandwidth);               // 0x0067c110
+    // INLINE: 00711ab0 ?GetBandwidth@PCNetworkManager@PCNetwork@@QBEXPA_NPAH@Z
+    void GetBandwidth(bool* isFixed, int* bandwidth) const
+    {
+        *isFixed = m_bandwidthMode == kFixed;
+        *bandwidth = m_bandwidth;
+    }
     void SetUploadLimit(unsigned limit);                               // 0x0067c160
     void ResumeUpload();                                               // 0x0067c180
     void PauseUpload();                                                // 0x0067c1a0

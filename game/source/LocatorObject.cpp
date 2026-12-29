@@ -42,6 +42,7 @@ void LocatorObject::RegisterClass()
 // FUNCTION: 0058a6a0 ??_GLocatorObject@gaia@@UAEPAXI@Z
 LocatorObject::~LocatorObject() {}
 
+// Takes over the name and the place of another one.
 // FUNCTION: 0058a700 ?CopyFrom@LocatorObject@gaia@@QAEXPBV12@@Z
 void LocatorObject::CopyFrom(const LocatorObject* other)
 {

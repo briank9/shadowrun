@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// CHECKED ELSEWHERE: 0063c2d0 (it calls operator delete, whose body cl knows here)
 // What the machines of a party share about it. 0x006a0600-0x006a0c9f in the exe.
 #include "PartyState.h"
 
@@ -54,6 +55,15 @@ void PartyStateTransaction::OnApplied(Netlib::DyconetHive* hive) { static_cast<P
 bool PartyStateTransaction::IsAllowed(Netlib::DyconetHive* hive) { return static_cast<PartyHive*>(hive)->AuthorizeTransaction(*this); }
 
 // A new party, which has no match yet.
+// FUNCTION: 006a07c0 ?Reset@PartyState@PCNetwork@@QAEXXZ
+void PartyState::Reset()
+{
+    Clear();
+    m_phase = PartyPhase::kNormal;
+    m_unknown2E1 = false;
+}
+
+// A new leader begins with an empty state: the match and the plans of the old one are gone.
 // FUNCTION: 006a0870 ?SetLeader@PartyState@PCNetwork@@QAEXABVUserIdentifier@Netlib@@@Z
 void PartyState::SetLeader(const Netlib::UserIdentifier& leader)
 {

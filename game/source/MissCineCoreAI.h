@@ -38,6 +38,7 @@ public:
     virtual void UpdateChildNames();
 
     void LoadTriggerLists();
+    // Starts the timer of the script anew.
     // INLINE: 005b8230 ?StartCoreTimer@MissCineCoreAI@gaia@@QAEXXZ
     void StartCoreTimer() { m_coreTimer.Start(); }
 

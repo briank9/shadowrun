@@ -197,6 +197,7 @@ public:
 
     hkCharacterContext(const hkCharacterStateManager* manager, hkCharacterStateType type);   // 0x00b65880
     virtual ~hkCharacterContext();                                     // 0x00b659a0 is the deleting one
+    hkCharacterStateType GetState() const;                             // 0x00b658f0
     void SetState(hkCharacterStateType type, const hkCharacterInput& input, hkCharacterOutput& output);   // 0x00b65900
     void Update(const hkCharacterInput& input, hkCharacterOutput& output);   // 0x00b65950
 

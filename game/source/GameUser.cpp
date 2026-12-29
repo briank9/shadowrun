@@ -30,6 +30,7 @@ GameUser::~GameUser()
     GAME_LOG(1, "game-user", ("game user removed: %s GTAG#%S", m_identifier.GetText(), m_name.m_text));
 }
 
+// Marks the character of the player as neither loaded nor bound.
 // FUNCTION: 0069b9c0 ?ClearMatch@GameUser@PCNetwork@@QAEXXZ
 void GameUser::ClearMatch()
 {

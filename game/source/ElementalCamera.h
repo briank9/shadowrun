@@ -117,6 +117,7 @@ private:
 };
 }
 
+// Adds a reference to an element at the end of a list.
 // INLINE: 00541d30 ?Add@?$ArrayList@V?$ObjectHandle@VChild@Elemental@@@@@@QAEHABV?$ObjectHandle@VChild@Elemental@@@@@Z
 // INLINE: 00541a50 ?SetCount@?$ArrayList@V?$ObjectHandle@VChild@Elemental@@@@@@QAEXH@Z
 // INSTANTIATE: template class ArrayList<ObjectHandle<Elemental::Child> >;

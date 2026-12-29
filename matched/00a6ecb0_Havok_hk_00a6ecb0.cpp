@@ -1,4 +1,4 @@
-// STATUS: 57.7% all blocks and jumps right, frame size right, 35 of 1,777 rows differ with stack offsets masked, 107 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, three product or difference orders, where two spills are stored
+// STATUS: 57.9% all blocks and jumps right, frame size right, 31 of 1,777 rows differ with stack offsets masked, 103 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, three product or difference orders, where two spills are stored
 // DOES: [Physics] Casts a ray against a sampled height field: walks the grid cells and diagonals the ray crosses, compares its height with the field at each crossing, and reports every hit triangle with its normal to the collector
 // NOTE: Havok's timer and its float to int rounding are inline asm in the original too; no other asm.
 // FUNCTION: 00a6ecb0
@@ -319,8 +319,7 @@ zDone:
         if (axis == 0) {
             hkReal ha = getHeightAt(x, z - step[2]);
             hkReal hb = getHeightAt(x, z);
-            hkReal f = hkMath::fabs(p(2) - cell[2]);
-            h = (ha - hb) * f + hb;
+            h = (ha - hb) * hkMath::fabs(p(2) - cell[2]) + hb;
         } else if (axis == 2) {
             hkReal ha = getHeightAt(xPrev, z);
             hkReal hb = getHeightAt(x, z);

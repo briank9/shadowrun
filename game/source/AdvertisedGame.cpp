@@ -7,6 +7,7 @@
 
 namespace PCNetwork
 {
+// Frees the data that came with the match and sets the entry back to empty.
 // FUNCTION: 00679910 ?Clear@FoundGame@PCNetwork@@QAEXXZ
 void FoundGame::Clear()
 {

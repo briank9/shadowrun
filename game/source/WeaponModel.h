@@ -32,6 +32,8 @@ struct WeaponSettings548
     FloatRange m_unknown38;                                            // +0x38
 };
 
+class Weapon;
+
 // The game registers it under the name sr::Weapon::Model.
 class WeaponModel : public ObjectModel
 {
@@ -52,11 +54,23 @@ public:
     // How bots shoot with it.
     const WeaponSettings548& GetBotSettings() const { return m_unknown548; }
     // The distances from which bots shoot with it. The name is a guess.
+    // How full the reserve has to be: below the lower limit a bot badly wants rounds, above the upper one none. The name is a guess.
+    const FloatRange& GetBotRounds() const { return m_unknown548.m_unknown38; }
     const FloatRange& GetBotRange() const { return m_unknown548.m_unknown18; }
+
+    // The effects of a strike, by its number in the row. The last one counts for all higher numbers.
+    ResourceId GetUnknown4E8(int strike) const;                        // 0x00888580  where the strike hits
+    ResourceId GetUnknown4F0(int strike) const;                        // 0x008885d0  of the swing
+    ResourceId GetUnknown4F8(int strike) const;                        // 0x00888620  on the surface that it hits
 
     static Adept::EntityModelClassData* s_class;                       // 0x01957cd4
 
+    WeaponKind GetKind() const { return m_kind; }
+
 protected:
+    friend class Biped;
+    friend class Weapon;
+
     Array<ResourceId> m_names;                                         // +0x338
     DisplayString m_name;                                              // +0x340
     bool m_unknown344;                                                 // +0x344

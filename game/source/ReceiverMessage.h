@@ -43,6 +43,7 @@ public:
     {
     }
     const T& GetData() const { return m_data; }
+    void SetData(const T& data) { m_data = data; }
     virtual ReceiverMessage* Clone() const { return new ReceiverDataMessageOf(m_number, m_unknown08, m_unknown0C, m_data); }
 
     // For the messages that are made once and used again and again.

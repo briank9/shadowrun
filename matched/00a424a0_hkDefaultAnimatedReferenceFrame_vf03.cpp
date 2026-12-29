@@ -1,4 +1,5 @@
 // STATUS: 82.8% all calls, the loop shape and every stack slot identical; left: x87 operand order of the cross product and of w * w in the loops > 0 arm
+// DOES: [Havok] Returns how far the root of an animation moves between two times, with the given number of complete loops, forward or backward, in between.
 // COMPILER: RTM
 // NOTE: the three -0.5 words and end.rotation z/w are held in locals across the loop, and the QsTransform
 //       multiply is written out for the two arms with shared temps, to get the original loop shape

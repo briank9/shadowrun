@@ -17,6 +17,7 @@
 #include "SrAbilities.h"
 #include "SrClassGroup.h"
 #include "SrSpareObjects.h"
+#include "Upwards.h"
 #include "World.h"
 #include "Havok/hkWorldObject.h"
 
@@ -34,12 +35,6 @@ static __forceinline bool IsSharedHandle(const Node* object)
     index.m_value = object->GetHandleIndex();
     index.GetPlace(&pool, &place);
     return pool == 1;
-}
-
-inline const Vec3& UpDirection()
-{
-    static const Vec3 up(0.0f, 1.0f, 0.0f);                          // 0x0127994c
-    return up;
 }
 
 // The same as a number, 0: it is not of that part. Written out: one of the users needs it so.
@@ -62,9 +57,11 @@ void Projectile::UnregisterClass()
     s_class = 0;
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 008cee30 ?ApplyPlacementMarks@Projectile@sr@@UAEPAVCell@Adept@@PAV34@H@Z
 Adept::Cell* Projectile::ApplyPlacementMarks(Adept::Cell* cell, int options) { return Object::ApplyPlacementMarks(cell, options); }
 
+// Stops the effect of the flight at once.
 // FUNCTION: 008cee40 ?StopEffect@Projectile@sr@@QAEXXZ
 void Projectile::StopEffect() { m_effect.Stop(true); }
 
@@ -78,6 +75,7 @@ void Projectile::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 // FUNCTION: 008cf1d0 ?Save@Projectile@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void Projectile::Save(IO::Stream* stream, ErrorList* errors) { Object::Save(stream, errors); }
 
+// Also stops the effect of the flight at once.
 // FUNCTION: 008cf1e0 ?Shutdown@Projectile@sr@@UAEXXZ
 void Projectile::Shutdown()
 {
@@ -257,17 +255,17 @@ Havok::Collidable* Projectile::GetStuckTo()
 }
 
 // Probably: Sets off once what the projectile carries, such as the damage of an explosion, at a place.
-// FUNCTION: 008d0350 ?GoOff@Projectile@sr@@QAEXPBUVec3@@0HPAVWorld@Havok@@@Z
-void Projectile::GoOff(const Vec3* place, const Vec3* up, int unknown, Havok::World* world)
+// FUNCTION: 008d0350 ?GoOff@Projectile@sr@@QAEXPBUVec3@@0_NPAVWorld@Havok@@@Z
+void Projectile::GoOff(const Vec3* place, const Vec3* up, bool isForced, Havok::World* world)
 {
     if (m_canGoOff)
     {
         Magic* carried = m_carried.Get();
         if (carried)
         {
-            m_unknown425 = unknown;
+            m_unknown425 = isForced;
             m_canGoOff = false;
-            carried->ActAt(place, up, unknown, world);
+            carried->ActAt(place, up, isForced, world);
         }
     }
 }
@@ -482,12 +480,10 @@ bool Projectile::TakeHit(const Adept::ComponentModel* source, const HitData* hit
 bool Projectile::GetSetting3FC() { return GetProjectileModel().LookUp()->m_unknown3FC; }
 
 // Returns whether a projectile can be picked up: nobody holds it, a mark is clear and another one is set.
-// FUNCTION: 008d1180 ?CanBePickedUp@Projectile@sr@@QAEHXZ
-int Projectile::CanBePickedUp()
+// FUNCTION: 008d1180 ?CanBePickedUp@Projectile@sr@@QAE_NXZ
+bool Projectile::CanBePickedUp()
 {
-    if (!IsHeld() && !m_isArmed && m_unknown454)
-        return true;
-    return false;
+    return !IsHeld() && !m_isArmed && m_unknown454;
 }
 
 // Turns the name of a kind of projectile, such as fragmentationGrenade, into its number (0 to 6); returns false for unknown names.
@@ -569,14 +565,14 @@ const Vec3& Projectile::Vf46() { return m_worldMotion.m_linear; }
 const Vec3& Projectile::Vf47() { return m_worldMotion.m_angular; }
 
 // Goes off where it is and ends.
-// FUNCTION: 008d42a0 ?GoOffNow@Projectile@sr@@QAEXHUMaterialId@@@Z
-void Projectile::GoOffNow(int unknown, MaterialId material)
+// FUNCTION: 008d42a0 ?GoOffNow@Projectile@sr@@QAEX_NUMaterialId@@@Z
+void Projectile::GoOffNow(bool isForced, MaterialId material)
 {
     m_hitMaterial = material;
-    Vec3 up = UpDirection();
+    Vec3 up = Upwards();
     const Matrix4x3& transform = m_element.LookUp()->GetWorldPlace();
     Vec3 place = transform.position;
-    GoOff(&place, &up, unknown, g_physicsWorld);
+    GoOff(&place, &up, isForced, g_physicsWorld);
     End(transform, m_unknown3CF);
 }
 

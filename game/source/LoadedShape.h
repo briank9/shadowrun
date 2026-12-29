@@ -33,8 +33,10 @@ public:
 
     // INLINE: 00618280 ?GetUserCount@LoadedShape@Havok@@QBEHXZ
     int GetUserCount() const { return m_numUsers; }
+    // Notes one more user of the shape and returns their number.
     // INLINE: 00618290 ?AddUser@LoadedShape@Havok@@QAEHXZ
     int AddUser() { return ++m_numUsers; }
+    // Gives back one use. The shape goes away with the last one; returns how many are left.
     // INLINE: 006189a0 ?RemoveUser@LoadedShape@Havok@@QAEHXZ
     int RemoveUser()
     {

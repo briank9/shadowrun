@@ -11,7 +11,7 @@ public:
     // The last four change settings of the player himself.
     enum Kind { kNone = 0, kAddTech = 1, kRemoveTech = 2, kAddMagic = 3, kRemoveMagic = 4, kSwitchCharacter = 5, kGiveWeapon =
         6, kTakeWeapon = 7, kNextWeapon = 8, kSetUnknown349 = 9, kClearUnknown = 10, kBuyWeapon = 11, kSetUnknown348 = 12,
-        kToggleSetting18 = 13, kToggleSetting20 = 14, kToggleSetting1C = 15, kToggleSetting24 = 16 };
+        kTurnStickUpDownInOtherView = 13, kTurnStickUpDown = 14, kTurnStickLeftRightInOtherView = 15, kTurnStickLeftRight = 16 };
 
     static void RegisterClass();
     static void UnregisterClass();

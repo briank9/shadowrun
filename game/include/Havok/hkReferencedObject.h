@@ -34,6 +34,7 @@ public:
     }
 
     // An object without a size does not come from operator new: its users are not counted.
+    int GetReferenceCount() const { return m_referenceCount; }
     // INLINE: 00609980 ?AddReference@hkReferencedObject@@QAEXXZ
     void AddReference()
     {

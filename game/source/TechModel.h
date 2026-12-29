@@ -22,7 +22,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cb4
 
-protected:
+public:
     KeyedNumber m_essenceCost;                                         // +0x78
     bool m_unknown7C;                                                  // +0x7c
     ResourceId m_startEffect;                                          // +0x80

@@ -56,6 +56,9 @@ public:
     void CollectObjects(ObjectList<Adept::Entity>& objects, Adept::Receiver* owner); // 0x005881c0
     // Also forgets the object, the kind and the number that were found for the old text.
     void SetText(const SharedWString& text);                           // 0x00585c70
+    // Makes it a plain text.
+    void SetString(const SharedWString& text);                         // 0x00585fa0
+    // Makes the text empty and with it forgets what was found for the old one.
     // INLINE: 005c8520 ?Clear@ScriptValue@gaia@@QAEXXZ
     void Clear() { SetText(L""); }
     // The text is looked up again the next time.

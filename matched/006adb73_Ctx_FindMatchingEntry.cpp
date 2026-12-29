@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/006adb50_PixelStorm_Component_vf1D.cpp (154 bytes).
 // STATUS: 45.4% (from twin 004e6fa0)
+// DOES: [Effects] Not a function of its own: a piece from the middle of the one at 006adb50. Says whether a component is finished: not while its value at +0x208 is below 1 with flag 1 set, not while one of its handles still points to a live object, and not while the count at +0x214 is above 0.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

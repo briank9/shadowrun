@@ -13,6 +13,7 @@ public:
     TeamIdentifier() {}
     explicit TeamIdentifier(unsigned long value) : Number(value) {}
     virtual void BuildText();                                          // 0x0067b1e0
+    bool operator!=(const TeamIdentifier& other) const;                // 0x0042a8e0
 
     // Without the text.
     // INLINE: 006821f0 ??4TeamIdentifier@PCNetwork@@QAEAAV01@ABV01@@Z
@@ -33,6 +34,7 @@ public:
     RaceIdentifier() {}
     explicit RaceIdentifier(unsigned long value) : Number(value) {}
     virtual void BuildText();                                          // 0x0067a5f0
+    bool operator!=(const RaceIdentifier& other) const;                // 0x00680440
 
     // Without the text.
     // INLINE: 00682220 ??4RaceIdentifier@PCNetwork@@QAEAAV01@ABV01@@Z

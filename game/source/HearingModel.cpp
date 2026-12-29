@@ -49,7 +49,7 @@ void HearingModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     TechModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknownB8);
+        IO::Read(stream, m_radius);
         if (key.IsFromVersion(8))
         {
             IO::Read(stream, m_unknownBC);
@@ -65,7 +65,7 @@ void HearingModel::Save(IO::Stream* stream, ErrorList* errors)
     TechModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownB8);
+        IO::Write(stream, m_radius);
         IO::Write(stream, m_unknownBC);
         IO::Write(stream, m_unknownC8);
     }

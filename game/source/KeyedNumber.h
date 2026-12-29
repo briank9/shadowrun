@@ -18,6 +18,7 @@ public:
     void Set(unsigned value, unsigned key) { m_value = (~key & value) | (~value & key); }
     // For a value that is mixed already. The constructors of the settings also use it for plain numbers.
     void SetKeyed(unsigned value) { m_value = value; }
+    __forceinline int Get(unsigned key) const { return (~key & m_value) | (~m_value & key); }
 
 private:
     unsigned m_value;

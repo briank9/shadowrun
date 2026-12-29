@@ -20,6 +20,7 @@ void srGameTypeSound::UnregisterClass()
     s_class = 0;
 }
 
+// Plays the sound, if there is a sound manager, and notes that it has been played.
 // FUNCTION: 00753550 ?Play@srGameTypeSound@sr@@QAEXXZ
 void srGameTypeSound::Play()
 {

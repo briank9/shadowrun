@@ -1,4 +1,5 @@
 // OLD VERSION, kept for reference, do not work on it: matched/009c5e00_Wwise_Packfile_ValidateHeader.cpp matches 100%.
+// DOES: [Audio] Returns whether a sound object may become a child of this container: 4 wrong kind, 21 has a parent already, 5 is a child already, 23 is the object itself, 9 would make a circle.
 // FUNCTION: 009c5e00
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

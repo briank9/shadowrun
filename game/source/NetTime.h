@@ -38,6 +38,7 @@ public:
     void FormatSeconds(unsigned __int64 seconds, char* text, unsigned size) const; // 0x0066a300  does not use the object
 
     void SetNow() { m_value = timeGetTime(); }
+    // Makes the time unset.
     // INLINE: 00631650 ?Clear@NetTime@Netlib@@QAEXXZ
     void Clear() { m_value = GetUnset(); }
 };

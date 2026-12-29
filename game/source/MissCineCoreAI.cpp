@@ -24,6 +24,7 @@ void MissCineCoreAI::UnregisterClass()
     s_class = 0;
 }
 
+// Starts the timer of the script, then enters the first states as every AI does.
 // FUNCTION: 005b8260 ?EnterStartStates@MissCineCoreAI@gaia@@UAEXXZ
 void MissCineCoreAI::EnterStartStates()
 {
@@ -31,6 +32,7 @@ void MissCineCoreAI::EnterStartStates()
     AI::EnterStartStates();
 }
 
+// Unlike other AI objects, a script thinks in the same step in which it starts.
 // FUNCTION: 005b8280 ?PrepareStep@MissCineCoreAI@gaia@@UAEXXZ
 void MissCineCoreAI::PrepareStep()
 {
@@ -39,6 +41,7 @@ void MissCineCoreAI::PrepareStep()
     AI::PrepareStep();
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 005b8610 ?Update@MissCineCoreAI@gaia@@UAE_NXZ
 bool MissCineCoreAI::Update()
 {

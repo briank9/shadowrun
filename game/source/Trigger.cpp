@@ -47,6 +47,7 @@ void TriggerList::UnregisterClass()
     s_class = 0;
 }
 
+// Forgets which objects have set the trigger off.
 // FUNCTION: 005b4b50 ?ForgetCauses@Trigger@gaia@@QAEXXZ
 void Trigger::ForgetCauses() { m_causes.Clear(); }
 
@@ -130,6 +131,7 @@ void Trigger::RemoveActiveCondition(Condition* condition)
     }
 }
 
+// Takes a condition out of the trigger. It is not deleted.
 // FUNCTION: 005b5490 ?RemoveCondition@Trigger@gaia@@QAEXPAVCondition@2@@Z
 void Trigger::RemoveCondition(Condition* condition)
 {
@@ -145,6 +147,7 @@ void Trigger::RemoveCondition(Condition* condition)
     }
 }
 
+// Takes an action out of the trigger. It is not deleted. The trigger then begins with its first action again.
 // FUNCTION: 005b5500 ?RemoveAction@Trigger@gaia@@QAEXPAVAction@2@@Z
 void Trigger::RemoveAction(Action* action)
 {
@@ -413,6 +416,7 @@ void Trigger::AddActiveCondition(Condition* condition)
     m_activeConditions.push_back(condition);
 }
 
+// Adds a condition at the end; one that is in the list already moves there.
 // FUNCTION: 005b6b90 ?AddCondition@Trigger@gaia@@QAEXPAVCondition@2@@Z
 void Trigger::AddCondition(Condition* condition)
 {

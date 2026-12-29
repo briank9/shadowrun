@@ -145,6 +145,7 @@ void gaiaWorld::Vf50()
     }
 }
 
+// Begins a step of the AI, counts it and wakes the thread of the AI. Does nothing when the AI is switched off.
 // FUNCTION: 00593c00 ?StartAIStep@gaiaWorld@gaia@@UAEXXZ
 void gaiaWorld::StartAIStep()
 {

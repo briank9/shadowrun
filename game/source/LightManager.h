@@ -3,6 +3,8 @@
 
 class SharedWString;
 
+namespace Elemental { class Light; }
+
 class LightManager
 {
 public:
@@ -28,7 +30,7 @@ public:
     virtual void Vf13();
     virtual void Vf14();
     virtual void Vf15();
-    virtual void Vf16();
+    virtual Elemental::Light* FindLight(const SharedWString* name);
     virtual void Vf17();
     virtual void Vf18();
     virtual void Vf19();

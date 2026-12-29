@@ -98,13 +98,7 @@ public:
 class PartyState : public PartyInfo
 {
 public:
-    // INLINE: 006a07c0 ?Reset@PartyState@PCNetwork@@QAEXXZ
-    void Reset()
-    {
-        Clear();
-        m_phase = PartyPhase::kNormal;
-        m_unknown2E1 = false;
-    }
+    void Reset();                                                      // 0x006a07c0
     void SetLeader(const Netlib::UserIdentifier& leader);              // 0x006a0870
     void OnTransaction(const PartyStateTransaction& transaction);      // 0x006a08d0
     void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x006a0be0

@@ -5,6 +5,7 @@
 
 namespace sr
 {
+class BipedGlue;
 class Object;
 
 // The game registers it under the name sr::Object::Model.
@@ -30,8 +31,12 @@ public:
     // The object goes away after a time.
     bool IsKilledLater() const { return m_unknown88; }
     float GetTimeToLive() const { return m_unknown94; }
+    // The health below which a character dies.
+    const float& GetLowestHealth() const { return m_unknownA4; }
 
 protected:
+    friend class Biped;
+    friend class BipedGlue;
     friend class Object;
 
     bool m_unknown88;                                                  // +0x88

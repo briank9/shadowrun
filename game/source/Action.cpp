@@ -33,6 +33,7 @@ Action::Action(ClassData* classData) : AICoreObject(classData)
 // FUNCTION: 005b22f0 ??_GAction@gaia@@UAEPAXI@Z
 Action::~Action() {}
 
+// The base class does nothing in a step; it only tells whether the action is over.
 // FUNCTION: 005b22c0 ?Update@Action@gaia@@UAE_NXZ
 bool Action::Update()
 {
@@ -40,9 +41,11 @@ bool Action::Update()
     return m_isDone;
 }
 
+// Sets the action back: it is over or not, as the mission file says for the start.
 // FUNCTION: 005b22d0 ?Shutdown@Action@gaia@@UAEXXZ
 void Action::Shutdown() { m_isDone = m_isDoneAtStart; }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 005b2320 ?PrepareStep@Action@gaia@@UAEXXZ
 void Action::PrepareStep() { AICoreObject::PrepareStep(); }
 

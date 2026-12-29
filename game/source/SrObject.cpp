@@ -79,6 +79,7 @@ void Object::RemoveFromSounds()
         manager->RemoveObject(this);
 }
 
+// Lets the object go away by itself after the given number of seconds.
 // FUNCTION: 008da1a0 ?RemoveAfter@Object@sr@@QAEXM@Z
 void Object::RemoveAfter(float seconds)
 {
@@ -86,6 +87,7 @@ void Object::RemoveAfter(float seconds)
     m_timeLeft = seconds;
 }
 
+// Lets the object die by itself after the given number of seconds.
 // FUNCTION: 008da1c0 ?KillAfter@Object@sr@@QAEXM@Z
 void Object::KillAfter(float seconds)
 {
@@ -93,6 +95,7 @@ void Object::KillAfter(float seconds)
     m_timeLeft = seconds;
 }
 
+// A number of the model that Vf2F compares with the health; what it stands for is not known.
 // FUNCTION: 008da1e0 ?Vf77@Object@sr@@UAEMPBVObjectModel@2@@Z
 float Object::Vf77(const ObjectModel* model) { return model->m_unknownAC; }
 
@@ -107,6 +110,7 @@ void Object::RequestGroup(int group)
     }
 }
 
+// Goes into the state "paused". An animation from a script does this, too.
 // FUNCTION: 008da490 ?Pause@Object@sr@@UAEXXZ
 void Object::Pause() { SetState(kStatePaused, 0); }
 
@@ -258,6 +262,7 @@ void Object::UpdateMovementSound(float deltaTime)
     manager->SetPlace(this, place, &velocity);
 }
 
+// Keeps a direction and a number; what they are for is not known.
 // FUNCTION: 008db430 ?Vf74@Object@sr@@UAEXABUVec3@@M@Z
 void Object::Vf74(const Vec3& direction, float unknown)
 {
@@ -402,6 +407,7 @@ bool Object::IsDead(const ObjectModel* model)
     return GetHealth() <= model->m_unknownA4;
 }
 
+// Whether the health is not above the number that Vf77 returns. Always false when the model has a certain flag off.
 // FUNCTION: 008dc820 ?Vf2F@Object@sr@@UAE_NH@Z
 bool Object::Vf2F(int model)
 {
@@ -419,6 +425,7 @@ bool Object::IsAlive(const ObjectModel* model)
     return !isDead;
 }
 
+// Ends the lasting effect and removes its phenomenon.
 // FUNCTION: 008dc8c0 ?StopLastingEffect@Object@sr@@QAEXXZ
 void Object::StopLastingEffect()
 {
@@ -493,6 +500,8 @@ void Object::UpdateColorByHealth()
     }
 }
 
+// Adds the damage of the hit to the health, up to the full health. Only for models that can be healed, and not for the dead.
+// A machine that does not decide about the object changes nothing, but returns true.
 // FUNCTION: 008dcd10 ?Heal@Object@sr@@UAE_NPBVObjectModel@2@PAUHitData@@@Z
 bool Object::Heal(const ObjectModel* model, HitData* hit)
 {
@@ -539,6 +548,7 @@ void Object::SetHealth(float health)
         Die(0);
 }
 
+// Lets the object die, unless its health is at the lowest value already.
 // FUNCTION: 008dd040 ?Kill@Object@sr@@UAEXXZ
 void Object::Kill()
 {
@@ -547,6 +557,7 @@ void Object::Kill()
         Die(0);
 }
 
+// Forgets who owns the object, and which tech or magic has made it.
 // FUNCTION: 008dd180 ?ForgetOwner@Object@sr@@QAEXXZ
 void Object::ForgetOwner()
 {
@@ -775,6 +786,7 @@ MaterialId Object::GetGroundMaterial()
     return MaterialId();
 }
 
+// Finds a marker of the model by its name, 0 when there is none or the name is that of a joint.
 // FUNCTION: 008dea70 ?FindMarker@Object@sr@@UAEPAVNode@@ABVSharedString@@@Z
 Node* Object::FindMarker(const SharedString& name)
 {
@@ -1442,6 +1454,7 @@ ObjectAnimStateEngine* Object::LoadAnimationStates(ResourceId id, ErrorList* err
     return states;
 }
 
+// Plays a single animation, from the files or a given clip, and pauses the object for it. True when it was started or there is none.
 // FUNCTION: 008e3ee0 ?PlayAnimation@Object@sr@@UAE_NABUResourceId@@PBXMMH_N22222@Z
 bool Object::PlayAnimation(const ResourceId& id, const void* line, float startTime, float endTime, int numBlendFrames, bool isLoop, bool isForced,
                            bool unknown8, bool unknown9, bool unknown10, bool)

@@ -22,14 +22,14 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cc0
 
-protected:
-    bool m_unknownC0;                                                  // +0xc0
-    bool m_unknownC1;                                                  // +0xc1
-    Array<ResourceId> m_unknownC4;                                     // +0xc4
-    ResourceId m_unknownD0;                                            // +0xd0
-    float m_unknownD8;                                                 // +0xd8
-    float m_unknownDC;                                                 // +0xdc
-    float m_unknownE0;                                                 // +0xe0
-    bool m_unknownE4;                                                  // +0xe4
+public:
+    bool m_usesDistance;                                                  // +0xc0
+    bool m_actsWhenFull;                                                  // +0xc1
+    Array<ResourceId> m_damages;                                     // +0xc4
+    ResourceId m_sourceDamage;                                            // +0xd0
+    float m_nearDistance;                                                 // +0xd8
+    float m_farDistance;                                                 // +0xdc
+    float m_radius;                                                 // +0xe0
+    bool m_isFromCenter;                                                  // +0xe4
 };
 }

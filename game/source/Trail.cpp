@@ -96,6 +96,7 @@ void Trail::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Trail", Emitter::s_class, kClassGroupPixelStorm, 9, 0, s_versions, Create);
 }
 
+// Starts with an amount of 0.
 // FUNCTION: 006db6d0 ?InitAmount@Trail@PixelStorm@@UAEXPAVComponent@2@@Z
 void Trail::InitAmount(Component* component) { component->SetAmount(0.0f); }
 
@@ -121,6 +122,7 @@ void Trail::AddStepAmount(const float* values, Component* component, const Compo
     *amount += perUnit * way;
 }
 
+// Sets the amount back to 0.
 // FUNCTION: 006db880 ?ClearAmount@Trail@PixelStorm@@UAEXPAVComponent@2@@Z
 void Trail::ClearAmount(Component* component) { component->SetAmount(0.0f); }
 

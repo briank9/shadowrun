@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/00a0e980_Wwise_GenParams_Init.cpp (148 bytes).
 // STATUS: 2.2% (from twin 009e0ad0)
+// DOES: [Audio] Not a function of its own: a piece from the middle of the one at 00a0e980. Starts a tone generator source: on a fresh start it resets the state and all parameters to their defaults (440 Hz, gain 1), otherwise it passes the parameter block on to the loader.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 00a0e989

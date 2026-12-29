@@ -169,6 +169,7 @@ double State_TakeCover::GetDesire()
     return m_unknown2C;
 }
 
+// Leaves the state and hands the number 3 to the emotion of the character, as Enter does; its meaning is not known.
 // FUNCTION: 008411f0 ?Leave@State_TakeCover@sr@@UAEXXZ
 void State_TakeCover::Leave()
 {
@@ -221,6 +222,7 @@ void State_TakeCover::StartMove()
     }
 }
 
+// Enters the state and goes to a cover. The character has not dodged yet.
 // FUNCTION: 00841b20 ?Enter@State_TakeCover@sr@@UAEXXZ
 void State_TakeCover::Enter()
 {

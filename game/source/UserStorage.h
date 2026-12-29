@@ -42,6 +42,7 @@ public:
     void Close();                                                      // 0x00660110
     // Loads the file and stores it, when it is time for that.
     void Update();                                                     // 0x00660410
+    // Frees the content of the file, if it is in memory.
     // INLINE: 0065fea0 ?FreeData@UserStorageFile@Netlib@@QAEXXZ
     void FreeData()
     {

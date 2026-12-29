@@ -25,6 +25,7 @@ public:
     // Also enters all encounters with their platoons and squads in the world.
     virtual void StartMatch();
     virtual void LeaveMatch();
+    // Nothing of its own, only the function of the base class.
     // INLINE: 005907d0 ?Reset@gaiaGameType@gaia@@UAEX_N@Z
     virtual void Reset(bool isMaster) { Adept::GameTypeRounds::Reset(isMaster); }
     virtual void EnterBuyTime();

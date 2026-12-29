@@ -105,6 +105,7 @@ double State_Close::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state and lets the character move freely again.
 // FUNCTION: 0083ed50 ?Leave@State_Close@sr@@UAEXXZ
 void State_Close::Leave()
 {
@@ -139,6 +140,7 @@ void State_Close::OnNoPath(const Adept::ReceiverMessage* message)
     m_unreachableTime = RandomFloat() * 4.0 + (float)time;
 }
 
+// Enters the state and goes towards the target.
 // FUNCTION: 0083f670 ?Enter@State_Close@sr@@UAEXXZ
 void State_Close::Enter()
 {

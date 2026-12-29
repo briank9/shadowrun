@@ -63,12 +63,14 @@ void AIMap_Data::SetCellCode(const AIMap::Cell* cell, int code)
     FindGrid(cell)->SetCellCode(cell, code);
 }
 
+// Clears the marks of a cell in the grid that the cell belongs to.
 // FUNCTION: 00594690 ?ClearCellMarks@AIMap_Data@gaia@@QAEXPBUCell@AIMap@2@@Z
 void AIMap_Data::ClearCellMarks(const AIMap::Cell* cell)
 {
     FindGrid(cell)->ClearCellMarks(cell);
 }
 
+// Gives back one use of an area; equal areas are stored only once and count their users.
 // FUNCTION: 005946b0 ?ReleaseArea@AIMap_Data@gaia@@QAEXH@Z
 void AIMap_Data::ReleaseArea(int i) { m_areas[i].Release(); }
 
@@ -81,10 +83,10 @@ bool AIMap_Data::CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to,
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
 // grid.
-// FUNCTION: 00594710 ?CanReach@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@0HH@Z
-bool AIMap_Data::CanReach(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2)
+// FUNCTION: 00594710 ?CanReach@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@0ABUFloatRange@@ABM@Z
+bool AIMap_Data::CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown)
 {
-    return FindGrid(from)->CanReach(from, to, unknown1, unknown2);
+    return FindGrid(from)->CanReach(from, to, range, unknown);
 }
 
 // Checks whether a jump from one place to another works out, and returns how far and how steep it is.
@@ -197,22 +199,22 @@ bool AIMap_Data::IsCellUsable(const AIMap::Cell* cell)
 }
 
 // Whether the cell carries only allowed marks, probably.
-// FUNCTION: 00594b70 ?CheckCellAt@AIMap_Data@gaia@@QAE_NABUVec3@@HHH@Z
-bool AIMap_Data::CheckCellAt(const Vec3& place, int size, int unknown1, int unknown2)
+// FUNCTION: 00594b70 ?CheckCellAt@AIMap_Data@gaia@@QAE_NABUVec3@@HHABUPathFlags@2@@Z
+bool AIMap_Data::CheckCellAt(const Vec3& place, int size, int marks, const PathFlags& flags)
 {
     AIMap::Cell cell;
     AIMap::FindCell(place, &cell, size);
     if (cell.Equals(g_noCell))
         return false;
-    return FindGrid(&cell)->CheckCell(&cell, unknown1, unknown2);
+    return FindGrid(&cell)->CheckCell(&cell, marks, flags);
 }
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
 // grid.
-// FUNCTION: 00594be0 ?CheckCell@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@HH@Z
-bool AIMap_Data::CheckCell(const AIMap::Cell* cell, int unknown1, int unknown2)
+// FUNCTION: 00594be0 ?CheckCell@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@HABUPathFlags@2@@Z
+bool AIMap_Data::CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags)
 {
-    return FindGrid(cell)->CheckCell(cell, unknown1, unknown2);
+    return FindGrid(cell)->CheckCell(cell, marks, flags);
 }
 
 // Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that
@@ -348,8 +350,8 @@ bool AIMap_Data::CanWalkStraight(const Vec3& from, const Vec3& to, int size, int
 }
 
 // Tests whether a bot can get from one place to another.
-// FUNCTION: 00595bd0 ?CanReach@AIMap_Data@gaia@@QAE_NABUVec3@@0HHH@Z
-bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2)
+// FUNCTION: 00595bd0 ?CanReach@AIMap_Data@gaia@@QAE_NABUVec3@@0HABUFloatRange@@ABM@Z
+bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& unknown)
 {
     AIMap::Cell fromCell;
     AIMap::FindCell(from, &fromCell, size);
@@ -357,7 +359,7 @@ bool AIMap_Data::CanReach(const Vec3& from, const Vec3& to, int size, int unknow
     AIMap::FindCell(to, &toCell, size);
     if (fromCell.m_index == -1 || toCell.m_index == -1)
         return false;
-    return FindGrid(&fromCell)->CanReach(&fromCell, &toCell, unknown1, unknown2);
+    return FindGrid(&fromCell)->CanReach(&fromCell, &toCell, range, unknown);
 }
 
 // Tests whether the straight way between two points is free, also through the air, and avoids given areas.
@@ -668,9 +670,12 @@ void AIMap_Data::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 // INLINE: 005943c0 ??0Entry@AICoverRating@gaia@@QAE@XZ
 // INLINE: 00594420 ?IsUsed@AICoverRating@gaia@@QBE_NXZ
 // INLINE: 005944d0 ?IsUsed@AIMapArea@gaia@@QBE_NXZ
+// Takes one from the number of users of the area.
 // INLINE: 005944e0 ?Release@AIMapArea@gaia@@QAEXXZ
 // INLINE: 005945e0 ??A?$GaiaArray@VAICoverRating@gaia@@@@QAEAAVAICoverRating@gaia@@H@Z
+// Changes the number of areas and keeps the old ones, as far as they fit.
 // INLINE: 00594e80 ?Resize@?$GaiaArray@VAIMapArea@gaia@@@@QAEXH@Z
+// Changes the number of cover ratings and keeps the old ones, as far as they fit.
 // INLINE: 00594f50 ?Resize@?$GaiaArray@VAICoverRating@gaia@@@@QAEXH@Z
 // INLINE: 00595100 ??3hkSimpleClosestContactCollector@@SAXPAX@Z
 // INLINE: 00595140 ??_GhkSimpleClosestContactCollector@@UAEPAXI@Z

@@ -146,4 +146,5 @@ void Bitstream::Read(SharedString& text)
         ReadBytes((unsigned char*)text.GetBuffer(), length.m_value);
 }
 }
+// Writes or reads a row of bytes, depending on what the stream is doing.
 // INLINE: 0067b020 ?TransferBytes@Bitstream@Netlib@@QAEXPAEI@Z

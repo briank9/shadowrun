@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/004faa60_Vec3_Cross.cpp matches 100%.
 // STATUS: 89.2% cross-product component; register assignment of params differs
+// DOES: [Math] Works out the cross product of two vectors: the direction at right angles to both.
 struct V3d { float x, y, z; };
 
 // FUNCTION: 004faa60

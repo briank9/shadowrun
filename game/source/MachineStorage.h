@@ -84,6 +84,7 @@ public:
     ~MachineStorageSet() {}
     void Open();                                                       // 0x00661030
     void Close();                                                      // 0x00661750
+    // Brings the files up to date; there is only one.
     // INLINE: 006619f0 ?Update@MachineStorageSet@Netlib@@QAEXXZ
     void Update()
     {

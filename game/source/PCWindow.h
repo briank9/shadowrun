@@ -22,7 +22,7 @@ void SetWindowFunction(WindowFunction function);                       // 0x0067
 void ClearWindowFunction();                                            // 0x00672060
 
 void InitWindowLock();                                                 // 0x00672070
-void UseWindow(void* instance, void* window, int unknown, bool unknown2, int unknown3); // 0x00672080
+void UseWindow(void* instance, void* window, int unknown, bool isSafe, bool isFullScreen); // 0x00672080
 void DeleteWindowLock();                                               // 0x00672100
 void StartWindow(void* instance, const char* icon, WindowFunction function, const char* className, const char* title,
                  unsigned long style, unsigned long extendedStyle, int x, int y, bool isHidden); // 0x006733c0
@@ -49,5 +49,3 @@ SharedWString GetErrorText(unsigned long error);                       // 0x0067
 void ReportError(unsigned long error);                                 // 0x00673200
 void GetMachineName(SharedWString& name);                              // 0x00672ad0
 void GetAccountName(SharedWString& name);                              // 0x00672c20
-
-long StartGraphics(void* window, bool unknown, int unknown2);          // 0x00678ea0

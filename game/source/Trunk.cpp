@@ -51,6 +51,7 @@ void Trunk::SetConnection(DyconetConnection* connection)
     m_isOpen = true;
 }
 
+// Closes all conduits of the trunk, those that are still open with the reason that the trunk is closed.
 // FUNCTION: 00667220 ?Close@Trunk@Netlib@@QAEXXZ
 void Trunk::Close()
 {

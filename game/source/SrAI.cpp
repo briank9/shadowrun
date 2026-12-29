@@ -40,11 +40,15 @@ void srAI::SelectGoals(bool isFirst)
 {
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00770050 ?FinishStep@srAI@sr@@UAEXXZ
 void srAI::FinishStep()
 {
     MoverAI::FinishStep();
 }
+
+// FUNCTION: 00770060 ?HasUnknown368@srAI@sr@@QAE_NXZ
+bool srAI::HasUnknown368() { return GetSrEntity()->m_unknown368 != 0; }
 
 // FUNCTION: 00770080 ?SetUnknown348@srAI@sr@@QAEXH@Z
 void srAI::SetUnknown348(int value)
@@ -63,6 +67,7 @@ void srAI::GetDebugText(SharedWString& text, bool showsStates)
 {
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00770100 ?OnKilled@srAI@sr@@UAEXPBVReceiverMessage@Adept@@@Z
 void srAI::OnKilled(const Adept::ReceiverMessage* message)
 {
@@ -131,6 +136,7 @@ bool srAI::CanUseSlot(int slot)
     return GetSrEntity()->m_slots[slot] == 0;
 }
 
+// Whether the character may use tech now: they are not busy with one, and the last use is more than a second ago.
 // FUNCTION: 00770e90 ?CanUseTech@srAI@sr@@QAE_NH@Z
 bool srAI::CanUseTech(int tech)
 {
@@ -196,6 +202,7 @@ void srAI::CreateStimulus()
     m_stimulus = new srAIStimulus(this);
 }
 
+// Creates the moods. The characters of Shadowrun have a class of their own for them.
 // FUNCTION: 007711f0 ?CreateEmotion@srAI@sr@@UAEXXZ
 void srAI::CreateEmotion()
 {
@@ -209,6 +216,7 @@ void srAI::CreateBlackboard()
     m_blackboard = new srAIBlackboard(this);
 }
 
+// Adds a state and keeps the one for the hologram at hand.
 // FUNCTION: 00771320 ?AddState@srAI@sr@@UAEXPAVState@gaia@@@Z
 void srAI::AddState(gaia::State* state)
 {
@@ -244,6 +252,7 @@ void srAI::Shutdown()
     m_hologramState = 0;
 }
 
+// Runs when the AI has died: also forgets the artifact and who carries it.
 // FUNCTION: 007725b0 ?Vf36@srAI@sr@@UAEXXZ
 void srAI::Vf36()
 {
@@ -323,6 +332,7 @@ bool srAI::Vf4A()
     return player->Vf36();
 }
 
+// Passes the call on to the player that the AI plays for, if there is one.
 // FUNCTION: 00773190 ?Vf4B@srAI@sr@@UAEXXZ
 void srAI::Vf4B()
 {
@@ -341,7 +351,7 @@ bool srAI::Vf8C()
     return player->IsA<humanPlayer>() ? true : false;
 }
 
-// Whether the AI has nothing to fight or to do: not while it follows somebody or an enemy is near.
+// Whether the AI has nothing to fight or to do: not while it has orders or an enemy is near.
 // FUNCTION: 00773330 ?Vf3C@srAI@sr@@UAE_NXZ
 bool srAI::Vf3C()
 {
@@ -349,7 +359,7 @@ bool srAI::Vf3C()
         return true;
     if (Vf37())
         return MoverAI::Vf3C();
-    if (m_master.Get())
+    if (m_orders.Get())
         return false;
     if (!IsNobodyAlive())
     {
@@ -360,20 +370,20 @@ bool srAI::Vf3C()
     return MoverAI::Vf3C();
 }
 
-// Tells whether the AI has somebody to follow or obey.
-// FUNCTION: 00773640 ?HasMaster@srAI@sr@@QAE_NXZ
-bool srAI::HasMaster()
+// Tells whether a script has given the AI orders that are not carried out yet.
+// FUNCTION: 00773640 ?HasOrders@srAI@sr@@QAE_NXZ
+bool srAI::HasOrders()
 {
-    return m_master.LookUp() != 0;
+    return m_orders.LookUp() != 0;
 }
 
-// Sets whom the AI follows. When it had somebody before, the present state starts again.
-// FUNCTION: 007736a0 ?SetMaster@srAI@sr@@QAEXPAVAI@gaia@@@Z
-void srAI::SetMaster(gaia::AI* master)
+// Gives the AI a list of orders to carry out, or takes it away. When it had one before, the present state starts again.
+// FUNCTION: 007736a0 ?SetOrders@srAI@sr@@QAEXPAVObeyCommandList@2@@Z
+void srAI::SetOrders(ObeyCommandList* orders)
 {
-    gaia::AI* oldMaster = m_master.LookUp();
-    m_master = (srAI*)master;
-    if (oldMaster && master)
+    ObeyCommandList* oldOrders = m_orders.LookUp();
+    m_orders = orders;
+    if (oldOrders && orders)
     {
         m_lower->Shutdown();
         m_lower->Enter();
@@ -500,6 +510,7 @@ Adept::Entity* srAI::GetMagician()
     return player->GetBiped().Get();
 }
 
+// Sets a flag whose meaning is not known.
 // FUNCTION: 00779100 ?Vf47@srAI@sr@@UAEXXZ
 void srAI::Vf47()
 {
@@ -518,6 +529,7 @@ bool srAI::Vf45()
     return m_unknown2E5;
 }
 
+// Sets the flag that Vf45 returns; its meaning is not known.
 // FUNCTION: 00779130 ?Vf48@srAI@sr@@UAEXXZ
 void srAI::Vf48()
 {

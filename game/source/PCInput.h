@@ -106,8 +106,10 @@ public:
     // INLINE: 00676350 ?ReleaseExclusive@Controller@DirectX@@UAEXXZ
     virtual void ReleaseExclusive() {}
 
+    // The controller is not read any more.
     // INLINE: 00674bb0 ?Disable@Controller@DirectX@@QAEXXZ
     void Disable() { m_isEnabled = false; }
+    // The controller is read again.
     // INLINE: 00674bc0 ?Enable@Controller@DirectX@@QAEXXZ
     void Enable() { m_isEnabled = true; }
 
@@ -116,6 +118,8 @@ public:
     bool          m_isEnabled;                                         // +0x09
     Array<float>  m_values;                                            // +0x0c  one for each button and each direction, from 0 to 1
 };
+
+class DeviceSwitchBinding;
 
 class GenericInput
 {
@@ -148,6 +152,13 @@ public:
     virtual bool GetKeyName(int key, SharedWString* name);             // 0x00bce670
 
     void Add(Controller* controller);                                  // 0x00bcde70
+    // The links between buttons and commands, which are updated together with the controllers.
+    void AddBinding(DeviceSwitchBinding* binding);                     // 0x00bceb50
+    void RemoveBinding(DeviceSwitchBinding* binding);                  // 0x00bce470
+    // The button has to be let go before the links to it count again.
+    void ResetBindings(int button);                                    // 0x00bce1e0
+    // The group of a button: 0 for the first eight, 1 for the next four, 3 for the movement of the mouse, 2 for all others.
+    static int __stdcall GetButtonGroup(int button);                   // 0x00bcd650
 
     int                m_unknown04;                                    // +0x04
     bool               m_acquireSoon;                                  // +0x08

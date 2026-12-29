@@ -16,5 +16,18 @@ public:
         const Netlib::Nonce* value = &other;
         return m_value == value->m_value;
     }
+    // These two take over the number, but not the text. The names are ours.
+    PlayerIdentifier& CopyNumber(const PlayerIdentifier* other);       // 0x00412680
+    void SetNumber(const Netlib::Nonce* value)
+    {
+        m_value = value->m_value;
+        m_text[0] = 0;
+    }
+    void SetNumber(const PlayerIdentifier& other) { SetNumber(GetNonce(&other)); }
+
+private:
+    static const Netlib::Nonce* GetNonce(const PlayerIdentifier* player) { return player; }
+
+
 };
 }

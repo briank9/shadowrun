@@ -1,4 +1,5 @@
 // STATUS: 24.3% catch(...) funclet of a parent function (loop over 0x10-stride entries via the parent frame, then rethrow); the standalone form cannot reproduce the parent frame
+// DOES: [Core] Error handler of another function: empties the 16 byte arrays it had already built and throws the error on.
 // FUNCTION: 00791e06
 struct Owner {
   void Vec_ClearAndFree(void* e);

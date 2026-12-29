@@ -137,4 +137,5 @@ void CameraPath::RegisterClass()
 // INLINE: 008b30e0 ?SetSize@?$SizedArray@URigPart@FasaAnim@@@FasaAnim@@QAEXH@Z
 // INLINE: 008b31b0 ??4?$NodeReference@VRig@FasaAnim@@@@QAEAAV0@ABV0@@Z
 // INLINE: 008b35a0 ?Resize@?$Array@URedirectionEntry@FasaAnim@@@@QAEXHH@Z
+// Changes the number of entries that say which joints take over the movement of others.
 // INLINE: 008b3790 ?Resize@?$SizedArray@URedirectionEntry@FasaAnim@@@FasaAnim@@QAEXH@Z

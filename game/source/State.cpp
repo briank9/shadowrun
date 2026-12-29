@@ -26,15 +26,19 @@ bool State::Update()
     return true;
 }
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 005b7dc0 ?FinishStep@State@gaia@@UAEXXZ
 void State::FinishStep() { AICoreObject::FinishStep(); }
 
+// Sets the state back; clears a flag that the shooting states look at.
 // FUNCTION: 005b7dd0 ?Shutdown@State@gaia@@UAEXXZ
 void State::Shutdown() { m_unknown3C = false; }
 
+// The AI has chosen this state: it is active from now on.
 // FUNCTION: 005b7de0 ?Enter@State@gaia@@UAEXXZ
 void State::Enter() { m_isActive = true; }
 
+// The AI has chosen another state.
 // FUNCTION: 005b7df0 ?Leave@State@gaia@@UAEXXZ
 void State::Leave()
 {

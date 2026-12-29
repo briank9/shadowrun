@@ -30,9 +30,9 @@ AntiMagicTechModel::~AntiMagicTechModel() {}
 // FUNCTION: 007de320 ??0AntiMagicTechModel@sr@@QAE@PAVClassData@@@Z
 AntiMagicTechModel::AntiMagicTechModel(ClassData* classData) : TechModel(classData)
 {
-    m_unknownB8 = g_noResource;
-    m_unknownC0 = 4;
-    m_unknownC4 = 30.0f;
+    m_projectile = g_noResource;
+    m_number = 4;
+    m_pause = 30.0f;
 }
 
 // Creates an object of its class: gets 200 bytes and a handle, then runs the constructor with the class data; returns null when there
@@ -56,9 +56,9 @@ void AntiMagicTechModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList
     {
         if (key.IsFromVersion(8))
         {
-            IO::Read(stream, m_unknownB8);
-            IO::Read(stream, m_unknownC0);
-            IO::Read(stream, m_unknownC4);
+            IO::Read(stream, m_projectile);
+            IO::Read(stream, m_number);
+            IO::Read(stream, m_pause);
         }
     }
 }
@@ -70,9 +70,9 @@ void AntiMagicTechModel::Save(IO::Stream* stream, ErrorList* errors)
     TechModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownB8);
-        IO::Write(stream, m_unknownC0);
-        IO::Write(stream, m_unknownC4);
+        IO::Write(stream, m_projectile);
+        IO::Write(stream, m_number);
+        IO::Write(stream, m_pause);
     }
 }
 }

@@ -50,6 +50,7 @@ float AnimHolder::GetPlayTime()
     return length / m_speed;
 }
 
+// Asks the animation to stop; the next Advance takes it to its end.
 // FUNCTION: 004b2510 ?Stop@AnimHolder@Anim@@UAEXXZ
 void AnimHolder::Stop() { m_mustStop = true; }
 
@@ -201,6 +202,7 @@ void AnimHolder::PrepareLoaded(FasaAnim::CachableAnim* animation, FasaAnim::RigP
     }
 }
 
+// Raises the lowest rate of the animation from 0.01 to 0.25 of its usual speed.
 // FUNCTION: 004b2f40 ?Vf1A@AnimSpeedHolder@Anim@@UAEXXZ
 void AnimSpeedHolder::Vf1A() { m_isSlowAllowed = true; }
 

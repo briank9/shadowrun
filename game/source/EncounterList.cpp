@@ -41,6 +41,7 @@ void EncounterList::Save(IO::Stream* stream, ErrorList* errors)
 // FUNCTION: 0059a990 ??0EncounterList@gaia@@QAE@PAVClassData@@@Z
 EncounterList::EncounterList(ClassData* classData) : Node(classData) {}
 
+// Empties the list. The encounters themselves stay.
 // FUNCTION: 0059ab10 ?Clear@EncounterList@gaia@@QAEXXZ
 void EncounterList::Clear() { m_encounters.clear(); }
 
@@ -84,6 +85,7 @@ void EncounterList::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
 // INSTANTIATE: template bool Node::IsA<gaia::EncounterList>() const;
 // INLINE: 0059a320 ?_Xlen@?$vector@V?$ObjectHandle@VEncounter@gaia@@@@V?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@@std@@KAXXZ
 // INLINE: 0059a490 ??$_Uninit_copy@PAV?$ObjectHandle@VEncounter@gaia@@@@PAV1@V?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@@std@@YAPAV?$ObjectHandle@VEncounter@gaia@@@@PAV1@00AAV?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// Gets memory for a list of references to encounters; used when such a list grows.
 // INLINE: 0059a4c0 ?allocate@?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@QAEPAV?$ObjectHandle@VEncounter@gaia@@@@I@Z
 // INLINE: 0059a570 ??$_Uninit_fill_n@PAV?$ObjectHandle@VEncounter@gaia@@@@IV1@V?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@@std@@YAXPAV?$ObjectHandle@VEncounter@gaia@@@@IABV1@AAV?$GaiaAllocator@V?$ObjectHandle@VEncounter@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0059a7a0 ??$fill@PAV?$ObjectHandle@VEncounter@gaia@@@@V1@@std@@YAXPAV?$ObjectHandle@VEncounter@gaia@@@@0ABV1@@Z

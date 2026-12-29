@@ -17,7 +17,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
     // Only a few of the names are known. These are the versions for objects that have no use for them.
-    virtual void RegisterWithWorld();
+    virtual void ReleaseLater();
     // INLINE: 0050acc0 ?Vf36@AIInterface@Adept@@UAEXXZ
     virtual void Vf36() {}
     // INLINE: 0050acd0 ?Vf37@AIInterface@Adept@@UAE_NXZ

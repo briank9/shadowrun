@@ -5,6 +5,7 @@
 // Not here: the empty 0x007e0800.
 #include "VisionModel.h"
 #include "ErrorList.h"
+#include "SrClassGroup.h"
 #include "TextureRequests.h"
 #include "SrAbilities.h"
 #include "Stream.h"
@@ -29,14 +30,14 @@ void VisionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     TechModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknownB8);
-        IO::Read(stream, m_unknownBC);
-        IO::Read(stream, m_unknownC8);
-        IO::Read(stream, m_unknownCC);
-        IO::Read(stream, m_unknownD0);
+        IO::Read(stream, m_range);
+        IO::Read(stream, m_waveSpeed);
+        IO::Read(stream, m_riseLength);
+        IO::Read(stream, m_fullLength);
+        IO::Read(stream, m_waveLength);
         if (!key.IsFromVersion(5))
             IO::Read(stream, m_unknown9C);
-        IO::Read(stream, m_unknownE0);
+        IO::Read(stream, m_enemyFoundEffect);
         IO::Read(stream, m_mark1AId);
         IO::Read(stream, m_mark1BId);
         IO::Read(stream, m_mark1CId);
@@ -47,16 +48,16 @@ void VisionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
         IO::Read(stream, m_mark3BId);
         IO::Read(stream, m_mark3CId);
         IO::Read(stream, m_textureId);
-        IO::Read(stream, m_unknown160);
-        IO::Read(stream, m_unknown164);
+        IO::Read(stream, m_scrollSpeed);
+        IO::Read(stream, m_textureTime);
         if (key.IsFromVersion(3))
-            IO::Read(stream, m_unknownC0);
+            IO::Read(stream, m_fadeDistance);
         if (key.IsFromVersion(7))
-            IO::Read(stream, m_unknownD4);
+            IO::Read(stream, m_markTime);
         if (key.IsFromVersion(11))
         {
-            IO::Read(stream, m_unknownD8);
-            IO::Read(stream, m_unknownDC);
+            IO::Read(stream, m_nearDistance);
+            IO::Read(stream, m_smokeFactor);
         }
     }
 }
@@ -67,12 +68,12 @@ void VisionModel::Save(IO::Stream* stream, ErrorList* errors)
     TechModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownB8);
-        IO::Write(stream, m_unknownBC);
-        IO::Write(stream, m_unknownC8);
-        IO::Write(stream, m_unknownCC);
-        IO::Write(stream, m_unknownD0);
-        IO::Write(stream, m_unknownE0);
+        IO::Write(stream, m_range);
+        IO::Write(stream, m_waveSpeed);
+        IO::Write(stream, m_riseLength);
+        IO::Write(stream, m_fullLength);
+        IO::Write(stream, m_waveLength);
+        IO::Write(stream, m_enemyFoundEffect);
         IO::Write(stream, m_mark1AId);
         IO::Write(stream, m_mark1BId);
         IO::Write(stream, m_mark1CId);
@@ -83,12 +84,12 @@ void VisionModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_mark3BId);
         IO::Write(stream, m_mark3CId);
         IO::Write(stream, m_textureId);
-        IO::Write(stream, m_unknown160);
-        IO::Write(stream, m_unknown164);
-        IO::Write(stream, m_unknownC0);
-        IO::Write(stream, m_unknownD4);
-        IO::Write(stream, m_unknownD8);
-        IO::Write(stream, m_unknownDC);
+        IO::Write(stream, m_scrollSpeed);
+        IO::Write(stream, m_textureTime);
+        IO::Write(stream, m_fadeDistance);
+        IO::Write(stream, m_markTime);
+        IO::Write(stream, m_nearDistance);
+        IO::Write(stream, m_smokeFactor);
     }
 }
 
@@ -97,18 +98,18 @@ void VisionModel::Save(IO::Stream* stream, ErrorList* errors)
 VisionModel::~VisionModel() {}
 
 // FUNCTION: 007e0d20 ??0VisionModel@sr@@QAE@PAVClassData@@@Z
-VisionModel::VisionModel(ClassData* classData) : TechModel(classData), m_unknownC0(100.0f, 0.022727273f)
+VisionModel::VisionModel(ClassData* classData) : TechModel(classData), m_fadeDistance(100.0f, 0.022727273f)
 {
-    m_unknownB8 = 75.0f;
-    m_unknownBC = 76.0f;
-    m_unknownC8 = 15.2f;
-    m_unknownCC = 76.0f;
-    m_unknownD0 = 228.0f;
-    m_unknownE0 = g_noResource;
-    m_unknown160 = 1.0f;
-    m_unknown164 = 0.1f;
-    m_unknownD8 = 25.0f;
-    m_unknownDC = 0.3f;
+    m_range = 75.0f;
+    m_waveSpeed = 76.0f;
+    m_riseLength = 15.2f;
+    m_fullLength = 76.0f;
+    m_waveLength = 228.0f;
+    m_enemyFoundEffect = g_noResource;
+    m_scrollSpeed = 1.0f;
+    m_textureTime = 0.1f;
+    m_nearDistance = 25.0f;
+    m_smokeFactor = 0.3f;
 }
 
 // FUNCTION: 007e0ec0 ?Create@VisionModel@sr@@SAPAXW4HandlePool@@@Z

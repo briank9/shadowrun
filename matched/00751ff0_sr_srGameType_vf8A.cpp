@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: matched/00751ff0_srGameType_vf8A.cpp matches 100%.
 // STATUS: 75.0% original stores sete cl (flags of the byte cmp, value 0 at runtime); every source form tried folds to a constant store
+// DOES: [Game modes] Counts down how often the AI was paused, and lets it go on when the count reaches zero.
 struct Glob {
   char pad_0[0x178];
   char field_178;

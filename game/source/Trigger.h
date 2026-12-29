@@ -114,7 +114,9 @@ protected:
 // INLINE: 005b4b40 ??$IsA@VTrigger@gaia@@@Node@@QBE_NXZ
 // INSTANTIATE: template bool Node::IsA<gaia::Trigger>() const;
 
+// Copies a text into the memory of a list; both share the characters.
 // INLINE: 005b4f70 ?construct@?$HeapAllocator@VSharedWString@@@@QAEXPAVSharedWString@@ABV2@@Z
+// Lets go of a text of a list.
 // INLINE: 005b5920 ?destroy@?$HeapAllocator@VSharedWString@@@@QAEXPAVSharedWString@@@Z
 // INLINE: 005b62b0 ??$_Destroy_range@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@YAXPAVSharedWString@@0AAV?$HeapAllocator@VSharedWString@@@@@Z
 // INLINE: 005b63d0 ?_Destroy@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAEXPAVSharedWString@@0@Z

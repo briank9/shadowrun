@@ -1,1 +1,2 @@
 // STATUS: 0.0% not a standalone function: this is the catch(...) funclet of a larger function. It reads the parent's locals and arguments through the parent's EBP ([ebp+8], [ebp+0xc], [ebp-0x18]) and ends with a rethrow (_CxxThrowException(0,0)); the parent function is needed to reproduce it.
+// DOES: [Core] Error handler of another function: releases the 8 byte elements it had already copied in an array and throws the error on.

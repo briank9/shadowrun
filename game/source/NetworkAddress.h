@@ -107,6 +107,7 @@ public:
         m_port = port;
         m_text[0] = 0;
     }
+    // Makes all parts of the address unset and empties its text.
     // INLINE: 00637dd0 ?Clear@NetworkTrunkPortAddress@Netlib@@QAEXXZ
     void Clear()
     {

@@ -1,4 +1,4 @@
-// STATUS: 24.3% no filler, frame 0xcb4 as orig; wrong rows by schema case 932 -> 801. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; the angular sums are ta.add4(tb); mul4(scalar) has an inner copy; case 15 reads the next type before the advance.
+// STATUS: 24.4% no filler, frame 0xcb4 as orig; 1,118 rows differ in a minimal diff of the whole function (967 with slots masked); wrong rows by schema case 932 -> 801. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; the angular sums are ta.add4(tb); mul4(scalar) has an inner copy; case 15 reads the next type before the advance.
 // left: pair2 sits after pair1 instead of after case 15 (moves the slots of case 15 and pair2); swapped x87 operand pairs; cmp [esp+N] where orig has cmp byte [eax] on the type; case 6 loop alignment.
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
@@ -19,7 +19,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
   __forceinline void mul4(hkSimdReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { x = rs * a.x; y = rs * a.y; z = rs * a.z; w = rs * a.w; }
-  __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { x = rs * a.x; y = rs * a.y; z = rs * a.z; }
+  __forceinline void setMul3clobberW(const hkVector4& a, hkSimdReal rs) { x = rs * a.x; y = rs * a.y; z = rs * a.z; }
   __forceinline void mul3clobberW(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
   __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
   __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
@@ -146,7 +146,7 @@ static __forceinline void applyImpulse(float s, const Jac& j, Acc* ba, Acc* bb, 
     hkVector4& linA = ba->m_lin; hkVector4& linB = bb->m_lin;
     hkVector4 ta; ta.setMul4(s, ba->m_invMasses); hkVector4 tb; tb.setMul4(s, bb->m_invMasses);
     const hkVector4& jl = j.lin;
-    hkVector4 la; la.setMul3clobberW(ta.getSimdAt(3), jl); hkVector4 lb; lb.setMul3clobberW(tb.getSimdAt(3), jl);
+    hkVector4 la; la.setMul3clobberW(jl, ta.getSimdAt(3)); hkVector4 lb; lb.setMul3clobberW(jl, tb.getSimdAt(3));
     linA.add3clobberW(la); linB.sub3clobberW(lb);
     ta.mul3clobberW(j.angA); tb.mul3clobberW(j.angB);
     ba->m_ang.add3clobberW(ta); bb->m_ang.add3clobberW(tb);
@@ -156,7 +156,7 @@ static __forceinline void applyImpulseP(float s, const JacP& j, Acc* ba, Acc* bb
 {
     hkVector4& linA = ba->m_lin; hkVector4& linB = bb->m_lin;
     hkVector4 ta; ta.setMul4(s, ba->m_invMasses); hkVector4 tb; tb.setMul4(s, bb->m_invMasses);
-    hkVector4 la; la.setMul3clobberW(ta.getSimdAt(3), j.linA); hkVector4 lb; lb.setMul3clobberW(tb.getSimdAt(3), j.linB);
+    hkVector4 la; la.setMul3clobberW(j.linA, ta.getSimdAt(3)); hkVector4 lb; lb.setMul3clobberW(j.linB, tb.getSimdAt(3));
     linA.add3clobberW(la); linB.sub3clobberW(lb);
     ta.mul3clobberW(j.angA); tb.mul3clobberW(j.angB);
     ba->m_ang.add3clobberW(ta); bb->m_ang.add3clobberW(tb);

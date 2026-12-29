@@ -18,6 +18,7 @@ unsigned long __stdcall XCancelOverlapped(LiveRequest* request);                
 
 namespace Netlib
 {
+// The caller hands the request to a function of LIVE. The task is active until Reset.
 // FUNCTION: 00668ec0 ?Begin@LiveTask@Netlib@@QAEPAULiveRequest@@XZ
 LiveRequest* LiveTask::Begin()
 {
@@ -26,6 +27,7 @@ LiveRequest* LiveTask::Begin()
     return &m_request;
 }
 
+// Marks the task as free. Does not cancel anything.
 // FUNCTION: 00668ee0 ?Reset@LiveTask@Netlib@@QAEXXZ
 void LiveTask::Reset() { m_isActive = false; }
 

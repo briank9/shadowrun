@@ -22,8 +22,11 @@ struct UserName
 
     UserName() {}
     explicit UserName(Empty) { memset(m_text, 0, sizeof(m_text)); }
-    // INLINE: 0062ff00 ??0UserName@Netlib@@QAE@PB_W@Z
-    explicit UserName(const wchar_t* text)
+    explicit UserName(const wchar_t* text) { *this = text; }
+    UserName& operator=(const wchar_t* text);                          // 0x0062ff00  cuts a text that is too long
+
+    // The same, where the exe has it in place and not as a call.
+    __forceinline void Copy(const wchar_t* text)
     {
         memset(m_text, 0, sizeof(m_text));
         wcsncpy_s(m_text, text, kSize - 1);

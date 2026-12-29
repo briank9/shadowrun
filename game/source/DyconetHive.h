@@ -114,7 +114,9 @@ public:
 // INLINE: 0065ba80 ??0?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAE@XZ
 // INLINE: 00659750 ??0Element@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAE@PAU012@0@Z
 // INLINE: 0065a210 ??0Element@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAE@PAU012@0@Z
+// Takes a player out of the map and returns the place after it. The player is not deleted.
 // INLINE: 0065a430 ?Erase@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAE?AVIterator@12@V312@@Z
+// Takes a machine out of the map and returns the place after it. The machine is not deleted.
 // INLINE: 0065a2b0 ?Erase@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAE?AVIterator@12@V312@@Z
 // INLINE: 00659660 ??9Iterator@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QBE_NABV012@@Z
 // INLINE: 00659680 ??9Iterator@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QBE_NABV012@@Z
@@ -157,6 +159,7 @@ public:
     bool IsEmpty() const { return m_isEmpty; }
     // INLINE: 00642cb0 ?IsFull@TransactionRing@Netlib@@QBEHXZ
     int IsFull() const { return !m_isEmpty && m_end == m_start; }
+    // Adds a change at the end. Does not check whether there is room.
     // INLINE: 0063dc40 ?PushBack@TransactionRing@Netlib@@QAEXABQAVTransaction@2@@Z
     void PushBack(Transaction* const& transaction)
     {
@@ -164,6 +167,7 @@ public:
         m_end = (m_end + 1) % m_capacity;
         m_isEmpty = false;
     }
+    // Takes the oldest change out of the ring.
     // INLINE: 0063dc70 ?PopFront@TransactionRing@Netlib@@QAEXXZ
     void PopFront()
     {
@@ -212,8 +216,10 @@ public:
     // INLINE: 0063c440 ?GetNextNumber@Hive@Netlib@@QBEABV?$bintOf@_K_K$0CA@@2@XZ
     const TransactionNumber& GetNextNumber() const { return m_nextNumber; }
     void SetNextNumber(const TransactionNumber& number) { m_nextNumber = number; }
+    // Holds the hive while the authority changes (a guess); Resume goes on.
     // INLINE: 0063c450 ?Suspend@Hive@Netlib@@QAEXXZ
     void Suspend() { m_isSuspended = true; }
+    // Goes on after Suspend.
     // INLINE: 0063c460 ?Resume@Hive@Netlib@@QAEXXZ
     void Resume() { m_isSuspended = false; }
 

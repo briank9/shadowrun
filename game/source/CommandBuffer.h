@@ -14,6 +14,7 @@ public:
     CommandBuffer(IO::Stream* stream, int size);                       // 0x00bccd10
     ~CommandBuffer();                                                  // 0x00bccd60
 
+    // Gives back one use. The object is deleted with the last one; returns how many are left.
     // INLINE: 005737f0 ?Release@CommandBuffer@DirectX@@QAEHXZ
     int Release()
     {

@@ -68,6 +68,7 @@ public:
         m_hits.Clear();
         hkCdPointCollector::Reset();
     }
+    const hkArray<hkRootCdPoint>& GetHits() const { return m_hits; }
 
     // INLINE: 00610000 ??3hkAllCdPointCollector@@SAXPAX@Z
     static void operator delete(void* block) { hkThreadMemory::GetInstance().FreeChunkOfList(block, kMemoryList); }

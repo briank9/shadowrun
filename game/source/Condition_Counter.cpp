@@ -72,6 +72,7 @@ void Condition_Counter::Compare()
     }
 }
 
+// Compares the values in every step and returns whether the condition is met.
 // FUNCTION: 005ad0f0 ?Update@Condition_Counter@gaia@@UAE_NXZ
 bool Condition_Counter::Update()
 {

@@ -46,7 +46,7 @@ GliderModel::GliderModel(ClassData* classData) : TechModel(classData)
     m_unknownDC = 0.0f;
     m_unknownD8 = 0.15f;
     m_unknownE4 = 2;
-    m_unknownE8 = 0.2f;
+    m_openDelay = 0.2f;
     m_wingModel = g_noResource;
 }
 
@@ -90,7 +90,7 @@ void GliderModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
         if (key.IsFromVersion(5))
         {
             IO::Read(stream, m_unknownE4);
-            IO::Read(stream, m_unknownE8);
+            IO::Read(stream, m_openDelay);
         }
         if (key.IsFromVersion(7))
             IO::Read(stream, m_wingModel);
@@ -115,7 +115,7 @@ void GliderModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknownDC);
         IO::Write(stream, m_unknownE0);
         IO::Write(stream, m_unknownE4);
-        IO::Write(stream, m_unknownE8);
+        IO::Write(stream, m_openDelay);
         IO::Write(stream, m_wingModel);
     }
 }

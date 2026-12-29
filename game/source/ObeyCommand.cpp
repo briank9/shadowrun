@@ -774,6 +774,7 @@ void ActivityObeyCommand::Save(IO::Stream* stream, ErrorList* errors)
         IO::WriteValue(stream, m_action);
 }
 
+// Starts the activity right away.
 // FUNCTION: 008321b0 ?Start@ActivityObeyCommand@sr@@UAEXPAVsrAI@2@PAVState_Obey@2@@Z
 void ActivityObeyCommand::Start(srAI* character, State_Obey* state)
 {

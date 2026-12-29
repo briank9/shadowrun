@@ -30,6 +30,7 @@ void State_MoveTo::UnregisterClass()
 // FUNCTION: 00803ab0 ??_GState_MoveTo@sr@@UAEPAXI@Z
 State_MoveTo::~State_MoveTo() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 00803990 ?Leave@State_MoveTo@sr@@UAEXXZ
 void State_MoveTo::Leave() { State::Leave(); }
 

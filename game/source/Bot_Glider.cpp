@@ -29,6 +29,7 @@ Bot_Glider::Bot_Glider(ClassData* classData) : gaia::State(classData)
 // FUNCTION: 008187d0 ??_GBot_Glider@sr@@UAEPAXI@Z
 Bot_Glider::~Bot_Glider() {}
 
+// Has nothing of its own to do; always returns true.
 // FUNCTION: 00818760 ?Update@Bot_Glider@sr@@UAE_NXZ
 bool Bot_Glider::Update()
 {

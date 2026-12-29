@@ -77,6 +77,7 @@ void Root::AddChild(Child* child)
     child->SetParentHandle(this);
 }
 
+// Takes an element out: its place in the list becomes empty, and it has no parent any more.
 // FUNCTION: 00543a00 ?RemoveChild@Root@Elemental@@UAEXPAVChild@2@@Z
 void Root::RemoveChild(Child* child)
 {
@@ -109,6 +110,7 @@ void Root::UpdatePlaces(unsigned what)
     }
 }
 
+// Draws all visible children. Each one gets a scope of its own for its parameters, inside that of the root.
 // FUNCTION: 00543b50 ?Draw@Root@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@H@Z
 void Root::Draw(Snapshot* snapshot, ParameterScope* scope, int)
 {

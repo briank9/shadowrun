@@ -59,6 +59,8 @@ void Wiggler::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Wiggler", Physics::s_class, kClassGroupPixelStorm, 42, 1, s_versions, Create);
 }
 
+// Adds the trembling to the usual movement: in each step the particle jumps to a random place around its start.
+// How far it goes comes from a curve; a new particle only notes its start.
 // FUNCTION: 006e8890 ?MoveParticle@Wiggler@PixelStorm@@UAEXPAMPAVComponent@2@PAUParticle@2@PAUVec3@@3_NMPBU5@@Z
 void Wiggler::MoveParticle(float* values, Component* component, Particle* particle, Vec3* position, Vec3* velocity, bool isNew,
                            float timeStep, const Vec3* target)

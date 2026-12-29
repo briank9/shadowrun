@@ -1,4 +1,5 @@
 // STATUS: 25.0% x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
+// DOES: [Time] Reads the precise clock of Windows with the floating point unit set to full precision, and puts the old setting back.
 // FUNCTION: 00671b90
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(unsigned __int64* p);
 extern unsigned int g_fpucw_dword;

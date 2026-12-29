@@ -31,6 +31,7 @@ void gaiaMission::UnregisterClass()
     s_class = 0;
 }
 
+// Loads the saved state as the base class does, and then the map of the AI.
 // FUNCTION: 0058c400 ?LoadState@gaiaMission@gaia@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void gaiaMission::LoadState(IO::Stream* stream, ErrorList* errors)
 {
@@ -453,6 +454,7 @@ void gaiaMission::CollectAreasAt(const Vec3& place, ObjectList<AreaOfOperation>&
 // INLINE: 0058c7a0 ?_Xlen@?$vector@V?$ObjectHandle@VAreaOfOperation@gaia@@@@V?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@@std@@KAXXZ
 // INLINE: 0058c8e0 ??0SpareObject@gaiaMission@gaia@@QAE@ABU012@@Z
 // INLINE: 0058caa0 ??4SpareObject@gaiaMission@gaia@@QAEAAU012@ABU012@@Z
+// Copies a spare object into the memory of a list.
 // INLINE: 0058cae0 ?construct@?$HeapAllocator@USpareObject@gaiaMission@gaia@@@@QAEXPAUSpareObject@gaiaMission@gaia@@ABU234@@Z
 // INLINE: 0058cb50 ??$_Copy_backward_opt@PAUSpareObject@gaiaMission@gaia@@PAU123@Urandom_access_iterator_tag@std@@@std@@YAPAUSpareObject@gaiaMission@gaia@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0058cb80 ??$_Uninit_copy@V?$_Vector_iterator@USpareObject@gaiaMission@gaia@@V?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@@std@@PAUSpareObject@gaiaMission@gaia@@V?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@@std@@YAPAUSpareObject@gaiaMission@gaia@@V?$_Vector_iterator@USpareObject@gaiaMission@gaia@@V?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@@0@0PAU123@AAV?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
@@ -460,8 +462,11 @@ void gaiaMission::CollectAreasAt(const Vec3& place, ObjectList<AreaOfOperation>&
 // INLINE: 0058cbf0 ??$_Uninit_copy@PAV?$ObjectHandle@VAreaOfOperation@gaia@@@@PAV1@V?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@@std@@YAPAV?$ObjectHandle@VAreaOfOperation@gaia@@@@PAV1@00AAV?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0058cc20 ??$_Uninit_copy@PAUSpareObject@gaiaMission@gaia@@PAU123@V?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@@std@@YAPAUSpareObject@gaiaMission@gaia@@PAU123@00AAV?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0058cc60 ??$_Uninit_copy@PAUResourceId@@PAU1@V?$GaiaAllocator@UResourceId@@@@@std@@YAPAUResourceId@@PAU1@00AAV?$GaiaAllocator@UResourceId@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// Gets memory for a list of spare objects; used when such a list grows.
 // INLINE: 0058d200 ?allocate@?$GaiaAllocator@USpareObject@gaiaMission@gaia@@@@QAEPAUSpareObject@gaiaMission@gaia@@I@Z
+// Gets memory for a list of resource ids; used when such a list grows.
 // INLINE: 0058d250 ?allocate@?$GaiaAllocator@UResourceId@@@@QAEPAUResourceId@@I@Z
+// Gets memory for a list of references to areas; used when such a list grows.
 // INLINE: 0058d2a0 ?allocate@?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@QAEPAV?$ObjectHandle@VAreaOfOperation@gaia@@@@I@Z
 // INLINE: 0058d350 ?Resize@?$Array@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@QAEXH@Z
 // INLINE: 0058d4a0 ??$_Uninit_fill_n@PAV?$ObjectHandle@VAreaOfOperation@gaia@@@@IV1@V?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@@std@@YAXPAV?$ObjectHandle@VAreaOfOperation@gaia@@@@IABV1@AAV?$GaiaAllocator@V?$ObjectHandle@VAreaOfOperation@gaia@@@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z

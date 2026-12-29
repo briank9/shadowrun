@@ -199,6 +199,7 @@ void State_Migrate::Enter()
 // INLINE: 005995e0 ?_Insert_n@?$vector@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@IAEXV?$_Vector_iterator@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@2@IABVPositionInfo@AIMap@gaia@@@Z
 // INLINE: 005998f0 ?insert@?$vector@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@QAE?AV?$_Vector_iterator@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@2@V32@ABVPositionInfo@AIMap@gaia@@@Z
 // INLINE: 00599960 ?push_back@?$vector@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@QAEXABVPositionInfo@AIMap@gaia@@@Z
+// Calls the destructor of a place.
 // INLINE: 005981d0 ?destroy@?$HeapAllocator@VPositionInfo@AIMap@gaia@@@@QAEXPAVPositionInfo@AIMap@gaia@@@Z
 // INLINE: 005981f0 ??$_Copy_backward_opt@PAVPositionInfo@AIMap@gaia@@PAV123@Urandom_access_iterator_tag@std@@@std@@YAPAVPositionInfo@AIMap@gaia@@PAV123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 00598970 ??$_Move_backward_opt@PAVPositionInfo@AIMap@gaia@@PAV123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAVPositionInfo@AIMap@gaia@@PAV123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
@@ -212,8 +213,10 @@ void State_Migrate::Enter()
 // INLINE: 005988c0 ?Get@?$ObjectHandle@VPlatoon@gaia@@@@QBEPAVPlatoon@gaia@@XZ
 // INLINE: 00598640 ?_Xlen@?$vector@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@KAXXZ
 // INLINE: 00598770 ??$fill@PAVPositionInfo@AIMap@gaia@@V123@@std@@YAXPAVPositionInfo@AIMap@gaia@@0ABV123@@Z
+// Gets memory for a list of places that a path avoids; used when such a list grows.
 // INLINE: 00598aa0 ?allocate@?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@QAEPAVPositionInfo@AIMap@gaia@@I@Z
 // INLINE: 00598b70 ??$_Unchecked_move_backward@PAVPositionInfo@AIMap@gaia@@PAV123@@stdext@@YAPAVPositionInfo@AIMap@gaia@@PAV123@00@Z
+// Copies a place into the memory of a list.
 // INLINE: 00598ed0 ?construct@?$HeapAllocator@VPositionInfo@AIMap@gaia@@@@QAEXPAVPositionInfo@AIMap@gaia@@ABV234@@Z
 // INLINE: 00598f40 ??$_Uninit_copy@PAVPositionInfo@AIMap@gaia@@PAV123@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@YAPAVPositionInfo@AIMap@gaia@@PAV123@00AAV?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 00599050 ?_Destroy@?$vector@VPositionInfo@AIMap@gaia@@V?$GaiaAllocator@VPositionInfo@AIMap@gaia@@@@@std@@IAEXPAVPositionInfo@AIMap@gaia@@0@Z

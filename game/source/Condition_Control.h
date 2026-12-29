@@ -16,6 +16,7 @@ public:
     virtual ~Condition_Control();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Sets the condition back; the control has to be used again.
     // INLINE: 0089c9e0 ?Shutdown@Condition_Control@sr@@UAEXXZ
     virtual void Shutdown()
     {

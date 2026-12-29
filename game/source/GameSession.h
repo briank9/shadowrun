@@ -123,6 +123,7 @@ struct SessionKind
     enum { kLan = 0, kLive = 1, kAlone = 3, kUnset = 4 };
 
     SessionKind() : m_value(kUnset) {}
+    SessionKind(int value) : m_value(value) {}
     // INLINE: 00633a80 ?IsLan@SessionKind@Netlib@@QBE_NXZ
     bool IsLan() const { return m_value == kLan; }
     // INLINE: 00633a90 ?IsLive@SessionKind@Netlib@@QBE_NXZ
@@ -218,6 +219,7 @@ private:
     void UpdateDelete(bool wait);
     void UpdateStartReport(bool wait);
     void UpdateEndReport(bool wait);
+    // Remembers the last player from another machine and whether they were added or removed.
     // INLINE: 006359c0 ?NotePlayer@GameSession@Netlib@@AAEX_NABVUserIdentifier@2@0@Z
     void NotePlayer(bool isNew, const UserIdentifier& user, bool isAdded)
     {

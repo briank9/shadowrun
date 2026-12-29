@@ -1,3 +1,4 @@
+// DOES: [Core] Error handler of another function: destroys the 36 byte elements it had already copied in an array and throws the error on.
 // FUNCTION: 0059986a
 // FLAGS: /O1 /Gy /MD
 extern void __stdcall DestroyRange(int a, int b);

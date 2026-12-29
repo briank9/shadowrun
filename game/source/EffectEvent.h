@@ -11,6 +11,8 @@
 
 namespace Adept { class Player; }
 
+namespace Adept { class JointElement; class Site; }
+
 namespace PixelStorm
 {
 class EventModel;
@@ -69,6 +71,23 @@ public:
         m_unknown18C.z = z;
     }
 
+    // What it is fixed to; the names are ours.
+    const ObjectHandle<Adept::Site>& GetMarker() const { return (const ObjectHandle<Adept::Site>&)m_marker; }
+    const ObjectHandle<Adept::JointElement>& GetJoint() const { return (const ObjectHandle<Adept::JointElement>&)m_joint; }
+    const ObjectHandle<Node>& GetSecondMarker() const { return m_secondMarker; }
+    const ObjectHandle<Node>& GetSecondJoint() const { return m_secondJoint; }
+
+    void SetUnknown20A(bool value) { m_unknown20A = value; }
+
+    // INLINE: 00868e80 ?SetShare@Event@PixelStorm@@QAEXM@Z
+    void SetShare(float share) { m_share = share; }
+    // INLINE: 00868ea0 ?SetRed@Event@PixelStorm@@QAEXM@Z
+    void SetRed(float red) { m_color.x = red; }
+    // INLINE: 00868ec0 ?SetGreen@Event@PixelStorm@@QAEXM@Z
+    void SetGreen(float green) { m_color.y = green; }
+    // INLINE: 00868ee0 ?SetBlue@Event@PixelStorm@@QAEXM@Z
+    void SetBlue(float blue) { m_color.z = blue; }
+
     static Adept::EntityClassData* s_class;                            // 0x01941a18
 
 protected:
@@ -88,11 +107,11 @@ protected:
     char                           m_unknown88[8];                     // +0x88
     Matrix4x3                      m_offset;                           // +0x90  from the thing to which it is attached
     char                           m_unknownC0[4];                     // +0xc0
-    // As in the order.
-    ObjectHandle<Node>             m_joint;                            // +0xc4
-    ObjectHandle<Node>             m_jointOwner;                       // +0xc8
-    ObjectHandle<Node>             m_part;                             // +0xcc
-    ObjectHandle<Node>             m_partOwner;                        // +0xd0
+    // See SetMarkers and SetJoints.
+    ObjectHandle<Node>             m_marker;                           // +0xc4
+    ObjectHandle<Node>             m_joint;                            // +0xc8
+    ObjectHandle<Node>             m_secondMarker;                     // +0xcc
+    ObjectHandle<Node>             m_secondJoint;                      // +0xd0
     Vec3*                          m_directions;                       // +0xd4  one for each player
     char                           m_unknownD8[4];                     // +0xd8
     Vec3                           m_direction;                        // +0xdc
@@ -115,9 +134,12 @@ protected:
 private:
     char m_unknown178[0x18c - 0x178];                                  // +0x178
     Vec3 m_unknown18C;                                                 // +0x18c
-    char m_unknown198[0xc];                                            // +0x198
+    float m_share;                                                     // +0x198  of something, from 0 to 1: the smoke gets the health of the character
+    char m_unknown19C[8];                                              // +0x19c
     Vec3 m_color;                                                      // +0x1a4
-    char m_unknown1B0[0x230 - 0x1b0];                                  // +0x1b0
+    char m_unknown1B0[0x20a - 0x1b0];                                  // +0x1b0
+    bool m_unknown20A;                                                 // +0x20a
+    char m_unknown20B[0x230 - 0x20b];                                  // +0x20b
 };
 
 // An effect that somebody wants to stop later. The order for the effect fills it in; until all files of the effect are loaded only

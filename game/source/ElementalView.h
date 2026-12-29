@@ -43,6 +43,17 @@ struct __declspec(align(16)) Matrix4x4
     const float* operator[](int row) const { return m_rows[row]; }
     float* operator[](int row) { return m_rows[row]; }
 
+    void SetIdentity()
+    {
+        float zero = g_zero, one = g_one;
+        m_rows[1][0] = zero; m_rows[2][0] = zero; m_rows[3][0] = zero;
+        m_rows[0][1] = zero; m_rows[2][1] = zero; m_rows[3][1] = zero;
+        m_rows[0][2] = zero; m_rows[1][2] = zero; m_rows[3][2] = zero;
+        m_rows[0][3] = zero; m_rows[1][3] = zero; m_rows[2][3] = zero;
+        m_rows[0][0] = one; m_rows[1][1] = one; m_rows[2][2] = one; m_rows[3][3] = one;
+    }
+
+    // The matrix that changes nothing.
     // INLINE: 00540790 ?Identity@Matrix4x4@@SAABU1@XZ
     static const Matrix4x4& Identity()
     {

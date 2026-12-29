@@ -12,6 +12,7 @@ struct hkCharacterObjectInteractionEvent;
 struct hkCharacterObjectInteractionResult;
 struct hkRootCdPoint;
 struct hkSimplexSolverInput;
+struct MaterialId;
 
 namespace Havok
 {
@@ -73,7 +74,8 @@ public:
     virtual void OnCharacterInteraction(hkCharacterProxy*, hkCharacterProxy*, const hkContactPoint&) {}
     // INLINE: 006283e0 ?OnObjectInteraction@CharacterPhantomGlue@Havok@@UAEXPAVhkCharacterProxy@@ABUhkCharacterObjectInteractionEvent@@AAUhkCharacterObjectInteractionResult@@@Z
     virtual void OnObjectInteraction(hkCharacterProxy*, const hkCharacterObjectInteractionEvent&, hkCharacterObjectInteractionResult&) {}
-    virtual bool Vf32(int);
+    // Whether the character can climb something of this material. The name is ours.
+    virtual bool IsClimbable(const MaterialId& material);
 
     // Whether the physics moves the ragdoll.
     bool IsRagDollActive() const;
@@ -91,6 +93,8 @@ private:
 
     void CreateStates();
     void FreeStates();
+
+protected:
 
     float                                m_unknown40;                  // +0x40
     float                                m_unknown44;                  // +0x44

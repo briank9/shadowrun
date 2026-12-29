@@ -35,6 +35,7 @@ public:
     virtual void OnSent() = 0;
     virtual void OnArrived() = 0;
 
+    // Notes one more user; several threads may do so at once.
     // INLINE: 0066a450 ?AddUser@MessageReceipt@Netlib@@QAEXXZ
     void AddUser() { InterlockedIncrement(&m_userCount); }
     long RemoveUser();

@@ -98,6 +98,7 @@ void Fountain::RegisterClass()
     s_class = new NodeClassData(L"PixelStorm::Fountain", Emitter::s_class, kClassGroupPixelStorm, 8, 0, s_versions, Create);
 }
 
+// Starts with an amount of 0.
 // FUNCTION: 006de630 ?InitAmount@Fountain@PixelStorm@@UAEXPAVComponent@2@@Z
 void Fountain::InitAmount(Component* component) { component->SetAmount(0.0f); }
 
@@ -127,6 +128,7 @@ void Fountain::AddStepAmount(const float* values, Component* component, const Co
     *amount += step->m_time * perSecond;
 }
 
+// Sets the amount back to 0.
 // FUNCTION: 006de740 ?ClearAmount@Fountain@PixelStorm@@UAEXPAVComponent@2@@Z
 void Fountain::ClearAmount(Component* component) { component->SetAmount(0.0f); }
 }

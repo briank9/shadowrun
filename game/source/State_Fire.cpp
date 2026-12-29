@@ -596,6 +596,7 @@ void State_Fire::RegisterClass()
 // INLINE: 0081cbc0 ??0FireFactors@sr@@QAE@XZ
 // INLINE: 0081cc10 ?size@?$vector@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@QBEIXZ
 // INLINE: 0081cc80 ?capacity@?$vector@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@QBEIXZ
+// Copies an entry into the memory of a list.
 // INLINE: 0081d040 ?construct@?$HeapAllocator@UFireFactors@sr@@@@QAEXPAUFireFactors@sr@@ABU23@@Z
 // INLINE: 0081e4e0 ??$_Uninit_fill_n@PAUFireFactors@sr@@IU12@V?$HeapAllocator@UFireFactors@sr@@@@@std@@YAXPAUFireFactors@sr@@IABU12@AAV?$HeapAllocator@UFireFactors@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0081ee50 ?_Ufill@?$vector@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@IAEPAUFireFactors@sr@@PAU34@IABU34@@Z
@@ -606,8 +607,10 @@ void State_Fire::RegisterClass()
 // INLINE: 0081ccf0 ??8?$_Vector_const_iterator@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@QBE_NABV01@@Z
 // INLINE: 0081cd10 ??$_Iter_random@PAUFireFactors@sr@@PAU12@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUFireFactors@sr@@0@Z
 // INLINE: 0081ce50 ?_Xlen@?$vector@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@KAXXZ
+// Gives the memory of a list back to the heap of the game.
 // INLINE: 0081ceb0 ?deallocate@?$HeapAllocator@UFireFactors@sr@@@@QAEXPAUFireFactors@sr@@I@Z
 // INLINE: 0081cef0 ??9?$_Vector_const_iterator@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@QBE_NABV01@@Z
+// Nothing to do: the entries need no destructor.
 // INLINE: 0081d060 ?destroy@?$HeapAllocator@UFireFactors@sr@@@@QAEXPAUFireFactors@sr@@@Z
 // INLINE: 0081ede0 ??$unchecked_uninitialized_fill_n@PAUFireFactors@sr@@IU12@V?$HeapAllocator@UFireFactors@sr@@@@@stdext@@YAXPAUFireFactors@sr@@IABU12@AAV?$HeapAllocator@UFireFactors@sr@@@@@Z
 // INLINE: 0081ee30 ??0?$vector@UFireFactors@sr@@V?$HeapAllocator@UFireFactors@sr@@@@@std@@QAE@XZ

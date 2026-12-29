@@ -1,17 +1,17 @@
 // RayCaster.cpp - the name is ours, the exe does not give the original one away.
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
-#include "World.h"
-#include "Collidable.h"
-#include "ShapeNote.h"
-#include "Havok/hkWorldObject.h"
-#include "CharacterPhantomGlue.h"
-#include "CollisionFilter.h"
-#include "Havok/hkWorld.h"
-#include "AdeptWorldRayCaster.h"
-#include "Havok/hkRigidBody.h"
 #include "Havok.h"
+#include "World.h"
+#include "CollisionFilter.h"
+#include "ShapeNote.h"
 #include "RayCaster.h"
+#include "Havok/hkRigidBody.h"
+#include "Havok/hkWorld.h"
+#include "CharacterPhantomGlue.h"
+#include "AdeptWorldRayCaster.h"
+#include "Collidable.h"
+#include "Havok/hkWorldObject.h"
 
 namespace Havok
 {
@@ -29,6 +29,11 @@ static inline MaterialId GetMaterial(const hkWorldRayCastOutput& hit)
     return material;
 }
 
+// Not in the header: the destructor of the SightCaster of the game calls it.
+// FUNCTION: 0060b1e0 ??1BaseRayCaster@Havok@@UAE@XZ
+// FUNCTION: 0060b9f0 ??_GBaseRayCaster@Havok@@UAEPAXI@Z
+BaseRayCaster::~BaseRayCaster() {}
+
 // Constructor of the ray caster that keeps the closest hit: resets its hit collector to "no hit yet".
 // FUNCTION: 0060ba20 ??0RayCaster@Havok@@QAE@GGABVhkVector4@@0@Z
 RayCaster::RayCaster(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to)
@@ -41,15 +46,19 @@ RayCaster::RayCaster(unsigned short layer, unsigned short group, const hkVector4
 // FUNCTION: 0060d100 ??_GRayCaster@Havok@@UAEPAXI@Z
 RayCaster::~RayCaster() {}
 
+// The place where Havok puts the hit of the ray.
 // FUNCTION: 0060ba90 ?GetCollector@RayCaster@Havok@@UAEPAVhkRayHitCollector@@XZ
 hkRayHitCollector* RayCaster::GetCollector() { return &m_collector; }
 
+// Forgets the last hit, so that the ray can be sent again.
 // FUNCTION: 0060baa0 ?Reset@RayCaster@Havok@@UAEXXZ
 void RayCaster::Reset() { m_collector.Reset(); }
 
+// Whether the ray hit something.
 // FUNCTION: 0060bad0 ?HasHit@RayCaster@Havok@@UBE_NXZ
 bool RayCaster::HasHit() const { return m_collector.GetHit().m_rootCollidable != 0; }
 
+// How far away the hit is from the start of the ray.
 // FUNCTION: 0060baf0 ?GetHitDistance@RayCaster@Havok@@QBEMXZ
 float RayCaster::GetHitDistance() const
 {
@@ -58,9 +67,11 @@ float RayCaster::GetHitDistance() const
     return way.Length3() * GetHitFraction();
 }
 
+// Where on the ray the hit is: 0 at the start, 1 at the end.
 // FUNCTION: 0060bba0 ?GetHitFraction@RayCaster@Havok@@QBEMXZ
 float RayCaster::GetHitFraction() const { return m_collector.GetHit().m_hitFraction; }
 
+// The place of the hit in the world.
 // FUNCTION: 0060bbb0 ?GetHitPoint@RayCaster@Havok@@UBEXAAUVec3@@@Z
 void RayCaster::GetHitPoint(Vec3& point) const
 {
@@ -90,12 +101,15 @@ Vec3 RayCaster::GetHitVelocity() const
     return Vec3::Zero();
 }
 
+// The Havok shape that was hit. Only allowed after a hit.
 // FUNCTION: 0060bde0 ?GetHitShape@RayCaster@Havok@@QBEPBVhkShape@@XZ
 const hkShape* RayCaster::GetHitShape() const { return m_collector.GetHit().m_rootCollidable->GetShape(); }
 
+// The object of the game that was hit. Only allowed after a hit.
 // FUNCTION: 0060bdf0 ?GetHitObject@RayCaster@Havok@@QBEPAVCollidable@2@XZ
 Collidable* RayCaster::GetHitObject() const { return Havok_GetObject(m_collector.GetHit().m_rootCollidable); }
 
+// The Havok body or phantom that was hit. Only allowed after a hit.
 // FUNCTION: 0060be00 ?GetHitWorldObject@RayCaster@Havok@@QBEPAVhkWorldObject@@XZ
 hkWorldObject* RayCaster::GetHitWorldObject() const
 {
@@ -153,6 +167,7 @@ Collidable* RayCasterAllHits::GetHitObject(int hit) const
     return Havok_GetObject(m_collector.GetHits()[hit].m_rootCollidable);
 }
 
+// The Havok part that one of the hits belongs to.
 // FUNCTION: 0060c150 ?GetHitCollidable@RayCasterAllHits@Havok@@QBEPBUhkCollidable@@H@Z
 const hkCollidable* RayCasterAllHits::GetHitCollidable(int hit) const
 {
@@ -181,12 +196,15 @@ RayCasterAllHits::RayCasterAllHits(unsigned short layer, unsigned short group, c
 // FUNCTION: 0060dc40 ??_GRayCasterAllHits@Havok@@UAEPAXI@Z
 RayCasterAllHits::~RayCasterAllHits() {}
 
+// The place where Havok puts the hits of the ray.
 // FUNCTION: 0060da30 ?GetCollector@RayCasterAllHits@Havok@@UAEPAVhkRayHitCollector@@XZ
 hkRayHitCollector* RayCasterAllHits::GetCollector() { return &m_collector; }
 
+// Whether the ray hit at least one thing.
 // FUNCTION: 0060da50 ?HasHit@RayCasterAllHits@Havok@@UBE_NXZ
 bool RayCasterAllHits::HasHit() const { return m_collector.GetHits().GetSize() > 0; }
 
+// Forgets all hits, so that the ray can be sent again.
 // FUNCTION: 0060da60 ?Reset@RayCasterAllHits@Havok@@UAEXXZ
 void RayCasterAllHits::Reset() { m_collector.Reset(); }
 
@@ -230,6 +248,7 @@ void BaseGroupRayCaster::SetRay(int ray, const hkVector4& from, const hkVector4&
     m_rays[ray].m_to = to;
 }
 
+// Sets the event for the place where a character stops one of the rays, and the team that goes with the ray.
 // FUNCTION: 0060c250 ?SetStopEvent@BaseGroupRayCaster@Havok@@QAEXHUResourceId@@UTeamId@@@Z
 void BaseGroupRayCaster::SetStopEvent(int ray, ResourceId event, TeamId team)
 {
@@ -251,15 +270,19 @@ GroupRayCaster::GroupRayCaster(int numRays)
 
 // FUNCTION: 0060dfe0 ??_GGroupRayCaster@Havok@@UAEPAXI@Z
 
+// How many bytes lie between the results of two rays; Havok needs it to find them.
 // FUNCTION: 0060dfc0 ?GetCollectorStride@GroupRayCaster@Havok@@UBEHXZ
 int GroupRayCaster::GetCollectorStride() const { return sizeof(ClosestHitGroupCollector); }
 
+// The results of all rays, one after the other.
 // FUNCTION: 0060dfd0 ?GetCollectors@GroupRayCaster@Havok@@UAEPAVhkRayHitCollector@@XZ
 hkRayHitCollector* GroupRayCaster::GetCollectors() { return m_collectors.GetData(); }
 
+// Whether one of the rays hit something.
 // FUNCTION: 0060c280 ?HasHit@GroupRayCaster@Havok@@QBE_NH@Z
 bool GroupRayCaster::HasHit(int ray) const { return m_collectors[ray].GetHit().m_rootCollidable != 0; }
 
+// Where on one of the rays the hit is: 0 at the start, 1 at the end.
 // FUNCTION: 0060c2a0 ?GetHitFraction@GroupRayCaster@Havok@@QBEMH@Z
 float GroupRayCaster::GetHitFraction(int ray) const { return m_collectors[ray].GetHit().m_hitFraction; }
 

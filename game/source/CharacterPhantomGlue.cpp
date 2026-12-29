@@ -42,6 +42,7 @@ void CharacterPhantomGlue::UnregisterClass()
     s_class = 0;
 }
 
+// The first part of a step of the ragdoll, if the character has one: it follows their animation.
 // FUNCTION: 00628310 ?DriveRagDoll@CharacterPhantomGlue@Havok@@UAEXABUMatrix4x3@@PAVCollidable@2@M@Z
 void CharacterPhantomGlue::DriveRagDoll(const Matrix4x3& transform, Collidable* object, float deltaTime)
 {
@@ -49,6 +50,7 @@ void CharacterPhantomGlue::DriveRagDoll(const Matrix4x3& transform, Collidable* 
         m_ragDoll->FollowAnimation(transform, object, deltaTime);
 }
 
+// The second part of a step of the ragdoll, if the character has one.
 // FUNCTION: 00628340 ?UpdateRagDoll@CharacterPhantomGlue@Havok@@UAEXPAVCollidable@2@M@Z
 void CharacterPhantomGlue::UpdateRagDoll(Collidable* object, float deltaTime)
 {
@@ -56,6 +58,7 @@ void CharacterPhantomGlue::UpdateRagDoll(Collidable* object, float deltaTime)
         m_ragDoll->Update(object, deltaTime);
 }
 
+// Keeps the value and hands it on to the state for standing on the ground. What it means is not known.
 // FUNCTION: 00628360 ?SetUnknownAC@CharacterPhantomGlue@Havok@@QAEX_N@Z
 void CharacterPhantomGlue::SetUnknownAC(bool value)
 {
@@ -63,6 +66,7 @@ void CharacterPhantomGlue::SetUnknownAC(bool value)
     m_onGround->SetUnknown19(value);
 }
 
+// Fills in only the speed of the movement; the second vector, the turning speed, stays as it was.
 // FUNCTION: 00628380 ?GetVelocities@CharacterPhantomGlue@Havok@@UAEXAAUVec3@@0@Z
 void CharacterPhantomGlue::GetVelocities(Vec3& velocity, Vec3&) { Convert(velocity, m_proxy->GetLinearVelocity()); }
 
@@ -72,6 +76,7 @@ void CharacterPhantomGlue::ProcessConstraints(const hkArray<hkRootCdPoint>&, hkS
 // FUNCTION: 006283b0 ?OnContactPointAdded@CharacterPhantomGlue@Havok@@UAEXABUhkRootCdPoint@@@Z
 void CharacterPhantomGlue::OnContactPointAdded(const hkRootCdPoint&) {}
 
+// False without a ragdoll, too.
 // FUNCTION: 006283f0 ?IsRagDollActive@CharacterPhantomGlue@Havok@@QBE_NXZ
 bool CharacterPhantomGlue::IsRagDollActive() const { return m_ragDoll ? m_ragDoll->IsActive() : false; }
 
@@ -472,9 +477,12 @@ CharacterPhantomGlue::~CharacterPhantomGlue()
         m_ragDoll->Release();
 }
 
-// FUNCTION: 0062c4e0 ?Vf32@CharacterPhantomGlue@Havok@@UAE_NH@Z
-bool CharacterPhantomGlue::Vf32(int) { return false; }
+// Whether a character can climb on the material: never here, sr::BipedGlue has its own answer.
+// FUNCTION: 0062c4e0 ?IsClimbable@CharacterPhantomGlue@Havok@@UAE_NABUMaterialId@@@Z
+bool CharacterPhantomGlue::IsClimbable(const MaterialId&) { return false; }
 
+// Tests a ray against the shape of one object. The ray is first brought into the space of that object.
+// For a rigid body the place at the present time of the physics counts.
 // FUNCTION: 0062c4f0 ?CastRay@CharacterPhantomGlue@Havok@@UAEXABUhkCollidable@@AAUhkShapeRayCastInput@@ABURay@2@AAVhkRayHitCollector@@@Z
 void CharacterPhantomGlue::CastRay(const hkCollidable& collidable, hkShapeRayCastInput& input, const Ray& ray, hkRayHitCollector& collector)
 {

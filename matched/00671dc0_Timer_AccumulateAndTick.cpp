@@ -1,4 +1,5 @@
 // STATUS: 16.8% (initial reconstruction from Ghidra with _control87(_PC_64, _MCW_PC))
+// DOES: [Time] Takes back one pause of a clock. With the last one it runs again, adds the time to its offset and tells the clocks that depend on it.
 // FUNCTION: 00671dc0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <float.h>

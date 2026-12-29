@@ -9,6 +9,7 @@
 #include "SharedString.h"
 #include "TeamId.h"
 
+namespace Adept { struct GameId; }
 namespace Netlib { template <class T> class List; }
 
 namespace PCNetwork
@@ -50,6 +51,7 @@ struct NumBots
     enum { kUnset = 10 };
 
     NumBots(unsigned long value = kUnset) : m_value(value) {}
+    // Whether no valid number is set.
     // INLINE: 0069f340 ?IsUnset@NumBots@PCNetwork@@QBE_NXZ
     bool IsUnset() const { return m_value >= kUnset; }
 
@@ -61,6 +63,7 @@ struct BotSkill
     enum { kUnset = 6 };
 
     BotSkill(unsigned long value = kUnset) : m_value(value) {}
+    // Whether no valid number is set.
     // INLINE: 0069f350 ?IsUnset@BotSkill@PCNetwork@@QBE_NXZ
     bool IsUnset() const { return m_value >= kUnset; }
 
@@ -73,6 +76,16 @@ struct MatchId
     MatchId() : m_first(0), m_second(0) {}
     MatchId(const MatchId& other) : m_first(other.m_first), m_second(other.m_second) {}
     MatchId& operator=(const MatchId& other);                          // 0x0046e5c0  copies of other classes look the same
+
+    unsigned __int64 m_first;                                          // +0x00
+    unsigned __int64 m_second;                                         // +0x08
+};
+
+// The number for a new match, which no other machine makes.
+struct NewMatchId
+{
+    operator const MatchId&() const { return (const MatchId&)m_first; }
+    void Make();                                                       // 0x0048f210
 
     unsigned __int64 m_first;                                          // +0x00
     unsigned __int64 m_second;                                         // +0x08
@@ -363,6 +376,7 @@ public:
 
     GameState() { Reset(); }                                           // 0x00689ef0
 
+    Adept::GameId GetGameId() const;                                   // 0x00753e40  a copy of m_matchId
     void Reset();                                                      // 0x0069faa0
     void OnTransaction(const GameStateTransaction& transaction);       // 0x0069fb80
     void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x006a0200
@@ -406,12 +420,16 @@ public:
 
 namespace Netlib
 {
+// Writes the mode in 3 bits.
 // INLINE: 0069f0a0 ?Write@Bitstream@Netlib@@QAEXABUPartyMode@PCNetwork@@@Z
 inline void Bitstream::Write(const PCNetwork::PartyMode& mode) { WriteBits(*(const unsigned long*)&mode.m_value, 3); }
+// Reads the mode from 3 bits.
 // INLINE: 0069f0b0 ?Read@Bitstream@Netlib@@QAEXAAUPartyMode@PCNetwork@@@Z
 inline void Bitstream::Read(PCNetwork::PartyMode& mode) { ReadBits(*(unsigned long*)&mode.m_value, 3); }
+// Writes the state in 3 bits.
 // INLINE: 0069f0c0 ?Write@Bitstream@Netlib@@QAEXABUServerState@PCNetwork@@@Z
 inline void Bitstream::Write(const PCNetwork::ServerState& state) { WriteBits(*(const unsigned long*)&state.m_value, 3); }
+// Reads the state from 3 bits.
 // INLINE: 0069f0d0 ?Read@Bitstream@Netlib@@QAEXAAUServerState@PCNetwork@@@Z
 inline void Bitstream::Read(PCNetwork::ServerState& state) { ReadBits(*(unsigned long*)&state.m_value, 3); }
 }

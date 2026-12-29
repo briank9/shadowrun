@@ -187,6 +187,7 @@ void* BlockPool::Allocate()
     return GetNewBlock();
 }
 
+// Gives a block back to the pool; it is the first one to be used again.
 // FUNCTION: 004c9de0 ?Free@BlockPool@@QAEXPAX@Z
 void BlockPool::Free(void* block)
 {

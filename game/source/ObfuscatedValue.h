@@ -49,6 +49,8 @@ public:
         return value;
     }
     long Set(T value) { return LiveProtectedStore(m_lowKey, m_highKey, value); }
+    // For numbers that are not integers: stores the bits as they are.
+    void SetBits(T value) { LiveProtectedStore(m_lowKey, m_highKey, *(const unsigned*)&value); }
 };
 }
 
@@ -68,6 +70,18 @@ public:
         }
         return GetValue(Mix(m_mixed, m_key));
     }
+    // The same. Some functions of the exe take the key first; why is not known.
+    __forceinline T GetKeyFirst() const
+    {
+        if (m_isInLive)
+        {
+            T value;
+            LiveProtectedLoad(m_live.m_lowKey, m_live.m_highKey, &value);
+            return value;
+        }
+        return GetValue(Mix(m_key, m_mixed));
+    }
+
     __forceinline void Set(T value)
     {
         if (m_isInLive)

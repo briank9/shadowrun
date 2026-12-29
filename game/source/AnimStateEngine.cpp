@@ -642,6 +642,7 @@ bool AnimStateEngine::GetStillPoseFlag()
     return false;
 }
 
+// Finds a state of the character by its number, 0 when there is none.
 // FUNCTION: 004b0660 ?FindState@AnimStateEngine@Anim@@QAEPAVAnimHolderState@2@H@Z
 AnimHolderState* AnimStateEngine::FindState(int id)
 {
@@ -948,6 +949,7 @@ void AnimStateEngine::SetState(int id)
     m_wantedTrigger = 0;
 }
 
+// Creates the change from one state to another and makes this engine its owner. It is not started here.
 // FUNCTION: 004b1740 ?NewTransition@AnimStateEngine@Anim@@UAEPAVAnimTransition@2@PAVAnimHolderState@2@0@Z
 AnimTransition* AnimStateEngine::NewTransition(AnimHolderState* source, AnimHolderState* newState)
 {
@@ -956,6 +958,7 @@ AnimTransition* AnimStateEngine::NewTransition(AnimHolderState* source, AnimHold
     return transition;
 }
 
+// The same when a change is still going on: the new change begins from that one.
 // FUNCTION: 004b1770 ?NewTransition@AnimStateEngine@Anim@@UAEPAVAnimTransition@2@PAV32@PAVAnimHolderState@2@@Z
 AnimTransition* AnimStateEngine::NewTransition(AnimTransition* source, AnimHolderState* newState)
 {

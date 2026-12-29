@@ -7,6 +7,7 @@
 
 namespace Elemental
 {
+// Sorts the steps with the function that belongs to the bucket. Some buckets have none and stay as they are.
 // FUNCTION: 0057de20 ?Sort@DrawBucket@Elemental@@QAEXPAVSnapshot@2@@Z
 void DrawBucket::Sort(Snapshot* snapshot)
 {

@@ -6,6 +6,7 @@
 #include "ForcePhenomenaModel.h"
 #include "ErrorList.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr

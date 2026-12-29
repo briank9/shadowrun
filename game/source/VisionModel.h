@@ -33,18 +33,20 @@ public:
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c90
 
 protected:
+    friend class Vision;
+
     Elemental::BaseTexture* LoadTexture(NodeReference<Elemental::BaseTexture>& texture, ResourceId id);
 
-    float m_unknownB8;                                                 // +0xb8
-    float m_unknownBC;                                                 // +0xbc
-    FloatRange m_unknownC0;                                            // +0xc0
-    float m_unknownC8;                                                 // +0xc8
-    float m_unknownCC;                                                 // +0xcc
-    float m_unknownD0;                                                 // +0xd0
-    float m_unknownD4;                                                 // +0xd4
-    float m_unknownD8;                                                 // +0xd8
-    float m_unknownDC;                                                 // +0xdc
-    ResourceId m_unknownE0;                                            // +0xe0
+    float m_range;                                                 // +0xb8
+    float m_waveSpeed;                                                 // +0xbc
+    FloatRange m_fadeDistance;                                            // +0xc0
+    float m_riseLength;                                                 // +0xc8
+    float m_fullLength;                                                 // +0xcc
+    float m_waveLength;                                                 // +0xd0
+    float m_markTime;                                                 // +0xd4
+    float m_nearDistance;                                                 // +0xd8
+    float m_smokeFactor;                                                 // +0xdc
+    ResourceId m_enemyFoundEffect;                                            // +0xe0
     ResourceId m_mark1AId;                                             // +0xe8
     ResourceId m_mark1BId;                                             // +0xf0
     ResourceId m_mark1CId;                                             // +0xf8
@@ -65,7 +67,7 @@ protected:
     NodeReference<Elemental::BaseTexture> m_mark3B;                    // +0x154
     NodeReference<Elemental::BaseTexture> m_mark3C;                    // +0x158
     NodeReference<Elemental::BaseTexture> m_texture;                   // +0x15c
-    float m_unknown160;                                                // +0x160
-    float m_unknown164;                                                // +0x164
+    float m_scrollSpeed;                                                // +0x160
+    float m_textureTime;                                                // +0x164
 };
 }

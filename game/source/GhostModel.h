@@ -10,6 +10,8 @@ namespace Elemental { class BaseTexture; }
 
 namespace sr
 {
+class Biped;
+
 // The game registers it under the name sr::Ghost::Model.
 class GhostModel : public MagicModel
 {
@@ -28,8 +30,8 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c80
 
-protected:
-    float m_unknownF8;                                                 // +0xf8
+public:
+    float m_fadeTime;                                                 // +0xf8
     MoveValues m_unknownFC;                                            // +0xfc
     MoveValues m_unknown114;                                           // +0x114
     NodeReference<Elemental::BaseTexture> m_texture1;                  // +0x12c

@@ -34,6 +34,7 @@ void gaiaCinema::RunStep() {}
 // FUNCTION: 0058b740 ?FinishStep@gaiaCinema@gaia@@UAEXXZ
 void gaiaCinema::FinishStep() {}
 
+// Whether all objects of the cut scene are there.
 // FUNCTION: 0058b7f0 ?AreObjectsLoaded@gaiaCinema@gaia@@UAE_NXZ
 bool gaiaCinema::AreObjectsLoaded() { return m_numLoadedObjects >= (unsigned)m_objectFiles.GetSize(); }
 

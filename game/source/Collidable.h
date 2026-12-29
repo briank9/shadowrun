@@ -32,8 +32,10 @@ public:
     // INLINE: 00610bb0 ?Save@Collidable@Havok@@UAEXPAVStream@IO@@PAVErrorList@@@Z
     virtual void Save(IO::Stream* stream, ErrorList* errors) { Adept::Entity::Save(stream, errors); }
     virtual void Release();
+    // Nothing of its own, only the function of the base class.
     // INLINE: 00610ac0 ?Delete@Collidable@Havok@@UAEXXZ
     virtual void Delete() { Adept::Entity::Delete(); }
+    // Nothing of its own, only the function of the base class.
     // INLINE: 00610ad0 ?Condemn@Collidable@Havok@@UAEXXZ
     virtual void Condemn() { Adept::Entity::Condemn(); }
     virtual void Vf16();
@@ -41,6 +43,7 @@ public:
     virtual void SwitchOff();
     virtual void StartLoading();
     virtual void MoveTo(const Matrix4x3& transform, bool keepBody);
+    // Nothing of its own, only the function of the base class.
     // INLINE: 00610ae0 ?Vf2C@Collidable@Havok@@UAEXH@Z
     virtual void Vf2C(int unknown) { Adept::Entity::Vf2C(unknown); }
     virtual Adept::Cell* EnterCell(void* unknown, Adept::Cell* cell, int options);
@@ -69,6 +72,7 @@ public:
     const CollidableModel* GetCollidableModel() const { return GetModelHandle().Get(); }
     const ObjectHandle<Glue>& GetGlueHandle() const { return m_glue; }
     // Only notes the glue; SetGlue also puts it into the world.
+    void SetMovedByNetwork(bool value) { m_isMovedByNetwork = value; }
     void TakeGlue(const Glue* glue) { m_glue = glue; }
 
     static Adept::EntityClassData* s_class;                            // 0x01279f44

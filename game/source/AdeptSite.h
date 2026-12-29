@@ -18,6 +18,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00528460
 
     Matrix4x3& GetPlace() { return m_place; }
+    Matrix4x3 GetWorldPlace();                                         // 0x00528510  the name is ours
     // Has the type of a wide text, but all who use it take it for a narrow one.
     // INLINE: 00889880 ?GetName@Site@Adept@@QBE?AVSharedString@@XZ
     SharedString GetName() const { return m_name; }

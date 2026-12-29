@@ -45,9 +45,11 @@ Platoon::Platoon(ClassData* classData) : AI(classData)
 // FUNCTION: 005a22a0 ??1Platoon@gaia@@UAE@XZ
 Platoon::~Platoon() {}
 
+// Nothing of its own, only the function of the base class.
 // FUNCTION: 005a2320 ?RemoveMember@Platoon@gaia@@UAEXPAVAI@2@@Z
 void Platoon::RemoveMember(AI* member) { AI::RemoveMember(member); }
 
+// Begins a step as the base class does. Also asks whether it is its turn, but does nothing with the answer.
 // FUNCTION: 005a2330 ?PrepareStep@Platoon@gaia@@UAEXXZ
 void Platoon::PrepareStep()
 {
@@ -55,6 +57,7 @@ void Platoon::PrepareStep()
     IsActiveThisStep();
 }
 
+// Ends the step as the base class does. Also asks whether it is its turn, but does nothing with the answer.
 // FUNCTION: 005a2350 ?FinishStep@Platoon@gaia@@UAEXXZ
 void Platoon::FinishStep()
 {
@@ -257,6 +260,7 @@ void Platoon::UpdateChildNames()
     }
 }
 
+// Finds a squad of the platoon by its own name, 0 when there is none.
 // FUNCTION: 005a2f90 ?FindSquad@Platoon@gaia@@QAEPAVSquad@2@ABVSharedWString@@@Z
 Squad* Platoon::FindSquad(const SharedWString& name)
 {
@@ -396,6 +400,7 @@ void Platoon::MoveMembers()
     }
 }
 
+// Moves the members on as soon as the group is weak enough. That happens only once.
 // FUNCTION: 005a36f0 ?TryMoveMembers@Platoon@gaia@@QAEXXZ
 void Platoon::TryMoveMembers()
 {

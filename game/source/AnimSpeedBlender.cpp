@@ -416,6 +416,7 @@ void AnimSpeedBlender::SetFlag38(bool value)
         m_slots[i]->GetAnimation()->SetFlag38(value);
 }
 
+// Sets the speed to zero and stops all animations of the blender.
 // FUNCTION: 004ae050 ?Stop@AnimSpeedBlender@Anim@@UAEXXZ
 void AnimSpeedBlender::Stop()
 {

@@ -71,12 +71,14 @@ public:
         return *this;
     }
     bool IsUnset() const { return m_id.IsUnset() || m_key.IsUnset(); }
+    // Makes both parts of the key unset.
     // INLINE: 00633a10 ?Clear@KeyPair@Netlib@@QAEXXZ
     void Clear()
     {
         m_id.Clear();
         m_key.Clear();
     }
+    // Makes a new key: both parts are filled with random numbers.
     // INLINE: 00633a20 ?MakeRandom@KeyPair@Netlib@@QAEXXZ
     void MakeRandom()
     {

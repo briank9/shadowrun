@@ -176,6 +176,7 @@ public:
     void ResetHandicap(const Adept::PlayerIdentifier& player);
     void ResetTeamHandicap(Adept::Team* team);
     void ResetHandicaps();                                             // 0x00753200
+    bool HasNoLastingEffects() const { return m_unknown29B; }          // for human players
     int GetHandicap(const srPlayer* player);
     int GetHandicapBonus(srPlayer* player);
     int GetSecondHandicap(const srPlayer* player);
@@ -183,6 +184,10 @@ public:
     // Entries of the table of the races; 0 when there is none.
     int  GetStartMoney() const { return m_startMoney; }
     int  GetRound() const { return m_round; }
+    // INLINE: 00951a60 ?GetUnevenSteps@srGameType@sr@@QBEHXZ
+    int  GetUnevenSteps() const { return m_unevenSteps; }
+    // INLINE: 00951a70 ?GetSmallSteps@srGameType@sr@@QBEHXZ
+    int  GetSmallSteps() const { return m_smallSteps; }
     bool IsMaster() const { return m_isMaster; }
     srGameTypeRaceData* GetRaceDataAt(int i);                          // 0x007528a0
     srGameTypeRaceData* FindRaceData(ResourceId look);                 // 0x007551b0

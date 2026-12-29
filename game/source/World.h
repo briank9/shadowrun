@@ -96,7 +96,7 @@ private:
 void                  SaveShapePhantom(IO::Stream& stream, const hkSimpleShapePhantom& phantom);
 hkSimpleShapePhantom* LoadShapePhantom(unsigned short group, IO::Stream* stream, ErrorList* errors);
 void                  SaveBoxPhantom(IO::Stream* stream, const hkAabbPhantom& phantom);
-hkAabbPhantom*        LoadBoxPhantom(unsigned short group, IO::Stream* stream);
+hkAabbPhantom*        LoadBoxPhantom(unsigned short group, IO::Stream* stream, ErrorList* errors);
 }
 extern Havok::World* g_physicsWorld;                                   // 0x012790c4
 

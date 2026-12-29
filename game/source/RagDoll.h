@@ -92,6 +92,9 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01279fc0
 
+    void SetImpulseFactor(float factor) { m_impulseFactor = factor; }
+    void SetUnknown117(bool value) { m_unknown117 = value; }
+
 private:
     enum { kNumTrunkBodies = 4 };
 

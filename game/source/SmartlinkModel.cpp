@@ -6,6 +6,7 @@
 #include "SmartlinkModel.h"
 #include "ErrorList.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr
@@ -37,21 +38,21 @@ void SmartlinkModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* er
             IO::Read(stream, m_unknownBC);
         else
             m_unknownBC = 1.0f;
-        IO::Read(stream, m_unknownD0);
-        IO::Read(stream, m_unknownE4);
-        IO::Read(stream, m_unknownE8);
-        IO::Read(stream, m_unknownEC);
-        IO::Read(stream, m_unknown100);
-        IO::Read(stream, m_unknown104);
+        IO::Read(stream, m_shaderBallId);
+        IO::Read(stream, m_numSegments);
+        IO::Read(stream, m_radius);
+        IO::Read(stream, m_angle);
+        IO::Read(stream, m_scrollSpeed);
+        IO::Read(stream, m_spinSpeed);
         IO::Read(stream, m_unknownD8);
-        IO::Read(stream, m_boneName);
-        IO::Read(stream, m_unknown108);
-        IO::Read(stream, m_unknownF4);
-        IO::Read(stream, m_unknownF0);
-        IO::Read(stream, m_unknown110);
-        IO::Read(stream, m_unknown118);
-        IO::Read(stream, m_unknownF8);
-        IO::Read(stream, m_unknownFC);
+        IO::Read(stream, m_jointName);
+        IO::Read(stream, m_lockEffect);
+        IO::Read(stream, m_lockedAngle);
+        IO::Read(stream, m_lockedRadius);
+        IO::Read(stream, m_weaponEffect);
+        IO::Read(stream, m_weaponEffectOffset);
+        IO::Read(stream, m_columnSpeed);
+        IO::Read(stream, m_lockedColumnSpeed);
         if (key.IsFromVersion(5))
         {
             IO::Read(stream, m_unknownC0);
@@ -70,21 +71,21 @@ void SmartlinkModel::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(stream, m_unknownB8);
         IO::Write(stream, m_unknownBC);
-        IO::Write(stream, m_unknownD0);
-        IO::Write(stream, m_unknownE4);
-        IO::Write(stream, m_unknownE8);
-        IO::Write(stream, m_unknownEC);
-        IO::Write(stream, m_unknown100);
-        IO::Write(stream, m_unknown104);
+        IO::Write(stream, m_shaderBallId);
+        IO::Write(stream, m_numSegments);
+        IO::Write(stream, m_radius);
+        IO::Write(stream, m_angle);
+        IO::Write(stream, m_scrollSpeed);
+        IO::Write(stream, m_spinSpeed);
         IO::Write(stream, m_unknownD8);
-        IO::Write(stream, m_boneName);
-        IO::Write(stream, m_unknown108);
-        IO::Write(stream, m_unknownF4);
-        IO::Write(stream, m_unknownF0);
-        IO::Write(stream, m_unknown110);
-        IO::Write(stream, m_unknown118);
-        IO::Write(stream, m_unknownF8);
-        IO::Write(stream, m_unknownFC);
+        IO::Write(stream, m_jointName);
+        IO::Write(stream, m_lockEffect);
+        IO::Write(stream, m_lockedAngle);
+        IO::Write(stream, m_lockedRadius);
+        IO::Write(stream, m_weaponEffect);
+        IO::Write(stream, m_weaponEffectOffset);
+        IO::Write(stream, m_columnSpeed);
+        IO::Write(stream, m_lockedColumnSpeed);
         IO::Write(stream, m_unknownC0);
         IO::Write(stream, m_unknownC4);
         IO::Write(stream, m_unknownC8);
@@ -100,21 +101,21 @@ SmartlinkModel::~SmartlinkModel() {}
 SmartlinkModel::SmartlinkModel(ClassData* classData) : TechModel(classData)
 {
     struct Block { float x, y, z; };
-    (Block&)m_unknown118 = (const Block&)Vec3::Origin();                // copied as a block, not number by number
-    m_unknownD0 = g_noResource;
+    (Block&)m_weaponEffectOffset = (const Block&)Vec3::Origin();                // copied as a block, not number by number
+    m_shaderBallId = g_noResource;
     m_unknownD8 = Vec2::Zero();
-    m_boneName = "j_l_eye";
-    m_unknownE4 = 8;
-    m_unknownE8 = 0.01f;
+    m_jointName = "j_l_eye";
+    m_numSegments = 8;
+    m_radius = 0.01f;
     m_unknownB8 = 0.05f;
     m_unknownC4 = 0.05f;
-    m_unknownF0 = 0.01f;
-    m_unknownEC = 0.01f;
-    m_unknownF4 = 0.01f;
-    m_unknown100 = 0.0f;
-    m_unknown104 = 0.0f;
-    m_unknownF8 = 1.0f;
-    m_unknownFC = 1.0f;
+    m_lockedRadius = 0.01f;
+    m_angle = 0.01f;
+    m_lockedAngle = 0.01f;
+    m_scrollSpeed = 0.0f;
+    m_spinSpeed = 0.0f;
+    m_columnSpeed = 1.0f;
+    m_lockedColumnSpeed = 1.0f;
     m_unknownBC = 1.0f;
     m_unknownC0 = 1.0f;
     m_unknownC8 = 0.5f;

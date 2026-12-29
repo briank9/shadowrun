@@ -16,6 +16,7 @@ namespace Havok
 {
 class Collidable;
 
+// A ray with all that the caster needs: start and end, the filter, and what happens where a character stops it.
 // INLINE: 0060d280 ??4Ray@Havok@@QAEAAU01@ABU01@@Z
 struct Ray : public hkWorldRayCastInput
 {
@@ -31,10 +32,10 @@ struct Ray : public hkWorldRayCastInput
     unsigned short GetGroup() const { return ((const unsigned short*)&m_filterInfo)[1]; }
 };
 
-// INLINE: 0060b9f0 ??_GBaseRayCaster@Havok@@UAEPAXI@Z
 class BaseRayCaster
 {
 public:
+    // Prepares a ray between two points. The filter number holds the layer and the group of the sender.
     // INLINE: 0060b960 ??0BaseRayCaster@Havok@@QAE@GGABVhkVector4@@0@Z
     BaseRayCaster(unsigned short layer, unsigned short group, const hkVector4& from, const hkVector4& to)
     {
@@ -43,8 +44,7 @@ public:
         m_ray.m_useShapeFilter = true;
         m_ray.m_filterInfo = (group << 16) | layer;
     }
-    // INLINE: 0060b1e0 ??1BaseRayCaster@Havok@@UAE@XZ
-    virtual ~BaseRayCaster() {}
+    virtual ~BaseRayCaster();
     virtual void Reset() = 0;
     virtual bool HasHit() const = 0;
     virtual void GetHitPoint(Vec3& point) const = 0;

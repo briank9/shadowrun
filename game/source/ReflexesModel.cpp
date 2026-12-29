@@ -6,6 +6,7 @@
 #include "ReflexesModel.h"
 #include "ErrorList.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr
@@ -21,6 +22,7 @@ void ReflexesModel::UnregisterClass()
     s_class = 0;
 }
 
+// Reads entry i of the numbers at +0x34 of one of the two sets of speeds: the one at +0x100 for isSecond, else the one at +0xc0.
 // FUNCTION: 007dd650 ?GetUnknown34@ReflexesModel@sr@@QBEMH_N@Z
 float ReflexesModel::GetUnknown34(int i, bool isSecond) const
 {
@@ -82,8 +84,8 @@ void ReflexesModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* err
     TechModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_isUnknownB8);
-        IO::Read(stream, m_unknownBC);
+        IO::Read(stream, m_canSwitchOn);
+        IO::Read(stream, m_duration);
         IO::Read(stream, m_unknownC0.m_unknown00.m_unknown00);
         IO::Read(stream, m_unknownC0.m_unknown00.m_speed);
         IO::Read(stream, m_unknownC0.m_unknown00.m_unknown04);
@@ -122,8 +124,8 @@ void ReflexesModel::Save(IO::Stream* stream, ErrorList* errors)
     TechModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_isUnknownB8);
-        IO::Write(stream, m_unknownBC);
+        IO::Write(stream, m_canSwitchOn);
+        IO::Write(stream, m_duration);
         IO::Write(stream, m_unknownC0.m_unknown00.m_unknown00);
         IO::Write(stream, m_unknownC0.m_unknown00.m_speed);
         IO::Write(stream, m_unknownC0.m_unknown00.m_unknown04);
@@ -153,3 +155,6 @@ void ReflexesModel::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 }
+
+// Of Array.h; only this file uses it so far.
+// INLINE: 007dd640 ?GetNumBytes@?$Array@M@@QBEHXZ

@@ -115,6 +115,10 @@ public:
         state->GiveWay();
     }
 
+    // The one that goes on now, or 0.
+    AnimTransition* GetTransition() const { return m_transition; }
+    bool GetFlag3() const { return m_flag3; }
+
     static NodeClassData* s_class;                                     // 0x01277a2c
 
 protected:

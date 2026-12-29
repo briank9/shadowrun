@@ -70,6 +70,7 @@ typedef DyconetHiveState::UserMap UserMap;
 // Adds a user name with a value to the end of a linked list and returns its place.
 // FUNCTION: 0065e380 ?Insert@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAE?AVIterator@12@ABVUserIdentifier@2@ABQAVUser@2@@Z
 template UserMap::Iterator UserMap::Insert(const UserIdentifier&, User* const&);
+// Takes a player out of the map by their identifier. The player is not deleted.
 // FUNCTION: 0065e770 ?Remove@?$Map@VUserIdentifier@Netlib@@PAVUser@2@@Netlib@@QAEXABVUserIdentifier@2@@Z
 template void UserMap::Remove(const UserIdentifier&);
 
@@ -112,6 +113,7 @@ User::User(DyconetConnection* connection, const UserIndex& index, const UserIden
     m_connection->OnUserAdded(this);
 }
 
+// Creates the change that adds a player with all that is known about them.
 // FUNCTION: 0065e730 ?CreateFullTransaction@User@Netlib@@UAEPAVTransaction@2@XZ
 Transaction* User::CreateFullTransaction()
 {

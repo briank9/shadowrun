@@ -80,6 +80,7 @@ void GameType::UnregisterClass()
     s_class = 0;
 }
 
+// Clears the mark that the match has started, and two flags whose meaning is not known.
 // FUNCTION: 004e5480 ?LeaveMatch@GameType@Adept@@UAEXXZ
 void GameType::LeaveMatch()
 {
@@ -88,6 +89,7 @@ void GameType::LeaveMatch()
     m_unknown5A = false;
 }
 
+// Hands the call on to the mission, if one is loaded.
 // FUNCTION: 004e5490 ?NotifyCinemas@GameType@Adept@@UAEXXZ
 void GameType::NotifyCinemas()
 {
@@ -95,6 +97,7 @@ void GameType::NotifyCinemas()
         g_mission->NotifyCinemas();
 }
 
+// Runs a step of the mission, if one is loaded.
 // FUNCTION: 004e54b0 ?UpdateMission@GameType@Adept@@UAEXXZ
 void GameType::UpdateMission()
 {
@@ -114,6 +117,7 @@ void GameType::StartMatch()
         m_time = 0.0;
 }
 
+// Whether a player may come back to life: only while the match is not over and when the rules allow it at all.
 // FUNCTION: 004e5510 ?CanRespawn@GameType@Adept@@UAE_NPAVPlayer@2@@Z
 bool GameType::CanRespawn(Player* player)
 {
@@ -171,6 +175,7 @@ int GameType::FindValue(const SharedWString& name, int& number)
     return 0;
 }
 
+// Calls a function of the object manager whose purpose is not known.
 // FUNCTION: 004e6260 ?Activate@GameType@Adept@@UAEXPAVErrorList@@@Z
 void GameType::Activate(ErrorList* errors) { g_entityManager->Vf04(); }
 
@@ -367,6 +372,7 @@ Team* GameType::GetTeam(int i) const { return m_teams[i].LookUp(); }
 // FUNCTION: 004e7140 ?GetMapTitle@GameType@Adept@@UAEABVDisplayString@@H@Z
 const DisplayString& GameType::GetMapTitle(int map) { return m_maps[map].LookUp()->GetTitle(); }
 
+// Returns a text from the entry of a map in the list of maps; what it says is not known.
 // FUNCTION: 004e71a0 ?Vf43@GameType@Adept@@UAEABVSharedString@@H@Z
 const SharedString& GameType::Vf43(int map) { return m_maps[map].LookUp()->GetUnknown38(); }
 

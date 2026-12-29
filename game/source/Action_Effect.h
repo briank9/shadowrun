@@ -24,6 +24,7 @@ public:
     virtual ~Action_Effect();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
+    // Sets the action back, so that it can start its effect again, and forgets the effect. The effect itself is not stopped here.
     // INLINE: 00828f20 ?Shutdown@Action_Effect@sr@@UAEXXZ
     virtual void Shutdown()
     {

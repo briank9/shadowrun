@@ -278,6 +278,7 @@ void gaiaGameType::LoadEncounters()
     }
 }
 
+// Picks a random name that no other bot has.
 // FUNCTION: 005925d0 ?TakeBotName@gaiaGameType@gaia@@QAEPB_WXZ
 const wchar_t* gaiaGameType::TakeBotName()
 {
@@ -384,6 +385,7 @@ bool botNameTable::IsPlayerName(const wchar_t* name)
     return false;
 }
 
+// All names can be given to bots again.
 // FUNCTION: 00592390 ?FreeAll@botNameTable@gaia@@QAEXXZ
 void botNameTable::FreeAll()
 {

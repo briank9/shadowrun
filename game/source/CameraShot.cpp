@@ -38,6 +38,7 @@ CameraShot::CameraShot()
     Reset();
 }
 
+// Sets everything back: the camera stands still at the origin, follows and looks at nothing, and no movement is going on.
 // FUNCTION: 00979000 ?Reset@CameraShot@sr@@QAEXXZ
 void CameraShot::Reset()
 {
@@ -91,6 +92,7 @@ void CameraShot::Start()
     m_fieldOfView.Start(angle, end, 0.0f, AnimCurve::kSteady);
 }
 
+// Stops the shot, if it is running.
 // FUNCTION: 00978780 ?Stop@CameraShot@sr@@QAEXXZ
 void CameraShot::Stop()
 {
@@ -98,6 +100,7 @@ void CameraShot::Stop()
         m_isRunning = false;
 }
 
+// Ends the control of pitch, yaw and roll by the shot.
 // FUNCTION: 009787a0 ?FreeAngles@CameraShot@sr@@QAEXXZ
 void CameraShot::FreeAngles()
 {
@@ -155,6 +158,7 @@ void CameraShot::BlendIn(float duration, int easing)
     m_blend.GoTo(1.0f, duration, GetCurve(easing));
 }
 
+// The same as BlendIn for the other kind of blending.
 // FUNCTION: 00978c80 ?BlendInOther@CameraShot@sr@@QAEXMH@Z
 void CameraShot::BlendInOther(float duration, int easing)
 {
@@ -162,6 +166,7 @@ void CameraShot::BlendInOther(float duration, int easing)
     m_blend.GoTo(1.0f, duration, GetCurve(easing));
 }
 
+// Takes the camera out over the given time.
 // FUNCTION: 00978d50 ?BlendOut@CameraShot@sr@@QAEXMH@Z
 void CameraShot::BlendOut(float duration, int easing)
 {
@@ -169,6 +174,7 @@ void CameraShot::BlendOut(float duration, int easing)
     m_blend.GoTo(0.0f, duration, GetCurve(easing));
 }
 
+// The same as BlendOut for the other kind of blending.
 // FUNCTION: 00978e10 ?BlendOutOther@CameraShot@sr@@QAEXMH@Z
 void CameraShot::BlendOutOther(float duration, int easing)
 {

@@ -7,6 +7,7 @@
 #include "ErrorList.h"
 #include "ElementalRequests.h"
 #include "SrAbilities.h"
+#include "SrClassGroup.h"
 #include "Stream.h"
 
 namespace sr
@@ -39,12 +40,12 @@ void ResurrectionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
             IO::Read(stream, unused);
         if (!key.IsFromVersion(8))
             IO::Read(stream, unused);
-        IO::Read(stream, m_unknown138);
-        IO::Read(stream, m_unknown140);
+        IO::Read(stream, m_range);
+        IO::Read(stream, m_angle);
         if (!key.IsFromVersion(4))
             IO::Read(stream, m_unknown90);
         IO::Read(stream, m_unknownF8);
-        IO::Read(stream, m_unknown100);
+        IO::Read(stream, m_placeEffect);
         IO::Read(stream, m_unknown108);
         IO::Read(stream, m_unknown14C);
         IO::Read(stream, m_unknown15C);
@@ -61,19 +62,19 @@ void ResurrectionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
         IO::Read(stream, m_unknown148);
         IO::Read(stream, m_shaderBallId);
         if (key.IsFromVersion(3))
-            IO::Read(stream, m_unknown110);
+            IO::Read(stream, m_bleedEffect2);
         if (key.IsFromVersion(9))
-            IO::Read(stream, m_unknown120);
+            IO::Read(stream, m_bodyEffect);
         if (key.IsFromVersion(10))
             IO::Read(stream, m_unknown13C);
         if (key.IsFromVersion(13))
         {
-            IO::Read(stream, m_unknown130);
-            IO::Read(stream, m_unknown134);
-            IO::Read(stream, m_unknown128);
+            IO::Read(stream, m_casterPart);
+            IO::Read(stream, m_bodyPart);
+            IO::Read(stream, m_beamEffect);
         }
         if (key.IsFromVersion(16))
-            IO::Read(stream, m_unknown118);
+            IO::Read(stream, m_bleedEffect1);
     }
 }
 
@@ -83,10 +84,10 @@ void ResurrectionModel::Save(IO::Stream* stream, ErrorList* errors)
     MagicModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknown138);
-        IO::Write(stream, m_unknown140);
+        IO::Write(stream, m_range);
+        IO::Write(stream, m_angle);
         IO::Write(stream, m_unknownF8);
-        IO::Write(stream, m_unknown100);
+        IO::Write(stream, m_placeEffect);
         IO::Write(stream, m_unknown108);
         IO::Write(stream, m_unknown14C);
         IO::Write(stream, m_unknown15C);
@@ -102,13 +103,13 @@ void ResurrectionModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown158);
         IO::Write(stream, m_unknown148);
         IO::Write(stream, m_shaderBallId);
-        IO::Write(stream, m_unknown110);
-        IO::Write(stream, m_unknown120);
+        IO::Write(stream, m_bleedEffect2);
+        IO::Write(stream, m_bodyEffect);
         IO::Write(stream, m_unknown13C);
-        IO::Write(stream, m_unknown130);
-        IO::Write(stream, m_unknown134);
-        IO::Write(stream, m_unknown128);
-        IO::Write(stream, m_unknown118);
+        IO::Write(stream, m_casterPart);
+        IO::Write(stream, m_bodyPart);
+        IO::Write(stream, m_beamEffect);
+        IO::Write(stream, m_bleedEffect1);
     }
 }
 
@@ -121,11 +122,11 @@ ResurrectionModel::ResurrectionModel(ClassData* classData) : MagicModel(classDat
     m_unknown15C(1.0f, 0.0f, 1.0f), m_unknown16C(2.0f, 2.5f), m_unknown174(0.05f, 0.05f),
     m_unknown17C(2.0f, 2.0f), m_unknown184(0.1f, 0.2f)
 {
-    m_unknown138 = 5.0f;
-    m_unknown140 = 3.1415927f;
+    m_range = 5.0f;
+    m_angle = 3.1415927f;
     m_unknown13C = 2.0f;
     m_unknownF8 = g_noResource;
-    m_unknown100 = g_noResource;
+    m_placeEffect = g_noResource;
     m_unknown14C = 20;
     m_unknown168 = 15.0f;
     m_unknown150 = 5;
@@ -133,10 +134,10 @@ ResurrectionModel::ResurrectionModel(ClassData* classData) : MagicModel(classDat
     m_unknown18C = 10.0f;
     m_unknown190 = 2.0f;
     m_unknown158 = 5;
-    m_unknown110 = g_noResource;
-    m_unknown120 = g_noResource;
-    m_unknown128 = g_noResource;
-    m_unknown118 = g_noResource;
+    m_bleedEffect2 = g_noResource;
+    m_bodyEffect = g_noResource;
+    m_beamEffect = g_noResource;
+    m_bleedEffect1 = g_noResource;
     m_unknown148 = 5;
 }
 

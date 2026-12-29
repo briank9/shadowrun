@@ -48,11 +48,11 @@ void EffectReference::Stop(bool forget)
 }
 }
 
+// True on a server without a picture. The name is ours.
+extern bool g_isDedicatedServer;                                       // 0x01942c0c
+
 namespace sr
 {
-// Whether the game makes no decals; the name is ours.
-extern bool g_hasNoDecals;                                             // 0x01942c0c
-
 Adept::EntityClassData* srEvent::s_class;
 static const unsigned short s_versions[] = { 0 };                      // 0x00f4e488
 
@@ -67,7 +67,7 @@ void srEvent::UnregisterClass()
 // FUNCTION: 007fa100 ?QueueDecal@srEvent@sr@@UAEXABUResourceId@@@Z
 void srEvent::QueueDecal(const ResourceId& decal)
 {
-    if (!g_hasNoDecals && decal != g_noResource && !(m_material.m_value & 0x80000000))
+    if (!g_isDedicatedServer && decal != g_noResource && !(m_material.m_value & 0x80000000))
     {
         DecalQueue* decals = g_frameData->m_decals;
         decals->Push(decal, m_element.Get()->GetWorldPlace());
@@ -229,10 +229,10 @@ bool CreateSrEvent(OrderFormsrEvent* order, srEvent* effect, void* context)
                 {
                     if (IsMarkerName(name))
                     {
-                        if (Node* part = ((Weapon*)target)->FindOwnMarker(name))
+                        if (Node* part = ((Weapon*)target)->FindOutsideMarker(name))
                             marker = part;
                     }
-                    else if (Node* part = ((Weapon*)target)->FindOwnJoint(name))
+                    else if (Node* part = ((Weapon*)target)->FindOutsideJoint(name))
                         joint = part;
                 }
             }
@@ -291,8 +291,8 @@ void srEvent::StartSubEffect(const SubEffect& effect, PixelStorm::EffectReferenc
         OrderFormsrEvent* order = new OrderFormsrEvent(effect.m_effect, m_material, (HandlePool)3, 0, &m_element.Get()->GetWorldPlace(),
                                                        &reference, 0, CreateSrEvent);
         if (effect.m_isAttached)
-            order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), m_joint.Get(), m_jointOwner.Get(), m_part.Get(),
-                                  m_partOwner.Get(), IsInPhysics(), &m_offset);
+            order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), m_marker.Get(), m_joint.Get(), m_secondMarker.Get(),
+                                  m_secondJoint.Get(), IsInPhysics(), &m_offset);
         else
             order->SetAttachments((Node*)GetCell(), m_object.Get(), m_maker.Get(), 0, 0, 0, 0, IsInPhysics(), 0);
         order->Submit();
@@ -368,6 +368,7 @@ srEvent::srEvent(ClassData* classData) : PixelStorm::Event(classData)
 // FUNCTION: 007fd820 ?Vf5A@srEvent@sr@@UAEHXZ
 int srEvent::Vf5A() { return 11; }
 
+// The strength of the damage, multiplied by a number that is not understood.
 // FUNCTION: 007fd830 ?Vf5B@srEvent@sr@@UAEMXZ
 float srEvent::Vf5B() { return m_damageStrength * m_unknownE8; }
 

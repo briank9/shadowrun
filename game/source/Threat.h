@@ -8,13 +8,17 @@
 #include "TeamId.h"
 
 namespace Adept { class Entity; }
+namespace sr { class State_Panic; }
 namespace gaia
 {
 class AI;
 class MoverAI;
+struct PathFlags;
 
 class Threat
 {
+    friend class sr::State_Panic;                                      // Enter reads m_objectId itself
+
 public:
     // What Evaluate says.
     enum Verdict { kKnown, kUnknown, kGone };
@@ -161,6 +165,8 @@ public:
     float GetHeight() const { return m_height; }
     int GetSize() const { return m_size; }
     bool GetUnknown440() const { return m_unknown440; }
+    bool GetUnknown441() const { return m_unknown441; }
+    double GetUnknown480() const { return m_unknown470[2]; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
     Offset& GetOwnerOffset() { return m_ownerOffset; }
     const Offset& GetUnknown290() const { return m_unknown290; }
@@ -180,6 +186,8 @@ public:
     void SetKnown() { m_isKnown = true; }
     // INLINE: 005bd900 ?SetKnown@Threat@gaia@@QAEX_N@Z
     void SetKnown(bool isKnown) { m_isKnown = isKnown; }
+    // How it can move along a path. The name is a guess.
+    const PathFlags& GetPathFlags() const { return (const PathFlags&)m_unknown470; }
     // INLINE: 005bd910 ?GetNoticeTime@Threat@gaia@@QBENXZ
     double GetNoticeTime() const { return m_noticeTime; }
     // INLINE: 005bd920 ?GetUnknown446@Threat@gaia@@QBE_NXZ

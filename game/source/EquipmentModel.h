@@ -36,7 +36,7 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cb8
 
-protected:
+public:
     NumberedText m_unknown58;                                          // +0x58
     int m_unknown60;                                                   // +0x60
     int m_unknown64;                                                   // +0x64

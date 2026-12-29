@@ -108,6 +108,7 @@ double Bot_MoveToFire::GetDesire()
     return 0.0f;
 }
 
+// Leaves the state. Looks up its owner, but does nothing with it.
 // FUNCTION: 0080d760 ?Leave@Bot_MoveToFire@sr@@UAEXXZ
 void Bot_MoveToFire::Leave()
 {
@@ -184,6 +185,7 @@ void Bot_MoveToFire::StartMove()
         owner->GetMovement()->Start(from, to, 1, owner->GetPathFlags(), obstacles, distance, 1, 0, 0);
 }
 
+// Enters the state, notes whether the character has a path already, and looks for a place to shoot from.
 // FUNCTION: 0080e100 ?Enter@Bot_MoveToFire@sr@@UAEXXZ
 void Bot_MoveToFire::Enter()
 {

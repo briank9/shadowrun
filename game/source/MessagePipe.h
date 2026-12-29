@@ -218,8 +218,10 @@ public:
     unsigned GetThroughput() const { return m_throughput; }
     // INLINE: 0063c640 ?GetNumStrikes@Conduit@Netlib@@QBEHXZ
     int GetNumStrikes() const { return m_numStrikes; }
+    // Notes that the connection was much slower than it should be.
     // INLINE: 0063c650 ?AddStrike@Conduit@Netlib@@QAEXXZ
     void AddStrike() { ++m_numStrikes; }
+    // Forgets some of the notes of AddStrike; the number never goes below zero.
     // INLINE: 0063c660 ?RemoveStrikes@Conduit@Netlib@@QAEXH@Z
     void RemoveStrikes(int number)
     {

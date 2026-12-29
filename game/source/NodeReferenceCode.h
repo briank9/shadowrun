@@ -3,5 +3,6 @@
 
 #include "NodeReference.h"
 
+// Lets the reference stand for the same object as another one.
 // INLINE: 0049b540 ?Assign@NodeReferenceBase@@QAEAAV1@ABV1@@Z
 inline NodeReferenceBase& NodeReferenceBase::Assign(const NodeReferenceBase& other) { return Assign((Node*)FindObject(other.m_value)); }

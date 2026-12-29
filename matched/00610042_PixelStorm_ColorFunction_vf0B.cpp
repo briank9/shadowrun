@@ -1,5 +1,6 @@
 // OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/00610040_hkAllCdPointCollector_Dtor.cpp (125 bytes).
 // STATUS: 20.8% improved from 4.7% by adding ScopedGuard local to emit EH frame and /GS cookie
+// DOES: [Physics] Not a function of its own: a piece from the middle of the one at 00610040. Destroys a collector that keeps all contact points and gives the point array back to the physics thread memory.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_0195b754;
 extern char hkAllCdPointCollector_vftable;

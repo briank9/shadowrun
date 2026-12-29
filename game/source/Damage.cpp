@@ -11,6 +11,7 @@
 #include "ErrorList.h"
 #include "FloatRange.h"
 #include "HitData.h"
+#include "PhysicsReadLock.h"
 #include "RayCaster.h"
 #include "SrAI.h"
 #include "SrBiped.h"
@@ -42,6 +43,7 @@ namespace sr
 {
 NodeClassData* Damage::s_class;
 
+// The direction that points straight up.
 // INLINE: 0053d440 ?UpDirection@sr@@YAABUVec3@@XZ
 // INSTANTIATE: const Vec3& (*useUpDirection)() = sr::UpDirection;
 inline const Vec3& UpDirection()
@@ -56,14 +58,6 @@ inline bool IsWithin(const Vec3& a, const Vec3& b, const Vec3& tolerance)
 {
     return IsWithin(a.x, b.x, tolerance.x) && IsWithin(a.y, b.y, tolerance.y) && IsWithin(a.z, b.z, tolerance.z);
 }
-
-// The same as Havok::WorldReadLock, whose constructor cl calls.
-class PhysicsReadLock
-{
-public:
-    PhysicsReadLock() { g_physicsWorld->GetLock().EnterRead(); }
-    ~PhysicsReadLock() { g_physicsWorld->GetLock().LeaveRead(); }
-};
 
 // The number that keeps a ray from hitting the object itself.
 __forceinline unsigned short GetFilterGroup(Havok::Collidable* object)
@@ -496,7 +490,7 @@ bool Damage::IsExposed(Object* attacker, Havok::Collidable* target, const Vec3& 
     if (target && target->IsA(Weapon::s_class))
     {
         PhysicsReadLock lock;
-        if (((Weapon*)target)->IsUnknown428())
+        if (((Weapon*)target)->CanBePickedUp())
         {
             Vec3 bottom = GetPlace(target->GetTransform());
             Vec3 top = bottom;
@@ -575,7 +569,7 @@ bool Damage::ApplyToObject(Object* attacker, Havok::Collidable* target, int mode
             srAI* ai = (srAI*)target->GetAI().Get();
             if (player)
             {
-                if (((Biped*)target)->SeesEverything())
+                if (((Biped*)target)->IsState6OrAllowed())
                     seesAttacker = true;
                 else
                     seesAttacker = player->IsCharacterSeen(attacker);
@@ -589,11 +583,11 @@ bool Damage::ApplyToObject(Object* attacker, Havok::Collidable* target, int mode
                 seesAttacker = ai->HasNoticed(attacker);
                 isAI = true;
             }
-            if (m_sparesBots && ((Biped*)target)->IsNoHumanPlayer())
+            if (m_sparesBots && ((Biped*)target)->IsBot())
                 return false;
             if (m_sparesPeople && ((Biped*)target)->IsHumanPlayer())
                 return false;
-            if (((Biped*)target)->IsUnknownBB8())
+            if (((Biped*)target)->IsProtected())
                 return false;
         }
         if (m_sparesAttacker && attacker == target)

@@ -177,6 +177,7 @@ bool srGameTypeExtraction::IsArtifactAtHome() { return m_isAtHome; }
 // FUNCTION: 00764af0 ?GetCarrierKillMoney@srGameTypeExtraction@sr@@UAEHXZ
 int srGameTypeExtraction::GetCarrierKillMoney() { return m_carrierKillMoney; }
 
+// True until one second after the artifact was last at its place.
 // FUNCTION: 00764b00 ?WasArtifactAtHome@srGameTypeExtraction@sr@@UAE_NXZ
 bool srGameTypeExtraction::WasArtifactAtHome()
 {
@@ -319,6 +320,7 @@ bool srGameTypeExtraction::IsArtifactCarried()
     return false;
 }
 
+// Runs in the time for buying: also shows the markers of the mode; the artifact has not been moved yet.
 // FUNCTION: 007658a0 ?StepBuyTime@srGameTypeExtraction@sr@@UAEXXZ
 void srGameTypeExtraction::StepBuyTime()
 {
@@ -448,7 +450,7 @@ void srGameTypeExtraction::NotifyCinemas()
             m_lastCarried = g_gameClock->GetExactTime();
             Biped* character = artifact->GetHolder().Get();
             srPlayer* player = character->GetPlayer().Get();
-            character->m_unknownBB8 = false;
+            character->SetProtected(false);
             if (player)
             {
                 player->AddArtifactTime(g_gameClock->GetExactFrameTime());
@@ -472,7 +474,7 @@ void srGameTypeExtraction::NotifyCinemas()
                     }
                     if (m_firstCarrier == player->GetId())
                         player->AddMoney(0, 29, 0);
-                    if (character->HasLastingEffect() && character->m_unknown988)
+                    if (character->HasLastingEffect() && character->IsUnknown988())
                         player->AddMoney(0, 36, 0);
                     gaia::MoverAI* ai = (gaia::MoverAI*)player->GetAI().Get();
                     if (ai && ai->HasEnemiesNear(0, 20.0f, 4) && !ai->GetStimulus()->WasHurtWithin(10.0f))

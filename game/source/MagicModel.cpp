@@ -37,9 +37,9 @@ MagicModel::MagicModel(ClassData* classData) : EquipmentModel(classData)
     float value = 0.0f;
     m_castTime = 0.5f;
     m_rechargeTime = 0.5f;
-    m_unknown84.SetKeyed(0);
+    m_essenceHold.SetKeyed(0);
     m_essenceCost.SetKeyed(1);
-    m_unknown80 = 0.0f;
+    m_quickSlotCost = 0.0f;
     m_runningEssenceCost.SetKeyed(value);
     value = 1.0f;
     m_unknown90.SetKeyed(value);
@@ -50,12 +50,12 @@ MagicModel::MagicModel(ClassData* classData) : EquipmentModel(classData)
     m_lastingEffect1 = g_noResource;
     m_objectGoneEffect = g_noResource;
     m_lastingEffect2 = g_noResource;
-    m_beamEffect = g_noResource;
+    m_projectile = g_noResource;
     m_unknown94 = false;
     m_castAnimation1 = 0;
     m_castAnimation2 = 0;
-    m_unknown98 = 0.0f;
-    m_unknown9C = 0.0f;
+    m_recoil = 0.0f;
+    m_recoilInAir = 0.0f;
 }
 
 // Creates an object of its class: gets 248 bytes and a handle, then runs the constructor with the class data; returns null when there
@@ -82,7 +82,7 @@ void MagicModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         {
             IO::Read(stream, m_essenceCost);
             IO::Read(stream, m_runningEssenceCost);
-            IO::Read(stream, m_unknown84);
+            IO::Read(stream, m_essenceHold);
         }
         else
         {
@@ -94,7 +94,7 @@ void MagicModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
             m_runningEssenceCost.Set(runningCost, id);
             unsigned number;
             IO::Read(stream, number);
-            m_unknown84.Set(number, id);
+            m_essenceHold.Set(number, id);
         }
         IO::Read(stream, m_castTime);
         IO::Read(stream, m_rechargeTime);
@@ -114,20 +114,20 @@ void MagicModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         IO::Read(stream, m_endEffect);
         IO::Read(stream, m_lastingEffect1);
         IO::Read(stream, m_objectGoneEffect);
-        IO::Read(stream, m_beamEffect);
+        IO::Read(stream, m_projectile);
         IO::Read(stream, m_unknown94);
-        IO::Read(stream, m_unknown98);
-        IO::Read(stream, m_unknown9C);
+        IO::Read(stream, m_recoil);
+        IO::Read(stream, m_recoilInAir);
         IO::Read(stream, m_unknownE8);
         IO::Read(stream, m_castAnimation1);
         IO::Read(stream, m_castAnimation2);
         if (key.IsFromVersion(5))
-            IO::Read(stream, m_unknownF0);
+            IO::Read(stream, m_screenEffect);
         else
-            m_unknownF0 = g_noResource;
+            m_screenEffect = g_noResource;
         if (key.IsFromVersion(8))
         {
-            IO::Read(stream, m_unknown80);
+            IO::Read(stream, m_quickSlotCost);
             IO::Read(stream, m_lastingEffect2);
         }
     }
@@ -141,7 +141,7 @@ void MagicModel::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(stream, m_essenceCost);
         IO::Write(stream, m_runningEssenceCost);
-        IO::Write(stream, m_unknown84);
+        IO::Write(stream, m_essenceHold);
         IO::Write(stream, m_castTime);
         IO::Write(stream, m_rechargeTime);
         IO::Write(stream, m_unknown90);
@@ -151,15 +151,15 @@ void MagicModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_endEffect);
         IO::Write(stream, m_lastingEffect1);
         IO::Write(stream, m_objectGoneEffect);
-        IO::Write(stream, m_beamEffect);
+        IO::Write(stream, m_projectile);
         IO::Write(stream, m_unknown94);
-        IO::Write(stream, m_unknown98);
-        IO::Write(stream, m_unknown9C);
+        IO::Write(stream, m_recoil);
+        IO::Write(stream, m_recoilInAir);
         IO::Write(stream, m_unknownE8);
         IO::Write(stream, m_castAnimation1);
         IO::Write(stream, m_castAnimation2);
-        IO::Write(stream, m_unknownF0);
-        IO::Write(stream, m_unknown80);
+        IO::Write(stream, m_screenEffect);
+        IO::Write(stream, m_quickSlotCost);
         IO::Write(stream, m_lastingEffect2);
     }
 }

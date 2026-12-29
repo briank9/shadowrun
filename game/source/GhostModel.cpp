@@ -5,6 +5,7 @@
 // Not here: the empty 0x007df550.
 #include "GhostModel.h"
 #include "ErrorList.h"
+#include "SrClassGroup.h"
 #include "TextureRequests.h"
 #include "SrAbilities.h"
 #include "Stream.h"
@@ -41,7 +42,7 @@ void GhostModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     if (!errors->HasErrors())
     {
         if (key.IsFromVersion(6))
-            IO::Read(stream, m_unknownF8);
+            IO::Read(stream, m_fadeTime);
         if (key.IsFromVersion(10))
         {
             IO::Read(stream, m_unknownFC.m_unknown00);
@@ -84,7 +85,7 @@ void GhostModel::Save(IO::Stream* stream, ErrorList* errors)
     MagicModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownF8);
+        IO::Write(stream, m_fadeTime);
         IO::Write(stream, m_unknownFC.m_unknown00);
         IO::Write(stream, m_unknownFC.m_speed);
         IO::Write(stream, m_unknownFC.m_unknown04);
@@ -113,7 +114,7 @@ GhostModel::~GhostModel() {}
 // FUNCTION: 007dfa10 ??0GhostModel@sr@@QAE@PAVClassData@@@Z
 GhostModel::GhostModel(ClassData* classData) : MagicModel(classData)
 {
-    m_unknownF8 = 1.0f;
+    m_fadeTime = 1.0f;
     m_unknownFC.m_speed = 8.0f * 1.2f;
     m_unknownFC[0] = 1.0f;
     m_unknownFC[1] = 6.5f * 1.2f / m_unknownFC.m_speed;

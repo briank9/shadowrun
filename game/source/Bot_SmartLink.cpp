@@ -31,6 +31,7 @@ Bot_SmartLink::Bot_SmartLink(ClassData* classData) : gaia::State(classData)
 // FUNCTION: 00819780 ??_GBot_SmartLink@sr@@UAEPAXI@Z
 Bot_SmartLink::~Bot_SmartLink() {}
 
+// Forgets the object that it follows and leaves the state.
 // FUNCTION: 00819720 ?Leave@Bot_SmartLink@sr@@UAEXXZ
 void Bot_SmartLink::Leave()
 {
