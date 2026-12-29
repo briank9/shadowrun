@@ -31789,7 +31789,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004fab70](../matched/004fab70_Vec3_LerpWeights.cpp) | `Vec3_LerpWeights` | Sets a vector to a blend of two vectors with the given weight of the second one. | matched | from code |
 | [004fac20](../matched/004fac20_FUN_004fac20.cpp) | `FUN_004fac20` | Returns the dot product of two vectors of three floats. | matched | from code |
 | [004fac50](../matched/004fac50_FUN_004fac50.cpp) | `Matrix4x3_Multiply` | Multiplies two matrices that turn and shift (four rows of three values). | matched | from code |
-| [004fb030](../matched/004fb030_FUN_004fb030.cpp) | `FUN_004fb030` | Separating axis test of two oriented boxes: 0 when they overlap, else 1 to 15 for the first separating axis (3 + 3 face normals, 9 edge cross products). | in progress | from code |
+| [004fb030](../matched/004fb030_FUN_004fb030.cpp) | `FUN_004fb030` | Separating axis test of two oriented boxes: 0 when they overlap, else 1 to 15 for the first separating axis (3 + 3 face normals, 9 edge cross products). | matched | from code |
 | [004fc990](../matched/004fc990_Geom_PointInTetra.cpp) | `Quad_ContainsPoint` | Checks whether a point lies inside a four-cornered area. | matched | from code |
 | [004fcf20](../matched/004fcf20_TransformPoint.cpp) | `Vec3_TransformPoint_004fcf20` | Turns and moves a point with a matrix of four rows and three columns. | matched | from code |
 | [004fd040](../matched/004fd040_FUN_004fd040.cpp) | `Matrix4x3_InverseTransformPoint` | Moves a point back from the space of a matrix that turns and shifts into the space of its object. | matched | from code |

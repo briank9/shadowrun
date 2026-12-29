@@ -10543,7 +10543,7 @@ matched/004fab70_Vec3_LerpWeights.cpp	4a2555a82f6d	004fab70	FUN_004fab70	100.0	1
 matched/004fac20_FUN_004fac20.cpp	292ee68f7bba	004fac20	FUN_004fac20	100.0	35
 matched/004fac50_FUN_004fac50.cpp	911b213e1a1b	004fac50	FUN_004fac50	100.0	965
 matched/004fb020_FUN_004fb020.cpp	668cb2c326aa	004fb020	FUN_004fb020	100.0	4
-matched/004fb030_FUN_004fb030.cpp	c56e96616fb9	004fb030	FUN_004fb030	99.9	6267
+matched/004fb030_FUN_004fb030.cpp	e39dd80f3859	004fb030	FUN_004fb030	100.0	6267
 matched/004fc8b0_Struct_CopyTwoVec3.cpp	2836da079485	004fc8b0	Struct_CopyTwoVec3	100.0	46
 matched/004fc8e0_FUN_004fc8e0.cpp	16ae01dae72a	004fc8e0	FUN_004fc8e0	100.0	19
 matched/004fc900_FUN_004fc900.cpp	baf7365596cc	004fc900	FUN_004fc900	100.0	19
@@ -52885,8 +52885,8 @@ matched/00a6e7d0_Havok_FUN_00a6e7d0.cpp	5b5e0eedc4ec	00a6e7d0	Havok_FUN_00a6e7d0
 matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp	56f8e01f9de6	00a6e7e0	Havok_FUN_00a6e7e0	100.0	528
 matched/00a6e9f0_hkSampledHeightFieldShape_ctor.cpp	9c60e8b543cc	00a6e9f0	hkSampledHeightFieldShape::ctor_dtor	100.0	326
 matched/00a6eb40_hkSampledHeightFieldShape_vf06.cpp	8777ae84b7f0	00a6eb40	hkSampledHeightFieldShape::vf06	100.0	367
-matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	f63d2f39d3c1	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
-matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	f63d2f39d3c1	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	2c498317ec2f	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	2c498317ec2f	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
 matched/00a704a0_hkSampledHeightFieldShape_vf07.cpp	4bb18813aabd	00a704a0	hkSampledHeightFieldShape::vf07	100.0	77
 matched/00a704f0_hkSampledHeightFieldShape_vf03.cpp	b5a8c549b073	00a704f0	hkSampledHeightFieldShape::vf03	100.0	65
 matched/00a70540_hkSampledHeightFieldShape_vf09.cpp	2874acc92f62	00a70540	hkSampledHeightFieldShape::vf09	100.0	129

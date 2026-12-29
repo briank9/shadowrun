@@ -4,6 +4,23 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2845: log hard_2209 (00be3ff0 99.60%, ~350 variants)
+
+- `aa_ml` (`add4` all `(*this)(i) += a(i)` + `mul4(v)` all `(*this)(i) *= a.i`) flips both `681/68b` `[eax+ecx]` rows (98.95%, 6 diffs), and `b_a4_m4v_allptr` does the same (99.15%, 6 diffs).
+- Adding pointer-store `hkReal* p = &y; p[0] = (a.y * b.y);` in `setMul4` on top of `aa_ml` (`aaml_ptr_y_sm4`) also fixes `5f9/5fd` in `getAngularDiag`, reaching **99.25% (4 diffs) with zero dead fillers** (only `243/246` and `412/415` left).
+- Any `(*this)(i)` or `hkReal* p = &x; p[0]` in `add4`/`mul4(v)`, or `double` cast in `getAngularDiag`/`hk1dMotorEnd`/`skipResults`, flips `243/246` (first dot's `x` product).
+- In `setCross` and `dot3`, switching between `.x/.y/.z` and `a(i)`/`(*this)(i)` on individual terms is byte-identical (all 20 single-term variants kept 99.60%, 4 diffs).
+- `hkpSolverResults()` ctor, `hkReal angle[1], targetAngle[1]`, and stack `twistAxis`/`perpAxis` arrays are structurally required (removing/changing them shifts `sub esp` or insn count from 602 to 598–616).
+
+## PR 2844: 004fb030 MATCH (6267/6267 B, hard_2195)
+
+- **Asymmetric `(double)(a * b)` cast breaks VS2005 SP1's canonical addend sort:** In a `float*float + float*float` sum (edge test 13), casting only the *second* product as `(double)(ax * a0.y)` (leaving `ay * a0.x` uncast) flipped the exact load/multiply order of the two terms (all 4 remaining rows at 1166–1177) with **zero extra bytes or spills**.
+- **What did NOT work:** putting `(double)` on *both* products, on the *first* product, or on any single factor (`(double)ay * a0.x`, etc.) preserved the wrong order (99.9%, 4 rows differ).
+- **Outer `(float)` cast is optional:** both explicit `(float)(double)(ax * a0.y)` and implicit `(double)(ax * a0.y)` produced byte-for-byte 100.0% MATCH (6267/6267 B).
+- **Avoid `double` temporaries and `+=`:** `double p1 = ...; double p2 = ...;` and `+=` accumulators reorder surrounding loads and regress to 99.7% (6 rows differ).
+
+*(Note: `hard_2209` / `00be3ff0` is still running separately and will be submitted in its own PR once finished.)*
+
 ## PR 2837: Log: 0095bc00 requeue (symbol-count bands, no gain over 79.1%)
 
 - **0095bc00: the symbol-count effect is not periodic mod 32 below the base.** The best layout peaks at +29 diagnostic pads and again at about +61. Removing 3 counted symbols lands in a lower band (694 rows differ, against 663 at +29), with code identical to the 78.9% file. So the better layouts need more counted symbols, not fewer.
