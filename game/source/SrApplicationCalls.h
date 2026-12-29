@@ -35,6 +35,7 @@ public:
     void RefreshAuthority();                                           // 0x007873c0
     // For the statistics of the next matches at LIVE.
     void SetRaceOfUsers(const PCNetwork::RaceIdentifier& race, bool unknown); // 0x00710190
+    bool Unknown70C630();                                              // 0x0070c630
 
     struct Chapter
     {
@@ -53,7 +54,10 @@ public:
     Netlib::SessionKind m_sessionKind;                                 // +0x1cc
     char         m_unknown1D0[8];                                      // +0x1d0
     bool         m_unknown1D8;                                         // +0x1d8
-    char         m_unknown1D9[0x63];                                   // +0x1d9
+    char         m_unknown1D9[0x3f];                                   // +0x1d9
+    float        m_fieldOfView;                                        // +0x218
+    bool         m_isWidescreen;                                       // +0x21c
+    char         m_unknown21D[0x1f];                                   // +0x21d
     SharedString m_mapName;                                            // +0x23c
 };
 

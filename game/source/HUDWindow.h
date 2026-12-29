@@ -108,6 +108,7 @@ public:
 
     // INLINE: 00826a30 ?GetSlideShow@HUDWindow@sr@@QBEABV?$ObjectHandle@VHUDElement@sr@@@@XZ
     const ObjectHandle<HUDElement>& GetSlideShow() const { return m_slideShow; }
+    const ObjectHandle<HUDElement>& GetNavPoints() const { return m_navPoints; }
     // INLINE: 00826a40 ?GetHintLine@HUDWindow@sr@@QBEABV?$ObjectHandle@VHUDElement@sr@@@@XZ
     const ObjectHandle<HUDElement>& GetHintLine() const { return m_hintLine; }
     // Which texts the player sees when there are two kinds of them; probably for the controller or the keyboard.

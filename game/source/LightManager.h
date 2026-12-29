@@ -29,7 +29,7 @@ public:
     virtual void Vf12();
     virtual void Vf13();
     virtual void Vf14();
-    virtual void Vf15();
+    virtual void Vf15(Elemental::Light* light);
     virtual Elemental::Light* FindLight(const SharedWString* name);
     virtual void Vf17();
     virtual void Vf18();

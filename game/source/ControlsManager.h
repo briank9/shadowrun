@@ -46,6 +46,8 @@ public:
     bool IsMouseAndKeyboard();                                         // 0x007982c0
     void GetStickLimits(int controller, float* low, float* high);      // 0x00797900
     void GetCommandSettings(int command, int input, int* trigger, float* rise, float* fall, float* time);   // 0x00797970
+    void Disable();                                                    // 0x00797670
+    void Enable();                                                     // 0x00797680
 
     // INLINE: 0076a260 ?GetPlayer@ControlsManager@sr@@QAEAAV?$ObjectHandle@VhumanPlayer@sr@@@@XZ
     ObjectHandle<humanPlayer>& GetPlayer() { return m_player; }
