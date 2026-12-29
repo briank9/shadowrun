@@ -1,4 +1,4 @@
-// STATUS: 99.4% same size, no filler; 4 wrong rows left, all in the third bit test: the operand order of the overlap test. No effect: the order and form of the test, node or box as the object, the order of the nodes and bits, the place of the key, 0 to 33 dummy declarations
+// STATUS: MATCH
 // SOURCE: one pair object for all four bits, made before the loop, was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
@@ -8,6 +8,8 @@
 // SEEN: RTM, not SP1: with RTM the plain setMin4/setMax4 class code of 00b1fc70 gives the x87 clamp exactly.
 // The node pointer of the last loop has the base 0x24 only when the four bits are written out with a named handle, as in 00b26970.
 // The body of find (00b1f110) has to be visible, as in 00b20630; that fixes the load order before its calls.
+// setMin4 goes through hkMath::min2 (by value), as in 00b20630: its parameters are counted as symbols, and that count decides the operand order of the third overlap test in the last loop.
+// setMax4 stays written out: with a max2 helper next to it the function gets 64 bytes too long.
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -84,6 +86,7 @@ struct hkpBpMarker { hkUint16 m_nodeIndex; hkUint16 m_value; hkArray<hkUint16> m
 struct hkAabbUint32 { hkUint32 m_min[3]; unsigned char m_expansionMin[3]; unsigned char m_expansionShift; hkUint32 m_max[3]; unsigned char m_expansionMax[3]; unsigned char m_shapeKeyByte; };
 struct hkQuadReal { float v[4]; };
 union hkIntUnion64 { hkUint16 u16[4]; hkUint32 u32[2]; };
+namespace hkMath { __forceinline float min2(float a, float b) { return a < b ? a : b; } }
 class __declspec(align(16)) hkVector4 {
 public:
     hkQuadReal m_quad;
@@ -98,10 +101,10 @@ public:
         m_quad.v[2] *= a.m_quad.v[2]; m_quad.v[3] *= a.m_quad.v[3];
     }
     __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
-        m_quad.v[0] = a.m_quad.v[0] < b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
-        m_quad.v[1] = a.m_quad.v[1] < b.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
-        m_quad.v[2] = a.m_quad.v[2] < b.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
-        m_quad.v[3] = a.m_quad.v[3] < b.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
+        m_quad.v[0] = hkMath::min2(a.m_quad.v[0], b.m_quad.v[0]);
+        m_quad.v[1] = hkMath::min2(a.m_quad.v[1], b.m_quad.v[1]);
+        m_quad.v[2] = hkMath::min2(a.m_quad.v[2], b.m_quad.v[2]);
+        m_quad.v[3] = hkMath::min2(a.m_quad.v[3], b.m_quad.v[3]);
     }
     __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
         m_quad.v[0] = a.m_quad.v[0] > b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
