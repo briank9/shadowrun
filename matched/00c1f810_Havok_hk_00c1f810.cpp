@@ -1,8 +1,9 @@
-// STATUS: 99.7% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 10 of 1735 rows differ (5 swapped pairs), all of them operand orders of x87 loads
+// STATUS: 99.8% hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 6 of 1735 rows differ (3 swapped pairs: 0x1df, 0x7b2, 0xf43), all of them operand orders of x87 loads
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Applies the friction of the two axles of a vehicle: forward and side impulses, friction circle, slip and skid values
 // NOTE: RTM; the neighbour 00c1f260 needs RTM too. No filler. The jacobian member bodies follow the matched out-of-line copies 00bdcaa0, 00bdcb90, 00bdcd20 and 00bdceb0
+// NOTE: two calls have their own copy of a helper (getRelativeVelocity for the first call, applyImpulse for the first call); found by search, only the operand order differs, no proof of the original spelling
 // NOTE: left: which of two factors or summands is loaded first. That depends only on cl's internal symbol numbers, so on how the small vector helpers are spelled
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -29,6 +30,8 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(const hkSimdReal& s, const hkVector4& b) { const hkReal r = hkReal(s); x = r * b.x; y = r * b.y; z = r * b.z; w = r * b.w; }
     __forceinline void mul4(const hkVector4& a) { x *= a(0); y *= a(1); z *= a(2); w *= a(3); }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setSub4x(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void mul4n(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
     __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
@@ -172,6 +175,17 @@ struct hk1Lin2AngJacobian {
 
     __forceinline hkSimdReal getRelativeVelocity(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
     {
+        hkVector4 d; d.setSub4x(a.m_linearVel, b.m_linearVel);
+        hkVector4 t1; t1.setMul4(m_angular[0], a.m_angularVel);
+        hkVector4 t2; t2.setMul4(m_angular[1], b.m_angularVel);
+        d.mul4(m_linear0);
+        t1.add4(t2);
+        t1.add4(d);
+        return t1.horizontalAdd3();
+    }
+
+    __forceinline hkSimdReal getRelativeVelocityB(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
+    {
         hkVector4 d; d.setSub4(a.m_linearVel, b.m_linearVel);
         hkVector4 t1; t1.setMul4(m_angular[0], a.m_angularVel);
         hkVector4 t2; t2.setMul4(m_angular[1], b.m_angularVel);
@@ -209,6 +223,20 @@ struct hk1Lin2AngJacobian {
     }
 
     __forceinline void applyImpulse(hkSimdReal t, hkpVelocityAccumulator& A, hkpVelocityAccumulator& B) const
+    {
+        hkVector4 ia; ia.setMul4(t, A.m_invMasses);
+        hkVector4 ib; ib.setMul4(t, B.m_invMasses);
+        hkVector4 da; da.setMul4(ia.getSimdAt(3), m_linear0);
+        hkVector4 db; db.setMul4(ib.getSimdAt(3), m_linear0);
+        A.m_linearVel.add3clobberW(da);
+        B.m_linearVel.sub3clobberW(db);
+        ia.mul4n(m_angular[0]);
+        ib.mul4(m_angular[1]);
+        A.m_angularVel.add3clobberW(ia);
+        B.m_angularVel.add3clobberW(ib);
+    }
+
+    __forceinline void applyImpulseB(hkSimdReal t, hkpVelocityAccumulator& A, hkpVelocityAccumulator& B) const
     {
         hkVector4 ia; ia.setMul4(t, A.m_invMasses);
         hkVector4 ib; ib.setMul4(t, B.m_invMasses);
@@ -321,7 +349,7 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
                 w.m_sideDiag = w.m_side.m_angular[1].w;
             }
             const hkReal fwdRel = w.m_fwd.getRelativeVelocity(chassisLast, *axle.m_groundObjectAtLastIntegration);
-            const hkReal sideRel = w.m_side.getRelativeVelocity(chassisLast, *axle.m_groundObjectAtLastIntegration);
+            const hkReal sideRel = w.m_side.getRelativeVelocityB(chassisLast, *axle.m_groundObjectAtLastIntegration);
             st.m_sideRhs += sideRel;
             st.m_forwardRhs += fwdRel;
         }
@@ -367,9 +395,9 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
         hkpVehicleFrictionSolverAxleParams& axle = params.m_axleParams[i];
         const hkpVelocityAccumulator& ground = *axle.m_groundObject;
 
-        hkReal fwdVel = w.m_fwd.getRelativeVelocity(chassis, ground);
+        hkReal fwdVel = w.m_fwd.getRelativeVelocityB(chassis, ground);
         w.m_fwdVel = fwdVel;
-        hkReal sideTarget = w.m_side.getRelativeVelocity(chassis, ground);
+        hkReal sideTarget = w.m_side.getRelativeVelocityB(chassis, ground);
         sideTarget += st.m_sideRhs * 0.25f;
         w.m_sideTarget = sideTarget;
         hkReal maxForce = hkMath::fabs(w.m_downForce) * stepInfo.m_deltaTime;
@@ -492,7 +520,7 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
     for (int i = 0; i < 2; i++) {
         const AxleWork& w = work[i];
         hkpVelocityAccumulator& ground = *params.m_axleParams[i].m_groundObject;
-        w.m_side.applyImpulse(w.m_sideImpulse, chassis, ground);
+        w.m_side.applyImpulseB(w.m_sideImpulse, chassis, ground);
     }
     }
 }
