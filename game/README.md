@@ -619,7 +619,7 @@
 | `source/AIMapArea.cpp` | 15 (class `AIMapArea`: blocks and cells of one area of the AI map) and 5 template copies or inline functions | all match |
 | `source/AIMapCell.cpp` | 13 (the cells of the AI map as places, and places that paths keep away from) and 0 template copies or inline functions | all match |
 | `source/AIMapPath.cpp` | 8 (class `PathPoints` and the points of a path) and 17 template copies or inline functions | all match |
-| `source/PathFinder.cpp` | 18 (class `PathFinder`: the path search of one AI character) and 106 template copies or inline functions | all match; left out: Unlock 0x005d40a0, Cancel 0x005d4120 (volatile) |
+| `source/PathFinder.cpp` | 20 (class `PathFinder`: the path search of one AI character) and 106 template copies or inline functions | all match |
 | `source/LoadingState.cpp` | 11 in the file, 8 more in headers (state that loads a level: request, thread that loads, packages) | all match; left out: EnterLoading 0x007cfbb0 (29.8 %, matched/ needs filler) |
 | `source/PlayingState.cpp` | 117 in the file, 29 more in headers (state of a match: next map, votes of the players, frame, pictures, end of a match) | all match |
 | `source/MenuData.cpp` | 16, 13 more in MenuData.h and other headers (lists and pages for the menus: teams, players, races, party, sound, picture, controls) | all match; left out: 0x00737f60 copy constructor of Array<ButtonCommand> |

@@ -2,8 +2,6 @@
 // PathFinder.cpp - the name is ours, the exe does not give the original one away.
 // The path search of one AI character: it keeps the request, the four searches it is made of and the path that was found. The path manager
 // hands it to the thread that does the work. The functions are at 0x005d3b00-0x005d5dfd in the exe.
-// Left out: Unlock (0x005d40a0) and Cancel (0x005d4120). They match only when m_lockCount and AIUtil_AStar::m_isCancelled are volatile: the
-// exe reads the first one again without need, and writes the second one twice in the same search.
 // CHECKED ELSEWHERE: 005f0080 005f0090 (they call CheckLock, whose body stands here)
 #include "AISearch.h"
 #include "PathFlagsCode.h"
@@ -48,11 +46,20 @@ bool AIMap::PathFinder::TryLock()
 void AIMap::PathFinder::Lock()
 {
     EnterCriticalSection(m_section);
-    bool& isUsed = m_isUsedByThread;                                   // one after the other
-    isUsed = true;
-    int& count = m_lockCount;
-    ++count;
+    m_isUsedByThread = true;
+    ++m_lockCount;
     m_lockThread = TlsGetValue(g_threadSlot);
+}
+
+// The last one of the locks of a thread also forgets the thread.
+// FUNCTION: 005d40a0 ?Unlock@PathFinder@AIMap@gaia@@QAEXXZ
+void AIMap::PathFinder::Unlock()
+{
+    --m_lockCount;
+    if (m_lockCount == 0)
+        m_lockThread = 0;
+    m_isUsedByThread = false;
+    LeaveCriticalSection(m_section);
 }
 
 // Makes the request that waits the present one. From now on it counts as being worked on.
@@ -71,6 +78,26 @@ void AIMap::PathFinder::DropRequest() { m_waiting.SetState(3); }
 
 // FUNCTION: 005d4110 ?SetWaiting@PathFinder@AIMap@gaia@@QAEXXZ
 void AIMap::PathFinder::SetWaiting() { m_waiting.SetState(0); }
+
+// Takes the request back when it still waits. When the thread is at work on it, all searches are told to stop.
+// ORIGINAL BUG: the second search over the nodes is left out, the first one is told twice.
+// FUNCTION: 005d4120 ?Cancel@PathFinder@AIMap@gaia@@QAEXXZ
+void AIMap::PathFinder::Cancel()
+{
+    if (m_waiting.GetState() == 0)
+    {
+        g_pathManager->CancelPath(this);
+        return;
+    }
+    if (m_request.GetState() == 1)
+    {
+        m_startSearch.Cancel();
+        m_nodeSearch.Cancel();
+        m_endSearch.Cancel();
+        m_nodeSearch.Cancel();
+        m_flySearch.Cancel();
+    }
+}
 
 // Puts the request on the list of the path manager. A request that cannot be fulfilled ends at once.
 // FUNCTION: 005d4170 ?Submit@PathFinder@AIMap@gaia@@QAEXABVPathRequest@23@@Z
