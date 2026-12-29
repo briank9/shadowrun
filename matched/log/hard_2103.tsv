@@ -1,1 +1,2 @@
 00bf5330	98.9	0	0	/O2 /Gy	unchanged, not searched further: the version without the knobs has another length, so the variant search has no usable start; hkBool is already the real type here
+00bf5330	98.9	2200	1800	/O2 /Gy	unchanged, 27 wrong bytes (1f3-209, 21d-225: x/y/w operand order of the zero-gravity add in the keyframed branch). About 2,200 variants plus 16 declarations of the global x 7 forms of the add: these bytes never move. The self-assign deltaLin.y = deltaLin.y is needed for the length
