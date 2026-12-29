@@ -42,6 +42,7 @@ public:
             return *this;
         }
         bool IsFound() const { return m_map && m_position != m_map->end(); }
+        const K& GetKey() const { return m_position->first; }
         V& GetValue() const { return m_position->second; }
         // Returns whether the map had the key.
         bool GetValue(V& value) const

@@ -16,11 +16,17 @@ public:
     enum Easing { kEasingNone = 0, kEasingSlowEnd = 1, kEasingSmooth = 2, kEasing3 = 3, kEasingSlowStart = 4 };
 
     CameraShot();
+    ~CameraShot();                                                     // 0x00978950
     void Reset();
     // Takes over the view of the first player; does nothing the second time.
     void Start();
     void Stop();
     void Update();                                                     // 0x00979dd0
+
+    const Matrix4x3& GetPlace() const { return m_place; }
+    const float& GetStartAspect() const { return m_startAspect; }
+    void SetUnknown233() { m_unknown233 = true; }
+    void ClearUnknown233() { m_unknown233 = false; }
 
     float GetFieldOfView();
     void ChangeFieldOfView(float angle, float duration, int easing);

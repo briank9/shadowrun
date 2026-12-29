@@ -506,6 +506,10 @@
 | `source/SrGameSearch.cpp` | 25 (the quick match, the search for matches of friends, and how the matches are rated) | all match |
 | `source/XUICommands.cpp` | 77 (the orders of the menus and the two queues in which they wait; 33 of them copies of `std::deque`) | all match; left out: some copies of `std::deque` that also fit other addresses |
 | `source/SrApplicationMenus.cpp` | 36 (the functions with which the menus give an order) | all match |
+| `source/SitAware.cpp` | 206 (situational awareness: call-out cooldowns, team HUD messages and markers, voice-chat speakers) | all match; left out: NoteCallOut 0x008b9ea0, UpdateSpeakerNames 0x008baf10, 9 unemitted container helpers |
+| `source/SrGameTypeSPRaceData.cpp` | 8 (per-race look overrides for srGameTypeSP; 30 total with inlines) | all match; left out: - |
+| `source/SrGameTypeSP.cpp` | 25 (game type for matches without other players; 613 total with inlines) | all match; left out: - |
+| `source/SrCinema.cpp` | 15 (Shadowrun cut scenes and camera shots; 903 total with inlines) | all match; left out: LoadObjectsCallback 0x008b07b0, Start 0x008b0b20, Update 0x008b1580, End 0x008b1700, ~srCinema 0x008b2900 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1119,3 +1123,8 @@
 - `CHECKED ELSEWHERE` is needed for 0x0063c2d0 and 0x00656d30 in every file that includes GameConnection.h and does not use them.
 - A byte match does not show a wrong name behind an address: six orders of XUICommands.cpp first used the wrong queue, and one lookup and one heap had another address, all with 100% of the bytes. `refs.py` (a name with MORE THAN ONE address) and `names_vs_addr.py` found them.
 - NotificationManager.cpp (0x00637540) depends on the number of names in LiveApi.h; new functions of LIVE need a header of their own.
+- `LookupMap::Result` iteration (`Save`, `End`) and lookup (`GetShot`): default-construct the `Result` local first and assign it on the next line (`ShotMap::Result found; found = m_shots.Find(name);`) instead of copy-initializing it. Copy-initialization elides `operator=`, whereas separate assignment emits the `if (other.m_map != 0)` check seen in the exe.
+- In `srCinema::GetShot`, declaring `ShotMap::Result found;` before `if (name.IsBlank()) return 0;` puts `xor ebx, ebx` before the blank check so the null sentinel is already in a register when `Find` returns.
+- In `srCinema::Load`, declaring `int count;` before the `gaia::gaiaCinema::Load` base call (and using `m_shots[name] = 0` with `i++`) matches the stack layout and register allocation of the exe.
+- Files that pull in `AI.h` STL templates (such as `SrCinema.cpp`) need `// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD` at the top so the STL inlines compile with the same CRT linkage and code generation as the exe.
+- `ObjectListBase::Iterator::GetCount` (`0x00570540` from `ElementalGroup.h`) is not emitted in translation units that never walk group children and needs `// CHECKED ELSEWHERE: 00570540` (same as `SrPlayer.cpp`, `CameraShot.cpp`, and `SrWorld.cpp`).

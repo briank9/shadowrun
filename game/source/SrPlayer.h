@@ -419,6 +419,7 @@ public:
     // Panels that only the HUD of this player shows.
     ObjectList<HUDElement>& GetPanels() { return m_panels; }
 
+    void SetPose(const Vec3& position, const Angles& angles, int unknown); // 0x007c3f10
     void SetUpScreen();                                                // 0x007c80c0  the name is ours
 
     static ClassData* s_class;                                         // 0x01957a30
