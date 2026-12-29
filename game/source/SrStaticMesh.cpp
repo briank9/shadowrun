@@ -55,6 +55,29 @@ void StaticMesh::RemoveFromMap()
     RemoveBodies();
 }
 
+__forceinline void StaticMesh::RemoveBody(hkRigidBody*& body, Havok::World* world)
+{
+    if (body)
+    {
+        Havok::WorldWriteLock lock;
+        world->m_hkWorld->RemoveEntity(body);
+        hkShape* shape = (hkShape*)body->GetCollidable().GetShape();
+        body->RemoveReference();
+        Havok_ReleaseShape(shape);
+        body = 0;
+    }
+}
+
+// Takes the physics bodies out of the world and lets go of their shapes.
+// FUNCTION: 008e9aa0 ?RemoveBodies@StaticMesh@sr@@QAEXXZ
+void StaticMesh::RemoveBodies()
+{
+    Havok::World* world = g_physicsWorld;
+    RemoveBody(m_body0, world);
+    RemoveBody(m_body1, world);
+    RemoveBody(m_body2, world);
+}
+
 static __forceinline void AddBody(hkRigidBody*& body, const ResourceId& shapeId, unsigned layer, hkRigidBodyCinfo& info, Havok::World* world)
 {
     if (shapeId != g_noResource)
@@ -99,3 +122,5 @@ void StaticMesh::AddToMap(int kind)
     AddBodies();
 }
 }
+// INSTANTIATE: template class NodeReference<sr::StaticMeshModel>;
+// INLINE: 008e9c00 ?Get@?$NodeReference@VStaticMeshModel@sr@@@@QBEPAVStaticMeshModel@sr@@XZ

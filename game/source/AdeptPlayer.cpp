@@ -71,11 +71,11 @@ Player::~Player()
 // FUNCTION: 0050ec00 ?HasCharacter@Player@Adept@@UAE_NXZ
 bool Player::HasCharacter() { return true; }
 
-// FUNCTION: 0050ec10 ?SaveGame@Player@Adept@@UAEXHH@Z
-void Player::SaveGame(int unknown1, int unknown2) {}
+// FUNCTION: 0050ec10 ?SaveGame@Player@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void Player::SaveGame(IO::Stream* stream, ErrorList* errors) {}
 
-// FUNCTION: 0050ec20 ?LoadGame@Player@Adept@@UAEXHH@Z
-void Player::LoadGame(int unknown1, int unknown2) {}
+// FUNCTION: 0050ec20 ?LoadGame@Player@Adept@@UAEXPAVStream@IO@@PAVErrorList@@@Z
+void Player::LoadGame(IO::Stream* stream, ErrorList* errors) {}
 
 // FUNCTION: 0050ec30 ?PutAwaySpells@Player@Adept@@UAEXXZ
 void Player::PutAwaySpells() {}
@@ -127,26 +127,26 @@ void Player::Vf1F() {}
 // FUNCTION: 0050ed20 ?IsHuman@Player@Adept@@UAE_NXZ
 bool Player::IsHuman() { return false; }
 
-// FUNCTION: 0050ed30 ?ShakeCamera@Player@Adept@@UAEXHH@Z
-void Player::ShakeCamera(int unknown1, int unknown2) {}
+// FUNCTION: 0050ed30 ?ShakeCamera@Player@Adept@@UAEXMM@Z
+void Player::ShakeCamera(float dx, float dy) {}
 
-// FUNCTION: 0050ed40 ?RotateView@Player@Adept@@UAEXH@Z
-void Player::RotateView(int unknown) {}
+// FUNCTION: 0050ed40 ?RotateView@Player@Adept@@UAEXABUMatrix4x3@@@Z
+void Player::RotateView(const Matrix4x3& delta) {}
 
-// FUNCTION: 0050ed50 ?Rumble@Player@Adept@@UAEXHHHH@Z
-void Player::Rumble(int unknown1, int unknown2, int unknown3, int unknown4) {}
+// FUNCTION: 0050ed50 ?Rumble@Player@Adept@@UAEXMMMM@Z
+void Player::Rumble(float a, float b, float c, float d) {}
 
-// FUNCTION: 0050ed60 ?Vf27@Player@Adept@@UAEXHHHH@Z
-void Player::Vf27(int unknown1, int unknown2, int unknown3, int unknown4) {}
+// FUNCTION: 0050ed60 ?Vf27@Player@Adept@@UAEXHMMM@Z
+void Player::Vf27(int axis, float a, float b, float c) {}
 
-// FUNCTION: 0050ed70 ?Vf28@Player@Adept@@UAEXHHHH@Z
-void Player::Vf28(int unknown1, int unknown2, int unknown3, int unknown4) {}
+// FUNCTION: 0050ed70 ?Vf28@Player@Adept@@UAEXHMMM@Z
+void Player::Vf28(int axis, float a, float b, float c) {}
 
-// FUNCTION: 0050ed80 ?Vf29@Player@Adept@@UAEXHHHH@Z
-void Player::Vf29(int unknown1, int unknown2, int unknown3, int unknown4) {}
+// FUNCTION: 0050ed80 ?Vf29@Player@Adept@@UAEXHMMM@Z
+void Player::Vf29(int axis, float a, float b, float c) {}
 
-// FUNCTION: 0050ed90 ?Vf2A@Player@Adept@@UAEXHHHH@Z
-void Player::Vf2A(int unknown1, int unknown2, int unknown3, int unknown4) {}
+// FUNCTION: 0050ed90 ?Vf2A@Player@Adept@@UAEXHMMM@Z
+void Player::Vf2A(int axis, float a, float b, float c) {}
 
 // FUNCTION: 0050eda0 ?SetCharacter@Player@Adept@@UAEXPAVEntity@2@@Z
 void Player::SetCharacter(Entity* character) { m_character = character; }

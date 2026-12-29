@@ -30,8 +30,8 @@ void srBiped::Vf2C(int step) { Biped::Vf2C(step); }
 Adept::Cell* srBiped::EnterCell(void* step, Adept::Cell* cell, int options) { return Biped::EnterCell(step, cell, options); }
 
 // Nothing but the function of Biped.
-// FUNCTION: 008cce00 ?Vf8B@srBiped@sr@@UAEXXZ
-void srBiped::Vf8B() { Biped::Vf8B(); }
+// FUNCTION: 008cce00 ?Vf8B@srBiped@sr@@UAEXPAVErrorList@@@Z
+void srBiped::Vf8B(ErrorList* errors) { Biped::Vf8B(errors); }
 
 // FUNCTION: 008cce10 ?CreateAt@srBiped@sr@@SAPAVEntity@Adept@@UHandleIndex@@@Z
 Adept::Entity* srBiped::CreateAt(HandleIndex index) { return new (index) srBiped(s_class); }

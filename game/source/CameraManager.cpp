@@ -293,7 +293,7 @@ void CameraManager::SwitchToFirstPerson(bool isSmooth, float duration)
     else
     {
         m_isFirstPerson = true;
-        m_unknownD1 = false;
+        m_isSecondOutsideView = false;
         if (character)
             character->SetNextViewMode(Biped::kInside);
         m_offset = Vec3(m_firstPersonOffset.x, m_firstPersonOffset.y, m_firstPersonOffset.z);

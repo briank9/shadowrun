@@ -8,6 +8,7 @@
 #include "SrApplication.h"
 
 #include "AdeptGameType.h"
+#include "BackgroundJobs.h"
 #include "DecalQueue.h"
 #include "GameLog.h"
 #include "HudRenderer.h"
@@ -21,13 +22,6 @@
 #include "SrApplicationParts.h"
 #include "UserManager.h"
 #include "WorkQueue.h"
-
-// The jobs that nobody waits for. Only what is used here; the names are ours. By the place of the queue it could be an IO::LoaderThread.
-struct BackgroundJobs
-{
-    char      m_unknown00[0x1c];
-    WorkQueue m_queue;                                                 // +0x1c
-};
 
 // How far the logos of the start are; the functions of their menu (0x00428890) set them. The names are guesses.
 extern bool g_isLogoShown;                                             // 0x011e1ac8

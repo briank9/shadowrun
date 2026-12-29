@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Ammo.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00815800-0x008165b3 in the exe.
-// Not here: Update (0x008163f0), because of how the state of the movement (AIMovement::m_state) is read.
 #include "Bot_Ammo.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -222,6 +221,43 @@ void Bot_Ammo::StartMove()
         const Matrix4x3& from = owner->GetTransform();
         owner->GetMovement()->Start(from.position, place, 10, owner->GetPathFlags(), obstacles, 1.5f, 0, area, 0);
     }
+}
+
+// Goes on to the rounds it has chosen, or to nearer ones for the same weapon.
+// FUNCTION: 008163f0 ?Update@Bot_Ammo@sr@@UAE_NXZ
+bool Bot_Ammo::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    srAIEntity* entity = owner->GetSrEntity();
+    if (owner->GetMovement()->GetState() == 0)
+        StartMove();
+    else if (m_itemIndex != -1)
+    {
+        Projectile* item = m_item.Get();
+        if (item == 0)
+            return true;
+        if (!item->CanBePickedUp())
+            return true;
+    }
+    else
+    {
+        Weapon* weapon = m_weapon.Get();
+        Weapon* nearest = entity->FindRoundsFor(m_hand);
+        if (weapon && nearest == weapon)
+        {
+            if (owner->GetMovement()->GetState() == 0)
+                StartMove();
+        }
+        else
+        {
+            m_weapon = nearest;
+            StartMove();
+        }
+    }
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    return true;
 }
 
 // No way to the ammunition: notes the time and puts the item on the list of those the bot cannot reach.

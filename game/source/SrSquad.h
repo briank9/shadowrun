@@ -1,8 +1,16 @@
-// The groups in which the characters of Shadowrun act. Only what the states of the AI use; the class comes when its file is built.
-// The names are guesses.
+// A squad of Shadowrun bots: chooses a common target, manages guard and defend places, applies squad order weights,
+// and binds newly spawned characters to bot players. The class name srSquad comes from the exe; most method and member names are ours.
 #pragma once
 
+#include "GameMemory.h"
+#include <vector>
 #include "AIMap.h"
+#include "Array.h"
+#include "DisplayString.h"
+#include "HeapAllocator.h"
+#include "ObjectHandle.h"
+#include "ObjectList.h"
+#include "ResourceId.h"
 #include "Squad.h"
 
 namespace sr
@@ -15,6 +23,24 @@ public:
     // The order that the squad follows.
     enum { kOrderHoldPlaces = 4 };
 
+    static void RegisterClass();                                       // 0x0084ba10
+    static void UnregisterClass();                                     // 0x00848190
+    static void* Create(HandlePool pool);                              // 0x0084b220
+
+    srSquad(ClassData* classData);                                     // 0x0084a9e0
+    virtual ~srSquad();                                                // 0x0084aaa0
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00848f10
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00848f80
+    virtual void PrepareStep();                                        // 0x008498a0
+    virtual bool Update();                                             // 0x0084a350
+    virtual void FinishStep();                                         // 0x008481d0
+    virtual void Vf41(int unknown1, int unknown2);                     // 0x008481e0
+    virtual void AddMember(gaia::AI* member);                          // 0x008481c0
+    virtual const TeamId& GetTeam();                                   // 0x00848880
+    virtual void SpawnMember(bool isLeader);                           // 0x0084b330
+    virtual ObjectList<gaia::AreaOfOperation>& GetAreas();             // 0x00848fd0
+
+    // Finds the guard place belonging to a bot or claims a free one.
     bool TakePlace(srAI* character);                                   // 0x008493c0
     // Where the character has to stand and to look; the time is the one of the last change.
     const Vec3& GetPlace(srAI* character, double& time);               // 0x0084b4b0
@@ -23,13 +49,71 @@ public:
     int GetOrder() const { return m_order; }
     // Changes how much a member wants to run a state, by the present orders.
     float ApplyWeight(srAI* character, gaia::State* state, float desire, const Vec3& place);   // 0x00849bb0
+    // Forwards a notice to the active squad states.
     void Tell(srAI* character, gaia::State* state, gaia::AIMap::PositionList& obstacles);   // 0x00849320
+    // Returns the first member of the squad with no active threats.
+    srAI* FindFreeMember();                                            // 0x00849b30
+    // Counts the members of the squad, optionally only living ones.
+    int CountMembers(bool onlyAlive);                                  // 0x00849d50
+    // Finds the living member of the squad nearest to a point.
+    srAI* FindNearestMember(const Vec3& point);                        // 0x00849dd0
+    // Finds the living member of the squad farthest from a point.
+    srAI* FindFarthestMember(const Vec3& point);                       // 0x00849f00
+    // Lets a member call out an order when the squad is in its goal area.
+    bool CallOutOrderAtGoal();                                         // 0x0084a020
+    // Clears all look places, guard places, and defend groups of the squad.
+    void ClearPlaces();                                                // 0x0084ac30
+    // Sets a new order for the squad and resets member threats and places.
+    void SetTask(int order);                                           // 0x0084ad40
+    // Copies all members of the squad into the given vector.
+    void CollectMembers(std::vector<srAI*, HeapAllocator<srAI*> >* out);   // 0x0084b280
 
     static Adept::ReceiverClassData* s_class;                          // 0x01959704
 
 private:
-    unsigned short m_targetId;                                         // +0x368  the character to fight first; the name is a guess
-    char m_unknown36A[0x1e];                                           // +0x36a
-    int  m_order;                                                      // +0x388
+    struct LookPlace
+    {
+        Vec3               m_position;                                 // +0x00
+        bool               m_ready;                                    // +0x0c
+        bool               m_engaged;                                  // +0x0d
+        ObjectHandle<srAI> m_owner;                                    // +0x10
+        double             m_startedTime;                              // +0x18
+        double             m_nextTime;                                 // +0x20
+        int                m_count;                                    // +0x28
+        int                m_pad2C;                                    // +0x2c
+    };
+
+    struct GuardPlace
+    {
+        static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+        Vec3               m_position;                                 // +0x00
+        ObjectHandle<srAI> m_owner;                                    // +0x0c
+    };
+
+    struct DefendGroup
+    {
+        static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+        Vec3             m_position;                                   // +0x00
+        ObjectList<srAI> m_members;                                    // +0x0c
+    };
+
+    typedef std::vector<LookPlace, HeapAllocator<LookPlace> >       LookPlaces;
+    typedef std::vector<GuardPlace*, HeapAllocator<GuardPlace*> >   GuardPlaces;
+    typedef std::vector<DefendGroup*, HeapAllocator<DefendGroup*> > DefendGroups;
+
+    static bool OnMemberCreated(gaia::OrderFormAI* order, Adept::Entity* character, gaia::Squad* squad);   // 0x0084adc0
+
+    unsigned short       m_targetId;                                   // +0x368  the character to fight first; the name is a guess
+    bool                 m_usesBotPlayers;                             // +0x36a
+    ResourceId           m_unknown370;                                 // +0x370
+    Array<int>           m_unknown378;                                 // +0x378
+    Array<DisplayString> m_unknown380;                                 // +0x380
+    int                  m_order;                                      // +0x388
+    LookPlaces           m_lookPlaces;                                 // +0x38c
+    GuardPlaces          m_guardPlaces;                                // +0x39c
+    DefendGroups         m_defendGroups;                               // +0x3ac
+    char                 m_unknown3BC[0x14];                           // +0x3bc
 };
 }

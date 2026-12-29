@@ -8,12 +8,16 @@
 #include "MovePoint.h"
 #include "TimedChance.h"
 
+namespace sr { class srSquad; }
+
 namespace gaia
 {
 class OrderFormAI;
 
 class Squad : public AI
 {
+    friend class sr::srSquad;
+
 public:
     typedef std::vector<int> Indices;
 
@@ -100,6 +104,9 @@ public:
     bool UsesFirstGoals() const { return m_usesFirstGoals; }
     // INLINE: 005bda10 ?GetAreaVersion@Squad@gaia@@QBEHXZ
     int GetAreaVersion() const { return m_areaVersion; }
+    // Lets the members know that the area has changed.
+    // INLINE: 00844f50 ?BumpAreaVersion@Squad@gaia@@QAEXXZ
+    void BumpAreaVersion() { m_areaVersion++; }
     // The points of the route that members patrol.
     // INLINE: 00802f90 ?GetRoutePoint@Squad@gaia@@QBEPAVMovePoint@2@H@Z
     MovePoint* GetRoutePoint(int index) const { return m_route[index]; }

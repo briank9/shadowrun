@@ -25,8 +25,8 @@
 #include "SrPlayer.h"
 
 // When both are set the picture is a tenth lower.
-extern bool g_unknown193DA70;                                          // 0x0193da70
-extern bool g_unknown193DA71;                                          // 0x0193da71
+extern bool g_isFullScreen;                                            // 0x0193da70
+extern bool g_isSqueezed;                                              // 0x0193da71
 extern const float g_255;                                              // 0x00f1b184
 
 // Hands the marks of the last hits on to the shaders; false when there are none. The name is ours.
@@ -69,7 +69,7 @@ Vec2 HudRenderer::GetPointSize() const
     Vec2 size;
     size.x = g_hudScale.x * 2.0f / m_width;
     size.y = 2.0f / m_height;
-    if (g_unknown193DA70 && g_unknown193DA71)
+    if (g_isFullScreen && g_isSqueezed)
         size.y *= 0.9f;
     return size;
 }
@@ -434,11 +434,11 @@ HudDrawItem::HudDrawItem() { Reset(); }
 // FUNCTION: 006f9bd0 ?UpdateScreenSize@HudRenderer@sr@@QAEXH@Z
 void HudRenderer::UpdateScreenSize(int unused)
 {
-    const Elemental::RenderTargetManager::Screen* screen = g_renderTargetManager->GetScreen(0);
-    if (screen->backBufferHeight > 0 && screen->backBufferWidth > 0)
+    const Elemental::RenderTarget* screen = g_renderTargetManager->GetScreen();
+    if (screen->m_viewport.m_height > 0 && screen->m_viewport.m_width > 0)
     {
-        m_height = float(screen->backBufferHeight);
-        m_width = float(screen->backBufferWidth);
+        m_height = float(screen->m_viewport.m_height);
+        m_width = float(screen->m_viewport.m_width);
     }
     else
     {

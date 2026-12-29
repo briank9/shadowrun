@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Hologram.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00800c20-0x00801324 in the exe.
-// Not here: Update (0x008011f0), because of how the state of the movement (AIMovement::m_state) is read.
 #include "State_Hologram.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -129,6 +128,24 @@ void State_Hologram::StartMove()
     FloatRange times = m_moveTimes;
     m_moveTime = times.GetRandom();
     m_elapsedTime = 0.0f;
+}
+
+// Walks slowly, and to a new place when the time is over.
+// FUNCTION: 008011f0 ?Update@State_Hologram@sr@@UAE_NXZ
+bool State_Hologram::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (m_mode == kWalking)
+    {
+        owner->UpdateMovementAndTurn(0.7f, false);
+        m_elapsedTime += owner->GetStepTime();
+        if (m_elapsedTime > m_moveTime && owner->GetMovement()->GetState() == 0)
+            StartMove();
+    }
+    return true;
 }
 
 // Starts to stand calm, or to walk around the present place.

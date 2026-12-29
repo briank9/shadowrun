@@ -27,6 +27,9 @@ public:
     static void UnregisterClass();
 
     GameState GetState() const { return m_state; }
+    int GetRound() const { return m_round; }
+    // INLINE: 0074be90 ?IsEndOver@GameTypeRounds@Adept@@QBE_NXZ
+    bool IsEndOver() const { return m_isEndOver; }
 
     GameTypeRounds(ClassData* classData);
     virtual ~GameTypeRounds();

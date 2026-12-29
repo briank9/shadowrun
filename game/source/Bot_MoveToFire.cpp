@@ -1,11 +1,11 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_MoveToFire.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0080d290-0x0080e174 in the exe.
-// Not here: Update (0x0080dd80), because of how the state of the movement (AIMovement::m_state) is read.
 #include "Bot_MoveToFire.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
-#include "AngleVector.h"
+#include "AnglesBetweenCode.h"
+#include "FloatRangeCode.h"
 #include "SrAI.h"
 #include "SrAIStimulus.h"
 #include "WeaponModel.h"
@@ -14,6 +14,7 @@ bool Angle_AreWithinTolerance(const float* a, const float* b, float tolerance); 
 
 namespace sr
 {
+static inline const Matrix4x3& GetPlace(srAI* owner) { return owner->GetTransform(); }
 Adept::ReceiverClassData* Bot_MoveToFire::s_class;
 
 static const unsigned short s_versions[] = { 0, 0 };                   // 0x00f4fc30
@@ -183,6 +184,55 @@ void Bot_MoveToFire::StartMove()
         owner->GetMovement()->Start(from, to, 6, owner->GetPathFlags(), obstacles, distance, 1, 0, 0);
     else
         owner->GetMovement()->Start(from, to, 1, owner->GetPathFlags(), obstacles, distance, 1, 0, 0);
+}
+
+// Looks for a new place when the distance or the view is no longer good, or when it could not aim at the target for a while.
+// FUNCTION: 0080dd80 ?Update@Bot_MoveToFire@sr@@UAE_NXZ
+bool Bot_MoveToFire::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    srAIEntity* entity = owner->GetSrEntity();
+    srThreat* target = (srThreat*)owner->GetTarget(true);
+    if (!target || !entity->m_weapon)
+        return true;
+    AnglesBetween offset(target->GetOwnerPlace().position, target->LookUpPlace().position);
+    if (!owner->GetMovement()->GetState())
+    {
+        bool isDangerous = false;
+        if (!target->SeesOwner() || !owner->HasRoundsInMagazine()
+            || !entity->m_weapon->GetBotRange().Contains(offset.roll)
+            || (offset.roll < 0.5f && !target->GetUnknown446()) || (offset.roll > 5.0f && target->GetUnknown446())
+            || !owner->Vf9D() || target->GetUnknown4DC()
+            || owner->GetStimulus()->FindDangerZone(GetPlace(owner).position, 6, &isDangerous) || isDangerous)
+            StartMove();
+    }
+    if (!owner->GetStimulus()->WasHurtWithin(2.0f)
+        && (!Angle_AreWithinTolerance(&(const float&)target->GetUnknown3B0().GetYaw(), &(const float&)0.0f, m_aimLimits.y * m_aimLimits.z / offset.roll)
+            || !Angle_AreWithinTolerance(&(const float&)target->GetUnknown3B0().GetPitch(), &(const float&)0.0f, m_aimLimits.x * m_aimLimits.z / offset.roll)))
+    {
+        m_time = 0.0f;
+        if (owner->GetMovement()->IsPathReady())
+            m_time = -1.0f;
+    }
+    else
+    {
+        m_time += owner->GetStepTime();
+        Adept::Application* application = g_application;
+        if (m_time >= application->GetFactor(14, owner->GetTeam()) * m_maxTime && !owner->GetMovement()->GetState())
+            StartMove();
+    }
+    if (m_isOnWay && owner->GetMovement()->IsPathReady() && entity->m_weapon->GetBotRange().Contains(offset.roll)
+        && !owner->GetStimulus()->WasHurtWithin(2.0f) && owner->Vf9D() && offset.roll > 0.5f && target->SeesOwner())
+    {
+        owner->GetMovement()->Reset();
+        m_isOnWay = false;
+    }
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    return true;
 }
 
 // Enters the state, notes whether the character has a path already, and looks for a place to shoot from.

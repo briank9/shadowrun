@@ -5,6 +5,7 @@
 #include "AIMapNode.h"
 #include "AIMapSettings.h"
 #include "AIRoom.h"
+#include "ColoredPoint.h"
 #include "GaiaArray.h"
 #include "Node.h"
 #include "SharedWString.h"
@@ -60,6 +61,20 @@ public:
         void SetBit14(int cell);                                       // 0x005d8d00
         int Get(int cell) const { return m_values[cell] & 0xfff; }
         unsigned short GetShort(int cell) const { return m_values[cell] & 0xfff; }
+        struct Bits
+        {
+            bool HasBit14() const { return m_isBit14; }
+            bool HasBit15() const { return m_isBit15; }
+            bool IsBit14Free() const { return !HasBit14(); }
+            bool IsBit15Free() const { return !HasBit15(); }
+
+            unsigned short m_code    : 12;
+            unsigned short m_unused  : 2;
+            unsigned short m_isBit14 : 1;
+            unsigned short m_isBit15 : 1;
+        };
+        bool IsBit14Free(int cell) const { return ((const Bits&)m_values[cell]).IsBit14Free(); }
+        bool IsBit15Free(int cell) const { return ((const Bits&)m_values[cell]).IsBit15Free(); }
         void Clear(int cell)
         {
             Set(cell, 0xfff);
@@ -115,6 +130,29 @@ public:
             m_unknown04 &= mask;
             m_unknown06 &= mask;
         }
+        Block& operator=(const Block& other);                          // 0x005fcf40
+        bool operator!=(const Block& other) const;                     // 0x005fcff0
+        bool IsFullyUsable() const { return m_unknown00 == 0xffff; }
+        bool IsUnusable() const { return m_unknown00 == 0; }
+        bool HasNoMarks() const { return m_marks == 0; }
+        bool HasAllUnknown04() const { return m_unknown04 == 0xffff; }
+        bool HasNoUnknown04() const { return m_unknown04 == 0; }
+        // Whether a cell has the zone code, or, as far as the flags allow it, is open to all.
+        bool HasCode(int code, const PathFlags& flags) const;          // 0x005fd1c0
+        // The cell of the zone with the most cells of the zone around it, or -1.
+        int  FindInnerCell(int code);                                  // 0x005fd5c0
+        // Looks for the ground under each cell.
+        void Build(const AIMap::Cell* cell);                           // 0x005ff970
+        bool IsChanged(const AIMap::Cell* cell);                       // 0x005fcb00  always false
+        // The two ways to find out where one can go from a place: on foot, and by flying.
+        void UpdateZones(const AIMap::Cell* cell, const AIMap::Cell& from, int* result, Block* blocks);   // 0x00600080
+        void UpdateFlights(const AIMap::Cell* cell, const AIMap::Cell& from, Block* blocks);   // 0x006005d0
+        void Draw(const AIMap::Cell& cell, ColoredPoints* lines);      // 0x006009d0
+        void DrawBlocked(const AIMap::Cell& cell, ColoredPoints* lines);   // 0x006010c0
+        void Load(IO::Stream* stream);                                 // 0x005fcb50
+        void Save(IO::Stream* stream);                                 // 0x005fcb10
+        bool Read(TextLines* text, int* line);                         // 0x005fd9d0
+        void Write(TextLines* text, int* line);                        // 0x005fd970
         bool CanStepTo(int cell, float height, Block* other, int otherCell, float otherHeight, float stepHeight, float unknown1,
                        float cellWidth);                               // 0x005fd860
 
@@ -136,12 +174,19 @@ public:
     void SetFirstUser() { m_numUsers = 1; }
     void Release() { --m_numUsers; }
     int FindBlock(int code, const PathFlags& flags) const;             // 0x005e7760
-    bool IsAnyBlockChanged(const AIMap::Cell& cell) const;             // 0x005e8290
-    void UpdateBlocks(const AIMap::Cell& cell, const AIMap::Cell& from, int* result, int unknown);   // 0x005e8330
+    // The block with a cell of the zone where most cells around it belong to the zone too, or -1.
+    int FindInnerBlock(int code, int* cell);                           // 0x005e7d30
+    bool IsUnused() const;                                             // 0x005e7f00  the name is a guess
+    // These get the first cell of the area.
+    void Build(const AIMap::Cell& cell);                               // 0x005e81f0
+    bool IsAnyBlockChanged(const AIMap::Cell& cell);                   // 0x005e8290
+    void UpdateBlocks(const AIMap::Cell& cell, const AIMap::Cell& from, int* result, bool isFlying);   // 0x005e8330
+    void Draw(const AIMap::Cell& cell, ColoredPoints* lines);          // 0x005e83f0
+    void DrawBlocked(const AIMap::Cell& cell, ColoredPoints* lines);   // 0x005e8050
 
     int  Load(IO::Stream* stream);                                     // 0x005e7f60
     void Save(IO::Stream* stream);                                     // 0x005e7f20
-    void Read(TextLines* text, int* line);                             // 0x005e7ff0
+    bool Read(TextLines* text, int* line);                             // 0x005e7ff0
     void Write(TextLines* text, int* line);                            // 0x005e7fa0
 
     Block m_blocks[16];                                                // +0x000
@@ -157,6 +202,15 @@ public:
         // INLINE: 005943b0 ??0Number@AICoverRating@gaia@@QAE@XZ
         Number() : m_value(0) {}
 
+        void Clear() { m_value = 0; }
+        bool operator!=(const Number& other) const { return m_value != other.m_value; }
+        int  GetValue() const { return m_value; }
+        // How good the cover is in one direction, 0 to 3. The other two values are written when they are asked for.
+        int  Get(int direction, int* isBlocked, int* isLow) const;     // 0x00608d60
+        void Set(int direction, int value, int isBlocked, int isLow);  // 0x00608e10
+        void Load(IO::Stream* stream);                                 // 0x00608e90
+        void Save(IO::Stream* stream);                                 // 0x00608e70
+
         int m_value;                                                   // +0x00
     };
     // A place is less than 45 degrees above or below, 1, or not. The name is a guess.
@@ -169,7 +223,16 @@ public:
     };
     struct Entry
     {
-        int Get(int direction, int side, int unknown1, int unknown2);   // 0x006083a0  the values of the two classes
+        int  Get(int direction, int side, int* isBlocked, int* isLow) const;   // 0x006083a0  the values of the two classes
+        Entry& operator=(const Entry& other);                          // 0x00608420
+        bool operator!=(const Entry& other) const;                     // 0x00608470
+        // Looks around from the best cell of the block of a cell.
+        void Compute(const AIMap::Cell* cell);                         // 0x006084b0
+        void Draw(const AIMap::Cell* cell, ColoredPoints* lines);      // 0x00608700
+        void Load(IO::Stream* stream);                                 // 0x006083f0
+        void Save(IO::Stream* stream);                                 // 0x006083c0
+        bool Read(TextLines* text, int* line);                         // 0x006086a0
+        void Write(TextLines* text, int* line);                        // 0x00608660
 
         Number m_values[3];                                            // +0x00
     };
@@ -182,11 +245,16 @@ public:
     bool IsUsed() const { return m_numUsers > 0; }
     void AddUser() { ++m_numUsers; }
     void SetFirstUser() { m_numUsers = 1; }
+    const Entry& GetEntry(int block) const { return m_entries[block]; }
+    // The best cover of all blocks.
+    int  Get(int direction, int side, int* isBlocked, int* isLow) const;   // 0x005e8660
+    // Gets the first cell of the area.
     void Compute(const AIMap::Cell& cell);                             // 0x005e87a0
+    void Draw(const AIMap::Cell& cell, ColoredPoints* lines);          // 0x005e8aa0
 
     int  Load(IO::Stream* stream);                                     // 0x005e8950
     void Save(IO::Stream* stream);                                     // 0x005e88f0
-    void Read(TextLines* text, int* line);                             // 0x005e8a10
+    bool Read(TextLines* text, int* line);                             // 0x005e8a10
     void Write(TextLines* text, int* line);                            // 0x005e89b0
 
     Entry m_unknown00;                                                 // +0x00
@@ -228,6 +296,7 @@ public:
 
     // Return the number of the entry.
     int  AddArea(const AIMapArea& area);
+    AIMapArea& GetArea(int i) { return m_areas[i]; }
     int  AddCoverRating(const AICoverRating& rating);
     void ReleaseArea(int i);
 
@@ -308,7 +377,7 @@ public:
     void GetNeighbour(const AIMap::Cell* cell, AIMap::Cell* neighbour, int direction, int layer);
     bool CanStep(const AIMap::Cell* cell, AIMap::Cell* neighbour, int direction, int layer);
     bool IsAtEdge(const AIMap::Cell* cell, int direction);
-    bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);
+    bool HasCover(const AIMap::Cell* cell, const Vec3& from, int* isLow);
     bool CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags);
     bool CheckCellAt(const Vec3& place, int size, int marks, const PathFlags& flags);
     unsigned char IsCellUsable(const AIMap::Cell* cell);
@@ -348,7 +417,7 @@ private:
     void SaveGrids(IO::Stream* stream, int count, int size);
     AIMapGrid* FindGrid(const AIMap::Cell* cell) { return &m_grids[cell->m_grid][cell->m_index]; }
 
-    SharedWString             m_name;                                  // +0x0c
+    SharedWString             m_error;                                 // +0x0c  the last complaint about the map while it was made
     hkSimpleShapePhantom*     m_testPhantom;                           // +0x10
     bool                      m_hasGrid[2];                            // +0x14
     bool                      m_unknown16;                             // +0x16

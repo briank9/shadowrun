@@ -11,6 +11,6 @@ class srPlayer;
 class srEncounter : public Node
 {
 public:
-    void ForwardNotice(bool unknown1, int unknown2, int unknown3, bool unknown4);   // 0x00843840
+    void ForwardNotice(int unknown1, int unknown2, int unknown3, bool unknown4);   // 0x00843840
 };
 }

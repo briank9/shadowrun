@@ -21,7 +21,7 @@ void AIPathFollower::Cancel() { m_path->Cancel(); }
 AIPathFollower::AIPathFollower()
 {
     m_index = 0;
-    m_path = new gaia::AIMap::PathFinder();
+    m_path = new (g_gaiaHeap) gaia::AIMap::PathFinder;
     m_from = gaia::GetNowhere();
     m_to = gaia::GetNowhere();
     m_point = gaia::GetNowhere();

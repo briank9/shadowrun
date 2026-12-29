@@ -19,6 +19,9 @@ The original source is not known, so "shared" means that the exe shows it. It is
 | `HudRenderer::m_currentItems` | `HudRenderer.h` | the game collects, the drawing thread swaps |
 | `g_numObjectSteps` 0x0126b688 | `ApplicationFrame.h`, `Application.cpp`, `SrApplication.cpp`, `GaiaWorld.cpp` | other threads count it down while the game waits for it |
 | `srApplication::m_areGraphicsReleased` | `SrApplication.h` | the thread of the loading window and the one of the game |
+| `srApplication::m_loadStage` (+0x238) | `SrApplication.h` | the thread that loads a level counts it up while the loading screen looks at it |
+| `g_numRequests` 0x012764a8 | `LoadingState.cpp` | the files still to be read; the reading thread counts them down while the loading screen waits |
+| `gaia::PathManager::m_isBusy` (+0x61) | `PlayingState.cpp` | the thread that looks for paths; the game waits until it is done |
 | `LiveRequest::m_result` | `LiveApi.h` | LIVE writes it in the background while the game asks for it |
 | `s_source` in the log macros | `GameLog.h`, `NetLog.h` | the first thread that reaches a log line sets it |
 | `s_position`, `s_randoms` 0x01100ce4, 0x019421d0 | `EffectRandom.cpp` | several threads take random numbers without a lock |

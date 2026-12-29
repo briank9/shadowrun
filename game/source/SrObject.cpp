@@ -1,7 +1,9 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrObject.cpp - the name is ours, the exe does not give the original one away.
 // The base class of the objects of Shadowrun: health and death, the animation of its joints, effects and sounds, and who has made
-// it. The functions are at 0x008da110-0x008e8100 in the exe.
+// it. The functions are at 0x008da110-0x008e8100 in the exe. The copies of its containers are in SrObjectLists.cpp.
+// Left out: 0x008debe0 (LogDeath), 0x008e00d0 (Vf59), 0x008e4880 (InitParts), 0x008e53c0 (AddDamage), 0x008e5f90 (Load), 0x008e7400
+// (CreditDamage), 0x008e7790 (TakeHit). 0x008daeb0 stores a matrix in an object whose class nobody knows.
 #include "SrObject.h"
 #include "AdeptEntityManager.h"
 #include "AdeptEventSite.h"
@@ -10,6 +12,7 @@
 #include "AdeptSoundManager.h"
 #include "AnglesOfQuaternion.h"
 #include "AICoreObject.h"
+#include "AttachedListCode.h"
 #include "ElementalSnapshot.h"
 #include "ErrorList.h"
 #include "GameClock.h"
@@ -29,8 +32,13 @@
 #include "SkeletonGlue.h"
 #include "Rig.h"
 #include "SrAbilities.h"
+#include "SrBiped.h"
 #include "Team.h"
 #include "World.h"
+
+// The destructor of EffectReference uses it, and cl puts it into the destructor of Object.
+template <>
+inline PixelStorm::Event* ObjectHandle<PixelStorm::Event>::Get() const { return LookUp(); }
 
 namespace sr
 {
@@ -38,7 +46,7 @@ Adept::EntityClassData* Object::s_class;
 static const unsigned short s_versions[] = { 0 };                      // 0x00f5d82c
 
 // For testing: how Object::ToggleMarkedPart marks. What the last two are for is not known.
-static bool g_marksAllParts;                                           // 0x01959f3c
+bool g_marksAllParts;                                                  // 0x01959f3c
 static bool g_unknown1959F3D;                                          // 0x01959f3d
 static bool g_unknown1959F3E;                                          // 0x01959f3e
 
@@ -376,6 +384,43 @@ int Object::FindBone(int name)
     return bone;
 }
 
+// Tries up to three joints by chance, never the first one. One counts that is half a meter above the middle of the object or higher,
+// or less than three meters away from it. Returns whether there is one, with its number and its place.
+// FUNCTION: 008dc3e0 ?PickRandomJoint@Object@sr@@QAE_NPAPAVJointElement@Adept@@PAHPAUVec3@@@Z
+bool Object::PickRandomJoint(Adept::JointElement** joint, int* index, Vec3* position)
+{
+    int count = m_joints.GetSize();
+    Vec3 middle = m_element.LookUp()->GetWorldPlace().position;
+    Adept::JointElement* found = 0;
+    int foundIndex = 0;
+    Vec3 foundPlace;
+    for (int tries = 3; tries > 0; --tries)
+    {
+        int i = RandomNumber() % (count - 1) + 1;
+        if (i >= 0)
+        {
+            Adept::JointElement* candidate = m_joints[i];
+            if (candidate)
+            {
+                Vec3 place = candidate->GetWorldPlace().position;
+                if (place.y >= middle.y + 0.5 || Vec3(middle.x - place.x, middle.y - place.y, middle.z - place.z).Length() < 3.0f)
+                {
+                    found = candidate;
+                    foundIndex = i;
+                    foundPlace = place;
+                    break;
+                }
+            }
+        }
+    }
+    if (foundIndex == 0)
+        return false;
+    *joint = found;
+    *index = foundIndex;
+    *position = foundPlace;
+    return true;
+}
+
 // FUNCTION: 008dc580 ?GetHealth@Object@sr@@QAEMXZ
 float Object::GetHealth() { return m_health.Get(); }
 
@@ -555,6 +600,24 @@ void Object::Kill()
     const ObjectModel* model = GetModel();
     if (!model->m_unknown8D || !(GetHealth() <= model->m_unknownA4))
         Die(0);
+}
+
+// A spell has made the object: its owner is who cast the spell.
+// FUNCTION: 008dd0c0 ?SetOwnerFromMagic@Object@sr@@UAEXPAVBiped@2@PAVMagic@2@@Z
+void Object::SetOwnerFromMagic(Biped* owner, Magic* magic)
+{
+    m_owner = owner;
+    m_makerMagic = magic;
+    m_ownerPlayer = owner->GetPlayer();
+}
+
+// The same for an object that a piece of tech has made.
+// FUNCTION: 008dd120 ?SetOwnerFromTech@Object@sr@@UAEXPAVBiped@2@PAVTech@2@@Z
+void Object::SetOwnerFromTech(Biped* owner, Tech* tech)
+{
+    m_owner = owner;
+    m_makerTech = tech;
+    m_ownerPlayer = owner->GetPlayer();
 }
 
 // Forgets who owns the object, and which tech or magic has made it.
@@ -1157,8 +1220,7 @@ void Object::DecayDamageNotes(float deltaTime)
     for (DamageNotes::iterator it = m_damageNotes.begin(); it != m_damageNotes.end();)
     {
         float speed = gameType->Vf31();
-        it->m_amount = it->m_amount - speed * deltaTime;
-        if (it->m_amount <= 0.0f)
+        if (it->Decay(speed, deltaTime))
             m_damageNotes.erase(it++);
         else
             ++it;
@@ -1370,6 +1432,52 @@ void Object::SetLastingEffect(ResourceId effect, ResourceId phenomena, unsigned 
     NotifyMakerDead();
 }
 
+// The message for the AI that an object is gone. It is one for all: nobody keeps it.
+static inline Adept::ReceiverMessage* MakeDeathMessage(unsigned short index)
+{
+    Adept::ReceiverDataMessageOf<unsigned short>* message = (Adept::ReceiverDataMessageOf<unsigned short>*)Adept::g_shortMessage;
+    message->Set(9, 0, 0, index);
+    return message;
+}
+
+// The object has no health left: tells its maker and the AI, shows the effect of its end and says when it is removed.
+// FUNCTION: 008e34c0 ?Die@Object@sr@@UAEXH@Z
+void Object::Die(int unknown)
+{
+    const ObjectModel* model = LookUpModel();
+    if (m_health.Get() > model->m_unknownA4)
+        m_health.Set(model->m_unknownA4);
+    Vf8A();
+    StopLastingEffect();
+    NotifyMakerDead();
+    m_timeOfDeath = g_gameClock->GetExactTime();
+    Adept::SendToListeners(MakeDeathMessage(GetHandleIndex()), Adept::AICoreObject::s_class);
+    bool decides = g_entityManager->m_decidesTeams;
+    if ((decides || !g_entityManager->IsSentObject(this)) && model->m_unknown8E)
+    {
+        if (GetState() == 1)
+            SetState(2, 0);
+        m_isRemovedLater = true;
+        m_timeLeft = model->m_unknownA0;
+    }
+    const ResourceId& effect = model->m_unknownF0;
+    if (!(effect == g_noResource))
+    {
+        const Matrix4x3& place = m_element.Get()->GetWorldPlace();
+        OrderFormsrEvent* order = new OrderFormsrEvent(effect, GetGroundMaterial(), (HandlePool)3, 0, &place, 0, 0, CreateSrEvent);
+        order->SetAttachments((Node*)GetCell(), this, this, 0, 0, 0, 0, true, 0);
+        order->m_team = GetTeam();
+        order->Submit();
+    }
+    m_deadEffect.Stop(false);
+    if (ObjectAnimStateEngine* states = m_animationStates.LookUp())
+        states->ChangeState(3);
+    // ORIGINAL BUG: the loop never goes to the next entry. With something attached to the object the game would hang here.
+    AttachedList::Range attached = m_attached.GetRange();
+    while (attached.m_next != attached.m_end)
+        (*attached.m_next)->End();
+}
+
 // An animation of the object has ended: decides what comes next.
 // FUNCTION: 008e37e0 ?OnAnimationFinished@Object@sr@@UAEXPBVObjectModel@2@@Z
 void Object::OnAnimationFinished(const ObjectModel* model)
@@ -1383,6 +1491,20 @@ void Object::OnAnimationFinished(const ObjectModel* model)
     m_lastTransform.CopyFrom(m_element.Get()->GetWorldPlace());
     if (GetState() == kStatePaused)
         SetState(m_stateBeforePause, 1);
+}
+
+// 0 when there is none with this name.
+// FUNCTION: 008e3870 ?FindAttachedByName@Object@sr@@QAEPAVAimConstraint@@ABVSharedWString@@@Z
+AimConstraint* Object::FindAttachedByName(const SharedWString& name)
+{
+    AttachedList::Range attached = m_attached.GetRange();
+    while (attached.m_next != attached.m_end)
+    {
+        AimConstraint* constraint = *attached.m_next++;
+        if (constraint->GetName() == name)
+            return constraint;
+    }
+    return 0;
 }
 
 // Per-frame update of the life of an object: life time, time until removal, health for the sound and effects when dead.
@@ -1482,6 +1604,78 @@ bool Object::PlayAnimation(const ResourceId& id, const void* line, float startTi
     return false;
 }
 
+// Counts one pose and all below it that have a weight above 0; what is below a pose without weight is left out.
+// FUNCTION: 008df290 ?CountPoses@Object@sr@@QAEHPBVPoseNode@FasaAnim@@@Z
+int Object::CountPoses(const FasaAnim::PoseNode* node)
+{
+    int count = 0;
+    if (node->m_weight > 0.0f)
+    {
+        count = 1;
+        for (int i = 0; i < node->m_children.GetSize(); ++i)
+        {
+            const FasaAnim::PoseNode* child = ((FasaAnim::PoseNode*)node)->m_children[i];
+            count += CountPoses(child);
+        }
+    }
+    return count;
+}
+
+// The same for several poses.
+// FUNCTION: 008e2680 ?CountPoses@Object@sr@@QAEHABU?$SizedArray@PAVPoseNode@FasaAnim@@@FasaAnim@@@Z
+int Object::CountPoses(const FasaAnim::SizedArray<FasaAnim::PoseNode*>& nodes)
+{
+    int count = 0;
+    for (int i = 0; i < nodes.GetSize(); ++i)
+        count += CountPoses(((FasaAnim::SizedArray<FasaAnim::PoseNode*>&)nodes)[i]);
+    return count;
+}
+
+// Moves one of the attached things on and deletes it when it has faded out. Returns the place of the next one.
+static __forceinline AttachedList::iterator UpdateOne(AttachedList& list, AttachedList::iterator i, float deltaTime)
+{
+    AimConstraint* constraint = *i;
+    if (!constraint->Advance(deltaTime))
+    {
+        i = list.erase(i);
+        delete constraint;
+        return i;
+    }
+    return ++i;
+}
+
+// Lets the things that are attached to the object fade in or out, and deletes those that have faded out.
+// FUNCTION: 008e5680 ?UpdateAttached@Object@sr@@QAEXM@Z
+void Object::UpdateAttached(float deltaTime)
+{
+    AttachedList::iterator i = m_attached.begin();
+    while (i != m_attached.end())
+        i = UpdateOne(m_attached, i, deltaTime);
+}
+
+// Deletes what belongs to the object: its poses, effects, areas, parts and attached things. The sound system forgets it.
+// FUNCTION: 008e4320 ??1Object@sr@@UAE@XZ
+Object::~Object()
+{
+    delete m_poses;
+    m_deadEffect.Stop(true);
+    ObjectAnimStateEngine* states = m_animationStates.LookUp();
+    if (states)
+        states->Release();
+    m_phenomena.ReleaseAll();
+    if (m_lastingPhenomena.LookUp())
+        m_lastingPhenomena.Get()->Release();
+    for (int i = 0; i < m_unknown168.GetSize(); ++i)
+        m_unknown168[i]->Release();
+    AttachedList::Range attached = m_attached.GetRange();
+    while (attached.m_next != attached.m_end)
+        delete *attached.m_next++;
+    if (m_hasLastingEffect)
+        StopLastingEffect();
+    if (g_soundManager)
+        g_soundManager->RemoveObject(this);
+}
+
 // FUNCTION: 008e58c0 ??0Object@sr@@QAE@PAVClassData@@@Z
 Object::Object(ClassData* classData) : Havok::Collidable(classData), m_applyCallback(this)
 {
@@ -1578,3 +1772,7 @@ void Object::AddAttached(AimConstraint* constraint) { m_attached.Add(constraint)
 // Of ObfuscatedValue.h; only this file uses them so far.
 // INLINE: 007abc20 ??0?$ObfuscatedTypeOf@M@Generic@@QAE@XZ
 // INLINE: 007d4a60 ?SetKey@?$Obfuscated@M@@QAEXI@Z
+// The functions with which an attached thing is deleted.
+// INLINE: 008dc0c0 ??1AimConstraint@@QAE@XZ
+// INLINE: 008e5f60 ??_GObject@sr@@UAEPAXI@Z
+// INLINE: 008dfa20 ??_GAimConstraint@@QAEPAXI@Z

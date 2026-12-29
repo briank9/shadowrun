@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Fire.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00819e20-0x0081cb77 in the exe.
-// Not here: Update (0x0081aeb0), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x0081aeb0), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "Bot_Fire.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"

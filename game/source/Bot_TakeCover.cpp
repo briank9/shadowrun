@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_TakeCover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0080ed60-0x008106c0 in the exe.
-// Not here: Update (0x008101b0), because of how the state of the movement (AIMovement::m_state) is read.
 #include "Bot_TakeCover.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -430,6 +429,74 @@ void Bot_TakeCover::Retreat()
     }
     else
         MoveToCover();
+}
+
+// Runs to another area when it is hurt, too close to the enemy or hit, otherwise into cover. On the way it skips
+// a part of the path with Teleport or hides behind Smoke, is pushed up when the next point is more than 8 away (only with GetUnknown6C), and looks for
+// another place when its goal is in danger. The names Vf09 and tech 19 are open.
+// FUNCTION: 008101b0 ?Update@Bot_TakeCover@sr@@UAE_NXZ
+bool Bot_TakeCover::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        gaia::Threat* target = owner->GetEnemyTarget();
+        bool mark = false;
+        const Matrix4x3& transform = owner->GetTransform();
+        bool isInDanger = owner->GetStimulus()->FindDangerZone(transform.position, 3, &mark);
+        if (!owner->GetMovement()->GetState())
+        {
+            bool isRetreating = owner->GetSrEntity()->m_isTechBusy
+                || (owner->GetSrEntity()->m_size == 2 && owner->GetHealthShare() < 0.6f)
+                || (target && target->Vf04() && fabsf(((gaia::Threat::Offset&)target->GetUnknown290()).GetYaw()) < 0.5235988f && owner->GetSrEntity()->m_size == 1)
+                || (target && target->GetUnknown440() && owner->GetStimulus()->WasHurtWithin(2.0f));
+            if (isRetreating)
+                Retreat();
+            else if ((target && target->GetUnknown440()) || owner->GetStimulus()->WasHurtWithin(2.0f))
+                MoveToCover();
+            else if (isInDanger)
+                MoveToCover();
+        }
+        else if (owner->GetMovement()->IsPathReady())
+        {
+            if (owner->GetMovement()->GetUnknown6C() && owner->GetMovement()->GetDirectionToNextPoint().roll > 8.0f)
+                {
+                Vec3 up(0.0f, 1.0f, 0.0f);
+                owner->SetPush(up);
+            }
+            if (owner->GetSrEntity()->m_unknown1E7 && !owner->GetMovement()->GetPointFlags().HasUnknown4()
+                && owner->GetPathFlags().HasUnknown4() && owner->CanUseSlot(1) && m_teleportChance.Roll(GetTime(owner), 1.0f)
+                && owner->GetMovement()->SkipToReachablePoint(false))
+                m_teleportChance.SetResult((float)owner->GetOwnTime(), false);
+            else if (owner->GetSrEntity()->m_unknown1E7 && owner->CanUseSlot(4) && m_smokeChance.Roll(GetTime(owner), 1.0f)
+                     && (owner->GetStimulus()->WasHurtWithin(1.0f) || mark) && owner->GetStimulus()->Vf09() != 23)
+            {
+                owner->UseSlot(4);
+                m_smokeChance.SetResult((float)owner->GetOwnTime(), false);
+            }
+            if (!m_hasNewGoal)
+            {
+                bool isGoalMarked;
+                const gaia::AIMap::Cell& goal = owner->GetMovement()->GetStart();
+                if (owner->GetStimulus()->FindDangerZone(goal.m_place, 6, &isGoalMarked))
+                {
+                    MoveToCover();
+                    m_hasNewGoal = true;
+                }
+            }
+        }
+        if (owner->GetSrEntity()->m_isTechBusy && owner->GetStimulus()->Vf09() == 23)
+            owner->SetUnknown348(4);
+        owner->SetCanMove(true);
+        if (owner->GetMovement()->IsPathReady() && owner->GetStimulus()->WasHurtWithin(2.0f)
+            && owner->GetSrEntity()->GetHealthFraction() > 0.5f && owner->GetSrEntity()->HasMagicOrTech(19)
+            && !owner->GetSrEntity()->m_areTechsOn[9] && owner->GetMovement()->GetPathLength() > 10.0f)
+            owner->UseTech(19);
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(speed);
+    }
+    return true;
 }
 
 // Starts taking cover: retreats to another area or goes to the nearest cover, by who is around.

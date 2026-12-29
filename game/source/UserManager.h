@@ -83,6 +83,7 @@ public:
     // Whether the user is allowed to play over LIVE.
     // INLINE: 0062ff30 ?CanPlayOnline@UserManager@Netlib@@QBE_NABULocalUserIndex@2@@Z
     bool CanPlayOnline(const LocalUserIndex& index) const { return m_canPlayOnline[index.GetValue()]; }
+    bool CanPlay(const LocalUserIndex& index) const { return m_canPlay[index.GetValue()]; }
     bool             m_canPlayOnline[kNumUsers];                       // +0x001
     bool             m_canPlay[kNumUsers];                             // +0x005  also true for one who is not at LIVE
     int              m_numSignedIn;                                    // +0x00c

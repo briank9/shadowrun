@@ -2265,8 +2265,8 @@ void srGameType::AwardRound(const TeamId& winner, int winAmount, int lossAmount,
 }
 
 // Tells the encounters of the friends of a player something about him.
-// FUNCTION: 0075c300 ?NotifyEncounters@srGameType@sr@@QAEXPBVsrPlayer@2@_NHH1@Z
-void srGameType::NotifyEncounters(const srPlayer* player, bool unknown1, int unknown2, int unknown3, bool unknown4)
+// FUNCTION: 0075c300 ?NotifyEncounters@srGameType@sr@@QAEXPBVsrPlayer@2@HHH_N@Z
+void srGameType::NotifyEncounters(const srPlayer* player, int unknown1, int unknown2, int unknown3, bool unknown4)
 {
     ObjectList<gaia::Encounter>::Iterator i(m_encounters);
     while (gaia::Encounter* encounter = i.Get())

@@ -175,8 +175,13 @@ public:
         m_hasChanged = true;
     }
 
+    // INLINE: 0074a370 ?UsesVibration@PlayerProfile@sr@@QBE_NXZ
+    bool UsesVibration() const { return m_usesVibration; }
+    // INLINE: 0074a380 ?TogglesCrouch@PlayerProfile@sr@@QBE_NXZ
+    bool TogglesCrouch() const { return m_togglesCrouch; }
     bool GetUnknown0C() const { return m_unknown0C; }
     PCNetwork::MapPreferences GetExcludedMaps() const { return m_excludedMaps; }
+    int GetRace() const { return m_race; }
     PCNetwork::SizePreferences GetMatchSizes() const { return m_matchSizes; }
 
     void SetHasChanged() { m_hasChanged = true; }

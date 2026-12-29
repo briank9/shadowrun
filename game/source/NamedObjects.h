@@ -29,6 +29,8 @@ public:
     void Add(Adept::Receiver* object);                                 // 0x004b7f90
     void Start(NamedObjectIteratorByCall& i);                          // 0x005ca5b0  locks the table
     void Rename(Adept::Receiver* object, const SharedWString& name);   // 0x004b8060
+    // Forgets all objects.
+    void Clear();                                                      // 0x004b7d90
     // The iterator goes to the first one and locks the table.
     void Start(NamedObjectIterator& i);                                // 0x005ca5b0
 

@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Close.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0083e850-0x0083f6b2 in the exe.
-// Not here: Update (0x0083f080), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x0083f080), not tried since the state of the movement (AIMovement::m_state) is volatile.
 // StartMove (0x0083ef60): 93.7%, the target gets its register four stores too early. The version in matched/ needs a volatile field in a local list.
 #include "State_Close.h"
 #include "ErrorList.h"

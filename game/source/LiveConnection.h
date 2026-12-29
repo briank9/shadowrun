@@ -156,6 +156,10 @@ public:
     bool IsConnected() const { return m_state == kConnected; }
 
     const NatType& GetNatType() const { return m_natType; }
+    // INLINE: 0074bea0 ?HasInvitation@LiveConnection@Netlib@@QBE_NXZ
+    bool HasInvitation() const { return m_hasInvitation; }
+    // INLINE: 0074ddf0 ?GetInvitation@LiveConnection@Netlib@@QBE?AUInvitation@2@XZ
+    Invitation GetInvitation() const { return m_invitation; }
 
     void AcceptInvitation(unsigned long user);                         // 0x00638dc0
     void SetInvitation(const Invitation& invitation);

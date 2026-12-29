@@ -195,6 +195,9 @@ public:
     static NodeClassData* s_class;                                     // 0x01959dec
 
 private:
+    // LoadLevel makes one for each level.
+    friend class srApplication;
+
     static void* Create(HandlePool pool);                              // 0x008a7a70
     int          TakeVoiceByValue(ResourceId voice) { return TakeVoice(voice); }
     void         TriggerLine(int event, Adept::Entity* speakerEntity, Adept::Entity* targetEntity, srPlayer* speakerPlayer,

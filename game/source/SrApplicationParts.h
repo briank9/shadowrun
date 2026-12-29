@@ -2,8 +2,11 @@
 // The class name FlyGhost is that of the exe, all other names are ours.
 #pragma once
 
+#include "FlyGhost.h"
 #include "BackgroundTasks.h"
 #include "ElementalRenderTargets.h"
+#include "MoviePlayer.h"
+#include "SrRenderTargets.h"
 #include "ElementalSnapshot.h"
 #include "HUDSnapshot.h"
 #include "HudRenderer.h"
@@ -41,6 +44,8 @@ void SetMenuArea(int x, int y, int width, int height);                 // 0x0041
 // Frees what other threads have handed over for it.
 struct DeletedGraphics
 {
+    void SetNew() { m_hasNew = true; }
+
     char m_unknown00[0x28];                                            // +0x00
     bool m_hasNew;                                                     // +0x28
 };
@@ -53,41 +58,6 @@ void SetGameTypeLoaded();                                              // 0x0071
 // Whether no file is being asked for at the moment.
 bool IsLoadingDone();                                                  // 0x00474e10
 
-// Shows the movies that fill the whole screen.
-class MoviePlayer
-{
-public:
-    void Close();                                                      // 0x007318b0
-    unsigned GetPicture();                                             // 0x00731870  the number of the one that is shown
-    void ReleaseGraphics();                                            // 0x00732220  before the graphics card is reset
-    bool RestoreGraphics();                                            // 0x00732290
-    bool ShowNextPicture();                                            // 0x00732300  false when the movie is over
-};
-extern MoviePlayer* g_moviePlayer;                                     // 0x01943528
-
 namespace sr
 {
-// The pictures of this game that can be drawn into.
-class srRenderTargetManager : public Elemental::RenderTargetManager
-{
-public:
-    void CreateTargets(int unknown, int width, int height, bool isFullScreen); // 0x00732e60
-};
-
-// A camera that flies on its own, for the programmers.
-class FlyGhost : public CameraController
-{
-public:
-    static void* operator new(unsigned int size) { return ::operator new(size); }
-    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
-
-    FlyGhost(bool unknown);                                            // 0x007c0b60
-    void Follow(Adept::Entity* entity);                                // 0x007c27e0
-
-    bool m_isOn;                                                       // +0x04
-    char m_unknown05[0x84];                                            // +0x05
-    bool m_unknown89;                                                  // +0x89
-    bool m_unknown8A;                                                  // +0x8a
-    char m_unknown8B[0x325];                                           // +0x8b
-};
 }

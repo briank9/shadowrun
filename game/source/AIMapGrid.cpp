@@ -331,7 +331,7 @@ bool AIMapGrid::HasEnoughNeighbours(const AIMap::Cell& cell)
     AIMap::Cell neighbour;
     int numSpecial = cell.m_grid == 1;
     int numOpen = 0;
-    if (CheckPart(cell.m_area, cell.m_block, cell.m_cell, kAnyZone, g_walkFlags))
+    if (CheckPart(cell.m_area, cell.m_block, cell.m_cell, kAnyZone, g_pathFlags))
     {
         if (GetMapData()->GetCodeInRoom(cell) >= kLedgeCode)
             return false;
@@ -344,7 +344,7 @@ bool AIMapGrid::HasEnoughNeighbours(const AIMap::Cell& cell)
             {
                 if (GetMapData()->GetCodeInRoom(neighbour) == kUnknownFF1)
                     ++numSpecial;
-                else if (CheckCell(&neighbour, kAnyZone, g_walkFlags))
+                else if (CheckCell(&neighbour, kAnyZone, g_pathFlags))
                     ++numOpen;
             }
         }
@@ -461,7 +461,7 @@ bool AIMapGrid::CheckNodeCell(AIMapNode* node, int code, AIMap::Cell* cell)
     UnpackCell(node->m_cell, cell);
     if (node->m_isOff)
         return false;
-    return CheckCell(cell, code, g_walkFlags);
+    return CheckCell(cell, code, g_pathFlags);
 }
 static __forceinline void SaveNumbers(const GaiaArray<short>& numbers, IO::Stream* stream)
 {
@@ -546,7 +546,7 @@ void AIMapGrid::FindCellAt(const Vec3& place, AIMap::Cell* cell, bool centers)
     *cell = g_noCell;
 }
 
-static __forceinline bool CanStandIn(AIMapArea* area, int block, int cell) { return area->m_blocks[block].CheckCell(cell, kAnyZone, g_walkFlags); }
+static __forceinline bool CanStandIn(AIMapArea* area, int block, int cell) { return area->m_blocks[block].CheckCell(cell, kAnyZone, g_pathFlags); }
 static __forceinline bool IsOpenIn(const AIMapArea::Block* block, const AIMap::Cell& cell)
 {
     if (!(block->m_unknown00 & (1 << cell.m_cell)))
@@ -562,7 +562,7 @@ bool AIMapGrid::FindStandingLayer(const AIMap::Cell* cell, AIMap::Cell* found, b
 {
     bool isGood = false;
     *found = *cell;
-    if (!CheckPart(found->m_area, found->m_block, found->m_cell, kAnyZone, g_walkFlags))
+    if (!CheckPart(found->m_area, found->m_block, found->m_cell, kAnyZone, g_pathFlags))
     {
         AIMap::Cell below(*found);
         if (always || IsOpenIn(&LookUpBlock(below), below))
@@ -605,7 +605,7 @@ bool AIMapGrid::FindStandingCellNear(const AIMap::Cell* cell, AIMap::Cell* found
     AIMap_Data* data = GetMapData();
     float height = found->m_place.y;
     float step = data->m_settings[GetSizeIndex()].m_body.m_stepHeight;
-    if (!CheckPart(found->m_area, found->m_block, found->m_cell, kAnyZone, g_walkFlags))
+    if (!CheckPart(found->m_area, found->m_block, found->m_cell, kAnyZone, g_pathFlags))
     {
         AIMap::Cell next;
         int i;
@@ -690,11 +690,11 @@ bool AIMapGrid::FindOpenCellNear(const AIMap::Cell* cell, AIMap::Cell* found)
 // FUNCTION: 005dc370 ?FindNextCell@AIMapGrid@gaia@@QAE_NPBUCell@AIMap@2@PAU342@H@Z
 bool AIMapGrid::FindNextCell(const AIMap::Cell* cell, AIMap::Cell* next, int direction)
 {
-    if (GetNeighbour(cell, next, direction, kSameLayer) && CheckPart(next->m_area, next->m_block, next->m_cell, kAnyZone, g_walkFlags))
+    if (GetNeighbour(cell, next, direction, kSameLayer) && CheckPart(next->m_area, next->m_block, next->m_cell, kAnyZone, g_pathFlags))
         return true;
-    if (GetNeighbour(cell, next, direction, kLayerAbove) && CheckCell(next, kAnyZone, g_walkFlags))
+    if (GetNeighbour(cell, next, direction, kLayerAbove) && CheckCell(next, kAnyZone, g_pathFlags))
         return true;
-    if (GetNeighbour(cell, next, direction, kLayerBelow) && CheckCell(next, kAnyZone, g_walkFlags))
+    if (GetNeighbour(cell, next, direction, kLayerBelow) && CheckCell(next, kAnyZone, g_pathFlags))
         return true;
     return false;
 }
@@ -788,8 +788,8 @@ void AIMapGrid::UpdateAreas()
 }
 
 // Does something to all areas that begins at a place. False when one cannot stand there.
-// FUNCTION: 005dca00 ?ChangeAreas@AIMapGrid@gaia@@QAE_NPBUVec3@@H@Z
-bool AIMapGrid::ChangeAreas(const Vec3* start, int unknown)
+// FUNCTION: 005dca00 ?ChangeAreas@AIMapGrid@gaia@@QAE_NPBUVec3@@_N@Z
+bool AIMapGrid::ChangeAreas(const Vec3* start, bool isFlying)
 {
     int i = -1;
     AIMap::Cell from;
@@ -814,7 +814,7 @@ bool AIMapGrid::ChangeAreas(const Vec3* start, int unknown)
                 if (m_areas[i] != -1)
                 {
                     AIMapArea area(LookUpArea(i));
-                    area.UpdateBlocks(cell, from, &result, unknown);
+                    area.UpdateBlocks(cell, from, &result, isFlying);
                     GetMapData()->ReleaseArea(m_areas[i]);
                     StoreArea(GetMapData(), m_areas[i], area);
                 }
@@ -840,7 +840,7 @@ bool AIMapGrid::RateCover()
             for (int x = 0; x < m_numX; ++x)
             {
                 int number = m_areas[++i];
-                if (number != -1 && GetMapData()->m_areas[number].FindBlock(kAnyZone, g_walkFlags) != -1)
+                if (number != -1 && GetMapData()->m_areas[number].FindBlock(kAnyZone, g_pathFlags) != -1)
                 {
                     AICoverRating rating;
                     Vec3 max, min;
@@ -1237,7 +1237,7 @@ void AIMapGrid::FindNearestNodes(const AIMap::Cell* cell, std::vector<int>& node
         UnpackCell(m_nodes[i].m_cell, &nodeCell);
         if (m_nodes[i].m_isOff)
             continue;
-        if (CheckPart(nodeCell.m_area, nodeCell.m_block, nodeCell.m_cell, kAnyZone, g_walkFlags) != true)
+        if (CheckPart(nodeCell.m_area, nodeCell.m_block, nodeCell.m_cell, kAnyZone, g_pathFlags) != true)
             continue;
         float distance = GetDifference(nodeCell.m_place, cell->m_place).Length() + fabsf(nodeCell.m_place.y - cell->m_place.y) * 0.5f;
         if (distance < m_cellSize)
@@ -1714,6 +1714,8 @@ int AIMapGrid::FindReachableNode(const AIMap::Cell& cell, int code, const AIMap:
     return result;
 }
 
+
+// Left out: 005e5ca0 AIMapGrid::MakeNodes (all but the end of one local variable matches).
 }
 
 // Copies of templates that the linker put between the functions of this file.

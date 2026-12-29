@@ -67,6 +67,9 @@ public:
     void DeletePoolObjects(int pool);                                  // 0x0071e7a0
     void DeleteTrackedObjects();                                       // 0x007234d0
 
+    // The character that the player controls, 0 when there is none.
+    Biped* FindCharacter(const Adept::PlayerIdentifier& player);       // 0x0071e720
+
     // Whether this machine is the server.
     bool DecidesTeams() const { return m_decidesTeams; }
 

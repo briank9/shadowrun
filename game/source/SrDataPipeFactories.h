@@ -22,4 +22,8 @@ public:
 
 extern SrGameDataPipeFactory g_gameDataPipes;                          // 0x01101d18
 extern SrPartyDataPipeFactory g_partyDataPipes;                        // 0x01101d1c
+
+// INLINE: 0074ba40 ?GetGameDataPipes@sr@@YAPAVSrGameDataPipeFactory@1@XZ
+// INSTANTIATE: sr::SrGameDataPipeFactory* (*g_useGetGameDataPipes)() = &sr::GetGameDataPipes;
+inline SrGameDataPipeFactory* GetGameDataPipes() { return &g_gameDataPipes; }
 }

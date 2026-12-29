@@ -62,6 +62,14 @@ public:
     bool GetDefaultWaitsForScreen() const { return true; }
     // INLINE: 006f4f40 ?GetDefaultNumSamples@VideoSettings@sr@@QBEHXZ
     int GetDefaultNumSamples() const { return 0; }
+    // INLINE: 0074a170 ?HasDetailedModels@VideoSettings@sr@@QBE_NXZ
+    bool HasDetailedModels() const { return m_hasDetailedModels; }
+    // INLINE: 0074a180 ?HasLargeTextures@VideoSettings@sr@@QBE_NXZ
+    bool HasLargeTextures() const { return m_hasLargeTextures; }
+    // INLINE: 0074a190 ?HasGoodShaders@VideoSettings@sr@@QBE_NXZ
+    bool HasGoodShaders() const { return m_hasGoodShaders; }
+    // INLINE: 0074a1a0 ?HasShadows@VideoSettings@sr@@QBE_NXZ
+    bool HasShadows() const { return m_hasShadows; }
     // INLINE: 0073b5b0 ?SetIsFullScreen@VideoSettings@sr@@QAEX_N@Z
     void SetIsFullScreen(bool value) { m_isFullScreen = value; }
     // INLINE: 0073b5c0 ?SetHasDetailedModels@VideoSettings@sr@@QAEX_N@Z

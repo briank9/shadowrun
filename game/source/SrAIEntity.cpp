@@ -123,6 +123,17 @@ void srAIEntity::ClearLockTarget()
     m_unknown44E = false;
 }
 
+// Whether one of its two weapons is of that kind.
+// FUNCTION: 00952ef0 ?HasWeapon@srAIEntity@sr@@QBE_NUResourceId@@@Z
+bool srAIEntity::HasWeapon(ResourceId weapon) const
+{
+    if (m_weaponIds[0] == weapon)
+        return true;
+    if (m_weaponIds[1] == weapon)
+        return true;
+    return false;
+}
+
 // Lets go of the character here and in the base class.
 // FUNCTION: 00952f30 ?ReleaseCharacter@srAIEntity@sr@@UAEXXZ
 void srAIEntity::ReleaseCharacter()

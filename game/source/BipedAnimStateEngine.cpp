@@ -378,7 +378,7 @@ bool BipedAnimStateEngine::Advance(float deltaTime)
     Update(deltaTime);
     Biped* biped = m_biped.Get();
     if (stateId >= 0 && finished)
-        *(char*)&biped->m_unknown384[6] = 0;
+        biped->m_unknown39C = false;
     return true;
 }
 
@@ -392,28 +392,28 @@ void BipedAnimStateEngine::SetCharacter(Biped* biped)
     else
         m_biped = 0;
     playerHandle.LookUp();
-    SetBlendInputs(2, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], (const float*)&biped->m_unknown420[1]);
-    SetBlendInputs(3, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
+    SetBlendInputs(2, &biped->m_unknown41C, &biped->m_unknown420, &biped->m_unknown424);
+    SetBlendInputs(3, &biped->m_unknown41C, &biped->m_unknown420, 0);
     SetBlendInputs(4, &biped->m_unknown41C, 0, 0);
     SetBlendInputs(5, &biped->m_unknown41C, 0, 0);
-    SetBlendInputs(9, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
-    SetBlendInputs(10, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
+    SetBlendInputs(9, &biped->m_unknown41C, &biped->m_unknown420, 0);
+    SetBlendInputs(10, &biped->m_unknown41C, &biped->m_unknown420, 0);
     SetBlendInputs(0xb, &biped->m_unknown41C, 0, 0);
     SetBlendInputs(0xc, &biped->m_unknown41C, 0, 0);
-    SetBlendInputs(0x1d, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
-    SetBlendInputs(0x1e, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
-    SetBlendInputs(0x23, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
-    SetBlendInputs(0x25, &biped->m_unknown41C, (const float*)&biped->m_unknown420[0], 0);
-    SetBlendInputs(6, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(7, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0x1f, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0x20, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0xd, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0xe, (const float*)&biped->m_unknown420[3], 0, 0);
+    SetBlendInputs(0x1d, &biped->m_unknown41C, &biped->m_unknown420, 0);
+    SetBlendInputs(0x1e, &biped->m_unknown41C, &biped->m_unknown420, 0);
+    SetBlendInputs(0x23, &biped->m_unknown41C, &biped->m_unknown420, 0);
+    SetBlendInputs(0x25, &biped->m_unknown41C, &biped->m_unknown420, 0);
+    SetBlendInputs(6, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(7, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0x1f, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0x20, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0xd, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0xe, &biped->m_unknown42C, 0, 0);
     SetBlendInputs(0xf, &biped->m_unknownC6C.m_linear.x, &biped->m_unknownC6C.m_linear.z, 0);
-    SetBlendInputs(0x28, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0x29, (const float*)&biped->m_unknown420[3], 0, 0);
-    SetBlendInputs(0x27, (const float*)&biped->m_unknown420[3], 0, 0);
+    SetBlendInputs(0x28, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0x29, &biped->m_unknown42C, 0, 0);
+    SetBlendInputs(0x27, &biped->m_unknown42C, 0, 0);
     for (int i = 0; i < m_states.GetSize(); i++)
     {
         Anim::AnimHolderState* state = m_states[i];

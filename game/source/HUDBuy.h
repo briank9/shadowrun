@@ -82,6 +82,8 @@ public:
     void AllowMagic(bool isAllowed, int index);                        // 0x009225c0
     void AllowTech(bool isAllowed, int index);                         // 0x00922610
 
+    int GetPage() const { return m_page; }
+
     static NodeClassData* s_class;                                     // 0x0195a1d8
 
 private:

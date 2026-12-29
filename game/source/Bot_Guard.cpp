@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Guard.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x0080c3b0-0x0080d022 in the exe.
-// Not here: Update (0x0080d030), because of how the state of the movement (AIMovement::m_state) is read.
+// The functions are at 0x0080c3b0-0x0080d26d in the exe.
 #include "Bot_Guard.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -229,6 +228,43 @@ void Bot_Guard::Enter()
     gaia::Platoon* platoon = owner->GetPlatoon().LookUp();
     if (platoon && platoon->Vf80())
         owner->SetUnknown159(false);
+}
+
+// Goes to the next spot after the pause, and back when it or its goal is too far from the place.
+// FUNCTION: 0080d030 ?Update@Bot_Guard@sr@@UAE_NXZ
+bool Bot_Guard::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    if (m_radius > 0.0f && owner->GetOwnTime() > m_nextTime && !owner->GetMovement()->GetState())
+    {
+        StartMove();
+        return true;
+    }
+    if (m_place == gaia::GetNowhere())
+        return true;
+    if (!owner->GetMovement()->GetState() && m_radius > 0.0f)
+    {
+        const Matrix4x3& transform = owner->GetTransform();
+        if (gaia::GetWeightedDistanceSquared(m_place, transform.position) > m_radius * m_radius)
+        {
+            StartMove();
+            return true;
+        }
+    }
+    if (owner->GetMovement()->IsPathReady() && m_radius > 0.0f)
+    {
+        float limit = m_radius;
+        const Matrix4x3& transform = owner->GetTransform();
+        if (gaia::GetWeightedDistanceSquared(m_place, transform.position) > limit * limit)
+            limit = 10.0f;
+        const gaia::AIMap::Cell& goal = owner->GetMovement()->GetStart();
+        if (gaia::GetWeightedDistanceSquared(goal.m_place, m_place) > limit * limit)
+            StartMove();
+    }
+    return true;
 }
 }
 // INLINE: 0080c420 ??_9Bot_Guard@sr@@$BFM@AE

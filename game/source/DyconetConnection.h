@@ -286,6 +286,11 @@ public:
     // INLINE: 0063ee70 ?IsTargetReached@DyconetConnection@Netlib@@QBEHXZ
     int IsTargetReached() const { return m_recoveryState.m_value == RecoveryState::kTargetReached; }
     bool IsJoined() const { return m_state == kJoined; }
+    // INLINE: 0074b9e0 ?HasLocalClient@DyconetConnection@Netlib@@QBE_NXZ
+    bool HasLocalClient() const { return m_localClient != 0; }
+    // Whether the session is one without others.
+    // INLINE: 0074bfd0 ?IsAlone@DyconetConnection@Netlib@@QBE_NXZ
+    bool IsAlone() const { return !IsDisconnected() && m_kind.m_value == SessionKind::kAlone; }
     bool IsDisconnected() const { return m_state == kDisconnected; }
     bool IsLeaving() const { return m_isLeaving; }
     int CanChangeClients() const { return m_migrationState == kNoMigration || m_migrationState == kMigrationRequested; }

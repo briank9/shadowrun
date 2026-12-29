@@ -42,6 +42,9 @@ public:
     bool IsTraining() const { return m_unknown41; }
     bool IsSecondPart() const { return m_unknown42; }
     int GetMaxPlayers() const { return m_unknown44; }
+    // How often the map comes when nobody chooses one, compared to the others.
+    // INLINE: 0074be70 ?GetWeight@GameTypeMapReference@Adept@@QBEMXZ
+    float GetWeight() const { return m_unknown3C; }
     const int& GetChapter() const { return m_unknown48; }
 
     static NodeClassData* s_class;                                     // 0x012793d8

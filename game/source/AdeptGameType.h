@@ -120,8 +120,14 @@ public:
     SharedString GetMapName(int map) const;
 
     bool IsStarted() const { return m_isStarted; }
+    // INLINE: 00797870 ?IsMatchRunning@GameType@Adept@@QAE_NXZ
+    bool IsMatchRunning() { return m_isStarted && !IsMatchOver(); }
     // Whether it is the training, not a match. The name is a guess.
     bool IsTraining() const { return m_unknown68; }
+
+    // Whether Reset has run (a guess).
+    // INLINE: 007cd930 ?GetUnknown5A@GameType@Adept@@QBE_NXZ
+    bool GetUnknown5A() const { return m_unknown5A; }
 
     static ReceiverClassData* s_class;                                 // 0x01279058
 

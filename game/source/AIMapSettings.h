@@ -7,6 +7,8 @@
 class TextLines;
 extern float g_gravity;                                                // 0x010f41b0  9.8
 
+struct FloatRange;
+
 namespace gaia
 {
 // Two numbers that belong together, perhaps the lowest and the highest value.
@@ -34,6 +36,14 @@ class AIMapSettings
 public:
     AIMapSettings();
     float GetRadius() const { return m_body.m_radius; }
+    // How far one can jump, on foot and in the second way, and the height of that one.
+    // INLINE: 005e8bb0 ?GetJumpRange@AIMapSettings@gaia@@QBEABUFloatRange@@XZ
+    const FloatRange& GetJumpRange() const { return (const FloatRange&)m_unknown38; }
+    const float& GetJumpHeight() const { return m_unknown40; }
+    // INLINE: 005e8bc0 ?GetSecondJumpRange@AIMapSettings@gaia@@QBEABUFloatRange@@XZ
+    const FloatRange& GetSecondJumpRange() const { return (const FloatRange&)m_unknown44; }
+    // INLINE: 005e8bd0 ?GetSecondJumpHeight@AIMapSettings@gaia@@QBEABMXZ
+    const float& GetSecondJumpHeight() const { return m_unknown4C; }
 
     void Load(IO::Stream* stream, const ClassKey& key);
     void Save(IO::Stream* stream);

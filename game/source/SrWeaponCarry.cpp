@@ -294,7 +294,7 @@ void Weapon::SetHolder(Biped* biped)
         SetState(kStateIdle, 0);
         Biped* holder = m_holder.Get();
         if (holder)
-            holder->SetWeaponAnimationModels(this, 0);
+            holder->SetWeaponAnimationModels(this, false);
         SetModelColor(Vec4::White());
         last = m_holder.Get();
     }

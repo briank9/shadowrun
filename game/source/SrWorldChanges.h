@@ -126,4 +126,13 @@ public:
 private:
     int m_unknown04[25];                                               // +0x04
 };
+
+class BotCharacterChange : public WorldChange
+{
+public:
+    BotCharacterChange(srPlayer* player, Adept::Entity* character, int unknown1, int unknown2);   // 0x0094c5e0
+
+private:
+    int m_unknown04[31];                                               // +0x04
+};
 }

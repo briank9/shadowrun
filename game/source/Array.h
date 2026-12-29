@@ -13,6 +13,21 @@ public:
     Array() : m_data(0), m_size(0) {}
     explicit Array(int size) : m_data(0), m_size(0) { SetSize(size); }
     Array(const Array& other) : m_data(0), m_size(0) { CopyFrom(&other); }
+    Array(const T& value, int size) : m_data(0), m_size(0) { Fill(value, size); }
+    // A copy. The original (0x00737f60 for ButtonCommand) takes a reference; but then cl would also use it where the copies of
+    // today are plain ones.
+    __declspec(noinline) explicit Array(const Array* other) : m_data(0), m_size(0)
+    {
+        int size = other->m_size;
+        if (size > 0)
+        {
+            const T* data = other->m_data;
+            m_size = size;
+            m_data = new (g_gameHeapReference) T[size];
+            for (int i = 0; i < m_size; i++)
+                m_data[i] = data[i];
+        }
+    }
     ~Array()
     {
         if (m_data)
@@ -51,6 +66,37 @@ public:
             }
             m_size = size;
         }
+    }
+
+    // The same for handles, with an allocation that the caller chooses.
+    template <class H>
+    __forceinline void ResizeWith(H heap, int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            T* data = (T*)new (heap) ObjectHandleBase[size];
+            for (int i = 0; i < size; ++i)
+                data[i] = 0;
+            if (m_data)
+            {
+                int i = size < m_size ? size : m_size;
+                while (i)
+                {
+                    --i;
+                    data[i] = m_data[i];
+                }
+                delete[] m_data;
+            }
+            m_data = data;
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+        m_size = size;
     }
 
     // The same. The exe has the loop in two forms; this one fits gaia::Squad and gaia::AreaOfOperation.

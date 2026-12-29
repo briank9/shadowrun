@@ -47,6 +47,7 @@ public:
 
     ObjectList<Player>& GetPlayers() { return m_players; }
     const TeamId& GetId() const { return m_id; }
+    const wchar_t* GetName() const { return m_name.GetText(); }
     long GetScore() const { return m_score; }
     const Vec4& GetColor() const { return m_color; }
     void SetScore(long score) { m_score = score; }

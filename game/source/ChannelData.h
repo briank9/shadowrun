@@ -55,6 +55,7 @@ public:
     void Assign(const ChannelData& other);                             // 0x00471c00
     ChannelData& CopyPose(const ChannelData& other);                   // 0x00471220
     void ForgetEvents() { m_numEvents = 0; }
+    int GetNumEvents() const { return m_numEvents; }
 
     // The memory of all five lists, and where in it one of them begins. For code that reads several at once.
     char* GetData() const { return m_data; }

@@ -27,6 +27,15 @@ public:
     int TakeResult(int number, RayResult* result);                     // 0x00585340
     // Forgets a test that is not needed any more.
     void CancelRay(int number);                                        // 0x00584e10
+    // Drops all tests and results, and takes no new ones until it is told to go on.
+    void CancelAll();                                                  // 0x00584e70
+    // Takes new tests again.
+    // INLINE: 0074b9d0 ?Resume@HavokManager@gaia@@QAEXXZ
+    void Resume() { m_isCanceled = false; }
+
+private:
+    char m_unknown00[0xa048];                                          // +0x00
+    bool m_isCanceled;                                                 // +0xa048
 };
 extern HavokManager* g_havokManager;                                   // 0x01279c1c
 

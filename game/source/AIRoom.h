@@ -16,6 +16,7 @@ public:
     ~AIRoom();                                                         // 0x005229b0
     AIRoom& operator=(const AIRoom& other);                            // 0x00524580
 
+    const Vec3& GetPlace() const { return m_place; }
     // In one of the boxes and in none of those that are cut out.
     bool Contains(const Vec3& place) const;                            // 0x00521270
 
@@ -31,6 +32,7 @@ public:
     void Write(TextLines* text, int* line);                            // 0x005210f0
 
 private:
-    char m_unknown00[0x74];                                            // +0x00
+    Vec3 m_place;                                                      // +0x00
+    char m_unknown0C[0x68];                                            // +0x0c
 };
 }

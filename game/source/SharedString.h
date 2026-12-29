@@ -46,7 +46,10 @@ public:
         }
         m_text = other.m_text;
         if (m_text)
-            InterlockedIncrement(GetCounter());
+        {
+            long* counter = GetCounter();
+            InterlockedIncrement(counter);
+        }
         return *this;
     }
 

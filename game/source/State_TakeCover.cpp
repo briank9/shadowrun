@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_TakeCover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00840b80-0x00841b9e in the exe.
-// Not here: Update (0x00841670), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x00841670), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_TakeCover.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"

@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Resurrection.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x008165d0-0x00817ab7 in the exe.
-// Not here: OnNoPath (0x008167c0) and Update (0x00817570), because of how the state of the movement (AIMovement::m_state) is read.
-// StartMove (0x00817110) matches when FindNearestBody reads "isPlayer" somewhere; the exe does not show where.
+// Left out: StartMove (0x00817110). It matches when FindNearestBody reads "isPlayer" somewhere; the exe does not show where.
 #include "Bot_Resurrection.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -74,6 +73,15 @@ int Bot_Resurrection::GetControlMode() const
 {
     srAI* owner = (srAI*)m_owner.LookUp();
     return owner->GetMovement()->GetState() == 0 ? 2 : 1;
+}
+
+// Notes the time when there was no way.
+// FUNCTION: 008167c0 ?OnNoPath@Bot_Resurrection@sr@@UAEXPBVReceiverMessage@Adept@@@Z
+void Bot_Resurrection::OnNoPath(const Adept::ReceiverMessage* message)
+{
+    srAI* owner = (srAI*)m_owner.LookUp();
+    if (owner->GetMovement()->GetPath()->GetError())
+        m_failTime = owner->GetOwnTime();
 }
 
 // Finds the nearest dead team mate that a bot can resurrect, within a distance; prefers those of special worth.
@@ -230,6 +238,46 @@ Bot_Resurrection::Bot_Resurrection(ClassData* classData) : gaia::State(classData
     m_failTime = 0.0;
     m_place = gaia::GetNowhere();
     m_unknown58 = 0.0f;
+}
+
+// Goes to the body and casts the magic when it is near enough. As long as something dangerous is around, it waits after that.
+// FUNCTION: 00817570 ?Update@Bot_Resurrection@sr@@UAE_NXZ
+bool Bot_Resurrection::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    Vec3 position(owner->GetSrEntity()->m_transform.position);
+    position.y -= owner->GetSrEntity()->m_unknown14C;
+    if (m_place != gaia::GetNowhere())
+    {
+        float distance = gaia::GetWeightedDistanceSquared(position, m_place);
+        float reach = owner->GetSrEntity()->m_unknown400 * 0.7f;
+        float limit = (float)GetSquare(reach);
+        if (distance > limit)
+        {
+            if (owner->GetMovement()->GetState() == 0)
+                StartMove();
+            else if (owner->GetMovement()->IsPathReady())
+            {
+                if ((owner->GetMovement()->GetStart().m_place - m_place).LengthSquared() > limit)
+                    StartMove();
+            }
+        }
+        else
+        {
+            owner->UseSlot(6);
+            owner->GetSrEntity()->m_unknown204 = 0;
+            bool mark;
+            if ((owner->GetVisibleEnemyTarget() && owner->GetVisibleEnemyTarget()->GetUnknown440())
+                || owner->GetStimulus()->FindDangerZone(position, 6, &mark))
+            {
+                m_failTime = owner->GetOwnTime();
+                owner->GetStimulus()->OnDamage(50.0f, 0, 8);
+            }
+        }
+    }
+    owner->UpdateMovement(1.0f);
+    return true;
 }
 
 // Clears the state and sets its target position to the largest float in all three axes, which means no target, before the first move

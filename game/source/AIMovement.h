@@ -20,10 +20,14 @@ public:
     bool IsAtEnd();                                                    // 0x005f0480
     bool IsPathReady();                                                // 0x005f0500
     Vec3 GetPoint();                                                   // 0x005f0530
-    // The last point of the path from which the place can be seen, or g_noCell.
-    AIMap::Cell FindPointWithView(const Vec3& place);                  // 0x005f14c0
+    // The last point of the path from which one cannot walk straight to the place, or g_noCell.
+    AIMap::Cell FindLastPointWithoutWay(const Vec3& place);            // 0x005f14c0
     float GetPathLength();                                             // 0x005f0760
     PathFlags GetPointFlags();                                         // 0x005f0700
+    void ClearPointFlags();                                            // 0x005f07b0
+    Vec3 GetNextPoint();                                               // 0x005f05f0
+    // Goes on from the last path point that is as far away as one of its special jumps goes. False without one. Left out: 82.6 %.
+    bool SkipToReachablePoint(bool onlyLast);                          // 0x005f1740
     Angles GetDirectionToNextPoint();                                  // 0x005f19a0
     // Goes on for one step. Returns whether the way is clear.
     bool Update(const Vec3& place, const Vec3& target, AIMap::PositionList& obstacles, bool* isStuck);   // 0x005f1b70
@@ -37,6 +41,8 @@ public:
     const AIMap::Cell& GetStart() const;                               // 0x005eff70
 
     const float& GetYaw() const { return m_direction.y; }
+    const Vec3& GetDirection() const { return m_direction; }
+    const AIMap::Cell& GetEnd() const { return m_end; }
 
     AIMap::Cell GetPointCell();                                        // 0x005f16e0  of the present path point
     int GetState() const { return m_state; }

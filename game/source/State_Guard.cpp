@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Guard.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x00835f70-0x00836a63 in the exe.
-// Not here: Update (0x00836a70), because of how the state of the movement (AIMovement::m_state) is read.
+// The functions are at 0x00835f70-0x00836be7 in the exe.
 #include "State_Guard.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -215,6 +214,37 @@ void State_Guard::Enter()
     }
     m_nextTime = owner->GetOwnTime() + 1.0;
     State::Enter();
+}
+
+// Walks at the speed that fits its mood, and to the next point when the time has come.
+// FUNCTION: 00836a70 ?Update@State_Guard@sr@@UAE_NXZ
+bool State_Guard::Update()
+{
+    srAI* owner = (srAI*)m_owner.LookUp();
+    if (owner->GetEmotion()->GetMood() != 4)
+    {
+        State::Update();
+        if (owner->GetOwnTime() > m_nextTime)
+            m_nextTime = owner->GetOwnTime() + 1.0;
+        if (owner->GetMovement()->IsPathReady() && owner->GetEmotion()->GetMood() == 1)
+        {
+            const Vec3& direction = owner->GetMovement()->m_direction;
+            owner->TurnTo(direction);
+        }
+        if (owner->GetEmotion()->GetMood() == 1)
+        {
+            float speed = GetSpeed(owner->GetTeam());
+            owner->UpdateMovementAndTurn(m_calmSpeedFactor * speed, false);
+        }
+        else
+        {
+            float speed = GetSpeed(owner->GetTeam());
+            owner->UpdateMovement(m_farSpeedFactor * speed);
+        }
+        if (m_radius > 0.0f && owner->GetOwnTime() > m_moveTime && !owner->GetMovement()->GetState())
+            StartMove();
+    }
+    return true;
 }
 }
 // INLINE: 00836040 ??_9State_Guard@sr@@$BFM@AE

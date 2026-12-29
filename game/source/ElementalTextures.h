@@ -11,6 +11,8 @@ namespace Elemental
 // The textures that every shader can use. The class is not understood.
 struct StandardTextures
 {
+    enum { kNumTextures = 91 };
+
     // A locked place keeps its texture.
     // INLINE: 00546240 ?Set@StandardTextures@Elemental@@QAEXHPAVBaseTexture@2@@Z
     void Set(int number, BaseTexture* texture)

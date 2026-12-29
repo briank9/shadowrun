@@ -15,6 +15,9 @@
 class AngleTrack;
 namespace Havok { class RagDoll; }
 class hkCdBody;
+class hkFootPlacementIkSolver;
+namespace Anim { class AnimStateEngine; }
+namespace Havok { class RagDoll; }
 namespace Elemental { class Element; class Light; class ParameterScope; class Snapshot; }
 
 namespace sr
@@ -79,10 +82,13 @@ public:
     virtual void SetModelColor(const Vec4& color);                     // 0x007ab510
     virtual void UpdateColorByHealth();                                // 0x007d3ad0
     virtual void InitParts(ErrorList* errors);                         // 0x00959980
+    virtual int  FindPartByName(const SharedString& name);             // 0x00959720
     virtual void ToggleMarkedPart(const SharedWString& name, bool unknown1, bool unknown2);   // 0x0096de50
     virtual void Pause();                                              // 0x00959750
     virtual void OnAnimationFinished(const ObjectModel* model);        // 0x00959770
     virtual void ForwardToAnimationStates(int value);                  // 0x00967530
+    virtual bool PlayAnimation(const ResourceId& id, const void* clip, float startTime, float endTime, int numBlendFrames, bool isLoop,
+                               bool isForced, bool unknown8, bool unknown9, bool unknown10, bool unknown11);   // 0x00970c20
     virtual ObjectAnimStateEngine* GetAnimationStates();               // 0x009606e0
     virtual Node* FindMarker(const SharedString& name);                // 0x00967600
     virtual Node* FindJoint(const SharedString& name);                 // 0x00967650
@@ -110,15 +116,16 @@ public:
     virtual void Vf8A();                                               // 0x007b0690
 
     // The first one here.
-    virtual void Vf8B();                                               // 0x009719f0
+    // Finds the joints and markers that the settings name, and gets the first person arms and the trees of poses ready.
+    virtual void Vf8B(ErrorList* errors);                              // 0x009719f0
     virtual void UpdateAnimations();                                   // 0x00965450
-    virtual void Vf8D();                                               // 0x00964f70
-    virtual void UpdateFirstPersonAnimation();                         // 0x00964bd0
-    virtual void UpdateBodyAnimation();                                // 0x00964cb0
-    virtual void UpdateBodyHeading();                                  // 0x0096e560
+    virtual void UpdateAnimationValues();                              // 0x00964f70
+    virtual void UpdateFirstPersonAnimation(float deltaTime, bool isSeen);             // 0x00964bd0
+    virtual void UpdateBodyAnimation(float deltaTime, bool isSeen);    // 0x00964cb0
+    virtual void UpdateBodyHeading(float deltaTime);                   // 0x0096e560
     virtual void Vf91();                                               // 0x0093ff00
     virtual void ReleaseTrigger();                                     // 0x0093ff40
-    virtual void UpdateStrikeAnimation();                              // 0x0096b740
+    virtual void UpdateStrikeAnimation(int action, bool isStarting);   // 0x0096b740
     virtual void PullTrigger(BipedModel* model);                        // 0x0093fd90
     virtual void PullTriggerWithValue(BipedModel* model, float value);  // 0x0093fca0
     // What the weapon does was reported by another machine.
@@ -350,7 +357,7 @@ public:
     void SetZoomLevel(int level);                                      // 0x00940ce0
     // Moves through the steps, one after the other.
     void SetSteps(const Array<BipedStep>& steps, float unknown, bool isPlaced);        // 0x007bb910
-    void SetUnknown49C(bool value);                                    // 0x00959730
+    void SetPoseGoal(unsigned char number);                            // 0x00959730
     // INLINE: 00953130 ?SetUnknown3DC@Biped@sr@@QAEXABUVec3@@@Z
     void SetUnknown3DC(const Vec3& value) { (Vec3&)m_unknown3DC = value; }
 
@@ -374,6 +381,23 @@ public:
     float GetSmokeAmount() const { return m_smokeAmount; }
     // INLINE: 00797810 ?IsPartlySmoke@Biped@sr@@QBE_NXZ
     bool IsPartlySmoke() const { return m_smokeAmount > 0.05f; }
+    // INLINE: 007977e0 ?GetLookAngles@Biped@sr@@QBEABUAngles@@XZ
+    const Angles& GetLookAngles() const { return m_unknown3B8; }
+    // INLINE: 00797830 ?SetUnknownCF3@Biped@sr@@QAEX_N@Z
+    void SetUnknownCF3(bool value) { m_unknownCF3 = value; }
+    // INLINE: 00797840 ?SetUnknownCF4@Biped@sr@@QAEX_N@Z
+    void SetUnknownCF4(bool value) { m_unknownCF4 = value; }
+    // INLINE: 00797850 ?IsCrouching@Biped@sr@@QBE_NXZ
+    bool IsCrouching() const { return m_unknownCF2; }
+    // INLINE: 00797800 ?GetUnknown834@Biped@sr@@QBEDXZ
+    char GetUnknown834() const { return m_unknown834; }
+    void ToggleCrouching();                                            // 0x00798120
+    // A soft change from the present zoom to another one.
+    void StartZoomChange(float zoom);                                  // 0x00940c10
+    // Takes the best thing that lies near him, false when there is nothing. The kind is one of the weapons: one of that kind is not taken,
+    // and the kind of the new one comes back.
+    bool TakePickup(BipedModel* model, int* kind);                     // 0x009444d0
+    unsigned char GetUnknown93F0C0();                                           // 0x0093f0c0  always 2
     bool GetUnknown924() const { return m_unknown924; }
     // Whether the slot in hand is one of the four of the weapons or empty hands on purpose; false for 7, none.
     // INLINE: 0087c740 ?SetUnknown478@Biped@sr@@QAEXM@Z
@@ -453,11 +477,74 @@ public:
     typedef std::vector<StrikeContact> StrikeContacts;
     bool CollectStrikeHits(StrikeHits& hits, StrikeContacts& contacts, LookupMap<unsigned, int>& struckObjects, LookupMap<int, int>& struckBodies);   // 0x00943210
     void SetHandPlacement(Weapon* weapon);                             // 0x00961540
-    void SetWeaponAnimationModels(Weapon* weapon, int unknown);        // 0x0096ad20
+    void SetWeaponAnimationModels(Weapon* weapon, bool isReset);       // 0x0096ad20
     void Unknown967590();                                              // 0x00967590
     void FitHandsToWeapon(BipedModel* model);                          // 0x0096e510
 
     static Adept::EntityClassData* s_class;                            // 0x019579e8
+
+    // His animations.
+    // Whether his health is above the lowest one of the settings; nobody calls it.
+    bool IsAliveFor(const ObjectModel* model, int unknown);  // 0x00959580
+    void InitJoints(ErrorList* errors);                                // 0x00959560  calls Vf8B
+    void SetStateAt(int state, const Vec3& place, int unknown);        // 0x00959a20  the name is a guess
+    void ReleaseAnimations();                                          // 0x0095baa0
+    void RequestBodyState(int trigger);                                // 0x00960620  the names of these two are guesses
+    void PlayBodyMotion(int state, int nextState);                     // 0x00960680
+    void StartDeathAnimation(const ObjectModel* model);                // 0x00961480
+    // The machine of the weapon that the player sees now.
+    ObjectHandle<WeaponAnimStateEngine>* GetVisibleWeaponAnimation();  // 0x00964ba0
+    // What the animation of the body does: stand, move, act, use the weapon or anything else.
+    enum AnimationKind { kAnimationStanding = 1, kAnimationMoving = 2, kAnimationActing = 3, kAnimationWeapon = 4, kAnimationOther = 5 };
+    void ChooseAnimations(int kind, int& body, int& weapon);           // 0x009661f0
+    void ResetAnimationValues();                                       // 0x009678c0
+    // In the state for falling.
+    bool IsFalling() const { return m_state == 7; }
+    // A part of the first person arms: the numbers of the markers follow those of the joints.
+    int GetFirstPersonMarker(int part) const { return part - m_unknown79C.GetSize(); }
+    bool IsAnimationBusy();                                            // 0x0096e350
+    void UpdateReturnToMovement(int unknown, float deltaTime);         // 0x00970570
+    Anim::AnimStateEngine* LoadAnimations(ResourceId id, bool isFirstPerson, ErrorList* errors);   // 0x00970980
+    // To those for another weapon; 0 for none.
+    bool HasWeaponOfKind(int kind);
+    void ChangeWeaponAnimations(ErrorList* errors, Weapon* oldWeapon, Weapon* newWeapon);          // 0x00970dd0
+    bool AreAnimationsSeen(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, ObjectAnimStateEngine* body,
+                           bool unknown);                              // 0x0093ef10  the name is a guess
+    static void ApplyAnimations(Biped* biped);               // 0x0096b3f0
+
+    // How he turns.
+    bool GetTurnDirection(bool* isLeft);                               // 0x00960740  false: he does not turn on the spot
+    bool IsTurningOnSpot();                                            // 0x009678b0
+    void UpdateTurnSpeeds(float deltaTime);                            // 0x00959590
+    void TurnLookTowardGoal(BipedModel* model, float deltaTime);       // 0x009608a0
+    void TurnFeet(float speed, float deltaTime);                       // 0x00960f90
+    void TurnOnSpot(float deltaTime, bool isLeft);                     // 0x0096aaa0
+    void NoteLookTurn();
+
+    // The poses of the models that the callbacks get.
+    void ApplyFirstPersonPose(FasaAnim::ChannelData* pose);            // 0x00961cc0
+    void ApplyBodyPose(FasaAnim::ChannelData* pose);                   // 0x0096eca0
+    void ApplyWeaponPose(FasaAnim::ChannelData* pose);                 // 0x00962950
+    void ApplyInsideWeaponPose(FasaAnim::ChannelData* pose);           // 0x009634c0
+    void ApplyLargeWeaponPose(FasaAnim::ChannelData* pose);            // 0x00964030
+    void HandleFirstPersonEvent(const FasaAnim::ClipEvent& event);     // 0x009617a0
+    void ShowFootstep(Adept::Site* foot);                              // 0x009615a0
+
+    // His arms and what he holds in them.
+    void UpdateWeaponInView(BipedModel* model, float deltaTime);       // 0x00966c50
+    void UpdateFacialWeights(BipedModel* model, float deltaTime);      // 0x00967180
+    void PullArmToWeapon(BipedModel* model);                           // 0x00968600
+    void FitForearms();                                                // 0x0096e390
+    void PlaceFeet(BipedModel* model);                                 // 0x0095bc00
+    void ResetFirstFoot();                                             // 0x00959c20
+    void ResetSecondFoot();                                            // 0x00959cc0
+    void NoteFirstFoot();                                              // 0x0096d240
+    void NoteSecondFoot();                                             // 0x0096d2f0
+    void HoldFoot(bool isFirst, int unknown);                          // 0x0096d3a0
+    int  FindFirstPersonPart(const SharedString& name);                // 0x0096b170
+    // The places of all joints and the weights of the faces by name. Nobody calls them.
+    int  CopyJointPlaces(Matrix4x3** places);                          // 0x0096b0c0
+    int  GetFaceWeights(float** weights, const BipedModel* model);     // 0x00970af0
 
     enum ViewMode
     {
@@ -496,7 +583,7 @@ public:
     int  GetNumThrowGroups();                                          // 0x0093f4a0
     unsigned char GetNumThrowables(int group);                         // 0x0093f4b0
     Adept::Entity* GetThrowable(int group, unsigned char number);      // 0x00941a60
-    void StartThrow(int group);                                        // 0x00942bc0
+    bool StartThrow(int group);                                        // 0x00942bc0
     bool CanCarryThrowable(int group);                                 // 0x00942ba0  one more
 
     // What the players, the modes of the game and the world use.
@@ -565,13 +652,55 @@ private:
     void FindRecentAttacker(Adept::PlayerIdentifier& player, srPlayer* own, double duration) const;
 
 
-    // The callbacks of the animations, one for each model that takes part. The names of all but the first are guesses.
-    template <int kNumber>
-    struct PoseCallback
+    // The callbacks of the animations, one for each model that takes part. Their names come from the exe.
+    class BipedFirstPersonApplyCallback : public FasaAnim::ApplyCallback
     {
-        virtual void Apply();
+    public:
+        BipedFirstPersonApplyCallback(Biped* biped) : m_biped(biped) {}
+        virtual void Apply(FasaAnim::ChannelData* pose);               // 0x007aaa90
 
-        Biped* m_biped;
+    private:
+        Biped* m_biped;                                                // +0x04
+    };
+    class BipedThirdPersonCallback : public FasaAnim::ApplyCallback
+    {
+    public:
+        // 0x007aaaa0 ??0BipedThirdPersonCallback@Biped@sr@@QAE@PAV12@@Z
+        BipedThirdPersonCallback(Biped* biped) : m_biped(biped) {}
+        virtual void Apply(FasaAnim::ChannelData* pose);               // 0x007aaac0
+
+    private:
+        Biped* m_biped;                                                // +0x04
+    };
+    class BipedWeaponApplyCallback : public FasaAnim::ApplyCallback
+    {
+    public:
+        // 0x007aaad0 ??0BipedWeaponApplyCallback@Biped@sr@@QAE@PAV12@@Z
+        BipedWeaponApplyCallback(Biped* biped) : m_biped(biped) {}
+        virtual void Apply(FasaAnim::ChannelData* pose);               // 0x007aaaf0
+
+    private:
+        Biped* m_biped;                                                // +0x04
+    };
+    class BipedFPWeaponApplyCallback : public FasaAnim::ApplyCallback
+    {
+    public:
+        // 0x007aab00 ??0BipedFPWeaponApplyCallback@Biped@sr@@QAE@PAV12@@Z
+        BipedFPWeaponApplyCallback(Biped* biped) : m_biped(biped) {}
+        virtual void Apply(FasaAnim::ChannelData* pose);               // 0x007aab20
+
+    private:
+        Biped* m_biped;                                                // +0x04
+    };
+    class BipedLargeWeaponApplyCallback : public FasaAnim::ApplyCallback
+    {
+    public:
+        // 0x007aab30 ??0BipedLargeWeaponApplyCallback@Biped@sr@@QAE@PAV12@@Z
+        BipedLargeWeaponApplyCallback(Biped* biped) : m_biped(biped) {}
+        virtual void Apply(FasaAnim::ChannelData* pose);               // 0x007aab50
+
+    private:
+        Biped* m_biped;                                                // +0x04
     };
     // A movement over a time, steady, slowing down or bouncing. The name is ours.
     struct HeightCurve
@@ -636,31 +765,89 @@ private:
     // Its weapon as the others see it, one for each set.
     Array<ObjectHandle<WeaponAnimStateEngine> > m_weaponAnimations;    // +0x35c
     int                    m_animationSet;                             // +0x364
-    int                    m_unknown368;                               // +0x368
-    int                    m_unknown36C;                               // +0x36c
-    int                    m_unknown370[3];                            // +0x370
+    bool                   m_unknown368;                               // +0x368  the reload of the weapon can be left, perhaps
+    unsigned               m_unknown36C;                               // +0x36c
+    Vec3                   m_unknown370;                               // +0x370
     Array<Node*>           m_unknown37C;                               // +0x37c  the character owns them
-    int                    m_unknown384[8];                            // +0x384
-    ObjectHandle<Adept::RootJointElement> m_unknown3A4;                // +0x3a4
-    int                    m_unknown3A8[4];                            // +0x3a8
-    Angles                 m_unknown3B8;                               // +0x3b8  where he throws
-    Angles                 m_unknown3C4;                               // +0x3c4
-    Angles                 m_unknown3D0;                               // +0x3d0
-    int                    m_unknown3DC[0x10];                         // +0x3dc
+    bool                   m_unknown384;                               // +0x384
+    bool                   m_unknown385;                               // +0x385  no face
+    bool                   m_unknown386;                               // +0x386  the poses are wanted in any case
+    int                    m_unknown388[5];                            // +0x388
+    bool                   m_unknown39C;                               // +0x39c
+    bool                   m_unknown39D;                               // +0x39d
+    bool                   m_unknown39E;                               // +0x39e
+    int                    m_unknown3A0;                               // +0x3a0
+    ObjectHandle<Adept::RootJointElement> m_unknown3A4;                // +0x3a4  the element of the body
+    int                    m_unknown3A8;                               // +0x3a8  one of its joints
+    Angles                 m_unknown3AC;                               // +0x3ac  m_unknown3B8 of the last step
+    Angles                 m_unknown3B8;                               // +0x3b8  where he looks and throws
+    Angles                 m_unknown3C4;                               // +0x3c4  m_unknown3D0 of the last step
+    Angles                 m_unknown3D0;                               // +0x3d0  how the body is turned
+    Angles                 m_unknown3DC;                               // +0x3dc  where he shall look
+    float                  m_unknown3E8;                               // +0x3e8  these four: for how long and to which side the look has turned
+    float                  m_unknown3EC;                               // +0x3ec
+    float                  m_unknown3F0;                               // +0x3f0
+    float                  m_unknown3F4;                               // +0x3f4
+    Angles                 m_unknown3F8;                               // +0x3f8  the look on its way to m_unknown3DC
+    float                  m_unknown404;                               // +0x404  how fast it turned in the last step, to the side and up
+    float                  m_unknown408;                               // +0x408
+    Vec3                   m_unknown40C;                               // +0x40c  the movement, evened out
+    float                  m_unknown418;                               // +0x418  the speed that the player wants
     float                  m_unknown41C;                               // +0x41c  the speed once more
-    int                    m_unknown420[0x16];                         // +0x420
+    float                  m_unknown420;                               // +0x420  the direction of the movement, 1 is 45 degrees
+    float                  m_unknown424;                               // +0x424  how fast the look turns, evened out: to the side and up
+    float                  m_unknown428;                               // +0x428
+    float                  m_unknown42C;                               // +0x42c
+    float                  m_unknown430;                               // +0x430  m_unknown424 of the last step
+    float                  m_unknown434;                               // +0x434  how far he looks up or down
+    float                  m_unknown438;                               // +0x438  how far the look is turned against the body
+    float                  m_unknown43C;                               // +0x43c  the same two, 1 is the largest angle
+    float                  m_unknown440;                               // +0x440
+    bool                   m_unknown444;                               // +0x444  the body turns to the look at once
+    float                  m_unknown448;                               // +0x448
+    float                  m_unknown44C;                               // +0x44c  for how long he has moved
+    float                  m_unknown450;                               // +0x450  for how long he has not moved
+    bool                   m_unknown454;                               // +0x454
+    Motion                 m_unknown458;                               // +0x458  what the animation of the body moves him
+    bool                   m_unknown470;                               // +0x470
+    float                  m_unknown474;                               // +0x474
     float                  m_unknown478;                               // +0x478  set when a magic is cast
-    int                    m_unknown47C[6];                            // +0x47c
+    float                  m_unknown47C;                               // +0x47c
+    float                  m_unknown480;                               // +0x480
+    float                  m_unknown484;                               // +0x484
+    float                  m_unknown488;                               // +0x488  for how long the animations have been over
+    float                  m_unknown48C;                               // +0x48c
+    bool                   m_unknown490;                               // +0x490
     int                    m_motionVariant;                            // +0x494
-    int                    m_unknown498[0x12];                         // +0x498
+    int                    m_unknown498;                               // +0x498  what the body does in this variant
+    unsigned char          m_poseGoal;                                 // +0x49c  which PoseGoal the face and the weapon in the own view take
+    float                  m_poseMix;                                  // +0x4a0  0: step by step to the goal, else how much of it counts
+    float                  m_faceWeights[8];                           // +0x4a4
+    Angles                 m_weaponAngles;                             // +0x4c4  of the joint that holds the weapon in the own view
+    Vec3                   m_weaponPosition;                           // +0x4d0
+    int                    m_weaponJoint;                              // +0x4dc
     bool                   m_unknown4E0;                               // +0x4e0
     ObjectHandle<Adept::Site> m_unknown4E4[8];                         // +0x4e4
-    Array<int>             m_unknown504;                               // +0x504
+    Array<ObjectHandle<Adept::Site> > m_unknown504;                    // +0x504
     int                    m_unknown50C;                               // +0x50c
-    unsigned               m_unknown510[2];                            // +0x510
-    int                    m_unknown518[0x3a];                         // +0x518
+    ObjectHandle<Adept::Site> m_unknown510;                            // +0x510  where the hands hold the weapon
+    ObjectHandle<Adept::Site> m_unknown514;                            // +0x514
+    int                    m_unknown518;                               // +0x518  the joints of the arms and legs, see BipedModel
+    int                    m_unknown51C;                               // +0x51c
+    int                    m_unknown520;                               // +0x520
+    int                    m_unknown524;                               // +0x524
+    int                    m_unknown528;                               // +0x528
+    int                    m_unknown52C;                               // +0x52c
+    int                    m_unknown530;                               // +0x530
+    int                    m_unknown534;                               // +0x534
+    Matrix4x3              m_unknown540;                               // +0x540  the places of four of the joints when the character does not move
+    Matrix4x3              m_unknown570;                               // +0x570
+    Matrix4x3              m_unknown5A0;                               // +0x5a0
+    Matrix4x3              m_unknown5D0;                               // +0x5d0
     Array<int>             m_unknown600;                               // +0x600
-    int                    m_unknown608[3];                            // +0x608
+    float                  m_unknown608;                               // +0x608
+    bool                   m_unknown60C;                               // +0x60c
+    float                  m_unknown610;                               // +0x610
     // For the animations of a chain of strikes: of the overlay of the character and of his whole body.
     bool                   m_isOverlayStrikeAsked;                     // +0x614  the next strike shall follow
     bool                   m_mayAskOverlayStrike;                      // +0x615  the player may ask for the next strike now
@@ -668,27 +855,52 @@ private:
     bool                   m_mayAskBodyStrike;                         // +0x617
     int                    m_overlayStrike;                            // +0x618  which strike of the chain is on
     int                    m_bodyStrike;                               // +0x61c
-    ObjectHandle<Adept::Site> m_unknown620[2];                         // +0x620
-    int                    m_unknown628[0x3a];                         // +0x628
-    Vec3                   m_direction;                                // +0x710  where it looks
-    int                    m_unknown71C[0x19];                         // +0x71c
-    Array<int>             m_unknown780;                               // +0x780
-    Array<int>             m_unknown788;                               // +0x788
-    ObjectHandle<Adept::RootJointElement> m_unknown790;                // +0x790
-    Array<int>             m_unknown794;                               // +0x794
-    Array<Adept::JointElement*> m_unknown79C;                          // +0x79c  the first person arms, perhaps
-    Array<int>             m_unknown7A4;                               // +0x7a4
-    ObjectHandle<Node>     m_unknown7AC;                               // +0x7ac
-    PoseCallback<0>        m_firstPersonCallback;                      // +0x7b0
-    PoseCallback<1>        m_bodyCallback;                             // +0x7b8
-    PoseCallback<2>        m_weaponCallback;                           // +0x7c0
-    PoseCallback<3>        m_insideWeaponCallback;                     // +0x7c8
-    PoseCallback<4>        m_otherWeaponCallback;                      // +0x7d0
-    int                    m_unknown7D8[8];                            // +0x7d8  two lists with room
-    int                    m_unknown7F8;                               // +0x7f8
+    ObjectHandle<Adept::Site> m_unknown620[2];                         // +0x620  the feet, perhaps
+    int                    m_unknown628;                               // +0x628  more joints
+    int                    m_unknown62C;                               // +0x62c
+    int                    m_unknown630;                               // +0x630
+    int                    m_unknown634;                               // +0x634
+    int                    m_unknown638;                               // +0x638
+    int                    m_unknown63C;                               // +0x63c
+    int                    m_unknown640;                               // +0x640
+    int                    m_unknown644[2];                            // +0x644
+    int                    m_unknown64C;                               // +0x64c
+    int                    m_unknown650;                               // +0x650
+    int                    m_unknown654[2];                            // +0x654
+    class FootIkRaycastInterface;
+    FootIkRaycastInterface* m_footRays;                                // +0x65c  finds the ground for the two solvers
+    hkFootPlacementIkSolver* m_unknown660;                             // +0x660  they put the feet on the ground
+    hkFootPlacementIkSolver* m_unknown664;                             // +0x664
+    // What turns the two feet or the body against the look; the first number of each pair belongs to m_unknown620[0].
+    Quaternion             m_unknown670[2];                            // +0x670
+    Quaternion             m_unknown690[2];                            // +0x690
+    Quaternion             m_unknown6B0[4];                            // +0x6b0
+    float                  m_unknown6F0[2];                            // +0x6f0
+    float                  m_unknown6F8[2];                            // +0x6f8
+    float                  m_unknown700[2];                            // +0x700
+    bool                   m_unknown708;                               // +0x708  the body stands or walks
+    bool                   m_unknown709;                               // +0x709  the body stands
+    Vec3                   m_unknown70C;                               // +0x70c  down
+    Quaternion             m_unknown720[6];                            // +0x720
+    Array<bool>            m_unknown780;                               // +0x780  for testing: which parts of the first person arms are marked
+    Array<bool>            m_unknown788;                               // +0x788
+    ObjectHandle<Adept::RootJointElement> m_unknown790;                // +0x790  the element of the first person arms
+    Array<SharedString>    m_unknown794;                               // +0x794  its joints and markers
+    Array<Adept::JointElement*> m_unknown79C;                          // +0x79c
+    Array<Adept::Site*>    m_unknown7A4;                               // +0x7a4
+    ObjectHandle<Node>     m_unknown7AC;                               // +0x7ac  the element of the weapon that he holds
+    BipedFirstPersonApplyCallback m_firstPersonCallback;                      // +0x7b0
+    BipedThirdPersonCallback m_bodyCallback;                             // +0x7b8
+    BipedWeaponApplyCallback m_weaponCallback;                         // +0x7c0
+    BipedFPWeaponApplyCallback m_insideWeaponCallback;                 // +0x7c8
+    BipedLargeWeaponApplyCallback m_otherWeaponCallback;               // +0x7d0
+    FasaAnim::RedirectionEntries m_unknown7D8;                         // +0x7d8  as m_redirections, for the first person arms
+    FasaAnim::RigParts     m_unknown7E8;                               // +0x7e8  as m_rigParts
+    FasaAnim::PoseTree*    m_unknown7F8;                               // +0x7f8  as m_poses
     // Its weapon as the player sees it.
     Array<ObjectHandle<WeaponAnimStateEngine> > m_insideWeaponAnimations;   // +0x7fc
-    int                    m_unknown804;                               // +0x804
+    bool                   m_unknown804;                               // +0x804  the poses of the body are up to date, and of the arms
+    bool                   m_unknown805;                               // +0x805
     int                    m_zoom;                                     // +0x808  a guess
     int                    m_unknown80C;                               // +0x80c
     bool                   m_unknown810;                               // +0x810
@@ -702,7 +914,9 @@ private:
     unsigned char          m_weaponInHand;                             // +0x833  its slot, 4 or more: none
     int                    m_unknown834;                               // +0x834
     ObjectHandle<Weapon>   m_weapons[4];                               // +0x838
-    int                    m_unknown848[5];                            // +0x848
+    bool                   m_unknown848;                               // +0x848
+    bool                   m_unknown849;                               // +0x849
+    int                    m_unknown84C[4];                            // +0x84c
     int                    m_unknown85C[3];                            // +0x85c  a std::list
     float                  m_unknown868;                               // +0x868
     Array<int>             m_unknown86C;                               // +0x86c

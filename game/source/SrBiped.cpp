@@ -382,9 +382,6 @@ void Biped::MarkTech(int tech, bool isUsed)
     }
 }
 
-// FUNCTION: 007acaf0 ?SetAimDirection@Biped@sr@@QAEXABUVec3@@@Z
-void Biped::SetAimDirection(const Vec3& direction) { m_aimDirection = direction; }
-
 // Returns the address of the name: that of the player, or the name kept here while there is no player.
 // FUNCTION: 007acf70 ?Vf09@Biped@sr@@UAEHXZ
 int Biped::Vf09() { return m_player.LookUp() != 0 ? (int)&m_player.Get()->m_name : (int)&m_playerName; }

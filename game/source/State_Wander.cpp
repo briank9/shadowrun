@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Wander.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00842220-0x00842e48 in the exe.
-// Not here: Update (0x00842a90), because of how the state of the movement (AIMovement::m_state) is read.
 #include "State_Wander.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -147,6 +146,61 @@ void State_Wander::StartMove()
     FloatRange delay = m_delay;
     m_waitTime = delay.GetRandom();
     m_elapsedTime = 0.0f;
+}
+
+// Sets speed and pose, and goes to another place when it is time or when the way is too long or blocked.
+// FUNCTION: 00842a90 ?Update@State_Wander@sr@@UAE_NXZ
+bool State_Wander::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    srAIEntity* entity = owner->GetSrEntity();
+    if ((m_home - entity->m_transform.position).LengthSquared() < m_radius * m_radius)
+        owner->UpdateMovementAndTurn(m_nearSpeed * GetSpeed(owner->GetTeam()), false);
+    else
+        owner->UpdateMovementAndTurn(m_farSpeed * GetSpeed(owner->GetTeam()), false);
+    m_elapsedTime = owner->GetStepTime() + m_elapsedTime;
+    if (m_elapsedTime > m_waitTime && owner->GetMovement()->GetState() == 0)
+        StartMove();
+    else if (owner->GetMovement()->IsPathReady() && owner->GetEntity()->m_unknown168[3])
+    {
+        if (owner->GetMovement()->GetPathLength() > 8.0f)
+            StartMove();
+        else
+        {
+            if (owner->GetMovement()->GetDirectionToNextPoint().roll == 0.0f)
+            {
+                const gaia::AIMap::Cell& start = owner->GetMovement()->GetStart();
+                const Vec3& place = owner->GetTransform().position;
+                Vec3 way = place - start.m_place;
+                if (way.LengthSquared() < 4.0f)
+                {
+                    StartMove();
+                    goto done;
+                }
+            }
+            if (owner->IsWayTooLong(entity->m_unknown1DC == 4))
+            {
+                if (entity->m_unknown1DC != 4)
+                    entity->PlayAction(2, 4, entity->m_stance, 1.0f, 1.0f);
+            }
+            else if (entity->m_unknown1DC != 1)
+                entity->PlayAction(3, 1, entity->m_stance, 1.0f, 1.0f);
+        }
+    }
+done:
+    if (m_isAlarmed)
+    {
+        srAIEmotion* emotion = owner->GetSrEmotion();
+        if (emotion->GetUnknown0C() != 0)
+        {
+            emotion->Vf03(0);
+            emotion->ShowMood(1, 0, 0);
+        }
+    }
+    return true;
 }
 
 // The place where it stands becomes its home.

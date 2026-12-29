@@ -4,7 +4,7 @@
 #include <float.h>
 #include "SrConfig.h"
 
-#include "ElementalRenderTargets.h"
+#include "SrRenderTargets.h"
 #include "ElementalShaderBall.h"
 #include "ErrorList.h"
 #include "FDataAggregate.h"
@@ -94,11 +94,11 @@ Elemental::ShaderBall* LoadShader(ResourceId id)
     return shader;
 }
 
-// The shader in m_shaderId150, or the one in m_shaderId154 when GetUnknown3D of the render targets is set. Loaded at the first use.
+// The shader in m_shaderId150, or the one in m_shaderId154 when the graphics card can blend pictures of floats. Loaded at the first use.
 // FUNCTION: 0072f0b0 ?GetShader150@srConfig@sr@@QAEPAVShaderBall@Elemental@@XZ
 Elemental::ShaderBall* srConfig::GetShader150()
 {
-    int version = g_renderTargetManager->GetUnknown3D() ? 1 : 0;
+    int version = ((srRenderTargetManager*)g_renderTargetManager)->CanBlendFloats() ? 1 : 0;
     Elemental::ShaderBall* shader = m_shaders150[version].LookUp();
     if (!shader)
     {
@@ -121,11 +121,11 @@ Elemental::ShaderBall* srConfig::GetShader158()
     return shader;
 }
 
-// The shader in m_shaderId15C, or the one in m_shaderId160 when GetUnknown3D of the render targets is set. Loaded at the first use.
+// The shader in m_shaderId15C, or the one in m_shaderId160 when the graphics card can blend pictures of floats. Loaded at the first use.
 // FUNCTION: 0072f1f0 ?GetShader15C@srConfig@sr@@QAEPAVShaderBall@Elemental@@XZ
 Elemental::ShaderBall* srConfig::GetShader15C()
 {
-    int version = g_renderTargetManager->GetUnknown3D() ? 1 : 0;
+    int version = ((srRenderTargetManager*)g_renderTargetManager)->CanBlendFloats() ? 1 : 0;
     Elemental::ShaderBall* shader = m_shaders15C[version].LookUp();
     if (!shader)
     {

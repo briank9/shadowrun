@@ -17,7 +17,7 @@
 struct HitData;
 class MeshShape;
 namespace Adept { class JointElement; class Site; struct EntityStep; }
-namespace FasaAnim { class PoseTree; struct ClipEvent; }
+namespace FasaAnim { class PoseNode; class PoseTree; struct ClipEvent; }
 
 // This copy looks the object up first.
 template <>
@@ -47,6 +47,7 @@ class Tech;
 class ObjectApplyCallback : public FasaAnim::ApplyCallback
 {
 public:
+    // INLINE: 008dbfe0 ??0ObjectApplyCallback@sr@@QAE@PAVObject@1@@Z
     ObjectApplyCallback(Object* object) : m_object(object) {}
     virtual void Apply(FasaAnim::ChannelData* pose);                   // 0x008e25c0
 
@@ -182,6 +183,8 @@ public:
     void  KillAfter(float seconds);                                    // 0x008da1c0
     // INLINE: 0086a040 ?GetGroup@Object@sr@@QBEHXZ
     int GetGroup() const { return m_group; }
+    // INLINE: 008da1f0 ?SetGroup@Object@sr@@QAEXH@Z
+    void SetGroup(int group) { m_group = group; }
     void  RequestGroup(int group);                                     // 0x008da200
     int   FindBone(int name);                                          // 0x008dc2f0  one of the 128 names that the game knows
     // A joint other than the root that is near the middle of the object. False when it did not find one in three tries.
@@ -202,7 +205,11 @@ public:
     DamageNote* AddDamage(const HitData* hit);                         // 0x008e53c0
     ObjectAnimStateEngine* LoadAnimationStates(ResourceId id, ErrorList* errors);     // 0x008e3df0
     void  UpdateAttached(float deltaTime);                             // 0x008e5680
-    void  CreditDamage(DamageNote* last, int unknown);                 // 0x008e7400
+    void  CreditDamage(DamageNote* last, int hitKind);                 // 0x008e7400
+    // How many of the poses have a weight above 0, with all below them. Nobody asks for that.
+    int   CountPoses(const FasaAnim::PoseNode* node);                  // 0x008df290
+    int   CountPoses(const FasaAnim::SizedArray<FasaAnim::PoseNode*>& nodes);   // 0x008e2680
+    void  LogDeath(const Adept::PlayerIdentifier& killerId, Object* object, bool isSkipped, int unused, int hitKind);   // 0x008debe0
 
     // The object follows a joint or a marker of another one, 0 for the other of the two.
     void Follow(const Elemental::Element* joint, const Node* marker, bool unknown)
@@ -236,6 +243,7 @@ public:
     enum { kEventRefreshEffect = 1, kEventStopEffect = 2, kEventSetValue = 3, kEventEffectAtJoint = 4, kEventEffectAtMarker = 5 };
 
 protected:
+    friend class Biped;
     friend class OrderFormObject;
     friend class ObjectDamageUpdate;                                   // tells the other machines about the damage
     typedef std::list<DamageNote, HeapAllocator<DamageNote> > DamageNotes;

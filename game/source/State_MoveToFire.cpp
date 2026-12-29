@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_MoveToFire.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00838070-0x0083b8bf in the exe.
-// Not here: Update (0x0083ae30), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x0083ae30), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_MoveToFire.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"

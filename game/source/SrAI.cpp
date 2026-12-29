@@ -91,6 +91,15 @@ static __forceinline float GetLength(const Vec3& v)
 float GetWeightedDistanceSquared(const Vec3& a, const Vec3& b);        // 0x005cd700
 bool FormatNumber(SharedWString& out, int value);                      // 0x00488ab0
 
+// Writes a text of at most 63 characters into a buffer on the stack.
+// FUNCTION: 007704e0 ?FormatText@@YAXAAY0EA@_WPB_WZZ
+void FormatText(ShortText& out, const wchar_t* format, ...)
+{
+    va_list arguments;
+    va_start(arguments, format);
+    vswprintf_s(out, sizeof(out) / sizeof(out[0]), format, arguments);
+}
+
 namespace sr
 {
 static int g_numSpawnedCharacters;                                     // 0x019541c0  for the names of those without one
@@ -134,6 +143,10 @@ bool srAI::Vf83()
     srAIEntity* entity = GetSrEntity();
     return entity->m_stance == 2 || entity->m_stance == 4 || entity->m_stance == 1;
 }
+
+// Pushes the character, see AIEntity::SetPush.
+// FUNCTION: 00770030 ?SetPush@srAI@sr@@QAEXABUVec3@@@Z
+void srAI::SetPush(const Vec3& direction) { m_entity->SetPush(direction); }
 
 // FUNCTION: 00770040 ?SelectGoals@srAI@sr@@UAEX_N@Z
 void srAI::SelectGoals(bool isFirst)
@@ -1663,16 +1676,30 @@ void srAI::SetUpCharacter(Biped* character)
     }
 }
 
+// Takes note of what stands close in front, too.
+// FUNCTION: 00778390 ?UpdateMovement@srAI@sr@@UAEXM@Z
+void srAI::UpdateMovement(float speed)
+{
+    MoverAI::UpdateMovement(speed);
+    gaia::AIMap::PathFinder* path = GetMovement()->GetPath();
+    if (path->TryLock())
+    {
+        SteerAlongPath(0);
+        path->Unlock();
+    }
+    NoteObstaclesAhead();
+}
+
 // How much its load-out preference wants a thing, 0 without one.
 // FUNCTION: 00778540 ?GetWeight@srAI@sr@@QAEMUResourceId@@@Z
 float srAI::GetWeight(ResourceId item)
 {
     if (!m_loadOutPref)
         return 0.0f;
-    for (LoadOutPref::Wishes::Walk i = m_loadOutPref->m_wishes.GetWalk(); !i.IsAtEnd(); i.Next())
+    for (LoadOutPref::Wishes::Walk i = m_loadOutPref->m_wishes.GetWalk(); !i.IsAtEnd(); ++i)
     {
-        if (i.Get().m_item == item)
-            return i.Get().m_weight;
+        if (i->m_item == item)
+            return i->m_weight;
     }
     return 0.0f;
 }
@@ -1689,9 +1716,9 @@ bool srAI::Wants(ResourceId item)
 {
     if (!m_loadOutPref)
         return false;
-    for (LoadOutPref::Wishes::Walk i = m_loadOutPref->m_wishes.GetWalk(); !i.IsAtEnd(); i.Next())
+    for (LoadOutPref::Wishes::Walk i = m_loadOutPref->m_wishes.GetWalk(); !i.IsAtEnd(); ++i)
     {
-        if (i.Get().m_item == item && i.Get().m_weight > 0.0f)
+        if (i->m_item == item && i->m_weight > 0.0f)
             return true;
     }
     return false;

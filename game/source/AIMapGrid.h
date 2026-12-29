@@ -2,17 +2,10 @@
 #pragma once
 
 #include "Array.h"
+#include "ColoredPoint.h"
 
 namespace gaia
 {
-// A corner of the lines that show ways on the map while it is made.
-struct ColoredPoint
-{
-    Vec3     m_place;                                                  // +0x00
-    unsigned m_color;                                                  // +0x0c
-};
-typedef std::vector<ColoredPoint> ColoredPoints;
-
 // The grid is a box of areas, 16 cells long and wide and one layer high. Each area is only a number, because equal ones are stored once.
 class AIMapGrid
 {
@@ -58,7 +51,7 @@ public:
     bool CheckCell(const AIMap::Cell* cell, int code, const PathFlags& flags);   // 0x005daa10
     int  GetCellCode(const AIMap::Cell* cell);                         // 0x005daa60
     bool IsInRoom(const Vec3& place);                                  // 0x005daab0  the third list of boxes of the room
-    bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);   // 0x005daad0
+    bool HasCover(const AIMap::Cell* cell, const Vec3& from, int* isLow);   // 0x005daad0
     bool IsLedgeNear(const AIMap::Cell* cell, CompassDirection direction);   // 0x005dabf0
     bool HasEnoughNeighbours(const AIMap::Cell& cell);                 // 0x005dace0
     void GetAreaCorner(int x, int layer, int z, Vec3* corner);         // 0x005daf00
@@ -76,7 +69,7 @@ public:
     bool CheckCellAt(const Vec3& place, int code, const PathFlags& flags);   // 0x005dc440
     bool IsAtEdge(const AIMap::Cell* cell, int direction);             // 0x005dc4b0
     void UpdateAreas();                                                // 0x005dc7f0
-    bool ChangeAreas(const Vec3* from, int unknown);                   // 0x005dca00
+    bool ChangeAreas(const Vec3* from, bool isFlying);                   // 0x005dca00
     bool RateCover();                                                  // 0x005dccb0
     bool FindCellInOtherGrid(int area, int block, int* cell);          // 0x005dcf70
     void PickRandomCellAround(const AIMap::Cell* cell, float distance, AIMap::Cell* found);   // 0x005dd310
@@ -91,6 +84,8 @@ public:
                        Array<Vec3>* points);                           // 0x005ded50
     bool CanSecondJump(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& height, Array<Vec3>* points);   // 0x005df1b0
     void SortNodes();                                                  // 0x005df830
+    // Makes the nodes when the zones are ready, and joins or closes the zones that belong together or cannot be reached.
+    bool MakeNodes();                                                  // 0x005e5ca0
     int  FindNearestNode(AreaOfOperation* area, const Vec3& place, int size);   // 0x005dfee0
     void FindNearestNodes(const AIMap::Cell* cell, std::vector<int>& nodes, int count, float maxDistance);   // 0x005e0c70
     bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, const AIMap::PositionList* obstacles);   // 0x005e1de0
@@ -111,10 +106,11 @@ public:
     void DrawWay(const AIMap::Cell* from, const AIMap::Cell* to, const Array<Vec3>* points, ColoredPoints* lines);   // 0x005e15f0
     void DrawSecondJump(const AIMap::Cell* from, const AIMap::Cell* to, const Array<Vec3>* points, ColoredPoints* lines);   // 0x005e1800
 
+    float GetCellSize() const { return m_cellSize; }
+
 private:
     friend struct AIMapAreaWalk;
 
-    float GetCellSize() const { return m_cellSize; }
     __forceinline int GetSizeIndex() const { return m_size == 1 || m_size == 4 || m_size == 3 ? 1 : 0; }
     bool CheckPart(int area, int block, int cell, int code, const PathFlags& flags) const;
     AIMapArea& LookUpArea(int i) const;

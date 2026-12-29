@@ -1,6 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // RedirectionTable.cpp - the name is ours, the exe does not give the original one away.
 // Fits the animations of one skeleton to another one. The functions are at 0x004b8eb0-0x004b93bf.
+#include "NodeReference.h"
 #include "RedirectionTable.h"
 #include <string.h>
 #include "AnimationHeap.h"
@@ -109,3 +110,7 @@ void RedirectionTable::RegisterClass()
     s_class = new NodeClassData(L"FasaAnim::RedirectionTable", IO::Cachable::s_class, 21, 13, 0, s_versions, Create);
 }
 }
+// The copies for the array of tables of sr::Object, whose header has another form of the assignment.
+// INSTANTIATE: template class Array<NodeReference<FasaAnim::RedirectionTable> >;
+// INLINE: 008df9a0 ??4?$NodeReference@VRedirectionTable@FasaAnim@@@@QAEAAV0@ABV0@@Z
+// INLINE: 008e2ba0 ?Resize@?$Array@V?$NodeReference@VRedirectionTable@FasaAnim@@@@@@QAEXH@Z

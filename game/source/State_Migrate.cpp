@@ -174,6 +174,24 @@ void State_Migrate::StartMove()
     }
 }
 
+// Moves on, and starts a new move when it stands.
+// FUNCTION: 00599c00 ?Update@State_Migrate@gaia@@UAE_NXZ
+bool State_Migrate::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        MoverAI* owner = (MoverAI*)m_owner.Get();
+        if (owner->GetEntity()->m_unknown170)
+            owner->UpdateMovement(GetSpeed(owner->GetTeam()));
+        else
+            owner->UpdateMovementAndTurn(GetSpeed(owner->GetTeam()), false);
+        if (owner->GetMovement()->GetState() == 0)
+            StartMove();
+    }
+    return true;
+}
+
 // Starts the walk of a character to its assigned area.
 // FUNCTION: 00599cc0 ?Enter@State_Migrate@gaia@@UAEXXZ
 void State_Migrate::Enter()

@@ -108,17 +108,10 @@ public:
     bool RollsForTeleport();
     void SetUnknown230(bool value);                                    // 0x00952c60
     // Whether one of the two weapons is of that kind.
-    // INLINE: 00952ef0 ?HasWeapon@srAIEntity@sr@@QBE_NUResourceId@@@Z
-    bool HasWeapon(ResourceId weapon) const 
-    {
-        if (m_weaponIds[0] == weapon)
-            return true;
-        if (m_weaponIds[1] == weapon)
-            return true;
-        return false;
-    }
+    bool HasWeapon(ResourceId weapon) const;                           // 0x00952ef0
     float GetDistanceToRoundsFor(int weapon);                          // 0x00953600  as a square, or -1 without any
 
+    bool GetUnknown29F() const { return m_unknown29F; }
     // The model of one of the two weapons.
     // INLINE: 00811b60 ?GetWeaponId@srAIEntity@sr@@QBE?AUResourceId@@H@Z
     ResourceId GetWeaponId(int weapon) const { return m_weaponIds[weapon]; }

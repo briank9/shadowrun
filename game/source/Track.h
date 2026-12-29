@@ -14,13 +14,15 @@ public:
     ~SampleHistory() {}
 
     // In the place of the oldest one.
-    void Add(const float& value)
+    // INLINE: 00797ff0 ?Add@SampleHistory@@QAEXM@Z
+    void Add(float value)
     {
         int next = m_next;
         m_values[next] = value;
         next++;
-        m_next = next == m_values.GetSize() ? 0 : next;
+        m_next = next != m_values.GetSize() ? next : 0;
     }
+    const Array<float>& GetValues() const { return m_values; }
     float GetSum(float start) const;                                   // 0x008894b0
     // INLINE: 0088f120 ?GetAverage@SampleHistory@@QBEMXZ
     float GetAverage() const { return GetSum(0.0f) / m_values.GetSizeReference(); }

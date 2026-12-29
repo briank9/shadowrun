@@ -26,6 +26,16 @@ public:
     static PartyUserTransaction* CreateAdd(const Netlib::UserIdentifier& user, const Netlib::UserIndex& index, const Netlib::DyconetConnectionIndex& client,
         const Netlib::LocalUserIndex& localIndex, const Netlib::UserName& name, const Netlib::UserSkill& skill, unsigned long mutes); // 0x006932a0
 
+    // The message that a user has left the party.
+    // INLINE: 0074d570 ?CreateRemove@PartyUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@@Z
+    static PartyUserTransaction* CreateRemove(const Netlib::UserIdentifier& user)
+    {
+        PartyUserTransaction* transaction = new PartyUserTransaction;
+        transaction->m_kind = kRemove;
+        transaction->m_user = user;
+        return transaction;
+    }
+
     // INLINE: 006a1270 ?GetIndex@PartyUserTransaction@PCNetwork@@QBEABVUserIndex@Netlib@@XZ
     const Netlib::UserIndex& GetIndex() const { return m_index; }
     // INLINE: 006a1280 ?GetClient@PartyUserTransaction@PCNetwork@@QBEABVDyconetConnectionIndex@Netlib@@XZ

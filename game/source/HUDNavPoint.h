@@ -147,5 +147,6 @@ private:
     float      m_pulsePeriod;                                          // +0x130
     float      m_pulseDuration;                                        // +0x134
     float      m_radius;                                               // +0x138  of the circle in which the markers stay
+    friend class humanPlayer;
 };
 }

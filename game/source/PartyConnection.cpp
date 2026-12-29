@@ -169,15 +169,16 @@ void PartyConnection::Reset()
 }
 
 // Creates the session without keys and gives the party a new random number.
-// FUNCTION: 0068dc90 ?Host@PartyConnection@PCNetwork@@QAEXABULocalUserIndex@Netlib@@ABUSessionKind@4@PAVDataPipeFactory@4@H@Z
-void PartyConnection::Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes, int trunk)
+// FUNCTION: 0068dc90 ?Host@PartyConnection@PCNetwork@@QAEXABULocalUserIndex@Netlib@@ABUSessionKind@4@PAVDataPipeFactory@4@UTrunkIndex@4@@Z
+void PartyConnection::Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
+                           Netlib::TrunkIndex trunk)
 {
     // Nobody can find it.
     Netlib::MatchType matchType;
     matchType.m_value = 1;
     Netlib::KeyPair keys;
     keys.Clear();
-    Create(user, kind, matchType, dataPipes, trunk, keys);
+    Create(user, kind, matchType, dataPipes, trunk.m_value, keys);
     Reset();
     m_unknown1580.Randomize();
 }

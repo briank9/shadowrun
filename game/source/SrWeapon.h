@@ -90,6 +90,7 @@ private:
 
 class Weapon : public Object
 {
+    friend class Biped;
     friend class HUDReticle;
 
 public:
@@ -172,10 +173,8 @@ public:
     const ObjectHandle<Adept::Site>& GetMuzzle() const { return m_carryMode == kInHandsOther ? m_otherMuzzle : m_muzzle; }
     // INLINE: 00887b10 ?GetMarker364@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
     const ObjectHandle<Adept::Site>& GetMarker364() const { return m_carryMode == kInHandsOther ? m_otherMarker388 : m_marker364; }
-    // INLINE: 00887b30 ?GetLeftGrip@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetLeftGrip() const { return m_carryMode == kInHandsOther ? m_otherLeftGrip : m_leftGrip; }
-    // INLINE: 00887b50 ?GetRightGrip@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetRightGrip() const { return m_carryMode == kInHandsOther ? m_otherRightGrip : m_rightGrip; }
+    const ObjectHandle<Adept::Site>& GetLeftGrip() const;              // 0x00887b30
+    const ObjectHandle<Adept::Site>& GetRightGrip() const;             // 0x00887b50
     // INLINE: 00887ad0 ?GetInsideMuzzle@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
     const ObjectHandle<Adept::Site>& GetInsideMuzzle() const { return m_insideMuzzle; }
     // INLINE: 00887ae0 ?GetInsideMarker378@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
@@ -183,6 +182,11 @@ public:
     const Vec4& GetModelColor();                                       // 0x00888ac0
     void CopyPosesToModels();                                          // 0x008887b0
     void MoveEffects(PixelStorm::Event* effect);                       // 0x00891e80
+    // The settings count the joints and markers of a model together. These give the number in the list of markers, for the three
+    // models. Nothing in the exe calls them.
+    int GetMarkerNumber(int part) const;                               // 0x00889740
+    int GetInsideMarkerNumber(int part) const;                         // 0x00889850
+    int GetOtherMarkerNumber(int part) const;                          // 0x00889860
     void OnInsideAnimationEvent(const FasaAnim::ClipEvent& event);     // 0x0088e610
     void OnOutsideAnimationEvent(const FasaAnim::ClipEvent& event);    // 0x0088eb60
 

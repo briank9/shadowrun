@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // ShellData.cpp - the name comes from the class name sr::ShellData.
 // The data of the menus: maps, texts, layouts of the controller, lights. The functions are at 0x00743910-0x0074a159 in the exe.
-// Not here: 0x00744c60 (GetReferenceFile, needs another form of SharedString::operator=) and 0x00746200 (GetMapFile), not solved yet.
+// Not here: 0x00746200 (GetMapFile), not solved yet.
 #include "ShellData.h"
 
 #include <stdio.h>
@@ -338,6 +338,16 @@ static inline Adept::GameTypeMapReference* FindReference(const MapModeList& list
     if (!number.IsUnset() && number.GetLow() < list.GetNumEntries() && list[number.GetLow()] != 0)
         return list[number.GetLow()]->GetReference();
     return 0;
+}
+
+// The file of the map, empty for a map that is not known.
+// FUNCTION: 00744c60 ?GetReferenceFile@ShellData@sr@@QBE?AVSharedString@@ABVMapModeList@2@ABV?$bintOf@_K_K$0CA@@Netlib@@@Z
+SharedString ShellData::GetReferenceFile(const MapModeList& list, const MapNumber& number) const
+{
+    SharedString file("");
+    if (list[number.GetLow()])
+        file = list[number.GetLow()]->m_reference->GetUnknown38();
+    return file;
 }
 
 // Returns 0 when the number is wrong.

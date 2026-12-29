@@ -171,11 +171,10 @@ int RasterizerPC9::GetPresentInterval() { return m_parameters.m_interval; }
 
 // FUNCTION: 00678300 ?Vf4C@RasterizerPC9@PC@@UAEHH@Z
 int RasterizerPC9::Vf4C(int unknown) { return 0; }
-}
 
 // The numbers and the four letters are those of Direct3D. Its compressed kinds count by what they take for one point.
-// FUNCTION: 00678310 ?GetNumBitsOfFormat@@YGHI@Z
-int __stdcall GetNumBitsOfFormat(unsigned format)
+// FUNCTION: 00678310 ?GetNumBitsOfFormat@RasterizerPC9@PC@@UAEHI@Z
+int RasterizerPC9::GetNumBitsOfFormat(unsigned format)
 {
     switch (format)
     {
@@ -199,8 +198,6 @@ int __stdcall GetNumBitsOfFormat(unsigned format)
     return -1;
 }
 
-namespace PC
-{
 // Forgets the screen settings and lets go of the frame mark before the base part ends.
 // FUNCTION: 00678430 ?Shutdown@RasterizerPC9@PC@@UAEXXZ
 void RasterizerPC9::Shutdown()
@@ -308,7 +305,7 @@ namespace PC
 void RasterizerPC9::ForgetShaderSupport() { Rasterizer::ForgetShaderSupport(); }
 
 // ORIGINAL BUG: the quality is worked out and then not used.
-// FUNCTION: 006787b0 ?CreateTarget@RasterizerPC9@PC@@QAEHIIHHPAPAVSurface@DirectX@@PAPAX@Z
+// FUNCTION: 006787b0 ?CreateTarget@RasterizerPC9@PC@@UAEHIIHHPAPAVSurface@DirectX@@PAPAX@Z
 int RasterizerPC9::CreateTarget(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface, void** shared)
 {
     unsigned long quality = 0;
@@ -323,7 +320,7 @@ int RasterizerPC9::CreateTarget(unsigned width, unsigned height, int format, int
 }
 
 // Makes the surface without smoothing when the graphics card cannot do the wanted number of samples for this format.
-// FUNCTION: 00678830 ?CreateDepthSurface@RasterizerPC9@PC@@QAEHIIHHPAPAVSurface@DirectX@@PAPAX@Z
+// FUNCTION: 00678830 ?CreateDepthSurface@RasterizerPC9@PC@@UAEHIIHHPAPAVSurface@DirectX@@PAPAX@Z
 int RasterizerPC9::CreateDepthSurface(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface,
                                       void** shared)
 {

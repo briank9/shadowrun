@@ -34,9 +34,9 @@ void WorldModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
         IO::Read(stream, m_cell1);
         IO::Read(stream, m_cell2);
         IO::Read(stream, count);
-        m_unknown60.Resize(count);
+        m_objectFiles.Resize(count);
         for (int i = 0; i < count; ++i)
-            IO::Read(stream, m_unknown60[i]);
+            IO::Read(stream, m_objectFiles[i]);
     }
 }
 
@@ -48,10 +48,10 @@ void WorldModel::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(stream, m_cell1);
         IO::Write(stream, m_cell2);
-        int count = m_unknown60.GetSize();
+        int count = m_objectFiles.GetSize();
         IO::Write(stream, count);
         for (int i = 0; i < count; ++i)
-            IO::Write(stream, m_unknown60[i]);
+            IO::Write(stream, m_objectFiles[i]);
     }
 }
 

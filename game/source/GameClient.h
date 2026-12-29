@@ -21,6 +21,8 @@ struct ApplicationState
     // INLINE: 0069e190 ??0ApplicationState@PCNetwork@@QAE@W4Value@01@@Z
     ApplicationState(Value value) : m_value(value) {}
     const char* GetText() const { return s_texts[m_value]; }
+    // INLINE: 0074bac0 ??9ApplicationState@PCNetwork@@QBE_NABU01@@Z
+    bool operator!=(const ApplicationState& other) const { return m_value != other.m_value; }
 
     Value m_value;
 

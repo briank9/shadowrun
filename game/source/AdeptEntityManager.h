@@ -168,6 +168,15 @@ public:
     // The same as one of its copies. The original surely has only one function and leaves the choice to cl.
     Player* GetLocalPlayerByCall(const int& number) const;
 
+    // Whether no order waits.
+    // INLINE: 007cd950 ?HasNoOrders@EntityManager@Adept@@QAE_NXZ
+    bool HasNoOrders()
+    {
+        m_orderLock.Enter();
+        bool isEmpty = m_orders.empty();
+        m_orderLock.Leave();
+        return isEmpty;
+    }
     unsigned GetMilliseconds() const { return m_milliseconds; }
     // Whether the object is of one of the kinds whose changes the server sends to the other players. The name is ours; perhaps it is
     // a function of sr::ObjectManager.
@@ -176,6 +185,7 @@ public:
     // INLINE: 004eaf60 ?GetPlayers@EntityManager@Adept@@QAEAAV?$ObjectList@VPlayer@Adept@@@@XZ
     ObjectList<Player>& GetPlayers() { return m_players; }
     ObjectList<Player>& GetSetAsidePlayers() { return m_setAsidePlayers; }
+    ObjectList<Player>& GetAbandonedPlayers() { return m_abandonedPlayers; }
     DeleteList& GetDeleteList() { return m_deleteList; }
     int GetNumToDelete()
     {
@@ -214,7 +224,9 @@ public:
 
 private:
     IO::DynamicStream m_unknown110;                                    // +0x110
-    unsigned          m_milliseconds;                                  // +0x134
+
+public:
+    unsigned m_milliseconds;                                           // +0x134  the time of the session
 };
 }
 extern Adept::EntityManager* g_entityManager;                          // 0x01279074

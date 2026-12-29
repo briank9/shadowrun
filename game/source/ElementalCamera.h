@@ -82,6 +82,18 @@ public:
     void SetUnknown448(int value) { m_unknown448 = value; }
     // Works out the matrix from the part of the screen that the camera draws into.
     void UpdateViewportMatrix();                                       // 0x00404ac0
+    // Chooses that part of the screen.
+    void SetViewport(int x, int y, int width, int height)
+    {
+        m_viewport.m_x = x;
+        m_viewport.m_y = y;
+        m_viewport.m_width = width;
+        m_viewport.m_height = height;
+        m_viewport.m_minDepth = 0.0f;
+        m_viewport.m_maxDepth = 1.0f;
+        UpdateViewportMatrix();
+    }
+    void SetUnknown44C(bool value) { m_unknown44C = value; }
 
     // Where a point of the world is on the screen.
     // False when it is nearer than the near plane.

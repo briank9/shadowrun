@@ -95,7 +95,7 @@ bool State_MoveToUncover::Update()
                 if (m_chance.Roll((float)owner->GetOwnTime(), 1.0f) && !m_hasLooked)
                 {
                     m_hasLooked = true;
-                    gaia::AIMap::Cell point = owner->GetMovement()->FindPointWithView(target->GetPlace().position);
+                    gaia::AIMap::Cell point = owner->GetMovement()->FindLastPointWithoutWay(target->GetPlace().position);
                     if (point != gaia::g_noCell)
                         m_dangerPlace = point.m_place;
                     else

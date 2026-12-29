@@ -1,11 +1,15 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrDebrisMesh.cpp - the name is ours, the exe does not give the original one away.
 // Loose debris of the map. The functions are at 0x008e80e0-0x008e8560 in the exe; what joins the debris comes after them.
+// Left out: 0x008e8610 and 0x008e8bd0, which join the debris; they need the class sr::srAggregateDebrisPrimitive (0x008d6350).
 #include "SrDebrisMesh.h"
 #include "AdeptEntityManager.h"
 #include "AdeptWorld.h"
 #include "ErrorList.h"
 #include "GameAssert.h"
+#include "Havok.h"
+#include "SightCaster.h"
+#include "SrLightManager.h"
 #include "SrPortal.h"
 #include "SrSector.h"
 #include "World.h"
@@ -54,6 +58,21 @@ void DebrisMesh::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 
 // FUNCTION: 008e8250 ?Save@DebrisMesh@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void DebrisMesh::Save(IO::Stream* stream, ErrorList* errors) { SimpleMesh::Save(stream, errors); }
+
+// Whether something solid stands between a point and the place in the light record of an element. Nobody calls it.
+// FUNCTION: 008e8270 ?IsBlocked@srLightManager@sr@@SA_NPAVElement@Elemental@@ABUVec3@@@Z
+bool srLightManager::IsBlocked(Elemental::Element* element, const Vec3& from)
+{
+    Vec3 place;
+    int record = element->m_lightRecord;
+    g_srLightManager->GetPlaceOfRecord(record, place);
+    hkVector4 start, end;
+    Convert(start, from);
+    Convert(end, place);
+    SightCaster caster(0xffff, start, end);
+    int isHit = g_physicsWorld->CastRay(caster) ? 1 : 0;
+    return isHit != 0;
+}
 
 // FUNCTION: 008e8340 ?RegisterClass@DebrisMesh@sr@@SAXXZ
 void DebrisMesh::RegisterClass()

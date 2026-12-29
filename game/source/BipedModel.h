@@ -162,6 +162,7 @@ public:
     // The settings of a tech or a magic by its number, g_noResource when the character has none.
     ResourceId GetTechId(int number);                                  // 0x007ecb60
     ResourceId GetMagicId(int number);                                 // 0x007ecbb0
+    float GetUnknown9CB() const { return m_unknown9CB; }
 
 protected:
     float GetMoveSpeed(int i) const;                                   // 0x007eae10  of m_moveSpeeds, by the kind of the weapon in hand

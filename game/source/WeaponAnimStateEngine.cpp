@@ -235,20 +235,20 @@ void WeaponAnimStateEngine::BindAimValues(Biped* biped)
         m_biped = 0;
     m_aimStates[0] = FindState(0xf);
     if (m_aimStates[0])
-        SetAimInputs(0xf, (const float*)&biped->m_unknown420[2], (const float*)&biped->m_unknown420[1],
-                     (const float*)&biped->m_unknown3DC[12], (const float*)&biped->m_unknown3DC[13],
-                     (const float*)&biped->m_unknown3DC[14]);
+        SetAimInputs(0xf, &biped->m_unknown428, &biped->m_unknown424,
+                     &biped->m_unknown40C.x, &biped->m_unknown40C.y,
+                     &biped->m_unknown40C.z);
     m_aimStates[3] = FindState(0x14);
     if (m_aimStates[3])
-        SetAimInputs(0x14, (const float*)&biped->m_unknown420[2], (const float*)&biped->m_unknown420[1],
-                     (const float*)&biped->m_unknown3DC[12], (const float*)&biped->m_unknown3DC[13],
-                     (const float*)&biped->m_unknown3DC[14]);
+        SetAimInputs(0x14, &biped->m_unknown428, &biped->m_unknown424,
+                     &biped->m_unknown40C.x, &biped->m_unknown40C.y,
+                     &biped->m_unknown40C.z);
     m_aimStates[14] = FindState(0x2e);
     m_aimStates[15] = FindState(0x2f);
     if (m_aimStates[15])
-        SetAimInputs(0x2f, (const float*)&biped->m_unknown420[2], (const float*)&biped->m_unknown420[1],
-                     (const float*)&biped->m_unknown3DC[12], (const float*)&biped->m_unknown3DC[13],
-                     (const float*)&biped->m_unknown3DC[14]);
+        SetAimInputs(0x2f, &biped->m_unknown428, &biped->m_unknown424,
+                     &biped->m_unknown40C.x, &biped->m_unknown40C.y,
+                     &biped->m_unknown40C.z);
 }
 
 // PrepareState (0x008c1840) and PrepareStates (0x008c1940) are omitted: PrepareState requires a compiler barrier trick, and PrepareStates does not byte-match with clean inline expansion.
@@ -597,11 +597,11 @@ void WeaponAnimStateEngine::SetCharacterInTransitions(Biped* biped)
             continue;
         if (t->m_trigger == 0x13)
         {
-            t->m_clip->SetWantedTime((const float*)&biped->m_unknown47C[0]);
+            t->m_clip->SetWantedTime(&biped->m_unknown47C);
         }
         else if (t->m_trigger == 0x17)
         {
-            t->m_clip->SetWantedTime((const float*)&biped->m_unknown47C[0]);
+            t->m_clip->SetWantedTime(&biped->m_unknown47C);
         }
         else if (t->m_trigger == 0x14)
         {
@@ -701,7 +701,7 @@ void WeaponAnimStateEngine::OnTransitionStart(Anim::AnimTransition* transition)
     if (biped->IsControlledHere() && m_isSeenInside == biped->IsSeenInside() &&
         (transition->m_trigger == 0x13 || transition->m_trigger == 0x17))
     {
-        *(bool*)&biped->m_unknown848[0] = false;
+        biped->m_unknown848 = false;
         const ObjectHandle<Weapon>* weaponHandle = biped->GetWeaponInHand();
         if (weaponHandle)
         {
@@ -896,7 +896,7 @@ void WeaponAnimStateEngine::UpdateWeapon(float deltaTime)
     Biped* biped = m_biped.LookUp();
     if (*(char*)&biped->m_unknown834 != 7)
     {
-        if (((bool*)&biped->m_unknown848[0])[1])
+        if (biped->m_unknown849)
             PlayOverlay(0x40);
         else
             PlayOverlay(0xe);
