@@ -175,6 +175,17 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     helper text apart from wrong numbering. Exact types count (`void*` against `char*`).
   - A register for offset AND address in ours, two in the exe: `addByteOffset(const T* base, int offset)` called at every use, no named pointer.
   - Take the parameter LIST of a helper from the reference too, and call the shared helper in short `else` branches instead of writing it out.
+  - THE BIG SOLVER FUNCTIONS (00c02460, 00bf6bb0, 00c0c220, 00bfc200, 00c11850, 22 to 25 KB each) are put together from helpers that also exist
+    as small matched functions. Row solvers: 00c07aa0 linear limits, 00c07e90 angular limits, 00c08270 bilateral, 00c084c0 with own tau, 00c08960
+    angular, 00c08ac0 single contact, 00c08d30 pulley, 00c08fa0 pair contact, 00c09730 3d friction, 00c09dc0 2d friction, 00c0a2e0 linear and
+    00c0a580 angular friction, 00c0b9e0 angular and 00c0bd10 linear motor. Helpers: 00bf2260, 00bf2360, 00bf2400, 00bf2520, 00bf2700 (velocity
+    error), 00bf2950, 00bf2c30, 00bf2ac0 (impulse), 00bf2ff0 (two impulses). First make ONE header fit all of these, then use it in the big ones.
+    Shape: the first header is reached by a `goto` into the `while (true) switch`; case 20 falls into 19 with `current = 0`; the exit of case 17
+    goes to a label in front of the loop. Take a named pointer to the motor data (54 rows).
+  - A helper that exists out of line has to be compiled as that function itself. A wrapper around it adds parameters and so numbers.
+    An unused last parameter (`info` in Halo 3) leaves no code but takes a number too.
+  - Symbol numbers restart in every function: many variants fit in one file, each in its own namespace (48 in 1.5 seconds).
+  - A search over named references also picks ones that nothing uses. That is filler: remove them or use them before handing in.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
