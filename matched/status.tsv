@@ -57109,7 +57109,7 @@ matched/00b0d560_Geom_ClipSegmentAgainstPlane.cpp	81d34fdb2fcb	00b0d560	Havok::G
 matched/00b0d7c0_Havok_FUN_00b0d7c0.cpp	58ef5b24d25a	00b0d7c0	Havok::FUN_00b0d7c0	100.0	4638
 matched/00b0e9e0_Pack_CompactIndexTable.cpp	0ebfa035c12d	00b0e9e0	Havok::Pack_CompactIndexTable	100.0	305
 matched/00b0eb20_Table_RemoveSwapLastAndCompact.cpp	cc32e694a3be	00b0eb20	Havok::Table_RemoveSwapLastAndCompact	100.0	86
-matched/00b0eb80_FUN_00b0eb80.cpp	114affd8ed01	00b0eb80	Havok::FUN_00b0eb80	99.6	5854
+matched/00b0eb80_FUN_00b0eb80.cpp	86628ceac269	00b0eb80	Havok::FUN_00b0eb80	99.7	5854
 matched/00b10260_Dist_ComputeMinMaxSquared.cpp	b93359b17e72	00b10260	Havok::Dist_ComputeMinMaxSquared	100.0	3311
 matched/00b10f50_Stream_ParseCompressedRecord.cpp	2ecca8c295a6	00b10f50	Havok::Stream_ParseCompressedRecord	100.0	795
 matched/00b11270_Havok_FUN_00b11270.cpp	f3dc14dfc429	00b11270	Havok_FUN_00b11270	100.0	29
@@ -57970,7 +57970,7 @@ matched/00b44c30_Havok_FUN_00b44c30.cpp	f7a58fdc44c3	00b44c30	Havok_FUN_00b44c30
 matched/00b44c80_FUN_00b44c80.cpp	d71e771e5927	00b44c80	Havok::FUN_00b44c80	100.0	198
 matched/00b44d50_Havok_hk_00b44d50.cpp	fe2899d82476	00b44d50	Havok::hk_00b44d50	100.0	127
 matched/00b44dd0_Havok_hk_00b44dd0.cpp	7ffc55771b31	00b44dd0	Havok::hk_00b44dd0	100.0	178
-matched/00b44e90_Havok_hk_00b44e90.cpp	70fc2e89664b	00b44e90	Havok::hk_00b44e90	96.5	2287
+matched/00b44e90_Havok_hk_00b44e90.cpp	0c1c91684c4c	00b44e90	Havok::hk_00b44e90	99.8	2287
 matched/00b45780_Havok_hk_00b45780.cpp	9a9876019ba9	00b45780	Havok::hk_00b45780	99.5	3428
 matched/00b464f0_Havok_FUN_00b464f0.cpp	7bbf5514cb85	00b464f0	Havok_FUN_00b464f0	100.0	57
 matched/00b46530_Havok_FUN_00b46530.cpp	211ecdc0b03a	00b46530	Havok_FUN_00b46530	100.0	35
@@ -64224,7 +64224,7 @@ matched/00bf33b0_NoOp_Stub5.cpp	c0f9ea685d01	00bf33b0	Havok::NoOp_Stub5	100.0	1
 matched/00bf33c0_Havok_FUN_00bf33c0.cpp	77f88f611c14	00bf33c0	Havok_FUN_00bf33c0	100.0	1
 matched/00bf33d0_Phys_IntegrateStateStep.cpp	3160295fd02f	00bf33d0	Havok::Phys_IntegrateStateStep	100.0	508
 matched/00bf35d0_Solver_UpdateChainRows.cpp	3e39a7d16756	00bf35d0	Havok::Solver_UpdateChainRows	100.0	1746
-matched/00bf3cb0_Solver_SolveBallSocketChain.cpp	8f9bd84fd4df	00bf3cb0	Havok::Solver_ComputeRowJacobian	99.6	5482
+matched/00bf3cb0_Solver_SolveBallSocketChain.cpp	ff8aadef8481	00bf3cb0	Havok::Solver_ComputeRowJacobian	99.7	5482
 matched/00bf5220_Records_ClearByType.cpp	3c6e8cb7fa33	00bf5220	Havok::Records_ClearByType	100.0	267
 matched/00bf5330_Physics_ApplyCollisionBlend.cpp	5747ae3e56e1	00bf5330	Havok::Physics_ApplyCollisionBlend	98.9	2554
 matched/00bf5d30_Havok_Physics_StepSolverPass.cpp	7cb60cf8f3eb	00bf5d30	Havok::Physics_StepSolverPass	95.6	3706
@@ -64287,7 +64287,7 @@ matched/00c17fa0_Constraint_ComputeResidualTerm.cpp	8728314acf67	00c17fa0	Havok:
 matched/00c18040_Havok_FUN_00c18040.cpp	3d2f578839bb	00c18040	Havok_FUN_00c18040	100.0	8
 matched/00c18050_Havok_FUN_00c18050.cpp	e6c45062b102	00c18050	Havok_FUN_00c18050	100.0	14
 matched/00c18060_Havok_FUN_00c18060.cpp	c18e9e4541d9	00c18060	Havok_FUN_00c18060	100.0	28
-matched/00c18080_Havok_FUN_00c18080.cpp	4e1766762076	00c18080	Havok::FUN_00c18080	99.0	7080
+matched/00c18080_Havok_FUN_00c18080.cpp	a20c4ca2e083	00c18080	Havok::FUN_00c18080	99.3	7080
 matched/00c19c30_Havok_FUN_00c19c30.cpp	76f6c766ef76	00c19c30	Havok_FUN_00c19c30	100.0	15
 matched/00c19c40_FUN_00c19c40.cpp	008df7bbcb21	00c19c40	Havok::FUN_00c19c40	100.0	7084
 matched/00c1b7f0_Havok_FUN_00c1b7f0.cpp	a40361fa8861	00c1b7f0	Havok_FUN_00c1b7f0	100.0	65
