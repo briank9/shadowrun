@@ -5806,3 +5806,13 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **When the code is one instruction too long or too short, compare with a minimal diff before you believe a large gain.** Row against row, a
   dropped instruction looked like 317 -> 28 wrong rows; it was really 24 -> 28 (006ae9b0). The same way 00b13700 jumps to 39.6% with a wrong
   order of additions.
+
+## LESSONS FROM PRs #2845 AND #2846 (2026-12-28; 00be3ff0 99.6%, 00bf3cb0 99.6%, 00bed6f0 99.7%, all still open)
+
+- **An unused `const float&` in an inlined helper only shifts the symbol numbers** (00bf3cb0): the result depends on the total shift modulo 24
+  and not on the place. +12 and +36 give the same code, +24 gives the code without any. So try each remainder once and not each place.
+  Such a name may be used to find out which order the exe has; it is filler and does not belong in game/.
+- **Three index variables with the same number of uses get their places in the reverse order of their last subtraction** (00bed6f0).
+  Order of declaration, blocks, small structs and the kind of loop do not change that.
+- **`(*this)(i) += a(i)` in `add4` together with `(*this)(i) *= a(i)` in `mul4(v)`** turns `[ecx+eax]` into `[eax+ecx]` in a later copy
+  (00be3ff0), but it moves the first product of a `dot3`.
