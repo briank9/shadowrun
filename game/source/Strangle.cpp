@@ -2,11 +2,15 @@
 // Strangle.cpp - the name is ours, the exe does not give the original one away.
 // The magic that covers the ground with crystals.
 // The functions are at 0x00869880-0x0086dd2b in the exe.
-// Not here: 0x0086c630 (ActNow), which chooses the places of the crystals around the hit point and is not written as normal C++ yet,
-// and small copies of functions of other classes.
+// Not here: small copies of functions of other classes.
 #include "Strangle.h"
 #include "AICoreObject.h"
+#include "AnglesCode.h"
+#include "AnglesOfMatrix.h"
 #include "ClassData.h"
+#include "DirectionFrame.h"
+#include "Glue.h"
+#include "MatrixFromAnglesCode.h"
 #include "ObjectNames.h"
 #include "SrBiped.h"
 #include "SrBipedModel.h"
@@ -123,6 +127,221 @@ found:
         gaia::WorldAI* worldAI = gaia::g_worldAI;
         if (worldAI)
             worldAI->Receive(MakeCrystalMessage(GetIndex(crystal), 0, 0));
+    }
+}
+
+static inline float GetNumber(const Matrix4x3& place, int row, int column) { return place[row][column]; }
+
+// A point from inside the matrix to the outside. The two do the same: the order in which the numbers are read follows from the way they
+// are reached.
+static __forceinline void TransformPoint(Vec3& out, const Vec3& v, const Matrix4x3& place)
+{
+    out.x = v[0] * place[0][0] + v[1] * place[1][0] + v[2] * place[2][0] + place[3][0];
+    out.y = v[0] * place[0][1] + v[1] * place[1][1] + v[2] * place[2][1] + place[3][1];
+    out.z = v[0] * place[0][2] + v[1] * place[1][2] + v[2] * place[2][2] + place[3][2];
+}
+static __forceinline Vec3 GetTransformed(const Vec3& v, const Matrix4x3& place)
+{
+    Vec3 out;
+    out.x = v[0] * GetNumber(place, 0, 0) + v[1] * GetNumber(place, 1, 0) + v[2] * GetNumber(place, 2, 0) + GetNumber(place, 3, 0);
+    out.y = v[0] * GetNumber(place, 0, 1) + v[1] * GetNumber(place, 1, 1) + v[2] * GetNumber(place, 2, 1) + GetNumber(place, 3, 1);
+    out.z = v[0] * GetNumber(place, 0, 2) + v[1] * GetNumber(place, 1, 2) + v[2] * GetNumber(place, 2, 2) + GetNumber(place, 3, 2);
+    return out;
+}
+
+static inline float RandomFrom(float low, float high)
+{
+    float fraction = RandomFloat();
+    return fraction * (high - low) + low;
+}
+
+// The same as SetIdentity, but the constants are read each time.
+static __forceinline void MakeIdentity(Matrix4x3& place)
+{
+    place[0][0] = g_one;
+    place[0][1] = g_zero;
+    place[0][2] = g_zero;
+    place[1][0] = g_zero;
+    place[1][1] = g_one;
+    place[1][2] = g_zero;
+    place[2][0] = g_zero;
+    place[2][1] = g_zero;
+    place[2][2] = g_one;
+    place[3][0] = g_zero;
+    place[3][1] = g_zero;
+    place[3][2] = g_zero;
+}
+
+// The server looks for the places of the crystals of one cast. The first is the hit point itself. From there eleven rays go up, down and
+// to the sides, the way the caster looks: five close to the point, six 3 m in front of it. A ray that hits the ground gives a place; one
+// that goes to the side is followed by one that goes down from its hit point. Then every place gets a crystal that is moved a little
+// and leans at random.
+// FUNCTION: 0086c630 ?ActNow@Strangle@sr@@UAEXPBUVec3@@0@Z
+void Strangle::ActNow(const Vec3* place, const Vec3* up)
+{
+    Magic::ActNow(place, up);
+    Biped* owner = m_owner.LookUp();
+    if (!GetObjectManager()->DecidesTeams())
+        return;
+
+    StrangleModel* model = (StrangleModel*)GetModelByCall();
+    float spread = model->m_spread;
+    int limit = model->m_maxCount;
+    float radius = model->m_radius;
+    // An unused group, or a new one.
+    int number;
+    Group* group = 0;
+    int numGroups = m_groups.size();
+    for (number = 0; number < numGroups; ++number)
+    {
+        Group* old = m_groups[number];
+        if (!old)
+        {
+            group = new Group;
+            m_groups[number] = group;
+            break;
+        }
+        if (old->m_count == -1)
+        {
+            group = old;
+            break;
+        }
+    }
+    if (!group)
+    {
+        number = m_groups.size();
+        group = new Group;
+        m_groups.push_back(group);
+    }
+    group->m_count = 0;
+
+    int filterGroup = owner->GetGlueHandle().LookUp()->GetFilterGroup();
+    Vec3 direction = owner->GetAimDirectionReference();
+    Angles look;
+    look.SetFromDirection(direction);
+    Matrix4x3 world;
+    MakeIdentity(world);
+    float x, y, z;
+    world[3][0] = x = place->x;
+    world[3][1] = y = place->y;
+    world[3][2] = z = place->z;
+    float upY = up->y;
+    float roll = 0.0f;
+    if (upY < 0.7f)
+        roll = 3.1415927f;
+    ((Matrix3x3&)world).SetFromAngles(Angles(look.pitch, look.yaw, roll));
+
+    Vec3 positions[12], normals[12];
+    positions[0] = Vec3(x, y, z);
+    normals[0].x = up->x;
+    normals[0].y = upY;
+    normals[0].z = up->z;
+    int count = 1;
+    Vec3 starts[11], ends[11];
+    bool goesOn[11];
+    const float nearZ = -0.4f, farZ = -3.0f, step = 0.3f;
+    starts[0] = Vec3(0, 0, nearZ);
+    ends[0] = Vec3(0, radius, nearZ + step);
+    goesOn[0] = false;
+    starts[1] = Vec3(0, 0, nearZ);
+    ends[1] = Vec3(radius * 0.7f, radius * 0.7f, nearZ + step);
+    goesOn[1] = true;
+    starts[2] = Vec3(radius * 0.7f, radius * 0.7f, nearZ + step);
+    ends[2] = starts[2];
+    ends[2].y -= radius;
+    ends[2].z += step;
+    goesOn[2] = false;
+    starts[3] = Vec3(0, 0, nearZ);
+    ends[3] = Vec3(-radius * 0.7f, radius * 0.7f, nearZ + step);
+    goesOn[3] = true;
+    starts[4] = Vec3(-radius * 0.7f, radius * 0.7f, nearZ + step);
+    ends[4] = starts[4];
+    ends[4].y -= radius;
+    ends[4].z += step;
+    goesOn[4] = false;
+    starts[5] = Vec3(0, 0, farZ);
+    ends[5] = Vec3(0, radius, farZ + step);
+    goesOn[5] = false;
+    starts[6] = Vec3(0, 0, farZ);
+    ends[6] = Vec3(0, -radius, farZ + step);
+    goesOn[6] = false;
+    starts[7] = Vec3(0, 0, farZ);
+    ends[7] = Vec3(radius * 0.8f, radius * 0.5f, farZ + step);
+    goesOn[7] = true;
+    starts[8] = Vec3(radius * 0.8f, radius * 0.5f, farZ + step);
+    ends[8] = starts[8];
+    ends[8].y -= radius;
+    ends[8].z += step;
+    goesOn[8] = false;
+    starts[9] = Vec3(0, 0, farZ);
+    ends[9] = Vec3(-radius * 0.8f, radius * 0.5f, farZ + step);
+    goesOn[9] = true;
+    starts[10] = Vec3(-radius * 0.8f, radius * 0.5f, farZ + step);
+    ends[10] = starts[10];
+    ends[10].y -= radius;
+    ends[10].z += step;
+    goesOn[10] = false;
+
+    // A ray after one that goes on begins where that one has hit, and that place is already one of the world.
+    bool isLocal = true;
+    Vec3 start;
+    for (int i = 0; count < model->m_maxCount && i < 11 && count < 12; ++i)
+    {
+        if (isLocal)
+            TransformPoint(start, starts[i], world);
+        else
+            start = starts[i];
+        Vec3 end = GetTransformed(ends[i], world);
+        isLocal = true;
+        Vec3 hit, normal;
+        bool isObject;
+        if (CastRayForPlace(start, end, 2, filterGroup, &hit, &normal, &isObject) && !isObject)
+        {
+            if (GetDifference(start, hit).LengthSquared() > 0.0625f)
+            {
+                positions[count] = hit;
+                normals[count] = normal;
+                ++count;
+            }
+            if (goesOn[i])
+            {
+                starts[i + 1] = hit;
+                isLocal = false;
+            }
+        }
+    }
+
+    // The random numbers are taken for places beyond the limit, too.
+    int numSent = 0;
+    Vec3 offset;
+    for (int i = 0; i < count; ++i)
+    {
+        offset.x = RandomFrom(-spread, spread);
+        offset.z = RandomFrom(-spread, spread);
+        offset.y = RandomFrom(model->m_height.m_low, model->m_height.m_high);
+        if (numSent < limit)
+        {
+            Vec3 axis = normals[i];
+            Vec3 position = positions[i];
+            Matrix4x3 frame;
+            MakeIdentity(frame);
+            ((DirectionFrame&)frame).TurnAxis(axis, 1, 0, 2);
+            position += GetTransformed(offset, frame);
+            Angles turn;
+            turn.roll = Angles::Zero().roll;
+            turn.yaw = RandomFrom(-3.1415927f, 3.1415927f);
+            turn.pitch = RandomFrom(0, model->m_tilt.m_value);
+            Matrix4x3 leaning;
+            MakeIdentity(leaning);
+            ((Matrix3x3&)leaning).SetFromAngles(turn);
+            Matrix4x3 result;
+            Multiply(result, leaning, frame);
+            AnglesOfMatrix angles;
+            angles.SetFromMatrix(result);
+            ObjectManager* manager = GetObjectManager();
+            manager->QueueMagicObject(owner, GetNumber(), position, angles, 0, number);
+            ++numSent;
+        }
     }
 }
 

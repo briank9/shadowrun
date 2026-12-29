@@ -296,3 +296,16 @@ void Dialogue::SpeakAnnouncerLine(int voice, int key, int mode, int count, int r
     }
 }
 }
+
+// Inline copies of std::vector<SharedWString, HeapAllocator<SharedWString> > iterators in the exe.
+// INLINE: 008a3420 ??0?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAE@XZ
+// INLINE: 008a3430 ??D?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QBEABVSharedWString@@XZ
+// INLINE: 008a3440 ??E?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAEAAV01@XZ
+// INLINE: 008a3480 ??8?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QBE_NABV01@@Z
+// INLINE: 008a3f30 ??0?$_Vector_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAE@XZ
+// INLINE: 008a3f40 ??D?$_Vector_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QBEAAVSharedWString@@XZ
+// INLINE: 008a3f50 ??C?$_Vector_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QBEPAVSharedWString@@XZ
+// INLINE: 008a3f60 ??E?$_Vector_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAEAAV01@XZ
+// INLINE: 008a3fa0 ??9?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QBE_NABV01@@Z
+// INSTANTIATE: template class std::_Vector_const_iterator<SharedWString, HeapAllocator<SharedWString> >;
+// INSTANTIATE: template class std::_Vector_iterator<SharedWString, HeapAllocator<SharedWString> >;

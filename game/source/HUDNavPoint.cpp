@@ -514,6 +514,13 @@ void HUDNavPoint::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
         IO::ReadValue(stream, m_radius);
 }
 
+// One color for everything, stays until it is removed and does not flash. The exe has it far from the others, at 0x00761680.
+// FUNCTION: 00761680 ?AddByCall@HUDNavPoint@sr@@QAEHPAVReceiver@Adept@@ABVSharedWString@@ABUVec3@@HABUVec4@@@Z
+int HUDNavPoint::AddByCall(Adept::Receiver* object, const SharedWString& text, const Vec3& place, int kind, const Vec4& color)
+{
+    return Add(object, text, place, kind, color, color, color, color, -1.0, 0.0, -1.0, -1.0, true, true);
+}
+
 // Counts the numbers up. Whether there was an object is kept, so that Draw can remove the marker when the object is gone.
 // FUNCTION: 00901870 ?Add@HUDNavPoint@sr@@QAEHPAVReceiver@Adept@@ABVSharedWString@@ABUVec3@@HABUVec4@@333NNNN_N4@Z
 int HUDNavPoint::Add(Adept::Receiver* object, const SharedWString& text, const Vec3& place, int kind, const Vec4& color,

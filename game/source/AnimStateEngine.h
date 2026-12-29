@@ -4,12 +4,16 @@
 
 #include "AnimTransition.h"
 #include "Array.h"
+#include "GameMemory.h"
 #include "Node.h"
 #include "ResourceId.h"
 #include "SharedWString.h"
+#include <new>
 
 namespace Anim
 {
+extern int g_stateHeapDesc;                                            // 0x01277a30
+
 // Where the states get their memory from. Only the third function is known.
 class StateHeap
 {
@@ -17,6 +21,19 @@ public:
     virtual void Vf00() = 0;
     virtual void Vf01() = 0;
     virtual void Destroy(int unknown) = 0;
+};
+
+// A fixed-size pool of states or transitions. The name is a guess.
+class StateHeapPool : public StateHeap
+{
+public:
+    StateHeapPool(int count, void* desc, int elemSize, int flag);      // 0x00bc7cd0
+    virtual void Vf00();
+    virtual void Vf01();
+    virtual void Destroy(int unknown);
+
+private:
+    char m_unknown04[0x50];
 };
 
 class AnimStateEngine : public Node

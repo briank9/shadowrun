@@ -3,20 +3,10 @@
 
 #include "LocalUser.h"
 #include "SrHudCalls.h"
+#include "XuiHudManager.h"
 
 namespace sr
 {
-class XUIHudManager
-{
-public:
-    void ShowStatisticsScreen(bool isShown);                           // 0x00736320
-    bool IsStatisticsScreenOnTop();                                    // 0x00734c50
-    bool IsPauseMenuOnTop();                                           // 0x00734be0
-    void OpenSmartlink(int player);                                    // 0x007362c0
-    void TogglePauseMenu(int player);                                  // 0x007363f0
-};
-extern XUIHudManager* g_hudManager;                                    // 0x0194352c
-
 // Orders for a player of this machine.
 void PostTakeProfile(int number, Netlib::LocalUserIndex user);         // 0x00711d80
 void PostChooseTeam(int team, Netlib::LocalUserIndex user);            // 0x00711d60

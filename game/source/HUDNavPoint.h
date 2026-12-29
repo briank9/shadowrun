@@ -36,6 +36,8 @@ public:
     {
         return Add(object, text, place, kind, color, color, color, color, -1.0, 0.0, -1.0, -1.0, true, true);
     }
+    // The same for the places where the exe calls it.
+    int AddByCall(Adept::Receiver* object, const SharedWString& text, const Vec3& place, int kind, const Vec4& color);   // 0x00761680
     void Remove(int number);                                           // 0x00900230
     bool HasObject(const Adept::Entity* object);                       // 0x008ffab0
     bool HasMarker(int number) { return FindMarker(number) != 0; }

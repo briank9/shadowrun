@@ -29,26 +29,26 @@ GrappleModel::~GrappleModel() {}
 // FUNCTION: 007e2220 ??0GrappleModel@sr@@QAE@PAVClassData@@@Z
 GrappleModel::GrappleModel(ClassData* classData) : TechModel(classData)
 {
-    m_unknownB8 = g_noResource;
-    m_unknownC0 = 0.5f;
-    m_unknownC4 = 45.0f;
-    m_unknownC8 = 30.0f;
-    m_unknownCC = 24.0f;
-    m_unknownD0 = 12.0f;
-    m_unknownD4 = 10.0f;
-    m_unknownD8 = 1.0f;
-    m_unknownDC = Vec3(0.4f, 0.4f, 0.4f);
-    m_unknownE8 = g_noResource;
-    m_unknownF0 = g_noResource;
-    m_unknownF8 = g_noResource;
-    m_unknown100 = g_noResource;
-    m_unknown108 = g_noResource;
-    m_unknown110 = g_noResource;
-    m_unknown118 = g_noResource;
-    m_unknown120 = g_noResource;
-    m_unknown128 = g_noResource;
-    m_unknown130 = g_noResource;
-    m_unknown138 = g_noResource;
+    m_hookModel = g_noResource;
+    m_hookRechargeTime = 0.5f;
+    m_range = 45.0f;
+    m_hookSpeed = 30.0f;
+    m_pullSpeed = 24.0f;
+    m_victimPullSpeed = 12.0f;
+    m_victimPullSpeedDead = 10.0f;
+    m_victimPullTime = 1.0f;
+    m_victimSpeedFactors = Vec3(0.4f, 0.4f, 0.4f);
+    m_readyEffect = g_noResource;
+    m_contactEffect = g_noResource;
+    m_blockedEffect = g_noResource;
+    m_fireEffect = g_noResource;
+    m_attachedEffect = g_noResource;
+    m_refusedEffect = g_noResource;
+    m_missEffect = g_noResource;
+    m_ropeEffect = g_noResource;
+    m_pullEffect = g_noResource;
+    m_tornEffect = g_noResource;
+    m_arrivalEffect = g_noResource;
 }
 
 // FUNCTION: 007e2490 ?Create@GrappleModel@sr@@SAPAXW4HandlePool@@@Z
@@ -67,28 +67,28 @@ void GrappleModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
     TechModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknownB8);
-        IO::Read(stream, m_unknownC0);
-        IO::Read(stream, m_unknownC4);
-        IO::Read(stream, m_unknownC8);
-        IO::Read(stream, m_unknownCC);
-        IO::Read(stream, m_unknownD0);
-        IO::Read(stream, m_unknownD4);
-        IO::Read(stream, m_unknownD8);
-        IO::Read(stream, m_unknownDC);
-        IO::Read(stream, m_unknownE8);
-        IO::Read(stream, m_unknownF0);
-        IO::Read(stream, m_unknownF8);
-        IO::Read(stream, m_unknown100);
-        IO::Read(stream, m_unknown108);
-        IO::Read(stream, m_unknown110);
-        IO::Read(stream, m_unknown118);
-        IO::Read(stream, m_unknown120);
-        IO::Read(stream, m_unknown128);
-        IO::Read(stream, m_unknown130);
-        IO::Read(stream, m_unknown138);
-        IO::Read(stream, m_unknown140);
-        IO::Read(stream, m_unknown148);
+        IO::Read(stream, m_hookModel);
+        IO::Read(stream, m_hookRechargeTime);
+        IO::Read(stream, m_range);
+        IO::Read(stream, m_hookSpeed);
+        IO::Read(stream, m_pullSpeed);
+        IO::Read(stream, m_victimPullSpeed);
+        IO::Read(stream, m_victimPullSpeedDead);
+        IO::Read(stream, m_victimPullTime);
+        IO::Read(stream, m_victimSpeedFactors);
+        IO::Read(stream, m_readyEffect);
+        IO::Read(stream, m_contactEffect);
+        IO::Read(stream, m_blockedEffect);
+        IO::Read(stream, m_fireEffect);
+        IO::Read(stream, m_attachedEffect);
+        IO::Read(stream, m_refusedEffect);
+        IO::Read(stream, m_missEffect);
+        IO::Read(stream, m_ropeEffect);
+        IO::Read(stream, m_pullEffect);
+        IO::Read(stream, m_tornEffect);
+        IO::Read(stream, m_arrivalEffect);
+        IO::Read(stream, m_blockingMaterials);
+        IO::Read(stream, m_ignoredMaterials);
     }
 }
 
@@ -98,28 +98,28 @@ void GrappleModel::Save(IO::Stream* stream, ErrorList* errors)
     TechModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownB8);
-        IO::Write(stream, m_unknownC0);
-        IO::Write(stream, m_unknownC4);
-        IO::Write(stream, m_unknownC8);
-        IO::Write(stream, m_unknownCC);
-        IO::Write(stream, m_unknownD0);
-        IO::Write(stream, m_unknownD4);
-        IO::Write(stream, m_unknownD8);
-        IO::Write(stream, m_unknownDC);
-        IO::Write(stream, m_unknownE8);
-        IO::Write(stream, m_unknownF0);
-        IO::Write(stream, m_unknownF8);
-        IO::Write(stream, m_unknown100);
-        IO::Write(stream, m_unknown108);
-        IO::Write(stream, m_unknown110);
-        IO::Write(stream, m_unknown118);
-        IO::Write(stream, m_unknown120);
-        IO::Write(stream, m_unknown128);
-        IO::Write(stream, m_unknown130);
-        IO::Write(stream, m_unknown138);
-        IO::Write(stream, m_unknown140);
-        IO::Write(stream, m_unknown148);
+        IO::Write(stream, m_hookModel);
+        IO::Write(stream, m_hookRechargeTime);
+        IO::Write(stream, m_range);
+        IO::Write(stream, m_hookSpeed);
+        IO::Write(stream, m_pullSpeed);
+        IO::Write(stream, m_victimPullSpeed);
+        IO::Write(stream, m_victimPullSpeedDead);
+        IO::Write(stream, m_victimPullTime);
+        IO::Write(stream, m_victimSpeedFactors);
+        IO::Write(stream, m_readyEffect);
+        IO::Write(stream, m_contactEffect);
+        IO::Write(stream, m_blockedEffect);
+        IO::Write(stream, m_fireEffect);
+        IO::Write(stream, m_attachedEffect);
+        IO::Write(stream, m_refusedEffect);
+        IO::Write(stream, m_missEffect);
+        IO::Write(stream, m_ropeEffect);
+        IO::Write(stream, m_pullEffect);
+        IO::Write(stream, m_tornEffect);
+        IO::Write(stream, m_arrivalEffect);
+        IO::Write(stream, m_blockingMaterials);
+        IO::Write(stream, m_ignoredMaterials);
     }
 }
 }

@@ -6,6 +6,8 @@
 #include "FixedArray.h"
 #include "GameMath.h"
 
+namespace sr { class WeaponAnimStateEngine; }
+
 namespace Anim
 {
 class BlendSlot;
@@ -51,6 +53,7 @@ public:
     static NodeLiteClassData* s_class;                                 // 0x012779e8
 
 protected:
+    friend class sr::WeaponAnimStateEngine;
     // Moves the present place towards the inputs.
     void UpdateInput(float deltaTime, Vec3* position);
     void AddToLimits(float x, float y, float z)

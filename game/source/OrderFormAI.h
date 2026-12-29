@@ -11,15 +11,6 @@ namespace gaia
 {
 class Squad;
 
-// A text with a number that this file never uses. The name is ours.
-struct NamedNumber
-{
-    NamedNumber() : m_number(0) {}
-
-    SharedWString m_name;                                              // +0x00
-    int           m_number;                                            // +0x04
-};
-
 class OrderFormAI : public Adept::OrderFormWithPlacement
 {
 public:
@@ -36,6 +27,18 @@ public:
 
     virtual void CarryOut();                                           // 0x005ce200
 
+    // For a minion: the enemy that it has to hunt, or the place that it has to guard.
+    void SetTarget(const Adept::Entity* target, const Vec3& place, bool hasTarget)
+    {
+        m_target = target;
+        m_targetPlace = place;
+        m_hasTarget = hasTarget;
+    }
+    bool HasTarget() const { return m_hasTarget; }
+    const ObjectHandle<Adept::Entity>& GetTarget() const { return m_target; }
+    const Vec3& GetTargetPlace() const { return m_targetPlace; }
+    const TeamId& GetTeam() const { return m_team; }
+
     bool IsLeader() const { return m_isLeader; }
     void SetLeader(bool isLeader) { m_isLeader = isLeader; }
 
@@ -47,12 +50,14 @@ private:
     bool               m_unknown61;                                    // +0x61
     bool               m_unknown62;                                    // +0x62
     bool               m_isLeader;                                     // +0x63
-    int                m_unknown64;                                    // +0x64  never set in this file
+    bool               m_hasTarget;                                    // +0x64  only set for minions
     TeamId             m_team;                                         // +0x68
     ResourceId         m_unknown70;                                    // +0x70
     ObjectHandle<Node> m_unknown78;                                    // +0x78
     SharedWString      m_unknown7C;                                    // +0x7c
-    NamedNumber        m_unknown80;                                    // +0x80
-    int                m_unknown88[6];                                 // +0x88  never used in this file
+    SharedWString      m_unknown80;                                    // +0x80
+    ObjectHandle<Adept::Entity> m_target;                              // +0x84
+    Vec3               m_targetPlace;                                  // +0x88
+    int                m_unknown94[3];                                 // +0x94  never used in this file
 };
 }

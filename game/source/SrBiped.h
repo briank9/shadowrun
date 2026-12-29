@@ -25,8 +25,12 @@ class Projectile;
 class srPlayer;
 class MagicModel;
 class TechModel;
+class BipedAnimStateEngine;
+class BipedAnimTransitionState;
+class srBipedAnimStateEngine;
 class Weapon;
 class WeaponAnimStateEngine;
+class WeaponAnimTransitionState;
 
 class Biped : public Object
 {
@@ -414,6 +418,7 @@ public:
     ResourceId GetStrikeSurfaceEffect(int strike);                     // 0x0093f9e0
     ResourceId GetSwingEffect(int strike);                             // 0x0093fa70
     bool CanFireInAnimation();                                         // 0x0093fcf0
+    bool HasAmmoInClip();                                              // 0x0093ffc0
     bool IsReloading(int unknown);                                     // 0x009401d0
     bool IsUnknown940280();                                            // 0x00940280  asks the animation; fits the spread of a strike
     bool IsUnknown9402D0();                                            // 0x009402d0  asks the animation
@@ -430,6 +435,7 @@ public:
     bool CollectStrikeHits(StrikeHits& hits, StrikeContacts& contacts, LookupMap<unsigned, int>& struckObjects, LookupMap<int, int>& struckBodies);   // 0x00943210
     void SetHandPlacement(Weapon* weapon);                             // 0x00961540
     void SetWeaponAnimationModels(Weapon* weapon, int unknown);        // 0x0096ad20
+    void Unknown967590();                                              // 0x00967590
     void FitHandsToWeapon(BipedModel* model);                          // 0x0096e510
 
     static Adept::EntityClassData* s_class;                            // 0x019579e8
@@ -500,7 +506,9 @@ public:
     bool IsProtected() const { return m_isProtected; }
     void SetProtected(bool value) { m_isProtected = value; }
     void SetTimedEffectTime(float time) { m_timedEffectTime = time; }
+    void SetUnknown905(bool value) { m_unknown905 = value; }
     Vec3 GetAimDirection() const { return m_aimDirection; }
+    const Vec3& GetAimDirectionReference() const { return m_aimDirection; }
     Vec3 GetAimDirectionByCall() const;                                // 0x0077d520  the same
     // Tells his anti-magic tech, if he has one that is at work, about the new character. The name is ours.
     void PassAntiMagicTo(Biped* character);                            // 0x0093f4d0
@@ -515,6 +523,10 @@ private:
     friend class BipedGlue;
     friend class ReloadComboHolder;
     friend class MeleeComboHolder;
+    friend class WeaponAnimStateEngine;
+    friend class WeaponAnimTransitionState;
+    friend class BipedAnimStateEngine;
+    friend class BipedAnimTransitionState;
 
     // GetMagic for the places where the exe has its code in place.
     Magic* LookUpMagic(int magic)

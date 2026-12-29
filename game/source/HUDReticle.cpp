@@ -298,8 +298,8 @@ void HUDReticle::Draw()
     if (weapon->CannotShoot() && weapon->GetMaxReserve() < 5)
     {
         Biped* target = weapon->FindStrikeTarget();
-        if (smartlink && smartlink->IsOn() && g_xuiHudManager)
-            g_xuiHudManager->SetSmartlinkOnEnemy(target && target->GetTeam().IsEnemy(biped->GetTeam()));
+        if (smartlink && smartlink->IsOn() && g_hudManager)
+            g_hudManager->SetSmartlinkOnEnemy(target && target->GetTeam().IsEnemy(biped->GetTeam()));
         if (target)
         {
             if (target->GetTeam().IsEnemy(biped->GetTeam()))
@@ -314,8 +314,8 @@ void HUDReticle::Draw()
     {
         if (camera->m_isOnTarget || (camera->m_unknownF4 && camera->m_unknown106 && (!model->m_unknown344 || model->m_unknown394 > 0.0f)))
         {
-            if (smartlink && smartlink->IsOn() && g_xuiHudManager)
-                g_xuiHudManager->SetSmartlinkOnEnemy(camera->m_isOnEnemy);
+            if (smartlink && smartlink->IsOn() && g_hudManager)
+                g_hudManager->SetSmartlinkOnEnemy(camera->m_isOnEnemy);
             if (camera->m_isOnEnemy)
             {
                 color = m_enemyColor;
@@ -334,8 +334,8 @@ void HUDReticle::Draw()
         }
         else
         {
-            if (smartlink && smartlink->IsOn() && g_xuiHudManager)
-                g_xuiHudManager->SetSmartlinkOnEnemy(false);
+            if (smartlink && smartlink->IsOn() && g_hudManager)
+                g_hudManager->SetSmartlinkOnEnemy(false);
             color = m_normalColor;
         }
         if (m_wasOnEnemy)

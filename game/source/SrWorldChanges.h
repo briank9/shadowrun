@@ -7,6 +7,9 @@
 #include "ResourceId.h"
 #include "TeamId.h"
 
+struct Vec3;
+namespace Adept { class Entity; }
+
 extern void* g_shadowrunHeap;                                          // 0x01942e4c  the name is ours
 
 namespace sr
@@ -53,6 +56,17 @@ class BipedResurrectionChange : public SmallWorldChange
 public:
     // The characters by their places in the table of handles; hold is the number under which the caster holds back essence.
     BipedResurrectionChange(Biped* caster, Array<unsigned short>& characters, int hold, int cost);   // 0x0094aea0
+
+private:
+    int m_unknown04[7];                                                // +0x04
+};
+
+// The seal of a minion: the effect that shows what it hunts or guards.
+class MinionSealChange : public WorldChange
+{
+public:
+    // The target may be 0; then the seal lies on the ground.
+    MinionSealChange(Biped* magician, Biped* minion, Adept::Entity* target, const Vec3& place);   // 0x00948a20
 
 private:
     int m_unknown04[7];                                                // +0x04

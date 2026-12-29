@@ -120,6 +120,8 @@ public:
     static NodeLiteClassData* s_class;                                 // 0x012779d8
 
     friend class AnimStateEngine;
+    friend class sr::WeaponAnimStateEngine;
+    friend class sr::BipedAnimStateEngine;
 
 protected:
     int               m_step;                                          // +0x24  see Step

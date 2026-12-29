@@ -7,6 +7,14 @@
 
 class Node;
 
+namespace sr
+{
+class BipedAnimStateEngine;
+class BipedAnimTransitionState;
+class WeaponAnimStateEngine;
+class WeaponAnimTransitionState;
+}
+
 namespace Anim
 {
 class AnimMultiHolder;
@@ -78,6 +86,10 @@ public:
     static NodeLiteClassData* s_class;                                 // 0x012779d0
 
     friend class AnimStateEngine;
+    friend class sr::WeaponAnimStateEngine;
+    friend class sr::WeaponAnimTransitionState;
+    friend class sr::BipedAnimStateEngine;
+    friend class sr::BipedAnimTransitionState;
 
     // The name is a guess.
     void GiveWay()
@@ -141,6 +153,10 @@ public:
 
     friend class AnimStateEngine;
     friend class AnimTransition;
+    friend class sr::WeaponAnimStateEngine;
+    friend class sr::WeaponAnimTransitionState;
+    friend class sr::BipedAnimStateEngine;
+    friend class sr::BipedAnimTransitionState;
 
 protected:
     BlenderNodeBase* m_animation;                                      // +0x24

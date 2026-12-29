@@ -52,6 +52,7 @@ public:
     static NodeLiteClassData* s_class;                                 // 0x01959e54
 
 private:
+    friend class WeaponAnimStateEngine;
     // Whether another round shall follow. The character has one mark for the arms that the player sees and one for the body.
     // INLINE: 008bf590 ?IsNextAsked@ReloadComboHolder@sr@@ABE_NPBVBiped@2@@Z
     bool IsNextAsked(const Biped* biped) const;

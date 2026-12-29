@@ -107,9 +107,9 @@ void Magic::FireProjectile(const ResourceId& model, const Matrix4x3* place)
 }
 
 // The first thing that the ray hits. isObject: it is an object and not the ground.
-// FUNCTION: 0087c860 ?CastRayForPlace@sr@@YG_NABUVec3@@0GGPAU2@1PA_N@Z
-bool __stdcall CastRayForPlace(const Vec3& from, const Vec3& to, unsigned short layer, unsigned short group, Vec3* point, Vec3* normal,
-                               bool* isObject)
+// FUNCTION: 0087c860 ?CastRayForPlace@Magic@sr@@IAE_NABUVec3@@0GGPAU3@1PA_N@Z
+bool Magic::CastRayForPlace(const Vec3& from, const Vec3& to, unsigned short layer, unsigned short group, Vec3* point, Vec3* normal,
+                            bool* isObject)
 {
     hkVector4 hkFrom;
     Convert(hkFrom, from);

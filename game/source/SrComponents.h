@@ -1,4 +1,4 @@
-// The parts of game objects of Shadowrun itself: the base classes, and what others use of the techs and magics whose own files are not built yet.
+// The parts of game objects of Shadowrun itself: the base classes, the techs and the magics.
 #pragma once
 
 #include "Ammo.h"
@@ -10,20 +10,10 @@
 #include "Hearing.h"
 #include "Hologram.h"
 #include "Magic.h"
+#include "Minion.h"
 #include "SrClassGroup.h"
 #include "SrComponent.h"
 #include "Strangle.h"
 #include "Tech.h"
 #include "TreeOfLife.h"
 #include "Zoom.h"
-
-namespace sr
-{
-class Minion : public Magic
-{
-public:
-    static void SaveNew(IO::Stream* stream, const Adept::ComponentModel* model);   // 0x00879450
-
-    static Adept::ComponentClassData* s_class;                         // 0x01959cf4
-};
-}

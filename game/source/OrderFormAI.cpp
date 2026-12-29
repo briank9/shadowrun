@@ -25,7 +25,7 @@ void OrderFormAI::Set(bool unknown60, const TeamId& team, bool unknown61, const 
     if (unknown7C)
         m_unknown7C = unknown7C->GetText();
     if (unknown80)
-        m_unknown80.m_name = unknown80->GetText();
+        m_unknown80 = unknown80->GetText();
     m_unknown62 = unknown62;
 }
 
@@ -77,7 +77,7 @@ void OrderFormAI::CarryOut()
     AnglesOfMatrix angles;
     angles.SetFromMatrix(m_place);
     Node* character = CreateCharacter(m_model, position, angles, m_unknown60, m_team, m_unknown61, m_unknown70, m_unknown78.LookUp(),
-                                      m_unknown7C, m_unknown80.m_name, m_unknown62);
+                                      m_unknown7C, m_unknown80, m_unknown62);
     if (m_callback)
         m_callback(this, character, m_context);
 }

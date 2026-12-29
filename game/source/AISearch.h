@@ -31,6 +31,7 @@ struct PathFlags
     unsigned m_unknown4 : 1;
     unsigned m_unknown8 : 1;
 };
+extern PathFlags g_pathFlags;                                          // 0x01279e9c  what most searches take; the name is ours
 extern PathFlags g_noPathFlags;                                        // 0x01279ea0
 
 struct PathPoint

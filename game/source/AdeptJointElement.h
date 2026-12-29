@@ -81,6 +81,7 @@ public:
     // Clears a flag whose meaning is not known; Ghost calls it when it stops.
     // INLINE: 00868d60 ?ClearUnknown270@RootJointElement@Adept@@QAEXXZ
     void ClearUnknown270() { m_unknown270 = false; }
+    bool HasUnknown270() const { return m_unknown270; }
 
     void BuildJointLists();                                            // 0x00516960
     // Both give the other one a parent; the difference is not known.

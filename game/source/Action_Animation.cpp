@@ -2,17 +2,37 @@
 // Action_Animation.cpp - the name is ours, the exe does not give the original one away.
 // Script action: plays an animation on the chosen object or character.
 // The functions are at 0x0082d040-0x0082dfe3 in the exe.
-// FinishStep (0x0082d860) is not here: it only matches when cl sees the body of Matrix3x3::SetFromAngles (0x004f11a0), which has
-// no file yet. For the chosen object or character it calls ApplyTo; without a target it does so for every line of the file
-// m_animation, each of which names an object and a place next to m_place.
 #include "Action_Animation.h"
+#include "AIEntity.h"
+#include "Cachable.h"
 #include "ErrorList.h"
-#include "SrObject.h"
+#include "MatrixFromAnglesCode.h"
+#include "MoverAI.h"
 #include "SrClassGroup.h"
+#include "SrObject.h"
+#include "WordsOfText.h"
+#include <stdio.h>
 
 namespace sr
 {
 Adept::ReceiverClassData* Action_Animation::s_class;
+
+// One line of a file with animations. The first word names the object; six numbers may follow, a place and angles.
+struct AnimationLine
+{
+    int           m_unknown00[0x30];                                   // +0x00
+    SharedWString m_text;                                              // +0xc0
+    int           m_unknownC4;                                         // +0xc4
+};
+// Only the part that is used here.
+struct AnimationLines
+{
+    int GetSize() const { return m_numLines; }
+
+    int           m_unknown00[0x10];                                   // +0x00
+    AnimationLine m_lines[2];                                          // +0x40
+    int           m_numLines;                                          // +0x1d0
+};
 
 static unsigned short s_versions[] = { 0, 2, 3, 4, 5, 6 };             // 0x01103a34
 
@@ -140,6 +160,74 @@ void Action_Animation::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_number);
         IO::Write(stream, m_unknownA0);
     }
+}
+
+// Without a target every line of the file m_animation is done, each for the object it names. An object with numbers is first put beside
+// m_place. The file has the angles in the order yaw, pitch, roll. A character that is the target only gets the animation when it is dead.
+// FUNCTION: 0082d860 ?FinishStep@Action_Animation@sr@@UAEXXZ
+void Action_Animation::FinishStep()
+{
+    Action::FinishStep();
+    if (m_isDone)
+        return;
+    if (m_target.IsBlank())
+    {
+        if (m_animation == g_noResource)
+            return;
+        ErrorList errors;
+        AnimationLines* lines = (AnimationLines*)IO::GetCachable(m_animation, &errors);
+        for (int i = 0; i < lines->GetSize(); ++i)
+        {
+            AnimationLine& line = lines->m_lines[i];
+            SharedWString text(line.m_text);
+            text.ToLower();
+            SharedWString name = ((const WordsOfText&)text).GetWord(0, L" ");
+            gaia::ScriptValue value(name);
+            Object* object = (Object*)value.GetObject(GetOwner().LookUp());
+            if (object && !object->IsA(gaia::MoverAI::s_class))
+            {
+                SharedWString numbers = ((const WordsOfText&)text).GetRest(L" ");
+                if (!numbers.IsBlank() && (m_kind == kLoad || m_kind == kPlay))
+                {
+                    struct { Vec3 place; Angles angles; } offset;
+                    Vec3& place = offset.place;
+                    Angles& angles = offset.angles;
+                    if (swscanf_s(numbers.GetText(), L"%f %f %f %f %f %f", &place.x, &place.y, &place.z, &angles.yaw, &angles.pitch,
+                                  &angles.roll) == 6)
+                    {
+                        Matrix4x3 local;
+                        ((Matrix3x3&)local).SetFromAngles(angles);
+                        (&local.x)[3] = place;
+                        Matrix4x3 base;
+                        m_place.GetTransform(base, GetOwner().Get());
+                        Matrix4x3 transform = local * base;
+                        object->MoveTo(transform, false);
+                    }
+                }
+                ApplyTo(object, g_noResource, &line);
+            }
+        }
+    }
+    else
+    {
+        if (GetTargetKind() == gaia::kValueObject)
+        {
+            Object* object = (Object*)GetTarget();
+            if (object)
+                ApplyTo(object, m_animation, 0);
+        }
+        else if (GetTargetKind() == gaia::kValueCharacter)
+        {
+            gaia::MoverAI* character = (gaia::MoverAI*)GetTarget();
+            if (!character->IsAnyoneAlive())
+            {
+                Object* object = (Object*)character->GetEntity()->GetCharacterHandle().Get();
+                if (object)
+                    ApplyTo(object, m_animation, 0);
+            }
+        }
+    }
+    m_isDone = true;
 }
 
 // FUNCTION: 0082d760 ?RegisterClass@Action_Animation@sr@@SAXXZ

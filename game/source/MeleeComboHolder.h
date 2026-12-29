@@ -63,6 +63,8 @@ public:
     static NodeLiteClassData* s_class;                                 // 0x01959e5c
 
 private:
+    friend class WeaponAnimStateEngine;
+    friend class BipedAnimStateEngine;
     // The marks in the character. A holder with another use has none.
     // INLINE: 008c0170 ?IsNextAsked@MeleeComboHolder@sr@@ABE_NPBVBiped@2@@Z
     bool IsNextAsked(const Biped* biped) const;

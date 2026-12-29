@@ -191,6 +191,8 @@ public:
     static Adept::ComponentClassData* s_class;                         // 0x01959cfc
 
 protected:
+    bool CastRayForPlace(const Vec3& from, const Vec3& to, unsigned short layer, unsigned short group, Vec3* point, Vec3* normal,
+                         bool* isObject);                              // 0x0087c860
     MagicModel* GetModel() const { return ((const NodeReference<MagicModel>&)m_model).Get(); }
     MagicModel* GetModelByCall() const { return ((const NodeReference<MagicModel>&)m_model).GetByCall(); }
 

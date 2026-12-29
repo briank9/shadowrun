@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Equipment.cpp - the name is ours, the exe does not give the original one away.
-// The base class of magic and tech. The functions are at 0x00881290-0x008817ba in the exe.
+// The base class of magic and tech. The functions are at 0x00881290-0x00881a68 in the exe.
 // Not here: the empty 0x00881320; 0x00881500-0x0088158a, small functions for a stream of bits, and 0x00881540, 0x00881660, which nobody
 // calls.
 #include "Equipment.h"
@@ -122,4 +122,117 @@ void Equipment::RegisterClass()
 // Returns the number of a magic or tech from its settings.
 // FUNCTION: 00881770 ?GetNumber@Equipment@sr@@UAEHXZ
 int Equipment::GetNumber() { return ((const NodeReference<EquipmentModel>&)m_model).Get()->GetNumber(); }
+
+// The number of a magic or tech from its name, for the texts that show on which button it is. False for an unknown name.
+// FUNCTION: 008817c0 ?FindMagicOrTech@sr@@YA_NABVSharedWString@@PAH@Z
+bool FindMagicOrTech(const SharedWString& name, int* number)
+{
+    if (!(name != L"noEquipment"))
+    {
+        *number = Equipment::kNoEquipment;
+        return true;
+    }
+    if (!(name != L"minionMagic"))
+    {
+        *number = Equipment::kMinionMagic;
+        return true;
+    }
+    if (!(name != L"teleportMagic"))
+    {
+        *number = Equipment::kTeleportMagic;
+        return true;
+    }
+    if (!(name != L"strangleMagic"))
+    {
+        *number = Equipment::kStrangleMagic;
+        return true;
+    }
+    if (!(name != L"treeOfLifeMagic"))
+    {
+        *number = Equipment::kTreeOfLifeMagic;
+        return true;
+    }
+    if (!(name != L"ghostMagic"))
+    {
+        *number = Equipment::kGhostMagic;
+        return true;
+    }
+    if (!(name != L"gustMagic"))
+    {
+        *number = Equipment::kGustMagic;
+        return true;
+    }
+    if (!(name != L"resurrectionMagic"))
+    {
+        *number = Equipment::kResurrectionMagic;
+        return true;
+    }
+    if (!(name != L"mageBlastMagic"))
+    {
+        *number = Equipment::kMageBlastMagic;
+        return true;
+    }
+    if (!(name != L"transformMagic"))
+    {
+        *number = Equipment::kTransformMagic;
+        return true;
+    }
+    if (!(name != L"geckoTech"))
+    {
+        *number = Equipment::kGeckoTech;
+        return true;
+    }
+    if (!(name != L"gliderTech"))
+    {
+        *number = Equipment::kGliderTech;
+        return true;
+    }
+    if (!(name != L"zoomTech"))
+    {
+        *number = Equipment::kZoomTech;
+        return true;
+    }
+    if (!(name != L"hologramTech"))
+    {
+        *number = Equipment::kHologramTech;
+        return true;
+    }
+    if (!(name != L"visionTech"))
+    {
+        *number = Equipment::kVisionTech;
+        return true;
+    }
+    if (!(name != L"hearingTech"))
+    {
+        *number = Equipment::kHearingTech;
+        return true;
+    }
+    if (!(name != L"smartlinkTech"))
+    {
+        *number = Equipment::kSmartlinkTech;
+        return true;
+    }
+    if (!(name != L"grappleTech"))
+    {
+        *number = Equipment::kGrappleTech;
+        return true;
+    }
+    if (!(name != L"antiMagicTech"))
+    {
+        *number = Equipment::kAntiMagicTech;
+        return true;
+    }
+    if (!(name != L"reflexesTech"))
+    {
+        *number = Equipment::kReflexesTech;
+        return true;
+    }
+    // The name with a spelling mistake counts, too.
+    if (!(name != L"ressurectionMagic"))
+    {
+        *number = Equipment::kResurrectionMagic;
+        return true;
+    }
+    return false;
+}
 }

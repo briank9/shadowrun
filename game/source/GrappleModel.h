@@ -24,28 +24,28 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957ca0
 
-protected:
-    ResourceId m_unknownB8;                                            // +0xb8
-    float m_unknownC0;                                                 // +0xc0
-    float m_unknownC4;                                                 // +0xc4
-    float m_unknownC8;                                                 // +0xc8
-    float m_unknownCC;                                                 // +0xcc
-    float m_unknownD0;                                                 // +0xd0
-    float m_unknownD4;                                                 // +0xd4
-    float m_unknownD8;                                                 // +0xd8
-    Vec3 m_unknownDC;                                                  // +0xdc
-    ResourceId m_unknownE8;                                            // +0xe8
-    ResourceId m_unknownF0;                                            // +0xf0
-    ResourceId m_unknownF8;                                            // +0xf8
-    ResourceId m_unknown100;                                           // +0x100
-    ResourceId m_unknown108;                                           // +0x108
-    ResourceId m_unknown110;                                           // +0x110
-    ResourceId m_unknown118;                                           // +0x118
-    ResourceId m_unknown120;                                           // +0x120
-    ResourceId m_unknown128;                                           // +0x128
-    ResourceId m_unknown130;                                           // +0x130
-    ResourceId m_unknown138;                                           // +0x138
-    Array<unsigned> m_unknown140;                                      // +0x140
-    Array<unsigned> m_unknown148;                                      // +0x148
+    // The names of the settings come from what the tech does with them.
+    ResourceId m_hookModel;                                            // +0xb8  the tip of the hook
+    float m_hookRechargeTime;                                          // +0xc0  until the hook can be fired again
+    float m_range;                                                     // +0xc4  metres that the hook flies
+    float m_hookSpeed;                                                 // +0xc8
+    float m_pullSpeed;                                                 // +0xcc
+    float m_victimPullSpeed;                                           // +0xd0  for a character that hangs at the hook
+    float m_victimPullSpeedDead;                                       // +0xd4  the same when the owner is dead
+    float m_victimPullTime;                                            // +0xd8  seconds, longer ones get free
+    Vec3 m_victimSpeedFactors;                                         // +0xdc  what is left of his speed when he comes free
+    ResourceId m_readyEffect;                                          // +0xe8
+    ResourceId m_contactEffect;                                        // +0xf0
+    ResourceId m_blockedEffect;                                        // +0xf8
+    ResourceId m_fireEffect;                                           // +0x100
+    ResourceId m_attachedEffect;                                       // +0x108
+    ResourceId m_refusedEffect;                                        // +0x110
+    ResourceId m_missEffect;                                           // +0x118  also when it is switched off
+    ResourceId m_ropeEffect;                                           // +0x120
+    ResourceId m_pullEffect;                                           // +0x128  as long as the hook holds
+    ResourceId m_tornEffect;                                           // +0x130  something came between
+    ResourceId m_arrivalEffect;                                        // +0x138
+    Array<unsigned> m_blockingMaterials;                               // +0x140  on these the hook does not hold
+    Array<unsigned> m_ignoredMaterials;                                // +0x148  and on these it just ends
 };
 }

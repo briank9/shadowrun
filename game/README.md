@@ -539,8 +539,16 @@
 | `source/HUDControl.cpp` | 10 (sr: the three quick slots and the throwables) and 38 inline copies | all match |
 | `source/HUDBinding.cpp` | 36 (sr: the wheel that puts magic and tech into the quick slots) and 1 inline copies | all match; left out: 0x00911680 (LoadNames), 0x0090f600 (DrawSegment). |
 | `source/BitmapRange.cpp` | 1 (sr: a small function of its own file, because cl would put it into the callers) and 0 inline copies | all match |
-| `source/Dialogue.cpp` | 20 (spoken-line manager: voices, rules, queue, events) | all match; left out: TakeVoice 0x008a7570, Announce 0x008aa390, TriggerLine 0x008aa690, Update 0x008aaff0, OnKill 0x008ab530 |
-| `source/DialogueText.cpp` | 5 (spoken-line text formatting, sound token expansion, playback) | all match; left out: FindAreaForPlaceholder 0x008a4980, FormatLine 0x008a7c80 |
+| `source/Dialogue.cpp` | 20 + 272 container copies (spoken-line manager: voices, rules, queue, events) | all match; left out: TakeVoice 0x008a7570, Announce 0x008aa390, TriggerLine 0x008aa690, Update 0x008aaff0, OnKill 0x008ab530 |
+| `source/DialogueText.cpp` | 5 + 9 container copies (spoken-line text formatting, sound token expansion, playback) | all match; left out: FindAreaForPlaceholder 0x008a4980, FormatLine 0x008a7c80 |
+| `source/WeaponAnimStateEngine.cpp` | 51 (classes `sr::WeaponAnimStateEngine` and `sr::WeaponAnimTransitionState`: animation states, overlays, melee combos, and reloads of a weapon and the arms that hold it) | all match; left out: PrepareState 0x008c1840, PrepareStates 0x008c1940, PlayOverlay 0x008c3140, StartReload 0x008c3490, UpdateShotOverlay 0x008c3a10, AddAimPoses 0x008c4b10 |
+| `source/BipedAnimStateEngine.cpp` | 33 (classes `sr::BipedAnimStateEngine` and `sr::BipedAnimTransitionState`: animation states and transitions of a character's body) | all match; left out: FindTransition 0x008c5390, BindValues 0x008c6020, NewTransition 0x008c6240, NewTransition 0x008c62e0, OnTransitionStart 0x008c6400 |
+| `source/SrBipedAnimStateEngine.cpp` | 7 (class `sr::srBipedAnimStateEngine`: derived body animation engine without fields of its own) | all match; left out: - |
+| `source/Grapple.cpp`, `Grapple.h` | 17 (class `sr::Grapple`: the tech with the hook on a rope) | all match; left out: 0x008755a0 |
+| `source/Minion.cpp`, `Minion.h` | 110 (class `sr::Minion`: the magic that summons a minion), 79 of them copies of containers | all match |
+| `source/SrBipedElement.cpp`, `SrBipedElement.h`, `AdeptBipedElement.h` | 10 (class `sr::srBipedElement`: what is drawn of a character) | all match |
+| `source/SrDecalManager.cpp`, `SrDecalManager.h`, `AdeptDecalManager.h` | 10 (class `sr::srDecalManager`: on what there can be decals) | all match |
+| `source/AnglesOfMatrixCode.h`, `MatrixFromAnglesCode.h` | 1 each (bodies that some callers must see) | match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1209,3 +1217,19 @@
 - Equal copies for several element types follow each other in the exe in one fixed order (here HUDBitmap, Marker, Look). A search by bytes gives the names in the wrong order; the callers decide (t/kn.py, t/cal.py of game_hud2).
 - `ObjectHandle<T>::Get()` is the out-of-line call, whereas `LookUp()` is the inlined `FindObject`. In `Dialogue::ExpandSoundName`, replacing `entity->GetElement()` with `(Elemental::Element*)entity->GetElementHandle().Get()` and `gameType->GetCarriedThing(0).Get()` closed an 88-byte diff and matched 100%.
 - Keep inline constructors in shared headers free of `ObjectHandle<T>(const T&)` on forward-declared types (`DialogueControlEntry`), or other translation units that only include the header without the full class definition will fail to compile.
+- Putting a thin derived class (`sr::srBipedAnimStateEngine`) in its own `.cpp` file prevents MSVC `/O2` from inlining base constructors and `Load` into it, matching the original `.obj` boundary (`bad_alloc::_Msg()` static address differs from `BipedAnimStateEngine.obj`).
+- Inline accessors in `SrWeapon.h` (`GetMarker364`, `GetInsideMarker378`) differ from out-of-line calls in `WeaponAnimStateEngine` (`PlayOverlay`, `UpdateShotOverlay`), producing a 3-byte diff when called from another translation unit.
+- `ObjectHandle::LookUp()` uses a single fixed volatile-entry read order; functions in the exe that mix two different inline handle-lookup schedules or require a barrier after `LookUp()` cannot match without forbidden `volatile` or `_ReadWriteBarrier()` tricks.
+- Small `__forceinline` helpers (`TryPlayMovementOverlay`, `IsHolderStateFinished`) reproduce repeated inlined checks without adding extra stack slots or changing register allocation.
+- When matched/ has a clean match and the real classes do not match, change the text of matched/ towards ours one difference at a time. What breaks the match is the mistake.
+- A function that does not use `this` can still be a member: `Magic::CastRayForPlace` as a static function cost Strangle::ActNow 66% (other registers in the whole function).
+- Visible bodies: `MatrixFromAnglesCode.h` (Matrix3x3::SetFromAngles) for Strangle::ActNow and Action_Animation::FinishStep, `AnglesOfMatrixCode.h` for Minion::CreateObject (10.8 to 95.2%).
+- A row of a matrix written through the array, `(&local.x)[3] = place;`, instead of `local.position = place;` decides the operand order of the product that follows. The same for a copy of all rows in a loop (Minion::CreateObject, 99.4 to 100%).
+- Operand order in `v[0] * place[0][0]`: an inline function that gives the number of the matrix by value turns it round.
+- `MakeIdentity` with the constants read each time, against `Matrix4x3::SetIdentity` with two locals: the exe has both.
+- A difference that goes directly into a constructor, `Angles direction(Vec3(*place) - Vec3(frame.position));`, not through a named vector.
+- `if (manager->DecidesTeams()) { ... }` around the whole body instead of an early return can change all registers.
+- An argument of a small class by value is built in the place of the argument; `mov eax,[eax]; push eax` means a plain number that is taken as the class inside.
+- `value != false` for a bool gives cmp/setne instead of a copy.
+- `float& t = m_member; t = 0.0f;` holds the order of the loads that follow.
+- Loops that remove entries: read the entry, `++i`, then look up the handle.

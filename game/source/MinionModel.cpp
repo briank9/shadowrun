@@ -34,13 +34,13 @@ void MinionModel::SaveNewEntity(IO::Stream* stream) { Minion::SaveNew(stream, th
 // FUNCTION: 007e3770 ??0MinionModel@sr@@QAE@PAVClassData@@@Z
 MinionModel::MinionModel(ClassData* classData) : MagicModel(classData)
 {
-    m_unknownF8 = g_noResource;
-    m_unknown100 = g_noResource;
+    m_targetMinion = g_noResource;
+    m_guardMinion = g_noResource;
     m_unknown118 = g_noResource;
-    m_unknown108 = 5.0f;
-    m_unknown10C = Vec3(-1.0f, 0.0f, 2.0f);
-    m_unknown120 = g_noResource;
-    m_unknown128 = g_noResource;
+    m_targetRadius = 5.0f;
+    m_offset = Vec3(-1.0f, 0.0f, 2.0f);
+    m_targetSealEffect = g_noResource;
+    m_groundSealEffect = g_noResource;
 }
 
 // Creates an object of its class: gets 304 bytes and a handle, then runs the constructor with the class data; returns null when there
@@ -62,11 +62,11 @@ void MinionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
     MagicModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        IO::Read(stream, m_unknownF8);
+        IO::Read(stream, m_targetMinion);
         if (key.IsFromVersion(7))
-            IO::Read(stream, m_unknown100);
+            IO::Read(stream, m_guardMinion);
         else
-            m_unknown100 = m_unknownF8;
+            m_guardMinion = m_targetMinion;
         if (!key.IsFromVersion(3))
         {
             int unused;
@@ -76,10 +76,10 @@ void MinionModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
             IO::Read(stream, m_unknown118);
         if (key.IsFromVersion(7))
         {
-            IO::Read(stream, m_unknown108);
-            IO::Read(stream, m_unknown10C);
-            IO::Read(stream, m_unknown120);
-            IO::Read(stream, m_unknown128);
+            IO::Read(stream, m_targetRadius);
+            IO::Read(stream, m_offset);
+            IO::Read(stream, m_targetSealEffect);
+            IO::Read(stream, m_groundSealEffect);
         }
     }
 }
@@ -91,13 +91,13 @@ void MinionModel::Save(IO::Stream* stream, ErrorList* errors)
     MagicModel::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        IO::Write(stream, m_unknownF8);
-        IO::Write(stream, m_unknown100);
+        IO::Write(stream, m_targetMinion);
+        IO::Write(stream, m_guardMinion);
         IO::Write(stream, m_unknown118);
-        IO::Write(stream, m_unknown108);
-        IO::Write(stream, m_unknown10C);
-        IO::Write(stream, m_unknown120);
-        IO::Write(stream, m_unknown128);
+        IO::Write(stream, m_targetRadius);
+        IO::Write(stream, m_offset);
+        IO::Write(stream, m_targetSealEffect);
+        IO::Write(stream, m_groundSealEffect);
     }
 }
 }

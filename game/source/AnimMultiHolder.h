@@ -5,6 +5,12 @@
 #include "BlendBaseSlot.h"
 #include "FixedArray.h"
 
+namespace sr
+{
+class BipedAnimStateEngine;
+class WeaponAnimStateEngine;
+}
+
 namespace Anim
 {
 // What a transition needs to know about its times. All numbers count frames, 30 in a second; a negative one counts from the end.
@@ -162,6 +168,9 @@ public:
     }
 
     static NodeLiteClassData* s_class;                                 // 0x012779cc
+
+    friend class sr::WeaponAnimStateEngine;
+    friend class sr::BipedAnimStateEngine;
 
 private:
     // By weight, never the same one twice in a row.

@@ -24,13 +24,13 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957cac
 
-protected:
-    ResourceId m_unknownF8;                                            // +0xf8
-    ResourceId m_unknown100;                                           // +0x100
-    float m_unknown108;                                                // +0x108
-    Vec3 m_unknown10C;                                                 // +0x10c
+    // Minion reads them. The names are ours.
+    ResourceId m_targetMinion;                                         // +0xf8  what comes when an enemy is near the place, or nothing
+    ResourceId m_guardMinion;                                          // +0x100  what comes without one, or nothing
+    float      m_targetRadius;                                         // +0x108  how near the enemy has to be
+    Vec3       m_offset;                                               // +0x10c  where it appears, seen from the magician
     ResourceId m_unknown118;                                           // +0x118
-    ResourceId m_unknown120;                                           // +0x120
-    ResourceId m_unknown128;                                           // +0x128
+    ResourceId m_targetSealEffect;                                     // +0x120  the seal on the enemy that it has to hunt
+    ResourceId m_groundSealEffect;                                     // +0x128  the seal on the ground that it has to guard
 };
 }
