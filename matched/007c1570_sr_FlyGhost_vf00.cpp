@@ -1,4 +1,4 @@
-// STATUS: 99.5% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source, all stack slots, both matrix products and the angles right. Left: 7 rows, operand order of two adds (z of the sideways move, yaw), an address temp number modulo 4
+// STATUS: MATCH
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -12,6 +12,8 @@ struct Vec3 {
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    void AddWide(const Vec3& v) { x += v.x; y += v.y; z = (float)((double)z + v.z); }
+    void Add(const Vec3& v) { const float vx = v.x, vy = v.y, vz = v.z; x += vx; y += vy; z += vz; }
     Vec3& operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
     float& operator[](int i) { return (&x)[i]; }
@@ -19,7 +21,7 @@ struct Vec3 {
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Scale(float s) { x = s*x; y = s*y; z = s*z; }
     void Set(float a, float b, float c) { x = a; y = b; z = c; }
-    void Normalize() { *this *= 1.0f / Length(); }
+    void Normalize() { float length = Length(); *this *= 1.0f / length; }
     static const Vec3& Forward();                 // 0x53d3b0
     static const Vec3& Left();                    // 0x7c08b0
     static const Vec3& Up();                      // 0x53d440
@@ -240,7 +242,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
                 direction.Set(x * scale, y * scale, z * scale);
             }
             direction.Normalize();
-            pos += direction * step;
+            pos.AddWide(direction * step);
 
             }
             {
@@ -251,13 +253,13 @@ void FlyGhost::vf00(View* view, double elapsed) {
             Vec3 direction(x, 0, z);
             float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
-                direction = Vec3::Left();
+                { const Vec3& left = Vec3::Left(); direction = left; }
             else {
                 float scale = 1.0f / length;
                 direction.Set(x * scale, 0 * scale, z * scale);
             }
             direction.Normalize();
-            pos += direction * step;
+            { Vec3& position = pos; position += direction * step; }
 
             }
             {
@@ -268,8 +270,9 @@ void FlyGhost::vf00(View* view, double elapsed) {
             trigger = descend.Read();
             if (trigger > g_epsilon)
                 step -= powf(fabsf(trigger), 3.0f) * verticalSpeed * dt;
-            Vec3 direction = Vec3::Up();
-            pos += direction * step;
+            const Vec3& up = Vec3::Up();
+            Vec3 direction(up);
+            pos.Add(direction * step);
 
             }
             Angles delta = Angles::Zero();
