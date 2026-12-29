@@ -2527,7 +2527,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00954790](../matched/00954790_Vector_AssignElem12.cpp) | `sr::srAIEntity::SetPoints` | Gives an AI character a new list of points, together with one value. | matched | from code |
 | [009549a0](../matched/009549a0_sr_srAIEntity_ctor_dtor.cpp) | `sr::srAIEntity::~srAIEntity` | Destroys the object that holds the commands of an AI for its character. | matched | from code |
 | [00954b50](../matched/00954b50_sr_srAIEntity_ctor_dtor.cpp) | `sr::srAIEntity::srAIEntity` | Creates the object that holds the commands of an AI for its character. | matched | from code |
-| [009553e0](../matched/009553e0_sr_srAIEntity_vf01.cpp) | `sr_srAIEntity_vf01` | Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position. | in progress | from code |
+| [009553e0](../matched/009553e0_sr_srAIEntity_vf01.cpp) | `sr_srAIEntity_vf01` | Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position. | matched | from code |
 | [00957360](../matched/00957360_FUN_00957360.cpp) | `FUN_00957360` | Returns the float at offset 0x3c8 of the object. | matched | from code |
 | [00957370](../matched/00957370_FUN_00957370.cpp) | `FUN_00957370` | Returns the float at offset 0x488 of the object. | matched | from code |
 | [00957380](../matched/00957380_FUN_00957380.cpp) | `FUN_00957380` | Returns the 16-bit value at offset 0x368 of the object. | matched | from code |
