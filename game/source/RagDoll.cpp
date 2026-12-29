@@ -814,14 +814,14 @@ void RagDoll::Init(World* world, ErrorList* errors)
 }
 
 // Keeps the pose and the direction.
-// FUNCTION: 00623ed0 ?MoveTo@RagDoll@Havok@@QAEXMMM@Z
-void RagDoll::MoveTo(float x, float y, float z)
+// FUNCTION: 00623ed0 ?MoveTo@RagDoll@Havok@@QAEXUVec3@@@Z
+void RagDoll::MoveTo(Vec3 place)
 {
     m_wasMoved = true;
     if (m_isActive)
     {
         Matrix4x3 transform = m_glue->GetObjectHandle().Get()->GetElement()->GetLocalPlace();
-        transform.position = Vec3(x, y, z);
+        transform.position = place;
         SetPose(transform, Vec3::Zero(), Vec3::Zero(), false, false);
     }
 }

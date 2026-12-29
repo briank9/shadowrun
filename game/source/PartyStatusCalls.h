@@ -1,13 +1,36 @@
-// The answer of a machine that was asked whether one can join it. Only what the searches for matches use; the class comes with the
-// messages of the party. The class name is that of the exe.
+// The messages with which a machine asks another one whether it can be joined. Only what the searches for matches and the application
+// use; the classes come with the messages of the party. The class names are those of the exe.
 #pragma once
 
 #include "GamePreferences.h"
+#include "KeyPair.h"
 #include "NetMessage.h"
 #include "SharedWString.h"
 
 namespace PCNetwork
 {
+// Asks a machine whether one can join it.
+class PartyStatusRequestMessage : public Netlib::MessengerMessage
+{
+public:
+    typedef Netlib::MessengerMessageClass<PartyStatusRequestMessage> Class;
+
+    PartyStatusRequestMessage(Netlib::AbstractMessageClass* messageClass) : Netlib::MessengerMessage(messageClass) {}
+    // INLINE: 007874c0 ??0PartyStatusRequestMessage@PCNetwork@@QAE@G@Z
+    PartyStatusRequestMessage(unsigned short version) : Netlib::MessengerMessage(Class::Get()), m_version(version) {}
+    virtual void Handle();                                             // 0x00692fe0
+    virtual void Release();                                            // 0x0068fbd0
+    virtual void SerializePacket(Netlib::Packet& packet);              // 0x0068fba0
+
+    static void* operator new(unsigned size) { return Netlib::Allocate(size, kMemoryUse); }
+    static void operator delete(void* block) { Netlib::Free(block, kMemoryUse); }
+
+    enum { kMemoryUse = 0x71 };
+
+    unsigned short m_version;                                          // +0x68  the checksum of the version of the game
+};
+
+// The answer.
 class PartyStatusResponseMessage : public Netlib::MessengerMessage
 {
 public:
@@ -37,9 +60,16 @@ public:
     unsigned char GetMaxPlayers() const { return m_maxPlayers; }
     // INLINE: 00739940 ?GetHostName@PartyStatusResponseMessage@PCNetwork@@QBE?AVSharedWString@@XZ
     SharedWString GetHostName() const { return m_name; }
+    // The same as its copy at 0x00739940.
+    SharedWString GetHostNameByCall() const;
+
+    typedef Netlib::bintOf<unsigned __int64, unsigned __int64, 32> MapNumber;
+
+    void Set(bool hasName, unsigned char status, SharedWString name, Netlib::KeyPart<8> session, unsigned __int64 map, unsigned char unknown80,
+        unsigned char rnaScore, unsigned char lineageScore, unsigned char numPlayers, unsigned char maxPlayers); // 0x00787510
 
     SharedWString                                                m_name; // +0x68
-    int                                                          m_unknown6C[3]; // +0x6c
+    Netlib::KeyPart<8>                                           m_session; // +0x6c
     Netlib::bintOf<unsigned __int64, unsigned __int64, 32>       m_map; // +0x78
     unsigned char                                                m_unknown80; // +0x80
     unsigned char                                                m_rnaScore; // +0x81

@@ -12,7 +12,7 @@
 #include "GameSession.h"
 #include "NetLock.h"
 #include "SharedWString.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "SrBiped.h"
 #include "SrGameType.h"
 #include "SrPlayer.h"

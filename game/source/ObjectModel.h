@@ -39,6 +39,8 @@ protected:
     friend class BipedGlue;
     friend class Object;
     friend class srAIEntity;
+    friend class ObjectDamageUpdate;
+    friend class SimpleObjectDamageUpdate;
 
     bool m_unknown88;                                                  // +0x88
     bool m_unknown89;                                                  // +0x89

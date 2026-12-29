@@ -13,6 +13,7 @@
 #include "GameLog.h"
 #include "NetLock.h"
 #include "NodePool.h"
+#include "SrApplication.h"
 #include "GameClient.h"
 #include "GameConnection.h"
 #include "SrWeapon.h"
@@ -28,12 +29,6 @@ public:
     virtual void Vf58();
     virtual void PrepareFinishObjects();                               // slot 0x59
     virtual void OnObjectsFinished();                                  // slot 0x5a
-};
-
-class srApplication : public Adept::Application
-{
-public:
-    void UpdateMaxPlayers();                                           // 0x00786fc0
 };
 
 typedef std::list<WeaponUseMessage*, HeapAllocator<WeaponUseMessage*> > WeaponUses;
@@ -67,7 +62,7 @@ void ObjectManager::Vf14()
 void NotifyServerChange()
 {
     g_entityManager->Vf24();
-    ((srApplication*)g_application)->UpdateMaxPlayers();
+    GetApplication()->UpdateMaxPlayers();
 }
 
 // Writes a line to the log when the match time is reset.
@@ -122,7 +117,7 @@ void ObjectManager::Vf1B()
     m_unknown10C = true;
     SetNodePoolMode(1, 0);
     delete m_history;
-    m_history = new WorldUpdateHistory(Netlib::DyconetConnectionIndex(0));
+    m_history = new (g_shadowrunHeap) WorldUpdateHistory(Netlib::DyconetConnectionIndex(0));
 }
 
 // Prepares the world objects for a match in which this machine is the server.
@@ -133,7 +128,7 @@ void ObjectManager::Vf1D()
     m_unknown10C = true;
     SetNodePoolMode(1, 1);
     delete m_history;
-    m_history = new WorldUpdateHistory(Netlib::DyconetConnectionIndex(0));
+    m_history = new (g_shadowrunHeap) WorldUpdateHistory(Netlib::DyconetConnectionIndex(0));
 }
 
 // Throws away all waiting world changes and world updates.

@@ -14,12 +14,15 @@ class Canvas;
 class Root;
 }
 
+namespace PCNetwork { class PartyStatusResponseMessage; }
+
 namespace Adept
 {
 class AdeptShellData;
 class Application;
 class BackgroundTask;
 class BackgroundTasks;
+class Difficulty;
 
 // A state of the program, such as menu, loading or match. cl knows nothing about Application here; that makes the pointers 16 bytes long.
 struct ApplicationState
@@ -27,6 +30,14 @@ struct ApplicationState
     typedef void (Application::*EnterFunction)(ApplicationState* last);
     typedef bool (Application::*LeaveFunction)(ApplicationState* next);
     typedef void (Application::*Function)();
+
+    // INLINE: 004ca030 ??9ApplicationState@Adept@@QBE_NABU01@@Z
+    bool operator!=(const ApplicationState& other) const
+    {
+        if (m_enter == other.m_enter && m_leave == other.m_leave && m_run == other.m_run && m_draw == other.m_draw)
+            return false;
+        return true;
+    }
 
     EnterFunction m_enter;                                             // +0x00
     // False: stay in the state.
@@ -68,15 +79,16 @@ public:
     virtual int Vf1F(int unknown) { return 0; }
     virtual void PrepareForSave();
     virtual void FinishLoad();
-    // INLINE: 004cb600 ?Vf22@Application@Adept@@UAEXHH@Z
-    virtual void Vf22(int unknown1, int unknown2) {}
+    // Another level of difficulty for a team.
+    // INLINE: 004cb600 ?SetDifficulty@Application@Adept@@UAEXHABUTeamId@@@Z
+    virtual void SetDifficulty(int level, const TeamId& team) {}
     // A factor of the difficulty.
     // INLINE: 004cb610 ?GetFactor@Application@Adept@@UAEMHABUTeamId@@@Z
     virtual float GetFactor(int kind, const TeamId& team) { return 0.0f; }
     virtual AdeptShellData* GetShellData() = 0;
     virtual void ReleaseHeldObject();
-    // INLINE: 004cb620 ?Vf26@Application@Adept@@UAEXH@Z
-    virtual void Vf26(int unknown) {}
+    // INLINE: 004cb620 ?LoadGameType@Application@Adept@@UAEXABUResourceId@@@Z
+    virtual void LoadGameType(const ResourceId& id) {}
     // INLINE: 004cb630 ?Vf27@Application@Adept@@UAEXHH@Z
     virtual void Vf27(int unknown1, int unknown2) {}
     // INLINE: 004cb640 ?Vf28@Application@Adept@@UAEXHH@Z
@@ -87,8 +99,8 @@ public:
     virtual void Vf2A() {}
     // INLINE: 004cb670 ?Vf2B@Application@Adept@@UAEHXZ
     virtual int Vf2B() { return 0; }
-    // INLINE: 004cb680 ?Vf2C@Application@Adept@@UAE_NHH@Z
-    virtual bool Vf2C(int unknown1, int unknown2) { return false; }
+    // INLINE: 004cb680 ?Vf2C@Application@Adept@@UAE_NGPAVPartyStatusResponseMessage@PCNetwork@@@Z
+    virtual bool Vf2C(unsigned short version, PCNetwork::PartyStatusResponseMessage* response) { return false; }
     // The state changes with the next SetState.
     virtual void RequestState(ApplicationState* state);
     virtual void SetState();
@@ -147,7 +159,7 @@ public:
     // INLINE: 0073b830 ?IsStateChanging@Application@Adept@@QBE_NXZ
     bool IsStateChanging() const { return m_requestedState != m_state; }
 
-private:
+protected:
     // Bits for SetActivity. The names are guesses.
     enum
     {
@@ -177,10 +189,8 @@ private:
     IO::DynamicStream               m_savedGame;                       // +0x78
     bool                            m_isSaved[kNumSavedGames];         // +0x9c
     int                             m_saveNumber;                      // +0xa8
-    int                             m_teamValues[3];                   // +0xac
-    ObjectHandle<Node>              m_unknownB8;                       // +0xb8
-    ObjectHandle<Node>              m_unknownBC;                       // +0xbc
-    ObjectHandle<Node>              m_unknownC0;                       // +0xc0
+    int                             m_teamValues[3];                   // +0xac  the level of difficulty of each team
+    ObjectHandle<Difficulty>        m_difficulties[3];                 // +0xb8
     bool                            m_unknownC4;                       // +0xc4
     bool                            m_unknownC5;                       // +0xc5
     InlineNodeReference<Node>       m_heldObject;                      // +0xc8

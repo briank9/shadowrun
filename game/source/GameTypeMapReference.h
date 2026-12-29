@@ -25,11 +25,23 @@ public:
 
     void CopyFrom(const GameTypeMapReference& other);
 
-    const DisplayString& GetTitle() const { return m_title; }
+    // By its address, as the code of the exe does it.
+    const DisplayString& GetTitle() const
+    {
+        const DisplayString* title = &m_title;
+        return *title;
+    }
     const SharedString& GetPackage() const { return m_package; }
     const SharedString& GetWorld() const { return m_world; }
     const SharedString& GetSecondPackage() const { return m_secondPackage; }
     const SharedString& GetUnknown38() const { return m_unknown38; }
+    const SharedString& GetName() const { return m_name; }
+    // The names of these are guesses, after what the lists of the menus do with them.
+    bool IsListed() const { return m_unknown40; }
+    bool IsTraining() const { return m_unknown41; }
+    bool IsSecondPart() const { return m_unknown42; }
+    int GetMaxPlayers() const { return m_unknown44; }
+    const int& GetChapter() const { return m_unknown48; }
 
     static NodeClassData* s_class;                                     // 0x012793d8
 

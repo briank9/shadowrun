@@ -48,6 +48,7 @@ public:
     virtual void Save(IO::Stream* stream);
 
     void Update();
+    double GetPictureTime() const { return m_time; }
 
     static void* operator new(unsigned int size)
     {

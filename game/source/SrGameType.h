@@ -355,6 +355,7 @@ public:
     int  GetExtraLives() const { return m_unknown2C0; }
     const TeamId& GetExtraLivesTeam() const { return m_unknown2C4; }
     unsigned GetEndReason() const { return m_unknown2CC; }
+    const ShopReference& GetShop() const { return m_shop; }
 
 protected:
     bool                     m_unknown29C;                             // +0x29c

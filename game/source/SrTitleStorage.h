@@ -1,4 +1,5 @@
-// The list of the profiles of the bots. Only what the game types use; the class comes when its file is built. The names are ours.
+// The settings of the game that LIVE can change at any time: the file "titlefile0.dat". Only what the files here use; the class name is that
+// of the exe, the other names are ours.
 #pragma once
 
 namespace sr
@@ -13,11 +14,14 @@ public:
     const wchar_t* GetAt(int i) const;                                 // 0x007bfcd0
 };
 
-class ProfileList
+class srTitleStorage
 {
 public:
+    // Asks once in a second, and an hour after everything was there again.
+    void Update();                                                     // 0x007c00a0
+
     char        m_unknown00[0x14c];                                    // +0x00
     BotNameList m_botNames;                                            // +0x14c
 };
-extern ProfileList* g_profileList;                                     // 0x01957a1c
+extern srTitleStorage* g_titleStorage;                                 // 0x01957a1c
 }

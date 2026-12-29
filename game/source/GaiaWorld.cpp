@@ -19,7 +19,7 @@
 #include "WorldAI.h"
 
 // How often the objects still have to run. The name is a guess.
-extern long g_numObjectSteps;                                          // 0x0126b688
+extern volatile long g_numObjectSteps;                                 // 0x0126b688
 
 namespace gaia
 {

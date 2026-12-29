@@ -6,6 +6,7 @@
 #include "ResourceId.h"
 #include "Stream.h"
 #include "TeamId.h"
+#include "WalkableList.h"
 #include <algorithm>
 #include <vector>
 
@@ -13,42 +14,6 @@ namespace gaia { class State; }
 
 namespace sr
 {
-// A list that can be gone through without its limits at hand. The names are ours.
-template <class T>
-class WalkableList : public std::vector<T, HeapAllocator<T> >
-{
-public:
-    typedef std::vector<T, HeapAllocator<T> > Base;
-    typedef typename Base::iterator iterator;
-
-    class Walk
-    {
-    public:
-        Walk(WalkableList* list)
-        {
-            m_list = list;
-            m_current = list->begin();
-            m_end = list->end();
-        }
-        bool IsAtEnd() const { return m_current == m_end; }
-        void Next() { ++m_current; }
-        T& Get() const { return *m_current; }
-
-    private:
-        WalkableList* m_list;                                          // +0x00
-        iterator      m_current;                                       // +0x04
-        iterator      m_end;                                           // +0x08
-    };
-
-    __declspec(noinline) Walk GetWalk() { return Walk(this); }
-    size_t size() const { return Base::size(); }
-    T& operator[](size_t index) { return Base::operator[](index); }
-    void Resize(size_t count) { this->resize(count); }
-    void Sort() { std::sort(this->begin(), this->end()); }
-
-    ResourceId m_unknown10;                                            // +0x10
-};
-
 // What an AI character likes to buy and to carry. The member names are guesses.
 class LoadOutPref : public Node
 {

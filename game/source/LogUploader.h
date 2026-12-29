@@ -17,8 +17,8 @@ public:
     virtual void Vf0A();
     virtual void Pause();                                              // the names of these two are guesses
     virtual void Resume();
-    virtual void Vf0D();
-    virtual void Vf0E();
+    virtual bool Vf0D();
+    virtual bool Vf0E();
     virtual bool IsSending();
 };
 extern LogUploader* g_logUploader;                                     // 0x01268d44

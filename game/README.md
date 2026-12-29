@@ -538,7 +538,22 @@
 | `source/HUDPause.cpp` | 15 (sr: the panel while the game is paused) and 20 inline copies | all match |
 | `source/HUDControl.cpp` | 10 (sr: the three quick slots and the throwables) and 38 inline copies | all match |
 | `source/HUDBinding.cpp` | 36 (sr: the wheel that puts magic and tech into the quick slots) and 1 inline copies | all match; left out: 0x00911680 (LoadNames), 0x0090f600 (DrawSegment). |
-| `source/BitmapRange.cpp` | 1 (sr: a small function of its own file, because cl would put it into the callers) and 0 inline copies | all match |
+| `source/NetUpdateClasses.cpp` | 26 (registration of the classes of network updates) | all match |
+| `source/NetUpdate.cpp`, `NetUpdate.h` | 87 (class `sr::NetUpdate`: base of all messages about objects of a running match) | all match |
+| `source/NetUpdateSet.cpp`, `NetUpdateSet.h` | 30 (the updates that are sent together) | all match |
+| `source/NewWorldUpdate.cpp` | 21 (class `sr::NewWorldUpdate`: the packet with all updates) | all match |
+| `source/WorldUpdateHistory.cpp` | 38 (class `sr::WorldUpdateHistory`: the packets of the last time) | all match |
+| `source/BipedPositionUpdate.cpp`, `.h` | 22 (where a character is and how he moves) | all match |
+| `source/BipedCombatUpdate.cpp`, `.h` | 17 (weapon in hand and shots of a character) | all match |
+| `source/BipedVisualUpdate.cpp`, `.h` | 15 (what others see of a character) | all match |
+| `source/CollidablePositionUpdate.cpp`, `.h` | 22 (place of an object that can be hit) | all match |
+| `source/ObjectDamageUpdate.cpp`, `.h` | 28 (damage of objects) | all match |
+| `source/FloatVector.h` | 11 (four floats at once) | all match |
+| `source/PackedQuaternion.cpp`, `.h` | 3 (a rotation with few bits) | all match |
+| `source/MagicEffectsUpdate.cpp`, `.h` | 45 (effects of magic) | all match; left out: 0x009837b0 Transfer |
+| `source/TechUpdate.cpp`, `.h` | 17 (state of the techs) | all match |
+| `source/PlayerUpdate.cpp`, `.h` | 15 (state of a player) | all match |
+| `source/TeamUpdate.cpp`, `.h` | 15 (state of a team) | all match |
 | `source/Dialogue.cpp` | 20 + 272 container copies (spoken-line manager: voices, rules, queue, events) | all match; left out: TakeVoice 0x008a7570, Announce 0x008aa390, TriggerLine 0x008aa690, Update 0x008aaff0, OnKill 0x008ab530 |
 | `source/DialogueText.cpp` | 5 + 9 container copies (spoken-line text formatting, sound token expansion, playback) | all match; left out: FindAreaForPlaceholder 0x008a4980, FormatLine 0x008a7c80 |
 | `source/WeaponAnimStateEngine.cpp` | 51 (classes `sr::WeaponAnimStateEngine` and `sr::WeaponAnimTransitionState`: animation states, overlays, melee combos, and reloads of a weapon and the arms that hold it) | all match; left out: PrepareState 0x008c1840, PrepareStates 0x008c1940, PlayOverlay 0x008c3140, StartReload 0x008c3490, UpdateShotOverlay 0x008c3a10, AddAimPoses 0x008c4b10 |
@@ -555,6 +570,19 @@
 | `source/SrPlayerAI.cpp` | 14 (AI object standing for a human player in the AI world) | all match; left out: AttachToPlayer 0x0089ebc0 |
 | `source/AIMapGrid.cpp` | 56 (class `AIMapGrid`: the grid of one room of the AI map) and 28 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e36f0, 0x005e3f10, 0x005e57d0 |
 | `source/AIMapGridPaths.cpp` | 4 (jumps with a run-up and cover on the AI map) | all match |
+| `source/HUDWeapon.cpp` | 12 (sr: the picture of the weapon and its ammunition) and 85 inline copies | all match; left out: 0x00919c50 (Draw). |
+| `source/HUDBuy.cpp` | 13 (sr: the buy screen: loading, saving, what is allowed) and 57 inline copies | all match; left out: 0x00933210 (Fill). |
+| `source/HUDBuyEntry.cpp` | 3 (sr: the entries of its lists) | all match |
+| `source/HUDBuyInput.cpp` | 13 (sr: buttons, stick and mouse on the buy screen, and buying) and 1 inline copy | all match; left out: 0x00921a50 (FindButton). |
+| `source/HUDBuyDraw.cpp` | 2 (sr: the first page, and which page is drawn) | all match; left out: 0x0092cf20 (DrawMagic), 0x0092f040 (DrawTech). |
+| `source/HUDBuyWeapons.cpp` | 1 (sr: the page of the weapons) and 16 inline copies | all match |
+| `source/HUDBuyPlayers.cpp` | 1 (sr: the page of the players) and 14 inline copies | all match |
+| `source/SrApplication.cpp` | 59 (class `sr::srApplication`: start, commands of the command line, window, pictures, cameras, movies) | all match; left out: frame function 0x0070f0c0 (85.3 % in matched/), some tiny functions 0x0070c250-0x0070ca30 that belong to other classes |
+| `source/ShellData.cpp` | 115 (what the menus know: lists of maps, modes, chapters and layouts; 72 of them copies of templates) | all match; left out: GetReferenceFile 0x00744c60, GetMapFile 0x00746200 |
+| `source/MpShellState.cpp` | 22 (state of the menus of a network game, and the answers about the quality of the line) | all match; left out: UpdateMaxPlayers 0x00786fc0, Vf2C 0x00787c40, RunMpShell 0x00788200 |
+| `source/SafeState.cpp` | 5 (state in which nothing of the game runs) | all match |
+| `source/PostGameState.cpp` | 4 (state after a match) | all match; left out: LeavePostGame 0x007d0780 (98.9 %) |
+| `source/ShellState.cpp` | 7 (state of the logos and the first menu) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1262,3 +1290,42 @@
 - Bool members read through `bool GetX() const` keep the order of the registers; a bit is tested through a bool getter and cleared through a setter.
 - A struct that copies its ints with mov and its float with fld/fstp has a written operator= and copy constructor (NearbyThing).
 - names_vs_addr.py found two wrong callees in CanReach that the byte check cannot see: both calls go to 0x005dbd00, not 0x005dbb80. Refill refs before running it.
+- One list class can stand behind several panels: WalkableList is a vector with two more numbers, and a walk that knows its list.
+- `T& operator[](size_t i) { T& entry = this->_Myfirst[i]; return entry; }`: the named reference decides the order of base and index in the
+- `scale.Set(m_scale)` and `scale.x = m_scale.x; scale.y = m_scale.y;` differ far away from the line, in the operand order of every later
+- One `Vec2 way` for the whole function, then `way = m_place; way *= scale; place.SetSum(origin, way);`: the copy uses two integers.
+- The money of a player is read in three equal ways (Get, GetKeyFirst, GetByParts). The order of the loads says which one.
+- An iterator that is declared first and assigned in the next line gives other code than one that is initialised.
+- The same end of two branches (a sound) has to be written in both branches when the exe has it twice.
+- Copies of vector code for types of equal size have equal bytes, so a marker can have the wrong type. "TWO" of refs.py shows it: one name
+- A file-static flag instead of an extern one changes the order of instructions (0x0070d2f0).
+- `Base* p = &g_object; p->Virtual()` keeps the store of a by-value argument's address and the virtual call (0x0070cb20).
+- Constructor stores keep their order through a reference in a `__forceinline` helper. `new ((HeapReference&)heap) X(...)` gives another frame than a class operator new (0x007111e0).
+- `Format` for wide texts needs its body and that of `SharedWString::Allocate` in sight: SharedWStringFormat.h.
+- A `__forceinline` helper that holds the whole block and takes its results by reference makes cl inline a virtual destructor. The same kind of helper around an iterator loop repairs the alignment of the loops behind it (0x007d0780).
+- `int kind = KindOfState(state); return kind ? kind : 1;` replaces a `_ReadWriteBarrier` (0x0070cae0).
+- A second declaration without a body (`XByCall`) forces a call where the exe has one; `throw()` on it avoids the store of the exception state.
+- `bool isReady = !x->Vf02(); f(isReady);` gives `mov [esp],al; mov ecx,[esp]` (0x007873c0).
+- `x = RaceIdentifier()` instead of Clear and a text gives the order of the stores (0x007875e0).
+- `GetFlag(kRunning)` with an int argument instead of a bit accessor rotates eax/ecx/edx for the rest of the function (0x00787840).
+- `while (!i.IsNobody()) { ... ++i; }` leaves the test at the top; `IsUser()` rotates the loop.
+- A do-while over an array that also holds the key is not unrolled, a for loop is (0x00788e20).
+- `if (a == b && ...) return false; return true;` and not `||` for an operator!= (0x004ca030).
+- Named locals instead of temporaries: `double end = GetExactSeconds(); double rest = k - (end - start);` (0x007cd430, 0x007d0400).
+- `mov reg, [x]; test reg, reg; jg` at the end of a wait loop, not `cmp [x], 0`, shows a volatile variable (0x0126b688).
+- The parts that all states of the application have in common (clocks, waiting for the picture, lock of the tree) are in ApplicationFrame.h.
+- The initialisers of the application states all have the same bytes, so the check accepts a wrong address: look in the exe which functions and which variable each one stores.
+- `names_vs_addr.py` found two wrong names that the byte check accepts: `srPlayer::s_class` for `humanPlayer::s_class` (0x00710430) and the class of the base for that of srApplication (0x0070c550). Run it before every hand-in.
+- Two inline getters in a row (`object->GetClass()->GetId()`) can give other registers than one getter that reads through the field (`m_class->GetId()`). When only a register differs, try with one step less: for `m_size - m_position` one getter of the class instead of two changed the whole function (0x00860050 from 13% to 99%).
+- `GAME_LOG` and `GAME_LOG_TO` differ in the registers of the whole function. In a long function with several log lines try `GAME_LOG_TO` first (0x0085dab0 went from 19% to 99.7%).
+- A local `const T& id = object->m_id;` in front of a call changes the order of eax and edx at the call.
+- Two fields that are set to a default and at once to another value belong to a small struct with a constructor of its own.
+- A byte that is written into a stream gets its place on the stack from the function that writes it: a `static inline` helper with a value parameter gives a slot of its own, `WriteBits((unsigned char)kMark, 8)` another one.
+- `new (heap) T(...)` without a matching `delete`: the constructor keeps its exception table, but the caller has none. That is the reason when `throw()` at the constructor helps the caller and breaks the constructor.
+- A const float that is read from memory after a test, and not before it, is a field of a const struct in the file, not a number in the code.
+- `__forceinline` for all functions of a small vector class with value parameters gives the constants of the exe (FloatVector.h).
+- A `bool` operator with `return a || b;` gives `mov eax,1`, with `if (...) return true; return false;` it gives `mov al,1`.
+- `INLINE` lines of nested classes and of `??_G` stand at the end of the .cpp that uses them; in the header they fail in other files.
+- `??_G` of a class without virtual functions exists only in a file that deletes such an object.
+- qsort is called through a jump of the library (0x0085b590) when it is declared without `__declspec(dllimport)`.
+- check_game.py cannot see that a wrong field of a global is used: the address of the field is filled in by the linker. names_vs_addr.py finds it, when the global has its address in a comment: "goes to 0193e524, comment 0193e520" meant that the field 4 bytes further on is the right one (`m_hostGameClient`, not `m_localGameClient`).

@@ -71,7 +71,7 @@ public:
     void GetCharacterPosition(hkVector4& out, const hkVector4& floor); // 0x0061e080, not in RagDoll.cpp yet
     // The middle between the lowest and the highest body of the trunk.
     void GetCenter(Vec3& out) const;
-    void MoveTo(float x, float y, float z);
+    void MoveTo(Vec3 place);
     void SetPose(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody, bool movesBodies);   // 0x006226b0, not in RagDoll.cpp yet
 
     // Brings the bodies to the pose of the animation, in the way that belongs to the state. transform: the place of the character.
@@ -93,6 +93,7 @@ public:
     static NodeClassData* s_class;                                     // 0x01279fc0
 
     void SetImpulseFactor(float factor) { m_impulseFactor = factor; }
+    void SetUnknown62(bool value) { m_unknown62 = value; }
     void SetUnknown117(bool value) { m_unknown117 = value; }
 
 private:

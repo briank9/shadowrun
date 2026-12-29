@@ -24,7 +24,7 @@
 #include "SrOrderFormWeapon.h"
 #include "SpawnPlaces.h"
 #include "SrAI.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrBotPlayer.h"
@@ -37,7 +37,7 @@
 #include "SrMission.h"
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
-#include "SrProfileListCalls.h"
+#include "SrTitleStorage.h"
 #include "SrSitAware.h"
 #include "SrWeapon.h"
 #include "Stream.h"
@@ -1959,9 +1959,9 @@ void srGameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     gaia::gaiaGameType::Load(stream, ClassKey(key, s_class), errors);
     if (errors->HasErrors())
         return;
-    int numBotNames = g_profileList->m_botNames.GetCount();
+    int numBotNames = g_titleStorage->m_botNames.GetCount();
     for (int i = 0; i < numBotNames; i++)
-        AddBotName(g_profileList->m_botNames.GetAt(i));
+        AddBotName(g_titleStorage->m_botNames.GetAt(i));
     IO::ReadValue(stream, m_shopFile);
     IO::ReadValue(stream, m_startMoney);
     if (key.IsFromVersion(21))

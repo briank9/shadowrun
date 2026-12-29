@@ -11,7 +11,7 @@
 #include "NodeReference.h"
 
 class CameraController;
-namespace Generic { class Clock; }
+namespace Generic { class Clock; class FrameClock; }
 
 namespace Elemental
 {
@@ -74,6 +74,7 @@ public:
     // Just large enough for a ball at the given distance. False when the camera is inside.
     bool SetProjectionAroundBall(const Vec4& ball, float distance, int view);
     void SetZoom(float zoom, int unknown);
+    void SetController(CameraController* controller) { m_controller = controller; }
     void SetUnknown448(int value) { m_unknown448 = value; }
     // Works out the matrix from the part of the screen that the camera draws into.
     void UpdateViewportMatrix();                                       // 0x00404ac0
@@ -89,7 +90,7 @@ public:
     int ProjectPointAsBox(const Vec3& point, Vec3& low, Vec3& high) const;
 
     // For what moves on the screen by itself.
-    static const GameClock* GetClock() { return (const GameClock*)s_clock; }
+    static Generic::FrameClock* GetClock() { return (Generic::FrameClock*)s_clock; }
 
     static NodeClassData* s_class;                                     // 0x01279920
 

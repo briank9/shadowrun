@@ -19,7 +19,7 @@
 #include "PlayerProfiles.h"
 #include "RandomNumber.h"
 #include "ShellData.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "SrControls.h"
 #include "SrGameSearch.h"
 #include "SrGameType.h"

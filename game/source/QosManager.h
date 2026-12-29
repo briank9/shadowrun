@@ -262,6 +262,8 @@ public:
 
     // INLINE: 006530c0 ?GetKeys@CMessageBasedQosProber@Netlib@@QBE?AVKeyPair@2@XZ
     KeyPair GetKeys() const { return m_keys; }
+    // The same as its copy at 0x006530c0.
+    KeyPair GetKeysByCall() const;
     // INLINE: 00652e20 ?GetGame@CMessageBasedQosProber@Netlib@@QBEPAVLiveAdvertisedGame@2@XZ
     LiveAdvertisedGame* GetGame() const { return m_game; }
     // INLINE: 00652e30 ?IsDone@CMessageBasedQosProber@Netlib@@QBE_NXZ
@@ -311,7 +313,7 @@ public:
     // INLINE: 00652e40 ?Get@CMessageBasedQosManager@Netlib@@SAPAV12@XZ
     static CMessageBasedQosManager* Get() { return s_instance; }
 
-private:
+protected:
     static CMessageBasedQosManager* s_instance;                        // 0x0153da98
 
     ObjectPool<CMessageBasedQosProber>  m_pool;                        // +0x0008

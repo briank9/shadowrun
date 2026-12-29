@@ -4,6 +4,7 @@
 #include "Node.h"
 #include "ResourceId.h"
 #include "SharedString.h"
+#include "SharedWString.h"
 
 namespace Adept { class GameTypeMapReference; }
 
@@ -13,6 +14,8 @@ namespace sr
 class srGameTypeMasterEntry : public Node
 {
 public:
+    friend class ShellData;
+
     static void RegisterClass();
     static void UnregisterClass();
     static void* Create(HandlePool pool);
@@ -24,11 +27,16 @@ public:
 
     void Set(ResourceId file, const Adept::GameTypeMapReference& reference);
 
+    const ResourceId& GetFile() const { return m_file; }
+    Adept::GameTypeMapReference* GetReference() const { return m_reference; }
+    const SharedWString& GetName() const { return m_name; }
+    void SetName(const wchar_t* name) { m_name = name; }
+
     static NodeClassData* s_class;                                     // 0x01959e40
 
 private:
     ResourceId                   m_file;                               // +0x10
     Adept::GameTypeMapReference* m_reference;                          // +0x18
-    SharedString                 m_unknown1C;                          // +0x1c  only cleared
+    SharedWString                m_name;                               // +0x1c  of the mode, sr::ShellData fills it in
 };
 }

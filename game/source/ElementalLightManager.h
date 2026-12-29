@@ -71,6 +71,8 @@ public:
     virtual void PrepareForLoadState();
     virtual void LoadState(IO::Stream* stream, ErrorList* errors);
     virtual void FinishLoadState();
+
+    void Unknown6FBB90();                                              // 0x006fbb90  does nothing
 };
 }
 extern Elemental::LightManager* g_lightManager;                        // 0x012799ac

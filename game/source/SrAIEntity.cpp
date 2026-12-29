@@ -17,7 +17,7 @@
 #include "ResurrectionModel.h"
 #include "SrAbilities.h"
 #include "SrAI.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "SrBiped.h"
 #include "SrGameType.h"
 #include "SrGameTypeDeathMatch.h"
@@ -437,7 +437,7 @@ void srAIEntity::ReadCharacter()
     m_unknown168[1] = false;
     m_unknown168[2] = false;
     m_unknown29E = false;
-    m_unknown29F = biped->IsNoUnknown834Of7();
+    m_unknown29F = biped->IsUnknown834Not7();
     m_numRounds = 0;
     m_unknown274 = 0;
     m_unknown31D = false;

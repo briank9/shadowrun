@@ -82,6 +82,20 @@ public:
         return GetValue(Mix(m_key, m_mixed));
     }
 
+    // Once more the same, by way of two small functions. The buy screen looks at the money of the player like this.
+    unsigned GetKey() const { return m_key; }
+    unsigned GetMixed() const { return m_mixed; }
+    __forceinline T GetByParts() const
+    {
+        if (m_isInLive)
+        {
+            T value;
+            LiveProtectedLoad(m_live.m_lowKey, m_live.m_highKey, &value);
+            return value;
+        }
+        return GetValue((~GetKey() & GetMixed()) | (~GetMixed() & GetKey()));
+    }
+
     __forceinline void Set(T value)
     {
         if (m_isInLive)

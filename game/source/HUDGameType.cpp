@@ -9,6 +9,7 @@
 #include "Dialogue.h"
 #include "ElementalCamera.h"
 #include "ErrorList.h"
+#include "Clock.h"
 #include "GameClock.h"
 #include "GaiaMission.h"
 #include "HUDNavPoint.h"
@@ -429,7 +430,7 @@ void HUDGameType::DrawWarnings(humanPlayer* player, Biped* biped, srGameType* ga
         return;
     if (g_isPlayerHeld)
     {
-        double part = Elemental::Camera::GetClock()->GetExactTime() * 0.25;
+        double part = Elemental::Camera::GetClock()->GetPictureTime() * 0.25;
         part = part - (int)part;
         if (0.0 > part)
             part = 0.0;
@@ -509,7 +510,7 @@ void HUDGameType::DrawWarnings(humanPlayer* player, Biped* biped, srGameType* ga
             }
             if (!weapon)
                 goto dead;
-            if (weapon->GetTotalRounds() == 0 && weapon->UsesAmmo() && !weapon->IsReloading() && !biped->HasSlotInHand())
+            if (weapon->GetTotalRounds() == 0 && weapon->UsesAmmo() && !weapon->IsReloading() && !biped->IsUnknown834Not7())
             {
                 SharedWString text(m_window->m_noAmmoText.GetText());
                 m_window->AddMessage(1, text, m_noAmmoColor1, m_noAmmoColor2, m_noAmmoPeriod, true, -1.0);
@@ -522,7 +523,7 @@ void HUDGameType::DrawWarnings(humanPlayer* player, Biped* biped, srGameType* ga
                     goto dead;
                 if (weapon->IsReloading())
                     goto dead;
-                if (biped->HasSlotInHand())
+                if (biped->IsUnknown834Not7())
                     goto dead;
                 SharedWString text(m_window->m_lowAmmoText.GetText());
                 m_window->AddMessage(1, text, m_lowAmmoColor1, m_lowAmmoColor2, m_lowAmmoPeriod, true, -1.0);

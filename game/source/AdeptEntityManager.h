@@ -20,6 +20,8 @@ class DyconetConnectionIdentifier;
 class UserIdentifier;
 }
 
+namespace sr { class NewWorldUpdate; }
+
 namespace Adept
 {
 class ComponentModel;
@@ -186,6 +188,8 @@ private:
     static void UpdateLights(Elemental::LightManager* manager);
 
 protected:
+    friend class sr::NewWorldUpdate;
+
     typedef std::list<OrderForm*, HeapAllocator<OrderForm*> > OrderList;
 
     bool                 m_usesThreads;                                // +0x04

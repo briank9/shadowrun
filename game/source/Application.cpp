@@ -4,6 +4,7 @@
 // CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 // CHECKED ELSEWHERE: 00637510 (uses another operator delete where GameMemory.h is known)
 #include "Application.h"
+#include "AdeptDifficulty.h"
 #include "AdeptEntityManager.h"
 #include "AdeptGameType.h"
 #include "AdeptSoundManager.h"
@@ -34,7 +35,7 @@ extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long error
 namespace PCNetwork { class GameConnection; }
 extern PCNetwork::GameConnection* g_networkGame;                       // 0x0153b258
 // Counted down when the objects have run. The name is a guess.
-extern long g_numObjectSteps;                                          // 0x0126b688
+extern volatile long g_numObjectSteps;                                 // 0x0126b688
 
 Adept::Application* g_application;                                     // 0x01277b7c
 
@@ -456,13 +457,13 @@ Application::~Application()
 {
     if (g_physicsWorld)
         g_physicsWorld->Release();
-    Node* node = m_unknownB8.LookUp();
+    Node* node = m_difficulties[0].LookUp();
     if (node)
         node->Release();
-    node = m_unknownBC.LookUp();
+    node = m_difficulties[1].LookUp();
     if (node)
         node->Release();
-    node = m_unknownC0.LookUp();
+    node = m_difficulties[2].LookUp();
     if (node)
         node->Release();
     m_state = 0;
