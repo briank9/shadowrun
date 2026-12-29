@@ -184,7 +184,7 @@ public:
     int GetNumSteps() const { return m_numSteps; }
 
 private:
-    bool          m_isCancelled;                                       // +0x04  set by one thread while another one searches
+    volatile bool m_isCancelled;                                       // +0x04  set by one thread while another one searches
     int           m_unknown08[3];                                      // +0x08
     int           m_numSteps;                                          // +0x14
     char          m_unknown18[0xc8];                                   // +0x18
@@ -340,7 +340,7 @@ private:
     double         m_unknownA78;                                       // +0xa78
     char           m_section[0x18];                                    // +0xa80
     char           m_requestSection[0x18];                             // +0xa98
-    int            m_lockCount;                                        // +0xab0
+    volatile int   m_lockCount;                                        // +0xab0
     void*          m_lockThread;                                       // +0xab4
 };
 

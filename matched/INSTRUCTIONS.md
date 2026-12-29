@@ -175,6 +175,47 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     helper text apart from wrong numbering. Exact types count (`void*` against `char*`).
   - A register for offset AND address in ours, two in the exe: `addByteOffset(const T* base, int offset)` called at every use, no named pointer.
   - Take the parameter LIST of a helper from the reference too, and call the shared helper in short `else` branches instead of writing it out.
+  - THE BIG SOLVER FUNCTIONS (00c02460, 00bf6bb0, 00c0c220, 00bfc200, 00c11850, 22 to 25 KB each) are put together from helpers that also exist
+    as small matched functions. Row solvers: 00c07aa0 linear limits, 00c07e90 angular limits, 00c08270 bilateral, 00c084c0 with own tau, 00c08960
+    angular, 00c08ac0 single contact, 00c08d30 pulley, 00c08fa0 pair contact, 00c09730 3d friction, 00c09dc0 2d friction, 00c0a2e0 linear and
+    00c0a580 angular friction, 00c0b9e0 angular and 00c0bd10 linear motor. Helpers: 00bf2260, 00bf2360, 00bf2400, 00bf2520, 00bf2700 (velocity
+    error), 00bf2950, 00bf2c30, 00bf2ac0 (impulse), 00bf2ff0 (two impulses). First make ONE header fit all of these, then use it in the big ones.
+    Shape: the first header is reached by a `goto` into the `while (true) switch`; case 20 falls into 19 with `current = 0`; the exit of case 17
+    goes to a label in front of the loop. Take a named pointer to the motor data (54 rows).
+  - A helper that exists out of line has to be compiled as that function itself. A wrapper around it adds parameters and so numbers.
+    An unused last parameter (`info` in Halo 3) leaves no code but takes a number too.
+  - Symbol numbers restart in every function: many variants fit in one file, each in its own namespace (48 in 1.5 seconds).
+  - A search over named references also picks ones that nothing uses. That is filler: remove them or use them before handing in.
+  - REBUILD FIRST, TUNE LATER (00afb2e0, 68.4% to 100% with the split of the reference). A text at 99% is often a dead end: thousands of small
+    changes to 00bf5d30 and 00c18080 gave nothing, a new text starts lower but improves in big steps. Compare with stack slots masked while
+    the structure still moves.
+  - Compare the control flow of each REGION before you move it to the reference's shape: PC and Xbox code are not always split the same way
+    (the header block of 00c18080 outside of the loop was already right).
+  - A float that is written and read back at once (`fstp [slot]`, `fld [slot]`) had a NAME in the original; without that it was a bare expression.
+  - An inline function that returns early stays an inline function; then vary the NUMBER OF EXITS. With one success and one failure exit the
+    result code sat in memory as in the exe, with more it stayed in a register (00b09ac0, `reduceDimension()`).
+  - For the last pairs ask "which choice removes row N", not "which choice has the best total": one gain can hide behind another loss.
+    A pair that no number of extra inline calls (0 to 400) flips does not depend on numbering: look for another expression.
+  - Jump tables and unresolved addresses look like wrong rows in a listing but are not. Only check.py and constcheck.py decide.
+  - Shared label or separate endings? Look which case holds the merged ending in the exe. In 00c18080 it is the LAST friction case, so the shared
+    label is right; with separate endings, as in the reference, cl keeps the copy in the first case (about 190 forms, all worse). Mixing the
+    installed text with the reference's helpers block by block (810 combinations) brought nothing either: do not repeat these.
+  - VECTOR ADDS (00bf5d30, 95.6% to 99.8%): in a run of `a += b` the operand order of the y and z parts followed the number of temporaries, that
+    of x and the first products the symbol numbers. First vary the statement forms until all y and z rows are right, then the named references.
+  - Compare the same inlined helper between its calls. If call 1 is right and call 3 is not, it uses the wrong number of temporaries per call.
+  - Take an inlined helper word for word from its matched out-of-line copy (the 6 x 6 matrix product of 00c21ce0: 7 rows to 5).
+    Impulse helper: read the old sum first (`applied = temp; ... temp = applied + imp;`); `setAll(const hkReal&)` by reference.
+  - In a big function judge a spelling by the wrong rows of its own region, from the top down: a right form can make the total worse.
+  - The percent can mislead: 00b13700 went from 16.4% to 39.8% mostly because the length is now exact (147 to 141 wrong rows). About 4,400
+    spellings are used up there; the open question is one of structure (why the two bools are stored after the pointers are saved).
+  - SHARED SOLVER TEXT: `ref/havok-solver-plain/` has one plain helper text that is exact for 00c08270, 00c08960, 00bf2260, 00bf2950 and 00bf2c30.
+    It did NOT carry over to the big solver functions as a whole (00c02460: 702 to 760 wrong rows, installed file 469), so do not swap the
+    headers there. Case 5 of 00c02460 keeps 35 wrong rows with it: use a case block of the big function as a second judge.
+  - x loaded in the other order than y and z of the same product: look for a named reference that is used (`const hkVector4& jA = jac.ang[0];`).
+    Its place matters: all names in front left 2 rows, declared after the first statement or right before each use gave 0.
+  - Put 0 to 31 dummy constants in front of ONE helper (only to measure). The numbers that make its rows exact tell how many symbols are missing;
+    if none does, the difference is one of form.
+  - Open: ten one-byte types in the big solver functions (`cmp byte ptr [eax], K` and still a slot of their own), about 150 forms without a hit.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.

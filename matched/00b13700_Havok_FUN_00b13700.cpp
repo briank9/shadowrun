@@ -1,6 +1,6 @@
-// STATUS: PARTIAL (check.py 16.4%; 160 of 1846 rows differ with exact stack offsets, 112 with offsets masked; frame 0x4e4 exact, slot groups right); no filler
-// Left: x87 operand order in the first cross product, the vertex loop, the rotated normal and the two blended centres of
-// mass (it depends on cl's symbol numbers), and the order of the first stores.
+// STATUS: PARTIAL 39.8% (check.py), exact length and frame 0x4e4; 169 of 1846 rows differ with exact stack offsets, 141 with offsets masked (g.py); no filler
+// Left: x87 operand order in the first cross product, the vertex loop, the rotated normal and the first blended centre of mass
+// (it depends on cl's numbering), and the order of the first stores (the two bools are stored too early).
 // DOES: [Physics] Finds the time inside the step at which two fast moving convex objects first touch, steps forward carefully until the gap closes, refines the moment, and reports contact point, normal and closing speed as a time of impact.
 // NAME: hk4dGskCollideCalcToi
 // FLAGS: /O2 /Gy /GS-
@@ -335,17 +335,17 @@ static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a)
 static __forceinline void blendB(hkVector4& c, const hkVector4& a, const hkVector4& b, hkReal rt) { const hkReal s = 1.0f - rt; c.x = s * a.x + rt * b.x; c(1) = s * a.y + rt * b(1); c.z = s * a(2) + rt * b.z; }
 
 
-static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = a.y * b.z - a.z * b.y; o.y = a.z * b.x - a.x * b.z; o.z = a.x * b.y - a.y * b.x; o.w = 0.0f; }
+static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = a.y * b(2) - a.z * b.y; o.y = a.z * b.x - a.x * b(2); o.z = b.y * a.x - a.y * b.x; o.w = 0.0f; }
 static __forceinline void cross_2(hkVector4& o, const hkVector4& a, const hkVector4& b) { const hkReal nx = a.y * b.z - a.z * b.y; const double ny = a(2) * b.x - a.x * b.z; const hkReal nz = a.x * b.y - a.y * b.x; o.x = nx; o.y = ny; o.z = nz; o.w = 0.0f; }
-static __forceinline hkReal len_3(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z)); }
-static __forceinline hkReal len_4(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v(2) * v.z)); }
+static __forceinline hkReal len_3(const hkVector4& v) { return sqrtf((v(1) * v.y) + (v.x * v.x) + (v.z * v.z)); }
+static __forceinline hkReal len_4(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.z * v.z) + (v.y * v.y)); }
 static __forceinline hkReal dot_5(const hkVector4& a, const hkVector4& b) { return a(0) * b(0) + a(1) * b(1) + a(2) * b.z; }
 static __forceinline void rot_6(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal& v0 = v.x; const hkReal& v1 = v.y; const hkReal& v2 = v.z; o.x = v0 * c0.x + v1 * c1.x + v2 * c2.x; o.y = v0 * c0.y + v1 * c1.y + v2 * c2.y; o.z = v0 * c0.z + v1 * c1.z + v2 * c2.z; o.w = 0.0f; }
 static __forceinline void tin_7(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal v0 = v.x - t.m_translation.x; const hkReal v1 = v.y - t.m_translation.y; const hkReal v2 = v.z - t.m_translation.z; o.x = c0.x * v0 + c0.y * v1 + c0.z * v2; o(1) = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
 static __forceinline void rin_8(hkVector4& o, const hkRotation& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o(0) = t(0,0) * v0 + t(1,0) * v1 + t(2,0) * v2; o.y = t(0,1) * v0 + t(1,1) * v1 + t(2,1) * v2; o.z = t(0,2) * v0 + t(1,2) * v1 + t(2,2) * v2; o.w = 0.0f; }
-__forceinline void close_9(const hkpGsk& g, const hkVector4& out, hkVector4& p) { if (g.m_dimA == 1) p = g.m_verticesA[0]; else if (g.m_dimB == 1) p.setAddMul4(g.m_verticesBinA[0], out, out.w); else p = g.m_pointA; }
-static __forceinline void trp_10(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o.x = c1.x * v1 + c0.x * v0 + c2.x * v2 + t.m_translation.x; o(1) = c0(1) * v0 + c1(1) * v1 + c2.y * v2 + t.m_translation.y; o.z = c0.z * v0 + c1.z * v1 + c2.z * v2 + t.m_translation.z; o.w = 0.0f; }
-static __forceinline void rin_11(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const double v0 = v(0); const hkReal v1 = v(1); const double v2 = v(2); o.x = c0.x * v0 + c0.y * v1 + c0.z * v2; o.y = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
+__forceinline void close_9(const hkpGsk& g, const hkVector4& out, hkVector4& p) { if (g.m_dimA == 1) p = g.m_verticesA[0]; else if (g.m_dimB == 1) { const hkVector4& b0 = g.m_verticesBinA[0]; hkReal r = out.w; p.x = b0.x + r * out.x; p.y = b0.y + r * out.y; p.z = b0.z + r * out.z; p.w = b0.w + r * out.w; } else p = g.m_pointA; }
+static __forceinline void trp_10(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o.x = c2.x * v2 + c1.x * v1 + c0.x * v0 + t.m_translation.x; o(1) = c1.y * v1 + c0(1) * v0 + c2(1) * v2 + t.m_translation.y; o.z = c0.z * v0 + c1.z * v1 + c2.z * v2 + t.m_translation.z; o.w = 0.0f; }
+static __forceinline void rin_11(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const double v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); o.x = c0.y * v1 + c0.x * v0 + c0.z * v2; o.y = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
 static __forceinline hkReal len_12(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z)); }
 static __forceinline hkReal len_13(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v(2) * v.z)); }
 // FUNCTION: 00b13700
@@ -578,7 +578,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             const hkVector4& a0 = mA->m_swept.m_com0; const hkVector4& b0 = mA->m_swept.m_com1; const hkReal s = 1.0f - ts; c(0) = s * a0.x + ts * b0.x; c.y = s * a0(1) + ts * b0(1); c.z = ts * b0.z + s * a0.z;
             hkVector4 r0; r0.setSub4(cp.m_position, c);
             hkVector4 cr;
-            { const hkVector4& an = motion.m_angA; const double nx = an(1) * r0(2) - an(2) * r0(1); const double ny = an(2) * r0(0) - an(0) * r0(2); const double nz = an(0) * r0(1) - an(1) * r0(0); cr(0) = nx; cr(1) = ny; cr(2) = nz; }
+            { const hkVector4& an = motion.m_angA; const double nx = an(1) * r0(2) - r0(1) * an(2); const double ny = r0(0) * an(2) - an(0) * r0(2); const double nz = an(0) * r0(1) - an(1) * r0(0); cr(0) = nx; cr(1) = ny; cr(2) = nz; }
             relVel(0) += cr(0); relVel(1) += cr(1); relVel(2) += cr(2);
         }
         {
@@ -587,7 +587,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             blendB(c, mB->m_swept.m_com0, mB->m_swept.m_com1, ts);
             hkVector4 r0; r0.setSub4(cp.m_position, c);
             hkVector4 cr;
-            { const hkVector4& an = motion.m_angB; const double nx = an(1) * r0.z - an(2) * r0(1); const double ny = an(2) * r0.x - an(0) * r0.z; const double nz = an.x * r0.y - an.y * r0.x; cr(0) = nx; cr.y = ny; cr(2) = nz; }
+            { const hkVector4& an = motion.m_angB; const double nx = an.y * r0.z - an(2) * r0(1); const double ny = an(2) * r0.x - r0.z * an.x; const double nz = an.x * r0.y - an.y * r0.x; cr(0) = nx; cr.y = ny; cr(2) = nz; }
             relVel(0) -= cr.x; relVel(1) -= cr.y; relVel.z -= cr.z;
         }
         const hkVector4& nn = cp.m_separatingNormal; hkReal projVel = relVel.y * nn.y + relVel(0) * nn(0) + relVel(2) * nn.z;
