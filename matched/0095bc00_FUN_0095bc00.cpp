@@ -1,4 +1,4 @@
-// STATUS: 79.1% (setBroadcast reads the element through const hkReal& r = v(i); the first foot-placement flag is bool on = g_mode == 2 && ...; PutLeg(solver) forceinline helper writes the hip/knee/ankle bones of each leg; symbol-count tuning with natural edits only: Resolve takes the handle (no hh copy), makeChildrenLocalSpace shares one loop counter and indexes m_boneFlags by the parent index directly, the f40 foot checks reuse the outer bool on, SetIdentity stores g_one/g_zero directly, no named out/n temporaries; Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score.
+// STATUS: 86.2% the pelvis setBoneLocalSpace call alone takes the text of the matched out-of-line copy 0095b0e0 (namespace B0: its hkVector4/hkQuaternion/hkQsTransform helpers word for word, setBoneLocalSpace as a forceinline member) through B0::hkaPose* p0 = (B0::hkaPose*)pose, with the installed hkaPose body; every other site keeps the installed header, so stack packing stays on and the frame stays 7D4h; IsZero(const float&) and SetIdentity one/zero locals. Exact length, no filler.
 // Differs: x87/SSE register roles and slot choice follow the count of named locals in UpdateFootIk's scope (mod 32; diagnostic pads show it): with the old SetIdentity one/zero locals the same edits peak at 79.3% but need 3 fewer symbols; loop 2 'and [edx+eax]' / lea operand order (orig [eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
@@ -16,10 +16,11 @@ struct Mat34 {
   __forceinline float operator()(int i, int j) const { return m[i][j]; }
   __forceinline Mat34() {}
   __forceinline void SetIdentity() {
-    m[0][0] = g_one; m[0][1] = g_zero; m[0][2] = g_zero;
-    m[1][0] = g_zero; m[1][1] = g_one; m[1][2] = g_zero;
-    m[2][0] = g_zero; m[2][1] = g_zero; m[2][2] = g_one;
-    m[3][0] = g_zero; m[3][1] = g_zero; m[3][2] = g_zero;
+    const float one = g_one; const float zero = g_zero;
+    m[0][0] = one; m[0][1] = zero; m[0][2] = zero;
+    m[1][0] = zero; m[1][1] = one; m[1][2] = zero;
+    m[2][0] = zero; m[2][1] = zero; m[2][2] = one;
+    m[3][0] = zero; m[3][1] = zero; m[3][2] = zero;
   }
   Mat34& operator=(const Mat34& o);      // 0x4ceb80
   Mat34& InvertOrtho();                  // 0x4cebd0
@@ -128,7 +129,8 @@ struct hkaPose {
     const short parentId = m_skeleton->m_parentIndices[b];
     if (parentId != -1) {
       const hkQsTransform& p = getBoneModelSpace(parentId);
-      m_localPose[b].setMulInverseMul(p, model[b]);
+      const hkQsTransform& modelFromBone = model[b];
+      m_localPose[b].setMulInverseMul(p, modelFromBone);
     } else {
       m_localPose[b] = model[b];
     }
@@ -161,7 +163,148 @@ struct hkaPose {
   }
 };
 
+namespace B0 {
+struct hkQuaternion;
+struct __declspec(align(16)) hkVector4 {
+  hkReal v[4];
+  hkReal& operator()(int i) { return v[i]; }
+  const hkReal& operator()(int i) const { return v[i]; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3);
+  }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3);
+  }
+  __forceinline void addMul4(const hkReal& r, const hkVector4& a) {
+    for (int i = 0; i < 4; i++) (*this)(i) += r * a(i);
+  }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const double nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const double ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const double nz = v1(0) * v2(1) - v1(1) * v2(0);
+    (*this)(0) = (hkReal)nx; (*this)(1) = (hkReal)ny; (*this)(2) = (hkReal)nz; (*this)(3) = 0.0f;
+  }
+  __forceinline void operator=(const hkVector4& other) {
+    v[0] = other(0); v[1] = other(1); v[2] = other(2); v[3] = other(3);
+  }
+  __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
+};
+
+struct hkQuaternion {
+  hkVector4 m_vec;
+  __forceinline float getReal() const { return m_vec(3); }
+  __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
+    hkVector4 result;
+    result.setCross(a.m_vec, b.m_vec);
+    const hkVector4& v = b.m_vec;
+    result.addMul4(a.getReal(), v);
+    const float& scalar = b.getReal();
+    result.addMul4(b.getReal(), a.m_vec);
+    const float real = a.m_vec(3) * scalar - a.m_vec.dot3(v);
+    m_vec = result;
+    m_vec(3) = real;
+  }
+  const hkVector4& getImag() const { return m_vec; }
+};
+
+struct hkQsTransform {
+  hkVector4 m_translation;
+  hkQuaternion m_rotation;
+  hkVector4 m_scale;
+  void setInverse(const hkQsTransform& a); // 0xb3e9b0
+  __forceinline void setMulInverseMul(const hkQsTransform& a, const hkQsTransform& b) {
+    hkQsTransform inverse;
+    inverse.setInverse(a);
+    setMul(inverse, b);
+  }
+  __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
+    hkVector4 rotated;
+    rotated.setRotatedDir(a.m_rotation, b.m_translation);
+    m_translation(0) = a.m_translation.v[0] + rotated(0);
+    m_translation(1) = a.m_translation.v[1] + rotated(1);
+    m_translation(2) = a.m_translation.v[2] + rotated(2);
+    m_translation(3) = a.m_translation.v[3] + rotated(3);
+    m_rotation.setMul(a.m_rotation, b.m_rotation);
+    m_scale.setMul4(a.m_scale, b.m_scale);
+  }
+};
+
+__forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
+{
+  hkVector4 q2minus1 = (const hkVector4&)::hkQuadRealMinusHalf;
+  const hkReal qreal = quat.getReal();
+  const double qr2 = (double)qreal * qreal;
+  q2minus1(0) += qr2;
+  q2minus1(1) += qr2;
+  q2minus1(2) += qr2;
+  q2minus1(3) += qr2;
+  hkVector4 ret;
+  ret.setMul4(direction, q2minus1);
+  const hkReal imagDotDir = direction.dot3(quat.getImag());
+  ret.addMul4(imagDotDir, quat.getImag());
+  hkVector4 imagCrossDir;
+  imagCrossDir.setCross(quat.getImag(), direction);
+  ret.addMul4(quat.getReal(), imagCrossDir);
+  setAdd4(ret, ret);
+}
+
+struct hkaPose {
+  const hkaSkeleton* m_skeleton;
+  hkArray<hkQsTransform> m_localPose;
+  hkArray<hkQsTransform> m_modelPose;
+  hkArray<unsigned char> m_boneFlags;
+  bool m_modelInSync;
+  bool m_localInSync;
+  const hkQsTransform& calculateBoneModelSpace(int boneIdx) const;   // 0xa43420
+  hkArray<hkQsTransform>& getPoseLocalSpace();                       // 0xa44390
+  __forceinline const hkQsTransform& getBoneModelSpace(int boneIdx) const {
+    if (!(m_boneFlags[boneIdx] & 2)) return m_modelPose[boneIdx];
+    return calculateBoneModelSpace(boneIdx);
+  }
+  __forceinline void calculateBoneLocalSpace(int b) {
+    const hkQsTransform* model = m_modelPose.m_data;
+    const short parentId = m_skeleton->m_parentIndices[b];
+    if (parentId != -1) {
+      const hkQsTransform& p = getBoneModelSpace(parentId);
+      const hkQsTransform& modelFromBone = model[b];
+      m_localPose[b].setMulInverseMul(p, modelFromBone);
+    } else {
+      m_localPose[b] = model[b];
+    }
+    m_boneFlags[b] &= ~1;
+  }
+  __forceinline void makeChildrenLocalSpace(int boneIdx) {
+    const int numBones = m_skeleton->m_numBones;
+    m_boneFlags[boneIdx] |= 4;
+    int b;
+    for (b = boneIdx + 1; b < numBones; ++b) {
+      if (m_boneFlags[m_skeleton->m_parentIndices[b]] & 4) {
+        if (m_boneFlags[b] & 1) calculateBoneLocalSpace(b);
+        m_boneFlags[b] |= 4;
+        m_modelInSync = false;
+      }
+    }
+    hkArray<unsigned char>& flags = m_boneFlags;
+    for (b = boneIdx + 1; b < numBones; ++b) {
+      if (m_boneFlags[b] & 4) {
+        flags[b] |= 2;
+        flags[b] &= ~4;
+      }
+    }
+  }
+  __forceinline void setBoneLocalSpace(int boneIdx, const hkQsTransform& xform) {
+    makeChildrenLocalSpace(boneIdx);
+    m_localPose[boneIdx] = xform;
+    m_boneFlags[boneIdx] = 2;
+    m_modelInSync = false;
+  }
+};
+
+}
+
 void CopyVector(hkVector4* dst, const Vec3* src);              // 0x609fd0
+void XformFromMatrix(B0::hkQsTransform* out, const struct Mat34* m);   // 0x60a9f0 (the same function, for the pelvis copy)
 void CopyVec3(Vec3* dst, const hkVector4* src);                // 0x609fb0
 void XformFromMatrix(hkQsTransform* out, const Mat34* m);      // 0x60a9f0
 void MatrixFromXform(Mat34* out, const hkQsTransform* in);     // 0x60a6b0
@@ -257,7 +400,7 @@ __forceinline void Mul(Mat34& out, const Mat34& l, const Mat34& r)
   out.m[3][2] = r(1, 2) * l.m[3][1] + r(0, 2) * l.m[3][0] + l.m[3][2] * r.m[2][2] + r.m[3][2];
 }
 
-__forceinline bool IsZero(float f) { return (float)fabs(f) <= g_eps; }
+__forceinline bool IsZero(const float& f) { return (float)fabs(f) <= g_eps; }
 __forceinline float Max(float a, float b) { return a > b ? a : b; }
 __forceinline float Min(float a, float b) { return a > b ? b : a; }
 __forceinline float Clamp(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
@@ -309,7 +452,6 @@ __forceinline void PutLeg(SkelInst* inst, Anim* anim, const hkQsTransform& wfm, 
 // FUNCTION: 0095bc00 ?UpdateFootIk@Biped@@QAEXPAUOwner@@@Z
 void Biped::UpdateFootIk(Owner* owner)
 {
-  hkQsTransform worldFromModel;
   Config* cfg = Resolve<Config>(owner->m_config);
   if (cfg) {
     SkelInst* skel = m_skel.Get();
@@ -390,9 +532,10 @@ void Biped::UpdateFootIk(Owner* owner)
         pelvis = skel->m_local[2];
         pelvis.m[3][1] -= m_pelvis;
         skel->SetRecord(2, pelvis);
-        hkQsTransform pelvisXform;
+        B0::hkQsTransform pelvisXform;
         XformFromMatrix(&pelvisXform, &pelvis);
-        pose->setBoneLocalSpace(0, pelvisXform);
+        B0::hkaPose* p0 = (B0::hkaPose*)pose;
+        p0->setBoneLocalSpace(0, pelvisXform);
         if (outA.m_verticalError > g_eps) m_solverA->m_goal.addMul4(-Min(m_pelvis, outA.m_verticalError), m_solverA->m_up);
         if (outB.m_verticalError > g_eps) m_solverB->m_goal.addMul4(-Min(m_pelvis, outB.m_verticalError), m_solverB->m_up);
         m_flags |= 4;
@@ -400,9 +543,11 @@ void Biped::UpdateFootIk(Owner* owner)
       m_solverA->project(inA, &outA, pose);
       m_solverB->project(inB, &outB, pose);
 
+      Rig* rig = anim->m_rig;
       AMat34 root;
       root.SetIdentity();
-      anim->m_rig->ComputeRoot(&root, anim->m_rig->m_boneMap[0]);
+      rig->ComputeRoot(&root, rig->m_boneMap[0]);
+      hkQsTransform worldFromModel;
       XformFromMatrix(&worldFromModel, &root);
       SkelInst* inst = m_inst.Get(); const hkQsTransform& wfm = worldFromModel;
       const hkArray<hkQsTransform>& local = pose->getPoseLocalSpace();
