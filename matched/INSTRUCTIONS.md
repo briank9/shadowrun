@@ -208,6 +208,14 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - In a big function judge a spelling by the wrong rows of its own region, from the top down: a right form can make the total worse.
   - The percent can mislead: 00b13700 went from 16.4% to 39.8% mostly because the length is now exact (147 to 141 wrong rows). About 4,400
     spellings are used up there; the open question is one of structure (why the two bools are stored after the pointers are saved).
+  - SHARED SOLVER TEXT: `ref/havok-solver-plain/` has one plain helper text that is exact for 00c08270, 00c08960, 00bf2260, 00bf2950 and 00bf2c30.
+    It did NOT carry over to the big solver functions as a whole (00c02460: 702 to 760 wrong rows, installed file 469), so do not swap the
+    headers there. Case 5 of 00c02460 keeps 35 wrong rows with it: use a case block of the big function as a second judge.
+  - x loaded in the other order than y and z of the same product: look for a named reference that is used (`const hkVector4& jA = jac.ang[0];`).
+    Its place matters: all names in front left 2 rows, declared after the first statement or right before each use gave 0.
+  - Put 0 to 31 dummy constants in front of ONE helper (only to measure). The numbers that make its rows exact tell how many symbols are missing;
+    if none does, the difference is one of form.
+  - Open: ten one-byte types in the big solver functions (`cmp byte ptr [eax], K` and still a slot of their own), about 150 forms without a hit.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
