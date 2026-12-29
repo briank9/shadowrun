@@ -128,7 +128,7 @@ bool Bot_Aim::Update()
             return true;
         }
     }
-    if (owner->GetSrEntity()->m_unknown17D[1] || (owner->GetMovement()->IsPathReady() && owner->GetMovement()->GetUnknown6D()))
+    if (owner->GetSrEntity()->m_unknown17E || (owner->GetMovement()->IsPathReady() && owner->GetMovement()->GetUnknown6D()))
     {
         Turn(owner->GetMovement()->m_direction);
         return true;

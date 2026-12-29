@@ -15,6 +15,13 @@ public:
 class srPlatoon : public gaia::Platoon
 {
 public:
+    // The names are guesses.
+    int GetPhase() const { return m_phase; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x01959700
+
+private:
+    char m_unknown1F8[0x10];                                           // +0x1f8
+    int  m_phase;                                                      // +0x208
 };
 }

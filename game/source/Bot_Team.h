@@ -25,6 +25,8 @@ public:
 
     static Adept::ReceiverClassData* s_class;                          // 0x019595c4
 
+    double& GetLookTime() { return m_lookTime; }
+
 private:
     void StartMove();                                                  // 0x00815480
 

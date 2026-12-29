@@ -163,7 +163,7 @@ public:
     // INLINE: 005c4610 ?Vf8C@MoverAI@gaia@@UAE_NXZ
     virtual bool Vf8C() { return false; }
     virtual void UpdateTargets();
-    virtual Threat* CreateThreatFromObject(Adept::Entity* object, float radius, float unknown);
+    virtual Threat* CreateThreatFromObject(const Vec3& object, float radius, float unknown);
     virtual Threat* CreateThreatFromPlace(const Vec3& place, const TeamId& team, float radius, int level);
     virtual Threat* CreateThreatFromCharacter(AI* character);
     virtual void ReturnToStartStates();
@@ -239,7 +239,7 @@ public:
     Threat* AddThreat(Threat* threat);
     Threat* NoteCharacter(AI* character, Threat* linkedThreat, float time);
     Threat* NotePlace(const Vec3& place, const TeamId& team, float radius, int level, Threat* linkedThreat, float time);
-    Threat* NoteObject(Adept::Entity* object, float radius, float unknown);
+    Threat* NoteObject(const Vec3& object, float radius, float unknown);
     // Deletes it in the next step.
     void RetireThreat(Threat* threat);
     void SortThreats();
@@ -280,12 +280,14 @@ protected:
     int              m_areaVersion;                                    // +0x198
     bool             m_hasStarted;                                     // +0x19c
     bool             m_unknown19D;                                     // +0x19d
-    int              m_unknown1A0;                                     // +0x1a0
-    int              m_unknown1A4;                                     // +0x1a4
-    int              m_unknown1A8;                                     // +0x1a8
+    // The animations for a roll or a step to the side: how far a target may be beside their directions, and the direction of the
+    // ones to the side. The names of the last five are guesses.
+    float            m_dodgeAngle;                                     // +0x1a0
+    float            m_dodgeTolerance;                                 // +0x1a4
+    float            m_sideStepAngle;                                  // +0x1a8
     int              m_unknown1AC;                                     // +0x1ac
-    int              m_unknown1B0;                                     // +0x1b0
-    int              m_unknown1B4;                                     // +0x1b4
+    float            m_dodgeLength;                                    // +0x1b0
+    float            m_sideStepLength;                                 // +0x1b4
     float            m_lowHealth;                                      // +0x1b8  below it the mood changes
     int              m_unknown1BC;                                     // +0x1bc
     Vec3             m_unknown1C0;                                     // +0x1c0

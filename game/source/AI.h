@@ -52,6 +52,8 @@ public:
     virtual void Restart();
     // INLINE: 0059c580 ?GetName@AI@gaia@@UAEPBVSharedWString@@XZ
     virtual const SharedWString* GetName() { return &m_name; }
+    // INLINE: 005cd670 ?SetOwnName@AI@gaia@@QAEXABVSharedWString@@@Z
+    void SetOwnName(const SharedWString& name) { m_ownName = name; }
     virtual void DispatchMessage(const Adept::ReceiverMessage* message);
     virtual void HandleMessages();
     virtual void PrepareStep();
@@ -230,6 +232,8 @@ public:
     // Of a squad.
     bool IsLeader() const { return m_isLeader; }
     void SetLeader(bool isLeader) { m_isLeader = isLeader; }
+    // The same as a value.
+    double GetTimeNow() const { return m_time; }
     const double& GetOwnTime() const { return m_time; }
     // INLINE: 008039e0 ?GetOwnScriptPlace@AI@gaia@@QBE?AUMessagePlace@Adept@@XZ
     Adept::MessagePlace GetOwnScriptPlace() const { return m_scriptPlace; }

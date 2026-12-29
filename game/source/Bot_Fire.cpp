@@ -56,7 +56,7 @@ const BotFireFactors& Bot_Fire::GetFactors()
             return m_factors[kFrightened];
         if (target->GetUnknown4D6())
             return m_factors[kUnknown1];
-        if (entity->m_unknown434)
+        if (entity->m_techs[6])
         {
             if (entity->m_unknown44E)
                 return m_factors[kUnknown4];
@@ -308,7 +308,7 @@ double Bot_Fire::GetDesire()
     if (!((Adept::GameTypeRounds*)g_gameType)->IsRoundRunning())
         return 0.0f;
     srAIEntity* entity = owner->GetSrEntity();
-    if (entity->m_unknown434 != 0 && !MaySpendRounds())
+    if (entity->m_techs[6] != 0 && !MaySpendRounds())
         return 0.0f;
     if (!target)
         return 0.0f;

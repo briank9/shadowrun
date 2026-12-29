@@ -275,6 +275,7 @@ public:
     }
     unsigned GetNumGrids(int size) const { return m_grids[GetGridOfSize(size)].GetSize(); }
     Adept::AIRoom* GetRoom(unsigned i) { return &m_rooms[i]; }
+    const AIMapSettings& GetSettingsFor(int size) const { return m_settings[GetGridOfSize(size)]; }
 
     // Most of these only find the grid of a cell, or the cell at a place, and ask the grid.
     void SetCellCode(const AIMap::Cell* cell, int code);
@@ -297,7 +298,7 @@ public:
     void PickRandomCellAround(const Vec3& place, int size, float distance, AIMap::Cell* found);
     Vec3 GetNearestNode(AreaOfOperation* area, const Vec3& place, int size);
 
-    bool IsWayFree(const Vec3& place, int size, float yaw, float distance);
+    bool IsWayFree(const Vec3& place, int size, Yaw yaw, float distance);
     bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);
     bool CanWalkStraight(const Vec3& from, const Vec3& to, int size, int unknown);
     bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown);

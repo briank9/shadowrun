@@ -256,13 +256,13 @@ void AIMap_Data::PickRandomCellAround(const Vec3& place, int size, float distanc
 }
 
 // Checks whether the ground is free from a place on, in a given direction and for a given distance.
-// FUNCTION: 00594d20 ?IsWayFree@AIMap_Data@gaia@@QAE_NABUVec3@@HMM@Z
-bool AIMap_Data::IsWayFree(const Vec3& place, int size, float yaw, float distance)
+// FUNCTION: 00594d20 ?IsWayFree@AIMap_Data@gaia@@QAE_NABUVec3@@HUYaw@2@M@Z
+bool AIMap_Data::IsWayFree(const Vec3& place, int size, Yaw yaw, float distance)
 {
     AIMap::Cell cell;
     AIMap::FindCell(place, &cell, size);
     if (cell.m_index != -1)
-        return FindGrid(&cell)->IsWayFree(&cell, yaw, distance);
+        return FindGrid(&cell)->IsWayFree(&cell, yaw.m_value, distance);
     return false;
 }
 

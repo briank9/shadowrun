@@ -42,6 +42,7 @@ struct KillFlags
 
 // Most names of the functions and members come from what they are used for. The functions without a name of their own are named after
 // their place in the vtable.
+class LoadOutPref;
 class srGameType : public gaia::gaiaGameType
 {
 public:
@@ -75,6 +76,8 @@ public:
     virtual float Vf31();
     virtual bool OrderStartWeapons(Adept::Entity* character);          // 0x00757930
     virtual void GiveRaceAbilities(Adept::Entity* character, Adept::Player* player);
+    // Whether the lobby has chosen the load-out preference for the team.
+    bool IsWantedLoadOut(const LoadOutPref* pref, const TeamId& team);  // 0x00752a80
     virtual bool CanBuy(Adept::Player* player);                        // 0x00752080
     virtual const ResourceId& Vf3B();
     virtual void RewardKill(Adept::Entity* character, bool isBody);    // 0x0075b350

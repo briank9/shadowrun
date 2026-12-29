@@ -404,8 +404,8 @@ Threat* MoverAI::CreateThreatFromPlace(const Vec3& place, const TeamId& team, fl
 }
 
 // Creates the note about an object, such as a grenade. radius: how far its danger reaches.
-// FUNCTION: 005bee40 ?CreateThreatFromObject@MoverAI@gaia@@UAEPAVThreat@2@PAVEntity@Adept@@MM@Z
-Threat* MoverAI::CreateThreatFromObject(Adept::Entity* object, float radius, float unknown)
+// FUNCTION: 005bee40 ?CreateThreatFromObject@MoverAI@gaia@@UAEPAVThreat@2@ABUVec3@@MM@Z
+Threat* MoverAI::CreateThreatFromObject(const Vec3& object, float radius, float unknown)
 {
     return new Threat(this, object, radius, unknown);
 }
@@ -483,12 +483,12 @@ void MoverAI::Save(IO::Stream* stream, ErrorList* errors)
     IO::Write(stream, m_unknown178);
     IO::Write(stream, m_canMove);
     IO::Write(stream, m_unknown1C0);
-    IO::Write(stream, m_unknown1A8);
+    IO::Write(stream, m_sideStepAngle);
     IO::Write(stream, m_unknown1AC);
-    IO::Write(stream, m_unknown1A0);
-    IO::Write(stream, m_unknown1A4);
-    IO::Write(stream, m_unknown1B0);
-    IO::Write(stream, m_unknown1B4);
+    IO::Write(stream, m_dodgeAngle);
+    IO::Write(stream, m_dodgeTolerance);
+    IO::Write(stream, m_dodgeLength);
+    IO::Write(stream, m_sideStepLength);
     IO::Write(stream, m_unknown19D);
     IO::Write(stream, m_lowHealth);
     IO::Write(stream, m_unknown1BC);
@@ -875,7 +875,7 @@ void MoverAI::OnTookDamage(const Adept::ReceiverMessage* message)
     {
         Adept::TookDamageMessageData data = ((const Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>*)message)->GetData();
         if (data.m_unknown00 > m_lowHealth && data.m_unknown04 <= m_lowHealth)
-            m_emotion->AddFlags(true, false);
+            m_emotion->AddCause(1, 0);
     }
 }
 
@@ -1298,8 +1298,8 @@ Threat* MoverAI::NoteCharacter(AI* character, Threat* linkedThreat, float time)
 }
 
 // The same for an object, without a linked note.
-// FUNCTION: 005c51f0 ?NoteObject@MoverAI@gaia@@QAEPAVThreat@2@PAVEntity@Adept@@MM@Z
-Threat* MoverAI::NoteObject(Adept::Entity* object, float radius, float unknown)
+// FUNCTION: 005c51f0 ?NoteObject@MoverAI@gaia@@QAEPAVThreat@2@ABUVec3@@MM@Z
+Threat* MoverAI::NoteObject(const Vec3& object, float radius, float unknown)
 {
     if (m_isAsleep)
         return 0;
@@ -1578,12 +1578,12 @@ void MoverAI::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     IO::Read(stream, m_unknown178);
     IO::Read(stream, m_canMove);
     IO::Read(stream, m_unknown1C0);
-    IO::Read(stream, m_unknown1A8);
+    IO::Read(stream, m_sideStepAngle);
     IO::Read(stream, m_unknown1AC);
-    IO::Read(stream, m_unknown1A0);
-    IO::Read(stream, m_unknown1A4);
-    IO::Read(stream, m_unknown1B0);
-    IO::Read(stream, m_unknown1B4);
+    IO::Read(stream, m_dodgeAngle);
+    IO::Read(stream, m_dodgeTolerance);
+    IO::Read(stream, m_dodgeLength);
+    IO::Read(stream, m_sideStepLength);
     IO::Read(stream, m_unknown19D);
     IO::Read(stream, m_lowHealth);
     IO::Read(stream, m_unknown1BC);

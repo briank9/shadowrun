@@ -43,6 +43,7 @@ public:
 
     // 0 when it is not there (yet).
     Ammo* Get() const;                                                 // 0x0088f0b0
+    Ammo* Find() const;                                                // 0x00720cf0  the same, only looks it up; not in a file yet
     const ObjectHandle<Ammo>& GetHandle() const { return (const ObjectHandle<Ammo>&)m_object; }
 };
 
@@ -283,6 +284,7 @@ public:
     const ObjectHandle<Biped>& GetHolder() const { return m_holder; }
 
     const ResourceId& GetModelId() const { return m_modelId; }
+    const AmmoReference& GetAmmoReference() const { return m_ammo; }
     bool CanBePickedUp() const { return m_unknown428; }               // the name is a guess
 
     static Adept::EntityClassData* s_class;                            // 0x01959d38

@@ -36,6 +36,8 @@ public:
     int IsGettingAhead() const;                                        // 0x005f03c0
     const AIMap::Cell& GetStart() const;                               // 0x005eff70
 
+    const float& GetYaw() const { return m_direction.y; }
+
     AIMap::Cell GetPointCell();                                        // 0x005f16e0  of the present path point
     int GetState() const { return m_state; }
     // The way it goes at present, which can be the one around something.

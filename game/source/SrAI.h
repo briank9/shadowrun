@@ -24,13 +24,28 @@ class srSquad;
 
 class srAI : public gaia::MoverAI
 {
+    typedef std::vector<ResourceId, HeapAllocator<ResourceId> > ResourceIds;
+
     friend class State_Fire;                                           // GetDesire reads m_entity itself
     friend class State_Panic;                                          // Enter reads m_emotion itself
 
 public:
+    // The numbers of the values that a script can ask for or set.
+    enum
+    {
+        kPropertyAmmo = 13, kPropertyAmmo1, kPropertyEssence, kPropertyGhostTimer, kPropertyGustTimer, kPropertyMinionTimer,
+        kPropertyResurrectionTimer, kPropertyTreeTimer, kPropertyTeleportTimer, kPropertyStrangleTimer, kPropertyWeaponAccuracy,
+        kPropertyVitality, kPropertyDamageTaken, kPropertyDamageType, kPropertyClearedBody, kPropertyHarden, kPropertyChapter1,
+        kPropertyChapter2, kPropertyChapter3, kPropertyChapter4, kPropertyChapter5, kPropertyChapter6, kPropertyChapter7,
+        kPropertySitAware, kPropertyAttackMinion, kPropertyPippingOut, kPropertyUnaware, kPropertyHasFlag, kPropertyAmmo2,
+        kPropertyAmmo3
+    };
+
     static void RegisterClass();                                       // 0x00779620
     // Empties the list of the load-outs that characters of the AI use already.
     static void ClearLoadOutsInUse();                                  // 0x00779340
+    static bool IsLoadOutInUse(const ResourceId& id);                  // 0x00775d40
+    LoadOutPref* LoadLoadOutPref(const ResourceId& id);                // 0x00777c60  0 for g_noResource
     static void UnregisterClass();                                     // 0x007793d0
     static void* Create(HandlePool pool);                              // 0x00779440
 
@@ -87,7 +102,7 @@ public:
     virtual float Vf8B();                                              // 0x00772940
     virtual bool Vf8C();                                               // 0x007732c0  whether it is the character of a person
     virtual void UpdateTargets();                                      // 0x007788b0
-    virtual gaia::Threat* CreateThreatFromObject(Adept::Entity* object, float radius, float unknown);   // 0x00771060
+    virtual gaia::Threat* CreateThreatFromObject(const Vec3& object, float radius, float unknown);   // 0x00771060
     virtual gaia::Threat* CreateThreatFromPlace(const Vec3& place, const TeamId& team, float radius, int level);   // 0x00770fc0
     virtual gaia::Threat* CreateThreatFromCharacter(gaia::AI* character);   // 0x007731f0
     virtual void CollectObstacles(gaia::AIMap::PositionList& obstacles);   // 0x00779cf0
@@ -127,7 +142,7 @@ public:
     bool IsWayTooLong(bool isNear);                                    // 0x00771390
     bool HasFullyNoticedTarget();                                      // 0x00774190
     int CountTargets(bool unknown1, bool unknown2);                    // 0x00773040
-    bool ChooseWeapon();                                               // 0x007737f0
+    int ChooseWeapon();                                                // 0x007737f0
     // Lets the squad change how much a state wants to run.
     float ApplySquadWeight(gaia::State* state, float desire, const Vec3& place);   // 0x00774780
     // What the state is about to start its way with.
@@ -138,21 +153,51 @@ public:
     const ObjectHandle<ObeyCommandList>& GetOrders() const { return m_orders; }
     // For a summoned minion: the character of its magician.
     void SetMagician(Adept::Entity* magician, srPlayer* player);       // 0x00775040
+    // INLINE: 00770bb0 ?HasMagician@srAI@sr@@QBE_NXZ
+    bool HasMagician() const { return ((const NodeHandle&)m_magician).GetIndex() != 0; }
     Adept::Entity* GetMagician();                                      // 0x00775100
 
     bool HasUnknown368();                                              // 0x00770060
     // The name is a guess.
     // INLINE: 00838060 ?GetNearDistance@srAI@sr@@QBEMXZ
     float GetNearDistance() const { return m_distances.m_low; }
+    // Comes the enemy nearer it does not wait any longer with its reaction to magic.
+    const float& GetReactionDistance() const { return m_farReaction.m_distance; }
+    // How long after a call to the platoon the character shows its mood in another way. The name is open.
+    // INLINE: 00959000 ?GetUnknown484@srAI@sr@@QBEMXZ
+    float GetUnknown484() const { return m_unknown47C[2]; }
+    // What a hologram adds to the nearness of a threat.
+    float GetHologramNearness() const { return m_unknown488; }
     void SetUnknown40C(int value);                                     // 0x007700a0
     void SetUnknown348(int value);                                     // 0x00770080
+
+    // One step along the path. Gives out the direction, when it is asked for; returns whether it could go on.
+    bool SteerAlongPath(Angles* direction);                            // 0x00775e80
+    // The name is a guess; only that one more small function stands between is seen in CollectObstacles.
+    const TeamId& GetOwnTeam() { return GetTeam(); }
+    bool IsNearArea(ObjectList<gaia::AreaOfOperation>& areas);         // 0x00777ae0
+    // Whether its load-out preference wants the thing at all.
+    bool Wants(ResourceId item);                                       // 0x007785e0
+    bool Wants(const Weapon* weapon);                                  // 0x00778660
+
+    static void WriteResourceIds(IO::Stream* stream, const ResourceIds& ids);
 
     // A roll or a step to the side.
     bool Dodge(const Vec3& place, int mode);                           // 0x007748d0
     bool SideStep();                                                   // 0x00774bb0
+    // Takes note of what stands close in front of it.
+    void NoteObstaclesAhead();                                         // 0x00775660
+    // Tells those threats that are fully noticed to start again.
+    void ForgetVehementThreats();                                      // 0x00775bd0
+    // With the target that it had before the threats were updated.
+    void UpdateTargetAwareness(srThreat* lastTarget);                  // 0x00772cf0
     void SetHologramPlace(const Vec3& place);                          // 0x00770f50
     void SetUpCharacter(Biped* character);                             // 0x00777f40
     void SetLoadOutPref(LoadOutPref* pref);                            // 0x007794a0
+    // Draws one of its load-out preferences that suits the team and is not in use, by their chances.
+    void ChooseLoadOutPref(const TeamId& team);                        // 0x0077adb0
+    // The name of the squad that it belongs to, when it comes into the game by itself.
+    const SharedWString& GetSquadName() const { return m_squadName; }
     void ReleaseLoadOutPref();                                         // 0x00770f80
     float GetWeight(ResourceId item);                                  // 0x00778540
     float GetWeight(const Weapon* weapon);                        // 0x007785b0
@@ -164,16 +209,29 @@ public:
     srAIEntity* GetSrEntity() const { return (srAIEntity*)m_entity; }
     srAIStimulus* GetSrStimulus() const { return (srAIStimulus*)m_stimulus; }
     srAIEmotion* GetSrEmotion() const { return (srAIEmotion*)m_emotion; }
+    // Two marks of its load-out preference, false without one.
+    bool GetLoadOutUnknown5E() const;                                  // 0x007700b0
+    bool GetLoadOutUnknown5D() const;                                  // 0x007700d0
+    bool GetUnknown404() const;                                        // 0x007701a0
     // Whether it has rounds left for the weapon in the hand.
     bool GetUnknown16A() const;                                        // 0x00770150
     bool HasRoundsInMagazine() const;                                  // 0x00770120
     bool HasRounds() const;                                            // 0x00770160
+    // INLINE: 00770b80 ?SetMagicianPlace@srAI@sr@@QAEXABUVec3@@@Z
+    void SetMagicianPlace(const Vec3& place) { m_magicianPlace = place; }
     // INLINE: 00800120 ?GetMagicianPlace@srAI@sr@@QAEAAUVec3@@XZ
     Vec3& GetMagicianPlace() { return m_magicianPlace; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x019541bc
+    static ResourceIds* s_loadOutsInUse;                               // 0x019541b8
 
 protected:
+    // The message that a character has used magic or tech.
+    struct AbilityEvent
+    {
+        unsigned short m_user;                                         // +0x00  its place in the handle table
+        int            m_ability;                                      // +0x04
+    };
     // How it reacts to an opponent who uses magic.
     struct MagicReaction
     {
@@ -181,8 +239,6 @@ protected:
         TimedChance m_chance;                                          // +0x08
         float       m_distance;                                        // +0x18
     };
-    typedef std::vector<ResourceId, HeapAllocator<ResourceId> > ResourceIds;
-
     double                    m_unknown288;                            // +0x288
     Adept::PlayerIdentifier   m_playerId;                              // +0x290
     ObjectHandle<srPlayer>    m_player;                                // +0x2e0
@@ -220,14 +276,14 @@ protected:
     Vec3                      m_actPlace;                              // +0x3a4
     MagicReaction             m_farReaction;                           // +0x3b0
     MagicReaction             m_nearReaction;                          // +0x3cc
-    ResourceIds               m_techs;                                 // +0x3e8
+    ResourceIds               m_magics;                                // +0x3e8
     bool                      m_unknown3F8;                            // +0x3f8
-    ResourceIds               m_magics;                                // +0x3fc
+    ResourceIds               m_techs;                                 // +0x3fc
     ResourceId                m_firstWeapon;                           // +0x410
     ResourceId                m_secondWeapon;                          // +0x418
     double                    m_weaponTime;                            // +0x420  when it has changed the weapon
     ResourceIds               m_voices;                                // +0x428
-    SharedWString             m_unknown438;                            // +0x438
+    SharedWString             m_squadName;                             // +0x438
     ResourceId                m_motionId;                              // +0x440
     ObjectHandle<Node>        m_motion;                                // +0x448  its own way to move
     ObjectHandle<Adept::Entity> m_magician;                            // +0x44c  of a minion
@@ -240,7 +296,7 @@ protected:
     float                     m_unknown488;                            // +0x488
     bool                      m_seesArtifact;                          // +0x48c
     ObjectHandle<gaia::AI>    m_artifactOwner;                         // +0x490
-    ObjectList<srPlayer>      m_noticedPlayers;                        // +0x494
+    ObjectList<Biped>         m_noticedPlayers;                        // +0x494  the characters of players
     ObjectHandle<ObeyCommandList> m_orders;                                // +0x4a4
 };
 }

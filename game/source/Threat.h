@@ -22,17 +22,18 @@ class Threat
 public:
     // What Evaluate says.
     enum Verdict { kKnown, kUnknown, kGone };
-    enum Kind { kKindNone, kKindEnemy, kKindAlly, kKindPlace = 6 };
+    enum Kind { kKindNone, kKindEnemy, kKindAlly, kKindNeutral, kKindPlace = 6, kKindHologram, kKindMinion, kKindZombie };
     enum { kLevelNone = 14 };
 
     Threat(MoverAI* owner, AI* character);                             // 0x005d0380
     Threat(MoverAI* owner, const Vec3& place, const TeamId& team, float radius, int level);   // 0x005d0460
-    Threat(MoverAI* owner, Adept::Entity* object, float radius, float unknown);   // 0x005d0720
+    Threat(MoverAI* owner, const Vec3& object, float radius, float unknown);   // 0x005d0720
     ~Threat();                                                         // 0x005ce5a0
 
     virtual void UpdatePlace();                                        // 0x005d0b00
-    virtual void UpdateAwareness();                                    // 0x005d0ec0
-    virtual const wchar_t* GetKindText();                              // 0x005ce7b0
+    // Finds its level. Returns a Verdict.
+    virtual int  UpdateAwareness(bool unknown);                        // 0x005d0ec0
+    virtual const wchar_t* GetKindText(int kind);                      // 0x005ce7b0
     // The nearer, the more. Threats of the same level are sorted by it.
     virtual double GetNearness();                                      // 0x005ce6e0
     virtual bool Vf04();                                               // 0x005ce650
@@ -44,7 +45,7 @@ public:
     virtual bool Vf0A();                                               // 0x005ce680
     virtual void Vf0B();                                               // 0x005d0150
     virtual bool HasPlace();                                           // 0x005cffb0
-    virtual float Vf0D();                                              // 0x005ce690
+    virtual float Vf0D(const TeamId& team);                            // 0x005ce690
 
     // Not all threats are looked at in every step, they take turns.
     // INLINE: 005bd780 ?IsDue@Threat@gaia@@QAE_N_N@Z
@@ -73,6 +74,8 @@ public:
     bool IsExpired(double time);                                       // 0x005cfe00
     // Sets the mark at +0x495, and notes the time when it was not set before.
     void SetUnknown495(bool value);                                    // 0x005cefd0
+    // Sets back what it knows about how the threat was noticed. The name is a guess.
+    void ResetNotice();                                                // 0x005ce6a0
     void MakeKnown();                                                  // 0x005d1740
 
     // Where it is, seen from the owner. The frame of Bot_Team::Update (0x008155d0) is aligned for it.
@@ -102,6 +105,21 @@ public:
             return distance;
         }
 
+        // The same, built into the function that calls it.
+        __forceinline float LookUpDistance()
+        {
+            float distance;
+            if (m_hasDistance)
+                distance = m_distance;
+            else
+            {
+                distance = (float)sqrt((double)m_distanceSquared);
+                m_distance = distance;
+                m_hasDistance = true;
+            }
+            return distance;
+        }
+
         float m_unknown00[2];                                          // +0x00
         float m_distance;                                              // +0x08  only when it was asked for
         float m_distanceSquared;                                       // +0x0c
@@ -114,8 +132,8 @@ public:
             return Angles(angles.pitch, angles.yaw, angles.roll);
         }
 
-        // 0x00802640
-        Angles GetUnknownAngles() const
+        // 0x00802640, the exe calls it everywhere
+        __declspec(noinline) Angles GetUnknownAngles() const
         {
             Angles angles(m_unknown78);
             return Angles(angles.pitch, angles.yaw, angles.roll);
@@ -146,6 +164,7 @@ public:
     // The same, built into the function that calls it, as in ObjectHandle::LookUp.
     __forceinline const Matrix4x3& LookUpPlace() { return IsVisible() || m_isHeard ? m_realPlace : m_lastPlace; }
     // The same for another point of it, perhaps the head.
+    const Matrix4x3& GetUnknown80();                                   // 0x00770ab0
     __forceinline const Matrix4x3& LookUpUnknown80() { return IsVisible() || m_isHeard ? m_unknown80 : m_unknownB0; }
     // INLINE: 005bd850 ?GetRealPlace@Threat@gaia@@QBEABUMatrix4x3@@XZ
     const Matrix4x3& GetRealPlace() const { return m_realPlace; }
@@ -163,18 +182,22 @@ public:
     // How it moves.
     const Vec3& GetVelocity() const { return m_velocity; }
     float GetHeight() const { return m_height; }
+    const Vec3& GetUnknown15C() const { return m_unknown15C; }
     int GetSize() const { return m_size; }
+    // INLINE: 00770a90 ?GetUnknown440@Threat@gaia@@QBE_NXZ
     bool GetUnknown440() const { return m_unknown440; }
     bool GetUnknown441() const { return m_unknown441; }
     double GetUnknown480() const { return m_unknown470[2]; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
     Offset& GetOwnerOffset() { return m_ownerOffset; }
+    // INLINE: 00770ae0 ?GetUnknown290@Threat@gaia@@QBEABUOffset@12@XZ
     const Offset& GetUnknown290() const { return m_unknown290; }
     // The same as GetOffset, for the functions that change it.
     __forceinline Offset& LookUpOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
     bool GetUnknown490() const { return m_unknown490; }
     bool GetUnknown495() const { return m_unknown495; }
     bool GetUnknown4CF() const { return m_unknown4CC[3]; }
+    // INLINE: 00770aa0 ?GetUnknown460@Threat@gaia@@QBEMXZ
     float GetUnknown460() const { return m_unknown460; }
     // INLINE: 005bd8c0 ?GetKind@Threat@gaia@@QBEHXZ
     int GetKind() const { return m_kind; }
@@ -186,6 +209,11 @@ public:
     void SetKnown() { m_isKnown = true; }
     // INLINE: 005bd900 ?SetKnown@Threat@gaia@@QAEX_N@Z
     void SetKnown(bool isKnown) { m_isKnown = isKnown; }
+    // INLINE: 00770b10 ?GetUnknown493@Threat@gaia@@QBE_NXZ
+    bool GetUnknown493() const { return m_unknown493; }
+    // INLINE: 00770b20 ?SetUnknown493@Threat@gaia@@QAEXXZ
+    void SetUnknown493() { m_unknown493 = true; }
+    void SetUnknown4CE() { m_unknown4CC[2] = true; }
     // How it can move along a path. The name is a guess.
     const PathFlags& GetPathFlags() const { return (const PathFlags&)m_unknown470; }
     // INLINE: 005bd910 ?GetNoticeTime@Threat@gaia@@QBENXZ
@@ -209,12 +237,15 @@ public:
         return handle.LookUp();
     }
 
-private:
+protected:
+    // Whether that is the character of the owner itself.
+    bool IsOwnersCharacter(Adept::Entity* character);                  // 0x005cfda0
+
     static int s_turn;                                                 // 0x01279de8
 
     int                   m_turn;                                      // +0x10
     ObjectHandle<MoverAI> m_owner;                                     // +0x14
-    unsigned              m_unknown18;                                 // +0x18
+    ObjectHandle<Adept::Entity> m_object;                              // +0x18  the character itself or an object
     ObjectHandle<AI>      m_character;                                 // +0x1c  0 for an object or a place
     Matrix4x3             m_unknown20;                                 // +0x20
     Matrix4x3             m_unknown50;                                 // +0x50
@@ -228,7 +259,7 @@ private:
     bool                  m_unknown149;                                // +0x149
     Vec3                  m_velocity;                                  // +0x14c  the name is a guess
     float                 m_height;                                    // +0x158  of its feet below the place
-    char                  m_unknown15C[0xc];                           // +0x15c
+    Vec3                  m_unknown15C;                                // +0x15c  a place, or GetNowhere()
     int                   m_size;                                      // +0x168
     unsigned short        m_objectId;                              // +0x16c
     Offset                m_realOffset;                                // +0x170

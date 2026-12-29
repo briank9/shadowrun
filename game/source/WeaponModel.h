@@ -57,6 +57,8 @@ public:
     // How full the reserve has to be: below the lower limit a bot badly wants rounds, above the upper one none. The name is a guess.
     const FloatRange& GetBotRounds() const { return m_unknown548.m_unknown38; }
     const FloatRange& GetBotRange() const { return m_unknown548.m_unknown18; }
+    int GetUnknown4C8() const { return m_unknown4C8; }
+    bool GetUnknown4D0() const { return m_unknown4D0; }
 
     // The effects of a strike, by its number in the row. The last one counts for all higher numbers.
     ResourceId GetUnknown4E8(int strike) const;                        // 0x00888580  where the strike hits

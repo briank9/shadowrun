@@ -39,7 +39,7 @@ public:
     virtual bool Vf06(unsigned short id);                    // 0x005f5fd0
     virtual int  Vf07();                                               // 0x005f5fc0
     virtual float Vf08();                                              // 0x005f6e40
-    virtual float Vf09();                                              // 0x005f6e50
+    virtual int  Vf09();                                               // 0x005f6e50
     virtual void OnHit(Threat* threat);                                // 0x005f5f50
     virtual void NoteCharacter(AI* character, int unknown);            // 0x005f5f60
     virtual void Vf0C();                                               // 0x005f64d0
@@ -71,7 +71,7 @@ public:
     unsigned short GetAttackerId() const { return m_attackerId; }
     const DangerZones& GetDangerZones() const { return m_dangerZones; }
 
-private:
+protected:
     MoverAI* m_owner;                                                  // +0x08
     char     m_unknown0C[0x14];                                        // +0x0c
     double   m_alarmTime;                                              // +0x20

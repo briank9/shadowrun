@@ -17,6 +17,7 @@ class Object;
 class Dialogue
 {
 public:
+    void ShareVoice(int voice);                                        // 0x008a3d60  counts one more user; the name is ours
     void ReleaseVoice(int voice);                                      // 0x008a3d40  nothing for -1
     // Finds or loads the table with all lines of a voice and returns its number.
     int TakeVoice(const ResourceId& voice);                            // 0x008a7570

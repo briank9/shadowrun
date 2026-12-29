@@ -155,6 +155,9 @@ public:
 
     const int& GetRace() const { return m_race; }
 
+    // Which grid of the map of the AI is for a character of its size.
+    int GetMapSize() const { return m_unknown848; }
+
 protected:
     float GetMoveSpeed(int i) const;                                   // 0x007eae10  of m_moveSpeeds, by the kind of the weapon in hand
 
@@ -318,7 +321,7 @@ protected:
     Array<DisplayString> m_lookNames;                                  // +0x828
     NumberMap m_techs;                                                 // +0x830
     NumberMap m_magics;                                                // +0x83c
-    int m_unknown848;                                                  // +0x848
+    int m_unknown848;                                                  // +0x848  which grid of the AI map is for it
     Array<ResourceId> m_unknown84C;                                    // +0x84c
     Array<ResourceId> m_unknown854;                                    // +0x854
     Array<ResourceId> m_unknown85C;                                    // +0x85c

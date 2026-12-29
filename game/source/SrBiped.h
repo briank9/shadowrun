@@ -114,11 +114,11 @@ public:
     virtual void ReleaseTrigger();                                     // 0x0093ff40
     virtual void UpdateStrikeAnimation();                              // 0x0096b740
     virtual void PullTrigger(BipedModel* model);                        // 0x0093fd90
-    virtual void PullTriggerWithValue();             // 0x0093fca0
+    virtual void PullTriggerWithValue(BipedModel* model, float value);  // 0x0093fca0
     // What the weapon does was reported by another machine.
     virtual void ForwardFireInput(BipedModel* model, Weapon* weapon, bool hasFired, int unknown);     // 0x0093efe0
-    virtual void Reload();                                             // 0x0093fff0
-    virtual void Strike();                                             // 0x0093f810
+    virtual void Reload(BipedModel* model);                            // 0x0093fff0
+    virtual void Strike(BipedModel* model);                            // 0x0093f810
     virtual double Vf99();                                             // 0x007bc6a0  a time, see Weapon::CannotShoot
     virtual unsigned char GetSlotInHand();                             // 0x0093f030
     virtual void SelectNextWeapon(int unknown);                        // 0x00942a70
@@ -330,6 +330,14 @@ public:
     void SwitchTechOff(int tech);                                      // 0x007d8550
     void UseMagic(int magic, const Vec3& target);                      // 0x007d8810
     void StopMagic(int magic);                                         // 0x007d87c0
+    // Starts the animations for what the body does. The arguments are not known well.
+    void SetBodyState(int action, int next, int kind, float speed, float unknown);     // 0x00966440
+    void SetZoomLevel(int level);                                      // 0x00940ce0
+    // Moves through the steps, one after the other.
+    void SetSteps(const Array<BipedStep>& steps, float unknown, bool isPlaced);        // 0x007bb910
+    void SetUnknown49C(bool value);                                    // 0x00959730
+    // INLINE: 00953130 ?SetUnknown3DC@Biped@sr@@QAEXABUVec3@@@Z
+    void SetUnknown3DC(const Vec3& value) { (Vec3&)m_unknown3DC = value; }
 
     // The last magic that did not work.
     // INLINE: 0089c3b0 ?GetFailedMagic@Biped@sr@@QBEHXZ
@@ -343,6 +351,10 @@ public:
     BipedModel* GetBipedModel() const { return (BipedModel*)m_model.GetByCall(); }
     bool IsOnGround() const { return m_isOnGround; }
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
+    // Whether it belongs to a player, who may be gone already. Only the half of the handle with the place in the table is asked.
+    bool HasPlayer() const { return *(const unsigned short*)&m_player != 0; }
+    // The place of a part of the body, perhaps the chest. The name is a guess.
+    const ObjectHandle<Adept::Site>& GetChest() const { return m_unknown4E4[1]; }
     int GetViewMode() const { return m_viewMode; }
     float GetSmokeAmount() const { return m_smokeAmount; }
     // INLINE: 00797810 ?IsPartlySmoke@Biped@sr@@QBE_NXZ
@@ -459,6 +471,8 @@ public:
     // What the players, the modes of the game and the world use.
     int  GetMotionVariant() const { return m_motionVariant; }
     void SetCanAim(bool value) { m_unknown4E0 = value; }
+    // How it moves; the object is a sr::MotionVariant.
+    void SetTurnFactors(const Node* factors) { (ObjectHandle<Node>&)m_unknownE08 = factors; }
     void SetUnknown904(bool value) { m_unknown904 = value; }
     // A magic brings him back just now.
     // INLINE: 00865aa0 ?ClearUnknown904@Biped@sr@@QAEXXZ

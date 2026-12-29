@@ -59,6 +59,17 @@ public:
     // INLINE: 0058c3a0 ?GetMap@WorldAI@gaia@@QBEPAVAIMap@2@XZ
     AIMap* GetMap() const { return m_map; }
 
+    // INLINE: 007709f0 ?GetFixedObstacles@WorldAI@gaia@@QAEAAVPositionList@AIMap@2@XZ
+    AIMap::PositionList& GetFixedObstacles() { return m_fixedObstacles; }
+    // INLINE: 007709e0 ?GetMovingObstacles@WorldAI@gaia@@QAEAAVPositionList@AIMap@2@XZ
+    AIMap::PositionList& GetMovingObstacles() { return m_movingObstacles; }
+    // INLINE: 00770a00 ?GetTrees@WorldAI@gaia@@QAEAAV?$ObjectList@VCollidable@Havok@@@@XZ
+    ObjectList<Havok::Collidable>& GetTrees() { return m_trees; }
+    // INLINE: 00770a10 ?GetAmGrenades@WorldAI@gaia@@QAEAAV?$ObjectList@VCollidable@Havok@@@@XZ
+    ObjectList<Havok::Collidable>& GetAmGrenades() { return m_amGrenades; }
+    // INLINE: 00770a20 ?GetStrangles@WorldAI@gaia@@QAEAAV?$ObjectList@VCollidable@Havok@@@@XZ
+    ObjectList<Havok::Collidable>& GetStrangles() { return m_strangles; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x01279d7c
 
 private:

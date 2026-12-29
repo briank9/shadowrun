@@ -510,6 +510,15 @@
 | `source/SrGameTypeSPRaceData.cpp` | 8 (per-race look overrides for srGameTypeSP; 30 total with inlines) | all match; left out: - |
 | `source/SrGameTypeSP.cpp` | 25 (game type for matches without other players; 613 total with inlines) | all match; left out: - |
 | `source/SrCinema.cpp` | 15 (Shadowrun cut scenes and camera shots; 903 total with inlines) | all match; left out: LoadObjectsCallback 0x008b07b0, Start 0x008b0b20, Update 0x008b1580, End 0x008b1700, ~srCinema 0x008b2900 |
+| `source/SrAIEntity.cpp` | 18 (link between the AI and its character) | all match; left out: Vf03 0x00953200, SendCommands 0x00953900, ReadCharacter 0x009553e0, template copies |
+| `source/SrThreat.cpp` | 15 (what an AI knows about one enemy) | all match; left out: - |
+| `source/SrAIStimulus.cpp` | 8 (what an AI notices) | all match; left out: - |
+| `source/SrAIEmotion.cpp` | 5 (mood of an AI) | all match; left out: ShowMood 0x00959200 |
+| `source/SrAIBlackboard.cpp` | 2 | all match; left out: - |
+| `source/AIPathFollower.cpp` | 5 (path for the view of an AI) | all match; left out: - |
+| `source/Bot_Purchase.cpp` | 12 (AI behaviour: buys things) | all match; left out: 0x00812040, 0x008122c0, Update 0x00812600 |
+| `source/Threat.cpp`, `source/FloatRange.cpp` | 1 each | all match; Threat.cpp is only a start |
+| `source/SrLoadOutPref.cpp` | 176 (AI load-out preferences: weapon wishes, ability wishes and AI states) | all match; left out: LoadOutPref ctor 0x008a2560 with 0x008a20e0 and 0x008a2130, 14 small STL helper copies |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1128,3 +1137,23 @@
 - In `srCinema::Load`, declaring `int count;` before the `gaia::gaiaCinema::Load` base call (and using `m_shots[name] = 0` with `i++`) matches the stack layout and register allocation of the exe.
 - Files that pull in `AI.h` STL templates (such as `SrCinema.cpp`) need `// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD` at the top so the STL inlines compile with the same CRT linkage and code generation as the exe.
 - `ObjectListBase::Iterator::GetCount` (`0x00570540` from `ElementalGroup.h`) is not emitted in translation units that never walk group children and needs `// CHECKED ELSEWHERE: 00570540` (same as `SrPlayer.cpp`, `CameraShot.cpp`, and `SrWorld.cpp`).
+- Two members of the same small class that stand side by side can be an array: `FloatRange m_ranges[2]` instead of m_range and m_otherRange moved a
+- A call that stays a call although cl inlines the same function elsewhere: cl does not inline inside a `?:`.
+- `AngleVector.h`/`AnglesCode.h`: whether the body of Angles::SetFromDirection is visible changes the caller although it is called either way
+- Comparing a point with `!=` against GetNowhere() and writing the three comparisons out differ: the second form keeps "not equal" as the fall
+- `movzx eax, ax` of a value that is already in eax: the 16-bit number goes through an int local before the call.
+- `if (!data) return false; return data->HasGrid(...)` in an inline helper and the same test written with && give different registers.
+- `if (a == x) return true; if (b == x) return true; return false;` instead of `a == x || b == x` for bool functions.
+- An iterator named outside the loop, `const Matrix4x3& place = ...` before the PositionInfo and one accessor in between for only the first of three
+- A getter that returns `const float&`, kept in a `const float` local, gives `d * d` in double; one that returns `const int&` keeps the later read from
+- A destructor that the class does not write out does not set the vtable; `virtual ~X() {}` does.
+- `const Matrix4x3& transform = ...` as the first local: the call comes before the floats are pushed.
+- `new ((HeapReference&)g_shadowrunHeap) X` for a class with a heap of its own.
+- `ret n` of the exe shows a wrong list of arguments in our headers; found for two functions here.
+- `names_vs_addr.py` found a wrong callee that the byte check cannot see: srAI::SetSpeed calls 0x005f4cc0 (SetMoveInput), not 0x005f4d70 (SetPush).
+- Members stored in the constructor in the wrong order can match there and still spoil Create, where the constructor is inlined (Bot_Purchase).
+- Separate `int` fields vs a 2-element `int[2]` array in a struct with a non-trivial 8-byte member (`ResourceId`): MSVC's synthesized copy constructor and `operator=` copy an `int[2]` array differently from two separate `int` fields, affecting every `std::swap`, `std::_Push_heap`, `std::_Adjust_heap`, `std::_Insertion_sort1`, `std::_Unguarded_partition`, `std::_Make_heap`, and `std::_Sort_heap` instantiation (`LoadOutPref::Wish`).
+- `sr::WalkableList<T>` (`0x18` bytes) inherits `std::vector<T, HeapAllocator<T> >` and holds a trailing `ResourceId m_unknown10` at `+0x10`; its forwarding `size()`, `operator[]`, `Resize()`, and `Sort()` wrappers explain the paired wrapper vs `std::vector` copies in the exe.
+- `LoadOutPref::States` is `std::vector<gaia::State*, GaiaAllocator<gaia::State*> >` (confirmed by the shared `_Insert_n` call at `0x005ca670`).
+- `LoadOutPref::Wish::Load` and `AbilityWish::Load` take signed `int version` (not `unsigned`) for signed `jl` comparisons; `AbilityWish::Load` and `AbilityWish::Save` are inline in `SrLoadOutPref.h`.
+- `LoadOutPref::Load` needs named `TeamId` locals (`TeamId team(...); m_team = team;`) and `key.GetVersion()` at each version check to match `0x008a2c70` (1262/1262 bytes).

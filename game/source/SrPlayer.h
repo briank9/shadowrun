@@ -152,6 +152,7 @@ public:
     void AddMagic(int magic, int slot);
     void RemoveMagic(int magic);
     unsigned char HasTech(int tech);
+    unsigned char HasMagic(int magic);                                 // 0x0077d060
     bool HasEssenceForTech(int tech);
     bool HasEssenceForMagic(int magic);
 
@@ -181,6 +182,7 @@ public:
     int  GetAbilityWorth(BuyMenu* menu);
     SharedWString GetReasonText(int reason);
     // The character. The other classes know it as an entity only.
+    const int& GetKills() const { return m_kills; }
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
     const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
     void SetMoney(int amount);                                         // 0x00756800

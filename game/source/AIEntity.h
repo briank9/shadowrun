@@ -38,6 +38,8 @@ public:
     void ExtendTimeLimit(double seconds);                              // 0x005f4c60
     void Strike();                                                     // 0x005f4b10  with the melee weapon; the name is a guess
     void Fire(float value);                                            // 0x005f4af0  the name is a guess
+    // Where to go and how fast. A length in the plane above 1 is cut to 1; the height stays.
+    void SetMoveInput(const Vec3& input);                              // 0x005f4cc0
     void SetPush(const Vec3& direction);                               // 0x005f4d70
     void TurnTo(const Vec3& direction);                                // 0x005f5760
 
@@ -47,6 +49,13 @@ public:
     bool HasCharacter() const { return m_character.LookUp() != 0; }
     float GetHealthShare();                                            // 0x005f5f20
     float GetHealthFraction() const { return (m_health - m_minHealth) / (m_maxHealth - m_minHealth); }
+
+    // Lets the character have that much of its health.
+    void SetHealthShare(float share)
+    {
+        m_hasNewHealthShare = true;
+        m_newHealthShare = share;
+    }
 
     void Remove();                                                     // 0x005f4ae0  the name is a guess
 
@@ -96,16 +105,30 @@ public:
     bool                        m_unknown174;                          // +0x174
     int                         m_size;                                // +0x178  which grid of the AI map is for it
     bool                        m_unknown17C;                          // +0x17c
-    char                        m_unknown17D[2];                       // +0x17d
+    bool                        m_unknown17D;                          // +0x17d
+    bool                        m_unknown17E;                          // +0x17e
     bool                        m_unknown17F;                          // +0x17f
-    char                        m_unknown180[4];                       // +0x180
-    float                       m_unknown184;                          // +0x184
+    bool                        m_unknown180;                          // +0x180
+    float                       m_fireValue;                           // +0x184
     float                       m_unknown188;                          // +0x188
-    char                        m_unknown18C[5];                       // +0x18c
-    bool                        m_unknown191;                          // +0x191
-    char                        m_unknown192;                          // +0x192
+    float                       m_newHealthShare;                      // +0x18c  a command
+    bool                        m_unknown190;                          // +0x190
+    bool                        m_fires;                               // +0x191  a command
+    bool                        m_strikes;                             // +0x192  a command
     bool                        m_hasUnknown188;                       // +0x193
-    char                        m_unknown194[0x34];                    // +0x194
+    bool                        m_hasNewHealthShare;                   // +0x194
+    bool                        m_hasMoveInput;                        // +0x195
+    bool                        m_hasTurnDirection;                    // +0x196
+    bool                        m_hasPush;                             // +0x197
+    bool                        m_isHit;                               // +0x198  a command: it takes a hit
+    bool                        m_unknown199;                          // +0x199
+    bool                        m_reloads;                             // +0x19a  a command
+    bool                        m_isAnimationOver;                     // +0x19b  see SetUnknown19B; the name is a guess
+    Vec3                        m_moveInput;                           // +0x19c
+    Vec3                        m_turnDirection;                       // +0x1a8
+    Vec3                        m_push;                                // +0x1b4
+    float                       m_hitDamage;                           // +0x1c0  -1 for all of its health
+    int                         m_unknown1C4;                          // +0x1c4
     double                      m_unknown1C8;                          // +0x1c8
 };
 }

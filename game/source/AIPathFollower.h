@@ -1,5 +1,5 @@
 // A path of its own for the view of an AI character: it finds the farthest point of the path that can be reached in a straight line.
-// Only what the files here use so far; the class comes when its file is built. All names here are ours.
+// All names here are ours.
 #pragma once
 
 #include "AIMap.h"
@@ -31,5 +31,5 @@ public:
 private:
     Vec3 m_point;                                                      // +0x1c
     gaia::AIMap::PathFinder* m_path;                                   // +0x28
-    int m_index;                                                       // +0x2c  the point it has chosen
+    unsigned m_index;                                                  // +0x2c  the point it has chosen
 };

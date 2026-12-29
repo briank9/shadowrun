@@ -34,6 +34,8 @@ struct FloatRange
     // The other way round: how far the value is on the way from the lower limit to the upper one.
     // INLINE: 00815870 ?GetFraction@FloatRange@@QBEMABM@Z
     float GetFraction(const float& value) const { return (value - m_low) / (m_high - m_low); }
+    // The same, but never less than 0 or more than 1.
+    float GetClampedFraction(const float& value) const;                // 0x007701c0
     // Works also when the limits are the wrong way round.
     bool Contains(const float& value) const;                           // 0x007a9850
 

@@ -40,6 +40,7 @@ private:
 
 namespace gaia
 {
+class AI;
 class gaiaMission;
 
 class AICache : public Connect::NodeCache
@@ -49,6 +50,8 @@ public:
 
     // Takes an object that is done out of the mission; it is kept for later or deleted. The name is ours.
     void TakeBack(Node* object);                                       // 0x005d71b0
+    // An AI from the store, or a new one, that takes part in the mission from now on. The name is ours.
+    AI* TakeAI(const ResourceId& id);                                  // 0x005d7700
     // Loads each object of the list of the mission as often as it is needed.
     void Fill(gaiaMission* mission);                                   // 0x005d8560
 };

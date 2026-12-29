@@ -33,6 +33,7 @@ class AIMapSettings
 {
 public:
     AIMapSettings();
+    float GetRadius() const { return m_body.m_radius; }
 
     void Load(IO::Stream* stream, const ClassKey& key);
     void Save(IO::Stream* stream);

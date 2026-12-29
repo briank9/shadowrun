@@ -48,6 +48,7 @@ public:
 
     // Looks for a path, see AISearch.h.
     class PathFinder;
+    class PathRequest;
 
     // A place that the paths have to keep away from, or prefer.
     class PositionInfo
@@ -88,6 +89,10 @@ public:
         PositionInfo& operator=(const PositionInfo& other);            // 0x005e7470
         unsigned short GetObject() const { return m_object; }
         const Vec3& GetPlace() const { return m_place; }
+        // That of the shape, when there is one.
+        Vec3 GetShapePlace() const { return m_shape ? *(const Vec3*)m_shape : m_place; }
+        const TeamId& GetTeam() const { return m_team; }
+        bool Overlaps(const PositionInfo& other) const;                // 0x005e7230
 
     private:
         Shape* m_shape;                                                // +0x04
@@ -112,6 +117,29 @@ public:
         void Clear() { m_positions.clear(); }
         int GetSize() const { return m_positions.size(); }
         const PositionInfo& operator[](int i) const { return m_positions[i]; }
+        typedef std::vector<PositionInfo, GaiaAllocator<PositionInfo> > Positions;
+        const Positions& GetPositions() const { return m_positions; }
+        void Reserve(int number) { m_positions.reserve(number); }
+        // Goes through the list without its limits at hand, as sr::WalkableList::Walk.
+        class Walk
+        {
+        public:
+            Walk(PositionList* list)
+            {
+                m_list = &list->m_positions;
+                m_current = m_list->begin();
+                m_end = m_list->end();
+            }
+            bool IsAtEnd() const { return m_current == m_end; }
+            void Next() { ++m_current; }
+            const PositionInfo& Get() const { return *m_current; }
+
+        private:
+            Positions*          m_list;                                // +0x00
+            Positions::iterator m_current;                             // +0x04
+            Positions::iterator m_end;                                 // +0x08
+        };
+        Walk GetWalk() { return Walk(this); }
         // The one that belongs to the object.
         __forceinline void Remove(unsigned short object)
         {
@@ -129,8 +157,6 @@ public:
         }
 
     private:
-        typedef std::vector<PositionInfo, GaiaAllocator<PositionInfo> > Positions;
-
         Positions m_positions;                                         // +0x00
         int       m_unknown10;                                         // +0x10
         int       m_unknown14;                                         // +0x14

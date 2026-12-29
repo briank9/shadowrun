@@ -21,6 +21,8 @@ public:
     // Throws them, some when he gets the tech and later one after each pause.
     virtual void Vf17();                                               // 0x008642e0
 
+    void SetPauseTime(float seconds) { m_pauseTime = seconds; }
+
     static Adept::ComponentClassData* s_class;                         // 0x01959cb0
 
 private:

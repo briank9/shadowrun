@@ -70,6 +70,16 @@ public:
     Box GetBounds();
     void OnMemberDied(AI* member);
 
+    // INLINE: 00770a50 ?GetUnknown1E0@Platoon@gaia@@QBENXZ
+    double GetUnknown1E0() const { return m_unknown1E0; }
+    // INLINE: 00770a60 ?SetUnknown1E0@Platoon@gaia@@QAEXN@Z
+    void SetUnknown1E0(double value) { m_unknown1E0 = value; }
+    // When a member last showed the mood 4.
+    // INLINE: 009591a0 ?GetUnknown1E8@Platoon@gaia@@QBENXZ
+    double GetUnknown1E8() const { return m_unknown1E8; }
+    // INLINE: 009591b0 ?SetUnknown1E8@Platoon@gaia@@QAEXN@Z
+    void SetUnknown1E8(double value) { m_unknown1E8 = value; }
+
     static Adept::ReceiverClassData* s_class;                          // 0x01279cd0
 
 private:

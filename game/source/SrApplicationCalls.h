@@ -52,7 +52,9 @@ public:
     bool         m_hasMatchChanged;                                    // +0x1c7
     int          m_unknown1C8;                                         // +0x1c8
     Netlib::SessionKind m_sessionKind;                                 // +0x1cc
-    char         m_unknown1D0[8];                                      // +0x1d0
+    char         m_unknown1D0;                                         // +0x1d0
+    bool         m_unknown1D1;                                         // +0x1d1  the characters of the AI may think
+    char         m_unknown1D2[6];                                      // +0x1d2
     bool         m_unknown1D8;                                         // +0x1d8
     char         m_unknown1D9[0x3f];                                   // +0x1d9
     float        m_fieldOfView;                                        // +0x218

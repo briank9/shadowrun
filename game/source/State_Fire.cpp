@@ -63,9 +63,9 @@ const FireFactors& State_Fire::GetFactors()
             return m_factors[kFrightened];
         if (target->GetUnknown4D6())
             return m_factors[kUnknown1];
-        if (entity->m_unknown434)
+        if (entity->m_techs[6])
         {
-            if (entity->m_unknown44A)
+            if (entity->m_areTechsOn[6])
                 return m_factors[kUnknown4];
             return m_factors[kUnknown5];
         }
@@ -198,7 +198,7 @@ void State_Fire::Leave()
         if (m_isSweeping)
             EndSweep(true);
         m_targetId = 0;
-        if (owner->GetSrEntity()->m_unknown44A)
+        if (owner->GetSrEntity()->m_areTechsOn[6])
             owner->SetUnknown40C(0x10);
     }
 }
@@ -281,7 +281,7 @@ double State_Fire::GetDesire()
     }
     else
     {
-        if (owner->GetSrEntity()->m_unknown434 != 0 && !MaySpendRounds())
+        if (owner->GetSrEntity()->m_techs[6] != 0 && !MaySpendRounds())
             goto no;
         if (!target || !target->IsAlive() || target->GetLevel() >= 9)
             goto no;
@@ -294,10 +294,10 @@ double State_Fire::GetDesire()
         if (!target->IsVisible() || !target->SeesOwner() || !owner->GetEntity()->m_unknown168[1])
             goto no;
         const Angles* direction = &target->GetOffset().GetAngles();
-        FloatRange range = owner->GetSrEntity()->m_range;
+        FloatRange range = owner->GetSrEntity()->m_ranges[0];
         if (!(direction->roll < range.m_high))
             goto no;
-        FloatRange again = owner->GetSrEntity()->m_range;
+        FloatRange again = owner->GetSrEntity()->m_ranges[0];
         if (!(direction->roll >= again.m_low) && !target->GetUnknown4D6())
             goto no;
         if (target->GetUnknown4D6() || !WantsMelee(owner))
