@@ -81,7 +81,7 @@
 | `source/ClassTable.cpp` | 3, and 38 inline ones (table of all classes by group and number) | all match |
 | `source/ClassData.cpp` | 8 (class `ClassData`, what the game knows about a class) | all match |
 | `source/ObjectSystem.cpp` | 7 (start and stop of the object system, names of the class groups) | all match |
-| `source/NodeReference.cpp` | 3 (class `NodeReference`) | all match |
+| `source/NodeReference.cpp` | 2 (class `NodeReference`; its destructor 0x00402cf0 is in `NodeReferenceRelease.h` now) | all match |
 | `source/Cachable.cpp` | 14, and 57 inline ones (class `Cachable`, objects from files that are shared) | all match; left out: 0x0049c630 |
 | `source/Clock.cpp` | 9 (classes `Generic::Clock` and `Generic::FrameClock`) | all match |
 | `source/LoaderThread.cpp` | 7 (classes `IO::LoaderThread` and `IO::LoaderRequestQueue`) | all match |
@@ -403,13 +403,13 @@
 | `source/NetworkStream.cpp` | 16 (vectors, matrices, texts in messages) | all match |
 | `source/MirroredSession.cpp` | 5 (the own copy of the LIVE session) | all match |
 | `source/GameConnection.cpp` | 66 (the connection of a match; left out: 0x00682830, 0x006851c0, 0x00685a70 and the votes) | all match |
-| `source/SrGameType.cpp` | 141 (class `sr::srGameType`: the rules that all modes share, rounds, money, buying, bots) | all match; left out: see notes, 27 large ones |
+| `source/SrGameType.cpp` | 333 (class `sr::srGameType`: the rules that all modes share, rounds, money, buying, bots) | all match; left out: see notes, 27 large ones |
 | `source/SrGameTypeRaceData.cpp`, `SrGameTypeSound.cpp` | 10 and 9 (what a mode says about a race; a sound of a mode) | all match |
 | `source/SrGameTypeDeathMatch.cpp`, `SrGameTypeExtraction.cpp`, `SrGameTypeCTF.cpp` | 34, 37 and 39 (the three modes with their artifact) | all match; left out: 0x007634d0, 0x00765180, 0x00768100 (need the HUD), 0x007697e0 (93.3 %) |
 | `source/SrPlayer.cpp` | 2 more | all match |
 | `source/SrLocalUser.cpp` | 8 (class `sr::SrLocalUser` and the names of the properties at LIVE) | all match |
 | `source/SrMission.cpp`, `SrMissionDeathMatch.cpp`, `SrMissionExtraction.cpp`, `SrMissionCTF.cpp` | 14, 8, 12 and 12 (the maps of the modes) | all match; left out: 0x008b69c0 |
-| `source/SrWorld.cpp` | 21 (class `sr::srWorld`) | all match; left out: 0x008f9bf0, 0x008fa440 |
+| `source/SrWorld.cpp` | 24 (class `sr::srWorld`) | all match |
 | `source/SrBiped.cpp` | 97 (class `sr::Biped`, the character: the small functions, what it carries, markers in the body, effects on it) | all match; left out: see the next two lines |
 | `source/SrBipedMove.cpp` | 18 (class `sr::Biped`: moving, looking, jumping, crouching, falling, the flashlight) | all match; left out: 0x007ad770, 0x007adf50, 0x007ae6e0, 0x007ad6c0, 0x007aec50, 0x007bacb0, 0x007b6a20, 0x007b97d0 and those not tried yet |
 | `source/SrBipedMagic.cpp` | 70 (class `sr::Biped`: essence, tech, magic, hard skin; also two functions of `sr::BipedStep`) | all match; left out: 0x007b5850, 0x007d46b0, 0x007d61e0, 0x007d7db0, the four that ask over the network and those not tried yet |
@@ -536,8 +536,8 @@
 | `source/HUDSitAware.cpp` | 12 (sr: the four texts at the edges of the screen) and 1 inline copies | all match; left out: 0x0091c5b0 (Draw). |
 | `source/HUDEssence.cpp` | 13 (sr: the points of essence) and 2 inline copies | all match |
 | `source/HUDPause.cpp` | 15 (sr: the panel while the game is paused) and 20 inline copies | all match |
-| `source/HUDControl.cpp` | 10 (sr: the three quick slots and the throwables) and 38 inline copies | all match |
-| `source/HUDBinding.cpp` | 36 (sr: the wheel that puts magic and tech into the quick slots) and 1 inline copies | all match; left out: 0x00911680 (LoadNames), 0x0090f600 (DrawSegment). |
+| `source/HUDControl.cpp` | 10 (sr: the three quick slots and the throwables) and 44 inline copies | all match |
+| `source/HUDBinding.cpp` | 37 (sr: the wheel that puts magic and tech into the quick slots) and 3 inline copies | all match; left out: 0x0090f600 (DrawSegment). |
 | `source/NetUpdateClasses.cpp` | 26 (registration of the classes of network updates) | all match |
 | `source/NetUpdate.cpp`, `NetUpdate.h` | 87 (class `sr::NetUpdate`: base of all messages about objects of a running match) | all match |
 | `source/NetUpdateSet.cpp`, `NetUpdateSet.h` | 30 (the updates that are sent together) | all match |
@@ -570,13 +570,13 @@
 | `source/SrPlayerAI.cpp` | 14 (AI object standing for a human player in the AI world) | all match; left out: AttachToPlayer 0x0089ebc0 |
 | `source/AIMapGrid.cpp` | 56 (class `AIMapGrid`: the grid of one room of the AI map) and 28 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e36f0, 0x005e3f10, 0x005e57d0 |
 | `source/AIMapGridPaths.cpp` | 4 (jumps with a run-up and cover on the AI map) | all match |
-| `source/HUDWeapon.cpp` | 12 (sr: the picture of the weapon and its ammunition) and 85 inline copies | all match; left out: 0x00919c50 (Draw). |
-| `source/HUDBuy.cpp` | 13 (sr: the buy screen: loading, saving, what is allowed) and 57 inline copies | all match; left out: 0x00933210 (Fill). |
-| `source/HUDBuyEntry.cpp` | 3 (sr: the entries of its lists) | all match |
+| `source/HUDWeapon.cpp` | 13 (sr: the picture of the weapon and its ammunition) and 97 inline copies | all match |
+| `source/HUDBuy.cpp` | 13 (sr: the buy screen: loading, saving, what is allowed) and 91 inline copies | all match; left out: 0x00933210 (Fill). |
+| `source/HUDBuyEntry.cpp` | 3 (sr: the entries of its lists) and 2 inline copies | all match |
 | `source/HUDBuyInput.cpp` | 13 (sr: buttons, stick and mouse on the buy screen, and buying) and 1 inline copy | all match; left out: 0x00921a50 (FindButton). |
 | `source/HUDBuyDraw.cpp` | 2 (sr: the first page, and which page is drawn) | all match; left out: 0x0092cf20 (DrawMagic), 0x0092f040 (DrawTech). |
 | `source/HUDBuyWeapons.cpp` | 1 (sr: the page of the weapons) and 16 inline copies | all match |
-| `source/HUDBuyPlayers.cpp` | 1 (sr: the page of the players) and 14 inline copies | all match |
+| `source/HUDBuyPlayers.cpp` | 1 (sr: the page of the players) and 13 inline copies | all match |
 | `source/SrApplication.cpp` | 59 (class `sr::srApplication`: start, commands of the command line, window, pictures, cameras, movies) | all match; left out: frame function 0x0070f0c0 (85.3 % in matched/), some tiny functions 0x0070c250-0x0070ca30 that belong to other classes |
 | `source/ShellData.cpp` | 115 (what the menus know: lists of maps, modes, chapters and layouts; 72 of them copies of templates) | all match; left out: GetReferenceFile 0x00744c60, GetMapFile 0x00746200 |
 | `source/MpShellState.cpp` | 22 (state of the menus of a network game, and the answers about the quality of the line) | all match; left out: UpdateMaxPlayers 0x00786fc0, Vf2C 0x00787c40, RunMpShell 0x00788200 |
@@ -594,6 +594,14 @@
 | `source/SrSector.cpp` | 44 (class `sr::srSector`: a sector of a map, with `MapCollision`), 29 inline copies | all match; left out: 0x007a1420 (SetState) |
 | `source/SrPortal.cpp` | 21 (class `sr::srPortal`: doors and windows between sectors), 2 inline copies | all match; AttachDebris (0x008f04c0), Create and RegisterClass (0x008f0610, 0x008f0640) are only declared |
 | `source/SrEntityLighting.cpp` | 8 (`srLightManager`, third part: the main light of each character), 107 inline copies, most of them of `std::vector` and `std::sort` | all match; left out: 0x00973e00, 0x00975950 |
+| `source/SrGameTypeBots.cpp` | 1 (`sr::srGameType` bot loadout check) | all match; left out: GetNumBots 0x00754c70, AddBots 0x00755b40, SetupBots 0x00756c20, BalanceTeams 0x0075c540 |
+| `source/SrGameTypeRewards.cpp` | 1 (`sr::srGameType` damage rewards) | all match; left out: GetEquipmentValue 0x00755960, PayCarryRewards 0x0075bd40 |
+| `source/SrGameTypeRounds.cpp` | 2 (`sr::srGameType` round state stepping) | all match; left out: StepBuyTime 0x00752320, GetTimeLeft 0x007533c0 |
+| `source/HardcodedProfileList.cpp` | 9 (sr: the list of the built-in player profiles) and 1 inline copy | all match |
+| `source/SrDifficulty.cpp` | 10 (class `sr::Difficulty`) | all match |
+| `source/SrBotPlayer.cpp` | 20 (class `sr::botPlayer`) and 1 inline copy in the header | all match |
+| `source/SrVoiceManager.cpp` | 11 (voice routing and listener masks for Shadowrun matches) | all match; left out: - |
+| `source/DSManager.cpp` | 16 (dedicated server configuration, advertising, and server list) | all match; left out: LoadConfig 0x006f0ea0, LoadKnownPlayers 0x006f1a80, StartService 0x006f22a0, DedicatedServerInfo::operator= 0x006f26e0, ReceiveServerEntries 0x006f3490, FinishAdvertising 0x006f38c0, SignInToLive 0x006f3be0, OnPlayerJoinedOrLeft 0x006f4280, PrintPlayerVotedOut 0x006f4650, IsBanned 0x006f4a50 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1357,3 +1365,17 @@
 - A Vec3 that the exe copies as a block: memcpy from the static, and `return Vec3(eye)` so that cl builds a second one (0x009736b0).
 - `entries.push_back(&copy[i])` and the same with a local pointer are different code (0x009761c0).
 - emit.py in the work folder lists what cl writes for a file without a marker, next to the functions of the exe with the same bytes. That finds the copies of std::vector and std::sort in one step.
+- `std::list<T, Alloc>` whose element type `T` lacks a default constructor (such as `sr::srPlayer::Share<double>` and `sr::srPlayer::Share<float>`) cannot be explicitly class-instantiated because `std::list::resize` requires `T()`. Instantiate `_Const_iterator<0>`, `_Iterator<0>`, `begin()`, and `end()` individually instead.
+- `HeapAllocator<T>::allocate` in `HeapAllocator.h` only throws `std::bad_alloc` once (76 bytes), while 139-byte `allocate` copies in the exe perform an overflow check and throw `std::bad_alloc` twice; avoid editing core `HeapAllocator.h` and leave those overflow-checking `allocate`/`_Buy`/`_Insert_n`/`reserve` copies out unless `HeapAllocator.h` is intentionally updated project-wide.
+- `docs` checks `// INLINE:` markers for `HeapAllocator<T>::max_size`, `construct`, and `destroy` as non-trivial methods, so place a short description comment above each of them.
+- **A called function with a visible `__declspec(noinline)` body changes the caller.** cl then knows which arguments go no further, so
+- In HUDBuy::Fill the same helps with SharedWString::Allocate and Format, DisplayString::GetText and the constructors of the entries.
+- `throw()` on a function that is only declared takes the exception frame out of its callers: the copy constructor of NodeReferenceBase
+- A named local for a number that goes to a function (`int number = entry.m_magic;`) decides whether it is loaded before or after the
+- A reference instead of a pointer (`Adept::Entity& entity = *character;`) gives the code that first takes the address of the slot in the
+- `const wchar_t* const& text = name;` for an argument of a log call puts it into a place of the stack frame.
+- An `int` that nobody uses in front of a ResourceId was only padding: ResourceId stands at multiples of 8.
+- Which type a copy belongs to: compare the call targets of functions whose names are known, and repeat it with the names found, until
+- In the exe `HeapAllocator::allocate(n)` calls `allocate(n, 0)`. HeapAllocator.h has it the other way round; for BuyAbility it is put
+- Shared headers that define small helpers inline (`GameClient::IsActive()`, `SharedWString::operator=`, `~ScriptValues()`) can prevent exact byte matches in translation units where the original exe emitted out-of-line calls (`0x0069e0c0`, `0x004012a8`) or inlined a destructor loop; avoid altering shared headers in ways that break existing files.
+- When `sr::srApplication` methods are split across concurrent jobs, declare only the newly needed methods and fields in `SrApplicationCalls.h` and re-check all `.cpp` files that include it.

@@ -32,6 +32,7 @@ public:
 
     // INLINE: 004eb530 ?GetModelReference@Component@Adept@@QBEABV?$NodeReference@VComponentModel@Adept@@@@XZ
     const NodeReference<ComponentModel>& GetModelReference() const { return m_model; }
+    const ResourceId& GetModelId() const { return m_modelId; }
 
     static ComponentClassData* s_class;                                // 0x01279658
 

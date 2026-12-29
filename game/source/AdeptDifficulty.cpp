@@ -33,8 +33,8 @@ Difficulty::~Difficulty() {}
 float Difficulty::GetSetting(int number) { return 0; }
 
 // Sets the 32-bit value at offset 0 of the second argument to -1 and returns zero.
-// FUNCTION: 0052e420 ?FindSetting@Difficulty@Adept@@UAEHPBDPAH@Z
-int Difficulty::FindSetting(const char* name, int* number)
+// FUNCTION: 0052e420 ?FindSetting@Difficulty@Adept@@UAEHABVSharedWString@@PAH@Z
+int Difficulty::FindSetting(const SharedWString& name, int* number)
 {
     *number = -1;
     return 0;

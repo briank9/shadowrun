@@ -72,6 +72,16 @@ private:
     int m_unknown04[7];                                                // +0x04
 };
 
+class PlayerBindBipedChange : public WorldChange
+{
+public:
+    // The player steers the character from now on. The two marks go on to srPlayer::BindCharacter and the like; the second one is not known.
+    PlayerBindBipedChange(srPlayer* player, Adept::Entity* character, bool isNew, bool unknown);   // 0x0094c5e0
+
+private:
+    int m_unknown04[31];                                               // +0x04
+};
+
 class PlayerRemovedChange : public WorldChange
 {
 public:

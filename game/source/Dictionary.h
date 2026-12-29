@@ -51,9 +51,10 @@ public:
     Dictionary() : m_unknown0C(0), m_unknown10(0) {}
     Iterator Begin() { return Iterator(this); }
     Iterator Find(const Key& key) { return Iterator(this, key); }
-    // The same two for the places where the exe calls them, see ObjectHandle::Get.
-    Iterator BeginByCall();
-    Iterator FindByCall(const Key& key);
+    // The same two for the places where the exe calls them, see ObjectHandle::Get. They have a body here because cl looks into it: that
+    // the key goes no further decides the place of the variables in HUDWeapon::Draw.
+    __declspec(noinline) Iterator BeginByCall() { return Iterator(this); }
+    __declspec(noinline) Iterator FindByCall(const Key& key) { return Iterator(this, key); }
     void Set(const Key& key, const Value& value) { m_map[key] = value; }
     int GetCount() const { return m_map.size(); }
     void Clear() { m_map.clear(); }

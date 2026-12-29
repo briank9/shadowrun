@@ -23,7 +23,7 @@ struct __declspec(align(16)) ViewPoint
 };
 
 // What the sectors write into ForwardToSectors; the meaning of the parts is not known.
-struct SectorQuery
+struct __declspec(align(16)) SectorQuery
 {
     SectorQuery() : m_unknown10(0), m_unknown14(0) {}
 
@@ -31,6 +31,7 @@ struct SectorQuery
     Array<int> m_unknown08;                                            // +0x08
     int        m_unknown10;                                            // +0x10
     int        m_unknown14;                                            // +0x14
+    int        m_unknown18[58];                                        // +0x18  not set by the constructor
 };
 
 // The map with all its sectors is the main cell of the world.

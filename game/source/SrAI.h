@@ -223,6 +223,9 @@ public:
     Vec3& GetMagicianPlace() { return m_magicianPlace; }
     // INLINE: 0089e760 ?SetUnknown2E7@srAI@sr@@QAEX_N@Z
     void SetUnknown2E7(bool value) { m_unknown2E7 = value; }
+    // The body is in SrBotPlayer.cpp, the only user: it needs the whole class srPlayer.
+    inline void SetPlayer(const srPlayer& player);
+    const ResourceId& GetLoadOutPrefId() const { return m_loadOutPrefId; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x019541bc
     static ResourceIds* s_loadOutsInUse;                               // 0x019541b8

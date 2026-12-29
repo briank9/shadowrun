@@ -31,6 +31,7 @@ public:
         const DisplayString* title = &m_title;
         return *title;
     }
+    const DisplayString& GetModeTitle() const { return m_unknown28; }  // the name is a guess
     const SharedString& GetPackage() const { return m_package; }
     const SharedString& GetWorld() const { return m_world; }
     const SharedString& GetSecondPackage() const { return m_secondPackage; }

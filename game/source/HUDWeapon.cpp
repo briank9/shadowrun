@@ -118,6 +118,99 @@ HUDBitmap* HUDWeapon::GetIcon(WeaponKind weapon) { return GetFirstBitmap(m_icons
 // FUNCTION: 00919c10 ?GetIconForBuying@HUDWeapon@sr@@QAEPAVHUDBitmap@2@W4WeaponKind@2@@Z
 HUDBitmap* HUDWeapon::GetIconForBuying(WeaponKind weapon) { return GetBitmap(m_buyIcons.FindByCall(weapon)); }
 
+// The picture of the weapon on its background and "rounds in the clip/in reserve". The numbers flash when the clip is nearly empty,
+// and have a color of their own when there is no ammunition at all.
+// FUNCTION: 00919c50 ?Draw@HUDWeapon@sr@@UAEXXZ
+void HUDWeapon::Draw()
+{
+    HUDElement::Draw();
+    if (!m_isVisible)
+        return;
+    humanPlayer* player = m_window->GetPlayer().Get();
+    if (!player)
+        return;
+    Biped* biped = player->GetBiped().Get();
+    if (!biped)
+        return;
+    const ObjectHandle<Weapon>* hand = biped->GetWeaponInHand();
+    if (!hand)
+        return;
+    Weapon* weapon = hand->Get();
+    if (!weapon)
+        return;
+    WeaponModel* model = ((const NodeReference<WeaponModel>&)weapon->GetModelReference()).GetByCall();
+    Vec2 scale;
+    scale.Set(m_scale);
+    Vec2 origin;
+    GetPlace(origin);
+    Vec2 place;
+    place.x = m_bitmapPlace.x + origin.x;
+    place.y = m_bitmapPlace.y + origin.y;
+    for (unsigned i = 0; i < m_bitmaps.size(); ++i)
+        m_bitmaps[i]->Draw(place, scale, m_window, kHUDStart, kHUDStart, -1.0f);
+    Icons::Iterator iconPlace;
+    iconPlace = m_icons.FindByCall((WeaponKind)weapon->GetKind());
+    if (iconPlace.IsNowhere())
+        return;
+    Icon* icon = iconPlace.GetValue();
+    Backgrounds::Iterator backgroundPlace;
+    backgroundPlace = m_backgrounds.FindByCall(icon->m_background);
+    if (backgroundPlace.IsNowhere())
+        return;
+    Background* background = backgroundPlace.GetValue();
+    Vec2 offset;
+    offset.SetProduct(m_iconPlace, scale);
+    place.SetSum(offset, origin);
+    place.x -= background->m_size.x * scale.x;
+    for (unsigned i = 0; i < background->m_bitmaps.size(); ++i)
+        background->m_bitmaps[i]->Draw(place, scale, m_window, kHUDStart, kHUDStart, -1.0f);
+    for (unsigned i = 0; i < icon->m_bitmaps.size(); ++i)
+        icon->m_bitmaps[i]->Draw(place, scale, m_window, kHUDStart, kHUDStart, -1.0f);
+    if (!weapon->UsesAmmo())
+        return;
+    {
+        SharedWString text;
+        Vec4 color = m_window->GetColor(m_ammoColor);
+        Format(text, L"%d/%d", weapon->GetRoundsInClip(), weapon->GetReserve());
+        {
+            Vec2 size;
+            Vec2 offset;
+            m_window->MeasureText(0, text, size, 1.0f);
+            offset.SetProduct(scale, m_ammoPlace);
+            place += offset;
+            place.y += (background->m_size.y - size.y) * scale.y;
+        }
+        if (!weapon->GetTotalRounds() && !weapon->IsReloading() && !biped->IsUnknown834Not7())
+        {
+            color = m_noAmmoColor;
+            m_flashStart = -1.0;
+        }
+        else if (weapon->GetRoundsInClip() <= model->m_lowAmmo && !weapon->IsReloading() && !biped->IsUnknown834Not7())
+        {
+            if (m_flashStart < 0.0)
+                m_flashStart = g_gameClock->GetExactTime();
+            double time = g_gameClock->GetExactTime() - m_flashStart;
+            if (time > m_flashPeriod)
+            {
+                time -= m_flashPeriod;
+                m_flashStart += m_flashPeriod;
+            }
+            double part = time / m_flashPeriod * 2.0;
+            if (part > 1.0)
+                part = 2.0 - part;
+            float b = (float)part;
+            float a = 1.0f - b;
+            color.x = m_lowAmmoColor1.x * a + m_lowAmmoColor2.x * b;
+            color.y = m_lowAmmoColor1.y * a + m_lowAmmoColor2.y * b;
+            color.z = m_lowAmmoColor1.z * a + m_lowAmmoColor2.z * b;
+            color.w = m_lowAmmoColor1.w * a + m_lowAmmoColor2.w * b;
+        }
+        else
+            m_flashStart = -1.0;
+        m_window->DrawText(5, place, text, color, 0, 1.0f);
+    }
+}
+
 // Half white, with full opacity.
 inline const Vec4& Grey()
 {
@@ -346,3 +439,18 @@ void HUDWeapon::RegisterClass()
 // INLINE: 0091ab30 ??1?$Dictionary@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@@@QAE@XZ
 // INLINE: 0091ab90 ??0?$Dictionary@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@XZ
 // INLINE: 0091abc0 ??1?$Dictionary@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@XZ
+// INSTANTIATE: template class Dictionary<int, sr::HUDWeapon::Background*, std::less<int>, HeapAllocator<std::pair<const int, sr::HUDWeapon::Background*> > >;
+// INSTANTIATE: template class Dictionary<sr::WeaponKind, sr::HUDWeapon::Icon*, std::less<sr::WeaponKind>, HeapAllocator<std::pair<const sr::WeaponKind, sr::HUDWeapon::Icon*> > >;
+// INSTANTIATE: template class Dictionary<sr::WeaponKind, sr::HUDBitmap*, std::less<sr::WeaponKind>, HeapAllocator<std::pair<const sr::WeaponKind, sr::HUDBitmap*> > >;
+// INLINE: 00916930 ?_Min@?$_Tree@V?$_Tmap_traits@HPAUBackground@HUDWeapon@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAUBackground@HUDWeapon@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAUBackground@HUDWeapon@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAUBackground@HUDWeapon@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
+// INLINE: 009169d0 ?_Min@?$_Tree@V?$_Tmap_traits@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@$0A@@std@@@2@PAU342@@Z
+// INLINE: 00916a70 ?_Min@?$_Tree@V?$_Tmap_traits@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@PAU342@@Z
+// INLINE: 00917b30 ?find@?$_Tree@V?$_Tmap_traits@HPAUBackground@HUDWeapon@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAUBackground@HUDWeapon@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 00917ba0 ?find@?$_Tree@V?$_Tmap_traits@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABW4WeaponKind@sr@@@Z
+// INLINE: 00917c10 ?find@?$_Tree@V?$_Tmap_traits@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABW4WeaponKind@sr@@@Z
+// INLINE: 00918820 ?BeginByCall@?$Dictionary@HPAUBackground@HUDWeapon@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAUBackground@HUDWeapon@sr@@@std@@@@@@QAE?AVIterator@1@XZ
+// INLINE: 00918840 ?BeginByCall@?$Dictionary@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@@@QAE?AVIterator@1@XZ
+// INLINE: 00918860 ?BeginByCall@?$Dictionary@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@@@QAE?AVIterator@1@XZ
+// INLINE: 00919740 ?FindByCall@?$Dictionary@HPAUBackground@HUDWeapon@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAUBackground@HUDWeapon@sr@@@std@@@@@@QAE?AVIterator@1@ABH@Z
+// INLINE: 00919780 ?FindByCall@?$Dictionary@W4WeaponKind@sr@@PAUIcon@HUDWeapon@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAUIcon@HUDWeapon@2@@std@@@@@@QAE?AVIterator@1@ABW4WeaponKind@sr@@@Z
+// INLINE: 009197c0 ?FindByCall@?$Dictionary@W4WeaponKind@sr@@PAVHUDBitmap@2@U?$less@W4WeaponKind@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4WeaponKind@sr@@PAVHUDBitmap@2@@std@@@@@@QAE?AVIterator@1@ABW4WeaponKind@sr@@@Z
