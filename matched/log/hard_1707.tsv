@@ -1,0 +1,1 @@
+004b5ca0	43.8	15	1	default	unchanged: original ror dword ptr [esp],cl in a loop; INSTRUCTIONS records 76 C rotate forms failed, asm needs maintainer

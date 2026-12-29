@@ -1,0 +1,1 @@
+00671a60	0.0	40	1	default	skip: original is wait/fnstcw/or 0x300/fldcw; _control87 emits a CRT call, not the FPU sequence

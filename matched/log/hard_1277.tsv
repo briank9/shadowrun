@@ -1,0 +1,1 @@
+00671f90	2.6	10	0	default	unchanged: Clock::GetSeconds uses the same fnstcw/fldcw guard around QueryPerformanceCounter
