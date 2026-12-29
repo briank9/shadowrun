@@ -1,6 +1,8 @@
-// STATUS: 99.0% by bytes, 6 wrong rows (before: 52.5% and 8), exact length, no filler; `char* old = p; p += extraSize; extraSchemas = old;` gave the 2 bytes that line the rest up; left: schemasEnd is copied from p in the original (lea eax; mov edi,eax) and not the other way round (p-first at both sites moves resultsSize into edi and spills schemasEnd), the extraSize add (orig: mov edx,[esp+30]; mov [esp+24],eax; add eax,edx; a char*& helper gives that but reshuffles the stack slots), operand order of one lea (symbol number)
+// STATUS: MATCH
 // DOES: [Physics] Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result.
+// SOURCE: the order of the statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // FLAGS: /O2 /Gy /GS-
+// NOTE: two nested endless loops around one moving buffer pointer: the outer one lays out accumulators and schemas, the inner one the results; when it all fits, solve and return.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
@@ -50,7 +52,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long g_hkThreadMemoryTls;   // 0x0195b754
 extern unsigned long g_hkMonitorStreamTls;  // 0x0195b8f8
 struct hkThreadMemory {
-  struct Stack { char* m_current; char* m_prev; char* m_base; char* m_end; };
+  struct Stack {
+    char* m_current; char* m_prev; char* m_base; char* m_end;
+    __forceinline int getFreeBytes() const { return int(m_end - m_current) - 16; }
+  };
   char pad4[0x1c];
   Stack m_stack;            // 0x20
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -67,8 +72,9 @@ struct hkThreadMemory {
     else { return onStackOverflow(actualBytes); }
   }
   __forceinline void deallocateStack(void* p) {
-    m_stack.m_current = static_cast<char*>(p);
-    if (p == m_stack.m_base) { onStackUnderflow(p); }
+    Stack& s = m_stack;
+    s.m_current = static_cast<char*>(p);
+    if (p == s.m_base) { onStackUnderflow(p); }
   }
 };
 
@@ -141,12 +147,14 @@ int integrateBodies(void* solverInfo, void* stepInfo, hkVelocityAccumulator* acc
 static __forceinline int hkmax(int a, int b) { return a < b ? b : a; }
 
 static __forceinline hkVelocityAccumulator* getAccumulator(char* accumulators, unsigned int offset) { return (hkVelocityAccumulator*)(accumulators + offset); }
+struct hkGotoSchema {
+  float m_head; int m_offset;
+  __forceinline void initGoto(const char* target) { m_offset = int(target - (const char*)this); m_head = float(m_head + 1.1920928955078125e-07); *(unsigned char*)this = 2; }
+};
+static __forceinline unsigned short getAccumulatorIndex(unsigned int offset) { return (unsigned short)(offset / sizeof(hkVelocityAccumulator)); }
 static __forceinline void buildJacobianElement(const hkConstraintInternal* c, hkConstraintQueryIn& in, char* accumulators, char*& schemas, char*& schemasEnd, char* extraSchemas) {
   if (schemas >= schemasEnd) {
-    char* e = schemas;
-    *(int*)(e + 4) = int(extraSchemas - e);
-    *(float*)e = float(*(float*)e + 1.1920928955078125e-07);
-    *(unsigned char*)e = 2;
+    ((hkGotoSchema*)schemas)->initGoto(extraSchemas);
     schemas = extraSchemas;
     schemasEnd = (char*)0xffffffff;
   }
@@ -158,8 +166,8 @@ static __forceinline void buildJacobianElement(const hkConstraintInternal* c, hk
   in.m_transformB = &bodyB->m_motion;
   in.m_constraintInstance = c->m_constraint;
   in.m_constraintRuntime = c->m_runtime;
-  in.m_accumulatorAIndex = (unsigned short)(bodyA->m_solverData >> 7);
-  in.m_accumulatorBIndex = (unsigned short)(bodyB->m_solverData >> 7);
+  in.m_accumulatorAIndex = getAccumulatorIndex(bodyA->m_solverData);
+  in.m_accumulatorBIndex = getAccumulatorIndex(bodyB->m_solverData);
   in.m_constraintRuntimeInMainMemory = in.m_constraintRuntime;
   int sizeOfAtoms = c->m_atomsSize;
   hkConstraintAtom* atoms = c->m_atoms;
@@ -168,125 +176,125 @@ static __forceinline void buildJacobianElement(const hkConstraintInternal* c, hk
   else buildJacobian(atoms, (unsigned short)sizeOfAtoms, in, out);
 }
 
-// FUNCTION: 00ad43a0
-int solveIsland(void* stepInfo, void* solverInfo, hkConstraintQueryIn& in, const hkConstraintInfo& info, hkEntity* const* bodies, int numBodies)
-{
-  int result = 0;
-  char* extraBuffer = 0;
-  const int resultsSize = 8 + info.m_numSolverResults * 4;
-  char* extraSchemas = 0;
-  hkThreadMemory::Stack& stack = hkThreadMemory::getInstance().getStack();
-  int bufferSize = int(stack.m_end - stack.m_current) - 16;
-  char* buffer = (char*)hkThreadMemory::getInstance().allocateStack(bufferSize);
-  char* p = buffer;
-  char* bufferEnd = p + bufferSize;
-  char* schemasEnd;
-  char* accumulators;
-  char* schemas;
-  char* results;
-allocateAccumulators:
-  accumulators = p;
-  p = addByte(p, (numBodies + 1) * 0x80 + 0x10);
-  schemas = p;
-  schemasEnd = addByte(p, info.m_sizeOfSchemas + 16);
-  p = schemasEnd;
-allocateResults:
-  results = p;
-  p = addByte(p, resultsSize);
-  if (p > bufferEnd) {
-    if (schemas >= bufferEnd) {
-      // not even the accumulators fit: start again with a buffer of the full size
-      bufferSize = p - buffer;
-      char* mem = (char*)hkThreadMemory::getInstance().allocateStack(bufferSize);
-      extraBuffer = mem;
-      bufferEnd = mem + bufferSize;
-      p = mem;
-      goto allocateAccumulators;
-    }
-    const int maxSchema = info.m_maxSizeOfSchema + 16;
-    if (schemasEnd >= bufferEnd) {
-      // the schemas do not fit: use the rest of the first buffer, then go on in a second one
-      int left = bufferEnd - maxSchema - schemas;
-      int extraSize = maxSchema - hkmax(0, left) + info.m_sizeOfSchemas;
-      bufferSize = extraSize + resultsSize;
-      p = (char*)hkThreadMemory::getInstance().allocateStack(bufferSize);
-      extraBuffer = p;
-      schemasEnd = bufferEnd - maxSchema;
-      bufferEnd = p + bufferSize;
-      if (left < 0) {
-        extraSchemas = 0;
-        schemas = p;
-        schemasEnd = addByte(p, info.m_sizeOfSchemas + 16);
-        p = schemasEnd;
-        goto allocateResults;
-      }
-      char* old = p;
-      p = addByte(p, extraSize);
-      extraSchemas = old;
-      goto allocateResults;
-    } else {
-      p = (char*)hkThreadMemory::getInstance().allocateStack(resultsSize);
-      extraBuffer = p;
-      bufferEnd = p + resultsSize;
-      goto allocateResults;
-    }
-  }
-  ((hkVelocityAccumulator*)accumulators)->setFixed();
+static __forceinline void buildAccumulators(void* stepInfo, hkEntity* const* bodies, int numBodies, hkVelocityAccumulator* accumulators) {
+  accumulators->setFixed();
   for (int i = 0; i < numBodies; i++) {
     hkEntity* body = bodies[i];
     unsigned int offset = i * sizeof(hkVelocityAccumulator) + sizeof(hkVelocityAccumulator);
     if (offset != body->m_solverData) body->m_solverData = offset;
   }
-  hkVelocityAccumulator* firstAccumulator = (hkVelocityAccumulator*)accumulators + 1;
-  Joints_UpdateTransformsByType(stepInfo, bodies, numBodies, 0xa0, firstAccumulator)->m_type = hkVelocityAccumulator::HK_END;
-  { for (int i = 0; i < info.m_numSolverResults; i++) ((float*)results)[i] = 0.0f; }
-  {
-    char* schemaPtr = schemas; char* schemaPtrEnd = schemasEnd;
-    hkEntity* const* it = bodies;
-    hkEntity* const* bodiesEnd = bodies + numBodies;
-    hkInplaceArray<const hkConstraintInternal*, 256> highPriority;
-    for (; it < bodiesEnd; it++) {
-      hkEntity* body = *it;
-      const hkConstraintInternal* c = body->m_constraintsMaster.begin();
-      const hkConstraintInternal* cEnd = body->m_constraintsMaster.end();
-      for (; c < cEnd; c++) {
-        if (c->m_callbackRequest & 5) {
-          in.m_constraintInstance = c->m_constraint;
-          in.m_constraintRuntime = c->m_runtime;
-          hkEntity* bodyA = c->m_constraint->m_entities[0];
-          hkEntity* bodyB = c->m_constraint->m_entities[1];
-          in.m_bodyA = getAccumulator(accumulators, bodyA->m_solverData);
-          in.m_bodyB = getAccumulator(accumulators, bodyB->m_solverData);
-          in.m_transformA = bodyA->m_18;
-          in.m_transformB = bodyB->m_18;
-          if (c->m_callbackRequest & 1) {
-            hkConstraintData* data = c->m_constraint->m_data;
-            fireContactCallbacks(data, in, data->m_atom);
-          }
-          if (c->m_callbackRequest & 4) {
-            c->m_constraint->m_data->buildJacobianCallback(in);
-          }
+  Joints_UpdateTransformsByType(stepInfo, bodies, numBodies, 0xa0, accumulators + 1)->m_type = hkVelocityAccumulator::HK_END;
+}
+static __forceinline void buildJacobianElements(hkConstraintQueryIn& in, hkEntity* const* bodies, int numBodies, char* accumulators, char* schemas, char* schemasEnd, char* extraSchemas) {
+  hkEntity* const* it = bodies;
+  hkEntity* const* bodiesEnd = bodies + numBodies;
+  hkInplaceArray<const hkConstraintInternal*, 256> highPriority;
+  for (; it < bodiesEnd; it++) {
+    hkEntity* body = *it;
+    const hkConstraintInternal* c = body->m_constraintsMaster.begin();
+    const hkConstraintInternal* cEnd = body->m_constraintsMaster.end();
+    for (; c < cEnd; c++) {
+      if (c->m_callbackRequest & 5) {
+        in.m_constraintInstance = c->m_constraint;
+        in.m_constraintRuntime = c->m_runtime;
+        hkEntity* bodyA = c->m_constraint->m_entities[0];
+        hkEntity* bodyB = c->m_constraint->m_entities[1];
+        in.m_bodyA = getAccumulator(accumulators, bodyA->m_solverData);
+        in.m_bodyB = getAccumulator(accumulators, bodyB->m_solverData);
+        in.m_transformA = bodyA->m_18;
+        in.m_transformB = bodyB->m_18;
+        if (c->m_callbackRequest & 1) {
+          hkConstraintData* data = c->m_constraint->m_data;
+          fireContactCallbacks(data, in, data->m_atom);
         }
-        if (c->m_priority >= 3) {
-          highPriority.pushBack(c);
-          continue;
+        if (c->m_callbackRequest & 4) {
+          c->m_constraint->m_data->buildJacobianCallback(in);
         }
-        buildJacobianElement(c, in, accumulators, schemaPtr, schemaPtrEnd, extraSchemas);
+      }
+      if (c->m_priority >= 3) {
+        highPriority.pushBack(c);
+        continue;
+      }
+      buildJacobianElement(c, in, accumulators, schemas, schemasEnd, extraSchemas);
+    }
+  }
+  for (int i = 0; i < highPriority.getSize(); i++) {
+    buildJacobianElement(highPriority[i], in, accumulators, schemas, schemasEnd, extraSchemas);
+  }
+  *(int*)schemas = 0;
+}
+
+// FUNCTION: 00ad43a0
+int solveIsland(void* stepInfo, void* solverInfo, hkConstraintQueryIn& in, const hkConstraintInfo& info, hkEntity* const* bodies, int numBodies)
+{
+  int result = 0;
+  char* extraBuffer = 0;
+  const int resultsSize = info.m_numSolverResults * 4 + 2 * 4;
+  char* extraSchemas = 0;
+  int bufferSize = hkThreadMemory::getInstance().getStack().getFreeBytes();
+  char* firstBuffer = hkAllocateStack<char>(bufferSize);
+  char* buffer = firstBuffer;
+  char* bufferEnd = buffer + bufferSize;
+  for (;;) {
+    hkVelocityAccumulator* accumulators = (hkVelocityAccumulator*)buffer;
+    buffer += sizeof(hkVelocityAccumulator) + 16 + sizeof(hkVelocityAccumulator) * numBodies;
+    char* schemas = buffer;
+    buffer += info.m_sizeOfSchemas + 16;
+    char* schemasEnd = buffer;
+    for (;;) {
+      float* results = (float*)buffer;
+      buffer += resultsSize;
+      if (buffer <= bufferEnd) {
+        buildAccumulators(stepInfo, bodies, numBodies, accumulators);
+        { for (int i = 0; i < info.m_numSolverResults; i++) results[i] = 0.0f; }
+        buildJacobianElements(in, bodies, numBodies, (char*)accumulators, schemas, schemasEnd, extraSchemas);
+        int status = solveConstraints(solverInfo, schemas, accumulators, results);
+        HK_MONITOR_ADD_VALUE("MiNumJacobians", float(info.m_numJacobians));
+        HK_MONITOR_ADD_VALUE("MiNumEntities", float(numBodies));
+        if (status == 1) {
+          exportResults(solverInfo, results, schemas, accumulators);
+          result = integrateBodies(solverInfo, stepInfo, accumulators + 1, bodies, numBodies, 0xa0);
+        }
+        if (extraBuffer) hkDeallocateStack(extraBuffer);
+        hkDeallocateStack(firstBuffer);
+        return result;
+      }
+      if (schemas >= bufferEnd) {
+        // not even the accumulators fit: start again with a buffer of the full size
+        int size = int(buffer - firstBuffer);
+        extraBuffer = hkAllocateStack<char>(size);
+        buffer = extraBuffer;
+        bufferEnd = buffer + size;
+        break;
+      }
+      int maxSchema = info.m_maxSizeOfSchema + 16;
+      if (schemasEnd >= bufferEnd) {
+        // the schemas do not fit: use the rest of the first buffer, then go on in a second one
+        int left = int(bufferEnd - schemas) - maxSchema;
+        int clipped = hkmax(0, left);
+        int extraSize = info.m_sizeOfSchemas + maxSchema - clipped;
+        int size = resultsSize + extraSize;
+        extraBuffer = hkAllocateStack<char>(size);
+        if (left < 0) {
+          buffer = extraBuffer;
+          bufferEnd = buffer + size;
+          schemas = buffer;
+          buffer += info.m_sizeOfSchemas + 16;
+          schemasEnd = buffer;
+          extraSchemas = 0;
+        } else {
+          schemasEnd = bufferEnd - maxSchema;
+          buffer = extraBuffer;
+          bufferEnd = buffer + size;
+          extraSchemas = buffer;
+          buffer += extraSize;
+        }
+      } else {
+        int size = resultsSize;
+        extraBuffer = hkAllocateStack<char>(size);
+        buffer = extraBuffer;
+        bufferEnd = buffer + size;
       }
     }
-    for (int i = 0; i < highPriority.getSize(); i++) {
-      buildJacobianElement(highPriority[i], in, accumulators, schemaPtr, schemaPtrEnd, extraSchemas);
-    }
-    *(int*)schemaPtr = 0;
   }
-  int status = solveConstraints(solverInfo, schemas, (hkVelocityAccumulator*)accumulators, (float*)results);
-  HK_MONITOR_ADD_VALUE("MiNumJacobians", float(info.m_numJacobians));
-  HK_MONITOR_ADD_VALUE("MiNumEntities", float(numBodies));
-  if (status == 1) {
-    exportResults(solverInfo, (float*)results, schemas, (hkVelocityAccumulator*)accumulators);
-    result = integrateBodies(solverInfo, stepInfo, firstAccumulator, bodies, numBodies, 0xa0);
-  }
-  if (extraBuffer) hkDeallocateStack(extraBuffer);
-  hkDeallocateStack(buffer);
-  return result;
 }

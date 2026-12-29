@@ -44352,7 +44352,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00ad3f60](../matched/00ad3f60_Havok_hk_00ad3f60.cpp) | `hkSolver_IntegrateBodiesOneByOne` | Moves a number of bodies by a step, each from its entry in the solver. | matched | from code |
 | [00ad4020](../matched/00ad4020_Havok_hk_00ad4020.cpp) | `Havok::hk_00ad4020` | Prepares a list of extra constraints for the solver in the middle of a physics step: loads the current velocities of both bodies, notes where each constraint's data starts, builds that data and clears the velocities again. | matched | from code |
 | [00ad42f0](../matched/00ad42f0_Pool_InitHeaderAndFree.cpp) | `hkSolver_solveIslandOnce` | Solves an island with a working block of its own (the source holds only a call). | matched | from code |
-| [00ad43a0](../matched/00ad43a0_FUN_00ad43a0.cpp) | `FUN_00ad43a0` | Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result. | in progress | from code |
+| [00ad43a0](../matched/00ad43a0_FUN_00ad43a0.cpp) | `FUN_00ad43a0` | Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result. | matched | from code |
 | [00ad4a60](../matched/00ad4a60_Havok_FUN_00ad4a60.cpp) | `Havok_GetValue_28` | Returns the value at +0x28 of the object. | matched | from code |
 | [00ad4a70](../matched/00ad4a70_Copy_Struct128.cpp) | `hkVelocityAccumulator_Assign` | Copies the 128-byte speed entry of a body. | matched | from code |
 | [00ad4b40](../matched/00ad4b40_Havok_FUN_00ad4b40.cpp) | `Havok_GetAddress_10_00ad4b40` | Returns the address of +0x10 in the object. | matched | from code |

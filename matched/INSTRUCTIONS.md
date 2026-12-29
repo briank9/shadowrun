@@ -166,6 +166,15 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     solver input; `compareLessThan4` and its sisters read through `getSimdAt(i)`, `allAreSet` gives `hkBool`; `hkRotation` is an `hkMatrix3`.
   - Match the out-of-line copies of the inlined helpers first, with the same text. They show which helper is wrong.
   - "Loaded one slot too late": a local passed by address to a call, declared OUTSIDE of the inner block, makes later pointer loads come earlier.
+  - LABELS MEAN A WRONG SHAPE. 00ad43a0 stood at 99.0% with several `goto` and copies like `p = ...; q = p;`, and about 4,800 forms of that text
+    brought nothing. The reference has two nested endless loops around one moving pointer, with the success path inside the inner one. That
+    shape took 7 wrong rows to 1 on the first compile. When a counterpart has another control flow, rewrite the whole function in it first.
+  - Probe for one last swapped pair: put k calls of a tiny inline function before it (only to measure). If a small k gives 0 rows, the original
+    has that many more inline layers or named references in the helpers before it; then find a natural one (here `Stack& s = m_stack;`).
+  - When the helpers of a big function also exist out of line, compile each one alone and compare it with its copy in the exe: that tells wrong
+    helper text apart from wrong numbering. Exact types count (`void*` against `char*`).
+  - A register for offset AND address in ours, two in the exe: `addByteOffset(const T* base, int offset)` called at every use, no named pointer.
+  - Take the parameter LIST of a helper from the reference too, and call the shared helper in short `else` branches instead of writing it out.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
