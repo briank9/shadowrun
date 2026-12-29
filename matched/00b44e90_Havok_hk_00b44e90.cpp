@@ -1,4 +1,4 @@
-// STATUS: 96.5% (2287/2287 bytes), fewer operand orders wrong after an automatic search (Dec 28); the last rotation helper copy uses the stock Havok body (setBroadcast, setAddMul4, named-temp addMul4 by value, stock dot3, vector addMul4) which fixes the 6 extra bytes; left: x and w products of setMul4(d, factor) in the first two rotation helper copies, the setMul scale product, two products of setInterpolate4, one product order near the loop increment
+// STATUS: PARTIAL 97.9% (2287/2287 bytes), all instructions and stack slots right; left: operand order of some products in the first two rotations (setMul4, dot3) and in one scale product
 // FLAGS: /O2 /Gy
 // DOES: [Animation] Works out a target position and rotation for each physics body of a skeleton from its local pose, blending toward where the parent body really is.
 // FUNCTION: 00b44e90 ?BuildTargets@@YAXPBUhkQsTransform@@ABUBodySet@@PBUControl@@ABU1@PAUTarget@@@Z
@@ -14,7 +14,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a(0) * b.x; y = a(1) * b.y; z = b.z * a(2); w = a.w * b(3); }
     __forceinline void addMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a(0) + x; y = s * a(1) + y; z = z + (s * a(2)); w = w + s * a(3); }
     __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkSimdReal& s) { const hkReal u = 1.0f - s; x = (u * a.x) + (s * b.x); y = u * a.y + s * b.y; z = u * a.z + s * b(2); w = (u * a.w) + (s * b.w); }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkSimdReal& s) { const hkReal u = 1.0f - s; x = u * a.x + s * b.x; (*this)(1) = u * a(1) + s * b(1); (*this)(2) = u * a(2) + s * b(2); (*this)(3) = u * a(3) + s * b(3); }
     __forceinline hkSimdReal dot3(const hkVector4& a) const { return a.x * x + y * a.y + a.z * z; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkSimdReal nx = b.z * a(1) - a(2) * b(1); const hkSimdReal ny = a.z * b(0) - b.z * a.x; const hkSimdReal nz = b(1) * a.x - b.x * a.y; x = nx; y = ny; z = nz; w = 0.0f; }
     __forceinline void set4(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
@@ -140,7 +140,7 @@ static __declspec(noinline) void BuildTargets(const hkQsTransform* locals, const
         offset.setRotatedDirS(rotation, set.bodies[i]->centerOfMassLocal);
         position.setAdd4(position, offset);
         target.position.set4(position);
-        target.rotation.m_vec.set4(rotation.m_vec);
+        targets[i].rotation.m_vec.set4(rotation.m_vec);
         target.velocity.set4(hkQuadRealZero);
     }
 }
