@@ -39,6 +39,9 @@ public:
 
     static Adept::ComponentClassData* s_class;                         // 0x01959cc4
 
+    // How many casts there were so far.
+    int GetNumGroups() const { return m_groups.size(); }
+
 private:
     struct Crystal
     {

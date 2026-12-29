@@ -359,12 +359,12 @@ void MoverAI::SetCharacterByName(const SharedWString& name)
 }
 
 // Checks whether the character can jump from where it stands to a point.
-// FUNCTION: 005bebf0 ?CanJumpTo@MoverAI@gaia@@QAE_NABUVec3@@HHHHH@Z
-bool MoverAI::CanJumpTo(const Vec3& place, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5)
+// FUNCTION: 005bebf0 ?CanJumpTo@MoverAI@gaia@@QAE_NABUVec3@@ABUFloatRange@@ABMPAM3PAV?$Array@UVec3@@@@@Z
+bool MoverAI::CanJumpTo(const Vec3& place, const FloatRange& range, const float& height, float* distance, float* rise, Array<Vec3>* points)
 {
     AIEntity* entity = m_entity;
     const Matrix4x3& transform = GetTransform();
-    return g_worldAI->GetMap()->GetData()->CanJump(transform.position, place, entity->m_size, unknown1, unknown2, unknown3, unknown4, unknown5);
+    return g_worldAI->GetMap()->GetData()->CanJump(transform.position, place, entity->m_size, range, height, distance, rise, points);
 }
 
 // Finishes an AI step of a character: passes the commands of the AI on to it.

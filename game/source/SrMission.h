@@ -56,17 +56,18 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01959e18
 
-protected:
-    enum { kAreaKindCrystals = 2, kAreaKindMinions = 5 };
-
     struct Projectile
     {
+        Projectile() {}
         Projectile(const ResourceId& id, int count) : m_id(id), m_count(count) {}
 
         ResourceId m_id;                                               // +0x00
         int        m_count;                                            // +0x08
     };
-    typedef std::vector<Projectile, HeapAllocator<Projectile> > Projectiles;
+    typedef std::vector<Projectile> Projectiles;
+
+protected:
+    enum { kAreaKindCrystals = 2, kAreaKindMinions = 5 };
 
 public:
     ResourceId                m_unknown178;                            // +0x178

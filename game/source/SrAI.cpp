@@ -2286,3 +2286,73 @@ void srAI::ChooseLoadOutPref(const TeamId& team)
 // INSTANTIATE: void (gaia::Threat::*g_setUnknown493)() = &gaia::Threat::SetUnknown493;
 // INSTANTIATE: void (sr::srAI::*g_setMagicianPlace)(const Vec3&) = &sr::srAI::SetMagicianPlace;
 // INSTANTIATE: bool (sr::srAI::*g_hasMagician)() const = &sr::srAI::HasMagician;
+// INSTANTIATE: template class std::vector<sr::LoadOutPref*, HeapAllocator<sr::LoadOutPref*> >;
+// INSTANTIATE: template class std::_Vector_const_iterator<sr::LoadOutPref*, HeapAllocator<sr::LoadOutPref*> >;
+// INSTANTIATE: template class std::_Vector_iterator<sr::LoadOutPref*, HeapAllocator<sr::LoadOutPref*> >;
+// INSTANTIATE: template class HeapAllocator<sr::LoadOutPref*>;
+//
+// INLINE: 00770240 ??$_Destroy_range@UAbilityWish@LoadOutPref@sr@@V?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@@std@@YAXPAUAbilityWish@LoadOutPref@sr@@0AAV?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 00770250 ??0?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE@XZ
+// INLINE: 00770260 ?size@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEIXZ
+// INLINE: 00770280 ??8?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 007702a0 ?capacity@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEIXZ
+// INLINE: 007702c0 ??0?$HeapAllocator@PAVLoadOutPref@sr@@@@QAE@XZ
+// INLINE: 007702d0 ??0?$_Vector_const_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QAE@XZ
+// INLINE: 007702e0 ??C?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEPBQAVLoadOutPref@sr@@XZ
+// INLINE: 007702f0 ??E?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00770300 ??8?$_Vector_const_iterator@UAbilityWish@LoadOutPref@sr@@V?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00770320 ??D?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEABQAVLoadOutPref@sr@@XZ
+// INLINE: 00770330 ??E?$_Vector_const_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00770340 ?_Xlen@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@KAXXZ
+// INLINE: 007703a0 ??0?$HeapAllocator@PAVLoadOutPref@sr@@@@QAE@ABV0@@Z
+// INLINE: 007703b0 ??0?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE@PAPAVLoadOutPref@sr@@@Z
+// INLINE: 007703c0 ??0?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE@XZ
+// INLINE: 007703d0 ?max_size@?$HeapAllocator@PAVLoadOutPref@sr@@@@QBEIXZ
+// INLINE: 007703e0 ??G?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEHABV01@@Z
+// INLINE: 007703f0 ??0?$_Vector_const_iterator@UAbilityWish@LoadOutPref@sr@@V?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@@std@@QAE@PAUAbilityWish@LoadOutPref@sr@@@Z
+// INLINE: 00770400 ??Y?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00770420 ??$_Iter_random@PAPAVLoadOutPref@sr@@PAPAV12@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVLoadOutPref@sr@@0@Z
+// INLINE: 00770430 ??$_Iter_random@PAUAbilityWish@LoadOutPref@sr@@PAU123@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUAbilityWish@LoadOutPref@sr@@0@Z
+// INLINE: 00770440 ??$_Iter_random@PAUWish@LoadOutPref@sr@@PAU123@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUWish@LoadOutPref@sr@@0@Z
+// INLINE: 00770450 ??$_Iter_cat@PAPAVLoadOutPref@sr@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVLoadOutPref@sr@@@Z
+// INLINE: 00770500 ??$_Ptr_cat@PAPAVLoadOutPref@sr@@PAPAV12@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVLoadOutPref@sr@@0@Z
+// INLINE: 00770510 ??$_Destroy_range@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@YAXPAUWish@LoadOutPref@sr@@0AAV?$HeapAllocator@UWish@LoadOutPref@sr@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 00770520 ??$_Fill@PAPAVLoadOutPref@sr@@PAV12@@std@@YAXPAPAVLoadOutPref@sr@@0ABQAV12@@Z
+// INLINE: 00770550 ??$_Ptr_cat@PAUAbilityWish@LoadOutPref@sr@@PAU123@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUAbilityWish@LoadOutPref@sr@@0@Z
+// INLINE: 00770560 ??$_Copy_backward_opt@PAPAVLoadOutPref@sr@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVLoadOutPref@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007705a0 ??$_Fill_n@PAPAVLoadOutPref@sr@@IPAV12@@std@@YAXPAPAVLoadOutPref@sr@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007705d0 ??$_Unchecked_uninitialized_move@PAPAVLoadOutPref@sr@@PAPAV12@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@stdext@@YAPAPAVLoadOutPref@sr@@PAPAV12@00AAV?$HeapAllocator@PAVLoadOutPref@sr@@@@@Z
+// INLINE: 00771bf0 ?begin@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@2@XZ
+// INLINE: 00771c00 ?end@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@2@XZ
+// INLINE: 00771c10 ??0?$_Vector_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QAE@XZ
+// INLINE: 00771ec0 ?IsAtEnd@Walk@?$WalkableList@UWish@LoadOutPref@sr@@@sr@@QBE_NXZ
+// INLINE: 00771ee0 ??D?$_Vector_const_iterator@UAbilityWish@LoadOutPref@sr@@V?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@@std@@QBEABUAbilityWish@LoadOutPref@sr@@XZ
+// INLINE: 00771ef0 ??E?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00771f00 ??9?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00771f20 ??D?$_Vector_const_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QBEABUWish@LoadOutPref@sr@@XZ
+// INLINE: 00771f30 ??E?$_Vector_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00771f40 ??0?$HeapAllocator@UAbilityWish@LoadOutPref@sr@@@@QAE@ABV0@@Z
+// INLINE: 00771f50 ??0?$_Vector_const_iterator@UWish@LoadOutPref@sr@@V?$HeapAllocator@UWish@LoadOutPref@sr@@@@@std@@QAE@PAUWish@LoadOutPref@sr@@@Z
+// INLINE: 00771f70 ?max_size@?$vector@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEIXZ
+// INLINE: 00771f80 ?deallocate@?$HeapAllocator@PAVLoadOutPref@sr@@@@QAEXPAPAVLoadOutPref@sr@@I@Z
+// INLINE: 00771f90 ??G?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@1@@Z
+// INLINE: 00771fa0 ??0?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAE@PAPAVLoadOutPref@sr@@@Z
+// INLINE: 00771fb0 ??Y?$_Vector_iterator@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00771fd0 ??$_Destroy_range@PAVLoadOutPref@sr@@V?$HeapAllocator@PAVLoadOutPref@sr@@@@@std@@YAXPAPAVLoadOutPref@sr@@0AAV?$HeapAllocator@PAVLoadOutPref@sr@@@@@Z
+// INLINE: 00771fe0 ??$fill@PAPAVLoadOutPref@sr@@PAV12@@std@@YAXPAPAVLoadOutPref@sr@@0ABQAV12@@Z
+// INLINE: 007720c0 ??$_Move_backward_opt@PAPAVLoadOutPref@sr@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVLoadOutPref@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007720f0 ??$_Fill_n@PAPAVLoadOutPref@sr@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVLoadOutPref@sr@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00772120 ??$_Uninit_move@PAPAVLoadOutPref@sr@@PAPAV12@V?$HeapAllocator@PAVLoadOutPref@sr@@@@U_Undefined_move_tag@std@@@std@@YAPAPAVLoadOutPref@sr@@PAPAV12@00AAV?$HeapAllocator@PAVLoadOutPref@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00771cb0 ??4?$ObjectHandle@VAI@gaia@@@@QAEAAV0@PBVAI@gaia@@@Z
+// INLINE: 00771d50 ??4?$ObjectHandle@VsrEncounter@sr@@@@QAEAAV0@PBVsrEncounter@sr@@@Z
+// INLINE: 00771e50 ??4?$ObjectHandle@VObeyCommandList@sr@@@@QAEAAV0@PBVObeyCommandList@sr@@@Z
+//
+// INSTANTIATE: template <class T> T* ObjectHandle<T>::Get() const { return LookUp(); }
+// INSTANTIATE: template class ObjectHandle<sr::srEncounter>;
+// INSTANTIATE: template sr::ObeyCommandList* ObjectHandle<sr::ObeyCommandList>::Get() const;
+// INSTANTIATE: template ObjectHandle<sr::ObeyCommandList>::ObjectHandle();
+// INLINE: 00771ca0 ??0?$ObjectHandle@VAI@gaia@@@@QAE@XZ
+// INLINE: 00771d40 ??0?$ObjectHandle@VsrEncounter@sr@@@@QAE@XZ
+// INLINE: 00771e40 ??0?$ObjectHandle@VObeyCommandList@sr@@@@QAE@XZ
+// INLINE: 00771d70 ?Get@?$ObjectHandle@VsrEncounter@sr@@@@QBEPAVsrEncounter@sr@@XZ
+// INLINE: 00771e70 ?Get@?$ObjectHandle@VObeyCommandList@sr@@@@QBEPAVObeyCommandList@sr@@XZ

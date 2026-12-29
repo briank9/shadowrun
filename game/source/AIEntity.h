@@ -103,6 +103,7 @@ public:
     bool                        m_unknown172;                          // +0x172
     bool                        m_unknown173;                          // +0x173
     bool                        m_unknown174;                          // +0x174
+    bool                        m_unknown175;                          // +0x175
     int                         m_size;                                // +0x178  which grid of the AI map is for it
     bool                        m_unknown17C;                          // +0x17c
     bool                        m_unknown17D;                          // +0x17d

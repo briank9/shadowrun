@@ -29,6 +29,8 @@ public:
 
     static Adept::ComponentModelClassData* s_class;                    // 0x01957c78
 
+    float GetRange() const { return m_range; }
+
 protected:
     ResourceId m_unknownF8;                                            // +0xf8
     friend class Resurrection;

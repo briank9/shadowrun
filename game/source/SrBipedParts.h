@@ -1,16 +1,12 @@
 // What the settings of a character use of classes that are not built yet.
 #pragma once
 
+#include "AIControlsManager.h"
 #include "ClassData.h"
 #include "Node.h"
 
 namespace sr
 {
-class AIControlsManager : public Node
-{
-public:
-    static NodeClassData* s_class;                                     // 0x01959de0
-};
 
 // How a person looks.
 class PersonDescription : public Node

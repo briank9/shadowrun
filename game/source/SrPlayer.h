@@ -202,6 +202,8 @@ public:
     // Shows the other character as seen for a while, for example after a hit.
     void   MarkSeen(const Biped* character);
     bool   SeesCharacterWithin(float distance);
+    // INLINE: 0089e880 ?SeesArtifact@srPlayer@sr@@QBE_NXZ
+    bool   SeesArtifact() const { return m_seesArtifact; }
     double GetTimeSeenSince(const Biped* character);
     void   UpdateAim(Biped* character);
     void   UpdateArtifactVisible(Biped* character);

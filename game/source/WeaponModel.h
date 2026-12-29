@@ -77,6 +77,7 @@ protected:
     friend class Biped;
     friend class Weapon;
     friend class WeaponAnimStateEngine;
+    friend class srAIEntity;
 
     Array<ResourceId> m_names;                                         // +0x338
     DisplayString m_name;                                              // +0x340

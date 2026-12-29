@@ -9,6 +9,8 @@
 #include "GaiaHeap.h"
 #include "ObjectList.h"
 #include "ResourceId.h"
+#include "Magic.h"
+#include "SrProjectile.h"
 #include "SrWeapon.h"
 #include "TimedChance.h"
 
@@ -29,24 +31,53 @@ struct Stock
     int m_max;
 };
 
-// The two kinds of things that lie near a character. The names are ours.
-struct NearbyWeapon
+// A weapon or an item, such as a grenade, that lies near a character. The names are ours.
+struct NearbyThing
 {
-    ObjectHandle<Weapon> m_weapon;                                // +0x00
-    int                       m_unknown04[3];                          // +0x04
-    float                     m_distanceSquared;                       // +0x10
-};
-struct NearbyItem
-{
-    int                       m_unknown00;                             // +0x00
-    ObjectHandle<Projectile>  m_item;                                  // +0x04
-    int                       m_unknown08[2];                          // +0x08
-    float                     m_distanceSquared;                       // +0x10
+    NearbyThing() {}
+    // INLINE: 00953160 ??0NearbyThing@sr@@QAE@PBVWeapon@1@HHM@Z
+    NearbyThing(const Weapon* weapon, int numRounds, int reserve, float distanceSquared)
+    {
+        m_weapon = weapon;
+        m_item = 0;
+        m_numRounds = numRounds;
+        m_reserve = reserve;
+        m_distanceSquared = distanceSquared;
+    }
+    // INLINE: 009531a0 ??0NearbyThing@sr@@QAE@PBVProjectile@1@M@Z
+    NearbyThing(const Projectile* item, float distanceSquared)
+    {
+        m_item = item;
+        m_weapon = 0;
+        m_distanceSquared = distanceSquared;
+    }
+    // INLINE: 009533c0 ??0NearbyThing@sr@@QAE@ABU01@@Z
+    NearbyThing(const NearbyThing& other)
+        : m_weapon(other.m_weapon), m_item(other.m_item), m_numRounds(other.m_numRounds), m_reserve(other.m_reserve),
+          m_distanceSquared(other.m_distanceSquared) {}
+    // INLINE: 009534a0 ??4NearbyThing@sr@@QAEAAU01@ABU01@@Z
+    NearbyThing& operator=(const NearbyThing& other)
+    {
+        m_weapon = other.m_weapon;
+        m_item = other.m_item;
+        m_numRounds = other.m_numRounds;
+        m_reserve = other.m_reserve;
+        m_distanceSquared = other.m_distanceSquared;
+        return *this;
+    }
+
+    ObjectHandle<Weapon>     m_weapon;                                 // +0x00  0 for an item
+    ObjectHandle<Projectile> m_item;                                   // +0x04  0 for a weapon
+    int                      m_numRounds;                              // +0x08  in the magazine; only for weapons, as the next one
+    int                      m_reserve;                                // +0x0c
+    float                    m_distanceSquared;                        // +0x10
 };
 
 class srAIEntity : public gaia::AIEntity
 {
 public:
+    typedef std::vector<NearbyThing> NearbyThings;
+
     srAIEntity(srAI* owner);                                           // 0x00954b50
     virtual ~srAIEntity();                                             // 0x009549a0
     virtual void ReadCharacter();                                      // 0x009553e0
@@ -73,6 +104,8 @@ public:
     void SetPoints(const Array<Vec3>& points, const float& value);     // 0x00954790
     void ClearLockTarget();                                            // 0x00952cb0
     bool HasMagicOrTech(const int& item);                              // 0x00952b20
+    // By chance, after the factor of the team, whether paths may use Teleport now.
+    bool RollsForTeleport();
     void SetUnknown230(bool value);                                    // 0x00952c60
     // Whether one of the two weapons is of that kind.
     // INLINE: 00952ef0 ?HasWeapon@srAIEntity@sr@@QBE_NUResourceId@@@Z
@@ -109,7 +142,7 @@ public:
     void NoteUnreachable(const Weapon* weapon) { m_unreachableWeapons += weapon; }
     void NoteUnreachable(const Projectile* item);                      // 0x008163a0  inline in Bot_Ammo.cpp
     // The nearest weapon within 50 metres that has rounds for the weapon in that hand, or 0. The name is a guess.
-    Weapon* FindRoundsFor(int weapon);                            // 0x00953540
+    Weapon* FindRoundsFor(int weapon);                                 // 0x00953540
 
     // Commands of a script: rounds or grenades (see m_newAmmoKind), essence, and how far a magic is recharged.
     void SetAmmo(int kind, int count)
@@ -181,20 +214,20 @@ public:
     int                 m_unknown1DC;                                  // +0x1dc
     bool                m_unknown1E0;                                  // +0x1e0
     bool                m_unknown1E1;                                  // +0x1e1
-    bool                m_unknown1E2;                                  // +0x1e2
-    bool                m_unknown1E3;                                  // +0x1e3
+    bool                m_unknown1E2;                                  // +0x1e2  glides
+    bool                m_unknown1E3;                                  // +0x1e3  carries the artifact, or what the mode has in its place
     bool                m_isSlotBusy;                                  // +0x1e4
     bool                m_isTechBusy;                                  // +0x1e5
     bool                m_unknown1E6;                                  // +0x1e6
     bool                m_unknown1E7;                                  // +0x1e7
     bool                m_unknown1E8;                                  // +0x1e8
     bool                m_isLeaningOut;                                // +0x1e9
-    float               m_unknown1EC[3];                               // +0x1ec
-    float               m_unknown1F8;                                  // +0x1f8
+    float               m_unknown1EC[3];                               // +0x1ec  [0]: of the biped; [1]: its essence; [2]: when it took what m_unknown1E3 stands for
+    float               m_unknown1F8;                                  // +0x1f8  when it lost what m_unknown1E3 stands for
     int                 m_unknown1FC;                                  // +0x1fc
     int                 m_unknown200;                                  // +0x200
-    int                 m_unknown204;                                  // +0x204
-    int                 m_unknown208;                                  // +0x208
+    int                 m_unknown204;                                  // +0x204  essence that Strangle has to leave
+    int                 m_unknown208;                                  // +0x208  the casts of Strangle
     Vec3                m_unknown20C;                                  // +0x20c
     gaia::PathFlags     m_pathFlags;                                   // +0x218
     int                 m_action;                                      // +0x21c
@@ -217,9 +250,9 @@ public:
     int                 m_reserves[2];                                 // +0x260
     int                 m_maxReserves[2];                              // +0x268
     int                 m_numRounds;                                   // +0x270  in the magazine
-    int                 m_unknown274;                                  // +0x274
+    int                 m_unknown274;                                  // +0x274  the same for the other weapon
     int                 m_magazineSize;                                // +0x278
-    int                 m_unknown27C;                                  // +0x27c
+    int                 m_unknown27C;                                  // +0x27c  the same for the other weapon
     FloatRange          m_ranges[2];                                   // +0x280  at which the two weapons are good
     float               m_unknown290;                                  // +0x290  so far away it closes in on a target
     float               m_unknown294;                                  // +0x294
@@ -227,25 +260,25 @@ public:
     bool                m_hasNoWeapon[2];                              // +0x29c  the name is a guess
     bool                m_unknown29E;                                  // +0x29e
     bool                m_unknown29F;                                  // +0x29f
-    bool                m_unknown2A0;                                  // +0x2a0
+    bool                m_unknown2A0;                                  // +0x2a0  reloads
     char                m_unknown2A1[7];                               // +0x2a1
     ResourceId          m_weaponIds[2];                                // +0x2a8  of the two weapons
     // The nearby weapons that are the same as one of its own and have rounds.
-    std::vector<NearbyWeapon, GaiaAllocator<NearbyWeapon> > m_sameWeapons[2];  // +0x2b8
-    std::vector<NearbyWeapon, GaiaAllocator<NearbyWeapon> > m_nearbyWeapons;   // +0x2d8
-    std::vector<NearbyItem, GaiaAllocator<NearbyItem> >     m_nearbyItems;     // +0x2e8
+    NearbyThings m_sameWeapons[2];                                     // +0x2b8
+    NearbyThings m_nearbyWeapons;                                      // +0x2d8
+    NearbyThings m_nearbyItems;                                        // +0x2e8
     // To which it has found no way.
     ObjectList<Weapon> m_unreachableWeapons;                      // +0x2f8
     ObjectList<Projectile>  m_unreachableItems;                        // +0x308
     Weapon*        m_weaponToTake;                                // +0x318  a command
     bool                m_hasNewAmmo;                                  // +0x31c
-    bool                m_unknown31D;                                  // +0x31d
-    bool                m_unknown31E;                                  // +0x31e
+    bool                m_unknown31D;                                  // +0x31d  the weapon has a value at +0x4d4 of its settings
+    bool                m_unknown31E;                                  // +0x31e  the same for the other weapon
     bool                m_unknown31F;                                  // +0x31f
     bool                m_unknown320;                                  // +0x320
     bool                m_unknown321;                                  // +0x321
     bool                m_unknown322;                                  // +0x322
-    bool                m_unknown323;                                  // +0x323
+    bool                m_unknown323;                                  // +0x323  the weapon has a zoom
     bool                m_unknown324;                                  // +0x324
     bool                m_hasUnknown324;                               // +0x325
     bool                m_throwsAMGrenade;                             // +0x326  a command
@@ -291,8 +324,8 @@ public:
     bool                m_hasNewResurrectionRecharge;                  // +0x3fa
     char                m_unknown3FB[2];                               // +0x3fb
     bool                m_hasMinion;                                   // +0x3fd
-    bool                m_unknown3FE;                                  // +0x3fe
-    bool                m_unknown3FF;                                  // +0x3ff
+    bool                m_unknown3FE;                                  // +0x3fe  Teleport is in use
+    bool                m_unknown3FF;                                  // +0x3ff  Resurrection is in use
     float               m_unknown400;                                  // +0x400  how near it goes to a body for Resurrection
     bool                m_unknown404;                                  // +0x404
     bool                m_startsTech;                                  // +0x405

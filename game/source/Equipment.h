@@ -7,6 +7,8 @@ class SharedWString;
 
 namespace sr
 {
+class EquipmentModel;
+
 class Equipment : public Component
 {
 public:
@@ -45,6 +47,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     // One of the numbers above, from the settings.
     virtual int GetNumber();
+    EquipmentModel* GetEquipmentModel() const { return ((const NodeReference<EquipmentModel>&)m_model).Get(); }
 
     static Adept::ComponentClassData* s_class;                         // 0x01959d04
 };

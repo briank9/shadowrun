@@ -32,6 +32,8 @@ public:
     static Adept::ComponentClassData* s_class;                         // 0x01959cc0
 
 private:
+    friend class srAIEntity;                                           // ReadCharacter reads m_strength itself
+
     // The time that is left until he is solid again; the rest of the recharge time follows after it.
     float GetFadeTimeLeft();
 

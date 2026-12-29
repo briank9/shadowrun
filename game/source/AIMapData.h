@@ -2,6 +2,7 @@
 #pragma once
 
 #include "AIMap.h"
+#include "AIMapNode.h"
 #include "AIMapSettings.h"
 #include "AIRoom.h"
 #include "GaiaArray.h"
@@ -23,9 +24,16 @@ class MovePoint;
 struct CompassDirection
 {
     CompassDirection() : m_value(0) {}
+    // Without a value, for a variable that gets it later.
+    enum NoValue { kNoValue };
+    explicit CompassDirection(NoValue) {}
+    explicit CompassDirection(int value) : m_value(value) {}
     CompassDirection(const Angles& angles) : m_value(0) { Set(angles, 0); }
     // When the angle is close to the border between two directions, the second one gets the other.
     void Set(const Angles& angles, CompassDirection* second);          // 0x005efdb0
+    int Set(const float& yaw);                                         // 0x005efc80
+    void TurnForward(int steps);                                       // 0x005efbc0
+    void TurnBack(int steps);                                          // 0x005efbf0
 
     int m_value;                                                       // +0x00
 };
@@ -39,78 +47,6 @@ struct Yaw
     float m_value;                                                     // +0x00
 };
 
-// The grid of one room. Most functions are not in the files here yet.
-class AIMapGrid
-{
-public:
-    // INLINE: 00596e90 ??0AIMapGrid@gaia@@QAE@XZ
-    AIMapGrid()
-    {
-        m_areas = 0;
-        m_unknown24 = 0;
-        m_unknown28 = 0;
-        m_unknown2C = 0;
-        m_unknown30 = 0;
-        m_unknown34 = 0;
-        m_unknown38 = 0;
-        m_unknown3C = 0;
-        m_index = -1;
-        m_unknown14 = 0;
-        m_unknown18 = 0;
-        m_unknown1C = 0;
-    }
-    ~AIMapGrid();                                                      // 0x005dfe10
-    AIMapGrid& operator=(const AIMapGrid& other);                      // 0x005e1b50
-
-    int  Load(IO::Stream* stream);                                     // 0x005e01b0
-    void Save(IO::Stream* stream);                                     // 0x005db4b0
-    void Read(TextLines* text, int* line);                             // 0x005e05f0
-    void Write(TextLines* text, int* line);                            // 0x005db5d0
-    void UpdateCellSize();                                             // 0x005d9a00
-
-    void SetCellCode(const AIMap::Cell* cell, int code);               // 0x005da2d0
-    void ClearCellMarks(const AIMap::Cell* cell);                      // 0x005da3a0
-    bool GetNeighbour(const AIMap::Cell* cell, int direction, AIMap::Cell* neighbour, int unknown);   // 0x005da6c0
-    bool IsCellUsable(const AIMap::Cell* cell);                        // 0x005da8e0
-    bool CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags);   // 0x005daa10
-    bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);   // 0x005daad0
-    bool IsLedgeNear(const AIMap::Cell* cell, CompassDirection direction);   // 0x005dabf0
-    bool FindStandingLayer(const AIMap::Cell* cell, AIMap::Cell* found, int unknown1, int unknown2);   // 0x005dbb80
-    bool FindStandingCellNear(const AIMap::Cell* cell, AIMap::Cell* found, int unknown1, int unknown2);   // 0x005dbd00
-    bool FindOpenCellNear(const AIMap::Cell* cell, AIMap::Cell* found);   // 0x005dc050
-    bool CanStep(const AIMap::Cell* cell, int direction, int unknown1, int unknown2);   // 0x005dc230
-    bool IsAtEdge(const AIMap::Cell* cell, int direction);             // 0x005dc4b0
-    void PickRandomCellAround(const AIMap::Cell* cell, float distance, AIMap::Cell* found);   // 0x005dd310
-    bool IsWayFree(const AIMap::Cell* cell, Yaw direction, float distance);   // 0x005de560
-    bool CanJump(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);   // 0x005de8f0
-    bool CanJumpOnGrid(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, float maxFall, int unknown3);   // 0x005ded50
-    bool CanSecondJump(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, int unknown3);   // 0x005df1b0
-    int  FindNearestNode(AreaOfOperation* area, const Vec3& place, int size);   // 0x005dfee0
-    bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);   // 0x005e1de0
-    bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown);   // 0x005e2930
-    bool FindJumpPoints(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, float unknown3, int unknown4, int unknown5, int unknown6);   // 0x005e2d30
-    bool FindFreeStretch(const AIMap::Cell* from, const AIMap::Cell* to, int unknown1, int unknown2, int unknown3, int unknown4);   // 0x005e3f10
-    bool IsStraightWayFree(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);   // 0x005e4600
-    bool CanDropDown(const AIMap::Cell* from, const AIMap::Cell* to, float radius, int unknown);   // 0x005e57d0
-
-    int GetArea(int i) const { return m_areas[i]; }
-
-private:
-    int    m_index;                                                    // +0x00  the name is a guess
-    char   m_unknown04[0x10];                                          // +0x04
-    int    m_unknown14;                                                // +0x14
-    int    m_unknown18;                                                // +0x18
-    int    m_unknown1C;                                                // +0x1c
-    short* m_areas;                                                    // +0x20  numbers in AIMap_Data::m_areas
-    int    m_unknown24;                                                // +0x24
-    int    m_unknown28;                                                // +0x28
-    int    m_unknown2C;                                                // +0x2c
-    char*  m_unknown30;                                                // +0x30  entries of 0x160 bytes
-    int    m_unknown34;                                                // +0x34
-    int    m_unknown38;                                                // +0x38
-    int    m_unknown3C;                                                // +0x3c
-};
-
 // 16 blocks of 16 cells. Equal areas are stored only once.
 class AIMapArea
 {
@@ -119,15 +55,27 @@ public:
     struct Codes
     {
         void Reset();                                                  // 0x005d8cc0
+        void Set(int cell, int code);                                  // 0x005d8ce0
+        void SetBit15(int cell);                                       // 0x005d8cf0
+        void SetBit14(int cell);                                       // 0x005d8d00
         int Get(int cell) const { return m_values[cell] & 0xfff; }
+        unsigned short GetShort(int cell) const { return m_values[cell] & 0xfff; }
+        void Clear(int cell)
+        {
+            Set(cell, 0xfff);
+            SetBit15(cell);
+            SetBit14(cell);
+        }
 
         unsigned short m_values[16];                                   // +0x00
     };
     struct Heights
     {
         void Reset();                                                  // 0x005d8a20
+        bool IsMarked(int cell);                                       // 0x005d8af0
+        int Get(int cell) const { return m_values[cell] & 0x7f; }
 
-        int m_unknown00[4];                                            // +0x00
+        unsigned char m_values[16];                                    // +0x00  above the ground of the layer, 127: its height; bit 7 is a mark
     };
     struct Block
     {
@@ -141,8 +89,36 @@ public:
             m_heights.Reset();
         }
         bool IsMarked(int cell) const { return (m_marks & (1 << cell)) != 0; }
+        // Whether the cell has the zone code and allows the kind of movement. Cell 16: any of them.
+        bool CheckCell(int cell, int code, const PathFlags& flags);    // 0x005fd010
+        bool IsUsable(int cell);                                       // 0x005d94f0
+        // The same, built into the function that calls it.
+        int IsOpen(int cell) const
+        {
+            if ((m_unknown00 & (1 << cell)) && m_codes.Get(cell) != 0xfff)
+                return 1;
+            return 0;
+        }
+        __forceinline bool IsOpenAt(int cell) const { return (m_unknown00 & (1u << cell)) && m_codes.Get(cell) != 0xfff; }
+        void Close(int cell)
+        {
+            m_unknown04 &= (short)~(1 << cell);
+            m_codes.Set(cell, 0xfff);
+        }
+        void ClearMarks(int cell)
+        {
+            int mask = ~(1 << cell);
+            m_unknown00 &= mask;
+            unsigned short& marks = m_marks;
+            marks &= mask;
+            m_codes.Clear(cell);
+            m_unknown04 &= mask;
+            m_unknown06 &= mask;
+        }
+        bool CanStepTo(int cell, float height, Block* other, int otherCell, float otherHeight, float stepHeight, float unknown1,
+                       float cellWidth);                               // 0x005fd860
 
-        unsigned short m_unknown00;                                    // +0x00
+        unsigned short m_unknown00;                                    // +0x00  a bit for each cell that can be used
         unsigned short m_marks;                                        // +0x02  a bit for each cell
         unsigned short m_unknown04;                                    // +0x04
         unsigned short m_unknown06;                                    // +0x06
@@ -151,6 +127,7 @@ public:
     };
 
     AIMapArea() : m_numUsers(0) {}
+    AIMapArea(const AIMapArea& other);                                 // 0x005d1e00
     AIMapArea& operator=(const AIMapArea& other);                      // 0x005e7690
     bool operator==(const AIMapArea& other) const;                     // 0x005e76d0
 
@@ -158,6 +135,9 @@ public:
     void AddUser() { ++m_numUsers; }
     void SetFirstUser() { m_numUsers = 1; }
     void Release() { --m_numUsers; }
+    int FindBlock(int code, const PathFlags& flags) const;             // 0x005e7760
+    bool IsAnyBlockChanged(const AIMap::Cell& cell) const;             // 0x005e8290
+    void UpdateBlocks(const AIMap::Cell& cell, const AIMap::Cell& from, int* result, int unknown);   // 0x005e8330
 
     int  Load(IO::Stream* stream);                                     // 0x005e7f60
     void Save(IO::Stream* stream);                                     // 0x005e7f20
@@ -179,8 +159,18 @@ public:
 
         int m_value;                                                   // +0x00
     };
+    // A place is less than 45 degrees above or below, 1, or not. The name is a guess.
+    struct Side
+    {
+        Side() : m_value(1) {}
+        int Set(const float& pitch);                                   // 0x00608c40
+
+        int m_value;                                                   // +0x00
+    };
     struct Entry
     {
+        int Get(int direction, int side, int unknown1, int unknown2);   // 0x006083a0  the values of the two classes
+
         Number m_values[3];                                            // +0x00
     };
 
@@ -192,6 +182,7 @@ public:
     bool IsUsed() const { return m_numUsers > 0; }
     void AddUser() { ++m_numUsers; }
     void SetFirstUser() { m_numUsers = 1; }
+    void Compute(const AIMap::Cell& cell);                             // 0x005e87a0
 
     int  Load(IO::Stream* stream);                                     // 0x005e8950
     void Save(IO::Stream* stream);                                     // 0x005e88f0
@@ -203,6 +194,12 @@ public:
     int   m_numUsers;                                                  // +0xcc
 };
 
+}
+
+#include "AIMapGrid.h"
+
+namespace gaia
+{
 // Which of the two grids is for a character of the size.
 inline int GetGridOfSize(int size)
 {
@@ -281,42 +278,72 @@ public:
     void SetCellCode(const AIMap::Cell* cell, int code);
     void ClearCellMarks(const AIMap::Cell* cell);
     int  GetCellCode(const AIMap::Cell& cell) const;
+    // A cell without its place.
+    struct CellNumbers
+    {
+        CellNumbers(const AIMap::Cell& cell)
+        {
+            m_cell = cell.m_cell;
+            m_block = cell.m_block;
+            m_area = cell.m_area;
+            m_index = cell.m_index;
+            m_grid = cell.m_grid;
+        }
+
+        int m_grid;
+        int m_index;
+        int m_area;
+        int m_block;
+        int m_cell;
+    };
+    // The same for a cell that surely belongs to a room.
+    __forceinline unsigned short GetCodeInRoom(CellNumbers cell) const
+    {
+        int grid = cell.m_grid == 1 || cell.m_grid == 4 || cell.m_grid == 3 ? 1 : 0;
+        int area = m_grids[grid][cell.m_index].GetArea(cell.m_area);
+        return m_areas[area].m_blocks[cell.m_block].m_codes.GetShort(cell.m_cell);
+    }
     bool IsCellMarked(const AIMap::Cell& cell) const;
-    void GetNeighbour(const AIMap::Cell* cell, int direction, AIMap::Cell* neighbour, int unknown);
-    bool CanStep(const AIMap::Cell* cell, int direction, int unknown1, int unknown2);
+    // layer: 0 the layer below, 1 the same, 2 the one above.
+    void GetNeighbour(const AIMap::Cell* cell, AIMap::Cell* neighbour, int direction, int layer);
+    bool CanStep(const AIMap::Cell* cell, AIMap::Cell* neighbour, int direction, int layer);
     bool IsAtEdge(const AIMap::Cell* cell, int direction);
     bool HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown);
     bool CheckCell(const AIMap::Cell* cell, int marks, const PathFlags& flags);
     bool CheckCellAt(const Vec3& place, int size, int marks, const PathFlags& flags);
-    bool IsCellUsable(const AIMap::Cell* cell);
-    bool IsPlaceUsable(const Vec3& place, int size);
+    unsigned char IsCellUsable(const AIMap::Cell* cell);
+    unsigned char IsPlaceUsable(const Vec3& place, int size);
     bool IsLedgeNear(const Vec3& place, int size, const Angles& direction);
-    bool FindStandingLayer(const AIMap::Cell* cell, AIMap::Cell* found, int unknown1, int unknown2);
-    bool FindCellAt(const Vec3& place, int size, AIMap::Cell* cell, int unknown1, int unknown2);
-    bool FindStandingPlaceNear(const Vec3& place, int size, AIMap::Cell* cell, int unknown1, int unknown2);
+    bool FindStandingLayer(const AIMap::Cell* cell, AIMap::Cell* found, bool unknown, bool centers);
+    bool FindCellAt(const Vec3& place, int size, AIMap::Cell* cell, bool unknown, bool centers);
+    bool FindStandingPlaceNear(const Vec3& place, int size, AIMap::Cell* cell, bool centers, bool unknown);
     bool FindOpenCellNear(const Vec3& place, int size, AIMap::Cell* cell);
     void PickRandomCellAround(const Vec3& place, int size, float distance, AIMap::Cell* found);
     Vec3 GetNearestNode(AreaOfOperation* area, const Vec3& place, int size);
 
     bool IsWayFree(const Vec3& place, int size, Yaw yaw, float distance);
-    bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);
-    bool CanWalkStraight(const Vec3& from, const Vec3& to, int size, int unknown);
+    bool CanWalkStraight(const AIMap::Cell* from, const AIMap::Cell* to, const AIMap::PositionList* obstacles);
+    bool CanWalkStraight(const Vec3& from, const Vec3& to, int size, const AIMap::PositionList* obstacles);
     bool CanReach(const AIMap::Cell* from, const AIMap::Cell* to, const FloatRange& range, const float& unknown);
     bool CanReach(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& unknown);
     // Also through the air. The name is a guess: whether the place can be seen from the position, or is reached.
-    bool IsPlaceReached(const AIMap::Cell* from, const AIMap::Cell* to, int unknown);
-    bool IsPlaceReached(const Vec3& position, const Vec3& place, int size, int unknown);
-    bool CanDropDown(const Vec3& from, const Vec3& to, int size, const float* radius, int unknown);
-    bool FindFreeStretch(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, int unknown3, int unknown4);
-    bool CanJump(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
-    bool CanJumpOnGrid(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, float maxFall, int unknown3);
-    bool CanSecondJump(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, int unknown3);
-    bool FindJumpPoints(const Vec3& from, const Vec3& to, int size, int unknown1, int unknown2, float unknown3, int unknown4, int unknown5, int unknown6);
+    bool IsPlaceReached(const AIMap::Cell* from, const AIMap::Cell* to, const AIMap::PositionList* obstacles);
+    bool IsPlaceReached(const Vec3& position, const Vec3& place, int size, const AIMap::PositionList* obstacles);
+    bool CanDropDown(const Vec3& from, const Vec3& to, int size, const float* maxDrop, Array<Vec3>* points);
+    bool FindFreeStretch(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& height, Vec3& start, Vec3& end);
+    bool CanJump(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& height, float* distance, float* rise,
+                 Array<Vec3>* points);
+    bool CanJumpOnGrid(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& height, float maxFall, Array<Vec3>* points);
+    bool CanSecondJump(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& height, Array<Vec3>* points);
+    bool FindJumpPoints(const Vec3& from, const Vec3& to, int size, const FloatRange& range, const float& height, float maxFall,
+                        Array<Vec3>* points, Vec3& start, Vec3& end);
 
     static NodeClassData* s_class;                                     // 0x01279c50
 
 private:
     friend class AIMap;
+    friend class AIMapGrid;
+    friend struct AIMapAreaWalk;
 
     void SaveGrids(IO::Stream* stream, int count, int size);
     AIMapGrid* FindGrid(const AIMap::Cell* cell) { return &m_grids[cell->m_grid][cell->m_index]; }

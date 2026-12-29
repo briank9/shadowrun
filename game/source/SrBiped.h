@@ -202,6 +202,11 @@ public:
     void SetMotionVariant(int variant);                                // 0x00966050
     void GetLookDirection(Vec3& out);                                  // 0x007af330
     bool IsLyingOrDying(BipedModel* model);                            // 0x0096b9c0
+    bool IsNoUnknown834Of7();                                          // 0x0093f050
+    // How many grenades of a group (see CountThrowables) it can have. The name is a guess.
+    int  GetMaxThrowables(int group);                                  // 0x0093f470
+    // What the present animation is: 1 stands, 2 moves, 3 and 4 are something that cannot be broken off (4: of the weapon), 5 the rest.
+    int  GetAnimationKind(bool ignoresWeapon);                         // 0x00966090
     bool IsAnimationIdle();                                            // 0x00959570  the name is a guess
 
     // Its looks and what belongs to it.
@@ -521,6 +526,7 @@ private:
     bool BeginsToClimb(float wanted, float view) const;
 
     friend class BipedGlue;
+    friend class srAIEntity;                                           // reads the state for the AI
     friend class ReloadComboHolder;
     friend class MeleeComboHolder;
     friend class WeaponAnimStateEngine;

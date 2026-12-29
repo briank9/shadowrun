@@ -31,9 +31,13 @@ public:
     struct Cell
     {
         Cell();                                                        // 0x005e6e40
+        // The same code as operator=, so the linker kept only one of them.
+        Cell(const Cell& other);                                       // 0x005e6eb0
         Cell& operator=(const Cell& other);                            // 0x005e6eb0
         bool Equals(const Cell& other) const;                          // 0x005e6d50
         bool operator!=(const Cell& other) const;                      // 0x005e6d90
+        // With room -1 it becomes g_noCell at the place.
+        void Set(const Vec3& place, int grid, int room, int area, int block, int cell);   // 0x005e7570
         bool IsValid() const { return m_index != -1; }
 
         int  m_grid;                                                   // +0x00  0 or 1, see AIMap_Data::m_grids
@@ -92,6 +96,7 @@ public:
         // That of the shape, when there is one.
         Vec3 GetShapePlace() const { return m_shape ? *(const Vec3*)m_shape : m_place; }
         const TeamId& GetTeam() const { return m_team; }
+        int GetKind() const { return m_kind; }
         bool Overlaps(const PositionInfo& other) const;                // 0x005e7230
 
     private:

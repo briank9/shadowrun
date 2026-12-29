@@ -26,6 +26,9 @@ struct PathFlags
     bool operator==(const PathFlags& other) const;                     // 0x005eff90
     bool operator!=(const PathFlags& other) const;                     // 0x005effd0
 
+    bool HasUnknown4() const { return m_unknown4; }
+    void SetUnknown4(bool value) { m_unknown4 = value; }
+
     unsigned m_isJump   : 1;
     unsigned m_unknown2 : 1;
     unsigned m_unknown4 : 1;

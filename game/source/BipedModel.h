@@ -157,12 +157,15 @@ public:
 
     // Which grid of the map of the AI is for a character of its size.
     int GetMapSize() const { return m_unknown848; }
+    bool GetUnknown9C9() const { return m_unknown9C9; }
+    bool GetUnknown9CA() const { return m_unknown9CA; }
 
 protected:
     float GetMoveSpeed(int i) const;                                   // 0x007eae10  of m_moveSpeeds, by the kind of the weapon in hand
 
     friend class Biped;
     friend class BipedGlue;
+    friend class srAIEntity;
     friend class Weapon;
 
     struct TextLess

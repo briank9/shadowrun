@@ -294,6 +294,7 @@ public:
     static Adept::EntityClassData* s_class;                            // 0x01959d38
 
 private:
+    friend class srAIEntity;
     WeaponModel* GetWeaponModel() const { return GetModelHandle().LookUp(); }
     WeaponModel* GetWeaponModelByCall() const { return GetModelHandle().Get(); }
     const ObjectHandle<WeaponModel>& GetModelHandle() const { return (const ObjectHandle<WeaponModel>&)m_model; }

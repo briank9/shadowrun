@@ -93,6 +93,7 @@ public:
     const ObjectHandle<Weapon>& GetArtifact() const { return m_artifact; }
     void ForgetArtifact() { m_artifact = 0; }
     ObjectList<Weapon>& GetWeapons() { return m_weapons; }
+    ObjectList<Projectile>& GetProjectiles() { return m_projectiles; }
     // The characters, with some other objects.
     ObjectList<Object>& GetTrackedObjects() { return m_tracked; }
 

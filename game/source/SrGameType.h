@@ -269,6 +269,8 @@ public:
 
     // True for a character who has the carried thing in his hands; for others it returns a setting. The name is a guess that does not fit.
     bool IsOwnCharacter(Adept::Entity* character);                     // 0x007556d0
+    // INLINE: 0089d600 ?SetUnknown29C@srGameType@sr@@QAEX_N@Z
+    void SetUnknown29C(bool value) { m_unknown29C = value; }
 
     typedef std::vector<srGameTypeSound*, HeapAllocator<srGameTypeSound*> > SoundVector;
     typedef std::vector<srGameTypeRaceData*, HeapAllocator<srGameTypeRaceData*> > RaceVector;

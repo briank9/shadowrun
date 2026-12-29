@@ -192,7 +192,7 @@ public:
     // How long after it has noticed somebody it may react.
     virtual double GetNoticeDelay(Threat* threat);
 
-    bool CanJumpTo(const Vec3& place, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
+    bool CanJumpTo(const Vec3& place, const FloatRange& range, const float& height, float* distance, float* rise, Array<Vec3>* points);
     // Tests with rays. They return the number of the test, or -1 with isSame when there is nothing to test.
     int RequestPlaceCheck(const Vec3& from, const Vec3& place, bool isUpright, bool* isSame);
     int RequestSightCheck(const Vec3& from, const unsigned short& targetId, const Vec3& place, bool isUpright, bool* isSame);

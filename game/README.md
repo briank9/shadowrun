@@ -549,6 +549,12 @@
 | `source/SrBipedElement.cpp`, `SrBipedElement.h`, `AdeptBipedElement.h` | 10 (class `sr::srBipedElement`: what is drawn of a character) | all match |
 | `source/SrDecalManager.cpp`, `SrDecalManager.h`, `AdeptDecalManager.h` | 10 (class `sr::srDecalManager`: on what there can be decals) | all match |
 | `source/AnglesOfMatrixCode.h`, `MatrixFromAnglesCode.h` | 1 each (bodies that some callers must see) | match |
+| `source/CameraManager.cpp` | 18 (Camera: follows player or watched character, zoom, spring, aim curve) | 756/756 match; left out: ctor 0x008f1930, ClosestPointOnRay 0x008f23a0, Object_GetBodySphere 0x008f29b0, CreateCollisionBody 0x008f33c0, LoadCameraPaths 0x008f44a0, NextWatchedPlayer 0x008f4950, TargetFinder::Collect 0x008f4c90, TargetFinder::FindBest 0x008f5450, AimAssist 0x008f55a0, TurnView 0x008f6a50, Update 0x008f7160, AlignToTarget 0x008f9080 |
+| `source/AIControlsManager.cpp` | 9 (turn acceleration curves and stick turning settings for AI controls) | all match; left out: - |
+| `source/SrMissCineCoreAI.cpp` | 15 (AI script core of a map or cut scene, with obey command lists) | all match; left out: - |
+| `source/SrPlayerAI.cpp` | 14 (AI object standing for a human player in the AI world) | all match; left out: AttachToPlayer 0x0089ebc0 |
+| `source/AIMapGrid.cpp` | 56 (class `AIMapGrid`: the grid of one room of the AI map) and 28 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e36f0, 0x005e3f10, 0x005e57d0 |
+| `source/AIMapGridPaths.cpp` | 4 (jumps with a run-up and cover on the AI map) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1233,3 +1239,26 @@
 - `value != false` for a bool gives cmp/setne instead of a copy.
 - `float& t = m_member; t = 0.0f;` holds the order of the loads that follow.
 - Loops that remove entries: read the entry, `++i`, then look up the handle.
+- `CameraManager.h` keeps existing public field names (`m_unknownF4`, `m_aimedName`, `m_unknownFC`, `m_aimedObject`, `m_isOnEnemy`, `m_isOnTarget`, `m_unknown106`) so `HUDReticle`, `HUDGameType`, and `HUDNavPoint` all compile and match cleanly without edits.
+- `AngleSpring` (`008f17f0`, `008f18b0`) uses `Vec3::NoDirection()` (`0x01279318`) rather than `Vec3::Zero()`.
+- `s_versions[] = { 0, 1, 3 }` matches `0x00f5dfc8`.
+- `AlignToTarget` (`008f9080`) drops from 92.0% (424/424 bytes) to 42.2% (320/424 bytes) when `Matrix4x3::SetPlace` is used instead of direct field assignment.
+- In `srMissCineCoreAI::Load` (`0x0089e6b0`), reading the 2-byte count into `unsigned count = 0; stream->ReadBytes(&count, 2);` and reading each `ResourceId` via `stream->ReadBytes(&id, sizeof id)` produces the exact 8-byte aligned stack layout and matches 100%.
+- In `srPlayerAI::RegisterClass` (`0x0089ea00`), the `s_versions` table at `0x00f5a638` for version 3 is `{ 0, 0, 0, 0 }` rather than `{ 0, 1, 2, 3 }`.
+- In `srMission::Projectile`, using plain `std::vector<Projectile>` (instead of `HeapAllocator`) with an explicit default constructor `Projectile() {}` matches the compiler's `std::vector` container copies (`0x008b63a0–0x008b7e90`).
+- The body of a noinline inline function (Angles::SetFromDirection) that the compiler can see lets it reuse the place of the argument on the stack. Only
+- A variable without a value that a function sets at each turn of a loop: a constructor in the loop gives other places than a variable outside with
+- RayCaster.cpp (0x0060ddf0) changes with new members in TeamId.h or GameMath.h. Put such helpers next to their users.
+- `point.y += GetY(way)` through a small forceinline getter exchanges the two loads of one sum. Which of x, y, z needs it has to be tried.
+- `Square(range.m_high)` with a `const float&` parameter instead of a value: FindFreeStretch 93 to 99.5 %.
+- A difference as copy and three subtractions (`Vec3 r(a); r.x -= b.x; ...`) is a third form beside operator- and GetDifference (FindReachableNode 94.6 to
+- `int size = from->m_grid;` as a named local before a call chain gives the order of the loads (CanJumpOnGrid 96 to 100 %).
+- Small helpers with (area, block, cell) as three ints instead of the whole expression: CanJumpOnGrid 26 to 96 %.
+- Three equal ways to reach a cell matter: CheckPart(area, block, cell), LookUpArea(i).m_blocks[..], LookUpAreaOf(cell); try all. The helpers have to be
+- Writing an expression twice instead of a named local removes the need for a volatile cast (GetCell); the order of the factors that of a `__restrict` (GetAreaIndex).
+- A struct passed by value with a copy constructor in the reverse order of its members keeps the order of the loads (HasEnoughNeighbours).
+- The code of a helper written out in the function changes how much cl still inlines (Load 42 to 100 %).
+- One iterator declared before all clean-up loops decides which places the variables get (ReadCharacter 99.6 to 100 %).
+- Bool members read through `bool GetX() const` keep the order of the registers; a bit is tested through a bool getter and cleared through a setter.
+- A struct that copies its ints with mov and its float with fld/fstp has a written operator= and copy constructor (NearbyThing).
+- names_vs_addr.py found two wrong callees in CanReach that the byte check cannot see: both calls go to 0x005dbd00, not 0x005dbb80. Refill refs before running it.

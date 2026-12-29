@@ -19,6 +19,11 @@ public:
     // In one of the boxes and in none of those that are cut out.
     bool Contains(const Vec3& place) const;                            // 0x00521270
 
+    // In one of the boxes of the third list.
+    bool IsInThirdBoxes(const Vec3& place) const;                      // 0x00521ab0
+    // The upright box around it.
+    void GetBounds(Vec3* max, Vec3* min);                              // 0x00522930
+
     // Returns how many bytes it took.
     int  Load(IO::Stream* stream, int version);                        // 0x00523600
     void Save(IO::Stream* stream);                                     // 0x00520f90

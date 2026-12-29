@@ -65,6 +65,8 @@ public:
     const wchar_t* TakeBotName();
     const wchar_t* TakeBotName(const SharedWString& name);
     void AddBotName(const wchar_t* name);
+    // INLINE: 0089e860 ?GetUnknown110@gaiaGameType@gaia@@QBE?AUResourceId@@XZ
+    ResourceId GetUnknown110() const { return m_unknown110; }
 
     // In the language of the player; 0 without a table of texts.
     const wchar_t* FindText(const SharedWString& name);                // 0x00585920
