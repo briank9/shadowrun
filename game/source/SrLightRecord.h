@@ -100,7 +100,7 @@ struct __declspec(align(16)) LightRecord
     Vec3               m_offset;                                       // +0xb0  from the middle to the place; far away for a light like the sun
     Vec3               m_place;                                        // +0xbc
     Elemental::EnvMap* m_envMap;                                       // +0xc8  the nearest one, 0 before it is looked for
-    int                m_unknownCC;                                    // +0xcc
+    int                m_entityLight;                                  // +0xcc  its place in the list of these, -1: none
     int                m_shadowPicture;                                // +0xd0  one of eight parts of a picture, -1: none
     int                m_cell;                                         // +0xd4  of the light probes
     int                m_lastCell;                                     // +0xd8

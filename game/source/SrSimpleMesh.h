@@ -34,6 +34,8 @@ public:
     virtual void MoveTo(const Matrix4x3& place, int kind);             // 0x008ea2d0
 
     void SetNumber(__int64 number) { m_number = number; }
+    __int64 GetNumber() const { return m_number; }
+    const ObjectHandle<Elemental::Element>& GetElement() const { return m_element; }
     float GetUnknown54() const;                                        // 0x008ea740  a number of the settings
 
     static Adept::ComponentClassData* s_class;                         // 0x0195a0e4

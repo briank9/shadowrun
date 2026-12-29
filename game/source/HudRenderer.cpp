@@ -434,7 +434,7 @@ HudDrawItem::HudDrawItem() { Reset(); }
 // FUNCTION: 006f9bd0 ?UpdateScreenSize@HudRenderer@sr@@QAEXH@Z
 void HudRenderer::UpdateScreenSize(int unused)
 {
-    const Elemental::RenderTargetManager::Screen* screen = g_renderTargetManager->GetScreen();
+    const Elemental::RenderTargetManager::Screen* screen = g_renderTargetManager->GetScreen(0);
     if (screen->backBufferHeight > 0 && screen->backBufferWidth > 0)
     {
         m_height = float(screen->backBufferHeight);

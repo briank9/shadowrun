@@ -32,6 +32,7 @@ class ShaderBall;
 namespace sr
 {
 class srLight;
+class srMultipassCamera;
 class srSector;
 
 // Whether something stands between a light and a thing. The tests run in the background.
@@ -46,12 +47,32 @@ struct LineTest
     int      m_number;                                                 // +0x10  of the test that runs, -1: none
 };
 
-// Not understood.
+// What one light adds to the main light of a thing.
+struct LightInfluence
+{
+    Elemental::Light* m_light;                                         // +0x00
+    float             m_weight;                                        // +0x04  all of them together are 1
+    float             m_amount;                                        // +0x08  how much of it reaches the thing, 0 to 1
+};
+
+// The light on an object of the game: all lights that reach it, and the main light that they are put together to.
 struct __declspec(align(16)) LightManagerEntry
 {
-    int        m_unknown00[4];                                         // +0x00
-    Array<int> m_unknown10;                                            // +0x10
-    int        m_unknown18[26];                                        // +0x18
+    LightManagerEntry() {}                                             // 0x00974490
+    LightManagerEntry& operator=(const LightManagerEntry& other);      // 0x00975060
+
+    void UpdateBounds();                                               // 0x00973e00  the ball around the character and his open wings; not written yet
+
+    int                                       m_record;                // +0x00
+    ObjectHandle<Elemental::Element>          m_element;               // +0x04
+    ArrayList<LightInfluence>                 m_influences;            // +0x08
+    MainLight                                 m_baked;                 // +0x20  from the baked lighting
+    float                                     m_importance;            // +0x40
+    __declspec(align(16)) Vec3                m_middle;                // +0x50
+    float                                     m_radius;                // +0x5c
+    Vec3                                      m_direction;             // +0x60
+    float                                     m_distance;              // +0x6c
+    float                                     m_unknown70;             // +0x70  always 1
 };
 
 class srLightManager : public Elemental::LightManager
@@ -180,6 +201,8 @@ public:
     void DrawProjectorPicture(Elemental::Snapshot* snapshot, Elemental::Light* light, Elemental::BaseTexture* picture);   // 0x00709ad0
 
 private:
+    friend class srMultipassCamera;                                    // copies the first values for the shaders
+
     // The lists of lights. Without a place that exists nothing happens.
     void RemoveFlickeringLightAt(int place);                           // 0x006fcf90
     void RemovePictureLightAt(int place);                              // 0x006fcfe0
@@ -222,8 +245,12 @@ private:
         m_zBounds[bound] = FLT_MAX;
         m_zBounds[bound + 1] = FLT_MAX;
     }
-    // The parts of UpdateEntityLighting. They are not written yet.
+    // The parts of UpdateEntityLighting. The first and its own parts are in SrEntityLighting.cpp, the other two are not written yet.
     void UpdateProbeLight();                                           // 0x00976320
+    void ClearEntityLights();                                          // 0x009757f0
+    void CollectEntityLights(const Vec3& eye);                         // 0x00975950  not written yet
+    void SortEntityLights();                                           // 0x009761c0
+    void ComputeMainLights();                                          // 0x00973780
     void UpdateShadowPictures();                                       // 0x007286d0
     void UpdateThingConstants();                                       // 0x00728d80
     int TakeConstants();                                               // 0x007a66e0
@@ -254,7 +281,7 @@ private:
     int                     m_unknown38;                               // +0x38
     int                     m_unknown3C;                               // +0x3c
     HeapArray<int, g_lightHeapReference> m_unknown40;                  // +0x40
-    ArrayList<LightManagerEntry> m_unknown48;                          // +0x48
+    ArrayList<LightManagerEntry> m_entityLights;                       // +0x48
     Elemental::ShaderBall*  m_pictureMaterial;                         // +0x58  to draw the picture of a projector
     HeapArray<bool, g_lightHeapReference> m_arePicturesUsed;           // +0x5c  the two targets for such pictures
     int                     m_unknown64[3];                            // +0x64
@@ -277,7 +304,7 @@ private:
     int                     m_firstFree;                               // +0x11c  record, -1: none
     int                     m_numRecords;                              // +0x120  up to the last one that is used
     int                     m_numFree;                                 // +0x124
-    ArrayList<int>          m_unknown128;                              // +0x128
+    ArrayList<int>          m_seenBipeds;                              // +0x128  records of characters that can be seen
     bool                    m_haveRecordsChanged;                      // +0x138
     HeapArray<float, g_lightHeapReference> m_xBounds;                  // +0x13c  smallest and largest value for each record
     HeapArray<float, g_lightHeapReference> m_yBounds;                  // +0x144

@@ -42,6 +42,8 @@ public:
     // Does one of them.
     virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket) = 0;
 
+    const Bounds& GetBounds() const { return m_bounds; }
+
     static NodeClassData* s_class;                                     // 0x01279bd4
 
 protected:

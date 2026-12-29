@@ -6,12 +6,12 @@
 #include "AdeptWorld.h"
 #include "ErrorList.h"
 #include "GameAssert.h"
+#include "SrPortal.h"
 #include "SrSector.h"
 #include "World.h"
 
 namespace sr
 {
-extern ClassData* g_portalClass;                                       // 0x0195a0f4
 
 Adept::ComponentClassData* DebrisMesh::s_class;
 static const unsigned short s_versions[] = { 0 };                      // 0x00f5db0c
@@ -66,12 +66,12 @@ void DebrisMesh::RegisterClass()
 void DebrisMesh::AddToMap(int)
 {
     Elemental::Element* element = m_element.LookUp();
-    Sector* map = (Sector*)g_physicsWorld->GetMainCell().LookUp();
-    Sector* sector = (Sector*)map->FindCellAt(Vec3(element->GetMiddle()));
-    Sector* portal = sector->FindPortal(element);
-    if (portal && portal->IsA(g_portalClass))
+    Adept::Cell* map = g_physicsWorld->GetMainCell().LookUp();
+    srSector* sector = (srSector*)map->FindCellAt(Vec3(element->GetMiddle()));
+    Adept::Cell* portal = sector->FindPortal(element);
+    if (portal && portal->IsA(srPortal::s_class))
     {
-        ((Portal*)portal)->AttachDebris(this);
+        ((srPortal*)portal)->AttachDebris(this);
         m_sector = sector->GetIndex();
         return;
     }

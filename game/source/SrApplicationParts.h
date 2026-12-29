@@ -1,11 +1,13 @@
-// What the application of Shadowrun uses of classes whose files are not built yet: the movies, the free camera and the pictures of a
-// frame. The class names FlyGhost, HUDSnapshot and MultipassSnapshot are those of the exe, all other names are ours.
+// What the application of Shadowrun uses of classes whose files are not built yet: the movies, and the free camera.
+// The class name FlyGhost is that of the exe, all other names are ours.
 #pragma once
 
 #include "BackgroundTasks.h"
 #include "ElementalRenderTargets.h"
 #include "ElementalSnapshot.h"
+#include "HUDSnapshot.h"
 #include "HudRenderer.h"
+#include "MultipassSnapshot.h"
 #include "ViewCamera.h"
 
 namespace Adept { class Entity; }
@@ -87,29 +89,5 @@ public:
     bool m_unknown89;                                                  // +0x89
     bool m_unknown8A;                                                  // +0x8a
     char m_unknown8B[0x325];                                           // +0x8b
-};
-
-// What is drawn for one player.
-class MultipassSnapshot : public Elemental::Snapshot
-{
-public:
-    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
-
-    MultipassSnapshot(int numCommands, int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // 0x007ccaa0
-    virtual ~MultipassSnapshot();                                      // 0x007cc630
-
-    int m_unknown2F0[0x58];                                            // +0x2f0
-};
-
-// What is drawn for the HUD.
-class HUDSnapshot : public Elemental::Snapshot
-{
-public:
-    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
-
-    HUDSnapshot(int numCommands, int unknown1, int unknown2, int unknown3, int unknown4); // 0x007c9b00
-    virtual ~HUDSnapshot();
-
-    int m_unknown2F0[4];                                               // +0x2f0
 };
 }

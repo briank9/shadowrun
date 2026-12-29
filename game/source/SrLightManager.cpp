@@ -20,6 +20,7 @@
 #include "SrLight.h"
 #include "SrLightList.h"
 #include "SrSector.h"
+#include "SrSectorMapCalls.h"
 #include "TextureRequests.h"
 #include "World.h"
 #include <float.h>
@@ -79,8 +80,6 @@ Vec4 GetLight(const Vec4* constants, const Vec3& direction)
 
 namespace sr
 {
-extern ClassData* g_sectorClass;                                       // 0x01957964
-extern ClassData* g_sectorMapClass;                                    // 0x01957a18
 
 // The number of the picture for the reflections, minus 7.
 extern const Elemental::LightRange g_fullLightRange;                   // 0x010f2df0
@@ -91,7 +90,6 @@ extern Vec4 g_noLightColor;                                            // 0x0110
 enum { kLightMapPlace = 9, kFirstPictureTarget = 15 };
 enum { kLightMapPlaceNumber = 0x11f };                                 // see Elemental::ParameterNumber
 enum { kNumRecords = 1500, kNumConstants = 1000 };
-srConfig* GetConfig();                                                 // 0x00716a40
 
 // Texts that consist of parts, such as paths.
 class SplitText : public SharedWString
@@ -386,8 +384,8 @@ void srLightManager::AdvanceLights(float seconds)
             if (map)
             {
                 Vec3 place = light->m_worldPlace.position;
-                Sector* sector = (Sector*)map->FindCellAt(place);
-                if (sector->IsA(g_sectorClass))
+                srSector* sector = (srSector*)map->FindCellAt(place);
+                if (sector->IsA(srSector::s_class))
                     light->m_unknown55C = sector->GetIndex();
             }
         }
@@ -1036,14 +1034,14 @@ void srLightManager::FillMapPlaces()
     Vec4 place;
     if (!g_physicsWorld)
         return;
-    Sector* map = (Sector*)g_physicsWorld->GetMainCell().Get();
+    srSectorMap* map = (srSectorMap*)g_physicsWorld->GetMainCell().Get();
     if (!map)
         return;
-    if (!map->IsA(g_sectorMapClass))
+    if (!map->IsA(srSectorMap::s_class))
         return;
     {
         int number = 0;
-        ObjectList<SimpleMesh>::Iterator* it = map->NewMapMeshIterator();
+        ObjectList<SimpleMesh>::Iterator* it = map->NewMeshIterator();
         for (SimpleMesh* mesh = it->Get(); mesh != 0; mesh = it->Get())
         {
             ++*it;
@@ -1056,7 +1054,7 @@ void srLightManager::FillMapPlaces()
     int count = map->GetNumSectors();
     for (int i = 0; i < count; i++)
     {
-        Sector* sector = map->GetSector(i).LookUp();
+        srSector* sector = (srSector*)map->GetSector(i).LookUp();
         int number = 0;
         ObjectList<SimpleMesh>::Iterator* it = sector->NewMeshIterator();
         for (SimpleMesh* mesh = it->Get(); mesh != 0; mesh = it->Get())
@@ -1449,7 +1447,7 @@ LightRecord& LightRecord::operator=(const LightRecord& other)
     m_offset = other.m_offset;
     m_place = other.m_place;
     m_envMap = other.m_envMap;
-    m_unknownCC = other.m_unknownCC;
+    m_entityLight = other.m_entityLight;
     m_shadowPicture = other.m_shadowPicture;
     m_cell = other.m_cell;
     m_lastCell = other.m_lastCell;
@@ -1459,10 +1457,17 @@ LightRecord& LightRecord::operator=(const LightRecord& other)
     return *this;
 }
 
-// Takes over the visible sectors from the file.
-// FUNCTION: 00708a30 ?ResetVisibleSectors@Sector@sr@@QAEXXZ
-void Sector::ResetVisibleSectors() { m_visibleSectors = m_visibleInFile; }
+}
 
+namespace Adept
+{
+// Takes over the visible sectors from the file.
+// FUNCTION: 00708a30 ?ResetVisibleSectors@Sector@Adept@@QAEXXZ
+void Sector::ResetVisibleSectors() { m_visibleSectors = m_visibleInFile; }
+}
+
+namespace sr
+{
 // These four do nothing.
 // FUNCTION: 0070bc40 ?SaveState@srLightManager@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srLightManager::SaveState(IO::Stream* stream, ErrorList* errors) {}
@@ -1532,7 +1537,7 @@ void srLightManager::CreateInstance() { g_srLightManager = new srLightManager; }
 // Copies of inline functions that stand among these in the exe.
 // INLINE: 006fb9a0 ??4WeightedLight@sr@@QAEAAU01@ABU01@@Z
 // INLINE: 006fba40 ?IsUnknown2C0@srLightManager@sr@@QBE_NXZ
-// INLINE: 006fba50 ?GetName@Sector@sr@@QBEABVSharedWString@@XZ
+// INLINE: 006fba50 ?GetName@Sector@Adept@@QBEABVSharedWString@@XZ
 // INLINE: 006fbbe0 ??A?$Array@ULightMapPage@sr@@@@QAEAAULightMapPage@sr@@H@Z
 // INLINE: 006fbe00 ?_Isnil@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@KAAADPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 006fbe20 ?_Rmost@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@2@XZ
@@ -1543,8 +1548,8 @@ void srLightManager::CreateInstance() { g_srLightManager = new srLightManager; }
 // INLINE: 006fbf00 ?_Min@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
 // INLINE: 006fbf20 ?_Rrotate@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 006fbfe0 ?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@QAEXXZ
-// INLINE: 006fd0d0 ?HideSector@Sector@sr@@QAEXI@Z
-// INLINE: 006fd100 ?GetSector@Sector@sr@@QBEABV?$ObjectHandle@VSector@sr@@@@H@Z
+// INLINE: 006fd0d0 ?HideSector@Sector@Adept@@QAEXI@Z
+// INLINE: 006fd100 ?GetSector@SectorMap@Adept@@QBEABV?$ObjectHandle@VSector@Adept@@@@H@Z
 // INLINE: 006fda10 ??1LightRecord@sr@@QAE@XZ
 // INLINE: 006fdad0 ?_Erase@?$_Tree@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IULineTest@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIULineTest@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 006fdc10 ?GrowTo@?$Array@PAVLight@Elemental@@@@QAEXH@Z

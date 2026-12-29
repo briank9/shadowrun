@@ -347,10 +347,10 @@ World::~World()
 {
     Cell* cell = m_mainCell.LookUp();
     if (cell)
-        cell->Vf07();
+        cell->Release();
     cell = m_secondCell.LookUp();
     if (cell)
-        cell->Vf07();
+        cell->Release();
     m_objects.ReleaseAll();
     CountedLockGuard guard(&m_aiObjects.m_lock);
     m_aiObjects.m_objects.ReleaseAll();

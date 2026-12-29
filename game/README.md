@@ -583,6 +583,17 @@
 | `source/SafeState.cpp` | 5 (state in which nothing of the game runs) | all match |
 | `source/PostGameState.cpp` | 4 (state after a match) | all match; left out: LeavePostGame 0x007d0780 (98.9 %) |
 | `source/ShellState.cpp` | 7 (state of the logos and the first menu) | all match |
+| `source/HUDCamera.cpp` | 4 (class `sr::HUDCamera`), 3 inline copies | all match |
+| `source/SrMultipassCamera.cpp` | 24 (class `sr::srMultipassCamera`: the camera of a player, with brightness and colors), 4 inline copies | all match; left out: 0x0072ae00 (Vf26) |
+| `source/HUDSnapshot.cpp` | 3 (class `sr::HUDSnapshot`), 1 inline copy | all match |
+| `source/MultipassSnapshot.cpp` | 37 (class `sr::MultipassSnapshot`: one frame of the world, bucket by bucket, with blur, fog and glow), 2 inline copies | all match; left out: 0x007cc240, 0x007cc6a0, 0x007cc730, 0x007cc800 |
+| `source/BurnCamera.cpp` | 6 (class `sr::BurnCamera`), 2 inline copies | all match |
+| `source/ShadowCamera.cpp` | 5 (class `sr::ShadowCamera`), 5 inline copies | all match |
+| `source/ShadowSnapshot.cpp` | 3 (class `sr::ShadowSnapshot`), 2 inline copies | all match |
+| `source/PostProcess.cpp` | 5 (class `sr::PostProcess`: work on the finished picture) | all match; left out: 0x008bd9d0, 0x008be180, 0x008be6e0, 0x008befb0 |
+| `source/SrSector.cpp` | 44 (class `sr::srSector`: a sector of a map, with `MapCollision`), 29 inline copies | all match; left out: 0x007a1420 (SetState) |
+| `source/SrPortal.cpp` | 21 (class `sr::srPortal`: doors and windows between sectors), 2 inline copies | all match; AttachDebris (0x008f04c0), Create and RegisterClass (0x008f0610, 0x008f0640) are only declared |
+| `source/SrEntityLighting.cpp` | 8 (`srLightManager`, third part: the main light of each character), 107 inline copies, most of them of `std::vector` and `std::sort` | all match; left out: 0x00973e00, 0x00975950 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1329,3 +1340,20 @@
 - `??_G` of a class without virtual functions exists only in a file that deletes such an object.
 - qsort is called through a jump of the library (0x0085b590) when it is declared without `__declspec(dllimport)`.
 - check_game.py cannot see that a wrong field of a global is used: the address of the field is filled in by the linker. names_vs_addr.py finds it, when the global has its address in a comment: "goes to 0193e524, comment 0193e520" meant that the field 4 bytes further on is the right one (`m_hostGameClient`, not `m_localGameClient`).
+- **A copy or a load can move over a store only when cl knows that the address of a local does not get away.** When a function gets the address and the exe still mixes the loads, look for the text of that function: it was an inline one in a header (Bounds::SetUnion, 0x006ac4f0, for 0x00973e00). The caller of the caller changes too (0x00975950).
+- `(this)` that is pushed as an argument as well looks like a `__stdcall` function with two arguments: `lea ecx, x; push ecx; call` may be `x.f(x, y)`.
+- A guard with `: m_lock(lock) { lock->Enter(); }` stores the address first and takes a slot more than Generic::LockGuard (`EffectLockGuard.h`).
+- `const Array<T>& a = m_member; a[19]` after a store into a member keeps the load behind it apart from the store.
+- Memory whose size is read back from the member (`m_size = size; m_data = new T[m_size]`): Array::SetSizeReadBack.
+- An array of handles that is copied through references: Array::ResizeByReference.
+- A lone `memset` with SetIdentity matched as a member function and not as the same lines in the loop (View::Reset).
+- A class with virtual functions is copied member by member. A copy constructor that is written out with an initializer list took 0x007ca940 from 9.5 to 100 percent.
+- A struct derived from Quaternion gives another order of the SSE code than one of its own with the same members (0x007ca050).
+- A random number whose steps have locals of their own turns the operands of the mulsd round (0x007cbbc0).
+- `extern const float` and a literal with the same value give other code; so does an `extern const double` against a literal that cl can shorten to a float (0x00973780).
+- For vector code try a class of its own whose operators go through one Scale function (LightVector in `SrEntityLighting.cpp`), and a reference to one factor plus a local for the other.
+- `Vec3 difference(a.x - b.x, a.y - b.y, a.z - b.z)` instead of `a - b` loads all three numbers first (0x007a0ad0).
+- An argument that has a local of its own is loaded before the call is prepared (`int player = ...; GetBounds(player)`, 0x007a0950).
+- A Vec3 that the exe copies as a block: memcpy from the static, and `return Vec3(eye)` so that cl builds a second one (0x009736b0).
+- `entries.push_back(&copy[i])` and the same with a local pointer are different code (0x009761c0).
+- emit.py in the work folder lists what cl writes for a file without a marker, next to the functions of the exe with the same bytes. That finds the copies of std::vector and std::sort in one step.

@@ -16,19 +16,23 @@ public:
     // Finishes the target before it.
     virtual void SetTarget(Snapshot* snapshot, int target, int isCleared);    // 0x0053b520  the last name is a guess
     virtual BaseTexture* GetTexture(int target);                       // what was drawn into it
+    virtual int FillTarget(int target, unsigned long color);           // 0x0053a530
+    virtual int GetTarget();                                           // 0x0053b820
 
     // The part of the picture that is drawn into is that of the target again.
     void RestoreViewport();                                            // 0x0053a8f0
 
     // Chooses between two versions of some shaders.
     bool GetUnknown3D() const { return m_unknown3D; }
+    // One picture. 0 is the screen, 1 the one that the world is drawn into.
     struct Screen
     {
-        char     unknown00[0x64];                                      // +0x00
+        int      unknown00;                                            // +0x00
+        int      unknown04;                                            // +0x04  0: it is not there
+        char     unknown08[0x5c];                                      // +0x08
         unsigned backBufferWidth;                                      // +0x64  in pixels
         unsigned backBufferHeight;                                     // +0x68
-        char     unknown6C[0x98];                                      // +0x6c
-        unsigned width;                                                // +0x104  in pixels
+        char     unknown6C[0x34];                                      // +0x6c
     };
 
     // The places of the pictures on the screen, one for each player that shares it.
@@ -43,14 +47,14 @@ public:
 
     void ClearTarget(unsigned target);                                 // 0x0053a920  unless it is empty already
     // Hands the picture on to the texture of the target.
-    void CopyToTexture(int target, bool isWhole, int unknown);         // 0x0053ae30
+    void CopyToTexture(int target, bool isWhole, bool isKept);         // 0x0053ae30  the last name is a guess
 
     const Picture& GetPicture() const { return m_pictures[m_currentPicture]; }
     // Whether the last layout has the mark that is meant; not understood.
     bool GetUnknown20() const { return m_unknown20[m_unknown18 - 1]; }
 
-    const Screen* GetScreen() const { return m_screen; }
-    unsigned GetScreenWidth() const { return m_screen->width; }
+    const Screen* GetScreen(int target = 0) const { return &m_screen[target]; }
+    unsigned GetScreenWidth() const { return m_screen[1].backBufferWidth; }
 
 private:
     int     m_unknown04;                                               // +0x04

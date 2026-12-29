@@ -77,6 +77,10 @@ private:
 // Gets the effect of the shader ready for one pass and returns the pass. isNew: another effect or pass was in use before.
 const ShaderPass* StartPass(DrawCommand* command, int bucket, bool* isNew);   // 0x00562db0
 
+// Draws corner points without a list of numbers, from the memory of the graphics card that is set at the moment.
+void DrawVertices(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, int type, int firstVertex,
+                  int count);                                          // 0x005630b0
+
 // Draws from the memory of the graphics card that is set at the moment.
 void DrawTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                    int firstVertex, int numVertices, int firstIndex, int numIndices);   // 0x00563280

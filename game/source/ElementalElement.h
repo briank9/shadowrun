@@ -87,6 +87,7 @@ public:
     void SetUnknownFlag400() { m_flags |= 0x400; }
     // The top one of an object of the game holds the object there.
     void SetOwner(void* owner) { m_userCount = (int)owner; }
+    void* GetOwner() const { return (void*)m_userCount; }
     // Makes the element invisible, if it is not yet; its visibility test is then chosen anew.
     // INLINE: 0052a6f0 ?KeepPlace@Element@Elemental@@QAEXXZ
     void Hide()

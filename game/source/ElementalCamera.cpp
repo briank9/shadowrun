@@ -130,29 +130,29 @@ void Camera::RegisterClass()
 // FUNCTION: 0053e270 ??1Camera@Elemental@@UAE@XZ
 Camera::~Camera() {}
 
-// FUNCTION: 0053e320 ?Vf29@Camera@Elemental@@UAEXHH@Z
-void Camera::Vf29(int, int) {}
+// FUNCTION: 0053e320 ?Vf29@Camera@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
+void Camera::Vf29(Snapshot* snapshot, ParameterScope* scope) {}
 
-// FUNCTION: 0053e330 ?Vf2A@Camera@Elemental@@UAEXH@Z
-void Camera::Vf2A(int) {}
+// FUNCTION: 0053e330 ?Vf2A@Camera@Elemental@@UAEXPAUTonemapSettings@2@@Z
+void Camera::Vf2A(TonemapSettings* settings) {}
 
-// FUNCTION: 0053e340 ?Vf2B@Camera@Elemental@@UAEXHH@Z
-void Camera::Vf2B(int, int) {}
+// FUNCTION: 0053e340 ?Vf2B@Camera@Elemental@@UAEXPAVTonemapControl@2@M@Z
+void Camera::Vf2B(TonemapControl* control, float time) {}
 
-// FUNCTION: 0053e350 ?Vf2C@Camera@Elemental@@UAEXHH@Z
-void Camera::Vf2C(int, int) {}
+// FUNCTION: 0053e350 ?Vf2C@Camera@Elemental@@UAEXPAVTonemapControl@2@M@Z
+void Camera::Vf2C(TonemapControl* control, float time) {}
 
-// FUNCTION: 0053e360 ?Vf2D@Camera@Elemental@@UAEXHH@Z
-void Camera::Vf2D(int, int) {}
+// FUNCTION: 0053e360 ?Vf2D@Camera@Elemental@@UAEXPAVTonemapControl@2@M@Z
+void Camera::Vf2D(TonemapControl* control, float time) {}
 
-// FUNCTION: 0053e370 ?Vf2E@Camera@Elemental@@UAEXH@Z
-void Camera::Vf2E(int) {}
+// FUNCTION: 0053e370 ?Vf2E@Camera@Elemental@@UAEXM@Z
+void Camera::Vf2E(float time) {}
 
-// FUNCTION: 0053e380 ?Vf2F@Camera@Elemental@@UAEXH@Z
-void Camera::Vf2F(int) {}
+// FUNCTION: 0053e380 ?Vf2F@Camera@Elemental@@UAEXPAVTonemapEffect@sr@@@Z
+void Camera::Vf2F(sr::TonemapEffect* effect) {}
 
-// FUNCTION: 0053e390 ?Vf30@Camera@Elemental@@UAEXH@Z
-void Camera::Vf30(int) {}
+// FUNCTION: 0053e390 ?Vf30@Camera@Elemental@@UAEXPAVTonemapEffect@sr@@@Z
+void Camera::Vf30(sr::TonemapEffect* effect) {}
 
 // Does nothing when the values make no sense.
 // FUNCTION: 0053eeb0 ?SetProjection@Camera@Elemental@@QAEXMMABMMH@Z
