@@ -1,4 +1,4 @@
-// STATUS: 24.4% no filler, frame 0xcb4 as orig; 1,118 rows differ in a minimal diff of the whole function (967 with slots masked); wrong rows by schema case 932 -> 801. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; the angular sums are ta.add4(tb); mul4(scalar) has an inner copy; case 15 reads the next type before the advance.
+// STATUS: 25.1% no filler, frame 0xcb4 as orig; 1,096 rows differ in a minimal diff of the whole function (938 with slots masked); wrong rows by schema case 932 -> 801. Helper bodies ported from the matched sister 00bf35d0; typed hkEnum result by value; vector setMul4 by index; the angular sums are ta.add4(tb); mul4(scalar) has an inner copy; case 15 reads the next type before the advance.
 // left: pair2 sits after pair1 instead of after case 15 (moves the slots of case 15 and pair2); swapped x87 operand pairs; cmp [esp+N] where orig has cmp byte [eax] on the type; case 6 loop alignment.
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
@@ -143,7 +143,7 @@ static __forceinline hkReal getRelVelA(const JacA& j, const Acc* a, const Acc* b
 }
 static __forceinline void applyImpulse(float s, const Jac& j, Acc* ba, Acc* bb, float& acc)
 {
-    hkVector4& linA = ba->m_lin; hkVector4& linB = bb->m_lin;
+    hkVector4& linB = bb->m_lin; hkVector4& linA = ba->m_lin;
     hkVector4 ta; ta.setMul4(s, ba->m_invMasses); hkVector4 tb; tb.setMul4(s, bb->m_invMasses);
     const hkVector4& jl = j.lin;
     hkVector4 la; la.setMul3clobberW(jl, ta.getSimdAt(3)); hkVector4 lb; lb.setMul3clobberW(jl, tb.getSimdAt(3));
@@ -211,7 +211,7 @@ static __forceinline void solvePair(const signed char* schemas, Acc* mA, Acc* mB
         const PairContact* pc = (const PairContact*)schemas;
         hkVector4 rv;
         rv.x = getRelVel(pc->j0, mA, mB);
-        rv.y = getRelVel(pc->j1, mA, mB);
+        rv(1) = getRelVel(pc->j1, mA, mB);
         const hkReal& r0 = rv.x;
         const hkReal& r1 = rv.y;
         hkReal imp0 = pc->j0.angB.w * r0 + pc->m01 * r1;
@@ -360,7 +360,7 @@ L_top:
                 }
                 applyImpulseA(imp, f->j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(13)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(13)) break;
             } while (1);
             }
             break;
@@ -381,7 +381,7 @@ L_top:
                     }
                 }
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(12)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(12)) break;
             } while (1);
             }
             break;
@@ -404,7 +404,7 @@ L_top:
                 }
                 applyImpulseA(imp, f->j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(14)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(14)) break;
             } while (1);
             }
             break;
@@ -416,7 +416,7 @@ L_top:
                 hkReal imp = r * j->angA.w;
                 applyImpulseA(imp, *j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x20); schemas += 0x20; if (next != SchemaType(11)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x20); schemas += 0x20; if (next != SchemaType(11)) break;
             } while (1);
             }
             break;
@@ -428,7 +428,7 @@ L_top:
                 hkReal imp = r * j->angA.w;
                 applyImpulse(imp, *j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(5)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x30); schemas += 0x30; if (next != SchemaType(5)) break;
             } while (1);
             }
             break;
@@ -439,7 +439,7 @@ L_top:
                 hkReal imp = getStabilizedRelVel(info, f->j, mA, mB, f->j.lin.w, f->m_tau, f->m_damping) * f->j.angA.w;
                 applyImpulse(imp, f->j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(6)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(6)) break;
             } while (1);
             }
             break;
@@ -458,7 +458,7 @@ L_top:
                 }
                 applyImpulse(imp, f->j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(8)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(8)) break;
             } while (1);
             }
             break;
@@ -478,7 +478,7 @@ L_top:
                     applyImpulse(hi, f->j, mA, mB, tmp[0]);
                 }
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(7)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x40); schemas += 0x40; if (next != SchemaType(7)) break;
             } while (1);
             }
             break;
@@ -501,7 +501,7 @@ L_top:
                 }
                 applyImpulse(imp, f->j, mA, mB, tmp[0]);
                 tmp += Table_LookupByteFlag(schemas);
-                SchemaTypeEnum next = Schema_GetType(schemas + 0x50); schemas += 0x50; if (next != SchemaType(9)) break;
+                const SchemaTypeEnum& next = Schema_GetType(schemas + 0x50); schemas += 0x50; if (next != SchemaType(9)) break;
             } while (1);
             }
             break;
