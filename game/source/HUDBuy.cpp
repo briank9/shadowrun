@@ -927,7 +927,7 @@ void HUDBuy::RegisterClass()
 // INLINE: 009247d0 ??$_Destroy_range@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@YAXPAUBuyWeapon@sr@@0AAV?$HeapAllocator@UBuyWeapon@sr@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
 // INLINE: 00924860 ??$_Destroy_range@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@YAXPAUBuyAbility@sr@@0AAV?$HeapAllocator@UBuyAbility@sr@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
 // INLINE: 009248f0 ??$_Destroy_range@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@YAXPAVSharedWString@@0AAV?$HeapAllocator@VSharedWString@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
-// INLINE: 00924990 ??$unchecked_uninitialized_copy@PAUBuyArea@sr@@PAU12@V?$HeapAllocator@UBuyArea@sr@@@@@stdext@@YAPAUBuyArea@sr@@PAU12@00AAV?$HeapAllocator@UBuyArea@sr@@@@@Z
+// INLINE: 00924990 ??$unchecked_uninitialized_copy@PAUBuyAbility@sr@@PAU12@V?$HeapAllocator@UBuyAbility@sr@@@@@stdext@@YAPAUBuyAbility@sr@@PAU12@00AAV?$HeapAllocator@UBuyAbility@sr@@@@@Z
 // INLINE: 009249c0 ??$unchecked_uninitialized_copy@V?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@PAVSharedWString@@V?$HeapAllocator@VSharedWString@@@@@stdext@@YAPAVSharedWString@@V?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@0PAV1@AAV?$HeapAllocator@VSharedWString@@@@@Z
 // INLINE: 00924ba0 ??1?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAE@XZ
 // INLINE: 00924bd0 ?erase@?$vector@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@std@@QAE?AV?$_Vector_iterator@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@2@V32@0@Z
@@ -944,3 +944,40 @@ void HUDBuy::RegisterClass()
 // INLINE: 00925e20 ??$_Ucopy@V?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAEPAVSharedWString@@V?$_Vector_const_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@1@0PAV2@@Z
 // INLINE: 00925ec0 ??1?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAE@XZ
 // INLINE: 00928a60 ??1?$WalkableList@VSharedWString@@@sr@@QAE@XZ
+// INSTANTIATE: template void std::vector<sr::BuyWeapon, HeapAllocator<sr::BuyWeapon> >::push_back(const sr::BuyWeapon& value);
+// INSTANTIATE: template void std::vector<sr::BuyAbility, HeapAllocator<sr::BuyAbility> >::push_back(const sr::BuyAbility& value);
+// INSTANTIATE: template class std::vector<SharedWString, HeapAllocator<SharedWString> >;
+// INLINE: 0091e720 ?push_back@?$WalkableList@PAVHUDBitmap@sr@@@sr@@QAEXABQAVHUDBitmap@2@@Z
+// INLINE: 0091ed20 ?_Xlen@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@KAXXZ
+// INLINE: 0091f7d0 ?allocate@?$HeapAllocator@UBuyAbility@sr@@@@QAEPAUBuyAbility@sr@@IPBX@Z
+// INLINE: 00922ac0 ??0BuyWeapon@sr@@QAE@ABU01@@Z
+// INLINE: 00922b40 ??0BuyAbility@sr@@QAE@ABU01@@Z
+// INLINE: 009240a0 ??4BuyAbility@sr@@QAEAAU01@ABU01@@Z
+// INLINE: 00924270 ??$_Uninit_copy@PAUBuyWeapon@sr@@PAU12@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@YAPAUBuyWeapon@sr@@PAU12@00AAV?$HeapAllocator@UBuyWeapon@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 009242b0 ??$_Uninit_copy@PAUBuyAbility@sr@@PAU12@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@YAPAUBuyAbility@sr@@PAU12@00AAV?$HeapAllocator@UBuyAbility@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00924720 ??$_Uninit_fill_n@PAUBuyWeapon@sr@@IU12@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@YAXPAUBuyWeapon@sr@@IABU12@AAV?$HeapAllocator@UBuyWeapon@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00924750 ??$_Uninit_fill_n@PAUBuyAbility@sr@@IU12@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@YAXPAUBuyAbility@sr@@IABU12@AAV?$HeapAllocator@UBuyAbility@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00924780 ??$_Uninit_fill_n@PAVSharedWString@@IV1@V?$HeapAllocator@VSharedWString@@@@@std@@YAXPAVSharedWString@@IABV1@AAV?$HeapAllocator@VSharedWString@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00924f70 ??$fill@PAUBuyWeapon@sr@@U12@@std@@YAXPAUBuyWeapon@sr@@0ABU12@@Z
+// INLINE: 00924fa0 ??$_Unchecked_move_backward@PAUBuyWeapon@sr@@PAU12@@stdext@@YAPAUBuyWeapon@sr@@PAU12@00@Z
+// INLINE: 00925000 ??$fill@PAUBuyAbility@sr@@U12@@std@@YAXPAUBuyAbility@sr@@0ABU12@@Z
+// INLINE: 00925030 ??$_Unchecked_move_backward@PAUBuyAbility@sr@@PAU12@@stdext@@YAPAUBuyAbility@sr@@PAU12@00@Z
+// INLINE: 009257f0 ?_Ufill@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@IAEPAUBuyWeapon@sr@@PAU34@IABU34@@Z
+// INLINE: 00925830 ?_Ufill@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@IAEPAUBuyAbility@sr@@PAU34@IABU34@@Z
+// INLINE: 00925870 ?_Ufill@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAEPAVSharedWString@@PAV3@IABV3@@Z
+// INLINE: 00925910 ?_Destroy@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAEXPAVSharedWString@@0@Z
+// INLINE: 00925dc0 ??$_Umove@PAUBuyWeapon@sr@@@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@IAEPAUBuyWeapon@sr@@PAU23@00@Z
+// INLINE: 00925df0 ??$_Umove@PAUBuyAbility@sr@@@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@IAEPAUBuyAbility@sr@@PAU23@00@Z
+// INLINE: 00925f60 ?_Insert_n@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@IAEXV?$_Vector_iterator@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@2@IABUBuyWeapon@sr@@@Z
+// INLINE: 00926260 ?_Insert_n@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@IAEXV?$_Vector_iterator@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@2@IABUBuyAbility@sr@@@Z
+// INLINE: 00926590 ?_Insert_n@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAEXV?$_Vector_iterator@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@2@IABVSharedWString@@@Z
+// INLINE: 00928b20 ?insert@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@QAE?AV?$_Vector_iterator@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@2@V32@ABUBuyWeapon@sr@@@Z
+// INLINE: 00928b90 ?insert@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@QAE?AV?$_Vector_iterator@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@2@V32@ABUBuyAbility@sr@@@Z
+// INLINE: 009313f0 ?push_back@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@QAEXABUBuyWeapon@sr@@@Z
+// INLINE: 00931480 ?push_back@?$vector@UBuyAbility@sr@@V?$HeapAllocator@UBuyAbility@sr@@@@@std@@QAEXABUBuyAbility@sr@@@Z
+// INLINE: 00931520 ?push_back@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@QAEXABVSharedWString@@@Z
+// INLINE: 009250b0 ??$_Uninit_move@PAUBuyWeapon@sr@@PAU12@V?$HeapAllocator@UBuyWeapon@sr@@@@U_Undefined_move_tag@std@@@std@@YAPAUBuyWeapon@sr@@PAU12@00AAV?$HeapAllocator@UBuyWeapon@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0091de60 ??1?$WalkableList@PAVHUDBitmap@sr@@@sr@@QAE@XZ
+// INLINE: 009256d0 ??1?$WalkableList@UBuyArea@sr@@@sr@@QAE@XZ
+// INLINE: 00928a00 ??1?$WalkableList@UBuyWeapon@sr@@@sr@@QAE@XZ
+// INLINE: 00928a30 ??1?$WalkableList@UBuyAbility@sr@@@sr@@QAE@XZ

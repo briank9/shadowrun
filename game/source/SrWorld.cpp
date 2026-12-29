@@ -18,9 +18,11 @@
 #include "SrClassGroup.h"
 #include "SrGameType.h"
 #include "SrObjectManager.h"
+#include "SrLightManager.h"
 #include "SrPlayer.h"
 #include "SrSectorMapCalls.h"
 #include "SrSimpleMesh.h"
+#include "SrSpawnCharacter.h"
 #include "SrWeapon.h"
 #include "NodePool.h"
 #include "Stream.h"
@@ -35,11 +37,6 @@ class srEventModel
 public:
     static ClassData* s_class;                                         // 0x01957c64
 };
-
-// Creates a character with an AI at a place and gives both a name.
-Adept::Entity* SpawnCharacter(const ResourceId& model, const Vec3& position, const Angles& angles, bool isWithoutSquad, const TeamId& team,
-                              bool isStarted, const ResourceId& unknown1, Elemental::Element* element, const SharedWString& name,
-                              const SharedWString& aiName, bool unknown2);               // 0x0077b070
 }
 // Something that Elemental gets when the class is made; what it is, is not known.
 extern const void* g_unknown12799C0;                                   // 0x012799c0
@@ -186,6 +183,18 @@ void srWorld::PrepareForLoadState()
 {
     ((srSectorMap*)m_mainCell.LookUp())->ShutDownDecals();
     gaia::gaiaWorld::PrepareForLoadState();
+}
+
+// The lights are worked out again for the map as it is after loading.
+// FUNCTION: 008f9bf0 ?FinishLoadState@srWorld@sr@@UAEXXZ
+void srWorld::FinishLoadState()
+{
+    srSectorMap* map = (srSectorMap*)m_mainCell.LookUp();
+    srLightManager* lights = g_srLightManager;
+    lights->UpdateMap(true);
+    lights->FillMapPlaces();
+    SectorQuery query;
+    map->Vf30(&query);
 }
 
 // Passes a line, such as the trace of a shot, on to the map of the sectors.
@@ -342,6 +351,59 @@ Node* srWorld::CreatePlacedThing(const Node* placement, void* unknown)
         return emitter;
     }
     return gaia::gaiaWorld::CreatePlacedThing(placement, unknown);
+}
+
+// Characters come with an AI. Meshes and effects are made here, everything else by the base class.
+// FUNCTION: 008fa440 ?CreatePlacedObject@srWorld@sr@@UAEPAVNode@@PBVComponentPlacement@Adept@@PAX@Z
+Node* srWorld::CreatePlacedObject(const Adept::ComponentPlacement* placement, void* unknown)
+{
+    Node* object = 0;
+    if (placement->IsCharacter())
+    {
+        Adept::Entity* character;
+        {
+            SharedWString noName(L"");
+            TeamId team(0);
+            character = SpawnCharacter(placement->GetModelId(), placement->GetPosition(), placement->GetAngles(), false, team, false,
+                                       g_noResource, 0, *((Adept::ComponentPlacement*)placement)->GetName(), noName, false);
+        }
+        Adept::Entity& entity = *character;
+        entity.RequestTeam(TeamId(placement->GetTeam()));
+        gaia::AI* ai = (gaia::AI*)character->GetAI().Get();
+        if (placement->GetFlags() & 1)
+            ai->SetBlocked(true);
+        return ai;
+    }
+    Adept::ComponentModel* model = placement->GetModelByCall();
+    if (model->IsA(SimpleMeshModel::s_class))
+    {
+        Quaternion rotation(placement->GetAngles());
+        SimpleMesh* mesh = CreateMesh(placement->GetModelId(), placement->GetPosition(), rotation, (HandlePool)4);
+        if (mesh)
+        {
+            mesh->SetNumber(placement->GetNumber());
+            mesh->AddToMap(placement->GetPlaceKind());
+        }
+        object = mesh;
+    }
+    else if (model->IsA(srEventModel::s_class))
+    {
+        Matrix4x3 place;
+        ((Matrix3x3&)place).SetFromAngles(placement->GetAngles());
+        place.position = placement->GetPosition();
+        OrderFormsrEvent* order =
+            new OrderFormsrEvent(placement->GetModelId(), MaterialId(), (HandlePool)0, 0, &place, 0, 0, CreateSrEvent);
+        {
+            TeamId team(placement->GetTeam());
+            order->m_team = team;
+        }
+        order->Submit();
+    }
+    else
+    {
+        object = gaia::gaiaWorld::CreatePlacedObject(placement, unknown);
+    }
+    return object;
 }
 
 // FUNCTION: 008faa20 ??0EmitterList@srWorld@sr@@QAE@XZ

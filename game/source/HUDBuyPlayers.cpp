@@ -342,6 +342,5 @@ void HUDBuy::DrawPlayers(CopiedPlace offset, BuyMenu* menu, humanPlayer* player,
 // INLINE: 009246f0 ??$_Unchecked_move_backward@PAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@@stdext@@YAPAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@00@Z
 // INLINE: 00924c10 ?_Ufill@?$vector@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@std@@IAEPAV?$ObjectHandle@VsrPlayer@sr@@@@PAV3@IABV3@@Z
 // INLINE: 00925080 ??$_Unchecked_uninitialized_move@PAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@stdext@@YAPAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@00AAV?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@Z
-// INLINE: 009250b0 ??$_Uninit_move@PAVScriptValue@gaia@@PAV12@V?$HeapAllocator@VScriptValue@gaia@@@@U_Undefined_move_tag@std@@@std@@YAPAVScriptValue@gaia@@PAV12@00AAV?$HeapAllocator@VScriptValue@gaia@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 00925b60 ?_Insert_n@?$vector@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@std@@IAEXV?$_Vector_iterator@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@2@IABV?$ObjectHandle@VsrPlayer@sr@@@@@Z
 // INLINE: 00928ab0 ?push_back@?$vector@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@std@@QAEXABV?$ObjectHandle@VsrPlayer@sr@@@@@Z

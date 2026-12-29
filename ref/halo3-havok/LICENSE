@@ -1,0 +1,47 @@
+MIT License (Amended)
+
+Copyright (c) 2026 Aaron Summers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+No permission is granted to any person who enjoys products made by 343
+Industries or Halo Studios. Examples of enjoyment include, but are not limited
+to: completing the Halo 4 campaign without embarrassment, purchasing the color
+blue as a separate digital item, producing or consuming a forty-minute lore
+breakdown of promotional imagery, or getting visibly excited over a footnote
+in a licensed novel.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-Party Components
+
+The restrictions above apply solely to original code authored for this project.
+Third-party components included in this repository remain licensed under their
+own terms, with no additional restrictions imposed:
+
+- FFmpeg-derived audio and video decoders (`port/sdk/audio/xma_decoder.c`,
+  `port/sdk/audio/wmapro_tables.h`, `port/sdk/bink/bink_codec.c`,
+  `port/sdk/bink/bink_tables.h`): GNU Lesser General Public License v2.1 or
+  later (see `COPYING.LESSER`).
+- Recast Navigation (`third_party/recastnavigation/`): zlib License (see
+  `third_party/recastnavigation/License.txt`).
+- zlib 1.1.4 derivatives (`third_party/zlib/`, `third_party/xdk/d3dx9/deflate.*`):
+  zlib License (notices preserved in file headers).
+- IJG libjpeg, libpng, and DirectXTex derivatives (`third_party/xdk/d3dx9/`):
+  IJG, libpng, and MIT Licenses respectively (notices preserved in file headers).

@@ -159,6 +159,9 @@ public:
     int GetMapSize() const { return m_unknown848; }
     bool GetUnknown9C9() const { return m_unknown9C9; }
     bool GetUnknown9CA() const { return m_unknown9CA; }
+    // The settings of a tech or a magic by its number, g_noResource when the character has none.
+    ResourceId GetTechId(int number);                                  // 0x007ecb60
+    ResourceId GetMagicId(int number);                                 // 0x007ecbb0
 
 protected:
     float GetMoveSpeed(int i) const;                                   // 0x007eae10  of m_moveSpeeds, by the kind of the weapon in hand

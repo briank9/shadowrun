@@ -15,7 +15,7 @@ struct Owner {
   bool enabled;                  // +0x67c
   char pad_67d[0x690 - 0x67d];
   IdTable table;                 // +0x690
-  bool En() const { return *(volatile const bool*)&enabled; }
+  bool En() const { return enabled; }
   bool Query(bool* valid, bool* busy, bool* zero);
 };
 

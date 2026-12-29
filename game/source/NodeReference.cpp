@@ -2,15 +2,7 @@
 // NodeReference.cpp - the name is ours. In the exe these functions stand in different places, so they surely were in headers.
 // References that keep an object alive. One more function, Assign for another reference (0x0049b540), is in NodeReferenceCode.h.
 #include "NodeReference.h"
-
-// Gives up a counted reference to an object behind a handle; the object is destroyed with the last one.
-// FUNCTION: 00402cf0 ??1NodeReferenceBase@@QAE@XZ
-NodeReferenceBase::~NodeReferenceBase()
-{
-    CountedNode* object = (CountedNode*)FindObject(m_value);
-    if (object && InterlockedDecrement(&object->m_userCount) == 0)
-        object->Node::Release();
-}
+#include "NodeReferenceRelease.h"
 
 // Lets an object reference point to another object and corrects the user counts of both.
 // FUNCTION: 0047c770 ?Assign@NodeReferenceBase@@QAEAAV1@PAVNode@@@Z
@@ -30,7 +22,7 @@ NodeReferenceBase& NodeReferenceBase::Assign(Node* object)
 
 // Copies a reference to an object and counts one more user.
 // FUNCTION: 0049aff0 ??0NodeReferenceBase@@QAE@ABV0@@Z
-NodeReferenceBase::NodeReferenceBase(const NodeReferenceBase& other)
+NodeReferenceBase::NodeReferenceBase(const NodeReferenceBase& other) throw()
 {
     m_value = other.m_value;
     CountedNode* object = (CountedNode*)FindObject(m_value);

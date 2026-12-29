@@ -12,9 +12,13 @@
 
 class CameraController;
 namespace Generic { class Clock; class FrameClock; }
+namespace sr { class TonemapEffect; }
 
 namespace Elemental
 {
+class TonemapControl;
+struct TonemapSettings;
+
 // The space that a camera sees. Only what the camera uses.
 class ViewVolume
 {
@@ -49,15 +53,15 @@ public:
     // False when there is no room.
     virtual bool CollectDrawCommands(Snapshot* snapshot);
     virtual void Vf28(Snapshot* snapshot);
-    // These do nothing here.
-    virtual void Vf29(int, int);
-    virtual void Vf2A(int);
-    virtual void Vf2B(int, int);
-    virtual void Vf2C(int, int);
-    virtual void Vf2D(int, int);
-    virtual void Vf2E(int);
-    virtual void Vf2F(int);
-    virtual void Vf30(int);
+    // These do nothing here. They are for the brightness and the colors of the picture, see sr::srMultipassCamera.
+    virtual void Vf29(Snapshot* snapshot, ParameterScope* scope);
+    virtual void Vf2A(TonemapSettings* settings);
+    virtual void Vf2B(TonemapControl* control, float time);
+    virtual void Vf2C(TonemapControl* control, float time);
+    virtual void Vf2D(TonemapControl* control, float time);
+    virtual void Vf2E(float time);
+    virtual void Vf2F(sr::TonemapEffect* effect);
+    virtual void Vf30(sr::TonemapEffect* effect);
 
     void SetCanvas(Canvas* canvas);
     void SetState(CameraState* state);
@@ -104,6 +108,7 @@ private:
     static int             s_frame;                                    // 0x01279924  how many pictures were collected so far
     static Generic::Clock* s_clock;                                    // 0x01279928
 
+protected:
     Canvas*                  m_canvas;                                 // +0x160
     Array<View>              m_views;                                  // +0x164
     ArrayList<ObjectHandle<Child> > m_drawnObjects;                    // +0x16c

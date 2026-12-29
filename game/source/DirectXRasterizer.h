@@ -172,6 +172,7 @@ public:
     virtual void Vf5D(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6, int unknown7); // 0x00535730
     virtual bool CanDrawInto(int format);                              // 0x00535580
     virtual bool SupportsTexture(int format);                          // 0x00535600
+    virtual StaticVB* GetScreenQuad() const { return m_screenQuad; }   // 0x00407ad0
 
     // A buffer with room for that many corner points. The four buffers of a size take turns.
     DynamicVB* GetDynamicBuffer(unsigned short numVertices, unsigned char vertexSize);   // 0x00534b00
@@ -179,8 +180,6 @@ public:
     int KeepBuffer(StaticVB* buffer);                    // 0x00534cd0
     // For drawing over the whole picture.
     void CreateScreenQuad();                                           // 0x00bceb90
-    // INLINE: 00407ad0 ?GetScreenQuad@Rasterizer@DirectX@@QBEPAVStaticVB@2@XZ
-    StaticVB* GetScreenQuad() const { return m_screenQuad; }
 
     Direct3DDevice*     m_device;                                      // +0x04
     int                 m_firstVertex;                                 // +0x08  goes with the index buffer in use

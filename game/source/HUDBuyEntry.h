@@ -2,6 +2,7 @@
 #pragma once
 
 #include "ComponentModel.h"
+#include "HeapAllocator.h"
 #include "NodeReference.h"
 #include "ResourceId.h"
 #include "SharedWString.h"
@@ -36,7 +37,6 @@ struct BuyAbility
     SharedWString m_name;                                              // +0x00
     int           m_ability;                                           // +0x04
     int           m_essenceCost;                                       // +0x08
-    int           m_unknown0C;                                         // +0x0c
     ResourceId    m_item;                                              // +0x10  of a thing
     int           m_group;                                             // +0x18  of a thing
     int           m_price;                                             // +0x1c
@@ -49,3 +49,14 @@ struct BuyAbility
     bool          m_isBlocked;                                         // +0x35  by a script
 };
 }
+
+// The exe shows that one of the two calls the other, not the other way round as in HeapAllocator.h. The original surely has it so for
+// all types; only here the called one is too large for cl to build it in.
+template <> inline sr::BuyAbility* HeapAllocator<sr::BuyAbility>::allocate(unsigned int count, const void*)
+{
+    void* block = Mem_AllocWithTlsHeap(count * sizeof(sr::BuyAbility), g_containerHeap);
+    if (block == 0)
+        throw std::bad_alloc();
+    return (sr::BuyAbility*)block;
+}
+template <> inline sr::BuyAbility* HeapAllocator<sr::BuyAbility>::allocate(unsigned int count) { return allocate(count, 0); }

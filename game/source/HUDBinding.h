@@ -104,7 +104,6 @@ private:
     void Rotate(float x, float y, Vec2& result, float angle);          // 0x0090e5d0
     void GetEntryState(const Entry& entry, EntryState& state);         // 0x00910af0
     // Asks the settings of the character for the names of the entries.
-    // Left out: only a destructor of NodeReference with __declspec(noalias) gives the bytes of the exe.
     void LoadNames();                                                  // 0x00911680
     // Tells why the entry that was chosen with the mouse cannot be used.
     void DrawMessage();                                                // 0x00910c50

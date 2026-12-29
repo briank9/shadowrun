@@ -94,6 +94,7 @@ private:
     // Behind the last entry of the page the first one follows, and the other way round. Returns whether the choice was all right.
     bool WrapChoice(humanPlayer* player);                              // 0x00921950
     // Notes which of the buttons of the page is under the pointer. With isPressed it also presses it; returns whether there was one.
+    // Left out: 97 %, the order of the factors differs at some of the places.
     bool FindButton(float x, float y, bool isPressed);                 // 0x00921a50
     // Chooses the entry at the place. The first one returns whether there was one.
     bool ChooseClicked(float x, float y, Areas* areas);                // 0x009249f0
@@ -107,9 +108,11 @@ private:
     void BuyChosenTech(int button);                                    // 0x009238f0
 
     // Makes the lists from the shop of the game type.
+    // Left out: the numbers are taken out of their mixed form with other registers.
     void Fill();                                                       // 0x00933210
     void DrawMain(CopiedPlace offset, BuyMenu* menu, humanPlayer* player, Biped* character, Adept::GameType* game);   // 0x0092a1b0
     void DrawWeapons(CopiedPlace offset, BuyMenu* menu, humanPlayer* player, Biped* character, Adept::GameType* game);   // 0x0092aa20
+    // Left out, both: 99 %, the address of InterlockedDecrement is put into a register one text later.
     void DrawMagic(CopiedPlace offset, BuyMenu* menu, humanPlayer* player, Biped* character, Adept::GameType* game);   // 0x0092cf20
     void DrawTech(CopiedPlace offset, BuyMenu* menu, humanPlayer* player, Biped* character, Adept::GameType* game);   // 0x0092f040
     void DrawPlayers(CopiedPlace offset, BuyMenu* menu, humanPlayer* player, Biped* character, Adept::GameType* game);   // 0x009316c0

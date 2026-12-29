@@ -65,7 +65,7 @@ write matched/<address>_<name>.cpp, check.py. Tiny ones (a bare `ret`, `ret N`, 
 Hint `SISTER <addr> N% <file>` = a MATCHED function with similar code: open that file and adapt it first.
 Hint `Havok` / `Wwise` = library code (statically linked Havok / Wwise): decompile it like game code all the same.
 Wwise was built with VS .NET 2003: start the file with `// COMPILER: 1310` and `// FLAGS: /O2 /Gy` (see INSTRUCTIONS.md).
-Havok: reference headers in ref/havok-5.1/ (5.1 names carry hkp/hka prefixes the exe's 4.5 lacks).""")
+Havok: ref/halo3-havok/ has the same Havok 4.5 code from the Halo 3 decompilation (read its README; learn the structure, do not paste).""")
     if any('StaticInit' in (r.get('hint') or '') for r in rows):
         print("""Hint `StaticInit` = from the static-initializer area after the EH funclets (0x00e6cd80+): mostly compiler-generated
 DYNAMIC INITIALIZERS of global objects (??__E<name>@@YAXXZ, called by the CRT before main; one that ends in

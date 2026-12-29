@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Vec4.h"
+#include <string.h>
 
 // 16 bytes that are copied as whole numbers, whatever they hold.
 struct FourWords
@@ -121,6 +122,11 @@ struct View
             m_values[i] = other.m_values[i];
         return *this;
     }
+    void Reset()
+    {
+        memset(this, 0, sizeof(View));
+        m_projection = Matrix4x4::Identity();
+    }
 
     Matrix4x4 m_projection;                                            // +0x00  from the camera to the picture
     union
@@ -135,4 +141,18 @@ struct View
         };
     };
 };
+
+// The same as the operator, number by number. The compiler reads the old array earlier with it (sr::BurnCamera).
+inline void CopyEntry(View& to, const View& from)
+{
+    to.m_projection = from.m_projection;
+    to.m_aspect = from.m_aspect;
+    to.m_left = from.m_left;
+    to.m_right = from.m_right;
+    to.m_top = from.m_top;
+    to.m_bottom = from.m_bottom;
+    to.m_near = from.m_near;
+    to.m_far = from.m_far;
+    to.m_angle = from.m_angle;
+}
 }

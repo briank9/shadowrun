@@ -51,6 +51,8 @@ public:
         }
     }
 
+    void RemoveReferenceByCall();                                      // 0x00ac1820  the same, where the exe calls it
+
     void SetMemorySize(unsigned int size) { m_memorySize = (unsigned short)size; }
     unsigned short GetMemorySize() const { return m_memorySize; }
 

@@ -7,19 +7,12 @@
 #include "ElementalRenderTargets.h"
 #include "ErrorList.h"
 #include "HighCapacityEmitter.h"
+#include "ParticleStore.h"
 #include "Stream.h"
 
 namespace PixelStorm
 {
 extern void* g_colorTableHeap;                                         // 0x01941a14
-
-// Gives the components room for their particles. Only what is used here.
-class ParticleStore
-{
-public:
-    void Add(HighCapacityComponent* component);                        // 0x006b3800
-};
-extern ParticleStore* g_particleStore;                                 // 0x01941a58
 
 NodeClassData* HighCapacityRenderer::s_class;
 

@@ -8,16 +8,14 @@
 #include "ErrorList.h"
 #include "IoResource.h"
 #include "SimpleMeshModel.h"
+#include "SrPortal.h"
 #include "SrSector.h"
+#include "SrSectorMapCalls.h"
 #include "World.h"
 
-namespace Adept { extern ClassData* g_sectorMapClass; }                // 0x01278c74  Adept::SectorMap
 namespace sr
 {
 extern ClassData* g_choppedElementClass;                               // 0x01279338  Adept::ChoppedElement
-extern ClassData* g_sectorClass;                                       // 0x01957964
-extern ClassData* g_sectorMapClass;                                    // 0x01957a18
-extern ClassData* g_portalClass;                                       // 0x0195a0f4
 
 // A mesh that was cut along the borders of the sectors.
 class ChoppedElement : public Elemental::Child
@@ -65,18 +63,19 @@ SimpleMesh::~SimpleMesh()
 void SimpleMesh::RemoveFromMap()
 {
     Elemental::Element* element = m_element.LookUp();
-    Sector* sector = (Sector*)element->GetParentHandle().LookUp();
-    if (!sector->IsA(g_sectorClass))
+    Adept::Cell* sector = (Adept::Cell*)element->GetParentHandle().LookUp();
+    if (!sector->IsA(srSector::s_class))
     {
-        if (sector->IsA(g_portalClass))
+        if (sector->IsA(srPortal::s_class))
         {
-            sector->RemovePortalMesh(this);
+            ((srPortal*)sector)->RemovePortalMesh(this);
             return;
         }
-        if (!sector->IsA(g_sectorMapClass))
+        if (!sector->IsA(srSectorMap::s_class))
             return;
     }
-    sector->RemoveMesh(this);
+    // For the map it is the same place of the table of functions.
+    ((srSector*)sector)->RemoveMesh(this);
 }
 
 // Moves the mesh: it leaves the map and comes back into it at the new place.
@@ -180,9 +179,9 @@ float SimpleMesh::GetUnknown54() const
 void SimpleMesh::AddToMap(int kind)
 {
     Elemental::Element* element = m_element.LookUp();
-    Sector* map = (Sector*)g_physicsWorld->GetMainCell().LookUp();
-    Sector* sector;
-    if (element->IsA(g_choppedElementClass) && map->IsA(Adept::g_sectorMapClass))
+    srSectorMap* map = (srSectorMap*)g_physicsWorld->GetMainCell().LookUp();
+    srSector* sector;
+    if (element->IsA(g_choppedElementClass) && map->IsA(Adept::SectorMap::s_class))
     {
         ChoppedElement* chopped = (ChoppedElement*)element;
         for (int i = 0; i < chopped->GetNumParts(); ++i)
@@ -192,11 +191,11 @@ void SimpleMesh::AddToMap(int kind)
             mesh->m_sector = chopped->GetSector(i);
             mesh->m_element = chopped->GetPart(i).LookUp();
             chopped->GetPart(i) = 0;
-            map->GetSector(mesh->m_sector).LookUp()->AddMesh(mesh);
+            ((srSector*)map->GetSector(mesh->m_sector).LookUp())->AddMesh(mesh);
         }
         chopped->HideWhole();
         chopped->ChooseVisibilityTest();
-        sector = (Sector*)map->FindCellAt(Vec3(element->GetMiddle()));
+        sector = (srSector*)map->FindCellAt(Vec3(element->GetMiddle()));
         sector->AddMesh(this);
         m_sector = sector->GetIndex();
         return;
@@ -204,16 +203,16 @@ void SimpleMesh::AddToMap(int kind)
     switch (kind)
     {
     case kByPosition:
-        sector = (Sector*)map->FindCellAt(Vec3(element->GetWorldPlace().position));
+        sector = (srSector*)map->FindCellAt(Vec3(element->GetWorldPlace().position));
         sector->AddMesh(this);
         m_sector = sector->GetIndex();
         return;
     case kByMiddle:
-        sector = (Sector*)map->FindCellAt(Vec3(element->GetMiddle()));
+        sector = (srSector*)map->FindCellAt(Vec3(element->GetMiddle()));
         break;
     case kByCell:
-        sector = (Sector*)map->FindCell(element, 1);
-        if (sector->IsA(g_sectorClass))
+        sector = (srSector*)map->FindCell(element, 1);
+        if (sector->IsA(srSector::s_class))
         {
             sector->AddMesh(this);
             m_sector = sector->GetIndex();
@@ -221,7 +220,7 @@ void SimpleMesh::AddToMap(int kind)
         else
         {
             map->AddMesh(this);
-            m_sector = ((Sector*)map->FindCellAt(Vec3(element->GetMiddle())))->GetIndex();
+            m_sector = ((srSector*)map->FindCellAt(Vec3(element->GetMiddle())))->GetIndex();
         }
         return;
     default:

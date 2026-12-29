@@ -404,3 +404,4 @@ Rasterizer::~Rasterizer()
 // INLINE: 00533c80 ?insert@?$_Tree@V?$_Tmap_traits@EUDynamicBuffers@DirectX@@U?$less@E@std@@V?$HeapAllocator@U?$pair@$$CBEUDynamicBuffers@DirectX@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@EUDynamicBuffers@DirectX@@U?$less@E@std@@V?$HeapAllocator@U?$pair@$$CBEUDynamicBuffers@DirectX@@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBEUDynamicBuffers@DirectX@@@2@@Z
 // INLINE: 00533e90 ?insert@?$_Tree@V?$_Tmap_traits@EUDynamicBuffers@DirectX@@U?$less@E@std@@V?$HeapAllocator@U?$pair@$$CBEUDynamicBuffers@DirectX@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBEUDynamicBuffers@DirectX@@@2@@Z
 // INLINE: 005345b0 ??A?$map@EUDynamicBuffers@DirectX@@U?$less@E@std@@V?$HeapAllocator@U?$pair@$$CBEUDynamicBuffers@DirectX@@@std@@@@@std@@QAEAAUDynamicBuffers@DirectX@@ABE@Z
+// INLINE: 00407ad0 ?GetScreenQuad@Rasterizer@DirectX@@UBEPAVStaticVB@2@XZ

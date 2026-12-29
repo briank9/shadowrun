@@ -53,3 +53,6 @@ BuyAbility::BuyAbility(const SharedWString& name, int ability, int essenceCost, 
 }
 }
 
+// Copies of small functions and templates that the exe has of its own.
+// INLINE: 0091f290 ??1?$NodeReference@VWeaponModel@sr@@@@QAE@XZ
+// INLINE: 0091f300 ??1?$NodeReference@VComponentModel@Adept@@@@QAE@XZ

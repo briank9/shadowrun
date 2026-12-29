@@ -8,6 +8,7 @@
 #include "TeamIdentifier.h"
 #include "SharedString.h"
 
+namespace PCNetwork { class GameClient; class GameConnection; class GameUser; }
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
@@ -23,6 +24,7 @@ namespace sr
 {
 class FlyGhost;
 class SrLiveAdvertisedGame;
+class srPlayer;
 
 // The curve with which the graphics card changes the brightness of all colors.
 class GammaRamp
@@ -201,6 +203,16 @@ public:
     void RegisterNetworkMessages();                                    // 0x0072c710
     void UnregisterNetworkMessages();                                  // 0x0072c060
     void ClearNetworkStatistics();                                     // 0x0072c220
+    // What the functions of the same names in NetworkHandlers.h do with the application.
+    void OnGameJoined(PCNetwork::GameConnection* connection);          // 0x0072c4d0
+    void OnGameClientAdded(PCNetwork::GameClient* client);             // 0x0072c9b0
+    void OnGameClientRemoved(PCNetwork::GameClient* client);           // 0x0072c610
+    void OnGameUserAdded(PCNetwork::GameUser* user);                   // 0x0072c200
+    void OnGameUserRemoved(PCNetwork::GameUser* user);                 // 0x0072c680
+    void ClearClientGameData(PCNetwork::GameClient* client);           // 0x0072c5e0
+    srPlayer* JoinPlayer(const Netlib::UserIdentifier* user);          // 0x0072d680
+    void AdmitPlayer(Netlib::UserIdentifier user);                     // 0x0072dec0
+    void AdmitNextWaitingPlayer();                                     // 0x0072dfe0
 
     static Adept::ReceiverClassData* s_class;                                 // 0x01942c7c
 

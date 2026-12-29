@@ -12,6 +12,7 @@ class hkAabbPhantom;
 class hkReferencedObject;
 class hkSimpleShapePhantom;
 class hkWorld;
+namespace sr { class MapCollision; }
 
 namespace Havok
 {
@@ -82,6 +83,8 @@ public:
     static Adept::EntityClassData* s_class;                            // 0x01279f3c
 
 private:
+    friend class sr::MapCollision;                                     // cl takes the member itself there, not GetHavokWorld
+
     MultiReadLock             m_lock;                                  // +0x130
     hkWorld*                  m_hkWorld;                               // +0x154
     hkSemaphore               m_stepStarted;                           // +0x158  the helper threads wait for it

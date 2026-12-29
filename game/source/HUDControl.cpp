@@ -495,3 +495,11 @@ void HUDControl::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 // INLINE: 00915a00 ?_Insert_n@?$vector@UPart@HUDControl@sr@@V?$allocator@UPart@HUDControl@sr@@@std@@@std@@IAEXV?$_Vector_iterator@UPart@HUDControl@sr@@V?$allocator@UPart@HUDControl@sr@@@std@@@2@IABUPart@HUDControl@sr@@@Z
 // INLINE: 00915d20 ?resize@?$vector@UPart@HUDControl@sr@@V?$allocator@UPart@HUDControl@sr@@@std@@@std@@QAEXIUPart@HUDControl@sr@@@Z
 // INLINE: 00915e10 ?resize@?$vector@UPart@HUDControl@sr@@V?$allocator@UPart@HUDControl@sr@@@std@@@std@@QAEXI@Z
+
+// Copies of small functions and templates that the exe has of its own.
+// INLINE: 00913870 ??$unchecked_copy@PAPAVHUDBitmap@sr@@PAPAV12@@stdext@@YAPAPAVHUDBitmap@sr@@PAPAV12@00@Z
+// INLINE: 00914a50 ??$_Ucopy@PAPAVHUDBitmap@sr@@@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@IAEPAPAVHUDBitmap@sr@@PAPAV23@00@Z
+// INLINE: 00914b40 ?clear@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAEXXZ
+// INLINE: 00914c20 ??4?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QAEAAV01@ABV01@@Z
+// INLINE: 00914e50 ??4Part@HUDControl@sr@@QAEAAU012@ABU012@@Z
+// INLINE: 00915290 ?_Destroy@?$vector@UPart@HUDControl@sr@@V?$allocator@UPart@HUDControl@sr@@@std@@@std@@IAEXPAUPart@HUDControl@sr@@0@Z
