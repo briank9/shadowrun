@@ -5830,4 +5830,4 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **A version with more wrong bytes can be the better start** if they all lie in one place: 27 wrong bytes led to the match of 007c1570, the best
   score (19) did not.
 - **Not tried with this yet, stuck mostly on the order of operands**: 00c1f810 (5 pairs), 00a9e7f0 (6 rows), 00a3d7a0 (6 products, 1 sum), 00c18080
-  (7 pairs), 00c1b840 (element 8), 00b44e90, 00bf5d30 (6 orders). Tried without success: 00bf3cb0, 00b09ac0, 00bf5330, 004c4340, 004c1a00, 008f7160.
+  (7 pairs), 00b44e90, 00bf5d30 (6 orders). Tried without success: 00bf3cb0, 00b09ac0, 00bf5330, 004c4340, 004c1a00, 008f7160.
