@@ -1,4 +1,4 @@
-// STATUS: 95.7% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the two matrix products.
+// STATUS: PARTIAL 96.2% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the two matrix products.
 // Turns a bone halfway toward an input orientation: finds the rotation that takes the reference bone's bind-pose
 // axis to the input's axis, applies it to the bone, then writes the slerp midpoint, relative to that bone, to dest.
 // The mix of accessors in the two products was found by search (fitted to the bytes, not proven wording).
@@ -47,7 +47,7 @@ struct __declspec(align(16)) Matrix {
         m[1][1] = a.Get(1, 0) * b.Get(0, 1) + a.At(1, 1) * b.Get(1, 1) + a(1, 2) * b.At(2, 1);
         m[2][1] = a.Row(2).x * b.Get(0, 1) + a.m[2][1] * b.Get(1, 1) + a.m[2].z * b.m[2].Y();
         const float l02 = a.Get(0, 0); m[0][2] = l02 * b.Get(0, 2) + a.Get(0, 1) * b.Get(1, 2) + a.m[0][2] * b.m[2][2];
-        const float l12 = a.Get(1, 0); m[1][2] = l12 * b.m[0][2] + a.At(1, 1) * b.Get(1, 2) + a.m[1].z * b.m[2][2];
+        const float l12 = a.Get(1, 0); m[1][2] = (double)(l12 * b.m[0][2]) + a.At(1, 1) * b.Get(1, 2) + a.m[1].z * b.m[2][2];
         const float l22 = a.Get(2, 0); m[2][2] = l22 * b[0][2] + a.Get(2, 1) * b.Get(1, 2) + a.m[2].z * b.m[2][2];
     }
     // a times the transposed (inverse) 3x3 of b
