@@ -197,6 +197,9 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - For the last pairs ask "which choice removes row N", not "which choice has the best total": one gain can hide behind another loss.
     A pair that no number of extra inline calls (0 to 400) flips does not depend on numbering: look for another expression.
   - Jump tables and unresolved addresses look like wrong rows in a listing but are not. Only check.py and constcheck.py decide.
+  - Shared label or separate endings? Look which case holds the merged ending in the exe. In 00c18080 it is the LAST friction case, so the shared
+    label is right; with separate endings, as in the reference, cl keeps the copy in the first case (about 190 forms, all worse). Mixing the
+    installed text with the reference's helpers block by block (810 combinations) brought nothing either: do not repeat these.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
