@@ -1,4 +1,5 @@
-// STATUS: 98.8% same size, no filler; left: the third bit test only (the handle stays in edx and the 0 goes to ebx in the original; ours reloads the handle and uses edx for both)
+// STATUS: 99.4% same size, no filler; 4 wrong rows left, all in the third bit test: the operand order of the overlap test. No effect: the order and form of the test, node or box as the object, the order of the nodes and bits, the place of the key, 0 to 33 dummy declarations
+// SOURCE: one pair object for all four bits, made before the loop, was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::queryAabbSub
@@ -47,7 +48,8 @@ template <class T> struct hkArray {
     __forceinline const T* begin() const { return m_data; }
     __forceinline T& operator[](int i) { return m_data[i]; }
     __forceinline const T& operator[](int i) const { return m_data[i]; }
-    __forceinline void pushBackUnchecked(const T& t) { m_data[m_size] = t; m_size++; }
+    __forceinline void pushBackUnchecked(const T& t) { m_data[m_size++] = t; }
+    __forceinline void pushBack(const T& t) { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); m_data[m_size++] = t; }
 };
 struct hkpBroadPhaseHandle { hkUint32 m_id; };
 struct hkpBroadPhaseHandlePair { hkpBroadPhaseHandle* m_a; hkpBroadPhaseHandle* m_b; };
@@ -56,7 +58,7 @@ struct hkpBpNode {
     union { struct { hkUint16 min_y, min_z; }; hkUint32 minYZ; }; union { struct { hkUint16 max_y, max_z; }; hkUint32 maxYZ; }; hkUint16 min_x, max_x;
     hkpBroadPhaseHandle* m_handle;      // odd value: byte offset of a marker + 1
     __forceinline hkUint32 yzDisjoint(const hkpBpBounds& other) const {
-        return ((other.maxYZ - minYZ) | (maxYZ - other.minYZ)) & 0x80008000;
+        hkUint32 a = maxYZ - other.minYZ; hkUint32 b = other.maxYZ - minYZ; a |= b; a &= 0x80008000; return a;
     }
     __forceinline hkUint32 isMarker() const { return (hkUint32)m_handle & 1; }
     __forceinline hkUint32 markerOffset() const { return (hkUint32)m_handle & ~1; }
@@ -192,14 +194,16 @@ void hkp3AxisSweep::queryAabbSub(const hkAabb& aabb, int nodesOnly, hkArray<hkpB
     { const hkpBpAxis& ax = m_axis[1]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_y = hkUint16(ax.find(b + 1, last, a.m_min[1]) - b); query.max_y = hkUint16(ax.find(b + 1, last, a.m_max[1]) - (b + 1)); }
     { const hkpBpAxis& ax = m_axis[2]; const hkpBpEndPoint* b = ax.m_endPoints.begin(); const hkpBpEndPoint* last = b + ax.m_endPoints.getSize() - 2; query.min_z = hkUint16(ax.find(b + 1, last, a.m_min[2]) - b); query.max_z = hkUint16(ax.find(b + 1, last, a.m_max[2]) - (b + 1)); }
     {
-        const hkpBpNode* nodes = m_nodes.begin(); const hkUint32* bits = bitField; const hkUint32* end = bits + (m_nodes.getSize() >> 5) + 1; for (; bits < end; nodes += 32, bits++)
+        hkpBroadPhaseHandlePair pair; pair.m_a = key;
+        const hkpBpNode* nodes = m_nodes.begin(); const hkUint32* bits = bitField; const hkUint32* end = bits + (m_nodes.getSize() >> 5) + 1;
+        for (; bits < end; nodes += 32, bits++)
         {
-            hkUint32 mask = *bits; const hkpBpNode* cur = nodes;
-            for (; mask; cur += 4, mask >>= 4) { if (mask & 15) {
-                if (mask & 1) { if (!cur[0].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[0].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[0]); } } }
-                if (mask & 2) { if (!cur[1].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[1].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[1]); } } }
-                if (mask & 4) { if (!cur[2].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[2].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[2]); } } }
-                if (mask & 8) { if (!cur[3].yzDisjoint(query)) { hkpBroadPhaseHandle* h = cur[3].m_handle; if (!((hkUint32)h & 1)) { if (!nodesOnly) { if (pairs->m_size == pairs->getCapacity()) hkArrayUtil::_reserveMore(pairs, 8); hkpBroadPhaseHandlePair q; q.m_a = key; q.m_b = h; pairs->pushBackUnchecked(q); } else nodesOut->pushBackUnchecked(&cur[3]); } } } } }
+            hkUint32 mask = *bits; const hkpBpNode* cur = nodes; for (; mask; cur += 4, mask >>= 4) { if (mask & 15) {
+                if (mask & 1) { if (!cur[0].yzDisjoint(query)) { if (!cur[0].isMarker()) { if (!nodesOnly) { pair.m_b = cur[0].m_handle; pairs->pushBack(pair); } else nodesOut->pushBackUnchecked(cur + 0); } } }
+                if (mask & 2) { if (!cur[1].yzDisjoint(query)) { if (!cur[1].isMarker()) { if (!nodesOnly) { pair.m_b = cur[1].m_handle; pairs->pushBack(pair); } else nodesOut->pushBackUnchecked(cur + 1); } } }
+                if (mask & 4) { if (!cur[2].yzDisjoint(query)) { if (!cur[2].isMarker()) { if (!nodesOnly) { pair.m_b = cur[2].m_handle; pairs->pushBack(pair); } else nodesOut->pushBackUnchecked(cur + 2); } } }
+                if (mask & 8) { if (!cur[3].yzDisjoint(query)) { if (!cur[3].isMarker()) { if (!nodesOnly) { pair.m_b = cur[3].m_handle; pairs->pushBack(pair); } else nodesOut->pushBackUnchecked(cur + 3); } } }
+ } }
         }
     }
     hkDeallocateStack(bitField);
