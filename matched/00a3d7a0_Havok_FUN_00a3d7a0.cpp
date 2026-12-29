@@ -1,4 +1,4 @@
-// STATUS: 99.7% natural form, exact length and frame; left: x87 operand order of 3 pairs (one in the first and third transform product, one in the second normalize)
+// STATUS: 99.9% natural form, exact length and frame; left: x87 operand order of 1 product in the second normalize
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -10,13 +10,13 @@ struct hkBool { char m; __forceinline hkBool() {}  };
 typedef float hkReal;
 __forceinline hkReal hkMath_sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
 struct hkQuadReal { __declspec(align(16)) hkReal x; hkReal y; hkReal z; hkReal w; };
-typedef float hkSimdReal;
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(hkReal r) { m_real = r; } __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
     __forceinline void mul4(hkSimdReal rs) { const hkReal r = rs; x *= r; y *= r; z *= r; w *= r; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    inline void addMul4(hkSimdReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    inline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
     inline void setCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1); const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); this->set(nx, ny, nz, 0.0f); }
     __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
@@ -29,11 +29,11 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
   __forceinline hkSimdReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
-  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath_sqrtInverse(l2) : 0; }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = this->lengthSquared3(); hkReal res = l2 ? hkMath_sqrtInverse(l2) : 0; return res; }
   __forceinline void normalize3() { this->mul4( this->lengthInverse3() ); }
   void setTransformedPos(const struct hkQsTransform& t, const hkVector4& v);
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
-    (*this)(0) = a(0) + m0(0) * m1(0); (*this)(1) = a(1) + m0(1) * m1(1); (*this)(2) = a(2) + m0(2) * m1(2); (*this)(3) = a(3) + m0(3) * m1(3); }
+    x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setBroadcast(const hkVector4& v, int i) {
     hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
@@ -72,8 +72,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   q2minus1.setAddMul4( minusHalf, qreal, qreal );
   hkVector4 ret;
   ret.setMul4( direction, q2minus1 );
-  hkReal imagDotDir = quat.getImag().dot3( direction );
-  ret.addMul4( imagDotDir, quat.getImag() );
+  ret.addMul4( quat.getImag().dot3( direction ), quat.getImag() );
   hkVector4 imagCrossDir;
   imagCrossDir.setCross( quat.getImag(), direction );
   ret.addMul4( imagCrossDir, qreal );
@@ -99,15 +98,18 @@ public:
   static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
   __forceinline void* allocateStack(int nbytesin) {
     int actualBytes = (nbytesin + 16) & (~((16) - 1));
-    char* p = m_stack.m_current;
+    Stack& s = m_stack;
+    char* p = s.m_current;
+    char* limit = s.m_end;
     char* end = p + actualBytes;
-    if (end <= m_stack.m_end) { m_stack.m_current = end; return p; }
+    if (end <= limit) { s.m_current = end; return p; }
     else { return onStackOverflow(actualBytes); }
   }
   __forceinline char* getStackBase() const { return m_stack.m_base; }
   __forceinline void deallocateStack(void* p) {
-    m_stack.m_current = static_cast<char*>(p);
-    if (p == m_stack.m_base) { onStackUnderflow(p); }
+    Stack& s = m_stack;
+    s.m_current = static_cast<char*>(p);
+    if (p == s.m_base) { onStackUnderflow(p); }
   }
   void deallocateChunk(void* p, int nbytes, int cl);
 };
@@ -116,7 +118,8 @@ template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemor
 template <typename T> __forceinline void hkDeallocateStackR(T* const& p) { hkThreadMemory::getInstance().deallocateStack(p); }
 template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cl) {
   hkThreadMemory& mem = hkThreadMemory::getInstance();
-  mem.deallocateChunk(p, n * sizeof(T), cl);
+  const int numBytes = n * sizeof(T);
+  mem.deallocateChunk(p, numBytes, cl);
 }
 
 template <typename T> struct hkArray {
@@ -136,7 +139,7 @@ template <typename T> struct hkArray {
 };
 template <typename T> struct hkLocalArray : hkArray<T> {
   __forceinline hkLocalArray(int capacity) {
-    this->m_data = (T*)hkThreadMemory::getInstance().allocateStack(capacity * sizeof(T));
+    const int numBytes = capacity * sizeof(T); this->m_data = (T*)hkThreadMemory::getInstance().allocateStack(numBytes);
     this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
     m_localMemory = this->m_data;
   }
@@ -257,9 +260,7 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       }
       for (int k = 1; k < bones.getSize() - 1; k++) {
         const short bone = bones[k];
-        const hkQsTransform& bTc = originalPoseB[bone];
-        const hkQsTransform& aTb = poseBInOut[bones[k - 1]];
-        poseBInOut[bone].setMul(aTb, bTc);
+        poseBInOut[bone].setMul(poseBInOut[bones[k - 1]], originalPoseB[bone]);
       }
     }
   }
@@ -279,7 +280,8 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
         if (parent != -1) {
           poseBInOut[bone].setMul(poseBInOut[parent], originalPoseB[bone]);
         } else {
-          poseBInOut[bone] = originalPoseB[bone];
+          const hkQsTransform& in = originalPoseB[bone];
+          poseBInOut[bone] = in;
         }
       }
     }
