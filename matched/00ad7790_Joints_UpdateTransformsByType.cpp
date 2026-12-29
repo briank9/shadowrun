@@ -1,4 +1,4 @@
-// STATUS: 98.2% exact size, stock Havok form; left: 10 rows, z of three damping scales and of the second centre of mass lerp (x87 operand order), and the type store of case 7 one place too late
+// STATUS: MATCH
 // DOES: [Havok] Applies the damping to the velocities of each body and fills the solver's velocity accumulators (masses, velocities, centre of mass, rotation), with special cases for sphere, keyframed and fixed bodies.
 // FLAGS: /O2 /Gy /GS-
 // Stock Havok 4.5: hkRigidMotionUtilApplyForcesAndBuildAccumulators (hkpRigidMotionUtil.cpp).
@@ -10,18 +10,15 @@ typedef unsigned int hkUint32;
 struct hkSR { float m_real; __forceinline hkSR() {} __forceinline hkSR(float r) : m_real(r) {} __forceinline operator float() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-  __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline hkReal operator()(int i) const { return (&x)[i]; }
+  __forceinline void setMul4(hkReal r, const hkVector4& a) { (*this)(0) = r * a(0); (*this)(1) = r * a(1); (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
   __forceinline void setZeroF() { w = z = y = x = 0.0f; }
   __forceinline void mul4(const hkSR& s) { const hkReal r = s; setMul4(r, *this); }
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-    hkReal s = 1.0f - t;
-    x = s * a.x + t * b.x;
-    y = s * a.y + t * b.y;
-    z = s * a.z + t * b.z;
-    w = s * a.w + t * b.w;
-  }
+  __forceinline void mul4L(const hkSR& s) { const hkReal r = s; x *= r; (*this)(1) = r * y; z *= r; w = r * (*this)(3); }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v(1); z = v.z; w = v(3); }
+  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a(2) + t * b.z; w = s * a.w + t * b.w; }
 };
 
 struct hkRotation {
@@ -84,9 +81,16 @@ struct hkpMotion {
   hkVector4 m_angularVelocity;
 };
 
+struct hkBool {
+  char m_bool;
+  __forceinline hkBool() {}
+  __forceinline hkBool(bool b) { m_bool = (char)b; }
+  __forceinline hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
+  __forceinline operator bool() const { return m_bool != 0; }
+};
 struct hkpVelocityAccumulator {
   hkUint8 m_type;
-  hkUint8 m_matrixIsIdentity;
+  hkBool m_matrixIsIdentity;
   char pad_2[2];
   hkUint32 m_deactivationCounter;
   hkUint32 m_deactivationClass;
@@ -115,7 +119,7 @@ __forceinline void calcCenterOfMassAt(const hkMotionState& ms, hkReal t, hkVecto
 
 __forceinline void applyDamping(const hkStepInfo& info, hkpMotion* motion) {
   hkReal dt = info.m_deltaTime;
-  { hkVector4& v = motion->m_linearVelocity; hkReal d = 1.0f - motion->m_motionState.m_linearDamping * dt; hkReal m = hkMax2(0.0f, d); v.mul4(m); }
+  { hkReal d = 1.0f - motion->m_motionState.m_linearDamping * dt; hkReal m = hkMax2(0.0f, d); hkVector4& v = motion->m_linearVelocity; v.mul4L(m); }
   { hkVector4& v = motion->m_angularVelocity; hkReal d = 1.0f - motion->m_motionState.m_angularDamping * dt; hkReal m = hkMax2(0.0f, d); v.mul4(m); }
 }
 

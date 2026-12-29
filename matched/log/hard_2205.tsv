@@ -1,0 +1,1 @@
+0096ba50	96.2	3300	53	default	improved from 95.7 (128 -> 114 wrong bytes): (double) around the first product of m[1][2] in SetProduct. The same cast on the other 29 products gives nothing more

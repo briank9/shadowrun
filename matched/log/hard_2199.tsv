@@ -1,0 +1,1 @@
+00b45780	99.5	1100	75	/O2 /Gy /GS-	unchanged (18 wrong bytes, one scheduling tie in two places): 380 forms of cur, newVel and setMul4 in both places together, and accessors everywhere: never moves

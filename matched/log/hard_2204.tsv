@@ -1,0 +1,1 @@
+0096c5f0	98.1	60000	900	default	improved from 97.1 (90 -> 59 wrong bytes): (double) around whole products (lesson of 004fb030), order of the terms and accessors, elements of both products. The block 0a57 to 0a89 of the second product never became right in any version, with or without named references to the elements

@@ -1,0 +1,1 @@
+004c1a00	99.5	921	72	default	unchanged: 24 forms of the product and 18 of Normalize for each of the 8 quaternions separately, forms of the identity copy, of b.Assign and of the two prologue prefetches; none better (44 wrong bytes), 8 of the 12 wrong places never move

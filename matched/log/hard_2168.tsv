@@ -1,0 +1,1 @@
+0054d0f0	98.4	92000	640	default	unchanged (13 wrong bytes, 208 to 223). Forms of the constructors, operator-, Length, GetPos, the copy of the centre, both distances (four helpers), the falloff call, the clamps and the sums: the reloads after the call take many orders, none is z y x fstp r zero

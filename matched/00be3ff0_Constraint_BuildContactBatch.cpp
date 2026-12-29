@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.60% (same size); left: one product of the second angle and [eax+ecx] against [ecx+eax] twice where m_lastResults is copied
+// STATUS: PARTIAL 99.9% (same size); left: [eax+ecx] against [ecx+eax] twice, where m_lastResults is copied
 // FLAGS: /O2 /Gy
 // NAME: hkRagdollMotorConstraint_buildJacobian
 // DOES: [Physics] Runs the three motors of a ragdoll joint: for each axis it measures the current and the wanted angle between the two bodies, asks the motor for its strength, and writes a solver row that turns the joint toward the wanted angle.
@@ -13,14 +13,15 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void operator=(const hkVector4& v) { x = v(0); y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v(0); y = v.y; z = v.z; w = v(3); }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a(3); }
   __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a(3); }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; (*this)(1) = (a.y * b.y); z = a.z * b.z; w = a.w * b.w; }
   __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
-  __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = b(1) * a(0) - a(1) * b(0); x = nx; (*this)(1) = ny; z = nz; w = 0.0f; }
+  __forceinline void setNeg4(const hkVector4& a) { x = -a.x; (*this)(1) = -a.y; z = -a.z; w = -a.w; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b.z - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = b(1) * a(0) - a.y * b(0); x = nx; (*this)(1) = ny; z = nz; w = 0.0f; }
+  __forceinline void setCrossB(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = b(1) * a(0) - a(1) * b(0); x = nx; (*this)(1) = ny; z = nz; w = 0.0f; }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
   __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
   __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
@@ -34,7 +35,7 @@ struct hkMatrix3 {
 };
 struct hkQuaternion { hkVector4 m_vec;  };
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
-  hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; hkVector4& t = *this;
+  hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v(2); hkVector4& t = *this;
   t(0) = r(0,0) * v0 + r(0,1) * v1 + r(0,2) * v2;
   t(1) = r(1,0) * v0 + r(1,1) * v1 + r(1,2) * v2;
   t(2) = r(2,0) * v0 + r(2,1) * v1 + r(2,2) * v2;
@@ -76,7 +77,7 @@ struct hkp1AngJacobian {
         t0.mul4(a.m_invMasses);
         t1.mul4(b.m_invMasses);
         t0.add4(t1);
-        const hkReal sum = t0.horizontalAdd3();
+        const hkReal& sum = t0.horizontalAdd3();
         return hkReal(sum + 1.1920928955078125e-07);
     }
 };
@@ -151,6 +152,18 @@ __forceinline hkReal calcAngle(const hkVector4* mA, const hkVector4* mB, int t, 
     const hkReal s = perpA.dot3(u); const hkReal co = perpA.dot3(v);
     return Math_Atan2Approx(s, co);
 }
+// The same for the target frame: names the rows it fills instead of the finished ones.
+__forceinline hkReal calcAngleTarget(const hkVector4* mA, const hkVector4* mB, int t, int p, hkVector4& axis)
+{
+    const hkVector4& perpA = mA[p]; const hkVector4& perpB = mB[p];
+    axis.setAdd4(mA[t], mB[t]);
+    hkReal len = axis.length3(); if (len > 1e-16f) { hkReal inv = 1.0f / len; axis.mul4(inv); }
+    else axis = mB[t];
+    hkMatrix3 f;
+    hkVector4* c = (hkVector4*)&f; c[0] = axis; hkVector4& c1 = c[1]; c1.setCrossB(axis, perpB); hkVector4& c2 = c[2]; c2.setCrossB(c1, axis);
+    const hkReal s = perpA.dot3(c[1]); const hkReal co = perpA.dot3(c[2]);
+    return Math_Atan2Approx(s, co);
+}
 // FUNCTION: 00be3ff0
 static __declspec(noinline) void ragdollMotorBuildJacobian(const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
                                                            const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out)
@@ -172,7 +185,7 @@ static __declspec(noinline) void ragdollMotorBuildJacobian(const hkpRagdollMotor
                 const int p = perpAxis[i]; const int t = twistAxis[i];
                 hkReal angle[1], targetAngle[1]; hkVector4 axisCur, axis;
                 angle[0] = calcAngle(baseA.m_col, baseB.m_col, t, p, axisCur);
-                targetAngle[0] = calcAngle(&target.m_col0, baseB.m_col, t, p, axis);
+                targetAngle[0] = calcAngleTarget(&target.m_col0, baseB.m_col, t, p, axis);
                 if (!initialized[i]) { previousTargetAngles[i] = angle[0]; initialized[i] = true; }
                 hkp1AngJacobian* jac = (hkp1AngJacobian*)out.m_jacobianSchemas;
                 hk1dAngularBegin(axis, in, jac, &motorIn.m_virtualMass);

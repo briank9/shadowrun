@@ -1,4 +1,4 @@
-// STATUS: 99.0% (all code right; one product of the vertex transform has its operands loaded the other way round, and one temporary sits in the next stack slot)
+// STATUS: PARTIAL 99.7% all code right; left: one temporary (the penetration depth) sits in the next stack slot (2 bytes)
 // NOTE: the if/else pairs with two identical arms make no code; the reads in their conditions only change stack slot weights.
 // NAME: hkSphereTriangleAgent static closest-point query
 // DOES: [Physics] Finds the closest point between a sphere and a triangle and hands it to the point collector when it lies within the collision tolerance.
@@ -46,7 +46,7 @@ struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkVector4() {}
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v(1); z = v.z; w = v.w; }
   __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
   inline hkReal& operator()(int i) { return (&x)[i]; }
   inline const hkReal& operator()(int i) const { return (&x)[i]; }
