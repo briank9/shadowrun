@@ -1,4 +1,4 @@
-// STATUS: 99.6% natural form, exact length and frame; left: x87 operand order of 4 pairs (one in the first, third and fourth transform product, one in the second normalize)
+// STATUS: 99.7% natural form, exact length and frame; left: x87 operand order of 3 pairs (one in the first and third transform product, one in the second normalize)
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -13,7 +13,7 @@ struct hkQuadReal { __declspec(align(16)) hkReal x; hkReal y; hkReal z; hkReal w
 typedef float hkSimdReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-    __forceinline void mul4(float r) { x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void mul4(hkSimdReal rs) { const hkReal r = rs; x *= r; y *= r; z *= r; w *= r; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
     inline void addMul4(hkSimdReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
