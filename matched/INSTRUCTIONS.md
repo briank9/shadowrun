@@ -5831,3 +5831,15 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   score (19) did not.
 - **Not tried with this yet, stuck mostly on the order of operands**: 00c1f810 (5 pairs), 00a9e7f0 (6 rows), 00a3d7a0 (6 products, 1 sum), 00c18080
   (7 pairs), 00b44e90, 00bf5d30 (6 orders). Tried without success: 00bf3cb0, 00b09ac0, 00bf5330, 004c4340, 004c1a00, 008f7160.
+
+## LESSONS FROM CONTRIBUTOR PR #2848 (2026-12-28; the three Havok solvers 00c11850, 00c0c220, 00bfc200, no match yet)
+
+- **`cmp byte ptr [eax], n` right after a call that returns a small struct**: the source compares the returned temporary through a const
+  reference (`const SchemaTypeEnum& next = hkGetSchemaType(...)`). A local copy gives `cmp byte ptr [esp + x], n`.
+- **By value or by const reference in an inline helper**: `applyImpulseP(const float& s, ...)` together with the reference above gave most of
+  the gain in 00c11850 (28.7 -> 33.0 %).
+- **Test combinations and not only single edits**: most of the useful edits do nothing or do harm alone; all combinations of 8 to 10 edits are
+  512 to 1,024 forms, one run.
+- **A better score is not a proof**: in 00c0c220 reading the next type earlier saved rows, but the original calls the table lookup first; rejected.
+- **Open**: in 00c11850 the exe has `tau`, `step`, `lastStep` (0x3c, 0x38, 0x37) above the ten one-byte temporaries, our code below them;
+  00bfc200 has the same problem. About 20 forms did not change it (see the log).
