@@ -42,7 +42,8 @@ private:
     TimedChance m_jumpChance;                                          // +0x50
     TimedChance m_actChance;                                           // +0x60  for magic or tech
     float       m_unknown70;                                           // +0x70
-    char        m_unknown74[8];                                        // +0x74
+    float       m_jumpDistance;                                        // +0x74  of the last jump that was looked for
+    float       m_jumpRise;                                            // +0x78
     float       m_unknown7C;                                           // +0x7c
     float       m_unknown80;                                           // +0x80
     float       m_actDistance;                                         // +0x84

@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Search.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0083df50-0x0083e693 in the exe.
-// Not here: Update (0x0083e6a0), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x0083e6a0). Even with a volatile state of the search (gaia::Search::m_state) it has only 95.3 %.
 #include "State_Search.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -140,6 +140,7 @@ void State_Search::Enter()
         emotion->ShowMood(6, 0, 0);
     StartSearch();
 }
+
 }
 // INLINE: 0083e020 ??_9State_Search@sr@@$BFM@AE
 // INLINE: 0083e030 ??_9State_Search@sr@@$BGA@AE

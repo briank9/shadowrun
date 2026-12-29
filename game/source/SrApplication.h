@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Application.h"
+#include "ConnectionQuality.h"
 #include "GameSession.h"
 #include "LocalUser.h"
 #include "TeamIdentifier.h"
@@ -107,6 +108,21 @@ public:
     virtual int Vf34();
 
     ApplicationStateKind GetStateKind() const;
+    bool IsServer() const { return m_isServer; }
+    int GetLoadStage() const { return m_loadStage; }
+    // INLINE: 0074bee0 ?IsLevelLoaded@srApplication@sr@@QBE_NXZ
+    bool IsLevelLoaded() const { return m_loadStage >= 2; }
+    // INLINE: 0074bec0 ?HasFlyGhost@srApplication@sr@@QBE_NXZ
+    bool HasFlyGhost() const { return m_flyGhost ? true : false; }
+    // Back to the camera of the player.
+    // INLINE: 0074bed0 ?StopFlyGhost@srApplication@sr@@QAEXXZ
+    void StopFlyGhost()
+    {
+        if (m_flyGhost)
+            ToggleFlyGhost();
+    }
+    // INLINE: 007cd940 ?SetLoadStage@srApplication@sr@@QAEXH@Z
+    void SetLoadStage(int stage) { m_loadStage = stage; }
 
     // The words behind the name of the program at its start.
     void ReadCommandLine(const char* line);
@@ -130,7 +146,7 @@ public:
     int GetAreGraphicsReleased() const { return m_areGraphicsReleased; }
     void SignalLostDevice();
     void ReleaseGraphics();
-    void RestoreGraphics(int unknown, unsigned width, unsigned height, bool isFullScreen);
+    void RestoreGraphics(bool changesScreen, unsigned width, unsigned height, bool isFullScreen);
     void SetPicture(int x, int y, int width, int height, bool isFullScreen, bool unknown1, bool unknown2, bool always);
     bool CheckDevice();
     void ClearOnce();
@@ -141,6 +157,13 @@ public:
     float GetDetail(double milliseconds);
     void MeasureFrameRate();
     void ToggleFlyGhost();
+    // Switches the free camera on, unless there is one already.
+    // INLINE: 00797890 ?NeedFlyGhost@srApplication@sr@@QAEXXZ
+    void NeedFlyGhost()
+    {
+        if (m_flyGhost == 0)
+            ToggleFlyGhost();
+    }
     bool Unknown70C630();                                              // 0x0070c630  the camera flies on its own
     bool Unknown70C650();                                              // 0x0070c650
 
@@ -148,6 +171,8 @@ public:
     void UpdateMenus();                                                // 0x00712220
     void RenderMenus();                                                // 0x007127b0
     void UpdateAndRenderMenus();
+    void DrawMenus();                                                  // 0x0070c730  the same as RenderMenus
+    void OnLoadingEnd();                                               // 0x007121f0  the menus may go on
 
     // Begins a match with friends.
     bool StartPrivateMatch(bool begins, bool isLan, bool isLive, bool isAlone, bool unknown, bool isQuick); // 0x00710200
@@ -173,10 +198,18 @@ public:
     void UpdateSession();                                              // 0x00787840
     void StopNetwork();                                                // 0x0072c6e0
     // The parts of a picture that several states share.
+    // The next map of a public match, by the wishes of the players.
+    Netlib::bintOf<unsigned __int64, unsigned __int64, 32> ChooseMap(); // 0x0074f540  a GameState::MapNumber
     void UpdateLobby();                                                // 0x0074fc00
     void SendUsers();                                                  // 0x0074d5d0
     void SendPartyUsers();                                             // 0x0074e2c0
     void UpdateNetworkStatistics(double time);                         // 0x0072d130
+    // Whether the match has to slow down, because the connections are too slow.
+    bool IsConnectionTooSlow();                                        // 0x0072cba0
+    // Compares the speed of the clock with the one of the server; who cheats is thrown out.
+    void CheckClockSpeed();                                            // 0x0072cde0
+    // Of the match: for the friends of the players at LIVE. The name is a guess, like the meanings of the numbers.
+    unsigned GetPresence();                                            // 0x0074c010
     void FinishUpdate();                                               // 0x0074ba70
     void DrawWithoutGame();                                            // 0x007cdbf0  when no match is running
     // The states: the functions of the menus for matches with others.
@@ -192,6 +225,22 @@ public:
     bool LeavePostGame(Adept::ApplicationState* next);
     void RunPostGame();
     void DrawPostGame();
+    void EnterLoading(Adept::ApplicationState* last);
+    bool LeaveLoading(Adept::ApplicationState* next);
+    void RunLoading();
+    // The work of the loading state on another thread.
+    void LoadLevel(const SharedString& level, const SharedString& chapter); // 0x007cef10
+    void LoadMissionLighting();
+    // Lets the next waiting player into the match.
+    void AdmitWaitingPlayer();                                         // 0x0072dfe0
+    // Ends the match; the players stay together when nobody disconnects.
+    void CloseMatch(bool disconnects);                                 // 0x0074de10
+    void EnterPlaying(Adept::ApplicationState* last);
+    bool LeavePlaying(Adept::ApplicationState* next);
+    void RunPlaying();
+    void DrawPlaying();
+    // The objects and the pictures of a match go on by one picture.
+    void UpdateMatch(bool readsControls, bool movesCameras);              // 0x0074c950
     void EnterShell(Adept::ApplicationState* last);
     bool LeaveShell(Adept::ApplicationState* next);
     void RunShell();
@@ -222,23 +271,34 @@ public:
         SharedString m_name;                                           // +0xb0
     };
 
-    // A match that the menus list.
-    struct ListedMatch
+    // A player of the match, for the lists of the menus.
+    struct ListedPlayer
     {
-        ~ListedMatch() {}
+        enum { kNoTeam = 0xff };
 
-        SharedWString m_name;                                          // +0x00
-        char          m_unknown04[0x64];                               // +0x04
+        ~ListedPlayer() {}
+
+        SharedWString          m_name;                                 // +0x00
+        Netlib::UserIdentifier m_user;                                 // +0x08
+        unsigned char          m_team;                                 // +0x58
+        unsigned char          m_race;                                 // +0x59  its place in the list of the game type
+        ConnectionQuality      m_quality;                              // +0x5c
+        bool                   m_isReady;                              // +0x60
+        bool                   m_unknown61;                            // +0x61
     };
 
-    struct MatchList
+    struct ListedPlayers
     {
-        MatchList() : m_matches(0), m_size(0) {}
-        ~MatchList() { delete[] m_matches; }
+        ListedPlayers() : m_players(0), m_size(0) {}
+        ~ListedPlayers() { delete[] m_players; }
 
-        ListedMatch* m_matches;                                        // +0x00
-        int          m_size;                                           // +0x04
+        ListedPlayer* m_players;                                       // +0x00
+        int           m_size;                                          // +0x04
     };
+
+    ListedPlayer& GetListedPlayer(int i) { return m_listedPlayers.m_players[i]; }
+    // INLINE: 0074a3a0 ?GetUnknown1B8@srApplication@sr@@QBEHXZ
+    int GetUnknown1B8() const { return m_unknown1B8; }
 
     struct Lock
     {
@@ -301,10 +361,10 @@ public:
 
     SharedWString m_productNumber;                                     // +0x168  zeros
     int          m_unknown16C;                                         // +0x16c
-    Netlib::Nonce m_unknown170;                                        // +0x170
+    Netlib::NetTime m_lastUserChange;                                  // +0x170  when SendUsers sent something
     int          m_matchLock[6];                                       // +0x178  a critical section of Windows
-    int          m_unknown190;                                         // +0x190
-    MatchList    m_listedMatches;                                      // +0x194
+    int          m_numListedPlayers;                                   // +0x190
+    ListedPlayers m_listedPlayers;                                     // +0x194  longer than the number of players
     float        m_unknown19C;                                         // +0x19c  seconds, counts down while this machine is the authority
     bool         m_unknown1A0;                                         // +0x1a0
     SharedWString m_machineName;                                       // +0x1a4
@@ -347,15 +407,22 @@ public:
     volatile int m_areGraphicsReleased;                                // +0x22c
     FlyGhost*    m_flyGhost;                                           // +0x230  the free camera
     int          m_unknown234;                                         // +0x234
-    int          m_unknown238;                                         // +0x238
+    // The loading of a level: 0 not begun, 1 under way, 2 done. volatile: the thread that loads sets it to 2 (LoadLevelObjects, 0x007cebb0)
+    // while the game thread asks for it (LeaveLoading, 0x007cd9f0).
+    volatile int m_loadStage;                                          // +0x238
     SharedString m_mapName;                                            // +0x23c
     SharedString m_unknown240;                                         // +0x240
-    char         m_unknown244[0x1c];                                   // +0x244
+    bool         m_unknown244;                                         // +0x244
+    double       m_unknown248;                                         // +0x248
+    bool         m_unknown250;                                         // +0x250
+    double       m_unknown258;                                         // +0x258
     float        m_unknown260;                                         // +0x260
     double       m_unknown268;                                         // +0x268
     int          m_frameRate;                                          // +0x270
     double       m_frameTime;                                          // +0x278  in milliseconds
-    char         m_unknown280[0x44];                                   // +0x280
+    char         m_unknown280[0x11];                                   // +0x280
+    bool         m_unknown291;                                         // +0x291  set while a match runs on a machine that is the server
+    char         m_unknown292[0x32];                                   // +0x292
     bool         m_hasFrameRateDropped;                                // +0x2c4
     float        m_frameRateDrop;                                      // +0x2c8  that counts as a drop, 0 for none
     int          m_lastFrameRate;                                      // +0x2cc

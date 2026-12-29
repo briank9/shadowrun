@@ -17,6 +17,7 @@ public:
     virtual void Save(IO::Stream* stream);
 
     void   Pause();                                                    // 0x00671ea0
+    bool   IsPaused() const { return m_numPauses > 0; }
     double GetTime();                                                  // 0x00671f90  in seconds, without the time that it was stopped
 
     static void ReadFrequency();                                       // 0x00671ab0  of the counter of Windows
@@ -29,7 +30,7 @@ protected:
     Clock* m_parent;                                                   // +0x08  0 or the clock that this one depends on
     Clock* m_nextSibling;                                              // +0x0c
     Clock* m_firstChild;                                               // +0x10
-    int    m_numPauses;                                                // +0x14
+    unsigned m_numPauses;                                              // +0x14
     double m_pausedTime;                                               // +0x18  how long it was stopped so far
     double m_pauseStart;                                               // +0x20
 };
@@ -49,6 +50,10 @@ public:
 
     void Update();
     double GetPictureTime() const { return m_time; }
+    double GetFrameTime() const { return m_frameTime; }
+    // 1 for the usual speed.
+    // INLINE: 0074be50 ?SetSpeed@FrameClock@Generic@@QAEXN@Z
+    void SetSpeed(double speed) { m_speed = speed; }
 
     static void* operator new(unsigned int size)
     {

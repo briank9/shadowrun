@@ -69,6 +69,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01959e70
 
 protected:
+    friend class Biped;
+
     float               m_unknown70;                                   // +0x70
     bool                m_unknown74;                                   // +0x74
     ObjectHandle<Biped> m_biped;                                       // +0x78

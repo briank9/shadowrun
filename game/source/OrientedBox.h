@@ -15,6 +15,8 @@ struct OrientedBox
 
     // Moves the point to the nearest one that lies in the box.
     void MoveInside(Vec3& point) const;                                // 0x004fdb80
+    // 0 when the boxes touch, else the number (1 to 15) of the first axis that has room between them.
+    int  FindSeparatingAxis(const OrientedBox& other) const;           // 0x004fb030
     // The margin is added on all sides.
     __forceinline bool Contains(const Vec3& point, float margin) const
     {

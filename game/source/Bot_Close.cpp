@@ -1,9 +1,9 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Close.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0080b2f0-0x0080bb8a in the exe.
-// Not here: Update (0x0080bdd0), because of how the state of the movement (AIMovement::m_state) is read, and StartMove (0x0080bb90), in which
-// one instruction is at another place.
+// Left out: StartMove (0x0080bb90), 96.9 %: one instruction is at another place.
 #include "Bot_Close.h"
+#include "AnglesCode.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
 #include "AreaOfOperation.h"
@@ -162,6 +162,79 @@ void Bot_Close::RegisterClass()
     s_class = new Adept::ReceiverClassData(L"sr::Bot_Close", gaia::State::s_class, kClassGroupShadowrun, 509, 3, s_versions, Create,
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
 }
+
+// Runs straight at the target when nothing is between, else along a path that it looks for again when the target has moved away.
+// Uses Smoke when it is hit far from the target, tech 19 (the name is open) and Teleport to get there sooner.
+// FUNCTION: 0080bdd0 ?Update@Bot_Close@sr@@UAE_NXZ
+bool Bot_Close::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (!owner->GetTarget(true))
+        return true;
+    gaia::Threat* target = owner->GetTarget(true);
+    if (!target)
+        return true;
+    Angles angles(target->LookUpOffset().m_unknown6C);
+    Vec3 direction(angles.pitch, angles.yaw, angles.roll);
+    Vec3 place = target->LookUpPlace().position;
+    Vec3 toward = target->GetOwnerPlace().position - place;
+    toward.Normalize();
+    place += toward;
+    if (!target->GetUnknown446()
+        && gaia::g_worldAI->GetMap()->GetData()->CanWalkStraight(target->GetOwnerPlace().position, place, owner->GetSrEntity()->m_size, 0)
+        && angles.roll > 2.0f)
+    {
+        double share = angles.roll * 0.5 < 1.0 ? angles.roll * 0.5 : 1.0;
+        float speed = (float)(share * GetSpeed(owner->GetTeam()));
+        Vec3 input(0.0f, 0.0f, speed);
+        owner->SetSpeed(input);
+        owner->TurnTo(direction);
+        owner->GetMovement()->Reset();
+    }
+    else if (owner->GetMovement()->IsPathReady())
+    {
+        const Vec3& position = target->GetPlace().position;
+        float distance = 0.0f;
+        if (owner->GetMovement()->GetEnd().IsValid())
+            distance = (position - owner->GetMovement()->GetEnd().m_place).Length();
+        double limit = distance * 2.0;
+        if (owner->GetMovement()->GetPathLength() > limit)
+            m_failTime = (float)owner->GetOwnTime();
+        if (limit > angles.roll
+            || (!owner->GetMovement()->GetState() && !owner->HasRoundsInMagazine()
+                && (!target->GetUnknown446() || !owner->HasRoundsInMagazine()) && angles.roll > owner->GetSrEntity()->m_unknown290))
+            StartMove();
+        owner->UpdateMovement(GetSpeed(owner->GetTeam()));
+    }
+    else if (!owner->GetMovement()->GetState()
+             && (!target->GetUnknown446() || target->GetOwnerOffset().m_distanceSquared > 64.0f || !target->SeesOwner()))
+        StartMove();
+    if (owner->GetSrEntity()->m_unknown1E7 && owner->CanUseSlot(4) && target->GetUnknown440()
+        && target->GetOffset().m_distanceSquared > 225.0 && owner->GetStimulus()->WasHurtWithin(1.0f))
+    {
+        double time = owner->GetOwnTime();
+        if (m_chance.Roll(time, 1.0f))
+        {
+            owner->UseSlot(4);
+            m_chance.SetResult((float)owner->GetOwnTime(), false);
+        }
+    }
+    if (!owner->HasRoundsInMagazine())
+    {
+        srAIEntity* entity = owner->GetSrEntity();
+        if (entity->GetHealthShare() > 0.5f && entity->HasMagicOrTech(19) && !owner->GetSrEntity()->m_areTechsOn[9]
+            && target->GetUnknown440() && target->GetOffset().m_distanceSquared > 100.0)
+            owner->UseTech(19);
+    }
+    if (owner->GetMovement()->IsPathReady() && !owner->GetMovement()->GetPointFlags().HasUnknown4()
+        && owner->GetPathFlags().HasUnknown4() && owner->CanUseSlot(1))
+        owner->GetMovement()->SkipToReachablePoint(false);
+    return true;
+}
+
 }
 // INLINE: 0080b370 ??_9Bot_Close@sr@@$BFM@AE
 // INLINE: 0080b380 ??_9Bot_Close@sr@@$BGA@AE

@@ -2287,3 +2287,4 @@ hard_2285	00b0eb80	Havok::FUN_00b0eb80	5854	99.7%, improved from 99.6, 17 tries;
 hard_2286	00c18080	Havok::FUN_00c18080	7080	99.3%, improved from 99.0, 9 tries; schema walker, 7080 of 7080 bytes, no filler; left: x87 operand order in five places (they follow the symbol numbers) and the reload order at the end of case 26
 hard_2287	00c1f810	Havok::hk_00c1f810	7029	99.7%, 8 tries; hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 10 of 1735 rows differ (5 swapped pairs), all of them operand orders of x87 loads
 hard_2288	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	99.3%, 9 tries; by bytes, exact length (3305), 6 wrong rows (lcs.py), no filler; left: operand order in the inlined cross products
+hard_2289	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 16 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)

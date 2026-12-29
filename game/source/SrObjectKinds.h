@@ -28,7 +28,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void Vf2C(int step);
     virtual Adept::Cell* EnterCell(void* step, Adept::Cell* cell, int options);
-    virtual void Vf8B();
+    virtual void Vf8B(ErrorList* errors);
 
     static Adept::EntityClassData* s_class;                            // 0x01959e98
 };

@@ -148,3 +148,13 @@ void MaterialDamage::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 }
+// Copies of the array functions that the compiler made for this file. Which of the three arrays a small one belongs to is a guess.
+// INSTANTIATE: template class Array<unsigned>;
+// INSTANTIATE: template class Array<float>;
+// INLINE: 008ef2a0 ??A?$Array@I@@QAEAAIH@Z
+// INLINE: 008ef2b0 ?GetSize@?$Array@I@@QBEHXZ
+// INLINE: 008ef2c0 ??0?$Array@I@@QAE@XZ
+// INLINE: 008ef2e0 ?GetNumBytes@?$Array@I@@QBEHXZ
+// INLINE: 008ef380 ??0?$Array@M@@QAE@XZ
+// INLINE: 008ef390 ??1?$Array@I@@QAE@XZ
+// INLINE: 008ef3b0 ?Resize@?$Array@I@@QAEXH@Z

@@ -134,7 +134,11 @@ public:
 
     // The one that goes on now, or 0.
     AnimTransition* GetTransition() const { return m_transition; }
+    // Whether another state is wanted or a transition goes on.
+    bool IsGoingToState() const { return (m_wantedState != -1 && m_wantedState != -2) || m_transition != 0; }
     bool GetFlag3() const { return m_flag3; }
+    bool GetFlag1() const { return m_flag1; }
+    bool GetFlag2() const { return m_flag2; }
 
     unsigned char GetNumTriggers() const { return m_numTriggers; }
     // From another machine, where the same animations run.

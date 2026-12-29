@@ -64,11 +64,14 @@ public:
 
     const ResourceId& GetCell1() const { return m_cell1; }
     const ResourceId& GetCell2() const { return m_cell2; }
+    // The files with the objects of the level.
+    // INLINE: 007cd8d0 ?GetObjectFiles@WorldModel@Adept@@QBEABV?$Array@UResourceId@@@@XZ
+    const Array<ResourceId>& GetObjectFiles() const { return m_objectFiles; }
 
     static EntityModelClassData* s_class;                              // 0x01279290
 
 private:
-    Array<ResourceId> m_unknown60;                                     // +0x60
+    Array<ResourceId> m_objectFiles;                                   // +0x60
     ResourceId        m_cell1;                                         // +0x68  the two cells
     ResourceId        m_cell2;                                         // +0x70
 };

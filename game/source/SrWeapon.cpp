@@ -131,6 +131,14 @@ void Weapon::Vf1D() { Object::Vf1D(); }
 // FUNCTION: 00887ac0 ?GetZoom@Weapon@sr@@QBEHXZ
 int Weapon::GetZoom() const { return m_zoom; }
 
+// Where the left hand holds the model that is shown now.
+// FUNCTION: 00887b30 ?GetLeftGrip@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetLeftGrip() const { return m_carryMode == kInHandsOther ? m_otherLeftGrip : m_leftGrip; }
+
+// The same for the right hand.
+// FUNCTION: 00887b50 ?GetRightGrip@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetRightGrip() const { return m_carryMode == kInHandsOther ? m_otherRightGrip : m_rightGrip; }
+
 // FUNCTION: 00888580 ?GetUnknown4E8@WeaponModel@sr@@QBE?AUResourceId@@H@Z
 ResourceId WeaponModel::GetUnknown4E8(int strike) const
 {
@@ -1083,7 +1091,7 @@ Weapon::~Weapon()
 {
     Biped* holder = m_holder.LookUp();
     if (holder)
-        holder->SetWeaponAnimationModels(this, 0);
+        holder->SetWeaponAnimationModels(this, false);
     Ammo* ammo = GetAmmo();
     if (ammo)
         ammo->Release();

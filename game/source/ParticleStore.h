@@ -12,6 +12,8 @@ class ParticleStore
 public:
     // Gives the component room for its particles.
     void Add(HighCapacityComponent* component);                        // 0x006b3800
+    // Takes all particles away at the end of a match.
+    void Clear();                                                      // 0x006b2a00
     // Whether something is to be drawn in the step with the number.
     bool HasParticles(int step);                                       // 0x006b2b10
     void Draw(Elemental::Snapshot* snapshot, int step);                // 0x006b2ba0

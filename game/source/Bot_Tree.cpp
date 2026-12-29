@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Tree.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x008087a0-0x00809769 in the exe.
-// Not here: Update (0x008089b0), because of how the state of the movement (AIMovement::m_state) is read.
 #include "Bot_Tree.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -113,6 +112,58 @@ Bot_Tree::Bot_Tree(ClassData* classData) : gaia::State(classData)
     m_chance.SetInterval(5.0f);
     m_chance.SetChance(1.0f);
     m_lookTime = 0.0f;
+}
+
+// Looks for a place for the tree near the character, or takes that of a script, looks there and plants it.
+// FUNCTION: 008089b0 ?Update@Bot_Tree@sr@@UAE_NXZ
+bool Bot_Tree::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    Vec3 position(owner->GetSrEntity()->m_transform.position);
+    position.y -= owner->GetSrEntity()->m_unknown14C;
+    if (owner->IsForced(GetControlMode()))
+    {
+        Adept::MessagePlace place = owner->GetOwnScriptPlace();
+        m_place = (const Vec3&)place;
+    }
+    if (m_place == gaia::GetNowhere())
+    {
+        gaia::AIMap::Cell cell;
+        int size = owner->GetSrEntity()->m_size;
+        gaia::g_worldAI->GetMap()->GetData()->PickRandomCellAround(position, size, 5.0f, &cell);
+        if (cell.IsValid())
+            m_place = cell.m_place;
+        else
+        {
+            for (int i = 0; i < 8; ++i)
+            {
+                Angles angles;
+                gaia::MapDirection direction = { i };
+                direction.GetAngles(angles);
+                srAIEntity* entity = owner->GetSrEntity();
+                gaia::AIMap::Data* map = gaia::g_worldAI->GetMap()->GetData();
+                if (!map->IsLedgeNear(position, entity->m_size, angles))
+                {
+                    angles.roll = 4.0f;
+                    AngleVector offset(angles);
+                    m_place = GetSum(offset, position);
+                    break;
+                }
+            }
+        }
+    }
+    if (!(m_place == gaia::GetNowhere()))
+    {
+        if ((m_place - position).LengthSquared() < 49.0f || owner->GetMovement()->GetState() == 0)
+            PlantAt(owner, m_place);
+    }
+    else
+        PlantAt(owner, position);
+    owner->UpdateMovement(1.0f);
+    return true;
 }
 
 // Rates how much a bot wants to plant one: at the start of a round, at a place that its squad holds, or when it or a friend near it is

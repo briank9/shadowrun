@@ -48,6 +48,8 @@ public:
     virtual void Update();                                             // 0x0068c370
     // INLINE: 0068acc0 ?GetMaxPlayers@GameConnection@PCNetwork@@UAEIXZ
     virtual unsigned GetMaxPlayers() { return m_maxPlayers; }
+    // INLINE: 0074ba30 ?SetUnknown1151@GameConnection@PCNetwork@@QAEX_N@Z
+    void SetUnknown1151(bool value) { m_unknown1151 = value; }
     // Returns the flag at +0x1151. GameConnection itself only sets it to false.
     // INLINE: 0068acd0 ?Vf08@GameConnection@PCNetwork@@UAE_NXZ
     virtual bool Vf08() { return m_unknown1151; }
@@ -136,6 +138,10 @@ public:
 
     // Shares the players out to the teams again when that was asked for. Returns whether it did.
     bool RebalanceTeams();                                             // 0x00688a60
+    // Of the authority: moves players until the teams have nearly the same size and skill.
+    void BalanceTeams();                                               // 0x00687630
+    // Of the authority: puts the players without a team on one.
+    void AssignTeams(bool usesVictories);                              // 0x00687e20
     // How many players each of the teams has.
     void CountUsers(unsigned* numUsers, unsigned numTeams);            // 0x00684cc0
     // Whether all machines are ready.

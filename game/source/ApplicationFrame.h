@@ -57,12 +57,16 @@ inline double GetExactSeconds()
 }
 
 // Waits until the thread that draws is through with the last picture.
-inline void WaitForPicture()
+__forceinline void WaitForObjects()
 {
-    InterlockedDecrement(&g_numObjectSteps);
     do
     {
         WaitForSingleObject(g_frameEvent, 0xffffffff);
     } while (g_numObjectSteps > 0);
+}
+__forceinline void WaitForPicture()
+{
+    InterlockedDecrement(&g_numObjectSteps);
+    WaitForObjects();
 }
 }

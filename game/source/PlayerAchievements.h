@@ -93,9 +93,11 @@ public:
     void CountEvent(int event);
     void OnRoundEnd();
     void OnMatchEnd();
+    void RestoreAll();                                                 // 0x00976670
     void PrintReport(SharedWString& report);
 
 private:
+    friend class humanPlayer;
     // The numbers that stand in the profile.
     struct Counters
     {
@@ -169,5 +171,6 @@ private:
     Generic::ObfuscatedTypeOf<unsigned long> m_awardUsers[kNumAchievements];   // +0x398
     Generic::ObfuscatedTypeOf<unsigned long> m_awards[kNumAchievements];       // +0x5f0
     LiveRequest                              m_request;                // +0x848
+    char                                     m_unknown864[0x414];      // +0x864  total size is 0xc78
 };
 }

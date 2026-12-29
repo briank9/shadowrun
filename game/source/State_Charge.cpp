@@ -1,9 +1,9 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Charge.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0083f6c0-0x00840b76 in the exe.
-// Not here: Update (0x00840480), because of how the state of the movement (AIMovement::m_state) is read. GetDesire (0x0083fe40)
-// matches only with __restrict on two local pointers.
+// Left out: GetDesire (0x0083fe40). It matches only with __restrict on two local pointers.
 #include "State_Charge.h"
+#include "AnglesCode.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
 #include "AIMapData.h"
@@ -11,8 +11,17 @@
 #include "SrAI.h"
 #include "WorldAI.h"
 
+bool Angle_AreWithinTolerance(const float* a, const float* b, float tolerance);   // 0x00bc21c0
+
 namespace sr
 {
+static inline double GetTime(const srAI* owner) { return owner->GetOwnTime(); }
+static __forceinline bool IsAngleNear(float a, float b, float tolerance)
+{
+    float second = b;
+    float first = a;
+    return Angle_AreWithinTolerance(&first, &second, tolerance);
+}
 Adept::ReceiverClassData* State_Charge::s_class;
 
 static const unsigned short s_versions[] = { 0, 1, 2, 3, 4, 5, 6, 8, 9, 11, 39696 };  // 0x00f54a6c
@@ -212,6 +221,86 @@ void State_Charge::StartMove()
         const Matrix4x3& goal = target->LookUpPlace();
         owner->GetMovement()->Start(target->GetOwnerPlace().position, goal.position, mode, owner->GetPathFlags(), obstacles, 4.0f, 1, 0, 0);
     }
+}
+
+// Runs at the target. It shouts when the target has noticed it close by, looks for the way again when the target has moved away, and shortly
+// before it reaches it, it jumps at it or steps to the side.
+// FUNCTION: 00840480 ?Update@State_Charge@sr@@UAE_NXZ
+bool State_Charge::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    srAIEntity* entity = owner->GetSrEntity();
+    gaia::Threat* target = owner->GetTarget(true);
+    if (!target)
+        return true;
+    if (target->Vf04() && !m_hasShouted && target->GetOwnerOffset().m_distanceSquared < 256.0f
+        && target->GetOwnerOffset().m_distanceSquared > 36.0f)
+    {
+        if (m_delay <= 0.0f)
+        {
+            entity->PlayAction(11, 3, 1, 1.0f, 1.0f);
+            m_hasShouted = true;
+            gaia::MoverAI* character = (gaia::MoverAI*)target->GetCharacter().Get();
+            if (character)
+                character->MakeThreatKnown(owner);
+            return true;
+        }
+        m_delay -= owner->GetStepTime();
+    }
+    if (!target->Vf04())
+        m_hasShouted = false;
+    Angles angles(target->LookUpOffset().m_unknown6C);
+    Vec3 direction(angles.pitch, angles.yaw, angles.roll);
+    const Matrix4x3& place = target->LookUpPlace();
+    float distance = 0.0f;
+    if (owner->GetMovement()->IsPathReady() && owner->GetMovement()->GetEnd().IsValid())
+        distance = (place.position - owner->GetMovement()->GetEnd().m_place).Length();
+    if (distance + 2.0 > angles.roll && !entity->m_unknown17C)
+        StartMove();
+    else if (angles.roll < 2.0f && !owner->GetMovement()->GetState())
+        StartMove();
+    else if (angles.roll > entity->m_unknown290 && entity->m_stance <= 2 && !entity->m_unknown17C && entity->m_unknown1DC == 5)
+    {
+        GetInterceptPoint(owner, target, &m_target);
+        if (m_jumpChance.Roll((float)owner->GetOwnTime(), 1.0f)
+            && IsAngleNear(owner->GetSrEntity()->m_direction.yaw, angles.yaw, 0.1f)
+            && owner->CanJumpTo(m_target, m_jumpRange, m_unknown70, &m_jumpDistance, &m_jumpRise, 0))
+        {
+            entity->PlayAction(40, 0, 2, 1.0f, 1.0f);
+            m_jumpChance.SetResult((float)owner->GetOwnTime(), false);
+            Vec3 position = entity->m_transform.position;
+            position.y -= entity->m_unknown14C;
+            Vec3 way = m_target - position;
+            way.Normalize();
+            Vec3 push = way;
+            push.x *= 4.0f;
+            push.y *= 4.0f;
+            push.z *= 4.0f;
+            entity->SetPush(push);
+        }
+        if ((m_actChance.Roll(GetTime(owner), 1.0f)
+             || (m_unknown80 > 0.0f && owner->GetStimulus()->WasHurtWithin(m_actDistance) && owner->GetStimulus()->Vf08() >= m_unknown80))
+            && ((gaia::Threat::Offset&)target->GetOffset()).IsInFront(2, 0) && owner->SideStep())
+            m_actChance.SetResult((float)owner->GetOwnTime(), false);
+    }
+    if (angles.roll >= entity->m_unknown290)
+    {
+        float speed = (float)(angles.roll * 0.5 < 1.0 ? angles.roll * 0.5 : 1.0);
+        owner->SetSpeed(Vec3(0.0f, 0.0f, speed));
+    }
+    if (!entity->m_unknown17C)
+        owner->TurnTo(direction);
+    if (owner->IsWayTooLong(entity->m_unknown1DC == 5))
+    {
+        if (entity->m_unknown1DC != 5)
+            entity->PlayAction(7, 5, entity->m_stance, 1.0f, 1.0f);
+    }
+    else if (entity->m_unknown1DC != 3)
+        entity->PlayAction(5, 3, entity->m_stance, 1.0f, 1.0f);
+    return true;
 }
 
 // Enters the state: tells the allies about the target, runs off and shouts within half a second.

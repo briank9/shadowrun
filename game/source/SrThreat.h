@@ -51,6 +51,7 @@ public:
     bool GetUnknown4D9() const { return m_unknown4D0[9]; }
     bool GetUnknown4DA() const { return m_unknown4D0[10]; }
     bool GetUnknown4DC() const { return m_unknown4D0[12]; }
+    void SetUnknown4D8(bool value) { m_unknown4D0[8] = value; }
     // Forgets the shot and the other thing that OnJustBeenShot takes back. The names are guesses.
     void ClearUnknown4DD() { m_unknown4D0[13] = false; m_unknown4D0[14] = false; }
     float GetHealthShare() const { return m_health / m_maxHealth; }

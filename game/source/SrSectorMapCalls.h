@@ -13,6 +13,8 @@ class SimpleMesh;
 // From where a player looks at the map.
 struct __declspec(align(16)) ViewPoint
 {
+    // At the origin of the map.
+    ViewPoint() : m_position(0.0f, 0.0f, 0.0f), m_size(0.0f), m_rotation(0.0f, 0.0f, 0.0f, 0.0f), m_scale(0.0f, 0.0f, 0.0f) {}
     __forceinline ViewPoint(const Matrix4x3& place, float size)
         : m_position(place.position), m_size(size), m_rotation(place), m_scale(1.0f, 1.0f, 1.0f) {}
 

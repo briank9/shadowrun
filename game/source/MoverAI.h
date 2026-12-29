@@ -62,6 +62,15 @@ public:
             m_kind = kind;
             m_attacker = attacker;
         }
+        // Without the place that it came from.
+        // 0x008daf00
+        HitData(float damage, const Adept::Entity* attacker, int kind) : m_team(0xff), m_attacker(0)
+        {
+            m_from = Vec3::NullVector();
+            m_damage = damage;
+            m_attacker = attacker;
+            m_kind = kind;
+        }
         // 0x008c97f0, checked in SrBipedGlue.cpp
         HitData& operator=(const HitData& other)
         {

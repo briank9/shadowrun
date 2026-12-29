@@ -28,10 +28,10 @@ AIControlsManager::AIControlsManager(ClassData* classData) : Node(classData)
     m_curve14 = 0;
     m_curve0C = 0;
     m_turnAccelCurve = 0;
-    m_unknown18 = 3.0f;
-    m_unknown1C = 2.0f;
-    m_unknown20 = 3.0f;
-    m_unknown24 = 1.0f;
+    m_fullTimeSide = 3.0f;
+    m_fullFactorSide = 2.0f;
+    m_fullTimeUp = 3.0f;
+    m_fullFactorUp = 1.0f;
 }
 
 // Releases the three curves owned by the controls manager.
@@ -63,11 +63,11 @@ void AIControlsManager::Load(IO::Stream* stream, const ClassKey& key, ErrorList*
     if (errors->HasErrors())
         return;
     m_curve0C = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
-    IO::ReadValue(stream, m_unknown18);
-    IO::ReadValue(stream, m_unknown1C);
+    IO::ReadValue(stream, m_fullTimeSide);
+    IO::ReadValue(stream, m_fullFactorSide);
     m_curve14 = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
-    IO::ReadValue(stream, m_unknown20);
-    IO::ReadValue(stream, m_unknown24);
+    IO::ReadValue(stream, m_fullTimeUp);
+    IO::ReadValue(stream, m_fullFactorUp);
     m_turnAccelCurve = (PixelStorm::Curve*)PixelStorm::Pixy::CreateFromStream(stream, errors, PixelStorm::Curve::s_class);
 }
 
@@ -79,11 +79,11 @@ void AIControlsManager::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         m_curve0C->SaveWithLength(stream, errors);
-        IO::WriteValue(stream, m_unknown18);
-        IO::WriteValue(stream, m_unknown1C);
+        IO::WriteValue(stream, m_fullTimeSide);
+        IO::WriteValue(stream, m_fullFactorSide);
         m_curve14->SaveWithLength(stream, errors);
-        IO::WriteValue(stream, m_unknown20);
-        IO::WriteValue(stream, m_unknown24);
+        IO::WriteValue(stream, m_fullTimeUp);
+        IO::WriteValue(stream, m_fullFactorUp);
         m_turnAccelCurve->SaveWithLength(stream, errors);
     }
 }

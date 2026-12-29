@@ -71,7 +71,9 @@ enum ParameterNumber
     kEffectStep         = 0x31,
     kBlendShapeWeights  = 0x34,
     kText               = 0x3b,
-    kMix                = 0x3f
+    kMix                = 0x3f,
+    kVisibleParts       = 0x19a,                                       // of an sr::srAggregateShape, one number for each
+    kLitParts           = 0x1a9
 };
 
 // A group of values for the shaders. A group inside another one only holds what is different.
@@ -118,6 +120,9 @@ public:
     bool HasLights() const { return m_lights != 0; }
     // The name is a guess.
     bool IsLit(const Bounds* bounds);                                  // 0x005518f0
+    bool IsBallLit(const Vec4* ball);                                  // 0x00551950
+    // Gives out the place where the numbers are to be written. 0 when there is no room.
+    int AddInts(Snapshot* snapshot, int number, int** out, int count);   // 0x005511a0
 
     // The one that this one adds to.
     // Whether some light reaches the bounds; notes the answer for all that is drawn with these values.

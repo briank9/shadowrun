@@ -35,6 +35,26 @@ public:
         const Netlib::LocalUserIndex& localIndex, const Netlib::UserName& name, const Netlib::UserSkill& skill, unsigned long mutes,
         const TeamIdentifier& team, const RaceIdentifier& race, const MapPreferences& mapPreferences, const SizePreferences& sizePreferences,
         bool wantsToWatch, bool isLoaded, bool isBound, const Netlib::DyconetConnectionIdentifier& party, bool hasFever); // 0x006866e0
+    // The message that a user has left the match.
+    // INLINE: 0074d480 ?CreateRemove@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@@Z
+    static GameUserTransaction* CreateRemove(const Netlib::UserIdentifier& user)
+    {
+        GameUserTransaction* transaction = new GameUserTransaction;
+        transaction->m_kind = kRemove;
+        transaction->m_user = user;
+        return transaction;
+    }
+    static GameUserTransaction* CreateRace(const Netlib::UserIdentifier& user, const RaceIdentifier& race); // 0x0072d530
+    // Tells the others which party a player is in.
+    // INLINE: 0074d4e0 ?CreateParty@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABVDyconetConnectionIdentifier@4@@Z
+    static GameUserTransaction* CreateParty(const Netlib::UserIdentifier& user, const Netlib::DyconetConnectionIdentifier& party)
+    {
+        GameUserTransaction* transaction = new GameUserTransaction;
+        transaction->m_kind = kParty;
+        transaction->m_user = user;
+        transaction->m_party = party;
+        return transaction;
+    }
     static GameUserTransaction* CreateTeam(const Netlib::UserIdentifier& user, const TeamIdentifier& team); // 0x0069bfb0
     // Tells the host which maps a player does not want.
     // INLINE: 0073deb0 ?CreateMapPreferences@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABUMapPreferences@2@@Z
@@ -131,6 +151,8 @@ public:
     // A time measurement for the code of the game.
     void StartTimer();                                                 // 0x0069b9e0
     double GetTimer() const;                                           // 0x0069ba20
+    // INLINE: 0074beb0 ?GetMapPreferences@GameUser@PCNetwork@@QBE?AUMapPreferences@2@XZ
+    MapPreferences GetMapPreferences() const { return m_mapPreferences; }
     // Marks the time measurement as ended. GetTimer does not look at that.
     // INLINE: 0073b850 ?StopTimer@GameUser@PCNetwork@@QAEXXZ
     void StopTimer() { m_isTimerRunning = false; }

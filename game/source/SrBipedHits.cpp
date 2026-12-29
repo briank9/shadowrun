@@ -378,7 +378,7 @@ bool Biped::TakeHit(const Adept::ComponentModel* source, const HitData* hit)
     if (!isUnmoved && IsAlive(model) && (!model->m_unknown9CA || hit->m_kind != 20))
     {
         int nextState = 1;
-        switch (m_unknown498[0])
+        switch (m_unknown498)
         {
         case 1: nextState = 28; break;
         case 4: nextState = 36; break;

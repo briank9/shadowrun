@@ -51,7 +51,7 @@ int botPlayer::Vf44() { return 1; }
 
 // FUNCTION: 008fb310 ??0botPlayer@sr@@QAE@PAVClassData@@@Z
 botPlayer::botPlayer(ClassData* classData)
-    : srPlayer(classData), m_isExtra(false), m_unknown561(false), m_hasNewCharacter(false), m_needsEquipment(false)
+    : srPlayer(classData), m_isExtra(false), m_hasCharacter(false), m_hasNewCharacter(false), m_needsEquipment(false)
 {
 }
 
@@ -123,7 +123,7 @@ void botPlayer::Vf2C(Biped* character)
         }
         m_ai = 0;
     }
-    m_unknown561 = false;
+    m_hasCharacter = false;
 }
 
 // One step after a new character is there it gets the start weapons and what its race can do.

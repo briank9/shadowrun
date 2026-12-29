@@ -4,6 +4,8 @@
 #include "SrSimpleMesh.h"
 
 class hkRigidBody;
+namespace Havok { class World; }
+
 namespace sr
 {
 class StaticMesh : public SimpleMesh
@@ -26,6 +28,8 @@ public:
     static Adept::ComponentClassData* s_class;                         // 0x0195a0e0
 
 private:
+    static void RemoveBody(hkRigidBody*& body, Havok::World* world);
+
     // One for each kind of collision, 0 when the settings have no shape for it.
     hkRigidBody* m_body0;                                              // +0x38
     hkRigidBody* m_body1;                                              // +0x3c

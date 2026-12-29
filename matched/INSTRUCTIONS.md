@@ -149,6 +149,13 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - What it settles: order of statements and declarations, scopes, one shared local or several, case order, gotos, what a helper returns.
     00b2ca40 matched because a direction vector is worked out BEFORE four counters are declared; in 00b26bb0 one shared pair object
     before the loop took it from 98.8% to 99.4%.
+  - Check the TIMER FORM first when only stack slots are off in a function with "Tt..." and "Et" texts: 00a7e430 stood at 99.7% with
+    `__rdtsc()`, a shared union and filler. With the approved Havok timer block of its matched relative 00a7ebe0 (`HK_TIMER`) it matched
+    at once, all filler gone. Before trying forms, always compare the helpers with those of a matched relative.
+  - NEVER hoist values out of a loop by hand. 00a424a0 stood at 82.8% with three words and two doubles carried over the loop by hand. The plain
+    Havok loop with the helpers of the matched 00b434c0 matched, and even the x87 order came out right by itself. Two things did it: the BODY of
+    `hkQuaternion::setMul` is visible (`inline __declspec(noinline)`), so cl knows the call leaves the other transform alone, and
+    `hkVector4::operator=` copies four floats one by one.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.

@@ -24,8 +24,8 @@ static __forceinline AICoverRating::Side GetSideOf(float pitch)
 }
 
 // Whether the cell has cover against somebody at the place.
-// FUNCTION: 005daad0 ?HasCover@AIMapGrid@gaia@@QAE_NPBUCell@AIMap@2@ABUVec3@@H@Z
-bool AIMapGrid::HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown)
+// FUNCTION: 005daad0 ?HasCover@AIMapGrid@gaia@@QAE_NPBUCell@AIMap@2@ABUVec3@@PAH@Z
+bool AIMapGrid::HasCover(const AIMap::Cell* cell, const Vec3& from, int* isLow)
 {
     short number = m_coverRatings[cell->m_area];
     if (number == -1)
@@ -40,7 +40,7 @@ bool AIMapGrid::HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown)
     CompassDirection direction = GetDirectionOf(angles.yaw);
     AICoverRating::Side side = GetSideOf(angles.pitch);
     int block = cell->m_block;
-    return rating->m_entries[block].Get(direction.m_value, side.m_value, 0, unknown) > 0;
+    return rating->m_entries[block].Get(direction.m_value, side.m_value, 0, isLow) > 0;
 }
 
 static inline float Square(float value) { return value * value; }

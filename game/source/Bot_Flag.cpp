@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Flag.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x00812b50-0x008139ea in the exe.
-// Not here: OnNoPath (0x008137d0) and Update (0x00813f20), because of how the state of the movement (AIMovement::m_state) is read.
-// x
+// The functions are at 0x00812b50-0x00814310 in the exe.
+// Left out: StartMove (0x008139f0), 98.4 %: only the places of some numbers on the stack differ.
 #include "Bot_Flag.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -243,6 +242,19 @@ void Bot_Flag::Leave()
     owner->SetCanMove(true);
 }
 
+// Notes when there was no way to the artifact, unless it is at home or somebody carries it.
+// FUNCTION: 008137d0 ?OnNoPath@Bot_Flag@sr@@UAEXPBVReceiverMessage@Adept@@@Z
+void Bot_Flag::OnNoPath(const Adept::ReceiverMessage* message)
+{
+    srAI* owner = (srAI*)m_owner.LookUp();
+    Weapon* artifact = ((srGameType*)g_gameType)->GetCarriedThing(0).LookUp();
+    if (owner->GetMovement()->GetPath()->GetError())
+    {
+        if (!artifact || (!artifact->IsCarried() && !((srGameType*)g_gameType)->IsArtifactAtHome()))
+            m_failTime = (float)owner->GetOwnTime();
+    }
+}
+
 // FUNCTION: 008138c0 ?Create@Bot_Flag@sr@@SAPAXW4HandlePool@@@Z
 void* Bot_Flag::Create(HandlePool pool) { return new (pool) Bot_Flag(s_class); }
 
@@ -251,6 +263,74 @@ void Bot_Flag::RegisterClass()
 {
     s_class = new Adept::ReceiverClassData(L"sr::Bot_Flag", gaia::State::s_class, kClassGroupShadowrun, 559, 3, s_versions, Create,
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
+}
+
+static inline void PutPlace(const Matrix4x3& transform, Vec3& place)
+{
+    place.x = transform.position.x;
+    place.y = transform.position.y;
+    place.z = transform.position.z;
+}
+
+// Goes to the artifact and picks it up as soon as its hands are free; Smoke hides it when an enemy that shoots at it is near. A bot
+// that carries the artifact looks where it goes.
+// FUNCTION: 00813f20 ?Update@Bot_Flag@sr@@UAE_NXZ
+bool Bot_Flag::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    srAIEntity* entity = owner->GetSrEntity();
+    if (!owner->GetMovement()->GetState())
+        StartMove();
+    owner->SetCanMove(true);
+    Weapon* artifact = ((srGameType*)g_gameType)->GetCarriedThing(0).LookUp();
+    if (artifact)
+    {
+        if (!artifact->IsCarried())
+        {
+            const Vec3& place = Vec3(artifact->Vf49(0).position);
+            Vec3 position = owner->GetTransform().position;
+            position.y -= owner->GetEntity()->m_unknown14C;
+            float distance = (place - position).Length();
+            if (distance < 5.0f)
+            {
+                if (entity->m_isTechBusy)
+                    owner->SetUnknown348(4);
+                else if (entity->m_unknown1E7 && distance < 1.5f && !entity->m_unknown29F)
+                {
+                    entity->m_weaponToTake = artifact;
+                    owner->SetCanMove(false);
+                }
+            }
+            else if (entity->m_unknown1E7 && owner->CanUseSlot(4) && distance > m_minDistance && distance < m_maxDistance)
+            {
+                gaia::Threat* target = owner->GetEnemyTarget();
+                gaia::Threat* attacker = owner->GetStimulus()->GetLastAttacker();
+                if (target && (!target->SeesOwner() || target != attacker) && owner->GetStimulus()->WasHurtWithin(3.0f)
+                )
+                {
+                    double time = owner->GetOwnTime();
+                    if (m_smokeChance.Roll(time, 1.0f))
+                    {
+                        owner->UseSlot(4);
+                        m_smokeChance.SetResult((float)owner->GetOwnTime(), false);
+                    }
+                }
+            }
+            if (owner->GetMovement()->IsPathReady() && !owner->GetMovement()->GetPointFlags().HasUnknown4()
+                && owner->GetPathFlags().HasUnknown4() && owner->CanUseSlot(1))
+                owner->GetMovement()->SkipToReachablePoint(true);
+        }
+        else
+        {
+            srPlayer* player = artifact->GetHolder().Get()->GetPlayer().Get();
+            if (player == owner->GetPlayer().Get() && owner->GetMovement()->IsPathReady())
+                owner->TurnTo(owner->GetMovement()->GetDirection());
+        }
+    }
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    return true;
 }
 }
 // INLINE: 00812bd0 ??_9Bot_Flag@sr@@$BFM@AE

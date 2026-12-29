@@ -45,6 +45,12 @@ public:
     // 0 when it is gone.
     DropZone* GetDropZone(int i) const { return m_dropZones[i].LookUp(); }
 
+    // The files with the objects of the mission, and the settings of the world that it takes place in.
+    // INLINE: 007cd8e0 ?GetObjectFiles@Mission@Adept@@QBEABV?$Array@UResourceId@@@@XZ
+    const Array<ResourceId>& GetObjectFiles() const { return m_unknown48; }
+    // INLINE: 007cd8f0 ?GetWorldFile@Mission@Adept@@QBEABUResourceId@@XZ
+    const ResourceId& GetWorldFile() const { return m_unknown50; }
+
     static NodeClassData* s_class;                                     // 0x0127934c
 
 protected:

@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Minion.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00800130-0x00800c16 in the exe.
-// Not here: StartMove (0x008005d0), it differs in the order of two instructions, and Update (0x00800950), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: StartMove (0x008005d0), it differs in the order of two instructions.
 #include "State_Minion.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -116,6 +116,45 @@ double State_Minion::GetDesire()
     if (target && target->GetUnknown460() > 0.5f && target->GetLevel() <= 2)
         return 0.0f;
     return m_unknown2C;
+}
+
+// Picks new ways, chooses the pose and moves faster or slower with the distance.
+// FUNCTION: 00800950 ?Update@State_Minion@sr@@UAE_NXZ
+bool State_Minion::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        srAIEntity* entity = owner->GetSrEntity();
+        m_elapsedTime += owner->GetStepTime();
+        Angles direction;
+        if (m_elapsedTime > m_moveTime && !owner->GetMovement()->GetState())
+            StartMove();
+        else if (owner->GetMovement()->IsPathReady() && !owner->GetDirectionToPoint(direction))
+        {
+            if (!m_isNear && owner->GetMovement()->GetPathLength() > 12.0f)
+                StartMove();
+            if (owner->IsWayTooLong(entity->m_unknown1DC == 4))
+            {
+                if (entity->m_unknown1DC != 4)
+                    entity->PlayAction(2, 4, entity->m_stance, 1.0f, 1.0f);
+            }
+            else if (entity->m_unknown1DC != 1)
+                entity->PlayAction(3, 1, entity->m_stance, 1.0f, 1.0f);
+        }
+        float speed = GetSpeed(owner->GetTeam());
+        if (owner->GetMovement()->IsPathReady())
+        {
+            const gaia::AIMap::Cell& start = owner->GetMovement()->GetStart();
+            const Vec3& place = owner->GetTransform().position;
+            Vec3 offset = place - start.m_place;
+            if (offset.LengthSquared() > 64.0f)
+                speed = m_farSpeed;
+        }
+        owner->UpdateMovementAndTurn(speed, false);
+    }
+    return true;
 }
 
 // Starts the state and picks the first move.

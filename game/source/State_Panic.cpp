@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Panic.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x008209b0-0x0082194f in the exe.
-// Not here: Update (0x00821950), because of how the state of the movement (AIMovement::m_state) is read.
+// The functions are at 0x008209b0-0x00822092 in the exe.
 #include "State_Panic.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -19,6 +18,8 @@
 
 namespace sr
 {
+static inline bool IsInArea(gaia::AreaOfOperation* area, const Vec3& place) { return area->Contains(place, 0.0f); }
+static inline const Vec3& GetPosition(srAI* owner) { return owner->GetTransform().position; }
 Adept::ReceiverClassData* State_Panic::s_class;
 
 static const unsigned short s_versions[] = { 0, 1, 2, 3, 5, 0 };       // 0x00f5179c
@@ -364,6 +365,131 @@ void State_Panic::Enter()
     m_moveTime = owner->GetOwnTime();
     StartMove();
     State::Enter();
+}
+
+// Runs away, dodges what is in its way, and hides or cowers when it can go no further.
+// FUNCTION: 00821950 ?Update@State_Panic@sr@@UAE_NXZ
+bool State_Panic::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    AnglesOfMatrix angles;
+    angles.SetFromMatrix(owner->GetTransform());
+    Vec3 facing(angles.pitch, angles.yaw, 1.0f);
+    srAIEntity* entity = owner->GetSrEntity();
+    if (entity->m_stance > 2)
+        return true;
+    srThreat* target = (srThreat*)owner->GetEnemyTarget();
+    if (m_comesBack
+        && ((owner->GetStimulus()->WasHurtWithin(0.5f) && m_isHiding == true) || (m_isHiding && target && target->IsVisible())))
+        m_isDone = true;
+    if (owner->GetMovement()->GetState() == 0)
+    {
+        m_hasDodged = false;
+        if (owner->GetStimulus()->WasHurtWithin(1.5f))
+        {
+            gaia::Threat* attacker = owner->GetStimulus()->GetLastAttacker();
+            if (attacker)
+                m_targetId = attacker->GetObjectId();
+            StartMove();
+        }
+        else if (m_hasNoPath
+                 || (owner->GetCurrentArea() && !owner->GetCurrentArea()->Contains(GetPosition(owner), 0.0f)))
+            StartMove();
+        else if (target && target->GetObjectId() != m_targetId && target->GetTeam().IsEnemy(owner->GetTeam()) && target->IsVisible())
+        {
+            if (m_numHides > 2)
+                m_isDone = true;
+            m_targetId = target->GetObjectId();
+            StartMove();
+        }
+        else if (!m_targetId)
+            TurnAround();
+        else if (target && target->IsVisible())
+        {
+            if (m_numHides > 2)
+                m_isDone = true;
+            StartMove();
+        }
+        else
+            TurnAround();
+    }
+    else
+    {
+        m_moveTime = owner->GetOwnTime();
+        if (!m_hasDodged && target && target->GetTeam().IsEnemy(owner->GetTeam()) && target->GetUnknown440()
+            && owner->GetMovement()->IsPathReady() && entity->m_stance <= 2 && m_dodgeChance.Roll((float)owner->GetOwnTime(), 1.0f)
+            && !target->GetUnknown4D6() && owner->GetMovement()->IsPathReady())
+        {
+            Vec3 next = owner->GetMovement()->GetStart().m_place;
+            next.y = owner->GetEntity()->m_unknown14C + next.y;
+            Vec3 position = owner->GetTransform().position;
+            float distance = (next - position).Length();
+            if (distance >= m_dodgeRange.m_low && distance < m_dodgeRange.m_high && target->GetOffset().m_distanceSquared > 36.0f)
+            {
+                Vec3 place = target->GetPlace().position;
+                gaia::AIMap::Data* map = gaia::g_worldAI->GetMap()->GetData();
+                if (map->HasCover(&owner->GetMovement()->GetStart(), place, 0))
+                {
+                    if (m_canAct && owner->TryActAt(next, target, false))
+                        m_hasDodged = true;
+                    else if (gaia::g_worldAI->GetMap()->GetData()->CanWalkStraight(position, next, owner->GetEntity()->m_size, 0))
+                        m_hasDodged = owner->Dodge(next, 4);
+                }
+            }
+        }
+    }
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovementAndTurn(speed, false);
+    if (!((ToleranceVec3&)owner->GetMovement()->GetDirection()).IsNear(gaia::GetNoOffset(), GetTolerance()))
+        owner->TurnTo(owner->GetMovement()->GetDirection());
+    else if (!m_isHiding)
+        owner->TurnTo(facing);
+    double time = owner->GetOwnTime() - m_moveTime;
+    if (m_isHiding)
+    {
+        if (m_isCowering && m_actionChance.Roll((float)owner->GetOwnTime(), 1.0f))
+        {
+            {
+                double now = owner->GetOwnTime();
+                m_actionChance.SetResult((float)now, false);
+            }
+            if (owner->GetSrEntity()->m_stance == 1)
+                owner->GetSrEntity()->PlayAction(9, 0, 1, 1.0f, 1.0f);
+        }
+        if (time > m_hideDuration)
+        {
+            m_isDone = true;
+            return true;
+        }
+        if (!m_isCowering && time > 1.0)
+        {
+            owner->GetSrEntity()->PlayAction(6, 7, 1, 1.0f, 1.0f);
+            m_isCowering = true;
+            return true;
+        }
+        if (target)
+        {
+            const Matrix4x3& transform = owner->GetTransform();
+            const Matrix4x3& place = target->GetPlace();
+            if (m_follower.GetState() == 3)
+                m_follower.Start(owner, transform.position, place.position, target->GetPathFlags());
+            if (m_follower.GetState() == 2)
+            {
+                Vec3 direction;
+                m_follower.GetDirection(transform.position, direction);
+                owner->TurnTo(direction);
+            }
+        }
+    }
+    else if (!owner->GetMovement()->IsPathReady() && time > 2.0)
+    {
+        m_isDone = true;
+        owner->GetEmotion()->AddFlags(0x10);
+    }
+    return true;
 }
 }
 // INLINE: 00820a90 ??_9State_Panic@sr@@$BFM@AE

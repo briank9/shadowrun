@@ -112,6 +112,13 @@ public:
     virtual int __stdcall GetDescription(SurfaceDescription* description); // +0x30
 };
 
+// The memory of a level of a texture.
+struct LockedTexture
+{
+    int   m_rowSize;                                                   // +0x00
+    void* m_memory;                                                    // +0x04
+};
+
 // All kinds of textures.
 class Texture : public DriverObject
 {
@@ -120,6 +127,9 @@ public:
     virtual void Vf08(); virtual void Vf09(); virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C();
     virtual void Vf0D(); virtual void Vf0E(); virtual void Vf0F(); virtual void Vf10(); virtual void Vf11();
     virtual int __stdcall GetSurface(unsigned level, Surface** surface); // +0x48
+    virtual int __stdcall Lock(unsigned level, LockedTexture* lock, const Rect* part, unsigned long flags); // +0x4c
+    virtual int __stdcall Unlock(unsigned level);                      // +0x50
+    virtual int __stdcall MarkChanged(const Rect* part);               // +0x54
 };
 
 // A question to the graphics card.
@@ -169,7 +179,9 @@ public:
     virtual int __stdcall CreateIndexBuffer(unsigned size, unsigned long usage, int format, int pool, Buffer** buffer, void** shared); // +0x6c
     virtual int __stdcall CreateRenderTarget(unsigned width, unsigned height, int format, int numSamples, unsigned long quality, int isLockable, Surface** surface, void** shared); // +0x70
     virtual int __stdcall CreateDepthSurface(unsigned width, unsigned height, int format, int numSamples, unsigned long quality, int isDiscarded, Surface** surface, void** shared); // +0x74
-    virtual void Vf1E(); virtual void Vf1F(); virtual void Vf20(); virtual void Vf21();
+    virtual void Vf1E();
+    virtual int __stdcall CopyTexture(Texture* source, Texture* target); // +0x7c
+    virtual void Vf20(); virtual void Vf21();
     virtual int __stdcall CopySurface(Surface* source, const Rect* sourcePart, Surface* target, const Rect* targetPart, int filter); // +0x88
     virtual int __stdcall FillSurface(Surface* surface, const Rect* part, unsigned long color); // +0x8c
     virtual void Vf24();
@@ -204,7 +216,9 @@ public:
     virtual void Vf54(); virtual void Vf55();
     virtual int __stdcall CreateVertexLayout(const VertexElement* elements, VertexLayout** layout); // +0x158
     virtual int __stdcall SetVertexLayout(VertexLayout* layout);       // +0x15c
-    virtual void Vf58(); virtual void Vf59(); virtual void Vf5A();
+    virtual void Vf58();
+    virtual int __stdcall SetVertexKind(unsigned long kind);           // +0x164
+    virtual void Vf5A();
     virtual int __stdcall CreateVertexShader(const void* code, VertexShader** shader); // +0x16c
     virtual int __stdcall SetVertexShader(VertexShader* shader);       // +0x170
     virtual void Vf5D();

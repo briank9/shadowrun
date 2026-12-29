@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Tree.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0083d360-0x0083df49 in the exe.
-// Not here: Update (0x0083d570), because of how the state of the movement (AIMovement::m_state) is read.
 #include "State_Tree.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -90,6 +89,52 @@ State_Tree::State_Tree(ClassData* classData) : gaia::State(classData)
     m_chance.SetInterval(5.0f);
     m_chance.SetChance(1.0f);
     m_lookTime = 0.0f;
+}
+
+// Stands still: looks for a place for the tree near the character, looks there and plants it.
+// FUNCTION: 0083d570 ?Update@State_Tree@sr@@UAE_NXZ
+bool State_Tree::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (owner->GetMovement()->GetState() == 0)
+    {
+        srAIEntity* entity = owner->GetSrEntity();
+        Vec3 position(entity->m_transform.position);
+        position.y = position.y - entity->m_unknown14C;
+        if (m_place == gaia::GetNowhere())
+        {
+            gaia::AIMap::Cell cell;
+            int size = owner->GetSrEntity()->m_size;
+            gaia::g_worldAI->GetMap()->GetData()->PickRandomCellAround(position, size, 5.0f, &cell);
+            if (cell.IsValid())
+                m_place = cell.m_place;
+        }
+        if (m_place == gaia::GetNowhere())
+            owner->UseSlot(2);
+        else
+        {
+            if (owner->GetOwnTime() > m_lookTime + 2.0)
+            {
+                owner->LookAt(m_place, 2.0f);
+                m_lookTime = (float)owner->GetOwnTime();
+            }
+            if (owner->GetOwnTime() > m_lookTime + 1.0)
+                owner->UseSlot(2);
+        }
+        Bot_Heal* heal = (Bot_Heal*)owner->FindState(Bot_Heal::s_class);
+        if (heal)
+            heal->ForgetTimes();
+    }
+    else if (owner->GetMovement()->IsPathReady())
+    {
+        const Vec3& direction = owner->GetMovement()->m_direction;
+        owner->TurnTo(direction);
+    }
+    owner->UpdateMovement(1.0f);
+    return true;
 }
 
 // Rates how much a character wants to plant one: at the start of a round, unless a tree stands near, or when it is hurt.

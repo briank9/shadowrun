@@ -1,16 +1,18 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Damage.cpp - the name is ours, the exe does not give the original one away.
 // What a weapon, an effect or a phenomenon does to the objects that it hits. The functions are at 0x008eac50-0x008ef26f in the exe.
-// Not here: Explode (0x008ee680), which matches only with means that this code does not use; the empty 0x008eac70 and 0x008eace0; small
-// copies at 0x008eacc0-0x008ead60 whose types nobody knows; 0x008ead70 (a product of a vector); the functions of a line segment
-// (0x008eadd0, 0x008eaef0, 0x008eafd0); 0x008eb140 and 0x008eb160, which belong to srGameType. 0x008eab50 registers SimpleMesh.
+// Left out: Explode (0x008ee680), only the order of a few additions and the registers of two variables differ.
+// Not here either: the empty 0x008eac70 and 0x008eace0; small copies at 0x008ead20-0x008ead60 whose types nobody knows; 0x008ead70
+// (a product of two vectors, value by value); 0x008eb140 and 0x008eb160, which belong to srGameType. 0x008eab50 registers SimpleMesh.
 #include "Damage.h"
 #include "AdeptJointElement.h"
 #include "AnglesCode.h"
 #include "Application.h"
 #include "ErrorList.h"
+#include "FixedArray.h"
 #include "FloatRange.h"
 #include "HitData.h"
+#include "LineSegment.h"
 #include "PhysicsReadLock.h"
 #include "RayCaster.h"
 #include "SrAI.h"
@@ -844,3 +846,8 @@ bool Damage::Apply(Object* attacker, Havok::Collidable* target, int mode, float 
 // INLINE: 008eb3c0 ??4MaterialId@@QAEAAU0@ABU0@@Z
 // INLINE: 008ec3e0 ?Resize@?$Array@V?$ObjectHandle@VMaterialForce@sr@@@@@@QAEXH@Z
 // INLINE: 008ec490 ?Resize@?$Array@V?$ObjectHandle@VMaterialDamage@sr@@@@@@QAEXH@Z
+// The list of the objects near an explosion, for Explode.
+// INSTANTIATE: template class FixedArray<Havok::Collidable*, 50>;
+// INLINE: 008eacc0 ??0?$FixedArray@PAVCollidable@Havok@@$0DC@@@QAE@XZ
+// INLINE: 008eacf0 ??A?$FixedArray@PAVCollidable@Havok@@$0DC@@@QAEAAPAVCollidable@Havok@@H@Z
+// INLINE: 008ead00 ?SetSize@?$FixedArray@PAVCollidable@Havok@@$0DC@@@QAEXI@Z

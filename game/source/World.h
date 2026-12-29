@@ -14,6 +14,8 @@ class hkSimpleShapePhantom;
 class hkWorld;
 namespace sr { class MapCollision; }
 
+namespace sr { class StaticMesh; }
+
 namespace Havok
 {
 class BaseGroupRayCaster;
@@ -84,6 +86,7 @@ public:
 
 private:
     friend class sr::MapCollision;                                     // cl takes the member itself there, not GetHavokWorld
+    friend class sr::StaticMesh;
 
     MultiReadLock             m_lock;                                  // +0x130
     hkWorld*                  m_hkWorld;                               // +0x154

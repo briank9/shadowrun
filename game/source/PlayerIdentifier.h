@@ -18,6 +18,8 @@ public:
     }
     // These two take over the number, but not the text. The names are ours.
     PlayerIdentifier& CopyNumber(const PlayerIdentifier* other);       // 0x00412680
+    // The same as IsUnset, for the places where the exe calls it.
+    bool IsUnsetByCall() const;                                        // 0x00409420
     void SetNumber(const Netlib::Nonce* value)
     {
         m_value = value->m_value;

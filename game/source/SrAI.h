@@ -26,6 +26,8 @@ class srAI : public gaia::MoverAI
 {
     typedef std::vector<ResourceId, HeapAllocator<ResourceId> > ResourceIds;
 
+    friend class srEncounter;                                          // reads m_seesArtifact and m_artifactOwner
+    friend class srSquad;                                              // sets m_player in OnMemberCreated
     friend class State_Fire;                                           // GetDesire reads m_entity itself
     friend class State_Panic;                                          // Enter reads m_emotion itself
 
@@ -117,6 +119,7 @@ public:
     virtual void MoveTo(const Vec3& place);                            // 0x00770f20
     // Whether it is aware of the character; 0 stands for the one of the first living person.
     virtual bool HasNoticed(const Node* character);                    // 0x00777b90
+    virtual bool VfA4() { return false; }                              // slot 0xa4 (+0x290)
 
     // Looks up in which area of the map it stands.
     void UpdateMapArea();                                              // 0x00770d80
@@ -170,6 +173,7 @@ public:
     float GetHologramNearness() const { return m_unknown488; }
     void SetUnknown40C(int value);                                     // 0x007700a0
     void SetUnknown348(int value);                                     // 0x00770080
+    void SetPush(const Vec3& direction);                               // 0x00770030
 
     // One step along the path. Gives out the direction, when it is asked for; returns whether it could go on.
     bool SteerAlongPath(Angles* direction);                            // 0x00775e80
@@ -202,6 +206,10 @@ public:
     float GetWeight(ResourceId item);                                  // 0x00778540
     float GetWeight(const Weapon* weapon);                        // 0x007785b0
 
+    LoadOutPref* GetLoadOutPref() const { return m_loadOutPref; }
+    // Notes when it has changed the weapon.
+    void SetWeaponTime(double time) { m_weaponTime = time; }
+
     // The character of a player has an AI, too.
     const ObjectHandle<srPlayer>& GetPlayer() const { return m_player; }
     const ObjectHandle<gaia::AreaOfOperation>& GetMapArea() const { return m_mapArea; }
@@ -226,6 +234,10 @@ public:
     // The body is in SrBotPlayer.cpp, the only user: it needs the whole class srPlayer.
     inline void SetPlayer(const srPlayer& player);
     const ResourceId& GetLoadOutPrefId() const { return m_loadOutPrefId; }
+    // INLINE: 00843390 ?SeesArtifact@srAI@sr@@QBE_NXZ
+    bool SeesArtifact() const { return m_seesArtifact; }
+    // INLINE: 00843b90 ?GetArtifactOwner@srAI@sr@@QBEPAVAI@gaia@@XZ
+    gaia::AI* GetArtifactOwner() const { return m_artifactOwner.LookUp(); }
 
     static Adept::ReceiverClassData* s_class;                          // 0x019541bc
     static ResourceIds* s_loadOutsInUse;                               // 0x019541b8

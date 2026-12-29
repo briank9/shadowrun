@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Look.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00804b70-0x00805c17 in the exe.
-// Not here: StartPause (0x00805170) and Update (0x00805560), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x00805560), which has not been tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_Look.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -18,6 +18,8 @@ namespace sr
 Adept::ReceiverClassData* State_Look::s_class;
 
 static const unsigned short s_versions[] = { 0, 3, 2706 };             // 0x00f4f02c
+
+static inline const Matrix4x3& GetPlace(srAI* owner) { return owner->GetTransform(); }
 
 // FUNCTION: 00804b70 ?UnregisterClass@State_Look@sr@@SAXXZ
 void State_Look::UnregisterClass()
@@ -130,6 +132,41 @@ double State_Look::GetDesire()
     if (aim && aim->GetDesire() != 0.0f)
         return 0.0f;
     return m_unknown2C;
+}
+
+// Begins to look somewhere else, for a random time. A healthy character that sees no enemy sometimes plays an animation meanwhile.
+// FUNCTION: 00805170 ?StartPause@State_Look@sr@@AAEXXZ
+void State_Look::StartPause()
+{
+    m_time = 0.0f;
+    m_unknown4C = 0.0f;
+    m_unknown77 = false;
+    srAI* owner = (srAI*)m_owner.LookUp();
+    m_follower.Cancel();
+    FloatRange durations = m_durations;
+    m_duration = durations.GetRandom();
+    m_direction = gaia::GetNoOffset();
+    m_unknown5C = gaia::GetNoOffset();
+    m_place = gaia::GetNowhere();
+    srAIEntity* entity = owner->GetSrEntity();
+    double time = owner->GetOwnTime();
+    if (time > m_startTime + 5.0)
+    {
+        float share = (entity->m_health - entity->m_minHealth) / (entity->m_maxHealth - entity->m_minHealth);
+        if ((share > 0.9f || entity->m_unknown17F) && entity->m_stance < 2 && !owner->GetVisibleEnemyTarget()
+            && owner->GetMovement()->GetState() == 0 && RandomFraction() < m_actionChance)
+        {
+            if (gaia::g_worldAI->GetMap()->GetData()->IsWayFree(GetPlace(owner).position, owner->GetEntity()->m_size,
+                                                                owner->GetEntity()->m_unknown15C.y, 1.0f))
+            {
+                m_isActing = true;
+                m_duration = m_duration + 3.0;
+                entity->PlayAction(9, 0, 1, 1.0f, 1.0f);
+                return;
+            }
+        }
+    }
+    m_isActing = false;
 }
 
 // FUNCTION: 00805490 ?Create@State_Look@sr@@SAPAXW4HandlePool@@@Z

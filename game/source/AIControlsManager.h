@@ -28,14 +28,16 @@ public:
     static NodeClassData* s_class;                                     // 0x01959de0
 
 private:
+    friend class Biped;
+
     static void* Create(HandlePool pool);
 
     PixelStorm::Curve* m_curve0C;                                      // +0x0c
     PixelStorm::Curve* m_turnAccelCurve;                               // +0x10
     PixelStorm::Curve* m_curve14;                                      // +0x14
-    float              m_unknown18;                                    // +0x18
-    float              m_unknown1C;                                    // +0x1c
-    float              m_unknown20;                                    // +0x20
-    float              m_unknown24;                                    // +0x24
+    float              m_fullTimeSide;                                 // +0x18  after this time the turn has its full factor
+    float              m_fullFactorSide;                               // +0x1c
+    float              m_fullTimeUp;                                   // +0x20
+    float              m_fullFactorUp;                                 // +0x24
 };
 }

@@ -72,7 +72,7 @@ private:
     void DrawEffectShaders(int bucket);
     void UpdateGlowOffsets(float unused);
     void AddTonemapValues(const Elemental::TonemapSettings& settings, Elemental::ParameterScope& scope,
-                          const Elemental::RenderTargetManager::Screen* target);
+                          const Elemental::RenderTarget* target);
     void DrawScreenPass(ScreenPass* pass);                            // 0x007cc240
     void DrawFourTapBlur();                                           // 0x007cc6a0
     void DrawSevenTapBlur();                                          // 0x007cc730

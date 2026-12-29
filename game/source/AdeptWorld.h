@@ -74,6 +74,8 @@ public:
     // INLINE: 00529c80 ?GetSecondCell@World@Adept@@QBEABV?$ObjectHandle@VCell@Adept@@@@XZ
     const ObjectHandle<Cell>& GetSecondCell() const { return m_secondCell; }
     const NodeReference<ComponentModel>& GetModel() const { return m_model; }
+    // INLINE: 0074be80 ?StartAI@World@Adept@@QAEXXZ
+    void StartAI() { m_isAIRunning = true; }
     void SetWorldAI(const ObjectHandle<AIInterface>& object) { m_worldAI = object; }
     // INLINE: 004f13b0 ?GetMainCell@World@Adept@@QBEABV?$ObjectHandle@VCell@Adept@@@@XZ
     const ObjectHandle<Cell>& GetMainCell() const { return m_mainCell; }

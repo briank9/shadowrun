@@ -467,7 +467,7 @@ void World::SaveState(IO::Stream* stream, ErrorList* errors)
     while (Player* player = i.Get())
     {
         ++i;
-        player->SaveGame((int)stream, (int)errors);
+        player->SaveGame(stream, errors);
     }
 }
 
@@ -509,7 +509,7 @@ void World::LoadState(IO::Stream* stream, ErrorList* errors)
     ObjectList<Player>& players = g_entityManager->GetPlayers();
     IO::ReadValue(stream, count);
     for (int j = 0; j < count; ++j)
-        players.GetAt(j)->LoadGame((int)stream, (int)errors);
+        players.GetAt(j)->LoadGame(stream, errors);
     CountedLockGuard guard(&m_aiObjects.m_lock);
     TidyObjectList<AIInterface>::Iterator i(m_aiObjects.m_objects);
     while (AIInterface* object = i.Get())

@@ -17,7 +17,8 @@ public:
     class Walk
     {
     public:
-        Walk() {}
+        Walk() : m_current(), m_end() { m_list = 0; }
+        ~Walk() {}
         Walk(WalkableList* list)
         {
             m_list = list;
@@ -27,16 +28,26 @@ public:
         Walk& operator=(const Walk& other)
         {
             m_list = other.m_list;
-            if (m_list)
+            WalkableList* list = m_list;
+            if (list)
             {
                 m_current = other.m_current;
-                m_end = m_list->end();
+                m_end = list->end();
             }
             return *this;
         }
-        bool IsAtEnd() const { return m_current == m_end; }
+        Walk& operator++()
+        {
+            ++m_current;
+            return *this;
+        }
         void Next() { ++m_current; }
         T& Get() const { return *m_current; }
+        T* operator->() const { return &*m_current; }
+        T& operator*() const { return *m_current; }
+        iterator GetPlace() const { return m_current; }
+        iterator GetEnd() const { return m_end; }
+        bool IsAtEnd() const { return m_current == m_end; }
 
     private:
         WalkableList* m_list;                                          // +0x00

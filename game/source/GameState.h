@@ -38,6 +38,11 @@ struct PartyMode
     PartyMode() : m_value(kUnset) {}
     // INLINE: 0069f1f0 ??0PartyMode@PCNetwork@@QAE@W4Value@01@@Z
     PartyMode(Value value) : m_value(value) {}
+    // The addresses of these two may be exchanged with those of the same functions of another type.
+    // INLINE: 0074bae0 ??8PartyMode@PCNetwork@@QBE_NABU01@@Z
+    bool operator==(const PartyMode& other) const { return m_value == other.m_value; }
+    // INLINE: 0074bb00 ??9PartyMode@PCNetwork@@QBE_NABU01@@Z
+    bool operator!=(const PartyMode& other) const { return m_value != other.m_value; }
     // INLINE: 0069f200 ?GetText@PartyMode@PCNetwork@@QBEPBDXZ
     const char* GetText() const { return s_texts[m_value]; }
 
@@ -379,8 +384,19 @@ public:
     Adept::GameId GetGameId() const;                                   // 0x00753e40  a copy of m_matchId
     void Reset();                                                      // 0x0069faa0
     void NoteHosting();                                                // 0x0069f1c0  does nothing; the name is a guess
+    // INLINE: 0074b9f0 ?GetPartyMode@GameState@PCNetwork@@QBEABUPartyMode@2@XZ
+    const PartyMode& GetPartyMode() const { return m_partyMode; }
+    // INLINE: 007cd900 ?GetReferenceFile@GameState@PCNetwork@@QBEABVSharedString@@XZ
+    const SharedString& GetReferenceFile() const { return m_referenceFile; }
+    // INLINE: 0074ba00 ?GetNextMap@GameState@PCNetwork@@QBE?AV?$bintOf@_K_K$0CA@@Netlib@@XZ
+    MapNumber GetNextMap() const { return m_nextMap; }
+    // INLINE: 0074ba20 ?IsHostMoving@GameState@PCNetwork@@QBE_NXZ
+    bool IsHostMoving() const { return m_isHostMoving; }
     void OnTransaction(const GameStateTransaction& transaction);       // 0x0069fb80
     void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x006a0200
+
+    // INLINE: 0074a160 ?GetBotRace@GameState@PCNetwork@@QBEEH@Z
+    unsigned char GetBotRace(int i) const { return m_botRaces[i]; }
 
     ServerState            m_serverState;                              // +0x000
     PartyMode              m_partyMode;                                // +0x004

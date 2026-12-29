@@ -35,17 +35,18 @@ public:
     // Adds one to the match; without a number it gets a new one.
     static botPlayer* Create(const Adept::PlayerIdentifier& id, const wchar_t* name, const ResourceId& model, TeamId team);   // 0x008fbd40
 
+    void SetUnknown8FB3E0(ResourceId id);                              // 0x008fb3e0
+    void SetAI(Adept::AIInterface* ai) { m_ai = ai; }
+
     static ClassData* s_class;                                         // 0x0195a12c
 
-private:
+public:
     // The resources: the model for the next character, its load-out preference and the model of the last character.
     PCNetwork::PlayerStartData m_startData;                            // +0x548
-
-public:
     bool m_isExtra;                                                    // +0x560  he only fills a place that a person may take
+    bool m_hasCharacter;                                               // +0x561  srSquad gave him one
 
 private:
-    bool m_unknown561;                                                 // +0x561
     bool m_hasNewCharacter;                                            // +0x562  since the last update
     bool m_needsEquipment;                                             // +0x563  the update before saw a new character
 };

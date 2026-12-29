@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Pursuit.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00841ba0-0x0084221f in the exe.
-// Not here: StartMove (0x00841f60), it differs in the place of one instruction, and Update (0x00842080), because of
-// how the state of the movement (AIMovement::m_state) is read.
+// Left out: StartMove (0x00841f60), it differs in the place of one instruction.
 #include "State_Pursuit.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -79,6 +78,27 @@ double State_Pursuit::GetDesire()
             return m_unknown2C;
     }
     return 0.0f;
+}
+
+// Looks for a new way when the target has moved farther from the end of the present one than it is away, and sets the speed.
+// FUNCTION: 00842080 ?Update@State_Pursuit@sr@@UAE_NXZ
+bool State_Pursuit::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (owner->GetMovement()->GetState())
+        {
+            Angles direction(owner->GetTarget(true)->LookUpOffset().m_unknown6C);
+            const Matrix4x3& place = owner->GetTarget(true)->LookUpPlace();
+            if ((place.position - owner->GetMovement()->m_end.m_place).Length() > direction.roll)
+                StartMove();
+        }
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovementAndTurn(speed, false);
+    }
+    return true;
 }
 
 // Runs the function of the base class and then a second function for the same object.

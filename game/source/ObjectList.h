@@ -51,6 +51,20 @@ class ObjectList : public ObjectListBase
 {
 public:
     ObjectList() {}
+    ObjectList(const T* object)
+    {
+        if (object)
+            *this += object;
+    }
+    ObjectList(ObjectList* other)
+    {
+        int count = other->GetCount();
+        for (int i = 0; i < count; i++)
+        {
+            T* item = other->GetAt(i);
+            m_handles.push_back(item ? item->GetHandle() : 0);
+        }
+    }
     ~ObjectList() {}
 
     ObjectList& operator+=(const T* object)

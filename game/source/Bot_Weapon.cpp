@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Weapon.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x00814320-0x00814cbf in the exe.
-// Not here: OnNoPath (0x00814f90) and Update (0x00814d10), because of how the state of the movement (AIMovement::m_state) is read.
+// The functions are at 0x00814320-0x0081502f in the exe.
 #include "Bot_Weapon.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -193,6 +192,68 @@ void Bot_Weapon::StartMove()
         float value = owner->GetWeight(entity->m_weaponIds[0]);
         if (value < owner->GetWeight(weapon))
             m_isWanted = true;
+    }
+}
+
+// Walks there, frees its hands and picks the weapon up.
+// FUNCTION: 00814d10 ?Update@Bot_Weapon@sr@@UAE_NXZ
+bool Bot_Weapon::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    srAIEntity* entity = owner->GetSrEntity();
+    Weapon* weapon = m_weapon.LookUp();
+    Weapon* next = m_nextWeapon.LookUp();
+    if (next != weapon)
+    {
+        m_weapon = next;
+        m_nextWeapon = 0;
+        weapon = next;
+        StartMove();
+    }
+    else if (!owner->GetMovement()->GetState())
+        StartMove();
+    if (weapon)
+    {
+        const Vec3& place = Vec3(weapon->Vf49(0).position);
+        Vec3 position = owner->GetTransform().position;
+        position.y -= owner->GetEntity()->m_unknown14C;
+        if ((place - position).Length() < 2.0f)
+        {
+            if (!m_isWanted)
+            {
+                entity->m_unknown29E = true;
+                m_isWanted = true;
+            }
+            else if (entity->m_isTechBusy)
+                owner->SetUnknown348(4);
+            else if (entity->m_unknown1E7)
+            {
+                entity->m_weaponToTake = weapon;
+                m_isTaken = true;
+            }
+        }
+    }
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    return true;
+}
+
+// Gives the weapon up and remembers that it cannot be reached.
+// FUNCTION: 00814f90 ?OnNoPath@Bot_Weapon@sr@@UAEXPBVReceiverMessage@Adept@@@Z
+void Bot_Weapon::OnNoPath(const Adept::ReceiverMessage* message)
+{
+    srAI* owner = (srAI*)m_owner.LookUp();
+    if (owner->GetMovement()->GetPath()->GetError())
+    {
+        m_failTime = (float)owner->GetOwnTime();
+        Weapon* weapon = m_weapon.Get();
+        if (weapon)
+        {
+            owner->GetSrEntity()->NoteUnreachable(weapon);
+            m_weapon = 0;
+            m_nextWeapon = 0;
+        }
     }
 }
 }

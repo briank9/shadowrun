@@ -465,6 +465,16 @@ public:
         transaction->m_user = user;
         return transaction;
     }
+    // Creates the change that tells how good a player is.
+    // INLINE: 0074d410 ?CreateSkill@UserTransaction@Netlib@@SAPAV12@ABVUserIdentifier@2@ABV?$bintOf@KK$05@2@@Z
+    static UserTransaction* CreateSkill(const UserIdentifier& user, const UserSkill& skill)
+    {
+        UserTransaction* transaction = new UserTransaction;
+        transaction->m_kind.m_value = UserTransactionKind::kSkill;
+        transaction->m_user = user;
+        transaction->m_skill = skill;
+        return transaction;
+    }
     // Creates the change that tells whom a player does not want to hear.
     // INLINE: 004d4df0 ?CreateMutes@UserTransaction@Netlib@@SAPAV12@ABVUserIdentifier@2@K@Z
     static UserTransaction* CreateMutes(const UserIdentifier& user, unsigned long mutes)

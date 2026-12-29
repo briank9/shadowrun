@@ -12,6 +12,7 @@
 #include "TeamId.h"
 
 namespace Elemental { class Camera; }
+struct Matrix4x3;
 
 namespace Adept
 {
@@ -30,8 +31,8 @@ public:
     // The names come from what the classes of the game do, sr::humanPlayer and sr::botPlayer. Here nearly all of them do nothing,
     // and the types of their arguments are only filled in where the files here use them.
     virtual bool HasCharacter();
-    virtual void SaveGame(int unknown1, int unknown2);
-    virtual void LoadGame(int unknown1, int unknown2);
+    virtual void SaveGame(IO::Stream* stream, ErrorList* errors);
+    virtual void LoadGame(IO::Stream* stream, ErrorList* errors);
     virtual void PutAwaySpells();
     virtual void SendSpells();
     virtual bool Vf13();
@@ -51,13 +52,13 @@ public:
     virtual void SetCharacter(Entity* character);
     virtual void SetTeam(const TeamId& team);
     virtual void RequestTeam(const TeamId& team);
-    virtual void ShakeCamera(int unknown1, int unknown2);
-    virtual void RotateView(int unknown);
-    virtual void Rumble(int unknown1, int unknown2, int unknown3, int unknown4);
-    virtual void Vf27(int unknown1, int unknown2, int unknown3, int unknown4);
-    virtual void Vf28(int unknown1, int unknown2, int unknown3, int unknown4);
-    virtual void Vf29(int unknown1, int unknown2, int unknown3, int unknown4);
-    virtual void Vf2A(int unknown1, int unknown2, int unknown3, int unknown4);
+    virtual void ShakeCamera(float dx, float dy);
+    virtual void RotateView(const Matrix4x3& delta);
+    virtual void Rumble(float a, float b, float c, float d);
+    virtual void Vf27(int axis, float a, float b, float c);
+    virtual void Vf28(int axis, float a, float b, float c);
+    virtual void Vf29(int axis, float a, float b, float c);
+    virtual void Vf2A(int axis, float a, float b, float c);
 
     // Whether one of the two has switched off the voice of the other.
     bool IsEitherMuted(const Player* other);

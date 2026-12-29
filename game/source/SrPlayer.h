@@ -23,6 +23,8 @@ class HUDElement;
 class CameraManager;
 class HUDNavPoint;
 class HUDWindow;
+class PlayerAchievements;
+class srPlatoon;
 struct SeenCharacter;
 
 // Why a player gets or loses money. The names come from the texts of the log.
@@ -185,6 +187,10 @@ public:
     const int& GetKills() const { return m_kills; }
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
     const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
+    // INLINE: 00844f60 ?GetLinkedPlatoon@srPlayer@sr@@QAEAAV?$ObjectHandle@VsrPlatoon@sr@@@@XZ
+    ObjectHandle<srPlatoon>& GetLinkedPlatoon() { return (ObjectHandle<srPlatoon>&)m_unknown240; }
+    // INLINE: 008454a0 ?SetLinkedPlatoon@srPlayer@sr@@QAEXPAVsrPlatoon@2@@Z
+    void SetLinkedPlatoon(srPlatoon* platoon) { ((ObjectHandle<srPlatoon>&)m_unknown240) = platoon; }
     void SetMoney(int amount);                                         // 0x00756800
     int GetMoney();                                                    // 0x007567c0  the same as m_money.Get()
     void LoseEquipment();                                              // 0x0077ed10  the tech, magic and weapons
@@ -381,23 +387,79 @@ public:
 class humanPlayer : public srPlayer
 {
 public:
-    virtual void SwitchToOutsideView();                                // 0x007c46a0
-    virtual void SwitchToSecondOutsideView();                          // 0x007c47a0
-    virtual bool IsBuyScreenOpen(int* page);                           // 0x007c56c0
+    static void RegisterClass();
+    static void UnregisterClass();
+
+    humanPlayer(ClassData* classData);
+    virtual ~humanPlayer();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual bool HasCharacter();
+    virtual void SaveGame(IO::Stream* stream, ErrorList* errors);
+    virtual void LoadGame(IO::Stream* stream, ErrorList* errors);
+    virtual int  Vf15();
+    virtual int  Vf16();
+    virtual void Vf1D();
+    virtual void Vf1E();
+    virtual void Vf1F();
+    virtual bool IsHuman();
+    virtual void SetTeam(const TeamId& team);
+    virtual void ShakeCamera(float dx, float dy);
+    virtual void RotateView(const Matrix4x3& delta);
+    virtual void Rumble(float a, float b, float c, float d);
+    virtual void Vf27(int axis, float a, float b, float c);
+    virtual void Vf28(int axis, float a, float b, float c);
+    virtual void Vf29(int axis, float a, float b, float c);
+    virtual void Vf2A(int axis, float a, float b, float c);
+    virtual void BindCharacter(Biped* character, bool isNew);
+    virtual void Vf2C(Biped* character);
+    virtual void OnCharacterLost();
+    virtual void Recover(Adept::PlayerIdentifier id, int number, const wchar_t* name, const ResourceId& look, TeamId team, bool isSpectator,
+                         Netlib::DyconetConnectionIdentifier* connection, const char* magic, const char* tech);
+    virtual void Vf32();
+    virtual void SetAbandoned();
+    virtual void Vf34(int unknown);
+    virtual bool Vf35(int unknown);
+    virtual void Vf39();
+    virtual void Vf3A();
+    virtual bool Vf3B();
+    virtual void Vf3D();
+    virtual void Update();
+    virtual void UpdateCharacterControl();
+    virtual void CallOut_54();
+    virtual void CallOut_4A();
+    virtual void CallOut_4F();
+    virtual void Vf4C();
+    virtual void OnEssenceMissing(int cost);
+    virtual void SwitchToOutsideView(float distance);
+    virtual void SwitchToSecondOutsideView();
+    virtual bool IsBuyScreenOpen(int* page);
 
     // Whether somebody of the match or of the second session, probably the party, plays on the other team.
-    bool HasOpponentInGame();                                          // 0x007c40a0
-    bool HasOpponentInParty();                                         // 0x007c41a0
+    bool HasOpponentInGame();
+    bool HasOpponentInParty();
+    // The team of the player in the network session, or 2 for none.
+    int  GetNetworkTeam();
+    // Creates the record of achievements for a local player, when that is allowed.
+    void CreateAchievements();
+    // Writes a report about the achievements of the player.
+    void PrintAchievementsReport(SharedWString& report);
     // Asks LIVE for a picture that the achievements give.
-    void RequestPicture(int unknown);                                  // 0x007c6060
+    void RequestPicture(int unknown);
 
     // Whether the option at +0xb4 of his profile is on.
-    bool HasSwappedSticks();                                         // 0x007c3200
+    bool HasSwappedSticks();
     // A stick or the mouse for the HUD, for example for the selection wheel; they return whether the HUD has used it.
-    bool MoveInHud(float x, float y, bool isMouse);                    // 0x007c52e0
-    bool LookInHud(float x, float y, bool isMouse);                    // 0x007c5390
-    void ShowHud();                                                    // 0x007c5740
-    bool IsMenuOpen();                                                 // 0x007c2d00
+    bool NumberKeyToHud(int key);
+    bool ButtonToHud(int button, float x, float y, bool isPressed);
+    bool MoveInHud(float x, float y, bool isMouse);
+    bool LookInHud(float x, float y, bool isMouse);
+    void ShowHud();
+    void HideHud();
+    void ReleaseHud();
+    void SetHudVisible(bool visible);
+    void RemoveScreenElement(HUDElement* element);
+    bool IsMenuOpen();
     // Lets the player open the selection wheel again.
     // INLINE: 00823ba0 ?AllowWheel@humanPlayer@sr@@QAEXXZ
     void AllowWheel() { m_isWheelAllowed = true; }
@@ -409,15 +471,17 @@ public:
     // Puts what is chosen in the wheel into a quick slot, or empties the slot when it is there already.
     void AssignWheelToQuickSlot(int slot);                             // 0x007c4fb0
     // Returns whether the selection wheel is open; the results say what is chosen in it.
-    bool GetWheelSelection(bool* isMagic, bool* isOther, bool* isNothing);   // 0x007c4cf0
+    bool GetWheelSelection(bool* isMagic, bool* isOther, bool* isNothing);
+    bool IsWheelOpen() const { return m_isWheelOpen; }
+    void UseWheelSelection();
     // The magic that the player has just used with the selection wheel, for a third of a second; 20 stands for none.
     // INLINE: 0089c2a0 ?GetWheelMagic@humanPlayer@sr@@QBEHXZ
     int GetWheelMagic() const { return m_wheelMagic; }
     // 0 when there is none.
-    HUDBuy* GetBuyScreen();                                            // 0x007c55b0
+    HUDBuy* GetBuyScreen();
 
     // The markers in the world. 0 when there is no such panel.
-    HUDNavPoint* GetNavPoints();                                       // 0x007c5550
+    HUDNavPoint* GetNavPoints();
     // The number that the HUD has given to a marker of a script.
     // INLINE: 00826a60 ?GetNavPointNumber@humanPlayer@sr@@QBEHH@Z
     int GetNavPointNumber(int index) const { return m_navPointNumbers[index]; }
@@ -425,27 +489,66 @@ public:
     void SetNavPointNumber(int index, int number) { m_navPointNumbers[index] = number; }
     // The numbers of the markers that the game type has made for him, see AddMarkers of the modes.
     int GetGameMarker(int index) const { return m_gameMarkers[index]; }
+    void SetMarkerNumber(int index, int number);
     const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
     // Panels that only the HUD of this player shows.
     ObjectList<HUDElement>& GetPanels() { return m_panels; }
 
-    void SetPose(const Vec3& position, const Angles& angles, int unknown); // 0x007c3f10
-    void SetUpScreen();                                                // 0x007c80c0  the name is ours
+    // INLINE: 007cd8c0 ?IsLoaded@humanPlayer@sr@@QBE_NXZ
+    bool IsLoaded() const { return m_isLoaded; }
+    void SetUnknown558(float value, int unknown);
+    bool IsSecondOutsideView();
+    void SwitchToFirstPersonIn(float speed);
+    int  HasControlsFlag1B8();
+    void UpdateRumble();
+    void SetUpSplitScreen(int unknown);
+    void UpdateCameraShake(int unknown);
+    void LoadCameraManager();
+    void LoadControlsManager();
+    void SetPose(const Vec3& position, const Angles& angles, int unknown);
+    void SetUpScreen();
+    void StartSpectating();
 
-    static ClassData* s_class;                                         // 0x01957a30
+    static NodeClassData* s_class;                                     // 0x01957a30
 
 private:
-    int                     m_unknown548[2];                           // +0x548
+    friend class ControlsManager;
+
+    bool                    m_isLoaded;                                // +0x548  the name is a guess
+    PlayerAchievements*     m_achievements;                            // +0x54c
     ObjectHandle<Biped>     m_unknown550;                              // +0x550  another character near him, perhaps
-    char                    m_unknown554[0x10];                        // +0x554
+    bool                    m_unknown554;                              // +0x554
+    bool                    m_unknown555;                              // +0x555
+    bool                    m_unknown556;                              // +0x556
+    float                   m_unknown558;                              // +0x558
+    int                     m_unknown55C;                              // +0x55c
+    float                   m_unknown560;                              // +0x560
     int                     m_gameMarkers[20];                         // +0x564  what the game type has marked
     int                     m_navPointNumbers[50];                     // +0x5b4  how many there are is a guess
-    char                    m_unknown67C;                              // +0x67c
+    bool                    m_isWheelOpen;                             // +0x67c
     bool                    m_isWheelAllowed;                          // +0x67d
-    char                    m_unknown67E[0xe];                         // +0x67e
+    double                  m_unknown680;                              // +0x680
+    float                   m_wheelTimer;                              // +0x688
     int                     m_wheelMagic;                              // +0x68c
     ObjectHandle<HUDWindow> m_window;                                  // +0x690
     ObjectList<HUDElement>  m_panels;                                  // +0x694
+    bool                    m_hasCameraShake;                          // +0x6a4
+    float                   m_shakeX;                                  // +0x6a8
+    float                   m_shakeY;                                  // +0x6ac
+    bool                    m_hasViewShake0;                           // +0x6b0
+    bool                    m_hasViewShake1;                           // +0x6b1
+    Matrix4x3               m_viewMatrix;                              // +0x6c0
+    float                   m_shake0A[6];                              // +0x6f0
+    float                   m_shake0B[6];                              // +0x708
+    float                   m_shake0C[6];                              // +0x720
+    float                   m_shake1A[6];                              // +0x738
+    float                   m_shake1B[6];                              // +0x750
+    float                   m_shake1C[6];                              // +0x768
+    bool                    m_hasAddedInput;                           // +0x780  the values below count as input as well, for one frame
+    float                   m_addedMoveX;                              // +0x784
+    float                   m_addedMoveY;                              // +0x788
+    float                   m_addedLookX;                              // +0x78c
+    float                   m_addedLookY;                              // +0x790
 };
 }

@@ -156,6 +156,12 @@ public:
     // INLINE: 006f7ca0 ?GetState@Application@Adept@@QBEPAUApplicationState@2@XZ
     ApplicationState* GetState() const { return m_state; }
     int GetUnknown20() const { return m_unknown20; }
+    // The game stands still as long as this is not 0.
+    int GetNumPauses() const { return m_numPauses; }
+    int GetUnknown60() const { return m_unknown60; }
+    // Whether the objects of the game stand still; see RequestPause.
+    // INLINE: 0074be60 ?IsPaused@Application@Adept@@QBE_NXZ
+    bool IsPaused() const { return m_numPauses > 0; }
     // INLINE: 0073b830 ?IsStateChanging@Application@Adept@@QBE_NXZ
     bool IsStateChanging() const { return m_requestedState != m_state; }
 

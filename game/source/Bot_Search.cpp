@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Search.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0080a510-0x0080afff in the exe.
-// Not here: Update (0x0080b000), because of how the state of the movement (AIMovement::m_state) is read.
+// Left out: Update (0x0080b000). It matches only when the state of the search (gaia::Search::m_state) is volatile.
 #include "Bot_Search.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -189,6 +189,7 @@ void Bot_Search::Enter()
     State::Enter();
     StartSearch();
 }
+
 }
 // INLINE: 0080a5e0 ??_9Bot_Search@sr@@$BFM@AE
 // INLINE: 0080a5f0 ??_9Bot_Search@sr@@$BGA@AE

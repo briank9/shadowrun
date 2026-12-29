@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_MoveToUncover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x0080e180-0x0080e9ef in the exe.
-// Not here: Update (0x0080e9f0), because of how the state of the movement (AIMovement::m_state) is read, and StartSearch
+// Left out: Update (0x0080e9f0), not tried since the state of the movement (AIMovement::m_state) is volatile, and StartSearch
 // (0x0080e630), whose best version has 97.8%.
 #include "Bot_MoveToUncover.h"
 #include "ErrorList.h"

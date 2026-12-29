@@ -19,6 +19,5 @@ class humanPlayerCalls : public humanPlayer
 {
 public:
     void AddScreenElement(HUDElement* element);                        // 0x007c9540
-    void RemoveScreenElement(HUDElement* element);                     // 0x007c5910
 };
 }

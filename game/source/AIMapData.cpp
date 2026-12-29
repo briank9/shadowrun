@@ -271,12 +271,12 @@ void AIMap_Data::UpdateCellSizes()
 }
 
 // Asks the grid cell with the given number a question; cells of kind 1, 3 and 4 are in the second list, all others in the first.
-// FUNCTION: 00595390 ?HasCover@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@ABUVec3@@H@Z
-bool AIMap_Data::HasCover(const AIMap::Cell* cell, const Vec3& from, int unknown)
+// FUNCTION: 00595390 ?HasCover@AIMap_Data@gaia@@QAE_NPBUCell@AIMap@2@ABUVec3@@PAH@Z
+bool AIMap_Data::HasCover(const AIMap::Cell* cell, const Vec3& from, int* isLow)
 {
     int room = cell->m_index;
     int size = cell->m_grid;
-    return GetGrid(room, size)->HasCover(cell, from, unknown);
+    return GetGrid(room, size)->HasCover(cell, from, isLow);
 }
 
 // Asks the grid cell with the given number a question; cells of kind 1, 3 and 4 are in the second list, all others in the first.
@@ -534,7 +534,7 @@ AIMap_Data::AIMap_Data(ClassData* classData) : Node(classData)
     m_unknown16 = false;
     m_numCoverRatings = 0;
     m_numAreas = 0;
-    m_name = L"";
+    m_error = L"";
     memset(m_hasGrid, 0, sizeof(m_hasGrid));
     m_testPhantom = 0;
 }

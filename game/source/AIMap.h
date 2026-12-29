@@ -36,6 +36,8 @@ public:
         Cell& operator=(const Cell& other);                            // 0x005e6eb0
         bool Equals(const Cell& other) const;                          // 0x005e6d50
         bool operator!=(const Cell& other) const;                      // 0x005e6d90
+        // Without the size: all four numbers have to be smaller. Nobody calls it.
+        bool IsSmaller(const Cell& other) const;                       // 0x005e6dd0
         // With room -1 it becomes g_noCell at the place.
         void Set(const Vec3& place, int grid, int room, int area, int block, int cell);   // 0x005e7570
         bool IsValid() const { return m_index != -1; }
@@ -58,12 +60,6 @@ public:
     class PositionInfo
     {
     public:
-        // What it says beyond the circle. Nothing here makes one.
-        struct __declspec(align(16)) Shape
-        {
-            float m_unknown00[11];                                     // +0x00
-        };
-
         PositionInfo(const Vec3& place, float radius, int kind) : m_team(0xff)
         {
             m_place = place;
@@ -94,13 +90,13 @@ public:
         unsigned short GetObject() const { return m_object; }
         const Vec3& GetPlace() const { return m_place; }
         // That of the shape, when there is one.
-        Vec3 GetShapePlace() const { return m_shape ? *(const Vec3*)m_shape : m_place; }
+        Vec3 GetShapePlace() const { return m_shape ? m_shape->center : m_place; }
         const TeamId& GetTeam() const { return m_team; }
         int GetKind() const { return m_kind; }
         bool Overlaps(const PositionInfo& other) const;                // 0x005e7230
 
     private:
-        Shape* m_shape;                                                // +0x04
+        OrientedBox* m_shape;                                          // +0x04  0: only the ball
         Vec3   m_place;                                                // +0x08
         float  m_radius;                                               // +0x14
         int    m_kind;                                                 // +0x18

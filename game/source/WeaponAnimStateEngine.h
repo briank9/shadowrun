@@ -73,6 +73,9 @@ public:
     void SetFlag4Strength(float strength);                             // 0x008c14c0
     void BindAimValues(Biped* biped);                                  // 0x008c1740
     Anim::AnimHolderState* PrepareState(Biped* biped, int id);         // 0x008c1840
+    // Both do the same: they jump to one function.
+    void BindOverlayValues(Biped* biped);                              // 0x008c3060
+    void BindOverlayValuesB(Biped* biped);                             // 0x008c3070
     void PrepareStates(Biped* biped);                                  // 0x008c1940
     bool IsReloadingInSteps();                                         // 0x008c2390
     void AddOverlayPoses(FasaAnim::PoseTree* poses, float weight);     // 0x008c23d0
@@ -90,9 +93,12 @@ public:
     void SetCharacterB(Biped* biped);                                  // 0x008c47e0
     void AddAimPoses(float deltaTime, FasaAnim::PoseTree* poses, float weight);   // 0x008c4b10
 
+    float GetFlag4Strength() const { return m_flag4Strength; }
+
     static NodeClassData* s_class;                                     // 0x01959e64
 
     friend class WeaponAnimTransitionState;
+    friend class Biped;
 
 private:
     void TryPlayMovementOverlay(int state);

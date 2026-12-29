@@ -19,6 +19,8 @@
 
 #include <algorithm>
 
+const Vec3& GetZeroVec3();                                             // 0x004a8ec0, Vec3::Zero where the exe calls it
+
 namespace gaia
 {
 Adept::ReceiverClassData* MoverAI::s_class;
@@ -1138,6 +1140,64 @@ __forceinline void MoverAI::StopMoving(int reason)
     Receive(message);
 }
 
+// One step: lets the stimuli go on, moves along the path past the obstacles, gives itself a push when it is stuck, and stops at the end
+// of the path.
+// FUNCTION: 005c3480 ?Update@MoverAI@gaia@@UAE_NXZ
+bool MoverAI::Update()
+{
+    if (!Vf37())
+        SetSpeed(Vec3::Zero());
+    if (IsActiveThisStep())
+    {
+        m_isImportant = false;
+        if (m_lookTime > GetStepTime())
+            m_lookTime -= GetStepTime();
+        else
+            m_lookTime = 0;
+        m_stimulus->Update();
+        if (!Vf37() && g_worldAI && g_worldAI->HasGrid(m_entity->m_size) && !IsBlocked())
+        {
+            AIMap::PositionList obstacles;
+            CollectObstacles(obstacles);
+            Vec3 target = GetNowhere();
+            if (GetTarget(true))
+            {
+                const Matrix4x3& place = GetTarget(true)->GetPlace();
+                target = place.position;
+            }
+            if (m_movement->GetState())
+            {
+                if (m_movement->GetMode() && !MoveOn(target, obstacles))
+                {
+                    StopMoving(7);
+                    if (m_isStuck)
+                    {
+                        if (m_entity->GetVelocity().IsNear(GetZeroVec3(), Vec3(0.1f, 0.3f, 0.1f)))
+                        {
+                            StopMoving(7);
+                            int z = RandomNumber() % 4;
+                            int x = RandomNumber() % 4 - 2;
+                            AIEntity* entity = m_entity;
+                            Vec3 push((float)x, 0.3f, (float)(z - 2));
+                            entity->SetPush(push);
+                            SetSpeed(push);
+                        }
+                    }
+                }
+                else if (m_entity->m_velocity.x > 0.5f || m_entity->m_velocity.z > 0.5f)
+                    m_isStuck = false;
+            }
+            if (m_movement->IsAtEnd())
+                StopMoving(6);
+            if (!m_movement->GetMode())
+                SetSpeed(Vec3::NoDirection());
+        }
+    }
+    else if (!Vf37() && m_entity)
+        m_entity->UpdateTimeLimit();
+    return AI::Update();
+}
+
 // The character of the AI dies: ends the behaviours, sets the mood for it and drops all notes about opponents.
 // FUNCTION: 005c3880 ?Vf36@MoverAI@gaia@@UAEXXZ
 void MoverAI::Vf36()
@@ -1251,6 +1311,52 @@ MoverAI::~MoverAI()
     m_alertArea->Release();
     DeleteThreats();
     StopListening();
+}
+
+// Takes over the areas of its squad: stops the movement and collects the boxes of all areas in its own three.
+// FUNCTION: 005c4a50 ?RebuildAreas@MoverAI@gaia@@QAEXXZ
+void MoverAI::RebuildAreas()
+{
+    Squad* squad = m_squad.LookUp();
+    if (!squad)
+        return;
+    if (m_movement->GetState())
+        m_movement->Reset();
+    if (m_movement->IsSearching())
+        return;
+    m_area->Clear();
+    m_mainArea->Clear();
+    m_alertArea->Clear();
+    m_areaVersion = squad->GetAreaVersion();
+    {
+        ObjectList<AreaOfOperation>::Iterator i(squad->GetAreas());
+        while (AreaOfOperation* area = i.Get())
+        {
+            ++i;
+            for (AreaOfOperation::Boxes::iterator box = area->GetBoxes().begin(), end = area->GetBoxes().end(); box != end; ++box)
+                m_area->AddBox(**box);
+        }
+    }
+    {
+        ObjectList<AreaOfOperation>::Iterator i(squad->GetMainAreas());
+        while (AreaOfOperation* area = i.Get())
+        {
+            ++i;
+            for (AreaOfOperation::Boxes::iterator box = area->GetBoxes().begin(), end = area->GetBoxes().end(); box != end; ++box)
+                m_mainArea->AddBox(**box);
+        }
+    }
+    {
+        ObjectList<AreaOfOperation>::Iterator i(squad->GetAlertAreas());
+        while (AreaOfOperation* area = i.Get())
+        {
+            ++i;
+            for (AreaOfOperation::Boxes::iterator box = area->GetBoxes().begin(), end = area->GetBoxes().end(); box != end; ++box)
+                m_alertArea->AddBox(**box);
+        }
+    }
+    m_usesFirstGoals = squad->UsesFirstGoals();
+    m_isAlert = HasUrgentThreat();
 }
 
 // Puts an AI character into another squad and tells the old and the new platoon and encounter.

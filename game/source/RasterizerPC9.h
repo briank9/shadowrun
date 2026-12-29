@@ -29,10 +29,13 @@ public:
     virtual int CopyTarget(int unknown1, DirectX::Texture* texture, const DirectX::Rect* part, int unknown2, int unknown3,
                            const ::Color* color, float depth, int unknown4, int unknown5);   // 0x00678da0
 
+    virtual int GetNumBitsOfFormat(unsigned format);                   // 0x00678310  -1: not known
     // Surfaces to draw into. Without smooth edges when the card does not know that kind.
-    int CreateTarget(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface, void** shared); // 0x006787b0
-    int CreateDepthSurface(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface,
-                           void** shared);                             // 0x00678830
+    virtual int CreateDepthSurface(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface,
+                                   void** shared);                     // 0x00678830
+    virtual int CreateTarget(unsigned width, unsigned height, int format, int numSamples, DirectX::Surface** surface,
+                             void** shared);                           // 0x006787b0
+
     // Lets several graphics cards of NVIDIA work together.
     void SetNvidiaMode();                                              // 0x00678ab0
 
@@ -54,4 +57,3 @@ extern RasterizerPC9* g_rasterizer;                                    // 0x0193
 void WaitForGraphicsCard();                                            // 0x006789f0
 // Takes the size that comes nearest to this one. false when that did not work and the old size was taken again.
 bool SetDisplayMode(int height, int width, bool isFullScreen);         // 0x00678540
-int __stdcall GetNumBitsOfFormat(unsigned format);                     // 0x00678310  -1: not known

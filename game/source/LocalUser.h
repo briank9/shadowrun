@@ -130,6 +130,10 @@ public:
     const wchar_t* GetName() const { return m_name.m_text; }
     const UserIdentifier& GetUser() const { return m_user; }
     SkillNumber GetSkill() const { return m_skill; }
+    // By their addresses, as the messages take them.
+    const UserName& GetUserName() const { return m_name; }
+    const SkillNumber& GetSkillNumber() const { return m_skill; }
+    const LocalUserIndex& GetIndex() const { return m_index; }
 
     static LocalUser* Get(const LocalUserIndex& index) { return s_users[index.GetValue()]; }
     static LocalUser* s_users[LocalUserIndex::kNumUsers];              // 0x0153cdc0

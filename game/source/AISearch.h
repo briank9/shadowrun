@@ -3,6 +3,7 @@
 #pragma once
 
 #include "AIMap.h"
+#include "ColoredPoint.h"
 
 namespace gaia
 {
@@ -21,11 +22,18 @@ extern const AIMap::Cell g_noCell;                                     // 0x010f
 struct PathFlags
 {
     PathFlags() { m_isJump = 0; m_unknown2 = 0; m_unknown4 = 0; m_unknown8 = 0; }
-
     PathFlags& operator=(const PathFlags& other);                      // 0x005ce9d0
     bool operator==(const PathFlags& other) const;                     // 0x005eff90
     bool operator!=(const PathFlags& other) const;                     // 0x005effd0
 
+    // INLINE: 005e8be0 ?GetUnknown2@PathFlags@gaia@@QBEIXZ
+    unsigned GetUnknown2() const { return m_unknown2; }
+    // INLINE: 005e8bf0 ?GetUnknown4@PathFlags@gaia@@QBEIXZ
+    unsigned GetUnknown4() const { return m_unknown4; }
+    // INLINE: 005d3cb0 ?GetUnknown8@PathFlags@gaia@@QBEIXZ
+    unsigned GetUnknown8() const { return m_unknown8; }
+    bool IsJump() const { return m_isJump; }
+    bool HasUnknown2() const { return m_unknown2; }
     bool HasUnknown4() const { return m_unknown4; }
     void SetUnknown4(bool value) { m_unknown4 = value; }
 
@@ -36,13 +44,69 @@ struct PathFlags
 };
 extern PathFlags g_pathFlags;                                          // 0x01279e9c  what most searches take; the name is ours
 extern PathFlags g_noPathFlags;                                        // 0x01279ea0
+extern PathFlags g_flightFlags;                                        // 0x01279ea8  the name is a guess
 
 struct PathPoint
 {
+    // INLINE: 005e8c20 ??0PathPoint@gaia@@QAE@XZ
+    PathPoint() {}
+    // INLINE: 005e8c30 ??0PathPoint@gaia@@QAE@ABUCell@AIMap@1@@Z
+    PathPoint(const AIMap::Cell& cell) { m_cell = cell; }
+
+    PathPoint(const PathPoint& other)
+    {
+        m_cell = other.m_cell;
+        m_flags = other.m_flags;
+    }
+
+    void Set(const AIMap::Cell& cell, const PathFlags& flags);         // 0x005e8c50
     void SetFlags(const PathFlags& flags);                             // 0x005f0020
+    // INLINE: 005e8ca0 ?GetFlags@PathPoint@gaia@@QBEABUPathFlags@2@XZ
+    const PathFlags& GetFlags() const { return m_flags; }
 
     AIMap::Cell m_cell;                                                // +0x00
     PathFlags   m_flags;                                               // +0x20
+};
+
+// A cell in the packed form with the marks of the way to it. The name is ours.
+struct PathStep
+{
+    PathStep(unsigned cell) { m_cell = cell; }
+
+    // INLINE: 005e8c00 ?GetCell@PathStep@gaia@@QBEIXZ
+    unsigned GetCell() const { return m_cell; }
+    // INLINE: 005e8c10 ?GetFlags@PathStep@gaia@@QBEABUPathFlags@2@XZ
+    const PathFlags& GetFlags() const { return m_flags; }
+
+    unsigned  m_cell;                                                  // +0x00  see UnpackCell
+    PathFlags m_flags;                                                 // +0x04
+};
+
+// A whole path. The names are ours.
+struct PathPoints
+{
+    // INLINE: 005d4f30 ??0PathPoints@gaia@@QAE@XZ
+    PathPoints() : m_length(0.0f) {}
+
+    // Takes all points out.
+    // INLINE: 005d4f50 ?Clear@PathPoints@gaia@@QAEXXZ
+    void Clear()
+    {
+        m_points.clear();
+        m_length = 0.0f;
+    }
+    // INLINE: 005d3d30 ?GetLength@PathPoints@gaia@@QBEMXZ
+    float GetLength() const { return m_length; }
+    // Without marks.
+    void SetCells(const std::vector<unsigned>& cells);                 // 0x005e9320
+    void SetSteps(const std::vector<PathStep>& steps);                 // 0x005e95c0
+    // Puts all points of another path in front of the point with the given number.
+    void Insert(int index, const PathPoints& other);                   // 0x005e92f0
+    // From the point with the given number on.
+    void Draw(ColoredPoints* lines, unsigned start) const;             // 0x005e98a0
+
+    std::vector<PathPoint, GaiaAllocator<PathPoint> > m_points;        // +0x00
+    float                  m_length;                                   // +0x10
 };
 
 // What the path manager needs to know for a path. The names are guesses.
@@ -55,74 +119,229 @@ public:
     void Begin(const AIMap::Cell& from, const AIMap::Cell& to, const AIMap::Cell& other, const PathFlags& flags, const TeamId& team,
                const AIMap::PositionList* obstacles, bool isExact, int unknown1, int unknown2, float unknown3);   // 0x00601680
 
+    PathRequest& operator=(const PathRequest& other);                  // 0x00601950
+
+    // INLINE: 005d3d40 ?GetFrom@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
+    const AIMap::Cell& GetFrom() const { return m_from; }
+    // INLINE: 005d3d50 ?GetTo@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
+    const AIMap::Cell& GetTo() const { return m_to; }
+    // INLINE: 005d3d60 ?GetUnknown40@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
+    const AIMap::Cell& GetUnknown40() const { return m_unknown40; }
+    // INLINE: 005d3d70 ?IsPossible@PathRequest@AIMap@gaia@@QBE_NXZ
+    bool IsPossible() const { return m_isPossible; }
+    // INLINE: 005d3d80 ?GetUnknown70@PathRequest@AIMap@gaia@@QBEHXZ
+    int GetUnknown70() const { return m_unknown70; }
+    // INLINE: 005d3d90 ?GetFlags@PathRequest@AIMap@gaia@@QBEABUPathFlags@3@XZ
+    const PathFlags& GetFlags() const { return m_flags; }
+    // INLINE: 005d3da0 ?GetUnknown68@PathRequest@AIMap@gaia@@QBEHXZ
+    int GetUnknown68() const { return m_unknown68; }
+    // INLINE: 005d3db0 ?GetTeam@PathRequest@AIMap@gaia@@QBEABUTeamId@@XZ
+    const TeamId& GetTeam() const { return m_team; }
+    // INLINE: 005d3dc0 ?GetObstacles@PathRequest@AIMap@gaia@@QBEABVPositionList@23@XZ
+    const AIMap::PositionList& GetObstacles() const { return m_obstacles; }
+    // INLINE: 005d3dd0 ?HasOtherStart@PathRequest@AIMap@gaia@@QBE_NXZ
+    bool HasOtherStart() const { return m_hasOtherStart; }
+    // INLINE: 005d3de0 ?GetOtherStart@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
+    const AIMap::Cell& GetOtherStart() const { return m_otherStart; }
+    // 0: waits, 1: is at work, 2: has a path, 3: none and does nothing
+    // INLINE: 005d3df0 ?GetState@PathRequest@AIMap@gaia@@QBEHXZ
+    int GetState() const { return m_state; }
+    // INLINE: 005d3e00 ?SetState@PathRequest@AIMap@gaia@@QAEXH@Z
+    void SetState(int state) { m_state = state; }
+
 private:
     AIMap::Cell         m_from;                                        // +0x00
     AIMap::Cell         m_to;                                          // +0x20
     AIMap::Cell         m_unknown40;                                   // +0x40
     bool                m_isPossible;                                  // +0x60
-    bool                m_unknown61;                                   // +0x61
+    bool                m_hasOtherStart;                               // +0x61  the search begins at m_otherStart
     TeamId              m_team;                                        // +0x64
     int                 m_unknown68;                                   // +0x68
     float               m_unknown6C;                                   // +0x6c
     int                 m_unknown70;                                   // +0x70
     PathFlags           m_flags;                                       // +0x74
     AIMap::PositionList m_obstacles;                                   // +0x78
-    AIMap::Cell         m_unknown90;                                   // +0x90
-    int                 m_unknownB0;                                   // +0xb0
+    AIMap::Cell         m_otherStart;                                  // +0x90
+    int                 m_state;                                       // +0xb0
+};
+
+// The base of the three searches of the AI map: A*. The names of these four classes come from the exe, the rest are guesses.
+class AIUtil_AStar
+{
+public:
+    AIUtil_AStar();                                                    // 0x00603d90
+    virtual ~AIUtil_AStar();                                           // 0x00603a50
+    // The nodes next to a node.
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds) = 0;
+    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind) = 0;
+    // Makes the points of the path from the nodes that were found.
+    virtual void MakePoints() = 0;
+    virtual Vec3 GetPlace(unsigned node) = 0;
+
+    // From any thread; the search stops soon.
+    void Cancel() { m_isCancelled = true; }
+    // INLINE: 005d3ca0 ?GetNumSteps@AIUtil_AStar@gaia@@QBEHXZ
+    int GetNumSteps() const { return m_numSteps; }
+
+private:
+    bool          m_isCancelled;                                       // +0x04  set by one thread while another one searches
+    int           m_unknown08[3];                                      // +0x08
+    int           m_numSteps;                                          // +0x14
+    char          m_unknown18[0xc8];                                   // +0x18
+};
+
+// Over the cells of one grid.
+class AIMap_GridPath : public AIUtil_AStar
+{
+public:
+    AIMap_GridPath();                                                  // 0x006076f0
+    virtual ~AIMap_GridPath();                                         // 0x00607780
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00607850
+    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);   // 0x00607270
+    virtual void MakePoints();                                         // 0x00607200
+    virtual Vec3 GetPlace(unsigned node);                              // 0x00607220
+
+    // 1: there is a path.
+    int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006080b0
+
+    const PathPoints& GetPoints() const { return m_points; }
+    float GetLength() const { return m_points.m_length; }
+
+private:
+    PathPoints         m_points;                                       // +0x0e0
+    AIMap::PathRequest m_request;                                      // +0x0f4
+    int                m_unknown1A8[2];                                // +0x1a8
+};
+
+// Over the nodes of the map.
+class AIMap_NodePath : public AIUtil_AStar
+{
+public:
+    AIMap_NodePath();                                                  // 0x005d5260
+    virtual ~AIMap_NodePath();                                         // 0x005d5300
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00605c00
+    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);   // 0x006048d0
+    virtual void MakePoints();                                         // 0x00605ef0
+    virtual Vec3 GetPlace(unsigned node);                              // 0x00604860
+
+    // Forgets the path that was found.
+    void Clear();                                                      // 0x006058e0
+    // 1: there is a path.
+    int  Find(const AIMap::PathRequest& request);                      // 0x006059c0
+
+    const PathPoints& GetPoints() const { return m_points; }
+    float GetLength() const { return m_points.m_length; }
+
+private:
+    PathPoints         m_points;                                       // +0x0e0
+    AIMap::PathRequest m_request;                                      // +0x0f4
+    AIMap::Cell        m_unknown1A8;                                   // +0x1a8
+    AIMap::Cell        m_unknown1C8;                                   // +0x1c8
+};
+
+// Through the air.
+class AIMap_FlyPath : public AIUtil_AStar
+{
+public:
+    AIMap_FlyPath();                                                   // 0x00606910
+    virtual ~AIMap_FlyPath();                                          // 0x006069a0
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00606a70
+    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);
+    virtual void MakePoints();
+    virtual Vec3 GetPlace(unsigned node);
+
+    const PathPoints& GetPoints() const { return m_points; }
+    float GetLength() const { return m_points.m_length; }
+
+private:
+    PathPoints         m_points;                                       // +0x0e0
+    AIMap::PathRequest m_request;                                      // +0x0f4
+    int                m_unknown1A8[2];                                // +0x1a8
 };
 
 class AIMap::PathFinder
 {
 public:
-    static void* operator new(unsigned int size)
-    {
-        void* block = Mem_AllocWithTlsHeap(size, g_gaiaHeap.m_heap);
-        if (block == 0)
-            throw std::bad_alloc();
-        return block;
-    }
-
-    PathFinder() throw();                                              // 0x005d5690
+    PathFinder();                                                      // 0x005d5690
+    ~PathFinder();                                                     // 0x005d57c0
     // The path manager deletes it as soon as nobody works on it.
     void Delete();                                                     // 0x005d5ad0
     void Cancel();                                                     // 0x005d4120
     // Its lock, without waiting for it. The names are ours.
     bool TryLock();                                                    // 0x005d4020
     void Unlock();                                                     // 0x005d40a0
+    void Lock();                                                       // 0x005d4060
+
+    // The path thread: takes over the request that waits, and searches the first and the last piece of the path. 1: found
+    void BeginRequest();                                               // 0x005d40d0
+    void DropRequest();                                                // 0x005d4100
+    void SetWaiting();                                                 // 0x005d4110
+    int  FindStartPiece();                                             // 0x005d5b00
+    int  FindEndPiece();                                               // 0x005d58c0
+    // Its other lock, for the request that waits.
+    void EnterRequest();                                               // 0x005d3b00
+    void LeaveRequest();                                               // 0x005d3b10
+    int  GetNumSteps() const;                                          // 0x005d41e0
 
     // Starts with the request, unless it is at work just now.
     void Submit(const PathRequest& request);                           // 0x005d4170
+    // INLINE: 005f00c0 ?IsUsedByThread@PathFinder@AIMap@gaia@@QBE_NXZ
+    bool IsUsedByThread() const { return m_isUsedByThread; }
+    // Only when the caller has locked the path. The name is a guess: AIMovement gives it back as the length.
+    // INLINE: 005f0080 ?GetUnknownA64@PathFinder@AIMap@gaia@@QBEMXZ
+    float GetUnknownA64() const
+    {
+        CheckLock();
+        return m_unknownA64;
+    }
+    // INLINE: 005f0090 ?GetPoints@PathFinder@AIMap@gaia@@QAEAAUPathPoints@3@XZ
+    PathPoints& GetPoints()
+    {
+        CheckLock();
+        return m_points;
+    }
     // 0 as long as it cannot take a request.
-    int GetUnknown0B0() const { return m_unknown0B0; }
+    // INLINE: 005f00b0 ?GetUnknown0B0@PathFinder@AIMap@gaia@@QBEHXZ
+    int GetUnknown0B0() const { return m_waiting.GetState(); }
     // Empty in this version, probably a test whether the caller has locked the path.
     void CheckLock() const;                                            // 0x005d3b30
     __forceinline int CountPoints() const
     {
         CheckLock();
-        return m_points.size();
+        return m_points.m_points.size();
     }
     const PathPoint& GetPoint(const unsigned& i) const
     {
         CheckLock();
-        return m_points[i];
+        return m_points.m_points[i];
     }
 
     // Why there is no path, 0 while nothing has gone wrong.
     int GetError() const { return m_error; }
     // 2: has a path, 3: none and does nothing
-    int GetState() const { return m_state; }
+    // INLINE: 005f00a0 ?GetState@PathFinder@AIMap@gaia@@QBEHXZ
+    int GetState() const { return m_request.GetState(); }
 
 private:
-    double m_unknown000[0xb0 / 8];                                     // +0x000
-    int    m_unknown0B0;                                               // +0x0b0
-    char   m_unknown0B4[0xac];                                         // +0x0b4
-    int    m_unknown160;                                               // +0x160
-    int    m_state;                                                    // +0x164
-    double m_unknown168[(0xa48 - 0x168) / 8];                          // +0x168
-    std::vector<PathPoint, GaiaAllocator<PathPoint> > m_points;        // +0xa48
-    char   m_unknownA58[0x10];                                         // +0xa58
-    int    m_error;                                                    // +0xa68
-    char   m_unknownA6C[0x4c];                                         // +0xa6c
+    PathRequest    m_waiting;                                          // +0x000
+    PathRequest    m_request;                                          // +0x0b4  the one it works on
+    AIMap_GridPath m_startSearch;                                      // +0x168
+    AIMap_NodePath m_nodeSearch;                                       // +0x318
+    AIMap_NodePath m_secondNodeSearch;                                 // +0x500
+    AIMap_GridPath m_endSearch;                                        // +0x6e8
+    AIMap_FlyPath  m_flySearch;                                        // +0x898
+    PathPoints     m_points;                                           // +0xa48
+    int            m_unknownA5C;                                       // +0xa5c
+    bool           m_isUsedByThread;                                   // +0xa60  the path thread has the lock
+    float          m_unknownA64;                                       // +0xa64
+    int            m_error;                                            // +0xa68
+    int            m_number;                                           // +0xa6c
+    int            m_numTries;                                         // +0xa70
+    double         m_unknownA78;                                       // +0xa78
+    char           m_section[0x18];                                    // +0xa80
+    char           m_requestSection[0x18];                             // +0xa98
+    int            m_lockCount;                                        // +0xab0
+    void*          m_lockThread;                                       // +0xab4
 };
 
 // What a search for a place has to look for.
@@ -147,14 +366,6 @@ private:
 class Search
 {
 public:
-    static void* operator new(unsigned int size)
-    {
-        void* block = Mem_AllocWithTlsHeap(size, g_gaiaHeap.m_heap);
-        if (block == 0)
-            throw std::bad_alloc();
-        return block;
-    }
-
     Search();                                                          // 0x005d2640
     void Delete();                                                     // 0x005d2890
     void Cancel();                                                     // 0x005d1aa0
@@ -174,6 +385,7 @@ public:
     void Unlock();                                                     // 0x005d1f20
     // 2: found nothing or was cancelled, 3: has results
     int GetState() const { return m_state; }
+    bool IsUsedByThread() const { return m_isUsedByThread; }
 
 private:
     // Empty in this version, probably a test whether the caller has locked the results.
@@ -183,6 +395,7 @@ private:
     std::vector<AIMap::Cell, HeapAllocator<AIMap::Cell> > m_results;                               // +0x190
     int                                                  m_state;                                  // +0x1a0
     int                                                  m_unknown1A4;                             // +0x1a4
-    double                                               m_unknown1A8[(0x560 - 0x1a8) / 8];       // +0x1a8
+    double                                               m_unknown1A8[(0x558 - 0x1a8) / 8];       // +0x1a8
+    bool                                                 m_isUsedByThread;                         // +0x558  as in AIMap::PathFinder
 };
 }

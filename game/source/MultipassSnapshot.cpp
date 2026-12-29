@@ -168,9 +168,9 @@ void AddFourTapValues(Elemental::Snapshot* snapshot, Elemental::ParameterScope* 
 // FUNCTION: 007ca540 ?AddSevenTapValues@sr@@YAXPAVSnapshot@Elemental@@PAVParameterScope@3@@Z
 void AddSevenTapValues(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope)
 {
-    const Elemental::RenderTargetManager::Screen* target = g_renderTargetManager->GetScreen(kFirstTarget);
-    float dx = 1.0f / (float)target->backBufferWidth;
-    float dy = 1.0f / (float)target->backBufferHeight;
+    const Elemental::RenderTarget* target = g_renderTargetManager->GetScreen(kFirstTarget);
+    float dx = 1.0f / (float)target->m_viewport.m_width;
+    float dy = 1.0f / (float)target->m_viewport.m_height;
     static Vec4 s_offsets[7];                                          // 0x01957af0
     memset(s_offsets, 0, sizeof(s_offsets));
     s_offsets[0].x = dx * 0.5;
@@ -194,7 +194,7 @@ void AddSevenTapValues(Elemental::Snapshot* snapshot, Elemental::ParameterScope*
 bool MultipassSnapshot::StartBucket18(Elemental::Snapshot* snapshot, bool isEmpty)
 {
     Elemental::RenderTargetManager* targets = g_renderTargetManager;
-    if (targets->GetScreen(kWorld)->unknown04)
+    if (targets->GetScreen(kWorld)->m_color)
         targets->CopyToTexture(kWorld, false, ((MultipassSnapshot*)snapshot)->m_unknown398);
     return false;
 }
@@ -223,7 +223,7 @@ void MultipassSnapshot::PrepareBuckets()
     bucket->Sort(this);
     int count = bucket->GetCountByCall();
     Elemental::DrawCommand** commands = bucket->GetCommands();
-    const Elemental::RenderTargetManager::Screen* target = g_renderTargetManager->GetScreen(kFirstTarget);
+    const Elemental::RenderTarget* target = g_renderTargetManager->GetScreen(kFirstTarget);
     for (int i = 0; i < count; ++i)
     {
         Elemental::DrawCommand* command = commands[i];
@@ -236,8 +236,8 @@ void MultipassSnapshot::PrepareBuckets()
             values[0].z = (column + 1) * 0.25f;
             values[0].y = row * 0.25f;
             values[0].w = (row + 1) * 0.25f;
-            values[1].x = 1.0f / target->backBufferWidth;
-            values[1].y = 1.0f / target->backBufferHeight;
+            values[1].x = 1.0f / target->m_viewport.m_width;
+            values[1].y = 1.0f / target->m_viewport.m_height;
             values[1].z = 1.0f;
             values[1].w = 1.0f;
         }
@@ -465,9 +465,9 @@ bool MultipassSnapshot::StartBucket22(Elemental::Snapshot* snapshot, bool isEmpt
 }
 
 // Gives a step the numbers from the settings, with a place in the noise texture that is another one in each frame.
-// FUNCTION: 007cbbc0 ?AddTonemapValues@MultipassSnapshot@sr@@AAEXABUTonemapSettings@Elemental@@AAVParameterScope@4@PBUScreen@RenderTargetManager@4@@Z
+// FUNCTION: 007cbbc0 ?AddTonemapValues@MultipassSnapshot@sr@@AAEXABUTonemapSettings@Elemental@@AAVParameterScope@4@PBURenderTarget@4@@Z
 void MultipassSnapshot::AddTonemapValues(const Elemental::TonemapSettings& settings, Elemental::ParameterScope& scope,
-                                         const Elemental::RenderTargetManager::Screen* target)
+                                         const Elemental::RenderTarget* target)
 {
     UpdateGlowOffsets(1.0f);
     scope.AddVectors(this, kGlowOffsets, &m_glowOffsets, -1);
@@ -486,8 +486,8 @@ void MultipassSnapshot::AddTonemapValues(const Elemental::TonemapSettings& setti
     if (target && texture)
     {
         float scale = settings.m_unknown134;
-        noise.x = target->backBufferWidth / (scale * texture->m_width);
-        noise.y = target->backBufferHeight / (scale * texture->m_height);
+        noise.x = target->m_viewport.m_width / (scale * texture->m_width);
+        noise.y = target->m_viewport.m_height / (scale * texture->m_height);
     }
     else
     {
@@ -496,9 +496,9 @@ void MultipassSnapshot::AddTonemapValues(const Elemental::TonemapSettings& setti
     }
     noise.z = NextRandom() * settings.m_unknown134;
     noise.w = NextRandom() * settings.m_unknown134;
-    float width = (float)target->backBufferWidth;
+    float width = (float)target->m_viewport.m_width;
     noise.z = floorf(width * noise.z) / width;
-    float height = (float)target->backBufferHeight;
+    float height = (float)target->m_viewport.m_height;
     noise.w = floorf(height * noise.w) / height;
     scope.AddVector4(this, kNoisePlace, noise);
 }
@@ -570,10 +570,10 @@ bool MultipassSnapshot::StartBucket2(Elemental::Snapshot* snapshot, bool isEmpty
 {
     ((MultipassSnapshot*)snapshot)->DrawSevenTapBlur();
     Elemental::RenderTargetManager* targets = g_renderTargetManager;
-    const Elemental::RenderTargetManager::Screen* target = targets->GetScreen(kWorld);
+    const Elemental::RenderTarget* target = targets->GetScreen(kWorld);
     if (targets->GetTarget() != 1)
     {
-        if (target->unknown04)
+        if (target->m_color)
             g_renderTargetManager->SetTarget(snapshot, kWorld, 1);
     }
     return false;
@@ -608,7 +608,7 @@ bool MultipassSnapshot::StartBucket20(Elemental::Snapshot* snapshot, bool isEmpt
 bool MultipassSnapshot::StartBucket21(Elemental::Snapshot* snapshot, bool isEmpty)
 {
     DirectX::g_rasterizer->Vf4C(4);
-    if (g_renderTargetManager->GetScreen(kWorld)->unknown04)
+    if (g_renderTargetManager->GetScreen(kWorld)->m_color)
     {
         g_renderTargetManager->SetTarget(snapshot, kScreen, 1);
         ((MultipassSnapshot*)snapshot)->DrawFinish();

@@ -15,8 +15,6 @@
 
 namespace gaia
 {
-extern PathFlags g_walkFlags;                                          // 0x01279e9c  the names of these two are guesses
-extern PathFlags g_flightFlags;                                        // 0x01279ea8
 
 // Zone codes with a meaning of their own; the smaller ones are the numbers of zones.
 enum
@@ -37,6 +35,16 @@ static __forceinline AIMap_Data* GetMapData() { return g_worldAI->GetMap()->GetD
 __forceinline AIMapArea& AIMapGrid::LookUpArea(int i) const { return GetMapData()->m_areas[m_areas[i]]; }
 __forceinline AIMapArea& AIMapGrid::LookUpAreaOf(const AIMap::Cell& cell) const { return GetMapData()->m_areas[m_areas[cell.m_area]]; }
 __forceinline AIMapArea::Block& AIMapGrid::LookUpBlock(const AIMap::Cell& cell) const { return LookUpAreaOf(cell).m_blocks[cell.m_block]; }
+
+// Which grid of the map a cell belongs to. Given by value, so that the numbers are read behind the address of the map.
+struct GridKey
+{
+    GridKey(const AIMap::Cell& cell) : m_size(cell.m_grid), m_room(cell.m_index) {}
+
+    int m_size;
+    int m_room;
+};
+static __forceinline AIMapGrid* GetGridOf(AIMap_Data* data, GridKey key) { return data->GetGrid(key.m_room, key.m_size); }
 
 // The number of a team that a function sets later, at each turn of a loop.
 struct LaterTeamId

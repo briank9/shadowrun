@@ -32,6 +32,7 @@ class srMission;
 class srPlayer;
 class Weapon;
 struct DamageEvent;
+struct MenuData;
 struct Scoreboard;
 
 // What goes to the clients about a character that died. The name is ours.
@@ -192,6 +193,7 @@ public:
     // INLINE: 00951a70 ?GetSmallSteps@srGameType@sr@@QBEHXZ
     int  GetSmallSteps() const { return m_smallSteps; }
     bool IsMaster() const { return m_isMaster; }
+    int  GetNumRaces();                                                // 0x00752880
     srGameTypeRaceData* GetRaceDataAt(int i);                          // 0x007528a0
     srGameTypeRaceData* FindRaceData(ResourceId look);                 // 0x007551b0
     srGameTypeRaceData* GetRaceData(Adept::Entity* character);         // 0x007577e0
@@ -256,13 +258,15 @@ public:
     Adept::Team* FindLastTeamAlive();                                  // 0x0075b2e0
 
     // Bots.
+    // The names and the settings of the bots of both teams, for the lobby.
+    void ListLobbyTeams(MenuData* data);                               // 0x00755460
     int GetNumBots(unsigned team, int* unknown);                       // 0x00754c70
     void AddBots(Adept::Team* team, int count);                        // 0x00755b40
     void RemoveBots(Adept::Team* team, int count);                     // 0x00755c40
     void RenameBots(const srPlayer* player);                           // 0x00755d60
 
     // Passes a notice of a player on to the plans of the bots of his team.
-    void NotifyEncounters(const srPlayer* player, bool unknown1, int unknown2, int unknown3, bool unknown4);   // 0x0075c300
+    void NotifyEncounters(const srPlayer* player, int unknown1, int unknown2, int unknown3, bool unknown4);   // 0x0075c300
 
     void PlayTimedSounds();
     void ResetTimedSounds();                                           // 0x007569d0
@@ -386,6 +390,10 @@ public:
     SharedWString            m_endTexts3[2];                           // +0x308
     SharedWString            m_endTexts4[2];                           // +0x310
 
+    bool AreStatisticsShown() const { return m_areStatisticsShown; }
+    // INLINE: 00797860 ?AreScoresShown@srGameType@sr@@QBE_NXZ
+    bool AreScoresShown() const { return m_areScoresShown; }
+
 protected:
     // Names of sounds, one for each team.
     SharedWString            m_teamSounds5[2];                         // +0x318
@@ -410,5 +418,6 @@ protected:
     bool                     m_areStatisticsShown;                     // +0x38c
     bool                     m_areScoresShown;                         // +0x38d
     double                   m_unknown390;                             // +0x390
+    friend class humanPlayer;
 };
 }

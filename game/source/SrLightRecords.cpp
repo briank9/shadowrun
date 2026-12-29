@@ -3,6 +3,7 @@
 // The second half of the class sr::srLightManager: finds out which light shines on which thing. Every light and every thing has a record
 // with its bounds. Pairs whose bounds overlap in all three directions become links in both records, a part of them for each picture.
 // The functions are at 0x007a5e70-0x007a94a0 in the exe.
+#include "AdeptShape.h"
 #include "SrLightManager.h"
 #include "SrLightDisplay.h"
 #include "SrSector.h"
@@ -23,18 +24,6 @@ extern const float g_tenth;                                            // 0x00f1
 
 __int64 GetTicks();                                                    // 0x00671b90
 double TicksToSeconds(const __int64* ticks);                           // 0x00671bd0
-
-namespace Adept
-{
-// A thing that draws several elements. Only what the function here uses.
-class Shape : public Elemental::Child
-{
-public:
-    static NodeClassData* s_class;                                     // 0x0127933c
-
-    virtual int GetNumElements() = 0;                                  // 0x00519f40
-};
-}
 
 namespace sr
 {

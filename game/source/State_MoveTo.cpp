@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_MoveTo.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00803960-0x00804210 in the exe.
-// Not here: Update (0x008040d0), because of how the state of the movement (AIMovement::m_state) is read.
 #include "State_MoveTo.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -115,6 +114,22 @@ void State_MoveTo::StartMove()
     owner->CollectObstacles(obstacles);
     const Matrix4x3& from = owner->GetTransform();
     owner->GetMovement()->Start(from.position, m_goal, 6, owner->GetPathFlags(), obstacles, m_radius, 0, 0, 0);
+}
+
+// Starts to walk again when the character stands, and sets the speed.
+// FUNCTION: 008040d0 ?Update@State_MoveTo@sr@@UAE_NXZ
+bool State_MoveTo::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (owner->GetMovement()->GetState() == 0)
+            StartMove();
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(speed);
+    }
+    return true;
 }
 
 // Starts to go to the place and looks there.

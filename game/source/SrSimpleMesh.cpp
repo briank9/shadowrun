@@ -111,7 +111,7 @@ void SimpleMesh::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     if (!errors->HasErrors())
     {
         m_element = 0;
-        SimpleMeshModel* model = (SimpleMeshModel*)m_model.GetByCall();
+        SimpleMeshModel* model = ((const NodeReference<SimpleMeshModel>&)m_model).GetByCall();
         stream->ReadBytes(&place, sizeof(place));
         IO::Resource* mesh = model->m_mesh;
         mesh->Seek(0);
@@ -236,3 +236,5 @@ void SimpleMesh::RegisterClass()
     s_class = new Adept::ComponentClassData(L"sr::SimpleMesh", Adept::Component::s_class, 17, 553, 0, s_versions, 0, 0, Create);
 }
 }
+// INSTANTIATE: template class NodeReference<sr::SimpleMeshModel>;
+// INLINE: 008ea350 ?Get@?$NodeReference@VSimpleMeshModel@sr@@@@QBEPAVSimpleMeshModel@sr@@XZ

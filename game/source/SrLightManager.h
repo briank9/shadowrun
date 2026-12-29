@@ -166,6 +166,8 @@ public:
     Elemental::EnvMap* FindNearestEnvMap(const Vec3& place);           // 0x006ff1f0
     void ApplyEnvMap(Elemental::Snapshot* snapshot, Elemental::Element* element, Elemental::ParameterScope* scope);   // 0x006ff620
     // The three lights for a level without lighting.
+    // Nobody may change the lights while another thread goes through them.
+    Generic::Lock* GetLightLock() { return &m_lightLock; }
     void CreateStandardLights(Elemental::Root* root);                  // 0x006ff810
     Elemental::BaseTexture* GetTexture(int page, bool hasSubstitute, int unknown);   // 0x006fff40
     void ApplyNoTexture(Elemental::Snapshot* snapshot);         // 0x006fffa0
@@ -197,6 +199,8 @@ public:
                            bool hasMasks);                             // 0x007066b0
     void SetPageTexture(Elemental::BaseTexture* texture, int page);    // 0x00707560
     void DropLighting();                                               // 0x007076b0
+    // Whether something solid stands between a point and the place of the record of a light. Stands with the debris, SrDebrisMesh.cpp.
+    static bool IsBlocked(Elemental::Element* element, const Vec3& from);   // 0x008e8270  nobody calls it
     void UpdateMap(bool updatesPages);                                 // 0x00708ad0
     void DrawProjectorPicture(Elemental::Snapshot* snapshot, Elemental::Light* light, Elemental::BaseTexture* picture);   // 0x00709ad0
 

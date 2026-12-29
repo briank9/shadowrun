@@ -52,6 +52,16 @@ public:
     // INLINE: 0076a270 ?GetRadius@HUDBinding@sr@@QBEMXZ
     float GetRadius() const { float radius = m_radius * m_scale.x; return radius; }
 
+    bool IsMagicSelected();                                            // 0x0090e060
+    bool IsItemSelected();                                             // 0x0090e0a0
+    bool IsTechSelected();                                             // 0x0090e0e0
+    int  GetSelectedMagic();                                           // 0x0090e120
+    int  GetSelectedTech();                                            // 0x0090e160
+    int  GetSelectedItem();                                            // 0x0090e1a0
+    bool IsNothingSelected();                                          // 0x0090e1f0
+    void ConfirmSelection();                                           // 0x0090e250
+    void ClearSelection();                                             // 0x0090e2c0
+
     static NodeClassData* s_class;                                     // 0x0195a1a4
 
 private:

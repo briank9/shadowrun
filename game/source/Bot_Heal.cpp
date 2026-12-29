@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Heal.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00809770-0x0080a50f in the exe.
-// Not here: OnNoPath (0x00809b10) and Update (0x0080a480), because of how the state of the movement (AIMovement::m_state) is read.
 #include "Bot_Heal.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -88,6 +87,15 @@ void Bot_Heal::Leave()
     srAI* owner = (srAI*)m_owner.LookUp();
     m_endTime = owner->GetOwnTime();
     State::Leave();
+}
+
+// Notes the time when there was no way.
+// FUNCTION: 00809b10 ?OnNoPath@Bot_Heal@sr@@UAEXPBVReceiverMessage@Adept@@@Z
+void Bot_Heal::OnNoPath(const Adept::ReceiverMessage* message)
+{
+    srAI* owner = (srAI*)m_owner.LookUp();
+    if (owner->GetMovement()->GetPath()->GetError())
+        m_failTime = (float)owner->GetOwnTime();
 }
 
 // Rates how much a hurt bot wants to be healed: not near the goal of the artifact while somebody fights for it, and not at once again.
@@ -225,6 +233,22 @@ void Bot_Heal::StartMove()
             owner->GetMovement()->Start(position, goal.position, 4, owner->GetPathFlags(), places, 30.0f, 0, 0, 0);
         }
     }
+}
+
+// Goes on with healing: the common part of all states first, then the way to the one who needs help.
+// FUNCTION: 0080a480 ?Update@Bot_Heal@sr@@UAE_NXZ
+bool Bot_Heal::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (owner->GetMovement()->GetState() == 0 && !owner->GetSrEntity()->m_unknown17F)
+            StartMove();
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(speed);
+    }
+    return true;
 }
 
 // Runs the function of the base class and then a second function for the same object.

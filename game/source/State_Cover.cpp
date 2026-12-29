@@ -1,8 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Cover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00801330-0x00801d3a in the exe.
-// Not here: Update (0x00801d40), because of how the state of the movement (AIMovement::m_state) is read. ORIGINAL BUG in it (from the
-// matched version): it adds "m_noticeTime == 0.0" (0 or 1) to the duration, where the time itself was meant.
+// Left out: Update (0x00801d40), which has not been tried since the state of the movement (AIMovement::m_state) is volatile.
+// ORIGINAL BUG in it (from the matched version): it adds "m_noticeTime == 0.0" (0 or 1) to the duration, where the time itself was meant.
 #include "State_Cover.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"

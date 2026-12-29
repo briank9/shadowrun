@@ -158,7 +158,7 @@ public:
     // The button has to be let go before the links to it count again.
     void ResetBindings(int button);                                    // 0x00bce1e0
     // The group of a button: 0 for the first eight, 1 for the next four, 3 for the movement of the mouse, 2 for all others.
-    static int __stdcall GetButtonGroup(int button);                   // 0x00bcd650
+    int GetButtonGroup(int button);                                    // 0x00bcd650
 
     int                m_unknown04;                                    // +0x04
     bool               m_acquireSoon;                                  // +0x08

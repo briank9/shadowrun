@@ -3,6 +3,7 @@
 // The physics of a character of Shadowrun: the shapes of his body, the box in which he can pick things up, how he takes pushes, and
 // which walls he touches. The functions are at 0x008c9230-0x008ccd3b in the exe.
 #include "SrBipedGlue.h"
+#include "AngleTools.h"
 #include "ClassData.h"
 #include "Collidable.h"
 #include "DirectionFrame.h"
@@ -43,17 +44,6 @@ struct CalledVec3 : public Vec3
 };
 const Vec3& GetZeroVec3();                                             // 0x004a8ec0
 const Vec3& GetEpsilonVec3();                                          // 0x004a8f00
-
-// An angle that can be brought into the range from -pi to pi.
-struct WrappedAngle
-{
-    WrappedAngle() {}
-    WrappedAngle(float value) : m_value(value) {}
-    WrappedAngle operator-() const { return WrappedAngle(-m_value); }
-    WrappedAngle& Wrap();                                              // 0x00bc1ff0
-
-    float m_value;
-};
 
 struct ContactVector : public hkVector4
 {
@@ -389,7 +379,7 @@ void BipedGlue::DriveToObject(Havok::Collidable* object, float)
     if (m_object.LookUp()->IsMovedByNetwork())
         return;
     const Matrix4x3& place = object->GetElementHandle().Get()->GetLocalPlace();
-    SetTransform(place, Vec3::Zero(), Vec3::Zero(), false);
+    SetTransform(place, Vec3::NullVector(), Vec3::NullVector(), false);
 }
 
 // Notes as well how fast the character moves, in the world and as he sees it himself.

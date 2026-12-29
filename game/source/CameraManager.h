@@ -20,6 +20,7 @@ namespace sr
 {
 class Biped;
 class CameraPath;
+class humanPlayer;
 class srPlayer;
 
 // Smoothly changes a float from a start value to an end value over a given time.
@@ -72,6 +73,12 @@ public:
     void StopWatching();                                               // 0x008f2330
     void SetPlayer(const srPlayer* player);                            // 0x008f2860
     void SwitchToFirstPerson(bool isSmooth, float duration);           // 0x008f2880
+    void SwitchToOutsideView(bool isSmooth, float duration);           // 0x008f9230
+    void SwitchToSecondOutsideView(bool isSmooth, float duration);     // 0x008f9340
+    // Looks there at once, without a turn. The name is ours.
+    void SetAngles(const Angles& angles);                              // 0x007978a0
+    // INLINE: 007c2ab0 ?IsThirdPerson@CameraManager@sr@@QBE_NXZ
+    bool IsThirdPerson() const { return !m_isFirstPerson && !m_isSecondOutsideView; }
     void SetZoom(float zoom, bool isSmooth);                           // 0x008f2ea0
     void ResetZoom();                                                  // 0x008f3290
     void CreateCollisionBody(const Matrix4x3& place, Elemental::Camera* camera, unsigned short group);   // 0x008f33c0
@@ -79,16 +86,34 @@ public:
     void NextWatchedPlayer();                                          // 0x008f4950
     // The character that the camera follows, or another one when that is gone.
     Biped* GetWatched();                                               // 0x008f6910
-    void TurnView(float deltaTime, float yawInput, float pitchInput, bool isMouse);   // 0x008f6a50
-    void Update(float deltaTime);                                      // 0x008f7160
+    // INLINE: 00797640 ?IsFirstPerson@CameraManager@sr@@QBE_NXZ
+    bool IsFirstPerson() const { return m_isFirstPerson; }
+    // Between the view from the eyes and the view from outside.
+    void ToggleView(bool unknown1, bool unknown2);                     // 0x008f9450
+    // Turns the view, within the limits of the character. The times are those of the frame, for the game and the real one, and the time
+    // since the last turn.
+    void TurnView(const Angles& change, float duration, float realDuration, float idleTime);   // 0x008f6a50
+    void Update(float cameraTime, float gameTime);                     // 0x008f7160
     void AlignToTarget();                                              // 0x008f9080
 
     // What the player aims at. The name is a guess from HUDNavPoint::DrawNames.
     const ObjectHandle<Adept::Entity>& GetAimedObject() const { return m_aimedObject; }
+    // What SetAngles does, where cl did not call it.
+    void SetAnglesInPlace(const Angles& angles)
+    {
+        m_angles = angles;
+        m_targetAngles = angles;
+        m_unknown9C = 0.0f;
+        m_unknownA0 = 0.0f;
+    }
 
     static NodeClassData* s_class;                                     // 0x0195a0f8
 
 private:
+    friend class humanPlayer;
+    friend class ControlsManager;
+    friend void SnapInPlace(CameraManager* camera, const Angles& angles);
+
     ObjectHandle<srPlayer>      m_player;                              // +0x0c
     ObjectHandle<srPlayer>      m_watchedPlayer;                       // +0x10
     Adept::PlayerIdentifier     m_watchedId;                           // +0x18
@@ -109,7 +134,7 @@ private:
     Vec3                        m_firstPersonOffset;                   // +0xb8
     Vec3                        m_thirdPersonOffset;                   // +0xc4
     bool                        m_isFirstPerson;                       // +0xd0
-    bool                        m_unknownD1;                           // +0xd1
+    bool                        m_isSecondOutsideView;                 // +0xd1
     bool                        m_isStill;                             // +0xd2
     bool                        m_unknownD3;                           // +0xd3
     int                         m_unknownD4;                           // +0xd4
@@ -137,7 +162,7 @@ private:
     CameraPath*                 m_pathB;                               // +0x130
     ResourceId                  m_pathAId;                             // +0x138
     ResourceId                  m_pathBId;                             // +0x140
-    float                       m_unknown148;                          // +0x148
+    float                       m_outsideDistance;                     // +0x148
     hkSimpleShapePhantom*       m_phantom;                             // +0x14c
     hkShape*                    m_shape;                               // +0x150
     float                       m_unknown154;                          // +0x154

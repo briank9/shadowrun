@@ -10,6 +10,8 @@
 #include "PartyState.h"
 #include "UserName.h"
 
+namespace Netlib { struct Invitation; }
+
 namespace PCNetwork
 {
 class PartyClientTransaction;
@@ -108,7 +110,8 @@ public:
     bool AuthorizeTransaction(PartyUserTransaction& transaction);      // 0x0068e3e0
 
     // Opens a party on this machine.
-    void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes, int trunk); // 0x0068dc90
+    void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
+        Netlib::TrunkIndex trunk);                                     // 0x0068dc90
     void Reset();                                                      // 0x0068db00
     void SetUnknown1340(int value);                                    // 0x0068cdb0
     void SetDataPipes(Netlib::DataPipeFactory* dataPipes);             // 0x0068cdc0
@@ -119,6 +122,11 @@ public:
     // For the menu, once each. Return whether there was something.
     bool TakeJoinResult(int* result);                                  // 0x0068ce60
     bool TakeEvent(PartyEvent& event);                                 // 0x0068de30
+    // The names of the players in the party and who they are.
+    void ListMembers(Array<SharedWString>& names, Array<Netlib::UserIdentifier>& users);   // 0x00697ed0
+    bool HasPartyUser(const Netlib::UserIdentifier& user);              // 0x0068ced0
+    // Leaves the party of the player and joins the one of the other player who has invited him.
+    void AcceptInvitation(const Netlib::Invitation& invitation);       // 0x00694860
     PartyUser* FindPartyUser(const Netlib::UserIdentifier& user);      // 0x0068cee0
     bool IsReady();                                                    // 0x0068cff0
     Netlib::UserIdentifier GetLocalUser();                             // 0x006912e0

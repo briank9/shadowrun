@@ -36,6 +36,7 @@
 #include "HudRenderer.h"
 #include "IoResource.h"
 #include "SrLightManager.h"
+#include "Language.h"
 #include "LiveLibrary.h"
 #include "LockHolder.h"
 #include "MenuSceneManager.h"
@@ -92,17 +93,6 @@ extern bool g_isVibrationOn;                                           // 0x010f
 
 extern SharedWString* g_wideRootFolder;                                // 0x01276684
 extern const wchar_t g_emptyProductNumber[];                           // 0x00f43198  zeros
-
-// The languages of the game.
-struct Language
-{
-    const wchar_t* m_name;                                             // +0x00
-    int            m_number;                                           // +0x04  the one that Windows has for it
-    const wchar_t* m_unknown08;                                        // +0x08  0: the game does not have the language
-    float          m_unknown0C[2];                                     // +0x0c
-};
-enum { kNumLanguages = 11 };
-extern Language g_languages[kNumLanguages];                            // 0x010f07a0
 
 // Set when the picture is done; the other threads wait for it.
 extern PCNetwork::GameVersion g_version;                               // 0x019541f0
@@ -330,7 +320,7 @@ void srApplication::CloseGame()
     }
     Adept::Application::CloseGame();
     if (g_soundManager)
-        ((srConfig*)Elemental::GetConfig())->m_soundBanks->UnloadBanks();
+        sr::GetConfig()->m_soundBanks->UnloadBanks();
     for (int i = 0; i < 4; ++i)
     {
         delete m_leftStickUp[i];
@@ -395,13 +385,13 @@ void srApplication::ReleaseGraphics()
 }
 
 // Makes everything for the new size of the picture. A movie goes on, or ends when it cannot.
-// FUNCTION: 0070ce80 ?RestoreGraphics@srApplication@sr@@QAEXHII_N@Z
-void srApplication::RestoreGraphics(int unknown, unsigned width, unsigned height, bool isFullScreen)
+// FUNCTION: 0070ce80 ?RestoreGraphics@srApplication@sr@@QAEX_NII0@Z
+void srApplication::RestoreGraphics(bool changesScreen, unsigned width, unsigned height, bool isFullScreen)
 {
     if (m_areGraphicsReleased == 1)
     {
         srRenderTargetManager* targets = (srRenderTargetManager*)g_renderTargetManager;
-        targets->CreateTargets(unknown, width, height, isFullScreen);
+        targets->CreateTargets(changesScreen, width, height, isFullScreen);
         const Elemental::RenderTargetManager::Picture& picture = targets->GetPicture();
         width = g_pictureWidth;
         height = g_pictureHeight;
@@ -458,7 +448,7 @@ void srApplication::SetPicture(int x, int y, int width, int height, bool isFullS
         g_unknown10FCEBE = unknown1;
         g_isWideScreen = isWide;
         ReleaseGraphics();
-        RestoreGraphics(1, width, height, isFullScreen);
+        RestoreGraphics(true, width, height, isFullScreen);
         width = g_pictureWidth;
         height = g_pictureHeight;
     }
@@ -513,7 +503,7 @@ bool srApplication::CheckDevice()
     {
         if (GetAreGraphicsReleased() == 0)
             ReleaseGraphics();
-        RestoreGraphics(1, g_pictureWidth, g_pictureHeight, g_isFullScreen);
+        RestoreGraphics(true, g_pictureWidth, g_pictureHeight, g_isFullScreen);
     }
     else
         ReleaseGraphics();
@@ -1090,7 +1080,7 @@ void srApplication::Startup(int unknown, Elemental::Camera** cameras)
 {
     Adept::Application::Startup(unknown, cameras);
     if (g_soundManager)
-        ((srConfig*)Elemental::GetConfig())->m_soundBanks->LoadBanks();
+        sr::GetConfig()->m_soundBanks->LoadBanks();
     g_playerProfiles.Load();
     for (int i = 0; i < 4; i++)
     {
@@ -1265,7 +1255,7 @@ srApplication::srApplication(ClassData* classData) : Adept::Application(classDat
     m_numClears = 0;
     m_isServer = false;
     m_unknown1E9 = false;
-    m_unknown190 = 0;
+    m_numListedPlayers = 0;
     m_unknown1F0 = false;
     m_unknown1F2 = false;
     m_unknown1A0 = false;
@@ -1287,7 +1277,7 @@ srApplication::srApplication(ClassData* classData) : Adept::Application(classDat
     m_frameRateDrop = 0.0f;
     m_lastFrameRate = -1;
     m_frameRateWarning = 0.0f;
-    SetMember(m_unknown238, 0);
+    m_loadStage = 0;
     m_unknown650 = false;
     m_unknown652 = false;
     m_unknown651 = false;
