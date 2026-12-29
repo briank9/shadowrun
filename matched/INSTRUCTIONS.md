@@ -5843,3 +5843,11 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - **A better score is not a proof**: in 00c0c220 reading the next type earlier saved rows, but the original calls the table lookup first; rejected.
 - **Open**: in 00c11850 the exe has `tau`, `step`, `lastStep` (0x3c, 0x38, 0x37) above the ten one-byte temporaries, our code below them;
   00bfc200 has the same problem. About 20 forms did not change it (see the log).
+
+## LESSONS FROM CONTRIBUTOR PR #2849 (2026-12-28; 00b44e90 96.5 -> 99.8, 00c18080, 00b0eb80, 00bf3cb0 better, no match yet)
+
+- **The left side of a store counts too.** `(*this)(1) = ...` against `y = ...` can change the order of the operands of LATER sums and products
+  that read this component. Often the store and the read have to change together, one component at a time; either edit alone does nothing.
+- **A helper that serves two calls with different forms gets a copy for one of them** (00b0eb80, 00bf3cb0; as in PR #2847).
+- **00be3ff0**: the last two wrong bytes (683, 68d) can be right, but then another place is wrong (9 bytes at best). The places move with the
+  number of initialised locals in the inlined helpers; 12,000 combinations of extra locals gave no match, so filler does not solve it.
