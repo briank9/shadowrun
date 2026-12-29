@@ -4,6 +4,29 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2851: Log expanded hard_2130/hard_2196 sweeps (905/934 compiled variants)
+
+### `00c1f810` (`hard_2130`, `RTM /O2 /Gy`)
+- **Corrected exact site mapping (4 swapped x87 pairs, 8 of 1735 rows):**
+  1. `0x1df` (`f9ef,f9f1`): `work[0].m_fwd.setup` (line 323) `c.setCross(r0, dir)` (`r0.y` vs `dir.z`)
+  2. `0x7b2` (`ffc2,ffc6`): `work[0].m_fwd.getRelativeVelocity` (line 335) `d.mul4(m_linear0)` (`x`)
+  3. `0x800` (`0010,0014`): `work[0].m_fwd.getRelativeVelocity` (line 335) `t1.add4(d)` (`x`) — **eliminated with zero regressions in scratch `h2130_998.cpp` via `t1.x = t1.x;` in call-1 copy `getRelativeVelocity1`**
+  4. `0xf43` (`0753,0757`): **`work[1].m_fwd.applyImpulse` (line 362, unrolled `i=1`), NOT line 507 `w.m_side.applyImpulse`** (`ia.mul4(m_angular[0])` `x`). Manually unrolling line 359 adds +4 B (7033/7029), proving the original keeps `for (int i = 0; i < 2; i++)`.
+- **Self-assign directionality verified directly:** `t1.x = t1.x;` in `getRelativeVelocity1` cleanly fixes `0x800` (`0010,0014`), and `ap1_ia_sa_y` (`ia.y = ia.y;`) flips `ia.y * m_angular[0].y` in both `i=0` (`05a9`) and `i=1` (`0762`), confirming self-assigns push the assigned operand right.
+- **Per-site and multi-site levers:** `opeq0_su1_lin0` (`m_linear0.assign0(dir);` in `setup1`, `d=32`, 99.2%) and `bump_l0x` (`w.m_fwd.m_linear0.x = ...` before `rv1`, `d=34`, 99.0%) both fix `f9ef,f9f1+ffc2,ffc6`. `su1_l0_x/y/z` cleanly decompose into `059a/05c7+ffc2`, `12e1`, and `005b..008d+f9ef+136e`. `0753,0757` only flips under multi-site shifts (`sm4sv_lhs0` `d=62`, requiring **both** `getNonDiag*` and `applyImpulse*`; `m4_dref1` `d=56`; `simd_ctor_ref` `d=56`; `pre_ap2_dr7..9`; `top_dref_50..57`).
+- **Cancellation & extended counter scan:** `sm4sv_lhs0 + simd_ref` cancels `d=62`/`56` down to `d=44` (still `len=1750/1735`, 24.5%), while adding `cr_ptrx` or `m4_dref1` returns to `len=1751/1735` flipping `0753,0757` back. `top_dref_49..80` shows `49` = 7016 B, `50..57` = `len=1750` (`-0753,0757`), `59..76` = `len=1751`, `80` = `len=1750`, with no wrap back to 0.
+- **Inert / minor:** PR #2842 parameter-order swaps, `++i`, `getSimdAt_val`, and preceding TU functions `00c1f010..00c1f4c0` are inert or regress; `l0_ne`/`l2_ne`/`l10_ne` shift `005b..ff7a` (`d=32`); `gd_temp`/`gd_temp_s` shift only `faea,faee` (`d=24`).
+
+### `00a9e7f0` (`hard_2196`, `RTM /O2 /Gy /EHsc`)
+- **4 swapped x87 pairs remain (8 of 921 rows)** across block 3 `buildOrthonormal(dir, dir2, out)`: `0x995` (`f185,f189`), `0xb4f` (`f33f,f343`), and `0xc30/0xc39` + `0xc4f/0xc5c` (`f420,f424,f43f,f44c` — `base` already matches `dir.x * col2.z` at `0xc1f`, only `col2.x * dir.z` is swapped).
+- **Complete 16-mask lane sweep across blocks 1–3:** block 3 LHS `axleT.x`/`axleT(0)` and `axleT.z`/`axleT(2)` govern the three clean 3305 B states:
+  - `base` (`b3_m1/3/9/11`): 99.3%, 8 diffs.
+  - `b3_m8` (`axleT.x/.y/.z` + `axleT(3)`): **reproduces `d27k_base` without touching `initialAxleInB`** (99.2%, 9 diffs at `f40f..f450`, dropping to 8 diffs / 98.9% with `nz`-before-`ny` in `setCrossC`).
+  - `b3_m4` (`axleT.x/.y` + `axleT(2) = stored.z` + `axleT.w`): 97.8%, fixes `f185,f189` and all of `f420..f44c` while shifting `f172,f174` and fallback `f2f1..f367`.
+- **3-state `.x`-read machine on `setCrossC`:** on `d27k_base`, `0/1/9/10/11/12` direct member reads stay at `3305 B / 9 diffs`, while ANY `2..8` reads (regardless of `nx`/`ny`/`nz`) emit identical `3307 B / 15 diffs` (`+ef04..ef10`); on `base`, `1..5` give `3307 B` and `6..12` return to `3305 B`.
+- **Exact period-64 dead-ref wave:** on `d27k_bc_dr1..63`, `dr0..4` and `dr57..63` return to `99.2%` (`f40f..f450` only), `dr50..56` hit `f2f1..f367 + f40f..f450`, and `dr16..29` / `dr35..36` drop to `3301 B` (`d=145`, breaking `eb11..efd8`). At function top (`b_top_dr1..16`), `1..10` are inert, `11..13` jump to `3317 B`, and `14..16` jump to `3303 B`.
+- **Other tested axes:** `00a99380`-style per-site self-assigns, PR #2842 parameter-order swaps, `m_col*` direct access, by-value `operator()(int)` clones, `setCols`, `length3`/`normalize3`, and `operator=` return changes did not isolate a clean fix. Preceding TU functions `00a9bf60`/`00a9c400` are inert; `00a9c760`, `00a9b510`, `00a9d1a0`, and `00a9def0` regress.
+
 ## PR 2850: Log hard_2130 (00c1f810) and hard_2196 (00a9e7f0) RTM sweeps and learned lessons
 
 ### `00c1f810` (`hard_2130`, `RTM /O2 /Gy`)

@@ -156,6 +156,16 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     Havok loop with the helpers of the matched 00b434c0 matched, and even the x87 order came out right by itself. Two things did it: the BODY of
     `hkQuaternion::setMul` is visible (`inline __declspec(noinline)`), so cl knows the call leaves the other transform alone, and
     `hkVector4::operator=` copies four floats one by one.
+  - REPLACE THE WHOLE HAVOK HEADER AT ONCE (PR 2854: 00b44e90, 00b45780, 00be3ff0, 00bf5330, all from 99% to 100% in natural code). Take the header
+    of one of these four, one plain definition per helper for all calls, and drop every hand-tuned copy, join and filler. One helper at a time
+    scores LOWER, that is why the plain forms looked wrong before.
+  - x87 operand order hangs on the NUMBERS cl gives to names. One inlined call, named reference or used local more or less moves every number
+    after it, so a wrong helper shows up as swapped operands somewhere else. Vary which references have names, not the operand order.
+    Unused locals and extra declarations do not count (measured on 00a3d7a0).
+  - Class shapes that matter: enum members are `hkEnum<ENUM, STORAGE>` whose `operator==` gives `hkBool`; `hkPadSpu<T>` around the values of the
+    solver input; `compareLessThan4` and its sisters read through `getSimdAt(i)`, `allAreSet` gives `hkBool`; `hkRotation` is an `hkMatrix3`.
+  - Match the out-of-line copies of the inlined helpers first, with the same text. They show which helper is wrong.
+  - "Loaded one slot too late": a local passed by address to a call, declared OUTSIDE of the inner block, makes later pointer loads come earlier.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
