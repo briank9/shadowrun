@@ -1,1 +1,2 @@
 00b09ac0	99.1	7389	0	/O2 /Gy	unchanged, 54 wrong bytes. 7,389 variants of accessors, named operands and helper spellings: none better
+00b09ac0	99.1	45000	3500	/O2 /Gy	unchanged (54 wrong bytes). Own copy of every vector helper per call, store and read forms changed together per component: 48 wrong bytes (d6c and 16cd exact, 1336 and 134d partly), but that needs 31 odd spellings in more than 20 one-off helpers, so not installed. Order of the terms in dot3 has no effect (cl sorts the sum). 6e7, 755, f74 and 12f6 (y before x) never moved

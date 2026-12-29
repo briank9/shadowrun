@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (99.6% of the bytes, 25 insndiff rows incl. the 19 jump-table/data rows, was 36), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x and dots.y, point-point names r2 = m_radiusSumSqrd, point-edge interpolates with the accessor form setInterpolate4_R, the loop body uses *cpp directly (no ContactPoint& cp); left: case 10 first interpolate w (fmul [ecx+0xc] slot), case 13 n.dot3(diff) x/y order, mov edx/ebx after the removePoint call. The count of used float locals is load-bearing: adding or removing one moves these rows
+// STATUS: PARTIAL (99.7% of the bytes), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x and dots.y, point-point names r2 = m_radiusSumSqrd, point-edge interpolates with the accessor form setInterpolate4_R, the loop body uses *cpp directly (no ContactPoint& cp); left: x/y load order in three products (case 6 cross length, case 7 normal length, case 13 n.dot3(diff)), mov edx/ebx after the removePoint call. The count of used float locals is load-bearing: adding or removing one moves these rows
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -15,6 +15,8 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    // edge-point only: reading b through the accessor puts the operands of the edge-edge interpolation in the original order
+    __forceinline void setSub4_E(const hkVector4& a, const hkVector4& b) { x = a.x - b(0); y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
         const hkReal nx = a.y * b.z - a.z * b.y;
         const hkReal ny = a.z * b.x - a.x * b.z;
@@ -186,7 +188,7 @@ static __forceinline hkResult hkGsk_edgePoint(const hkpGskManifoldWork& work, co
     if (work.m_radiusSumSqrd * len2 < 0.0f || (mask & 0xc)) return hkRes(1);
     hkReal t = dots.x / (dots.x + dots.y);
     pointA.setInterpolate4(b, a, t);
-    diff.setSub4(pointA, c);
+    diff.setSub4_E(pointA, c);
     return hkRes(0);
 }
 
