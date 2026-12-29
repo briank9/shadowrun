@@ -186,6 +186,17 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     An unused last parameter (`info` in Halo 3) leaves no code but takes a number too.
   - Symbol numbers restart in every function: many variants fit in one file, each in its own namespace (48 in 1.5 seconds).
   - A search over named references also picks ones that nothing uses. That is filler: remove them or use them before handing in.
+  - REBUILD FIRST, TUNE LATER (00afb2e0, 68.4% to 100% with the split of the reference). A text at 99% is often a dead end: thousands of small
+    changes to 00bf5d30 and 00c18080 gave nothing, a new text starts lower but improves in big steps. Compare with stack slots masked while
+    the structure still moves.
+  - Compare the control flow of each REGION before you move it to the reference's shape: PC and Xbox code are not always split the same way
+    (the header block of 00c18080 outside of the loop was already right).
+  - A float that is written and read back at once (`fstp [slot]`, `fld [slot]`) had a NAME in the original; without that it was a bare expression.
+  - An inline function that returns early stays an inline function; then vary the NUMBER OF EXITS. With one success and one failure exit the
+    result code sat in memory as in the exe, with more it stayed in a register (00b09ac0, `reduceDimension()`).
+  - For the last pairs ask "which choice removes row N", not "which choice has the best total": one gain can hide behind another loss.
+    A pair that no number of extra inline calls (0 to 400) flips does not depend on numbering: look for another expression.
+  - Jump tables and unresolved addresses look like wrong rows in a listing but are not. Only check.py and constcheck.py decide.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.

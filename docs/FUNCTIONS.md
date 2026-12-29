@@ -40222,12 +40222,6 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [008f9d10](../matched/008f9d10_sr_srWorld_vf5B.cpp) | `sr::srWorld::StepMovingObjects` | Runs one step for every object in the list of moving objects. | matched | from code |
 | [00969100](../matched/00969100_sr_Biped_vf59.cpp) | `sr_Biped_vf59` | Updates where an attached or carried biped is: stops its controller when needed, copies the world transform of the object it is attached to, or combines its stored rotation and offset with that base transform, and applies the result. Returns true when it moved. | matched | from code |
 
-## Other
-
-| Address | Name | What it does | State | Known how |
-|---|---|---|---|---|
-| [00afb2e0](../matched/00afb2e0_Havok_FUN_00afb2e0.cpp) | `hkCollideCapsuleUtilCapsVsTri` | Collides a capsule with a triangle and writes up to three contact points: end points inside the triangle prism, the crossing case, and the closest triangle edges (or a manifold when asked). | in progress | from code |
-
 ## Particles
 
 | Address | Name | What it does | State | Known how |
@@ -44789,6 +44783,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00af9fa0](../matched/00af9fa0_Geom_CapsulePairDistance.cpp) | `hkCollideCapsuleUtilManifoldCapsVsCaps` | Finds up to three contact points between two capsules: the closest point and one near each end. | matched | from code |
 | [00afacb0](../matched/00afacb0_Mat44_Invert.cpp) | `hkCollideTriangleUtil_calcTrianglePlanesB_00afacb0` | Builds a matrix and normal from the corners of a triangle. | matched | from code |
 | [00afaf50](../matched/00afaf50_Math_SweepSpheresTime.cpp) | `hkCollideCapsuleUtil_closestPointCapsVsCaps` | Finds the contact between two capsules: nearest points of both middle lines, the direction and the distance; tells when they are too far apart. | matched | from code |
+| [00afb2e0](../matched/00afb2e0_Havok_FUN_00afb2e0.cpp) | `hkCollideCapsuleUtilCapsVsTri` | Collides a capsule with a triangle and writes up to three contact points: end points inside the triangle prism, the crossing case, and the closest triangle edges (or a manifold when asked). | matched | from code |
 | [00afc760](../matched/00afc760_Havok_FUN_00afc760.cpp) | `Havok_Get_ToResult_00afc760` | Writes the byte at +0x22 of the object to the place given by the argument and returns the argument. | matched | from code |
 | [00afc770](../matched/00afc770_Havok_FUN_00afc770.cpp) | `Havok_Obj_StoreValues_00afc770` | Stores the low byte of the argument at +0x22 of the object. | matched | from code |
 | [00afc780](../matched/00afc780_Obj_FlagGe8.cpp) | `Obj_FlagGe8` | Writes whether the byte at +0x21 of the object is at least 8 to the place given by the argument and returns the argument. | matched | from code |

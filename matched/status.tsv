@@ -57013,7 +57013,7 @@ matched/00af9f60_Havok_FUN_00af9f60.cpp	04405cdb26b8	00af9f60	Havok_FUN_00af9f60
 matched/00af9fa0_Geom_CapsulePairDistance.cpp	48156e971c14	00af9fa0	Havok::FUN_00af9fa0	100.0	3334
 matched/00afacb0_Mat44_Invert.cpp	43790628508e	00afacb0	Havok::Mat44_Invert	100.0	672
 matched/00afaf50_Math_SweepSpheresTime.cpp	0b980dcbd224	00afaf50	Havok::Math_SweepSpheresTime	100.0	898
-matched/00afb2e0_Havok_FUN_00afb2e0.cpp	47492971028a	00afb2e0	Havok::FUN_00afb2e0	68.4	4900
+matched/00afb2e0_Havok_FUN_00afb2e0.cpp	629adf543415	00afb2e0	Havok::FUN_00afb2e0	100.0	4900
 matched/00afc610_Mat4_TransformVec4Array.cpp	b65998cfdab3	00afc610	Havok::Mat4_TransformVec4Array	100.0	333
 matched/00afc760_Havok_FUN_00afc760.cpp	6d224fc0a35f	00afc760	Havok_FUN_00afc760	100.0	12
 matched/00afc770_Havok_FUN_00afc770.cpp	dcaa9fe8922a	00afc770	Havok_FUN_00afc770	100.0	10

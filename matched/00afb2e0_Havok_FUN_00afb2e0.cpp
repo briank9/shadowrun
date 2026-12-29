@@ -1,8 +1,9 @@
-// STATUS: 68.4% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): stock unaliased transform copy; pointIdx declared before dA puts inside[0] in memory as in the original (mask area exact). 21 rows left (30 with stack slots), 2 bytes long: x87 order in the z row of the point transform, the edge test and the manifold distance sum, and the manifold loop reloads combined after the call ([esp+0x1c]) where the original reloads it at the loop head from [esp+0x18]
+// STATUS: MATCH
+// SOURCE: the structure (one pointer per block, combined mask computed inside the manifold branch) was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkCollideCapsuleUtilCapsVsTri
-// DOES: Collides a capsule with a triangle and writes up to three contact points: end points inside the triangle prism, the crossing case, and the closest triangle edges (or a manifold when asked).
+// DOES: [Physics] Collides a capsule with a triangle and writes up to three contact points: end points inside the triangle prism, the crossing case, and the closest triangle edges (or a manifold when asked).
 #include <math.h>
 typedef float hkReal;
 struct hkMath {
@@ -30,17 +31,17 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1(0); y = v0.y - v1.y; z = v0(2) - v1.z; w = v0.w - v1.w; }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v(3); }
     __forceinline void mul4(const hkSimdReal& rs) { x *= rs; y *= rs; z *= rs; w *= rs; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a.x + b(0) * r; (*this)(1) = a(1) + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = b(3) * r + a(3); }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { (*this)(0) = a.x + b(0) * r; (*this)(1) = a.y + b(1) * r; (*this)(2) = a(2) + b(2) * r; (*this)(3) = a(3) + b(3) * r; }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal r = t; const hkReal s = 1.0f - r; x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w; }
     __forceinline void setInterpolate4S(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        set(v1(1) * v2(2) - v1(2) * v2(1), v1(2) * v2(0) - v1(0) * v2(2), v1(0) * v2(1) - v1(1) * v2(0), 0.0f);
+        set(v1(1) * v2(2) - v1(2) * v2(1), v1(2) * v2(0) - v1(0) * v2(2), v1.x * v2.y - v1(1) * v2(0), 0.0f);
     }
     __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
     __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
     __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline hkVector4Comparison compareLessThan4(const hkVector4& a) const { hkVector4Comparison ret; ret.m_mask = ((x < a.x) ? hkVector4Comparison::MASK_X : 0) | ((y < a.y) ? hkVector4Comparison::MASK_Y : 0) | ((z < a.z) ? hkVector4Comparison::MASK_Z : 0) | ((w < a.w) ? hkVector4Comparison::MASK_W : 0); return ret; }
+    __forceinline hkVector4Comparison compareLessThan4(const hkVector4& a) const { hkVector4Comparison ret; ret.m_mask = ((x < a.x) ? hkVector4Comparison::MASK_X : 0) | ((y < a.y) ? hkVector4Comparison::MASK_Y : 0) | ((z < a(2)) ? hkVector4Comparison::MASK_Z : 0) | ((w < a.w) ? hkVector4Comparison::MASK_W : 0); return ret; }
     __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
 struct hkMatrix3 {
@@ -56,7 +57,7 @@ struct hkTransform {
     hkVector4 m_translation;
     __forceinline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
     __forceinline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
-    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline hkReal& operator()(int r, int c) { return c < 3 ? m_rotation(r, c) : m_translation(r); }
     __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
@@ -72,7 +73,7 @@ struct hkContactPoint {
     hkContactPoint& operator=(const hkContactPoint& o);                    // out of line
     __forceinline hkVector4& getPosition() { return m_position; }
     __forceinline hkVector4& getSeparatingNormal() { return m_separatingNormal; }
-    __forceinline const hkReal& getDistance() const { return m_separatingNormal(3); }
+    __forceinline hkReal getDistance() const { return m_separatingNormal.w; }
     __forceinline void setDistance(hkReal d) { m_separatingNormal(3) = d; }
 };
 struct PointTriangleDistanceCache { hkReal m_invEdgeLen[3]; hkReal m_invNormalLen; hkReal m_normalLen; };
@@ -115,7 +116,6 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
                                    const PointTriangleDistanceCache& cache, hkReal collisionTolerance, int searchManifold, hkContactPoint* points)
 {
     hkTransform planeEquations;
-    ClosestLineSegLineSegResult result;
     hkVector4 normal;
     calcTrianglePlaneDirections(triVertices, cache, planeEquations, normal);
 
@@ -137,7 +137,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
     if (outside0.getMask() & outside1.getMask()) {
         return;
     }
-    if (dots[0].w < -checkRadius && dots[1].w < -checkRadius) {
+    if (dots[0](3) < -checkRadius && dots[1](3) < -checkRadius) {
         return;
     }
 
@@ -148,38 +148,38 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
 
     if (inside[0].getMask(hkVector4Comparison::MASK_W) ^ inside[1].getMask(hkVector4Comparison::MASK_W)) {
         // the capsule crosses the triangle plane
-        hkReal t = dots[0].w / (dots[0].w - dots[1].w);
+        hkReal t = dots[0](3) / (dots[0](3) - dots[1](3));
         hkVector4 hit; hit.setInterpolate4(dots[0], dots[1], t);
-        if (hit.x < g_zeroVector.x && hit.y < g_zeroVector.y && hit.z < g_zeroVector.z) {
-            points[1].setDistance(-3.40282e+38f);
-            for (int i = 0; i < 2; i++) {
+        if (hit(0) < g_zeroVector.x && hit.y < g_zeroVector.y && hit.z < g_zeroVector.z) {
+            hkContactPoint* point = &points[1];
+            point->setDistance(-3.40282e+38f);
+            for (int i = 0; 2 > i; i++) {
                 if (inside[i].allAreSet(hkVector4Comparison::MASK_XYZ)) {
-                    hkReal dist = -hkMath::fabs(dots[i].w) - radiusSum;
-                    if (dist > points[1].getDistance()) {
+                    const hkReal dist = -hkMath::fabs(dots[i](3)) - radiusSum;
+                    if (dist > point->getDistance()) {
                         if (inside[i].anyIsSet(hkVector4Comparison::MASK_W)) {
-                            points[1].m_separatingNormal = normal;
-                            points[1].m_position.setAddMul4(capsAPoints[i], normal, triBRadius - dots[i].w);
+                            point->m_separatingNormal = normal;
+                            point->m_position.setAddMul4(capsAPoints[i], normal, triBRadius - dots[i](3));
                         } else {
-                            points[1].m_separatingNormal.setNeg4(normal);
-                            points[1].m_position.setAddMul4(capsAPoints[i], normal, -triBRadius - dots[i].w);
+                            point->m_separatingNormal.setNeg4(normal);
+                            point->m_position.setAddMul4(capsAPoints[i], normal, -triBRadius - dots[i](3));
                         }
-                        points[1].setDistance(dist);
+                        point->setDistance(dist);
                     }
                 }
             }
 
             hkVector4 edge; edge.setSub4(dots[1], dots[0]);
             for (int j = 0; j < 3; j++) {
-                hkReal ew = edge.w;
+                hkReal ew = edge(3);
                 hkReal ej = edge(j);
-                hkReal len2 = ej * ej + ew * ew;
+                hkReal len2 = ew * ew + ej * ej;
                 hkReal invLen2 = 1.0f / len2;
-                hkReal cr = ej * dots[0].w - ew * dots[0](j);
+                hkReal cr = ej * dots[0](3) - ew * dots[0](j);
                 hkReal dist2 = cr * cr * invLen2;
-                hkReal maxD = radiusSum + points[1].getDistance();
+                hkReal maxD = points[1].getDistance() + radiusSum;
                 if (dist2 < maxD * maxD) {
-                    hkReal dt = dots[0](j) * ej + ew * dots[0].w;
-                    hkReal t2 = -invLen2 * dt;
+                    hkReal dt = ej * dots[0](j) + ew * dots[0](3); hkReal t2 = -invLen2 * dt;
                     if (t2 > -0.0001f && t2 < 1.0001f) {
                         hkVector4 edgeNormal;
                         edgeNormal.set(planeEquations.m_rotation.m_col0(j), planeEquations.m_rotation.m_col1(j), planeEquations.m_rotation.m_col2(j), 0.0f);
@@ -189,12 +189,12 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
                         }
                         edgeNormal.mul4(ew);
                         hkReal ne = -ej;
-                        points[1].m_separatingNormal.setAddMul4(edgeNormal, normal, ne);
-                        points[1].m_separatingNormal.normalize3();
+                        point->m_separatingNormal.setAddMul4(edgeNormal, normal, ne);
+                        point->m_separatingNormal.normalize3();
                         hkVector4 cp; cp.setInterpolate4S(capsAPoints[0], capsAPoints[1], t2);
                         hkReal dist = -hkMath::sqrt(dist2);
-                        points[1].m_position.setAddMul4(cp, points[1].m_separatingNormal, triBRadius - dist);
-                        points[1].setDistance(dist - radiusSum);
+                        point->m_position.setAddMul4(cp, point->m_separatingNormal, triBRadius - dist);
+                        point->setDistance(dist - radiusSum);
                     }
                 }
             }
@@ -204,18 +204,21 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
 
     int pointIdx = 0;
     hkVector4 dA; dA.setSub4(capsAPoints[1], capsAPoints[0]);
+    hkContactPoint* point = points;
     bool edgesOnly = false;
-    int combined = inside[0].getMask() | inside[1].getMask();
 
-    if ((combined & 0xe) != 0xe) {
+    if (((inside[0].getMask() | inside[1].getMask()) & 0xe) != 0xe) {
         if (searchManifold) {
+            int combined = inside[0].getMask() | inside[1].getMask();
             points[0].setDistance(collisionTolerance);
             points[1].setDistance(collisionTolerance);
             points[2].setDistance(collisionTolerance);
             hkContactPoint closest;
             closest.setDistance(3.40282e+38f);
-            for (int bit = 8, e = 0; e < 3; bit >>= 1, e++) {
-                if (!(bit & combined)) {
+            int bit = 8;
+            for (int e = 0; e < 3; bit >>= 1, e++) {
+                if (bit & combined) continue;
+                {
                     hkVector4 edgePts[2];
                     edgePts[0] = triVertices[vertexToEdgeLut[e + 2]];
                     edgePts[1] = triVertices[vertexToEdgeLut[e]];
@@ -233,17 +236,16 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARad
         goto EDGES;
     }
 
-    for (; pointIdx < 2; points++, pointIdx++) {
+    for (; pointIdx < 2; point++, pointIdx++) {
         if (inside[pointIdx].allAreSet(hkVector4Comparison::MASK_XYZ)) {
             if (inside[pointIdx].anyIsSet(hkVector4Comparison::MASK_W)) {
-                points[0].m_position.setAddMul4(capsAPoints[pointIdx], normal, (-triBRadius - dots[pointIdx].w));
-                points[0].m_separatingNormal.setNeg4(normal);
-                points[0].setDistance(-dots[pointIdx].w - radiusSum);
+                point->m_position.setAddMul4(capsAPoints[pointIdx], normal, (-triBRadius - dots[pointIdx](3)));
+                point->m_separatingNormal.setNeg4(normal);
+                point->setDistance(-dots[pointIdx](3) - radiusSum);
             } else {
-                hkReal d = triBRadius - dots[pointIdx].w;
-                points[0].m_position.setAddMul4(capsAPoints[pointIdx], normal, d);
-                points[0].m_separatingNormal = normal;
-                points[0].setDistance(dots[pointIdx].w - radiusSum);
+                point->m_position.setAddMul4(capsAPoints[pointIdx], normal, (triBRadius - dots[pointIdx](3)));
+                point->m_separatingNormal = normal;
+                point->setDistance(dots[pointIdx](3) - radiusSum);
             }
             continue;
         }
@@ -258,8 +260,9 @@ EDGES:
                 {
                     const hkVector4& B = triVertices[vertexToEdgeLut[e + 2]];
                     hkVector4 dB; dB.setSub4(triVertices[vertexToEdgeLut[e]], B);
+                    ClosestLineSegLineSegResult result;
                     int r = closestLineSegLineSeg(capsAPoints[0], dA, B, dB, result);
-                    const hkReal maxD = points[0].getDistance() + radiusSum;
+                    const hkReal maxD = point->getDistance() + radiusSum;
                     if (result.m_distanceSquared < maxD * maxD) {
                         if (r & (1 << pointIdx)) {
                             if (!edgesOnly) {
@@ -286,9 +289,9 @@ EDGES:
                             nrm.setNeg4(nrm);
                         }
                         hkReal d = triBRadius - dist;
-                        points[0].m_position.setAddMul4(result.m_closestPointA, nrm, d);
-                        points[0].m_separatingNormal = nrm;
-                        points[0].setDistance(dist - radiusSum);
+                        point->m_position.setAddMul4(result.m_closestPointA, nrm, d);
+                        point->m_separatingNormal = nrm;
+                        point->setDistance(dist - radiusSum);
                     }
                 }
             }
