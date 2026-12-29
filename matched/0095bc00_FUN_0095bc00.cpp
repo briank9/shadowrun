@@ -1,5 +1,5 @@
-// STATUS: 94.5% on top of the 93.9% file (Mat34::setMul in the form of 00624010, res.setMul(mat, inv)): caller passes worldFromModel itself (no wfm alias), the pelvis setBoneLocalSpace goes through a plain cast (no p0 local), each PUT_BONE copy takes a named const hkQsTransform& lb = local[bone] right before the setMul, setRotatedDir names const hkVector4& imag = quat.getImag(), hkQsTransform::setMul names const hkQuaternion& ar = a.m_rotation, quat setMul crosses q0.m_vec/q1.m_vec, Min takes const float&. Pelvis call keeps the 0095b0e0 text in namespace B0, all other helpers x,y,z,w; volatile Resolve kept; frame 7D4h, exact length, no filler.
-// Differs: PUT_BONE setMul copy 2 (61 rows: setRotatedDir ret spill/register roles; not a count: 0-63 extra inline layers leave it at 41-61), copies 5/6 7/10 rows; copies 1, 3, 4 exact; calc block (B0 setRotatedDir) x of q2minus1 and [ecx+eax] address order; loop 2 'and [edx+eax]'.
+// STATUS: 94.6% on top of the 94.5% file (h2238g/best.cpp): hkVector4::addMul4 takes its scalar as const hkReal& (pelvis region 127 -> 109 rows), hkQsTransform::setMul names const hkVector4& as = a.m_scale for the scale product (setMul copy 6 10 -> 6). Earlier: Mat34::setMul in the form of 00624010, caller passes worldFromModel itself, plain-cast pelvis setBoneLocalSpace, named const hkQsTransform& lb per PUT_BONE, named imag in setRotatedDir, named ar in hkQsTransform::setMul, setCross(q0.m_vec, q1.m_vec), Min by const float&. Pelvis call keeps the 0095b0e0 text in namespace B0, all other helpers x,y,z,w; volatile Resolve kept; frame 7D4h, exact length, no filler.
+// Differs: PUT_BONE setMul copy 2 (61 rows: setRotatedDir ret spill/register roles), copy 5 (7 rows: x of the translation add and x of the scale product in the other operand order), copy 6 (6 rows: x of ret = direction * q2minus1 and w of the translation add swapped, one scheduling move); copies 1, 3, 4 exact; calc block x of q2minus1 and [ecx+eax] address order; loop 2 'and [edx+eax]'.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -52,7 +52,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(const hkReal& r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setBroadcast(const hkVector4& v, int i) { const hkReal& r = v(i); x = r; y = r; z = r; w = r; }
@@ -89,7 +89,8 @@ struct hkQsTransform {
     hkVector4 rotated; rotated.setRotatedDir(ar, b.m_translation);
     m_translation.setAdd4(a.m_translation, rotated);
     m_rotation.setMul(ar, b.m_rotation);
-    m_scale.setMul4(a.m_scale, b.m_scale);
+    const hkVector4& as = a.m_scale;
+    m_scale.setMul4(as, b.m_scale);
   }
   __forceinline void setMulInverseMul(const hkQsTransform& a, const hkQsTransform& b) {
     hkQsTransform inv;
