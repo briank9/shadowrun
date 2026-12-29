@@ -121,10 +121,10 @@ World::~World()
     m_objects.ReleaseAll();
     Adept::Cell* cell = m_mainCell.LookUp();
     if (cell)
-        cell->Vf07();
+        cell->Release();
     cell = m_secondCell.LookUp();
     if (cell)
-        cell->Vf07();
+        cell->Release();
     m_lock.EnterWrite();
     if (m_unknown15C)
         m_unknown15C->RemoveReference();

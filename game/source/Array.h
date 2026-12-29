@@ -12,6 +12,7 @@ class Array
 public:
     Array() : m_data(0), m_size(0) {}
     explicit Array(int size) : m_data(0), m_size(0) { SetSize(size); }
+    Array(const Array& other) : m_data(0), m_size(0) { CopyFrom(&other); }
     ~Array()
     {
         if (m_data)
@@ -129,6 +130,25 @@ public:
         }
     }
 
+    // The same; the new size is read back for the memory (sr::MultipassSnapshot).
+    __forceinline void SetSizeReadBack(int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            if (m_data)
+                delete[] m_data;
+            m_size = size;
+            m_data = new (g_gameHeapReference) T[m_size];
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+    }
+
     // ORIGINAL BUG: SetSize leaves the old size when the new one is 0, so the loop here writes through a null pointer.
     __forceinline void Assign(const T* data, int size)
     {
@@ -223,6 +243,37 @@ public:
                     {
                         --i;
                         data[i] = m_data[i];
+                    }
+                    delete[] m_data;
+                }
+                m_data = data;
+            }
+            else
+            {
+                delete[] m_data;
+                m_data = 0;
+            }
+            m_size = size;
+        }
+    }
+
+    // The same, copying through references, as in sr::srMultipassCamera::CopyToSnapshot.
+    __forceinline void ResizeByReference(int size, int numToKeep)
+    {
+        if (size != m_size)
+        {
+            if (size > 0)
+            {
+                T* data = new (g_gameHeapReference) T[size];
+                if (m_data)
+                {
+                    int i = numToKeep < m_size ? numToKeep : m_size;
+                    while (i)
+                    {
+                        --i;
+                        const T& from = m_data[i];
+                        T& to = data[i];
+                        to = from;
                     }
                     delete[] m_data;
                 }

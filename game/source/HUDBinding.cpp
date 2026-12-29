@@ -6,13 +6,16 @@
 #include "GameMemory.h"
 #include "HUDBinding.h"
 #include "AdeptSoundManager.h"
+#include "BipedModel.h"
 #include "ControlsManager.h"
+#include "EquipmentModel.h"
 #include "ErrorList.h"
 #include "GameClock.h"
 #include "HUDBitmap.h"
 #include "HudRenderer.h"
 #include "HUDWindow.h"
 #include "Magic.h"
+#include "NodeReferenceRelease.h"
 #include "PCWindow.h"
 #include "ProjectileModel.h"
 #include "SrBiped.h"
@@ -822,6 +825,68 @@ void HUDBinding::Draw()
         DrawMessage();
 }
 
+// Takes the names of the techs, the magics and the things to throw from their settings, once.
+// FUNCTION: 00911680 ?LoadNames@HUDBinding@sr@@AAEXXZ
+void HUDBinding::LoadNames()
+{
+    m_hasNames = true;
+    ErrorList errors;
+    humanPlayer* player = m_window->GetPlayer().LookUp();
+    if (!player)
+        return;
+    Biped* biped = player->GetBiped().Get();
+    if (!biped)
+        return;
+    BipedModel* model = ((const NodeReference<BipedModel>&)biped->GetModelReference()).GetByCall();
+    if (!model)
+        return;
+    for (int i = 0; i < 7; ++i)
+    {
+        Entry& entry = s_techEntries[i];
+        if (entry.m_tech == -1)
+        {
+            ResourceId item;
+            if (entry.m_item == 0)
+                item = m_firstItem;
+            else
+                item = m_secondItem;
+            if (item != g_noResource)
+            {
+                NodeReference<ProjectileModel> projectile((ProjectileModel*)Adept::ComponentModel::GetShared(item, &errors));
+                ProjectileModel* settings = projectile.GetByCall();
+                entry.m_name = settings->m_name.GetText();
+            }
+            else
+            {
+                entry.m_name = L"grenade ID not set in hud";
+            }
+        }
+        else
+        {
+            ResourceId tech = model->GetTechId(entry.m_tech);
+            if (tech != g_noResource)
+            {
+                SharedWString unused;
+                NodeReference<EquipmentModel> equipment((EquipmentModel*)Adept::ComponentModel::GetShared(tech, &errors));
+                EquipmentModel* settings = equipment.GetByCall();
+                entry.m_name = settings->m_name.GetText();
+            }
+        }
+    }
+    for (int i = 0; i < 7; ++i)
+    {
+        Entry& entry = s_magicEntries[i];
+        int number = entry.m_magic;
+        ResourceId magic = model->GetMagicId(number);
+        if (magic != g_noResource)
+        {
+            SharedWString unused;
+            NodeReference<EquipmentModel> equipment((EquipmentModel*)Adept::ComponentModel::GetShared(magic, &errors));
+            entry.m_name = equipment.Get()->m_name.GetText();
+        }
+    }
+}
+
 // FUNCTION: 00912230 ??0HUDBinding@sr@@QAE@PAVClassData@@@Z
 HUDBinding::HUDBinding(ClassData* classData) : HUDElement(classData)
 {
@@ -1058,3 +1123,7 @@ void HUDBinding::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 
 // INLINE: 0090e240 ??$IsA@VHUDBinding@sr@@@Node@@QBE_NXZ
 // INSTANTIATE: template bool Node::IsA<sr::HUDBinding>() const;
+
+// Copies of small functions and templates that the exe has of its own.
+// INLINE: 0090e820 ??1Entry@HUDBinding@sr@@QAE@XZ
+// INLINE: 0090e7b0 ??1?$NodeReference@VEquipmentModel@sr@@@@QAE@XZ

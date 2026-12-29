@@ -234,12 +234,12 @@ void BuyMenu::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
                 stream->ReadBytes(&m_weapons[j].m_upkeep, sizeof(unsigned));
         }
         IO::ReadValue(stream, m_text7C);
-        stream->ReadBytes(&m_unknownD0, sizeof(ResourceId));
-        stream->ReadBytes(&m_unknownD8, sizeof(ResourceId));
-        stream->ReadBytes(&m_unknownE0, sizeof(ResourceId));
-        stream->ReadBytes(&m_unknownE8, sizeof(ResourceId));
+        stream->ReadBytes(&m_weaponEffect, sizeof(ResourceId));
+        stream->ReadBytes(&m_ammoEffect, sizeof(ResourceId));
+        stream->ReadBytes(&m_techEffect, sizeof(ResourceId));
+        stream->ReadBytes(&m_abilityEffect, sizeof(ResourceId));
         if (key.IsFromVersion(3))
-            stream->ReadBytes(&m_unknownF8, sizeof(ResourceId));
+            stream->ReadBytes(&m_failedEffect, sizeof(ResourceId));
         if (!key.IsFromVersion(1))
         {
             ResourceId unused;
@@ -247,8 +247,8 @@ void BuyMenu::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         }
         if (key.IsFromVersion(5))
         {
-            stream->ReadBytes(&m_unknownF0, sizeof(ResourceId));
-            stream->ReadBytes(&m_unknown58, sizeof(m_unknown58));
+            stream->ReadBytes(&m_giftEffect, sizeof(ResourceId));
+            stream->ReadBytes(&m_giftSize, sizeof(m_giftSize));
         }
         m_text64.Load(m_texts);
         m_text68.Load(m_texts);
@@ -340,21 +340,21 @@ void BuyMenu::Save(IO::Stream* stream, ErrorList* errors)
             stream->WriteBytes(&m_weapons[i].m_upkeep, sizeof(unsigned));
         }
         IO::WriteValue(stream, m_text7C);
-        stream->WriteBytes(&m_unknownD0, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknownD8, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknownE0, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknownE8, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknownF8, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknownF0, sizeof(ResourceId));
-        stream->WriteBytes(&m_unknown58, sizeof(m_unknown58));
+        stream->WriteBytes(&m_weaponEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_ammoEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_techEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_abilityEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_failedEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_giftEffect, sizeof(ResourceId));
+        stream->WriteBytes(&m_giftSize, sizeof(m_giftSize));
     }
 }
 
 // FUNCTION: 007ff810 ??0BuyMenu@sr@@QAE@PAVClassData@@@Z
 BuyMenu::BuyMenu(ClassData* classData) : Cachable(classData)
 {
-    m_unknownC8 = 1.0f;
-    m_unknown58 = 250;
+    m_effectPause = 1.0f;
+    m_giftSize = 250;
 }
 
 // FUNCTION: 007ffa70 ??1BuyMenu@sr@@UAE@XZ

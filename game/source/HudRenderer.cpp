@@ -21,9 +21,9 @@
 #include "NetLock.h"
 #include "ResourceManager.h"
 #include "GameConnection.h"
+#include "SrApplication.h"
 #include "SrPlayer.h"
 
-extern Adept::ApplicationState g_playingState;                         // 0x01942ce0  the name is a guess
 // When both are set the picture is a tenth lower.
 extern bool g_unknown193DA70;                                          // 0x0193da70
 extern bool g_unknown193DA71;                                          // 0x0193da71
@@ -283,7 +283,7 @@ void HudRenderer::ClearMessages(int area)
 // FUNCTION: 006f8b80 ?DrawWindows@HudRenderer@sr@@QAEXXZ
 void HudRenderer::DrawWindows()
 {
-    if (!g_isDedicatedServer && g_application->GetState() == &g_playingState)
+    if (!g_isDedicatedServer && g_application->GetState() == &srApplication::s_playingState)
     {
         {
             Netlib::NetworkLockHolder lock;
@@ -434,7 +434,7 @@ HudDrawItem::HudDrawItem() { Reset(); }
 // FUNCTION: 006f9bd0 ?UpdateScreenSize@HudRenderer@sr@@QAEXH@Z
 void HudRenderer::UpdateScreenSize(int unused)
 {
-    const Elemental::RenderTargetManager::Screen* screen = g_renderTargetManager->GetScreen();
+    const Elemental::RenderTargetManager::Screen* screen = g_renderTargetManager->GetScreen(0);
     if (screen->backBufferHeight > 0 && screen->backBufferWidth > 0)
     {
         m_height = float(screen->backBufferHeight);

@@ -41,6 +41,8 @@ unsigned long GetTimeInMilliseconds()
 
 namespace PCNetwork
 {
+inline JoinData::Part::~Part() throw() {}
+
 extern const Unknown08 g_unknownF621B4;                               // 0x00f621b4
 
 void StartGameMessages();                                              // 0x00684b30
@@ -192,9 +194,9 @@ void NameMessage(int type, const char* name)
 }
 
 // This machine becomes the authority of the match.
-// FUNCTION: 0067bb30 ?Host@PCNetworkManager@PCNetwork@@QAEHABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@PAVDataPipeFactory@4@H_NVKeyPair@4@@Z
+// FUNCTION: 0067bb30 ?Host@PCNetworkManager@PCNetwork@@QAEHABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@PAVDataPipeFactory@4@PAUPart@JoinData@2@_NVKeyPair@4@@Z
 int PCNetworkManager::Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
-    Netlib::DataPipeFactory* dataPipes, int unknown, bool unknown1150, Netlib::KeyPair keys)
+    Netlib::DataPipeFactory* dataPipes, JoinData::Part* joinData, bool unknown1150, Netlib::KeyPair keys)
 {
     GAME_LOG(1, "network:status", ("connected to game, %s starting up game as server", Netlib::GetMachineName().GetText()));
     g_gameConnection.Host(user, kind, matchType, dataPipes, 0, keys);

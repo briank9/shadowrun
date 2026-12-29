@@ -138,6 +138,8 @@ public:
     bool RebalanceTeams();                                             // 0x00688a60
     // How many players each of the teams has.
     void CountUsers(unsigned* numUsers, unsigned numTeams);            // 0x00684cc0
+    // Whether all machines are ready.
+    bool AreClientsReady();                                            // 0x00685eb0
 
     static GameConnection* Get();
     unsigned long GetClientBits() const { return m_unknown1148; }

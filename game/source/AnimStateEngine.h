@@ -136,6 +136,14 @@ public:
     AnimTransition* GetTransition() const { return m_transition; }
     bool GetFlag3() const { return m_flag3; }
 
+    unsigned char GetNumTriggers() const { return m_numTriggers; }
+    // From another machine, where the same animations run.
+    void SetNewNumTriggers(unsigned char number)
+    {
+        m_hasNewNumTriggers = true;
+        m_newNumTriggers = number;
+    }
+
     static NodeClassData* s_class;                                     // 0x01277a2c
 
 protected:

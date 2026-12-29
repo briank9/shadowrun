@@ -94,10 +94,15 @@ protected:
     bool m_unknown34E;                                                 // +0x34e
     bool m_unknown34F;                                                 // +0x34f
     bool m_unknown350;                                                 // +0x350
-    int m_unknown354;                                                  // +0x354
-    int m_unknown358;                                                  // +0x358
-    int m_unknown35C;                                                  // +0x35c
-    int m_unknown360;                                                  // +0x360
+
+public:
+    // How good it is, as marks on the buy screen; the four texts beside them are m_text84 to m_text90 of the shop.
+    int m_shopMarks1;                                                  // +0x354
+    int m_shopMarks2;                                                  // +0x358
+    int m_shopMarks3;                                                  // +0x35c
+    int m_shopMarks4;                                                  // +0x360
+
+protected:
     int m_unknown364;                                                  // +0x364
 
 public:

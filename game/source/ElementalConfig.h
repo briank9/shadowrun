@@ -9,6 +9,7 @@
 namespace Elemental
 {
 class ShaderBall;
+class TonemapControl;
 
 class ElementalConfig : public Node
 {
@@ -20,6 +21,8 @@ public:
 
     ShaderBall* GetShadowMaterial();                                   // 0x0053a0f0  this name and the next come from what they do
     ShaderBall* GetDepthMaterial();                                    // 0x0053a170
+    // The brightness and the colors to start with, 0 when there are none.
+    TonemapControl* GetDefaultTonemap();                               // 0x00539c60
 
     static NodeClassData* s_class;                                     // 0x01279894
 

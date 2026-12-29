@@ -8,9 +8,10 @@
 class CameraController
 {
 public:
-    virtual ~CameraController();
+    virtual void Vf00();
     virtual const Matrix4x3& GetPlacement();                           // +0x04
     virtual bool IsActive();                                           // +0x08
+    virtual ~CameraController();                                       // +0x0c
 };
 
 class ViewCamera

@@ -25,6 +25,8 @@ struct UserName
     explicit UserName(const wchar_t* text) { *this = text; }
     UserName& operator=(const wchar_t* text);                          // 0x0062ff00  cuts a text that is too long
 
+    // The same function, for the callers in the exe that know that it throws nothing.
+    UserName& AssignByCall(const wchar_t* text) throw();               // 0x0062ff00
     // The same, where the exe has it in place and not as a call.
     __forceinline void Copy(const wchar_t* text)
     {

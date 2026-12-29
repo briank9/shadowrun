@@ -835,6 +835,7 @@ public:
     unsigned GetNumBytes() const { return (m_size + 7) >> 3; }
     // INLINE: 00630e10 ?GetPosition@Bitstream@Netlib@@QBEIXZ
     unsigned GetPosition() const { return m_position; }
+    unsigned GetRoom() const { return m_size - m_position; }
     // INLINE: 00667100 ?SetLogsUsage@Bitstream@Netlib@@QAEX_N@Z
     void SetLogsUsage(bool logs) { m_logsUsage = logs; }
     // INLINE: 00667110 ?SetCountsUsage@Bitstream@Netlib@@QAEX_N@Z

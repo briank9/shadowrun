@@ -30,7 +30,7 @@
 #include "NodeHandle.h"
 #include "RandomNumber.h"
 #include "SrAIStimulus.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "SrEncounter.h"

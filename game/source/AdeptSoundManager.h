@@ -38,6 +38,8 @@ public:
     void AddObject(const Entity* object);                              // 0x004e3f20
     void RemoveObject(const Entity* object);                           // 0x004dfc50
     // A value that the sounds of an object react to.
+    // Switches a group of sounds to one of its states.
+    void SetState(const wchar_t* group, const wchar_t* state);         // 0x004da260
     void SetValue(const wchar_t* name, float value, const Entity* object);   // 0x004da2a0
     void SetPlace(const Entity* object, const Matrix4x3* place, const Vec3* velocity);   // 0x004ddfd0
 };

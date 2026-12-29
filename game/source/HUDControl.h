@@ -35,6 +35,27 @@ private:
 
     struct Part
     {
+        Part() {}
+        // The original surely has none; its Vec2 copies the two numbers one by one.
+        Part& operator=(const Part& other)
+        {
+            m_closedPlace.Set(other.m_closedPlace);
+            m_openPlace.Set(other.m_openPlace);
+            m_isOnlyOpen = other.m_isOnlyOpen;
+            m_hasName = other.m_hasName;
+            m_hasStatus = other.m_hasStatus;
+            m_unknown14 = other.m_unknown14;
+            m_unknown18 = other.m_unknown18;
+            m_unknown1C = other.m_unknown1C;
+            m_unknown20 = other.m_unknown20;
+            m_unknown24 = other.m_unknown24;
+            m_unknown28 = other.m_unknown28;
+            m_unknown2C = other.m_unknown2C;
+            m_unknown30 = other.m_unknown30;
+            m_bitmaps = other.m_bitmaps;
+            return *this;
+        }
+
         Vec2    m_closedPlace;                                         // +0x00
         Vec2    m_openPlace;                                           // +0x08
         bool    m_isOnlyOpen;                                          // +0x10

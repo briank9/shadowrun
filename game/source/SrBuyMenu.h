@@ -61,8 +61,7 @@ public:
     Array<Ability> m_magic;                                            // +0x48
     Array<Weapon>  m_weapons;                                          // +0x50
 
-private:
-    int               m_unknown58;                                     // +0x58
+    int               m_giftSize;                                      // +0x58  so much a player gives to another one at once
     Array<ResourceId> m_texts;                                         // +0x5c  one file for each language
     DisplayString     m_text64;                                        // +0x64
     DisplayString     m_text68;                                        // +0x68
@@ -89,12 +88,13 @@ private:
     DisplayString     m_textBC;                                        // +0xbc
     DisplayString     m_textC0;                                        // +0xc0
     DisplayString     m_textC4;                                        // +0xc4
-    float             m_unknownC8;                                     // +0xc8
-    ResourceId        m_unknownD0;                                     // +0xd0
-    ResourceId        m_unknownD8;                                     // +0xd8
-    ResourceId        m_unknownE0;                                     // +0xe0
-    ResourceId        m_unknownE8;                                     // +0xe8
-    ResourceId        m_unknownF0;                                     // +0xf0
-    ResourceId        m_unknownF8;                                     // +0xf8
+    float             m_effectPause;                                   // +0xc8  seconds between two effects of the buy screen
+    // Effects of the buy screen on the character.
+    ResourceId        m_weaponEffect;                                  // +0xd0  also for things to throw
+    ResourceId        m_ammoEffect;                                    // +0xd8
+    ResourceId        m_techEffect;                                    // +0xe0
+    ResourceId        m_abilityEffect;                                 // +0xe8  magic, and when something gets into a quick slot
+    ResourceId        m_giftEffect;                                    // +0xf0
+    ResourceId        m_failedEffect;                                  // +0xf8
 };
 }

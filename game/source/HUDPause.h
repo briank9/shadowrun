@@ -2,9 +2,9 @@
 #pragma once
 
 #include "GameMemory.h"
-#include "BitmapRange.h"
 #include "CopiedPlace.h"
 #include "HUDElement.h"
+#include "WalkableList.h"
 
 namespace sr
 {
@@ -43,8 +43,6 @@ private:
     Vec2    m_bitmapPlace;                                             // +0xb4
     int     m_horizontal;                                              // +0xbc  alignments
     int     m_vertical;                                                // +0xc0
-    BitmapVector m_bitmaps;                                            // +0xc4
-    int     m_unknownD4;                                               // +0xd4
-    int     m_unknownD8;                                               // +0xd8
+    WalkableList<HUDBitmap*> m_bitmaps;                                // +0xc4
 };
 }

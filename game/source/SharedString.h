@@ -99,6 +99,7 @@ public:
         return *this;
     }
     // Whether there is nothing but spaces and tabs.
+    SharedString& Append(char character);                              // 0x00473630
     bool IsBlank() const;                                              // 0x00466df0
     // For paths: cut off the name of the file, or everything in front of it.
     void TrimToFolder();                                               // 0x00469260

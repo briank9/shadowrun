@@ -3,6 +3,7 @@
 
 #include "CameraPath.h"
 #include "CameraShot.h"
+#include "ElementalTonemap.h"
 #include "GaiaCinema.h"
 #include "LookupMap.h"
 #include "NamedEffects.h"
@@ -17,17 +18,6 @@ struct FinishedRequest;
 
 namespace sr
 {
-// Saved view state copied from the player's camera when a cut scene starts.
-struct CinemaViewState
-{
-    CinemaViewState();                                                 // 0x0056cd70
-    ~CinemaViewState();                                                // 0x0056b880
-    void Release();                                                    // 0x0056ce20
-    void CopyFrom(const CinemaViewState& other);                       // 0x0056d2c0
-
-    char m_unknown00[0x20];
-};
-
 class srCinema : public gaia::gaiaCinema
 {
 public:
@@ -64,7 +54,7 @@ private:
 
     ShotMap                   m_shots;                                 // +0x70
     CameraShot*               m_currentShot;                           // +0x84
-    CinemaViewState           m_viewState;                             // +0x88
+    Elemental::TonemapMixer   m_viewState;                             // +0x88  the one of the camera of the player when it starts
     InlineNodeReference<Node> m_unknownA8;                             // +0xa8
     InlineNodeReference<Node> m_unknownAC;                             // +0xac
     ResourceId                m_unknownB0;                             // +0xb0

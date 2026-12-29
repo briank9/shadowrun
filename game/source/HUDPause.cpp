@@ -4,7 +4,6 @@
 // CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 #include "GameMemory.h"
 #include "HUDPause.h"
-#include "BitmapRange.h"
 #include "ErrorList.h"
 #include "HUDBitmap.h"
 #include "HUDWindow.h"
@@ -97,21 +96,16 @@ void HUDPause::DrawBitmaps(CopiedPlace offset)
     const float& x = offset.x;
     place.x += x;
     place.y += offset.y;
-    BitmapRange storage;
-    const BitmapRange& range = m_bitmaps.GetRange(storage);
-    if (range.m_bitmaps)
+    WalkableList<HUDBitmap*>::Walk walk;
+    for (walk = m_bitmaps.GetWalk(); !walk.IsAtEnd(); walk.Next())
     {
-        HUDBitmap* const* end = &*range.m_bitmaps->end();
-        for (HUDBitmap* const* bitmap = range.m_begin; bitmap != end; ++bitmap)
-        {
-            const Vec4& color = m_window->GetColor((*bitmap)->GetColor());
-            (*bitmap)->Draw(place, g_hudScale, color, m_horizontal, m_vertical, m_window, -1.0f);
-        }
+        const Vec4& color = m_window->GetColor(walk.Get()->GetColor());
+        walk.Get()->Draw(place, g_hudScale, color, m_horizontal, m_vertical, m_window, -1.0f);
     }
 }
 
 // FUNCTION: 0091e360 ??0HUDPause@sr@@QAE@PAVClassData@@@Z
-HUDPause::HUDPause(ClassData* classData) : HUDElement(classData), m_unknownD4(0), m_unknownD8(0)
+HUDPause::HUDPause(ClassData* classData) : HUDElement(classData)
 {
     m_isVisible = false;
 }
@@ -176,3 +170,4 @@ void HUDPause::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // INLINE: 0091e480 ?reserve@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAEXI@Z
 // INLINE: 0091e570 ?insert@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@2@V32@ABQAVHUDBitmap@sr@@@Z
 // INLINE: 0091e6d0 ?push_back@?$vector@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@QAEXABQAVHUDBitmap@sr@@@Z
+// INLINE: 0091de90 ?GetWalk@?$WalkableList@PAVHUDBitmap@sr@@@sr@@QAE?AVWalk@12@XZ

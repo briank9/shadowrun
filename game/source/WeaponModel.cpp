@@ -52,10 +52,10 @@ WeaponModel::WeaponModel(ClassData* classData) : ObjectModel(classData), m_unkno
     m_unknown468 = g_noResource;
     m_unknown470 = g_noResource;
     m_unknown478 = g_noResource;
-    m_unknown354 = 0;
-    m_unknown358 = 0;
-    m_unknown35C = 0;
-    m_unknown360 = 0;
+    m_shopMarks1 = 0;
+    m_shopMarks2 = 0;
+    m_shopMarks3 = 0;
+    m_shopMarks4 = 0;
     m_unknown364 = 0;
     m_lowAmmo = 2;
     m_unknown3AC = 0.02617994f;
@@ -306,10 +306,10 @@ void WeaponModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown350);
         IO::Write(stream, m_unknown344);
         IO::Write(stream, m_unknown394);
-        IO::Write(stream, m_unknown354);
-        IO::Write(stream, m_unknown358);
-        IO::Write(stream, m_unknown35C);
-        IO::Write(stream, m_unknown360);
+        IO::Write(stream, m_shopMarks1);
+        IO::Write(stream, m_shopMarks2);
+        IO::Write(stream, m_shopMarks3);
+        IO::Write(stream, m_shopMarks4);
         IO::Write(stream, m_unknown364);
         IO::Write(stream, m_lowAmmo);
         IO::Write(stream, m_unknown468);
@@ -573,18 +573,18 @@ void WeaponModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
             m_unknown394 = 0.0f;
         if (key.IsFromVersion(36))
         {
-            IO::Read(stream, m_unknown354);
-            IO::Read(stream, m_unknown358);
-            IO::Read(stream, m_unknown35C);
-            IO::Read(stream, m_unknown360);
+            IO::Read(stream, m_shopMarks1);
+            IO::Read(stream, m_shopMarks2);
+            IO::Read(stream, m_shopMarks3);
+            IO::Read(stream, m_shopMarks4);
             IO::Read(stream, m_unknown364);
         }
         else
         {
-            m_unknown354 = 0;
-            m_unknown358 = 0;
-            m_unknown35C = 0;
-            m_unknown360 = 0;
+            m_shopMarks1 = 0;
+            m_shopMarks2 = 0;
+            m_shopMarks3 = 0;
+            m_shopMarks4 = 0;
             m_unknown364 = 0;
         }
         if (key.IsFromVersion(48))

@@ -4,6 +4,8 @@
 // with its bounds. Pairs whose bounds overlap in all three directions become links in both records, a part of them for each picture.
 // The functions are at 0x007a5e70-0x007a94a0 in the exe.
 #include "SrLightManager.h"
+#include "SrLightDisplay.h"
+#include "SrSector.h"
 #include "AdeptShellData.h"
 #include "BoxCode.h"
 #include "ElementalElement.h"
@@ -19,7 +21,6 @@
 
 extern const float g_tenth;                                            // 0x00f1b1fc
 
-bool HasLightDisplay();                                                // 0x00727840  the name is a guess: no server and not in the menus
 __int64 GetTicks();                                                    // 0x00671b90
 double TicksToSeconds(const __int64* ticks);                           // 0x00671bd0
 
@@ -37,8 +38,6 @@ public:
 
 namespace sr
 {
-extern ClassData* g_sectorClass;                                       // 0x01957964
-extern ClassData* g_cellClass1279218;                                  // 0x01279218  a class of cells that sectors belong to
 
 // The values of a record without light.
 extern Vec3 g_noLightDirection;                                        // 0x011022c0
@@ -163,7 +162,7 @@ void LightRecord::Reset()
     m_element = 0;
     m_nextFree = -1;
     m_parent = -1;
-    m_unknownCC = -1;
+    m_entityLight = -1;
     m_frame = -1;
     m_moveFrame = -1;
     m_links.m_count = 0;
@@ -372,7 +371,7 @@ void srLightManager::FindUsedShafts()
             for (int j = 0; j < numLinks; j++)
             {
                 Elemental::Element* element = m_records[record->GetLink(j) & 0xffff].m_element.LookUp();
-                if (element && element->IsA(g_sectorClass))
+                if (element && element->IsA(srSector::s_class))
                 {
                     light->SetFlags(Elemental::Light::kUnknown2000000);
                     break;
@@ -553,7 +552,7 @@ void srLightManager::GetBox(Elemental::Element* element, Box& out)
                 SetAll(out, g_zero);
                 return;
             }
-            if (!element->IsA(g_cellClass1279218))
+            if (!element->IsA(Adept::Sector::s_class))
             {
                 const Vec3& place = element->m_worldPlace.position;
                 SetAroundBall(out, place.x, place.y, place.z, ball);

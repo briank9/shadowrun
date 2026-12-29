@@ -25,6 +25,9 @@ public:
     virtual void Draw(Snapshot* snapshot, ParameterScope* scope);      // 0x00572350
     virtual void DrawStep(Snapshot* snapshot, DrawCommand* command, int bucket);
 
+    int GetNumAtoms() const { return m_atoms.GetSize(); }
+    const NodeReference<Atom>& GetAtom(int number) const { return m_atoms[number]; }
+
     static NodeClassData* s_class;                                     // 0x01279b90
 
 private:

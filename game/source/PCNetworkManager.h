@@ -16,20 +16,30 @@ namespace PCNetwork
 class GameClient;
 class PartyClient;
 
-// A guess: what is needed to start a match or to join one. Nothing here uses it.
+// A guess: what is needed to start a match or to join one. Nothing uses what is filled in.
 struct JoinData
 {
+    struct Player
+    {
+        SharedWString          m_name;                                 // +0x00
+        int                    m_unknown04;                            // +0x04
+        Netlib::UserIdentifier m_user;                                 // +0x08
+    };
     struct Part
     {
-        __int64      m_unknown00[2];                                   // +0x00
-        int          m_unknown10;                                      // +0x10
-        SharedString m_unknown14;                                      // +0x14
-        SharedString m_unknown18;                                      // +0x18
-        int          m_unknown1C[5];                                   // +0x1c
+        Part() {}
+        ~Part() throw();                                               // 0x0067baa0  in PCNetworkManager.cpp
+
+        GameVersion    m_version;                                      // +0x00
+        unsigned short m_scrambled[GameVersion::kNumParts + 1];        // +0x08  each part combined with the key by exclusive or; the key is the last
+        SharedString   m_unknown14;                                    // +0x14
+        SharedString   m_unknown18;                                    // +0x18
     };
 
     SharedString           m_unknown00;                                // +0x00
+    int                    m_unknown04;                                // +0x04  not set, perhaps only a gap
     Part                   m_unknown08;                                // +0x08
+    int                    m_unknown24[5];                             // +0x24
     SharedString           m_unknown38;                                // +0x38
     Netlib::UserIdentifier m_unknown40;                                // +0x40
 };
@@ -99,7 +109,15 @@ public:
 
     // Opens a match on this machine.
     int Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
-        Netlib::DataPipeFactory* dataPipes, int unknown, bool unknown1150, Netlib::KeyPair keys); // 0x0067bb30
+        Netlib::DataPipeFactory* dataPipes, JoinData::Part* joinData, bool unknown1150, Netlib::KeyPair keys); // 0x0067bb30
+    // Joins the match at an address.
+    int Join(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
+        Netlib::DataPipeFactory* dataPipes, const Netlib::NetworkTrunkPortAddress& address, const Netlib::KeyPair& keys, int unknown,
+        const Netlib::DyconetConnectionIdentifier& party, bool unknown8); // 0x0069d900
+    // Joins the party of the machine with this address.
+    int JoinParty(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
+        const Netlib::NetworkAddress& address, const Netlib::KeyPair& keys, const JoinData::Part& joinData, const JoinData::Player& player,
+        int unknown);                                                  // 0x0069dd10
 
     // The search for matches in the local network. Users are counted.
     void StartSearch(const GameVersion& version, int unknown);         // 0x00679b40
@@ -116,6 +134,12 @@ public:
         m_version = version;
         m_unknown100 = false;
     }
+    // The same as its copy at 0x00679df0. The original surely has only one function and leaves the choice to cl.
+    void SetVersionByCall(const GameVersion& version);
+    // In the same way the copies at 0x00679db0, 0x00679b10 and 0x00679b30.
+    bool IsSearchingByCall() const;
+    bool FindGameByCall(const Netlib::KeyPart<8>& session, FoundGame* game);
+    void AddSearchUserByCall();
     // Machines with other checksums do not fit together.
     unsigned short GetVersionChecksum() const;                         // 0x00679e10
 
@@ -145,6 +169,8 @@ public:
         *isFixed = m_bandwidthMode == kFixed;
         *bandwidth = m_bandwidth;
     }
+    BandwidthMode GetBandwidthMode() const { return m_bandwidthMode; }
+    unsigned GetFixedBandwidth() const { return m_bandwidth; }
     void SetUploadLimit(unsigned limit);                               // 0x0067c160
     void ResumeUpload();                                               // 0x0067c180
     void PauseUpload();                                                // 0x0067c1a0

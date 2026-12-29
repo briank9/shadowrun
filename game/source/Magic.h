@@ -30,11 +30,11 @@ namespace sr
 class Biped;
 class HUDElement;
 class MagicModel;
-class MagicNetwork;
+class MagicEffectsUpdate;
 class Object;
 
 // Who reports for the other machines what the magic does. The names are ours.
-class MagicListeners : public std::vector<MagicNetwork*, HeapAllocator<MagicNetwork*> >
+class MagicListeners : public std::vector<MagicEffectsUpdate*, HeapAllocator<MagicEffectsUpdate*> >
 {
 public:
     struct Range
@@ -43,10 +43,10 @@ public:
         struct Place
         {
             Place() : m_entry(0) {}
-            Place& operator=(MagicNetwork** entry) { m_entry = entry; return *this; }
-            operator MagicNetwork**() const { return m_entry; }
+            Place& operator=(MagicEffectsUpdate** entry) { m_entry = entry; return *this; }
+            operator MagicEffectsUpdate**() const { return m_entry; }
 
-            MagicNetwork** m_entry;
+            MagicEffectsUpdate** m_entry;
         };
 
         Range(MagicListeners* list)
@@ -59,6 +59,25 @@ public:
         MagicListeners* m_list;
         Place           m_first;
         Place           m_last;
+    };
+
+    // Goes through the list and can take entries out.
+    class Cursor
+    {
+    public:
+        Cursor(MagicListeners* list)
+        {
+            m_list = list;
+            m_place = list->begin();
+        }
+        bool IsDone() const { return m_place == m_list->end(); }
+        MagicEffectsUpdate* Get() const { return *m_place; }
+        void Next() { ++m_place; }
+        void Remove() { m_list->erase(m_place); }
+
+    private:
+        MagicListeners* m_list;
+        iterator        m_place;
     };
 
     MagicListeners() : m_unknown10(0), m_unknown14(0) {}
@@ -193,6 +212,8 @@ public:
 protected:
     bool CastRayForPlace(const Vec3& from, const Vec3& to, unsigned short layer, unsigned short group, Vec3* point, Vec3* normal,
                          bool* isObject);                              // 0x0087c860
+    friend class MagicEffectsUpdate;                                   // puts itself into m_listeners
+
     MagicModel* GetModel() const { return ((const NodeReference<MagicModel>&)m_model).Get(); }
     MagicModel* GetModelByCall() const { return ((const NodeReference<MagicModel>&)m_model).GetByCall(); }
 

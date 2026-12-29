@@ -7,6 +7,7 @@
 #include "ElementalCamera.h"
 #include "ElementalCameraMath.h"
 #include "ErrorList.h"
+#include "MinusYAxis.h"
 #include "SrClassGroup.h"
 
 // The direction of the x axis.
@@ -14,12 +15,6 @@
 inline const Vec3& XAxis()
 {
     static const Vec3 axis(1.0f, 0.0f, 0.0f);                          // 0x01959520
-    return axis;
-}
-
-inline const Vec3& MinusYAxis()
-{
-    static const Vec3 axis(-0.0f, -1.0f, -0.0f);                       // 0x01942f84
     return axis;
 }
 

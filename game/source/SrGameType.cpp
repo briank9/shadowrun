@@ -24,7 +24,7 @@
 #include "SrOrderFormWeapon.h"
 #include "SpawnPlaces.h"
 #include "SrAI.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "BipedModel.h"
 #include "SrBiped.h"
 #include "SrBotPlayer.h"
@@ -37,7 +37,7 @@
 #include "SrMission.h"
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
-#include "SrProfileListCalls.h"
+#include "SrTitleStorage.h"
 #include "SrSitAware.h"
 #include "SrWeapon.h"
 #include "Stream.h"
@@ -1959,9 +1959,9 @@ void srGameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     gaia::gaiaGameType::Load(stream, ClassKey(key, s_class), errors);
     if (errors->HasErrors())
         return;
-    int numBotNames = g_profileList->m_botNames.GetCount();
+    int numBotNames = g_titleStorage->m_botNames.GetCount();
     for (int i = 0; i < numBotNames; i++)
-        AddBotName(g_profileList->m_botNames.GetAt(i));
+        AddBotName(g_titleStorage->m_botNames.GetAt(i));
     IO::ReadValue(stream, m_shopFile);
     IO::ReadValue(stream, m_startMoney);
     if (key.IsFromVersion(21))
@@ -2350,3 +2350,211 @@ void srGameType::EnterRoundOver()
 // INLINE: 0075d1e0 ?_Ufill@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@IAEPAPAVsrGameTypeRaceData@sr@@PAPAV34@IABQAV34@@Z
 // INLINE: 0075d740 ?insert@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@2@V32@ABQAVsrGameTypeSound@sr@@@Z
 // INLINE: 0075d790 ?insert@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@2@V32@ABQAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 00750aa0 ?size@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEIXZ
+// INLINE: 00750ac0 ??A?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEAAW4SpellNumber@sr@@I@Z
+// INLINE: 00750ae0 ?size@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEIXZ
+// INLINE: 00750b00 ??A?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAEAAPAVsrGameTypeSound@sr@@I@Z
+// INLINE: 00750b10 ?size@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEIXZ
+// INLINE: 00750b30 ??A?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAEAAPAVsrGameTypeRaceData@sr@@I@Z
+// INLINE: 00750b40 ??A?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEABQAVsrGameTypeRaceData@sr@@I@Z
+// INLINE: 00750b50 ??0?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@XZ
+// INLINE: 00750b60 ??D?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEABQAVsrGameTypeSound@sr@@XZ
+// INLINE: 00750b70 ??E?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00750b80 ??0?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE@XZ
+// INLINE: 00750b90 ??D?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEABQAVsrGameTypeRaceData@sr@@XZ
+// INLINE: 00750ba0 ??E?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00750c00 ?capacity@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEIXZ
+// INLINE: 00750c20 ?_Xlen@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@KAXXZ
+// INLINE: 00750c80 ??0?$HeapAllocator@W4SpellNumber@sr@@@@QAE@XZ
+// INLINE: 00750c90 ?capacity@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEIXZ
+// INLINE: 00750cb0 ?_Xlen@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@KAXXZ
+// INLINE: 00750d10 ??0?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QAE@XZ
+// INLINE: 00750d20 ?capacity@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEIXZ
+// INLINE: 00750d40 ?_Xlen@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@KAXXZ
+// INLINE: 00750da0 ??0?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QAE@XZ
+// INLINE: 00750de0 ??0?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@XZ
+// INLINE: 00750df0 ??D?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEABW4SpellNumber@sr@@XZ
+// INLINE: 00750e00 ??E?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00750e10 ??8?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00750e30 ??8?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00750e70 ??8?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00750ed0 ??0?$HeapAllocator@W4SpellNumber@sr@@@@QAE@ABV0@@Z
+// Returns the maximum number of SpellNumber elements that HeapAllocator can allocate.
+// INLINE: 00750ee0 ?max_size@?$HeapAllocator@W4SpellNumber@sr@@@@QBEIXZ
+// INLINE: 00750ef0 ??0?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QAE@ABV0@@Z
+// Returns the maximum number of srGameTypeSound* elements that HeapAllocator can allocate.
+// INLINE: 00750f00 ?max_size@?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QBEIXZ
+// INLINE: 00750f10 ??0?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QAE@ABV0@@Z
+// Returns the maximum number of srGameTypeRaceData* elements that HeapAllocator can allocate.
+// INLINE: 00750f20 ?max_size@?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QBEIXZ
+// INLINE: 00750f30 ??0?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@PAW4SpellNumber@sr@@@Z
+// INLINE: 00750f40 ??0?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@PAPAVsrGameTypeSound@sr@@@Z
+// INLINE: 00750f50 ??0?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE@PAPAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 00750fd0 ??G?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEHABV01@@Z
+// INLINE: 00750fe0 ??G?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEHABV01@@Z
+// INLINE: 00750ff0 ??G?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEHABV01@@Z
+// INLINE: 00751000 ??Y?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00751020 ??Y?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00751040 ??Y?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00751250 ??$_Ptr_cat@PAW4SpellNumber@sr@@PAW412@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAW4SpellNumber@sr@@0@Z
+// INLINE: 00751280 ??$_Ptr_cat@PAPAVsrGameTypeSound@sr@@PAPAV12@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVsrGameTypeSound@sr@@0@Z
+// INLINE: 007512a0 ??$_Fill@PAW4SpellNumber@sr@@W412@@std@@YAXPAW4SpellNumber@sr@@0ABW412@@Z
+// INLINE: 007512d0 ??$_Move_cat@PAW4SpellNumber@sr@@@std@@YA?AU_Undefined_move_tag@0@ABQAW4SpellNumber@sr@@@Z
+// INLINE: 007512e0 ??$_Fill@PAPAVsrGameTypeSound@sr@@PAV12@@std@@YAXPAPAVsrGameTypeSound@sr@@0ABQAV12@@Z
+// INLINE: 00751310 ??$_Move_cat@PAPAVsrGameTypeSound@sr@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAVsrGameTypeSound@sr@@@Z
+// INLINE: 00751320 ??$_Fill@PAPAVsrGameTypeRaceData@sr@@PAV12@@std@@YAXPAPAVsrGameTypeRaceData@sr@@0ABQAV12@@Z
+// INLINE: 00751350 ??$_Move_cat@PAPAVsrGameTypeRaceData@sr@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 00751360 ??$_Copy_backward_opt@PAW4SpellNumber@sr@@PAW412@Urandom_access_iterator_tag@std@@@std@@YAPAW4SpellNumber@sr@@PAW412@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00751440 ??$_Ptr_cat@PAPAVsrGameTypeRaceData@sr@@PAPAV12@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVsrGameTypeRaceData@sr@@0@Z
+// INLINE: 00751470 ??$_Fill_n@PAPAVsrGameTypeSound@sr@@IPAV12@@std@@YAXPAPAVsrGameTypeSound@sr@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007514a0 ??$_Fill_n@PAPAVsrGameTypeRaceData@sr@@IPAV12@@std@@YAXPAPAVsrGameTypeRaceData@sr@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007536d0 ??0?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@XZ
+// INLINE: 007536e0 ??D?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEAAW4SpellNumber@sr@@XZ
+// INLINE: 007536f0 ??E?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00753700 ??9?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00753720 ??0?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@XZ
+// INLINE: 00753730 ??D?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEAAPAVsrGameTypeSound@sr@@XZ
+// INLINE: 00753740 ??E?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 00753750 ??9?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00753770 ??9?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBE_NABV01@@Z
+// INLINE: 00753820 ?max_size@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEIXZ
+// INLINE: 00753830 ??0?$_Vector_val@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAE@V?$HeapAllocator@W4SpellNumber@sr@@@@@Z
+// INLINE: 00753870 ?max_size@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEIXZ
+// INLINE: 00753880 ??0?$_Vector_val@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@IAE@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@Z
+// INLINE: 007538c0 ?max_size@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEIXZ
+// INLINE: 007538d0 ??0?$_Vector_val@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@IAE@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@Z
+// INLINE: 00753910 ??0?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@PAW4SpellNumber@sr@@@Z
+// INLINE: 00753920 ??0?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@PAPAVsrGameTypeSound@sr@@@Z
+// INLINE: 00753930 ??0?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE@PAPAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 00753970 ??G?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBEHABV?$_Vector_const_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@1@@Z
+// INLINE: 00753980 ??G?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@1@@Z
+// INLINE: 00753990 ??G?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@1@@Z
+// INLINE: 007539c0 ??Y?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 007539e0 ??Y?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00753a00 ??Y?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00753b00 ??$fill@PAW4SpellNumber@sr@@W412@@std@@YAXPAW4SpellNumber@sr@@0ABW412@@Z
+// INLINE: 00753b20 ??$fill@PAPAVsrGameTypeSound@sr@@PAV12@@std@@YAXPAPAVsrGameTypeSound@sr@@0ABQAV12@@Z
+// INLINE: 00753b40 ??$fill@PAPAVsrGameTypeRaceData@sr@@PAV12@@std@@YAXPAPAVsrGameTypeRaceData@sr@@0ABQAV12@@Z
+// Constructs a SpellNumber element in place via HeapAllocator.
+// INLINE: 00753bf0 ?construct@?$HeapAllocator@W4SpellNumber@sr@@@@QAEXPAW4SpellNumber@sr@@ABW423@@Z
+// Destroys a SpellNumber element in place via HeapAllocator.
+// INLINE: 00753c10 ?destroy@?$HeapAllocator@W4SpellNumber@sr@@@@QAEXPAW4SpellNumber@sr@@@Z
+// INLINE: 00753c20 ??$_Fill_n@PAPAVsrGameTypeSound@sr@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVsrGameTypeSound@sr@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00753c50 ??$_Fill_n@PAPAVsrGameTypeRaceData@sr@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVsrGameTypeRaceData@sr@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00753c80 ??$_Uninit_move@PAPAVsrGameTypeSound@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@U_Undefined_move_tag@std@@@std@@YAPAPAVsrGameTypeSound@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00753cb0 ??$_Uninit_move@PAPAVsrGameTypeRaceData@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@U_Undefined_move_tag@std@@@std@@YAPAPAVsrGameTypeRaceData@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00753ce0 ??$_Uninit_copy@PAW4SpellNumber@sr@@PAW412@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@YAPAW4SpellNumber@sr@@PAW412@00AAV?$HeapAllocator@W4SpellNumber@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00753d10 ??$_Uninit_copy@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@PAW4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@YAPAW4SpellNumber@sr@@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@0@0PAW412@AAV?$HeapAllocator@W4SpellNumber@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// Constructs an srGameTypeSound* element in place via HeapAllocator.
+// INLINE: 00753d40 ?construct@?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QAEXPAPAVsrGameTypeSound@sr@@ABQAV23@@Z
+// Destroys an srGameTypeSound* element in place via HeapAllocator.
+// INLINE: 00753d60 ?destroy@?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QAEXPAPAVsrGameTypeSound@sr@@@Z
+// Constructs an srGameTypeRaceData* element in place via HeapAllocator.
+// INLINE: 00753d70 ?construct@?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QAEXPAPAVsrGameTypeRaceData@sr@@ABQAV23@@Z
+// Destroys an srGameTypeRaceData* element in place via HeapAllocator.
+// INLINE: 00753d90 ?destroy@?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QAEXPAPAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 007562c0 ?begin@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE?AV?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@2@XZ
+// INLINE: 007562d0 ?end@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE?AV?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@2@XZ
+// INLINE: 007562e0 ?begin@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@2@XZ
+// INLINE: 007562f0 ?end@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@2@XZ
+// INLINE: 00756300 ?begin@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@2@XZ
+// INLINE: 00756310 ?end@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@2@XZ
+// INLINE: 00756420 ?_Destroy@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@IAEXPAPAVsrGameTypeSound@sr@@0@Z
+// INLINE: 00756430 ?_Tidy@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@IAEXXZ
+// INLINE: 007564b0 ?_Destroy@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@IAEXPAPAVsrGameTypeRaceData@sr@@0@Z
+// INLINE: 007564c0 ?_Tidy@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@IAEXXZ
+// INLINE: 00756510 ??H?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QBE?AV01@H@Z
+// INLINE: 00756530 ??H?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QBE?AV01@H@Z
+// INLINE: 00756550 ??H?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QBE?AV01@H@Z
+// INLINE: 00756570 ??$_Move_backward_opt@PAW4SpellNumber@sr@@PAW412@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAW4SpellNumber@sr@@PAW412@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00756610 ??$_Uninit_fill_n@PAW4SpellNumber@sr@@IW412@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@YAXPAW4SpellNumber@sr@@IABW412@AAV?$HeapAllocator@W4SpellNumber@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00756640 ??$unchecked_fill_n@PAPAVsrGameTypeSound@sr@@IPAV12@@stdext@@YAXPAPAVsrGameTypeSound@sr@@IABQAV12@@Z
+// INLINE: 00756670 ??$unchecked_fill_n@PAPAVsrGameTypeRaceData@sr@@IPAV12@@stdext@@YAXPAPAVsrGameTypeRaceData@sr@@IABQAV12@@Z
+// INLINE: 00756700 ??$unchecked_uninitialized_copy@PAW4SpellNumber@sr@@PAW412@V?$HeapAllocator@W4SpellNumber@sr@@@@@stdext@@YAPAW4SpellNumber@sr@@PAW412@00AAV?$HeapAllocator@W4SpellNumber@sr@@@@@Z
+// INLINE: 00756730 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@PAW4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@stdext@@YAPAW4SpellNumber@sr@@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@0PAW412@AAV?$HeapAllocator@W4SpellNumber@sr@@@@@Z
+// INLINE: 00759ba0 ??0?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@XZ
+// INLINE: 00759bb0 ??0?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@XZ
+// INLINE: 00759bc0 ??1?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@QAE@XZ
+// INLINE: 00759bf0 ??0?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE@XZ
+// INLINE: 00759c00 ??1?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@QAE@XZ
+// INLINE: 00759c60 ??$unchecked_uninitialized_fill_n@PAW4SpellNumber@sr@@IW412@V?$HeapAllocator@W4SpellNumber@sr@@@@@stdext@@YAXPAW4SpellNumber@sr@@IABW412@AAV?$HeapAllocator@W4SpellNumber@sr@@@@@Z
+// INLINE: 00759c90 ??$_Uninit_fill_n@PAPAVsrGameTypeSound@sr@@IPAV12@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@YAXPAPAVsrGameTypeSound@sr@@IABQAV12@AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00759cc0 ??$_Uninit_fill_n@PAPAVsrGameTypeRaceData@sr@@IPAV12@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@YAXPAPAVsrGameTypeRaceData@sr@@IABQAV12@AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00750ad0 ??A?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAUResourceId@@I@Z
+// INLINE: 00750bc0 ??8?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBE_NABV012@@Z
+// INLINE: 00750db0 ??0?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@@Z
+// INLINE: 00750e50 ??0?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 00750e60 ??E?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 00750e90 ??0?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 00750ea0 ??E?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 00750eb0 ??8?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBE_NABV012@@Z
+// INLINE: 00750f60 ??0?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@2@@Z
+// INLINE: 00750fa0 ?_Myval@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@KAAAU?$Share@N@srPlayer@sr@@PAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@@Z
+// INLINE: 00750fb0 ?_Myval@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@KAAAU?$Share@M@srPlayer@sr@@PAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@2@@Z
+// INLINE: 00751260 ??$_Ptr_cat@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@PAW4SpellNumber@sr@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAV?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@0@AAPAW4SpellNumber@sr@@@Z
+// INLINE: 00751390 ??$_Unchecked_move_backward@PAPAVsrGameTypeSound@sr@@PAPAV12@@stdext@@YAPAPAVsrGameTypeSound@sr@@PAPAV12@00@Z
+// INLINE: 00751450 ??$_Ptr_cat@V?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@PAPAVsrGameTypeSound@sr@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAV?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@0@AAPAPAVsrGameTypeSound@sr@@@Z
+// INLINE: 00751460 ??$_Ptr_cat@V?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@PAPAVsrGameTypeRaceData@sr@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAV?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@0@AAPAPAVsrGameTypeRaceData@sr@@@Z
+// INLINE: 007514d0 ??$unchecked_uninitialized_copy@PAPAVsrGameTypeSound@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@stdext@@YAPAPAVsrGameTypeSound@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@Z
+// INLINE: 00751500 ??$unchecked_uninitialized_copy@PAPAVsrGameTypeRaceData@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@stdext@@YAPAPAVsrGameTypeRaceData@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@Z
+// INLINE: 007515d0 ?SetUnknown58@Team@Adept@@QAEXH@Z
+// INLINE: 00751770 ?IsUnknown988@Biped@sr@@QBE_NXZ
+// INLINE: 00751ae0 ?GetExtraLives@srGameType@sr@@QBEHXZ
+// INLINE: 00751b10 ?GetEndReason@srGameType@sr@@QBEIXZ
+// INLINE: 00753790 ??0?$_Iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 007537a0 ??E?$_Iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 007537b0 ??9?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBE_NABV012@@Z
+// INLINE: 007537d0 ??0?$_Iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 007537e0 ??E?$_Iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 007537f0 ??9?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBE_NABV012@@Z
+// INLINE: 00753940 ??0?$_Iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@@Z
+// INLINE: 00753950 ??0?$_Iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@2@@Z
+// INLINE: 00753960 ??D?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBEABU?$Share@N@srPlayer@sr@@XZ
+// INLINE: 007539a0 ??D?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBEABU?$Share@M@srPlayer@sr@@XZ
+// INLINE: 00753bc0 ??$_Unchecked_move_backward@PAPAVsrGameTypeRaceData@sr@@PAPAV12@@stdext@@YAPAPAVsrGameTypeRaceData@sr@@PAPAV12@00@Z
+// INLINE: 00756280 ?begin@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 00756290 ?end@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 007562a0 ?begin@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 007562b0 ?end@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 007564f0 ??D?$_Iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBEAAU?$Share@N@srPlayer@sr@@XZ
+// INLINE: 00756500 ??D?$_Iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBEAAU?$Share@M@srPlayer@sr@@XZ
+// INLINE: 007566a0 ??$_Unchecked_uninitialized_move@PAPAVsrGameTypeSound@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@stdext@@YAPAPAVsrGameTypeSound@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@Z
+// INLINE: 00756760 ??$_Uninit_copy@V?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@PAPAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@YAPAPAVsrGameTypeSound@sr@@V?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@0@0PAPAV12@AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00756790 ??$_Uninit_copy@V?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@PAPAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@YAPAPAVsrGameTypeRaceData@sr@@V?$_Vector_iterator@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@0@0PAPAV12@AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00759c30 ??C?$_Iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBEPAU?$Share@N@srPlayer@sr@@XZ
+// INLINE: 00759c40 ??C?$_Iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBEPAU?$Share@M@srPlayer@sr@@XZ
+// INLINE: 00759d20 ??$_Unchecked_uninitialized_move@PAPAVsrGameTypeRaceData@sr@@PAPAV12@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@stdext@@YAPAPAVsrGameTypeRaceData@sr@@PAPAV12@00AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@Z
+// INLINE: 00759d90 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@PAPAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@stdext@@YAPAPAVsrGameTypeSound@sr@@V?$_Vector_iterator@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@0PAPAV12@AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@Z
+// INLINE: 0075c850 ?_Destroy@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAEXPAW4SpellNumber@sr@@0@Z
+// INLINE: 0075c860 ?_Tidy@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAEXXZ
+// INLINE: 0075c890 ?_Ufill@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAEPAW4SpellNumber@sr@@PAW434@IABW434@@Z
+// INLINE: 0075c8d0 ??$unchecked_uninitialized_fill_n@PAPAVsrGameTypeSound@sr@@IPAV12@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@stdext@@YAXPAPAVsrGameTypeSound@sr@@IABQAV12@AAV?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@Z
+// INLINE: 0075c900 ??$unchecked_uninitialized_fill_n@PAPAVsrGameTypeRaceData@sr@@IPAV12@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@stdext@@YAXPAPAVsrGameTypeRaceData@sr@@IABQAV12@AAV?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@Z
+// INLINE: 0075c930 ??$_Umove@PAPAVsrGameTypeSound@sr@@@?$vector@PAVsrGameTypeSound@sr@@V?$HeapAllocator@PAVsrGameTypeSound@sr@@@@@std@@IAEPAPAVsrGameTypeSound@sr@@PAPAV23@00@Z
+// INLINE: 0075c970 ??$_Umove@PAPAVsrGameTypeRaceData@sr@@@?$vector@PAVsrGameTypeRaceData@sr@@V?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@@std@@IAEPAPAVsrGameTypeRaceData@sr@@PAPAV23@00@Z
+// INLINE: 0075d180 ??1?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE@XZ
+// INLINE: 0075d590 ??$_Umove@PAW4SpellNumber@sr@@@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAEPAW4SpellNumber@sr@@PAW423@00@Z
+// INLINE: 0075d5c0 ??$_Umove@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@IAEPAW4SpellNumber@sr@@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@1@0PAW423@@Z
+// INLINE: 0075e090 ?insert@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAE?AV?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@2@V32@ABW4SpellNumber@sr@@@Z
+// INLINE: 0075ec60 ?push_back@?$vector@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@QAEXABW4SpellNumber@sr@@@Z
+// INSTANTIATE: template class std::vector<ResourceId, HeapAllocator<ResourceId> >;
+// INSTANTIATE: template class std::list<sr::srPlayer::Share<double>, HeapAllocator<sr::srPlayer::Share<double> > >::_Const_iterator<0>;
+// INSTANTIATE: template class std::list<sr::srPlayer::Share<double>, HeapAllocator<sr::srPlayer::Share<double> > >::_Iterator<0>;
+// INSTANTIATE: template sr::srPlayer::TimeList::iterator sr::srPlayer::TimeList::begin();
+// INSTANTIATE: template sr::srPlayer::TimeList::iterator sr::srPlayer::TimeList::end();
+// INSTANTIATE: template class std::list<sr::srPlayer::Share<float>, HeapAllocator<sr::srPlayer::Share<float> > >::_Const_iterator<0>;
+// INSTANTIATE: template class std::list<sr::srPlayer::Share<float>, HeapAllocator<sr::srPlayer::Share<float> > >::_Iterator<0>;
+// INSTANTIATE: template sr::srPlayer::DamageList::iterator sr::srPlayer::DamageList::begin();
+// INSTANTIATE: template sr::srPlayer::DamageList::iterator sr::srPlayer::DamageList::end();
+// INSTANTIATE: template class std::vector<sr::SpellNumber, HeapAllocator<sr::SpellNumber> >;
+// INSTANTIATE: template class std::_Vector_const_iterator<sr::SpellNumber, HeapAllocator<sr::SpellNumber> >;
+// INSTANTIATE: template class std::_Vector_iterator<sr::SpellNumber, HeapAllocator<sr::SpellNumber> >;
+// INSTANTIATE: template class HeapAllocator<sr::SpellNumber>;
+// INSTANTIATE: template class std::vector<sr::srGameTypeSound*, HeapAllocator<sr::srGameTypeSound*> >;
+// INSTANTIATE: template class std::_Vector_const_iterator<sr::srGameTypeSound*, HeapAllocator<sr::srGameTypeSound*> >;
+// INSTANTIATE: template class std::_Vector_iterator<sr::srGameTypeSound*, HeapAllocator<sr::srGameTypeSound*> >;
+// INSTANTIATE: template class HeapAllocator<sr::srGameTypeSound*>;
+// INSTANTIATE: template class std::vector<sr::srGameTypeRaceData*, HeapAllocator<sr::srGameTypeRaceData*> >;
+// INSTANTIATE: template class std::_Vector_const_iterator<sr::srGameTypeRaceData*, HeapAllocator<sr::srGameTypeRaceData*> >;
+// INSTANTIATE: template class std::_Vector_iterator<sr::srGameTypeRaceData*, HeapAllocator<sr::srGameTypeRaceData*> >;
+// INSTANTIATE: template class HeapAllocator<sr::srGameTypeRaceData*>;

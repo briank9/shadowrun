@@ -49,9 +49,9 @@ public:
     // INLINE: 005bd9f0 ?GetUnknown6D@AIMovement@gaia@@QBE_NXZ
     bool GetUnknown6D() const { return m_unknown6D; }
 
-    // Only the step of the AI changes it. Functions that read it more than once in the exe (0x005f0440 to 0x005f07b0 and others), and
-    // the constructor, are not in the files here: they only match when it is volatile, and nothing shows yet that another thread uses it.
-    int m_state;                                                       // +0x00  0: does not move, 1: looks for a place, 2: has one
+    // volatile is a guess: functions that read it more than once (0x005f0440 to 0x005f07b0 and others) and the constructor have the
+    // bytes of the exe only with it, but no second thread that uses it was found. See docs/VOLATILE.md.
+    volatile int m_state;                                              // +0x00  0: does not move, 1: looks for a place, 2: has one
     MoverAI* m_owner;                                                  // +0x04
     AIMap::Cell m_start;                                               // +0x08
     AIMap::Cell m_end;                                                 // +0x28

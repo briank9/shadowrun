@@ -133,6 +133,7 @@ public:
 
     // How the light gets weaker, from the distances. Runs after they have changed.
     void UpdateFactors();                                              // 0x00546a90
+    bool IsUnknown350() const { return m_unknown350; }
     bool IsTurning();                                                  // 0x00546c50
     void SetHasMoved() { m_flags |= kHasMoved; }                       // 0x00547d50
     void SetVisibility(unsigned visibility);                           // 0x00547d60
@@ -250,7 +251,9 @@ private:
     Matrix4x4             m_unknown220;                                // +0x220
     float                 m_unknown260;                                // +0x260
     int                   m_unknown264;                                // +0x264
-    int                   m_unknown268[0x92];                          // +0x268
+    int                   m_unknown268[0x3a];                          // +0x268
+    bool                  m_unknown350;                                // +0x350  without it no picture for the shadows is drawn
+    int                   m_unknown354[0x57];                          // +0x354
     NodeReference<BaseTexture> m_texture;                              // +0x4b0  the picture that a projector throws
     NodeReference<BaseTexture> m_otherTexture;                         // +0x4b4
     NodeReference<LightShaft> m_shaftShape;                            // +0x4b8

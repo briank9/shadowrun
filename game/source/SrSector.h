@@ -1,70 +1,110 @@
-// The parts of the map of Shadowrun, as far as the meshes need them. The classes come when their files are built.
+// A sector of the map of Shadowrun with its meshes. The names of the functions are ours.
 #pragma once
 
-#include "AdeptCell.h"
-#include "Array.h"
-#include "ClassData.h"
-#include "ElementalBounds.h"
-#include "ObjectHandle.h"
+#include "AdeptSector.h"
+#include "ArrayList.h"
+#include "ElementalAtom.h"
+#include "NodeReference.h"
 #include "ObjectList.h"
-#include "SharedWString.h"
+#include "ResourceId.h"
+#include "SrMapCollision.h"
+
+class SharedString;
 
 namespace sr
 {
 class DebrisMesh;
 class SimpleMesh;
+class srAggregateShape;
+class srSectorMap;
 
-// Stands for sr::srSector, sr::srSectorMap and sr::srPortal. The names of the functions are ours.
-class Sector : public Adept::Cell
+class srSector : public Adept::Sector
 {
 public:
-    virtual void Vf30(); virtual void Vf31();
-    virtual void RemovePortalMesh(SimpleMesh* mesh);                   // 0x00502230, for a portal 0x008efd20
-    virtual void Vf33();
-    virtual void AddMesh(SimpleMesh* mesh);                            // 0x007a2250, for the whole map 0x007bf9c0
-    virtual void RemoveMesh(SimpleMesh* mesh);                         // 0x007a0410, for the whole map 0x007bed40
+    static void RegisterClass();
+    static void UnregisterClass();
+    static void* Create(HandlePool pool);
 
-    bool IsA(const ClassData* classData) const { return m_class->IsDerivedFrom(classData); }
-    // The portal of the sector that the element is in, or 0.
-    Sector* FindPortal(Elemental::Element* element);                   // 0x004ff730
-    void AddDebris(DebrisMesh* mesh);                                  // 0x007a2560
-    unsigned short GetIndex() const { return m_index; }
-    const ObjectHandle<Sector>& GetSector(int index) const { return m_sectors[index]; }
-    int GetNumSectors() const { return m_numSectors; }
-    const SharedWString& GetName() const { return m_name; }
-    const Elemental::Bounds& GetWorldBounds() const { return m_bounds; }
-    void ClearName();                                                  // 0x004fa960
-    void AddName(const SharedWString& name);                           // 0x005013a0  with a separator in front when there is one already
-    // Takes over what the file says about the sectors that can be seen from here.
-    void ResetVisibleSectors();                                        // 0x00708a30
-    void HideSector(unsigned index) { m_visibleSectors[index >> 5] &= ~(1u << (index & 31)); }   // 0x006fd0d0
-    // Both for the parts with a place in the light maps. The caller deletes the iterator.
-    ObjectList<SimpleMesh>::Iterator* NewMeshIterator();               // 0x00706000  for a sector
-    ObjectList<SimpleMesh>::Iterator* NewMapMeshIterator();            // 0x007060a0  for the map
+    srSector(ClassData* classData);
+    virtual ~srSector();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void CancelRequests();
+    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, int unknown);
+    virtual float Vf20();
+    virtual int SumMeshCountA(int* numVertices, int* numIndices);
+    virtual void SetState(int state);
+    virtual void AddViewPoint(const void* viewPoint);
+    virtual void Vf27(int unknown);
+    virtual void Vf28(int unknown);
+    virtual void Vf29(int unknown1, int unknown2);
+    virtual Adept::Cell* FindCell(Elemental::Element* element, int unknown);
+    virtual Adept::Cell* FindCellAt(const Vec3& place);
+    // Joins the meshes and the debris into a few large ones.
+    virtual void MergeMeshes(void* unknown);
+    // Draws what is in the volume.
+    virtual void DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, Adept::ViewVolume* volume, const Vec4& tolerance);
+    virtual void AddMesh(SimpleMesh* mesh);
+    virtual void RemoveMesh(SimpleMesh* mesh);
+    virtual int Vf36();
+    virtual int Vf37(int* numVertices, int* numIndices);
+    virtual int GetAtomMemory(int* numVertices, int* numIndices);
+    virtual int CollectAtomTextures(Elemental::TextureList* textures);
+
+    void AddDebris(DebrisMesh* mesh);
+    void RemoveDebris(DebrisMesh* mesh);
+    // Notes for this sector and those behind its portals how far it is to them.
+    void SpreadDistance(srSectorMap* map, float distance, const Adept::PortalPlace* from, const Vec3* place);
+    void CollectNearbySectors(srSectorMap* map);
+    // The folder of the sector in the files of the game.
+    SharedString GetFolderName();
+    // The caller deletes the iterator.
+    ObjectList<SimpleMesh>::Iterator* NewMeshIterator();               // 0x00706000
+    void NotifyMeshes();
+    // These two do not use the sector.
+    float FindNearestCorner(const Vec3* place, const Adept::PortalPlace* portal, Vec3* corner);
+    srSectorMap* GetSectorMap();
+    int LoadCollision();
+    void FinishLoading(int unknown);
+    void StartCollision();
+    bool CreateBodies();
+    bool IsNear(unsigned short index) const
+    {
+        if (m_nearbySectors[index >> 5] & (1u << (index & 31)))
+            return true;
+        return false;
+    }
+
+    static NodeClassData* s_class;                                     // 0x01957964
 
 private:
-    ClassData*            m_class;                                     // +0x08
-    char                  m_unknown0C[0x34];                           // +0x0c
-    Elemental::Bounds     m_bounds;                                    // +0x40
-    char                  m_unknown70[0xc0];                           // +0x70
-    Array<unsigned>       m_visibleSectors;                            // +0x130  one bit for each
-    Array<unsigned>       m_visibleInFile;                             // +0x138
-    unsigned short        m_index;                                     // +0x140  its number in the map
-    SharedWString         m_name;                                      // +0x144
-    char                  m_unknown148[0x2c];                          // +0x148
-    // From here on the map and a sector are different.
-    ObjectHandle<Sector>* m_sectors;                                   // +0x174
-    int                   m_numSectors;                                // +0x178
-    char                  m_unknown17C[0x14];                          // +0x17c
-    ObjectList<SimpleMesh> m_mapMeshes;                                // +0x190  of the map
-    char                  m_unknown1A0[0x78];                          // +0x1a0
-    ObjectList<SimpleMesh> m_meshes;                                   // +0x218  of a sector
-};
+    bool DrawElement(Elemental::Element* element, Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, Adept::ViewVolume* volume,
+                     const Vec4& tolerance);
+    bool DrawMerged(srAggregateShape* shape, Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, Adept::ViewVolume* volume,
+                    const Vec4& tolerance, int& numVisible, int& numHidden);
+    bool DrawTree(Elemental::Atom* atom, Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, Adept::ViewVolume* volume,
+                  const Vec4& tolerance);
 
-// A door or window between two sectors.
-class Portal : public Sector
-{
-public:
-    void AttachDebris(DebrisMesh* mesh);                               // 0x008f04c0
+    MapCollision                 m_collision[3];                       // +0x180
+    bool                         m_hasBodies;                          // +0x1c8
+    ArrayList<int>               m_lights;                             // +0x1cc
+    Array<unsigned>              m_nearbySectors;                      // +0x1dc  one bit for each that can be seen from near
+    bool                         m_isCollisionLoaded;                  // +0x1e4
+    float                        m_distance;                           // +0x1e8
+    IO::WaitingRequests          m_loadingFiles;                       // +0x1ec
+    int                          m_numSeen;                            // +0x200  from how many active sectors it can be seen
+    int                          m_numNear;                            // +0x204  the same, or from near them
+    NodeReference<Elemental::Atom> m_shell;                            // +0x208  what does not consist of meshes
+    ResourceId                   m_shellId;                            // +0x210
+    // Each mesh and what it draws stand at the same place of two lists.
+    ObjectList<SimpleMesh>       m_meshes;                             // +0x218
+    ObjectList<Elemental::Element> m_elements;                         // +0x228
+    ObjectList<srAggregateShape> m_mergedShapes;                       // +0x238
+    ObjectList<SimpleMesh>       m_debris;                             // +0x248
+    ObjectList<Elemental::Element> m_debrisElements;                   // +0x258
+    // Those that were joined.
+    ObjectList<SimpleMesh>       m_mergedMeshes;                       // +0x268
+    ObjectList<Elemental::Element> m_mergedElements;                   // +0x278
+    int                          m_numChildren;                        // +0x288
 };
 }

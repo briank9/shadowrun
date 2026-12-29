@@ -19,7 +19,7 @@
 #include "MoverAI.h"
 #include "NamedObjects.h"
 #include "Requests.h"
-#include "SrApplicationCalls.h"
+#include "SrApplication.h"
 #include "SrBiped.h"
 #include "SrObject.h"
 #include "SrPlayer.h"

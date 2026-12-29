@@ -34,21 +34,38 @@ private:
 class PositionTrack
 {
 public:
+    // The two times limit how often NeedsUpdate wants a new value; the two tolerances say how far off the other side may be.
+    PositionTrack(const Vec3& place, const Vec3& velocity, double time, float shortestTime, float unknown1, float tolerance, float unknown2);   // 0x00bcad20
     // INLINE: 00611eb0 ??1PositionTrack@@QAE@XZ
     // INLINE: 00612090 ??_GPositionTrack@@QAEPAXI@Z
     ~PositionTrack() {}
 
+    // Whether the other side, which knows only the values up to now, must get the new one.
+    bool NeedsUpdate(double time, const Vec3& place, int unknown, const Vec3& velocity);          // 0x00bc8e20
+    // A new value. blendTime: for so long the old path goes over into the new one.
+    void Update(double time, double receiveTime, const Vec3& place, float blendTime, int unknown1, float unknown2);     // 0x00bc9db0
     Vec3 GetAt(double time);                                           // 0x00bc9290
+    // Goes to the place of the last update at once.
+    void Finish();                                                     // 0x00bca6b0
+    // Whether nothing has come for more than a second.
+    bool IsOld(double time);                                           // 0x00bc88a0
     // The next GetAt counts the time anew.
     void ForgetLastTime() { m_lastTime = -1.0; }
+    const Vec3& GetPosition() const { return m_position; }
     const Vec3& GetVelocity() const { return m_velocity; }
+    const float& GetUnknownD0() const { return m_unknownD0; }
+    double GetUnknown30() const { return m_unknown30; }
 
 private:
-    char          m_unknown00[0x1c];                                   // +0x00
+    char          m_unknown00[0x10];                                   // +0x00
+    Vec3          m_position;                                          // +0x10  from the last update
     Vec3          m_velocity;                                          // +0x1c  from the last update
-    char          m_unknown28[0x58];                                   // +0x28
+    char          m_unknown28[8];                                      // +0x28
+    double        m_unknown30;                                         // +0x30
+    char          m_unknown38[0x48];                                   // +0x38
     SampleHistory m_intervals;                                         // +0x80  the times between the updates
-    char          m_unknown94[0x44];                                   // +0x94
+    char          m_unknown94[0x3c];                                   // +0x94
+    float         m_unknownD0;                                         // +0xd0  the track of the rotation takes it over
     double        m_lastTime;                                          // +0xd8  of GetAt during a blend, -1: none
     char          m_unknownE0[0x20];                                   // +0xe0
 };
@@ -56,16 +73,46 @@ private:
 class QuatTrack
 {
 public:
+    QuatTrack(const Quaternion& rotation, const Quaternion& unknown, double time, float shortestTime, float unknown1, float tolerance, float unknown2);   // 0x00bcaf90
     // INLINE: 00611ef0 ??1QuatTrack@@QAE@XZ
     // INLINE: 006120e0 ??_GQuatTrack@@QAEPAXI@Z
     ~QuatTrack() {}
 
+    // Four times 0, for the start.
+    // INLINE: 0093f2d0 ?NoStart@QuatTrack@@SAABUQuaternion@@XZ
+    static const Quaternion& NoStart()
+    {
+        static const Quaternion zero(g_zero, g_zero, g_zero, g_zero);  // 0x0195a290
+        return zero;
+    }
+    bool NeedsUpdate(double time, const Quaternion& rotation);         // 0x00bc9840
+    void Update(double time, double receiveTime, const Quaternion& rotation, float blendTime, int unknown1, float unknown2);   // 0x00bca9d0
     Quaternion GetAt(double time);                                     // 0x00bc9ab0
 
 private:
     char          m_unknown00[0x90];                                   // +0x00
     SampleHistory m_intervals;                                         // +0x90
-    char          m_unknownA4[0x4c];                                   // +0xa4
+    char          m_unknownA4[0x5c];                                   // +0xa4
+};
+
+// The same for one angle.
+class AngleTrack
+{
+public:
+    AngleTrack(const float& angle, const float& speed, double time, float shortestTime, float unknown1, float tolerance, float unknown2);   // 0x00bcaeb0
+    ~AngleTrack() {}
+
+    bool NeedsUpdate(double time, const float& angle);                 // 0x00bc94a0
+    void Update(double time, double receiveTime, const float& angle, float blendTime, int unknown1, float unknown2);   // 0x00bca6d0
+    void Finish();                                                     // 0x00bca9b0
+    float GetAngle() const { return m_angle; }
+
+private:
+    char          m_unknown00[0x30];                                   // +0x00
+    float         m_angle;                                             // +0x30  from the last update
+    char          m_unknown34[0x1c];                                   // +0x34
+    SampleHistory m_intervals;                                         // +0x50
+    char          m_unknown64[0x3c];                                   // +0x64
 };
 
 // cl only writes the deleting destructors of the tracks where one is deleted, in the exe that is ~Collidable:

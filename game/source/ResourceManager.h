@@ -1,6 +1,7 @@
 // The open data packages of the game. Only what the files here use; the name of the class is ours.
 #pragma once
 
+#include "ArrayList.h"
 #include "SharedString.h"
 
 class ResourceManager
@@ -19,10 +20,14 @@ public:
     void ClosePackage(int package);                                    // 0x004838b0
     // A critical section of Windows.
     void* GetLock() { return m_unknown04; }
+    // The open packages.
+    ArrayList<int>& GetPackages() { return m_packages; }
 
 private:
     char m_unknown04[0x1c];                                            // +0x04
     bool m_isLoadingSavedGame;                                         // +0x20
+    int  m_unknown24;                                                  // +0x24
+    ArrayList<int> m_packages;                                         // +0x28
 };
 extern ResourceManager* g_resourceManager;                             // 0x0126de9c
 

@@ -17,7 +17,7 @@ class NodeReferenceBase
 {
 public:
     NodeReferenceBase() : m_value(0) {}
-    NodeReferenceBase(const NodeReferenceBase& other);                 // 0x0049aff0
+    NodeReferenceBase(const NodeReferenceBase& other) throw();         // 0x0049aff0
     NodeReferenceBase(CountedNode* object)
     {
         m_value = object ? object->GetHandle() : 0;

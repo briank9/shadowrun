@@ -11,7 +11,7 @@
 #include "GameClock.h"
 #include "Havok.h"
 #include "MagicModel.h"
-#include "MagicNetwork.h"
+#include "MagicEffectsUpdate.h"
 #include "OrderFormProjectile.h"
 #include "OrderFormSrEvent.h"
 #include "PhysicsReadLock.h"
@@ -513,10 +513,10 @@ Magic::~Magic()
 void Magic::TellEffect(int effect)
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->OnEffect(this, effect);
     }
 }
@@ -526,10 +526,10 @@ void Magic::TellEffect(int effect)
 void Magic::TellInUse(bool isInUse)
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->SetInUse(this, isInUse);
     }
 }
@@ -539,10 +539,10 @@ void Magic::TellInUse(bool isInUse)
 void Magic::TellAim(const Vec3* from, const Vec3* to)
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->OnAim(this, from, to);
     }
 }
@@ -552,10 +552,10 @@ void Magic::TellAim(const Vec3* from, const Vec3* to)
 void Magic::TellCastStart()
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->OnCastStart(this);
     }
 }
@@ -565,10 +565,10 @@ void Magic::TellCastStart()
 void Magic::TellRunningCost()
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->OnRunningCost(this);
     }
 }
@@ -578,10 +578,10 @@ void Magic::TellRunningCost()
 void Magic::TellFinish()
 {
     MagicListeners::Range range = m_listeners.GetRange();
-    MagicNetwork** last = range.m_last;
-    for (MagicNetwork** i = range.m_first; i != last;)
+    MagicEffectsUpdate** last = range.m_last;
+    for (MagicEffectsUpdate** i = range.m_first; i != last;)
     {
-        MagicNetwork** listener = i++;
+        MagicEffectsUpdate** listener = i++;
         (*listener)->OnFinish(this, m_isCostReturned);
     }
 }

@@ -237,6 +237,7 @@ public:
 
 protected:
     friend class OrderFormObject;
+    friend class ObjectDamageUpdate;                                   // tells the other machines about the damage
     typedef std::list<DamageNote, HeapAllocator<DamageNote> > DamageNotes;
 
     Vec3 GetSoundVelocity(const Vec3& position, float deltaTime);

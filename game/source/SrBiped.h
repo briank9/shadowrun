@@ -12,6 +12,8 @@
 #include <list>
 #include <vector>
 
+class AngleTrack;
+namespace Havok { class RagDoll; }
 class hkCdBody;
 namespace Elemental { class Element; class Light; class ParameterScope; class Snapshot; }
 
@@ -127,7 +129,7 @@ public:
     virtual unsigned char GetSlotInHand();                             // 0x0093f030
     virtual void SelectNextWeapon(int unknown);                        // 0x00942a70
     virtual void SelectPreviousWeapon(int unknown);                            // 0x00940530
-    virtual void SelectWeapon();                                       // 0x00943b90
+    virtual void SelectWeapon(unsigned char slot, int unknown);        // 0x00943b90
     virtual void AddWeapon(Weapon* weapon, unsigned char slot);                 // 0x0093f0d0
     virtual void DropWeapon(Weapon* weapon);                           // 0x0093f110
     virtual void DropWeaponInSlot(char slot);                          // 0x00940840
@@ -202,7 +204,6 @@ public:
     void SetMotionVariant(int variant);                                // 0x00966050
     void GetLookDirection(Vec3& out);                                  // 0x007af330
     bool IsLyingOrDying(BipedModel* model);                            // 0x0096b9c0
-    bool IsNoUnknown834Of7();                                          // 0x0093f050
     // How many grenades of a group (see CountThrowables) it can have. The name is a guess.
     int  GetMaxThrowables(int group);                                  // 0x0093f470
     // What the present animation is: 1 stands, 2 moves, 3 and 4 are something that cannot be broken off (4: of the weapon), 5 the rest.
@@ -307,6 +308,9 @@ public:
     Vec3 GetTeleportDirection();                                       // 0x007d6dd0
     // Moves him as far as he can go. Both places are changed. False when it does not work.
     bool TeleportAlong(const BipedModel* model, Vec3* direction, Vec3* target, bool unknown1, float unknown2, int unknown3);   // 0x007d75c0
+    bool IsRagDollActive();                                            // 0x009655d0
+    // 0 without one.
+    Havok::RagDoll* GetRagDoll();                                      // 0x00965640
     int  GetTeleportValue();                                           // 0x007d89a0
     void ApplyRemoteTeleport(int value, Vec3 target);                  // 0x007d8a20
     int  CountThrowables(int group);                                   // 0x00940f80
@@ -372,7 +376,6 @@ public:
     bool IsPartlySmoke() const { return m_smokeAmount > 0.05f; }
     bool GetUnknown924() const { return m_unknown924; }
     // Whether the slot in hand is one of the four of the weapons or empty hands on purpose; false for 7, none.
-    bool HasSlotInHand();                                              // 0x0093f050
     // INLINE: 0087c740 ?SetUnknown478@Biped@sr@@QAEXM@Z
     void SetUnknown478(float value) { m_unknown478 = value; }
     // INLINE: 0087c760 ?SetFailedMagic@Biped@sr@@QAEXH@Z
@@ -424,12 +427,23 @@ public:
     ResourceId GetSwingEffect(int strike);                             // 0x0093fa70
     bool CanFireInAnimation();                                         // 0x0093fcf0
     bool HasAmmoInClip();                                              // 0x0093ffc0
-    bool IsReloading(int unknown);                                     // 0x009401d0
+    bool IsReloading(bool* unknown);                                   // 0x009401d0
     bool IsUnknown940280();                                            // 0x00940280  asks the animation; fits the spread of a strike
     bool IsUnknown9402D0();                                            // 0x009402d0  asks the animation
     int  FindWeapon(const Weapon* weapon);                             // 0x009405c0  its slot, -1: none
     bool IsSmartlinkUsable();                                          // 0x00940b20
     float GetZoomFactor(int zoom);                                     // 0x00940b80
+    // What the other machines are told about his fighting, and how he follows it when another machine controls him.
+    bool IsStriking(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, ObjectAnimStateEngine* body, bool atStart);   // 0x0093ef10
+    bool IsNextStrikeAsked();                                          // 0x0093efc0
+    bool HasUnknown830();                                              // 0x0093f020  goes along with the reloading
+    bool IsUnknown834Not7();                                           // 0x0093f050
+    bool IsThrowing(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, bool atStart);       // 0x0093f3b0
+    void FollowStrike(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, ObjectAnimStateEngine* body, bool isStriking, bool isNextAsked);   // 0x0093f8c0
+    bool IsUnknown940320();                                            // 0x00940320  asks the animation
+    void FollowUnknown940320(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, bool isOn);          // 0x00940370
+    void FollowThrow(WeaponAnimStateEngine* weapon, WeaponAnimStateEngine* insideWeapon, bool isThrowing);   // 0x00942760
+    void FollowReload(bool isReloading, bool unknown1, bool unknown2); // 0x00942980
 
     // Which animation of a hit to use for a blow from there.
     void ChooseHitAnimation(Biped* from, bool unknown, int* kind, float* weight, unsigned* material);         // 0x00941ed0
@@ -483,6 +497,7 @@ public:
     unsigned char GetNumThrowables(int group);                         // 0x0093f4b0
     Adept::Entity* GetThrowable(int group, unsigned char number);      // 0x00941a60
     void StartThrow(int group);                                        // 0x00942bc0
+    bool CanCarryThrowable(int group);                                 // 0x00942ba0  one more
 
     // What the players, the modes of the game and the world use.
     int  GetMotionVariant() const { return m_motionVariant; }
@@ -533,6 +548,10 @@ private:
     friend class WeaponAnimTransitionState;
     friend class BipedAnimStateEngine;
     friend class BipedAnimTransitionState;
+    // They tell the other machines about him.
+    friend class BipedCombatUpdate;
+    friend class BipedPositionUpdate;
+    friend class BipedVisualUpdate;
 
     // GetMagic for the places where the exe has its code in place.
     Magic* LookUpMagic(int magic)
@@ -852,10 +871,10 @@ private:
     int                    m_unknownFA0;                               // +0xfa0  the view before he became unseen
     unsigned               m_unknownFA4;                               // +0xfa4
     bool                   m_unknownFA8;                               // +0xfa8
-    void*                  m_leftFootSolver;                           // +0xfac
-    void*                  m_rightFootSolver;                          // +0xfb0
+    AngleTrack*            m_pitchTrack;                               // +0xfac  both are only there for a character that the network moves
+    AngleTrack*            m_yawTrack;                                 // +0xfb0
     int                    m_unknownFB4;                               // +0xfb4
     int                    m_unknownFB8;                               // +0xfb8
-    bool                   m_unknownFBC;                               // +0xfbc
+    bool                   m_unknownFBC;                               // +0xfbc  BipedPositionUpdate sends it
 };
 }

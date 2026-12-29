@@ -24,6 +24,19 @@ public:
         Reserve(count, m_count);
         m_count = count;
     }
+    // The same with Array::ResizeByReference.
+    __forceinline void SetCountByReference(int count)
+    {
+        ReserveByReference(count, m_count);
+        m_count = count;
+    }
+    __forceinline void ReserveByReference(int capacity, const int& numToKeep)
+    {
+        if (capacity > m_minCapacity)
+            m_minCapacity = capacity;
+        if (capacity > m_entries.GetSize())
+            m_entries.ResizeByReference(m_minCapacity, numToKeep);
+    }
     // Room for this number of entries, not more. Those behind it are lost.
     __forceinline void SetCapacity(int capacity)
     {

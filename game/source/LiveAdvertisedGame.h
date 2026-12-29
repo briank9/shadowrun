@@ -71,12 +71,19 @@ public:
     // INLINE: 00652d20 ?GetName@LiveAdvertisedGame@Netlib@@QBEPB_WXZ
     const wchar_t* GetName() const { return m_name.m_text; }
     void SetName(const wchar_t* name);
+    // INLINE: 00786b70 ?SetPlayers@LiveAdvertisedGame@Netlib@@QAEXHKK@Z
+    void SetPlayers(int kind, unsigned long numPlayers, unsigned long numPlaces)
+    {
+        m_kind.m_value = kind;
+        m_numPlayers = numPlayers;
+        m_numPlaces = numPlaces;
+    }
 
     // What the search result says under an id.
     bool FindNumber(const LiveSearchResult& result, unsigned long id, unsigned long* value);
     bool FindText(const LiveSearchResult& result, unsigned long id, const wchar_t** value);
 
-    FriendName              m_unknown04;                               // +0x004
+    FriendName              m_unknown04;                               // +0x004  the name of the host, when he has sent one
     SearchList<FriendName>  m_friends;                                 // +0x044
     bool                    m_isProbed;                                // +0x0d8
     bool                    m_isPinged;                                // +0x0d9
@@ -86,7 +93,7 @@ public:
     unsigned long           m_downstream;                              // +0x0e0
     unsigned long           m_roundTripTime;                           // +0x0e4  in milliseconds
     int                     m_desirability;                            // +0x0e8  how well it suits the player, see SrLiveAdvertisedGame
-    int                     m_state;                                   // +0x0ec  the match can be joined only while it is 1
+    int                     m_state;                                   // +0x0ec  a SessionKind; the match can be joined only while it is 1
     MatchType               m_kind;                                    // +0x0f0
     NetworkTrunkPortAddress m_host;                                    // +0x0f4
     KeyPair                 m_keys;                                    // +0x1ac

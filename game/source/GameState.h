@@ -378,6 +378,7 @@ public:
 
     Adept::GameId GetGameId() const;                                   // 0x00753e40  a copy of m_matchId
     void Reset();                                                      // 0x0069faa0
+    void NoteHosting();                                                // 0x0069f1c0  does nothing; the name is a guess
     void OnTransaction(const GameStateTransaction& transaction);       // 0x0069fb80
     void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x006a0200
 

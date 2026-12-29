@@ -62,6 +62,13 @@ void PartyConnection::UpdateMaxPlayers()
     m_session->SetMaxPlayers(maxPlayers);
 }
 
+// Whether the party is open to others; the menu decides it (a guess).
+// FUNCTION: 0068ce30 ?GetUnknown12DC@PartyConnection@PCNetwork@@QBE_NXZ
+bool PartyConnection::GetUnknown12DC() const { return m_unknown12DC; }
+
+// FUNCTION: 0068ce40 ?SetUnknown12DC@PartyConnection@PCNetwork@@QAEX_N@Z
+void PartyConnection::SetUnknown12DC(bool value) { m_unknown12DC = value; }
+
 // FUNCTION: 0068ce50 ?SetJoinResult@PartyConnection@PCNetwork@@QAEXH@Z
 void PartyConnection::SetJoinResult(int result) { m_joinResult = result; }
 

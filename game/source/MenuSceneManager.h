@@ -20,6 +20,10 @@ public:
     void AddAlert(const sr::XUIAlertCommand& alert);                   // 0x00422560
     // Lets the alert that is open wait when a more important one comes.
     void MakeRoomForAlert(const sr::XUIAlertCommand& alert);           // 0x00423740
+    // Lets the sounds go on that the movie has stopped.
+    void OnMovieEnd();                                                 // 0x00410210
+    // Starts the music of the menus when it does not play yet.
+    void StartMusic();                                                 // 0x004142d0
     // The bots of a quick match.
     void ChooseBots();                                                 // 0x00414640
 

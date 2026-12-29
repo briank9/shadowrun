@@ -16,8 +16,8 @@
 #include "PlayerProfile.h"
 #include "PlayerProfiles.h"
 #include "ShellData.h"
-#include "SrApplicationCalls.h"
-#include "SrProfileListCalls.h"
+#include "SrApplication.h"
+#include "SrTitleStorage.h"
 #include "UserManager.h"
 
 namespace sr
@@ -470,7 +470,7 @@ void QuickMatchSearch::Update()
         {
             m_search->Update();
             Netlib::NetTime now = Netlib::GetNow();
-            unsigned long limit = g_profileList->m_botNames.m_searchPhaseTime;
+            unsigned long limit = g_titleStorage->m_botNames.m_searchPhaseTime;
             bool isLate = (now - m_phaseStart).GetMilliseconds() > limit;
             if (m_search->IsDone() || isLate)
             {

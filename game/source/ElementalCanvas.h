@@ -30,6 +30,7 @@ public:
 
     // For the camera.
     void SetCamera(Camera* camera) { m_camera = camera; }
+    void SetSnapshot(Snapshot* snapshot) { m_snapshot = snapshot; }
 
     static NodeClassData* s_class;                                     // 0x012799b4
 

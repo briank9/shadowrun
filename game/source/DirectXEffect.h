@@ -97,7 +97,9 @@ public:
     virtual void Vf18(); virtual void Vf19(); virtual void Vf1A();
     virtual int __stdcall GetInt(void* place, int* value);             // +0x6c
     virtual void Vf1C(); virtual void Vf1D(); virtual void Vf1E(); virtual void Vf1F(); virtual void Vf20();
-    virtual void Vf21(); virtual void Vf22(); virtual void Vf23(); virtual void Vf24(); virtual void Vf25();
+    virtual void Vf21();
+    virtual int __stdcall SetVector(void* place, const void* value);   // +0x88
+    virtual void Vf23(); virtual void Vf24(); virtual void Vf25();
     virtual void Vf26(); virtual void Vf27(); virtual void Vf28(); virtual void Vf29(); virtual void Vf2A();
     virtual void Vf2B(); virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E(); virtual void Vf2F();
     virtual void Vf30(); virtual void Vf31(); virtual void Vf32();

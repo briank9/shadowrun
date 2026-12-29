@@ -9,6 +9,7 @@ class QuatTrack;
 struct Vec3;
 struct hkCollidable;
 template <class T> class Array;
+namespace sr { class BipedPositionUpdate; class CollidablePositionUpdate; }
 
 namespace Havok
 {
@@ -78,6 +79,9 @@ public:
     static Adept::EntityClassData* s_class;                            // 0x01279f44
 
 private:
+    friend class sr::BipedPositionUpdate;                              // the two move the objects that other machines control
+    friend class sr::CollidablePositionUpdate;
+
     // The settings of a Collidable are always a CollidableModel.
     const ObjectHandle<CollidableModel>& GetModelHandle() const { return (const ObjectHandle<CollidableModel>&)m_model; }
     // Adds the bodies to the physics world or takes them out, unless they are there or gone already.

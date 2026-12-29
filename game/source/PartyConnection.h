@@ -83,6 +83,7 @@ public:
     void Leave();                                                      // 0x00698ec0
     void Kick(const Netlib::UserName& name);                           // 0x00698540
     void MakeLeader(const Netlib::UserName& name);                     // 0x00698310
+    bool GetUnknown12DC() const;                                       // 0x0068ce30
     void SetUnknown12DC(bool value);                                   // 0x0068ce40
     // Whether the player with this name is in the party and leads it.
     bool IsLeaderName(const Netlib::UserName& name);                  // 0x00690bd0
@@ -90,6 +91,9 @@ public:
     // For the menu.
     void AddEvent(int kind, const Netlib::UserName& name);             // 0x00690cf0
 
+    // The leader takes the party to a match.
+    void RequestDestination(const Netlib::MatchType& matchType, const Netlib::KeyPair& keys, const Netlib::NetworkTrunkPortAddress& address,
+        bool unknown);                                                 // 0x00691400
     void OnGameJoinResult(int result);                                 // 0x00693b80
     // Remembers the keys of the match before it moves to another host (a guess).
     void SaveOldGameKeys();                                            // 0x00690da0

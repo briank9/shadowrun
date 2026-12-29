@@ -1,0 +1,1 @@
+009553e0	100.0	8060	8060	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: built with the real classes of game/ (SrAIEntity.cpp) instead of stand-ins with offsets; the file is the flattened game/ source, shortened by a script. Lesson: for a big function that calls many small inline functions, the real class layout and the real inline functions give the bytes; no filler.

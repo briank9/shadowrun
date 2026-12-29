@@ -30,6 +30,8 @@ struct Bounds
     // The turned box of a place. The ball goes around it.
     Bounds(const Matrix4x3& place, const Vec3& halfSize);              // 0x00548950
 
+    Bounds Get() const { return *this; }                               // 0x0079fe60
+
     Vec4       m_ball;                                                 // +0x00  the middle and the radius
     Quaternion m_rotation;                                             // +0x10
     Vec3       m_halfSize;                                             // +0x20

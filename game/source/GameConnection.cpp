@@ -530,13 +530,13 @@ void GameConnection::Initialize(const Netlib::LocalUserIndex& user, const Netlib
     g_networkGame = this;
 }
 
-// Opens a match on this machine: with a new state and without the votes of the last one.
+// Opens a match on this machine, without the votes of the last one. The state of the last game stays: the function called for it is empty.
 // FUNCTION: 0068bba0 ?Host@GameConnection@PCNetwork@@QAEXABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@PAVDataPipeFactory@4@UTrunkIndex@4@VKeyPair@4@@Z
 void GameConnection::Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
     Netlib::DataPipeFactory* dataPipes, Netlib::TrunkIndex trunk, Netlib::KeyPair keys)
 {
     Create(user, kind, matchType, dataPipes, trunk.m_value, keys);
-    m_gameState.Reset();
+    m_gameState.NoteHosting();
     m_votePairs.clear();
 }
 

@@ -21,7 +21,7 @@ public:
     // The names are guesses; they come from what the class of the AI does.
     virtual float GetSetting(int number);
     // Gives the number for a name, -1 when there is none.
-    virtual int FindSetting(const char* name, int* number);
+    virtual int FindSetting(const SharedWString& name, int* number);
 
     static NodeClassData* s_class;                                     // 0x01279648
 

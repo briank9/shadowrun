@@ -152,7 +152,8 @@ public:
 class Direct3DDevice : public DriverObject
 {
 public:
-    virtual void Vf03(); virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
+    virtual long __stdcall TestCooperativeLevel();                     // +0x0c  whether another program has the graphics card
+    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
     virtual void Vf08();
     virtual int __stdcall GetCreationParameters(CreationParameters* parameters); // +0x24
     virtual void Vf0A(); virtual void Vf0B(); virtual void Vf0C(); virtual void Vf0D(); virtual void Vf0E();

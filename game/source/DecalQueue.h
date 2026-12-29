@@ -18,7 +18,10 @@ struct FrameData
     WorkQueue*  m_workQueue;                                           // +0x1c
     int         m_unknown20;
     int         m_numThreads;                                          // +0x24  the threads that help the main thread
-    char        m_unknown28[0x44 - 0x28];
+    char        m_unknown28[0xc];
+    struct DeletedGraphics* m_deletedGraphics;                         // +0x34
+    char        m_unknown38[8];
+    struct BackgroundJobs* m_backgroundJobs;                           // +0x40
     DecalQueue* m_decals;                                              // +0x44
 };
 extern FrameData* g_frameData;                                         // 0x01279050

@@ -186,6 +186,7 @@ public:
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
     const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
     void SetMoney(int amount);                                         // 0x00756800
+    int GetMoney();                                                    // 0x007567c0  the same as m_money.Get()
     void LoseEquipment();                                              // 0x0077ed10  the tech, magic and weapons
     void ResetForMatch();
 

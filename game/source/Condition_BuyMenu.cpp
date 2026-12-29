@@ -104,7 +104,7 @@ void Condition_BuyMenu::FinishStep()
                             if (m_page == kTech)
                                 m_isFulfilled = true;
                         }
-                        else if (page == HUDBuy::kPageUnknown4)
+                        else if (page == HUDBuy::kPagePlayers)
                         {
                             if (m_page == kUnknown4)
                                 m_isFulfilled = true;

@@ -112,4 +112,6 @@ public:
     float                  m_unknown1D8;                               // +0x1d8
     Vec3                   m_unknown1DC;                               // +0x1dc
 };
+
+srConfig* GetConfig();                                                 // 0x00716a40
 }

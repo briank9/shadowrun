@@ -17,6 +17,7 @@ public:
 
     void SetRace(const PCNetwork::RaceIdentifier& race);               // 0x006eedd0
     const PCNetwork::RaceIdentifier& GetRace() const { return m_race; }
+    PCNetwork::RaceIdentifier& GetRace() { return m_race; }
 
 private:
     enum { kSkillTable = 0xfffe0000 };
