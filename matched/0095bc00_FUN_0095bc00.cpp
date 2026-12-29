@@ -1,4 +1,4 @@
-// STATUS: 79.1% (setBroadcast reads the element through const hkReal& r = v(i); the first foot-placement flag is bool on = g_mode == 2 && ...; PutLeg(solver) forceinline helper writes the hip/knee/ankle bones of each leg; symbol-count tuning with natural edits only: Resolve takes the handle (no hh copy), makeChildrenLocalSpace shares one loop counter and indexes m_boneFlags by the parent index directly, the f40 foot checks reuse the outer bool on, SetIdentity stores g_one/g_zero directly, no named out/n temporaries; Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score.
+// STATUS: 79.3% (Rig* rig = anim->m_rig named before the root matrix, so the rig load comes before the identity stores as in the original; calculateBoneLocalSpace names const hkQsTransform& modelFromBone = model[b]; worldFromModel declared where it is filled; setBroadcast reads the element through const hkReal& r = v(i); the first foot-placement flag is bool on = g_mode == 2 && ...; PutLeg(solver) forceinline helper writes the hip/knee/ankle bones of each leg; Resolve takes the handle (no hh copy), makeChildrenLocalSpace shares one loop counter and indexes m_boneFlags by the parent index directly, the f40 foot checks reuse the outer bool on, SetIdentity stores g_one/g_zero directly, no named out/n temporaries; Havok FootOutput struct for the solver outputs puts the 0x90-0x200 frame slots in order) full body, exact length (18967 B, frame 7D4h), no filler; positional score.
 // Differs: x87/SSE register roles and slot choice follow the count of named locals in UpdateFootIk's scope (mod 32; diagnostic pads show it): with the old SetIdentity one/zero locals the same edits peak at 79.3% but need 3 fewer symbols; loop 2 'and [edx+eax]' / lea operand order (orig [eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
@@ -128,7 +128,8 @@ struct hkaPose {
     const short parentId = m_skeleton->m_parentIndices[b];
     if (parentId != -1) {
       const hkQsTransform& p = getBoneModelSpace(parentId);
-      m_localPose[b].setMulInverseMul(p, model[b]);
+      const hkQsTransform& modelFromBone = model[b];
+      m_localPose[b].setMulInverseMul(p, modelFromBone);
     } else {
       m_localPose[b] = model[b];
     }
@@ -309,7 +310,6 @@ __forceinline void PutLeg(SkelInst* inst, Anim* anim, const hkQsTransform& wfm, 
 // FUNCTION: 0095bc00 ?UpdateFootIk@Biped@@QAEXPAUOwner@@@Z
 void Biped::UpdateFootIk(Owner* owner)
 {
-  hkQsTransform worldFromModel;
   Config* cfg = Resolve<Config>(owner->m_config);
   if (cfg) {
     SkelInst* skel = m_skel.Get();
@@ -400,9 +400,11 @@ void Biped::UpdateFootIk(Owner* owner)
       m_solverA->project(inA, &outA, pose);
       m_solverB->project(inB, &outB, pose);
 
+      Rig* rig = anim->m_rig;
       AMat34 root;
       root.SetIdentity();
-      anim->m_rig->ComputeRoot(&root, anim->m_rig->m_boneMap[0]);
+      rig->ComputeRoot(&root, rig->m_boneMap[0]);
+      hkQsTransform worldFromModel;
       XformFromMatrix(&worldFromModel, &root);
       SkelInst* inst = m_inst.Get(); const hkQsTransform& wfm = worldFromModel;
       const hkArray<hkQsTransform>& local = pose->getPoseLocalSpace();
