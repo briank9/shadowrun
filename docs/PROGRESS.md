@@ -70,7 +70,7 @@ _As of 2026-12-29 05:18 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | Bryman360 | - | 189 |
 | BumJamas2 | - | 46 |
-| FiveDollarBagel | 4: hard_2193, hard_2200, hard_2207, hard_2210 | 9 |
+| FiveDollarBagel | 8: hard_2193, hard_2200, hard_2207, hard_2210, hard_2271, hard_2276, hard_2278, hard_2284 | 9 |
 | briank9 | 4: hard_2130, hard_2184, hard_2196, hard_2244 | 5 |
 
 ## Latest matches
