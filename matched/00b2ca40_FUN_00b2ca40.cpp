@@ -1,8 +1,10 @@
-// STATUS: 98.4% createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, only esi/edi swapped in the first 260 instructions (43 rows), the rest is exact. hkVector4 is the stock Havok FPU source with hkSimdReal as a struct passed by value.
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Wraps a hull around points lying in a plane and writes its corner points and planes.
 // NAME: createPlanarHull
+// NOTE: the direction is worked out before the four counters are declared; the other way round esi and edi are swapped in the first half.
+// SOURCE: the order of the statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 #include <math.h>
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -100,10 +102,10 @@ void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* po
     used[start] = true;
     verticesOut.pushBack(points[start]);
 
-    int second = -1; int next = -1; int cur = start; int prev = start;
     hkVector4 dir;
     dir.setCross(side, plane);
     dir.add4(side);
+    int cur = start; int prev = start; int second = -1; int next = -1;
 
     while (true) {
         hkReal nextSin = -2.0f;
