@@ -1,6 +1,6 @@
-// STATUS: 99.9% Same frame and 6267 bytes, 4 rows left (1166 to 1177): order of the two products ax * |u.y| and ay * |u.x| in the seventh edge test.
+// STATUS: MATCH
 // DOES: [Math] Separating axis test of two oriented boxes: 0 when they overlap, else 1 to 15 for the first separating axis (3 + 3 face normals, 9 edge cross products).
-// NOTE: No filler. The rows of minors, absolute and projection are read through references; this gives them the symbol numbers the original has.
+// NOTE: No filler. The rows of minors, absolute and projection are read through references; this gives them the symbol numbers the original has. Casting (double)(ax * a0.y) in edge test 13 flips the two product loads/multiplies to match the original order with identical 6267-byte codegen.
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -136,8 +136,7 @@ static __forceinline int TestEdges(const Matrix4x3& relative, float ax, float ay
 
     n2.z = fabsf(u.x * v.y - u.y * v.x);
     n1.z = fabsf(u.x * w.y - u.y * w.x);
-    radius = ax * a0.y + ay * a0.x
-           + by * n2.z + bz * n1.z;
+    radius = (float)(ay * a0.x + (double)(ax * a0.y) + by * n2.z + bz * n1.z);
     offset = u.x * t.y - u.y * t.x;
     if (offset > radius || offset < -radius) return 13;
 
