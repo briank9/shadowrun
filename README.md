@@ -41,8 +41,8 @@
 - **Byte for byte.** `tools/match/check.py` compares the object code with the same function in *your own* copy of
   `Shadowrun.exe`, masking only relocations. **Only a 100% match counts**; 99.9% is still "near".
 - **Real decompilation.** No inline assembly and no `__declspec(naked)`: a file that uses them scores 0.
-  Two exceptions are listed separately and never added to the numbers: Havok's own two-instruction `rdtsc` timer and
-  float rounding ([every use](docs/INLINE_ASM.md)).
+  The few allowed exceptions, small pieces that the original very probably had as assembly too, are listed separately and
+  never added to the numbers ([every use](docs/INLINE_ASM.md)).
 - **Middleware included.** The statically linked Havok 4.5 physics/animation and Wwise sound code count like game code.
   Only compiler-generated exception funclets and linker thunks are left out of the totals. The Havok 4.5 code of the Halo 3
   decompilation in `ref/halo3-havok/` (its own license) helps with the structure.

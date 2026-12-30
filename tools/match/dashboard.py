@@ -5,7 +5,7 @@ Called at the end of progress.py; can also be run alone: python3 -I tools/match/
 Sections: totals, progress over time (docs/history.tsv, one row per run), by function size, by game area (name
 prefix), who is working on what (matched/claims.tsv), recent matches.
 """
-import glob, csv, datetime as dt, math, os, re, subprocess, sys
+import glob, csv, json, datetime as dt, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -111,6 +111,42 @@ def sizes_svg(stats, path):
              'bar = share of the functions in each size bucket that match 100%.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
+def file_history():
+    """{'head': commit, 'last': {file: author of its last change}, 'added': {file: time}, 'match': {address: time of its MATCH}}.
+    Reading the whole history of matched/ takes minutes, so the result is kept in the .git folder and only new commits are read."""
+    def git(*a):
+        return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, errors='replace').stdout
+    cache = os.path.join(os.path.abspath(os.path.join(ROOT, git('rev-parse', '--git-common-dir').strip())), 'sr_history.json')
+    h = {'head': '', 'last': {}, 'added': {}, 'match': {}}
+    if os.path.exists(cache):
+        h = json.load(open(cache))
+    head = git('rev-parse', 'HEAD').strip()
+    if h['head'] and subprocess.run(['git', '-C', ROOT, 'merge-base', '--is-ancestor', h['head'], head]).returncode:
+        return h                       # an older or rewritten branch: use what is known
+    if h['head'] == head:
+        return h
+    span = [h['head'] + '..HEAD'] if h['head'] else ['HEAD']
+    who = t = None
+    for l in git('log', '--reverse', '--format=@%ct %an', '--name-status', '--no-renames', *span, '--', 'matched/').splitlines():
+        if l.startswith('@'):
+            t, who = l[1:].split(' ', 1)
+        elif '\t' in l:
+            s, f = l.split('\t', 1)
+            h['last'][f] = who.strip()
+            if s == 'A': h['added'][f] = int(t)
+    # a function counts as matched at the commit that raised its score to 100 in one of the two lists
+    since = [] if h['head'] else ['--since=14 days ago']
+    for l in git('log', '--reverse', '--format=@%ct', '-p', '-U0', *since, *span, '--', 'matched/status.tsv', 'docs/havok_timer_matches.tsv').splitlines():
+        if l.startswith('@') and l[1:].isdigit():
+            t = int(l[1:])
+        elif l[:1] in '+-' and l.count('\t') == 5:
+            c = l[1:].split('\t')
+            if l[0] == '-' and c[4] == '100.0': h['match'].setdefault(c[2], 0)      # was a match before
+            if l[0] == '+' and c[4] == '100.0' and h['match'].get(c[2]) is None: h['match'][c[2]] = t
+    h['head'] = head
+    json.dump(h, open(cache, 'w'))
+    return h
+
 # one person, several git author names: credit them all to one name on the page (git history stays as it is).
 # "Steve" and "BumJamas2" commit from the same GitHub account (BumJamas2).
 ALIASES = {'Steve': 'BumJamas2'}
@@ -118,15 +154,7 @@ ALIASES = {'Steve': 'BumJamas2'}
 def contributors(done_files):
     """{author: [functions, bytes]} - each matched function is credited to the author of the last commit that changed
     its file (MATCH files are read-only afterwards, so that is the commit that made it match). Git author names only."""
-    try:
-        log = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%an', '--name-only', '--', 'matched/'],
-                             capture_output=True, text=True, timeout=120).stdout
-    except Exception:
-        return {}
-    last, who = {}, None
-    for l in log.splitlines():
-        if l.startswith('@'): who = ALIASES.get(l[1:].strip(), l[1:].strip())
-        elif l and who and l not in last: last[l] = who
+    last = {f: ALIASES.get(w, w) for f, w in file_history()['last'].items()}
     out = {}
     for f, size in done_files:
         w = last.get(f)
@@ -173,6 +201,30 @@ def contributors_svg(stats, path, top=10):
              'each matched function is credited to the git author of the commit that made it match. bar fill: square root of the share of #1.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
+def codebase():
+    """the state of game/: functions that stand in real source files"""
+    src = os.path.join(ROOT, 'game/source')
+    if not os.path.isdir(src): return []
+    fn, n = set(), 0
+    for f in glob.glob(os.path.join(src, '**', '*'), recursive=True):
+        if f.endswith(('.h', '.cpp')):
+            n += f.endswith('.cpp')
+            fn |= set(re.findall(r'// (?:FUNCTION|INLINE): (00[0-9a-f]{6})', open(f, encoding='latin-1').read()))
+    return ['## Code base\n', f'[game/](../game/README.md) puts the matched functions together into real source files with shared classes: '
+            f'**{len(fn):,} functions in {n:,} source files** so far, every one still byte-exact.\n']
+
+def still_open(scope, best, solved):
+    kinds = {}
+    for a in sorted(set(scope) - solved):
+        n = scope[a][1]
+        k = 'Havok (physics, animation)' if n.lower().startswith(('havok', 'hk')) and int(a, 16) >= 0xa30000 else 'Wwise (sound)' if n.startswith('Wwise') else 'Game and engine'
+        kinds.setdefault(k, []).append(a)
+    out = ['## Still open\n', '| part | functions | |', '|---|---:|---|']
+    for k, v in sorted(kinds.items(), key=lambda x: -len(x[1])):
+        v.sort(key=lambda a: -best.get(a, 0))
+        out.append(f'| {k} | {len(v)} | ' + ', '.join(f'`{a}` {best.get(a, 0):.1f}%' for a in v) + ' |')
+    return out + ['']
+
 def main():
     funcs = list(csv.DictReader(open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
     scope = {r['address'].lower(): (int(r['size']), r['name']) for r in funcs if in_scope(r['name']) and not is_thunk(r)}
@@ -183,7 +235,13 @@ def main():
         if float(r['score']) >= best.get(a, -1):
             best[a] = float(r['score']); files[a] = r['file']
     done = {a for a, s in best.items() if s == 100.0 and a in scope}
-    near = {a for a, s in best.items() if 90.0 <= s < 100.0 and a in scope}
+    timer = {}                         # matches with approved assembly: listed, not counted
+    for r in csv.DictReader(open(os.path.join(DOCS, 'havok_timer_matches.tsv')), delimiter='\t'):
+        a = r['address']
+        best[a] = max(best.get(a, 0), float(r['score']))
+        if float(r['score']) == 100.0 and a in scope and a not in done:
+            timer[a] = r['file']; files[a] = r['file']
+    near = {a for a, s in best.items() if 90.0 <= s < 100.0 and a in scope} - set(timer)
     nf, tf = len(done), len(scope)
     nb, tb = sum(scope[a][0] for a in done), sum(s for s, _ in scope.values())
     now = dt.datetime.now().replace(microsecond=0)
@@ -210,15 +268,14 @@ def main():
            f'| | done | total | |', '|---|---:|---:|---|',
            f'| **Functions** | {nf:,} | {tf:,} | `{bar(pf)}` {pf:.2f}% |',
            f'| **Code bytes** | {nb:,} | {tb:,} | `{bar(100*nb/tb)}` {100*nb/tb:.2f}% |',
-           f'| Close (90-99.9%) | {len(near):,} | | |\n',
+           f'| Close (90-99.9%) | {len(near):,} | | |',
+           f'| Matched with [approved assembly](INLINE_ASM.md), not counted above | {len(timer):,} | | |',
+           f'| **Still open** | {tf - nf - len(timer):,} | | |\n',
+           *codebase(), *still_open(scope, best, done | set(timer)),
            '## Over time\n', f'![history](history.svg?v={nf})\n']
-    # rate over the last ~24h of history
-    day = [r for r in rows if (now - r[0]).total_seconds() <= 86400]
-    if len(day) >= 2 and day[-1][2] > day[0][2]:
-        h = (day[-1][0] - day[0][0]).total_seconds() / 3600
-        rate = (day[-1][2] - day[0][2]) / max(h, 0.1)
-        out.append(f'Recent pace: **{rate:,.0f} functions/hour** '
-                   f'(at this pace the remaining {tf - nf:,} would take ~{(tf - nf) / rate / 24:,.0f} days).\n')
+    week = [r for r in rows if (now - r[0]).total_seconds() <= 7 * 86400]
+    if len(week) >= 2 and week[-1][2] > week[0][2]:
+        out.append(f'Last 7 days: **{week[-1][2] - week[0][2]:,} more functions**.\n')
 
     out += ['## By function size\n', f'![by function size](sizes.svg?v={nf})\n', '| size (bytes) | done | total | |', '|---|---:|---:|---|']
     sizes = []
@@ -255,22 +312,12 @@ def main():
     else:
         out += ['## Who is working on what\n', 'No claims yet (see CONTRIBUTING.md).']
 
-    # recent matches: newest by the time of the commit that added the file (mtime is useless after a pull or merge,
-    # where every file gets the same time); files not committed yet fall back to their mtime
-    added = {}
-    try:
-        log = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%ct', '--name-only', '--diff-filter=A', '--',
-                              'matched/'], capture_output=True, text=True, timeout=120).stdout
-        t = 0
-        for l in log.splitlines():
-            if l.startswith('@'): t = int(l[1:])
-            elif l and l not in added: added[l] = t
-    except Exception:
-        pass
+    # recent matches: newest by the time of the commit that brought the function to 100%
+    hist = file_history()
     def when(a):
         p = os.path.join(ROOT, files[a])
-        return added.get(files[a]) or (os.path.getmtime(p) if os.path.exists(p) else 0)
-    rec = sorted(done, key=lambda a: -when(a))[:15]
+        return hist['match'].get(a) or hist['added'].get(files[a]) or (os.path.getmtime(p) if os.path.exists(p) else 0)
+    rec = sorted(done | set(timer), key=lambda a: -when(a))[:15]
     out += ['\n## Latest matches\n', '| address | function | bytes |', '|---|---|---:|']
     for a in rec:
         out.append(f'| [{a}](../{files[a]}) | `{scope[a][1]}` | {scope[a][0]} |')
