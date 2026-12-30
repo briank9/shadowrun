@@ -1,10 +1,10 @@
-// STATUS: PARTIAL 33.0%, 4 wrong rows of 4,899 with stack slots masked, 553 with them; no filler. Left: one operand pair in the add velocity case (0x549d), one alignment filler
+// STATUS: PARTIAL 33.0%, 2 wrong rows of 4,899 with stack slots masked (two alignment fillers, 0x33b1 and 0x3927), 551 with them; no filler
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name).
-// NOTE: breakpoint: the other rows differ only in the stack slot, all from one cause. Written as inline assembly (int 3), as Havok's own breakpoint macro of that time probably was, `default:` puts every slot in its place (then 2 wrong rows are left in the whole function, exact size); `__debugbreak()` gives the same code but another stack order. Not used here: it needs a decision by the maintainer.
+// NOTE: breakpoint: all these rows come from one line, `default: __debugbreak();`. Written there as inline assembly (int 3), as Havok's own breakpoint macro of that time probably was, the whole function is byte-identical (22,064 of 22,064 bytes). `__debugbreak()` gives the same instructions but another stack order. Not used here: it needs a decision by the maintainer.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -367,7 +367,7 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
     const hkp1Lin2AngJacobian& jac0 = schema.m_jacobian.m_jac0;
     const hkp1Lin2AngJacobian& jac1 = schema.m_jacobian.m_jac1;
     hkReal impulse0 = jac0.getUserValue() * dv(0) + schema.m_invJac01 * dv(1);
-    hkReal impulse1 = jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
+    hkReal impulse1 = schema.m_jacobian.m_jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
     if (impulse0 > 0.0f)
     {
         if (impulse1 > 0.0f)
@@ -377,14 +377,14 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
         else
         {
         onlyFirst:
-            hkReal i0 = schema.m_jacobian.m_jac0.getInvJacDiag() * dv(0);
+            hkReal i0 = jac0.getInvJacDiag() * dv(0);
             if (i0 > 0.0f)
                 applyImpulse0(i0, schema.m_jacobian.m_jac0, mA, mB, temp[0]);
         }
     }
     else
     {
-        hkReal i1 = schema.m_jacobian.m_jac1.getInvJacDiag() * dv(1);
+        hkReal i1 = jac1.getInvJacDiagSr() * dv(1);
         if (i1 <= 0.0f)
             goto onlyFirst;
         applyImpulse1(i1, schema.m_jacobian.m_jac1, mA, mB, temp[1]);
@@ -650,7 +650,7 @@ nextSchema:
         case hkpJacobianSchema::SCHEMA_TYPE_PAIR_CONTACT:
         case hkpJacobianSchema::SCHEMA_TYPE_PAIR_CONTACT_CHK:
             {
-                const hkpPairContactSchema* s = static_cast<const hkpPairContactSchema*>(schema);
+                const hkpPairContactSchema* s = static_cast<const hkpPairContactSchema*>(currentSchema);
                 solvePairContact(info, *s, *mA, *mB, temp, delayed);
                 temp += 2;
                 schema = s + 1;
@@ -665,10 +665,11 @@ nextSchema:
             }
             if (hkpJacobianSchema::getType(schema) != hkpJacobianSchema::SCHEMA_TYPE_3D_FRICTION)
                 break;
+            currentSchema = schema;
 
         case hkpJacobianSchema::SCHEMA_TYPE_3D_FRICTION:
             {
-                const hkp3dFrictionSchema* s = static_cast<const hkp3dFrictionSchema*>(schema);
+                const hkp3dFrictionSchema* s = static_cast<const hkp3dFrictionSchema*>(currentSchema);
                 solve3dFriction(info, *s, *mA, *mB, temp, delayed);
                 temp += 4;
                 const hkpJacobianSchema::SchemaType next = hkpJacobianSchema::getType(s + 1);
