@@ -1,9 +1,10 @@
-// STATUS: PARTIAL 85.1%, exact length, no filler; 28 wrong rows left: 16 from the x87 operand order at four places (0x1ce6 3D friction; 0x56e7, 0x5a25, 0x5a4d velocity integration) and the alignment filler after the first, 12 with one-byte stack slots in another order
+// STATUS: PARTIAL 99.9%, exact length, no filler; every instruction is right, 12 wrong rows left: one-byte types of the constraint rows that stand in another order on the stack
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Havok constraint solver: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
-// NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name).
+// NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name). One differs: the copy 00c08ac0 of the single contact multiplies `dv` by the inverse diagonal, here it is `dvr`, which holds the same value and puts the operands in the exe's order.
 // NOTE: the breakpoint in the default case of the solver step is inline assembly, allowed by the maintainer on 2026-12-29 (docs/INLINE_ASM.md); with __debugbreak() cl orders the stack slots differently.
+// NOTE: with the same breakpoint form in the default case of the gravity loop (0x7a) those slots come out right too and all bytes match; that second place is not covered by the maintainer's decision, so it is __debugbreak() here.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -445,7 +446,7 @@ __forceinline void solveSingleContact(const hkpSolverInfo& info, const hkSolverS
     hkReal dvr = dv;
     if (dvr < 0.0f)
         return;
-    applyImpulse0(dv * schema.m_jacobian.getInvJacDiagSr(), schema.m_jacobian, mA, mB, temp[0]);
+    applyImpulse0(dvr * schema.m_jacobian.getInvJacDiagSr(), schema.m_jacobian, mA, mB, temp[0]);
 }
 
 __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairContactSchema& schema, hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB, hkpSolverElemTemp* temp, hkpSolverElemTemp*& delayed)    // 00c08fa0
@@ -990,7 +991,7 @@ __forceinline int hkSolveStepJacobians(const hkpSolverInfo& info, hkSolverStepTe
             while (true)
             {
                 const hkpSingleContactSchema* s = static_cast<const hkpSingleContactSchema*>(schema);
-                solveSingleContact(info, t, *static_cast<const hkpSingleContactSchema*>(schema), *mA, *mB, temp, delayed);
+                solveSingleContact(info, t, *s, *mA, *mB, temp, delayed);
                 temp += hkpJacobianSchema::getNumSolverResults(schema);
                 const hkpJacobianSchema::SchemaType next = hkpJacobianSchema::getType(s + 1);
                 schema = s + 1;
@@ -1021,7 +1022,7 @@ __forceinline int hkSolveStepJacobians(const hkpSolverInfo& info, hkSolverStepTe
 
         case hkpJacobianSchema::SCHEMA_TYPE_3D_FRICTION:
             {
-                const hkp3dFrictionSchema* s = static_cast<const hkp3dFrictionSchema*>(currentSchema);
+                const hkp3dFrictionSchema* s = static_cast<const hkp3dFrictionSchema*>(schema);
                 solve3dFriction(info, *s, *mA, *mB, temp, delayed);
                 temp += 4;
                 const hkpJacobianSchema::SchemaType next = hkpJacobianSchema::getType(s + 1);
@@ -1036,8 +1037,8 @@ __forceinline int hkSolveStepJacobians(const hkpSolverInfo& info, hkSolverStepTe
             {
                 solve2dFriction(info, *static_cast<const hkp2dFrictionSchema*>(currentSchema), *mA, *mB, temp, delayed);
                 temp += 3;
-                const hkpJacobianSchema::SchemaType next = hkpJacobianSchema::getType(static_cast<const hkp2dFrictionSchema*>(currentSchema) + 1);
-                schema = static_cast<const hkp2dFrictionSchema*>(currentSchema) + 1;
+                const hkpJacobianSchema::SchemaType next = hkpJacobianSchema::getType(static_cast<const hkp2dFrictionSchema*>(schema) + 1);
+                schema = static_cast<const hkp2dFrictionSchema*>(schema) + 1;
                 if (next != hkpJacobianSchema::SCHEMA_TYPE_HEADER)
                     break;
             }
