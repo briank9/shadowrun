@@ -1,139 +1,234 @@
-// STATUS: PARTIAL 99.7% exact length (5482), frame, calls, flow and stack slots equal; left: 3 pairs of x87 operands loaded in the other order (y of the second vel1.mul4(damping), x of one forward _setMul3, angB.y of the third applyImpulse)
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
-// NOTE: LEAD, not used in the text below yet. One plain form of the chain helpers gives five of their out-of-line copies byte for byte, with SP1 and
-//   with RTM: 00bf2950, 00bf2d10, 00bf2e80 (applyImpulse) and 00bf2c30, 00bf32b0 (applyAngImpulse: the same without the two lines of la and lb).
-//     hkReal& applied = temp.m_impulseApplied;      // first statement; it takes one symbol number, which moves the x87 operand order further down
-//     hkVector4 ta; ta.setMul4(impulse, mA.m_invMasses); hkVector4 tb; tb.setMul4(impulse, mB.m_invMasses);
-//     hkVector4 la; la.setAll(ta.getW()); la.mul4(JAC.m_linear0); hkVector4 lb; lb.setAll(tb.getW()); lb.mul4(JAC.m_linear0);
-//     mA.m_linearVel.add3clobberW(la); mB.m_linearVel.sub3clobberW(lb);
-//     ta.mul4(JAC.m_angular[0]); tb.mul4(JAC.m_angular[1]);
-//     mA.m_angularVel.add3clobberW(ta); mB.m_angularVel.add3clobberW(tb);
-//     temp.m_impulseApplied += impulse;
-//   hkSimdReal is a plain float typedef there and every vector helper reads .x .y .z .w. Still open in this style: the pair 00bf2ff0 (14 rows),
-//   the pulley 00bf2ac0 (2 rows) and this whole function (146 rows, 6 bytes longer), so the older text below stays for now.
+// NOTE: plain Havok forms, no knobs. Matches with SP1 and with RTM. The same two helpers also give the stiff spring chain 00bf35d0 byte for byte, and applyImpulse gives its uncalled copy 00bf2950 (the copies 00bf2d10 and 00bf2e80 are thin inline functions that call it).
+// NOTE: only the numbers that the compiler gives to its symbols decide which x87 operand is loaded first here, so the text has to create the right count of them: the schema comes in with its own type (no cast into a second local), both loops find the bodies from the accumulators parameter itself, and the velocity error helper reads the right-hand side from the jacobian and is called through a thin inline function, the same pattern as 00bf2d10.
+// NOTE: setBroadcast goes through getSimdAt and setAll, and the applied impulse is read into a local first.
+// SOURCE: the order of the statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
+// FLAGS: /O2 /Gy
 typedef float hkReal;
-struct hkSimdReal {
-  hkReal m_real;
-  __forceinline hkSimdReal() {}
-  __forceinline hkSimdReal(const hkReal& r) : m_real(r) {}
-  __forceinline operator hkReal() const { return m_real; }
-};
-struct __declspec(align(16)) hkVector4 {
-  hkReal x, y, z, w;
-  __forceinline hkVector4() {}
-  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void add4(const hkVector4& a) { x += a.x; (*this)(1) += a(1); (*this)(2) += a(2); (*this)(3) += a(3); }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void mul4(hkSimdReal rs) { const hkReal s = rs; x *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
-  __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  __forceinline void setMul3clobberW(hkSimdReal rs, const hkVector4& a) { const hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; }
-  __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
-  __forceinline void add3clobberWB(const hkVector4& a) { x += a.x; y += a.y; z += a(2); }
-  __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
-  __forceinline void mul3clobberW(const hkVector4& a) { (*this)(0) *= a(0); (*this)(1) *= a(1); z *= a.z; }
-  __forceinline void setZero4() { x = y = z = w = 0; }
-  __forceinline hkReal getW() const { return w; }
-  __forceinline hkSimdReal horizontalAdd3() const { return (*this)(0) + (*this)(1) + (*this)(2); }
-  __forceinline void _setMul3(const struct hkMatrix3& m, const hkVector4& v);
-  __forceinline void _setRotatedDir(const struct hkMatrix3& m, const hkVector4& v) { _setMul3(m, v); }
-};
-struct hkMatrix3 {
-  hkVector4 col0, col1, col2;
-  __forceinline const hkVector4& getColumn(int c) const { return (&col0)[c]; }
-  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
-};
-struct Body { char pad_0[0x10]; hkVector4 lin, ang, invMass, prevLin, prevAng; };
-struct Jac { hkVector4 lin, angA, angB; };
-struct Tri { hkMatrix3 lower, diagInv, upper; };
-struct Rows { Jac row[3]; };
-struct SolverInfo { char pad_0[0x40]; float f40; };
-struct ChainSchema {
-  unsigned short type; unsigned short numRows; int pad_4; float tau, damping;
-  __forceinline Rows* getRows() const { return (Rows*)(this + 1); }
-  __forceinline Tri* getTri() const { return (Tri*)(getRows() + numRows); }
-  __forceinline hkVector4* getVel() const { return (hkVector4*)((char*)(getTri() + numRows) + 0x10); }
-  __forceinline int* getOffsets() const { return (int*)((char*)(this + 1) + 0x10 + numRows * 0x130); }
-};
-__forceinline void hkVector4::_setMul3(const hkMatrix3& m, const hkVector4& v) {
-  hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z;
-  (*this)(0) = m.col1.x * v1 + m.col0.x * v0 + m.col2.x * v2;
-  (*this)(1) = m.col1.y * v1 + m.col0.y * v0 + m.col2.y * v2;
-  (*this)(2) = m.col1.z * v1 + m.col0.z * v0 + m.col2.z * v2;
-  (*this)(3) = 0.0f;
-}
-static __forceinline void velocity(const Jac& j, const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out) {
-  hkVector4 d; d.setSub4(linA, linB); hkVector4 ta; ta.setMul4(j.angA, vA); hkVector4 tb; tb.setMul4(j.angB, vB); d.mul4(j.lin); ta.add4(tb); out.setAdd4(d, ta);
-}
-static __forceinline hkReal calcRhs(const SolverInfo* info, const ChainSchema& schema, const Jac& jac, const Body* a, const Body* b)
-{
-  float tau = schema.tau; float damping = schema.damping;
-  hkVector4 dLinA; dLinA.setSub4(a->lin, a->prevLin);
-  hkVector4 dAngA; dAngA.setSub4(a->ang, a->prevAng);
-  hkVector4 dLinB; dLinB.setSub4(b->lin, b->prevLin);
-  hkVector4 dAngB; dAngB.setSub4(b->ang, b->prevAng);
-  hkVector4 vel1; velocity(jac, dLinA, dAngA, dLinB, dAngB, vel1);
-  hkVector4 pLinA = a->prevLin; hkVector4 pAngA = a->prevAng; hkVector4 pLinB = b->prevLin; hkVector4 pAngB = b->prevAng;
-  hkVector4 vel0; velocity(jac, pLinA, pAngA, pLinB, pAngB, vel0);
-  const hkReal f = tau * info->f40; vel0.mul4(f); vel1.mul4(damping);
-  hkVector4 sum; sum.setAdd4(vel0, vel1);
-  return tau * jac.lin.w - hkReal(sum.horizontalAdd3());
-}
-static __forceinline void applyImpulse(const hkReal s, const Jac& j, Body* ba, Body* bb, float* acc)
-{
-  hkVector4& angA = ba->ang; hkVector4& angB = bb->ang;
-  hkVector4 ta; ta.setMul4(s, ba->invMass); hkVector4 tb; tb.setMul4(s, bb->invMass);
-  const hkVector4& jl = j.lin;
-  const hkVector4& ja = j.angA;
-  const hkVector4& jb = j.angB;
-  hkVector4 la; la.setMul3clobberW(ta.getW(), jl); hkVector4 lb; lb.setMul3clobberW(tb.getW(), jl);
-  ba->lin.add3clobberW(la); bb->lin.sub3clobberW(lb);
-  ta.mul3clobberW(ja); tb.mul3clobberW(jb);
-  angA.add3clobberW(ta); angB.add3clobberWB(tb);
-  *acc += s;
-}
-// FUNCTION: 00bf3cb0
-void solveBallSocketChain(const SolverInfo& info, void* unused, char* accumulators, ChainSchema* schema, float* results)
-{
-  const int n = schema->numRows;
-  Rows* rows = schema->getRows();
-  int* offsets = schema->getOffsets();
-  Tri* tri = schema->getTri();
-  hkVector4* v = schema->getVel();
-  v[-1].setZero4();
+typedef hkReal hkSimdReal;
+typedef hkSimdReal hkSimdRealParameter;
 
-  for (int i = 0; i < n; i++)
-  {
-    const Body* a = (const Body*)(accumulators + offsets[i]);
-    const Body* b = (const Body*)(accumulators + offsets[i + 1]);
-    hkVector4 rhs;
-    rhs.x = calcRhs(&info, *schema, rows->row[0], a, b);
-    rhs.y = calcRhs(&info, *schema, rows->row[1], a, b);
-    rhs.z = calcRhs(&info, *schema, rows->row[2], a, b);
-    hkVector4 t; t._setRotatedDir(tri[i].lower, v[i - 1]);
-    t.setSub4(rhs, t);
-    v[i]._setRotatedDir(tri[i].diagInv, t);
-    rows++;
-  }
-  rows = schema->getRows();
-  hkVector4 impulse, u; impulse.setZero4();
-  for (int i = n - 1; i >= 0; i--)
-  {
-    const int r = 3 * i;
-    const Rows& row = rows[i];
-    Body* a = (Body*)(accumulators + offsets[i]);
-    Body* b = (Body*)(accumulators + offsets[i + 1]);
-    const Tri& t = tri[i];
-    u._setRotatedDir(t.upper, impulse);
-    impulse.setSub4(v[i], u);
-    applyImpulse(impulse(0), row.row[0], a, b, &results[r]);
-    applyImpulse(impulse(1), row.row[1], a, b, &results[r + 1]);
-    applyImpulse(impulse(2), row.row[2], a, b, &results[r + 2]);
-  }
+struct hkMatrix3;
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setBroadcast(const hkVector4& v, int i) { setAll(v.getSimdAt(i)); }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+    __forceinline void sub3clobberW(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
+    __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
+    __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+};
+
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& t = *this;
+    t(0) = r(0,0) * v0 + r(0,1) * v1 + r(0,2) * v2;
+    t(1) = r(1,0) * v0 + r(1,1) * v1 + r(1,2) * v2;
+    t(2) = r(2,0) * v0 + r(2,1) * v1 + r(2,2) * v2;
+    t(3) = 0;
+}
+
+template<typename T> __forceinline T* hkAddByteOffset(T* base, unsigned long offset)
+{
+    return reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
+}
+
+struct hkpVelocityAccumulator {
+    unsigned char m_type;
+    bool m_matrixIsIdentity;
+    unsigned int m_numFramesToDeactivate;
+    unsigned int m_deactivationClass;
+    hkVector4 m_linearVel;
+    hkVector4 m_angularVel;
+    hkVector4 m_invMasses;                  // x, y, z: inverse inertia, w: inverse mass
+    hkVector4 m_scratch0;
+    hkVector4 m_scratch1;
+    hkVector4 m_scratch2;
+    hkVector4 m_scratch3;
+    __forceinline const hkVector4& getSumLinearVel() const { return m_scratch0; }
+    __forceinline const hkVector4& getSumAngularVel() const { return m_scratch1; }
+};
+
+struct hkpVelocityAccumulatorOffset {
+    unsigned int m_offset;
+    __forceinline hkpVelocityAccumulator& getAccumulator(hkpVelocityAccumulator* base)
+    {
+        return *reinterpret_cast<hkpVelocityAccumulator*>(reinterpret_cast<char*>(base) + m_offset);
+    }
+};
+
+struct hkp1Lin2AngJacobian {
+    hkVector4 m_linear0;
+    hkVector4 m_angular[2];
+    __forceinline hkReal getRHS() const { return m_linear0(3); }
+};
+
+struct hkpSolverInfo {
+    hkReal m_one, m_tau, m_damping, m_frictionTau;
+    hkVector4 m_globalAccelerationPerSubStep;
+    hkVector4 m_globalAccelerationPerStep;
+    hkVector4 m_integrateVelocityFactor;
+    hkVector4 m_invIntegrateVelocityFactor;
+};
+
+struct hkpSolverElemTemp { hkReal m_impulseApplied; };
+
+struct hkpSolverStepTemp;
+
+struct hkConstraintChainMatrixTriple {
+    hkMatrix3 m_lower;
+    hkMatrix3 m_diagonalInv;
+    hkMatrix3 m_upper;
+};
+
+// the header is followed by the jacobians (3 per joint), the matrices, the temporary vectors (1 more than joints) and the offsets of the bodies
+struct __declspec(align(16)) hkpBallSocketChainSchema {
+    unsigned short m_type;
+    unsigned short m_numConstraints;
+    int m_schemaSize;
+    hkReal m_tau;
+    hkReal m_damping;
+    __forceinline hkp1Lin2AngJacobian* getJacobians() { return reinterpret_cast<hkp1Lin2AngJacobian*>(this + 1); }
+    __forceinline hkConstraintChainMatrixTriple* getMatrixBuffer()
+    {
+        return reinterpret_cast<hkConstraintChainMatrixTriple*>(hkAddByteOffset(getJacobians(), m_numConstraints * 3 * sizeof(hkp1Lin2AngJacobian)));
+    }
+    __forceinline hkVector4* getTempBuffer()
+    {
+        return reinterpret_cast<hkVector4*>(hkAddByteOffset(getMatrixBuffer(), m_numConstraints * sizeof(hkConstraintChainMatrixTriple)));
+    }
+    __forceinline hkpVelocityAccumulatorOffset* getAccumulatorOffsetsBase()
+    {
+        return reinterpret_cast<hkpVelocityAccumulatorOffset*>(hkAddByteOffset(getTempBuffer(), (m_numConstraints + 1) * sizeof(hkVector4)));
+    }
+};
+
+// rhs * tau minus the damped velocity of the current sub-step and the tau part of the velocities summed up so far, along one row
+__forceinline hkSimdReal calcLinDv0UserTau(const hkp1Lin2AngJacobian& JAC, const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hkpSolverInfo& info, hkReal tau, hkReal damping)
+{
+    hkVector4 linA; linA.setSub4(mA.m_linearVel, mA.getSumLinearVel());
+    hkVector4 angA; angA.setSub4(mA.m_angularVel, mA.getSumAngularVel());
+    hkVector4 linB; linB.setSub4(mB.m_linearVel, mB.getSumLinearVel());
+    hkVector4 angB; angB.setSub4(mB.m_angularVel, mB.getSumAngularVel());
+
+    hkVector4 dv;
+    {
+        hkVector4 lin; lin.setSub4(linA, linB);
+        hkVector4 ang0; ang0.setMul4(angA, JAC.m_angular[0]);
+        hkVector4 ang1; ang1.setMul4(angB, JAC.m_angular[1]);
+        lin.mul4(JAC.m_linear0);
+        ang0.add4(ang1);
+        dv.setAdd4(ang0, lin);
+    }
+
+    hkVector4 sumLinA = mA.getSumLinearVel();
+    hkVector4 sumAngA = mA.getSumAngularVel();
+    hkVector4 sumLinB = mB.getSumLinearVel();
+    hkVector4 sumAngB = mB.getSumAngularVel();
+
+    hkVector4 sumDv;
+    {
+        hkVector4 lin; lin.setSub4(sumLinA, sumLinB);
+        hkVector4 ang0; ang0.setMul4(sumAngA, JAC.m_angular[0]);
+        hkVector4 ang1; ang1.setMul4(sumAngB, JAC.m_angular[1]);
+        lin.mul4(JAC.m_linear0);
+        ang0.add4(ang1);
+        sumDv.setAdd4(ang0, lin);
+    }
+
+    sumDv.mul4(info.m_invIntegrateVelocityFactor(0) * tau);
+    dv.mul4(damping);
+    hkVector4 x; x.setAdd4(sumDv, dv);
+    hkReal v = x.horizontalAdd3();
+    hkReal rhs = JAC.getRHS();
+    hkReal r = rhs * tau - v;
+    return r;
+}
+
+__forceinline hkReal getLinDv0UserTau(const hkp1Lin2AngJacobian& JAC, const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hkpSolverInfo& info, hkReal tau, hkReal damping)
+{
+    return hkReal(calcLinDv0UserTau(JAC, mA, mB, info, tau, damping));
+}
+
+__forceinline void applyImpulse(hkSimdRealParameter impulse, const hkp1Lin2AngJacobian& JAC, hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB, hkpSolverElemTemp& temp)
+{
+    hkVector4 ta; ta.setMul4(impulse, mA.m_invMasses);
+    hkVector4 tb; tb.setMul4(impulse, mB.m_invMasses);
+    hkVector4 la; la.setBroadcast(ta, 3);
+    hkVector4 lb; lb.setBroadcast(tb, 3);
+    la.mul4(JAC.m_linear0);
+    lb.mul4(JAC.m_linear0);
+    mA.m_linearVel.add3clobberW(la);
+    mB.m_linearVel.sub3clobberW(lb);
+    ta.mul4(JAC.m_angular[0]);
+    tb.mul4(JAC.m_angular[1]);
+    mA.m_angularVel.add3clobberW(ta);
+    mB.m_angularVel.add3clobberW(tb);
+    hkSimdReal old = temp.m_impulseApplied;
+    temp.m_impulseApplied = old + impulse;
+}
+
+// FUNCTION: 00bf3cb0
+void solveBallSocketChain(const hkpSolverInfo& info, const hkpSolverStepTemp& stepTemp, hkpVelocityAccumulator* accumulators, hkpBallSocketChainSchema* schema, hkpSolverElemTemp* temp)
+{
+    int numConstraints = schema->m_numConstraints;
+    hkp1Lin2AngJacobian* jac = schema->getJacobians();
+    hkpVelocityAccumulatorOffset* offsets = schema->getAccumulatorOffsetsBase();
+    hkConstraintChainMatrixTriple* triples = schema->getMatrixBuffer();
+    hkVector4* tempBuf = schema->getTempBuffer() + 1;
+    tempBuf[-1].setZero4();
+
+    // forward pass
+    for (int i = 0; i < numConstraints; jac += 3, i++)
+    {
+        hkpVelocityAccumulator& mA = offsets[i].getAccumulator(accumulators);
+        hkpVelocityAccumulator& mB = offsets[i + 1].getAccumulator(accumulators);
+        hkVector4 dv;
+        dv(0) = getLinDv0UserTau(jac[0], mA, mB, info, schema->m_tau, schema->m_damping);
+        dv(1) = getLinDv0UserTau(jac[1], mA, mB, info, schema->m_tau, schema->m_damping);
+        dv(2) = getLinDv0UserTau(jac[2], mA, mB, info, schema->m_tau, schema->m_damping);
+        dv(3) = 0.0f;
+        hkVector4 t; t._setMul3(triples[i].m_lower, tempBuf[i - 1]);
+        t.setSub4(dv, t);
+        tempBuf[i]._setMul3(triples[i].m_diagonalInv, t);
+    }
+
+    // backward pass
+    hkVector4 impulse; impulse.setZero4();
+    jac = schema->getJacobians();
+    for (int i = numConstraints - 1; i >= 0; i--)
+    {
+        hkpVelocityAccumulator& mA = offsets[i].getAccumulator(accumulators);
+        hkpVelocityAccumulator& mB = offsets[i + 1].getAccumulator(accumulators);
+        int j = i * 3;
+        hkVector4 t; t._setMul3(triples[i].m_upper, impulse);
+        impulse.setSub4(tempBuf[i], t);
+        applyImpulse(impulse.getSimdAt(0), jac[j], mA, mB, temp[j]);
+        applyImpulse(impulse.getSimdAt(1), jac[j + 1], mA, mB, temp[j + 1]);
+        applyImpulse(impulse.getSimdAt(2), jac[j + 2], mA, mB, temp[j + 2]);
+    }
 }
