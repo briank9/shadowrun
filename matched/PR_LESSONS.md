@@ -4,6 +4,19 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2867: hard: notes on 00bed6f0 and 00c1f810 (no change)
+
+- **Stack slots of loop counters the compiler makes itself:** in 00bed6f0 the slots are always the reverse of the order of their `sub [esp+x]` steps at the loop end, in every form that has the original's step order. The original breaks this rule for one counter. The number of unused locals never moves these slots, the number of uses does (`i > 0` instead of `p >= 0` gave a different order).
+- **`p = i - 1` as its own loop variable** (`--i, --p`) gives the original slots in 00bed6f0 but the wrong step order; as an expression of `i` it gives the right steps and wrong slots. The real form has something of both.
+- **When thousands of different forms give the same few wrong rows** (about 5,600 in 00c1f810), the order of locals is not the cause. Look for a type or an inline level that is missing instead.
+
+## PR 2866: hard: match 00bf5d30 (powered chain solver step, 3,706 bytes)
+
+- **Base/index order of an address (`[edx+esi]` against `[esi+edx]`) is not a symbol-count effect.** 0 to 33 extra locals at four places in the function never changed it, and neither did about 60 single rewrites of the expression itself. It took four changes together, none of which fixes the row alone (some make other rows worse on their own): the state asked for twice (`== 2`, then `!= 0`) instead of kept in a local, the zero written through a reference to the angular half, `v[i]` through a named reference, and four pointers of the solver record as `hkPadSpu<T*>` members. Taking any one of them away breaks the row again.
+- **`hkPadSpu<T>` members count.** Havok 4.5 wraps most members of its solver records. A read through `operator T()` gives the same instructions but other operand orders, so try it on every record that holds pointers used in a loop. Here four members needed it; wrapping `m_numConstraints`, the two jacobian pointers or the schema floats made the function worse with this helper text.
+- **A state tested twice in the reference should be tested twice here.** The compiler merges both reads into one, so the code looks as if there were a local. The local gives the same code except for the last row.
+- **Search combinations, not single changes, when a few rows are left.** All earlier runs changed one or two things at a time and stopped at 3 rows. An annealing search over about 60 switches (each with 2 to 8 natural wordings, 24 forms per compiler run) needed about 1,800 forms. Then drop each setting that is not needed: 20 settings became 9.
+
 ## PR 2865: hard_2286: 00c18080 99.3% to 99.4% (constraint schema walker)
 
 - Function and block locals are numbered first, then the names of inlined calls in call order. The x products follow the number mod 8.

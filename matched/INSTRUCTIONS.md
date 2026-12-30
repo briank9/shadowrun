@@ -244,15 +244,28 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     - After an inlined sqrt the components are reloaded in rising number order.
     - Vector scalars by reference (`addMul4(const hkReal&, ...)`) and a named reference for the scale (`const hkVector4& as = a.m_scale;`) fixed most
       of the pelvis part of 0095bc00; by-value accessors in the matrix product drop it to 41.7%.
-    - DO NOT REPEAT: 00a9e7f0 (about 14,700 forms, list in matched/log/hard_2288.tsv; an added `setZero4()` without code is filler), 00b0eb80
-      (3,340 forms, hard_2285.tsv; start from the pair "one inline switch function that returns int" + "one out struct", case 10 first), 00a3d7a0
-      (hard_2244.tsv; 10 or 18 living names are missing between the second and third product), and the 12 functions of PR 2863 (FPU control word,
+    - DO NOT REPEAT: 00a9e7f0 (about 14,700 forms, list in matched/log/hard_2288.tsv; an added `setZero4()` without code is filler), and the 12 functions of PR 2863 (FPU control word,
       CPUID, int3, byte rotation: not possible in C++ under the assembly rule).
+  - From PRs 2866 to 2869 (Dec 30; 00bf5d30, 00b0eb80 and 00a3d7a0 MATCH). THE RECIPE FOR THE LAST ROWS OF A HAVOK FUNCTION:
+    - Structure and helper set go TOGETHER. 00b0eb80 was stuck at 99.7% with gotos; the reference's structure one step at a time made it worse each
+      time, used in full it had the exact frame at the first compile. The proven helper set is in 00bf5d30 and 00b0eb80: `hkSimdReal` is a small
+      class, helpers take it by value and copy it to an own `hkReal` local. (Exception: it makes 00a9e7f0 2 bytes too long.)
+    - One operand pair left: vary the helpers, not the function (each member by name or by index, value or reference, a local or none), and offer
+      each member as a choice of its own. 00a3d7a0 needed `(*this)(i)` on the targets of `addMul4` with `a.x` to `a.w` as sources.
+    - Search combinations, not single changes: 00bf5d30 needed four changes together and none of them fixes the row alone. Afterwards put every
+      setting that is not needed back to its plainest form.
+    - Start again from a WORSE form in which all the hard spots are right, not from the best total.
+    - `[edx+esi]` against `[esi+edx]` is not a matter of the symbol count. Try `hkPadSpu<T*>` members for the pointers of solver records, a named
+      reference for `v[i]`, and a state tested twice where the reference tests it twice.
+    - Names AFTER a spot count too: a reference in the last loop changed operand orders in the first one.
+    - Count wrong rows only up to the last return; jump tables behind it are noise.
+    - Thousands of forms with the same few wrong rows (00c1f810, 37,000; 00bed6f0, 35,000): the order of locals is not the cause, a type or an inline
+      level is missing. In 00bed6f0 `p = i - 1` as its own loop variable gives the right slots, as an expression the right steps.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00c02460, 00bfc200, 00c11850: start again from the text of 00c0c220 (MATCH) with its breakpoint, no written vector constructor, and the real
       bodies of the chain solvers. They are the same solver with other wrappers. Ask in the claims list first, FiveDollarBagel is on them.
-    - 00be6010, 00bf5d30, 00b09ac0, 00b0eb80, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
-    - 00c18080, 00bed6f0, 00c1f810, 00bf5d30, 00b09ac0 (only swapped pairs left): scan the symbol count to 256 and look at each place by itself, then
+    - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
+    - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
       look for a small by-value helper such as `min2`.
     - 00b09ac0 (20 `goto`), 00bfc200, 00c11850 (9), 00b13700 (8), 00a6ecb0 (5), 00987d80, 00b99f33: labels often mean a wrong loop shape.
     - 00969950, 007b97d0, 0096ba50, 0096c5f0, 00514380, 007b6a20 (bones, rotations, movement): look for a matched function that does the same job and
