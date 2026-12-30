@@ -31,7 +31,7 @@ public:
     virtual void OnObjectsFinished();                                  // slot 0x5a
 };
 
-typedef std::list<WeaponUseMessage*, HeapAllocator<WeaponUseMessage*> > WeaponUses;
+typedef std::list<WeaponUseMessage*, ShadowrunAllocator<WeaponUseMessage*> > WeaponUses;
 
 // Clears the flag at +0x10c; without it Vf06 sends no changes to the other machines.
 // FUNCTION: 0071da20 ?Vf1C@ObjectManager@sr@@UAEXXZ

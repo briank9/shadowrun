@@ -396,7 +396,7 @@ bool srSquad::OnMemberCreated(gaia::OrderFormAI* order, Adept::Entity* character
     player->m_hasCharacter = true;
     player->m_startData.m_unknown08 = squad->m_unknown370;
     player->SetAI(member);
-    GetObjectManager()->QueueChange(new BotCharacterChange(player, character, 1, 0));
+    GetObjectManager()->QueueChange(new PlayerBindBipedChange(player, character, true, false));
     squad->AddMember(member);
     member->SetSquad(squad);
     member->SetLeader(order->IsLeader());

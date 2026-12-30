@@ -405,6 +405,28 @@ public:
     // Writes the lowest numBits bits of a number. The name is not used.
     // INLINE: 006a1fb0 ?WriteBits@Bitstream@Netlib@@QAEXPB_WKH@Z
     void WriteBits(const wchar_t* name, unsigned long value, int numBits) { WriteBits(value, numBits); }
+    void WriteBits(const wchar_t* name, unsigned short value, int numBits) { WriteBits(value, numBits); }
+    void WriteBits(const wchar_t* name, unsigned char value, int numBits) { WriteBits(value, numBits); }
+    // The number of a magic or a tech. They stand in the exe behind the class sr::Equipment; the names are ours.
+    void WriteItem(const wchar_t* name, unsigned item);                // 0x00881550
+    void ReadItem(const wchar_t* name, unsigned& item);                // 0x00881570
+    // The same for a kind of thing to throw. The exe has a function of its own for it.
+    void WriteThrowable(const wchar_t* name, unsigned kind);           // 0x008cf150
+    void ReadThrowable(const wchar_t* name, unsigned& kind);           // 0x008cf170
+    // A number or an enum of 32 bits. The names of the two are ours; the name of the value is not used.
+    template <class T>
+    void WriteNumber(const wchar_t* name, T value)
+    {
+        unsigned long number = (unsigned long)value;
+        WriteBits(number, 32);
+    }
+    template <class T>
+    void ReadNumber(const wchar_t* name, T& value)
+    {
+        unsigned long number = 0;
+        ReadBits(number, 32);
+        value = (T)number;
+    }
     void ReadBits(void* data, int numBits);                            // 0x0065e0b0
     void WriteBits(const void* data, int numBits);                     // 0x0065e110
     void Read(PacketMask& mask);                                       // 0x00671a30  in PacketWindow.cpp

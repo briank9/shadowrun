@@ -45,6 +45,8 @@ public:
     virtual float Vf5B();
     virtual void MoveOnPath(float time);                               // 0x007fa350, not in SrEvent.cpp yet
 
+    void SetDamageListener(DamageListener* listener) { m_damageListener = listener; }
+
     static Adept::EntityClassData* s_class;                            // 0x01959550
 
 private:

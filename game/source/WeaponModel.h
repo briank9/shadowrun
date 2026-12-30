@@ -76,6 +76,7 @@ public:
 protected:
     friend class Biped;
     friend class Weapon;
+    friend class WeaponUpdate;
     friend class WeaponAnimStateEngine;
     friend class srAIEntity;
 

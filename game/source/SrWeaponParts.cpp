@@ -3,6 +3,7 @@
 // Small things around a weapon: the numbers of its markers, who learns of its damage, and the list of those who tell other machines
 // what it does. The functions are at 0x00889740-0x00889918 and 0x00895890 in the exe, between those of SrWeapon.cpp.
 #include "SrWeapon.h"
+#include "PointerListCode.h"
 #include "WeaponDamageCallback.h"
 
 namespace sr
@@ -27,7 +28,8 @@ WeaponDamageCallback::WeaponDamageCallback(const Weapon* weapon, bool isInside)
 // FUNCTION: 008898f0 ?OnDamage@WeaponDamageCallback@sr@@UAEX_N@Z
 void WeaponDamageCallback::OnDamage(bool) { m_weapon.LookUp(); }
 
-// The entries at this moment.
-// FUNCTION: 00895890 ?GetAll@WeaponUpdates@sr@@QAE?AURange@12@XZ
-WeaponUpdates::Range WeaponUpdates::GetAll() { return Range(this); }
 }
+
+// The entries at this moment.
+// FUNCTION: 00895890 ?GetAll@?$PointerList@VWeaponUpdate@sr@@@@QAE?AURange@1@XZ
+template PointerList<sr::WeaponUpdate>::Range PointerList<sr::WeaponUpdate>::GetAll();

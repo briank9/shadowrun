@@ -7,7 +7,8 @@
 #include "HeapAllocator.h"
 #include "ObjectHandle.h"
 #include "ShadowrunAllocator.h"
-#include "WeaponUse.h"
+#include "Thread.h"
+#include "WeaponUseMessage.h"
 #include <list>
 
 namespace Netlib { class Bitstream; }
@@ -18,32 +19,67 @@ namespace sr
 class NewWorldUpdate;
 class Weapon;
 
-// A change that the server has decided. Its classes in the exe are called StateOfTheWorldChange and so on.
-class WorldChange;
-class WorldUpdate;
+// A change that the server has decided. The changes themselves are in SrWorldChanges.h.
+class StateOfTheWorldChange;
 
-// The updates that wait for their turn.
+// The changes that wait for their turn. Another thread may add some.
 struct LockedUpdates
 {
-    LockedUpdates() { InitializeCriticalSection(m_section); }
-    ~LockedUpdates() { DeleteCriticalSection(m_section); }
+    typedef std::list<StateOfTheWorldChange*, HeapAllocator<StateOfTheWorldChange*> > List;
 
-    std::list<WorldUpdate*, HeapAllocator<WorldUpdate*> > m_updates;   // +0x00
-    int                                                   m_section[6];   // +0x0c
+    // Holds the lock as long as it walks through the list.
+    class Iterator
+    {
+    public:
+        Iterator(LockedUpdates* changes) : m_changes(changes)
+        {
+            changes->m_lock.Enter();
+            m_place = changes->m_updates.begin();
+        }
+        ~Iterator() { m_changes->m_lock.Leave(); }
+
+        bool IsAtEnd() { return m_place == m_changes->m_updates.end(); }
+        StateOfTheWorldChange*& Get() { return *m_place; }
+        // Goes on to the next one.
+        Iterator& Next() { ++m_place; return *this; }
+        // Takes the update out and goes on to the next one.
+        void Erase() { m_place = m_changes->m_updates.erase(m_place); }
+
+    private:
+        LockedUpdates* m_changes;                                      // +0x00
+        List::iterator m_place;                                        // +0x04
+    };
+
+    void Add(StateOfTheWorldChange* const& change)
+    {
+        m_lock.Enter();
+        m_updates.push_back(change);
+        m_lock.Leave();
+    }
+    bool IsEmpty()
+    {
+        m_lock.Enter();
+        bool isEmpty = m_updates.empty();
+        m_lock.Leave();
+        return isEmpty;
+    }
+    void Clear()
+    {
+        m_lock.Enter();
+        m_updates.clear();
+        m_lock.Leave();
+    }
+
+    List          m_updates;                                           // +0x00
+    Generic::Lock m_lock;                                              // +0x0c
 };
 void DeleteUpdates(LockedUpdates* updates);                            // 0x0093ad00
 
-// Reports a shot or a strike of a weapon that another machine has made.
-class WeaponUseMessage
-{
-public:
-    ~WeaponUseMessage() throw();                                       // 0x0093b390
-    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
-
-    int                  m_unknown00[0x10];                            // +0x00
-    WeaponUse            m_use;                                        // +0x40
-    ObjectHandle<Weapon> m_weapon;                                     // +0x78
-};
+// Writes up to ten waiting changes into a message. Returns whether there were any.
+bool WriteChanges(LockedUpdates* changes, Netlib::Bitstream* stream, bool isApplied, bool* isDone);   // 0x0093ae50
+// A machine that joins gets the whole present state of the world.
+void SendWorldState(PCNetwork::GameClient* client);                    // 0x0093b1a0
+void HandleWorldChanges(int type, void* sender, Netlib::Bitstream* stream, int unknown);              // 0x0093a530
 
 // The versions of the world that are known for a machine, the last 32 of them. Its name in the exe is WorldUpdateVersionManager.
 class WorldUpdateHistory

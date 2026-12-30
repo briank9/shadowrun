@@ -638,6 +638,12 @@
 | `source/PathManager.cpp` | 89 (the thread that looks for paths) | all match |
 | `source/AIEntity.cpp` | 24 (link between an AI and its character) | all match |
 | `source/AIStimulus.cpp` | 82 (hits, attackers, danger zones) | all match; 12 trivial template copies left out |
+| `source/StateOfTheWorldChange.cpp` | 170 (changes of the world: base class, table of the 23 kinds, queue, list) | all match |
+| `source/SrPlayerChanges.cpp` | 49 (changes of players) | all match |
+| `source/SrEntityChanges.cpp` | 24 (changes of objects) | all match |
+| `source/SrBipedChanges.cpp` | 49 (changes of characters) | all match |
+| `source/WeaponUpdate.cpp` | 166 (shots and strikes for the other machines; projectiles that are armed) | all match |
+| `source/PointerList.cpp` | 2 (PointerList.h: a list of pointers) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1555,3 +1561,24 @@
 - Try a volatile or filler of matched/ away first: Bot_Fire, PathStep and AIEntity (SetPush, TurnTo) match without.
 - `double` for a speed (State_Close 38 % to 90 %); named `const Matrix4x3& transform` before the calls (State_Cover); `Angles offset; offset[2] = ...` keeps the whole Angles on the stack (State_MoveToFire).
 - Changing an inline function of a header can break one file only, where cl sees the body of what it calls (AIMapCell with PathRequest::SetOtherStart): CHECKED ELSEWHERE.
+- A counter that is a `static` variable of the file: cl knows that no store through `this` changes it. That replaces the barriers of matched/ (0x00938e00, 0x0093a050).
+- A normal inline `operator new` in the base class is enough; cl itself calls the copy (0x0071e4a0) or puts it in place.
+- `virtual ~X() {}` written by hand keeps the store of the own virtual table in the destructor, an implicit one leaves it out (0x0093a880, 0x0093a920).
+- `virtual ... throw()` at a function that the destructor calls takes a state away from the destructor (0x0093e910). A destructor that calls something that may throw must not have it (0x0093b390).
+- A constructor has no exception frame when cl knows that nothing in it throws: one call into a `__forceinline ... throw()` helper is enough (0x0094cad0).
+- `const Type* type = &table[i]; type->m_create()` gives the `lea` form of a table call.
+- A function that adds a pointer to a list takes `T* const&`, not `T*`; otherwise two exceptions share one place on the stack (0x0094f370, 0x00950040).
+- Reading an enum: `unsigned long number = 0; ReadBits(number, 32); value = (T)number;` (Bitstream::ReadNumber). It replaces the volatile of 0x0094d9b0.
+- In a big function `transform.SetRotation(q); transform.position = p;` is put in place where `Matrix4x3::Set(q, p)` is not (0x00949240).
+- A named local `UserName` gets the check of the stack, a temporary by a `__forceinline` constructor does not (0x00948b90).
+- A `bool` field as argument gives `movzx` only through a getter that returns `const bool&` (0x00951140).
+- Two lookups with one handle variable: a handle of the function that a `__forceinline` helper gets by reference (0x0094e6e0).
+- A struct of small fields that goes through a register with shifts is `operator=(Values other)` with the parameter by value, field by field (0x0093b370).
+- Range of a vector: `current` in a register and the end in memory means a local iterator for current only; both in registers: both local; both in memory: the GetNext of the range. `*current++` copies the iterator first, a separate `++current` does not (0x0093d510, 0x0093d840).
+- `if (...) { ...; return; } rest` and `if (...) { ... } else { rest }` can differ in one jump target only (99.8%, 0x0093cd60). Look at the jumps when the list shows no other difference.
+- `X x; x = other;` keeps the place of x on the stack where `X x(other)` does not (0x0093d720).
+- `target->GetHandle() & 0xffff` gives one `movzx`; a getter that returns unsigned short gives a second one when the value goes into 32 bits (0x0093c910).
+- An iterator step that starts with `mov eax,ecx` returns `*this` (0x0093a960).
+- A user-written copy constructor changes how a value is passed: with the one of MaterialId 0x0093bba0 has 60%, without it 100%. It was added for RayCaster.
+- A wrong text can hide a wrong form: 0x00949240 matched byte for byte with the log name "stateerror"; only the check of the texts showed it. With the right name one register changed, and a named local for the condition (`const bool isBound = m_isBound;`) put it right. So run check_game.py, not only a comparison of bytes, before a function counts as done.
+- Two functions with the same bytes: a call to the wrong one also counts as a match. verify_copy.sh shows it as "across files", also when it is inside one file ("MORE THAN ONE" in refs_*.txt). Look at every such line. Examples: WriteItem 0x00881550 against WriteThrowable 0x008cf150, ReadBits for unsigned long 0x0065d6a0 against long 0x0065da30.

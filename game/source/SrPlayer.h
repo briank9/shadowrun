@@ -153,8 +153,8 @@ public:
     void RemoveTech(int tech);
     void AddMagic(int magic, int slot);
     void RemoveMagic(int magic);
-    unsigned char HasTech(int tech);
-    unsigned char HasMagic(int magic);                                 // 0x0077d060
+    bool HasTech(int tech);
+    bool HasMagic(int magic);                                          // 0x0077d060
     bool HasEssenceForTech(int tech);
     bool HasEssenceForMagic(int magic);
 
@@ -511,6 +511,11 @@ public:
     void SetPose(const Vec3& position, const Angles& angles, int unknown);
     void SetUpScreen();
     void StartSpectating();
+
+    // Makes a player for somebody who joins; one who has left before comes without a connection.
+    static humanPlayer* Create(const Adept::PlayerIdentifier& id, Netlib::UserIdentifier user, int number, const wchar_t* name,
+                               const ResourceId& look, TeamId team, Netlib::DyconetConnectionIdentifier* connection, bool isAbandoned,
+                               int unknown, const char* magic, const char* tech);   // 0x007c95c0
 
     static NodeClassData* s_class;                                     // 0x01957a30
 

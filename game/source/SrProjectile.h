@@ -101,6 +101,8 @@ public:
     void End(const Matrix4x3& place, bool withFirstEffect);            // 0x008d03a0
     void UpdateFilter();                                               // 0x008d0830
     void SetHolder(Biped* holder, int unknown);                        // 0x008d09d0
+    const ObjectHandle<Biped>& GetHolder() const { return m_holder; }
+    MaterialId GetHitMaterial() const { return m_hitMaterial; }
     bool IsHeld();                                                     // 0x008d0e10
     bool Arm(bool isForced);                                           // 0x008d0e70  true: it goes off after a time
     bool GetSetting3FC();                                              // 0x008d1120
@@ -118,6 +120,7 @@ public:
 private:
     friend class CollidablePositionUpdate;
     friend class Magic;
+    friend class ProjectileArmedUpdate;
     friend class Teleport;
     friend class TreeOfLife;
 
@@ -162,7 +165,7 @@ private:
     float                       m_timeArmed;                           // +0x41c
     float                       m_unknown420;                          // +0x420
     bool                        m_unknown424;                          // +0x424
-    unsigned char               m_unknown425;                          // +0x425
+    bool                        m_unknown425;                          // +0x425
     bool                        m_hasTarget;                           // +0x426
     bool                        m_hasTargetObject;                     // +0x427
     ObjectHandle<Biped>         m_target;                              // +0x428

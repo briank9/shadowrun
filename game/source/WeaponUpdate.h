@@ -1,17 +1,20 @@
-// Tells the other machines about the shots of a weapon. Only what NetUpdateClasses.cpp needs; the functions of the class are not in
-// the code base yet. The class name is that of the exe.
+// Tells the other machines about the shots of a weapon. The class name is that of the exe.
 #pragma once
 
 #include "NetUpdate.h"
+#include "PointerList.h"
 
 namespace sr
 {
+class Weapon;
+class WeaponUseMessage;
+
 class WeaponUpdate : public NetUpdate
 {
 public:
     WeaponUpdate(Node* object, bool isSkippedForOwner, bool usesOwnRates);                        // 0x0093ebb0
-    virtual ~WeaponUpdate();
-    virtual void Detach();                                             // 0x0093e370
+    virtual ~WeaponUpdate();                                           // 0x0093e910
+    virtual void Detach() throw();                                     // 0x0093e370
     virtual void Collect(NetCollectContext* context);                  // 0x0093db00
     virtual void Write(Netlib::Bitstream* stream, NetSendContext* context);                       // 0x0093d5a0
     virtual void OnSent(bool unknown, Netlib::Bitstream* stream, NetSendContext* context);        // 0x0093dcf0
@@ -27,7 +30,25 @@ public:
     virtual unsigned GetBufferSize();                                  // 0x0093ea20
     virtual void UpdatePriority(NetSendContext* context);              // 0x0093d720
 
+    // Keeps a copy of the message until all other machines have it.
+    void AddUse(const WeaponUseMessage& message);                      // 0x0093ed80
+    void ClearUses();                                                  // 0x0093e3e0
+
 private:
-    char m_unknown278[0x20];                                           // +0x278
+    // This many in a packet, and one more.
+    enum { kMaxNumUses = 8 };
+
+    Weapon* GetWeapon() const;                                         // 0x0093ba80
+    // Which machines must get the shots: all but the one of the player who shoots.
+    void FindReceivers();                                              // 0x0093c0b0
+    void WriteUse(WeaponUseMessage* message);                          // 0x0093c910
+    void ReadUse(Netlib::Bitstream* stream, WeaponUseMessage* message, NetReadContext* context);  // 0x0093cd60
+
+    PointerList<WeaponUseMessage> m_uses;                              // +0x278  that wait
+    unsigned m_receivers;                                              // +0x290  a bit for each machine
+    bool     m_sendsPlace;                                             // +0x294  also when nothing is hit
+    bool     m_sendsAimAssist;                                         // +0x295
+    bool     m_unknown296;                                             // +0x296  only set to false
+    bool     m_isDetached;                                             // +0x297
 };
 }

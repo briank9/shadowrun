@@ -55,6 +55,8 @@ public:
     static Adept::ComponentClassData* s_class;                         // 0x01959cb8
 
 private:
+    friend class BipedResurrectionChange;                              // for CopyBonds
+
     // Somebody whom he has brought back.
     struct Bond
     {

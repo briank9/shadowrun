@@ -18,5 +18,8 @@ struct MaterialId
     // INLINE: 00610b50 ?GetIndex@MaterialId@@QBEIXZ
     unsigned GetIndex() const { return (m_value >> 2) & 0xffff; }
 
+    unsigned GetUnknown() const { return (m_value >> 18) & 0x1fff; }
+    void SetUnknown(unsigned unknown) { m_value = (m_value & 0x8003ffff) | (unknown << 18); }
+
     unsigned m_value;
 };

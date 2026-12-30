@@ -185,10 +185,13 @@ public:
     int GetGroup() const { return m_group; }
     // INLINE: 008da1f0 ?SetGroup@Object@sr@@QAEXH@Z
     void SetGroup(int group) { m_group = group; }
+    void SetGroupByCall(int group);                                    // the same, for the places where the exe calls it
     void  RequestGroup(int group);                                     // 0x008da200
     int   FindBone(int name);                                          // 0x008dc2f0  one of the 128 names that the game knows
     // A joint other than the root that is near the middle of the object. False when it did not find one in three tries.
     bool  PickRandomJoint(Adept::JointElement** joint, int* index, Vec3* position);   // 0x008dc3e0
+    const ResourceId& GetLastingPhenomenaModel() const { return m_lastingPhenomenaModel; }
+    unsigned GetLastingEffectNumber() const { return m_lastingEffectNumber; }
     void  StopLastingEffect();                                         // 0x008dc8c0
     void  ForgetOwner();                                               // 0x008dd180
     const double& GetTimeOfCreation() const { return m_timeOfCreation; }

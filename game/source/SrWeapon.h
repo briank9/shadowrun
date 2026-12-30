@@ -4,6 +4,7 @@
 
 #include "FloatRange.h"
 #include "LookupMap.h"
+#include "PointerList.h"
 #include "SrObject.h"
 #include "Track.h"
 #include <vector>
@@ -16,6 +17,7 @@ class Ammo;
 class BipedModel;
 class HUDElement;
 class WeaponModel;
+class WeaponUseMessage;
 struct WeaponUse;
 
 // The receipt for the ammunition of a weapon.
@@ -47,51 +49,15 @@ public:
     const ObjectHandle<Ammo>& GetHandle() const { return (const ObjectHandle<Ammo>&)m_object; }
 };
 
-// Tells another machine what the weapon does. Only what the weapon calls; the class comes when its file is built.
-class WeaponUpdate
-{
-public:
-    void AddUse(const WeaponUse& use);                                 // 0x0093ed80
-    void ClearUses();                                                  // 0x0093e3e0
-};
-
+class WeaponUpdate;
 // Those who tell other machines what the weapon does.
-class WeaponUpdates
-{
-public:
-    typedef std::vector<WeaponUpdate*, HeapAllocator<WeaponUpdate*> > Items;
-
-    // The entries at the moment when one asks for them.
-    struct Range
-    {
-        Range(WeaponUpdates* list)
-        {
-            m_current = 0;
-            m_end = 0;
-            m_list = list;
-            m_current = list->m_items.begin();
-            m_end = list->m_items.end();
-        }
-
-        WeaponUpdates*  m_list;                                        // +0x00
-        Items::iterator m_current;                                     // +0x04
-        Items::iterator m_end;                                         // +0x08
-    };
-
-    WeaponUpdates() : m_unknown10(0), m_unknown14(0) {}
-    void Reserve(int count) { m_items.reserve(count); }
-    Range GetAll();                                                    // 0x00895890
-
-private:
-    Items m_items;                                                     // +0x00
-    int   m_unknown10;                                                 // +0x10
-    int   m_unknown14;                                                 // +0x14
-};
+typedef PointerList<WeaponUpdate> WeaponUpdates;                      // the copy of GetAll is 0x00895890
 
 class Weapon : public Object
 {
     friend class Biped;
     friend class HUDReticle;
+    friend class WeaponUpdate;
 
 public:
     // Whom the strike that goes on has hit already, by the numbers of the objects and by their bodies.
@@ -284,7 +250,7 @@ public:
 
     // The other machines.
     void ReportUse(const WeaponUse& use);                              // 0x00897a00
-    void SendUse(const WeaponUse& use, int unknown);                   // 0x008975e0
+    void SendUse(const WeaponUseMessage& message, int unknown);                  // 0x008975e0
     void ClearUses();                                                  // 0x00897620
     // Does what another machine has reported and takes the rounds from clip and reserve. The name is ours.
     void UseFromMessage(const WeaponUse* use);                         // 0x00897480

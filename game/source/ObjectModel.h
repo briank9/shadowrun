@@ -35,6 +35,7 @@ public:
     const float& GetLowestHealth() const { return m_unknownA4; }
     // Without it the character gets no light of his own (srLightManager::UpdateProbeLight).
     bool IsUnknown91() const { return m_unknown91; }
+    bool IsUnknown8D() const { return m_unknown8D; }
 
 protected:
     friend class Biped;

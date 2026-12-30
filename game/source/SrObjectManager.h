@@ -50,7 +50,7 @@ public:
 
     // Only the server does that: the change goes to all machines.
     void ReportLanding(Biped* biped, float damage);                    // 0x007209b0  tells the server; the name is ours
-    void QueueChange(WorldChange* change);                             // 0x007249d0
+    void QueueChange(StateOfTheWorldChange* change);                             // 0x007249d0
     // An object belongs to a magic of a character from now on, or not any more. The name is ours.
     void QueueBindingChange(Biped* owner, int equipment, Object* object, bool isBound);    // 0x00726830
     // The crystals of the magic Strangle: a team may only have some of them, the oldest one vanishes when there are too many.
@@ -101,6 +101,8 @@ public:
     void ForgetArtifact() { m_artifact = 0; }
     ObjectList<Weapon>& GetWeapons() { return m_weapons; }
     ObjectList<Projectile>& GetProjectiles() { return m_projectiles; }
+    // Keeps the shot that another machine has reported until the weapons take their turn.
+    void AddWeaponUse(WeaponUseMessage* const& message) { m_weaponUses.push_back(message); }
     // The characters, with some other objects.
     ObjectList<Object>& GetTrackedObjects() { return m_tracked; }
 
@@ -121,7 +123,7 @@ private:
     int                     m_unknown16C;                              // +0x16c
     bool                    m_unknown170;                              // +0x170
     double                  m_unknown178;                              // +0x178
-    std::list<WeaponUseMessage*, HeapAllocator<WeaponUseMessage*> > m_weaponUses;         // +0x180
+    std::list<WeaponUseMessage*, ShadowrunAllocator<WeaponUseMessage*> > m_weaponUses;    // +0x180
     ObjectList<Object>      m_tracked;                                 // +0x18c
     WorldUpdateHistory*     m_history;                                 // +0x19c
     LockedUpdates           m_updates;                                 // +0x1a0

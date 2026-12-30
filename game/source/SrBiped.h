@@ -148,8 +148,9 @@ public:
     virtual void VfA1();                                               // 0x0093f180
     virtual void HandleWeaponInSlotA1();                               // 0x009408b0
     virtual void DropAllWeapons();                                     // 0x00940920
-    virtual void AttachWeapon();                                       // 0x00943d50
-    virtual void DetachWeapon();                                       // 0x00940a80
+    // What the messages of the server do, see BipedWeaponChange. Slot 7: any that is free.
+    virtual void AttachWeapon(Weapon* weapon, unsigned char slot);     // 0x00943d50
+    virtual void DetachWeapon(BipedModel* model, Weapon* weapon);      // 0x00940a80
     virtual void DropWeaponInternal();                                 // 0x00945240
     virtual bool HasWeaponOfType(const ResourceId& type);              // 0x009404a0
     virtual char FindWeaponByType(const ResourceId& type);             // 0x00940420
@@ -361,6 +362,11 @@ public:
     bool RequestRemoveTech(int tech);                                  // 0x007d5dd0
     bool RequestAddMagic(int magic, int unknown);                      // 0x007d5ec0
     bool RequestRemoveMagic(int magic);                                // 0x007d5f50
+    // What the messages of the server do, see BipedInventoryChange.
+    bool AddTech(int tech);                                            // 0x007d9e80
+    bool AddMagic(int magic);                                          // 0x007d9fd0
+    bool LoseTech(BipedModel* model, int tech);                        // 0x007d9d40  also from the quick slots of the player
+    bool LoseMagic(BipedModel* model, int magic);                      // 0x007d9550
     // 0 for a number above 3.
     const ObjectHandle<Weapon>* GetWeaponSlot(char slot);              // 0x0093f0a0
     bool HasTech(int tech);                                            // 0x007d83e0
@@ -416,6 +422,8 @@ public:
     bool TakePickup(BipedModel* model, int* kind);                     // 0x009444d0
     unsigned char GetUnknown93F0C0();                                           // 0x0093f0c0  always 2
     bool GetUnknown924() const { return m_unknown924; }
+    const bool& GetUnknown924Reference() const { return m_unknown924; }
+    void SetUnknown924(bool value) { m_unknown924 = value; }
     // Whether the slot in hand is one of the four of the weapons or empty hands on purpose; false for 7, none.
     // INLINE: 0087c740 ?SetUnknown478@Biped@sr@@QAEXM@Z
     void SetUnknown478(float value) { m_unknown478 = value; }
@@ -600,6 +608,9 @@ public:
     int  GetNumThrowGroups();                                          // 0x0093f4a0
     unsigned char GetNumThrowables(int group);                         // 0x0093f4b0
     Adept::Entity* GetThrowable(int group, unsigned char number);      // 0x00941a60
+    void PickUpThrowable(BipedModel* model, int group, unsigned char slot, Projectile* projectile, bool isPurchased);   // 0x00941320
+    void ThrowThrowable(Projectile* projectile, Angles angles, Vec3 position);          // 0x00941610
+    void DropThrowable(Projectile* projectile);                        // 0x00942d00
     bool StartThrow(int group);                                        // 0x00942bc0
     bool CanCarryThrowable(int group);                                 // 0x00942ba0  one more
 

@@ -17,6 +17,7 @@
 #include "SrHud.h"
 #include "SrPlayer.h"
 #include "WeaponModel.h"
+#include "WeaponUpdate.h"
 #include "WeaponUse.h"
 
 namespace sr
@@ -359,8 +360,8 @@ void Weapon::UseFromMessage(const WeaponUse* use)
 }
 
 // Hands a reported shot to all listeners that send weapon updates.
-// FUNCTION: 008975e0 ?SendUse@Weapon@sr@@QAEXABUWeaponUse@2@H@Z
-void Weapon::SendUse(const WeaponUse& use, int)
+// FUNCTION: 008975e0 ?SendUse@Weapon@sr@@QAEXABVWeaponUseMessage@2@H@Z
+void Weapon::SendUse(const WeaponUseMessage& message, int)
 {
     WeaponUpdates::Range range = m_updates.GetAll();
     WeaponUpdates::Items::iterator current = range.m_current;
@@ -368,7 +369,7 @@ void Weapon::SendUse(const WeaponUse& use, int)
     while (current != end)
     {
         WeaponUpdate* update = *current++;
-        update->AddUse(use);
+        update->AddUse(message);
     }
 }
 

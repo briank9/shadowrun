@@ -260,6 +260,18 @@ public:
         }
     }
 
+    // Takes the memory of the other one, which is empty then. The name is ours.
+    __forceinline void TakeFrom(Array& other)
+    {
+        Resize(other.m_size);
+        if (m_size > 0)
+            delete[] m_data;
+        m_size = other.m_size;
+        m_data = other.m_data;
+        other.m_size = 0;
+        other.m_data = 0;
+    }
+
     void Append(const T& value)
     {
         int last = m_size;

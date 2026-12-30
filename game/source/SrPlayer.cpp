@@ -440,8 +440,8 @@ void srPlayer::RequestRemoveMagic()
 }
 
 // Whether the player owns this tech in this life.
-// FUNCTION: 0077d040 ?HasTech@srPlayer@sr@@QAEEH@Z
-unsigned char srPlayer::HasTech(int tech) { return m_hasTech[1][tech - kFirstTech]; }
+// FUNCTION: 0077d040 ?HasTech@srPlayer@sr@@QAE_NH@Z
+bool srPlayer::HasTech(int tech) { return m_hasTech[1][tech - kFirstTech]; }
 
 // Creates the note about another character, 0 for none.
 // FUNCTION: 0077d610 ??0SeenCharacter@sr@@QAE@PBVBiped@1@@Z

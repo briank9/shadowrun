@@ -139,6 +139,8 @@ public:
     // INLINE: 00529e40 ?ReleaseChildren@Entity@Adept@@QAEXXZ
     void ReleaseChildren() { m_children.ReleaseAll(); }
     ObjectList<Entity>& GetChildren() { return m_children; }
+    // The game notes here whether sr::ObjectManager has the object in its list of tracked ones; the name is ours.
+    void SetTracked(bool isTracked) { m_unknown58 = isTracked; }
 
     // Settings that an object can have of its own; else those of its model count.
     bool DeletesAfterRound();                                          // the exe names it in a text

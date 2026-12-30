@@ -98,6 +98,12 @@ public:
     // What the effect is fixed to; the second one has the end of an effect between two parts. Then UpdatePlace puts it there.
     void SetMarkers(Node* marker, Node* marker2);                      // 0x006a5bb0
     void SetJoints(Node* joint, Node* joint2);                         // 0x006a5bf0
+    // The object from which it comes; with one it is marked as fixed. The names of these three are ours.
+    void SetSource(Adept::Entity* source);                             // 0x006a5b70
+    void SetObject(Adept::Entity* object);                             // 0x006a5410
+    void SetMaker(Adept::Entity* maker);                               // 0x006a5440
+    const ObjectHandle<Adept::Entity>& GetTarget() const { return m_target; }
+    void SetMaterial(MaterialId material) { m_material = material; }
     void UpdatePlace();                                                // 0x006a7550
 
 protected:
@@ -106,7 +112,7 @@ protected:
 
     char                           m_unknown88[8];                     // +0x88
     Matrix4x3                      m_offset;                           // +0x90  from the thing to which it is attached
-    char                           m_unknownC0[4];                     // +0xc0
+    ObjectHandle<Adept::Entity>    m_target;                           // +0xc0  see SetSource; the name is ours
     // See SetMarkers and SetJoints.
     ObjectHandle<Node>             m_marker;                           // +0xc4
     ObjectHandle<Node>             m_joint;                            // +0xc8
