@@ -206,7 +206,7 @@ def codebase():
     src = os.path.join(ROOT, 'game/source')
     if not os.path.isdir(src): return []
     fn, n = set(), 0
-    for f in glob.glob(os.path.join(src, '**', '*'), recursive=True):
+    for f in glob.glob(os.path.join(ROOT, 'game', '**', '*'), recursive=True):      # game/source and the Havok headers in game/include
         if f.endswith(('.h', '.cpp')):
             n += f.endswith('.cpp')
             fn |= set(re.findall(r'// (?:FUNCTION|INLINE): (00[0-9a-f]{6})', open(f, encoding='latin-1').read()))
