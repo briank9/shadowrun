@@ -1,4 +1,4 @@
-// STATUS: 99.9% natural form, exact length and frame; left: x87 operand order of 1 product in the second normalize
+// STATUS: MATCH - the last operand pair followed from the wording of the small vector helpers (member by name or by index), not from this function itself
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -10,17 +10,17 @@ struct hkBool { char m; __forceinline hkBool() {}  };
 typedef float hkReal;
 __forceinline hkReal hkMath_sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
 struct hkQuadReal { __declspec(align(16)) hkReal x; hkReal y; hkReal z; hkReal w; };
-struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(hkReal r) { m_real = r; } __forceinline operator hkReal() const { return m_real; } };
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& r) { m_real = r; } __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-    __forceinline void mul4(hkSimdReal rs) { const hkReal r = rs; x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void mul4(hkSimdReal rs) { hkReal r = rs; (*this)(0) = (*this)(0) * r; y *= r; z *= r; w *= r; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    inline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    inline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = hkReal(rs); (*this)(0) += r * a.x; (*this)(1) += r * a.y; (*this)(2) += r * a.z; (*this)(3) += r * a.w; }
     inline void setCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1); const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2); const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0); this->set(nx, ny, nz, 0.0f); }
     __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b.x; y = a(1) - b.y; z = a(2) - b.z; w = a(3) - b.w; }
   hkReal& operator()(int i) { return (&x)[i]; }
   const hkReal& operator()(int i) const { return (&x)[i]; }
   hkQuadReal& getQuad() { return *(hkQuadReal*)&x; }
@@ -28,9 +28,9 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-  __forceinline hkSimdReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
-  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = this->lengthSquared3(); hkReal res = l2 ? hkMath_sqrtInverse(l2) : 0; return res; }
-  __forceinline void normalize3() { this->mul4( this->lengthInverse3() ); }
+  __forceinline hkSimdReal lengthSquared3() const { return ((*this)(0)*(*this)(0)) + ((*this)(1)*(*this)(1)) + ((*this)(2)*(*this)(2)); }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = this->lengthSquared3(); hkReal res = l2 ? hkMath_sqrtInverse(l2) : 0; return res; }
+  __forceinline void normalize3() { hkSimdReal r = this->lengthInverse3(); this->mul4(r); }
   void setTransformedPos(const struct hkQsTransform& t, const hkVector4& v);
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
     x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
