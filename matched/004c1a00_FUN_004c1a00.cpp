@@ -1,4 +1,4 @@
-// STATUS: 99.6% 28 rows left (8 of them are only the static identity address): mulsd roles in two Normalize blocks (d1, d2), one sum in d0, identity load order in the prologue, one prefetch address order
+// STATUS: 99.7% 16 rows left (8 of them are only the static identity address): identity load order in the prologue (3), one sum in d0 (4), one prefetch address order (1)
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 #include <xmmintrin.h>
@@ -16,12 +16,16 @@ struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 
     Vec4() {}
-    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    Vec4(const float& a, const float& b, const float& c, const float& d) : x(a), y(b), z(c), w(d) {}
+    Vec4(const Vec4& v) { *this = v; }
+    Vec4& operator=(const Vec4& v) {
+        float a = v.x, b = v.y, c = v.z, d = v.w;
+        x = a; y = b; z = c; w = d;
+        return *this;
+    }
 };
 
-inline float MulAddF(const float& a, const float& b, const float& t) { return a * t + b; }
+inline float MulAddF(const float& a, const float& b, const float& t) { float r = a * t + b; return r; }
 __forceinline Vec4 MulAdd(const Vec4& a, const Vec4& b, float t) {
     return Vec4(MulAddF(a.x, b.x, t), MulAddF(a.y, b.y, t), MulAddF(a.z, b.z, t), MulAddF(a.w, b.w, t));
 }
@@ -39,12 +43,13 @@ struct __declspec(align(16)) Quat {
         static Quat identity(0.0f, 0.0f, 0.0f, 1.0f);
         return identity;
     }
+    const float& operator[](int i) const { return (&x)[i]; }
     float Length() const { return sqrtf(x*x + y*y + z*z + w*w); }
     __forceinline Quat& operator*=(const Quat& p) {
-        *this = Quat(w * p.x + x * p.w + y * p.z - z * p.y,
-                     w * p.y + y * p.w + z * p.x - x * p.z,
-                     w * p.z + z * p.w + x * p.y - y * p.x,
-                     w * p.w - x * p.x - y * p.y - z * p.z);
+        *this = Quat((*this)[3] * p.x + (*this)[0] * p.w + (*this)[1] * p.z - (*this)[2] * p.y,
+                     (*this)[3] * p.y + (*this)[1] * p.w + (*this)[2] * p.x - (*this)[0] * p.z,
+                     (*this)[3] * p.z + (*this)[2] * p.w + (*this)[0] * p.y - (*this)[1] * p.x,
+                     (*this)[3] * p.w - (*this)[0] * p.x - (*this)[1] * p.y - (*this)[2] * p.z);
         return *this;
     }
     __forceinline Quat Multiply(const Quat& p) const { Quat r(*this); r *= p; return r; }
@@ -141,12 +146,11 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     for (int i = 0; i < src->nPos; i += 8) {
         Prefetch(dp + i + 8);
         Prefetch(p + i + 8);
-        for (int j = 0; j < 8; j += 4) {
-            const int k0 = i + j, k1 = i + j + 1, k2 = i + j + 2, k3 = i + j + 3;
-            Vec4 x0(dp[k0]); Vec4 y0(p[k0]); dp[k0] = MulAdd(y0, x0, t);
-            Vec4 x1(dp[k1]); Vec4 y1(p[k1]); dp[k1] = MulAdd(y1, x1, t);
-            Vec4 x2(dp[k2]); Vec4 y2(p[k2]); dp[k2] = MulAdd(y2, x2, t);
-            Vec4 x3(dp[k3]); Vec4 y3(p[k3]); dp[k3] = MulAdd(y3, x3, t);
+        for (int j = 8; j > 0; j -= 4) {
+            Vec4 x0(dp[i + 8 - j]); Vec4 y0(p[i + 8 - j]); dp[i + 8 - j] = MulAdd(y0, x0, t);
+            Vec4 x1(dp[i + 8 - j + 1]); Vec4 y1(p[i + 8 - j + 1]); dp[i + 8 - j + 1] = MulAdd(y1, x1, t);
+            Vec4 x2(dp[i + 8 - j + 2]); Vec4 y2(p[i + 8 - j + 2]); dp[i + 8 - j + 2] = MulAdd(y2, x2, t);
+            Vec4 x3(dp[i + 8 - j + 3]); Vec4 y3(p[i + 8 - j + 3]); dp[i + 8 - j + 3] = MulAdd(y3, x3, t);
         }
     }
 
@@ -166,10 +170,11 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Prefetch(df + i + 32);
         Prefetch(f + i + 32);
         for (int j = 32; j > 0; j -= 4) {
-            df[i+32-j] = MaxWeight(df[i+32-j], f[i+32-j] * t);
-            df[i+32-j + 1] = MaxWeight(df[i+32-j + 1], f[i+32-j + 1] * t);
-            df[i+32-j + 2] = MaxWeight(df[i+32-j + 2], f[i+32-j + 2] * t);
-            df[i+32-j + 3] = MaxWeight(df[i+32-j + 3], f[i+32-j + 3] * t);
+            const int k0 = i+32-j, k1 = i+32-j+1, k2 = i+32-j+2, k3 = i+32-j+3;
+            df[k0] = MaxWeight(df[k0], f[k0] * t);
+            df[k1] = MaxWeight(df[k1], f[k1] * t);
+            df[k2] = MaxWeight(df[k2], f[k2] * t);
+            df[k3] = MaxWeight(df[k3], f[k3] * t);
         }
     }
 
