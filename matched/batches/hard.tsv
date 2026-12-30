@@ -2289,3 +2289,21 @@ hard_2287	00c1f810	Havok::hk_00c1f810	7029	99.7%, 8 tries; hkVehicleFrictionAppl
 hard_2288	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	99.3%, 9 tries; by bytes, exact length (3305), 6 wrong rows (lcs.py), no filler; left: operand order in the inlined cross products
 hard_2289	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 16 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
 hard_2290	00c1f810	Havok::hk_00c1f810	7029	99.8%, improved from 99.7, 10 tries; hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 6 of 1735 rows differ (3 swapped pairs: 0x1df, 0x7b2, 0xf43), all of them operand orders of x87 loads
+hard_2291	00be6010	Havok::FUN_00be6010	16424	98.0%, improved from 97.4, 9 tries; hkSolverBuildJacobianFromAtoms: rebuilt on the types of the matched sister 00be3ff0; length and stack frame exact, 115 of 3,995 rows differ (55 without stack offsets); left: operand order of x87 products and sums in cases 15
+hard_2292	0095bc00	FUN_0095bc00	18967	94.6%, improved from 94.5, 29 tries; on top of the 94.5% file (h2238g/best.cpp): hkVector4::addMul4 takes its scalar as const hkReal& (pelvis region 127 -> 109 rows), hkQsTransform::setMul names const hkVector4& as = a.m_scale for the scale product (setMul cop
+hard_2293	00bf6bb0	Havok::hk_00bf6bb0	22092	33.4%, improved from 21.7, 7 tries; 14 wrong rows of 4,893 with stack slots masked, 563 with them; no filler. Left: the add velocity case (10 rows, 0x5461 to 0x54c3, the breakpoint again, see below), three alignment fillers (0x33bd, 0x35cf, 0x3937), the addres
+hard_2294	00c0c220	Havok::Anim_EvaluateChannelSet	22064	33.0%, improved from 25.1, 18 tries; 2 wrong rows of 4,899 with stack slots masked (two alignment fillers, 0x33b1 and 0x3927), 551 with them; no filler
+hard_2295	00671ab0	Timer_QueryFrequency	93	59.1%, 4 tries; x87 control-word instructions represented by external precision helpers
+hard_2296	0098b1b0	Cpu_HasSse2	181	23.7%, 4 tries; left as it is: the original is inline assembly (see NOTE); real size 181
+hard_2297	00671f90	Timer_GetPerfCounterSeconds	192	2.6%, 4 tries; baseline verified (3 variants tested: 0.0-2.6%; fnstcw/fldcw macro)
+hard_2298	00671a60	FUN_00671a60	29	NOFILE, 4 tries
+hard_2299	00671a80	FUN_00671a80	7	NOFILE, 4 tries
+hard_2300	00671dc0	Timer_AccumulateAndTick	214	16.8%, 6 tries; initial reconstruction from Ghidra with _control87(_PC_64, _MCW_PC))
+hard_2301	00671bd0	Math_ScaleInt64ToFloat	57	5.3%, 6 tries; x87 control word save/restore (fnstcw, fldcw) not expressible in C without asm
+hard_2302	005f006e	__break	1	0.0%, 6 tries; original is a bare int3 (1 byte, no ret); __debugbreak() emits int3 + ret
+hard_2303	004b5ca0	Hash_RotateSumBytes	72	43.8%, 7 tries
+hard_2304	00671b90	w_QueryPerformanceCounter	56	25.0%, 7 tries; x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
+hard_2305	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 7 tries
+hard_2306	00a3d7a0	Havok::FUN_00a3d7a0	4500	99.9%, 11 tries; natural form, exact length and frame; left: x87 operand order of 1 product in the second normalize
+hard_2307	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	99.3%, 12 tries; by bytes, exact length (3305), 6 wrong rows (lcs.py), no filler; left: operand order in the inlined cross products
+hard_2308	00b0eb80	Havok::FUN_00b0eb80	5854	99.7%, 19 tries; of the bytes), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x and dots.y, point-point names r2 = m_radiusSumSqrd, point-edge interpolates wi

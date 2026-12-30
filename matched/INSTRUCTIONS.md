@@ -216,6 +216,20 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - Put 0 to 31 dummy constants in front of ONE helper (only to measure). The numbers that make its rows exact tell how many symbols are missing;
     if none does, the difference is one of form.
   - Open: ten one-byte types in the big solver functions (`cmp byte ptr [eax], K` and still a slot of their own), about 150 forms without a hit.
+  - From PRs 2857 to 2864 (Dec 29):
+    - An empty `hkVector4() {}` is not free: it takes a temporary number per local vector. The big solver functions have no written default
+      constructor. Calls of empty inline helpers take numbers too (taking one out fixed 17 rows of 00bf6bb0).
+    - Expression temporaries are one per distinct text and shared by all cases of a switch: the wording of one case can swap operands thousands
+      of rows later. Frame locals are numbered before all inlined code, so their number matters and not their place.
+    - Value or reference getters show in the small copies as `fld` or `lea`.
+    - Try `hkSimdReal` as a small class early (00a3d7a0, 15 to 2 wrong bytes); it did not help in 00a9e7f0.
+    - Scan the symbol count up to 256 before ruling it out: 00b26bb0 is wrong for 0 to 44 and exact from 64 on. The natural form was a small
+      by-value helper `hkMath::min2(float, float)`.
+    - Frame too small: look which slots of the original never share one of ours; that local belongs outside the loop (00be6010, angle limit record).
+    - The wording of `hkVector4::operator=` matters everywhere: `x = v(0); y = v(1); ...` gave 00be6010 its exact length.
+    - Look for a matched function that does the SAME JOB, not only for the out-of-line copy: `Mat3x4::setMul` of 00624010 fixed all six matrix
+      products of 0095bc00 (79.1% to 94.6%). A local vector read through `(i)` loses stack packing and makes the frame grow.
+    - In a count scan report each wrong place by itself; rank an automatic search by wrong rows and byte score together.
   - What it does not settle: the order of x87 operands (its math is Xbox 360 vector code).
   - Take filler out first. An `if`/`else` with the same content often stands where the original has a real test (00a7e430: the helper
     returns face, edge or miss there). Measure one structural change at a time.
