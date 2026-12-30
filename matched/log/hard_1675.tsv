@@ -1,0 +1,1 @@
+00671c50	16.8	10	0	default	unchanged: Clock_InitGlobals starts with wait/fnstcw/or 0x300/fldcw; rest of the body agrees

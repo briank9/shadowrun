@@ -1,0 +1,1 @@
+00671bd0	5.3	10	0	default	unchanged: fnstcw/or 0x300/fldcw guard around fild/fmul, then fldcw restore

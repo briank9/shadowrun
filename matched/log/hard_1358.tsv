@@ -1,0 +1,1 @@
+00671dc0	16.8	10	0	default	unchanged: FPU control-word guard around QueryPerformanceCounter; _control87 does not match

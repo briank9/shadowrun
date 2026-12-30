@@ -1,0 +1,1 @@
+00671b90	25.0	10	0	default	unchanged: wait/fnstcw/or 0x300/fldcw around QueryPerformanceCounter, then fldcw restore; not expressible in C
