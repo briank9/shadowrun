@@ -1,22 +1,23 @@
-// STATUS: PARTIAL 99.4% schema walker, 7080 of 7080 bytes, no filler; left: x87 operand order in three places (they follow the symbol numbers) and the reload order at the end of case 26
+// STATUS: MATCH, no filler, no assembly
 // DOES: [Physics] Walks the list of constraint records after a solver run and writes, for every constraint row, the impulse that was applied and the velocity error that is left.
 // FLAGS: /O2 /Gy
+// SOURCE: the start values of the body pointers, the helper that writes one result and the pointer shared by pair contact and 2d friction were learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok code for the Xbox 360.
+// NOTE: the member functions of hkVector4 differ in wording (name or index) only to give the operand order of the original; they all compute the plain product, sum or difference.
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
 __forceinline float& operator()(int i) { return (&x)[i]; } __forceinline float operator()(int i) const { return (&x)[i]; }
-__forceinline float& at(int i) { return (*this)(i); } __forceinline float at(int i) const { return (*this)(i); }
-__forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = (&a.x)[0] - (&b.x)[0]; y = (&a.x)[1] - (&b.x)[1]; z = (&a.x)[2] - (&b.x)[2]; w = (&a.x)[3] - (&b.x)[3]; }
+__forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = b.x * a.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
 __forceinline void mul4(const hkVector4& a) { (*this)(0) *= a.x; (*this)(1) *= a.y; (*this)(2) *= a.z; (*this)(3) *= a.w; }
 __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-__forceinline void sub4(const hkVector4& a) { x = x - (&a.x)[0]; y = y - (&a.x)[1]; z = z - (&a.x)[2]; w = w - (&a.x)[3]; }
+__forceinline void sub4(const hkVector4& a) { (*this)(0) = (*this)(0) - a.x; (*this)(1) = (*this)(1) - a.y; z = z - a.z; w = w - a.w; }
 __forceinline hkSimdReal horizontalAdd3() const { const float s = y + x + z; return s; }
 __forceinline void mul4A(const hkVector4& a) { x = x * a.x; (*this)(1) *= a.y; (*this)(2) *= a.z; (*this)(3) *= a.w; }
-__forceinline void setMul4B(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = b(2) * a(2); (*this)(3) = b.w * a(3); }
-__forceinline void setMul4C(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; (*this)(2) = b(2) * (&a.x)[2]; w = a.w * b.w; }
-__forceinline void setMul4F(const hkVector4& a, const hkVector4& b) { x = a(0) * (&b.x)[0]; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-__forceinline void add4H(const hkVector4& a) { x += a.x; y += a.y; (*this)(2) = (&a.x)[2] + (*this)(2); (*this)(3) += (&a.x)[3]; }
+__forceinline void setMul4B(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = b(2) * a.z; (*this)(3) = b.w * a(3); }
+__forceinline void setMul4C(const hkVector4& a, const hkVector4& b) { x = b.x * a.x; y = a.y * b(1); (*this)(2) = b(2) * a(2); (*this)(3) = a.w * b(3); }
+__forceinline void setMul4F(const hkVector4& a, const hkVector4& b) { x = a(0) * b.x; y = a.y * b.y; z = a.z * b.z; (*this)(3) = a.w * b.w; }
+__forceinline void add4H(const hkVector4& a) { x += a.x; y += a.y; (*this)(2) = a.z + (*this)(2); (*this)(3) += a.w; }
 };
 struct Body {
   hkVector4 m0;
@@ -99,15 +100,15 @@ static __forceinline void SeparationVec(const Body* ba, const Body* bb, const Ja
 }
 
 static __forceinline float ResidualTerm(const Body* ba, const Body* bb, const JacA* j, float x, float y) {
-  const hkVector4& vb = bb->v; const hkVector4& va = ba->v;
-  const hkVector4& ra9 = va; hkVector4 v1; v1.setMul4F(ra9, j->a);
-  const hkVector4& jb = j->b; hkVector4 v2; v2.setMul4(vb, jb);
+  const hkVector4& va = ba->v; const hkVector4& vb = bb->v; hkVector4 v1; v1.setMul4F(j->a, va);
+  hkVector4 v2; v2.setMul4(j->b, vb);
   v1.add4(v2);
   const float w = j->b.w;
   float d = v1.horizontalAdd3();
   return w * x - d * y;
 }
 
+static __forceinline void WriteRes(float imp, float rhs, hkSolverResults* r) { r->m_impulseApplied = imp; r->m_rhs = rhs; }
 static __forceinline const char* skipRet(const float*& tp, const char* p) { for (;;) { const char t = p[0]; if (t <= 4) return p; if (t >= 0x17) return p; tp += g_elemTempSize[t]; p += g_schemaSize[p[0]]; } }
 #define NEXT_RES(r) r = (hkSolverResults*)((char*)r + stride)
 
@@ -115,23 +116,21 @@ static __forceinline const char* skipRet(const float*& tp, const char* p) { for 
 void Havok_FUN_00c18080(const hkSolverInfo& info, const float* tempIn, const char* sIn, const char* accums)
 {
   const float* temp = tempIn;
-  const char* s = sIn;
+  const Body* A = 0;
+  const Body* B = 0;
   float tau = info.m_tau * info.m_f124;
   float damp = info.m_damping * info.m_f124;
   float f66 = (float)info.m_i12c * info.m_f124;
   float f2 = info.m_f124;
-  const Body* A;
-  const Body* B;
-  hkSolverResults* res;
-  int stride;
+  hkSolverResults* res = 0;
   Body tmpAcc;
-
+  const char* s = sIn;
   const Jac* j;
   const JacA* ja;
   const float* nt;
-
   float f;
-
+  int stride;
+  const Jac* pairJac;
 nextHeader:
   res = *(hkSolverResults* const*)(s + 8);
   stride = *(const unsigned char*)(s + 1);
@@ -152,16 +151,15 @@ nextHeader:
       break;
     case 17:
     case 18: {
-      const Jac* q17 = (const Jac*)s;
+      pairJac = (const Jac*)s;
       s += 0x70;
-      float r0 = ErrorScaled(A, B, &q17[0], tau, f66);
-      float r1 = ErrorScaled(A, B, &q17[1], tau, f66);
-      const float imp = temp[0];
-      res->m_impulseApplied = imp;
+      float r0 = ErrorScaled(A, B, &pairJac[0], tau, f66);
+      const Jac* second = &pairJac[1];
+      float r1 = ErrorScaled(A, B, second, tau, f66);
+      res->m_impulseApplied = temp[0];
       res->m_rhs = r0;
       NEXT_RES(res);
-      res->m_impulseApplied = temp[1];
-      res->m_rhs = r1;
+      WriteRes(temp[1], r1, res);
       NEXT_RES(res);
       temp += 2;
       break;
@@ -190,16 +188,13 @@ nextHeader:
       ((Jac*)s)->lin.w += temp[2];
       s += 0x50;
       nt = temp + g_elemTempSize[*(s - 0x50)];
-
       goto fric;
     case 8:
       j = (const Jac*)s;
       f = temp[1];
-
       s += 0x40;
       nt = temp + g_elemTempSize[(signed char)type];
     fric: {
-
       float r = ErrorScaled(A, B, j, tau, f66);
       res->m_impulseApplied = temp[0];
       res->m_rhs = r * f;
@@ -226,18 +221,14 @@ nextHeader:
       ((JacA*)s)->b(3) += temp[2];
       s += 0x40;
       nt = temp + g_elemTempSize[*(s - 0x40)];
-
       goto angf;
     case 13:
       ja = (const JacA*)s;
       f = temp[1];
-
       s += 0x30;
       nt = temp + g_elemTempSize[(signed char)type];
     angf: {
-
       float r = ResidualTerm(A, B, ja, f2, f66);
-
       res->m_impulseApplied = temp[0];
       res->m_rhs = r * f;
     store:
@@ -258,12 +249,11 @@ nextHeader:
       break;
     }
     case 19: {
-      const char* base = s; j = (const Jac*)base;
+      const char* base = s; pairJac = (const Jac*)base;
       f = temp[2];
       s += 0x70;
-
-      float r0 = ErrorScaled(A, B, &j[0], damp, f66);
-      float r1 = ErrorScaled(A, B, &j[1], damp, f66);
+      float r0 = ErrorScaled(A, B, &pairJac[0], damp, f66);
+      float r1 = ErrorScaled(A, B, &pairJac[1], damp, f66);
       hkSolverResults* o = *(hkSolverResults* const*)((const char*)base + 0x68);
       const float t1 = temp[1];
       o[0].m_impulseApplied = temp[0];
