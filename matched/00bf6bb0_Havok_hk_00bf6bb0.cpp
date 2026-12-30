@@ -1,9 +1,9 @@
-// STATUS: PARTIAL 33.6%, 31 wrong rows of 4,893 with stack slots masked (557 in the text before this one), 580 with them (598 before); no filler. Left: operand pairs in the first pair contact (0x773 to 0x9ef), the angular limits (0x2dc9) and the add velocity case (0x5451)
+// STATUS: PARTIAL 33.4%, 14 wrong rows of 4,893 with stack slots masked, 563 with them; no filler. Left: the add velocity case (10 rows, 0x5451 to 0x54b3, the breakpoint again, see below), three alignment fillers (0x33ad, 0x35bf, 0x3927), the address of the jump table (0x4c)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one Havok solver step over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name).
-// NOTE: breakpoint: the other rows differ only in the stack slot, all from one cause. Written as inline assembly (int 3), as Havok's own breakpoint macro of that time probably was, `default:` puts all but 2 slots in their place (then 23 wrong rows are left in the whole function, exact size); `__debugbreak()` gives the same code but another stack order. Not used here: it needs a decision by the maintainer.
+// NOTE: breakpoint: the other rows differ only in the stack slot, all from one cause. Written as inline assembly (int 3), as Havok's own breakpoint macro of that time probably was, `default:` puts all but 2 slots in their place (then 2 wrong rows are left in the whole function, exact size); `__debugbreak()` gives the same code but another stack order. Not used here: it needs a decision by the maintainer.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -195,7 +195,7 @@ __forceinline hkSimdReal getAngDv0(const hkp2AngJacobian& JAC, const hkpVelocity
     hkVector4 ang1; ang1.setMul4(mB.m_angularVel, JAC.m_angular[1]);
     ang0.add4(ang1);
     hkReal s = ang0.horizontalAdd3();
-    hkReal r = JAC.getRHS() - s;
+    hkReal r = JAC.m_angular[1].getSimdAt(3) - s;
     return r;
 }
 
@@ -617,7 +617,6 @@ __forceinline void solve1dAngularMotor(const hkpSolverInfo& info, const hkSolver
 // Empty on the PC, but real: the exe holds a separate empty function for each of these five (00bf2240, 00bf2250, 00bf3390, 00bf33a0, 00bf33c0).
 __forceinline void storeVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
 __forceinline void loadVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
-__forceinline void prefetchVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
 __forceinline void loadFixedRegs() {}
 __forceinline void storeDelayedResult(hkpSolverElemTemp*& delayed) {}
 __forceinline const hkpHeaderSchema* getSolverHeader(const hkpJacobianSchema* schema) { return static_cast<const hkpHeaderSchema*>(schema); }
@@ -974,7 +973,6 @@ nextSchema:
 
         case hkpJacobianSchema::SCHEMA_TYPE_HEADER:
             currentSchema = schema;
-            prefetchVels(*getSolverHeader(currentSchema)->getBodyA(accums), *getSolverHeader(currentSchema)->getBodyB(accums));
             storeVels(*mA, *mB);
         firstHeader:
             {

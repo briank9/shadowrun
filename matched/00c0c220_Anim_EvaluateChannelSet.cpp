@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 33.0%, 4 wrong rows of 4,899 with stack slots masked (515 in the text before this one), 553 with them (551 before); no filler. Left: one operand pair in the add velocity case (0x549d), one alignment filler
+// STATUS: PARTIAL 33.0%, 4 wrong rows of 4,899 with stack slots masked, 553 with them; no filler. Left: one operand pair in the add velocity case (0x549d), one alignment filler
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
@@ -176,7 +176,7 @@ __forceinline hkSimdReal getAngDv0(const hkp2AngJacobian& JAC, const hkpVelocity
     hkVector4 ang1; ang1.setMul4(mB.m_angularVel, JAC.m_angular[1]);
     ang0.add4(ang1);
     hkReal s = ang0.horizontalAdd3();
-    hkReal r = JAC.getRHS() - s;
+    hkReal r = JAC.m_angular[1].getSimdAt(3) - s;
     return r;
 }
 
@@ -598,7 +598,6 @@ __forceinline void solve1dAngularMotor(const hkpSolverInfo& info, const hkSolver
 // Empty on the PC, but real: the exe holds a separate empty function for each of these five (00bf2240, 00bf2250, 00bf3390, 00bf33a0, 00bf33c0).
 __forceinline void storeVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
 __forceinline void loadVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
-__forceinline void prefetchVels(hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB) {}
 __forceinline void loadFixedRegs() {}
 __forceinline void storeDelayedResult(hkpSolverElemTemp*& delayed) {}
 __forceinline const hkpHeaderSchema* getSolverHeader(const hkpJacobianSchema* schema) { return static_cast<const hkpHeaderSchema*>(schema); }
@@ -692,7 +691,6 @@ nextSchema:
 
         case hkpJacobianSchema::SCHEMA_TYPE_HEADER:
             currentSchema = schema;
-            prefetchVels(*getSolverHeader(currentSchema)->getBodyA(accums), *getSolverHeader(currentSchema)->getBodyB(accums));
             storeVels(*mA, *mB);
         firstHeader:
             {
