@@ -3644,6 +3644,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `movss; cvtps2pd` means the local escapes, `cvtss2sd xmm,[mem]` means cl knows the calls in between do not touch it: look at the callee between init and use.
 - Constants: check.py can say MATCH with a wrong constant (1.1f against 1.1, 1e-4f, FLT_MAX, timer strings "lt" and "Et"). Always run constcheck.py.
 - RTM sign: `mov r,imm` for a small constant while another register is known to be 0, where SP1 gives `lea r,[x+n]`. `fst qword` alone is not a sign.
+- Dec 29: the list had missed 74 pull requests whose lessons stood under a bold or plain line. They are in it now, many about functions that are
+  still open (007b6a20, 007b97d0, 00969950, 0090f600, 00405aa0, 006ae9b0, 0070f0c0, 0075cf20, 00a6ecb0, 00b13700, 00b99f33, 00bfc200, 00c11850).
+  If you searched for your function before that day, search again. Also read its `matched/log/hard_*.tsv`.
 - Write what you learn in your PR under a heading "## Compiler lessons": it is copied to PR_LESSONS.md.
 
 ## LESSONS: NAME TAGS, RESURRECTION AND POST PASS (Dec 23; 008be6e0 45.9, 00867f40 31.5, 008fe360 31.5 -> all 100%)

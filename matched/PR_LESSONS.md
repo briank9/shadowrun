@@ -4,6 +4,21 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2865: hard_2286: 00c18080 99.3% to 99.4% (constraint schema walker)
+
+- Function and block locals are numbered first, then the names of inlined calls in call order. The x products follow the number mod 8.
+- A named vector reference usually adds nothing to the count. It adds one when the vector is used twice (`lin` for `mul4` and `lin.w`).
+- +2b6 wants 4 to 6 extra locals (mod 8), case 19 wants 8 to 10. With this structure they exclude each other.
+
+Do not repeat:
+
+- the text of the matched twin `00c19c40` as a whole (right length, 184 wrong bytes) or units of it mixed in (121 at best)
+- one common `ErrorScaled` with a named `lin` (breaks +19b4)
+- other spellings of the 2-bit getter (10 tried) or of the limit record (4 tried)
+- 542 forms of the case 26 tail: none changes the reload order
+
+`constcheck.py` and `refcheck.py` reported no problem, but both skip a function that is not at 100%, so they do not vouch for this one.
+
 ## PR 2864: hard: 00be6010 97.4 -> 98.0% (rewrite on the matched sister's types)
 
 - **Frame too small means a scope is wrong.** The rewrite was 0x30 bytes short and had 1,279 wrong rows. A map of "which original slots share one of our slots" showed that the angle limit record (32 bytes) never shares its slot in the original. Declared outside the loop: 189 wrong rows. The Halo 3 reference has it there too.

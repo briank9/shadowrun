@@ -2307,3 +2307,4 @@ hard_2305	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 7 tries
 hard_2306	00a3d7a0	Havok::FUN_00a3d7a0	4500	99.9%, 11 tries; natural form, exact length and frame; left: x87 operand order of 1 product in the second normalize
 hard_2307	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	99.3%, 12 tries; by bytes, exact length (3305), 6 wrong rows (lcs.py), no filler; left: operand order in the inlined cross products
 hard_2308	00b0eb80	Havok::FUN_00b0eb80	5854	99.7%, 19 tries; of the bytes), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x and dots.y, point-point names r2 = m_radiusSumSqrd, point-edge interpolates wi
+hard_2309	00c18080	Havok::FUN_00c18080	7080	99.4%, improved from 99.3, 10 tries; schema walker, 7080 of 7080 bytes, no filler; left: x87 operand order in three places (they follow the symbol numbers) and the reload order at the end of case 26
