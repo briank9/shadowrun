@@ -1,11 +1,13 @@
-// STATUS: PARTIAL 99.8%, exact length, frame and stack slots, no filler; 3 of 959 rows differ (g.py): one swapped base/index pair in the motor loop (row 84) and one x87 operand order (row 709, third linear impulse)
+// STATUS: MATCH
 // NAME: hkPoweredChain_solve
 // DOES: [Physics] One solver step for a chain of joints with motors (powered chain): solves forward, limits the motors and applies the impulses.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // SOURCE: the order of the statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
+// NOTE: the motor state is asked for twice (== 2, then != 0), and four pointers of the solver record sit in Havok's pad template; both forms are needed for the last row.
 // The helpers are the ones of matched relatives: the 6 x 6 matrix product is the text of 00c21ce0, applyImpulse the one of 00bf2950 with the old sum read first.
 #include <math.h>
+template<class T> struct hkPadSpu { T m_storage; __forceinline hkPadSpu() {} __forceinline hkPadSpu(T v) : m_storage(v) {} __forceinline void operator=(T v) { m_storage = v; } __forceinline operator T() const { return m_storage; }  };
 typedef float hkReal;
 struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(hkReal r) : m_real(r) {} __forceinline operator hkReal() const { return m_real; } };
 typedef hkSimdReal hkSimdRealParameter;
@@ -20,7 +22,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setAll(const hkReal& a) { x = a; y = a; z = a; w = a; }
-    __forceinline hkSimdReal getW() const { return w; }
+    __forceinline hkSimdReal getW() const { return (*this)(3); }
     __forceinline void setZero4() { x = y = z = w = 0; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
@@ -114,13 +116,14 @@ struct ChainHeader {
 struct ChainSolver {
     const SolverInfo* m_info;
     int m_numConstraints;
-    hkReal m_f18, m_f1c;
+    hkReal m_f18;
+    hkReal m_f1c;
     hk1Lin2AngJacobian* m_linJacobians;
     hk2AngJacobian* m_angJacobians;
-    const int* m_accumulatorOffsets;
-    char* m_accumulators;
-    Row* m_matrices;
-    MotorInfo* m_motors;
+    hkPadSpu<const int*> m_accumulatorOffsets;
+    hkPadSpu<char*> m_accumulators;
+    hkPadSpu<Row*> m_matrices;
+    hkPadSpu<MotorInfo*> m_motors;
     hkVector8* m_velocities;
     hkVector8* m_rhs;
 };
@@ -135,27 +138,25 @@ void calcMotorRhs(int constraint, int axis, const ChainSolver* s, hkVector8* rhs
 __forceinline void applyImpulse(const hkReal imp, const hk1Lin2AngJacobian& jac, hkVelocityAccumulator& mA, hkVelocityAccumulator& mB, hkReal& temp)
 {
     const hkReal applied = temp;
+
     hkVector4 ta; ta.setMul4(imp, mA.m_invMasses);
     hkVector4 tb; tb.setMul4(imp, mB.m_invMasses);
-    hkVector4 la; la.setAll(ta.getW()); la.mul4(jac.m_linear0);
-    hkVector4 lb; lb.setAll(tb.getW()); lb.mul4(jac.m_linear0);
-    hkVector4& ua = mA.m_linearVel; ua.add3(la);
-    hkVector4& ub = mB.m_linearVel; ub.sub3(lb);
+    hkVector4 la; la.setAll(ta.getW()); la.mul4(jac.m_linear0); hkVector4 lb; lb.setAll(tb.getW()); lb.mul4(jac.m_linear0);
+    hkVector4& ua = mA.m_linearVel; ua.add3(la); mB.m_linearVel.sub3(lb);
     ta.mul4(jac.m_angular[0]);
     tb.mul4(jac.m_angular[1]);
-    mA.m_angularVel.add3(ta);
-    mB.m_angularVel.add3(tb);
+    mA.m_angularVel.add3(ta); mB.m_angularVel.add3(tb);
     temp = applied + imp;
 }
 __forceinline void applyAngImpulse(const hkReal imp, const hk2AngJacobian& jac, hkVelocityAccumulator& mA, hkVelocityAccumulator& mB, hkReal& temp)
 {
     const hkReal applied = temp;
+
     hkVector4 ta; ta.setMul4(imp, mA.m_invMasses);
     hkVector4 tb; tb.setMul4(imp, mB.m_invMasses);
     ta.mul4(jac.m_angular[0]);
     tb.mul4(jac.m_angular[1]);
-    mA.m_angularVel.add3(ta);
-    mB.m_angularVel.add3(tb);
+    mA.m_angularVel.add3(ta); mB.m_angularVel.add3(tb);
     temp = applied + imp;
 }
 
@@ -192,11 +193,11 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
     calcRhs(&s, s.m_rhs);
     for (int i = 0; i < s.m_numConstraints; i++) {
         for (int j = 0; j < 3; j++) {
-            const unsigned char state = s.m_motors[i].getMotorSolverState(j);
-            if (state == 2) {
-                s.m_rhs[i].m_ang(j) = 0.0f;
+            if (s.m_motors[i].getMotorSolverState(j) == 2) {
+                hkVector4& rv = s.m_rhs[i].m_ang;
+                rv(j) = 0.0f;
             }
-            else if (state != 0) {
+            else if (s.m_motors[i].getMotorSolverState(j) != 0) {
                 setMotorLimitRhs(i, j, s.m_motors, s.m_rhs);
             }
         }
@@ -223,14 +224,12 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
         }
         else break;
     }
-    const hkVector8* v = s.m_velocities + 1;
-    hkVector8 impulse; impulse.m_lin.setZero4(); impulse.m_ang.setZero4();
+    const hkVector8* v = s.m_velocities + 1; hkVector8 impulse; impulse.m_lin.setZero4(); impulse.m_ang.setZero4();
     for (int i = s.m_numConstraints - 1; i >= 0; i--) {
-        int row3 = i * 3;
-        int row6 = i * 6;
+        int row3 = i * 3; int row6 = i * 6;
         hkVector8 tmp;
         hkMatrix6_mulVector(tmp, s.m_matrices[i].m_m[2], impulse);
-        impulse.setSub8(v[i], tmp);
+        const hkVector8& vi = v[i]; impulse.setSub8(vi, tmp);
         hkVelocityAccumulator* __restrict mA = (hkVelocityAccumulator*)(accumulators + s.m_accumulatorOffsets[i]);
         hkVelocityAccumulator* __restrict mB = (hkVelocityAccumulator*)(accumulators + s.m_accumulatorOffsets[i + 1]);
         applyImpulse(impulse.m_lin.getSimdAt(0), s.m_linJacobians[row3 + 0], *mA, *mB, results[row6 + 0]);
