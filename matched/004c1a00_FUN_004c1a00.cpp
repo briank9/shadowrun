@@ -1,80 +1,68 @@
-// STATUS: 99.5% 30 rows left (34 before; 8 of them are only the static identity address): b0.Assign(Quat(c0)) fixed the swapped first two terms of r.y/r.z in d0 = b0 * a0. Left: prefetch/identity order in the prologue, mulsd roles in two Normalize blocks, two register pairs in the second group
+// STATUS: 99.7% 16 rows left (8 of them are only the static identity address): identity load order in the prologue (3), one sum in d0 (4), one prefetch address order (1)
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 #include <math.h>
-#include <intrin.h>
 extern const float g_zero, g_one, g_eps;
 
-inline float AbsF(float f) {
+inline float AbsF(const float& f) {
     unsigned bits = *(unsigned*)&f & 0x7fffffff;
     return *(float*)&bits;
 }
-
-inline bool Near(float a, float b, float e) { return AbsF(a - b) <= e; }
-inline float MaxWeight(float a, float b) {
-    float delta = a - b;
-    return delta >= g_zero ? a : b;
-}
+inline float Select(float test, float a, float b) { return test >= g_zero ? a : b; }
+inline float MaxWeight(float a, float b) { return Select(a - b, a, b); }
 
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 
     Vec4() {}
-    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(float t) { x = y = z = w = t; }
-    Vec4(const Vec4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    Vec4(const float& a, const float& b, const float& c, const float& d) : x(a), y(b), z(c), w(d) {}
+    Vec4(const Vec4& v) { *this = v; }
     Vec4& operator=(const Vec4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
+        float a = v.x, b = v.y, c = v.z, d = v.w;
+        x = a; y = b; z = c; w = d;
         return *this;
-    }
-    void Blend(const Vec4& v, float t) {
-        Vec4 old(*this);
-        Vec4 in(v);
-        // FILLER: J_ (from the older version) gives the [edx+ecx] order of the last channel; no natural form found yet
-        *J_(this) = Vec4(in.x * t + old.x,
-                     in.y * t + old.y,
-                     in.z * t + old.z,
-                     in.w * t + old.w);
     }
 };
 
+inline float MulAddF(const float& a, const float& b, const float& t) { float r = a * t + b; return r; }
+__forceinline Vec4 MulAdd(const Vec4& a, const Vec4& b, float t) {
+    return Vec4(MulAddF(a.x, b.x, t), MulAddF(a.y, b.y, t), MulAddF(a.z, b.z, t), MulAddF(a.w, b.w, t));
+}
+
+__forceinline Vec4 Splat(float t) { Vec4 r; r.x = r.y = r.z = r.w = t; return r; }
+
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
+
     Quat() {}
-    Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Quat(const Quat& q) { *this = q; }
-    Quat& operator=(const Quat& q) {
-        x = q.x; y = q.y; z = q.z; w = q.w;
-        return *this;
-    }
+    Quat(const float& a, const float& b, const float& c, const float& d) : x(a), y(b), z(c), w(d) {}
+    Quat(const Quat& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    Quat& operator=(const Quat& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
     static const Quat& Identity() {
         static Quat identity(0.0f, 0.0f, 0.0f, 1.0f);
         return identity;
     }
     const float& operator[](int i) const { return (&x)[i]; }
-    void Assign(const Quat& q) { *this = q; }
     float Length() const { return sqrtf(x*x + y*y + z*z + w*w); }
-    Quat& operator*=(float f) { x *= f; y *= f; z *= f; w *= f; return *this; }
-    __forceinline Quat operator*(const Quat& q) const {
-        Quat p = q;
-        Quat r;
-        r.x = (*this)[3] * p.x + (*this)[0] * p.w + (*this)[1] * p.z - (*this)[2] * p.y;
-        r.y = (*this)[3] * p.y + (*this)[1] * p.w + (*this)[2] * p.x - (*this)[0] * p.z;
-        r.z = (*this)[3] * p.z + (*this)[2] * p.w + (*this)[0] * p.y - (*this)[1] * p.x;
-        r.w = (*this)[3] * p.w - (*this)[0] * p.x - (*this)[1] * p.y - (*this)[2] * p.z;
-        return r;
+    __forceinline Quat& operator*=(const Quat& p) {
+        *this = Quat((*this)[3] * p.x + (*this)[0] * p.w + (*this)[1] * p.z - (*this)[2] * p.y,
+                     (*this)[3] * p.y + (*this)[1] * p.w + (*this)[2] * p.x - (*this)[0] * p.z,
+                     (*this)[3] * p.z + (*this)[2] * p.w + (*this)[0] * p.y - (*this)[1] * p.x,
+                     (*this)[3] * p.w - (*this)[0] * p.x - (*this)[1] * p.y - (*this)[2] * p.z);
+        return *this;
     }
+    __forceinline Quat Multiply(const Quat& p) const { Quat r(*this); r *= p; return r; }
+    __forceinline Quat operator*(const Quat& p) const { return Multiply(p); }
+    void Scale(const float& f) { x *= f; y *= f; z *= f; w *= f; }
     __forceinline void Normalize() {
         float length = Length();
         float zero = g_zero;
         float one = g_one;
-        if (Near(length, zero, g_eps)) {
+        if (AbsF(length - zero) <= g_eps) {
             w = one; x = zero; z = zero; y = zero;
         } else {
-            float inv = one / length;
-            *this *= inv;
+            Scale(one / length);
         }
     }
     __forceinline Quat& Normal() { Normalize(); return *this; }
@@ -96,33 +84,27 @@ struct Pose {
     int pad[3], nRot, nPos, nScale, nFloat, pad1, nEvents;
     char *base;
     unsigned pad2, rot, pos, scale, floats, events;
+    void Append(Event* list, const Event& event) { list[nEvents] = event; ++nEvents; }
 };
 
-inline void Prefetch(const void *p) {
-    _mm_prefetch((const char*)p, _MM_HINT_T0);
-}
-
-template<typename T>
-__forceinline T* PrefetchChannel(T* channel) {
-    Prefetch(channel);
-    return channel;
-}
-
+template<class T> inline void Prefetch(const T* p) { _mm_prefetch((const char*)p, _MM_HINT_T0); }
 
 // FUNCTION: 004c1a00
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
-    Vec4 weight(t);
+    Vec4 weight(Splat(t));
     const Quat& idRef = Quat::Identity();
     const char* rbase = src->base;
-    const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));
+    const Quat* r = (const Quat*)(rbase + src->rot);
+    Prefetch(r);
     const Vec4* p = (const Vec4*)(rbase + src->pos);
     const Vec4* s = (const Vec4*)(rbase + src->scale);
     const float* f = (const float*)(rbase + src->floats);
     const Event* e = (const Event*)(rbase + src->events);
-
     char* wbase = dst->base;
-    Quat* dr = PrefetchChannel((Quat*)(wbase + dst->rot));
-    { Vec4* dp = (Vec4*)(wbase + dst->pos);
+    Quat* dr = (Quat*)(wbase + dst->rot);
+    Prefetch(dr);
+    {
+    Vec4* dp = (Vec4*)(wbase + dst->pos);
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
     Quat identity = idRef;
@@ -137,7 +119,7 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Quat b0(r[i]), b1(r[i+1]), b2(r[i+2]), b3(r[i+3]);
         Quat c0, c1, c2, c3;
         Mat4_LoadFourVec4(identity, b0, c0, identity, b1, c1, identity, b2, c2, identity, b3, c3, weight.x);
-        b0.Assign(Quat(c0)); b1.Assign(c1); b2.Assign(c2); b3.Assign(c3); // the extra copy for b0 alone orders w*p.y before y*p.w (and w*p.z before z*p.w) in d0
+        b0 = c0; b1 = c1; b2 = c2; b3 = c3;
         Quat d0 = b0 * a0;
         Quat d1 = b1 * a1;
         Quat d2 = b2 * a2;
@@ -146,12 +128,11 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         dr[i+1] = d1.Normal();
         dr[i+2] = d2.Normal();
         dr[i+3] = d3.Normal();
-
         Quat a4(dr[i+4]), a5(dr[i+5]), a6(dr[i+6]), a7(dr[i+7]);
         Quat b4(r[i+4]), b5(r[i+5]), b6(r[i+6]), b7(r[i+7]);
         Quat c4, c5, c6, c7;
         Mat4_LoadFourVec4(identity, b4, c4, identity, b5, c5, identity, b6, c6, identity, b7, c7, weight.x);
-        b4.Assign(c4); b5.Assign(c5); b6.Assign(c6); b7.Assign(c7);
+        b4 = c4; b5 = c5; b6 = c6; b7 = c7;
         Quat d4 = b4 * a4;
         Quat d5 = b5 * a5;
         Quat d6 = b6 * a6;
@@ -166,21 +147,22 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Prefetch(dp + i + 8);
         Prefetch(p + i + 8);
         for (int j = 8; j > 0; j -= 4) {
-            dp[i+8-j].Blend(p[i+8-j], t);
-            dp[i+8-j+1].Blend(p[i+8-j+1], t);
-            dp[i+8-j+2].Blend(p[i+8-j+2], t);
-            dp[i+8-j+3].Blend(p[i+8-j+3], t);
+            Vec4 x0(dp[i + 8 - j]); Vec4 y0(p[i + 8 - j]); dp[i + 8 - j] = MulAdd(y0, x0, t);
+            Vec4 x1(dp[i + 8 - j + 1]); Vec4 y1(p[i + 8 - j + 1]); dp[i + 8 - j + 1] = MulAdd(y1, x1, t);
+            Vec4 x2(dp[i + 8 - j + 2]); Vec4 y2(p[i + 8 - j + 2]); dp[i + 8 - j + 2] = MulAdd(y2, x2, t);
+            Vec4 x3(dp[i + 8 - j + 3]); Vec4 y3(p[i + 8 - j + 3]); dp[i + 8 - j + 3] = MulAdd(y3, x3, t);
         }
     }
 
     for (int i = 0; i < src->nScale; i += 8) {
         Prefetch(ds + i + 8);
         Prefetch(s + i + 8);
-        for (int j = 8; j > 0; j -= 4) {
-            ds[i+8-j].Blend(s[i+8-j], t);
-            ds[i+8-j+1].Blend(s[i+8-j+1], t);
-            ds[i+8-j+2].Blend(s[i+8-j+2], t);
-            ds[i+8-j+3].Blend(s[i+8-j+3], t);
+        for (int j = 0; j < 8; j += 4) {
+            const int k0 = i + j, k1 = i + j + 1, k2 = i + j + 2, k3 = i + j + 3;
+            Vec4 x0(ds[k0]); Vec4 y0(s[k0]); ds[k0] = MulAdd(y0, x0, t);
+            Vec4 x1(ds[k1]); Vec4 y1(s[k1]); ds[k1] = MulAdd(y1, x1, t);
+            Vec4 x2(ds[k2]); Vec4 y2(s[k2]); ds[k2] = MulAdd(y2, x2, t);
+            Vec4 x3(ds[k3]); Vec4 y3(s[k3]); ds[k3] = MulAdd(y3, x3, t);
         }
     }
 
@@ -188,10 +170,11 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Prefetch(df + i + 32);
         Prefetch(f + i + 32);
         for (int j = 32; j > 0; j -= 4) {
-            df[i+32-j] = MaxWeight(df[i+32-j], f[i+32-j] * t);
-            df[i+32-j+1] = MaxWeight(df[i+32-j+1], f[i+32-j+1] * t);
-            df[i+32-j+2] = MaxWeight(df[i+32-j+2], f[i+32-j+2] * t);
-            df[i+32-j+3] = MaxWeight(df[i+32-j+3], f[i+32-j+3] * t);
+            const int k0 = i+32-j, k1 = i+32-j+1, k2 = i+32-j+2, k3 = i+32-j+3;
+            df[k0] = MaxWeight(df[k0], f[k0] * t);
+            df[k1] = MaxWeight(df[k1], f[k1] * t);
+            df[k2] = MaxWeight(df[k2], f[k2] * t);
+            df[k3] = MaxWeight(df[k3], f[k3] * t);
         }
     }
 
@@ -200,14 +183,11 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     for (; i < src->nEvents - 2; i += 2) {
         Prefetch(de + i + 2);
         Prefetch(e + i + 2);
-        de[dst->nEvents] = e[i];
-        ++dst->nEvents;
-        de[dst->nEvents] = e[i+1];
-        ++dst->nEvents;
+        dst->Append(de, e[i]);
+        dst->Append(de, e[i+1]);
     }
     for (; i < src->nEvents; ++i) {
-        de[dst->nEvents] = e[i];
-        ++dst->nEvents;
+        dst->Append(de, e[i]);
     }
  }
 }
