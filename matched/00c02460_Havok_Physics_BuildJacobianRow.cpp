@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 71.8%, exact length, no filler; 5 wrong rows left: the operand order of one product in the 3D friction row and one alignment filler after it
+// STATUS: MATCH with the Havok breakpoint as inline assembly
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one Havok solver step (given step and micro step) over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
@@ -223,7 +223,7 @@ __forceinline void getDv01(const hkp1Lin2AngJacobian* JAC, const hkpVelocityAccu
 __forceinline void getDv012(const hkp3dJacobian* JAC, const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hkpSolverInfo& info, hkVector4& out)    // 00bf2700
 {
     out(0) = getLinDv0(JAC->m_jac0, mA, mB, info);
-    out(1) = getLinDv0(JAC->m_jac1, mA, mB, info);
+    out.y = getLinDv0(JAC->m_jac1, mA, mB, info);    // by name: out(1) takes one symbol number more, and dv(1) in the 3D friction row then swaps the operands of its product
     out(2) = getAngDv0(JAC->m_jac2, mA, mB, info);
 }
 
