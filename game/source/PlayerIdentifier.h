@@ -21,6 +21,7 @@ public:
     PlayerIdentifier& CopyNumber(const PlayerIdentifier* other);       // 0x00412680
     // The same as IsUnset, for the places where the exe calls it.
     bool IsUnsetByCall() const;                                        // 0x00409420
+    int IsOther(const PlayerIdentifier& other) const;                  // 0x007515e0
     void SetNumber(const Netlib::Nonce* value)
     {
         m_value = value->m_value;

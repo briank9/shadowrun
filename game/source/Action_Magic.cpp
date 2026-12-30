@@ -9,6 +9,8 @@
 #include "SrPlayer.h"
 #include "SrClassGroup.h"
 
+static __forceinline void CopyPosition(Vec3& out, const Matrix4x3& transform) { out = transform.position; }
+
 namespace sr
 {
 Adept::ReceiverClassData* Action_Magic::s_class;
@@ -102,9 +104,7 @@ void Action_Magic::FinishStep()
                         Vec3 target = gaia::GetNowhere();
                         if (!m_target.IsBlank())
                         {
-                            Matrix4x3 transform;
-                            const Matrix4x3& place = m_target.GetTransform(transform, GetOwner().Get());
-                            target = place.position;
+                            CopyPosition(target, m_target.GetTransform(GetOwner().Get()));
                         }
                         biped->UseMagic(m_magic, target);
                         break;

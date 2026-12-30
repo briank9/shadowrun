@@ -16,6 +16,7 @@
 #include "SrBiped.h"
 #include "SrClassGroup.h"
 #include "SrHud.h"
+#include "SrObjectManager.h"
 #include "SrPlayerCalls.h"
 #include "SrWeapon.h"
 #include "VisionModel.h"
@@ -30,13 +31,6 @@ class VisionScreen : public HUDElement
 public:
     void Start();                                                      // 0x009098f0
     void End();                                                        // 0x00909910
-};
-
-class LocalPlayers : public Adept::EntityManager
-{
-public:
-    // The character of a player at this machine, 0 when he has none.
-    Biped* GetBiped(const int& number);                                // 0x0071e760
 };
 
 static const unsigned short s_versions[] = { 0 };   // 0x00f57ce4

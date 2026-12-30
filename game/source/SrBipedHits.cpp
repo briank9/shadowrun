@@ -17,6 +17,7 @@
 #include "SrPlayer.h"
 #include "SrSitAware.h"
 #include "SrWorldChanges.h"
+#include "TextByCall.h"
 
 namespace sr
 {
@@ -38,12 +39,6 @@ __forceinline void SetSeen(Vec3& result, const Matrix4x3& place, const Vec3& v)
     result.z = numbers[6] * v.x + numbers[7] * v.y + numbers[8] * v.z;
 }
 __forceinline void SetSeenFrom(Vec3& result, const Matrix4x3& place, Vec3 v) { SetSeen(result, place, v); }
-// A SharedWString whose two functions are called. The exe calls them in TakeHit; cl puts the destructor in place when it sees it.
-struct TextByCall : public SharedWString
-{
-    TextByCall(const wchar_t* text);                                   // 0x00467320
-    ~TextByCall();                                                     // 0x0040114f
-};
 // Dialogue::Say with such a text.
 struct DialogueCalls
 {

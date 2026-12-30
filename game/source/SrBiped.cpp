@@ -245,6 +245,14 @@ void Biped::PlayEffect(const ResourceId& effect)
     }
 }
 
+// Whether his weapons are deleted when he dies, instead of falling; a guess from the callers.
+// FUNCTION: 007ab1a0 ?GetUnknown9C9@Biped@sr@@QBE_NPBVBipedModel@2@@Z
+bool Biped::GetUnknown9C9(const BipedModel* model) const { return model->m_unknown9C9; }
+
+// The next flag of the settings, asked at the same places.
+// FUNCTION: 007ab1b0 ?IsUnknown9CA@Biped@sr@@QAE_NPBVObjectModel@2@@Z
+bool Biped::IsUnknown9CA(const ObjectModel* model) { return ((const BipedModel*)model)->m_unknown9CA; }
+
 // Raises or lowers the hardening of the skin when he is hit. Raising it costs essence and shows an effect now and then.
 // FUNCTION: 007ab1d0 ?Vf70@Biped@sr@@UAEXPBVComponentModel@Adept@@PBUHitData@@@Z
 void Biped::Vf70(const Adept::ComponentModel* objectModel, const HitData* hit)
@@ -512,6 +520,10 @@ int Biped::GetUserIndex()
 }
 
 // Also chooses the first view.
+// He belongs to no player any more.
+// FUNCTION: 007adf40 ?ClearPlayer@Biped@sr@@QAEXPAVsrPlayer@2@@Z
+void Biped::ClearPlayer(srPlayer* player) { m_player = 0; }
+
 // FUNCTION: 007adf00 ?SetPlayer@Biped@sr@@QAEXPBVsrPlayer@2@@Z
 void Biped::SetPlayer(const srPlayer* player)
 {

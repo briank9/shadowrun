@@ -157,7 +157,7 @@ bool Projectile::PlaceProjectile(Adept::OrderForm* form, Node* object, void* con
         AnglesOfMatrix angles;
         angles.SetFromMatrix(transform);
         Vec3 position = shooter->GetThrowPosition();
-        shooter->Throw(projectile, (const Vec3&)angles, position);
+        shooter->Throw(projectile, angles, position);
     }
     return result;
 }

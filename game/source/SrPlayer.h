@@ -82,7 +82,7 @@ public:
     virtual void SetLook(const ResourceId& look);                      // 0x00784280
     virtual const ResourceId& GetLook();                               // 0x007842a0  the model of his characters
     virtual void Recover(Adept::PlayerIdentifier id, int number, const wchar_t* name, const ResourceId& look, TeamId team, bool isSpectator,
-                         Netlib::DyconetConnectionIdentifier* connection, const char* magic, const char* tech);   // 0x00781980
+                         Netlib::DyconetConnectionIdentifier* connection, const bool* magic, const bool* tech);   // 0x00781980
     virtual void Vf32();                                               // 0x007842b0
     virtual void SetAbandoned();                                       // 0x0077de10
     virtual void Vf34(int unknown);                                    // 0x007842c0
@@ -180,11 +180,15 @@ public:
     int  GetMoneyByReason(int kind);
     void AddMoney(int amount, int reason, int count);
     void GiveStartMoney(bool always);
+    void AddStartMoney(int amount);                                    // inline in SrPlayer.cpp
     void PayUpkeep(BuyMenu* menu);
     int  GetAbilityWorth(BuyMenu* menu);
     SharedWString GetReasonText(int reason);
     // The character. The other classes know it as an entity only.
     const int& GetKills() const { return m_kills; }
+    void AddKill() { ++m_kills; ++m_streak; }
+    const int& GetStreak() const { return m_streak; }
+    void AddDeath() { ++m_deaths; m_streak = 0; }
     const ObjectHandle<Biped>& GetBiped() const { return (const ObjectHandle<Biped>&)m_character; }
     const ObjectHandle<ControlsManager>& GetControls() const { return m_controls; }
     // INLINE: 00844f60 ?GetLinkedPlatoon@srPlayer@sr@@QAEAAV?$ObjectHandle@VsrPlatoon@sr@@@@XZ
@@ -204,6 +208,7 @@ public:
     void   ClearArtifactTimes();
     void   ClearDamage();
 
+    void   ResetSeenCharacters();                                      // 0x00786780  a new list of all other characters
     SeenCharacter* FindSeenCharacter(const Biped* character);
     void   MarkSeenByVision(const Biped* character, float distance, float limit);
     // Shows the other character as seen for a while, for example after a hit.
@@ -228,13 +233,26 @@ public:
     template <class T>
     struct Share
     {
-        Share(T amount, const Adept::PlayerIdentifier& player)
+        Share(T amount, const Adept::PlayerIdentifier* player)
         {
             m_amount = amount;
-            m_player = player;
+            m_player.SetNumber(player);
         }
 
         T                       m_amount;                              // +0x00
+        Adept::PlayerIdentifier m_player;                              // +0x08
+    };
+    // That of the damage takes the player as a copy.
+    template <>
+    struct Share<float>
+    {
+        Share(float amount, Adept::PlayerIdentifier player)
+        {
+            m_amount = amount;
+            m_player.SetNumber(player);
+        }
+
+        float                   m_amount;                              // +0x00
         Adept::PlayerIdentifier m_player;                              // +0x08
     };
     typedef std::list<Share<double>, HeapAllocator<Share<double> > > TimeList;
@@ -243,6 +261,43 @@ public:
 
     const wchar_t* GetName() const { return m_name.GetText(); }
     int GetRaceNumber() const { return m_race; }
+    // INLINE: 0077bf80 ?HasPurchases@srPlayer@sr@@QBE_NXZ
+    bool HasPurchases() const 
+    {
+        if (m_numPurchases > 0)
+            return true;
+        return false;
+    }
+    // Forgets the file at +0x1d8. What it is for is not known.
+    // INLINE: 0077c800 ?ClearUnknown1D8@srPlayer@sr@@QAEXXZ
+    void ClearUnknown1D8()
+    {
+        m_unknown1E0 = true;
+        m_unknown1D8 = g_noResource;
+    }
+    // His money does not change any more. What the two values do is not known.
+    // INLINE: 00751890 ?FixMoney@srPlayer@sr@@QAEX_N0@Z
+    void FixMoney(bool unknown23B, bool unknown23C)
+    {
+        m_unknown23A = true;
+        m_unknown23B = unknown23B;
+        m_unknown23C = unknown23C;
+    }
+    // His money changes again.
+    // INLINE: 007518e0 ?UnfixMoney@srPlayer@sr@@QAEXXZ
+    void UnfixMoney() { m_unknown23C = m_unknown23B = m_unknown23A = false; }
+    // What is counted here is not known.
+    // INLINE: 00751900 ?AddUnknown244@srPlayer@sr@@QAEXHH@Z
+    void AddUnknown244(int value, int unused) { m_unknown244 += value; }
+    // No lives, and the count at +0x244 starts anew.
+    // INLINE: 00751910 ?ClearLives@srPlayer@sr@@QAEXXZ
+    void ClearLives() { m_numLives = m_unknown244 = 0; }
+    // One life less.
+    // INLINE: 0077c830 ?TakeLife@srPlayer@sr@@QAEXXZ
+    void TakeLife() { --m_numLives; }
+    // What the flag says is not known.
+    // INLINE: 0077c840 ?ClearUnknown24C@srPlayer@sr@@QAEXXZ
+    void ClearUnknown24C() { m_unknown24C = false; }
     void SetUnknown130(const Adept::PlayerIdentifier* player);         // 0x007d22a0
     void SetUnknown180(const Adept::PlayerIdentifier* player);         // 0x007acb50
 
@@ -296,9 +351,9 @@ public:
     double                  m_artifactTestTime;                        // +0x2a8
     double                  m_aimTestTime;                             // +0x2b0
     double                  m_moveTime;                                // +0x2b8
-    int                     m_aimRay;                                  // +0x2c0  these three are numbers of HavokManager, -1 for none
+    int                     m_artifactRay;                             // +0x2c0  these three are numbers of HavokManager, -1 for none
     int                     m_seenRay;                                 // +0x2c4
-    int                     m_artifactRay;                             // +0x2c8
+    int                     m_aimRay;                                  // +0x2c8
     unsigned                m_seenRayTarget;                           // +0x2cc  the handle of the character that is tested
     SeenVector              m_seenCharacters;                          // +0x2d0
     ObjectHandle<ControlsManager> m_controls;                          // +0x2e0
@@ -417,7 +472,7 @@ public:
     virtual void Vf2C(Biped* character);
     virtual void OnCharacterLost();
     virtual void Recover(Adept::PlayerIdentifier id, int number, const wchar_t* name, const ResourceId& look, TeamId team, bool isSpectator,
-                         Netlib::DyconetConnectionIdentifier* connection, const char* magic, const char* tech);
+                         Netlib::DyconetConnectionIdentifier* connection, const bool* magic, const bool* tech);
     virtual void Vf32();
     virtual void SetAbandoned();
     virtual void Vf34(int unknown);
@@ -493,6 +548,8 @@ public:
     int GetGameMarker(int index) const { return m_gameMarkers[index]; }
     void SetMarkerNumber(int index, int number);
     const ObjectHandle<Biped>& GetUnknown550() const { return m_unknown550; }
+    // INLINE: 00751bd0 ?SetUnknown550@humanPlayer@sr@@QAEXPBVBiped@2@@Z
+    void SetUnknown550(const Biped* character) { m_unknown550 = character; }
     const ObjectHandle<HUDWindow>& GetWindow() const { return m_window; }
     // Panels that only the HUD of this player shows.
     ObjectList<HUDElement>& GetPanels() { return m_panels; }

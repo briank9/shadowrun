@@ -132,6 +132,19 @@ void Weapon::Vf1D() { Object::Vf1D(); }
 int Weapon::GetZoom() const { return m_zoom; }
 
 // Where the left hand holds the model that is shown now.
+// The parts of the models.
+// FUNCTION: 00887ad0 ?GetInsideMuzzle@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetInsideMuzzle() const { return m_insideMuzzle; }
+
+// FUNCTION: 00887ae0 ?GetInsideMarker378@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetInsideMarker378() const { return m_insideMarker378; }
+
+// FUNCTION: 00887af0 ?GetMuzzle@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetMuzzle() const { return m_carryMode == kInHandsOther ? m_otherMuzzle : m_muzzle; }
+
+// FUNCTION: 00887b10 ?GetMarker364@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
+const ObjectHandle<Adept::Site>& Weapon::GetMarker364() const { return m_carryMode == kInHandsOther ? m_otherMarker388 : m_marker364; }
+
 // FUNCTION: 00887b30 ?GetLeftGrip@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
 const ObjectHandle<Adept::Site>& Weapon::GetLeftGrip() const { return m_carryMode == kInHandsOther ? m_otherLeftGrip : m_leftGrip; }
 

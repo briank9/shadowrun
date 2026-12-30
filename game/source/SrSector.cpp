@@ -60,6 +60,15 @@ static const unsigned short s_versions[] = { 0, 6, 7, 8, 11, 12, 14 };   // 0x00
 
 NodeClassData* srSector::s_class;                                      // 0x01957964
 
+// cl writes it in place in this file; the constructor of srSectorMap calls it.
+// FUNCTION: 0079fa80 ?Reset@MapCollision@sr@@QAEXXZ
+void MapCollision::Reset()
+{
+    m_shape = 0;
+    m_loaded = 0;
+    m_id = g_noResource;
+    m_body = 0;
+}
 // FUNCTION: 0079f770 ?UnregisterClass@srSector@sr@@SAXXZ
 void srSector::UnregisterClass()
 {
@@ -804,7 +813,6 @@ void srSector::RegisterClass()
 // INLINE: 0079fa30 ?IsNear@srSector@sr@@QBE_NG@Z
 // INLINE: 0079fa60 ?GetPortal@SectorMap@Adept@@QBEABV?$ObjectHandle@VPortal@Adept@@@@H@Z
 // INLINE: 0079fa70 ?GetNumCommands@Snapshot@Elemental@@QBEHXZ
-// INLINE: 0079fa80 ?Reset@MapCollision@sr@@QAEXXZ
 // INLINE: 0079fc60 ??0?$Array@I@@QAE@XZ
 // INLINE: 0079fc70 ??1?$Array@I@@QAE@XZ
 // INLINE: 0079fc90 ??Z?$ObjectList@VSimpleMesh@sr@@@@QAEAAV0@PBVSimpleMesh@sr@@@Z

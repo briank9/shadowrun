@@ -7,6 +7,7 @@
 #include <float.h>
 #include "AdeptGameType.h"
 #include "AdeptMission.h"
+#include "AdeptSite.h"
 #include "ErrorList.h"
 #include "GameClient.h"
 #include "GameClock.h"
@@ -47,6 +48,13 @@ NodeClassData* srPlayer::s_class;
 
 enum { kNumMagic = 9, kFirstTech = 10, kLastTech = 19, kNumTech = 10, kGrenadeItem = 18 };
 
+// Not std::min, which takes references.
+static __forceinline int Smaller(int a, int b)
+{
+    if (a > b)
+        a = b;
+    return a;
+}
 static inline Vec3 Scaled(Vec3 v, float factor)
 {
     v.x *= factor;
@@ -62,6 +70,9 @@ static inline Vec3 Normalized(const Vec3& v)
 static inline Vec3 Sum(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 
 static const unsigned short s_versions[] = { 0 };                      // 0x00f4a14c
+
+// FUNCTION: 007567c0 ?GetMoney@srPlayer@sr@@QAEHXZ
+int srPlayer::GetMoney() { return m_money.Get(); }
 
 // Stores a hidden number, in the protected memory of LIVE or mixed with a key, and also keeps an open copy.
 // FUNCTION: 00756800 ?SetMoney@srPlayer@sr@@QAEXH@Z
@@ -1016,24 +1027,24 @@ void srPlayer::UpdateAim(Biped* character)
         return;
     if (m_moveTime + 3.0 > g_gameClock->GetExactTime())
         character->SetCanAim(false);
-    if (m_artifactRay != -1)
+    if (m_aimRay != -1)
     {
-        switch (gaia::g_havokManager->TakeResult(m_artifactRay, 0))
+        switch (gaia::g_havokManager->TakeResult(m_aimRay, 0))
         {
         case 0:
-            m_artifactRay = -1;
+            m_aimRay = -1;
             character->SetCanAim(true);
             m_aimTestTime = g_gameClock->GetExactTime();
             break;
         case 1:
         case 3:
-            m_artifactRay = -1;
+            m_aimRay = -1;
             character->SetCanAim(false);
             m_aimTestTime = g_gameClock->GetExactTime();
             break;
         }
     }
-    if (m_artifactRay == -1 && character->GetMotionVariant() == 3 && g_gameClock->GetExactTime() - m_aimTestTime > 0.5)
+    if (m_aimRay == -1 && character->GetMotionVariant() == 3 && g_gameClock->GetExactTime() - m_aimTestTime > 0.5)
     {
         Vec3 eye;
         character->GetEyePosition(eye);
@@ -1043,7 +1054,7 @@ void srPlayer::UpdateAim(Biped* character)
         hkVector4 from, to;
         Convert(from, eye);
         Convert(to, end);
-        m_artifactRay = gaia::g_havokManager->QueueRay(1, glue->GetFilterGroup(), from, to, character->GetHandleIndex());
+        m_aimRay = gaia::g_havokManager->QueueRay(1, glue->GetFilterGroup(), from, to, character->GetHandleIndex());
         m_aimTestTime = g_gameClock->GetExactTime();
     }
 }
@@ -1575,15 +1586,15 @@ srPlayer::~srPlayer()
         gaia::g_havokManager->CancelRay(m_seenRay);
         m_seenRay = -1;
     }
-    if (m_aimRay != -1)
-    {
-        gaia::g_havokManager->CancelRay(m_aimRay);
-        m_aimRay = -1;
-    }
     if (m_artifactRay != -1)
     {
         gaia::g_havokManager->CancelRay(m_artifactRay);
         m_artifactRay = -1;
+    }
+    if (m_aimRay != -1)
+    {
+        gaia::g_havokManager->CancelRay(m_aimRay);
+        m_aimRay = -1;
     }
 }
 
@@ -1683,10 +1694,10 @@ void srPlayer::AddArtifactTime(double time)
             if (id == last.m_player)
                 last.m_amount += time;
             else
-                m_artifactTimes.push_back(Share<double>(time, id));
+                m_artifactTimes.push_back(Share<double>(time, &id));
         }
         else
-            m_artifactTimes.push_back(Share<double>(time, id));
+            m_artifactTimes.push_back(Share<double>(time, &id));
     }
 }
 
@@ -1738,6 +1749,300 @@ void srPlayer::OnCharacterAdded(const Biped* character)
         m_seenCharacters.push_back(seen);
     }
 }
+
+// FUNCTION: 0077d060 ?HasMagic@srPlayer@sr@@QAE_NH@Z
+bool srPlayer::HasMagic(int magic) { return m_hasMagic[1][magic]; }
+
+// When a weapon that was ordered is there: it gets the rounds that were noted for it, and the character takes it.
+// FUNCTION: 00781c80 ?GiveOrderedWeapon@sr@@YA_NPAVOrderForm@Adept@@PAVNode@@PAX@Z
+static bool GiveOrderedWeapon(Adept::OrderForm* order, Node* object, void* context)
+{
+    if (((srPlayer*)context)->IsA(srPlayer::s_class) && ((Weapon*)object)->IsA(Weapon::s_class))
+    {
+        srPlayer* player = (srPlayer*)context;
+        Weapon* weapon = (Weapon*)object;
+        Ammo* ammo = weapon->GetAmmoReference().Find();
+        Biped* character = player->GetBiped().Get();
+        if (character)
+        {
+            for (unsigned char i = 0; i < 4; i++)
+            {
+                if (player->m_weapons[i][0] == weapon->GetModelId())
+                {
+                    int rounds = player->m_reserves[i][0] + player->m_clips[i][0];
+                    if (weapon->GetTotalRounds() < rounds)
+                    {
+                        int clip = Smaller(weapon->GetClipSize(), rounds);
+                        weapon->SetRoundsInClip(clip, ammo);
+                        weapon->SetReserve(rounds - clip, ammo);
+                    }
+                    break;
+                }
+            }
+            LogWeapon("fnUserWeaponCallback; add weapon", character, weapon, ((OrderFormWeapon*)order)->GetSlot());
+            character->AddWeapon(weapon, ((OrderFormWeapon*)order)->GetSlot());
+        }
+    }
+    return true;
+}
+
+// Orders the weapons of the saved equipment, the one for the hand first, and asks for the things to throw.
+// FUNCTION: 00781d90 ?RequestSavedEquipment@srPlayer@sr@@UAEXXZ
+void srPlayer::RequestSavedEquipment()
+{
+    if (m_slotInHand[0] != 7 && m_weapons[m_slotInHand[0]][0] != g_noResource)
+    {
+        OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(m_weapons[m_slotInHand[0]][0], (HandlePool)1, 0, 0, 0, this, GiveOrderedWeapon);
+        order->SetOwner(0, m_slotInHand[0]);
+        order->Submit();
+    }
+    for (unsigned char i = 0; i < 4; i++)
+    {
+        if (m_weapons[i][0] != g_noResource && i != m_slotInHand[0])
+        {
+            OrderFormWeapon* order = new ((HeapReference&)g_shadowrunHeap) OrderFormWeapon(m_weapons[i][0], (HandlePool)1, 0, 0, 0, this, GiveOrderedWeapon);
+            order->SetOwner(0, i);
+            order->Submit();
+        }
+    }
+    ObjectManager* manager = GetObjectManager();
+    int numGroups = m_items[0].GetSize();
+    for (int group = 0; group < numGroups; group++)
+    {
+        unsigned char count = m_items[0][group].GetSize();
+        for (unsigned char i = 0; i < count; i++)
+        {
+            const ResourceId& item = m_items[0][group][i];
+            if (m_items[0][group][i] != g_noResource)
+                manager->RequestWeapon(this, item, i, 0);
+        }
+    }
+}
+
+// Left out: SetQuickSlotTechOrMagic (0x00781f80) - 363/363 bytes, two registers are swapped (93 %).
+
+// Left out: MarkSeenByVision (0x007820f0) - 214/213 bytes, the original keeps its stack at a multiple of 8 (6 %).
+
+// Left out: GetSeenEnemies (0x00782410) - 758/760 bytes, other registers from the start on (14 %).
+
+// The damage goes to the same entry as long as the same player gets a share of it.
+// FUNCTION: 00785eb0 ?AddDamage@srPlayer@sr@@QAEXM@Z
+void srPlayer::AddDamage(float damage)
+{
+    if (damage != 0.0f)
+    {
+        Adept::PlayerIdentifier id;
+        Biped* character = GetBiped().Get();
+        if (character)
+        {
+            Biped* linked = character->GetOwnerBiped().Get();
+            if (linked)
+            {
+                srPlayer* player = linked->GetPlayer().Get();
+                if (player)
+                    id = player->GetId();
+            }
+        }
+        if (!m_damage.empty())
+        {
+            Share<float>& last = m_damage.back();
+            if (id == last.m_player)
+                last.m_amount += damage;
+            else
+                m_damage.push_back(Share<float>(damage, id));
+        }
+        else
+            m_damage.push_back(Share<float>(damage, id));
+    }
+}
+
+// Makes the list new, with all other characters that the world knows now.
+// FUNCTION: 00786780 ?ResetSeenCharacters@srPlayer@sr@@QAEXXZ
+void srPlayer::ResetSeenCharacters()
+{
+    SeenVector::iterator end = m_seenCharacters.end();
+    for (SeenVector::iterator i = m_seenCharacters.begin(); i != end; ++i)
+        delete *i;
+    m_seenCharacters.clear();
+    Biped* own = GetBiped().LookUp();
+    ObjectList<Object>::Iterator i(GetObjectManager()->GetTrackedObjects());
+    for (Object* object = (Object*)i.GetObject(); object; object = (Object*)i.GetObject())
+    {
+        i.Next();
+        if (object->IsA(Biped::s_class) && object != own)
+            m_seenCharacters.push_back(new ((HeapReference&)g_shadowrunHeap) SeenCharacter((Biped*)object));
+    }
+}
+
+// AddMoney for the money of the start. It mixes the parts of the number the other way round.
+__forceinline void srPlayer::AddStartMoney(int amount)
+{
+    if (!m_unknown23A && GetObjectManager()->m_decidesTeams)
+    {
+        int money = m_money.GetKeyFirst();
+        money += amount;
+        if (money < 0)
+            money = 0;
+        m_money.Set(money);
+        m_earnedMoney += amount;
+        m_unknown45C += amount;
+        if (m_earnedMoney < 0)
+            m_earnedMoney = 0;
+    }
+}
+
+// The money of the start with what his race gets.
+// FUNCTION: 00782730 ?GiveStartMoney@srPlayer@sr@@QAEX_N@Z
+void srPlayer::GiveStartMoney(bool always)
+{
+    if (!m_hasStartMoney || always)
+    {
+        m_hasStartMoney = true;
+        srGameType* gameType = (srGameType*)g_gameType;
+        AddStartMoney(gameType->GetStartMoney());
+        ResourceId look = g_noResource;
+        look = GetLook();
+        AddStartMoney(gameType->GetRaceMoney(look));
+    }
+}
+
+// Notes the weapons and the things to throw that he has now, for the next life or for this one.
+// FUNCTION: 00785710 ?SaveEquipment@srPlayer@sr@@UAEX_N@Z
+void srPlayer::SaveEquipment(bool isForNextLife)
+{
+    int index = 0;
+    if (!isForNextLife)
+        index = 1;
+    Biped* character = GetBiped().LookUp();
+    bool hasWeapon = false;
+    srGameType* gameType = (srGameType*)g_gameType;
+    if (IsDead() && !gameType->IsRoundRunning() && !isForNextLife)
+        return;
+    if (!IsAlive())
+    {
+        m_slotInHand[index] = 7;
+        for (int i = 0; i < 4; ++i)
+            m_weapons[i][index] = g_noResource;
+        m_items[index].Resize(0);
+    }
+    else
+    {
+        m_slotInHand[index] = character->GetSlotInHand();
+        for (unsigned char i = 0; i < 4; ++i)
+        {
+            if (character->GetWeaponSlot(i))
+            {
+                Weapon* weapon = character->GetWeaponSlot(i)->LookUp();
+                if (weapon && gameType->IsNotArtifact(weapon->GetModelId()))
+                {
+                    m_weapons[i][index] = weapon->GetModelId();
+                    m_clips[i][index] = weapon->GetRoundsInClip();
+                    m_reserves[i][index] = weapon->GetReserve();
+                    hasWeapon = true;
+                }
+                else
+                    m_weapons[i][index] = g_noResource;
+            }
+        }
+        int numGroups = character->GetNumThrowGroups();
+        m_items[index].Resize(numGroups);
+        for (int group = 0; group < numGroups; ++group)
+        {
+            if (group == 1)
+                continue;
+            unsigned char count = character->GetNumThrowables(group);
+            m_items[index][group].Resize(count);
+            for (unsigned char i = 0; i < count; ++i)
+            {
+                Adept::Entity* thing = character->GetThrowable(group, i);
+                m_items[index][group][i] = thing ? thing->GetModelId() : g_noResource;
+            }
+        }
+    }
+    if (!hasWeapon && !gameType->Vf35())
+        gameType->GiveStartWeapons(this, isForNextLife, 0);
+}
+// Every half second: can he see the artifact, or the one who carries it? When it lies in the view of the character, a ray tells whether
+// something stands between.
+// FUNCTION: 0077f150 ?UpdateArtifactVisible@srPlayer@sr@@QAEXPAVBiped@2@@Z
+void srPlayer::UpdateArtifactVisible(Biped* character)
+{
+    if (g_gameClock->GetExactTime() - m_artifactTestTime > 0.5 && m_artifactRay == -1)
+    {
+        srGameType* gameType = (srGameType*)g_gameType;
+        if (gameType->IsCarriedBy(m_id))
+        {
+            m_artifactTestTime = g_gameClock->GetExactTime();
+            m_seesArtifact = true;
+            return;
+        }
+        if (!gameType->GetNumCarriedThings())
+            return;
+        Weapon* artifact = gameType->GetCarriedThing(0).Get();
+        if (!artifact)
+            return;
+        Elemental::Element* element = artifact->GetElementHandle().Get();
+        if (artifact->IsCarried())
+        {
+            m_seesArtifact = false;
+            SeenCharacter* seen = FindSeenCharacter(artifact->GetHolder().Get());
+            if (!seen || !seen->IsSeen())
+                return;
+            m_seesArtifact = true;
+            return;
+        }
+        if (!element)
+            return;
+        if (!character->CanSee(artifact))
+            return;
+        Matrix4x3 throwTransform;
+        character->GetThrowTransform(throwTransform);
+        Matrix4x3 eye(throwTransform);
+        Adept::Site* muzzle = artifact->GetMuzzle().Get();
+        Vec3 end;
+        if (muzzle)
+            end = muzzle->GetWorldPlace().position;
+        else
+            end = artifact->Vf49(element).position;
+        ViewDirection view(eye, end);
+        m_seesArtifact = false;
+        if (!view.IsWithin(2, 2))
+            return;
+        Vec3 start;
+        character->GetEyePosition(start);
+        view.GetDistance();
+        Vec3 aim;
+        character->GetAimDirectionByCall(aim);
+        Havok::Glue* glue = character->GetGlueHandle().Get();
+        hkVector4 from, to;
+        Convert(from, start);
+        Convert(to, end);
+        m_artifactRay = gaia::g_havokManager->QueueRay(1, glue->GetFilterGroup(), from, to, 0);
+        return;
+    }
+    if (m_artifactRay == -1)
+        return;
+    switch (gaia::g_havokManager->TakeResult(m_artifactRay, 0))
+    {
+    case 3:
+        m_artifactRay = -1;
+        break;
+    case 1:
+        m_seesArtifact = true;
+        m_artifactRay = -1;
+        break;
+    case 0:
+        m_seesArtifact = false;
+        m_artifactRay = -1;
+        break;
+    }
+    m_artifactTestTime = g_gameClock->GetExactTime();
+}
+
+// Left out: UpdateAimedArea (0x00780150) - 99.8 %, two registers swapped in the normalisation
+// Left out: ResetForMatch (0x00784a30) - 68 %, all instructions are there; the exe does not mix those before and after m_countdown = 999
+
+// Left out: 0srPlayer (0x00784f30) - 79 %, the same place as in ResetForMatch
 }
 
 // INLINE: 0077c8e0 ??1?$ObfuscatedTypeOf@H@Generic@@UAE@XZ
@@ -1764,3 +2069,48 @@ void srPlayer::OnCharacterAdded(const Biped* character)
 // INLINE: 00784480 ?_Ufill@?$vector@PAUSeenCharacter@sr@@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@IAEPAPAUSeenCharacter@sr@@PAPAU34@IABQAU34@@Z
 // INLINE: 00786250 ?insert@?$vector@PAUSeenCharacter@sr@@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@QAE?AV?$_Vector_iterator@PAUSeenCharacter@sr@@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@2@V32@ABQAUSeenCharacter@sr@@@Z
 // INLINE: 00786680 ?push_back@?$vector@PAUSeenCharacter@sr@@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@QAEXABQAUSeenCharacter@sr@@@Z
+// INLINE: 0077c220 ??E?$_Vector_const_iterator@PAUSeenCharacter@sr@@V?$HeapAllocator@PAUSeenCharacter@sr@@@@@std@@QAEAAV01@XZ
+// INLINE: 0077c240 ?_Prevnode@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@PAU342@@Z
+// INLINE: 0077c280 ?destroy@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEXPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@Z
+// INLINE: 0077c2a0 ?_Prevnode@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@2@PAU342@@Z
+// INLINE: 0077c2e0 ?destroy@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@@@QAEXPAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@@Z
+// INLINE: 0077c3a0 ?construct@?$HeapAllocator@PAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEXPAPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@ABQAU234@@Z
+// INLINE: 0077c440 ??F?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 0077c460 ??F?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 0077c4f0 ?_Nextnode@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@2@PAU342@@Z
+// INLINE: 0077c500 ?_Nextnode@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@2@PAU342@@Z
+// INLINE: 0077c510 ?GetBits@?$Obfuscated@H@@CAIH@Z
+// INLINE: 0077c560 ?GetValue@?$Obfuscated@H@@CAHI@Z
+// INLINE: 0077c6d0 ??0Obfuscated@Generic@@QAE@XZ
+// INLINE: 0077c6f0 ??1Obfuscated@Generic@@UAE@XZ
+// INLINE: 0077c700 ??_GObfuscated@Generic@@UAEPAXI@Z
+// INLINE: 0077c760 ?GetMotionVariant@Biped@sr@@QBEHXZ
+// INLINE: 0077c770 ?SetCanAim@Biped@sr@@QAEX_N@Z
+// INLINE: 0077c790 ?IsUnknown989@Biped@sr@@QBE_NXZ
+// INLINE: 0077c7a0 ?GetAreaIndex@Biped@sr@@QBEHXZ
+// INLINE: 0077c7d0 ?SetNextViewMode@Biped@sr@@QAEXH@Z
+// INLINE: 0077c8d0 ?GetCamera@srPlayer@sr@@QBEABV?$ObjectHandle@VCameraManager@sr@@@@XZ
+// INLINE: 0077ca30 ??1?$Obfuscated@H@@QAE@XZ
+// INLINE: 0077d1d0 ?deallocate@?$HeapAllocator@U_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEXPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@I@Z
+// INLINE: 0077d1f0 ?max_size@?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@QBEIXZ
+// INLINE: 0077d260 ?max_size@?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@QBEIXZ
+// INLINE: 0077d550 ??0ViewDirection@sr@@QAE@ABUMatrix4x3@@ABUVec3@@@Z
+// INLINE: 0077d5d0 ??0?$Share@M@srPlayer@sr@@QAE@MVPlayerIdentifier@Adept@@@Z
+// INLINE: 00781460 ?_Tidy@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@IAEXXZ
+// INLINE: 00781480 ?_Tidy@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@IAEXXZ
+// INLINE: 007817d0 ?SetSize@?$Array@V?$Array@UResourceId@@@@@@QAEXH@Z
+// INLINE: 00782920 ?back@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAEAAU?$Share@N@srPlayer@sr@@XZ
+// INLINE: 00782930 ?back@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAEAAU?$Share@M@srPlayer@sr@@XZ
+// INLINE: 00783c80 ??1?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 00783cc0 ??1?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAE@XZ
+// INLINE: 00783db0 ??$_Fill_n@PAPAUSeenCharacter@sr@@IPAU12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAUSeenCharacter@sr@@IABQAU12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00783e20 ?Assign@?$Array@V?$Array@UResourceId@@@@@@QAEXPBV?$Array@UResourceId@@@@H@Z
+// INLINE: 00784400 ?push_back@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QAEXABU?$Share@N@srPlayer@sr@@@Z
+// INLINE: 00784440 ?push_back@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QAEXABU?$Share@M@srPlayer@sr@@@Z
+// INLINE: 00784670 ?Resize@?$Array@V?$Array@UResourceId@@@@@@QAEXH@Z
+// INLINE: 00784860 ?CopyFrom@?$Array@V?$Array@UResourceId@@@@@@QAEXPBV1@@Z
+// INLINE: 00786070 ??4?$Array@V?$Array@UResourceId@@@@@@QAEAAV0@ABV0@@Z
+// INLINE: 00786a80 ?destroy@?$HeapAllocator@PAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@@QAEXPAPAU_Node@?$_List_nod@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@@Z
+// INLINE: 0077d570 ??0?$Share@N@srPlayer@sr@@QAE@NPBVPlayerIdentifier@Adept@@@Z
+// INLINE: 00753da0 ?Set@?$Obfuscated@H@@QAEXH@Z
+// INSTANTIATE: void (Obfuscated<int>::*g_useSetObfuscated)(int) = &Obfuscated<int>::Set;

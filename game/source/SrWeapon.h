@@ -135,16 +135,13 @@ public:
     void PutAway();                                                    // 0x0088e060
 
     // The parts of the models. The markers and joints of the model that is shown now come from the first four.
-    // INLINE: 00887af0 ?GetMuzzle@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetMuzzle() const { return m_carryMode == kInHandsOther ? m_otherMuzzle : m_muzzle; }
-    // INLINE: 00887b10 ?GetMarker364@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetMarker364() const { return m_carryMode == kInHandsOther ? m_otherMarker388 : m_marker364; }
+    const ObjectHandle<Adept::Site>& GetMuzzle() const;                // 0x00887af0
+    const ObjectHandle<Adept::Site>& GetMarker364() const;             // 0x00887b10
+    void Vf887970();                                                   // 0x00887970  empty
     const ObjectHandle<Adept::Site>& GetLeftGrip() const;              // 0x00887b30
     const ObjectHandle<Adept::Site>& GetRightGrip() const;             // 0x00887b50
-    // INLINE: 00887ad0 ?GetInsideMuzzle@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetInsideMuzzle() const { return m_insideMuzzle; }
-    // INLINE: 00887ae0 ?GetInsideMarker378@Weapon@sr@@QBEABV?$ObjectHandle@VSite@Adept@@@@XZ
-    const ObjectHandle<Adept::Site>& GetInsideMarker378() const { return m_insideMarker378; }
+    const ObjectHandle<Adept::Site>& GetInsideMuzzle() const;          // 0x00887ad0
+    const ObjectHandle<Adept::Site>& GetInsideMarker378() const;       // 0x00887ae0
     const Vec4& GetModelColor();                                       // 0x00888ac0
     void CopyPosesToModels();                                          // 0x008887b0
     void MoveEffects(PixelStorm::Event* effect);                       // 0x00891e80
@@ -211,6 +208,7 @@ public:
     void GetWorstSpread(FloatRange& x, FloatRange& y);                 // 0x0088d5b0
     void AddPelletOffset(Vec3& direction);                             // 0x00889a50
     void AddSpread(const FloatRange& x, const FloatRange& y, Vec3& direction); // 0x00889d20
+    void Unknown887970();                                              // 0x00887970  empty
     bool IsActive() const;                                             // 0x00887980
     void SetCrouching(bool isCrouching);                               // 0x008879f0
     void SetHeading(float angle, bool isTurning);                      // 0x00887a00  the names are guesses
@@ -256,6 +254,7 @@ public:
     void UseFromMessage(const WeaponUse* use);                         // 0x00897480
 
     const ObjectHandle<Biped>& GetHolder() const { return m_holder; }
+    ObjectHandle<Biped> GetLastHolder() const { return m_lastHolder; }
 
     const ResourceId& GetModelId() const { return m_modelId; }
     const AmmoReference& GetAmmoReference() const { return m_ammo; }

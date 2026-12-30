@@ -26,6 +26,7 @@ class srAI : public gaia::MoverAI
 {
     typedef std::vector<ResourceId, HeapAllocator<ResourceId> > ResourceIds;
 
+    friend class srPlayer;                                             // CallOut_54 sets m_order
     friend class srEncounter;                                          // reads m_seesArtifact and m_artifactOwner
     friend class srSquad;                                              // sets m_player in OnMemberCreated
     friend class State_Fire;                                           // GetDesire reads m_entity itself

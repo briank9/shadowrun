@@ -118,7 +118,7 @@ void sitAware::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     }
     if (key.IsFromVersion(2))
     {
-        IO::ReadValue(stream, m_unknown28);
+        IO::ReadValue(stream, m_streakLimit);
         IO::ReadValue(stream, m_commentDistance);
         IO::ReadValue(stream, m_unknown34);
         IO::ReadValue(stream, m_allyCommentDistance);
@@ -144,7 +144,7 @@ void sitAware::Save(IO::Stream* stream, ErrorList* errors)
     IO::WriteValue(stream, count);
     for (int i = 0; i < count; i++)
         IO::WriteValue(stream, m_callOutThresholds[i]);
-    IO::WriteValue(stream, m_unknown28);
+    IO::WriteValue(stream, m_streakLimit);
     IO::WriteValue(stream, m_commentDistance);
     IO::WriteValue(stream, m_unknown34);
     IO::WriteValue(stream, m_allyCommentDistance);
@@ -474,7 +474,7 @@ sitAware::sitAware(ClassData* classData) : Node(classData)
     m_commentDistance = 400.0f;
     m_unknown34 = 400.0f;
     m_isDialogueLoaded = false;
-    m_unknown28 = 3;
+    m_streakLimit = 3;
     m_allyCommentDistance = 900.0f;
     m_callOutThresholds.resize(kNumCallOutKinds, 3.0);
     m_lightHit.m_high = 25.0f;

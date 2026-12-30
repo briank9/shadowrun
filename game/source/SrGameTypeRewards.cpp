@@ -5,8 +5,11 @@
 #include "GameMemory.h"
 #include "SrGameType.h"
 #include "GameMath.h"
+#include "SrBiped.h"
+#include "SrBuyMenu.h"
 #include "SrPlayer.h"
 #include "Team.h"
+#include "SrWeapon.h"
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -77,5 +80,51 @@ void srGameType::PayDamageRewards()
             }
         }
     }
+}
+
+// Left out: PayCarryRewards (0x0075bd40) - 811/811 bytes, one register differs at the start of the inner loop (99.8 %).
+
+// What the abilities, the weapons and the things to throw of a player cost in the shop.
+// FUNCTION: 00755960 ?GetEquipmentValue@srGameType@sr@@UAEHPAVsrPlayer@2@@Z
+int srGameType::GetEquipmentValue(srPlayer* player)
+{
+    BuyMenu* shop = m_shop.Get();
+    if (!shop)
+        return 0;
+    int value = player->GetAbilityWorth(shop);
+    Biped* character = player->GetBiped().Get();
+    if (character)
+    {
+        for (unsigned char i = 0; i < 4; i++)
+        {
+            const ObjectHandle<Weapon>* slot = character->GetWeaponSlot(i);
+            if (slot)
+            {
+                Weapon* weapon = slot->LookUp();
+                if (weapon)
+                    value += shop->FindWeaponPrice(weapon->GetModelId());
+            }
+        }
+        for (int group = 0; group < 7; group++)
+        {
+            unsigned char count = character->GetNumThrowables(group);
+            for (unsigned char i = 0; i < count; i++)
+            {
+                Adept::Entity* thing = character->GetThrowable(group, i);
+                if (thing)
+                    value += shop->FindWeaponPrice(thing->GetModelId());
+            }
+        }
+    }
+    else
+    {
+        for (unsigned char i = 0; i < 4; i++)
+        {
+            ResourceId weapon = player->GetSavedWeapon(i, 1);
+            if (weapon != g_noResource)
+                value += shop->FindWeaponPrice(weapon);
+        }
+    }
+    return value;
 }
 }

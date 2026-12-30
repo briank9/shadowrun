@@ -86,7 +86,7 @@ public:
     virtual const ResourceId& Vf3B();
     virtual void RewardKill(Adept::Entity* character, bool isBody);    // 0x0075b350
     virtual Adept::Mission* GetMission();
-    virtual void PickSpawnPoint(const TeamId& team, int unused, Vec3& position, Angles& angles, int unused2);   // 0x007525e0
+    virtual void PickSpawnPoint(const TeamId& team, int size, Vec3& position, Angles& angles, bool isTest);   // 0x007525e0
     virtual void LoadMission(const SharedString& path);                // 0x0075a3e0
     virtual void LeaveMatch();                                         // 0x00751cf0
     virtual void Reset(bool isMaster);                                 // 0x00751c00
@@ -190,6 +190,9 @@ public:
 
     // Entries of the table of the races; 0 when there is none.
     int  GetStartMoney() const { return m_startMoney; }
+    int  GetMaxObjectsOfCharacter() const { return m_unknown14C; }     // the scripts ask for so many; the name is a guess
+    // Whether a new race has to wait for the next life: the round runs, or the match is over.
+    bool IsTooLateForRace();                                           // 0x00752cc0  the name is ours
     int  GetRound() const { return m_round; }
     // INLINE: 00951a60 ?GetUnevenSteps@srGameType@sr@@QBEHXZ
     int  GetUnevenSteps() const { return m_unevenSteps; }
@@ -363,6 +366,10 @@ public:
     bool                     m_unknown29B;                             // +0x29b  the world looks at it
     const TeamId& GetRoundWinner() const { return m_unknown2C8; }
     float GetUnknown1F8() const { return m_unknown1F8; }
+    // Whether an ordinary weapon stays in the world when it is dropped.
+    bool KeepsDroppedWeapons() const { return m_unknown1C1; }
+    // How many of the things to throw a dying character leaves behind.
+    int GetMaxDroppedThrowables() const { return m_unknown1C4; }
     bool GetUnknown20A() const { return m_unknown20A; }
     // The extra lives and who gets them.
     int  GetExtraLives() const { return m_unknown2C0; }

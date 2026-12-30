@@ -15,6 +15,7 @@
 namespace DirectX { class Effect; }
 namespace sr { struct LightList; }
 struct Bounds;
+struct Vec2;
 
 // Settings of the graphics.
 extern int g_shaderDetail;                                             // 0x0110128c  0 is the best one, see Rasterizer::CompileEffect
@@ -102,6 +103,9 @@ public:
     Parameter* AddVector4(Snapshot* snapshot, int number, const Vec4& value);   // 0x005525d0
     Parameter* AddVector3(Snapshot* snapshot, int number, const Vec3& value);   // 0x00552640
     Parameter* AddColor(Snapshot* snapshot, int number, const Vec4& value);   // 0x00552560
+    Parameter* AddVector2(Snapshot* snapshot, int number, const Vec2& value);   // 0x00552720
+    // Chooses how places become places on the screen. 0: as before. False when there is no room.
+    bool AddProjection(Snapshot* snapshot, int kind);                  // 0x005535c0
     Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
     Parameter* AddMatrix(Snapshot* snapshot, int number, const Matrix4x4& value);   // 0x005524f0
     Parameter* AddTexture(Snapshot* snapshot, int number, BaseTexture* texture);   // 0x00552b10

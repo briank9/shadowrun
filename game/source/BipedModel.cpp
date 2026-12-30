@@ -846,7 +846,7 @@ void BipedModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
     {
         IO::Read(stream, m_unknown990);
         if (!(m_unknown990 == g_noResource))
-            m_unknown998 = IO::GetCachable(m_unknown990, errors);
+            m_footIk = IO::GetCachable(m_unknown990, errors);
     }
     if (key.IsFromVersion(46))
     {

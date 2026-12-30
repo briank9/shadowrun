@@ -42,8 +42,8 @@ public:
     Adept::Receiver* FindByPath(const SharedWString& path);
     Adept::Receiver* FindByName(const SharedWString& name);
     // Where a new character of the team shall come to life.
-    void FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, const Array<ObjectHandle<Node> >& places, int unknown1,
-                        int unknown2);
+    void FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, const Array<ObjectHandle<Node> >& places, int size,
+                        bool isTest);
     Platoon* FindPlatoon(const SharedWString& name);
     // Puts the name of the encounter in front of the names of all that belongs to it.
     void UpdateChildNames();

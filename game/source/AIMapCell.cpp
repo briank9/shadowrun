@@ -2,7 +2,7 @@
 // AIMapCell.cpp - the name is ours, the exe does not give the original one away.
 // The cells of the AI map as places, and the places that paths have to keep away from. The functions are at 0x005e6d50-0x005e7683 in the
 // exe.
-// CHECKED ELSEWHERE: 005e8c20 005e8c30 005f0070 (they call the constructors or the assignment of Cell, whose bodies stand here)
+// CHECKED ELSEWHERE: 005d1a00 005d1a10 005e8c20 005e8c30 005f0070 (they call the constructors or the assignment of Cell, whose bodies stand here)
 #include "AIMapGridCode.h"
 
 namespace gaia

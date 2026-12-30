@@ -39,9 +39,15 @@ public:
 
     // INLINE: 00861a50 ??0NetUpdateSet@sr@@QAE@XZ
     NetUpdateSet() : m_unknown10(0), m_unknown14(0) {}
-    // INLINE: 00861ce0 ??0NetUpdateSet@sr@@QAE@H@Z
-    NetUpdateSet(int number) : m_unknown10(0), m_unknown14(0), m_number(number) {}
+    NetUpdateSet(int number);                                          // 0x00861ce0
     ~NetUpdateSet();                                                   // 0x00861d00
+    static void* operator new(unsigned size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_gameHeap);
+        if (block == 0)
+            throw std::bad_alloc();
+        return block;
+    }
     static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 
     // INLINE: 0085ed80 ?GetUpdates@NetUpdateSet@sr@@QAE?AVIterator@12@XZ

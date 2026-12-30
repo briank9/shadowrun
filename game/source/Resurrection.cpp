@@ -382,7 +382,8 @@ void Resurrection::ShowUnableToRevive()
         if (!biped->HasLastingEffect())
             continue;
         Vec3 from(owner->GetElementHandle().Get()->GetWorldPlace().position);
-        Vec3 direction = owner->GetAimDirectionByCall();
+        Vec3 direction;
+        owner->GetAimDirectionByCall(direction);
         Vec3 to(biped->GetElementHandle().Get()->GetWorldPlace().position);
         if (IsInReach(from, direction, to, model) && HasRevived(biped, owner, 0))
             ((SitAwareCalls*)g_sitAware)->NoteUnableToRevive(owner);

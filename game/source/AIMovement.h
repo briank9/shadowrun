@@ -26,11 +26,11 @@ public:
     PathFlags GetPointFlags();                                         // 0x005f0700
     void ClearPointFlags();                                            // 0x005f07b0
     Vec3 GetNextPoint();                                               // 0x005f05f0
-    // Goes on from the last path point that is as far away as one of its special jumps goes. False without one. Left out: 82.6 %.
+    // Goes on from the last path point that is as far away as one of its special jumps goes. False without one.
     bool SkipToReachablePoint(bool onlyLast);                          // 0x005f1740
     Angles GetDirectionToNextPoint();                                  // 0x005f19a0
     // Goes on for one step. Returns whether the way is clear.
-    bool Update(const Vec3& place, const Vec3& target, AIMap::PositionList& obstacles, bool* isStuck);   // 0x005f1b70
+    bool Update(const Vec3& place, const Vec3& target, AIMap::PositionList* obstacles, bool* isStuck);   // 0x005f1b70  left out: 99.8 %
 
     // Starts to look for a place to go to, or for a path. mode 10 goes to the place itself. Without areas it takes those of the
     // character.
@@ -44,6 +44,12 @@ public:
     const float& GetYaw() const { return m_direction.y; }
     const Vec3& GetDirection() const { return m_direction; }
     const AIMap::Cell& GetEnd() const { return m_end; }
+
+    // Goes to the next points when the present one is reached or can be left out. Gives the number of the present one and the distance to it.
+    // Left out: 98.4 %.
+    unsigned Advance(const AIMap::Cell& here, const AIMap::PositionList* obstacles, float& distance);   // 0x005f09c0
+    // Whether the start has cover against the direction, see AICoverRating.
+    int GetStartCover(const Angles& direction) const;                  // 0x005f1630
 
     AIMap::Cell GetPointCell();                                        // 0x005f16e0  of the present path point
     int GetState() const { return m_state; }

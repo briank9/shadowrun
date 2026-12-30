@@ -9,6 +9,8 @@
 
 namespace Adept
 {
+class JointElement;
+
 class __declspec(align(16)) Site : public Node
 {
 public:
@@ -22,6 +24,9 @@ public:
     // Has the type of a wide text, but all who use it take it for a narrow one.
     // INLINE: 00889880 ?GetName@Site@Adept@@QBE?AVSharedString@@XZ
     SharedString GetName() const { return m_name; }
+
+    void SetPlace(const Matrix4x3& place);                             // 0x008daeb0
+    JointElement* GetJoint();                                          // 0x00528970
 
     static NodeClassData* s_class;                                     // 0x01279400
 

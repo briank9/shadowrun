@@ -127,8 +127,8 @@ void Action_Effect::StartOnObject(Adept::Entity* object)
 // FUNCTION: 0082a0c0 ?StartAtPlace@Action_Effect@sr@@AAEXXZ
 void Action_Effect::StartAtPlace()
 {
-    Matrix4x3 result;
-    Matrix4x3 place = m_place.GetTransform(result, GetOwner().LookUp());
+    Matrix4x3 place;
+    place = m_place.GetTransform(GetOwner().LookUp());
     OrderFormsrEvent* order = new OrderFormsrEvent(m_model, MaterialId(), (HandlePool)3, 0, &place, 0, 0, CreateSrEvent);
     order->SetAttachments((Node*)g_physicsWorld->GetMainCell().LookUp(), 0, 0, 0, 0, 0, 0, true, 0);
     TeamId team(TeamId::kNoTeam);

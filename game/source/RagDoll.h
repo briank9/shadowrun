@@ -20,6 +20,8 @@ class hkSkeleton;
 class hkSkeletonMapper;
 class SharedStringList;
 
+namespace sr { class Biped; }
+
 namespace Havok
 {
 class CharacterPhantomGlue;
@@ -97,6 +99,8 @@ public:
     void SetUnknown117(bool value) { m_unknown117 = value; }
 
 private:
+    friend class sr::Biped;                                            // reads the numbers of the bones of the legs
+
     enum { kNumTrunkBodies = 4 };
 
     // Bodies that the physics moves. The first one gives a body the part numbers of its bone. Neighbours have to ignore each other.

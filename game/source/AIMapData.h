@@ -119,6 +119,8 @@ public:
         bool IsMarked(int cell) const { return (m_marks & (1 << cell)) != 0; }
         // Whether the cell has the zone code and allows the kind of movement. Cell 16: any of them.
         bool CheckCell(int cell, int code, const PathFlags& flags);    // 0x005fd010
+        // A cell with that code, the middle ones first.
+        int  FindCellWithZone(int code, const PathFlags& flags);       // 0x005fd6b0
         bool IsUsable(int cell);                                       // 0x005d94f0
         // The same, built into the function that calls it.
         int IsOpen(int cell) const
@@ -231,6 +233,7 @@ public:
     {
         Side() : m_value(1) {}
         int Set(const float& pitch);                                   // 0x00608c40
+        int SetFromDirection(const Angles& direction);                 // 0x00608d20  the same with its pitch
 
         int m_value;                                                   // +0x00
     };
@@ -312,6 +315,13 @@ public:
     AIMapArea& GetArea(int i) { return m_areas[i]; }
     // The block of a cell in one of the grids.
     __forceinline const AIMapArea::Block& GetBlockOf(const AIMapGrid* grid, const AIMap::Cell& cell) const { return m_areas[grid->GetArea(cell.m_area)].m_blocks[cell.m_block]; }
+    // The cover of the block of a cell, see AICoverRating::Entry::Get.
+    __forceinline int GetCover(int size, int room, int area, int block, const CompassDirection& direction, const AICoverRating::Side& side,
+                               int* isBlocked, int* isLow) const
+    {
+        return m_coverRatings[m_grids[GetGridOfSize(size)][room].GetCoverRating(area)].GetEntry(block)
+            .Get(direction.m_value, side.m_value, isBlocked, isLow);
+    }
     int  AddCoverRating(const AICoverRating& rating);
     void ReleaseArea(int i);
 

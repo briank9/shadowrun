@@ -50,6 +50,11 @@ public:
 
     // Only the server does that: the change goes to all machines.
     void ReportLanding(Biped* biped, float damage);                    // 0x007209b0  tells the server; the name is ours
+    // The weapon comes to the character or leaves him.
+    void SendWeaponChange(Biped* character, Weapon* weapon, unsigned char slot, bool isPickedUp);   // 0x00720040
+    void SendThrow(Biped* character, Projectile* projectile, const Angles& angles, Vec3 position);   // 0x007207e0
+    // The character takes the ammunition of a weapon that lies around.
+    bool RequestAmmo(Biped* character, Weapon* weapon);                // 0x00720220
     void QueueChange(StateOfTheWorldChange* change);                             // 0x007249d0
     // An object belongs to a magic of a character from now on, or not any more. The name is ours.
     void QueueBindingChange(Biped* owner, int equipment, Object* object, bool isBound);    // 0x00726830
@@ -107,6 +112,8 @@ public:
     ObjectList<Object>& GetTrackedObjects() { return m_tracked; }
 
 private:
+    friend class SrGameDataPipe;                                       // sends and reads by way of m_history
+
     // Objects of which a team may have only so many.
     struct LimitedObjects
     {
@@ -130,4 +137,12 @@ private:
 };
 
 inline ObjectManager* GetObjectManager() { return (ObjectManager*)g_entityManager; }
+
+// Only for the characters of the players at this machine.
+class LocalPlayers : public Adept::EntityManager
+{
+public:
+    // The character of a player at this machine, 0 when he has none.
+    Biped* GetBiped(const int& number);                                // 0x0071e760
+};
 }

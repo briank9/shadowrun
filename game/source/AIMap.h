@@ -132,7 +132,11 @@ public:
                 m_end = m_list->end();
             }
             bool IsAtEnd() const { return m_current == m_end; }
-            void Next() { ++m_current; }
+            Walk& Next()
+            {
+                ++m_current;
+                return *this;
+            }
             const PositionInfo& Get() const { return *m_current; }
 
         private:

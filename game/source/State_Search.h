@@ -6,6 +6,8 @@
 
 namespace sr
 {
+class srAI;
+
 class State_Search : public gaia::State
 {
 public:
@@ -29,6 +31,7 @@ public:
 
 private:
     void StartSearch();                                                // 0x0083e3d0
+    void GoToResult(srAI* owner);                                      // picked by chance
 
     bool          m_isOnlyFrightened;                                  // +0x40  whether it searches only with the mood 4
     float         m_radius;                                            // +0x44

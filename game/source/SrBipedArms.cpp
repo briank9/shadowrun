@@ -39,7 +39,7 @@ hkBool Biped::FootIkRaycastInterface::castRay(const hkVector4& from, const hkVec
     Havok::World* world = g_physicsWorld;
     Biped* biped = m_biped.LookUp();
     BipedModel* model = biped->LookUpModel();
-    FootSettings* settings = (FootSettings*)FindObject(model->m_unknown998.m_value);
+    FootSettings* settings = (FootSettings*)FindObject(model->m_footIk.m_value);
     float flat = settings->m_flat;
     BipedGlue* glue = biped->GetBipedGlue();
     Havok::RayCaster ray(5, biped->GetHandleIndex(), from, to);

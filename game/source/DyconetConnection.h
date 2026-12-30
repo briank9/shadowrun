@@ -251,6 +251,7 @@ public:
     }
     // INLINE: 0063c730 ?GetKeys@DyconetConnection@Netlib@@QBEABVKeyPair@2@XZ
     const KeyPair& GetKeys() const { return m_keys; }
+    const DyconetConnectionIdentifier& GetLocalIdentifier() const { return m_localIdentifier; }
     // INLINE: 0063c740 ?GetName@DyconetConnection@Netlib@@QBEPBDXZ
     const char* GetName() const { return m_name.GetText(); }
     // INLINE: 0063c750 ?GetClockSkew@DyconetConnection@Netlib@@QBEHXZ

@@ -2,8 +2,8 @@
 // AIMapGrid.cpp - the name is ours, the exe does not give the original one away.
 // The grid of one room of the AI map: its areas and cells, the ways and jumps between them. The functions are at 0x005d9a00-0x005e57cf in
 // the exe. Left out, because they do not match yet: CanStep 0x005dc230, FindCellInOtherGrid 0x005dcf70, TraceSecondJump 0x005ddbe0,
-// CanCrossStraight 0x005de1d0, CanSecondJump 0x005df1b0, SortNodes 0x005df830, GetDropPath 0x005e36f0, FindFreeStretch 0x005e3f10 and
-// CanDropDown 0x005e57d0. Four more are in AIMapGridPaths.cpp.
+// CanCrossStraight 0x005de1d0, CanSecondJump 0x005df1b0, SortNodes 0x005df830, FindFreeStretch 0x005e3f10 and CanDropDown 0x005e57d0.
+// Four more are in AIMapGridPaths.cpp.
 #include "AIMapGridCode.h"
 #include "TextLines.h"
 
@@ -1714,6 +1714,91 @@ int AIMapGrid::FindReachableNode(const AIMap::Cell& cell, int code, const AIMap:
     return result;
 }
 
+static __forceinline float SumOfSquares(const Vec3& v)
+{
+    double sum = v.x * v.x;
+    sum += v.y * v.y;
+    sum += v.z * v.z;
+    return (float)sum;
+}
+static __forceinline Vec3 GetScaled(const Vec3& v, float factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
+
+// Works out the fall from an edge to a lower cell: its way has to be free. Gives out the points of the way.
+// FUNCTION: 005e36f0 ?GetDropPath@AIMapGrid@gaia@@QAE_NPBUCell@AIMap@2@00MPAV?$Array@UVec3@@@@@Z
+bool AIMapGrid::GetDropPath(const AIMap::Cell* before, const AIMap::Cell* from, const AIMap::Cell* to, float maxDrop, Array<Vec3>* points)
+{
+    Vec3 target = to->m_place;
+    Vec3 start = from->m_place;
+    float height = start.y - target.y;
+    start.y = target.y = 0.0f;
+    AIMap_Data* data = GetMapData();
+    if (height < data->m_settings[GetSizeIndex()].m_body.m_stepHeight)
+        return false;
+    AIMap::Cell current;
+    Vec3 velocity = target - start;
+    velocity.y = target.y - start.y;
+    velocity[2] = target.z - start.z;
+    float distance = sqrtf(SumOfSquares(velocity));
+    if (AbsoluteValue(distance - 0.0f) <= 0.0001f)
+        return false;
+    data = GetMapData();
+    velocity *= data->m_settings[GetSizeIndex()].m_unknown34 / distance;
+    float duration = sqrtf(2.0f * height / g_gravity);
+    int count = 0;
+    float step = data->GetSettingsFor(before->m_grid).m_unknown2C;
+    if (points)
+    {
+        points->Resize(0);
+        points->Resize((int)(duration / step) + 2);
+        (*points)[count++] = before->m_place;
+        (*points)[count++] = from->m_place;
+        (*points)[points->GetSize() - 1] = to->m_place;
+    }
+    float time = 0.0f;
+    Vec3 last = from->m_place;
+    while (time < duration - step)
+    {
+        Vec3 place = from->m_place;
+        time += step;
+        Vec3 way = GetScaled(velocity, time);
+        place.x += way.x;
+        place.y = place.y + way.y;
+        place.z += way.z;
+        place.y -= g_gravity * time * time * 0.5f;
+        if (from->m_place.y - place.y > maxDrop)
+            return false;
+        AIMap::FindCell(place, &current, from->m_grid);
+        if (current.m_index == -1 || current.m_index != m_room || !IsCellUsable(&current))
+            return false;
+        data = GetMapData();
+        if (current.m_place.y - data->m_settings[GetSizeIndex()].m_body.m_stepHeight > last.y)
+            return false;
+        if (before->m_place.y - place.y > 1.0f)
+        {
+            AIMap::Cell above;
+            if (!GetNeighbour(&current, &above, kNoStep, kLayerAbove) || !IsCellUsable(&above)
+                || CanStandIn(&LookUpAreaOf(above), above.m_block, above.m_cell))
+                return false;
+        }
+        while (last.y - place.y > m_layerHeight * 0.5f)
+        {
+            AIMap::Cell between;
+            AIMap::FindCell(last, &between, from->m_grid);
+            if (between.m_index == -1 || between.m_index != m_room || !IsCellUsable(&between)
+                || CanStandIn(&LookUpAreaOf(between), between.m_block, between.m_cell))
+                return false;
+            last.y -= m_layerHeight * 0.5f;
+        }
+        last = place;
+        if (points)
+            (*points)[count++] = place;
+    }
+    if (current.m_index == -1)
+        return false;
+    AIMap::Cell landing;
+    FindStandingLayer(&current, &landing, true, true);
+    return CheckCell(&landing, kAnyZone, g_pathFlags) && CanWalkStraight(&landing, to, 0);
+}
 
 // Left out: 005e5ca0 AIMapGrid::MakeNodes (all but the end of one local variable matches).
 }

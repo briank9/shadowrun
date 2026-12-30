@@ -894,7 +894,7 @@ __forceinline bool WeaponAnimStateEngine::IsHolderStateFinished(Anim::AnimHolder
 void WeaponAnimStateEngine::UpdateWeapon(float deltaTime)
 {
     Biped* biped = m_biped.LookUp();
-    if (*(char*)&biped->m_unknown834 != 7)
+    if (biped->m_nextWeapon != 7)
     {
         if (biped->m_unknown849)
             PlayOverlay(0x40);

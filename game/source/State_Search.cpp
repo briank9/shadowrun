@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Search.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x0083df50-0x0083e693 in the exe.
-// Left out: Update (0x0083e6a0). Even with a volatile state of the search (gaia::Search::m_state) it has only 95.3 %.
+// The functions are at 0x0083df50-0x0083e832 in the exe.
 #include "State_Search.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -141,6 +140,38 @@ void State_Search::Enter()
     StartSearch();
 }
 
+__forceinline void State_Search::GoToResult(srAI* owner)
+{
+    gaia::AIMap::PositionList obstacles;
+    owner->CollectObstacles(obstacles);
+    int count = m_search->CountResults();
+    int index = RandomNumber() % count;
+    const gaia::AIMap::Cell& cell = m_search->LookUpResult(index);
+    const Matrix4x3& transform = owner->GetTransform();
+    owner->GetMovement()->Start(transform.position, cell.m_place, 6, owner->GetPathFlags(), obstacles, m_radius, 0, 0, 0);
+}
+
+// Goes to one of the places that were found, or searches again when there was none.
+// FUNCTION: 0083e6a0 ?Update@State_Search@sr@@UAE_NXZ
+bool State_Search::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (!owner->GetMovement()->GetState() && m_search->TryLock())
+        {
+            if (m_search->GetState() == 3)
+                GoToResult(owner);
+            else if (m_search->GetState() == 2)
+                StartSearch();
+            m_search->Unlock();
+        }
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovementAndTurn(speed, false);
+    }
+    return true;
+}
 }
 // INLINE: 0083e020 ??_9State_Search@sr@@$BFM@AE
 // INLINE: 0083e030 ??_9State_Search@sr@@$BGA@AE

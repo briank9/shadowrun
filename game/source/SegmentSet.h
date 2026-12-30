@@ -132,9 +132,9 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01959d2c
 
-private:
     void Clear();
 
+private:
     Generic::Lock      m_lock;                                         // +0xc0
     Array<SegmentSet*> m_sets;                                         // +0xdc
 };

@@ -116,11 +116,13 @@ private:
     typedef std::vector<RecordVector> TeamRecordVector;
 
 public:
+    int GetStreakLimit() const { return m_streakLimit; }
+
     ResourceId               m_dialogueResource;                       // +0x10
     bool                     m_isDialogueLoaded;                       // +0x18
     ObjectHandle<srPlayer>   m_localPlayer;                            // +0x1c
     double                   m_callOutDelay;                           // +0x20  how long until a player calls out again
-    int                      m_unknown28;                              // +0x28
+    int                      m_streakLimit;                            // +0x28  so many kills without dying are announced
     float                    m_commentDistance;                           // +0x2c  up to here somebody comments on a kill or a sighting
     float                    m_allyCommentDistance;                    // +0x30  the same for characters of the own team; more than m_commentDistance
     float                    m_unknown34;                              // +0x34

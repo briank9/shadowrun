@@ -7,12 +7,17 @@
 #include "PathFlagsCode.h"
 #include "PathManager.h"
 #include "Thread.h"
+#include "WorldAI.h"
+#include "AIMapData.h"
 
 extern "C"
 {
 __declspec(dllimport) int   __stdcall TryEnterCriticalSection(void* section);
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 }
+
+__int64 ReadCounter();                                                 // 0x00671b90
+double  GetCounterSeconds(const __int64* counter);                     // 0x00671bd0
 
 namespace gaia
 {
@@ -140,7 +145,7 @@ AIMap::PathFinder::PathFinder()
     InitializeCriticalSection(m_requestSection);
     int number = g_nextPathNumber;
     m_number = number;
-    m_unknownA78 = 0.0;
+    m_searchTime = 0.0;
     m_unknownA5C = 3;
     m_unknownA64 = 0.0f;
     g_nextPathNumber = number + 1;
@@ -227,6 +232,157 @@ int AIMap::PathFinder::FindStartPiece()
         m_error = 2;
     }
     return result;
+}
+
+// FUNCTION: 005d5e00 ?Draw@PathFinder@AIMap@gaia@@QAEXPAV?$vector@UColoredPoint@gaia@@V?$allocator@UColoredPoint@gaia@@@std@@@std@@I@Z
+void AIMap::PathFinder::Draw(ColoredPoints* lines, unsigned point)
+{
+    if (!TryLock())
+        return;
+    m_points.Draw(lines, point);
+    if (point < m_points.m_points.size())
+    {
+        Vec3 place = m_points.m_points[point].m_cell.m_place;
+        ColoredPoint corner;
+        corner.m_color = 0xff96dcb4;
+        corner.m_place.x = place.x - 0.2f;
+        corner.m_place.y = place.y + 0.2f;
+        corner.m_place.z = place.z - 0.2f;
+        lines->push_back(corner);
+        corner.m_place.x += 0.4f;
+        lines->push_back(corner);
+        lines->push_back(corner);
+        corner.m_place.z += 0.4f;
+        lines->push_back(corner);
+        lines->push_back(corner);
+        corner.m_place.x -= 0.4f;
+        lines->push_back(corner);
+        lines->push_back(corner);
+        corner.m_place.z -= 0.4f;
+        lines->push_back(corner);
+    }
+    Unlock();
+}
+
+// Over the nodes of the map, and from there to the start and to the goal.
+// FUNCTION: 005d5fe0 ?FindPieces@PathFinder@AIMap@gaia@@QAEHXZ
+int AIMap::PathFinder::FindPieces()
+{
+    int result = m_secondNodeSearch.Find(m_request);
+    if (result == 1)
+    {
+        if (m_secondNodeSearch.GetPoints().m_points.size() == 0)
+            return FindEndPiece();
+        return FindStartPiece();
+    }
+    m_error = 1;
+    return result;
+}
+
+static inline void AddPiece(PathPoints& path, const PathPoints& piece)
+{
+    for (std::vector<PathPoint, GaiaAllocator<PathPoint> >::const_iterator i = piece.m_points.begin(); i != piece.m_points.end(); ++i)
+        path.m_points.push_back(*i);
+}
+
+// Makes one path of the pieces that were found.
+// FUNCTION: 005d6060 ?JoinPieces@PathFinder@AIMap@gaia@@QAEXXZ
+void AIMap::PathFinder::JoinPieces()
+{
+    m_points.Clear();
+    m_unknownA64 = 0.0f;
+    AddPiece(m_points, m_startSearch.GetPoints());
+    m_unknownA64 += m_startSearch.GetLength();
+    AddPiece(m_points, m_nodeSearch.GetPoints());
+    m_unknownA64 += m_nodeSearch.GetLength();
+    AddPiece(m_points, m_flySearch.GetPoints());
+    m_unknownA64 += m_flySearch.GetLength();
+    AddPiece(m_points, m_secondNodeSearch.GetPoints());
+    m_unknownA64 += m_secondNodeSearch.GetLength();
+    AddPiece(m_points, m_endSearch.GetPoints());
+    m_unknownA64 += m_endSearch.GetLength();
+    m_startSearch.Clear();
+    m_nodeSearch.Clear();
+    m_secondNodeSearch.Clear();
+    m_endSearch.Clear();
+}
+
+
+static inline double GetSeconds()
+{
+    __int64 now = ::ReadCounter();
+    return ::GetCounterSeconds(&now);
+}
+
+// Searches the whole path. When a piece at one of the ends fails, the node there is avoided and all is tried again, at most twice.
+// FUNCTION: 005d6260 ?Run@PathFinder@AIMap@gaia@@QAEXXZ
+void AIMap::PathFinder::Run()
+{
+    double begin = GetSeconds();
+    m_error = 0;
+    m_points.Clear();
+    m_startSearch.Clear();
+    m_endSearch.Clear();
+    m_nodeSearch.Clear();
+    m_secondNodeSearch.Clear();
+    m_flySearch.Clear();
+    m_searchTime = 0.0;
+    m_unknownA74 = 0;
+    m_unknownA64 = 0.0f;
+    int found;
+    if (m_request.GetUnknown70() == 1)
+        found = m_endSearch.Find(m_request, 0, 0);
+    else if (m_request.GetUnknown70() == 2)
+        found = m_secondNodeSearch.Find(m_request);
+    else if (m_request.GetUnknown70() == 3)
+        goto tryAgain;
+    else if (m_request.GetFlags().HasUnknown8())
+        found = m_flySearch.Find(m_request, 0, 0);
+    else
+    {
+        if (g_worldAI->GetMap()->GetData()->CanWalkStraight(&m_request.GetFrom(), &m_request.GetTo(), &m_request.GetObstacles()))
+            found = m_endSearch.Find(m_request, 0, 0);
+        else
+            found = FindPieces();
+    }
+    int state;
+    if (found == -1)
+    {
+tryAgain:
+        int numTries = m_numTries;
+        if (numTries < 2 && m_secondNodeSearch.GetPoints().m_points.size() >= 2)
+        {
+            m_numTries = numTries + 1;
+            if (m_error == 2)
+            {
+                TeamId nobody(TeamId::kNoTeam);
+                PositionInfo place(m_secondNodeSearch.GetPoints().m_points[0].m_cell.m_place, 1.0f, 6, nobody);
+                m_request.GetObstacles().Add(place);
+                Run();
+                return;
+            }
+            if (m_error == 3)
+            {
+                TeamId nobody(TeamId::kNoTeam);
+                PositionInfo place(m_secondNodeSearch.GetPoints().m_points[m_secondNodeSearch.GetPoints().m_points.size() - 1].m_cell.m_place, 1.0f, 6,
+                                   nobody);
+                m_request.GetObstacles().Add(place);
+                Run();
+                return;
+            }
+        }
+        state = 3;
+    }
+    else if (found == 1 && !m_secondNodeSearch.IsCancelled())
+    {
+        JoinPieces();
+        state = 2;
+    }
+    else
+        state = 3;
+    m_unknownA5C = state;
+    m_request.SetState(state);
+    m_searchTime += GetSeconds() - begin;
 }
 }
 

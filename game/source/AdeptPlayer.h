@@ -74,6 +74,8 @@ public:
     // Of the players at one machine.
     // INLINE: 004eaf50 ?GetNumber@Player@Adept@@QBEABHXZ
     const int& GetNumber() const { return m_unknown100; }
+    // INLINE: 0077c730 ?SetNumber@Player@Adept@@QAEXABH@Z
+    void SetNumber(const int& number) { m_unknown100 = number; }
 
     // Less than a second has gone by since the time at +0x120.
     bool IsUnknown120New() const { return g_gameClock->GetExactTime() - m_unknown120 < 1.0; }

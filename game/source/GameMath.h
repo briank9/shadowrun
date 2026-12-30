@@ -92,6 +92,7 @@ struct Vec3
         static const Vec3 null(g_zero, g_zero, g_zero);                // 0x012779a8
         return null;
     }
+    static const Vec3& NullVectorByCall();                             // 0x004a0620  for the places where the exe calls it
     // And two more, which do not take the zero from a variable. The names say where the exe uses them.
     static const Vec3& NoDirection()
     {

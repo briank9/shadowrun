@@ -383,7 +383,7 @@
 | `source/SrEvent.cpp` | 25 (class `sr::srEvent`: a running effect of Shadowrun) and 17 inline functions | all match; left out: 0x007fa350, 0x007faf10, 0x007fb320, 0x007fb920, 0x007fbef0, 0x007fca00, 0x007fd0e0 |
 | `source/OrderFormSrEvent.cpp` | 5 (class `sr::OrderFormsrEvent` and three functions that start an effect) and 1 inline function | all match; left out: 0x007fbef0 |
 | `source/State_Fire.cpp`, `Bot_Fire.cpp` | 52 (AI behaviour: shooting) | all match; left out: 0x0081aeb0 |
-| `source/State_Wander.cpp`, `State_Search.cpp`, `State_Investigate.cpp`, `State_Guard.cpp` | 67 (AI behaviour: walking about, searching, looking after a noise, guarding) | all match; left out: 0x00842a90, 0x0083e6a0, 0x00836a70 |
+| `source/State_Wander.cpp`, `State_Search.cpp`, `State_Investigate.cpp`, `State_Guard.cpp` | 68 (AI behaviour: walking about, searching, looking after a noise, guarding) | all match; left out: 0x00842a90, 0x00836a70 |
 | `source/State_Melee.cpp`, `Bot_Melee.cpp`, `State_Berserk.cpp`, `State_Close.cpp` | 50 (AI behaviour: fighting hand to hand and running after the target) | all match; left out: 0x00807790, 0x00822a00, 0x0083ef60, 0x0083f080 |
 | `source/State_MoveToUncover.cpp`, `Bot_MoveToUncover.cpp`, `Bot_MoveToFire.cpp`, `State_TakeCover.cpp`, `State_Evade.cpp` | 75 (AI behaviour: ways to a place to shoot from, to cover and out of danger) | all match; left out: 0x0080e630, 0x0080e9f0, 0x0080dd80, 0x00841670, 0x008201b0 |
 | `source/Bot_Grenade.cpp`, `Bot_AMGrenade.cpp`, `Bot_SmartLink.cpp`, `State_Aim.cpp`, `Bot_Aim.cpp` | 60 (AI behaviour: grenades, SmartLink, aiming) | all match; left out: 0x008199c0, 0x00802990, 0x00810cc0, 0x00810fc0 |
@@ -409,10 +409,10 @@
 | `source/SrLocalUser.cpp` | 8 (class `sr::SrLocalUser` and the names of the properties at LIVE) | all match |
 | `source/SrMission.cpp`, `SrMissionDeathMatch.cpp`, `SrMissionExtraction.cpp`, `SrMissionCTF.cpp` | 14, 8, 12 and 12 (the maps of the modes) | all match; left out: 0x008b69c0 |
 | `source/SrWorld.cpp` | 24 (class `sr::srWorld`) | all match |
-| `source/SrBiped.cpp` | 97 (class `sr::Biped`, the character: the small functions, what it carries, markers in the body, effects on it) | all match; left out: see the next two lines |
+| `source/SrBiped.cpp` | 100 (class `sr::Biped`, the character: the small functions, what it carries, markers in the body, effects on it) | all match; left out: see the next two lines |
 | `source/SrBipedMove.cpp` | 18 (class `sr::Biped`: moving, looking, jumping, crouching, falling, the flashlight) | all match; left out: 0x007ad770, 0x007adf50, 0x007ae6e0, 0x007ad6c0, 0x007aec50, 0x007bacb0, 0x007b6a20, 0x007b97d0 and those not tried yet |
 | `source/SrBipedMagic.cpp` | 151 (class `sr::Biped`: essence, tech, magic, hard skin; also two functions of `sr::BipedStep`) | all match; left out: 0x007b5850, 0x007d46b0, 0x007d5c10, 0x007d7db0 and those not tried yet |
-| `source/SrWeapon.cpp` | 95 (class `sr::Weapon`: the small functions, start and end, reload, sounds, values for the display) | all match; left out: 0x0088f550, 0x00891640, 0x0088a1f0, 0x0088aaf0, 0x0088c460, 0x0088d7f0, 0x00896190, 0x00889d20 |
+| `source/SrWeapon.cpp` | 99 (class `sr::Weapon`: the small functions, start and end, reload, sounds, values for the display) | all match; left out: 0x0088f550, 0x00891640, 0x0088a1f0, 0x0088aaf0, 0x0088c460, 0x0088d7f0, 0x00896190, 0x00889d20 |
 | `source/SrWeaponCarry.cpp` | 10 (class `sr::Weapon`: into the hand, away, onto the ground) | all match |
 | `source/SrWeaponStep.cpp` | 1 (class `sr::Weapon`: what happens in every step) | matches |
 | `source/SrWeaponFire.cpp` | 10 (class `sr::Weapon`: shooting and striking) | all match; left out: 0x00897f20, 0x008935f0, 0x00897a00 |
@@ -437,7 +437,7 @@
 | `source/State_Panic.cpp` | 21 (AI behaviour: runs away in panic) | all match; left out: Update 0x00821950 |
 | `source/State_MoveToFire.cpp` | 97 (AI behaviour: goes to a firing place) | all match; left out: Update 0x0083ae30, template copies |
 | `source/Bot_Weapon.cpp` | 18 (AI behaviour: takes a weapon from the ground) | all match; left out: Update 0x00814d10, OnNoPath 0x00814f90 |
-| `source/Bot_Search.cpp` | 18 (AI behaviour: searches a lost target) | all match; left out: Update 0x0080b000 |
+| `source/Bot_Search.cpp` | 19 (AI behaviour: searches a lost target) | all match |
 | `source/Bot_Strangle.cpp` | 13 (AI behaviour: uses Strangle) | all match; left out: 0x00807980 |
 | `source/Bot_Ammo.cpp` | 18 (AI behaviour: fetches ammunition) | all match; left out: Update 0x008163f0 |
 | `source/Bot_Heal.cpp` | 18 (AI behaviour: goes to be healed) | all match; left out: OnNoPath 0x00809b10, Update 0x0080a480 |
@@ -481,7 +481,7 @@
 | `source/XUIResource.cpp` | 13 (sr: the names of the files of the menus) | all match |
 | `source/SrBipedGlue.cpp` | 52 (class `sr::BipedGlue`: the physics of a character: contacts, slopes, climbing, pushes, save) | all match; left out: 0x008ca730 |
 | `source/SrBipedHits.cpp` | 9 (class `sr::Biped`: damage, health, bleeding out) | all match |
-| `source/SrBipedSparks.cpp` | 7 (class `sr::Biped`: sparks and lights on the body) | all match |
+| `source/SrBipedSparks.cpp` | 6 (class `sr::Biped`: sparks and lights on the body) | all match |
 | `source/SrBipedLook.cpp` | 5 (class `sr::Biped`: how he is drawn, the cell where he is) | all match |
 | `source/SrBipedSteps.cpp` | 11 (class `sr::Biped`: speeds, climbing, where he can stand) | all match; left out: 0x007bb910, 0x007d75c0 |
 | `source/SrBipedKind.cpp` | 9 (class `sr::srBiped`) | all match |
@@ -516,7 +516,7 @@
 | `source/SrAIBlackboard.cpp` | 2 | all match; left out: - |
 | `source/AIPathFollower.cpp` | 5 (path for the view of an AI) | all match; left out: - |
 | `source/Bot_Purchase.cpp` | 12 (AI behaviour: buys things) | all match; left out: 0x00812040, 0x008122c0, Update 0x00812600 |
-| `source/Threat.cpp`, `source/FloatRange.cpp` | 1 each | all match; Threat.cpp is only a start |
+| `source/Threat.cpp`, `source/FloatRange.cpp` | 12 and 1 | all match; Threat.cpp is not finished (0x005ce490 to 0x005cffb0); left out: UpdateAwareness 0x005d0ec0 |
 | `source/SrLoadOutPref.cpp` | 176 (AI load-out preferences: weapon wishes, ability wishes and AI states) | all match; left out: LoadOutPref ctor 0x008a2560 with 0x008a20e0 and 0x008a2130, 14 small STL helper copies |
 | `source/LightingEnv.cpp` | 21 (class `sr::LightingEnv`: the baked lighting of a map, its pages, places and the tree of light probes), 59 inline copies | all match; left out: tiny copies that nobody can place, 0x007a2800, 0x007a2830, 0x007a28c0-0x007a2980, 0x007a3900 |
 | `source/SrLight.cpp` | 6 (class `sr::srLight`: the light of the game) | all match; left out: the empty 0x0079f480 |
@@ -539,7 +539,7 @@
 | `source/HUDBinding.cpp` | 37 (sr: the wheel that puts magic and tech into the quick slots) and 3 inline copies | all match; left out: 0x0090f600 (DrawSegment). |
 | `source/NetUpdateClasses.cpp` | 26 (registration of the classes of network updates) | all match |
 | `source/NetUpdate.cpp`, `NetUpdate.h` | 87 (class `sr::NetUpdate`: base of all messages about objects of a running match) | all match |
-| `source/NetUpdateSet.cpp`, `NetUpdateSet.h` | 30 (the updates that are sent together) | all match |
+| `source/NetUpdateSet.cpp`, `NetUpdateSet.h` | 39 (the updates that are sent together) | all match |
 | `source/NewWorldUpdate.cpp` | 21 (class `sr::NewWorldUpdate`: the packet with all updates) | all match |
 | `source/WorldUpdateHistory.cpp` | 38 (class `sr::WorldUpdateHistory`: the packets of the last time) | all match |
 | `source/BipedPositionUpdate.cpp`, `.h` | 22 (where a character is and how he moves) | all match |
@@ -567,7 +567,7 @@
 | `source/AIControlsManager.cpp` | 9 (turn acceleration curves and stick turning settings for AI controls) | all match; left out: - |
 | `source/SrMissCineCoreAI.cpp` | 15 (AI script core of a map or cut scene, with obey command lists) | all match; left out: - |
 | `source/SrPlayerAI.cpp` | 14 (AI object standing for a human player in the AI world) | all match; left out: AttachToPlayer 0x0089ebc0 |
-| `source/AIMapGrid.cpp` | 56 (class `AIMapGrid`: the grid of one room of the AI map) and 28 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e36f0, 0x005e3f10, 0x005e57d0 |
+| `source/AIMapGrid.cpp` | 57 (class `AIMapGrid`: the grid of one room of the AI map) and 28 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e3f10, 0x005e57d0 |
 | `source/AIMapGridPaths.cpp` | 4 (jumps with a run-up and cover on the AI map) | all match |
 | `source/HUDWeapon.cpp` | 13 (sr: the picture of the weapon and its ammunition) and 97 inline copies | all match |
 | `source/HUDBuy.cpp` | 13 (sr: the buy screen: loading, saving, what is allowed) and 91 inline copies | all match; left out: 0x00933210 (Fill). |
@@ -619,7 +619,7 @@
 | `source/AIMapArea.cpp` | 15 (class `AIMapArea`: blocks and cells of one area of the AI map) and 5 template copies or inline functions | all match |
 | `source/AIMapCell.cpp` | 13 (the cells of the AI map as places, and places that paths keep away from) and 0 template copies or inline functions | all match |
 | `source/AIMapPath.cpp` | 8 (class `PathPoints` and the points of a path) and 17 template copies or inline functions | all match |
-| `source/PathFinder.cpp` | 20 (class `PathFinder`: the path search of one AI character) and 106 template copies or inline functions | all match |
+| `source/PathFinder.cpp` | 24 (class `PathFinder`: the path search of one AI character) and 106 template copies or inline functions | all match |
 | `source/LoadingState.cpp` | 11 in the file, 8 more in headers (state that loads a level: request, thread that loads, packages) | all match; left out: EnterLoading 0x007cfbb0 (29.8 %, matched/ needs filler) |
 | `source/PlayingState.cpp` | 117 in the file, 29 more in headers (state of a match: next map, votes of the players, frame, pictures, end of a match) | all match |
 | `source/MenuData.cpp` | 16, 13 more in MenuData.h and other headers (lists and pages for the menus: teams, players, races, party, sound, picture, controls) | all match; left out: 0x00737f60 copy constructor of Array<ButtonCommand> |
@@ -644,6 +644,22 @@
 | `source/SrBipedChanges.cpp` | 49 (changes of characters) | all match |
 | `source/WeaponUpdate.cpp` | 166 (shots and strikes for the other machines; projectiles that are armed) | all match |
 | `source/PointerList.cpp` | 2 (PointerList.h: a list of pointers) | all match |
+| `source/SpawnPlaces.cpp` | 76 (places where characters of a group appear, and the list copies) | all match; left out: 0x005f2870, 0x005f2ad0 |
+| `source/PlaceSearch.cpp` | 72, and 16 in AISearch.h (search of an AI for a good place) | all match; left out: Run 0x005d2be0 |
+| `source/AIMovementSteps.cpp` | 2 (start behind cover, next reachable point of a path) | all match; left out: Advance 0x005f09c0, Update 0x005f1b70 |
+| `source/ScriptValue.cpp` | 2 (a place as a script value) | all match; left out: GetTransform 0x005f5a20 |
+| `source/SrPlayerCallOuts.cpp`, `SrPlayerNetwork.cpp` | call-outs of the players; what a player gets back when he returns to a match | all match |
+| `source/SrDataPipes.cpp` | the pipes for the changes of the world and for voice | all match; left out: WritePacket 0x007608c0, ReadPacket 0x00760cf0 |
+| `source/SrGameTypeBuyTime.cpp`, `SrGameTypeKills.cpp` | the time to buy; what follows when a player has died | all match |
+| `source/SrScriptPlayers.cpp` | the special words of the scripts for the artifact and for things that players have made | all match |
+| `source/SrSectorMap.cpp` | the map of a level | all match |
+| `source/WorldUpdateCollection.cpp` | 5 (the updates that shall make the next version of the world) | all match |
+| `source/SrBipedWeapons.cpp` | 74 (class `sr::Biped`: weapons, strikes, reloading, zoom) | all match |
+| `source/SrBipedThrowables.cpp` | 12 (class `sr::Biped`: things to throw) | all match |
+| `source/AimConstraint.cpp` | 14 | all match |
+| `source/HkPoseBones.cpp` | 8 (Havok: transforms of the bones of a pose) | all match |
+| `source/SrBipedFeet.cpp` | 2 (the feet on the ground, Havok's foot solver) | all match |
+| `source/SrBipedLimbs.cpp` | 1 (0x009656a0 BendLimb) | all match |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1582,3 +1598,57 @@
 - A user-written copy constructor changes how a value is passed: with the one of MaterialId 0x0093bba0 has 60%, without it 100%. It was added for RayCaster.
 - A wrong text can hide a wrong form: 0x00949240 matched byte for byte with the log name "stateerror"; only the check of the texts showed it. With the right name one register changed, and a named local for the condition (`const bool isBound = m_isBound;`) put it right. So run check_game.py, not only a comparison of bytes, before a function counts as done.
 - Two functions with the same bytes: a call to the wrong one also counts as a match. verify_copy.sh shows it as "across files", also when it is inside one file ("MORE THAN ONE" in refs_*.txt). Look at every such line. Examples: WriteItem 0x00881550 against WriteThrowable 0x008cf150, ReadBits for unsigned long 0x0065d6a0 against long 0x0065da30.
+- A `__forceinline` helper decides both ways about small functions: a loop moved into one turned an inlined destructor into calls (FindPlace), and `size()` nested in one was inlined where the plain call was not (Update 19 % to 56 %).
+- Two stores that cannot move past the stores after them: they went through the pointer of a small struct (`States::Set` in Search, 90 % to 100 %).
+- A copy constructor and operator= with the same code: `Cell current(*from);` calls 0x005e6eb0 alone, `Cell current; current = *from;` calls the default constructor first (63 % to 99.5 %).
+- One coordinate written through a reference (`velocity[2] = ...`) changes the registers of all three (GetDropPath 97 % to 100 %).
+- A result as a value or as an out parameter gives the same callers most of the time; the function itself shows it.
+- Arguments of an inline function that are read before the object: numbers into locals first, the object last (GetStartCover 34 % to 100 %).
+- A bit field tested with `shr; test dl,1` is a bool getter, `test byte,2` the member itself.
+- A `const X& point = v[i];` before a copy turns registers back (Update 56 % to 87 %).
+- Functions that call short functions of the main file need a file of their own (AIMovementSteps, 84 % to 100 %).
+- A `__forceinline` helper that needs a member goes into the class: as a free function its member arguments are loaded too early (State_Search 38 % to 100 %).
+- A global whose member function is called with arguments that are calls: a local pointer first (`Application* application = g_application;`) gives the load in front of them (Bot_Search).
+- A function that hardly fits because `ebx` instead of `edi` holds the zero everywhere: look at the END of the function. In
+  0x00758370 the form of one distance decided about the registers of the whole function; leave a part out for a test to find it.
+- The value of a function that returns a Vec3 is read through `eax` only with `const Vec3* p = &f();`; a const reference or a copy reads
+  the stack (0x00758370).
+- `mov [handle], 0` in front of NodeHandle::SetFromIndex: an ObjectHandle<T>, whose constructor sets 0; NodeHandle has none.
+- Texts for Dialogue::Say: `SharedWString text(L"");` in a block of its own, one for each call (`lea` of the text instead of `push eax`).
+- `cmp [player+x], eax` with the limit loaded first: the getter of the player's value returns `const int&`.
+- A state byte for exceptions in front of a call of a small function: cl did not see its body, so it stands in another .cpp
+  (MapCollision::Reset, in place in SrSector.cpp, called in SrSectorMap.cpp).
+- `mov [ecx], 0; mov [ecx+18h], 0; ...` over one base is an array of members; separate `lea` for each are separate members.
+- `number` of a parameter loaded in front of a virtual call and compared after it: write the call twice, once in each branch
+  (0x0076eda0).
+- A switch whose cases each jump to their own return: write out every case (0x00752cc0).
+- Take locals from the parameters only after the test of the class (`if (x->IsA(..)) { srPlayer* player = ..`).
+- `const bool*` for a byte that is copied without `setne`; an int result shows as `test eax, eax`.
+- A pointer as parameter of a constructor gives the null check of the conversion to the base class.
+- `if (c) end = a; else end = b;` is not the same as `const Vec3& end = c ? a : b`.
+- An implicit destructor does not set the vtable again; a class with MSVCR80 malloc/free needs its own static new and delete.
+- One more function in ObjectListBase also changes Havok::GroupRayCaster (0x0060ddf0, 99.1%), as NodeReference.h already says of itself.
+- A log function that takes its arguments by value: a function call among them is made before the last argument is pushed. With GAME_LOG_TO and the
+  call in the list cl pushes from right to left as in the exe (0x00943d50 78 -> 100%, 0x00941320 29 -> 72%).
+- A string for a call as a named local in its own block instead of a temporary (0x00941320 72 -> 98%); a named reference to a handle before Get() fixed
+  the rest of the registers.
+- `const bool isServer = manager->m_decidesTeams; if (isServer)` gives mov al / test al, al where the direct test gives cmp byte ptr. No volatile needed.
+- `ClassData* type = object->m_class; type->IsDerivedFrom(...)` for the last of several IsA tests swaps two registers (0x00944f80 -> 100%).
+- Bodies that cl sees but may not put in place (`__declspec(noinline)`) let several handles share one stack slot (0x00944f80).
+- Two references first, `const Entry& a = **x; const Entry& b = **y; return a.m_set > b.m_set;` as int gives the sbb / neg of a compare function (0x009459f0).
+- cl keeps values in registers across a called function only when its body is visible (RotationCode.h for 0x009656a0).
+- Factors of a product stand in the order of the symbol numbers: a member function instead of a free one, one more nested accessor, or a `const int&` in front of
+  a forceinline helper change it. Swapping the two factors in the text does nothing.
+- An inline function that returns a local matrix by value writes straight into the result (0x0097b0a0, 12 -> 100%).
+- An object that is fetched into a named variable before the call gives the tail jump and the order of the loads (0x0097b4c0, 32 -> 100%; 0x0093f8c0, 18 -> 100%).
+- A float that is passed as a struct by value is copied with mov/push instead of fld/fstp (AimConstraint).
+- A float that an inline member takes as `const float&` is copied with fld/fstp, a plain member assignment with movss (0x00940c10, 83 -> 100%, `FloatRamp::Set`).
+- Two flags: `a | b` returned as bool gives two movzx; `char v = (char)(a | b); if (v == 0) return false; return true;` gives mov al / or al / setne (0x0093efc0).
+- A small choice between two numbers that comes back as unsigned char from an inline function with two returns gives sete / lea [eax+eax+2] / movzx (0x00942a70).
+- A bool that is only handed on: the declaration must say bool, not int, else cl compares it first (0x0093efe0, SelectWeapon).
+- A getter that the exe calls everywhere belongs into the .cpp (Weapon::GetMuzzle and its three neighbours). With them moved, 0x008c3140 PlayOverlay and
+  0x008c3a10 UpdateShotOverlay of WeaponAnimStateEngine.cpp, which were left out for that reason, can be tried again.
+- A string for a call as a named variable in its own block, not as a temporary in the argument list, puts its address into the right place (0x0093fb00, 24 -> 100%).
+- `Resize(n, n)` and ResizeByPointer give different copy loops (0x009719f0).
+- Havok's class-specific operator new needs `__forceinline` to be put in place (0x007acbe0, 52 -> 100%).
+- +0xf90 is a srPlayer handle, but the class that is asked for at 0x01957a30 is humanPlayer::s_class (srPlayer::s_class is 0x019541c4): only the "across files" list showed it.

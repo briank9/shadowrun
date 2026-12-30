@@ -5,7 +5,6 @@
 #include "SrBiped.h"
 #include "AdeptJointElement.h"
 #include "AnimTransition.h"
-#include "BlendedRotation.h"
 #include "ClassData.h"
 #include "DirectionFrame.h"
 #include "ElementalElement.h"
@@ -114,74 +113,6 @@ RandomDirection& RandomDirection::SetInCone(RandomSource* random, const Vec3& di
     x = frame.Turn(0, local.x, local.y, forward) * length;
     y = frame.Turn(1, local.x, local.y, forward) * length;
     z = frame.Turn(2, local.x, local.y, forward) * length;
-    return *this;
-}
-
-// Turns from a to b on the short way, t from 0 to 1. Nearly equal rotations are mixed in a straight line.
-// FUNCTION: 007d1eb0 ?SetBlend@BlendedRotation@@QAEAAU1@ABUQuaternion@@0M@Z
-BlendedRotation& BlendedRotation::SetBlend(const Quaternion& a, const Quaternion& b, float t)
-{
-    Quaternion near_;
-    const Quaternion* pa = &a;
-    const Quaternion* pb = &b;
-    double sum = (double)b.x * a.x;
-    sum += b.y * pa->y;
-    sum += pb->z * pa->z;
-    sum += pa->w * b.w;
-    float dot = sum;
-
-    if (dot < g_zero)
-    {
-        dot = -dot;
-        near_.x = -b.x;
-        near_.y = -b.y;
-        near_.z = -b.z;
-        near_.w = -b.w;
-    }
-    else
-    {
-        near_.x = b.x;
-        near_.y = b.y;
-        near_.z = b.z;
-        near_.w = b.w;
-    }
-    if (dot < 0.949999988079071)
-    {
-        float one = g_one;
-        float angle = acosf(dot);
-        float scale = one / sinf(angle);
-        float shareB = sinf(t * angle);
-        float shareA = sinf((one - t) * angle);
-        x = (near_.x * shareB + a.x * shareA) * scale;
-        y = (near_.y * shareB + a.y * shareA) * scale;
-        z = (near_.z * shareB + a.z * shareA) * scale;
-        w = (near_.w * shareB + a.w * shareA) * scale;
-    }
-    else
-    {
-        x = (near_.x - a.x) * t + a.x;
-        y = (near_.y - a.y) * t + a.y;
-        z = (near_.z - a.z) * t + a.z;
-        w = (near_.w - a.w) * t + a.w;
-    }
-    float length = sqrtf(x * x + y * y + z * z + w * w);
-    float zero = g_zero;
-    float one = g_one;
-    if (AbsoluteValue(length - zero) <= g_epsilon)
-    {
-        w = one;
-        x = zero;
-        z = zero;
-        y = zero;
-    }
-    else
-    {
-        float scale = one / length;
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        w *= scale;
-    }
     return *this;
 }
 

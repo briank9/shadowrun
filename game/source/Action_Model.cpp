@@ -165,11 +165,9 @@ void Action_Model::Teleport(Adept::Entity* entity)
         srPlayer* player = ((Biped*)entity)->GetPlayer().Get();
         if (player && player->IsA(humanPlayer::s_class))
         {
-            Matrix4x3 matrix1;
-            Vec3 place = m_place.GetTransform(matrix1, GetOwner().Get()).position;
-            Matrix4x3 matrix2;
+            Vec3 place = m_place.GetTransform(GetOwner().Get()).position;
             AnglesOfMatrix angles;
-            angles.SetFromMatrix(m_place.GetTransform(matrix2, GetOwner().Get()));
+            angles.SetFromMatrix(m_place.GetTransform(GetOwner().Get()));
             player->SetPose(place, angles, 1);
             Adept::Cinema* cinema = g_mission->GetMainCinema().Get();
             if (cinema)
@@ -177,8 +175,7 @@ void Action_Model::Teleport(Adept::Entity* entity)
             return;
         }
     }
-    Matrix4x3 matrix;
-    entity->MoveTo(m_place.GetTransform(matrix, GetOwner().LookUp()), false);
+    entity->MoveTo(m_place.GetTransform(GetOwner().LookUp()), false);
 }
 
 // Does it for one object.

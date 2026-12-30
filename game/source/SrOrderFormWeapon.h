@@ -19,6 +19,7 @@ public:
 
     // Slot 7: any.
     void SetOwner(const Biped* owner, unsigned char slot);             // 0x00888c90
+    unsigned char GetSlot() const { return m_slot; }
 
     // Hands the new weapon to the character, who comes as the context.
     static bool GiveWeapon(Adept::OrderForm* order, Node* object, void* context);     // 0x00891e00

@@ -25,10 +25,12 @@ public:
 
     static Adept::ComponentClassData* s_class;                         // 0x01959cb0
 
-private:
-    // Throws so many at once.
-    void Throw(int number);                                            // 0x008647d0
+    // Throws so many at once, at the character.
+    void Throw(int number, Biped* character);                          // 0x008647d0
 
+private:
+
+private:
     float                          m_pauseTime;                        // +0x48
     float                          m_startTime;                        // +0x4c
     bool                           m_isStarting;                       // +0x50

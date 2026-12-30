@@ -134,6 +134,7 @@ public:
 
     // The one that goes on now, or 0.
     AnimTransition* GetTransition() const { return m_transition; }
+    bool GetFlag4() const { return m_flag4; }
     // Whether another state is wanted or a transition goes on.
     bool IsGoingToState() const { return (m_wantedState != -1 && m_wantedState != -2) || m_transition != 0; }
     bool GetFlag3() const { return m_flag3; }

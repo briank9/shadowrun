@@ -97,8 +97,10 @@ public:
     static NodeClassData* s_class;                                     // 0x0195a0f8
 
 private:
+    friend class Biped;
     friend class humanPlayer;
     friend class ControlsManager;
+    friend class Biped;
     friend void SnapInPlace(CameraManager* camera, const Angles& angles);
 
     ObjectHandle<srPlayer>      m_player;                              // +0x0c

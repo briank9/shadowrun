@@ -246,7 +246,7 @@ void BipedPositionUpdate::Apply(NetReadContext* context)
     }
     else
     {
-        biped->m_position = new PositionTrack(m_state.m_position, Vec3::NullVector(), time, kPositionSettings.m_shortestTime,
+        biped->m_position = ::new PositionTrack(m_state.m_position, Vec3::NullVector(), time, kPositionSettings.m_shortestTime,
                                               kPositionSettings.m_unknown0C, kBipedTolerance, kBipedTolerance);
         biped->m_yawTrack = new AngleTrack(m_state.m_yaw.m_value, 0.0f, time, kPositionSettings.m_shortestTime,
                                            kPositionSettings.m_unknown0C, s_yawTolerance, kBipedTolerance);
@@ -352,7 +352,7 @@ bool BipedPositionUpdate::IsDue(NetSendContext* context, int rates)
             state->m_isMoving = true;
             if (!state->m_position)
             {
-                state->m_position = new PositionTrack(m_state.m_position, Vec3::NullVector(), context->m_time, kPositionSettings.m_shortestTime,
+                state->m_position = ::new PositionTrack(m_state.m_position, Vec3::NullVector(), context->m_time, kPositionSettings.m_shortestTime,
                                                       kPositionSettings.m_unknown0C, kBipedTolerance, kBipedTolerance);
                 state->m_yaw = new AngleTrack(m_state.m_yaw.m_value, 0.0f, context->m_time, kPositionSettings.m_shortestTime,
                                               kPositionSettings.m_unknown0C, s_yawTolerance, kBipedTolerance);

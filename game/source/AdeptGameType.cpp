@@ -520,8 +520,8 @@ void GameType::Save(IO::Stream* stream, ErrorList* errors)
 }
 
 // Picks a random drop zone of the team, or any when the team has none, and gives its middle and the direction to its target.
-// FUNCTION: 004e89b0 ?PickSpawnPoint@GameType@Adept@@UAEXABUTeamId@@HAAUVec3@@AAUAngles@@H@Z
-void GameType::PickSpawnPoint(const TeamId& team, int unused, Vec3& position, Angles& angles, int unused2)
+// FUNCTION: 004e89b0 ?PickSpawnPoint@GameType@Adept@@UAEXABUTeamId@@HAAUVec3@@AAUAngles@@_N@Z
+void GameType::PickSpawnPoint(const TeamId& team, int size, Vec3& position, Angles& angles, bool isTest)
 {
     position = Vec3::Origin();
     angles = Angles::None();

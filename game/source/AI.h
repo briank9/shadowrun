@@ -206,7 +206,7 @@ public:
     void ForceStates(const SharedWString& lower, const SharedWString& upper);
 
     // Where a script has told the AI to go, and an object that goes with it.
-    const Matrix4x3& GetScriptPlace(Matrix4x3& out);
+    Matrix4x3 GetScriptPlace();
     void SetScriptPlace(const ScriptValue* target, const AI* object);
     // Ends what a script has forced on the AI: the place to go to and the lower and upper state.
     // INLINE: 008249a0 ?EndScriptOrders@AI@gaia@@QAEXXZ
@@ -240,6 +240,7 @@ public:
     AIBlackboard* GetBlackboard() const { return m_blackboard; }
     bool GetUnknown159() const { return m_unknown159; }
     void SetUnknown159(bool value) { m_unknown159 = value; }
+    bool GetUnknownAF() const { return m_unknownAF; }
     void SetUnknownAF(bool value) const { const_cast<AI*>(this)->m_unknownAF = value; }
     // Without the names of the groups it belongs to.
     const SharedWString& GetOwnName() const { return m_ownName; }

@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Search.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x0080a510-0x0080afff in the exe.
-// Left out: Update (0x0080b000). It matches only when the state of the search (gaia::Search::m_state) is volatile.
+// The functions are at 0x0080a510-0x0080b2d4 in the exe.
 #include "Bot_Search.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -190,6 +189,57 @@ void Bot_Search::Enter()
     StartSearch();
 }
 
+// Starts a search for the next place when it has waited long enough, and goes to one of the places that were found.
+// FUNCTION: 0080b000 ?Update@Bot_Search@sr@@UAE_NXZ
+bool Bot_Search::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (!owner->GetMovement()->GetState())
+        {
+            if (!m_isSearching)
+            {
+                double time = owner->GetTimeNow();
+                Adept::Application* application = g_application;
+                if (application->GetFactor(27, owner->GetTeam()) + m_nextTime < (float)time)
+                    StartSearch();
+            }
+            else if (m_search->TryLock())
+            {
+                if (m_search->GetState() == 3)
+                {
+                    gaia::AIMap::PositionList obstacles;
+                    owner->CollectObstacles(obstacles);
+                    {
+                        TeamId team(TeamId::kNoTeam);
+                        const Vec3& place = owner->GetTransform().position;
+                        obstacles.Add(gaia::AIMap::PositionInfo(place, 10.0f, 3, team));
+                    }
+                    int count = m_search->CountResults();
+                    const gaia::AIMap::Cell& cell = m_search->GetResult(RandomNumber() % count);
+                    owner->GetMovement()->Start(owner->GetEntity()->m_transform.position, cell.m_place, 12, owner->GetPathFlags(), obstacles, 10.0f, 0, 0, 0);
+                    m_isSearching = false;
+                }
+                else if (m_search->GetState() == 2)
+                {
+                    gaia::AIMap::PositionList obstacles;
+                    owner->CollectObstacles(obstacles);
+                    owner->GetMovement()->Start(owner->GetEntity()->m_transform.position, owner->GetEntity()->m_transform.position, 7, owner->GetPathFlags(), obstacles, 20.0f, 0, 0, 0);
+                    m_isSearching = false;
+                    gaia::Squad* squad = owner->GetSquad().Get();
+                    if (squad)
+                        squad->ForgetArea();
+                }
+                m_search->Unlock();
+            }
+        }
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(speed);
+    }
+    return true;
+}
 }
 // INLINE: 0080a5e0 ??_9Bot_Search@sr@@$BFM@AE
 // INLINE: 0080a5f0 ??_9Bot_Search@sr@@$BGA@AE

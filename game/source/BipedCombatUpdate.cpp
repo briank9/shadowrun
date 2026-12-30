@@ -192,7 +192,7 @@ void BipedCombatUpdate::Apply(NetReadContext* context)
         if (m_hasGhostMagic[context->m_slot])
             biped->SetSmokeAmount(DequantizeFloat(m_state.m_smokeAmount, 0.0f, 1.0f, kNumSmokeBits, false));
         if (m_state.m_slotInHand != biped->GetSlotInHand() && biped->HasWeaponInSlot(m_state.m_slotInHand))
-            biped->SelectWeapon(m_state.m_slotInHand, 0);
+            biped->SelectWeapon(m_state.m_slotInHand, false);
         if (!m_isReloadKnown)
         {
             if (m_state.m_isReloading)

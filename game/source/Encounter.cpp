@@ -28,11 +28,11 @@ void Encounter::UnregisterClass()
 void Encounter::RemoveMember(AI* member) { AI::RemoveMember(member); }
 
 // Leaves the choice to the list of the places where characters may come to life.
-// FUNCTION: 0059b1c0 ?FindSpawnPlace@Encounter@gaia@@QAEXABUTeamId@@AAUVec3@@AAUAngles@@ABV?$Array@V?$ObjectHandle@VNode@@@@@@HH@Z
-void Encounter::FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, const Array<ObjectHandle<Node> >& places, int unknown1,
-                               int unknown2)
+// FUNCTION: 0059b1c0 ?FindSpawnPlace@Encounter@gaia@@QAEXABUTeamId@@AAUVec3@@AAUAngles@@ABV?$Array@V?$ObjectHandle@VNode@@@@@@H_N@Z
+void Encounter::FindSpawnPlace(const TeamId& team, Vec3& place, Angles& angles, const Array<ObjectHandle<Node> >& places, int size,
+                               bool isTest)
 {
-    m_spawnPlaces->FindPlace(team, place, angles, places, unknown1, unknown2);
+    m_spawnPlaces->FindPlace(team, place, angles, places, size, isTest);
 }
 
 // Nothing of its own, only the function of the base class.

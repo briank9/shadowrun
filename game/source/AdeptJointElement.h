@@ -12,6 +12,7 @@ class Site;
 
 // One joint of a skeleton.
 // The class SourceElement between it and Elemental::Child is left out here.
+class RootJointElement;
 class JointElement : public Elemental::Child
 {
 public:
@@ -49,6 +50,9 @@ public:
     void CollectNamesAndSites(unsigned char& joint, unsigned char& marker, Array<SharedString>& names, Array<JointElement*>& joints,
                               Array<Site*>& markers);                  // 0x00518d30
 
+    // The element moves with this joint from now on. The name is ours.
+    void CarryElement(RootJointElement* element);                      // 0x00512260
+
     static NodeClassData* s_class;                                     // 0x01279334
 
 private:
@@ -78,11 +82,15 @@ public:
     // INLINE: 00513630 ?SetJointLocalPlacement@RootJointElement@Adept@@QAEXHABUMatrix4x3@@@Z
     void SetJointLocalPlacement(int joint, const Matrix4x3& placement) { m_localPlacements[joint] = placement; }
 
+    // Places a joint in the model; the joints below it move with it.
+    void PlaceJoint(int joint, const Matrix4x3& place);                // 0x00514380
+
     const Elemental::Bounds& GetWorldBounds() const { return m_bounds; }
     const Matrix4x3* GetJointLocalPlacements() const { return m_localPlacements; }
     Matrix4x3* GetJointLocalPlacements() { return m_localPlacements; }
     // Not the same for cl as an element of the table above: it reads the table at another time.
     Matrix4x3& GetLocalPlacementOf(int joint) { return m_localPlacements[joint]; }
+    int GetParentOfJoint(int joint) const { return m_parentNumbers[joint]; }
     JointElement* GetJoint(int joint) const { return m_joints[joint]; }
     int GetNumJoints() const { return m_numJoints; }
     bool HasJoints() const
@@ -125,7 +133,9 @@ private:
     Matrix4x3* m_modelPlacements;                                      // +0x258  as seen from the root, perhaps
     int        m_unknown25C;                                           // +0x25c
     Matrix4x3* m_localPlacements;                                      // +0x260
-    int        m_unknown264[3];                                        // +0x264
+    int        m_unknown264;                                           // +0x264
+    int*       m_parentNumbers;                                        // +0x268
+    int        m_unknown26C;                                           // +0x26c
     bool       m_unknown270;                                           // +0x270
     int        m_unknown274[3];                                        // +0x274
 };

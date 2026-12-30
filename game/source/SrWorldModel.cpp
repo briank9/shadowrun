@@ -43,7 +43,7 @@ void srWorldModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* erro
 {
     gaia::gaiaWorldModel::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
-        IO::ReadValue(stream, m_unknown90);
+        IO::ReadValue(stream, m_sky);
 }
 
 // FUNCTION: 007f5b20 ?Save@srWorldModel@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
@@ -51,6 +51,6 @@ void srWorldModel::Save(IO::Stream* stream, ErrorList* errors)
 {
     gaia::gaiaWorldModel::Save(stream, errors);
     if (!errors->HasErrors())
-        IO::WriteValue(stream, m_unknown90);
+        IO::WriteValue(stream, m_sky);
 }
 }

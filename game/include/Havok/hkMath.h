@@ -519,6 +519,9 @@ public:
         m_rotation.SetProduct(a.m_rotation, b.m_rotation);
         m_scale.SetProduct(a.m_scale, b.m_scale);
     }
+    void SetInverse(const hkQsTransform& a);                           // 0x00b3e9b0
+    // b as seen from a.
+    void SetInverseProduct(const hkQsTransform& a, const hkQsTransform& b);   // 0x00959e00
 
     hkVector4    m_translation;                                        // +0x00
     hkQuaternion m_rotation;                                           // +0x10

@@ -18,9 +18,11 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
+    const ResourceId& GetSky() const { return m_sky; }
+
     static Adept::EntityModelClassData* s_class;                       // 0x01959514
 
 private:
-    ResourceId m_unknown90;                                            // +0x90  nothing in the functions here says what it is
+    ResourceId m_sky;                                                  // +0x90  what srSectorMap draws around the map
 };
 }

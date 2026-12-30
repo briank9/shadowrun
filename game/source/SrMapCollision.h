@@ -12,13 +12,7 @@ namespace sr
 class MapCollision
 {
 public:
-    void Reset()
-    {
-        m_shape = 0;
-        m_loaded = 0;
-        m_id = g_noResource;
-        m_body = 0;
-    }
+    void Reset();                                                      // 0x0079fa80
     // Loads the shape if there is one. False when that fails.
     bool Load();                                                       // 0x007a1040
     // group: what has the same number does not touch.

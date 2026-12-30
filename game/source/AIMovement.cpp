@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // AIMovement.cpp - the name is ours, the exe does not give the original one away.
-// The movement of an AI character along a path. The functions are at 0x005eff10-0x005f2800 in the exe; those that are not here yet are
-// named in AIMovement.h.
+// The movement of an AI character along a path. The functions are at 0x005eff10-0x005f2800 in the exe; some more are in
+// AIMovementSteps.cpp.
 #include "AIMovement.h"
 #include "AIEntity.h"
 #include "AIMapGrid.h"
@@ -248,6 +248,7 @@ AIMovement::AIMovement(MoverAI* owner)
     m_mode = 0;
     m_start = g_noCell;
 }
+
 
 // Goes back from the last point of the path and gives the cell of the first one from which one cannot walk straight to the place;
 // g_noCell when there is none.

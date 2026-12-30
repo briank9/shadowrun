@@ -198,8 +198,7 @@ void Action_Animation::FinishStep()
                         Matrix4x3 local;
                         ((Matrix3x3&)local).SetFromAngles(angles);
                         (&local.x)[3] = place;
-                        Matrix4x3 base;
-                        m_place.GetTransform(base, GetOwner().Get());
+                        Matrix4x3 base = m_place.GetTransform(GetOwner().Get());
                         Matrix4x3 transform = local * base;
                         object->MoveTo(transform, false);
                     }

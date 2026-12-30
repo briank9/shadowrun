@@ -13,6 +13,15 @@ struct FloatRamp
         m_isOld = true;
     }
     void Start(const float& start, const float& end, float duration);  // 0x008f08c0
+    void Set(const float& start, const float& end, float duration)
+    {
+        m_time = 0.0f;
+        m_value = start;
+        m_start = start;
+        m_end = end;
+        m_duration = duration;
+        m_isOld = true;
+    }
     // Works out the value for the present time.
     void Update();                                                     // 0x00bc4580
     const float& Get()

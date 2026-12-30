@@ -42,6 +42,12 @@ class Weapon;
 class WeaponAnimStateEngine;
 class WeaponAnimTransitionState;
 
+// The number of a slot for a weapon, 7: none.
+struct WeaponSlot
+{
+    unsigned char m_number;
+};
+
 class Biped : public Object
 {
 public:
@@ -83,7 +89,7 @@ public:
     virtual void MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody);   // 0x007b28e0
     virtual bool ChangeHitMaterial(MaterialId& material);              // 0x007af840
     virtual void SetGlue(Havok::Glue* glue);                           // 0x007acbe0
-    virtual void Vf59(const Adept::EntityStep* step);                  // 0x00969100
+    virtual bool Vf59(const Adept::EntityStep* step);                  // 0x00969100
     virtual void SetModelColor(const Vec4& color);                     // 0x007ab510
     virtual void UpdateColorByHealth();                                // 0x007d3ad0
     virtual void InitParts(ErrorList* errors);                         // 0x00959980
@@ -134,28 +140,28 @@ public:
     virtual void PullTrigger(BipedModel* model);                        // 0x0093fd90
     virtual void PullTriggerWithValue(BipedModel* model, float value);  // 0x0093fca0
     // What the weapon does was reported by another machine.
-    virtual void ForwardFireInput(BipedModel* model, Weapon* weapon, bool hasFired, int unknown);     // 0x0093efe0
+    virtual void ForwardFireInput(BipedModel* model, Weapon* weapon, bool hasFired, bool isStarting);   // 0x0093efe0
     virtual void Reload(BipedModel* model);                            // 0x0093fff0
     virtual void Strike(BipedModel* model);                            // 0x0093f810
     virtual double Vf99();                                             // 0x007bc6a0  a time, see Weapon::CannotShoot
     virtual unsigned char GetSlotInHand();                             // 0x0093f030
-    virtual void SelectNextWeapon(int unknown);                        // 0x00942a70
-    virtual void SelectPreviousWeapon(int unknown);                            // 0x00940530
-    virtual void SelectWeapon(unsigned char slot, int unknown);        // 0x00943b90
+    virtual void SelectNextWeapon(bool isForced);                      // 0x00942a70
+    virtual void SelectPreviousWeapon(bool isForced);                  // 0x00940530
+    virtual void SelectWeapon(unsigned char slot, bool isForced);      // 0x00943b90
     virtual void AddWeapon(Weapon* weapon, unsigned char slot);                 // 0x0093f0d0
     virtual void DropWeapon(Weapon* weapon);                           // 0x0093f110
-    virtual void DropWeaponInSlot(char slot);                          // 0x00940840
-    virtual void VfA1();                                               // 0x0093f180
-    virtual void HandleWeaponInSlotA1();                               // 0x009408b0
+    virtual void DropWeaponInSlot(unsigned char slot);                 // 0x00940840
+    virtual void VfA1(Weapon* weapon);                                 // 0x0093f180
+    virtual void HandleWeaponInSlotA1(unsigned char slot);             // 0x009408b0
     virtual void DropAllWeapons();                                     // 0x00940920
     // What the messages of the server do, see BipedWeaponChange. Slot 7: any that is free.
     virtual void AttachWeapon(Weapon* weapon, unsigned char slot);     // 0x00943d50
     virtual void DetachWeapon(BipedModel* model, Weapon* weapon);      // 0x00940a80
-    virtual void DropWeaponInternal();                                 // 0x00945240
+    virtual void DropWeaponInternal(BipedModel* model, WeaponSlot slot);   // 0x00945240
     virtual bool HasWeaponOfType(const ResourceId& type);              // 0x009404a0
-    virtual char FindWeaponByType(const ResourceId& type);             // 0x00940420
+    virtual unsigned char FindWeaponByType(const ResourceId& type);             // 0x00940420
     // Throws what it held, for the direction and the place. Returns the turned offset of the hand.
-    virtual Vec3 Throw(Projectile* projectile, Vec3 angles, Vec3 position);          // 0x00941ac0
+    virtual Vec3 Throw(Projectile* projectile, Angles angles, Vec3 position);        // 0x00941ac0
     virtual bool VfAA(const BipedModel* model, HitData* hit, float cost);   // 0x007d3620
     virtual bool RegeneratesEssence();                                 // 0x007d4110
     virtual bool IsEssenceFull(float* missing);                        // 0x007d44c0
@@ -287,7 +293,7 @@ public:
     int  GetFreeHoldId();
     void UpdateEssence(float time);                                    // 0x007d61e0
     void ReleaseAbilities(BipedModel* model);                          // 0x007d96c0  tech, magic and held essence
-    void DropThrowables(BipedModel* model, int unknown);               // 0x00941020  a dying character
+    void DropThrowables(BipedModel* model, bool isRemoved);             // 0x00941020  a dying character
     void NotifyAllAbilities();                                         // 0x007b6800
     bool IsGliding();                                                  // 0x007d91f0
     void CloseGlider();
@@ -368,7 +374,7 @@ public:
     bool LoseTech(BipedModel* model, int tech);                        // 0x007d9d40  also from the quick slots of the player
     bool LoseMagic(BipedModel* model, int magic);                      // 0x007d9550
     // 0 for a number above 3.
-    const ObjectHandle<Weapon>* GetWeaponSlot(char slot);              // 0x0093f0a0
+    const ObjectHandle<Weapon>* GetWeaponSlot(unsigned char slot);     // 0x0093f0a0
     bool HasTech(int tech);                                            // 0x007d83e0
     bool HasMagic(int magic);                                          // 0x007d85e0
     void SwitchTechOn(int tech);                                       // 0x007d8500
@@ -413,7 +419,7 @@ public:
     // INLINE: 00797850 ?IsCrouching@Biped@sr@@QBE_NXZ
     bool IsCrouching() const { return m_unknownCF2; }
     // INLINE: 00797800 ?GetUnknown834@Biped@sr@@QBEDXZ
-    char GetUnknown834() const { return m_unknown834; }
+    char GetUnknown834() const { return m_nextWeapon; }
     void ToggleCrouching();                                            // 0x00798120
     // A soft change from the present zoom to another one.
     void StartZoomChange(float zoom);                                  // 0x00940c10
@@ -511,6 +517,8 @@ public:
     // His animations.
     // Whether his health is above the lowest one of the settings; nobody calls it.
     bool IsAliveFor(const ObjectModel* model, int unknown);  // 0x00959580
+    // The numbers of the model count the markers behind the joints.
+    Adept::Site* GetMarkerAt(const int& number) { return m_markers[number - m_joints.GetSize()]; }
     void InitJoints(ErrorList* errors);                                // 0x00959560  calls Vf8B
     void SetStateAt(int state, const Vec3& place, int unknown);        // 0x00959a20  the name is a guess
     void ReleaseAnimations();                                          // 0x0095baa0
@@ -580,7 +588,7 @@ public:
     };
 
     // Hit points of other kinds, the player and the round.
-    bool CanSee(const Adept::Entity* object);                          // 0x005293e0
+    int  CanSee(const Adept::Entity* object);                          // 0x005293e0
     bool IsUnknown9CA(const ObjectModel* model);                       // 0x007ab1b0  a flag of the model
     void ClearPlayer(srPlayer* player);                                // 0x007adf40
     void ClearDamageHistory();                                         // 0x007b3aa0
@@ -614,6 +622,8 @@ public:
     bool StartThrow(int group);                                        // 0x00942bc0
     bool CanCarryThrowable(int group);                                 // 0x00942ba0  one more
 
+    typedef std::list<ObjectHandle<Object>, ShadowrunAllocator<ObjectHandle<Object> > > ReachableObjects;
+
     // What the players, the modes of the game and the world use.
     int  GetMotionVariant() const { return m_motionVariant; }
     void SetCanAim(bool value) { m_unknown4E0 = value; }
@@ -638,16 +648,59 @@ public:
     bool IsUnknown989() const { return m_unknown989; }
     void SetAreaIndex(int index) { m_areaIndex = index; }
     int  GetAreaIndex() const { return m_areaIndex; }
+    // INLINE: 0077c780 ?SetUnknown904@Biped@sr@@QAEXXZ
+    void SetUnknown904() { m_unknown904 = true; }
+    // INLINE: 0077c7b0 ?Protect@Biped@sr@@QAEXM@Z
+    void Protect(float time)
+    {
+        m_isProtected = true;
+        m_timedEffectTime = time;
+    }
     bool IsProtected() const { return m_isProtected; }
     void SetProtected(bool value) { m_isProtected = value; }
     void SetTimedEffectTime(float time) { m_timedEffectTime = time; }
     void SetUnknown905(bool value) { m_unknown905 = value; }
     Vec3 GetAimDirection() const { return m_aimDirection; }
     const Vec3& GetAimDirectionReference() const { return m_aimDirection; }
-    Vec3 GetAimDirectionByCall() const;                                // 0x0077d520  the same
+    // The same, always called.
+    // INLINE: 0077d520 ?GetAimDirectionByCall@Biped@sr@@QBEXAAUVec3@@@Z
+    __declspec(noinline) void GetAimDirectionByCall(Vec3& direction) const { direction = m_aimDirection; }
     // Tells his anti-magic tech, if he has one that is at work, about the new character. The name is ours.
     void PassAntiMagicTo(Biped* character);                            // 0x0093f4d0
+    bool MayAskNextStrike();                                           // 0x0093efd0
+    const ObjectHandle<Adept::Site>* GetMarker364Of(const Weapon* weapon);            // 0x0093f1b0
+    void PlayThrow();                                                  // 0x0093fb00
+    void ResetWeaponState();                                           // 0x00940190
+    bool HasShotOverlay();                                             // 0x00940230  asks the animation
+    bool HasTooManyWeapons();                                          // 0x00940660
+    unsigned char FindFreeWeaponSlot(bool isLimited);                  // 0x00940730
     void OrderStartWeapon();                                           // 0x0093f6b0
+    // The names of these are ours.
+    Object* FindBestPickup(BipedModel* model, int kind);               // 0x009440f0
+    void PlayReload(bool unknown);                                     // 0x009427d0
+    bool IsOutOfAmmo();                                                // 0x0093ff70
+    // isLimited: not more than his kind can carry.
+    // For a thing to throw, 7: none. isTaken: the next call in this step gets another one.
+    char FindFreeThrowableSlot(int group, bool isTaken);               // 0x00941220
+    void UpdateWeaponActions(const Adept::EntityStep* step, float time);   // 0x00944610
+    void StartWeaponChange();                                          // 0x00943700
+    void NoteReachable(Object* object);
+    // Between how many slots he changes: with too many weapons only the first two.
+    unsigned char GetNumUsedSlots() 
+    {
+        if (HasTooManyWeapons())
+            return 2;
+        return 4;
+    }
+    // See SrBipedTracks.h.
+    static void TrackFrom(Object* object, const Vec3& position, const Quaternion& rotation, double time);
+    // 0 for a number that is no slot.
+    ObjectHandle<Weapon>* GetSlot(unsigned char slot)
+    {
+        if (slot < 4)
+            return &m_weapons[slot];
+        return 0;
+    }
     void SetNextViewMode(int mode) { m_nextViewMode = mode; }
 
 private:
@@ -892,6 +945,7 @@ private:
     FootIkRaycastInterface* m_footRays;                                // +0x65c  finds the ground for the two solvers
     hkFootPlacementIkSolver* m_unknown660;                             // +0x660  they put the feet on the ground
     hkFootPlacementIkSolver* m_unknown664;                             // +0x664
+    float                  m_unknown668;                               // +0x668
     // What turns the two feet or the body against the look; the first number of each pair belongs to m_unknown620[0].
     Quaternion             m_unknown670[2];                            // +0x670
     Quaternion             m_unknown690[2];                            // +0x690
@@ -923,24 +977,27 @@ private:
     bool                   m_unknown804;                               // +0x804  the poses of the body are up to date, and of the arms
     bool                   m_unknown805;                               // +0x805
     int                    m_zoom;                                     // +0x808  a guess
-    int                    m_unknown80C;                               // +0x80c
+    float                  m_unknown80C;                               // +0x80c
     FloatRamp              m_zoomRamp;                                 // +0x810  see StartZoomChange
     double                 m_unknown828;                               // +0x828
     bool                   m_unknown830;                               // +0x830
     bool                   m_unknown831;                               // +0x831
     bool                   m_isTriggerPulled;                          // +0x832
     unsigned char          m_weaponInHand;                             // +0x833  its slot, 4 or more: none
-    int                    m_unknown834;                               // +0x834
+    unsigned char          m_nextWeapon;                               // +0x834  the slot that he changes to, 7: none
+    unsigned char          m_lastWeapon;                              // +0x835  the slot that was in hand before, 7: none
     ObjectHandle<Weapon>   m_weapons[4];                               // +0x838
     bool                   m_unknown848;                               // +0x848
     bool                   m_unknown849;                               // +0x849
-    int                    m_unknown84C[4];                            // +0x84c
-    std::list<ObjectHandle<Object>, ShadowrunAllocator<ObjectHandle<Object> > > m_reachable;   // +0x85c  things that he can pick up; see TryTake
+    float                  m_unknown84C;                               // +0x84c
+    double                 m_weaponSlotTime;                           // +0x850  see FindFreeWeaponSlot
+    unsigned char          m_firstFreeWeaponSlot;                      // +0x858  at that time
+    ReachableObjects       m_reachable;                                // +0x85c  things that he can pick up; see TryTake
     float                  m_unknown868;                               // +0x868
     Array<Array<ObjectHandle<Projectile> > > m_throwables;             // +0x86c  one array for each group
-    int                    m_unknown874;                               // +0x874
-    ObjectHandle<Node>     m_unknown878;                               // +0x878
-    int                    m_unknown87C[3];                            // +0x87c
+    float                  m_unknown874;                               // +0x874  -1: he throws nothing
+    ObjectHandle<Projectile> m_thrownProjectile;                       // +0x878  what he throws now
+    double                 m_throwablePlaceTime;                       // +0x880  see FindFreeThrowableSlot
     Array<int>             m_throwableNumbers;                         // +0x888  for each group: from which place on to look for a free one
     int                    m_unknown890;                               // +0x890
     float                  m_unknown894;                               // +0x894

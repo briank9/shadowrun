@@ -140,7 +140,7 @@ void BipedWeaponChange::Apply()
         if (character)
         {
             GAME_LOG_TO(0, "stateofworldapply", (source, "UNBIND WEAPON : %d -> %d", weapon->GetHandleIndex(), character->GetHandleIndex()))
-            character->SelectPreviousWeapon(0);
+            character->SelectPreviousWeapon(false);
             BipedModel* model = character->GetBipedModelReference().GetByCall();
             character->DetachWeapon(model, weapon);
         }

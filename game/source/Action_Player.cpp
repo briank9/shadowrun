@@ -217,7 +217,7 @@ void Action_Player::FinishStep()
                         break;
                     }
                     case kNextWeapon:
-                        biped->SelectNextWeapon(0);
+                        biped->SelectNextWeapon(false);
                         break;
                     }
                 }

@@ -91,6 +91,8 @@ protected:
 namespace sr { struct SectorQuery; }
 namespace Adept
 {
+class DecalManager;
+
 class __declspec(novtable) SectorMap : public Cell
 {
 public:
@@ -108,9 +110,13 @@ public:
     static NodeClassData* s_class;                                     // 0x01278c74
 
 protected:
-    char                          m_unknown120[0x54];                  // +0x120
+    int                           m_unknown120;                        // +0x120
+    char                          m_unknown124[0x3c];                  // +0x124
+    short                         m_unknown160;                        // +0x160
+    char                          m_unknown162[0x12];                  // +0x162
     Array<ObjectHandle<Sector> >  m_sectors;                           // +0x174
     Array<ObjectHandle<Portal> >  m_portals;                           // +0x17c
-    char                          m_unknown184[0xc];                   // +0x184
+    ObjectHandle<DecalManager>    m_decals;                            // +0x184
+    int                           m_unknown188[2];                     // +0x188
 };
 }

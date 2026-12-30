@@ -118,6 +118,7 @@ public:
     static Adept::EntityClassData* s_class;                            // 0x01959ea8
 
 private:
+    friend class Biped;
     friend class CollidablePositionUpdate;
     friend class Magic;
     friend class ProjectileArmedUpdate;

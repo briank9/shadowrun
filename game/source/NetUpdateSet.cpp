@@ -267,6 +267,10 @@ void NetUpdateSet::Vf0C(const Netlib::DyconetConnectionIndex& client)
     }
 }
 
+// An empty set.
+// FUNCTION: 00861ce0 ??0NetUpdateSet@sr@@QAE@H@Z
+NetUpdateSet::NetUpdateSet(int number) : m_unknown10(0), m_unknown14(0), m_number(number) {}
+
 // Gives up its share in each update.
 // FUNCTION: 00861d00 ??1NetUpdateSet@sr@@QAE@XZ
 NetUpdateSet::~NetUpdateSet()

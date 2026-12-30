@@ -74,9 +74,9 @@ bool CollidablePositionUpdate::IsDue(NetSendContext* context, int rates)
         {
             if (state->m_position == 0)
             {
-                state->m_position = new PositionTrack(m_state.m_position, Vec3::NullVector(), context->m_time,
+                state->m_position = ::new PositionTrack(m_state.m_position, Vec3::NullVector(), context->m_time,
                                                       kPositionSettings.m_shortestTime, kPositionSettings.m_unknown0C, kPositionSettings.m_tolerance, kPositionSettings.m_unknown0C);
-                state->m_rotation = new QuatTrack(m_state.m_rotation, QuatTrack::NoStart(), context->m_time,
+                state->m_rotation = ::new QuatTrack(m_state.m_rotation, QuatTrack::NoStart(), context->m_time,
                                                   kPositionSettings.m_shortestTime, kPositionSettings.m_unknown0C, kRotationSettings.m_tolerance, kPositionSettings.m_unknown0C);
                 return true;
             }

@@ -352,6 +352,17 @@ public:
     bool IsAnyBitSet(unsigned position, unsigned numBits) const;       // 0x0065d090
     void SetFirstNumber(unsigned short value);                         // 0x0065d240
     void WriteBitsAt(unsigned position, const unsigned long& value, int numBits); // 0x0065e020
+    // Writes a number over one that stands there already.
+    // INLINE: 00760320 ??$WriteAt@KK$0O@@Bitstream@Netlib@@QAEXIABV?$bintOf@KK$0O@@1@H@Z
+    // INSTANTIATE: template void Netlib::Bitstream::WriteAt<unsigned long, unsigned long, 14>(unsigned, const Netlib::bintOf<unsigned long, unsigned long, 14>&, int);
+    template <class T, class Storage, int kNumBits>
+    void WriteAt(unsigned position, const bintOf<T, Storage, kNumBits>& value, int numBits)
+    {
+        unsigned oldPosition = m_position;
+        m_position = position;
+        Write(value);
+        m_position = oldPosition;
+    }
     // Whole bytes, at a place that is the start of a byte.
     void ReadAlignedBytes(void* data, unsigned size);                  // 0x0065cce0
     void WriteAlignedBytes(const void* data, unsigned size);           // 0x0065cd20

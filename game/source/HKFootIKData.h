@@ -22,6 +22,8 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
 
+    float GetMaxPelvisDrop() const { return m_maxPelvisDrop; }
+
     static NodeClassData* s_class;                                     // 0x01279fbc
 
 private:

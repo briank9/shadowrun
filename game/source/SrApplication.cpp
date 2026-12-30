@@ -728,7 +728,7 @@ static DebugSwitch* s_worldUpdateTime;                                 // 0x0194
 static DebugSwitch* s_worldUpdateDetail;                               // 0x01942c88
 static DebugSwitch* s_applicationStateChange;                          // 0x01942c8c
 static DebugSwitch* s_genericDebug;                                    // 0x01942c90
-static DebugSwitch* s_effectDebug;                                     // 0x01942c94
+DebugSwitch* g_effectDebug;                                            // 0x01942c94
 static DebugSwitch* s_worldStateChange;                                // 0x01942c98
 
 // Also makes the switches for the programmers and finds out the language: that of the first file with texts that is there.
@@ -742,7 +742,7 @@ void srApplication::RegisterClass()
     s_worldUpdateDetail = new DebugSwitch("NetWorldUpdateDetail");
     s_applicationStateChange = new DebugSwitch("NetApplicationStateChange");
     s_genericDebug = new DebugSwitch("GenericDebug");
-    s_effectDebug = new DebugSwitch("EffectDebug");
+    g_effectDebug = new DebugSwitch("EffectDebug");
     s_worldStateChange = new DebugSwitch("NetWorldStateChange");
     g_language = 0;
     SharedWString path;
@@ -776,8 +776,8 @@ void srApplication::UnregisterClass()
     s_applicationStateChange = 0;
     delete s_genericDebug;
     s_genericDebug = 0;
-    delete s_effectDebug;
-    s_effectDebug = 0;
+    delete g_effectDebug;
+    g_effectDebug = 0;
     delete s_worldStateChange;
     s_worldStateChange = 0;
 }

@@ -36,6 +36,15 @@ struct SeenCharacter
     // INLINE: 0077c870 ?IsShown@SeenCharacter@sr@@QBE_NXZ
     bool IsShown() const { return m_isSeen || m_isShownByVision; }
 
+    // INLINE: 0077c850 ?IsSeenOrUnknown02@SeenCharacter@sr@@QBE_NXZ
+    bool IsSeenOrUnknown02() const { return m_isSeen || m_unknown02; }
+    // INLINE: 0077c890 ?SetUnseen@SeenCharacter@sr@@QAEXXZ
+    void SetUnseen() { m_isSeen = m_unknown02 = m_isShownByVision = false; }
+    // INLINE: 0077c8b0 ?SetUnknown02@SeenCharacter@sr@@QAEX_N@Z
+    void SetUnknown02(bool value) { m_unknown02 = value; }
+    // INLINE: 0077c8c0 ?SetShownByVision@SeenCharacter@sr@@QAEX_N@Z
+    void SetShownByVision(bool isShown) { m_isShownByVision = isShown; }
+
     bool                m_isSeen;                                      // +0x00
     bool                m_isShownByVision;                             // +0x01
     bool                m_unknown02;                                   // +0x02

@@ -491,7 +491,7 @@ void srSquad::SpawnMember(bool isLeader)
     SharedWString unused2;
     Angles angles;
     Vec3 place;
-    m_ownEncounter.Get()->FindSpawnPlace(m_ownEncounter.Get()->GetTeam(), place, angles, m_spawnPlaces, m_unknown1B8, 0);
+    m_ownEncounter.Get()->FindSpawnPlace(m_ownEncounter.Get()->GetTeam(), place, angles, m_spawnPlaces, m_unknown1B8, false);
     ResourceId model = m_memberId;
     if (isLeader && m_hasLeader)
     {

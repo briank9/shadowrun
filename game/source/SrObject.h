@@ -29,7 +29,7 @@ NodeReference<FasaAnim::RedirectionTable>::operator=(const NodeReference<FasaAni
 }
 
 class AimConstraint;
-namespace Elemental { class Element; class Marker; }                     // the name of the second one is a guess
+namespace Elemental { class Element; }
 
 namespace sr
 {
@@ -96,7 +96,8 @@ public:
     virtual void SetGlue(Havok::Glue* glue);                           // 0x008da4e0
 
     virtual void UpdateLife(const Adept::EntityStep* step);            // 0x008e3b50
-    virtual void Vf59(const Adept::EntityStep* step);                  // 0x008e00d0  moves joints and markers after the object has moved
+    // Moves joints and markers after the object has moved; returns whether it did.
+    virtual bool Vf59(const Adept::EntityStep* step);                  // 0x008e00d0
     virtual void AddToSounds();                                        // 0x008da160
     virtual void RemoveFromSounds();                                   // 0x008da180
     virtual void UpdateMovementSound(float deltaTime);                 // 0x008db110

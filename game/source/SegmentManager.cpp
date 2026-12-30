@@ -48,7 +48,7 @@ void SegmentManager::Draw(Elemental::Snapshot* snapshot, Elemental::ParameterSco
 }
 
 // Deletes all groups with their beams.
-// FUNCTION: 008871d0 ?Clear@SegmentManager@sr@@AAEXXZ
+// FUNCTION: 008871d0 ?Clear@SegmentManager@sr@@QAEXXZ
 void SegmentManager::Clear()
 {
     for (int i = 0; i < m_sets.GetSize(); i++)

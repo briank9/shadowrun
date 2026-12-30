@@ -235,6 +235,8 @@ public:
     // Pays attention to everybody again.
     // INLINE: 00825160 ?StopIgnoringAll@MoverAI@gaia@@QAEXXZ
     void StopIgnoringAll() { m_ignored.Clear(); }
+    ObjectList<AI>& GetIgnored() { return m_ignored; }
+    ObjectHandle<AI>& GetScriptTargetCharacter() { return m_scriptTargetCharacter; }
     bool KnowsThreatAt(Vec3 place);
     // Finds what this AI knows about the character; with all also when it has not become aware of it.
     Threat* FindThreat(AI* character, bool all);
@@ -275,7 +277,7 @@ protected:
     __forceinline bool MoveOn(const Vec3& target, AIMap::PositionList& obstacles)
     {
         const Matrix4x3& transform = GetTransform();
-        return m_movement->Update(transform.position, target, obstacles, &m_isStuck);
+        return m_movement->Update(transform.position, target, &obstacles, &m_isStuck);
     }
     void DeleteThreats();
     // INLINE: 005bdba0 ?IsMoreImportant@MoverAI@gaia@@KA_NPAVThreat@2@0@Z

@@ -170,11 +170,11 @@ double srThreat::GetNearness()
     if (m_unknown4D0[0])
     {
         nearness = owner->GetHologramNearness() + nearness;
-        if (m_unknown470[2] > 4.0)
+        if (m_unknown480 > 4.0)
             return 0.0f;
-        if (m_unknown470[2] < 0.5)
+        if (m_unknown480 < 0.5)
             nearness = nearness + 150.0;
-        nearness = nearness - (float)(m_unknown470[2] * m_unknown470[2]);
+        nearness = nearness - (float)(m_unknown480 * m_unknown480);
     }
     else if (m_kind == kKindPlace)
         nearness = m_unknown4E8 + nearness;

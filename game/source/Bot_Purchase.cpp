@@ -209,7 +209,7 @@ void Bot_Purchase::FinishStep()
                                 ResourceId old = entity->m_weaponIds[slot];
                                 if (old != g_noResource && slot != 0)
                                 {
-                                    player->GetBiped().Get()->SelectNextWeapon(0);
+                                    player->GetBiped().Get()->SelectNextWeapon(false);
                                     m_buyTime = g_gameClock->GetExactTime();
                                     owner->SetWeaponTime(m_buyTime);
                                     hasBought = true;

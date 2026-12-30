@@ -183,11 +183,10 @@ float AI::GetDistanceSquared(AI* other, bool isFlat)
 }
 
 // Returns the place of the object that a script has told the AI to go to.
-// FUNCTION: 005c76a0 ?GetScriptPlace@AI@gaia@@QAEABUMatrix4x3@@AAU3@@Z
-const Matrix4x3& AI::GetScriptPlace(Matrix4x3& out)
+// FUNCTION: 005c76a0 ?GetScriptPlace@AI@gaia@@QAE?AUMatrix4x3@@XZ
+Matrix4x3 AI::GetScriptPlace()
 {
-    m_scriptTarget.GetTransform(out, m_scriptObject.LookUp());
-    return out;
+    return m_scriptTarget.GetTransform(m_scriptObject.LookUp());
 }
 
 // FUNCTION: 005c7700 ?RegisterClass@AI@gaia@@SAXXZ
@@ -656,8 +655,7 @@ void AI::PrepareStep()
         PrepareStates();
         if (m_hasScriptTarget && (m_forcedUpper || m_forcedLower))
         {
-            Matrix4x3 place;
-            m_scriptPlace = GetScriptPlace(place).position;
+            m_scriptPlace = GetScriptPlace().position;
         }
     }
     if (Vf43())
@@ -733,8 +731,7 @@ void AI::SetScriptPlace(const ScriptValue* target, const AI* object)
     if (target)
     {
         m_scriptTarget = *target;
-        Matrix4x3 place;
-        m_scriptPlace = GetScriptPlace(place).position;
+        m_scriptPlace = GetScriptPlace().position;
     }
     else
     {

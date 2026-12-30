@@ -33,9 +33,25 @@ private:
     int          m_next;                                               // +0x10
 };
 
+namespace sr
+{
+// How the tracks decide whether a new value is needed. The rotations use the position's numbers except for the tolerance.
+struct TrackSettings
+{
+    float m_shortestTime;                                              // +0x00  in seconds
+    float m_unknown04;                                                 // +0x04
+    float m_tolerance;                                                 // +0x08
+    float m_unknown0C;                                                 // +0x0c
+};
+extern const TrackSettings kPositionSettings;                        // 0x00f61830
+extern const TrackSettings kRotationSettings;                        // 0x00f61840
+}
+
 class PositionTrack
 {
 public:
+    // For the files where the exe calls it; the others write ::new.
+    static void* operator new(unsigned int size);                      // 0x004014fb
     // The two times limit how often NeedsUpdate wants a new value; the two tolerances say how far off the other side may be.
     PositionTrack(const Vec3& place, const Vec3& velocity, double time, float shortestTime, float unknown1, float tolerance, float unknown2);   // 0x00bcad20
     // INLINE: 00611eb0 ??1PositionTrack@@QAE@XZ
@@ -57,6 +73,15 @@ public:
     const Vec3& GetVelocity() const { return m_velocity; }
     const float& GetUnknownD0() const { return m_unknownD0; }
     double GetUnknown30() const { return m_unknown30; }
+    void SetVelocity(const Vec3& velocity) { m_velocity = velocity; }
+    // The object has just been thrown.
+    // INLINE: 0093ee50 ?StartThrow@PositionTrack@@QAEXXZ
+    void StartThrow()
+    {
+        m_isThrown = true;
+        m_unknownC4 = 0;
+        m_unknownC8 = 0.0f;
+    }
 
 private:
     char          m_unknown00[0x10];                                   // +0x00
@@ -66,7 +91,11 @@ private:
     double        m_unknown30;                                         // +0x30
     char          m_unknown38[0x48];                                   // +0x38
     SampleHistory m_intervals;                                         // +0x80  the times between the updates
-    char          m_unknown94[0x3c];                                   // +0x94
+    char          m_unknown94[0x2c];                                   // +0x94
+    bool          m_isThrown;                                          // +0xc0  see StartThrow
+    int           m_unknownC4;                                         // +0xc4
+    float         m_unknownC8;                                         // +0xc8
+    int           m_unknownCC;                                         // +0xcc
     float         m_unknownD0;                                         // +0xd0  the track of the rotation takes it over
     double        m_lastTime;                                          // +0xd8  of GetAt during a blend, -1: none
     char          m_unknownE0[0x20];                                   // +0xe0
@@ -75,6 +104,8 @@ private:
 class QuatTrack
 {
 public:
+    // For the files where the exe calls it; the others write ::new.
+    static void* operator new(unsigned int size);                      // 0x004014fb
     QuatTrack(const Quaternion& rotation, const Quaternion& unknown, double time, float shortestTime, float unknown1, float tolerance, float unknown2);   // 0x00bcaf90
     // INLINE: 00611ef0 ??1QuatTrack@@QAE@XZ
     // INLINE: 006120e0 ??_GQuatTrack@@QAEPAXI@Z
@@ -87,9 +118,11 @@ public:
         static const Quaternion zero(g_zero, g_zero, g_zero, g_zero);  // 0x0195a290
         return zero;
     }
+    static const Quaternion& NoStartByCall();                          // 0x0093f2d0  for the places where the exe calls it
     bool NeedsUpdate(double time, const Quaternion& rotation);         // 0x00bc9840
     void Update(double time, double receiveTime, const Quaternion& rotation, float blendTime, int unknown1, float unknown2);   // 0x00bca9d0
     Quaternion GetAt(double time);                                     // 0x00bc9ab0
+    void Finish();                                                     // 0x00bcad00
 
 private:
     char          m_unknown00[0x90];                                   // +0x00

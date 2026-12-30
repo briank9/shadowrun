@@ -33,7 +33,7 @@ bool srGameType::IsWantedLoadOut(const LoadOutPref* pref, const TeamId& team)
     return (unsigned)pref->m_unknown64 == race;
 }
 
-// Left out: GetNumBots (0x00754c70) - 700/680 bytes, loop and branch layout differs in plain C++ after honest tries.
+// Left out: GetNumBots (0x00754c70) - 680/680 bytes, in two comparisons the value stays in memory (97.5 %).
 // Adds bots with names from the list to a team.
 // FUNCTION: 00755b40 ?AddBots@srGameType@sr@@QAEXPAVTeam@Adept@@H@Z
 void srGameType::AddBots(Adept::Team* team, int count)

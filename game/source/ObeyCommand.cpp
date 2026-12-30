@@ -256,8 +256,7 @@ void MoveToObeyCommand::Start(srAI* character, State_Obey* state)
     if (moveTo)
     {
         m_place.ForgetObject();
-        Matrix4x3 place;
-        moveTo->SetGoal(m_place.GetTransform(place, character->GetSquad().Get()).position);
+        moveTo->SetGoal(m_place.GetTransform(character->GetSquad().Get()).position);
         state->SetStates(moveTo, 0);
     }
 }

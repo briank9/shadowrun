@@ -35,6 +35,7 @@ public:
 
     void SetNumber(__int64 number) { m_number = number; }
     __int64 GetNumber() const { return m_number; }
+    int GetSector() const { return m_sector; }
     const ObjectHandle<Elemental::Element>& GetElement() const { return m_element; }
     float GetUnknown54() const;                                        // 0x008ea740  a number of the settings
 

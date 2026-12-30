@@ -56,6 +56,15 @@ extern LogSpooler* g_logSpooler;                                       // 0x0126
 extern bool g_areBotsDisabled;                                         // 0x01953fe1  the name is a guess
 extern bool g_unknown11B63EB;                                          // 0x011b63eb
 
+// Whether it is the number of another player.
+// FUNCTION: 007515e0 ?IsOther@PlayerIdentifier@Adept@@QBEHABV12@@Z
+int Adept::PlayerIdentifier::IsOther(const PlayerIdentifier& other) const
+{
+    if (!(*this == other))
+        return 1;
+    return 0;
+}
+
 namespace sr
 {
 Adept::ReceiverClassData* srGameType::s_class;
@@ -555,19 +564,19 @@ bool srGameType::HasRespawnedPlayer()
 }
 
 // Picks one of the places of the mission where nobody was lately; without the map of the AI or a free place any of them.
-// FUNCTION: 007525e0 ?PickSpawnPoint@srGameType@sr@@UAEXABUTeamId@@HAAUVec3@@AAUAngles@@H@Z
-void srGameType::PickSpawnPoint(const TeamId& team, int unused, Vec3& position, Angles& angles, int unused2)
+// FUNCTION: 007525e0 ?PickSpawnPoint@srGameType@sr@@UAEXABUTeamId@@HAAUVec3@@AAUAngles@@_N@Z
+void srGameType::PickSpawnPoint(const TeamId& team, int size, Vec3& position, Angles& angles, bool isTest)
 {
     srMission* mission = (srMission*)GetMission();
     gaia::AIMap* map = gaia::g_worldAI->GetMap();
-    if (map->GetData() && map->GetData()->HasGrid(gaia::GetGridOfSize(unused)))
+    if (map->GetData() && map->GetData()->HasGrid(gaia::GetGridOfSize(size)))
     {
-        m_spawnPlaces->FindPlace(team, position, angles, (const Array<ObjectHandle<Node> >&)mission->GetDropZones(), unused, unused2);
+        m_spawnPlaces->FindPlace(team, position, angles, (const Array<ObjectHandle<Node> >&)mission->GetDropZones(), size, isTest);
         if (position == gaia::GetNowhere())
-            gaia::gaiaGameType::PickSpawnPoint(team, unused, position, angles, unused2);
+            gaia::gaiaGameType::PickSpawnPoint(team, size, position, angles, isTest);
         return;
     }
-    gaia::gaiaGameType::PickSpawnPoint(team, unused, position, angles, unused2);
+    gaia::gaiaGameType::PickSpawnPoint(team, size, position, angles, isTest);
 }
 
 // Adds to the number at +0x478 of the player, which is sent with his statistics. What it counts is not known.
@@ -628,6 +637,25 @@ void srGameType::MarkForRespawn(Adept::Player* player)
     }
     else
         ((srPlayer*)player)->m_unknown239 = false;
+}
+
+// FUNCTION: 00752cc0 ?IsTooLateForRace@srGameType@sr@@QAE_NXZ
+bool srGameType::IsTooLateForRace()
+{
+    switch (m_state)
+    {
+    case Adept::kGameNotRunning: return false;
+    case Adept::kGamePrepare: return false;
+    case Adept::kGameBuyTime: return false;
+    case Adept::kGameRunning: return true;
+    case Adept::kGameOvertime: return true;
+    case Adept::kGameRoundOver: return true;
+    case Adept::kGameAfterRound: return false;
+    case Adept::kGameScores: return false;
+    case Adept::kGameReset: return false;
+    case Adept::kGameEnd: return true;
+    default: return false;
+    }
 }
 
 // What the mode says about a race. 0: there is no race with this number.
@@ -1953,6 +1981,8 @@ Adept::Team* srGameType::FindLastTeamAlive()
     return found;
 }
 
+// Left out: RewardKill (0x0075b350) - 2570/2534 bytes, the amount and the reason are in registers instead of on the stack (58 %).
+
 // FUNCTION: 0075e0e0 ?Load@srGameType@sr@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void srGameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 {
@@ -2558,3 +2588,18 @@ void srGameType::EnterRoundOver()
 // INSTANTIATE: template class std::_Vector_const_iterator<sr::srGameTypeRaceData*, HeapAllocator<sr::srGameTypeRaceData*> >;
 // INSTANTIATE: template class std::_Vector_iterator<sr::srGameTypeRaceData*, HeapAllocator<sr::srGameTypeRaceData*> >;
 // INSTANTIATE: template class HeapAllocator<sr::srGameTypeRaceData*>;
+// INLINE: 00751790 ?GetRecentAttacker@Biped@sr@@QBEABVPlayerIdentifier@Adept@@XZ
+// INLINE: 007519f0 ?GetStartMoney@srGameType@sr@@QBEHXZ
+// INLINE: 00751b20 ?AreStatisticsShown@srGameType@sr@@QBE_NXZ
+// INLINE: 00753620 ?end@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBE?AV?$_Const_iterator@$0A@@12@XZ
+// INLINE: 007536b0 ?end@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBE?AV?$_Const_iterator@$0A@@12@XZ
+// INLINE: 00753840 ?deallocate@?$HeapAllocator@W4SpellNumber@sr@@@@QAEXPAW4SpellNumber@sr@@I@Z
+// INLINE: 00753890 ?deallocate@?$HeapAllocator@PAVsrGameTypeSound@sr@@@@QAEXPAPAVsrGameTypeSound@sr@@I@Z
+// INLINE: 007538e0 ?deallocate@?$HeapAllocator@PAVsrGameTypeRaceData@sr@@@@QAEXPAPAVsrGameTypeRaceData@sr@@I@Z
+// INLINE: 007539b0 ??C?$_Const_iterator@$0A@@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBEPBU?$Share@N@srPlayer@sr@@XZ
+// INLINE: 00753b60 ??$_Unchecked_move_backward@PAW4SpellNumber@sr@@PAW412@@stdext@@YAPAW4SpellNumber@sr@@PAW412@00@Z
+// INLINE: 00756320 ?begin@?$list@U?$Share@N@srPlayer@sr@@V?$HeapAllocator@U?$Share@N@srPlayer@sr@@@@@std@@QBE?AV?$_Const_iterator@$0A@@12@XZ
+// INLINE: 00756330 ?begin@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBE?AV?$_Const_iterator@$0A@@12@XZ
+// INLINE: 00756370 ??C?$_Const_iterator@$0A@@?$list@U?$Share@M@srPlayer@sr@@V?$HeapAllocator@U?$Share@M@srPlayer@sr@@@@@std@@QBEPBU?$Share@M@srPlayer@sr@@XZ
+// INLINE: 00759d50 ??$_Uninit_move@PAW4SpellNumber@sr@@PAW412@V?$HeapAllocator@W4SpellNumber@sr@@@@U_Undefined_move_tag@std@@@std@@YAPAW4SpellNumber@sr@@PAW412@00AAV?$HeapAllocator@W4SpellNumber@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0075ca30 ??$_Uninit_move@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@std@@PAW4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@U_Undefined_move_tag@2@@std@@YAPAW4SpellNumber@sr@@V?$_Vector_iterator@W4SpellNumber@sr@@V?$HeapAllocator@W4SpellNumber@sr@@@@@0@0PAW412@AAV?$HeapAllocator@W4SpellNumber@sr@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z

@@ -155,6 +155,34 @@ public:
 
     const int& GetRace() const { return m_race; }
 
+    // The effects of a strike by its number; the last one counts for the rest. The names are ours.
+    // INLINE: 0093f5c0 ?GetStrikeHitEffect@BipedModel@sr@@QBE?AUResourceId@@H@Z
+    ResourceId GetStrikeHitEffect(int strike) const
+    {
+        if (!m_unknown84C.GetSize())
+            return g_noResource;
+        if (strike >= m_unknown84C.GetSize())
+            strike = m_unknown84C.GetSize() - 1;
+        return m_unknown84C[strike];
+    }
+    // INLINE: 0093f610 ?GetSwingEffect@BipedModel@sr@@QBE?AUResourceId@@H@Z
+    ResourceId GetSwingEffect(int strike) const
+    {
+        if (!m_unknown854.GetSize())
+            return g_noResource;
+        if (strike >= m_unknown854.GetSize())
+            strike = m_unknown854.GetSize() - 1;
+        return m_unknown854[strike];
+    }
+    // INLINE: 0093f660 ?GetStrikeSurfaceEffect@BipedModel@sr@@QBE?AUResourceId@@H@Z
+    ResourceId GetStrikeSurfaceEffect(int strike) const
+    {
+        if (!m_unknown85C.GetSize())
+            return g_noResource;
+        if (strike >= m_unknown85C.GetSize())
+            strike = m_unknown85C.GetSize() - 1;
+        return m_unknown85C[strike];
+    }
     // Which grid of the map of the AI is for a character of its size.
     int GetMapSize() const { return m_unknown848; }
     bool GetUnknown9C9() const { return m_unknown9C9; }
@@ -394,7 +422,7 @@ protected:
     int m_unknown984;                                                  // +0x984
     Array<int> m_unknown988;                                           // +0x988
     ResourceId m_unknown990;                                           // +0x990
-    BipedReference m_unknown998;                          // +0x998
+    BipedReference m_footIk;                                           // +0x998  a Havok::HKFootIKData
     float m_unknown99C[5];                                             // +0x99c
     SharedWString m_unknown9B0[5];                                     // +0x9b0
     bool m_unknown9C4;                                                 // +0x9c4

@@ -136,7 +136,11 @@ private:
 // A walk through all areas that a box touches. Only the start is known.
 struct AIMapAreaWalk
 {
+    AIMapAreaWalk() : m_grid(0) {}
     void Begin(AIMapGrid* grid, int area, const OrientedBox& box);     // 0x005d9f20
+    // All areas around one, up to a distance.
+    void Begin(AIMapGrid* grid, int area, float distance);             // 0x005d9870
+    int  Next();                                                       // 0x005d9920  -1 at the end
 
     AIMapGrid* m_grid;                                                 // +0x00
     int        m_radius[3];                                            // +0x04  in areas

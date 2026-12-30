@@ -138,9 +138,9 @@ void humanPlayer::CreateAchievements()
 }
 
 // Gives a player who left and came back his old place again, and creates his achievements object if local and signed in.
-// FUNCTION: 007c2f30 ?Recover@humanPlayer@sr@@UAEXVPlayerIdentifier@Adept@@HPB_WABUResourceId@@UTeamId@@_NPAVDyconetConnectionIdentifier@Netlib@@PBD6@Z
+// FUNCTION: 007c2f30 ?Recover@humanPlayer@sr@@UAEXVPlayerIdentifier@Adept@@HPB_WABUResourceId@@UTeamId@@_NPAVDyconetConnectionIdentifier@Netlib@@PB_N6@Z
 void humanPlayer::Recover(Adept::PlayerIdentifier id, int number, const wchar_t* name, const ResourceId& look, TeamId team,
-                          bool isSpectator, Netlib::DyconetConnectionIdentifier* connection, const char* magic, const char* tech)
+                          bool isSpectator, Netlib::DyconetConnectionIdentifier* connection, const bool* magic, const bool* tech)
 {
     srPlayer::Recover(id, number, name, look, team, isSpectator, connection, magic, tech);
     if (Vf13() && Netlib::UserManager::s_instance->m_onlineUser.m_value < Netlib::LocalUserIndex::kNobody)

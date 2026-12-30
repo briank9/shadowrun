@@ -2,6 +2,7 @@
 // Only what the files here use so far. The names of the members are guesses.
 #pragma once
 
+#include "AISearch.h"
 #include "GameMath.h"
 #include "GameMemory.h"
 #include "ObjectHandle.h"
@@ -13,7 +14,6 @@ namespace gaia
 {
 class AI;
 class MoverAI;
-struct PathFlags;
 
 class Threat
 {
@@ -81,7 +81,7 @@ public:
     // Where it is, seen from the owner. The frame of Bot_Team::Update (0x008155d0) is aligned for it.
     struct __declspec(align(16)) Offset
     {
-        Offset() {}
+        Offset() { Clear(); }
         // From the place and the direction of a viewer to a point.
         // 0x00815210
         Offset(const Matrix4x3& viewer, const Vec3& point)
@@ -90,6 +90,7 @@ public:
             Set(viewer, point);
         }
         void Clear();                                                  // 0x005f8db0
+        Offset& operator=(const Offset& other);                        // 0x005d0a40
         void Set(const Matrix4x3& viewer, const Vec3& point);          // 0x005f9820
         // Whether the point is in front of the viewer; 3 asks for less than 22.5 degrees, 0 for nothing.
         bool IsInFront(int sideways, int upwards);                     // 0x005f8eb0
@@ -187,8 +188,8 @@ public:
     // INLINE: 00770a90 ?GetUnknown440@Threat@gaia@@QBE_NXZ
     bool GetUnknown440() const { return m_unknown440; }
     bool GetUnknown441() const { return m_unknown441; }
-    double GetUnknown478() const { return m_unknown470[1]; }
-    double GetUnknown480() const { return m_unknown470[2]; }
+    double GetUnknown478() const { return m_unknown478; }
+    double GetUnknown480() const { return m_unknown480; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
     Offset& GetOwnerOffset() { return m_ownerOffset; }
     // INLINE: 00770ae0 ?GetUnknown290@Threat@gaia@@QBEABUOffset@12@XZ
@@ -216,7 +217,7 @@ public:
     void SetUnknown493() { m_unknown493 = true; }
     void SetUnknown4CE() { m_unknown4CC[2] = true; }
     // How it can move along a path. The name is a guess.
-    const PathFlags& GetPathFlags() const { return (const PathFlags&)m_unknown470; }
+    const PathFlags& GetPathFlags() const { return m_pathFlags; }
     // INLINE: 005bd910 ?GetNoticeTime@Threat@gaia@@QBENXZ
     double GetNoticeTime() const { return m_noticeTime; }
     // INLINE: 005bd920 ?GetUnknown446@Threat@gaia@@QBE_NXZ
@@ -228,7 +229,7 @@ public:
     // INLINE: 005bd950 ?GetAwareness@Threat@gaia@@QBEHXZ
     int GetAwareness() const { return m_awareness; }
     // INLINE: 005bd960 ?GetLinkedThreat@Threat@gaia@@QBEPAV12@XZ
-    Threat* GetLinkedThreat() const { return m_linkedThreat; }
+    Threat* GetLinkedThreat() const { return m_linkedThreat.m_threat; }
     // INLINE: 005bd970 ?GetNumLinks@Threat@gaia@@QBEHXZ
     int GetNumLinks() const { return m_numLinks; }
     ObjectHandle<AI> GetCharacter() const { return m_character; }
@@ -238,9 +239,30 @@ public:
         return handle.LookUp();
     }
 
+    // Finds a level by its name, for example "immediate 1".
+    static bool FindLevel(const SharedWString& name, int* level);         // 0x005d0180
+
 protected:
+    void Init(MoverAI* owner);                                         // 0x005ceb00
+    void ReadCharacter(AI* character);                                 // 0x005cf050
+    // Notes what the owner sees of it now.
+    void UpdateOffsets();                                              // 0x005cf3a0
+
     // Whether that is the character of the owner itself.
     bool IsOwnersCharacter(Adept::Entity* character);                  // 0x005cfda0
+
+    // Another threat, which counts how many point to it.
+    struct Link
+    {
+        Link() : m_threat(0) {}
+        ~Link()
+        {
+            if (m_threat)
+                m_threat->m_numLinks--;
+        }
+
+        Threat* m_threat;                                              // +0x00
+    };
 
     static int s_turn;                                                 // 0x01279de8
 
@@ -276,12 +298,16 @@ protected:
     bool                  m_unknown445;                                // +0x445
     bool                  m_unknown446;                                // +0x446
     bool                  m_unknown447;                                // +0x447
-    double                m_unknown448[3];                             // +0x448
+    double                m_unknown448[2];                             // +0x448
+    float                 m_unknown458;                                // +0x458
+    float                 m_unknown45C;                                // +0x45c
     float                 m_unknown460;                                // +0x460
     float                 m_unknown464;                                // +0x464
     int                   m_level;                                     // +0x468  from 0, immediate, to 14, none
     int                   m_kind;                                      // +0x46c
-    double                m_unknown470[3];                             // +0x470
+    PathFlags             m_pathFlags;                                 // +0x470
+    double                m_unknown478;                                // +0x478
+    double                m_unknown480;                                // +0x480
     double                m_noticeTime;                                // +0x488
     bool                  m_unknown490;                                // +0x490
     bool                  m_unknown491;                                // +0x491
@@ -289,11 +315,12 @@ protected:
     bool                  m_unknown493;                                // +0x493
     bool                  m_hasChanged;                                // +0x494
     bool                  m_unknown495;                                // +0x495
-    double                m_unknown498[3];                             // +0x498
+    double                m_unknown498[2];                             // +0x498
+    double                m_heardTime;                                 // +0x4a8
     int                   m_awareness;                                 // +0x4b0  0 to 4
     int                   m_numLinks;                                  // +0x4b4  how many threats have a link to this one
     double                m_unknown4B8[2];                             // +0x4b8
-    Threat*               m_linkedThreat;                              // +0x4c8
+    Link                  m_linkedThreat;                              // +0x4c8
     char                  m_unknown4CC[4];                             // +0x4cc
 };
 }

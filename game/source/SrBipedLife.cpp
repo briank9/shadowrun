@@ -233,7 +233,7 @@ void Biped::Condemn()
         {
             BipedModel* model = GetBipedModel();
             DropAllWeapons();
-            DropThrowables(model, 0);
+            DropThrowables(model, false);
             NotifyAllAbilities();
             srPlayer* player = m_player.Get();
             if (player != 0 && !player->m_isAbandonedByNetwork)

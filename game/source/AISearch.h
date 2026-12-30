@@ -5,9 +5,12 @@
 #include "AIMap.h"
 #include "ColoredPoint.h"
 
+struct OrientedBox;
+
 namespace gaia
 {
 class AreaOfOperation;
+class AIMapGrid;
 
 // One more copy of a vector that GameMath.h has as well.
 inline const Vec3& GetNoOffset()
@@ -43,6 +46,7 @@ struct PathFlags
     bool IsJump() const { return m_isJump; }
     bool HasUnknown2() const { return m_unknown2; }
     bool HasUnknown4() const { return m_unknown4; }
+    bool HasUnknown8() const { return m_unknown8; }
     void SetUnknown4(bool value) { m_unknown4 = value; }
 
     unsigned m_isJump   : 1;
@@ -154,6 +158,7 @@ public:
     const TeamId& GetTeam() const { return m_team; }
     // INLINE: 005d3dc0 ?GetObstacles@PathRequest@AIMap@gaia@@QBEABVPositionList@23@XZ
     const AIMap::PositionList& GetObstacles() const { return m_obstacles; }
+    AIMap::PositionList& GetObstacles() { return m_obstacles; }
     // INLINE: 005d3dd0 ?HasOtherStart@PathRequest@AIMap@gaia@@QBE_NXZ
     bool HasOtherStart() const { return m_hasOtherStart; }
     // INLINE: 005d3de0 ?GetOtherStart@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
@@ -201,6 +206,7 @@ public:
 
     // From any thread; the search stops soon.
     void Cancel() { m_isCancelled = true; }
+    bool IsCancelled() const { return m_isCancelled; }
     // INLINE: 005d3ca0 ?GetNumSteps@AIUtil_AStar@gaia@@QBEHXZ
     int GetNumSteps() const { return m_numSteps; }
 
@@ -222,6 +228,8 @@ public:
     virtual void MakePoints();                                         // 0x00607200
     virtual Vec3 GetPlace(unsigned node);                              // 0x00607220
 
+    // Forgets the path that was found.
+    void Clear();                                                      // 0x00607640
     // 1: there is a path.
     int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006080b0
 
@@ -276,6 +284,11 @@ public:
     virtual void MakePoints();
     virtual Vec3 GetPlace(unsigned node);
 
+    // Forgets the path that was found.
+    void Clear();                                                      // 0x00606860
+    // 1: there is a path.
+    int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006067c0
+
     const PathPoints& GetPoints() const { return m_points; }
     float GetLength() const { return m_points.m_length; }
 
@@ -305,6 +318,10 @@ public:
     void Run();                                                        // 0x005d6260
     int  FindStartPiece();                                             // 0x005d5b00
     int  FindEndPiece();                                               // 0x005d58c0
+    int  FindPieces();                                                 // 0x005d5fe0
+    void JoinPieces();                                                 // 0x005d6060
+    // Adds the lines that show the path, and a square around one of its points.
+    void Draw(ColoredPoints* lines, unsigned point);                   // 0x005d5e00
     // Its other lock, for the request that waits.
     void EnterRequest();                                               // 0x005d3b00
     void LeaveRequest();                                               // 0x005d3b10
@@ -366,7 +383,8 @@ private:
     int            m_error;                                            // +0xa68
     int            m_number;                                           // +0xa6c
     int            m_numTries;                                         // +0xa70
-    double         m_unknownA78;                                       // +0xa78
+    int            m_unknownA74;                                       // +0xa74
+    double         m_searchTime;                                       // +0xa78  in seconds
     char           m_section[0x18];                                    // +0xa80
     char           m_requestSection[0x18];                             // +0xa98
     volatile int   m_lockCount;                                        // +0xab0
@@ -377,6 +395,16 @@ private:
 class SearchRequest
 {
 public:
+    // Copies of the boxes of an area.
+    struct BoxList
+    {
+        std::vector<OrientedBox*, HeapAllocator<OrientedBox*> > m_boxes;   // +0x00
+        int                                                     m_unknown10[2];   // +0x10
+    };
+    // Functions that rate a place: a whole area, and a cell.
+    typedef float (*AreaRating)(AIMapGrid* grid, int area, const AIMap::Cell& start, const AIMap::Cell& goal, const PathFlags& flags, int zone);
+    typedef float (*CellRating)(AIMapGrid* grid, const AIMap::Cell& cell, const AIMap::Cell& start, const AIMap::Cell& goal);
+
     SearchRequest();                                                   // 0x005fbc90
     ~SearchRequest();                                                  // 0x005fbd50
 
@@ -384,12 +412,57 @@ public:
     void Begin(const Vec3& from, const Vec3& to, AIMap::ObjectSize size, int mode, const TeamId& team, const PathFlags& flags, AreaOfOperation* area,
                AreaOfOperation* mainArea, AIMap::PositionList* obstacles, float distance, int unknown);   // 0x005fc050
 
+    SearchRequest& operator=(const SearchRequest& other);              // 0x005fc7d0
+
+    // INLINE: 005d1920 ?GetStart@SearchRequest@gaia@@QBEABUCell@AIMap@2@XZ
+    const AIMap::Cell& GetStart() const { return m_start; }
+    // INLINE: 005d1930 ?GetGoal@SearchRequest@gaia@@QBEABUCell@AIMap@2@XZ
     const AIMap::Cell& GetGoal() const { return m_goal; }
+    // INLINE: 005d1940 ?GetCenter@SearchRequest@gaia@@QBEABUCell@AIMap@2@XZ
+    const AIMap::Cell& GetCenter() const { return m_center; }
+    // INLINE: 005d1950 ?IsPossible@SearchRequest@gaia@@QBE_NXZ
+    bool IsPossible() const { return m_isPossible; }
+    // INLINE: 005d1960 ?NeedsGoal@SearchRequest@gaia@@QBE_NXZ
+    bool NeedsGoal() const { return m_needsGoal; }
+    // INLINE: 005d1970 ?GetFlags@SearchRequest@gaia@@QBEABUPathFlags@2@XZ
+    const PathFlags& GetFlags() const { return m_flags; }
+    // INLINE: 005d1980 ?GetMode@SearchRequest@gaia@@QBEHXZ
+    int GetMode() const { return m_mode; }
+    // INLINE: 005d1990 ?GetDistance@SearchRequest@gaia@@QBEMXZ
+    float GetDistance() const { return m_distance; }
+    // INLINE: 005d19a0 ?PrefersReachable@SearchRequest@gaia@@QBE_NXZ
+    bool PrefersReachable() const { return m_prefersReachable; }
+    // INLINE: 005d19b0 ?GetObstacles@SearchRequest@gaia@@QAEAAVPositionList@AIMap@2@XZ
+    AIMap::PositionList& GetObstacles() { return m_obstacles; }
+    // INLINE: 005d19c0 ?GetAllowed@SearchRequest@gaia@@QBEABUBoxList@12@XZ
+    const BoxList& GetAllowed() const { return m_allowed; }
+    // INLINE: 005d19d0 ?GetForbidden@SearchRequest@gaia@@QBEABUBoxList@12@XZ
+    const BoxList& GetForbidden() const { return m_forbidden; }
+    // INLINE: 005d19e0 ?GetAreaRating@SearchRequest@gaia@@QBEP6AMPAVAIMapGrid@2@HABUCell@AIMap@2@1ABUPathFlags@2@H@ZXZ
+    AreaRating GetAreaRating() const { return m_areaRating; }
+    // INLINE: 005d19f0 ?GetCellRating@SearchRequest@gaia@@QBEP6AMPAVAIMapGrid@2@ABUCell@AIMap@2@11@ZXZ
+    CellRating GetCellRating() const { return m_cellRating; }
+    // INLINE: 005d1a00 ?SetCenter@SearchRequest@gaia@@QAEXABUCell@AIMap@2@@Z
+    void SetCenter(const AIMap::Cell& cell) { m_center = cell; }
+    // INLINE: 005d1a10 ?SetGoal@SearchRequest@gaia@@QAEXABUCell@AIMap@2@@Z
+    void SetGoal(const AIMap::Cell& cell) { m_goal = cell; }
 
 private:
-    AIMap::Cell m_start;                                               // +0x00
-    AIMap::Cell m_goal;                                                // +0x20
-    int         m_unknown40[0x21];                                     // +0x40
+    AIMap::Cell         m_start;                                       // +0x00
+    AIMap::Cell         m_goal;                                        // +0x20
+    AIMap::Cell         m_center;                                      // +0x40  the search goes on around it: the goal or the start
+    bool                m_isPossible;                                  // +0x60
+    bool                m_needsGoal;                                   // +0x61
+    bool                m_prefersReachable;                            // +0x62  places from which one can walk straight to the goal
+    PathFlags           m_flags;                                       // +0x64
+    TeamId              m_team;                                        // +0x68
+    int                 m_mode;                                        // +0x6c
+    AIMap::PositionList m_obstacles;                                   // +0x70
+    float               m_distance;                                    // +0x88
+    BoxList             m_allowed;                                     // +0x8c  the boxes of the areas
+    BoxList             m_forbidden;                                   // +0xa4
+    AreaRating          m_areaRating;                                  // +0xbc
+    CellRating          m_cellRating;                                  // +0xc0
 };
 
 class Search
@@ -416,6 +489,7 @@ public:
     void Lock();                                                       // 0x005d1ee0
     // Its other lock, for the request that waits.
     void EnterRequest();                                               // 0x005d1a40
+    bool TryEnterRequest();                                            // 0x005d1a20  without waiting
     void LeaveRequest();                                               // 0x005d1a50
     void DropRequest();                                                // 0x005d1a80
     void SetWaiting();                                                 // 0x005d1a90
@@ -424,7 +498,7 @@ public:
     void Run();                                                        // 0x005d2be0
     // 2: found nothing or was cancelled, 3: has results
     // INLINE: 005efec0 ?GetState@Search@gaia@@QBEHXZ
-    int GetState() const { return m_state; }
+    int GetState() const { return m_states.m_state; }
     // INLINE: 005efed0 ?IsUsedByThread@Search@gaia@@QBE_NXZ
     bool IsUsedByThread() const { return m_isUsedByThread; }
 
@@ -432,12 +506,61 @@ private:
     // Empty in this version, probably a test whether the caller has locked the results.
     void CheckLock() const;                                            // 0x005d1a70
 
-    double                                               m_unknown000[0x190 / 8];                 // +0x000
+    // A found place with its value.
+    struct Candidate
+    {
+        Candidate() : m_value(0.0f) {}
+        // 0x005d1d70, nobody calls it
+        Candidate(const AIMap::Cell& cell, float value)
+        {
+            m_cell = cell;
+            m_value = value;
+        }
+        Candidate& operator=(const Candidate& other)
+        {
+            m_cell = other.m_cell;
+            m_value = other.m_value;
+            return *this;
+        }
+        // 0x005d1dd0, nobody calls it
+        bool operator<(const Candidate& other) const { return m_value < other.m_value; }
+
+        AIMap::Cell m_cell;                                            // +0x00
+        float       m_value;                                           // +0x20
+    };
+    static const Candidate s_noCandidate;                              // 0x010f4024
+    enum { kNumResults = 20 };
+    enum { kWaiting, kAtWork, kFailed, kFinished };                    // the states
+
+    struct States
+    {
+        void Set(int state)
+        {
+            m_state = state;
+            m_result = state;
+        }
+
+        // volatile: the thread that looks for paths sets it while the game asks for it.
+        volatile int m_state;                                          // +0x00
+        int          m_result;                                         // +0x04  the last one of a whole search
+    };
+
+    float                                                m_unknown000;                             // +0x000
+    float                                                m_unknown004;                             // +0x004
+    SearchRequest                                        m_waiting;                                // +0x008
+    SearchRequest                                        m_request;                                // +0x0cc  the one it works on
     std::vector<AIMap::Cell, HeapAllocator<AIMap::Cell> > m_results;                               // +0x190
-    // volatile: the thread that looks for paths sets it while the game asks for it.
-    volatile int                                         m_state;                                  // +0x1a0
-    int                                                  m_unknown1A4;                             // +0x1a4
-    double                                               m_unknown1A8[(0x558 - 0x1a8) / 8];       // +0x1a8
+    States                                               m_states;                                 // +0x1a0
+    int                                                  m_areas[kNumResults];                     // +0x1a8  the best areas
+    float                                                m_areaValues[kNumResults];                // +0x1f8
+    Candidate                                            m_best[kNumResults];                      // +0x248
+    double                                               m_searchTime;                             // +0x518  in seconds
+    char                                                 m_section[0x18];                          // +0x520
+    char                                                 m_requestSection[0x18];                   // +0x538
+    // volatile: as in AIMap::PathFinder, the path thread (Lock) and the game (TryLock) both count it.
+    volatile int                                         m_lockCount;                              // +0x550  changed by the game and by the path thread (Lock, Unlock)
+    void*                                                m_lockThread;                             // +0x554
     bool                                                 m_isUsedByThread;                         // +0x558  as in AIMap::PathFinder
+    bool                                                 m_isCancelled;                            // +0x559
 };
 }

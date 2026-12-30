@@ -806,7 +806,7 @@ bool ControlsManager::DoCommand(int command, float x, float y, int state, int un
         if (character->IsPartlySmoke())
             return true;
         EndZoom();
-        character->SelectNextWeapon(0);
+        character->SelectNextWeapon(false);
         isDone = true;
         break;
     case kCommandDropWeapon:
@@ -1119,7 +1119,7 @@ bool ControlsManager::DoCommand(int command, float x, float y, int state, int un
         if (current->IsPartlySmoke())
             return true;
         EndZoom();
-        current->SelectNextWeapon(0);
+        current->SelectNextWeapon(false);
         return true;
     }
     case kCommandForceCrouch:

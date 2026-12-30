@@ -99,7 +99,7 @@ public:
     virtual int GetNumMaps();
     virtual const DisplayString& GetMapTitle(int map);
     virtual const SharedString& Vf43(int map);
-    virtual void PickSpawnPoint(const TeamId& team, int unused, Vec3& position, Angles& angles, int unused2);
+    virtual void PickSpawnPoint(const TeamId& team, int size, Vec3& position, Angles& angles, bool isTest);
     virtual void LoadMission(const SharedString& path) = 0;
     virtual void LeaveMatch();
     virtual bool HasSecondPackage(int map);

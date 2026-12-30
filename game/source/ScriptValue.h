@@ -26,6 +26,7 @@ enum ScriptValueKind
     kValueNumber = 8,
     kValueArea = 9,                                                    // the name is a guess
     kValueTrigger = 10,
+    kValueLocator = 11,
     kValueParameter = 12,
     kValueDifficulty = 13,
     kValuePlayerGroup = 15,
@@ -64,8 +65,7 @@ public:
     void Clear() { SetText(L""); }
     // The text is looked up again the next time.
     void ForgetObject() { m_kind = kValueUnknown; }
-    // The result is out. Whether the original returns a matrix by value instead cannot be seen.
-    const Matrix4x3& GetTransform(Matrix4x3& out, AI* owner);          // 0x005f5a20
+    Matrix4x3 GetTransform(AI* owner);                                 // 0x005f5a20
     // Makes it a number, without a name.
     void SetPlainNumber(float number);                                 // 0x00585950
     void SetNumber(float number, AI* owner);                           // 0x00587c10

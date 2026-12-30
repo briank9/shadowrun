@@ -1,4 +1,4 @@
-// What makes the pipes for the data of a match and of a party. Only the declarations; the functions come with the file of the pipes. The
+// What makes the pipes for the data of a match and of a party. The functions stand in SrDataPipes.cpp. The
 // class names are those of the exe.
 #pragma once
 

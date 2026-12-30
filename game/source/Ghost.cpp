@@ -122,7 +122,7 @@ void Ghost::Finish()
     {
         Biped* owner = (Biped*)m_owner.Get();
         if (!HasWeaponInHand(owner))
-            owner->SelectPreviousWeapon(1);
+            owner->SelectPreviousWeapon(true);
         else
         {
             WeaponAnimStateEngine* outside = owner->GetWeaponAnimation().Get();
@@ -151,7 +151,7 @@ void Ghost::FinishFromNetwork(bool isCostReturned)
 {
     Biped* owner = (Biped*)m_owner.LookUp();
     if (!HasWeaponInHand(owner))
-        owner->SelectPreviousWeapon(1);
+        owner->SelectPreviousWeapon(true);
     else if (m_state != kReady && m_state != kRecharging)
     {
         WeaponAnimStateEngine* outside = owner->GetWeaponAnimation().Get();

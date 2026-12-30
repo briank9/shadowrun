@@ -185,7 +185,7 @@ Adept::Entity* botPlayer::CreateCharacter(int bindsAtOnce)
         character->RequestTeam(m_team);
         Vec3 position;
         Angles angles;
-        gameType->PickSpawnPoint(m_team, character->Vf4B(), position, angles, 0);
+        gameType->PickSpawnPoint(m_team, character->Vf4B(), position, angles, false);
         Matrix4x3 place;
         ((Matrix3x3&)place).SetFromAngles(angles);
         place.position.x = position.x;
@@ -208,7 +208,7 @@ void botPlayer::JoinEncounter()
         Vec3 position;
         Angles angles;
         Adept::GameType* gameType = g_gameType;
-        gameType->PickSpawnPoint(m_team, character->Vf4B(), position, angles, 0);
+        gameType->PickSpawnPoint(m_team, character->Vf4B(), position, angles, false);
         Matrix4x3 place;
         ((Matrix3x3&)place).SetFromAngles(angles);
         place.position.x = position.x;
