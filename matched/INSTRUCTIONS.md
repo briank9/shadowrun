@@ -271,6 +271,13 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     - Use the small stand-alone copy as a filter: 1,597 wordings at 20 a second, then only the exact ones in the 25 KB function.
     - If a count scan (0 to 2048) never flips a row, look for the form, also in code further down (004c4340: the two Vec4 loops decide the numbers of
       the first quaternion fields; loop bodies with `k0` to `k3` as in 0047cea0).
+- **Pose functions: 004c4340 MATCH with marked filler, 004c1a00 99.5% to 99.7% and its old `J_` filler gone (PRs 2872, 2873):**
+  - The operand order in the quaternion products at the top depends on inlined code further down (the Vec4 loops, the event loop). When only products are wrong, change those later parts first.
+  - Vec4 loops: `dst[k] = MulAdd(src, dst, t)` with one small helper per field, instead of a `Blend` member that works on `*this`. This replaced `J_` in 004c1a00.
+  - Adding an entry through an inline member (`Pose::Append(list, event)`) removed the need for an odd extra copy of a quaternion elsewhere.
+  - `operator*` that calls `Multiply`, which copies and uses `operator*=`: looks redundant, but gave 12 to 18 bytes.
+  - Worth points, but not proven to be the original: a named result in the per-field helper (`float r = a * t + b; return r;`) and an `operator=` that reads all four fields into named floats before it stores.
+  - 004c4340: `q[i]` for the pose that is written and the `At()` helper for the other one. The last two products needed exactly 106 more symbol numbers (3 to 139 tried). So some natural code with that count is still missing; if you find it, send it, it replaces the filler.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

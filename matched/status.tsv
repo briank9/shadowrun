@@ -7962,9 +7962,9 @@ matched/004c01c0_FUN_004c01c0.cpp	f3fa999c6967	004c01c0	FUN_004c01c0	100.0	90
 matched/004c0220_Mat4_LoadFourVec4.cpp	1445fe1babfc	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	72b02f07ec6c	004c0360	Quat_LerpNormalize	100.0	1970
 matched/004c0b20_FUN_004c0b20.cpp	5494618fd33b	004c0b20	FUN_004c0b20	100.0	3799
-matched/004c1a00_FUN_004c1a00.cpp	4a30ecc74469	004c1a00	FUN_004c1a00	99.5	9085
+matched/004c1a00_FUN_004c1a00.cpp	23c0a593466e	004c1a00	FUN_004c1a00	99.7	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	c1b0f205b7bd	004c3d80	Mesh_CopyVertexBlocks	100.0	1468
-matched/004c4340_Mat4_MultiplyTransforms.cpp	680ad1a75bd0	004c4340	Mat4_MultiplyTransforms	99.7	6271
+matched/004c4340_Mat4_MultiplyTransforms.cpp	ba8c2ed400e7	004c4340	Mat4_MultiplyTransforms	100.0	6271
 matched/004c5bc0_FUN_004c5bc0.cpp	c5bc889182b1	004c5bc0	FUN_004c5bc0	100.0	42
 matched/004c5bf0_Vector24_Destroy.cpp	6571bbf21b2c	004c5bf0	Vector24_Destroy	100.0	43
 matched/004c5c20_Mesh_ProcessTriangleBatch.cpp	04efefcd78c9	004c5c20	Mesh_ProcessTriangleBatch	100.0	4994

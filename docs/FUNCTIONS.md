@@ -3128,7 +3128,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004c0b20](../matched/004c0b20_FUN_004c0b20.cpp) | `Pose_Blend` | Mixes a pose into another one with a given weight. | matched | from code |
 | [004c1a00](../matched/004c1a00_FUN_004c1a00.cpp) | `Pose_AddWeighted (guess)` | Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended. | in progress | from code |
 | [004c3d80](../matched/004c3d80_Mesh_CopyVertexBlocks.cpp) | `Pose_Copy` | Copies all bones and values of a pose into another one. | matched | from code |
-| [004c4340](../matched/004c4340_Mat4_MultiplyTransforms.cpp) | `Mat4_MultiplyTransforms` | Combines a pose with a second one: multiplies and renormalizes the bone rotations (eight at a time), and applies the second pose's scale and translation tracks. | in progress | from code |
+| [004c4340](../matched/004c4340_Mat4_MultiplyTransforms.cpp) | `Mat4_MultiplyTransforms` | Combines a pose with a second one: multiplies and renormalizes the bone rotations (eight at a time), and applies the second pose's scale and translation tracks. | matched | from code |
 | [004c5c20](../matched/004c5c20_Mesh_ProcessTriangleBatch.cpp) | `AnimPlayer::BuildFramePose` | Unpacks one frame of an animation into a pose. | matched | from code |
 | [004c6fc0](../matched/004c6fc0_Init_ZeroAndInvoke.cpp) | `Rig::Rig` | Creates the player of an animation with up to two clips and connects it with a skeleton. | matched | from code |
 | [004c7060](../matched/004c7060_Wrap_CallWithMember28.cpp) | `Wrap_CallWithMember28` | Computes the pose of a clip at a given time. | matched | from code |
