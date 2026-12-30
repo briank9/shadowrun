@@ -1,10 +1,10 @@
-// STATUS: PARTIAL 99.9%, exact length, no filler; 14 wrong rows left: 2 from the operand order of one product in the pair contact (0x4b0), the others are one-byte types of the constraint rows that stand in another order on the stack
+// STATUS: PARTIAL 99.9%, exact length, no filler; every instruction is right, 12 wrong rows left: one-byte types of the constraint rows that stand in another order on the stack
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Havok constraint solver with a start check: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name). One differs: the copy 00c08ac0 of the single contact multiplies `dv` by the inverse diagonal, here it is `dvr`, which holds the same value and puts the operands in the exe's order.
 // NOTE: the breakpoint in the default case of the solver step is inline assembly, allowed by the maintainer on 2026-12-29 (docs/INLINE_ASM.md); with __debugbreak() cl orders the stack slots differently.
-// NOTE: with the same breakpoint form in the default case of the gravity loop (0x9f) those slots come out right too; that second place is not covered by the maintainer's decision, so it is __debugbreak() here.
+// NOTE: with the same breakpoint form in the default case of the gravity loop (0x9f) those slots come out right too and all bytes match; that second place is not covered by the maintainer's decision, so it is __debugbreak() here.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -455,9 +455,9 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
     hkVector4 dv;
     getDv01(&schema.m_jacobian.m_jac0, mA, mB, info, dv);
     const hkp1Lin2AngJacobian& jac0 = schema.m_jacobian.m_jac0;
-    const hkp1Lin2AngJacobian& jac1 = schema.m_jacobian.m_jac1;
     hkReal impulse0 = jac0.getUserValue() * dv(0) + schema.m_invJac01 * dv(1);
-    hkReal impulse1 = schema.m_jacobian.m_jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
+    const hkp1Lin2AngJacobian& jac1 = schema.m_jacobian.m_jac1;
+    hkReal impulse1 = jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
     if (impulse0 > 0.0f)
     {
         if (impulse1 > 0.0f)
@@ -474,7 +474,7 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
     }
     else
     {
-        hkReal i1 = jac1.getInvJacDiagSr() * dv(1);
+        hkReal i1 = schema.m_jacobian.m_jac1.getInvJacDiagSr() * dv(1);
         if (i1 <= 0.0f)
             goto onlyFirst;
         applyImpulse1(i1, schema.m_jacobian.m_jac1, mA, mB, temp[1]);

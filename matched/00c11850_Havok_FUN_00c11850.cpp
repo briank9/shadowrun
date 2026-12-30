@@ -454,9 +454,9 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
     hkVector4 dv;
     getDv01(&schema.m_jacobian.m_jac0, mA, mB, info, dv);
     const hkp1Lin2AngJacobian& jac0 = schema.m_jacobian.m_jac0;
-    const hkp1Lin2AngJacobian& jac1 = schema.m_jacobian.m_jac1;
     hkReal impulse0 = jac0.getUserValue() * dv(0) + schema.m_invJac01 * dv(1);
-    hkReal impulse1 = schema.m_jacobian.m_jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
+    const hkp1Lin2AngJacobian& jac1 = schema.m_jacobian.m_jac1;
+    hkReal impulse1 = jac1.getUserValue() * dv(1) + schema.m_invJac01 * dv(0);
     if (impulse0 > 0.0f)
     {
         if (impulse1 > 0.0f)
@@ -473,7 +473,7 @@ __forceinline void solvePairContact(const hkpSolverInfo& info, const hkpPairCont
     }
     else
     {
-        hkReal i1 = jac1.getInvJacDiagSr() * dv(1);
+        hkReal i1 = schema.m_jacobian.m_jac1.getInvJacDiagSr() * dv(1);
         if (i1 <= 0.0f)
             goto onlyFirst;
         applyImpulse1(i1, schema.m_jacobian.m_jac1, mA, mB, temp[1]);
