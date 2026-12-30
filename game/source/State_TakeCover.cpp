@@ -1,9 +1,10 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_TakeCover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00840b80-0x00841b9e in the exe.
-// Left out: Update (0x00841670), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_TakeCover.h"
 #include "ErrorList.h"
+#include "WorldAI.h"
+#include "AIMapData.h"
 #include "SrClassGroup.h"
 #include "SrAI.h"
 
@@ -220,6 +221,95 @@ void State_TakeCover::StartMove()
             distance = m_otherDistance;
         owner->GetMovement()->Start(from, to, 4, owner->GetPathFlags(), obstacles, distance, 0, 0, 0);
     }
+}
+
+// Goes on to the cover. On the way, when the next point is at a suitable distance and gives cover, it dodges or acts there, or at least
+// looks there; when it was hurt just now it can step to the side. Without a way it looks for one, or changes its mood when the target is
+// far away.
+// Whether the start of the path gives cover from there.
+static inline bool IsCovered(srAI* owner, const Matrix4x3& from)
+{
+    return gaia::g_worldAI->GetMap()->GetData()->HasCover(&owner->GetMovement()->GetStart(), from.position, 0);
+}
+
+// On the way to its cover it may roll, step aside or act when the target faces it; without a way it starts to move again.
+// FUNCTION: 00841670 ?Update@State_TakeCover@sr@@UAE_NXZ
+bool State_TakeCover::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (owner->GetMovement()->IsPathReady())
+    {
+        srThreat* target = (srThreat*)owner->GetEnemyTarget();
+        srAIEntity* entity = owner->GetSrEntity();
+        if (!owner->GetMovement()->IsPathReady() && !owner->GetMovement()->GetState())
+        {
+            if (!target)
+                goto done;
+            if (target->GetUnknown440())
+                StartMove();
+        }
+        if (target && !target->GetUnknown4D6() && !m_hasDodged && target->GetUnknown440() && owner->GetMovement()->IsPathReady()
+            && !owner->GetSrEntity()->m_unknown173 && entity->m_stance <= 2)
+        {
+            Vec3 place = owner->GetMovement()->GetStart().m_place;
+            place.y += owner->GetSrEntity()->m_unknown14C;
+            Vec3 position = owner->GetTransform().position;
+            float distance = (place - position).Length();
+            if (distance >= m_dodgeDistances.m_low && distance < m_dodgeDistances.m_high && target->GetOffset().m_distanceSquared > 36.0f
+                && IsCovered(owner, target->GetPlace()))
+            {
+                if (m_acts)
+                {
+                    owner->TryActAt(place, owner->GetTarget(true), false);
+                    m_hasDodged = true;
+                }
+                else if (gaia::g_worldAI->GetMap()->GetData()->CanWalkStraight(position, place, owner->GetSrEntity()->m_size, 0))
+                {
+                    m_isDodging = true;
+                    m_hasDodged = owner->Dodge(place, m_rolls ? 6 : 3);
+                    if (!m_hasDodged)
+                        owner->LookAt(place, 1.0f);
+                }
+                else
+                    m_isDodging = false;
+            }
+            else
+                m_isDodging = false;
+            if (!m_hasDodged)
+            {
+                if (m_isDodging)
+                    return true;
+                if (owner->GetStimulus()->WasHurtWithin(1.5f) && distance > 2.0f
+                    && ((gaia::Threat::Offset&)target->GetOffset()).IsInFront(2, 0))
+                    m_hasDodged = owner->SideStep();
+            }
+        }
+    }
+    else if (!owner->GetMovement()->GetState())
+    {
+        if ((!owner->GetTarget(true) || ((gaia::Threat::Offset&)owner->GetTarget(true)->GetOffset()).LookUpDistance() > m_unknown70)
+            && !owner->GetStimulus()->WasHurtWithin(1.5f) && m_chance.Roll((float)owner->GetOwnTime(), 1.0f))
+        {
+            if (owner->GetEmotion()->GetUnknown0C() != 2)
+                m_unknown88 = owner->GetOwnTime();
+            owner->GetEmotion()->Vf03(2);
+        }
+        else
+        {
+            owner->GetEmotion()->Vf03(3);
+            StartMove();
+        }
+    }
+done:
+    if (!m_isDodging)
+    {
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(m_speedFactor * speed);
+    }
+    return true;
 }
 
 // Enters the state and goes to a cover. The character has not dodged yet.

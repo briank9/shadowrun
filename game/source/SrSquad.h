@@ -21,7 +21,13 @@ class srSquad : public gaia::Squad
 {
 public:
     // The order that the squad follows.
-    enum { kOrderHoldPlaces = 4 };
+    enum
+    {
+        kOrderGetArtifact = 1,
+        kOrderFight = 2,
+        kOrderCarryArtifact = 3,
+        kOrderHoldPlaces = 4
+    };
 
     static void RegisterClass();                                       // 0x0084ba10
     static void UnregisterClass();                                     // 0x00848190
@@ -63,6 +69,23 @@ public:
     bool CallOutOrderAtGoal();                                         // 0x0084a020
     // Clears all look places, guard places, and defend groups of the squad.
     void ClearPlaces();                                                // 0x0084ac30
+    // Adds a place that the squad looks at; nobody has it yet. The exe has two equal functions.
+    void AddLookPlace(const Vec3& position, bool isReady);             // 0x0084bc10
+    void AddAreaLookPlace(const Vec3& position, bool isReady);         // 0x0084bc70
+    // Adds a place for one member and a place for several members.
+    // INLINE: 0084e260 ?AddGuardPlace@srSquad@sr@@QAEXABUVec3@@@Z
+    void AddGuardPlace(const Vec3& position)
+    {
+        GuardPlace* place = new GuardPlace(position);
+        m_guardPlaces.push_back(place);
+    }
+    // Adds a place for several bots, who share it.
+    // INLINE: 0084e320 ?AddDefendGroup@srSquad@sr@@QAEXABUVec3@@@Z
+    void AddDefendGroup(const Vec3& position)
+    {
+        DefendGroup* group = new DefendGroup(position);
+        m_defendGroups.push_back(group);
+    }
     // Sets a new order for the squad and resets member threats and places.
     void SetTask(int order);                                           // 0x0084ad40
     // Copies all members of the squad into the given vector.
@@ -73,6 +96,16 @@ public:
 private:
     struct LookPlace
     {
+        // The member goes first and the rest after the owner: only so does the code match.
+        LookPlace(const Vec3& position, bool isReady) : m_engaged(false)
+        {
+            m_position = position;
+            m_startedTime = 0;
+            m_ready = isReady;
+            m_count = 0;
+            m_nextTime = 0;
+        }
+
         Vec3               m_position;                                 // +0x00
         bool               m_ready;                                    // +0x0c
         bool               m_engaged;                                  // +0x0d
@@ -85,6 +118,7 @@ private:
 
     struct GuardPlace
     {
+        GuardPlace(const Vec3& position) { m_position = position; }
         static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 
         Vec3               m_position;                                 // +0x00
@@ -93,6 +127,7 @@ private:
 
     struct DefendGroup
     {
+        DefendGroup(const Vec3& position) { m_position = position; }
         static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 
         Vec3             m_position;                                   // +0x00

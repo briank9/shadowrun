@@ -81,3 +81,9 @@ void PersonDescription::RegisterClass()
     s_class = new NodeClassData(L"sr::PersonDescription", Node::s_class, kClassGroupShadowrun, 367, 1, s_versions, Create);
 }
 }
+
+// INSTANTIATE: template class ArrayList<ResourceId>;
+// INLINE: 008c8390 ??0?$ArrayList@UResourceId@@@@QAE@XZ
+// INLINE: 008c82d0 ??1?$ArrayList@UResourceId@@@@QAE@XZ
+// INLINE: 008c8600 ??0ResourceTable@PersonDescription@sr@@QAE@XZ
+// INLINE: 008c8510 ??1ResourceTable@PersonDescription@sr@@QAE@XZ

@@ -6,19 +6,13 @@
 #include "GameMath.h"
 #include "HeapAllocator.h"
 #include "Node.h"
+#include "PersonDescription.h"
 #include <vector>
 
 namespace PixelStorm { class Curve; }
 
 namespace sr
 {
-
-// How a person looks.
-class PersonDescription : public Node
-{
-public:
-    static NodeClassData* s_class;                                     // 0x01959e84
-};
 
 // How a hand or a face shall be: the weights of eight blend shapes, and how the joint for the weapon is turned and where it is.
 struct PoseGoal

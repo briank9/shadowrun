@@ -24,6 +24,7 @@ enum ScriptValueKind
     kValuePlatoon = 6,
     kValueSquad = 7,
     kValueNumber = 8,
+    kValueArea = 9,                                                    // the name is a guess
     kValueTrigger = 10,
     kValueParameter = 12,
     kValueDifficulty = 13,

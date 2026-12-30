@@ -16,6 +16,8 @@
 #include "SrGameTypeSound.h"
 #include "Transform.h"
 
+namespace PCNetwork { class MatchState; }
+
 namespace gaia
 {
 class AreaOfOperation;
@@ -34,6 +36,7 @@ class Weapon;
 struct DamageEvent;
 struct MenuData;
 struct Scoreboard;
+struct MenuTextLists;
 
 // What goes to the clients about a character that died. The name is ours.
 struct KillFlags
@@ -164,7 +167,7 @@ public:
     // Where the team has to bring it, 0 in the mode without such a place.
     virtual gaia::AreaOfOperation* GetGoalArea(const TeamId& team) = 0;
     virtual bool MayGoToOvertime();
-    virtual void SendPlayerKilled(const Adept::PlayerIdentifier& killer, const Adept::PlayerIdentifier& victim, unsigned char minion,
+    virtual void SendPlayerKilled(const Adept::PlayerIdentifier& killer, const Adept::PlayerIdentifier& victim, unsigned short minion,
                                   KillFlags flags, int damageType);    // 0x007581e0
     // Whether it was at its place within the last second.
     virtual bool WasArtifactAtHome();
@@ -231,6 +234,12 @@ public:
     void PayCarryRewards(const TeamId& winner);                        // 0x0075bd40
     void PayDamageRewards();                                           // 0x0075c070
 
+    // The state of the match in one piece, for the other machines. The caller deletes it.
+    PCNetwork::MatchState* MakeMatchState();                           // 0x0075daa0
+    void SendMatchState();                                             // 0x0075eaf0
+    // Fills the list with the players of the match at the other machines who do not only watch; count is the room in the list and then their number.
+    void ListPlayers(Adept::PlayerIdentifier* players, unsigned* count);   // 0x00754f20
+
     // For all players.
     void ShowHumanPlayersHud();                                        // 0x00751e10
     bool IsOnlyHumanInMenu();                                          // 0x00751eb0
@@ -259,7 +268,7 @@ public:
 
     // Bots.
     // The names and the settings of the bots of both teams, for the lobby.
-    void ListLobbyTeams(MenuData* data);                               // 0x00755460
+    void ListLobbyTeams(MenuTextLists* data);                               // 0x00755460
     int GetNumBots(unsigned team, int* unknown);                       // 0x00754c70
     void AddBots(Adept::Team* team, int count);                        // 0x00755b40
     void RemoveBots(Adept::Team* team, int count);                     // 0x00755c40

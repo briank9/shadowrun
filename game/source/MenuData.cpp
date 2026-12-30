@@ -329,7 +329,7 @@ void FillMenuData(MenuData* data)
         break;
     case MenuData::kTeamNames:
         if (g_gameType != 0)
-            ((srGameType*)g_gameType)->ListLobbyTeams(data);
+            ((srGameType*)g_gameType)->ListLobbyTeams((MenuTextLists*)data);
         break;
     case MenuData::kMatchPlayers:
         ListMatchPlayers((MatchPlayerList*)data);

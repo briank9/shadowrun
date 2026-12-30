@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_MoveToUncover.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x0080e180-0x0080e9ef in the exe.
-// Left out: Update (0x0080e9f0), not tried since the state of the movement (AIMovement::m_state) is volatile, and StartSearch
-// (0x0080e630), whose best version has 97.8%.
+// The functions are at 0x0080e180-0x0080ed58 in the exe.
+// Left out: StartSearch (0x0080e630), whose best version has 97.8%.
 #include "Bot_MoveToUncover.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -106,6 +105,58 @@ void Bot_MoveToUncover::Enter()
 {
     State::Enter();
     StartSearch();
+}
+
+// Walks to the place that the search has found to see the hidden enemy, or away when it has found none.
+// FUNCTION: 0080e9f0 ?Update@Bot_MoveToUncover@sr@@UAE_NXZ
+bool Bot_MoveToUncover::Update()
+{
+    State::Update();
+    if (m_isActive)
+    {
+        srAI* owner = (srAI*)m_owner.Get();
+        if (!owner->GetMovement()->GetState())
+        {
+            const Matrix4x3& transform = owner->GetTransform();
+            Vec3 from = transform.position;
+            from.y -= owner->GetEntity()->m_unknown14C;
+            if (m_search->TryLock())
+            {
+                if (m_search->GetState() == 3)
+                {
+                    gaia::AIMap::PositionList obstacles;
+                    owner->CollectObstacles(obstacles);
+                    owner->Vf9C(obstacles);
+                    {
+                        TeamId team(0xfe);
+                        obstacles.Add(gaia::AIMap::PositionInfo(from, 2.0f, 6, team));
+                    }
+                    Vec3 to = m_search->LookUpResult(0).m_place;
+                    owner->TellSquad(this, obstacles);
+                    owner->GetMovement()->Start(from, to, 3, owner->GetPathFlags(), obstacles, 15.0f, 1, 0, 0);
+                }
+                else if (m_search->GetState() == 2)
+                {
+                    gaia::AIMap::PositionList obstacles;
+                    owner->CollectObstacles(obstacles);
+                    owner->Vf9C(obstacles);
+                    {
+                        TeamId team(0xfe);
+                        obstacles.Add(gaia::AIMap::PositionInfo(from, 5.0f, 6, team));
+                    }
+                    owner->TellSquad(this, obstacles);
+                    owner->GetMovement()->Start(from, from, 4, owner->GetPathFlags(), obstacles, 15.0f, 1, 0, 0);
+                }
+                m_search->Unlock();
+            }
+        }
+        gaia::Threat* target = owner->GetTarget(true);
+        if (target && target->IsVisible())
+            target->SetUnknown495(true);
+        float speed = GetSpeed(owner->GetTeam());
+        owner->UpdateMovement(speed);
+    }
+    return true;
 }
 }
 // INLINE: 0080e260 ??_9Bot_MoveToUncover@sr@@$BFM@AE

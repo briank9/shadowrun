@@ -44,6 +44,9 @@ public:
     const FloatRange& GetSecondJumpRange() const { return (const FloatRange&)m_unknown44; }
     // INLINE: 005e8bd0 ?GetSecondJumpHeight@AIMapSettings@gaia@@QBEABMXZ
     const float& GetSecondJumpHeight() const { return m_unknown4C; }
+    // The range for AIMapGrid::FindFreeStretch.
+    // INLINE: 005e9ec0 ?GetStretchRange@AIMapSettings@gaia@@QBEABUFloatRange@@XZ
+    const FloatRange& GetStretchRange() const { return (const FloatRange&)m_unknown54; }
 
     void Load(IO::Stream* stream, const ClassKey& key);
     void Save(IO::Stream* stream);

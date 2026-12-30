@@ -9,6 +9,7 @@ class PlayerIdentifier : public Netlib::Nonce, public Netlib::Moniker
 {
 public:
     PlayerIdentifier() {}
+    explicit PlayerIdentifier(bool random) : Netlib::Nonce(random) {}
     virtual void BuildText();                                          // 0x00409450
     // INLINE: 004eaf00 ??8PlayerIdentifier@Adept@@QBE_NABV01@@Z
     bool operator==(const PlayerIdentifier& other) const

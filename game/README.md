@@ -411,7 +411,7 @@
 | `source/SrWorld.cpp` | 24 (class `sr::srWorld`) | all match |
 | `source/SrBiped.cpp` | 97 (class `sr::Biped`, the character: the small functions, what it carries, markers in the body, effects on it) | all match; left out: see the next two lines |
 | `source/SrBipedMove.cpp` | 18 (class `sr::Biped`: moving, looking, jumping, crouching, falling, the flashlight) | all match; left out: 0x007ad770, 0x007adf50, 0x007ae6e0, 0x007ad6c0, 0x007aec50, 0x007bacb0, 0x007b6a20, 0x007b97d0 and those not tried yet |
-| `source/SrBipedMagic.cpp` | 70 (class `sr::Biped`: essence, tech, magic, hard skin; also two functions of `sr::BipedStep`) | all match; left out: 0x007b5850, 0x007d46b0, 0x007d61e0, 0x007d7db0, the four that ask over the network and those not tried yet |
+| `source/SrBipedMagic.cpp` | 151 (class `sr::Biped`: essence, tech, magic, hard skin; also two functions of `sr::BipedStep`) | all match; left out: 0x007b5850, 0x007d46b0, 0x007d5c10, 0x007d7db0 and those not tried yet |
 | `source/SrWeapon.cpp` | 95 (class `sr::Weapon`: the small functions, start and end, reload, sounds, values for the display) | all match; left out: 0x0088f550, 0x00891640, 0x0088a1f0, 0x0088aaf0, 0x0088c460, 0x0088d7f0, 0x00896190, 0x00889d20 |
 | `source/SrWeaponCarry.cpp` | 10 (class `sr::Weapon`: into the hand, away, onto the ground) | all match |
 | `source/SrWeaponStep.cpp` | 1 (class `sr::Weapon`: what happens in every step) | matches |
@@ -483,7 +483,7 @@
 | `source/SrBipedHits.cpp` | 9 (class `sr::Biped`: damage, health, bleeding out) | all match |
 | `source/SrBipedSparks.cpp` | 7 (class `sr::Biped`: sparks and lights on the body) | all match |
 | `source/SrBipedLook.cpp` | 5 (class `sr::Biped`: how he is drawn, the cell where he is) | all match |
-| `source/SrBipedSteps.cpp` | 6 (class `sr::Biped`: speeds, climbing, where he can stand) | all match; not tried yet: 0x007b59c0, 0x007bbb90, 0x007d75c0 |
+| `source/SrBipedSteps.cpp` | 11 (class `sr::Biped`: speeds, climbing, where he can stand) | all match; left out: 0x007bb910, 0x007d75c0 |
 | `source/SrBipedKind.cpp` | 9 (class `sr::srBiped`) | all match |
 | `source/ReloadComboHolder.cpp` | 20 (class `sr::ReloadComboHolder`: the animations of a reload) | all match |
 | `source/MeleeComboHolder.cpp` | 29 (classes `sr::MeleeComboHolder` and `sr::ComboSlot`: the animations of strikes) | all match |
@@ -628,6 +628,16 @@
 | `source/SrEncounter.cpp` | 27 (team encounter: tracks bots, forwards notices, coordinates call-outs) | all match; left out: template copies |
 | `source/SrPlatoon.cpp` | 32 (team platoon: groups squads, links a human player, assigns goal areas and tasks) | all match; left out: Vf81 0x00845600, UpdateLinkedCharacter 0x00846530, GetGoalAreas 0x00847040, SetTask 0x00847770, template copies |
 | `source/SrSquad.cpp` | 28 (team squad: manages bot places, goal weights, call-outs and spawning) | all match; left out: PrepareStep 0x008498a0, Update 0x0084a350, template copies |
+| `source/teams_State.cpp`, `teams_defend.cpp`, `teams_drawOut.cpp`, `teams_cowboy.cpp`, `teams_flag.cpp` | states of a squad of bots | all match |
+| `source/teamp_State.cpp`, `teamp_search.cpp`, `teamp_feint.cpp`, `teamp_defend.cpp`, `teamp_capture.cpp`, `teamp_regroup.cpp`, `teamp_flag.cpp`, `teamp_cowboy.cpp` | states of a platoon of bots | all match; left out: insides of a vector 0x0084dfc0 |
+| `source/teame_State.cpp`, `teame_ctfDefend.cpp`, `teame_ctfAttack.cpp` | states of an encounter: the plan of a whole team of bots | all match; left out: UpdateCarrierOrder 0x008519b0 |
+| `source/SrTeamMapData.cpp`, `interestAreaList.cpp`, `interestingAreaOfOp.cpp` | the plans of the bot teams for a map, one plan, one step of it | all match; left out: insides of vectors |
+| `source/SrGameTypeNetwork.cpp` | what srGameType sends to and gets from the other machines | all match; left out: ListPlayers 0x00754f20 |
+| `source/SrBipedLife.cpp` | 238 (class `sr::Biped`: loading, constructor and destructor, how he looks, holding on to a wall, losing tech and magic), 227 of them container and inline copies | all match; left out: 0x007b5850 Save, 0x007d5c10 |
+| `source/AIMapNode.cpp`, `CompassDirection.cpp` | 128 (nodes and links of the AI map, directions) | all match; left out: 0x005ee1e0, 0x005ee850, 0x005efb10 |
+| `source/PathManager.cpp` | 89 (the thread that looks for paths) | all match |
+| `source/AIEntity.cpp` | 24 (link between an AI and its character) | all match |
+| `source/AIStimulus.cpp` | 82 (hits, attackers, danger zones) | all match; 12 trivial template copies left out |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1482,3 +1492,66 @@
 - Adding `_ReadWriteBarrier()` to a shared template constructor (`ObjectList::ObjectList()`) can fix one caller (`srPlatoon::SetTask`) while regressing another (`srPlatoon::srPlatoon`); always verify all functions in the TU after touching shared container helpers.
 - `ObjectList<T>::Iterator` declared with `__declspec(align(8))` produces the `and esp, -8` frame alignment used by `srEncounter` and `srPlatoon` iteration loops when the exe aligns the stack for an 8-byte iterator.
 - Passing `bool` vs `int` or returning `double` vs `float` from shared accessors (e.g. `Threat::GetNearness()`) changes x87/SSE2 conversion sequences even by a single byte (`srSquad::PrepareStep` 655/655 bytes at 99.8%).
+- A security cookie (`mov eax, [___security_cookie]; xor eax, esp`) in a function without any array in sight: a local copy of an
+  identifier with a text buffer (`TeamIdentifier winner(number);`, or `TeamIdentifier team; team = user->m_team;`). The buffer itself
+  disappears, the cookie stays. The matched versions use `#pragma strict_gs_check(on)` or an empty char array for it
+  (LeaveReset 0x00755230, EnterScores 0x00757bb0).
+- `mov [..], -1` written out everywhere where ours keeps -1 in ebp: `return` out of a block with a lock makes the difference;
+  a `goto` to the end of the block gave the exact code (LeaveReset).
+- `player->RequestTeam(0)` and `player->RequestTeam(TeamId(0))` give different code (another slot of the stack, other registers in
+  the whole function): try the implicit conversion as well (StartMatch 0x0075a5b0).
+- Accessors in the arguments of a long log line change the order in which the values are read; `m_member` directly gives another
+  order than `GetMember()` (StartMatch).
+- An inline getter is worked out before the other arguments of the call, a member itself after them. When the exe pushes the arguments first and
+  then loads the pointer for `ecx`, let the getter return a reference to the pointer (`teamMapData* const& GetPlans() const`): the value is
+  then read in place (SplitByPlan 0x00850310). The same with `const int&` for numbers (GetFirstBotSkill).
+- `mov edx, ecx; add edx, 0x48` instead of one `lea` or `add eax`: the exe takes the address of the member itself, not of a reference that a
+  getter gives (AdvanceSecondPlatoon 0x00852b90; it needed a `friend` line).
+- `m_encounter.Get()->GetMembers()` in one expression gives `lea ecx, [eax+8c]`; with the encounter in a variable first it is `add eax, 8c; mov ecx, eax`
+  (AdvanceFirstPlatoon 0x00852800).
+- `add eax, 0x24` at another place around a call: keep a reference to the whole transform and write `.position` in the call (AdvanceCarrierPlatoon 0x00852990).
+- References to members (`Plan*& plan = m_plans[0]; const int& step = m_steps[0];`) change which registers are used when they are read again
+  (PlanWithoutCarrier 0x008522f0).
+- `movq` for a row of zeros in a constructor: `memset` over an array member. It showed that single pointers are an array (constructor of teame_ctfAttack).
+- A part of a function that keeps `this` in another register than the rest was an inline member function (SplitToRecover 0x008507b0).
+- The constructor of a list item with one value in the initializer list and the rest in the body decides the order of the stores
+  (LookPlace, GuardPlace, DefendGroup in SrSquad.h). A copy with `movq` needs a struct of plain floats without a copy constructor of its own.
+- `std::vector` with checked iterators appears (calls of _invalid_parameter_noinfo) when `<vector>` comes before GameMemory.h: include GameMemory.h first.
+- `end` before `it` in the head of the loop (`iterator end = v.end(), it = v.begin()`) is the usual form of the exe.
+- INLINE lines for private structs of a class belong at the end of the .cpp file, not into the header: other files that include it never make them.
+- A match alone does not prove the callee: functions with the same arguments look alike in the byte check. names_vs_addr.py found three
+  mistakes in functions that matched: two calls in the wrong order (EnterScores 0x00757bb0: IsRoundReported 0x00681200 first, then IsAuthority 0x0063d190),
+  the class humanPlayer instead of srPlayer (StartMatch 0x0075a5b0), a number of 16 bits and not of 8 (SendPlayerKilled 0x007581e0). Run it before the hand-in.
+- A write lock whose end first reads the pointer to the world into a local (`World* world = g_physicsWorld; world->LeaveWrite();`) gives `cmp ecx,1; lea ecx,[eax+0x130]`.
+  With `g_physicsWorld->LeaveWrite()` cl takes another register, and with it all of 0x007b59c0 is off (16% -> 72%).
+- `WorldReadLock` has a noinline constructor in World.h. A function that has it in place needs its own lock class (InPlaceReadLock in SrBipedSteps.cpp).
+- Way / time: `Vec3(v.x * f, ...)` by way of two nested functions, and a named result vector filled in one function, give different code; both occur in 0x007b59c0.
+- The order of the references in a dot product (`x, wayY, y, z` or `x, y, wayY, z`) decides which operand of the second product cl loads first.
+- A function that is called often must not be visible where the exe calls it: GetTech is put into its callers inside SrBipedMagic.cpp, so SetGliding, RemoveTech and
+  ReleaseAbilities stand in SrBipedLife.cpp.
+- `LookupMap::Iterator position(&map, key)` reads the result of find through the returned pointer (0x007d93c0, 0x007d94d0); `iterator position = map.find(key)` reads the
+  copy on the stack.
+- `GetBipedModel()->GetMagicId(magic)` instead of `GetBipedModelReference().GetByCall()->GetMagicId(magic)`: the object is fetched before the arguments.
+- `Obfuscated::GetKeyFirst` was what 0x007d61e0 needed (99.6 -> 100%).
+- `operator=` of a small struct in the header (BipedStep): cl calls it in one loop and builds it into the other, as the exe does.
+- Constant local `Matrix4x3 identity; identity.SetIdentity(); a = identity; b = identity;` reads g_zero and g_one once.
+- `for` with `= 0.0` over an array of double gives single stores; memset gives a call.
+- `ObjectHandle<PixelStorm::Event>::Get()` specialised as LookUp() in the .cpp puts the destructor of EffectReference in place (as in SrObject.cpp).
+- `node->IsA<T>()` instead of `GetClass()->IsDerivedFrom(T::s_class)` loads the class before `this`.
+- `if (0 < n)` in front of `Resize(n, n)` keeps the else branch of Resize.
+- When cl's budget for inlining is used up: `(T*)FindObject(*(const unsigned*)&handle)` instead of LookUp(), and an operator new[] of its own with a specialised Resize.
+- Container copies: INSTANTIATE of whole containers plus the names of the called functions from refs_*.txt settle most of them. Types without a default constructor have to
+  be instantiated member by member; types without `==` or `<` need declared operators.
+- Two calls in a row to functions with the same signature, and two classes with an `s_class` each, match in either order: only names_vs_addr.py shows it (0x007d5a60, 0x007b91c0).
+- A check that says OK does not prove the allocator of a vector: look at the heap that `allocate` reads. 0x01279c10 is the one of gaia (`GaiaAllocator`). Happened in PathManager and in AIStimulus.
+- The same holds for the class behind `IsA` and for constants of equal value (refs.py found both in AIStimulus), and for the type in a template name: copies for other pointer types are the same bytes. Filter by the type before you write INLINE lines.
+- An unused pointer copy on the stack: an inline function that returns a plain struct with one pointer (`RangePointer`).
+- A push of a 16-bit number with a second `movzx`: the number went through the parameter of an inline function.
+- `return a > b;` gives `mov eax, 1`; `if (a > b) return true; return false;` gives `mov al, 1`. A caller tells whether the type is bool.
+- A constructor with an aligned stack: `m_place = MakeIdentityMatrix();`.
+- `y` read in both arms of an if: write the assignment twice, cl then keeps the value of a static in a register.
+- A caller changes when cl has seen the body of a called function in the same file (MakeLinks 35 % to 100 %).
+- Two vectors of pointers in one file give their template copies in pairs, first type first.
+- Try a volatile or filler of matched/ away first: Bot_Fire, PathStep and AIEntity (SetPush, TurnTo) match without.
+- `double` for a speed (State_Close 38 % to 90 %); named `const Matrix4x3& transform` before the calls (State_Cover); `Angles offset; offset[2] = ...` keeps the whole Angles on the stack (State_MoveToFire).
+- Changing an inline function of a header can break one file only, where cl sees the body of what it calls (AIMapCell with PathRequest::SetOtherStart): CHECKED ELSEWHERE.

@@ -114,12 +114,10 @@ void AIMovement::Start(const Vec3& from, const Vec3& to, int mode, const PathFla
 }
 
 // Tells whether an AI character still gets ahead: it is moving, or stopped less than half a second ago.
-// FUNCTION: 005f03c0 ?IsGettingAhead@AIMovement@gaia@@QBEHXZ
-int AIMovement::IsGettingAhead() const
+// FUNCTION: 005f03c0 ?IsGettingAhead@AIMovement@gaia@@QBE_NXZ
+bool AIMovement::IsGettingAhead() const
 {
-    if (m_time < 0.5f || m_owner->GetEntity()->GetVelocity().LengthSquared() > 1.0f)
-        return 1;
-    return 0;
+    return m_time < 0.5f || m_owner->GetEntity()->GetVelocity().LengthSquared() > 1.0f;
 }
 
 // Whether the place to go to or the path is still being looked for.

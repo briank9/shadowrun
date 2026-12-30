@@ -16,6 +16,7 @@ class srAI;
 struct FiringPlace
 {
     // INLINE: 00837ff0 ??0FiringPlace@sr@@QAE@HM@Z
+    FiringPlace() : m_sightCheck(-1) {}
     FiringPlace(int index, float distance)
     {
         m_distance = distance;

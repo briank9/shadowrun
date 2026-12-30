@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Cover.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00801330-0x00801d3a in the exe.
-// Left out: Update (0x00801d40), which has not been tried since the state of the movement (AIMovement::m_state) is volatile.
-// ORIGINAL BUG in it (from the matched version): it adds "m_noticeTime == 0.0" (0 or 1) to the duration, where the time itself was meant.
+// ORIGINAL BUG in Update: it adds "m_noticeTime == 0.0" (0 or 1) to the duration, where the time itself was meant.
 #include "State_Cover.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -48,6 +47,14 @@ void State_Cover::OnNoPath(const Adept::ReceiverMessage* message)
 
 // FUNCTION: 008013f0 ?Vf41@State_Cover@sr@@UAEXHH@Z
 void State_Cover::Vf41(int unknown1, int unknown2) {}
+
+// A random angle between the two ends of a range.
+// FUNCTION: 008014f0 ?RandomBetween@sr@@YAMUAngleRange@@@Z
+float RandomBetween(AngleRange range)
+{
+    float fraction = RandomFloat();
+    return range.m_low + (range.m_high - range.m_low) * fraction;
+}
 
 // FUNCTION: 00801530 ??0State_Cover@sr@@QAE@PAVClassData@@@Z
 State_Cover::State_Cover(ClassData* classData) : gaia::State(classData)
@@ -181,6 +188,110 @@ void State_Cover::RegisterClass()
 {
     s_class = new Adept::ReceiverClassData(L"sr::State_Cover", gaia::State::s_class, kClassGroupShadowrun, 381, 4, s_versions, Create,
                                            sizeof(s_messages) / sizeof(s_messages[0]), s_messages);
+}
+
+// Goes to the place where the opponent was seen last and lets the view wander; takes the target anew when it has moved away or the
+// time is over.
+// FUNCTION: 00801d40 ?Update@State_Cover@sr@@UAE_NXZ
+bool State_Cover::Update()
+{
+    State::Update();
+    if (!m_isActive || !m_targetId)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (owner->GetOwnTime() > m_nextTime)
+        m_nextTime = owner->GetOwnTime() + 1.0;
+    gaia::Threat* target = owner->GetVisibleEnemyTarget();
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(m_speed * speed);
+    if (m_follower.GetState() == 2)
+    {
+        if (!owner->GetMovement()->GetState() && !m_hasStarted)
+        {
+            if (m_goal == gaia::GetNowhere())
+                m_goal = m_place;
+            m_hasStarted = true;
+            gaia::AIMap::PositionList obstacles;
+            owner->CollectObstacles(obstacles);
+            if (!owner->Vf9D())
+            {
+                TeamId team(0xfe);
+                const Matrix4x3& transform = owner->GetTransform();
+                obstacles.Add(gaia::AIMap::PositionInfo(transform.position, 1.0f, 6, team));
+            }
+            const Matrix4x3& transform = owner->GetTransform();
+            owner->GetMovement()->Start(transform.position, m_goal, 1, owner->GetPathFlags(), obstacles, 15.0f, 1, 0, owner->GetCurrentArea());
+        }
+    }
+    else if (m_follower.GetState() == 3)
+    {
+        const Matrix4x3& transform = owner->GetTransform();
+        m_follower.Start(owner, transform.position, m_place, gaia::g_noPathFlags);
+    }
+    int viewState = m_goal != gaia::GetNowhere() ? m_viewFollower.GetState() : 0;
+    if (viewState == 2)
+    {
+        Vec3 direction;
+        const Matrix4x3& transform = owner->GetTransform();
+        m_viewFollower.GetDirection(transform.position, direction);
+        float yaw = m_yaw;
+        float pitch = m_pitch;
+        direction.y += yaw;
+        direction.x += pitch;
+        owner->TurnTo(direction);
+        if (m_viewChance.Roll((float)owner->GetOwnTime(), 1.0f))
+        {
+            m_viewChance.SetResult((float)owner->GetOwnTime(), false);
+            float sign = RandomNumber() % 2 == 0 ? -1.0f : 1.0f;
+            float angle = RandomBetween(m_yaws);
+            m_yaw = angle * sign;
+            sign = RandomNumber() % 2 == 0 ? -1.0f : 1.0f;
+            float other = RandomBetween(m_pitches);
+            m_pitch = other * sign;
+        }
+    }
+    else
+    {
+        if (viewState == 3)
+        {
+            const Matrix4x3& transform = owner->GetTransform();
+            m_viewFollower.Start(owner, transform.position, m_place, gaia::g_noPathFlags);
+        }
+        ResetView();
+        if (owner->GetMovement()->IsPathReady())
+        {
+            m_viewFollower.Cancel();
+            owner->TurnTo(owner->GetMovement()->GetDirection());
+        }
+        else if (target)
+        {
+            const Angles* direction = &target->GetOffset().GetAngles();
+            owner->TurnTo((const Vec3&)*direction);
+        }
+    }
+    if (!owner->GetMovement()->IsPathReady())
+    {
+        gaia::Threat* ally = owner->GetFirstAlly();
+        if (m_moodChance.Roll((float)owner->GetOwnTime(), 1.0f)
+            || (ally && ally->GetOffset().m_distanceSquared < 16.0f
+                && fabsf(((gaia::Threat::Offset&)ally->GetOffset()).GetYaw()) > 2.6179938f && ally->GetVelocity().LengthSquared() < 1.0f))
+            owner->GetEmotion()->Vf03(2);
+        else
+            owner->GetEmotion()->Vf03(3);
+    }
+    else if (owner->GetSrEntity()->m_unknown173)
+        owner->GetEmotion()->Vf03(3);
+    if (target && target->GetObjectId() == m_targetId)
+    {
+        Vec3 tolerance(2.0f, 2.0f, 2.0f);
+        const Matrix4x3& place = target->GetPlace();
+        // ORIGINAL BUG: it adds whether the times are 0, where the times themselves were meant.
+        if (place.position.IsNear(m_place, tolerance) && !((int)(target->GetNoticeTime() == 0.0) + m_durations.m_low > m_endTime)
+            && !((int)(target->GetUnknown478() == 0.0) + m_durations.m_low > m_endTime))
+            return true;
+    }
+    TakeTarget();
+    return true;
 }
 }
 // INLINE: 00801420 ??_9State_Cover@sr@@$BFM@AE

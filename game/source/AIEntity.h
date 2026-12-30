@@ -122,14 +122,14 @@ public:
     bool                        m_hasTurnDirection;                    // +0x196
     bool                        m_hasPush;                             // +0x197
     bool                        m_isHit;                               // +0x198  a command: it takes a hit
-    bool                        m_unknown199;                          // +0x199
+    bool                        m_hasNewTeam;                          // +0x199
     bool                        m_reloads;                             // +0x19a  a command
     bool                        m_isAnimationOver;                     // +0x19b  see SetUnknown19B; the name is a guess
     Vec3                        m_moveInput;                           // +0x19c
     Vec3                        m_turnDirection;                       // +0x1a8
     Vec3                        m_push;                                // +0x1b4
     float                       m_hitDamage;                           // +0x1c0  -1 for all of its health
-    int                         m_unknown1C4;                          // +0x1c4
+    TeamId                      m_newTeam;                             // +0x1c4  a command
     double                      m_unknown1C8;                          // +0x1c8
 };
 }

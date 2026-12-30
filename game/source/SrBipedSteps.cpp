@@ -5,8 +5,13 @@
 #include "AIInterface.h"
 #include "AIMapData.h"
 #include "BipedModel.h"
+#include "CharacterPhantomCollector.h"
+#include "GameClock.h"
 #include "GhostModel.h"
 #include "GliderModel.h"
+#include "MinusYAxis.h"
+#include "RagDoll.h"
+#include "RayCaster.h"
 #include "ReflexesModel.h"
 #include "SrAbilities.h"
 #include "SrBiped.h"
@@ -14,6 +19,7 @@
 #include "SrComponents.h"
 #include "SrPlayer.h"
 #include "SrWeapon.h"
+#include "Track.h"
 #include "World.h"
 #include "WorldAI.h"
 #include "Havok.h"
@@ -37,6 +43,21 @@ __forceinline bool HasGrid(const gaia::AIMap* map, int size)
         return false;
     unsigned grid = gaia::GetGridOfSize(size);
     return map->GetData()->HasGrid(grid);
+}
+
+// Gives the recorded steps away and starts over. False when nothing is recorded.
+// FUNCTION: 007bbb90 ?TakeRecordedSteps@Biped@sr@@QAE_NPAV?$Array@UBipedStep@sr@@@@PAM@Z
+bool Biped::TakeRecordedSteps(Array<BipedStep>* steps, float* time)
+{
+    if (!m_unknownDB0)
+        return false;
+    m_unknownD90.Resize(m_unknownDAC);
+    *steps = m_unknownD90;
+    *time = m_unknownD98;
+    m_unknownDAC = 0;
+    m_unknownD90.Clear();
+    m_unknownDB0 = false;
+    return true;
 }
 
 // Puts the body at the place to see whether it touches anything there. The place must also be on the map of the AI, if that is loaded for
@@ -485,8 +506,8 @@ none:
 
 // Looks for a place at or near the given one where he can stand; nothing for the dead. When the place itself is free, he is moved there or,
 // without isMoved, a free place on the way to it is looked for.
-// FUNCTION: 007d3530 ?FindFreePlace@Biped@sr@@QAE_NPAVBipedModel@2@PAVBipedGlue@2@ABUVec3@@_N@Z
-bool Biped::FindFreePlace(BipedModel* model, BipedGlue* glue, const Vec3& to, bool isMoved)
+// FUNCTION: 007d3530 ?FindFreePlace@Biped@sr@@QAE_NPAVBipedModel@2@PBUVec3@@ABU4@_N@Z
+bool Biped::FindFreePlace(BipedModel* model, const Vec3* direction, const Vec3& to, bool isMoved)
 {
     if (IsDead(model))
         return false;
@@ -496,10 +517,287 @@ bool Biped::FindFreePlace(BipedModel* model, BipedGlue* glue, const Vec3& to, bo
     if (TryStandAt(own, to, &numTries, !isMoved))
     {
         if (!isMoved)
-            return FindFreePlaceOnWay(model, glue, from, to);
+            return FindFreePlaceOnWay(model, direction, from, to);
         return true;
     }
     return false;
+}
+
+// The same as Havok::WorldWriteLock and WorldReadLock, but cl puts these two into StepRemote.
+struct InPlaceWriteLock
+{
+    InPlaceWriteLock() { g_physicsWorld->GetLock().EnterWrite(); }
+    ~InPlaceWriteLock()
+    {
+        Havok::World* world = g_physicsWorld;
+        world->LeaveWrite();
+    }
+};
+struct InPlaceReadLock
+{
+    __forceinline InPlaceReadLock() { g_physicsWorld->GetLock().EnterRead(); }
+    __forceinline ~InPlaceReadLock() { g_physicsWorld->GetLock().LeaveRead(); }
+};
+
+// The way of one step as the way of one second. The two forms differ in the order of the exe's code.
+static __forceinline Vec3 Multiply(const Vec3& v, float factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
+static __forceinline Vec3 GetSpeed(const Vec3& way, float time) { return Multiply(way, 1.0f / time); }
+static __forceinline Vec3 GetRagDollSpeed(const Vec3& way, float time)
+{
+    float factor = 1.0f / time;
+    Vec3 velocity;
+    velocity.x = way.x * factor;
+    velocity.y = way.y * factor;
+    velocity.z = way.z * factor;
+    return velocity;
+}
+
+// The part of a direction along an axis. The exe adds the numbers up in two ways.
+static __forceinline float GetPart(const Vec3& axis, Vec3 way) { return axis.z * way.z + (axis.x * way.x + axis.y * way.y); }
+// The same, added up in another order.
+static __forceinline float GetPartExact(const Vec3& axis, Vec3 way)
+{
+    const float& x = axis.x;
+    const float& wayY = way.y;
+    const float& y = axis.y;
+    const float& z = axis.z;
+    double sum = x * way.x;
+    sum += y * wayY;
+    sum += z * way.z;
+    return (float)sum;
+}
+static __forceinline float GetPartExact2(const Vec3& axis, Vec3 way)
+{
+    const float& x = axis.x;
+    const float& y = axis.y;
+    const float& wayY = way.y;
+    const float& z = axis.z;
+    double sum = x * way.x;
+    sum += y * wayY;
+    sum += z * way.z;
+    return (float)sum;
+}
+static __forceinline void ToLocal(Vec3& out, const Vec3& way, const Matrix4x3& place)
+{
+    out.x = GetPart(place.x, way);
+    out.y = GetPart(place.y, way);
+    out.z = GetPartExact(place.z, way);
+}
+static __forceinline void ToLocalByValue(Vec3& out, Vec3 way, const Matrix4x3& place)
+{
+    out.x = GetPart(place.x, way);
+    out.y = GetPart(place.y, way);
+    out.z = GetPartExact2(place.z, way);
+}
+
+// Where he stands and looks comes from the tracks that the network fills. Finds out whether there is ground below him.
+// FUNCTION: 007b59c0 ?StepRemote@Biped@sr@@QAEXMABUMatrix4x3@@@Z
+void Biped::StepRemote(float deltaTime, const Matrix4x3& pose)
+{
+    BipedGlue* glue = (BipedGlue*)m_glue.LookUp();
+    double time = g_entityManager->GetMilliseconds() / 1000.0;
+    if (glue->IsRagDollActive())
+    {
+        Havok::RagDoll* ragDoll = glue->m_ragDoll;
+        {
+            InPlaceWriteLock lock;
+            ragDoll->FollowTrack(*m_position, time, deltaTime);
+        }
+        Matrix4x3 place;
+        place = m_element.Get()->GetWorldPlace();
+        Vec3 oldPosition;
+        oldPosition = m_element.Get()->GetWorldPlace().position;
+        Vec3 newPosition = oldPosition;
+        Vec3 velocity = GetRagDollSpeed(newPosition - oldPosition, deltaTime);
+        hkCharacterProxy* proxy = glue->m_proxy;
+        hkVector4 position, linearVelocity;
+        Convert(position, newPosition);
+        Convert(linearVelocity, velocity);
+        {
+            InPlaceWriteLock lock;
+            proxy->SetPosition(position);
+            proxy->SetLinearVelocity(linearVelocity);
+        }
+        SetTransform(place);
+    }
+    else
+    {
+        glue->UpdateWallAngle();
+        Vec3 newPosition = m_position->GetAt(time);
+        float yaw, pitch;
+        m_yawTrack->GetAt(yaw, time);
+        m_pitchTrack->GetAt(pitch, time);
+        BipedModel* model = GetBipedModel();
+        SetLookAngles(model, Angles(pitch, yaw, 0.0f));
+        Matrix4x3 look;
+        ((Matrix3x3&)look).SetFromAngles(m_unknown3B8);
+        m_aimDirection = look.z;
+        UpdateBodyHeading(deltaTime);
+
+        Matrix4x3 place;
+        (Matrix3x3&)place = (const Matrix3x3&)pose;
+        ((Matrix3x3&)place).SetFromAngles(Angles(0.0f, m_unknown3D0.yaw, 0.0f));
+        place.position = newPosition;
+        SetTransform(place);
+
+        Vec3 oldPosition;
+        oldPosition = m_element.Get()->GetWorldPlace().position;
+        Vec3 target = newPosition;
+        Vec3 way = target - oldPosition;
+        Vec3 velocity = GetSpeed(way, deltaTime);
+        m_unknownC9C.m_linear = velocity;
+        ToLocal(m_unknownC6C.m_linear, velocity, pose);
+        m_unknown41C = m_unknownC5C = sqrtf(m_unknownC6C.m_linear.x * m_unknownC6C.m_linear.x + m_unknownC6C.m_linear.z * m_unknownC6C.m_linear.z);
+
+        float maxSpeed = Vf3F();
+        Vec3 wanted;
+        ToLocalByValue(wanted, m_position->GetVelocity(), pose);
+        static const float lowestSpeed = 0.1f;                         // 0x00f4afa4
+        Vec3 input;
+        switch (m_unknownFB4)
+        {
+        case 0:
+            input.x = 0.0f;
+            break;
+        case 1:
+            input.x = 1.0f;
+            break;
+        case 2:
+            input.x = -1.0f;
+            break;
+        case 3:
+            if (wanted.x < 0.0f)
+            {
+                if (wanted.x > -lowestSpeed)
+                    wanted.x = -lowestSpeed;
+            }
+            else
+            {
+                if (wanted.x < lowestSpeed)
+                    wanted.x = lowestSpeed;
+            }
+            input.x = wanted.x / maxSpeed;
+            break;
+        }
+        switch (m_unknownFB8)
+        {
+        case 0:
+            input.z = 0.0f;
+            break;
+        case 1:
+            input.z = 1.0f;
+            break;
+        case 2:
+            input.z = -1.0f;
+            break;
+        case 3:
+            if (wanted.z < 0.0f)
+            {
+                if (wanted.z > -lowestSpeed)
+                    wanted.z = -lowestSpeed;
+            }
+            else
+            {
+                if (wanted.z < lowestSpeed)
+                    wanted.z = lowestSpeed;
+            }
+            input.z = wanted.z / maxSpeed;
+            break;
+        }
+        input.y = 0.0f;
+        if (input.x < -1.0f)
+            input.x = -1.0f;
+        else if (input.x > 1.0f)
+            input.x = 1.0f;
+        if (input.z < -1.0f)
+            input.z = -1.0f;
+        else if (input.z > 1.0f)
+            input.z = 1.0f;
+        SetMoveInput(model, input);
+
+        hkCharacterProxy* proxy = glue->m_proxy;
+        hkVector4 position, linearVelocity;
+        Convert(position, target);
+        Convert(linearVelocity, velocity);
+        hkVector4 oldPlace;
+        {
+            InPlaceWriteLock lock;
+            oldPlace = proxy->GetPosition();
+            proxy->SetPosition(position);
+            proxy->SetLinearVelocity(linearVelocity);
+        }
+        hkVector4 down;
+        Convert(down, MinusYAxis());
+        Havok::CharacterPhantomCollector collector;
+        hkSurfaceInfo surface;
+        {
+            InPlaceReadLock lock;
+            proxy->CheckSupport(down, surface, collector);
+        }
+        Convert(glue->m_groundNormal, surface.m_surfaceNormal);
+
+        if (!m_isOnGround)
+        {
+            if (surface.m_supportedState == hkSurfaceInfo::kSupported)
+            {
+                m_isOnGround = true;
+                glue->m_isSupported = true;
+            }
+            else
+            {
+                hkVector4 from = oldPlace;
+                hkVector4 to = oldPlace;
+                from.y -= 0.5f;
+                to.y += 0.7f;
+                Havok::RayCaster ray(5, GetHandleIndex(), from, to);
+                InPlaceReadLock lock;
+                if (g_physicsWorld->CastRayInPhantom(ray, *glue->m_surroundings))
+                {
+                    glue->m_isSupported = true;
+                    m_isOnGround = true;
+                }
+                else
+                {
+                    m_unknownD30 += deltaTime;
+                    m_isOnGround = false;
+                    glue->m_isSupported = false;
+                }
+            }
+        }
+        else
+        {
+            hkVector4 from = oldPlace;
+            hkVector4 to = oldPlace;
+            from.y -= 0.5f;
+            to.y += 0.7f;
+            Havok::RayCaster ray(5, GetHandleIndex(), from, to);
+            InPlaceReadLock lock;
+            if (surface.m_supportedState == hkSurfaceInfo::kSupported || g_physicsWorld->CastRayInPhantom(ray, *glue->m_surroundings))
+            {
+                glue->m_isSupported = true;
+                m_isOnGround = true;
+            }
+            else
+            {
+                m_unknownD30 = 0.0f;
+                m_isOnGround = false;
+                glue->m_isSupported = false;
+            }
+        }
+        if (glue->IsRagDollActive())
+            m_isOnGround = true;
+        if (m_unknown8E8 && m_unknown8E9)
+        {
+            glue->m_isSupported = true;
+            m_isOnGround = true;
+        }
+        if (m_unknownCF0)
+        {
+            m_isOnGround = true;
+            glue->m_isSupported = true;
+        }
+    }
+    UpdateAnimationValues();
 }
 
 // Whether he has the tech and it is in one of the quick slots of the player. For a character without a player having it is enough.
@@ -523,3 +821,8 @@ bool Biped::IsTechOn(int tech)
     return false;
 }
 }
+
+// INSTANTIATE: template class Array<sr::BipedStep>;
+// INLINE: 007b4640 ?Resize@?$Array@UBipedStep@sr@@@@QAEXH@Z
+// INLINE: 007b90a0 ?CopyFrom@?$Array@UBipedStep@sr@@@@QAEXPBV1@@Z
+// INLINE: 007bb720 ??4?$Array@UBipedStep@sr@@@@QAEAAV0@ABV0@@Z

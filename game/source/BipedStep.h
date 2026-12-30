@@ -9,7 +9,17 @@ struct BipedStep
 {
     // INLINE: 007b16c0 ??0BipedStep@sr@@QAE@XZ
     BipedStep() { Clear(); }
-    BipedStep& operator=(const BipedStep& other);                      // 0x007aca10
+    // INLINE: 007aca10 ??4BipedStep@sr@@QAEAAU01@ABU01@@Z
+    BipedStep& operator=(const BipedStep& other)
+    {
+        m_position = other.m_position;
+        m_angles = other.m_angles;
+        m_unknownBit0 = other.m_unknownBit0;
+        m_unknownBit1 = other.m_unknownBit1;
+        m_unknownBit2 = other.m_unknownBit2;
+        m_unknownBit3 = other.m_unknownBit3;
+        return *this;
+    }
 
     void Clear();                                                      // 0x007ac950
 

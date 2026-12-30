@@ -218,9 +218,9 @@ private:
 
 protected:
     int                            m_state;                            // +0x78
+    int                            m_lastState;                        // +0x7c
 
 private:
-    int                            m_lastState;                        // +0x7c
     TeamId                         m_team;                             // +0x80
     ObjectHandle<AIInterface>      m_ai;                               // +0x84  the AI of a character
 };

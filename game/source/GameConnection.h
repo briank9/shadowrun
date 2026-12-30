@@ -123,6 +123,7 @@ public:
     void SetWinner(unsigned long reason, TeamId team);                 // 0x0068b100
     void SetVictories(unsigned long lineage, unsigned long corp);      // 0x0068b130
     void SetPhase(unsigned long phase, float start, bool isRoundReset, unsigned long round); // 0x0068b160
+    void SetMatchState(const MatchState& state);                       // 0x0068c3f0
     void SetMatchId(const MatchId& id);                                // 0x0068b190
     void RequestNumBots(long team, NumBots numBots);                   // 0x0068b1b0
     void RequestBotSkill(long team, BotSkill skill);                   // 0x0068b1e0

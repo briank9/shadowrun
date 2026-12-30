@@ -8,9 +8,6 @@
 #include "ResourceId.h"
 #include "WaitingRequests.h"
 
-// INSTANTIATE: template class ArrayList<ResourceId>;
-// INLINE: 008c8390 ??0?$ArrayList@UResourceId@@@@QAE@XZ
-// INLINE: 008c82d0 ??1?$ArrayList@UResourceId@@@@QAE@XZ
 namespace sr
 {
 // The names of the members are not known.
@@ -28,14 +25,11 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01959e84
 
-private:
     // Resources and a number for each.
     class ResourceTable : public ArrayList<ResourceId>
     {
     public:
-        // INLINE: 008c8600 ??0ResourceTable@PersonDescription@sr@@QAE@XZ
         ResourceTable() {}
-        // INLINE: 008c8510 ??1ResourceTable@PersonDescription@sr@@QAE@XZ
         ~ResourceTable() {}
 
         void SetCount(int count);

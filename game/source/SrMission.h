@@ -50,9 +50,10 @@ public:
     void NoteCrystalPlace(const Vec3& place);
     void ForgetCrystalPlace(const Vec3& place);
 
-    int       GetFirstBotSkill() const { return m_unknown84; }
-    int       GetSecondBotSkill() const { return m_unknown88; }
+    const int& GetFirstBotSkill() const { return m_unknown84; }
+    const int& GetSecondBotSkill() const { return m_unknown88; }
     bool      HasNoEnemies() const { return m_unknown8C; }
+    teamMapData* const& GetPlans() const { return m_plans; }
 
     static NodeClassData* s_class;                                     // 0x01959e18
 

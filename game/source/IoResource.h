@@ -30,6 +30,7 @@ public:
     // The names of these two are ours.
     bool IsFound() const { return m_isFound != 0; }
     unsigned GetNumBytes() const { return m_size; }
+    bool HasData() const { return m_isFound != 0 && GetNumBytes() > 0; }
     // Puts new data into the package in place of the old.
     void Replace(Stream* data);                                        // 0x00489700
     void Unknown004899c0(int unknown);                                 // 0x004899c0

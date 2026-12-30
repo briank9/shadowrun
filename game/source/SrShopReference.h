@@ -22,6 +22,7 @@ public:
         }
     }
     BuyMenu* Get() const { return (BuyMenu*)FindObject(m_value); }
+    BuyMenu* GetByCall() const;                                        // 0x00753660  the same as a call
     ShopReference& operator=(BuyMenu* shop)
     {
         ((NodeReferenceBase*)this)->Assign(shop);

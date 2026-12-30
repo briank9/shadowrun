@@ -22,6 +22,14 @@ extern const AIMap::Cell g_noCell;                                     // 0x010f
 struct PathFlags
 {
     PathFlags() { m_isJump = 0; m_unknown2 = 0; m_unknown4 = 0; m_unknown8 = 0; }
+    // INLINE: 005e9ed0 ??0PathFlags@gaia@@QAE@_N000@Z
+    PathFlags(bool isJump, bool unknown2, bool unknown4, bool unknown8)
+    {
+        m_unknown8 = unknown8;
+        m_unknown4 = unknown4;
+        m_unknown2 = unknown2;
+        m_isJump = isJump;
+    }
     PathFlags& operator=(const PathFlags& other);                      // 0x005ce9d0
     bool operator==(const PathFlags& other) const;                     // 0x005eff90
     bool operator!=(const PathFlags& other) const;                     // 0x005effd0
@@ -71,7 +79,14 @@ struct PathPoint
 // A cell in the packed form with the marks of the way to it. The name is ours.
 struct PathStep
 {
+    // INLINE: 005e9f10 ??0PathStep@gaia@@QAE@I@Z
     PathStep(unsigned cell) { m_cell = cell; }
+    // 0x005ea350
+    PathStep(const PathStep& other)
+    {
+        m_cell = other.m_cell;
+        m_flags = other.m_flags;
+    }
 
     // INLINE: 005e8c00 ?GetCell@PathStep@gaia@@QBEIXZ
     unsigned GetCell() const { return m_cell; }
@@ -143,6 +158,12 @@ public:
     bool HasOtherStart() const { return m_hasOtherStart; }
     // INLINE: 005d3de0 ?GetOtherStart@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
     const AIMap::Cell& GetOtherStart() const { return m_otherStart; }
+    // INLINE: 005f0070 ?SetOtherStart@PathRequest@AIMap@gaia@@QAEXABUCell@23@@Z
+    void SetOtherStart(const AIMap::Cell& start)
+    {
+        m_hasOtherStart = true;
+        m_otherStart = start;
+    }
     // 0: waits, 1: is at work, 2: has a path, 3: none and does nothing
     // INLINE: 005d3df0 ?GetState@PathRequest@AIMap@gaia@@QBEHXZ
     int GetState() const { return m_state; }
@@ -205,6 +226,11 @@ public:
     int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006080b0
 
     const PathPoints& GetPoints() const { return m_points; }
+    __forceinline unsigned CountPoints() const { return m_points.m_points.size(); }
+    // INLINE: 005e9f90 ?GetFrom@AIMap_GridPath@gaia@@QBEABUCell@AIMap@2@XZ
+    const AIMap::Cell& GetFrom() const { return m_request.GetFrom(); }
+    // INLINE: 005e9fa0 ?GetTo@AIMap_GridPath@gaia@@QBEABUCell@AIMap@2@XZ
+    const AIMap::Cell& GetTo() const { return m_request.GetTo(); }
     float GetLength() const { return m_points.m_length; }
 
 private:
@@ -276,6 +302,7 @@ public:
     void BeginRequest();                                               // 0x005d40d0
     void DropRequest();                                                // 0x005d4100
     void SetWaiting();                                                 // 0x005d4110
+    void Run();                                                        // 0x005d6260
     int  FindStartPiece();                                             // 0x005d5b00
     int  FindEndPiece();                                               // 0x005d58c0
     // Its other lock, for the request that waits.
@@ -318,6 +345,8 @@ public:
 
     // Why there is no path, 0 while nothing has gone wrong.
     int GetError() const { return m_error; }
+    // INLINE: 005f00d0 ?SetError@PathFinder@AIMap@gaia@@QAEXH@Z
+    void SetError(int error) { m_error = error; }
     // 2: has a path, 3: none and does nothing
     // INLINE: 005f00a0 ?GetState@PathFinder@AIMap@gaia@@QBEHXZ
     int GetState() const { return m_request.GetState(); }
@@ -367,6 +396,7 @@ class Search
 {
 public:
     Search();                                                          // 0x005d2640
+    ~Search();                                                         // 0x005d2730
     void Delete();                                                     // 0x005d2890
     void Cancel();                                                     // 0x005d1aa0
     void Submit(const SearchRequest& request, float unknown1, float unknown2);   // 0x005d1ad0
@@ -383,8 +413,19 @@ public:
     // For the thread that works on it. TryLock does not wait.
     bool TryLock();                                                    // 0x005d1ea0
     void Unlock();                                                     // 0x005d1f20
+    void Lock();                                                       // 0x005d1ee0
+    // Its other lock, for the request that waits.
+    void EnterRequest();                                               // 0x005d1a40
+    void LeaveRequest();                                               // 0x005d1a50
+    void DropRequest();                                                // 0x005d1a80
+    void SetWaiting();                                                 // 0x005d1a90
+    // The path thread: takes over the request that waits, and works on it.
+    void BeginRequest();                                               // 0x005d27d0
+    void Run();                                                        // 0x005d2be0
     // 2: found nothing or was cancelled, 3: has results
+    // INLINE: 005efec0 ?GetState@Search@gaia@@QBEHXZ
     int GetState() const { return m_state; }
+    // INLINE: 005efed0 ?IsUsedByThread@Search@gaia@@QBE_NXZ
     bool IsUsedByThread() const { return m_isUsedByThread; }
 
 private:
@@ -393,7 +434,8 @@ private:
 
     double                                               m_unknown000[0x190 / 8];                 // +0x000
     std::vector<AIMap::Cell, HeapAllocator<AIMap::Cell> > m_results;                               // +0x190
-    int                                                  m_state;                                  // +0x1a0
+    // volatile: the thread that looks for paths sets it while the game asks for it.
+    volatile int                                         m_state;                                  // +0x1a0
     int                                                  m_unknown1A4;                             // +0x1a4
     double                                               m_unknown1A8[(0x558 - 0x1a8) / 8];       // +0x1a8
     bool                                                 m_isUsedByThread;                         // +0x558  as in AIMap::PathFinder

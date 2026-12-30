@@ -5,9 +5,17 @@
 #include "GameMemory.h"
 #include "SrGameType.h"
 #include "GameConnection.h"
+#include "BotNameTable.h"
 #include "NetLock.h"
 #include "SrLoadOutPref.h"
+#include "SrApplication.h"
+#include "SrBotPlayer.h"
+#include "SrMission.h"
+#include "SrTitleStorage.h"
 #include "Team.h"
+#include "UserName.h"
+
+extern bool g_areBotsDisabled;                                         // 0x01953fe1  the name is a guess
 
 namespace sr
 {
@@ -26,7 +34,23 @@ bool srGameType::IsWantedLoadOut(const LoadOutPref* pref, const TeamId& team)
 }
 
 // Left out: GetNumBots (0x00754c70) - 700/680 bytes, loop and branch layout differs in plain C++ after honest tries.
-// Left out: AddBots (0x00755b40) - blocked by PlayerIdentifier(bool) constructor in shared header PlayerIdentifier.h (198 includers).
-// Left out: SetupBots (0x00756c20) - blocked by PlayerIdentifier(bool) constructor in shared header PlayerIdentifier.h (198 includers).
+// Adds bots with names from the list to a team.
+// FUNCTION: 00755b40 ?AddBots@srGameType@sr@@QAEXPAVTeam@Adept@@H@Z
+void srGameType::AddBots(Adept::Team* team, int count)
+{
+    if (g_areBotsDisabled)
+        return;
+    for (int i = 0; i < count; ++i)
+    {
+        Netlib::UserName name;
+        Adept::PlayerIdentifier id(true);
+        name.Copy(TakeBotName());
+        botPlayer* bot = botPlayer::Create(id, name.m_text, m_unknown108, team->GetId());
+        bot->CreateCharacter(1);
+        ResetEconomy(bot, false, false, true);
+    }
+}
+
+// Left out: SetupBots (0x00756c20) - 884/884 bytes, only two places on the stack are swapped (99.8%).
 // Left out: BalanceTeams (0x0075c540) - 817/783 bytes, branch/register layout differs in plain C++ after honest tries.
 }

@@ -261,9 +261,12 @@ public:
     bool IsPlaceInArea(const Vec3& place);
 
     AIEntity* GetEntity() const { return m_entity; }
+    // INLINE: 005eff00 ?CanMove@MoverAI@gaia@@QBE_NXZ
+    bool CanMove() const { return m_canMove; }
     void SetCanMove(bool canMove) { m_canMove = canMove; }
     AIStimulus* GetStimulus() const { return m_stimulus; }
     AIEmotion* GetEmotion() const { return m_emotion; }
+    float GetUnknown1BC() const { return m_unknown1BC; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279d84
 
@@ -298,7 +301,7 @@ protected:
     float            m_dodgeLength;                                    // +0x1b0
     float            m_sideStepLength;                                 // +0x1b4
     float            m_lowHealth;                                      // +0x1b8  below it the mood changes
-    int              m_unknown1BC;                                     // +0x1bc
+    float            m_unknown1BC;                                     // +0x1bc  a second share of the health; at or below it the mood hears of it
     Vec3             m_unknown1C0;                                     // +0x1c0
     bool             m_canMove;                                        // +0x1cc
     bool             m_isStuck;                                        // +0x1cd

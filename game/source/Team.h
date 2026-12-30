@@ -61,8 +61,10 @@ public:
 
     static ReceiverClassData* s_class;                                 // 0x012793e0
 
-private:
+    // Some functions take the list directly, others through GetPlayers; that gives different code.
     ObjectList<Player> m_players;                                      // +0x1c
+
+private:
     TeamId             m_id;                                           // +0x2c
     Vec4               m_color;                                        // +0x30
 

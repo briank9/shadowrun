@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_MoveToFire.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00838070-0x0083b8bf in the exe.
-// Left out: Update (0x0083ae30), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_MoveToFire.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -11,6 +10,8 @@
 #include "SrAI.h"
 #include "State_Close.h"
 #include "WeightedDistance.h"
+
+bool Angle_AreWithinTolerance(const float* a, const float* b, float tolerance);   // 0x00bc21c0
 
 namespace sr
 {
@@ -300,6 +301,213 @@ bool State_MoveToFire::StartMoveToPlace(int index)
     m_needsWay = false;
     m_sightCheck = -1;
     m_step = kAtPlace;
+    return true;
+}
+
+// Goes to a firing place of the group from which it sees the target, step by step: rates the free places by their distance, tests them with
+// rays, and takes one in range, a nearer or a farther one. Without a group or a place it moves freely, stops as soon as it can aim at the
+// target and starts anew when it has aimed long enough.
+// FUNCTION: 0083ae30 ?Update@State_MoveToFire@sr@@UAE_NXZ
+bool State_MoveToFire::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    m_unknown9C = false;
+    srAI* owner = (srAI*)m_owner.Get();
+    gaia::Squad* squad = owner->GetSquad().Get();
+    gaia::AreaOfOperation* area = owner->GetCurrentArea();
+    gaia::Threat* target = owner->GetTarget(true);
+    if (!target)
+        return true;
+    bool hasUnknown368 = owner->HasUnknown368();
+    float low = owner->Vf82().m_low;
+    float high = owner->Vf82().m_high;
+    if (owner->GetEmotion()->GetMood() == 4)
+    {
+        low = m_rangeFactor * low;
+        high = m_rangeFactor * high;
+    }
+    if (m_step == kFree && owner->GetOwnTime() - m_failTime > 1.0)
+        m_step = kStart;
+    Vec3 to = target->LookUpPlace().position;
+    owner->SetCanMove(true);
+    if (squad != m_squad.Get())
+    {
+        m_step = kStart;
+        m_squad = squad;
+    }
+    if (squad && !hasUnknown368 && squad->CountFreeFiringPlaces(owner) && area && !area->Contains(to, 0.0f) && m_step != kFree)
+    {
+        low *= low;
+        high *= high;
+        switch (m_step)
+        {
+        case kAtPlace:
+            m_speed = 4;
+            if (m_sightCheck == -1)
+            {
+                gaia::AIEntity* entity = owner->GetEntity();
+                bool isLow = entity->m_unknown173;
+                Vec3 eyes(squad->GetFiringPlace(m_index)->GetPosition());
+                eyes.y += isLow ? entity->m_unknown148 : entity->m_height;
+                bool isSame;
+                Vec3 from(to);
+                m_sightCheck = owner->RequestSightCheck(from, target->GetObjectId(), eyes, isLow, &isSame);
+                if (m_sightCheck != -1)
+                    break;
+                if (isSame)
+                    break;
+            }
+            else
+            {
+                int result = owner->GetSightCheckResult(m_sightCheck);
+                if (result != 0 && result != 3)
+                    break;
+            }
+            m_step = kStart;
+            // It looks for another place at once.
+        case kStart:
+        {
+            gaia::Squad::Indices indices;
+            squad->CollectFreeFiringPlaces(owner, indices);
+            m_places.clear();
+            m_places.reserve(indices.size());
+            for (gaia::Squad::Indices::iterator i = indices.begin(); i != indices.end(); ++i)
+            {
+                int index = *i;
+                float distance = (to - squad->GetFiringPlace(index)->GetPosition()).LengthSquared();
+                FiringPlace place;
+                place.m_index = index;
+                place.m_distance = distance;
+                m_places.push_back(place);
+            }
+            for (FiringPlaces::iterator i = m_places.begin(); i != m_places.end(); ++i)
+            {
+                if (i->m_distance < low || i->m_distance > high)
+                    i->m_distance *= -1.0f;
+            }
+            std::sort(m_places.begin(), m_places.end());
+            if (m_places.size() == 0)
+            {
+                m_step = kFree;
+                break;
+            }
+            m_step = kInRange;
+            m_place = m_places.begin();
+        }
+        case kInRange:
+        {
+            int index = FindFiringPlace();
+            if (index >= 0)
+                StartMoveToPlace(index);
+            else if (index == -1)
+            {
+                for (FiringPlaces::iterator i = m_places.begin(); i != m_places.end(); ++i)
+                {
+                    if (i->m_distance < 0.0f)
+                        i->m_distance *= -1.0f;
+                }
+                for (FiringPlaces::iterator i = m_places.begin(); i != m_places.end(); ++i)
+                {
+                    if (i->m_distance < high)
+                        i->m_distance *= -1.0f;
+                }
+                m_step = kNear;
+            }
+            break;
+        }
+        case kNear:
+        {
+            int index = FindFiringPlace();
+            if (index >= 0)
+                StartMoveToPlace(index);
+            else if (index == -1)
+            {
+                for (FiringPlaces::iterator i = m_places.begin(); i != m_places.end(); ++i)
+                {
+                    if (i->m_distance < 0.0f)
+                        i->m_distance *= -1.0f;
+                }
+                for (FiringPlaces::iterator i = m_places.begin(); i != m_places.end(); ++i)
+                {
+                    if (i->m_distance > low)
+                        i->m_distance *= -1.0f;
+                }
+                m_step = kFar;
+            }
+            break;
+        }
+        case kFar:
+        {
+            int index = FindFiringPlace();
+            if (index >= 0)
+                StartMoveToPlace(index);
+            else if (index == -1)
+            {
+                m_step = kFree;
+                m_failTime = owner->GetOwnTime();
+            }
+            break;
+        }
+        }
+    }
+    else
+    {
+        Angles offset;
+        Vec3 way(target->LookUpPlace().position);
+        way.x -= target->GetOwnerPlace().position.x;
+        way.y -= target->GetOwnerPlace().position.y;
+        way.z -= target->GetOwnerPlace().position.z;
+        offset[2] = sqrtf(way.Dot(way));
+        target->IsVisible();
+        if (owner->GetStimulus()->WasHurtWithin(2.0f) || offset.roll < 0.5f)
+        {
+            m_time = 0.0f;
+            m_speed = 0;
+            m_needsWay = true;
+        }
+        else if (Angle_AreWithinTolerance(&(const float&)target->GetUnknown3B0().GetYaw(), &(const float&)0.0f, m_aimLimits.y * m_aimLimits.z / offset.roll)
+                 && Angle_AreWithinTolerance(&(const float&)target->GetUnknown3B0().GetPitch(), &(const float&)0.0f, m_aimLimits.x * m_aimLimits.z / offset.roll))
+        {
+            m_time += owner->GetStepTime();
+            if (m_time >= m_aimTime)
+            {
+                m_speed = 1;
+                m_needsWay = true;
+            }
+        }
+        else
+        {
+            m_needsWay = false;
+            m_time = 0.0f;
+        }
+        if (!owner->GetMovement()->GetState())
+            StartMoveFree(true, false);
+        else if (!m_needsWay && owner->GetMovement()->IsPathReady() && target->IsVisible() && owner->Vf9D()
+                 && !owner->GetStimulus()->WasHurtWithin(2.0f) && high > target->GetOffset().CallGetDistance()
+                 && low < target->GetOffset().CallGetDistance())
+        {
+            owner->GetMovement()->Reset();
+            m_speed = 4;
+        }
+        if (hasUnknown368 && owner->CanActAt(m_unknown9C, gaia::GetNowhere()))
+            StartMoveFree(true, true);
+    }
+    switch (m_speed)
+    {
+    case 4:
+        owner->UpdateMovement(GetSpeed(owner->GetTeam()) * m_fastSpeed);
+        break;
+    case 2:
+    case 3:
+        owner->UpdateMovement(GetSpeed(owner->GetTeam()) * m_middleSpeed);
+        break;
+    case 0:
+    case 1:
+        owner->UpdateMovement(GetSpeed(owner->GetTeam()) * m_slowSpeed);
+        break;
+    }
     return true;
 }
 

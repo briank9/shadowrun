@@ -1,12 +1,13 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // State_Look.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00804b70-0x00805c17 in the exe.
-// Left out: Update (0x00805560), which has not been tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "State_Look.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
 #include "AIMapData.h"
 #include "SrAI.h"
+#include "SrGameType.h"
+#include "SrWeapon.h"
 #include "State_Aim.h"
 #include "VectorTolerance.h"
 #include "WorldAI.h"
@@ -186,6 +187,90 @@ void State_Look::Enter()
     m_unknown80.SetResult(time, false);
     owner->GetEntity()->UpdateTimeLimit();
     StartPause();
+}
+
+// Looks at the place that a script has set, to its next point, to where a known enemy or an attacker may appear, or to what is carried in
+// this game mode. When the time is over it looks somewhere else.
+static inline Weapon* GetFirstCarriedThing(srGameType* game)
+{
+    if (!game->GetNumCarriedThings())
+        return 0;
+    return game->GetCarriedThing(0).Get();
+}
+
+// Looks at the place of the script first, then along the way to an enemy that it sees, and at the one that hurt it within the last 3 seconds.
+// FUNCTION: 00805560 ?Update@State_Look@sr@@UAE_NXZ
+bool State_Look::Update()
+{
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    if (owner->IsForced(GetControlMode()))
+        owner->LookAt((const Vec3&)owner->GetOwnScriptPlace(), 0.5f);
+    Angles angles;
+    if (owner->GetDirectionToPoint(angles))
+    {
+        SetLookDirection((const Vec3&)angles);
+        return true;
+    }
+    if (owner->GetSrEntity()->m_unknown17C)
+        return true;
+    if (!owner->GetMovement()->GetState())
+    {
+        Vec3 position = owner->GetTransform().position;
+        Vec3 from = position;
+        from.y -= owner->GetSrEntity()->m_unknown14C;
+        gaia::Threat* target = owner->GetVisibleTarget(false);
+        if (target && target->GetTeam().IsEnemy(owner->GetTeam()) && !target->GetUnknown446())
+        {
+            Vec3 to = target->GetPlace().position;
+            if (m_follower.m_from == gaia::GetNowhere() || (m_follower.m_from - position).LengthSquared() > 16.0f
+                || (m_follower.m_to - to).LengthSquared() > 16.0f)
+                m_follower.Start(owner, from, to, gaia::g_noPathFlags);
+            if (m_follower.GetState() == 2)
+            {
+                Vec3 direction;
+                m_follower.GetDirection(position, direction);
+                if (!((const ToleranceVec3&)direction).IsNear(gaia::GetNoOffset(), GetTolerance()))
+                    SetLookDirection(direction);
+            }
+        }
+        else if (owner->GetStimulus()->WasHurtWithin(3.0f))
+        {
+            gaia::Threat* attacker = owner->GetStimulus()->GetLastAttacker();
+            if (attacker)
+                SetLookDirection((const Vec3&)attacker->GetOwnerOffset().GetAngles());
+        }
+        else
+        {
+            srGameType* game = (srGameType*)g_gameType;
+            Weapon* thing = GetFirstCarriedThing(game);
+            Vec3 to = owner->GetSrEntity()->m_wanderPlace;
+            if (thing)
+                to = thing->GetTransform().position;
+            if (to != gaia::GetNowhere())
+            {
+                if (m_follower.m_from == gaia::GetNowhere() || (m_follower.m_from - from).LengthSquared() > 16.0f
+                    || (m_follower.m_to - to).LengthSquared() > 16.0f)
+                    m_follower.Start(owner, from, to, gaia::g_noPathFlags);
+                if (m_follower.GetState() == 2)
+                {
+                    Vec3 direction;
+                    m_follower.GetDirection(position, direction);
+                    if (!((const ToleranceVec3&)direction).IsNear(gaia::GetNoOffset(), GetTolerance()))
+                        SetLookDirection(direction);
+                }
+            }
+        }
+    }
+    if (m_time > m_duration)
+    {
+        StartPause();
+        return true;
+    }
+    m_time += owner->GetStepTime();
+    return true;
 }
 
 // FUNCTION: 00805b20 ?RegisterClass@State_Look@sr@@SAXXZ

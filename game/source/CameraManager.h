@@ -2,6 +2,7 @@
 // The name of the class comes from the exe, the other names are ours.
 #pragma once
 
+#include "FloatRamp.h"
 #include "GameMath.h"
 #include "Node.h"
 #include "ObjectHandle.h"
@@ -22,20 +23,6 @@ class Biped;
 class CameraPath;
 class humanPlayer;
 class srPlayer;
-
-// Smoothly changes a float from a start value to an end value over a given time.
-struct FloatRamp
-{
-    FloatRamp() : m_isActive(true), m_time(0.0f), m_duration(0.0f) {}
-    void Start(const float& start, const float& end, float duration);  // 0x008f08c0
-
-    bool  m_isActive;                                                  // +0x00
-    float m_time;                                                      // +0x04
-    float m_duration;                                                  // +0x08
-    float m_value;                                                     // +0x0c
-    float m_start;                                                     // +0x10
-    float m_end;                                                       // +0x14
-};
 
 // A damped spring on two wrapped angles (x and y), integrated in sub-steps.
 struct AngleSpring

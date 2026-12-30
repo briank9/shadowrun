@@ -15,6 +15,7 @@ struct AngleRange
         high = 0.0f;
     }
     AngleRange(float low, float high) : m_low(low), m_high(high) {}
+    AngleRange(const AngleRange& other) : m_low(other.m_low), m_high(other.m_high) {}
 
     void Set(const float& low, const float& high)
     {

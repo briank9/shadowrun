@@ -2,13 +2,17 @@
 // them completely. The types of the arguments are only filled in where they are used.
 #pragma once
 
+#include "AnimCurve.h"
 #include "BipedStep.h"
+#include "FloatRamp.h"
 #include "LookupMap.h"
 #include "Motion.h"
 #include "ObfuscatedValue.h"
 #include "ResourceId.h"
+#include "ShadowrunAllocator.h"
 #include "SrDamageEvent.h"
 #include "SrObject.h"
+#include "VectorHistory.h"
 #include <list>
 #include <vector>
 
@@ -26,6 +30,7 @@ class BipedGlue;
 class ClimbableContact;
 class BipedModel;
 class Magic;
+class PersonDescription;
 class Projectile;
 class srPlayer;
 class MagicModel;
@@ -246,6 +251,7 @@ public:
     const ObjectHandle<Weapon>* GetOtherWeapon();                      // 0x0093f080
     BipedGlue* GetBipedGlue();                                         // 0x007b0500
     int  GetNumLooks();                                                // 0x007b0570
+    void ChoosePerson(ErrorList* errors);                              // 0x007b3500  one of those in the settings, by chance
     void ChooseLook(int number);                                       // 0x007b05d0
 
     // Essence, magic and tech.
@@ -279,10 +285,17 @@ public:
     int  GetQuickSlotOfMagic(int magic);                               // 0x007d4980
     int  GetFreeHoldId();
     void UpdateEssence(float time);                                    // 0x007d61e0
+    void ReleaseAbilities(BipedModel* model);                          // 0x007d96c0  tech, magic and held essence
+    void DropThrowables(BipedModel* model, int unknown);               // 0x00941020  a dying character
     void NotifyAllAbilities();                                         // 0x007b6800
     bool IsGliding();                                                  // 0x007d91f0
+    void CloseGlider();
+    // Both return whether he had it.
+    bool RemoveTech(BipedModel* model, int tech);                      // 0x007d93c0
+    bool RemoveMagic(BipedModel* model, int magic);                    // 0x007d94d0
     void SetGliderOpen(bool isOpen);                                   // 0x007d90e0
     void StartRecording(const float& time);                            // 0x007b50d0
+    void ResetWeaponValues();                                          // 0x0093ee70
     void ResetMagicValues();                                           // 0x007d4df0
     const Vec4& GetCarriedItemsColor();                                // 0x00940d30  of the first weapon that he has
     bool IsCarryingArtifact();                                         // 0x009403a0  or another big object that he holds
@@ -314,7 +327,11 @@ public:
     // Where a teleport would take him, from his movement and from where he looks.
     Vec3 GetTeleportDirection();                                       // 0x007d6dd0
     // Moves him as far as he can go. Both places are changed. False when it does not work.
-    bool TeleportAlong(const BipedModel* model, Vec3* direction, Vec3* target, bool unknown1, float unknown2, int unknown3);   // 0x007d75c0
+    // direction: with a length of 1 or 0. distance: 0 for the one from the settings. Without canPass he stops where the way is blocked.
+    bool TeleportAlong(BipedModel* model, const Vec3* direction, Vec3* target, bool mustMove, float distance, bool isMoved);   // 0x007d75c0
+    // Moves a character whose place comes over the network by one step.
+    void StepRemote(float deltaTime, const Matrix4x3& pose);           // 0x007b59c0
+    bool TakeRecordedSteps(Array<BipedStep>* steps, float* time);      // 0x007bbb90
     bool IsRagDollActive();                                            // 0x009655d0
     // 0 without one.
     Havok::RagDoll* GetRagDoll();                                      // 0x00965640
@@ -438,8 +455,8 @@ public:
     void GetMoveSpeeds(float& speed, float& unknown1, float& unknown2, float& right, float& ahead, int unknown);   // 0x007b1a30
     void UpdateClimbing(const Vec3& view, const Vec3& wanted);         // 0x007b2e90
     bool TryStandAt(BipedGlue* glue, const Vec3& place, int* numTries, bool isTestOnly);   // 0x007ad350
-    bool FindFreePlace(BipedModel* model, BipedGlue* glue, const Vec3& to, bool isMoved);   // 0x007d3530
-    bool FindFreePlaceOnWay(BipedModel* model, BipedGlue* glue, const Vec3& from, const Vec3& to);   // 0x007d7db0
+    bool FindFreePlace(BipedModel* model, const Vec3* direction, const Vec3& to, bool isMoved);   // 0x007d3530
+    bool FindFreePlaceOnWay(BipedModel* model, const Vec3* direction, const Vec3& from, const Vec3& to);   // 0x007d7db0
     bool IsTechOn(int tech);                                           // 0x007d8d20
     bool CanUseTech(int tech);                                         // 0x007d8ca0  the name is a guess
 
@@ -702,13 +719,6 @@ private:
     private:
         Biped* m_biped;                                                // +0x04
     };
-    // A movement over a time, steady, slowing down or bouncing. The name is ours.
-    struct HeightCurve
-    {
-        float Evaluate(float time) const;                              // 0x004b4d10
-
-        int m_unknown00[6];
-    };
     typedef LookupMap<int, ObjectHandle<Tech> > TechMap;
     typedef LookupMap<int, ObjectHandle<Magic> > MagicMap;
     // Essence that a lasting magic holds back. All names are ours.
@@ -720,8 +730,8 @@ private:
         float m_rest;                                                  // +0x0c
         float m_delay;                                                 // +0x10  until it comes back
     };
-    typedef std::list<EssenceHold*, HeapAllocator<EssenceHold*> > EssenceHolds;
-    typedef std::list<DamageEvent, HeapAllocator<DamageEvent> > DamageEvents;
+    typedef std::list<EssenceHold*, ShadowrunAllocator<EssenceHold*> > EssenceHolds;
+    typedef std::list<DamageEvent, ShadowrunAllocator<DamageEvent> > DamageEvents;
     // A value and when it was noted.
     struct TimedValue
     {
@@ -735,7 +745,7 @@ private:
         double m_time;                                                 // +0x00
         float  m_value;                                                // +0x08
     };
-    typedef std::vector<TimedValue, HeapAllocator<TimedValue> > TimedValues;
+    typedef std::vector<TimedValue, ShadowrunAllocator<TimedValue> > TimedValues;
     // How fast he can turn while he moves in one way or the other. Both names are ours.
     struct TurnFactor : public Node
     {
@@ -903,10 +913,7 @@ private:
     bool                   m_unknown805;                               // +0x805
     int                    m_zoom;                                     // +0x808  a guess
     int                    m_unknown80C;                               // +0x80c
-    bool                   m_unknown810;                               // +0x810
-    float                  m_unknown814;                               // +0x814
-    float                  m_unknown818;                               // +0x818
-    int                    m_unknown81C[3];                            // +0x81c
+    FloatRamp              m_zoomRamp;                                 // +0x810  see StartZoomChange
     double                 m_unknown828;                               // +0x828
     bool                   m_unknown830;                               // +0x830
     bool                   m_unknown831;                               // +0x831
@@ -917,13 +924,13 @@ private:
     bool                   m_unknown848;                               // +0x848
     bool                   m_unknown849;                               // +0x849
     int                    m_unknown84C[4];                            // +0x84c
-    int                    m_unknown85C[3];                            // +0x85c  a std::list
+    std::list<ObjectHandle<Object>, ShadowrunAllocator<ObjectHandle<Object> > > m_reachable;   // +0x85c  things that he can pick up; see TryTake
     float                  m_unknown868;                               // +0x868
-    Array<int>             m_unknown86C;                               // +0x86c
+    Array<Array<ObjectHandle<Projectile> > > m_throwables;             // +0x86c  one array for each group
     int                    m_unknown874;                               // +0x874
-    int                    m_unknown878;                               // +0x878
+    ObjectHandle<Node>     m_unknown878;                               // +0x878
     int                    m_unknown87C[3];                            // +0x87c
-    Array<int>             m_unknown888;                               // +0x888
+    Array<int>             m_throwableNumbers;                         // +0x888  for each group: from which place on to look for a free one
     int                    m_unknown890;                               // +0x890
     float                  m_unknown894;                               // +0x894
     float                  m_unknown898;                               // +0x898  until the effect of the hardening can come again
@@ -939,7 +946,7 @@ private:
     int                    m_unknown8CC;                               // +0x8cc
     bool                   m_unknown8D0;                               // +0x8d0
     float                  m_unknown8D4;                               // +0x8d4
-    int                    m_unknown8D8;                               // +0x8d8
+    float                  m_unknown8D8;                               // +0x8d8
     Vec3                   m_unknown8DC;                               // +0x8dc
     bool                   m_unknown8E8;                               // +0x8e8
     bool                   m_unknown8E9;                               // +0x8e9
@@ -990,7 +997,7 @@ private:
     ObjectHandle<Adept::Entity> m_unknownBEC;                          // +0xbec
     float                  m_unknownBF0;                               // +0xbf0
     float                  m_unknownBF4;                               // +0xbf4
-    HeightCurve            m_unknownBF8;                               // +0xbf8  from the old height of the eyes to the new one
+    AnimCurve              m_unknownBF8;                               // +0xbf8  from the old height of the eyes to the new one
     float                  m_unknownC10;                               // +0xc10
     float                  m_unknownC14;                               // +0xc14
     float                  m_unknownC18;                               // +0xc18
@@ -1037,7 +1044,7 @@ private:
     float                  m_unknownD30;                               // +0xd30
     float                  m_unknownD34;                               // +0xd34
     bool                   m_unknownD38;                               // +0xd38
-    int                    m_unknownD3C[5];                            // +0xd3c  the last places, for a mean value
+    VectorHistory          m_unknownD3C;                               // +0xd3c  up, as it was in the last steps
     MaterialId             m_groundMaterial;                           // +0xd50  of what it stands on; the name is a guess
     MaterialId             m_climbMaterial;                            // +0xd54  of the place where he climbs, as the next two
     Vec3                   m_unknownD58;                               // +0xd58
@@ -1053,7 +1060,7 @@ private:
     int                    m_unknownDAC;                               // +0xdac
     bool                   m_unknownDB0;                               // +0xdb0
     BipedStep              m_unknownDB4;                               // +0xdb4
-    int                    m_unknownDD0;                               // +0xdd0
+    bool                   m_unknownDD0;                               // +0xdd0
     Vec3                   m_unknownDD4;                               // +0xdd4  up
     float                  m_unknownDE0;                               // +0xde0
     float                  m_unknownDE4;                               // +0xde4
@@ -1083,7 +1090,7 @@ private:
     int                    m_viewMode;                                 // +0xf98
     int                    m_nextViewMode;                             // +0xf9c  0: no change
     int                    m_unknownFA0;                               // +0xfa0  the view before he became unseen
-    unsigned               m_unknownFA4;                               // +0xfa4
+    ObjectHandle<PersonDescription> m_person;                          // +0xfa4  how he looks
     bool                   m_unknownFA8;                               // +0xfa8
     AngleTrack*            m_pitchTrack;                               // +0xfac  both are only there for a character that the network moves
     AngleTrack*            m_yawTrack;                                 // +0xfb0

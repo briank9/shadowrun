@@ -12,6 +12,9 @@ public:
     Bitstream(unsigned numBytes, unsigned capacity, void* memory) : Netlib::Bitstream(numBytes, capacity, memory) {}
     // INLINE: 004cd960 ?GetNumBytes@Bitstream@Memory@@QBEIXZ
     unsigned GetNumBytes() const { return (m_size + 7) / 8; }
+    // The kind of a damage, in Damage.cpp. The class to which they belong is a guess.
+    void WriteDamageType(const wchar_t* name, unsigned long type);     // 0x008eb140
+    void ReadDamageType(const wchar_t* name, unsigned long& type);     // 0x008eb160
 };
 }
 
@@ -21,6 +24,8 @@ namespace Adept
 class NetMessage : public Memory::Bitstream
 {
 public:
+    explicit NetMessage(unsigned char type);                           // 0x00bcb110
+
     // INLINE: 004cd970 ?GetData@NetMessage@Adept@@QBEPAEAAI@Z
     unsigned char* GetData(unsigned& numBytes) const
     {
@@ -36,5 +41,6 @@ public:
 
 private:
     unsigned char m_type;                                              // +0x38
+    unsigned char m_buffer[0x4000];                                    // +0x39
 };
 }

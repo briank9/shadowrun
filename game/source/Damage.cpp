@@ -3,7 +3,7 @@
 // What a weapon, an effect or a phenomenon does to the objects that it hits. The functions are at 0x008eac50-0x008ef26f in the exe.
 // Left out: Explode (0x008ee680), only the order of a few additions and the registers of two variables differ.
 // Not here either: the empty 0x008eac70 and 0x008eace0; small copies at 0x008ead20-0x008ead60 whose types nobody knows; 0x008ead70
-// (a product of two vectors, value by value); 0x008eb140 and 0x008eb160, which belong to srGameType. 0x008eab50 registers SimpleMesh.
+// (a product of two vectors, value by value). 0x008eab50 registers SimpleMesh.
 #include "Damage.h"
 #include "AdeptJointElement.h"
 #include "AnglesCode.h"
@@ -13,6 +13,7 @@
 #include "FloatRange.h"
 #include "HitData.h"
 #include "LineSegment.h"
+#include "NetworkMessage.h"
 #include "PhysicsReadLock.h"
 #include "RayCaster.h"
 #include "SrAI.h"
@@ -22,6 +23,23 @@
 #include "SrPlayer.h"
 #include "Stream.h"
 #include "World.h"
+
+// Writes the kind of a damage with all 32 bits. The name is not used.
+// FUNCTION: 008eb140 ?WriteDamageType@Bitstream@Memory@@QAEXPB_WK@Z
+void Memory::Bitstream::WriteDamageType(const wchar_t* name, unsigned long type)
+{
+    unsigned long value = type;
+    WriteBits(value, 32);
+}
+
+// Reads the kind of a damage. The name is not used.
+// FUNCTION: 008eb160 ?ReadDamageType@Bitstream@Memory@@QAEXPB_WAAK@Z
+void Memory::Bitstream::ReadDamageType(const wchar_t* name, unsigned long& type)
+{
+    unsigned long value = 0;
+    ReadBits(value, 32);
+    type = value;
+}
 
 // FUNCTION: 008eb190 ??0HitData@@QAE@XZ
 HitData::HitData() : m_direction(Vec3::NoDirection())

@@ -106,6 +106,7 @@ public:
 
     bool NeedsUpdate(double time, const float& angle);                 // 0x00bc94a0
     void Update(double time, double receiveTime, const float& angle, float blendTime, int unknown1, float unknown2);   // 0x00bca6d0
+    void GetAt(float& angle, double time);                             // 0x00bc9770
     void Finish();                                                     // 0x00bca9b0
     float GetAngle() const { return m_angle; }
 

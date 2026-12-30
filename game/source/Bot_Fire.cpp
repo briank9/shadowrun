@@ -1,13 +1,13 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Fire.cpp - the name is ours, the exe does not give the original one away.
 // The functions are at 0x00819e20-0x0081cb77 in the exe.
-// Left out: Update (0x0081aeb0), not tried since the state of the movement (AIMovement::m_state) is volatile.
 #include "Bot_Fire.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
 #include "AdeptGameTypeRounds.h"
 #include "AnglesCode.h"
 #include "AngleVector.h"
+#include "MathHelpers.h"
 #include "NumberText.h"
 #include "RandomFloat.h"
 #include "SrAI.h"
@@ -19,6 +19,10 @@
 namespace sr
 {
 Adept::ReceiverClassData* Bot_Fire::s_class;
+
+static inline float Square(float value) { return value * value; }
+// How far, as an angle, the bot may look beside the target: the less, the farther the target is.
+static inline float GetLookTolerance(float distanceShare) { return (1.0f - distanceShare) * 0.7853982f; }
 
 static const unsigned short s_versions[] = { 0, 2, 4059 };             // 0x00f510d8
 
@@ -232,6 +236,139 @@ float Bot_Fire::GetStartAccuracy(float distanceShare, float emptyShare)
     else if (accuracy > 0.98f)
         accuracy = 0.98f;
     return accuracy;
+}
+
+// Aims at the target and shoots in bursts: begins when the accuracy is good enough and stops when it gets too bad. Holds its fire while
+// it cannot hit, a team mate is in the way, or the weapon has to be zoomed first. Also decides whether the bot may walk while it shoots.
+// FUNCTION: 0081aeb0 ?Update@Bot_Fire@sr@@UAE_NXZ
+bool Bot_Fire::Update()
+{
+    Angles way;
+    State::Update();
+    if (!m_isActive)
+        return true;
+    srAI* owner = (srAI*)m_owner.Get();
+    srAIEntity* entity = owner->GetSrEntity();
+    if (owner->IsForced(GetControlMode()) && (const Vec3&)owner->GetOwnScriptPlace() != gaia::GetNowhere())
+    {
+        m_aimPlace = (const Vec3&)owner->GetOwnScriptPlace();
+        if (!(entity->m_weapon->GetBotSettings().m_flags & WeaponSettings548::kNeedsNewShots) || m_phase != kFiring)
+        {
+            entity->Fire(1.0f);
+            m_phase = kFiring;
+        }
+        else
+            m_phase = kWaiting;
+        return true;
+    }
+    const BotFireFactors& factors = GetFactors();
+    srThreat* target = (srThreat*)owner->GetVisibleTarget(true);
+    if (!target || !entity->m_weapon)
+        return true;
+    if (owner->GetSrEntity()->m_unknown17E || (owner->GetMovement()->IsPathReady() && owner->GetMovement()->GetUnknown6D()))
+    {
+        const Vec3& direction = owner->GetMovement()->m_direction;
+        owner->TurnTo(direction);
+        m_phase = kWaiting;
+        return true;
+    }
+    Angles view;
+    view.SetFromDirection(owner->GetSrEntity()->m_unknown118);
+    float distanceShare = GetDistanceShare();
+    float emptyShare = GetEmptyShare();
+    m_startAccuracy = GetStartAccuracy(distanceShare, emptyShare) * factors.m_startAccuracy;
+    m_stopAccuracy = GetStopAccuracy(distanceShare, emptyShare) * factors.m_stopAccuracy;
+    bool zooms = false;
+    bool isFast = false;
+    if ((target->GetUnknown446() && target->GetOwnerOffset().m_distanceSquared > 100.0f) || target->GetUnknown4D9()
+        || (!owner->GetSrEntity()->m_unknown1E7 && target->GetUnknown440())
+        || (!target->SeesOwner() && target->GetUnknown460() < m_rangeFactor * factors.m_range && !entity->m_unknown321)
+        || entity->m_numRounds == 0 || !owner->Vf9D())
+        goto hold;
+    if (!entity->m_unknown321)
+    {
+        if (Abs((Angle(view.yaw) - Angle(owner->GetSrEntity()->m_unknown15C.y)).m_value) > GetLookTolerance(distanceShare)
+            || Abs((Angle(view.pitch) - Angle(owner->GetSrEntity()->m_unknown15C.x)).m_value) > GetLookTolerance(distanceShare))
+            goto hold;
+    }
+    if (entity->m_unknown31F && !entity->m_unknown323)
+    {
+        srAIEntity* own = owner->GetSrEntity();
+        own->m_hasUnknown324 = true;
+        own->m_unknown324 = true;
+        zooms = true;
+        goto hold;
+    }
+    if (m_phase == kFiring)
+    {
+        if (entity->m_weapon->GetBotSettings().m_flags & WeaponSettings548::kNeedsNewShots)
+            goto hold;
+        if (entity->m_accuracy < m_stopAccuracy && !owner->GetSrStimulus()->HasUnknown6CLately()
+            && target->GetOwnerOffset().m_distanceSquared > Square(entity->m_weapon->GetBotSettings().m_unknown10))
+            m_phase = kWaiting;
+    }
+    else if (!entity->m_unknown29F && !entity->m_unknown2A0
+             && (!(entity->m_weapon->GetBotSettings().m_flags & WeaponSettings548::kExplodes) || !target->GetUnknown4CF()))
+    {
+        float accuracy = target->Vf0A() ? m_stopAccuracy : m_startAccuracy;
+        if (entity->m_accuracy >= accuracy
+            || (!(entity->m_weapon->GetBotSettings().m_flags & WeaponSettings548::kExplodes)
+                && (owner->GetOwnTime() > owner->GetSrEntity()->m_shotTime + 2.0f || (entity->m_unknown17C && target->GetKind() == gaia::Threat::kKindPlace)
+                    || owner->GetSrStimulus()->HasUnknown6CLately()
+                    || target->GetOwnerOffset().m_distanceSquared <= Square(entity->m_weapon->GetBotSettings().m_unknown10))))
+        {
+            if (m_fireTime == 0.0f)
+                m_fireTime = (float)owner->GetOwnTime();
+            m_phase = kFiring;
+        }
+        else if (entity->m_velocity.LengthSquared() > 4.0f && !entity->m_areTechsOn[9])
+            isFast = true;
+    }
+    goto aim;
+hold:
+    m_phase = kWaiting;
+aim:
+    if (entity->m_stance <= 2)
+    {
+        srAIEntity* own = owner->GetSrEntity();
+        if (own->m_numRounds == 0 || (float)own->m_numRounds / (float)own->m_magazineSize < m_reloadShare.m_low)
+            own->Vf07();
+    }
+    {
+        if (owner->GetDirectionToPoint(way))
+        {
+            if (!(Abs(m_aimDirection.yaw - way.yaw) <= 0.2f && Abs(m_aimDirection.pitch - way.pitch) <= 0.2f))
+                m_phase = kWaiting;
+            owner->TurnTo((const Vec3&)way);
+        }
+    }
+    Aim();
+    if (!owner->GetSrEntity()->m_unknown1E7 || owner->GetStimulus()->WasHurtWithin(2.0f) || target->GetUnknown4DC() || !target->SeesOwner())
+    {
+        owner->SetCanMove(true);
+    }
+    else if ((isFast && owner->GetMovement()->IsPathReady()
+         && target->GetOwnerOffset().m_distanceSquared < Square(entity->m_weapon->GetBotSettings().m_unknown18.m_high))
+        || (entity->m_unknown31F && (zooms == true || m_phase != kFiring)))
+    {
+        owner->SetCanMove(false);
+        m_stopTime = (float)owner->GetOwnTime();
+    }
+    else if (target->GetUnknown446() && target->GetOwnerOffset().m_distanceSquared < (entity->m_unknown321 ? 25.0f : 16.0f)
+        && target->GetOwnerOffset().m_distanceSquared > (entity->m_unknown321 ? 9.0f : 4.0f) && owner->GetSrEntity()->m_unknown1E7
+        && owner->GetUnknown159())
+    {
+        owner->SetCanMove(false);
+        m_stopTime = (float)(owner->GetOwnTime() + 5.0f);
+    }
+    else if (target->GetKind() == gaia::Threat::kKindPlace && owner->GetMovement()->GetState() != 6)
+    {
+        owner->SetCanMove(false);
+        m_stopTime = (float)owner->GetOwnTime();
+    }
+    else if (owner->GetOwnTime() > m_stopTime + 2.0f)
+        owner->SetCanMove(true);
+    return true;
 }
 
 // Stops the shooting of a bot when its behaviour is shut down.

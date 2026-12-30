@@ -3,6 +3,7 @@
 // A platoon of Shadowrun bots: manages squads, goal areas, call-outs, and a linked character to escort or resurrect.
 #include "GameMemory.h"
 #include "SrPlatoon.h"
+#include "interestingAreaOfOp.h"
 #include "AdeptEntityManager.h"
 #include "Bot_Resurrection.h"
 #include "GaiaMission.h"
@@ -377,7 +378,7 @@ bool srPlatoon::Update()
 // FUNCTION: 00846e30 ??0srPlatoon@sr@@QAE@PAVClassData@@@Z
 srPlatoon::srPlatoon(ClassData* classData)
     : gaia::Platoon(classData),
-      m_unknown24C(0),
+      m_planStep(),
       m_linkedCharacter(0),
       m_currentArea(0)
 {
@@ -410,7 +411,7 @@ void srPlatoon::ClearGoals()
     m_goalLists.clear();
     m_goalRecords.clear();
     m_allGoalAreas.Clear();
-    m_unknown24C = 0;
+    m_planStep = 0;
 }
 
 // Left out: 0x00847040 srPlatoon::GetGoalAreas (best 69.2%, 1440/1439 bytes; inlined list push_back and ObjectHandle temporary codegen differs).
@@ -484,14 +485,14 @@ void srPlatoon::RegisterClass()
 }
 
 // Gives the platoon the goal areas of one step of a plan.
-// FUNCTION: 00847f80 ?SetGoalFromPlan@srPlatoon@sr@@QAEXPAUPlanStep@2@@Z
-void srPlatoon::SetGoalFromPlan(PlanStep* step)
+// FUNCTION: 00847f80 ?SetGoalFromPlan@srPlatoon@sr@@QAEXPAVinterestingAreaOfOp@2@@Z
+void srPlatoon::SetGoalFromPlan(interestingAreaOfOp* step)
 {
     if (!step)
         return;
-    m_unknown24C = step->m_unknown04;
+    m_planStep = step;
     m_lastCallOutTime = 0.0f;
-    AddGoalAreas(&step->m_areas);
+    AddGoalAreas(&step->GetAreas());
 }
 
 // Records which goal list a squad of this platoon is assigned to.

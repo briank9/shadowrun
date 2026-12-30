@@ -12,22 +12,31 @@
 
 namespace sr
 {
+class interestingAreaOfOp;
 class srAI;
 class srPlayer;
 class srSquad;
 
-// One step of a team plan, holding its identifier and goal areas.
-struct PlanStep
-{
-    int                               m_unknown00;                     // +0x00
-    int                               m_unknown04;                     // +0x04
-    char                              m_unknown08[0x40];               // +0x08
-    ObjectList<gaia::AreaOfOperation> m_areas;                         // +0x48
-};
-
 class srPlatoon : public gaia::Platoon
 {
 public:
+    // The task of the platoon. The names are guesses from the states that run with them.
+    enum
+    {
+        kPhaseGetArtifact = 1,
+        kPhaseCarryArtifact = 2,
+        kPhaseFight = 3,
+        kPhaseRegroup = 4,
+        kPhaseCapture = 5,
+        kPhaseDefend6 = 6,
+        kPhaseDefend7 = 7,
+        kPhaseDefend8 = 8,
+        kPhaseDefend9 = 9,
+        kPhaseSearch = 10,
+        kPhaseFeint = 11,
+        kPhaseHelper = 12
+    };
+
     static void RegisterClass();                                       // 0x00847e50
     static void UnregisterClass();                                     // 0x00844a80
     static void* Create(HandlePool pool);                              // 0x00847660
@@ -48,7 +57,13 @@ public:
     virtual bool Vf80();                                               // 0x00846f30
     virtual void Vf81(Vec3* place, float* radius, bool* isSet);        // 0x00845600
 
+    // INLINE: 0084cc90 ?GetPhase@srPlatoon@sr@@QBEHXZ
     int GetPhase() const { return m_phase; }
+    // INLINE: 0084bcd0 ?GetPlanStep@srPlatoon@sr@@QAEAAV?$ObjectHandle@VinterestingAreaOfOp@sr@@@@XZ
+    ObjectHandle<interestingAreaOfOp>& GetPlanStep() { return m_planStep; }
+
+    // INLINE: 0084fa00 ?GetBots@srPlatoon@sr@@QAEAAV?$ObjectList@VsrAI@sr@@@@XZ
+    ObjectList<srAI>& GetBots() { return m_bots; }
 
     // Moves a bot into the squad at the given index.
     void MoveBotToSquad(srAI* bot, int index);                         // 0x00845580
@@ -81,7 +96,7 @@ public:
     // Adds a list of goal areas to this platoon and notifies its squads.
     void AddGoalAreas(ObjectList<gaia::AreaOfOperation>* areas);       // 0x00847a20
     // Gives the platoon the goal areas of one step of a plan.
-    void SetGoalFromPlan(PlanStep* step);                              // 0x00847f80
+    void SetGoalFromPlan(interestingAreaOfOp* step);                   // 0x00847f80
     // Records which goal list a squad of this platoon is assigned to.
     void SetSquadGoal(int index, srSquad* squad);                      // 0x00848070
 
@@ -112,7 +127,7 @@ private:
     GoalLists                           m_goalLists;                   // +0x21c
     ObjectList<gaia::AreaOfOperation>   m_allGoalAreas;                // +0x22c
     ObjectList<gaia::AreaOfOperation>   m_resultGoalAreas;             // +0x23c
-    int                                 m_unknown24C;                  // +0x24c
+    ObjectHandle<interestingAreaOfOp>   m_planStep;                    // +0x24c
     ObjectHandle<srPlayer>              m_linkedCharacter;             // +0x250
     ObjectHandle<gaia::AreaOfOperation> m_currentArea;                 // +0x254
     float                               m_lastCallOutTime;             // +0x258

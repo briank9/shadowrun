@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Bot_Team.cpp - the name is ours, the exe does not give the original one away.
-// The functions are at 0x00815030-0x008155cf in the exe.
-// Left out: Update (0x008155d0), not tried since the state of the movement (AIMovement::m_state) is volatile.
+// The functions are at 0x00815030-0x008157f2 in the exe.
 #include "Bot_Team.h"
 #include "ErrorList.h"
 #include "SrClassGroup.h"
@@ -115,6 +114,30 @@ void Bot_Team::StartMove()
     owner->CollectObstacles(obstacles);
     const Matrix4x3& from = owner->GetTransform();
     owner->GetMovement()->Start(from.position, place, 6, owner->GetPathFlags(), obstacles, m_radius, 0, 0, 0);
+}
+
+// Goes to the place that the squad has for the bot when it is more than 5 metres away from it, and looks at the point that it shall watch.
+// FUNCTION: 008155d0 ?Update@Bot_Team@sr@@UAE_NXZ
+bool Bot_Team::Update()
+{
+    State::Update();
+    srAI* owner = (srAI*)m_owner.LookUp();
+    srSquad* squad = owner->GetSrSquad().LookUp();
+    if (!owner->GetMovement()->GetState())
+    {
+        const Vec3& place = squad->GetPlace(owner, m_placeTime);
+        if ((owner->GetTransform().position - place).Length() > 5.0f)
+            StartMove();
+    }
+    const Vec3& lookPlace = squad->GetLookPlace(owner, m_lookTime);
+    const Matrix4x3& transform = owner->GetTransform();
+    gaia::Threat::Offset offset(transform, lookPlace);
+    Angles direction;
+    direction.SetFromDirection(offset.m_unknown6C);
+    owner->TurnTo(Vec3(direction.pitch, direction.yaw, direction.roll));
+    float speed = GetSpeed(owner->GetTeam());
+    owner->UpdateMovement(speed);
+    return true;
 }
 }
 // INLINE: 00815110 ??_9Bot_Team@sr@@$BFM@AE

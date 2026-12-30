@@ -187,6 +187,7 @@ public:
     // INLINE: 00770a90 ?GetUnknown440@Threat@gaia@@QBE_NXZ
     bool GetUnknown440() const { return m_unknown440; }
     bool GetUnknown441() const { return m_unknown441; }
+    double GetUnknown478() const { return m_unknown470[1]; }
     double GetUnknown480() const { return m_unknown470[2]; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
     Offset& GetOwnerOffset() { return m_ownerOffset; }

@@ -51,6 +51,7 @@
 #include "SrObjectManager.h"
 #include "SrPlayer.h"
 #include "Team.h"
+#include "PathManager.h"
 #include "TriggeredThread.h"
 #include "SrMultipassCamera.h"
 #include "UserManager.h"
@@ -74,28 +75,6 @@ extern int  g_unknown10EEA08;                                          // 0x010e
 extern int  g_unknown10EEA0C;                                          // 0x010eea0c
 extern bool g_unknown11B63EA;                                          // 0x011b63ea
 extern bool g_unknown11B63EB;                                          // 0x011b63eb
-
-namespace gaia
-{
-// The searches for paths that a thread of its own works on. Only what the end of a match needs.
-class PathManager
-{
-public:
-    // Drops all searches, and takes no new ones until it is told to go on.
-    void CancelAll();                                                  // 0x005843b0
-    bool IsBusy() const { return m_isBusy; }
-    // Lets it take new searches again.
-    // INLINE: 0074b9c0 ?Resume@PathManager@gaia@@QAEXXZ
-    void Resume() { m_isCanceled = false; }
-
-private:
-    char          m_unknown00[0x60];                                   // +0x00
-    bool          m_isCanceled;                                        // +0x60
-    // volatile: the thread that searches (0x00583bc0) sets it, while CloseMatch (0x0074de10) waits for it in a loop.
-    volatile bool m_isBusy;                                            // +0x61
-};
-extern PathManager* g_pathManager;                                     // 0x01279c18
-}
 
 namespace sr
 {

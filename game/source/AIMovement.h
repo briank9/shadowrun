@@ -37,7 +37,8 @@ public:
     void Start(const Vec3& from, const Vec3& to, int mode, const PathFlags& flags, AIMap::PositionList& obstacles, float distance,
                int unknown, AreaOfOperation* area, AreaOfOperation* mainArea);   // 0x005f0140
     // It moves, or has stopped less than half a second ago.
-    int IsGettingAhead() const;                                        // 0x005f03c0
+    bool IsGettingAhead() const;                                       // 0x005f03c0
+    bool HasNoPath();                                                  // 0x00770c00  the search of the path has ended without one
     const AIMap::Cell& GetStart() const;                               // 0x005eff70
 
     const float& GetYaw() const { return m_direction.y; }
@@ -47,6 +48,7 @@ public:
     AIMap::Cell GetPointCell();                                        // 0x005f16e0  of the present path point
     int GetState() const { return m_state; }
     // The way it goes at present, which can be the one around something.
+    // INLINE: 005efee0 ?GetPath@AIMovement@gaia@@QBEPAVPathFinder@AIMap@2@XZ
     AIMap::PathFinder* GetPath() const { return m_state == 6 ? m_detour : m_path; }
     // INLINE: 005bd9d0 ?GetMode@AIMovement@gaia@@QBEHXZ
     int GetMode() const { return m_mode; }

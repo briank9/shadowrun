@@ -109,6 +109,7 @@ public:
     float GetCellSize() const { return m_cellSize; }
 
 private:
+    friend class AIMapNode;
     friend struct AIMapAreaWalk;
 
     __forceinline int GetSizeIndex() const { return m_size == 1 || m_size == 4 || m_size == 3 ? 1 : 0; }

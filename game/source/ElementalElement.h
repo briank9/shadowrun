@@ -185,6 +185,7 @@ public:
     virtual void SetBounds(const Bounds& bounds) { Element::SetBounds(bounds); }
 
     const Matrix4x3& GetLocalPlace() const { return m_localPlace; }
+    const Matrix4x3& GetUsedLocalPlace() const { return m_usedLocalPlace; }
     // Marks the object as moved. The place that is used now stays until the next update, see SetLocalPlaceAtOnce.
     // INLINE: 00404a10 ?SetLocalPlace@Child@Elemental@@QAEXABUMatrix4x3@@@Z
     void SetLocalPlace(const Matrix4x3& place)

@@ -22,6 +22,8 @@
 #include "WeaponModel.h"
 #include "Vec4.h"
 
+#include "GliderModel.h"
+#include "ElementalLightManager.h"
 namespace sr
 {
 static __forceinline void SetBetween(Vec4& out, const Vec4& a, const Vec4& b, float share)
@@ -556,6 +558,166 @@ const MagicModel* Biped::GetMagicModel(int magic)
     return 0;
 }
 
+// The part of each frame that all of his magic and tech does after the updates.
+// FUNCTION: 007d5a60 ?UpdateAbilities@Biped@sr@@QAEXPAVBipedModel@2@@Z
+void Biped::UpdateAbilities(BipedModel* model)
+{
+    MagicMap::Result position = m_magic.GetAll();
+    while (!position.IsAtEnd())
+    {
+        Magic* magic = position.GetValue().LookUp();
+        position.Next();
+        magic->ActPending();
+    }
+    TechMap::Result next = m_tech.GetAll();
+    while (!next.IsAtEnd())
+    {
+        Tech* tech = next.GetValue().LookUp();
+        next.Next();
+        tech->Vf17();
+    }
+    UpdateHardeningPhysics(model);
+    UpdateSmokeTransparency(model);
+}
+
+// Asks the server to take a tech away. Returns whether he has it.
+// FUNCTION: 007d5dd0 ?RequestRemoveTech@Biped@sr@@QAE_NH@Z
+bool Biped::RequestRemoveTech(int tech)
+{
+    ObjectManager* objects = (ObjectManager*)g_entityManager;
+    TechMap::Result found = m_tech.Find(tech);
+    if (!found.IsAtEnd())
+    {
+        objects->QueueTechChange(this, tech, 0, -1);
+        return true;
+    }
+    return false;
+}
+
+// The same for a magic.
+// FUNCTION: 007d5f50 ?RequestRemoveMagic@Biped@sr@@QAE_NH@Z
+bool Biped::RequestRemoveMagic(int magic)
+{
+    ObjectManager* objects = (ObjectManager*)g_entityManager;
+    MagicMap::Result found = m_magic.Find(magic);
+    if (!found.IsAtEnd())
+    {
+        objects->QueueMagicChange(this, magic, 0, -1);
+        return true;
+    }
+    return false;
+}
+
+// Not while he is smoke. The glider opens only a few times in one jump while he goes up.
+// FUNCTION: 007d90e0 ?SetGliderOpen@Biped@sr@@QAEX_N@Z
+void Biped::SetGliderOpen(bool isOpen)
+{
+    if (isOpen && m_smokeAmount > 0.05f)
+        return;
+    m_unknown8C5 = false;
+    if (!((const TechMap&)m_tech).Has(11))
+        return;
+    if (m_smokeAmount > 0.05f)
+        return;
+    if (isOpen && m_unknown8C8 > 0.0f)
+        return;
+    GetTech(11)->SetOn(isOpen, 0);
+    MarkItem(11, isOpen);
+    if (!isOpen)
+        return;
+    UpdateStateSlot();
+    const GliderModel* model = (const GliderModel*)GetTechModel(11);
+    if (!(m_unknownC6C.m_linear.y <= model->m_unknownE0))
+    {
+        if (m_unknown8CC >= model->m_unknownE4)
+            return;
+        if (!(m_unknownC6C.m_linear.y < 0.0f))
+            return;
+        m_unknown8CC++;
+    }
+    m_unknown8C5 = true;
+}
+
+// FUNCTION: 007d91f0 ?IsGliding@Biped@sr@@QAE_NXZ
+bool Biped::IsGliding()
+{
+    if (((const TechMap&)m_tech).Has(11))
+        return GetTech(11)->IsOn();
+    return false;
+}
+
+// The essence comes back with the time, except for what lasting magic holds; then his magic and tech are updated.
+// FUNCTION: 007d61e0 ?UpdateEssence@Biped@sr@@QAEXM@Z
+void Biped::UpdateEssence(float time)
+{
+    BipedModel* model = LookUpModel();
+    int held = 0;
+    for (EssenceHolds::iterator i = m_essenceHolds.begin(); i != m_essenceHolds.end();)
+    {
+        EssenceHold* hold = *i;
+        ++i;
+        EssenceHold* entry = hold;
+        if (hold->m_isReleased)
+        {
+            if (entry->m_delay <= 0.0f)
+            {
+                hold->m_rest -= model->m_unknown668 * time;
+                if (hold->m_rest <= 0.0f)
+                {
+                    m_essenceHolds.remove(entry);
+                    delete hold;
+                    entry = 0;
+                    continue;
+                }
+            }
+            else
+            {
+                hold->m_delay -= time;
+            }
+        }
+        held += hold->m_amount;
+    }
+    m_unknown958.Set(held);
+    float essence = m_essence.GetKeyFirst();
+    int used = m_unknown940.GetKeyFirst();
+    if (IsAlive(model))
+    {
+        if (m_essenceDelay <= 0.0f)
+        {
+            essence += model->m_unknown660 * time;
+            if (essence > (float)(model->m_unknown65C - used - held))
+            {
+                essence = (float)(model->m_unknown65C - used - held);
+                if (essence < 0.0f)
+                    essence = 0.0f;
+            }
+        }
+        else
+        {
+            m_essenceDelay -= time;
+        }
+    }
+    else
+    {
+        essence = 0.0f;
+    }
+    m_essence.Set(essence);
+    MagicMap::Result position = m_magic.GetAll();
+    while (!position.IsAtEnd())
+    {
+        Magic* magic = position.GetValue().LookUp();
+        position.Next();
+        magic->Update(time);
+    }
+    TechMap::Result next = m_tech.GetAll();
+    while (!next.IsAtEnd())
+    {
+        Tech* tech = next.GetValue().LookUp();
+        next.Next();
+        tech->Update(time);
+    }
+}
+
 // Tells all entries in a table of tech or magic of the character to stop.
 // FUNCTION: 007d6040 ?StopAllTech@Biped@sr@@QAEXH@Z
 void Biped::StopAllTech(int)
@@ -919,17 +1081,102 @@ void BipedStep::Clear()
     m_unknownBit2 = false;
     m_unknownBit3 = false;
 }
+}
 
-// Copies a record of a place with its direction and its four marks.
-// FUNCTION: 007aca10 ??4BipedStep@sr@@QAEAAU01@ABU01@@Z
-BipedStep& BipedStep::operator=(const BipedStep& other)
-{
-    m_position = other.m_position;
-    m_angles = other.m_angles;
-    m_unknownBit0 = other.m_unknownBit0;
-    m_unknownBit1 = other.m_unknownBit1;
-    m_unknownBit2 = other.m_unknownBit2;
-    m_unknownBit3 = other.m_unknownBit3;
-    return *this;
-}
-}
+// The copies that the exe keeps of inline functions, most of them from the containers of the class. Many are equal byte for byte;
+// which copy belongs to which type follows from their callers and from their order.
+// INSTANTIATE: bool operator==(const ObjectHandle<sr::Object>&, const ObjectHandle<sr::Object>&);
+// INSTANTIATE: bool operator<(const ObjectHandle<sr::Object>&, const ObjectHandle<sr::Object>&);
+// INSTANTIATE: template class std::map<int, ObjectHandle<sr::Tech>, std::less<int>, HeapAllocator<std::pair<const int, ObjectHandle<sr::Tech> > > >;
+// INSTANTIATE: template class std::map<int, ObjectHandle<sr::Magic>, std::less<int>, HeapAllocator<std::pair<const int, ObjectHandle<sr::Magic> > > >;
+// INSTANTIATE: template class LookupMap<int, ObjectHandle<sr::Tech> >;
+// INSTANTIATE: template class LookupMap<int, ObjectHandle<sr::Magic> >;
+// INSTANTIATE: template class std::list<sr::Biped::EssenceHold*, ShadowrunAllocator<sr::Biped::EssenceHold*> >;
+// INSTANTIATE: template class std::list<ObjectHandle<sr::Object>, ShadowrunAllocator<ObjectHandle<sr::Object> > >;
+// INSTANTIATE: template <class T> T* ObjectHandle<T>::Get() const { return LookUp(); }
+// INSTANTIATE: template sr::Magic* ObjectHandle<sr::Magic>::Get() const;
+// INSTANTIATE: template sr::Tech* ObjectHandle<sr::Tech>::Get() const;
+// INSTANTIATE: template sr::WeaponAnimStateEngine* ObjectHandle<sr::WeaponAnimStateEngine>::Get() const;
+// INSTANTIATE: template class ObjectHandle<sr::Biped::TurnFactor>;
+// INSTANTIATE: template sr::ObjectAnimStateEngine* ObjectHandle<sr::ObjectAnimStateEngine>::Get() const;
+// INSTANTIATE: template sr::Object* ObjectHandle<sr::Object>::Get() const;
+// INSTANTIATE: template class LookupMap<int, ObjectHandle<sr::Tech> >::Result;
+// INSTANTIATE: template class LookupMap<int, ObjectHandle<sr::Magic> >::Result;
+// INSTANTIATE: template class Obfuscated<float>;
+// INSTANTIATE: template class Obfuscated<int>;
+// INLINE: 007d0e30 ?SetBits@?$ObfuscatedTypeOf@M@Generic@@QAEXM@Z
+// INLINE: 007d0e80 ??8const_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
+// INLINE: 007d0ea0 ?_Myval@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@KAAAPAUEssenceHold@Biped@sr@@PAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@2@@Z
+// INLINE: 007d0eb0 ??0?$_Const_iterator@$0A@@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@2@@Z
+// INLINE: 007d0ef0 ?construct@?$HeapAllocator@PAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@@@QAEXPAPAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@ABQAU234@@Z
+// INLINE: 007d0f10 ?max_size@?$HeapAllocator@PAUEssenceHold@Biped@sr@@@@QBEIXZ
+// INLINE: 007d0f20 ??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@1@AB_N@Z
+// INLINE: 007d0f40 ??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@1@AB_N@Z
+// INLINE: 007d0f60 ?max_size@?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@QBEIXZ
+// INLINE: 007d0f70 ?max_size@?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@QBEIXZ
+// INLINE: 007d0f80 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAEXXZ
+// INLINE: 007d0fe0 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAEXXZ
+// INLINE: 007d1770 ?Set@?$Obfuscated@M@@QAEXM@Z
+// INLINE: 007d1990 ?IsAtEnd@ConstResult@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QBE_NXZ
+// INLINE: 007d19a0 ?IsAtEnd@ConstResult@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QBE_NXZ
+// INLINE: 007d19d0 ??0?$_Iterator@$0A@@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAE@PAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@2@@Z
+// INLINE: 007d19e0 ??D?$_Iterator@$0A@@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QBEAAPAUEssenceHold@Biped@sr@@XZ
+// INLINE: 007d1a10 ?_Key@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@KAABHPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@2@@Z
+// INLINE: 007d1a20 ?end@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@XZ
+// INLINE: 007d1a30 ?_Key@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@KAABHPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@2@@Z
+// INLINE: 007d1a40 ?end@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@XZ
+// INLINE: 007d1a80 ?_Lbound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@2@ABH@Z
+// INLINE: 007d1ab0 ?_Lbound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@2@ABH@Z
+// INLINE: 007d1af0 ?max_size@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QBEIXZ
+// INLINE: 007d1b00 ?max_size@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QBEIXZ
+// INLINE: 007d1b10 ??Fconst_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 007d1b20 ??Fconst_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 007d4ad0 ?SetKey@?$Obfuscated@H@@QAEXI@Z
+// INLINE: 007d4b30 ?begin@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 007d4b40 ?end@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@XZ
+// INLINE: 007d4b80 ?erase@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAE?AV?$_Iterator@$0A@@12@V312@@Z
+// INLINE: 007d4bc0 ?lower_bound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 007d4bf0 ?lower_bound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 007d4c20 ?_Incsize@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@IAEXI@Z
+// INLINE: 007d4cb0 ??0?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@QAE@ABHABV?$ObjectHandle@VTech@sr@@@@@Z
+// INLINE: 007d4cd0 ??0?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@QAE@ABHABV?$ObjectHandle@VMagic@sr@@@@@Z
+// INLINE: 007d4cf0 ?lower_bound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABH@Z
+// INLINE: 007d4d20 ?lower_bound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABH@Z
+// INLINE: 007d4d50 ??Fiterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 007d4d60 ??Fiterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 007d4d70 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@2@D@Z
+// INLINE: 007d4db0 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@2@D@Z
+// INLINE: 007d5050 ?remove@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAEXABQAUEssenceHold@Biped@sr@@@Z
+// INLINE: 007d50b0 ?IsAtEnd@Iterator@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QBE_NXZ
+// INLINE: 007d50d0 ?find@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 007d5140 ?find@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 007d51b0 ??0Result@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAE@PAV?$map@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d51f0 ??0Result@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAE@PAV?$map@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d5230 ?Erase@Iterator@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAEXXZ
+// INLINE: 007d5250 ?Erase@Iterator@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAEXXZ
+// INLINE: 007d5270 ?find@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABH@Z
+// INLINE: 007d52e0 ?find@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABH@Z
+// INLINE: 007d5350 ?_Buynode@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@IAEPAU_Node@?$_List_nod@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@2@PAU342@0ABQAUEssenceHold@Biped@sr@@@Z
+// INLINE: 007d53c0 ?_Buynode@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@2@D@Z
+// INLINE: 007d5430 ?_Buynode@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@2@D@Z
+// INLINE: 007d54a0 ?Remove@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAEXAAVIterator@1@@Z
+// INLINE: 007d54c0 ?Find@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAE?AVResult@1@ABH@Z
+// INLINE: 007d5500 ?Remove@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAEXAAVIterator@1@@Z
+// INLINE: 007d5520 ?Find@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAE?AVResult@1@ABH@Z
+// INLINE: 007d5560 ??0Iterator@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAE@PAV?$map@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d5590 ??0Iterator@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAE@PAV?$map@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d55c0 ?_Insert@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAEXV?$_Iterator@$0A@@12@ABQAUEssenceHold@Biped@sr@@@Z
+// INLINE: 007d5600 ??0ConstResult@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QAE@PBV?$map@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d5640 ??0ConstResult@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QAE@PBV?$map@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@@std@@ABH@Z
+// INLINE: 007d5680 ?_Insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@2@ABU?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@2@@Z
+// INLINE: 007d5870 ?_Insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@2@ABU?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@2@@Z
+// INLINE: 007d6b90 ?Find@?$LookupMap@HV?$ObjectHandle@VTech@sr@@@@@@QBE?AVConstResult@1@ABH@Z
+// INLINE: 007d6bd0 ?Find@?$LookupMap@HV?$ObjectHandle@VMagic@sr@@@@@@QBE?AVConstResult@1@ABH@Z
+// INLINE: 007d6c10 ?push_back@?$list@PAUEssenceHold@Biped@sr@@V?$ShadowrunAllocator@PAUEssenceHold@Biped@sr@@@@@std@@QAEXABQAUEssenceHold@Biped@sr@@@Z
+// INLINE: 007d6c50 ?insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@2@@Z
+// INLINE: 007d6d10 ?insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@2@@Z
+// INLINE: 007d8da0 ?insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@2@@Z
+// INLINE: 007d8f10 ?insert@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@2@@Z
+// INLINE: 007d95e0 ??A?$map@HV?$ObjectHandle@VTech@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VTech@sr@@@@@std@@@@@std@@QAEAAV?$ObjectHandle@VTech@sr@@@@ABH@Z
+// INLINE: 007d9650 ??A?$map@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@@std@@QAEAAV?$ObjectHandle@VMagic@sr@@@@ABH@Z
+// INLINE: 007da1b0 ??8const_iterator@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMagic@sr@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMagic@sr@@@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z

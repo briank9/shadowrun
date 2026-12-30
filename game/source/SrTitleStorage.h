@@ -12,6 +12,7 @@ public:
 
     int GetCount() const;                                              // 0x007bfcb0
     const wchar_t* GetAt(int i) const;                                 // 0x007bfcd0
+    int GetBotLevel(int skill) const;                                  // 0x007bfce0  the level of the bots for players of this skill
 };
 
 class srTitleStorage

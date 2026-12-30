@@ -12,6 +12,7 @@ public:
     ErrorList() : m_count(0) { Reset(); }
     virtual ~ErrorList() {}
     bool HasErrors() const { return m_count > 0; }
+    int  GetCount() const { return m_count; }
     void Add(const SharedWString& text);                               // 0x0048f120
     void Reset();                                                      // 0x0048e5b0
     void Print();                                                      // 0x0048e5a0, empty in this version

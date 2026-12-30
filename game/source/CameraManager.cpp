@@ -37,7 +37,7 @@ void FloatRamp::Start(const float& start, const float& end, float duration)
     m_start = start;
     m_end = end;
     m_duration = duration;
-    m_isActive = true;
+    m_isOld = true;
 }
 
 // Sets the largest integration step of the spring to the reciprocal of rate.

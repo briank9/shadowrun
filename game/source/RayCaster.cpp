@@ -1,17 +1,17 @@
 // RayCaster.cpp - the name is ours, the exe does not give the original one away.
 // The rays of the game and the part of the ray caster that decides what a ray can hit. The functions are at
 // 0x0060b1e0-0x0060dffd in the exe.
-#include "Collidable.h"
-#include "AdeptWorldRayCaster.h"
-#include "Havok/hkRigidBody.h"
-#include "CollisionFilter.h"
-#include "CharacterPhantomGlue.h"
-#include "RayCaster.h"
-#include "Havok.h"
-#include "Havok/hkWorldObject.h"
-#include "World.h"
-#include "ShapeNote.h"
 #include "Havok/hkWorld.h"
+#include "Havok/hkRigidBody.h"
+#include "World.h"
+#include "Havok/hkWorldObject.h"
+#include "AdeptWorldRayCaster.h"
+#include "CollisionFilter.h"
+#include "Havok.h"
+#include "Collidable.h"
+#include "RayCaster.h"
+#include "CharacterPhantomGlue.h"
+#include "ShapeNote.h"
 
 namespace Havok
 {

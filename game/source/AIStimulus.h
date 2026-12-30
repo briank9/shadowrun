@@ -3,7 +3,7 @@
 #pragma once
 
 #include "GameMath.h"
-#include "GameMemory.h"
+#include "GaiaHeap.h"
 #include <vector>
 
 namespace Adept { class Entity; }
@@ -16,6 +16,9 @@ class Threat;
 // A place that AI characters leave, such as that of a grenade.
 struct DangerZone
 {
+    DangerZone(float time, const Vec3& place, float radius, int level, bool unknown)   // 0x005f6390
+        : m_time(time), m_place(place), m_radius(radius), m_level(level), m_unknown18(unknown) {}
+
     float m_time;                                                      // +0x00  until it ends
     Vec3  m_place;                                                     // +0x04
     float m_radius;                                                    // +0x10
@@ -26,7 +29,7 @@ struct DangerZone
 class AIStimulus
 {
 public:
-    typedef std::vector<DangerZone*, HeapAllocator<DangerZone*> > DangerZones;
+    typedef std::vector<DangerZone*, GaiaAllocator<DangerZone*> > DangerZones;
 
     AIStimulus(MoverAI* owner);                                        // 0x005f70c0
     virtual ~AIStimulus();                                             // 0x005f6dc0
@@ -73,11 +76,16 @@ public:
 
 protected:
     MoverAI* m_owner;                                                  // +0x08
-    char     m_unknown0C[0x14];                                        // +0x0c
+    float    m_lastDamage;                                             // +0x0c
+    float    m_damage;                                                 // +0x10  of all hits; it fades with time
+    double   m_damageTime;                                             // +0x18  of the last hit
     double   m_alarmTime;                                              // +0x20
-    char     m_unknown28[0x22];                                        // +0x28
+    double   m_noticeTime;                                             // +0x28  when it last noticed a character fully
+    double   m_loseTime;                                               // +0x30  when it last lost an enemy; both names are guesses
+    double   m_updateTime;                                             // +0x38
+    unsigned short m_attackers[5];                                     // +0x40  the last ones, the latest first
     unsigned short m_attackerId;                                       // +0x4a
     DangerZones m_dangerZones;                                         // +0x4c
-    char     m_unknown5C[0xc];                                         // +0x5c
+    double   m_unknown60;                                              // +0x60  a moment, see Vf0C
 };
 }

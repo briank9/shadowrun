@@ -241,6 +241,8 @@ public:
     typedef std::list<Share<float>, HeapAllocator<Share<float> > >   DamageList;
     typedef std::vector<SeenCharacter*, HeapAllocator<SeenCharacter*> > SeenVector;
 
+    const wchar_t* GetName() const { return m_name.GetText(); }
+    int GetRaceNumber() const { return m_race; }
     void SetUnknown130(const Adept::PlayerIdentifier* player);         // 0x007d22a0
     void SetUnknown180(const Adept::PlayerIdentifier* player);         // 0x007acb50
 

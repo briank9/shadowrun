@@ -21,6 +21,21 @@ struct PathFlags;
 
 class MovePoint;
 
+// An angle around the vertical axis.
+struct Yaw
+{
+    // INLINE: 005940d0 ??0Yaw@gaia@@QAE@ABM@Z
+    Yaw(const float& value) : m_value(value) {}
+    // INLINE: 005efc50 ??YYaw@gaia@@QAEAAU01@M@Z
+    Yaw& operator+=(float angle)
+    {
+        m_value = (double)m_value + (double)angle;
+        return *this;
+    }
+
+    float m_value;                                                     // +0x00
+};
+
 // One of the eight directions in which a cell has a neighbour.
 struct CompassDirection
 {
@@ -31,21 +46,19 @@ struct CompassDirection
     explicit CompassDirection(int value) : m_value(value) {}
     CompassDirection(const Angles& angles) : m_value(0) { Set(angles, 0); }
     // When the angle is close to the border between two directions, the second one gets the other.
-    void Set(const Angles& angles, CompassDirection* second);          // 0x005efdb0
+    int Set(const Angles& angles, CompassDirection* second);           // 0x005efdb0
     int Set(const float& yaw);                                         // 0x005efc80
     void TurnForward(int steps);                                       // 0x005efbc0
     void TurnBack(int steps);                                          // 0x005efbf0
+    Yaw GetYaw() const;                                                // 0x005efd00
+    // INLINE: 005efc20 ??ECompassDirection@gaia@@QAEAAU01@XZ
+    CompassDirection& operator++()
+    {
+        ++m_value;
+        return *this;
+    }
 
     int m_value;                                                       // +0x00
-};
-
-// An angle around the vertical axis.
-struct Yaw
-{
-    // INLINE: 005940d0 ??0Yaw@gaia@@QAE@ABM@Z
-    Yaw(const float& value) : m_value(value) {}
-
-    float m_value;                                                     // +0x00
 };
 
 // 16 blocks of 16 cells. Equal areas are stored only once.
@@ -297,6 +310,8 @@ public:
     // Return the number of the entry.
     int  AddArea(const AIMapArea& area);
     AIMapArea& GetArea(int i) { return m_areas[i]; }
+    // The block of a cell in one of the grids.
+    __forceinline const AIMapArea::Block& GetBlockOf(const AIMapGrid* grid, const AIMap::Cell& cell) const { return m_areas[grid->GetArea(cell.m_area)].m_blocks[cell.m_block]; }
     int  AddCoverRating(const AICoverRating& rating);
     void ReleaseArea(int i);
 
@@ -412,6 +427,7 @@ public:
 private:
     friend class AIMap;
     friend class AIMapGrid;
+    friend class AIMapNode;
     friend struct AIMapAreaWalk;
 
     void SaveGrids(IO::Stream* stream, int count, int size);

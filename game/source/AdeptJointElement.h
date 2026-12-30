@@ -69,6 +69,9 @@ private:
 class RootJointElement : public JointElement
 {
 public:
+    virtual int  Vf25();                                               // 0x00511540  m_unknown1F0[1]
+    virtual void SetExtraMeshes(const Array<ResourceId>& meshes);      // 0x00511ef0
+
     const Matrix4x3& GetJointWorldPlacement(int joint) const { return m_worldPlacements[joint]; }
     const Matrix4x3& GetJointModelPlacement(int joint) const { return m_modelPlacements[joint]; }
     const Matrix4x3& GetJointLocalPlacement(int joint) const { return joint ? m_localPlacements[joint] : GetLocalPlace(); }

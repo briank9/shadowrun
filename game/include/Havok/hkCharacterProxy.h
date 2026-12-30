@@ -85,6 +85,18 @@ public:
     virtual void OnObjectInteraction(hkCharacterProxy*, const hkCharacterObjectInteractionEvent&, hkCharacterObjectInteractionResult&) {}
 };
 
+// What the character stands on.
+struct hkSurfaceInfo
+{
+    enum { kUnsupported, kSliding, kSupported };
+
+    hkSurfaceInfo() {}
+
+    int       m_supportedState;                                        // +0x00
+    hkVector4 m_surfaceNormal;                                         // +0x10
+    hkVector4 m_surfaceVelocity;                                       // +0x20
+};
+
 class hkCharacterProxy : public hkReferencedObject
 {
 public:
@@ -113,6 +125,7 @@ public:
     // Moves the character by one step: along its path, and out of what it stands in at the start.
     void Integrate(const hkStepInfo& step, const hkVector4& gravity, hkAllCdPointCollector& castCollector,
                    hkAllCdPointCollector& startCollector);             // 0x00b5a910
+    void CheckSupport(const hkVector4& direction, hkSurfaceInfo& surface, hkAllCdPointCollector& startCollector);   // 0x00b5ba00
     // Only finds out again what the character touches.
     void RefreshManifold(hkAllCdPointCollector& startCollector);       // 0x00b5b930
 

@@ -15,39 +15,12 @@
 #include "SrSitAware.h"
 #include "SrWeapon.h"
 #include "State.h"
+#include "teame_ctfAttack.h"
+#include "teame_ctfDefend.h"
 #include "Threat.h"
 
 namespace sr
 {
-// Team encounter states (from 0x0084b4b0 on) belong to another job; only the parts ForwardNotice writes are declared here.
-class TeamEncounterAttackState : public gaia::State
-{
-public:
-    static Adept::ReceiverClassData* s_class;                          // 0x01959740
-
-    char m_pad00[0x139 - sizeof(gaia::State)];
-    bool m_hasNotice;                                                  // +0x139
-    char m_pad13A;
-    bool m_noticeFlag;                                                 // +0x13b
-    int  m_noticeParam1;                                               // +0x13c
-    int  m_noticeParam2;                                               // +0x140
-    int  m_noticeParam3;                                               // +0x144
-};
-
-class TeamEncounterDefendState : public gaia::State
-{
-public:
-    static Adept::ReceiverClassData* s_class;                          // 0x0195973c
-
-    char m_pad00[0xb6 - sizeof(gaia::State)];
-    bool m_noticeFlag;                                                 // +0xb6
-    bool m_hasNotice;                                                  // +0xb7
-    char m_padB8[0xd0 - 0xb8];
-    int  m_noticeParam1;                                               // +0xd0
-    int  m_noticeParam2;                                               // +0xd4
-    int  m_noticeParam3;                                               // +0xd8
-};
-
 Adept::ReceiverClassData* srEncounter::s_class;
 
 static const unsigned short s_versions[] = { 0 };                      // 0x00f54fd0
@@ -205,25 +178,13 @@ void srEncounter::OnCharacterLeft(gaia::AI* character)
 void srEncounter::ForwardNotice(int unknown1, int unknown2, int unknown3, bool unknown4)
 {
     gaia::State* lower = m_lower;
-    if (lower->IsA(TeamEncounterAttackState::s_class))
+    if (lower->IsA(teame_ctfAttack::s_class))
     {
-        TeamEncounterAttackState* state = (TeamEncounterAttackState*)lower;
-        state->m_hasNotice = true;
-        state->m_noticeParam2 = unknown2;
-        state->m_noticeParam1 = unknown1;
-        state->m_noticeParam3 = unknown3;
-        state->m_noticeFlag = unknown4;
+        ((teame_ctfAttack*)lower)->CallForHelp(unknown1, (gaia::AreaOfOperation*)unknown2, unknown3, unknown4);
         return;
     }
-    if (lower->IsA(TeamEncounterDefendState::s_class))
-    {
-        TeamEncounterDefendState* state = (TeamEncounterDefendState*)lower;
-        state->m_hasNotice = true;
-        state->m_noticeParam2 = unknown2;
-        state->m_noticeParam1 = unknown1;
-        state->m_noticeParam3 = unknown3;
-        state->m_noticeFlag = unknown4;
-    }
+    if (lower->IsA(teame_ctfDefend::s_class))
+        ((teame_ctfDefend*)lower)->CallForHelp(unknown1, (gaia::AreaOfOperation*)unknown2, unknown3, unknown4);
 }
 
 // Counts the bots on the team, optionally only living ones or excluding bots whose platoon reports Vf80.

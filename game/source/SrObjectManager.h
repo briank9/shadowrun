@@ -56,6 +56,9 @@ public:
     // The crystals of the magic Strangle: a team may only have some of them, the oldest one vanishes when there are too many.
     void AddCrystal(Object* crystal, Biped* owner, int limit);         // 0x007275b0
     void RemoveCrystal(Object* crystal, Biped* owner);                 // 0x00720700
+    // A character gets or loses a magic or a tech; unknown is the place in the menu, perhaps. The names are ours.
+    void QueueMagicChange(Biped* biped, int magic, int isAdded, int unknown);   // 0x007266d0
+    void QueueTechChange(Biped* biped, int tech, int isAdded, int unknown);     // 0x00726780
     // Tells all machines to make the object of a magic there. The name is ours.
     void QueueMagicObject(Biped* owner, int magic, const Vec3& place, const Angles& angles, Object* target, int group);   // 0x00722800
     // Gives a dead player a new character there; 0 when it does not work.
@@ -94,6 +97,7 @@ public:
 
     // The thing that the modes are about, 0 when there is none.
     const ObjectHandle<Weapon>& GetArtifact() const { return m_artifact; }
+    void ClearArtifact() { m_artifact = 0; }
     void ForgetArtifact() { m_artifact = 0; }
     ObjectList<Weapon>& GetWeapons() { return m_weapons; }
     ObjectList<Projectile>& GetProjectiles() { return m_projectiles; }

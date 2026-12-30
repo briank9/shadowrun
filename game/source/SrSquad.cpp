@@ -24,6 +24,7 @@
 #include "State.h"
 #include "State_Migrate.h"
 #include "Stream.h"
+#include "teams_State.h"
 #include <string.h>
 
 extern "C" void _ReadWriteBarrier();
@@ -32,16 +33,6 @@ extern "C" void _ReadWriteBarrier();
 
 namespace sr
 {
-// Team squad states (from 0x0084b4b0 on) belong to another job; only the virtual hooks called by srSquad are declared here.
-class TeamSquadState : public gaia::State
-{
-public:
-    virtual float ApplyWeight(srAI* character, gaia::State* state, float desire, const Vec3& place);
-    virtual void Tell(srAI* character, gaia::State* state, gaia::AIMap::PositionList& obstacles);
-
-    static Adept::ReceiverClassData* s_class;                          // 0x01959718
-};
-
 Adept::ReceiverClassData* srSquad::s_class = 0;                        // 0x01959704
 
 static const unsigned short s_versions[] = { 0 };                      // 0x00f55434
@@ -123,13 +114,13 @@ void srSquad::Tell(srAI* character, gaia::State* state, gaia::AIMap::PositionLis
     {
         for (States::iterator it = m_states.begin(); it != m_states.end(); ++it)
         {
-            TeamSquadState* squadState = (TeamSquadState*)*it;
+            teams_State* squadState = (teams_State*)*it;
             if (squadState->GetControlMode() == 3)
                 squadState->Tell(character, state, obstacles);
         }
     }
-    TeamSquadState* lower = (TeamSquadState*)m_lower;
-    if (lower && lower->IsA(TeamSquadState::s_class))
+    teams_State* lower = (teams_State*)m_lower;
+    if (lower && lower->IsA(teams_State::s_class))
         lower->Tell(character, state, obstacles);
 }
 
@@ -192,13 +183,13 @@ float srSquad::ApplyWeight(srAI* character, gaia::State* state, float desire, co
     {
         for (States::iterator it = m_states.begin(); it != m_states.end(); ++it)
         {
-            TeamSquadState* squadState = (TeamSquadState*)*it;
+            teams_State* squadState = (teams_State*)*it;
             if (squadState->GetControlMode() == 3)
                 desire = squadState->ApplyWeight(character, state, desire, place);
         }
     }
-    TeamSquadState* lower = (TeamSquadState*)m_lower;
-    if (lower && lower->IsA(TeamSquadState::s_class))
+    teams_State* lower = (teams_State*)m_lower;
+    if (lower && lower->IsA(teams_State::s_class))
         desire = lower->ApplyWeight(character, state, desire, place);
     if (m_order == kOrderHoldPlaces)
     {
@@ -557,4 +548,20 @@ void srSquad::RegisterClass()
 {
     s_class = new Adept::ReceiverClassData(L"sr::srSquad", gaia::Squad::s_class, kClassGroupShadowrun, 0x237, 1, s_versions, Create, 0, 0);
 }
+
+// Adds a place that the squad looks at.
+// FUNCTION: 0084bc10 ?AddLookPlace@srSquad@sr@@QAEXABUVec3@@_N@Z
+void srSquad::AddLookPlace(const Vec3& position, bool isReady)
+{
+    m_lookPlaces.push_back(LookPlace(position, isReady));
 }
+
+// The same for the places in the middle of the areas.
+// FUNCTION: 0084bc70 ?AddAreaLookPlace@srSquad@sr@@QAEXABUVec3@@_N@Z
+void srSquad::AddAreaLookPlace(const Vec3& position, bool isReady)
+{
+    m_lookPlaces.push_back(LookPlace(position, isReady));
+}
+}
+// INLINE: 0084bb10 ?insert@?$vector@ULookPlace@srSquad@sr@@V?$HeapAllocator@ULookPlace@srSquad@sr@@@@@std@@QAE?AV?$_Vector_iterator@ULookPlace@srSquad@sr@@V?$HeapAllocator@ULookPlace@srSquad@sr@@@@@2@V32@ABULookPlace@srSquad@sr@@@Z
+// INLINE: 0084bb80 ?push_back@?$vector@ULookPlace@srSquad@sr@@V?$HeapAllocator@ULookPlace@srSquad@sr@@@@@std@@QAEXABULookPlace@srSquad@sr@@@Z

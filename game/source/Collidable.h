@@ -9,7 +9,7 @@ class QuatTrack;
 struct Vec3;
 struct hkCollidable;
 template <class T> class Array;
-namespace sr { class BipedPositionUpdate; class CollidablePositionUpdate; }
+namespace sr { class Biped; class BipedPositionUpdate; class CollidablePositionUpdate; }
 
 namespace Havok
 {
@@ -79,6 +79,7 @@ public:
     static Adept::EntityClassData* s_class;                            // 0x01279f44
 
 private:
+    friend class sr::Biped;
     friend class sr::BipedPositionUpdate;                              // the two move the objects that other machines control
     friend class sr::CollidablePositionUpdate;
 

@@ -27,7 +27,7 @@ static const unsigned short s_versions[] = { 0 };                      // 0x00f2
 
 // The number at the start of the files. The game only reads those of this version.
 enum { kVersion = 120034 };
-static int g_version = kVersion;                                       // 0x010f3764
+int g_version = kVersion;                                              // 0x010f3764
 
 const int kNoCellCode = 0xfff;
 

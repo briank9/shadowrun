@@ -108,17 +108,20 @@ struct RaceList : public MenuData
     int      m_numRaces;                                               // +0xcd7c
 };
 
-// Two lists of texts from the data of the menus.
-struct MenuTextLists
+// Two lists of texts from the data of the menus, and what is chosen for the bots of both teams.
+struct MenuTextLists : public MenuData
 {
-    enum { kNumFirstTexts = 10 };
+    enum { kNumFirstTexts = 10, kNumTeams = 2 };
 
-    char     m_unknown00[0x1c];                                        // +0x00000
+    unsigned m_numBots[kNumTeams];                                     // +0x00004
+    int      m_botSkills[kNumTeams];                                   // +0x0000c
+    int      m_botRaces[kNumTeams];                                    // +0x00014
     MenuLine m_firstLines[50];                                         // +0x0001c
     MenuLine m_secondLines[50];                                        // +0x0cccc
-    char     m_unknown1997C[0x410];                                    // +0x1997c
+    wchar_t  m_numBotsTexts[kNumTeams][kMenuTextSize];                 // +0x1997c  one of the first texts for each team
     int      m_numFirstLines;                                          // +0x19d8c
     int      m_numSecondLines;                                         // +0x19d90
+    bool     m_isInMatch;                                              // +0x19d94  the choices are filled in
 };
 
 // The players of the party.
