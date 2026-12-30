@@ -19,7 +19,7 @@ def lessons(body):
     m = re.search(r'^(#+) .*(?:lesson|learn).*$', body, re.I | re.M)
     if not m:
         # no heading: a bold or plain line of its own, like "**Lessons**" or "Compiler lessons (RTM, x87):"
-        m = re.search(r'^(?=(?:\*\*)?[A-Z])[^\n.]{0,40}\blessons?\b[^\n.]{0,80}?(?::\*\*|\*\*:?|:)[ \t]*$', body, re.I | re.M)
+        m = re.search(r'^(?=(?:\*\*)?[A-Z])[^\n.]{0,40}\b(?:lessons?|learn(?:ed|t))\b[^\n.]{0,80}?(?::\*\*|\*\*:?|:)[ \t]*$', body, re.I | re.M)
         if not m:
             return ''
         rest = re.split(r'^#+ |^\*\*(?:Checked|Checks|Test plan)', body[m.end():].split('\U0001F916')[0], maxsplit=1, flags=re.M)[0]
