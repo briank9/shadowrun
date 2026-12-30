@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.9%, exact length, with the Havok breakpoint as inline assembly; left: one operand pair (0x11f4); no filler
+// STATUS: MATCH with the Havok breakpoint as inline assembly (14 wrong rows with stack slots masked without it)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one Havok solver step over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
@@ -100,7 +100,7 @@ struct hkp1Lin2AngJacobian {
     hkVector4 m_linear0;
     hkVector4 m_angular[2];
     __forceinline const hkReal& getRHS() const { return m_linear0(3); }
-    __forceinline hkSimdReal getRHSSr() const { return m_linear0(3); }
+    __forceinline hkSimdReal getRHSSr() const { return m_linear0.getSimdAt(3); }
     __forceinline hkReal getInvJacDiag() const { return m_angular[0](3); }
     __forceinline hkSimdReal getInvJacDiagSr() const { return m_angular[0].getSimdAt(3); }
     __forceinline hkReal getUserValue() const { return m_angular[1](3); }
@@ -132,7 +132,7 @@ struct hkpSolverInfo {
 };
 
 struct hkpSolverElemTemp { hkReal m_impulseApplied; };
-struct hkSolverStepTemp { hkPadSpu<int> m_currentStep; hkPadSpu<hkReal> m_integrateFactor; };
+struct hkSolverStepTemp { hkPadSpu<int> m_currentStep; hkReal m_integrateFactor; };
 
 struct hkpJacobianSchema {
     enum SchemaType {
@@ -517,7 +517,8 @@ __forceinline void solve1dFriction(const hkpSolverInfo& info, const hkSolverStep
 __forceinline void solve1dLinearMotor(const hkpSolverInfo& info, const hkSolverStepTemp& t, const hkp1dLinearMotorSchema& schema, hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB, hkpSolverElemTemp* temp, hkpSolverElemTemp*& delayed)    // 00c0bd10
 {
     const hkpMotorSolverInfo& motor = schema.m_motor;
-    temp[2].m_impulseApplied = temp[2].m_impulseApplied + motor.m_tau * t.m_integrateFactor;
+    hkReal integrateFactor = t.m_integrateFactor;
+    temp[2].m_impulseApplied = temp[2].m_impulseApplied + motor.m_tau * integrateFactor;
     hkReal rhs = schema.m_jacobian.getRHS() + temp[2].m_impulseApplied;
     hkReal dv = getLinDv0UserTauCustomRhs(schema.m_jacobian, mA, mB, info, motor.m_damping, motor.m_rhsFactor, rhs);
     hkReal impulse = schema.m_jacobian.getInvJacDiag() * dv;
@@ -593,7 +594,8 @@ __forceinline void solve1dAngularFriction(const hkpSolverInfo& info, const hkSol
 __forceinline void solve1dAngularMotor(const hkpSolverInfo& info, const hkSolverStepTemp& t, const hkp1dAngularMotorSchema& schema, hkpVelocityAccumulator& mA, hkpVelocityAccumulator& mB, hkpSolverElemTemp* temp, hkpSolverElemTemp*& delayed)    // 00c0b9e0
 {
     const hkpMotorSolverInfo& motor = schema.m_motor;
-    temp[2].m_impulseApplied = temp[2].m_impulseApplied + motor.m_tau * t.m_integrateFactor;
+    hkReal integrateFactor = t.m_integrateFactor;
+    temp[2].m_impulseApplied = temp[2].m_impulseApplied + motor.m_tau * integrateFactor;
     hkReal rhs = schema.m_jacobian.getRHS() + temp[2].m_impulseApplied;
     hkReal dv = getAngDv0UserTauCustomRhs(schema.m_jacobian, mA, mB, info, motor.m_damping, motor.m_rhsFactor, rhs);
     hkReal impulse = schema.m_jacobian.getInvJacDiag() * dv;
@@ -892,9 +894,10 @@ void hkSolvePoweredChain(const hkpSolverInfo& info, const hkSolverStepTemp& t, h
 }
 
 // ---- one step over all rows ---------------------------------------------------------------------------------------------------------------
-__forceinline int hkSolveStepJacobians(const hkpSolverInfo& info, hkSolverStepTemp& t, const hkpJacobianSchema* currentSchema, hkpVelocityAccumulator* accums, hkpSolverElemTemp* tempIn)
+__forceinline int hkSolveStepJacobians(const hkpSolverInfo& info, hkSolverStepTemp& t, const hkpJacobianSchema* schemas, hkpVelocityAccumulator* accums, hkpSolverElemTemp* tempIn)
 {
-    const hkpJacobianSchema* schema = currentSchema;
+    const hkpJacobianSchema* schema = schemas;
+    const hkpJacobianSchema* currentSchema;
     hkpVelocityAccumulator* mA;
     hkpVelocityAccumulator* mB;
     hkpSolverElemTemp* delayed = 0;
@@ -905,8 +908,7 @@ nextSchema:
     while (true)
     {
         currentSchema = schema;
-        const hkpJacobianSchema::SchemaType type = hkpJacobianSchema::getType(currentSchema);
-        switch (type)
+        switch (hkpJacobianSchema::getType(currentSchema))
         {
         case hkpJacobianSchema::SCHEMA_TYPE_SHIFT_SOLVER_RESULTS_PTR:
             {
