@@ -278,6 +278,11 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - `operator*` that calls `Multiply`, which copies and uses `operator*=`: looks redundant, but gave 12 to 18 bytes.
   - Worth points, but not proven to be the original: a named result in the per-field helper (`float r = a * t + b; return r;`) and an `operator=` that reads all four fields into named floats before it stores.
   - 004c4340: `q[i]` for the pose that is written and the `At()` helper for the other one. The last two products needed exactly 106 more symbol numbers (3 to 139 tried). So some natural code with that count is still missing; if you find it, send it, it replaces the filler.
+- **Havok solver results: 00c18080 MATCH, 99.4% to 100%, no filler, no assembly (PR 2874):**
+  - The reload order at the END of a loop can depend on the start value of a variable at the TOP of the function: `const Body* A = 0; const Body* B = 0;` (and `res = 0` declared between them and `s`) fixed what about 60 rewrites of the loop did not. Try start values first when a reload order does not react to local changes.
+  - In a switch, which pointer variable a case reads through decides the operand order: 17/18 and 19 share one pointer declared outside the switch, 20 has its own.
+  - A small helper that writes one result is not neutral: right for one row, worse in the others. Try it per place.
+  - Structure before search: 161,000 wordings of the old text stopped at 99.5%; with the structure of the Halo 3 reference 32,000 were enough. After the match, take back the changes that are not needed (17 of 54 were).
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

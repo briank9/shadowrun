@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2874: hard_2309: 00c18080 MATCH (99.4% before, 7,080 bytes)
+
+- **A reload order at the end of a loop can be decided by the start value of a variable at the top of the function.** After the case 26 loop the original reloads B, A, s; ours gave s, B, A. About 60 rewrites of the loop did not move it. `const Body* A = 0; const Body* B = 0;` at the top fixed it at once. `res = 0`, declared after `A` and `B` and before `s`, did the same for two swapped `res`/`temp` reloads. If a reload order does not react to local changes, try start values first.
+- **Which pointer variable a case reads through decides the operand order.** The pair contact (17/18) and the 2d friction (19) have to share one pointer variable declared outside the switch, and case 20 has to use another one. With a separate local in case 17 the product in case 19 is swapped, although both hold the same kind of address.
+- **A small write-result helper is not neutral.** Used for the second result of the pair contact, its parameters fix the x product of that row. Used in all cases it makes other rows worse.
+- **Structure before search.** About 161,000 wordings of the old text stopped at 99.5%. With the structure of the reference (start values, helper, shared pointer) about 32,000 more were enough for the match.
+- **After a match, drop what is not needed.** Of 54 changed wordings only 17 were necessary.
+
+The start values, the helper and the shared pointer were learned from the Halo 3 decompilation (credited in the file); the code is our own.
+
 ## PR 2871: hard_2146, 2149, 2281, 2283: 00bf6bb0 and 00c02460 MATCH, 00c11850 and 00bfc200 at 99.9% (question about a second breakpoint)
 
 Details are in the log lines.
