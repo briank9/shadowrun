@@ -131,6 +131,8 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
 - **No inline assembly** (`__asm`, `__declspec(naked)`): that is not decompiling.
   Only exceptions: the Havok timer (`rdtsc`), marked `// INLINE ASM: Havok timer`, and Havok's float to int rounding,
   marked `// INLINE ASM: Havok rounding`. Both must be written exactly as in `tools/match/asmrule.py`.
+  In the five big Havok solver functions (00c0c220, 00bf6bb0, 00c02460, 00bfc200, 00c11850) the breakpoint of the `default:` case
+  is allowed too, marked `// INLINE ASM: Havok breakpoint`, written as in that file.
   Every use is listed in [docs/INLINE_ASM.md](docs/INLINE_ASM.md).
 - **Filler is a last resort** (unused locals, equal-armed branches, self-assigns that emit no code): only if it gives a
   MATCH after a serious search for natural code, and marked `// FILLER: <what it fixes>`.

@@ -8,7 +8,7 @@
 <p align="center"><img alt="functions: 99.78%" src="https://img.shields.io/badge/functions-99.78%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 94.37%" src="https://img.shields.io/badge/code%20bytes-94.37%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 23 at 90-99.9%" src="https://img.shields.io/badge/near-23%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
 <p align="center"><code>███████████████████░</code> <b>94.37%</b> of code bytes (71,277 / 71,431 functions = 99.78%) byte-identical with the original compilers. 23 more within 90-99.9%.<br>
-<b>+100</b> more functions (96,396 bytes) match using Havok's or Wwise's own small timer and rounding assembly; they are <a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>
+<b>+101</b> more functions (118,460 bytes) match using Havok's or Wwise's own small timer and rounding assembly; they are <a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 

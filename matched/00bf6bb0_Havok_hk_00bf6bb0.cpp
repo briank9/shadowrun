@@ -1,9 +1,9 @@
-// STATUS: PARTIAL 33.4%, 14 wrong rows of 4,893 with stack slots masked, 563 with them; no filler. Left: the add velocity case (10 rows, 0x5461 to 0x54c3, the breakpoint again, see below), three alignment fillers (0x33bd, 0x35cf, 0x3937), the address of the jump table (0x5c)
+// STATUS: PARTIAL 99.9%, exact length, with the Havok breakpoint as inline assembly; left: one operand pair (0x11f4); no filler
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Runs one Havok solver step over the list of jacobian schemas: works out the impulse of each constraint row, clamps it and applies it to the two bodies.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name).
-// NOTE: breakpoint: all these rows come from one line, `default: __debugbreak();`. Written there as inline assembly (int 3), as Havok's own breakpoint macro of that time probably was, the size is exact and one operand pair (0x11f4) is left in the whole function; 00c0c220, the same text with another wrapper, is then byte-identical. `__debugbreak()` gives the same instructions but another stack order. Not used here: it needs a decision by the maintainer.
+// NOTE: the breakpoint in the default case is inline assembly, allowed by the maintainer on 2026-12-29 (docs/INLINE_ASM.md); with __debugbreak() cl orders the stack slots differently.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -1194,7 +1194,12 @@ nextSchema:
             break;
 
         default:
+#ifdef PLAIN_CPP
             __debugbreak();
+#else
+            // INLINE ASM: Havok breakpoint
+            __asm { int 3 }
+#endif
             return 0;
         }
     }

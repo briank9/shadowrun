@@ -102,3 +102,5 @@ matched/00b5ba00_Havok_hk_00b5ba00.cpp	e3904bffaa3d	00b5ba00	Havok::hk_00b5ba00	
 matched/00b5c2e0_Havok_Perf_CheckRdtscSupport.cpp	0833a180debe	00b5c2e0	Havok::Perf_CheckRdtscSupport	100.0	1547
 matched/00b69fb0_hkVehicleInstance_vf02.cpp	ad2872583d45	00b69fb0	hkVehicleInstance::vf02	100.0	8062
 matched/00bd8470_Physics_JointSolverProfileStep.cpp	9b7cf1ed5fc0	00bd8470	Havok::Physics_JointSolverProfileStep	100.0	2072
+matched/00bf6bb0_Havok_hk_00bf6bb0.cpp	bc8e34afbb46	00bf6bb0	Havok::hk_00bf6bb0	99.9	22092
+matched/00c0c220_Anim_EvaluateChannelSet.cpp	b6725e3ac38c	00c0c220	Havok::Anim_EvaluateChannelSet	100.0	22064

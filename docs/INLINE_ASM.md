@@ -8,6 +8,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Wwise float to int rounding (`RoundSub`) | 21 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
+| Havok breakpoint (`int 3`) | 1 match and 1 unfinished file, listed below | allowed since 2026-12-29 for the five big solver functions only, rule in `tools/match/asmrule.py` |
 
 Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
 
@@ -187,6 +188,26 @@ static __forceinline int RoundSub(float r)
 | 00a11a50 | `Wwise_FUN_00a11a50` | 1,282 | [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel. |
 
 The last seven, 00a0f320 to 00a11a50 without 00a11240, were finished by Bryman360 in PR #2789; BumJamas2 found that they round in the same way (PR #2758). All of them stay in the hard queue, in case somebody finds a form in pure C++.
+
+## Havok breakpoint
+
+Havok's five big solver functions stop in the debugger when they meet an unknown kind of constraint row. That case never runs in a working game. The compiler's own `__debugbreak()` gives the same instruction, but an assembly block counts as a use of every local variable whose address was taken, and only that puts the ten one-byte types of these functions where the exe has them. Havok's breakpoint macro was probably written this way. Found by FiveDollarBagel (PR #2862).
+
+```cpp
+#ifdef PLAIN_CPP
+            __debugbreak();
+#else
+            // INLINE ASM: Havok breakpoint
+            __asm { int 3 }
+#endif
+```
+
+Allowed only in 00c0c220, 00bf6bb0, 00c02460, 00bfc200 and 00c11850, and only for the breakpoint of the `default:` case. `PLAIN_CPP` is for builds that need not match the exe, such as a 64-bit one.
+
+| Address | Function | Bytes | State |
+|---|---|---|---|
+| 00c0c220 | `Havok::Anim_EvaluateChannelSet` | 22,064 | match |
+| 00bf6bb0 | `Havok::hk_00bf6bb0` | 22,092 | 99.9%, one operand pair left |
 
 ## Fast square root
 

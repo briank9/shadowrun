@@ -18,7 +18,12 @@ def lessons(body):
     body = body.replace('\r', '')
     m = re.search(r'^(#+) .*(?:lesson|learn).*$', body, re.I | re.M)
     if not m:
-        return ''
+        # no heading: a bold or plain line of its own, like "**Lessons**" or "Compiler lessons (RTM, x87):"
+        m = re.search(r'^(?=(?:\*\*)?[A-Z])[^\n.]{0,40}\blessons?\b[^\n.]{0,80}?(?::\*\*|\*\*:?|:)[ \t]*$', body, re.I | re.M)
+        if not m:
+            return ''
+        rest = re.split(r'^#+ |^\*\*(?:Checked|Checks|Test plan)', body[m.end():].split('\U0001F916')[0], maxsplit=1, flags=re.M)[0]
+        return rest.strip()
     rest = body[m.end():].split('\U0001F916')[0]
     # stop at the next heading of the same or a higher level, ignoring code blocks
     out, code = [], False
