@@ -223,7 +223,7 @@ __forceinline void getDv01(const hkp1Lin2AngJacobian* JAC, const hkpVelocityAccu
 __forceinline void getDv012(const hkp3dJacobian* JAC, const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hkpSolverInfo& info, hkVector4& out)    // 00bf2700
 {
     out(0) = getLinDv0(JAC->m_jac0, mA, mB, info);
-    out.y = getLinDv0(JAC->m_jac1, mA, mB, info);    // by name: out(1) takes one symbol number more, and dv(1) in the 3D friction row then swaps the operands of its product
+    out.y = getLinDv0(JAC->m_jac1, mA, mB, info);    // by name: out(1) gives the same code here, but numbers the part later, and dv(1) in the 3D friction row then swaps the operands of its product
     out(2) = getAngDv0(JAC->m_jac2, mA, mB, info);
 }
 
