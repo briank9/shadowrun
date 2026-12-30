@@ -7964,7 +7964,7 @@ matched/004c0360_Quat_LerpNormalize.cpp	72b02f07ec6c	004c0360	Quat_LerpNormalize
 matched/004c0b20_FUN_004c0b20.cpp	5494618fd33b	004c0b20	FUN_004c0b20	100.0	3799
 matched/004c1a00_FUN_004c1a00.cpp	4a30ecc74469	004c1a00	FUN_004c1a00	99.5	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	c1b0f205b7bd	004c3d80	Mesh_CopyVertexBlocks	100.0	1468
-matched/004c4340_Mat4_MultiplyTransforms.cpp	c01127897653	004c4340	Mat4_MultiplyTransforms	99.5	6271
+matched/004c4340_Mat4_MultiplyTransforms.cpp	680ad1a75bd0	004c4340	Mat4_MultiplyTransforms	99.7	6271
 matched/004c5bc0_FUN_004c5bc0.cpp	c5bc889182b1	004c5bc0	FUN_004c5bc0	100.0	42
 matched/004c5bf0_Vector24_Destroy.cpp	6571bbf21b2c	004c5bf0	Vector24_Destroy	100.0	43
 matched/004c5c20_Mesh_ProcessTriangleBatch.cpp	04efefcd78c9	004c5c20	Mesh_ProcessTriangleBatch	100.0	4994
@@ -64228,9 +64228,9 @@ matched/00bf3cb0_Solver_SolveBallSocketChain.cpp	40fda4bc9baf	00bf3cb0	Havok::So
 matched/00bf5220_Records_ClearByType.cpp	3c6e8cb7fa33	00bf5220	Havok::Records_ClearByType	100.0	267
 matched/00bf5330_Physics_ApplyCollisionBlend.cpp	d5264d38e034	00bf5330	Havok::Physics_ApplyCollisionBlend	100.0	2554
 matched/00bf5d30_Havok_Physics_StepSolverPass.cpp	83b1e2c4d086	00bf5d30	Havok::Physics_StepSolverPass	100.0	3706
-matched/00bf6bb0_Havok_hk_00bf6bb0.cpp	bc8e34afbb46	00bf6bb0	Havok::hk_00bf6bb0	0.0	22092
-matched/00bfc200_Havok_Img_BlendPixelRows.cpp	a83d9c894d5e	00bfc200	Havok::Img_BlendPixelRows	23.6	25180
-matched/00c02460_Havok_Physics_BuildJacobianRow.cpp	0f1cb5ef9d07	00c02460	Havok::Physics_BuildJacobianRow	26.5	22068
+matched/00bf6bb0_Havok_hk_00bf6bb0.cpp	9b39a210a109	00bf6bb0	Havok::hk_00bf6bb0	0.0	22092
+matched/00bfc200_Havok_Img_BlendPixelRows.cpp	6abb94a0dd8d	00bfc200	Havok::Img_BlendPixelRows	0.0	25180
+matched/00c02460_Havok_Physics_BuildJacobianRow.cpp	d56fca6bdb8f	00c02460	Havok::Physics_BuildJacobianRow	0.0	22068
 matched/00c07aa0_Constraint_ApplyContactImpulse.cpp	49beba93ff7c	00c07aa0	Havok::Constraint_ApplyContactImpulse	100.0	1006
 matched/00c07e90_Constraint_ApplyLimitImpulse.cpp	9b6c6c4ed489	00c07e90	Havok::Constraint_ApplyLimitImpulse	100.0	989
 matched/00c08270_Constraint_ApplyImpulsePair.cpp	56af7246cc66	00c08270	Havok::Constraint_ApplyImpulsePair	100.0	591
@@ -64273,7 +64273,7 @@ matched/00c0b9d0_Havok_FUN_00c0b9d0.cpp	3184b0055f1a	00c0b9d0	Havok_FUN_00c0b9d0
 matched/00c0b9e0_Math_TransformPoint.cpp	dde871dbfc74	00c0b9e0	Havok::Math_TransformPoint	100.0	812
 matched/00c0bd10_Physics_SolveContactPair.cpp	c011e9c5736c	00c0bd10	Havok::Physics_SolveContactPair	100.0	1281
 matched/00c0c220_Anim_EvaluateChannelSet.cpp	b6725e3ac38c	00c0c220	Havok::Anim_EvaluateChannelSet	0.0	22064
-matched/00c11850_Havok_FUN_00c11850.cpp	4eab9e095627	00c11850	Havok_FUN_00c11850	33.0	25232
+matched/00c11850_Havok_FUN_00c11850.cpp	fe37ce943773	00c11850	Havok_FUN_00c11850	0.0	25232
 matched/00c17ae0_Havok_FUN_00c17ae0.cpp	3e208fcbf412	00c17ae0	Havok_FUN_00c17ae0	100.0	4
 matched/00c17af0_Havok_FUN_00c17af0.cpp	76655d0691b9	00c17af0	Havok_FUN_00c17af0	100.0	14
 matched/00c17b00_Havok_FUN_00c17b00.cpp	da398dbbd358	00c17b00	Havok_FUN_00c17b00	100.0	14

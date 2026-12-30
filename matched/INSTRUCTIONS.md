@@ -261,9 +261,17 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
     - Count wrong rows only up to the last return; jump tables behind it are noise.
     - Thousands of forms with the same few wrong rows (00c1f810, 37,000; 00bed6f0, 35,000): the order of locals is not the cause, a type or an inline
       level is missing. In 00bed6f0 `p = i - 1` as its own loop variable gives the right slots, as an expression the right steps.
+  - From PRs 2870 and 2871 (Dec 30; ALL FIVE BIG SOLVER FUNCTIONS MATCH):
+    - A component written by name (`out.y = ...`) is numbered early, by index (`out(1) = ...`) only when the optimiser reaches the store. Operands
+      are sorted by that number modulo 2048, so one such word can swap a much later product (the last pair of 00c02460).
+    - Declare a named reference right before its first use, not at the top (`jac1` in 00bfc200).
+    - A parameter that is never written to gives its number back when the inlined call ends, one used as a working variable keeps it: copy the
+      schema pointer to a local first. The caller can show a difference that the stand-alone copy does not.
+    - `continue` and `break` at the end of a case give the same code but another order of numbers. Which pointer a case reads through counts, too.
+    - Use the small stand-alone copy as a filter: 1,597 wordings at 20 a second, then only the exact ones in the 25 KB function.
+    - If a count scan (0 to 2048) never flips a row, look for the form, also in code further down (004c4340: the two Vec4 loops decide the numbers of
+      the first quaternion fields; loop bodies with `k0` to `k3` as in 0047cea0).
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
-    - 00c02460, 00bfc200, 00c11850: start again from the text of 00c0c220 (MATCH) with its breakpoint, no written vector constructor, and the real
-      bodies of the chain solvers. They are the same solver with other wrappers. Ask in the claims list first, FiveDollarBagel is on them.
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
       look for a small by-value helper such as `min2`.

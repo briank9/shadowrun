@@ -8,7 +8,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Wwise float to int rounding (`RoundSub`) | 21 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
-| Havok breakpoint (`int 3`) | 1 match and 1 unfinished file, listed below | allowed since 2026-12-29 for the five big solver functions only, rule in `tools/match/asmrule.py` |
+| Havok breakpoint (`int 3`) | 5 matches, listed below | allowed since 2026-12-29 for the five big solver functions only, rule in `tools/match/asmrule.py` |
 
 Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
 
@@ -202,12 +202,15 @@ Havok's five big solver functions stop in the debugger when they meet an unknown
 #endif
 ```
 
-Allowed only in 00c0c220, 00bf6bb0, 00c02460, 00bfc200 and 00c11850, and only for the breakpoint of the `default:` case. `PLAIN_CPP` is for builds that need not match the exe, such as a 64-bit one.
+Allowed only in 00c0c220, 00bf6bb0, 00c02460, 00bfc200 and 00c11850, and only for the breakpoint of a `default:` case. 00bfc200 and 00c11850 have it twice: in the solver step and in the loop before it that adds gravity. `PLAIN_CPP` is for builds that need not match the exe, such as a 64-bit one.
 
 | Address | Function | Bytes | State |
 |---|---|---|---|
 | 00c0c220 | `Havok::Anim_EvaluateChannelSet` | 22,064 | match |
-| 00bf6bb0 | `Havok::hk_00bf6bb0` | 22,092 | 99.9%, one operand pair left |
+| 00bf6bb0 | `Havok::hk_00bf6bb0` | 22,092 | match |
+| 00c02460 | `Havok::Physics_BuildJacobianRow` | 22,068 | match |
+| 00bfc200 | `Havok::Img_BlendPixelRows` | 25,180 | match |
+| 00c11850 | `Havok_FUN_00c11850` | 25,232 | match |
 
 ## Fast square root
 

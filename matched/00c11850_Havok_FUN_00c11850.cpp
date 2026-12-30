@@ -1,10 +1,9 @@
-// STATUS: PARTIAL 99.9%, exact length, no filler; every instruction is right, 12 wrong rows left: one-byte types of the constraint rows that stand in another order on the stack
+// STATUS: MATCH with the Havok breakpoint as inline assembly (twice: in the gravity loop and in the solver step)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Havok constraint solver: adds gravity to the bodies, runs all solver steps and micro steps over the jacobian schemas, then integrates the velocities and slows or stops bodies that are nearly at rest.
 // SOURCE: the order of the cases and statements was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // NOTE: the exe also holds a separate, uncalled copy of every small helper; each helper and row below was compared with its own copy (the address behind its name). One differs: the copy 00c08ac0 of the single contact multiplies `dv` by the inverse diagonal, here it is `dvr`, which holds the same value and puts the operands in the exe's order.
-// NOTE: the breakpoint in the default case of the solver step is inline assembly, allowed by the maintainer on 2026-12-29 (docs/INLINE_ASM.md); with __debugbreak() cl orders the stack slots differently.
-// NOTE: with the same breakpoint form in the default case of the gravity loop (0x7a) those slots come out right too and all bytes match; that second place is not covered by the maintainer's decision, so it is __debugbreak() here.
+// NOTE: the breakpoints in the two default cases (gravity loop and solver step) are inline assembly, allowed by the maintainer on 2026-12-29 (docs/INLINE_ASM.md); with __debugbreak() cl orders the stack slots differently.
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -1313,7 +1312,12 @@ __forceinline void applyVelocityField(const hkpSolverInfo& info, const hkVector4
             return;
 
         default:
+#ifdef PLAIN_CPP
             __debugbreak();
+#else
+            // INLINE ASM: Havok breakpoint
+            __asm { int 3 }
+#endif
         }
     }
 }

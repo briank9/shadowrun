@@ -2311,3 +2311,4 @@ hard_2309	00c18080	Havok::FUN_00c18080	7080	99.4%, improved from 99.3, 10 tries;
 hard_2310	00c1f810	Havok::hk_00c1f810	7029	99.8%, 11 tries; hkVehicleFrictionApplyVehicleFriction (Havok 4.5), exact length (7029 bytes) and frame; 6 of 1735 rows differ (3 swapped pairs: 0x1df, 0x7b2, 0xf43), all of them operand orders of x87 loads
 hard_2311	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	99.3%, 13 tries; by bytes, exact length (3305), 6 wrong rows (lcs.py), no filler; left: operand order in the inlined cross products
 hard_2312	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 17 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
+hard_2313	004c4340	Mat4_MultiplyTransforms	6271	99.7%, 10 tries; exact length (6271 bytes), 8 wrong rows, no filler; left: operand order of two products (a3.x*b3.z, a3.x*b3.w) in the first quaternion group
