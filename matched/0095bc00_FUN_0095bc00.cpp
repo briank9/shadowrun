@@ -1,5 +1,5 @@
-// STATUS: 95.9% on top of the 94.6% file: Mat34::setMul first element m[0][0] writes the last two products as a.row * b.col (a.at(0,1)*b.at(1,0), a.at(0,2)*b.at(2,0)); the six matrix products then match apart from relocations. Earlier: hkVector4::addMul4 takes its scalar as const hkReal&, hkQsTransform::setMul names const hkVector4& as, Mat34::setMul in the form of 00624010, volatile Resolve kept; frame 7D4h, exact length, no filler.
-// Differs: PUT_BONE setMul copy 2 (83 rows: setRotatedDir ret spill/register roles, orig copy 2 hoists cvtss2sd of q2minus1.z/.x), copy 5 (10 rows: setAdd4 schedule and scale-product registers), copy 6 (9 rows: x of ret product and w of the translation add swapped, one scheduling move); copies 1, 3, 4 exact; calc block 150 rows (q2minus1 x/y order, [ecx+eax]); loop 2 and [edx+eax]; a few spill/register rows in the pelvis Min and the inB flag store.
+// STATUS: 96.1% improved from 95.9%: B0::hkVector4::setRotatedDir adds qr2 into q2minus1 as (0),(3),(1),(2). Earlier: Min as b < a ? b : a; solver A pelvis goal writes -Min and the four n*up products in the caller; Mat34::setMul m[0][0] last two products as a.row * b.col; addMul4 scalar as const hkReal&; named as in setMul; 00624010 Mat34 form; volatile Resolve kept; frame 7D4h, exact length, no filler.
+// Differs: PUT_BONE setMul copy 2 (setRotatedDir ret spill/register roles, orig copy 2 hoists cvtss2sd of q2minus1.z/.x), copy 5 (setAdd4 schedule and scale-product registers), copy 6 (x of ret product and w of the translation add swapped); copies 1, 3, 4 exact; calc block (q2minus1 schedule); loop 2 and [edx+eax]; solver A still loads m_up after the negate; inB flag store; else-branch fld/dest order; root SetIdentity g_one load. insndiff 239 rows vs 258 on the 95.9% file.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -253,9 +253,9 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   const hkReal qreal = quat.getReal();
   const double qr2 = (double)qreal * qreal;
   q2minus1(0) += qr2;
+  q2minus1(3) += qr2;
   q2minus1(1) += qr2;
   q2minus1(2) += qr2;
-  q2minus1(3) += qr2;
   hkVector4 ret;
   ret.setMul4(direction, q2minus1);
   const hkReal imagDotDir = direction.dot3(quat.getImag());
@@ -404,7 +404,7 @@ extern int g_mode;                   // 0x1106a94
 
 __forceinline bool IsZero(const float& f) { return (float)fabs(f) <= g_eps; }
 __forceinline float Max(float a, float b) { return a > b ? a : b; }
-__forceinline float Min(const float& a, const float& b) { return a > b ? b : a; }
+__forceinline float Min(const float& a, const float& b) { return b < a ? b : a; }
 __forceinline float Clamp(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 
 struct Biped {
@@ -538,7 +538,7 @@ void Biped::UpdateFootIk(Owner* owner)
         B0::hkQsTransform pelvisXform;
         XformFromMatrix(&pelvisXform, &pelvis);
         ((B0::hkaPose*)pose)->setBoneLocalSpace(0, pelvisXform);
-        if (outA.m_verticalError > g_eps) m_solverA->m_goal.addMul4(-Min(m_pelvis, outA.m_verticalError), m_solverA->m_up);
+        if (outA.m_verticalError > g_eps) { hkReal n = -Min(m_pelvis, outA.m_verticalError); hkVector4& g = m_solverA->m_goal; const hkVector4& u = m_solverA->m_up; g.x += n * u.x; g.y += n * u.y; g.z += n * u.z; g.w += n * u.w; }
         if (outB.m_verticalError > g_eps) m_solverB->m_goal.addMul4(-Min(m_pelvis, outB.m_verticalError), m_solverB->m_up);
         m_flags |= 4;
       }
