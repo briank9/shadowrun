@@ -1,8 +1,8 @@
-// STATUS: 92.3% hkSolverBuildJacobianFromAtoms: removed extra forceB (buildPulleyRow) and motorAxis (buildAngMotor) refs absent from Halo 3 / 00be4870 / 00be4f80; length and frame exact (16424/16424 B), jumps 97% (140/140 ok); aligned non-reloc insn diffs before jump table improved 83->72/3996 exact (97.92%->98.20%) and 45->36/3996 without stack offsets (buildPulleyRow 3338..378c now exact; 92.3% byte score is a 2-byte shift inside 0x332c..0x37bf). Left: operand order in cases 2, 4, 6, 15, 16, 18, 19, 20, 23, 26, cl/dl in case 17, movsx order in case 18.
+// STATUS: 92.5% hkSolverBuildJacobianFromAtoms: length exact (16424/16424 B). With the stack offsets left out, 29 of 3995 instructions before the jump table differ (44 before). Most of the lost byte score is a 2-byte shift that starts in the pulley case. Left: operand order in a few sums and products, two index registers in the ragdoll motor, and the order of the products in a pulley cross product.
 // NAME: hkSolverBuildJacobianFromAtoms
 // DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
 // NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
-// SOURCE: the order of the cases, and that the angle limit record lives outside the loop, was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
+// SOURCE: the order of the cases, that the angle limit record lives outside the loop, and that a skipped row is written by a small method of its own row type, was learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // Block order in the exe = case order below (16 before 15). The larger atoms are the same as the stand-alone functions 00be3510 (14),
@@ -45,7 +45,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setNeg4(const hkVector4& a) { x = -a(0); y = -a(1); z = -a(2); w = -a(3); }
+    __forceinline void setNeg4(const hkVector4& a) { (*this)(0) = -a(0); y = -a(1); z = -a(2); w = -a(3); }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a(0) * b(0); y = a(1) * b(1); z = a(2) * b(2); w = a(3) * b(3); }
     __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
@@ -212,8 +212,7 @@ struct hkp2AngJacobian {
         const hkVector4& mAi = mA.m_invMasses; const hkVector4& mBi = mB.m_invMasses;
         t0.mul4(mAi); t1.mul4(mBi);
         t0.add4(t1);
-        const hkReal sum = t0.horizontalAdd3();
-        return hkReal(sum + HK_REAL_EPSILON);
+        return hkReal(t0.horizontalAdd3() + HK_REAL_EPSILON);
     }
     // The kind of the row is the low byte of its first float.
     __forceinline void setType(int type) { m_angular[0](0) = hkReal(m_angular[0](0) + HK_REAL_EPSILON); *(unsigned char*)this = (unsigned char)type; }
@@ -314,14 +313,18 @@ static __declspec(noinline) void writeHeader(const hkpConstraintQueryIn& in, voi
     *((unsigned char*)record + 1) = s;
     out.m_jacobianSchemas = record + 4;
 }
+struct SkipRow {
+    union { hkReal m_header; unsigned char m_type; };
+    unsigned char m_count;
+    char pad05[11];
+    __forceinline void init(unsigned char n) { m_header = hkReal(m_header + HK_REAL_EPSILON); m_count = n; m_type = 3; }
+};
 // A row that only skips the results of n rows.
-__forceinline void skipResults(unsigned char n, hkpConstraintQueryOut& out)
+__forceinline void skipResults(unsigned char n, hkpConstraintQueryOut& out) 
 {
-    hkReal* record = (hkReal*)out.m_jacobianSchemas.val();
-    ((unsigned char*)record)[4] = (unsigned char)n;
-    record[0] = hkReal(record[0] + HK_REAL_EPSILON);
-    *(unsigned char*)record = 3;
-    out.m_jacobianSchemas = record + 4;
+    SkipRow* row = reinterpret_cast<SkipRow*>(out.m_jacobianSchemas.val());
+    row->init(n);
+    out.m_jacobianSchemas = row + 1;
 }
 __forceinline void undoHeader(hkpConstraintQueryOut& out) { reinterpret_cast<char*&>(out.m_jacobianSchemas) -= 16; }
 __forceinline hkpConstraintAtom* getTerminalAtom(const hkpModifierAtom& atom)
@@ -345,9 +348,7 @@ __forceinline hkReal angularBegin(const hkpVelocityAccumulator& mA, const hkpVel
 }
 __forceinline void hk1dAngularVelocityMotorBeginJacobian(const hkVector4& axis, const hkpConstraintQueryIn& in, hkp2AngJacobian& jac, hkp1dBilateralConstraintStatus& statusOut)
 {
-    const hkpVelocityAccumulator& mA = *in.m_bodyA;
-    const hkpVelocityAccumulator& mB = *in.m_bodyB;
-    const hkReal invVirtMass = angularBegin(mA, mB, axis, jac);
+    const hkReal invVirtMass = angularBegin(*in.m_bodyA, *in.m_bodyB, axis, jac);
     const hkReal virtMass = 1.0f / invVirtMass;
     jac.m_angular[0].w = virtMass;
     statusOut.m_virtualMass = virtMass;
@@ -500,7 +501,8 @@ __forceinline void buildLinMotor(ARGS(hkpLinMotorAtom))
         motorIn.m_stepInfo = &in;
         motorIn.m_lastResults = *reinterpret_cast<const hkpSolverResults*>(in.m_constraintRuntime.val());
         motorIn.m_deltaTarget = atom.m_targetPosition - *previousTargetPosition;
-        motorIn.m_positionError = *previousTargetPosition - diff.dot3(baseB.getColumn(atom.m_motorAxis));
+        const hkReal pos = diff.dot3(baseB.getColumn(atom.m_motorAxis));
+        motorIn.m_positionError = *previousTargetPosition - pos;
         hkpConstraintMotorOutput motorOut;
         hkCalcMotorData(motor, &motorIn, &motorOut);
         hk1dLinearMotorCommit(motorOut, in, schema, out);
@@ -649,8 +651,9 @@ __forceinline void buildAngMotor(ARGS(hkpAngMotorAtom))
 // 00be3ff0
 __forceinline void buildRagdollMotor(ARGS(hkpRagdollMotorAtom))
 {
-    hkBool* initialized = hkAddByteOffset(reinterpret_cast<hkBool*>(in.m_constraintRuntime.val()), atom.m_initializedOffset);
-    hkReal* previousTargetAngles = hkAddByteOffset(reinterpret_cast<hkReal*>(in.m_constraintRuntime.val()), atom.m_previousTargetAnglesOffset);
+    void* runtime = in.m_constraintRuntime.val();
+    hkBool* initialized = hkAddByteOffset(reinterpret_cast<hkBool*>(runtime), atom.m_initializedOffset);
+    hkReal* previousTargetAngles = hkAddByteOffset(reinterpret_cast<hkReal*>(runtime), atom.m_previousTargetAnglesOffset);
     if (atom.m_isEnabled) {
         hkRotation target;
         const hkTransform& transformB = *in.m_transformB;
@@ -748,7 +751,9 @@ __forceinline void hkPulleyBuildJacobian(const hkpPulleyInfo& info, const hkpCon
     r.m_leverageOnBodyB = info.m_leverageOnBodyB;
     r.m_rhsFactor = in.m_rhsFactor;
     r.m_virtMassFactor = in.m_virtMassFactor;
-    buildPulleyRow(r, *in.m_bodyA, *in.m_bodyB, jac, out);
+    const hkpVelocityAccumulator& mA = *in.m_bodyA;
+    const hkpVelocityAccumulator& mB = *in.m_bodyB;
+    buildPulleyRow(r, mA, mB, jac, out);
 }
 // 00be4f80
 __forceinline void buildPulley(ARGS(hkpPulleyAtom))
@@ -772,9 +777,9 @@ __forceinline void buildSoftContact(ARGS(hkpSoftContactAtom))
     modifiedIn.m_tau = in.m_tau * factor;
     modifiedIn.m_damping = in.m_damping * factor;
     const hkpSimpleContactAtom* contact = reinterpret_cast<const hkpSimpleContactAtom*>(getTerminalAtom(atom));
+    const hkContactPoint* cp = contact->getContactPoints();
     int count = contact->m_numContactPoints;
     hkpContactPointProperties* props = contact->getContactPointProperties();
-    const hkContactPoint* cp = contact->getContactPoints();
     for (int i = 0; i < count; i++) {
         hkReal distance = cp[i].getDistance();
         hkReal allowed = atom.m_maxAcceleration * hkReal(in.m_substepDeltaTime) * hkReal(in.m_microStepDeltaTime) / atom.m_tau;
