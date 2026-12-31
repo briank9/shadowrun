@@ -1,0 +1,1 @@
+00671dc0	16.8	180	0	default	unchanged: installed file stays 16.8%. Original wraps QueryPerformanceCounter and the fild/fmul in wait/fnstcw/or 0x300/fldcw guards then fldcw restore; _control87 emits CRT calls. Game function, not a pure x87 helper; existing reconstruct left as the best C++ score.

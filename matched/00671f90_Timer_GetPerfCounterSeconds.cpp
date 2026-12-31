@@ -1,7 +1,12 @@
-// STATUS: 2.6% baseline verified (3 variants tested: 0.0-2.6%; fnstcw/fldcw macro)
+// STATUS: 4.2% body closer (frame 0x10, LARGE_INTEGER copy); wait/fnstcw/or 0x300/fldcw FPU guards still not expressible in C
 // DOES: [Time] Returns the time of a clock in seconds; while it is paused, the time at which it was stopped.
-// FUNCTION: 00671f90
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* p);
+extern "C" {
+struct LARGE_INTEGER {
+    unsigned LowPart;
+    int HighPart;
+};
+__declspec(dllimport) int __stdcall QueryPerformanceCounter(LARGE_INTEGER* p);
+}
 extern double g_perfScale;                       // 0x193da40
 
 struct Clock {
@@ -22,9 +27,12 @@ double Clock::GetSeconds()
     if (paused > 0) {
         r = pausedAt;
     } else {
-        __int64 c;
+        LARGE_INTEGER c;
+        LARGE_INTEGER cc;
         QueryPerformanceCounter(&c);
-        r = (double)c * g_perfScale - start;
+        cc.LowPart = c.LowPart;
+        cc.HighPart = c.HighPart;
+        r = (double)*(__int64*)&cc * g_perfScale - start;
     }
     return r;
 }
