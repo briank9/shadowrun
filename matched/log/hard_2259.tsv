@@ -1,0 +1,1 @@
+009f07d0	0.0	45	0	-	skipped: Wwise 009f07d0 Wwise::Geom_ComputeContactPoints needs cl 13.10.3077 (// COMPILER: 1310); VS .NET 2003 not installed (SR_VCVARS_1310 unset, default Toolkit vcvars32.bat missing); CONTRIBUTING.md says skip Wwise without that compiler; not compiled with VS2005; no file written; existing 29.0% matched file left unchanged

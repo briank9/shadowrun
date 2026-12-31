@@ -1,0 +1,1 @@
+00989e71	0.0	48	0	-	skipped: CRT __SEH_epilog4 (20 bytes, msvcrt.lib sehprolg4.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; mov ecx,[ebp-0x10]; fs:[0]; pop ecx/edi/edi/esi/ebx; mov esp,ebp; pop ebp; push ecx; ret is hand-written CRT, not game C++; no file written

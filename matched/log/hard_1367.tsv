@@ -1,0 +1,1 @@
+009898b6	0.0	41	0	-	skipped: CRT __alloca_probe_8 (22 bytes, msvcrt.lib alloca16.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; eax size, 8-byte pad via sbb/or, tail jmp __alloca_probe is hand-written CRT, not game C++; no file written
