@@ -1,0 +1,1 @@
+00989d20	0.0	18	0	-	skipped: CRT ___report_gsfailure (260 bytes, msvcrt.lib gs_report.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; register/segment/pushfd capture is hand-written CRT asm, not game C++; no file written

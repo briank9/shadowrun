@@ -1,0 +1,1 @@
+0098921c	0.0	21	0	-	skipped: CRT __security_check_cookie (15 bytes, msvcrt.lib secchk.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; cmp ecx,[cookie]; jne report; rep ret; jmp ___report_gsfailure is hand-written CRT, not game C++; no file written; existing 66.7% reconstruct left unchanged

@@ -1,0 +1,1 @@
+00989860	0.0	18	0	-	skipped: CRT __allshl (31 bytes, msvcrt.lib llshl.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; register ABI edx:eax value, cl count, shld/shl hand-written CRT, not game C++; no file written; existing 12.9% reconstruct left unchanged
