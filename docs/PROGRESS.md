@@ -87,7 +87,6 @@ _As of 2026-12-31 11:35 UTC (updated with every claim, renew and batch commit; a
 | briank9 | 1: hard_2246 | 3 |
 | BumJamas2 | 1: hard_2275 | 1 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
-| Bryman360 | 2: hard_2247, hard_2316 | 0 |
 
 ## Latest matches
 
