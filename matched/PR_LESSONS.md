@@ -4,6 +4,103 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2897: Match 0075cf20 and improve 0095bc00
+
+- Finish arm Award(vf32(), winAmount, lossAmount, ...) with named amounts shares one vtable read into ebx
+- TeamId(GetExtraLivesTeam()) by-value copy keeps previous/4/next in ebx/edi/ebx
+- 0095bc00 B0 setRotatedDir q2minus1 adds in order (0),(3),(1),(2) raised 95.9→96.1 and dropped insndiff rows 258→239
+- Byte-score gains from delayed stores or knobs J_ that worsen insndiff were rejected
+
+## PR 2896: hard_2264: improve 00a6ecb0 (castRayInternal) 57.9% -> 61.8% (NS 24->18)
+
+- `00a6ecb0` (`RTM /O2 /Gy /GS-`): moving `phase ^= 2;` before `cell[axis] += step[axis]; tm += tDelta(axis);` at the loop tail fixes both the `cell[axis]` load register (`0x11c1`: `mov edi` instead of `mov ecx`) and the `vertical:` entry/TLS register choices (`0x1271`/`0x1283`) without changing frame size (`0x184`) or any earlier slot (`EX: 91 -> 85`, `NS: 24 -> 18`, `57.9% -> 61.8%`).
+- `00a6ecb0`: `int zb = z;` placed before `hkReal f = hkMath::fabs(p(0) - cell[0]);` fixes `H5` (`0x0c39`: `mov dword ptr [esp+0x38], edi` scheduled during `fabs`, `NS: 18 -> 17`, `61.9%`), but shifts two unrelated stack-slot ties (`0x28 -> 0x24`, `0x27 -> 0x2b`, raising `EX` from `85` to `91`), so it was left out.
+- `00a6ecb0`: computing `fx`/`subX` before `fz`/`subZ` in `vertical:` produces the exact `fisub dword ptr [esp+0x50]` (`H9: 3 -> 0`), but frees one slot and shrinks `sub esp` from `0x184` to `0x174` (`6088 B`).
+- `00a6ecb0`: `H4` (`0x0a4f`: `lea ecx, [esp+4*eax+0x74]; fstp [ecx]` instead of `fstp [esp+4*eax+0x74]`) occurs because `mov eax, [esi+0x10]` (from the `while` condition) is scheduled before `fstp`, clobbering `eax`. Swapping `tMax[axis] -= ...` before `cell[axis] -= ...` simply moves the `lea ecx` to `0x44`.
+- `00a6ecb0`: RTM flags `/O2 /Gy` and `/O2 /Gy /GS-` with `/Ob2`, `/Oi`, `/Ot`, `/GF`, `/Oy`, or `/EHs-c-` all produce identical code (`6123 B`, `61.8%`/`61.9%` with `h5_zb_top`); `/EHsc` gives `6146 B` (`6.6%`) and `/fp:fast` gives `4948 B` (`4.2%`).
+
+## PR 2894: hard_2275: log 00b09ac0 (hkGsk::Compute) sweep, 99.1% unchanged
+
+- `00b09ac0` (`cl 14.00 /O2 /Gy`): `/GS-`, `/EHs-c-`, `/GS- /EHs-c-`, `/EHsc`, `/Ob2`, `/Oi`, `/Ot`, `/GF`, and `/Oy` all compile identically to `/O2 /Gy` (`5969 B`, `EX=55`); `/arch:SSE` gives `6393 B` (`8.4%`) and `/arch:SSE2` gives `8177 B` (`2.2%`).
+- `00b09ac0`: with a single copy of each vector helper (no filler, no per-call helper duplication), changing `_setTransformedPos` to `t.m_rotation.m_col{c}.{xyz}` + `t.m_translation.{xyz}` and `setCross` to dot access (`xc_dot_set`) zeroes spots `A` (`e1`/`e2.dot3(v0)` `y`-before-`x`) and `G` (`lea edi, [edx+eax]`) (`A0B4C4D5E4F11G0`, `5981 B`, `EX=86`), and `xc_t_ab` zeroes `A` and `C` (`A0B10C0D8E6F11G1`, `5969 B`, `EX=104`), while `wrap_rd_all` zeroes `A` and `G` (`A0B10C4D8E4F7G0`, `5965 B`, `EX=108`). However, every such shift cascades across `dot3`/`setCross` operand pairs elsewhere in the function (rows `72, 307, 351, 608, 679, 723, 752, 817, 894, 913, 1461, 1505, 1534, 1616, 1638`), confirming those 28 rows are globally coupled.
+- `00b09ac0`: replacing any single `a(1)/a(2)/b(1)/b(2)` read with `.y/.z` in `setCross` collapses to the exact same `+1` symbol-shift class (`5973 B`, `EX=77`, `NS=63`), and replacing any single `a(0)/b(0)` collapses to `EX=86`, `NS=72` (`5977 B`).
+- `00b09ac0`: matched sibling helpers from `00b09360` (`operator()` returning `const hkReal&`), `00b070f0` (`setSub3` + `dot3` edge normal), and `00b0eb80` (`hkSimdReal` returns), plus 1-level inline wrappers and dropping the empty `hkVector4() {}` constructor, do not beat `EX=55`.
+
+## PR 2893: Log hard_2169 (009ab6a0): 96.9% unchanged after 410 cl 13.10 variants
+
+- 009ab6a0 (`cl 13.10 /O2 /Gy`): `direct_pp_ret` (`m_source.PushPair(in_pInfo->m_uFileId, uSourceID)` without a local `uFileId`, `519 B`, `EX=38`) emits `mov eax, edi` before `pop edi` in the shared exit (matching the original's `mov eax, <reg>` before `pop edi` placement).
+- 009ab6a0: `if_eRe_ret` (`eRes = 2;` in the `uType` else, `return 2;` in the `eStreamType` else, with `if (eRes != 1) return eRes;`, `509 B`, `EX=8`) emits the exact first epilogue (`mov eax, ebp; pop edi; pop esi; pop ebp; pop ebx`), while putting `eRes = 2;` in both error arms (`519 B`, `EX=31`) emits the exact second epilogue (`pop edi; pop esi; pop ebp; mov eax, 2; pop ebx`) while relocating the `uType == 1` block to the end.
+- 009ab6a0: `d_ep_1..19` diagnostic shifts and `/arch:SSE`, `/Ob2`, `/Oi`, `/Ot`, `/GF` all leave `early_pp` (`if (eRes != 1) return eRes;`) unchanged at `521 B / 72.9% / EX=7`, confirming the remaining 4-byte/epilogue gap is not a symbol-count or flag difference.
+- 009ab6a0: `ret_err_in_else_ret2` (`505 B`, `EX=40`) emits `pop ebp; pop ebx; inc eax; add esp, 0x14; ret 0x10`, confirming `cl 13.10` folds constant-return adjustments directly into the `pop` epilogue sequence.
+
+## PR 2892: Match 0054d0f0 (Light::ComputeFalloff, hard_2316): 98.4% -> 100.0%
+
+- 0054d0f0 (`cl 14.00 /O2 /Gy /EHsc /arch:SSE2 /MD`): diagnostic `const Vec3&` / `const Sphere&` / `const float&` / `Light* const` chains revealed a strict **32-symbol pack boundary** at `k = 18..20 mod 32` across `(r, cx, cy, cz)`: `k=18,50,82` gives `x4,x5,x7,F,0,x6`; `k=19` gives `x4,x7,x5,F,0,x6`; `k=20` gives `x7,x4,x5,F,0,x6`; `k=21` snaps back to `x4,x5,x6,F,0,x7`. (With `const Vec3& rc = s.c;`, the boundary shifts by `+1` to `19..21 mod 32`.) This proved the original `xmm6,xmm5,xmm4,F,xmm7,0` order was not a pack shift.
+- 0054d0f0: copying `s.c` through a reverse loop (`for (int i = 2; i >= 0; --i) (&c.x)[i] = (&rc.x)[i];`) with `const Vec3& rc = s.c;` flips the post-call reloads to exact `xmm6, xmm5, xmm4, fstp, xmm7, xorps` (`98.6%`), including moving `xorps` after `xmm7`, with only `x`/`z` slots swapped (`0x8=cz, 0x10=cx`).
+- 0054d0f0: assigning `c.x = rc.x;` by name first and copying `y` and `z` with `for (int i = 1; i < 3; ++i) (&c.x)[i] = (&rc.x)[i];` preserves the exact original spill slots (`0x8=cx, 0xc=cy, 0x10=cz, 0x4=r`) **and** produces exact `xmm6, xmm5, xmm4, fstp, xmm7, xorps` (`100.0% MATCH`).
+- 0054d0f0: even on a 100.0% byte-for-byte `MATCH`, always run `constcheck.py`: it caught 4 double literals (`0.0001`, `0.59`, `0.3`, `0.11`) that were actually float literals promoted to double (`0.0001f`, `0.59f`, `0.3f`, `0.11f`), matching sister `0054ceb0`.
+
+## PR 2891: Log hard_2246 (009e99e0): 99.9% unchanged after 295 cl 13.10 variants
+
+- 009e99e0 (`cl 13.10 /O2 /Gy /arch:SSE`): moving `float* pBufR = pBuffer->ppData[1];` above `uValid`/`uFrames` (`exec_pbufr_early`, `EX=6`, `99.8%`, `11585 B`) and several unrelated edits (`lp_proc_f_sum`, `pref_pass_both`, `diff_j_store`, `pref_uwrap_in_sec`, diagnostic `d_u_8`/`d_u_9`/`d_ca_d0`/`d_ref_8`) all flip the two reload tie-breaks together into `(DL=EEBB, CF8=E)` instead of `(EBEB, E)`.
+- 009e99e0: reversing the SSE vector loads/decls or swapping late multiply operands (`mix_vdecls_rev`, `exec_mix_cross_swap`, `exec_mix_vlate_mul_swap`, `re_mix_vlate_swap`) yields exact `DL=EBEB` while keeping `CF8=B` (`EX=61..124`). Combining `exec_pbufr_early` with `mix_vdecls_rev` or `exec_mix_cross_swap` stays `(EEBB, E)`.
+- 009e99e0: `CombAdd(c+8)`'s `[ebx+ecx+0x4]` vs `[ecx+ebx+0x4]` responds to code far *after* `CombAdd`: `lp_idx_loop` (`11617 B, EX=409`) and `proc_allpass_unroll` (`15297 B, EX=1991`) are the only two variants producing exact `IDX=CCBBCCBB`; `exec_filters_loop`/`lr` flip it to the exact complement `BBCCBBCC`; `lp_proc_1line`, `lp_proc_no_fx`, `ap_pc_store_fy`, `ap_urun_if`, `ramp_no_fabs`, `ramp_diff_var`, `cf_param_c_last`, `exec_params_loc`, and diagnostic `d_u_20` push all 8 sites to `CCCCCCCC`.
+- 009e99e0: diagnostic chain scan `d_u_1..24` (not shipped) gives `CF8=B` at `k=0,1,7,16,17` and `CF8=E` at `k=2..6,8..15,18,20,24`, with `d_u_8` dropping to `EX=33` (`11585 B`, `DL=EEBB`, `CF8=E`). Exact `why.py` / `sch.py` output on `CombAdd(c+8)` and the two reload tie-breaks would be useful if this function is revisited.
+
+## PR 2890: Log two unchanged hard batches: 0054d0f0, 009fa290
+
+- **Reloads after a call (0054d0f0, SSE):** the order of the reloads follows the compiler's own numbering of the values, not the register numbers. Three wordings together give z, y, x: a distance helper that takes two points, a second one that takes the center as separate components, and an `operator-` that names its three results before returning them.
+- **Shared constants:** the zero constant was numbered before a value read through a `const float&` in every form tried, so that value was reloaded after it. The original has the opposite order, and this is what remains open.
+- **Run lengths in inlined Wwise helpers (009fa290, VC7.1):** taking the run length from local pointers (`pEnd - pC`) instead of members fixes one swapped reload pair, but swaps two others.
+- **Clamp wording (009fa290):** `uBlock = uRem; if (uRem >= left) uBlock = left;` instead of `?:` puts all three swapped pairs right at once, but changes registers in later loops, so it is not better overall. It had a low score (about 70%) because of shifted stack slots.
+- **Parameter order:** the order of the parameters of an inlined helper changes the numbering too. The matched sister functions each use a different order, so it is worth testing.
+- **Searching:** when one small block is the problem, score "no errors outside the block, plus the order inside it". Counting only wrong rows hides forms that have the right order. Comparing with stack slots masked helps for the same reason.
+
+## PR 2889: Log three unchanged hard batches
+
+- 0070f0c0: tail `g_frameState = 0` or `Set(views, 0)` each creates the ebp zero web, and Present(0) then becomes `xor ebp / push ebp`.
+- 0070f0c0: without those tail zero stores, `--g_check` is `test eax,eax` and Present stays `push 0`.
+- 007b6a20: `Vec3 r; m.Rotate(r, Fwd())` cuts lined-up rows from 366 to 334, but the function grows to 8509 bytes and yaw still stores at `[esp+0x24]`.
+- 007b6a20: computing `rx` first in `Rotated` can raise the byte score to 48.8% while lined-up rows get worse.
+- 00b13700: `s*a+ts*b` versus `ts*b+s*a` in CoM A does not move the first `fmul`. Declaring the com1 ref before com0 flips that `fmul`, but the function grows 11 bytes.
+- 00b13700: assigning the two bools after `convertVertexIdsToVertices` takes the stores out of the entry block, and the score falls to 36.4%.
+
+## PR 2888: Log four unchanged hard batches
+
+- 0096c5f0: first-product `m[1].z` still converts `r[1][1]` before `r[0][2]`. Naming `a.m[1].x` or rewriting that `(double)` term grows the function to 3144.
+- 0096c5f0: named `const float l = b.Get(2, 0)` in product-2 `m[1].z` still drops one xmm row and raises slot rows from 25 to 26.
+- 008f7160: passing `blend` into Lerp still adds 12 bytes even when `f` is kept for Slerp. Last-product `op.y`/`op.z` as named or indexed values still lengthen the function to 8016.
+- 0096ba50: `(double)` on a single factor of product-1 `m[0][2]`/`m[2][2]` is a no-op. The same cast on `m[1][2]` factors drops to 96.5%.
+- 0090f600: `hud->GetColor(selectedColor)` in the selected arm is the 32-byte ecx shape. `hud->GetColor(SelectedColor())` folds to Tint/eax and keeps the hud hoist.
+- 0090f600: moving `pos.y +=` after the marker x stores can raise the byte score to 94.0% while masked rows go from 24 to 116, so that form was not kept.
+
+## PR 2887: Log four unchanged hard batches
+
+- 00bed6f0: `p` as its own `--p` counter with `velocities[p]` gives the original slots `0xa0/0xa4/0xa8`, but the function is 2677 bytes and the step order is wrong. The matching shape still keeps `p = i-1` in the loop.
+- 004c1a00: a scale countdown makes the prefetch `[ecx+edx]` match, and the inner scale SIBs flip with it.
+- 004c1a00: `Quat d0(b0); d0 *= a0` fixes the d0 z-sum and moves those four rows onto d1.
+- 00405aa0: equal `s = screen` stores in both InitGame arms still reach 99.2%, and they were left out as filler because `cmd` homes at 0x24. StateRef still shares `cmd` at 0x28.
+- 008befb0: writing `v[i][j].x` and reading it back puts the middle x in xmm3, but all three x values stay live and the length becomes 1270.
+- 008befb0: a `Vec2` fill with x then y matches fy, 0.5, and `h*2` in xmm5 to xmm7, then hoists the first and last x and adds a 3-byte pad.
+
+## PR 2886: Improve 0095bc00 and log three unchanged hard batches
+
+- 0095bc00: `Min` as `a > b ? b : a` compares `comisd xmm3, xmm4`. `b < a ? b : a` gives the original `comisd xmm4, xmm3`.
+- 0095bc00: writing solver A's goal as `n = -Min(...); g.x += n * u.x` and the other three components also lined up solver B's later `addMul4`.
+- 0095bc00: a B0 `q2minus1` y-first form raised the byte score to 96.1% and added a wrong row, so it was not kept.
+- 00514380: naming `s.m[0][0]` can lift the byte score to 77.8% while aligned rows go from 81 to 100.
+- 00514380: a named source for `s.m[3][1]` puts the `m[0][0]` load first and matches the last inverse `mulsd` roles, but the function becomes 1277 bytes.
+- 007b97d0: the plain Resolve build without the old Tn/volatile form is 4964 bytes because `cfg` stays in edi. Forms that restore length 4968 still do not reload `cfg` from its slot.
+- 00969950: case 8 `d.z = 0` before `SetNorm` matches the original store order, and the length becomes 4416 while the byte score falls.
+
+## PR 2885: Match 0075cf20 and log two unchanged hard batches
+
+- 0075cf20: nested `Award(vf32(), ...)` shares one vtable load. Naming the timeout amount and the loss `0` puts that vtable in ebx. Dropping either named argument returns the 30.1% / 588-byte form.
+- 0075cf20: a pass-through `Id(vf32())` blocks that share, so the finish arm reloads the vtable twice.
+- 0075cf20: `TeamId(previous) == team->id` loads `previous` into eax after the `count` `jle`. A plain compare uses ecx.
+- 00987d80: `goto fail_exit` keeps the loop decrement, and cl still merges the append `xor al,al` into the fail tail. `return false` keeps its own `xor al,al`, then plants the epilogue on the append path.
+- 006ae9b0: a span form reads `ctx->views` twice and hoists `positions`. `ctx->views->Data()` keeps the per-turn reload and reads `views` once. An equal-arm mix can emit both position loads, but cl spills the unused pre-loop load and still reads `views` once.
+
 ## PR 2884: Log four unchanged hard batches
 
 - 0096c5f0: `const float l = b.Get(2, 0)` in product-2 `m[1].z` fixes one xmm register row and raises slot-aware rows from 25 to 26. The same name written as `b.m[2].x` falls back to the old form.
