@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2899: Improve 00514380 and log four unchanged hard batches
+
+- Each float constant takes the lowest free xmm; leftover registers then hold hoisted loop loads.
+- Original `008befb0` fill: xmm5=fy, xmm6=0.5, xmm7=h*2, xmm3=middle x; first x reloads at the loop head from 0x2c.
+- Vec2 x-then-y puts those constants in xmm5-7, but cl then hoists the first and last x and pads the loop to 1277 B.
+- Storing `v[i][j].x` and reading it back keeps middle x in xmm3, but all three x stay in registers and h*2 is converted as double (1270 B).
+- `for (j<3)` is required for the x87 setup of the three x offsets; writing j out changes that setup.
+- `004c1a00`: `Quat d0(b0); d0 *= a0` still fixes the d0 z-sum and moves the same 4 rows onto d1.
+
 ## PR 2897: Match 0075cf20 and improve 0095bc00
 
 - Finish arm Award(vf32(), winAmount, lossAmount, ...) with named amounts shares one vtable read into ebx
