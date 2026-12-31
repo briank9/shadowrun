@@ -86,6 +86,7 @@ _As of 2026-12-31 23:23 UTC (updated with every claim, renew and batch commit; a
 | briank9 | 4: hard_2348, hard_2354, hard_2357, hard_2358 | 10 |
 | burkewm | - | 4 |
 | FiveDollarBagel | 1: hard_2350 | 0 |
+| Bryman360 | 1: hard_2355 | 0 |
 
 ## Latest matches
 
