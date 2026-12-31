@@ -85,6 +85,7 @@ _As of 2026-12-31 05:58 UTC (updated with every claim, renew and batch commit; a
 | jar311 | 7: hard_2206, hard_2212, hard_2215, hard_2253, hard_2258, hard_2292, hard_2321 | 24 |
 | burkewm | - | 10 |
 | briank9 | 1: hard_2246 | 3 |
+| Bryman360 | 4: hard_2247, hard_2268, hard_2294, hard_2316 | 0 |
 | BumJamas2 | 1: hard_2275 | 1 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
 
