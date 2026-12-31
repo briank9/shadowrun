@@ -1,4 +1,4 @@
-// STATUS: 98.4% only the reload order of the spilled center after the SmoothFalloff call differs (cz,cy,cx,r in the original, cx,cy,cz,r here)
+// STATUS: MATCH (cl 14.00 /O2 /Gy /EHsc /arch:SSE2 /MD, no filler; 789/789 bytes; constants OK; refcheck 0 suspects)
 // DOES: [Rendering] Works out how strongly a light affects a sphere: brightness times squared distance falloff (and the smooth falloff for type 3), plus a bonus for spheres close to the given point.
 #include <math.h>
 struct Vec3 {
@@ -53,21 +53,25 @@ float Light::SmoothFalloff(const Vec3& p) {
 float Light::ComputeFalloff(const Vec3& p, const Sphere& s, bool clampAmb) {
     if (disabled)
         return ambient;
-    Vec3 c = s.GetPos();
+    const Vec3& rc = s.c;
+    Vec3 c;
+    c.x = rc.x;
+    for (int i = 1; i < 3; ++i)
+        (&c.x)[i] = (&rc.x)[i];
     const float& r = s.r;
     float len = (pos - c).Length();
     float dist = len - r;
     if (dist < 0.0f)
         dist = 0.0f;
     float range = farR - nearR;
-    if (range <= 0.0001)
+    if (range <= 0.0001f)
         range = 0.0001f;
     float t = (farR - dist) / range;
     if (t < 0.0f)
         t = 0.0f;
     else if (t > 1.0f)
         t = 1.0f;
-    float lum = green * 0.59 + red * 0.3 + blue * 0.11;
+    float lum = green * 0.59f + red * 0.3f + blue * 0.11f;
     float tt = t * t;
     float a = lum * tt;
     if (type == 3) {
