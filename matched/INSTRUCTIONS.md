@@ -283,6 +283,13 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - In a switch, which pointer variable a case reads through decides the operand order: 17/18 and 19 share one pointer declared outside the switch, 20 has its own.
   - A small helper that writes one result is not neutral: right for one row, worse in the others. Try it per place.
   - Structure before search: 161,000 wordings of the old text stopped at 99.5%; with the structure of the Halo 3 reference 32,000 were enough. After the match, take back the changes that are not needed (17 of 54 were).
+- **00be6010 closer although its score fell from 98.0% to 92.3% (PR 2877, checked: 120 instead of 131 rows differ, 178 instead of 191 with stack offsets):**
+  - Big functions: judge a change by lined-up instructions (`check.py` into a file, then `insndiff.py` on it, once more with `-s`), not by the byte score. One place that is 2 bytes longer makes everything after it count as wrong. Do NOT put the old version back because of its score.
+  - Take away named references that the Halo 3 text does not have (`const hkVector4& forceB = dirB;`). When one removal swaps two stack slots somewhere else, look for a second extra name whose removal swaps them back (`motorAxis`).
+  - Still open there: the empty `hkVector4() {}` and `r(0,0)` in `_setMul3` each fix some places and break others.
+- **No gain, findings only (PRs 2875, 2876), do not repeat:**
+  - 006ae9b0: 350 forms and all compiler flags. Reading through `ctx->views->Data()` stops cl from moving `positions` out of the loop, but only while `views` and `count` are both read directly; any local copy brings the move back. No form gives two reads of `ctx->views` and the reload in the loop together.
+  - 0054d0f0: `const Vec3& rc = s.c; Vec3 c = rc;` changes the reload order after the call. 008befb0: `for (j < 3)` fits the x87 setup better than the written-out loop. 00987d80: `goto fail_exit` keeps the loop body, `return false` moves the loop decrement. 0075cf20: `Award(vf32(), ...)` shares the read of the vtable, but in the wrong register.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

@@ -4,6 +4,40 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2877: hard_2291: 00be6010 remove extra forceB/motorAxis refs (83->72 exact, 45->36 slot-masked)
+
+- **Judge edits to large RTM functions by aligned instruction diffs (with and without stack offsets) and per-cluster counts, not raw byte score alone**: in `00be6010` (`16,424 B`), removing `const hkVector4& forceB = dirB;` dropped the byte score from `98.0%` to `92.3%` because of a 2-byte shift across `0x332c..0x37bf` (`mov edi, edi` loop alignment padding), while matching all ~400 instructions in `0x3338..0x378c` and cutting `C10` diffs from `26` to `15`.
+- **Two unused `const hkVector4&` aliases in separate cases cancel a stack-slot quicksort swap**: removing `forceB` alone caused a `[esp+0x28]`/`[esp+0x40]` swap in `buildRagdollMotor` (`C9: 12 -> 19`), and removing `motorAxis` in `buildAngMotor` restored `C9` back to `12` (`exact: 83 -> 72`, `slot-masked: 45 -> 36`).
+- **Diagnostic pad scan (`k = -15..+63`) on `00be6010` (VS2005 RTM)**: `pad_top` `0..63` flips `C2` (`rotatePoints` #2) to `0` at `k=7..19, 35..56`, `C3` (`rotatePoints` #3) to `0` at `k=10..14, 42..46`, `C4` (`rotatePoints` #4) to `4` at `k=9..23, 45..55`, and `C6` (`buildTwistLimit`) to `0` at `k=12, 44, 52, 60`, while `C1`, `C5`, and `C7` never move; the real single-local removal ladder `rem_01..rem_15` shows `rem_02` (`no_forceB` + `no_motorAxis`) is the unique minimum.
+- **No-op `hkVector4() {}` and `r(0,0)` in `_setMul3`**: removing the empty default constructor `hkVector4() {}` together with `no_forceB` + `no_motorAxis` matches all of `buildPulleyRow` (`0x316a..0x378c`, `C10=8`) but regresses `buildRagdollMotor` (`exact=119`, `no_slot=89`); switching `_setMul3` from `r.m_col0(0)` to `r(0,0)` zeroes `C3`/`C4`/`C5`/`C7` at once (and `C6=2`) but adds +16 B (`16,440 B`), breaks `0x2fe2..0x2ff6`, and hits a frame/regalloc cliff at `pad_top_18` (`16,272 B`).
+- **Per-component `operator()(i)` vs `.x/.y/.z` in `hkVector4` helpers acts as a pure symbol/temp shift for non-0 lanes**: in `h2291_s13`, `add4_y`/`add4_z`, `mul4_y`/`mul4_z`, `ssub_x`/`ssub_y`/`ssub_z`, `dot_y`/`dot_z`, `dot_ax`/`dot_az`, `hadd_y`/`hadd_z`, `lsq_y`/`lsq_z`, `sm3_r0`/`sm3_r1`/`sm3_r2`, and `xc_ny`/`xc_nz` produce byte-identical outputs within each group, and all single-component tweaks regress `rem_02`.
+
+## PR 2876: log hard_2267: 006ae9b0 (350 compiled variants, Data() LICM findings)
+
+- **Flags & compiler confirmed:** `/Ob2`, `/Oi /Ot /GF`, `/GR-`, `/Ox`, `/Ob1`, and `vc8rtm` all emit byte-identical code to `/O2 /Gy /EHsc /arch:SSE2 /MD` (25.7%, 1772/1773 B, 21 differ).
+- **Not a symbol-count issue:** dead-ref probes (`diag_base_top_dref_1..16` and `diag_v1_top_dref_1..16`) are 100% inert on both `base` (21 differ) and `v1` `Data()` (36 differ).
+- **Two discrete codegen attractors:**
+  - `base` (`PointSpan(ctx->views->positions, ctx->views->count)`): 1772/1773 B, 21 differ — reads `ctx->views` twice and hoists `positions`, leaving `edi = 0`, `cmp ebp, edi`, no in-loop reload, and extra `xor edi, edi` at loop bottom.
+  - `v1` (`const Vec3* p = ctx->views->Data();` — also triggered by `PointSpan(*ctx->views)`, `ViewList::Span`, `PosPtr::Get`, free/template/baseclass `Data()`, `void*`/`reinterpret_cast`/`Vec3*&`, and `IsInRange`): 1775/1773 B, 36 differ — matches `xor edx, edx`, `test ebp, ebp`, in-loop `positions` reload (`mov ecx, [edi]`), `xor edi, edi` before `ErrorLog`, and no bottom `xor edi, edi`, but reads `ctx->views` only once and swaps `edi`/`ecx` in loop, `edi`/`ebp` at `Create`, and `[esp+0x28]`/`[esp+0x2c]`.
+- **Intermediate 24-differ state (1772/1773 B):** `A6_span_with_data_and_count`, `data_with_span_unused`, `B4/B5/B6`, `C5`, `G4`, `T2`, `mix_p0_data_and_pos_i`, `base_data_via_ptr_cast_int`, `vl_wrap_ptr_struct`, and `v1_vl_get_pos_and_span_count` flip `[edx+eax]` to `[eax+edx]` (matching original base+offset order) and `eax`/`ecx` at `0x1da` while still hoisting `positions`.
+- **When `Data()` suppresses LICM:** caching either `ctx->views` (`v1_mixed_v_and_ctx`, 33 differ) or `ctx->views->count` (`v1_countdown_i`, 34 differ) in a local immediately re-enables hoisting back to 1772 B. The non-hoist only fires when both are read directly through `ctx->views`.
+- **Other axes tested without combining double `ctx->views` read + dead pre-loop `positions` load + in-loop reload:** `__restrict`, bounds-checked/ternary/`__assume` `operator[]`, by-value `Vec3 operator[]` (1802 B), `begin`/`end` iterators (1782 B), `006af7e0` `Vec3` (1787–1790 B), surrounding `ErrorLog`/`ResolveMid`/`ResizeKeep`/`Append`/`Next`/`Matrix`/`Params`/blend/args rewordings, alignment/pack, `const ctx/views/override`, index types (`unsigned`/`long`/`ulong`/`short`/`ushort`/`__int64`), `volatile count/positions/this`, branch-split override, and non-`visible` loop forms.
+
+### Verification
+- `git diff --stat origin/main` touches only `matched/log/hard_2267.tsv`.
+
+- `jumps.py 006ae9b0`: `91% of 465 rows lined up, 42 jumps compared, 0 go elsewhere`.
+
+## PR 2875: hard_2193, 2203, 2210, 2273: logs for four unchanged functions
+
+Observations from this round; none of them is confirmed by a full match.
+
+- 0054d0f0: `const Vec3& rc = s.c; Vec3 c = rc;` (or a pointer to `s.c`) changes the reloads after the call to xmm5, xmm4, xmm6 (y, x, z; 98.1%). Changing the fill order in a copy constructor moves the values to other xmm registers and slots, but the reloads still come back as xmm4, xmm5, xmm6.
+- 008befb0: computing x then y into a `Vec2` before `Set` puts fy, 0.5 and h*2 in xmm5-7 like the original, but keeps the first x in a register. Computing y first keeps the first and middle x in registers.
+- 008befb0: writing out the inner `j` loop with constants changes the x87 setup of the three x offsets; `for (j < 3)` matches that setup.
+- 0075cf20: `Award(vf32(), ...)` shares one vtable read across the nested virtual call, but here it lands in edi while constant 4 takes ebx. The sister 00768cd0 keeps the vtable in edi because ebx holds the amount.
+- 00987d80: `return false` in the append path gives that path its own `xor al,al`, but cl then puts the epilogue right after it and moves the loop decrement. `goto fail_exit` keeps the loop body and merges the `xor`.
+
 ## PR 2874: hard_2309: 00c18080 MATCH (99.4% before, 7,080 bytes)
 
 - **A reload order at the end of a loop can be decided by the start value of a variable at the top of the function.** After the case 26 loop the original reloads B, A, s; ours gave s, B, A. About 60 rewrites of the loop did not move it. `const Body* A = 0; const Body* B = 0;` at the top fixed it at once. `res = 0`, declared after `A` and `B` and before `s`, did the same for two swapped `res`/`temp` reloads. If a reload order does not react to local changes, try start values first.
