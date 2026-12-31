@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 96.2% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the two matrix products.
+// STATUS: PARTIAL 96.9% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the z column of the first matrix product and in the middle of the second.
 // Turns a bone halfway toward an input orientation: finds the rotation that takes the reference bone's bind-pose
 // axis to the input's axis, applies it to the bone, then writes the slerp midpoint, relative to that bone, to dest.
 // The mix of accessors in the two products was found by search (fitted to the bytes, not proven wording).
@@ -46,21 +46,21 @@ struct __declspec(align(16)) Matrix {
         m[0][1] = a.m[0].x * b.Get(0, 1) + a.Get(0, 1) * b.Row(1)[1] + a.m[0].z * b.At(2, 1);
         m[1][1] = a.Get(1, 0) * b.Get(0, 1) + a.At(1, 1) * b.Get(1, 1) + a(1, 2) * b.At(2, 1);
         m[2][1] = a.Row(2).x * b.Get(0, 1) + a.m[2][1] * b.Get(1, 1) + a.m[2].z * b.m[2].Y();
-        const float l02 = a.Get(0, 0); m[0][2] = l02 * b.Get(0, 2) + a.Get(0, 1) * b.Get(1, 2) + a.m[0][2] * b.m[2][2];
-        const float l12 = a.Get(1, 0); m[1][2] = (double)(l12 * b.m[0][2]) + a.At(1, 1) * b.Get(1, 2) + a.m[1].z * b.m[2][2];
-        const float l22 = a.Get(2, 0); m[2][2] = l22 * b[0][2] + a.Get(2, 1) * b.Get(1, 2) + a.m[2].z * b.m[2][2];
+        { const float l = a.Get(0, 0); m[0][2] = l * b.Get(0, 2) + a.Get(0, 1) * b.Get(1, 2) + a.m[0][2] * b.m[2][2]; }
+        { const float l = a.Get(1, 0); m[1][2] = (double)(l * b.m[0][2]) + a.At(1, 1) * b.Get(1, 2) + a.m[1].z * b.m[2][2]; }
+        { const float l = a.Get(2, 0); m[2][2] = l * b[0][2] + a.Get(2, 1) * b.Get(1, 2) + a.m[2].z * b.m[2][2]; }
     }
     // a times the transposed (inverse) 3x3 of b
     __forceinline void SetProductTransposed(const Matrix& a, const Matrix& b) {
         m[0].x = a.Get(0, 0) * b.m[0].x + a(0, 1) * b.m[0].y + a.Get(0, 2) * b.Get(0, 2);
-        { const float r = a.Get(1, 0) * b.m[0].x + a.Get(1, 1) * b.m[0].y + a(1, 2) * b.Get(0, 2); m[1].x = r; }
-        const double f20 = (double)a.Get(2, 0) * b.m[0].x; m[2].x = f20 + a.m[2].y * b.m[0].y + a.m[2].z * b.m[0].z;
+        { const float r = a.Get(1, 0) * b.m[0].x + a[1].y * b.m[0].y + a(1, 2) * b.Get(0, 2); m[1].x = r; }
+        m[2].x = a.Get(2, 0) * b.m[0].x + a[2].y * b.Row(0)[1] + a.m[2].z * b.m[0].z;
         m[0].y = a.Get(0, 2) * b[1].z + (a.Get(0, 0) * b.Get(1, 0) + a.Get(0, 1) * b.Get(1, 1));
         m[1].y = a.At(1, 2) * b.m[1].z + (a.Get(1, 0) * b.Get(1, 0) + a.Get(1, 1) * b.Get(1, 1));
-        m[2].y = a.At(2, 2) * b.m[1].z + (a.Get(2, 0) * b.Get(1, 0) + a.Get(2, 1) * b.Get(1, 1));
-        m[0].z = a.Get(0, 0) * b.m[2].x + a.Get(0, 1) * b.m[2].y + a.Get(0, 2) * b.At(2, 2);
-        { const float r = a.Get(1, 0) * b.m[2].X() + a.Get(1, 1) * b.m[2].Y() + a.Get(1, 2) * b.m[2].Z(); m[1].z = r; }
-        const double f22 = (double)a.Get(2, 0) * b.m[2].x; m[2].z = f22 + a.Get(2, 1) * b.m[2].y + a.m[2].z * b.m[2].z;
+        { const double f = (double)a.Get(2, 0) * b.Get(1, 0); m[2].y = a.m[2].Z() * b.m[1].z + (f + a.Get(2, 1) * b.Get(1, 1)); }
+        m[0].z = a.m[0].X() * b.m[2].x + a.Get(0, 1) * b.m[2].y + a.Get(0, 2) * b.At(2, 2);
+        { const float r = a.Get(1, 0) * b.m[2].X() + a.Get(1, 1) * b.m[2].y + a.Get(1, 2) * b.m[2].Z(); m[1].z = r; }
+        m[2].z = a.Get(2, 0) * b.m[2].x + a.Get(2, 1) * b.m[2].y + a.m[2].z * b.m[2].z;
     }
 };
 __forceinline void Matrix::SetRotation(const Quat& q)
@@ -100,11 +100,11 @@ struct Skeleton {
 // FUNCTION: 0096ba50
 void Orient_ComputeRelativeMatrix(Skeleton* skeleton, int ref, int bone, int dest, const Matrix& input)
 {
-    Quat q;
-    Matrix r;
     Matrix pose;
+    Quat q;
     if (!g_useRelative) return;
     {
+        Matrix r;
         // Rotation from the bind pose's second axis to the input's.
         Vec3 to, from;
         const Vec3& bindAxis = skeleton->bind[ref].m[1];
@@ -119,18 +119,21 @@ void Orient_ComputeRelativeMatrix(Skeleton* skeleton, int ref, int bone, int des
     }
     {
         // Halfway between the reference bone and the moved bone.
-        Quat a, b;
-        const Matrix& reference = skeleton->world[ref];
-        const Matrix& moved = skeleton->world[bone];
-        pose = moved;
-        a.FromMatrix(reference);
-        b.FromMatrix(pose);
-        q.Slerp(a, b, 0.5f);
+        Matrix r;
+        {
+            Quat a, b;
+            const Matrix& reference = skeleton->world[ref];
+            const Matrix& moved = skeleton->world[bone];
+            pose = moved;
+            a.FromMatrix(reference);
+            b.FromMatrix(pose);
+            q.Slerp(a, b, 0.5f);
+        }
+        r.SetRotation(q);
+        Matrix relative;
+        relative.SetProductTransposed(r, pose);
+        const Vec3& oldPos = skeleton->local[dest].pos;
+        relative.pos = oldPos;
+        skeleton->Set(dest, relative);
     }
-    r.SetRotation(q);
-    Matrix relative;
-    relative.SetProductTransposed(r, pose);
-    const Vec3& oldPos = skeleton->local[dest].pos;
-    relative.pos = oldPos;
-    skeleton->Set(dest, relative);
 }
