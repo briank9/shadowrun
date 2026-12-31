@@ -1,0 +1,1 @@
+00671bd0	5.3	113	7	default	unchanged: wait/fnstcw [0x193da38]/or 0x300/fldcw around fild/fmul then fldcw restore; _controlfp/_control87 emit CRT calls; helper stand-ins raise byte score by length only

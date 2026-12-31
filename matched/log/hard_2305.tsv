@@ -1,0 +1,1 @@
+00671c50	16.8	169	40	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: wait/fnstcw [0x193da38]/or 0x300/movzx/fldcw [esp] then fldcw restore; _controlfp/_control87/_controlfp_s emit CRT calls; integer and helper stand-ins raise byte score by length only

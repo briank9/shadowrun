@@ -1,0 +1,1 @@
+00671b90	25.0	226	39	default	unchanged: wait/fnstcw/or 0x300/fldcw around QueryPerformanceCounter then fldcw restore; _control87/_controlfp/_controlfp_s always CRT calls (scratch 27.7-28.6%, 65-70B, more wrong rows); unsigned float/double casts emit 0xc00 rounding not 0x300; left installed 25.0%

@@ -1,0 +1,1 @@
+004b5ca0	43.8	215	36	default	unchanged: original ror dword ptr [esp+0x14],cl; _rotr/_lrotr/shift-or always ror a register then store; 72-byte frame needs memory rotate so score stays 43.8
