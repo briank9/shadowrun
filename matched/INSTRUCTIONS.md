@@ -302,6 +302,15 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - 0090f600: a test of an enum in the exe as `cmp 2; jle` is `state <= 2`, not `state < 3`; the whole test is `state >= 0 && (state <= 2 || state == 4)`, as in the matched sister 00913d60. Wrong jump targets in `jumps.py` point to such tests.
   - 0096ba50: a change that made an older text worse (`Matrix r` in each block) can help after other accessor changes; try rejected forms again after each real step. Old `(double)` casts that no longer help should go.
   - 0096c5f0: the first matrix product decides which factor the second one keeps in a register.
+- **0095bc00 94.6% to 95.9% (258 instead of 290 rows differ), 00514380 closer although its score fell from 80.8 to 76.7% (84 instead of 104 rows; do NOT put the old version back) (PR 2881):**
+  - 0095bc00: write only the last two of the matrix products as `a.row * b.col` instead of `b.col * a.row`; in a 3x4 product only `m[0][0]` reacts to the order. `at()` that returns `float` by value makes the function 18 bytes shorter.
+  - 00514380: uniform `s.m[r][c]` in InvertRigid AND `a[1][1]` in the cell m[1][2] of the product; one of them alone does nothing. Try changes in pairs when both concern the same product.
+- **Findings without a gain, do not repeat (PRs 2881 to 2884):**
+  - 007b97d0: without the old Tn/volatile form it is 4 bytes short, because `cfg` stays in a register; the exe loads it again. 00969950: self-assigns go away before registers are given out. 007b6a20: an empty noinline destructor removes a call that the exe has.
+  - 0070f0c0: a `double` step from a named float product gives the right `addsd`; the 1.0 and the old value still swap. 00b13700: the search loop's `t0`/`rot` share `[esp+0x18]` in the exe, in ours `[esp+0x4c]`.
+  - 00bed6f0: `p = i - 1` stands in the body of the loop, a separate `--p` is wrong. 004c1a00: `Quat d0(b0); d0 *= a0` fixes the four rows of d0 but moves the problem to d1.
+  - 008f7160: `blend` handed to Lerp directly adds 12 bytes, a named reference 8. 008befb0: storing `v[i][j].x` and reading it back puts the middle x into xmm3, but then all three stay in registers.
+  - 0096c5f0, 0096ba50: names for single fields of `pose` or `b` make them worse. 0090f600: `hud->GetColor(selectedColor)` directly in the selected arm adds 32 bytes.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

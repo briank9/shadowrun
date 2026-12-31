@@ -11470,7 +11470,7 @@ matched/00514130_FUN_00514130.cpp	5b034ec4f0a2	00514130	FUN_00514130	100.0	323
 matched/00514280_FUN_00514280.cpp	d85113cfb11c	00514280	FUN_00514280	100.0	7
 matched/00514290_FUN_00514290.cpp	fb57170b8c90	00514290	FUN_00514290	100.0	46
 matched/005142c0_Adept_RootJointElement_vf02.cpp	349a7e1a80ee	005142c0	Adept::RootJointElement::vf02	100.0	188
-matched/00514380_Anim_BlendTransformKey.cpp	cb68951dd339	00514380	Anim_BlendTransformKey	80.8	1281
+matched/00514380_Anim_BlendTransformKey.cpp	78896bce33f6	00514380	Anim_BlendTransformKey	76.7	1281
 matched/00514890_Adept__WeaponElement__vf2A.cpp	f3ba73cf5cab	00514890	Adept::WeaponElement::vf2A	100.0	135
 matched/00514920_Adept_RootJointElement_vf1D.cpp	2b6782fabd77	00514920	Adept::RootJointElement::vf1D	100.0	279
 matched/00514a40_Adept__WeaponElement__vf21.cpp	5786bec6364e	00514a40	Adept::WeaponElement::vf21	100.0	151
@@ -45848,7 +45848,7 @@ matched/0095b0e0_Skeleton_BlendBones.cpp	fc8e5dfdbc24	0095b0e0	Skeleton_BlendBon
 matched/0095b830_FUN_0095b830.cpp	3daec383ac82	0095b830	FUN_0095b830	100.0	13
 matched/0095b840_sr_Biped_FootIkRaycastInterface_vf01.cpp	2796d5b06bf6	0095b840	sr::Biped::FootIkRaycastInterface::vf01	100.0	608
 matched/0095baa0_Obj_ReleaseTableEntries.cpp	596cf8034a40	0095baa0	Obj_ReleaseTableEntries	100.0	343
-matched/0095bc00_FUN_0095bc00.cpp	93709cd7101d	0095bc00	FUN_0095bc00	94.6	18967
+matched/0095bc00_FUN_0095bc00.cpp	8163ba0d5b14	0095bc00	FUN_0095bc00	95.9	18967
 matched/00960620_Wrap_Unk_008C5330.cpp	76af14a53e24	00960620	Wrap_Unk_008C5330	100.0	93
 matched/00960680_Obj_DispatchStateTransitionIfHandle.cpp	002711e78dc5	00960680	Obj_DispatchStateTransitionIfHandle	100.0	93
 matched/009606e0_sr__Biped__vf69.cpp	8df9a307cd9a	009606e0	sr::Biped::vf69	100.0	85

@@ -4,6 +4,41 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2884: Log four unchanged hard batches
+
+- 0096c5f0: `const float l = b.Get(2, 0)` in product-2 `m[1].z` fixes one xmm register row and raises slot-aware rows from 25 to 26. The same name written as `b.m[2].x` falls back to the old form.
+- 008f7160: passing `blend` or `GetBlend()` into Lerp makes `s` the `mulsd` destination of `s * pos.x`, and cl reloads the member with `fld`/`fstp`, growing the function by 12 bytes.
+- 008f7160: `const float& t`, a named ref to `f`, or wrapping `f` in a one-float struct each add 8 bytes of frame. Lerp outputs still need `r[i]` stores for the length.
+- 0096ba50: naming `pose.m[1].x/y` and `pose.m[2].x/y`, or changing one product-2 read from `b.Get(1, 0)` to `b.m[1].x`, drops the score to 94.0% and raises wrong rows from 34 to 38.
+- 0096ba50: `a.m[0].Z()` in product 1 `m[0][2]` now lengthens the function to 2971 bytes.
+- 0090f600: direct `hud->GetColor(selectedColor)` in the selected arm stops the HUD hoist, and the function becomes 5380 bytes. A local index folds back to the hoisted form.
+- 0090f600: moving `pos.y += ...` after the marker x stores can raise the byte score from 93.9% to 94.0% while masked rows go from 24 to 116. The original updates `pos.y` first.
+
+## PR 2883: Log four unchanged hard batches
+
+- 00bed6f0: the original stores `p` after the loop `js`, as `p = i - 1` in the body. A separate `--p` stores `p` before that `js`, drops the length to 2677, and changes the velocities pointer bias.
+- 004c1a00: copying identity immediately after `p`, with `Prefetch(r)` after `s`, puts `identity.x` on the original slot, and both prologue prefetches then sink.
+- 004c1a00: `Quat d0(b0); d0 *= a0` fixes the four d0 z-sum rows and moves that same pattern onto d1.
+- 00405aa0: replacing FloatBox with a `const float&` keeps the late `movss [esp+0x188]`. Adding the documented `if (false) DebugPrint` restores the EH state numbers and the 98.6% score. Without that dead call the same form is 98.1%.
+- 008befb0: storing `v[i][j].x` and reading it back puts the middle x in xmm3, but then all three x values stay in registers, `h*2` is converted from memory as double, and the function is 1270 bytes.
+
+## PR 2882: Log three unchanged hard batches
+
+- 0070f0c0: equal arms `count >= 0` around `scale = next`, with a double `step` from a named float product, make `addsd` use old as the destination. The 1.0 and old registers still swap, and the product stays in xmm0.
+- 0070f0c0: the same equal arms with a float `step` leave `addsd` substituted. The float never becomes its own register variable.
+- 00b13700: moving the `started`/`done1` stores later does not delay `mov byte [esp+0x17/0x6f],0` from 0x74/0x79.
+- 00b13700: search-loop `t0`/`rot` share `[esp+0x18]` in the exe and `[esp+0x4c]` here. Refinement `toi` follows whichever slot `t0` took.
+- 007b6a20: an empty `__declspec(noinline) CdCollector::~CdCollector() {}` drops the `call 0x610040` and lands at 8473 bytes. The original still calls that destructor.
+- 007b6a20: binding `Tol()` and `Zero()` before the first rotation drops the score to 12.2%. The original starts that guard in the middle of the x-row product.
+
+## PR 2881: Improve 0095bc00 and 00514380, log two unchanged hard batches
+
+- 0095bc00: in this 3x4 product only `m[0][0]` is sensitive to operand order. Writing the last two products as `a.row * b.col` instead of the 00624010 `b.col * a.row` cleared the six matrix-product regions.
+- 0095bc00: `at()` returning `float` by value shortens the function by 18 bytes. A pad scan did not restore the length.
+- 00514380: uniform `s.m[r][c]` in InvertRigid, together with `a[1][1]` in product cell m[1][2], cuts aligned rows. Either change alone does not.
+- 007b97d0: dropping the old Tn/volatile form cuts slot-aware rows, but the function is then 4 bytes short: the original reloads cfg from its slot.
+- 00969950: identity helpers and self-assigns are optimized away before registers are assigned. Three extra GetA calls do not flip edi/ebp; four do, and they add calls.
+
 ## PR 2880: Match 00b99f33 and improve three hard functions
 
 - 00b99f33: a visible `__declspec(noinline)` body of the real callee `00b99a64` is what lets the header store order and `ebx=count` hold together. `noalias` on that callee did nothing.
