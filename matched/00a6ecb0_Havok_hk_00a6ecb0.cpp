@@ -1,4 +1,4 @@
-// STATUS: 57.9% all blocks and jumps right, frame size right, 31 of 1,777 rows differ with stack offsets masked, 103 with exact offsets; left: imul operand order in the two clip blocks, the diagonal bit in ebx, three product or difference orders, where two spills are stored
+// STATUS: 61.8% (from 57.9%, 6123/6119 B; EX 91->85, NS 24->18 via difflib.SequenceMatcher on disasm_exe/disasm_obj with relocs masked to A and [esp+S] slot mask; 0 regressions); phase ^= 2 before cell[axis]/tm update fixed H7 (cell+=step reg) and H8 (vertical head/tls); left: H1 0x0060 fld/fmul, H2/H3 clip fld+imul, H4 0x0a4f lea ecx, H5 0x0c39 zb store, H6 0x101b tri xor, H9 0x132f/1344 fisub, and (0x20,0x28,0x2c) 3-slot cycle
 // DOES: [Physics] Casts a ray against a sampled height field: walks the grid cells and diagonals the ray crosses, compares its height with the field at each crossing, and reports every hit triangle with its normal to the collector
 // NOTE: Havok's timer and its float to int rounding are inline asm in the original too; no other asm.
 // FUNCTION: 00a6ecb0
@@ -390,9 +390,9 @@ zDone:
         prevY = p(3);
         prevT = t; }
 next:
+        phase ^= 2;
         cell[axis] += step[axis];
         tm += tDelta(axis);
-        phase ^= 2;
         if (useDiag) {
             if (phase == 0) axis = 1;
             else axis = (tMax[0] < tMax[2]) ? 0 : 2;
