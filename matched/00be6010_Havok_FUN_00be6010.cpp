@@ -1,4 +1,4 @@
-// STATUS: 98.0% hkSolverBuildJacobianFromAtoms: rebuilt on the types of the matched sister 00be3ff0; length and stack frame exact, 115 of 3,995 rows differ (55 without stack offsets); left: operand order of x87 products and sums in cases 15, 18, 19 and 20, cl/dl in case 17, movsx order in case 18
+// STATUS: 92.3% hkSolverBuildJacobianFromAtoms: removed extra forceB (buildPulleyRow) and motorAxis (buildAngMotor) refs absent from Halo 3 / 00be4870 / 00be4f80; length and frame exact (16424/16424 B), jumps 97% (140/140 ok); aligned non-reloc insn diffs before jump table improved 83->72/3996 exact (97.92%->98.20%) and 45->36/3996 without stack offsets (buildPulleyRow 3338..378c now exact; 92.3% byte score is a 2-byte shift inside 0x332c..0x37bf). Left: operand order in cases 2, 4, 6, 15, 16, 18, 19, 20, 23, 26, cl/dl in case 17, movsx order in case 18.
 // NAME: hkSolverBuildJacobianFromAtoms
 // DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
 // NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
@@ -631,8 +631,7 @@ __forceinline void buildAngMotor(ARGS(hkpAngMotorAtom))
         hkpConstraintMotorInput motorIn;
         hkp2AngJacobian* schema = reinterpret_cast<hkp2AngJacobian*>(out.m_jacobianSchemas.val());
         hkp2AngJacobian& jac = *schema;
-        const hkVector4& motorAxis = baseA.getColumn(atom.m_motorAxis);
-        hk1dAngularVelocityMotorBeginJacobian(motorAxis, in, jac, motorIn);
+        hk1dAngularVelocityMotorBeginJacobian(baseA.getColumn(atom.m_motorAxis), in, jac, motorIn);
         motorIn.m_stepInfo = &in;
         motorIn.m_lastResults = *reinterpret_cast<const hkpSolverResults*>(in.m_constraintRuntime.val());
         motorIn.m_deltaTarget = atom.m_targetAngle - *previousTargetAngle;
@@ -716,8 +715,7 @@ __forceinline void buildPulleyRow(const hkpPulleyRow& r, const hkpVelocityAccumu
     hkVector4 relB; relB.setSub4(r.m_pivotB, mB.getCenterOfMassInWorld());
     const hkVector4& dirA = r.m_dirA;
     { hkVector4 c; c.setCross(relA, dirA); setAngular(jac->m_angular[0], mA, c); }
-    const hkVector4& forceB = dirB;
-    { hkVector4 c; c.setCross(forceB, relB); setAngular(jac->m_angular[1], mB, c); }
+    { hkVector4 c; c.setCross(dirB, relB); setAngular(jac->m_angular[1], mB, c); }
     const hkReal leverage2 = r.m_leverageOnBodyB * r.m_leverageOnBodyB;
     const hkReal linDiag = hkReal(leverage2 * mB.m_invMasses.w + mA.m_invMasses.w + HK_REAL_EPSILON);
     const hkReal diag = linDiag + jac->getAngularDiag(mA, mB);
