@@ -1,0 +1,1 @@
+0098a1c0	0.0	18	0	-	skipped: CRT helper Stub_ReturnOne (80 bytes, msvcrt.lib cpu_disp.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; __SEH_prolog4 frame plus junk movapd xmm0,xmm1 SSE2 probe, not game C++; no file written; existing 31.2% reconstruct left unchanged

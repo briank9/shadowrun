@@ -1,0 +1,1 @@
+00989350	0.0	38	0	-	skipped: CRT __alloca_probe (43 bytes, msvcrt.lib chkstk.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; hand-written CRT asm with xchg eax,esp page probe, not game C++; no file written

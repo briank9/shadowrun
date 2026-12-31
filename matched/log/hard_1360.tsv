@@ -1,0 +1,1 @@
+00bd80c0	0.0	20	0	-	skipped: CRT __allmul (52 bytes, msvcrt.lib llmul.obj), listed in docs/NOT_GAME_CODE.md, src/not_game_code.tsv, and INSTRUCTIONS.md; or of hi words, mul ecx, slow path 3 muls with ebx accumulator, ret 0x10 is hand-written CRT, not game C++; no file written; existing 4.2% reconstruct left unchanged
