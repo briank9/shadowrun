@@ -2379,3 +2379,4 @@ hard_2377	004b5ca0	Hash_RotateSumBytes	72	43.8%, 8 tries
 hard_2378	009f07d0	Wwise::Geom_ComputeContactPoints	19419	29.0%, 8 tries; partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 146 wrong rows by lcs.py, before 180; left: ring header at the head, tap loop test `cmp [uDone],n`, tap products of channel 7, operand orders in t
 hard_2379	00671b90	w_QueryPerformanceCounter	56	25.0%, 8 tries; x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
 hard_2380	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 8 tries
+hard_2381	00be6010	Havok::FUN_00be6010	16424	92.5%, 11 tries; hkSolverBuildJacobianFromAtoms: length exact (16424/16424 B). With the stack offsets left out, 29 of 3995 instructions before the jump table differ (44 before). Most of the lost byte score is a 2-byte shift that starts in the pulley case. Left
