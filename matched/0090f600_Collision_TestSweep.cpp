@@ -1,5 +1,5 @@
 // FUNCTION: 0x0090f600
-// STATUS: 93.9% 1303 of 1304 instructions, 6 wrong rows with stack slots left out; left: the hud load of the selected, normal and disabled arms is hoisted above them (the original loads it in each arm, after the color index); `size` lies behind `points` where the original has it at 0x48 in front of them
+// STATUS: 93.9% ability-state test now matches the original jl; jumps.py 0 wrong targets. Left: the hud load of the selected, normal and disabled arms is hoisted above them (the original loads it in each arm, after the color index); `size` lies behind `points` where the original has it at 0x48 in front of them
 // NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
 // DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
 #include <math.h>
@@ -210,7 +210,7 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             WheelAbility* ability = body->GetAbility(binding->ability);
             if (ability) {
                 int available = (int)body->Available();
-                if ((ability->state >= 0 && ability->state <= 2) || ability->state == 4)
+                if (ability->state >= 0 && (ability->state <= 2 || ability->state == 4))
                     active = true;
                 progress = ability->Progress();
                 if (progress < 1)
