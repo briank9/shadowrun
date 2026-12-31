@@ -1,0 +1,1 @@
+00671f90	4.2	480	22	default	improved from 2.6%: LARGE_INTEGER LowPart/HighPart copy after QueryPerformanceCounter; wait/fnstcw [0x193da38]/or 0x300/fldcw guards still need the game FPU macros

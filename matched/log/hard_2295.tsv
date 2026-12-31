@@ -1,0 +1,1 @@
+00671ab0	59.1	123	10	/O2 /Gy	unchanged: wait/fnstcw/or 0x300/movzx/fldcw around QueryPerformanceFrequency then fldcw restore; _control87/_controlfp emit CRT calls (13.6%); body without the control word 5.4%; no C form reached 59.1%
