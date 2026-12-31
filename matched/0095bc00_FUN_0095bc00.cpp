@@ -1,5 +1,5 @@
-// STATUS: 94.6% on top of the 94.5% file (h2238g/best.cpp): hkVector4::addMul4 takes its scalar as const hkReal& (pelvis region 127 -> 109 rows), hkQsTransform::setMul names const hkVector4& as = a.m_scale for the scale product (setMul copy 6 10 -> 6). Earlier: Mat34::setMul in the form of 00624010, caller passes worldFromModel itself, plain-cast pelvis setBoneLocalSpace, named const hkQsTransform& lb per PUT_BONE, named imag in setRotatedDir, named ar in hkQsTransform::setMul, setCross(q0.m_vec, q1.m_vec), Min by const float&. Pelvis call keeps the 0095b0e0 text in namespace B0, all other helpers x,y,z,w; volatile Resolve kept; frame 7D4h, exact length, no filler.
-// Differs: PUT_BONE setMul copy 2 (61 rows: setRotatedDir ret spill/register roles), copy 5 (7 rows: x of the translation add and x of the scale product in the other operand order), copy 6 (6 rows: x of ret = direction * q2minus1 and w of the translation add swapped, one scheduling move); copies 1, 3, 4 exact; calc block x of q2minus1 and [ecx+eax] address order; loop 2 'and [edx+eax]'.
+// STATUS: 95.9% on top of the 94.6% file: Mat34::setMul first element m[0][0] writes the last two products as a.row * b.col (a.at(0,1)*b.at(1,0), a.at(0,2)*b.at(2,0)); the six matrix products then match apart from relocations. Earlier: hkVector4::addMul4 takes its scalar as const hkReal&, hkQsTransform::setMul names const hkVector4& as, Mat34::setMul in the form of 00624010, volatile Resolve kept; frame 7D4h, exact length, no filler.
+// Differs: PUT_BONE setMul copy 2 (83 rows: setRotatedDir ret spill/register roles, orig copy 2 hoists cvtss2sd of q2minus1.z/.x), copy 5 (10 rows: setAdd4 schedule and scale-product registers), copy 6 (9 rows: x of ret product and w of the translation add swapped, one scheduling move); copies 1, 3, 4 exact; calc block 150 rows (q2minus1 x/y order, [ecx+eax]); loop 2 and [edx+eax]; a few spill/register rows in the pelvis Min and the inB flag store.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -23,7 +23,7 @@ struct Mat34 {
     m[3][0] = zero; m[3][1] = zero; m[3][2] = zero;
   }
   __forceinline void setMul(const Mat34& a, const Mat34& b) {
-    m[0][0] = a.at(0, 0) * b.at(0, 0) + b.at(1, 0) * a.at(0, 1) + b.at(2, 0) * a.at(0, 2);
+    m[0][0] = a.at(0, 0) * b.at(0, 0) + a.at(0, 1) * b.at(1, 0) + a.at(0, 2) * b.at(2, 0);
     m[1][0] = a.at(1, 0) * b.at(0, 0) + b.at(1, 0) * a.at(1, 1) + b.at(2, 0) * a.at(1, 2);
     m[2][0] = a.at(2, 0) * b.at(0, 0) + b.at(1, 0) * a.at(2, 1) + b.at(2, 0) * a.at(2, 2);
     m[3][0] = a.at(3, 0) * b.at(0, 0) + b.at(1, 0) * a.at(3, 1) + b.at(2, 0) * a.at(3, 2) + b.m[3][0];
