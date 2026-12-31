@@ -1,4 +1,4 @@
-// STATUS: 80.8% frame, length and calls match; left: SSE2 register roles in the second and third column of the product, epilogue scheduling
+// STATUS: 76.7% frame, length and calls match; left: invert load order of m[0][0] against m[3][1], last inverse mulsd roles, SSE2 roles in product columns 1 and 2, epilogue scheduling
 // DOES: [Animation] Stores a new world transform for one bone and also saves the same transform relative to the bone's parent.
 // NAME: Anim_SetBoneWorldTransform
 // The incoming transform is stored in world space. The second array holds
@@ -33,11 +33,11 @@ __forceinline void InvertRigid(Matrix& d, const Matrix& s, const float* translat
     d.m[1][0] = s.m[0][1];
     d.m[2][0] = s.m[0][2];
     d.m[0][1] = s.m[1][0];
-    d.m[1][1] = s[1][1];
-    d.m[2][1] = s[1][2];
-    d.m[0][2] = s[2][0];
-    d.m[1][2] = s[2][1];
-    d.m[2][2] = s[2][2];
+    d.m[1][1] = s.m[1][1];
+    d.m[2][1] = s.m[1][2];
+    d.m[0][2] = s.m[2][0];
+    d.m[1][2] = s.m[2][1];
+    d.m[2][2] = s.m[2][2];
     d.m[3][0] = -translation[0] * d.m[0][0] - s.m[3][1] * d.m[1][0] - s.m[3][2] * d.m[2][0];
     d.m[3][1] = -translation[0] * d.m[0][1] - s.m[3][1] * d.m[1][1] - s.m[3][2] * d.m[2][1];
     d.m[3][2] = -translation[0] * d.m[0][2] - translation[1] * d.m[1][2] - s.m[3][2] * d.m[2][2];
@@ -57,7 +57,7 @@ __forceinline void ComposeRelative(Matrix& product, const Matrix& a, const Matri
     product.m[3][1] = a[3][0] * b.m[0][1] + a[3][1] * b.m[1][1] + a[3][2] * yz + b.m[3][1];
     product.m[0][2] = a[0][0] * b.m[0][2] + a[0][1] * b.m[1][2] + a[0][2] * b.m[2][2];
     double t120 = a[1][0] * b.m[0][2];
-    double t121 = a.m[1][1] * b.m[1][2];
+    double t121 = a[1][1] * b.m[1][2];
     double t122 = a[1][2] * b.m[2][2];
     product.m[1][2] = t120 + t121 + t122;
     product.m[2][2] = a[2][1] * b.m[1][2] + a[2][2] * b.m[2][2] + a[2][0] * b.m[0][2];
