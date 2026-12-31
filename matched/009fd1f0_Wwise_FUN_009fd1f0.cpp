@@ -1,4 +1,4 @@
-// STATUS: 89.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact; 135 wrong rows with stack slots masked, before 161 by the same count; left: where the block count is subtracted from the rest (first delay block; one jump lands one row off because of it), low-pass operand orders, mix registers)
+// STATUS: 89.9% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact 17112/17112; SequenceMatcher EX=319 NS=113, before EX=320 NS=114; DelayFilter wrap clamp as ternary fixes rows 2590-2591 reload pair; left: uLeft -= n at loop top matches rows 0-1128 and stack slots EX=362 NS=361 but flips uBlock in m_pRing1[2..4] to ebx, +64B; low-pass operand orders and comb index sums)
 // NAME: RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -456,8 +456,7 @@ struct DelayFilter {
                     if (i == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = uFrames - uDone;
-                uRem = m_uRem;
-                if (uRem >= uLeft) uRem = uLeft;
+                uRem = (m_uRem < uLeft ? m_uRem : uLeft);
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
