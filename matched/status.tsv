@@ -13381,7 +13381,7 @@ matched/0054cab0_Obj_ReleaseHandleSetPair.cpp	eb006acb046a	0054cab0	Obj_ReleaseH
 matched/0054cb60_Elemental_LightShaft_Reinit.cpp	83e9090be5eb	0054cb60	Elemental_LightShaft_Reinit	100.0	257
 matched/0054cc70_Vec_DistanceToTarget.cpp	f76701ebb120	0054cc70	Vec_DistanceToTarget	100.0	562
 matched/0054ceb0_Light_ComputeFalloff.cpp	efc2b036e807	0054ceb0	Light_ComputeFalloff	100.0	562
-matched/0054d0f0_Light_ComputeFalloff.cpp	3109ecbc61d4	0054d0f0	Light_ComputeFalloff	98.4	789
+matched/0054d0f0_Light_ComputeFalloff.cpp	a3f9c8adc3e4	0054d0f0	Light_ComputeFalloff	100.0	789
 matched/0054d410_SH_AddDirectionalLight.cpp	1a4ab9afec31	0054d410	SH_AddDirectionalLight	100.0	726
 matched/0054d6f0_Wrap_SH_AddDirectionalLight.cpp	553a78133a7b	0054d6f0	Wrap_SH_AddDirectionalLight	100.0	68
 matched/0054d740_Matrix_ConcatTransform4x4.cpp	21a5820919fe	0054d740	Matrix_ConcatTransform4x4	100.0	1667
@@ -30546,7 +30546,7 @@ matched/0075ca10_FUN_0075ca10.cpp	e88d36024f7b	0075ca10	FUN_0075ca10	100.0	28
 matched/0075ca30_FUN_0075ca30.cpp	3688f4980461	0075ca30	FUN_0075ca30	100.0	28
 matched/0075ca50_sr_srGameType_vf13.cpp	472db094b18e	0075ca50	sr::srGameType::vf13	100.0	925
 matched/0075cdf0_sr_srGameType_vf5A.cpp	dcc58491da08	0075cdf0	sr::srGameType::vf5A	100.0	296
-matched/0075cf20_sr_srGameType_vf6C.cpp	84818b50bab0	0075cf20	sr::srGameType::vf6C	92.2	605
+matched/0075cf20_sr_srGameType_vf6C.cpp	af88d717853d	0075cf20	sr::srGameType::vf6C	100.0	605
 matched/0075d180_Vec_ClearAndFree.cpp	94b7ad8b8516	0075d180	Vec_ClearAndFree	100.0	46
 matched/0075d1b0_Fill_DwordCopyRange.cpp	789e52a5babc	0075d1b0	Fill_DwordCopyRange	100.0	46
 matched/0075d1e0_Mem_FillDwordsReturnEnd.cpp	ee68acf63102	0075d1e0	Mem_FillDwordsReturnEnd	100.0	46
@@ -45848,7 +45848,7 @@ matched/0095b0e0_Skeleton_BlendBones.cpp	fc8e5dfdbc24	0095b0e0	Skeleton_BlendBon
 matched/0095b830_FUN_0095b830.cpp	3daec383ac82	0095b830	FUN_0095b830	100.0	13
 matched/0095b840_sr_Biped_FootIkRaycastInterface_vf01.cpp	2796d5b06bf6	0095b840	sr::Biped::FootIkRaycastInterface::vf01	100.0	608
 matched/0095baa0_Obj_ReleaseTableEntries.cpp	596cf8034a40	0095baa0	Obj_ReleaseTableEntries	100.0	343
-matched/0095bc00_FUN_0095bc00.cpp	8163ba0d5b14	0095bc00	FUN_0095bc00	95.9	18967
+matched/0095bc00_FUN_0095bc00.cpp	f9bcf9b21ce0	0095bc00	FUN_0095bc00	96.1	18967
 matched/00960620_Wrap_Unk_008C5330.cpp	76af14a53e24	00960620	Wrap_Unk_008C5330	100.0	93
 matched/00960680_Obj_DispatchStateTransitionIfHandle.cpp	002711e78dc5	00960680	Obj_DispatchStateTransitionIfHandle	100.0	93
 matched/009606e0_sr__Biped__vf69.cpp	8df9a307cd9a	009606e0	sr::Biped::vf69	100.0	85
@@ -52885,8 +52885,8 @@ matched/00a6e7d0_Havok_FUN_00a6e7d0.cpp	5b5e0eedc4ec	00a6e7d0	Havok_FUN_00a6e7d0
 matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp	56f8e01f9de6	00a6e7e0	Havok_FUN_00a6e7e0	100.0	528
 matched/00a6e9f0_hkSampledHeightFieldShape_ctor.cpp	9c60e8b543cc	00a6e9f0	hkSampledHeightFieldShape::ctor_dtor	100.0	326
 matched/00a6eb40_hkSampledHeightFieldShape_vf06.cpp	8777ae84b7f0	00a6eb40	hkSampledHeightFieldShape::vf06	100.0	367
-matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	2c498317ec2f	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
-matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	2c498317ec2f	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	4ee7d84da76d	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
+matched/00a6ecb0_Havok_hk_00a6ecb0.cpp	4ee7d84da76d	00a6ecb0	Havok::hk_00a6ecb0	0.0	6119
 matched/00a704a0_hkSampledHeightFieldShape_vf07.cpp	4bb18813aabd	00a704a0	hkSampledHeightFieldShape::vf07	100.0	77
 matched/00a704f0_hkSampledHeightFieldShape_vf03.cpp	b5a8c549b073	00a704f0	hkSampledHeightFieldShape::vf03	100.0	65
 matched/00a70540_hkSampledHeightFieldShape_vf09.cpp	2874acc92f62	00a70540	hkSampledHeightFieldShape::vf09	100.0	129

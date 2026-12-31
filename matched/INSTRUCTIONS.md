@@ -311,6 +311,18 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - 00bed6f0: `p = i - 1` stands in the body of the loop, a separate `--p` is wrong. 004c1a00: `Quat d0(b0); d0 *= a0` fixes the four rows of d0 but moves the problem to d1.
   - 008f7160: `blend` handed to Lerp directly adds 12 bytes, a named reference 8. 008befb0: storing `v[i][j].x` and reading it back puts the middle x into xmm3, but then all three stay in registers.
   - 0096c5f0, 0096ba50: names for single fields of `pose` or `b` make them worse. 0090f600: `hud->GetColor(selectedColor)` directly in the selected arm adds 32 bytes.
+- **0054d0f0 98.4% to 100% (PR 2892), 0075cf20 92.2% to 100% (PR 2885), 00a6ecb0 57.9 to 61.8% (PR 2896), 0095bc00 to 96.1% (237 instead of 258 rows, PRs 2886 and 2897):**
+  - Values are loaded back in the wrong order after a call (0054d0f0): copy the vector through a reference, the first field by name and the others in a loop: `const Vec3& rc = s.c; Vec3 c; c.x = rc.x; for (int i = 1; i < 3; ++i) (&c.x)[i] = (&rc.x)[i];`. A loop over all three backwards gives the right order too, but swaps the stack slots of x and z.
+  - Run constcheck.py also at 100%: 0054d0f0 had four constants written as double that are floats in the exe (`0.59` instead of `0.59f`).
+  - One virtual call used twice as an argument (0075cf20): write it directly in the nested call, `Award(vf32(), amount, zero, ...)`, and give the other amounts names; then the table is read once, into ebx. A pass-through helper around the call prevents that. `TeamId(previous) == team->id` loads `previous` into eax after the compare of the count.
+  - End of a loop (00a6ecb0): the place of an independent statement decides registers further on; `phase ^= 2;` before the two sums put two spots right.
+  - 0095bc00: `b < a ? b : a` instead of `a > b ? b : a` turns the operands of `comisd`. `n = -Min(...); g.x += n * u.x` (and the other three) also lined up a later block. The sum of `q2minus1` in the order 0, 3, 1, 2 took away more rows.
+  - Several copies of one inlined helper, only some wrong (009e99e0, 00a014d0, 009fa290): list WHICH copies are wrong for each wording, not only the number of rows. The cause can be far away, even behind the block. Also try another order of the helper's parameters.
+- **Findings without a gain, do not repeat (PRs 2886 to 2897):**
+  - 009e99e0 (295 forms), 009ab6a0 (410), 00b09ac0 (534 more, over 50,000 in all): no single wording or flag helps; wrong spots move together.
+  - 00987d80: `goto` to a common failure exit still merges the two `xor al,al`. 006ae9b0: `ctx->views->Data()` keeps the second load but not the unused first one.
+  - 008befb0, 004c1a00, 00bed6f0, 0096c5f0, 0096ba50, 0090f600, 008f7160: the same forms as in PRs 2883 and 2884 were tried again with the same result.
+  - 007b6a20: `Vec3 r; m.Rotate(r, Fwd())` lowers the rows from 366 to 334, but the function is 8 bytes longer. 00b13700: com1 before com0 turns the first `fmul`, but costs 11 bytes.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

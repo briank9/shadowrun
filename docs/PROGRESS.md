@@ -1,14 +1,14 @@
 # Matching progress
 
-_Updated 2026-12-31 01:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-31 10:30 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 71,282 | 71,431 | `████████████████████` 99.79% |
-| **Code bytes** | 7,889,540 | 8,335,656 | `███████████████████░` 94.65% |
-| Close (90-99.9%) | 19 | | |
+| **Functions** | 71,284 | 71,431 | `████████████████████` 99.79% |
+| **Code bytes** | 7,890,934 | 8,335,656 | `███████████████████░` 94.66% |
+| Close (90-99.9%) | 17 | | |
 | Matched with [approved assembly](INLINE_ASM.md), not counted above | 106 | | |
-| **Still open** | 43 | | |
+| **Still open** | 41 | | |
 
 ## Code base
 
@@ -18,19 +18,19 @@ _Updated 2026-12-31 01:36 by `tools/match/progress.py`. Every number here is re-
 
 | part | functions | |
 |---|---:|---|
-| Game and engine | 29 | `004c1a00` 99.7%, `00405aa0` 98.6%, `0054d0f0` 98.4%, `008befb0` 98.0%, `0096c5f0` 97.9%, `008f7160` 97.7%, `0096ba50` 96.9%, `0095bc00` 95.9%, `0090f600` 93.9%, `0075cf20` 92.2%, `007b97d0` 87.4%, `00987d80` 87.4%, `0070f0c0` 85.3%, `00514380` 76.7%, `00969950` 70.7%, `00671ab0` 59.1%, `007b6a20` 48.7%, `004b5ca0` 43.8%, `006ae9b0` 25.7%, `00671b90` 25.0%, `0098b1b0` 23.7%, `00671c50` 16.8%, `00671dc0` 16.8%, `00671ea0` 11.9%, `00671bd0` 5.3%, `00671f90` 2.6%, `005f006e` 0.0%, `00671a60` 0.0%, `00671a80` 0.0% |
+| Game and engine | 27 | `004c1a00` 99.7%, `00405aa0` 98.6%, `008befb0` 98.0%, `0096c5f0` 97.9%, `008f7160` 97.7%, `0096ba50` 96.9%, `0095bc00` 96.1%, `0090f600` 93.9%, `007b97d0` 87.4%, `00987d80` 87.4%, `0070f0c0` 85.3%, `00514380` 76.7%, `00969950` 70.7%, `00671ab0` 59.1%, `007b6a20` 48.7%, `004b5ca0` 43.8%, `006ae9b0` 25.7%, `00671b90` 25.0%, `0098b1b0` 23.7%, `00671c50` 16.8%, `00671dc0` 16.8%, `00671ea0` 11.9%, `00671bd0` 5.3%, `00671f90` 2.6%, `005f006e` 0.0%, `00671a60` 0.0%, `00671a80` 0.0% |
 | Wwise (sound) | 7 | `009e99e0` 99.9%, `009fa290` 99.9%, `00a014d0` 99.9%, `009ab6a0` 96.9%, `009fd1f0` 89.8%, `009ec730` 78.2%, `009f07d0` 29.0% |
-| Havok (physics, animation) | 7 | `00c1f810` 99.8%, `00bed6f0` 99.7%, `00a9e7f0` 99.3%, `00b09ac0` 99.1%, `00be6010` 92.3%, `00a6ecb0` 57.9%, `00b13700` 41.7% |
+| Havok (physics, animation) | 7 | `00c1f810` 99.8%, `00bed6f0` 99.7%, `00a9e7f0` 99.3%, `00b09ac0` 99.1%, `00be6010` 92.3%, `00a6ecb0` 61.8%, `00b13700` 41.7% |
 
 ## Over time
 
-![history](history.svg?v=71282)
+![history](history.svg?v=71284)
 
-Last 7 days: **1,563 more functions**.
+Last 7 days: **414 more functions**.
 
 ## By function size
 
-![by function size](sizes.svg?v=71282)
+![by function size](sizes.svg?v=71284)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -38,12 +38,12 @@ Last 7 days: **1,563 more functions**.
 | 16-63 | 28,131 | 28,139 | `███████████████` 100.0% |
 | 64-127 | 9,969 | 9,981 | `███████████████` 99.9% |
 | 128-511 | 9,034 | 9,060 | `███████████████` 99.7% |
-| 512-2047 | 2,418 | 2,479 | `███████████████` 97.5% |
+| 512-2047 | 2,420 | 2,479 | `███████████████` 97.6% |
 | 2048+ | 350 | 389 | `█████████████░░` 90.0% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=71282)
+![top contributors](top_contributors.svg?v=71284)
 
 
 ## By game area (largest 25, by name prefix)
@@ -78,12 +78,12 @@ Last 7 days: **1,563 more functions**.
 
 ## Who is working on what
 
-_As of 2026-12-31 15:28 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-31 15:30 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| jar311 | 18: hard_2315, hard_2319, hard_2320, hard_2329, hard_2330, hard_2331, hard_2332, hard_2333, hard_2334, hard_2335, hard_2336, hard_2337 ... | 39 |
-| briank9 | 6: hard_2169, hard_2241, hard_2246, hard_2264, hard_2275, hard_2316 | 3 |
+| jar311 | - | 57 |
+| briank9 | - | 8 |
 | burkewm | - | 7 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
 | Bryman360 | 1: hard_2318 | 0 |
@@ -96,12 +96,12 @@ _As of 2026-12-31 15:28 UTC (updated with every claim, renew and batch commit; a
 | [00c18080](../matched/00c18080_Havok_FUN_00c18080.cpp) | `Havok::FUN_00c18080` | 7080 |
 | [004c4340](../matched/004c4340_Mat4_MultiplyTransforms.cpp) | `Mat4_MultiplyTransforms` | 6271 |
 | [00c11850](../matched/00c11850_Havok_FUN_00c11850.cpp) | `Havok_FUN_00c11850` | 25232 |
-| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00c02460](../matched/00c02460_Havok_Physics_BuildJacobianRow.cpp) | `Havok::Physics_BuildJacobianRow` | 22068 |
 | [00bfc200](../matched/00bfc200_Havok_Img_BlendPixelRows.cpp) | `Havok::Img_BlendPixelRows` | 25180 |
-| [00b0eb80](../matched/00b0eb80_FUN_00b0eb80.cpp) | `Havok::FUN_00b0eb80` | 5854 |
+| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00a3d7a0](../matched/00a3d7a0_Havok_FUN_00a3d7a0.cpp) | `Havok::FUN_00a3d7a0` | 4500 |
 | [00bf5d30](../matched/00bf5d30_Havok_Physics_StepSolverPass.cpp) | `Havok::Physics_StepSolverPass` | 3706 |
+| [00b0eb80](../matched/00b0eb80_FUN_00b0eb80.cpp) | `Havok::FUN_00b0eb80` | 5854 |
 | [00c0c220](../matched/00c0c220_Anim_EvaluateChannelSet.cpp) | `Havok::Anim_EvaluateChannelSet` | 22064 |
 | [00bf3cb0](../matched/00bf3cb0_Solver_SolveBallSocketChain.cpp) | `Havok::Solver_ComputeRowJacobian` | 5482 |
 | [00b26bb0](../matched/00b26bb0_FUN_00b26bb0.cpp) | `Havok::FUN_00b26bb0` | 1823 |
