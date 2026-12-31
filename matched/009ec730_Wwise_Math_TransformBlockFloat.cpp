@@ -1,4 +1,4 @@
-// STATUS: 78.2% partial (cl 13.10 /arch:SSE; no filler; 137 wrong rows with stack slots masked, before 154; left: the first 200 rows, block size n kept in a register instead of the stack in the first delay block, operand orders in the added combs)
+// STATUS: 79.4% partial (from 78.2%, 16546/16544 B, cl 13.10 /O2 /Gy /arch:SSE, no filler; EX 315->126, NS 118->114 via difflib.SequenceMatcher on disasm_exe/disasm_obj with relocs masked to A and [esp+S] slot mask; rows 0..517 100% exact). Fixed PrefetchRing uSize ternary, m_pRing1[0] ProcessP (p first, gives n its [esp+0x14] stack home), and DelayFilter while (uDone < uFrames) (fixes all 5 cmp [esp+0x2c],edi;jb). Left: tap filters 0/3, Ring2[1..4] reload/dec reg order, mono sum ecx/edi, CombAdd operand orders, scalar tail fLevel reg.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -132,8 +132,7 @@ struct DCFilter {
 };
 
 static __forceinline void PrefetchRing(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
-    unsigned long uSize = uBytes;
-    if (uSize >= 0x400) uSize = 0x400;
+    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
     unsigned long uFirst = ((unsigned long)(pEnd - p) < uSize ? (unsigned long)(pEnd - p) : uSize);
     for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
     if (uFirst < uSize) {
@@ -359,6 +358,37 @@ struct RingBuf {
         }
         m_pCur = p;
     }
+    __forceinline void ProcessP(float* pIn, float* pOut, unsigned long uFrames) {
+        float* p = m_pCur;
+        float* pEnd = m_pEnd;
+        unsigned long uRem = (unsigned long)(pEnd - m_pCur);
+        unsigned long uBlock;
+        unsigned long uDone;
+        if (uRem < uFrames) {
+            uBlock = uRem;
+            uDone = 0;
+        } else {
+            unsigned long n = uFrames;
+            do {
+                float f = *p;
+                *p++ = *pIn++;
+                *pOut++ = f;
+            } while (--n);
+            uDone = uFrames;
+        }
+        while (uDone < uFrames) {
+            for (unsigned long i = 0; i < uBlock; i++) {
+                float f = *p;
+                *p++ = *pIn++;
+                *pOut++ = f;
+            }
+            if (p == pEnd) p = m_pStart;
+            uDone += uRem;
+            uRem = (unsigned long)(pEnd - p);
+            uBlock = (uRem < uFrames - uDone ? uRem : uFrames - uDone);
+        }
+        m_pCur = p;
+    }
 };
 
 struct DelayFilter {
@@ -403,7 +433,7 @@ struct DelayFilter {
         } else {
             unsigned long uDone = 0;
             uRem = m_uRem;
-            while (uFrames > uDone) {
+            while (uDone < uFrames) {
                 unsigned long uCount = uRem;
                 do {
                     float t[2];
@@ -517,7 +547,7 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
         do {
             unsigned long n = (uLeft < 32 ? uLeft : 32);
             uLeft -= n;
-            m_pRing1[0].Process(p0, m_pBuf[0], n);
+            m_pRing1[0].ProcessP(p0, m_pBuf[0], n);
             m_pTaps[0].Process(m_pBuf[0], m_pBuf[0], n);
             m_pRing2[0].Process(m_pBuf[0], p0, n);
             m_pRing1[1].Process(p1, m_pBuf[1], n);
