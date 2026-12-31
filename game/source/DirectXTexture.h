@@ -82,4 +82,22 @@ public:
     virtual void SetOwner(void* owner);                                // 0x00bcd1b0
     virtual int Vf08();                                                // 0x00bcd1c0
 };
+
+// With the six sides of a cube.
+class DXCubeTexture : public DXBaseTexture
+{
+public:
+    DXCubeTexture();                                                   // 0x00bcc470
+    virtual ~DXCubeTexture();                                          // 0x00bcc850
+    virtual int GetDepth();                                            // 0x00bcc4b0
+    virtual int GetNumLevels();                                        // 0x00bcc490
+    virtual int GetDescription(unsigned level, SurfaceDescription* description);   // 0x00bcc450
+    virtual int CreateEmpty(unsigned width, unsigned height, unsigned depth, unsigned numLevels, unsigned long usage, int format,
+                            int pool);                                 // 0x00bcc600
+    virtual void Create(IO::Stream* stream, unsigned width, unsigned height, unsigned depth,
+                        unsigned numLevels, unsigned long usage, int format, int pool);   // 0x00bcc640
+    virtual void Write(IO::Stream* stream, int format, bool unknown1, int level, int lastLevel);   // 0x00bcc4f0
+    virtual void SetOwner(void* owner);                                // 0x00bcc4d0
+    virtual int Vf08();                                                // 0x00bcc4e0
+};
 }

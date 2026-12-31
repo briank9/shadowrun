@@ -3,9 +3,10 @@
 // The class Light, at 0x00546a60-0x00550b93 in the exe.
 // Not here:
 //   0x00548c50  UpdatePlaces, 0x00549f80 GetPicturePlace, 0x0054d410 AddTo, 0x0054f0c0 CopyTo: not written yet
-//   0x0054b710  GetColorAt and 0x0054d0f0 GetImportance: registers and the order of a few loads differ
+//   0x0054b710  GetColorAt: registers and the order of a few loads differ
 //   0x0054bab0  Advance: the order of the steps of a matrix product differs
 //   0x0054c310  a second function that writes a LightState, with a value at the end that was never set; nobody calls it
+// CHECKED ELSEWHERE: 00556c60 (here cl jumps to the last function in place of a call; in ElementalSnapshot.cpp it is as in the exe)
 #include "ElementalLight.h"
 #include "ArrayStream.h"
 #include "Cachable.h"
@@ -538,7 +539,7 @@ void Light::SetShaftShape(const ResourceId& id, ErrorList* errors)
         m_shaftShape = shape;
         LightShaftElement* shaft = LightShaftElement::Create((HandlePool)4);
         LightShaftPrimitive* primitive = LightShaftPrimitive::Create((HandlePool)4);
-        primitive->SetShape(shape->m_shape.GetByCall());
+        primitive->SetShaderBall(shape->m_shaderBall.GetByCall());
         m_shaft = shaft;
         shaft->m_light = this;
         shaft->m_primitive = primitive;
@@ -599,6 +600,44 @@ float Light::GetBrightnessAgain(const Element* element, bool isAtLeastOne)
         strength = GetConeStrength(middle) * strength;
     }
     return (isAtLeastOne ? (m_importance > 1.0f ? m_importance : 1.0f) : m_importance) * strength;
+}
+
+// How much a light matters for an object: its brightness there, and more for an object near the eye.
+// FUNCTION: 0054d0f0 ?GetImportance@Light@Elemental@@QAEMABUVec3@@ABVElement@2@_N@Z
+float Light::GetImportance(const Vec3& eye, const Element& element, bool isAtLeastOne)
+{
+    if (m_isEverywhere)
+        return m_importance;
+    const Vec3& place = element.GetMiddle();
+    Vec3 middle;
+    middle.x = place.x;
+    for (int i = 1; i < 3; ++i)
+        (&middle.x)[i] = (&place.x)[i];
+    const float& radius = ((const Vec4&)place).w;
+    float distance = (m_worldPlace.position - middle).Length() - radius;
+    if (distance < 0.0f)
+        distance = 0.0f;
+    float width = m_otherRange.m_outerRadius - m_otherRange.m_innerRadius;
+    if (width <= 0.0001f)
+        width = 0.0001f;
+    float part = (m_otherRange.m_outerRadius - distance) / width;
+    if (part < 0.0f)
+        part = 0.0f;
+    else if (part > 1.0f)
+        part = 1.0f;
+    float brightness = m_usedColor.y * 0.59f + m_usedColor.x * 0.3f + m_usedColor.z * 0.11f;
+    float square = part * part;
+    float strength = brightness * square;
+    if (m_kind == kSpot)
+        strength *= GetConeStrength(Vec3(element.GetMiddle()));
+    float importance = m_importance;
+    if (isAtLeastOne)
+        importance = importance > 1.0f ? importance : 1.0f;
+    float sum = importance * strength;
+    float nearness = 10.0 - (eye - middle).Length() + radius;
+    if (nearness < 0.0f)
+        nearness = 0.0f;
+    return nearness + sum;
 }
 
 // First a, then b.

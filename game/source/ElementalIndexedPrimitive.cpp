@@ -2,9 +2,8 @@
 // ElementalIndexedPrimitive.cpp - the name is ours, the exe does not give the original one away.
 // Shapes made of triangles. The functions are at 0x00576220-0x005777f3 in the exe. Not here:
 //   0x00576710  the constructor: two stores are still in another order
-//   0x00576b20  Draw: matches only when the copy of the handle entry is read once as if it were not volatile
-//   0x00576f10  makes one index buffer from several strips of triangles: not converted yet
 #include "ElementalIndexedPrimitive.h"
+#include "ArrayList.h"
 #include "DirectXBuffers.h"
 #include "ElementalElement.h"
 #include "ElementalRequests.h"
@@ -202,6 +201,33 @@ void IndexedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int bu
     DrawNow(snapshot, command, bucket, m_indexBuffer, m_type, m_firstVertex, m_numVertices, m_firstIndex, m_numIndices);
 }
 
+// Creates the drawing steps for a shape: for its depth, for its shadow and for the picture itself.
+// FUNCTION: 00576b20 ?Draw@IndexedPrimitive@Elemental@@UAEXPAVSnapshot@2@PAVParameterScope@2@@Z
+void IndexedPrimitive::Draw(Snapshot* snapshot, ParameterScope* scope)
+{
+    ShaderBall* shaderBall = m_shaderBall.Get();
+    if (!shaderBall)
+        return;
+    Mode* mode = shaderBall->ChooseMode(snapshot, scope);
+    if (!mode)
+        return;
+    DirectX::StaticIB* indexBuffer = m_indexBuffer;
+    DirectX::StaticVB* vertexBuffer = m_vertexStreams[0].m_buffer;
+    if (!vertexBuffer)
+        return;
+    if (mode->DrawsDepth())
+        snapshot->AddDepthCommand(scope, vertexBuffer->m_buffer, indexBuffer->m_buffer, m_type, m_firstVertex, m_numVertices, m_firstIndex,
+                                  m_numIndices, vertexBuffer->m_vertexSize);
+    if (scope->HasLights() && mode->CastsShadowNow() && scope->IsLit(&m_bounds))
+        snapshot->AddShadowCommand(scope, vertexBuffer->m_buffer, indexBuffer->m_buffer, m_type, m_firstVertex, m_numVertices, m_firstIndex,
+                                   m_numIndices, vertexBuffer->m_vertexSize);
+    if (shaderBall->AddTextures(snapshot, scope))
+    {
+        Shader* shader = mode->ChooseShader(snapshot, scope);
+        AddDrawCommand(snapshot, scope, shaderBall, shader);
+    }
+}
+
 // Adds the corner points and indices of a shape to the statistics and lets the material do the same.
 // FUNCTION: 00576e00 ?AddShapeStatistics@IndexedPrimitive@Elemental@@UAEXPAUShapeStatistics@2@@Z
 void IndexedPrimitive::AddShapeStatistics(ShapeStatistics* statistics)
@@ -235,6 +261,35 @@ bool IndexedPrimitive::AddBoneMatrices(Snapshot* snapshot, DrawCommand* command,
         }
     }
     return false;
+}
+
+// Strips of triangles, each with the numbers of its corner points.
+struct TriangleStrip
+{
+    ArrayList<int> m_vertices;                                         // +0x00
+    int            m_unknown10;                                        // +0x10
+};
+
+// Makes one index buffer from all of them. Nothing in the exe calls it.
+// FUNCTION: 00576f10 ?CreateIndexBuffer@Elemental@@YGPAVStaticIB@DirectX@@HPAG0PAV?$ArrayList@UTriangleStrip@Elemental@@@@@Z
+DirectX::StaticIB* __stdcall CreateIndexBuffer(int unknown, unsigned short* first, unsigned short* count, ArrayList<TriangleStrip>* strips)
+{
+    unsigned short* indices = new unsigned short[*count];
+    int place = 0;
+    for (int i = 0; i < strips->GetCount(); ++i)
+    {
+        for (int j = 0; j < (*strips)[i].m_vertices.GetCount(); ++j)
+        {
+            indices[place] = (unsigned short)(*strips)[i].m_vertices[j];
+            ++place;
+        }
+    }
+    unsigned short* data = 0;
+    DirectX::StaticIB* buffer = DirectX::StaticIB::Create(&data, first, *count, 0, 2);
+    memcpy_s(data, *count * sizeof(unsigned short), indices, *count * sizeof(unsigned short));
+    buffer->Unlock();
+    delete[] indices;
+    return buffer;
 }
 
 // FUNCTION: 00577080 ?RegisterClass@IndexedPrimitive@Elemental@@SAXXZ

@@ -1,10 +1,10 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // ElementalTextPrimitive.cpp - the name is ours, the exe does not give the original one away.
 // Shapes that are texts. The functions are at 0x00566440-0x00568d2e in the exe. Not here:
-//   0x00568af0  DrawNow: matches only when the copy of the handle entry is read once as if it were not volatile
 //   0x00566850, 0x00566dc0, 0x00566df0, 0x005668a0, 0x00566ed0, 0x005668c0, 0x005668f0, 0x00566920  tiny copies whose type cannot be seen
 #include "ElementalTextPrimitive.h"
 #include "DirectXBuffers.h"
+#include "DirectXEffect.h"
 #include "ElementalHeap.h"
 #include "ElementalRequests.h"
 #include "ElementalShader.h"
@@ -12,6 +12,7 @@
 #include "ElementalStyle.h"
 #include "ElementalTextures.h"
 #include "ErrorList.h"
+#include "ShaderBallValues.h"
 #include <wchar.h>
 
 // The sign of the button or the name of the key that is set for an action. Returns the end of the name.
@@ -668,4 +669,48 @@ bool TextPrimitive::AddParameters(Snapshot* snapshot, DrawCommand* command, Para
     return true;
 }
 
+
+// Draws the characters at once, without a place in the draw buckets.
+// FUNCTION: 00568af0 ?DrawNow@TextPrimitive@Elemental@@UAEXXZ
+void TextPrimitive::DrawNow()
+{
+    ShaderBall* shaderBall = m_shaderBall.Get();
+    if (!shaderBall)
+        return;
+    Mode* mode = shaderBall->GetMode(0);
+    if (!mode || !((ShaderBallValues*)shaderBall)->SetTextures(0))
+        return;
+    Shader* shader = mode->GetFirstShader();
+    const wchar_t* text = m_text.GetBuffer();
+    if (!text)
+        return;
+    int count = CountShownCharacters(text);
+    if (count <= 0)
+        return;
+    BaseTexture* texture = g_standardTextures->m_textures[0];
+    BaseTexture* texture2 = g_standardTextures->m_textures[1];
+    shader->m_effect->SetTexture(shader->m_effect->GetParameterByName(0, "ColorTexture"), texture ? texture->GetCurrent()->m_texture : 0);
+    shader->m_effect->SetTexture(shader->m_effect->GetParameterByName(0, "ColorTexture2"), texture2 ? texture2->GetCurrent()->m_texture : 0);
+    unsigned short numVertices = (unsigned short)(count * 6);
+    Style* style = shaderBall->m_style.GetByCall();
+    if (!style->m_vertexDeclaration.GetByCall())
+        return;
+    const ShaderPass* pass = shader->m_shaderPasses[0];
+    bool isSimple = DirectX::StartEffect(shader->m_effect, pass);
+    VertexDeclaration* declaration = style->m_vertexDeclaration.GetByCall();
+    DirectX::g_rasterizer->SetVertexLayout(declaration->m_layout);
+    if (isSimple)
+        DirectX::BeginEffectPass(shader->m_effect, 0);
+    else
+        DirectX::CommitEffectChanges(shader->m_effect);
+    void* vertices;
+    DirectX::g_rasterizer->BeginVertices(m_type, numVertices, m_vertexSize, &vertices);
+    if (vertices)
+    {
+        Vec2 scale(m_width, m_height);
+        WriteVertices((Vertex*)vertices, &m_place.x, &scale.x, &m_color.x, text);
+        DirectX::g_rasterizer->EndVertices();
+    }
+    DirectX::StopEffect();
+}
 }

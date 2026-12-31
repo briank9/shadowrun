@@ -5,6 +5,7 @@
 #include "SrBiped.h"
 #include "AI.h"
 #include "AdeptEntityManager.h"
+#include "AdeptBipedElement.h"
 #include "AdeptJointElement.h"
 #include "AdeptSoundManager.h"
 #include "ClassData.h"
@@ -332,7 +333,7 @@ void Biped::UpdateHardeningPhysics(BipedModel* model)
 {
     if (HasHardening(model))
     {
-        Adept::RootJointElement* element = m_element.Get();
+        Adept::BipedElement* element = (Adept::BipedElement*)m_element.Get();
         if (m_smokeAmount >= 1.0f)
         {
             element->SetUnknown28C(0.0f, 0.0f);

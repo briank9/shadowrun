@@ -7,6 +7,7 @@
 #include "SrObject.h"
 #include "AdeptEntityManager.h"
 #include "AdeptEventSite.h"
+#include "DialogSite.h"
 #include "AdeptGameType.h"
 #include "AdeptJointElement.h"
 #include "AdeptSoundManager.h"
@@ -780,14 +781,14 @@ void Object::HandleAnimationEvent(const FasaAnim::ClipEvent& event)
         int part = event.m_bone - m_joints.GetSize();
         if (part < 0 && part >= m_markers.GetSize())
             return;
-        Adept::EventSite* marker = (Adept::EventSite*)m_markers[part];
+        DialogSite* marker = (DialogSite*)m_markers[part];
         unsigned value = event.m_unknown28;
-        if (!marker->m_hasUnknown50 || value != marker->m_unknown50)
+        if (!marker->m_hasLine || value != marker->m_line)
         {
-            marker->m_unknown50 = value;
+            marker->m_line = value;
             GetAI().Get();
         }
-        marker->m_hasUnknown50 = true;
+        marker->m_hasLine = true;
     }
 }
 

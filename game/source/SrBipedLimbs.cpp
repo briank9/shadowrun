@@ -11,7 +11,7 @@
 #include "SrBipedParts.h"
 #include "SrFootIk.h"
 #include "SrWeapon.h"
-#include "ValueSite.h"
+#include "AdeptScalarSite.h"
 #include "WeaponAnimStateEngine.h"
 
 namespace sr

@@ -460,6 +460,37 @@
 | `source/DirectXVertexBuffer.cpp` | 19 (vertex buffers, fixed and filled anew while drawing) | all match |
 | `source/DirectXShaders.cpp` | 32 (vertex shaders, pixel shaders, vertex formats and effects of the rasterizer) | all match; left out: 0x005378f0 |
 | `source/DirectXEffect.cpp` | 21 (class `DirectX::Effect` and what describes its parts) | all match |
+| `source/AdeptBSPTree.cpp` | 9 (Adept: class `BSPTree`, a tree of planes that divides space) and 11 template copies or inline functions | all match |
+| `source/AdeptBipedElement.cpp` | 19 (Adept: class `BipedElement`, the body of a character with its own textures) and 13 template copies or inline functions | all match |
+| `source/AdeptBoneMath.cpp` | 4 (matrices and rotations of joints, constructor of `ShapeStatistics`) | all match; left out: 0x00513f80, 0x00514130 |
+| `source/AdeptChoppedElement.cpp` | 11 (Adept: class `ChoppedElement`, a mesh cut into pieces) and 5 template copies or inline functions | all match |
+| `source/AdeptDecal.cpp` | 10 (Adept: class `Decal`, the settings of a kind of decal; `Color::Pack`) and 5 template copies or inline functions | all match |
+| `source/AdeptDecalClip.cpp` | 1 (the function that cuts the triangles of a decal) | all match |
+| `source/AdeptDecalManager.cpp` | 15 (Adept: class `DecalManager`) and 4 template copies or inline functions | all match; left out: 0x00507630, 0x00507960, 0x00508340 |
+| `source/AdeptDecalSet.cpp` | 18 (Adept: class `DecalSet`, all decals of one kind as one mesh) and 5 template copies or inline functions | all match |
+| `source/AdeptJointElement.cpp` | 28 (Adept: class `JointElement`, a joint of a skeleton) | all match |
+| `source/AdeptPortal.cpp` | 5 (Adept: class `Portal`, an opening between two sectors) | all match |
+| `source/AdeptRootJointElement.cpp` | 24 (Adept: class `RootJointElement`, a skeleton with its skin) and 20 template copies or inline functions | all match; left out: 0x00514380, 0x00515360, 0x005156a0, 0x00515b20, 0x00516020 |
+| `source/AdeptShape.cpp` | 22 (Adept: class `Shape`, meshes with children) and 2 template copies or inline functions | all match; left out: 0x00519860 |
+| `source/AdeptSourceElement.cpp` | 6 (Adept: class `SourceElement`, an element that is loaded from its own file) | all match |
+| `source/AdeptWeaponElement.cpp` | 16 (Adept: class `WeaponElement`) and 7 template copies or inline functions | all match |
+| `source/DecalListCode.h` | 125 template copies (the functions of `DecalList`; included only by the file that needs them) | all match |
+| `source/DirectXVertexFormat.cpp` | 2 (DirectX: class `VertexFormat`) and 8 template copies or inline functions | all match |
+| `source/ElementalTexture.cpp`, `source/ElementalCubeTexture.cpp` | 11 and 11 (Elemental: the flat texture and the cube of six textures from a file) | all match |
+| `source/ElementalTonemapControl.cpp`, `source/ElementalTonemapEvent.cpp` | 26 + 1 and 9 (Elemental: the settings of brightness, bloom and colours of the picture, the mixer that goes from one to the other, and the event that starts it) | all match; left out: 0x0056ba30, 0x00569740 |
+| `source/ElementalSectorMarkerLight.cpp` | 9 (Elemental: a light that belongs to a sector) | all match |
+| `source/ElementalLightShaft.cpp`, `source/ElementalLightShaftElement.cpp`, `source/ElementalLightShaftPrimitive.cpp` | 9, 12 and 13 (Elemental: the visible shaft of a light: its file, its place in the world and what draws it) | all match; left out: 0x0056e4c0 |
+| `source/Renderer.cpp` | 23 + 23 (PixelStorm: base class of all that draws particles) | all match; left out: 0x006d8bf0, 0x006d8f70 |
+| `source/PointRenderer.cpp`, `ShardRenderer.cpp`, `BillboardRenderer.cpp`, `CardRenderer.cpp`, `ProjectionRenderer.cpp`, `LightRenderer.cpp`, `GlowRenderer.cpp`, `AreaGlowRenderer.cpp` | 6, 9, 10, 9, 9, 10, 8, 8 (PixelStorm: particles as points, triangles, pictures, pictures thrown on the world, lights and glows that fade when something is in the way) | all match |
+| `source/ShapeRenderer.cpp`, `source/ClusterRenderer.cpp` | 14 and 9 (PixelStorm: particles that are shapes from a file, and particles that are effects of their own) | all match; left out: 0x006c9cc0, 0x006caae0 |
+| `source/TubeRenderer.cpp`, `HexTubeRenderer.cpp`, `PentaTubeRenderer.cpp`, `SquareTubeRenderer.cpp`, `TriTubeRenderer.cpp`, `RibbonRenderer.cpp`, `RibbonCrossRenderer.cpp` | 10, 7, 5, 6, 6, 6, 6 (PixelStorm: tubes with 6, 5, 4 and 3 sides and ribbons along the particles of a trail) | all match; left out: 0x006cdf00 |
+| `source/ProjectionComponent.cpp`, `LightComponent.cpp`, `ShapeComponent.cpp`, `ClusterComponent.cpp`, `TubeComponent.cpp` | 6, 8, 6, 8, 5 (PixelStorm: the running particles of these renderers) | all match; left out: their drawing functions and 0x006c4c40 |
+| `source/ParticleRotation.cpp` | 1 (PixelStorm: a frame that looks along a direction, in a file of its own because the exe calls it) | all match; left out: 0x006c9290 (needs filler) |
+| `source/AIMapProperties.cpp`, `AIRoomPop.cpp`, `AIRoomData.cpp` | 38 (settings, contents and rooms of the AI map) | all match; left out: 0x00521270, 0x00524580 |
+| `source/Population.cpp`, `Hell.cpp`, `CellBlock.cpp` | 46 (saved objects of a level, the cell for things outside, a rectangle of cells) | all match; left out: 0x00525b30, 0x005274a0 |
+| `source/AdeptSite.cpp` | 35 (Site, EventSite, ScalarSite, IKSite: places on a model) | all match; left out: 0x00528510 |
+| `source/FData.cpp`, `FDataAggregate.cpp` | 84 (files in several languages, the sound banks; 63 copies of `std::vector`) | all match |
+| `source/DirectXErrors.cpp`, `DirectXVertexLayout.cpp`, `DirectXSoundBuffer.cpp`, `DirectXEar.cpp`, `DirectXSound.cpp`, `DirectXState.cpp` | 182 (error texts, vertex formats, the unused sound classes, start and end; 141 copies of the three maps) | all match; left out: 0x00535130, 0x00534900 |
 | `source/ElementalRasterizer.cpp` | 11 (class `RasterizerElemental`: passes, standard textures) | all match; left out: the empty 0x0057eab0, 0x0057eac0 |
 | `source/RasterizerPC9.cpp` | 23 (class `PC::RasterizerPC9`: the Direct3D 9 device of the game) | all match; left out: 0x00678260, 0x00678280, 0x00678290 (tiny, nobody can place them) |
 | `source/NullRasterizer.cpp` | 3, and 76 empty ones in the header (class `PC::NullRasterizer`: draws nothing) | all match |
@@ -467,7 +498,11 @@
 | `source/ShaderDescription.cpp` | 14 (what a shader needs: parameters, textures, passes) | all match; left out: 0x00580480 |
 | `source/ElementalConstantTable.cpp` | 12 (class `ConstantTable`: names and numbers of shader parameters) | all match; left out: the constructor 0x0057d6a0 (as 0x00534900) |
 | `source/ElementalVolumeTexture.cpp` | 11 (class `VolumeTexture`) | all match |
-| `source/ElementalLight.cpp` | 61 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x00548c50, 0x00549f80, 0x0054d410, 0x0054f0c0 (not written), 0x0054bab0, 0x0054b710, 0x0054d0f0 (do not match), 0x0054c310 |
+| `source/ElementalLight.cpp` | 62 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x00548c50, 0x00549f80, 0x0054d410, 0x0054f0c0 (not written), 0x0054bab0, 0x0054b710 (do not match), 0x0054c310 |
+| `source/ElementalParameterScope.cpp` | 68 (groups of values for the shaders) and 3 template copies or inline functions | all match; left out: 0x005530a0, 0x00554020, 0x00554760 |
+| `source/ElementalSnapshot.cpp` | 36 (class `Snapshot`: the store for one frame) and 61 template copies or inline functions | all match; left out: 0x00558b40, 0x00559e10, 0x0055aef0 |
+| `source/ElementalPointMemory.cpp` | 3 (shared memory for corner points) and 49 template copies or inline functions | all match |
+| `source/ElementalShaderBall.cpp` | 20 (class `ShaderBall`: a material) and 9 template copies or inline functions | all match |
 | `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
 | `source/PartyConnection.cpp` | 42 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
 | `source/GameConnectionChecks.cpp` | 8 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
@@ -609,7 +644,7 @@
 | `source/OrderFormObject.cpp` | 6 | all match; nothing left out any more |
 | `source/HumanPlayer.cpp` | 1853 of 1853 match (`check_hp_clean_v2.txt`, `exit code 0`; `docs`: 0; `names`: no new diffs) | complete (`// Left out:` 007c6250, 007c7630, 007c7830, 007c80c0, 007c8f20; unimplemented: 007c4970, 007c49f0, 007c4b50, 007c57e0, 007c5920, 007c5c70, 007c5cc0, 007c60f0, 007c76b0, 007c7a80, 007c82c0, 007c8610, 007c8b30; 3 `SKIP` checked elsewhere: 0063c2d0, 008c8890, 00570540) |
 | `source/SrBipedAnimation.cpp`, `AngleTools.h`, `NoTurn.h`, `MinusYAxis.h` | 66 (class `sr::Biped`: which animations a character plays), 16 of them inline or container copies, and 1 in `AngleTools.h` | all match; left out: 0x00969100, 0x00969950, 0x009719f0 |
-| `source/SrBipedTurn.cpp`, `BipedAimCode.h`, `ValueSite.h` | 13 (class `sr::Biped`: turning, aiming, speed of the steps) | all match |
+| `source/SrBipedTurn.cpp`, `BipedAimCode.h` | 13 (class `sr::Biped`: turning, aiming, speed of the steps) | all match |
 | `source/SrBipedArms.cpp`, `SrFootIk.h` | 9 (class `sr::Biped`: hands on the weapon, feet on the ground) | all match; left out: 0x0095bc00, 0x009656a0, 0x00968600, 0x0096ba50, 0x0096c5f0, 0x0096d3a0 |
 | `source/SrBipedPose.cpp` | 6 (class `sr::Biped`: the pose from the animations, placing the joints) | all match; left out: 0x0096eca0 |
 | `source/SrBipedCallbacks.cpp` | 5 (what the parts of a character call) | all match |
@@ -1789,3 +1824,50 @@
 - Classes with a common base have an s_class each: a byte check does not see which one is meant, names_vs_addr.py does (AnimBlender and AnimBlender1D in 0x008c6020).
 - A table with values that is not const lies in .data together with __bad_alloc_Message of <new>. In the exe the table comes first; defined behind the headers it leaves a gap that constcheck.py reports as a wrong constant. Before the headers it fits (BipedAnimStateEngine.cpp).
 - WeaponAnimStateEngine.cpp still says that three functions need a volatile trick for the handle; for two like them in BipedAnimStateEngine.cpp assigning LookUp() directly was enough. Worth another try: 0x008c1840, 0x008c3490, 0x008c4b10.
+- The loop of a Resize: `if (size == GetSize())`, `GetSmaller(size, GetSize())` and two references (`from`, then `to`) decide the registers of
+  the whole function; m_size itself gives 66 % where these small functions give 100 % (ShaderBall::Load).
+- `T* to = data; const T* from = m_data; to[place] = from[place];` in the same loop fits more list copies than any form with references.
+- `new (heap) T(i)` with the global operator and no matching delete gives no exception state. A `throw()` on the constructor does the same for
+  the caller, but breaks the constructor itself.
+- Assignments that cl writes itself must not be declared: declared ones are called, and a caller that has them built in no longer fits
+  (MultipassSnapshot::PrepareBuckets).
+- `Result found(map, key)` in place of `map->Find(key)` builds the search in; the assignment of a second result calls it (ReservePoints).
+- A comparison of a ResourceId with 0 is not one with g_noResource: the exe has `or eax, [edi+4]` for the first.
+- A struct of a header whose size is not known there breaks files that do not include it: keep `operator[]` on such pointers in the .cpp.
+- A parameter that is used again as the output (`&count`) saves a place on the stack (ParameterScope::AddValue).
+- A `static` variable of a file stays in a register over a loop, a global one is stored each time (FindNext).
+- `(const float (*)[3])&matrix` for a 4x3 matrix orders the products as in the exe (Snapshot::SetCameraValues).
+- Copies of the list functions: name the whole class in an INSTANTIATE line and compare the inline version with the free functions.
+- A 4x3 matrix product: `m[row][0] * b[0][column] + m[row][1] * b[1][column] + ...` with both as references to the matrices gives
+  ParameterScope::AddProjection without tricks; a pointer to rows gives 99.7 %.
+- An argument of 8 bytes passed as two halves: a ResourceId by value (`Find(ResourceId id)`) loads `[eax + 8*ecx]` twice, by reference it takes the address first.
+- A constructor of a class derived from Node that sets no vtable: `__declspec(novtable)`.
+- `const Entry& e = list[i];` for the first use only, `list[i]` again for the second (FDataAggregate::Save).
+- A test loop in a function that is copied for several lists: writing it out in each function matches, a forced inline helper does not (AIRoom::IsInThirdBoxes).
+- `double y = (double)a * b; out = y + ...` keeps a product as the first operand of a sum.
+- A list that reads the size of its array directly instead of with GetSize() turns the operands of the copy loop (BoxList in AIRoom.h).
+- Empty functions that are called must stand in another file.
+- AssignByCall (0x00438c00) in SharedString.h breaks RayCaster 0x0060ddf0; a derived class in the .cpp does the same without harm (Population.cpp).
+- refs.py shows "MORE THAN ONE" for `__bad_alloc_Message`: each source file of the original has its own copy, so the classes stood in different files (SoundBuffer, Ear, Sound).
+- A function that calls a template of a list but is far too large in ours: cl sees the body. `DecalList::Append` is only declared in the header, the body
+  stands in DecalListCode.h, and the function that must not see it (0x00507d60) has a file of its own.
+- A member that only calls `push_back` becomes a jump. The exe has the whole body of push_back under the name of the derived class: written out
+  (`if (size() < capacity()) _Mylast = _Ufill(..); else insert(end(), value);`) it matches (0x005071e0).
+- `SetSize(n) { resize(n, T()); }`: T needs its own operator=, and its members must have the type whose copy the exe does with plain moves (Vec3
+  copies float by float; a struct of three floats without a copy constructor uses movq).
+- The type of a parameter that is only passed on decides its copy: `int unknown` was wrong, `void* unknown` matched (0x00509930).
+- `unsigned long Pack() const { int value = ..; return value; }` makes cl convert with x87, `int Pack() const` with cvttsd2si (0x0050f7e0).
+- `stream = stream->ReadBytes(..); stream = ReadArray(stream, a); ReadArray(stream, b);` instead of one nested expression: the address of an argument is
+  computed after the call, and one `add esp, 0x10` cleans up both calls (0x0050a980, 0x0050a9e0).
+- "MORE THAN ONE" in refs_<File>.txt found that the corners of a DecalSet come from their own heap: Array -> HeapArray, and one more function matched.
+- A list whose entries are copied with CopyFrom (0x00514b80) in one class and inline in another: a struct derived from Matrix4x3 with that operator=.
+- `Multiply(world, local, parent)` with local references bound in the order world, parent, local (0x00516540).
+- FindObject with the 64-bit HandleEntry solves functions that were once noted as "match only when the copy of the handle entry is read as if not volatile" (0x00576b20, 0x00574800, 0x00568af0, 0x006c4800, 0x006c4960).
+- `s->ReadBytes(..)->ReadBytes(..)` and two statements give different code; try both in Load.
+- Naming an argument in a local before a call swaps the loads of the arguments; a local reference to a member fixes the order of a load.
+- `if/else` with two stores is not `x = c ? a : 0`. A derived class whose destructor does nothing still needs `virtual ~X() {}` for the store of its table.
+- A getter that returns unsigned short, passed on as unsigned, gives one movzx too many: let it return unsigned.
+- Corners of particles: `PlaceCorner(Vec3& out, const Matrix4x3* m, const Vec3& v)` by reference; texture places copied with `Set(other)`, not with `=`.
+- The rings of the tubes: `char** place` is read into a local pointer and moved on at the end through the parameter, WITHOUT a named reference to it; a named reference costs the match of two of five functions.
+- How a point is made from a vector (copy constructor or three numbers) decides the order of the loads in the whole function: see `RingPoint` and `CrossPoint` in TubeMath.h.
+- Two overloads of the same calculation that differ only in `m(0, 0)`, `m[0][0]` and `(&x)[i]` are different functions for cl. TubeMath.h keeps the forms side by side.

@@ -4,6 +4,7 @@
 // exe, between those of SrWeapon.cpp.
 #include "SrWeapon.h"
 #include "AdeptEventSite.h"
+#include "DialogSite.h"
 #include "AdeptJointElement.h"
 #include "AdeptPlayer.h"
 #include "BipedModel.h"
@@ -75,9 +76,9 @@ void Weapon::OnInsideAnimationEvent(const FasaAnim::ClipEvent& event)
         Adept::EventSite* marker = (Adept::EventSite*)m_insideMarkers[part];
         PixelStorm::Event* running = marker->m_effect.Get();
         marker->m_isRefreshed = true;
-        if (!running && *(const ResourceId*)&marker->m_unknown50 != g_noResource)
+        if (!running && marker->m_resource != g_noResource)
         {
-            OrderFormsrEvent* order = new OrderFormsrEvent(*(const ResourceId*)&marker->m_unknown50, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+            OrderFormsrEvent* order = new OrderFormsrEvent(marker->m_resource, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
             order->SetAttachments(0, this, this, 0, 0, marker, 0, true, 0);
             order->m_team = GetTeam();
             order->Submit();
@@ -102,15 +103,15 @@ void Weapon::OnInsideAnimationEvent(const FasaAnim::ClipEvent& event)
         int part = event.m_bone - m_insideJoints.GetSize();
         if (part < 0 && part >= m_insideMarkers.GetSize())
             return;
-        Adept::EventSite* marker = (Adept::EventSite*)m_insideMarkers[part];
+        DialogSite* marker = (DialogSite*)m_insideMarkers[part];
         Biped* holder = m_holder.Get();
         unsigned line = event.m_unknown28;
-        if (holder && (!marker->m_hasUnknown50 || line != marker->m_unknown50))
+        if (holder && (!marker->m_hasLine || line != marker->m_line))
         {
-            marker->m_unknown50 = line;
+            marker->m_line = line;
             GetDialogue()->Say(line, holder, 0, -1, 0, -1, 0, 0, 0, L"", 0);
         }
-        marker->m_hasUnknown50 = true;
+        marker->m_hasLine = true;
     }
 }
 
@@ -157,9 +158,9 @@ void Weapon::OnOutsideAnimationEvent(const FasaAnim::ClipEvent& event)
         Adept::EventSite* marker = (Adept::EventSite*)m_otherMarkers[part];
         PixelStorm::Event* running = marker->m_effect.Get();
         marker->m_isRefreshed = true;
-        if (!running && *(const ResourceId*)&marker->m_unknown50 != g_noResource)
+        if (!running && marker->m_resource != g_noResource)
         {
-            OrderFormsrEvent* order = new OrderFormsrEvent(*(const ResourceId*)&marker->m_unknown50, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+            OrderFormsrEvent* order = new OrderFormsrEvent(marker->m_resource, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
             order->SetAttachments(0, this, this, marker, 0, 0, 0, true, 0);
             order->m_team = GetTeam();
             order->Submit();
@@ -184,15 +185,15 @@ void Weapon::OnOutsideAnimationEvent(const FasaAnim::ClipEvent& event)
         int part = event.m_bone - m_otherJoints.GetSize();
         if (part < 0 && part >= m_otherMarkers.GetSize())
             return;
-        Adept::EventSite* marker = (Adept::EventSite*)m_otherMarkers[part];
+        DialogSite* marker = (DialogSite*)m_otherMarkers[part];
         Biped* holder = m_holder.Get();
         unsigned line = event.m_unknown28;
-        if (holder && (!marker->m_hasUnknown50 || line != marker->m_unknown50))
+        if (holder && (!marker->m_hasLine || line != marker->m_line))
         {
-            marker->m_unknown50 = line;
+            marker->m_line = line;
             GetDialogue()->Say(line, holder, 0, -1, 0, -1, 0, 0, 0, L"", 0);
         }
-        marker->m_hasUnknown50 = true;
+        marker->m_hasLine = true;
     }
 }
 

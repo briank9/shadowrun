@@ -2,11 +2,12 @@
 // of it.
 #pragma once
 
-#include "ElementalPrimitive.h"
+#include "ElementalSortedPrimitive.h"
 #include "HandleTable.h"
 #include "NodeReference.h"
 #include "ObjectHandle.h"
 #include "Particle.h"
+#include "Array.h"
 #include "GameMath.h"
 
 namespace Adept { class Entity; }
@@ -52,7 +53,8 @@ struct ComponentStep
     const Vec3& GetShift() const { return (const Vec3&)m_shift; }
 
     const Matrix4x3* m_place;                                          // +0x00  of the effect
-    int              m_unknown04[2];                                   // +0x04
+    const Matrix4x3* m_localPlace;                                     // +0x04
+    Array<Vec3>*     m_eyes;                                           // +0x08  of all viewers; only the glows use them
     Shift            m_shift;                                          // +0x0c  counts as movement of the effect, too
     const float*     m_values;                                         // +0x18
     float            m_time;                                           // +0x1c  in seconds
@@ -61,24 +63,37 @@ struct ComponentStep
     ObjectHandle<Adept::Entity> m_object;                              // +0x30  that the effect belongs to
 };
 
-class Component : public Elemental::Primitive
+class Component : public Elemental::SortedPrimitive
 {
 public:
-    virtual ~Component();
+    static Component* Create(HandlePool pool);                         // 0x006ae780
+
+    static NodeClassData* s_class;                                     // 0x01941a30
+
+    Component(ClassData* classData);                                   // 0x006ae3f0
+    virtual ~Component();                                              // 0x006adce0
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x006ac280
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x006ac290
+    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);   // 0x006ace80
+    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);   // 0x006ad0f0
     virtual void Start(int unknown);                                   // 0x006af200
     virtual bool Update(int unknown);                                  // 0x006af7e0
     virtual void StopEmitting();                                       // 0x006ae1a0  the particles that are there live on
     virtual void KillAll();                                            // 0x006ad930
-    virtual bool IsFinished();                                               // 0x006adb50
+    virtual bool IsFinished();                                         // 0x006adb50
+    // For the memory of one particle, before its first use and when it is not needed any more.
+    virtual void ClearParticle(Particle* particle);                    // 0x006ac2a0
+    virtual void FinishParticle(Particle* particle);                   // 0x006ac2c0
+    void Init(Renderer* renderer, int unknown);                        // 0x006add80
     bool AlwaysTrue();                                                 // 0x006ac2e0
 
     // INLINE: 006dae40 ?GetParticles@Component@PixelStorm@@QBEPAMXZ
-    float* GetParticles() const { return m_particles; }
-    void SetAmount(float amount) { *m_particles = amount; }
+    float* GetParticles() const { return Particles(); }
+    void SetAmount(float amount) { *Particles() = amount; }
     Elemental::Element* GetEffect() const { return m_effect; }
     __forceinline Renderer* GetRenderer() const { return (Renderer*)FindObject(m_renderer); }
     unsigned short GetNumParticles() const { return m_numParticles; }
-    Particle* GetParticle(unsigned short i) const { return (Particle*)(m_particles + m_particleSize * i + m_firstParticle); }
+    Particle* GetParticle(unsigned short i) const { return (Particle*)(Particles() + m_particleSize * i + m_firstParticle); }
     float GetEmitterAge() const { return m_emitterAge; }
     float GetEmitterPhase() const { return m_emitterPhase; }
     double GetEmitterAgeAfter(float time) const { return m_emitterAgeStep * time + m_emitterAge; }
@@ -100,9 +115,13 @@ public:
             m_last = 0;
         }
         m_numAlive++;
-        return (Particle*)&m_particles[m_particleSize * m_last + m_firstParticle];
+        return (Particle*)&Particles()[m_particleSize * m_last + m_firstParticle];
     }
     float* GetRendererValues(Particle* particle) const { return (float*)particle + m_rendererValues; }
+    // The same number without the particle: WriteParticle has the particle as a list of floats.
+    unsigned short GetRendererValuesPlace() const { return m_rendererValues; }
+    unsigned GetRendererValuesPlaceAsInt() const { return m_rendererValues; }
+    unsigned short GetNumVertices() const { return m_numVertices; }
     void AddToBounds(const Particle* particle)
     {
         ParticleBounds::Ball ball(particle->m_position, particle->m_size);
@@ -128,18 +147,23 @@ public:
     bool IsLooping() const { return (m_flags >> 1) & 1; }
     Matrix4x3& GetLastPlace() { return m_lastPlace; }
 
-private:
-    float*           m_particles;                                      // +0xe0  the first number: how many particles are still to be made
-    char             m_unknown0E4[0x10];                               // +0xe4
+protected:
+    // The memory of the base class. The first number: how many particles are still to be made.
+    __forceinline float* Particles() const { return (float*)&m_vertices[0]; }
+
+    int              m_unknown0F0;                                     // +0xf0
     Elemental::Element* m_effect;                                      // +0xf4
     unsigned         m_renderer;                                       // +0xf8  handle
     unsigned char    m_firstParticle;                                  // +0xfc  in floats
     char             m_unknown0FD[0x43];                               // +0xfd
     unsigned short   m_numParticles;                                   // +0x140  for how many there is room
-    unsigned short   m_unknown142;                                     // +0x142
+    unsigned short   m_numVertices;                                    // +0x142  that the renderer writes for one particle
     unsigned short   m_particleSize;                                   // +0x144  in floats
     unsigned short   m_rendererValues;                                 // +0x146  their place in a particle, in floats
-    char             m_unknown148[0x18];                               // +0x148
+    int              m_numChildren;                                    // +0x148
+    int              m_unknown14C;                                     // +0x14c
+    unsigned*        m_children;                                       // +0x150  handles of components
+    char             m_unknown154[0xc];                                // +0x154
     ParticleBounds   m_bounds;                                         // +0x160
     unsigned         m_flags;                                          // +0x190
     char             m_unknown194[0xc];                                // +0x194

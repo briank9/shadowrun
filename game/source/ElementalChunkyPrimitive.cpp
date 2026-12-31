@@ -1,8 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // ElementalChunkyPrimitive.cpp - the name is ours, the exe does not give the original one away.
 // Shapes made of pieces with recorded commands. The functions are at 0x00573670-0x00574c5c in the exe. Not here:
-//   0x00574800  Load: matches only when the copy of the handle entry is read once as if it were not volatile
-//   0x00573690, 0x005736d0, 0x005736e0, 0x00574070  tiny functions that nobody can place, or that cl writes
+//   0x00573690, 0x005736d0, 0x005736e0  tiny functions that nobody can place, or that cl writes
 #include "ElementalChunkyPrimitive.h"
 #include "ElementalElement.h"
 #include "ElementalStyle.h"
@@ -125,4 +124,35 @@ void ChunkyPrimitive::RegisterClass()
     s_class = new NodeClassData(L"Elemental::ChunkyPrimitive", IndexedPrimitive::s_class, kClassGroupElemental, 23, 16, s_versions, Create);
 }
 
+
+// Loads a shape made of pieces, with the textures of each piece.
+// FUNCTION: 00574800 ?Load@ChunkyPrimitive@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
+void ChunkyPrimitive::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
+{
+    IndexedPrimitive::Load(stream, ClassKey(key, s_class), errors);
+    if (errors->HasErrors())
+        return;
+    int count;
+    stream->ReadBytes(&count, sizeof(count));
+    m_chunks.Resize(count);
+    for (int i = 0; i < count; ++i)
+    {
+        Chunk& chunk = m_chunks[i];
+        stream->ReadBytes(&chunk.m_unknown0A, sizeof(chunk.m_unknown0A))->ReadBytes(&chunk.m_unknown08, sizeof(chunk.m_unknown08));
+        int numTextures;
+        stream->ReadBytes(&numTextures, sizeof(numTextures));
+        chunk.m_textures.Resize(numTextures);
+        for (int j = 0; j < numTextures; ++j)
+        {
+            ResourceId id;
+            id.m_value = 0;
+            ShaderTexture& texture = chunk.m_textures[j];
+            stream->ReadBytes(&id, sizeof(id))->ReadBytes(&texture.m_parameter, sizeof(texture.m_parameter));
+            chunk.m_textures[j].m_texture.Clear();
+        }
+        stream->ReadBytes(&chunk.m_file, sizeof(chunk.m_file));
+        chunk.m_commands = 0;
+    }
 }
+}
+// INLINE: 00574070 ??_EChunk@ChunkyPrimitive@Elemental@@QAEPAXI@Z

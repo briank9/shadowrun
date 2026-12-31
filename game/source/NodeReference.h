@@ -102,6 +102,7 @@ public:
                 object->Node::Release();
         }
     }
+    __forceinline T* Get() const { return (T*)FindObject(m_value); }
     __forceinline void Clear()
     {
         CountedNode* object = (CountedNode*)FindObject(m_value);

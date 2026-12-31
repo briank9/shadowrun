@@ -28,6 +28,29 @@ public:
     // The other parts of the colour are 0.
     Color EvaluateChannel(const float* values, unsigned channel) const;
 
+    // The same, but the colour gets darker. The opacity stays.
+    __forceinline unsigned EvaluatePacked(const float* values, const float& strength) const
+    {
+        return (((unsigned)(m_alpha->Evaluate(values) * 255.0) & 255) << 24) |
+               (((unsigned)(m_red->Evaluate(values) * strength * 255.0) & 255) << 16) |
+               (((unsigned)(m_green->Evaluate(values) * strength * 255.0) & 255) << 8) |
+               ((unsigned)(m_blue->Evaluate(values) * strength * 255.0) & 255);
+    }
+    // The same in the order of steps that AreaGlowRenderer has.
+    __forceinline unsigned EvaluatePackedOnce(const float* values, float strength) const
+    {
+        unsigned packed = (((unsigned)(m_alpha->Evaluate(values) * 255.0f) << 8) | ((unsigned)(m_red->Evaluate(values) * strength * 255.0f) & 0xff)) << 8;
+        packed |= (unsigned)(m_green->Evaluate(values) * strength * 255.0f) & 0xff;
+        packed <<= 8;
+        packed |= (unsigned)(m_blue->Evaluate(values) * strength * 255.0f) & 0xff;
+        return packed;
+    }
+    // The functions themselves.
+    Function* GetRed() const { return m_red; }
+    Function* GetGreen() const { return m_green; }
+    Function* GetBlue() const { return m_blue; }
+    Function* GetAlpha() const { return m_alpha; }
+
     static PixyClassData* s_class;                                     // 0x01942bd0
 
 private:

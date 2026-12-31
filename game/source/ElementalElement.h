@@ -114,6 +114,7 @@ protected:
     // Both work with the light, the bounds and the number of the record of every element.
     friend class sr::srLightManager;
     friend struct sr::LightRecord;
+    friend class Snapshot;                                             // calls the visibility test
 
     // What the visibility tests answer.
     enum { kInside = 0, kPartlyInside = 1, kOutside = 2 };

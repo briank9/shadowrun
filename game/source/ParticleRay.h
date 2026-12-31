@@ -8,8 +8,32 @@ namespace PixelStorm
 inline Vec3 Scaled(const Vec3& v, const float& factor) { return Vec3(v.x * factor, v.y * factor, v.z * factor); }
 inline Vec3 Sum(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 
+// The same as a ray, for the places that make a copy with the alignment.
+struct ParticleRaySegment
+{
+    ParticleRaySegment(const Vec3& start, const Vec3& end)
+    {
+        m_start = start;
+        Vec3 way = end - start;
+        float length = sqrtf(way.LengthSquared());
+        float inverse = g_one / length;
+        m_direction = way * inverse;
+        m_length = length;
+    }
+
+    Vec3  m_direction;                                                 // +0x00
+    float m_length;                                                    // +0x0c
+    Vec3  m_start;                                                     // +0x10
+};
+
 struct __declspec(align(16)) ParticleRay
 {
+    ParticleRay(const ParticleRaySegment& segment)
+    {
+        m_direction = segment.m_direction;
+        m_length = segment.m_length;
+        m_start = segment.m_start;
+    }
     ParticleRay(const Vec3& start, const Vec3& end)
     {
         Vec3 way = end - start;

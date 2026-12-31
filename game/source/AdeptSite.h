@@ -1,4 +1,4 @@
-// A place on a model or in a level that something can be fixed to. Only declarations; the class comes when its file is built.
+// A place on a model or in a level that something can be fixed to.
 #pragma once
 
 #include "ClassData.h"
@@ -10,7 +10,9 @@
 namespace Adept
 {
 class JointElement;
+class RootJointElement;
 
+// Number 10, version 0.
 class __declspec(align(16)) Site : public Node
 {
 public:
@@ -26,14 +28,19 @@ public:
     SharedString GetName() const { return m_name; }
 
     void SetPlace(const Matrix4x3& place);                             // 0x008daeb0
+    void SetJoint(JointElement* joint);                                // 0x005289d0
     JointElement* GetJoint();                                          // 0x00528970
+
+    static void RegisterClass();                                       // 0x00528de0
+    static void UnregisterClass();                                     // 0x00528100
+    static void* Create(HandlePool pool);                              // 0x005284a0
 
     static NodeClassData* s_class;                                     // 0x01279400
 
 private:
     Matrix4x3          m_place;                                        // +0x10  as seen from the joint
-    ObjectHandle<Node> m_unknown40;                                    // +0x40
-    int                m_unknown44;                                    // +0x44
+    ObjectHandle<RootJointElement> m_element;                          // +0x40  0: the joint belongs to none
+    int                m_joint;                                        // +0x44  the number of the joint in it
     SharedString       m_name;                                         // +0x48
 };
 }

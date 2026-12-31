@@ -27,7 +27,7 @@ struct Color
     }
 
     // As the graphics card takes it: opacity, red, green, blue with 8 bits each.
-    unsigned long Pack() const;                                        // 0x0050f7e0
+    int  Pack() const;                                                 // 0x0050f7e0
 
     float x, y, z, w;
 };

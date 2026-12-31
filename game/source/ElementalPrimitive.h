@@ -21,7 +21,7 @@ class Shader;
 // The numbers of one shape.
 struct ShapeStatistics
 {
-    ShapeStatistics();                                                 // 0x00513400  does nothing
+    ShapeStatistics();                                                 // 0x00513400  all zero
 
     int m_numVertices;                                                 // +0x00
     int m_numIndices;                                                  // +0x04
@@ -29,9 +29,21 @@ struct ShapeStatistics
     int m_pixelSteps;                                                  // +0x0c
 };
 
+// The numbers of one mesh of a model.
 struct DrawStatistics
 {
-    int m_unknown00[4];                                                // +0x00
+    // INLINE: 00514290 ??0DrawStatistics@Elemental@@QAE@XZ
+    DrawStatistics()
+    {
+        m_numBones = 0;
+        m_id = g_noResource;
+        m_vertexWork = 0;
+        m_pixelWork = 0;
+        m_allSteps = 0;
+    }
+
+    int m_numBones;                                                    // +0x00
+    ResourceId m_id;                                                   // +0x08  the file of the mesh
     int m_allSteps;                                                    // +0x10
     int m_vertexWork;                                                  // +0x14
     int m_pixelWork;                                                   // +0x18

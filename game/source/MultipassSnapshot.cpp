@@ -550,7 +550,7 @@ void MultipassSnapshot::BeginDraw()
     if (HasLightDisplay() && m_unknown2AC > 0)
         DrawFourTapBlur();
     m_unknown398 = false;
-    const Array<Elemental::DrawBucket*>& buckets = m_buckets;
+    const HeapArray<Elemental::DrawBucket*, g_elementalArrayHeapReference>& buckets = m_buckets;
     Elemental::DrawBucket* bucket = buckets[19];
     if (!bucket)
         return;

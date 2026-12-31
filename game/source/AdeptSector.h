@@ -69,9 +69,13 @@ protected:
 class __declspec(novtable) Portal : public Cell
 {
 public:
+    static void RegisterClass();                                       // 0x00509e30
+    static void UnregisterClass();                                     // 0x00509db0
+
     Portal(ClassData* classData);                                      // 0x00509de0
     virtual ~Portal() {}
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00509f30
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00509fa0
     virtual void MergeMeshes(void* unknown) = 0;
 
     // The number of the sector on one side.

@@ -81,6 +81,13 @@ struct Vec3
         static const Vec3 zero(g_zero, g_zero, g_zero);                // 0x012779f8
         return zero;
     }
+    // The vector (1, 1, 1).
+    // INLINE: 005696a0 ?One@Vec3@@SAABU1@XZ
+    static const Vec3& One()
+    {
+        static const Vec3 one(g_one, g_one, g_one);                    // 0x01279b54
+        return one;
+    }
     static const Vec3& Epsilon()
     {
         static const Vec3 epsilon(g_epsilon, g_epsilon, g_epsilon);    // 0x01277a08

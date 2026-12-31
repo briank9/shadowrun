@@ -449,7 +449,7 @@ unsigned srLightManager::AddRecord(Elemental::Element* element, bool isMapPart, 
     }
     else if (element->IsA<Adept::Shape>())
     {
-        isLeftOut = ((Adept::Shape*)element)->GetNumElements() == 0;
+        isLeftOut = ((Adept::Shape*)element)->GetNumMeshes() == 0;
     }
     else if (element->IsA(Elemental::Light::s_class))
     {

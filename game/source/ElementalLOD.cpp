@@ -129,3 +129,4 @@ void LOD::RegisterClass()
     s_class = new NodeClassData(L"Elemental::LOD", Atom::s_class, kClassGroupElemental, 13, 1, s_versions, Create);
 }
 }
+// INLINE: 005719f0 ??_ELevel@LOD@Elemental@@QAEPAXI@Z

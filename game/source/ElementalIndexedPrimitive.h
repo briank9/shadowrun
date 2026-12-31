@@ -49,6 +49,7 @@ protected:
     friend class sr::srAggregateDebrisPrimitive;                       // these two draw many shapes at once
     friend class sr::srAggregateStaticPrimitive;
     friend class sr::srLightManager;
+    friend class LightShaftPrimitive;
 
     // The corner points are split up into several buffers with different values.
     struct VertexStream

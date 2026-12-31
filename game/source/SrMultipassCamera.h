@@ -69,33 +69,25 @@ struct TonemapSwitches
     bool m_isGray;                                                     // +0x07  the picture has no colors
 };
 
-// All weights 1.
-// INLINE: 005696a0 ?GetOnes@sr@@YAABUVec3@@XZ
-inline const Vec3& GetOnes()
-{
-    static const Vec3 one(g_one, g_one, g_one);                        // 0x01279b54
-    return one;
-}
-
 __forceinline void TonemapSwitches::Apply(Elemental::TonemapSettings* settings) const
 {
     bool isOn = m_isOn;
     if (!isOn || !m_hasColors)
     {
-        settings->m_scale = GetOnes();
+        settings->m_scale = Vec3::One();
         for (int i = 0; i < 3; ++i)
         {
             settings->m_offsets[i] = Vec3::Zero();
-            settings->m_weights[i] = GetOnes();
+            settings->m_weights[i] = Vec3::One();
             settings->m_bias[i] = Vec3::Zero();
         }
     }
     if (!isOn || !m_hasUnknownA8)
     {
-        settings->m_unknownA8 = GetOnes();
+        settings->m_unknownA8 = Vec3::One();
         settings->m_unknownB4 = Vec3::Zero();
         settings->m_unknownC0 = Vec3::Zero();
-        settings->m_unknownCC = GetOnes();
+        settings->m_unknownCC = Vec3::One();
     }
     if (!isOn || !m_hasUnknownD8)
     {

@@ -18,7 +18,7 @@
 #include "SrBipedModel.h"
 #include "SrBipedParts.h"
 #include "SrPlayer.h"
-#include "ValueSite.h"
+#include "AdeptScalarSite.h"
 #include <float.h>
 
 extern const float g_smallestAngle;                                    // 0x00f1e408  0.0001
@@ -246,7 +246,7 @@ void Biped::TurnLookTowardGoal(BipedModel* model, float deltaTime)
 }
 
 // FindObject of HandleTable.h reads the handle before the copy of the entry is complete. TurnFeet only fits when it is read after that.
-__forceinline ValueSite* LookUpFoot(const ObjectHandle<Adept::Site>& foot)
+__forceinline Adept::IKSite* LookUpFoot(const ObjectHandle<Adept::Site>& foot)
 {
     const unsigned& handle = (const unsigned&)foot;
     HandleEntry* place = &g_handleTable[handle & 0xffff];
@@ -258,7 +258,7 @@ __forceinline ValueSite* LookUpFoot(const ObjectHandle<Adept::Site>& foot)
     unsigned __int64 both = entry.m_both;
     unsigned __int64 a = both >> 32;
     unsigned __int64 b = handle;
-    return a == b ? (ValueSite*)(unsigned)both : 0;
+    return a == b ? (Adept::IKSite*)(unsigned)both : 0;
 }
 
 // The number of a foot is 1 while it stands. The body has turned while the feet stand: a foot on the ground stays behind and follows with this speed.
@@ -272,8 +272,8 @@ void Biped::TurnFeet(float speed, float deltaTime)
         yaw -= 6.2831855f;
     float turn = m_unknown3D0.yaw - yaw;
     float step = speed * deltaTime;
-    ValueSite* first = LookUpFoot(m_unknown620[0]);
-    ValueSite* second = LookUpFoot(m_unknown620[1]);
+    Adept::IKSite* first = LookUpFoot(m_unknown620[0]);
+    Adept::IKSite* second = LookUpFoot(m_unknown620[1]);
     if (first->m_value == 1.0f)
     {
         m_unknown700[0] += turn;

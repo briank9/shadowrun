@@ -19,8 +19,7 @@ public:
 
     static NodeClassData* s_class;                                     // 0x0195955c
 
-private:
-    int  m_unknown50;                                                  // +0x50
-    bool m_unknown54;                                                  // +0x54
+    unsigned m_line;                                                   // +0x50  what was said here last. The name is a guess
+    bool     m_hasLine;                                                // +0x54
 };
 }

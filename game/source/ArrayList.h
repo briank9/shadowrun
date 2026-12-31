@@ -12,6 +12,7 @@ public:
     T& operator[](int i) { return m_entries[i]; }
     const T& operator[](int i) const { return m_entries[i]; }
     int GetCount() const { return m_count; }
+    __forceinline int GetMinCapacity() const { return m_minCapacity; }
     __forceinline void Reserve(int capacity, const int& numToKeep)
     {
         if (capacity > m_minCapacity)

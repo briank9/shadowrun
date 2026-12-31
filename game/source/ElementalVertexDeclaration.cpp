@@ -62,6 +62,10 @@ void VertexDeclaration::RegisterClass()
                                 Create);
 }
 
+// Loads the file with this number when it is not there yet. Nothing in the exe calls it.
+// FUNCTION: 00578020 ?LoadCachable@Elemental@@YAXABUResourceId@@PAVErrorList@@@Z
+void LoadCachable(const ResourceId& id, ErrorList* errors) { NodeReference<IO::Cachable> reference(IO::GetCachable(id, errors)); }
+
 // Direct3D makes the layout from the values in the file. With no values there is none.
 // FUNCTION: 00578090 ?Load@VertexDeclaration@Elemental@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void VertexDeclaration::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)

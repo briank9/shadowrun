@@ -2,6 +2,7 @@
 // SrSimpleMesh.cpp - the name is ours, the exe does not give the original one away.
 // A mesh of the map that only stands there. The functions are at 0x008ea0d0-0x008eac50 in the exe.
 #include "SrSimpleMesh.h"
+#include "AdeptChoppedElement.h"
 #include "AdeptEntityManager.h"
 #include "AdeptWorld.h"
 #include "DynamicStream.h"
@@ -15,22 +16,6 @@
 
 namespace sr
 {
-extern ClassData* g_choppedElementClass;                               // 0x01279338  Adept::ChoppedElement
-
-// A mesh that was cut along the borders of the sectors.
-class ChoppedElement : public Elemental::Child
-{
-public:
-    int GetNumParts() const { return m_sectors.GetSize(); }
-    int GetSector(int part) { return m_sectors[part]; }
-    ObjectHandle<Elemental::Element>& GetPart(int part) { return m_parts[part]; }
-    void HideWhole() { m_flags |= kVisibility; }
-
-private:
-    Array<int>                              m_sectors;                 // +0x150  the sector of each part
-    ObjectHandle<Elemental::Element>*       m_parts;                   // +0x158
-};
-
 Adept::ComponentClassData* SimpleMesh::s_class;
 static const unsigned short s_versions[] = { 0 };                      // 0x00f5dc78
 
@@ -181,9 +166,9 @@ void SimpleMesh::AddToMap(int kind)
     Elemental::Element* element = m_element.LookUp();
     srSectorMap* map = (srSectorMap*)g_physicsWorld->GetMainCell().LookUp();
     srSector* sector;
-    if (element->IsA(g_choppedElementClass) && map->IsA(Adept::SectorMap::s_class))
+    if (element->IsA(Adept::ChoppedElement::s_class) && map->IsA(Adept::SectorMap::s_class))
     {
-        ChoppedElement* chopped = (ChoppedElement*)element;
+        Adept::ChoppedElement* chopped = (Adept::ChoppedElement*)element;
         for (int i = 0; i < chopped->GetNumParts(); ++i)
         {
             SimpleMesh* mesh = new ((HandlePool)4) SimpleMesh(s_class);

@@ -3,37 +3,12 @@
 
 #include "Array.h"
 #include "ElementalBaseTexture.h"
+#include "ElementalStandardTextures.h"
 #include "NodeReference.h"
 #include "ResourceId.h"
 
 namespace Elemental
 {
-// The textures that every shader can use. The class is not understood.
-struct StandardTextures
-{
-    enum { kNumTextures = 91 };
-
-    // A locked place keeps its texture.
-    // INLINE: 00546240 ?Set@StandardTextures@Elemental@@QAEXHPAVBaseTexture@2@@Z
-    void Set(int number, BaseTexture* texture)
-    {
-        if (!IsLocked(number))
-            m_textures[number] = texture;
-    }
-    // INLINE: 00546150 ?SetRange@StandardTextures@Elemental@@QAEXHPAPAVBaseTexture@2@H@Z
-    void SetRange(int first, BaseTexture** textures, int count)
-    {
-        for (int i = 0; i < count; ++i)
-            Set(first + i, textures[i]);
-    }
-    // INLINE: 00545b50 ?IsLocked@StandardTextures@Elemental@@QBE_NH@Z
-    bool IsLocked(int number) const { return m_locks[number] > 0; }
-
-    Array<BaseTexture*> m_textures;                                    // +0x00
-    Array<int>          m_locks;                                       // +0x08  the name is a guess; above 0 the texture stays
-};
-extern StandardTextures* g_standardTextures;                           // 0x01279a68
-
 // One texture and the value of the shader that it is for.
 struct ShaderTexture
 {
@@ -56,13 +31,42 @@ struct ShaderTexture
 
 struct TextureList : public Array<NodeReference<BaseTexture> > {};
 
-// A flat texture from a file. Only what the files here use.
+// A flat texture from a file.
 class Texture : public BaseTexture
 {
 public:
+    static void RegisterClass();                                       // 0x00568fa0
+    static void UnregisterClass();                                     // 0x00568d30
     static Texture* Create(HandlePool pool);                           // 0x00568e60
-    virtual Version* CreateVersion();
-    virtual int GetMemory();
+
+    explicit Texture(ClassData* classData);                            // 0x00568d70
+    virtual ~Texture();                                                // 0x00568d90
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x005690a0
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00568d60
+    virtual Version* CreateVersion();                                  // 0x00568ea0
+    virtual int GetMemory();                                           // 0x00568f20
+    virtual void Vf14(int unknown);                                    // 0x00568e50
+
+    static NodeClassData* s_class;                                     // 0x01279b48
+};
+
+// A texture with the six sides of a cube, for the surroundings.
+class CubeTexture : public BaseTexture
+{
+public:
+    static void RegisterClass();                                       // 0x00569300
+    static void UnregisterClass();                                     // 0x00569140
+    static CubeTexture* Create(HandlePool pool);                       // 0x00569210
+
+    explicit CubeTexture(ClassData* classData);                        // 0x00569180
+    virtual ~CubeTexture();                                            // 0x005691f0
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00569400
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00569170
+    virtual Version* CreateVersion();                                  // 0x00569250
+    virtual int GetMemory();                                           // 0x005691a0
+    virtual void Vf14(int unknown);                                    // 0x00569200
+
+    static NodeClassData* s_class;                                     // 0x01279b4c
 };
 
 // A texture with a depth.

@@ -26,7 +26,7 @@ void Physics::UnregisterClass()
 // Creates the settings of the way particles move.
 // FUNCTION: 006eaf90 ??0Physics@PixelStorm@@QAE@PAVClassData@@@Z
 Physics::Physics(ClassData* classData)
-    : Module(classData), m_function40(0), m_function44(0), m_function48(0)
+    : Module(classData), m_pitch(0), m_yaw(0), m_roll(0)
 {
     m_turnsToVelocity = false;
     m_particleSize = kSmallParticle;
@@ -39,9 +39,9 @@ Physics::Physics(ClassData* classData)
 // FUNCTION: 006eafd0 ??1Physics@PixelStorm@@UAE@XZ
 Physics::~Physics()
 {
-    m_function40->Release();
-    m_function44->Release();
-    m_function48->Release();
+    m_pitch->Release();
+    m_yaw->Release();
+    m_roll->Release();
 }
 
 // Copies the first float of the third argument to offset 0 of the given record and copies the float at offset 8 of the third argument
@@ -54,11 +54,11 @@ void Physics::MoveParticle(float* values, Component* component, Particle* partic
     values[kValuePhase] = particle->m_phase;
 }
 
-// Sets the float at offset 0 of the second argument to 1 and returns 1.
-// FUNCTION: 006eb060 ?Vf10@Physics@PixelStorm@@UAE_NHPAM@Z
-bool Physics::Vf10(int unknown, float* result)
+// Sets the age of the particle to its end.
+// FUNCTION: 006eb060 ?KillParticle@Physics@PixelStorm@@UAE_NPAVComponent@2@PAUParticle@2@@Z
+bool Physics::KillParticle(Component* component, Particle* particle)
 {
-    *result = 1.0f;
+    particle->m_age = 1.0f;
     return true;
 }
 
@@ -109,13 +109,13 @@ void Physics::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     m_particleSize = kSmallParticle;
     IO::Read(IO::Read(IO::Read(stream, m_noisePersistence), m_noiseFrequency), m_noiseLayers);
     IO::Read(stream, m_turnsToVelocity);
-    m_function40 = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
+    m_pitch = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
     if (errors->HasErrors())
         return;
-    m_function44 = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
+    m_yaw = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
     if (errors->HasErrors())
         return;
-    m_function48 = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
+    m_roll = (Function*)Pixy::CreateFromStream(stream, errors, Function::s_class);
 }
 
 // Saves the settings of the way particles move.
@@ -127,9 +127,9 @@ void Physics::Save(IO::Stream* stream, ErrorList* errors)
     {
         IO::Write(IO::Write(IO::Write(stream, m_noisePersistence), m_noiseFrequency), m_noiseLayers);
         IO::Write(stream, m_turnsToVelocity);
-        m_function40->SaveWithLength(stream, errors);
-        m_function44->SaveWithLength(stream, errors);
-        m_function48->SaveWithLength(stream, errors);
+        m_pitch->SaveWithLength(stream, errors);
+        m_yaw->SaveWithLength(stream, errors);
+        m_roll->SaveWithLength(stream, errors);
     }
 }
 

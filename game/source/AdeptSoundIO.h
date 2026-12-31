@@ -2,6 +2,7 @@
 // one. The class name comes from the exe, the other names are ours.
 #pragma once
 
+#include "FData.h"
 #include "HeapAllocator.h"
 #include "Node.h"
 #include "ObjectHandle.h"
@@ -25,16 +26,6 @@ extern HeapReference g_soundHeapReference;                             // 0x0127
 
 namespace Adept
 {
-// A file of the game that can exist in several languages. Only what the sounds use.
-class FData : public Node
-{
-public:
-    void Close();                                                      // 0x0052dce0
-    // Also gives out its size.
-    bool Open(int* size);                                              // 0x0052dd30
-    bool ReadBlock(void* data, int place, unsigned long size, unsigned long* numRead);   // 0x0052de50
-};
-
 // The check sum of a block of a package.
 struct SoundHash
 {

@@ -17,11 +17,8 @@ public:
         short          m_unknown02;
     };
 
-    // Gives all its textures to the snapshot.
-    bool SetTextures(Snapshot* snapshot);                              // 0x0055e6b0
-
-    const Array<Number>& GetNumbers() const { return (const Array<Number>&)m_unknown40[2]; }
+    const Array<Number>& GetNumbers() const { return (const Array<Number>&)m_numbers; }
     int GetCount() const { return GetNumbers().GetSize(); }
-    const Array<Vec4>& GetValues() const { return (const Array<Vec4>&)m_unknown40[4]; }
+    const Array<Vec4>& GetValues() const { return m_values; }
 };
 }

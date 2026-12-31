@@ -75,8 +75,8 @@ void Beam::Emit(const float* values, Component* component, const ComponentStep* 
     component->GetLastPlace().CopyFrom(*step->m_place);
     ComponentStep targetStep;
     targetStep.m_place = &target;
-    targetStep.m_unknown04[0] = step->m_unknown04[0];
-    targetStep.m_unknown04[1] = step->m_unknown04[1];
+    targetStep.m_localPlace = step->m_localPlace;
+    targetStep.m_eyes = step->m_eyes;
     targetStep.m_shift = step->m_shift;
     targetStep.m_values = step->m_values;
     targetStep.m_time = step->m_time;

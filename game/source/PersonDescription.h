@@ -34,6 +34,7 @@ public:
 
         void SetCount(int count);
         int& GetNumber(int i) { return m_numbers[i]; }
+        const int& GetNumber(int i) const { return m_numbers[i]; }
 
     private:
         Array<int> m_numbers;                                          // +0x10

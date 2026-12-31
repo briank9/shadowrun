@@ -1,6 +1,7 @@
 // The lights that matter for a thing that is drawn. All names are ours.
 #pragma once
 
+#include "ElementalHeap.h"
 #include "HeapArray.h"
 #include "ObjectHandle.h"
 #include "SphericalHarmonics.h"
@@ -30,6 +31,17 @@ struct WeightedLight
 
 struct __declspec(align(16)) LightList
 {
+    static void* operator new(unsigned size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_elementalHeapReference.m_heap);
+        if (!block)
+            throw std::bad_alloc();
+        return block;
+    }
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+    // INLINE: 00556db0 ??0LightList@sr@@QAE@XZ
+    // INLINE: 00556dd0 ??1LightList@sr@@QAE@XZ
     void Add(Elemental::Light* light, float strength);                 // 0x00701360
     void AddOther(Elemental::Light* light);                            // 0x006fe770
     void AddAmbient(Elemental::Light* light, Elemental::Element* element);   // 0x006fcea0

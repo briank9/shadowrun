@@ -6,6 +6,7 @@
 // Left out: 0096eca0 (ApplyBodyPose, see the notes)
 #include "SrBiped.h"
 #include "AdeptEventSite.h"
+#include "DialogSite.h"
 #include "AdeptJointElement.h"
 #include "Application.h"
 #include "ChannelData.h"
@@ -16,7 +17,7 @@
 #include "SrBipedModel.h"
 #include "SrGameType.h"
 #include "SrWeapon.h"
-#include "ValueSite.h"
+#include "AdeptScalarSite.h"
 #include "WeaponModel.h"
 
 namespace sr
@@ -138,9 +139,9 @@ void Biped::HandleFirstPersonEvent(const FasaAnim::ClipEvent& event)
         Adept::EventSite* marker = (Adept::EventSite*)m_unknown7A4[part];
         PixelStorm::Event* running = marker->m_effect.Get();
         marker->m_isRefreshed = true;
-        if (!running && *(const ResourceId*)&marker->m_unknown50 != g_noResource)
+        if (!running && marker->m_resource != g_noResource)
         {
-            OrderFormsrEvent* order = new OrderFormsrEvent(*(const ResourceId*)&marker->m_unknown50, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+            OrderFormsrEvent* order = new OrderFormsrEvent(marker->m_resource, GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
             order->SetAttachments(0, this, this, 0, 0, marker, 0, true, 0);
             order->m_team = GetTeam();
             order->Submit();
@@ -165,14 +166,14 @@ void Biped::HandleFirstPersonEvent(const FasaAnim::ClipEvent& event)
         int part = event.m_bone - m_unknown79C.GetSize();
         if (part < 0 && part >= m_unknown7A4.GetSize())
             return;
-        Adept::EventSite* marker = (Adept::EventSite*)m_unknown7A4[part];
+        DialogSite* marker = (DialogSite*)m_unknown7A4[part];
         unsigned line = event.m_unknown28;
-        if (!marker->m_hasUnknown50 || line != marker->m_unknown50)
+        if (!marker->m_hasLine || line != marker->m_line)
         {
-            marker->m_unknown50 = line;
+            marker->m_line = line;
             GetDialogue()->Say(line, this, 0, -1, 0, -1, 0, 0, 0, L"", 0);
         }
-        marker->m_hasUnknown50 = true;
+        marker->m_hasLine = true;
     }
 }
 
@@ -223,7 +224,7 @@ void Biped::ApplyFirstPersonPose(FasaAnim::ChannelData* pose)
     {
         int part = model->m_unknown8B0[i];
         int number = model->m_unknown8B8[i];
-        ValueSite* marker = (ValueSite*)m_unknown7A4[part - m_unknown79C.GetSize()];
+        Adept::IKSite* marker = (Adept::IKSite*)m_unknown7A4[part - m_unknown79C.GetSize()];
         if (numbers[number] == 1.0f)
         {
             OrderFormMeleeDamage* order = new OrderFormMeleeDamage(weapon, marker, true, m_overlayStrike, this);
@@ -281,7 +282,7 @@ void Biped::ApplyWeaponPose(FasaAnim::ChannelData* pose)
     {
         int part = model->m_unknown588[i];
         int number = model->m_unknown590[i];
-        ValueSite* marker = (ValueSite*)weapon->m_markers[part - weapon->m_joints.GetSize()];
+        Adept::IKSite* marker = (Adept::IKSite*)weapon->m_markers[part - weapon->m_joints.GetSize()];
         if (numbers[number] == 1.0f)
         {
             OrderFormMeleeDamage* order = new OrderFormMeleeDamage(weapon, marker, false, m_bodyStrike, this);
@@ -342,7 +343,7 @@ void Biped::ApplyInsideWeaponPose(FasaAnim::ChannelData* pose)
     {
         int part = model->m_unknown5AC[i];
         int number = model->m_unknown5B4[i];
-        ValueSite* marker = (ValueSite*)weapon->m_insideMarkers[part - weapon->m_joints.GetSize()];
+        Adept::IKSite* marker = (Adept::IKSite*)weapon->m_insideMarkers[part - weapon->m_joints.GetSize()];
         if (numbers[number] == 1.0f)
         {
             OrderFormMeleeDamage* order = new OrderFormMeleeDamage(weapon, marker, true, m_overlayStrike, this);
@@ -403,7 +404,7 @@ void Biped::ApplyLargeWeaponPose(FasaAnim::ChannelData* pose)
     {
         int part = model->m_unknown5CC[i];
         int number = model->m_unknown5D4[i];
-        ValueSite* marker = (ValueSite*)weapon->m_otherMarkers[part - weapon->m_joints.GetSize()];
+        Adept::IKSite* marker = (Adept::IKSite*)weapon->m_otherMarkers[part - weapon->m_joints.GetSize()];
         if (numbers[number] == 1.0f)
         {
             OrderFormMeleeDamage* order = new OrderFormMeleeDamage(weapon, marker, false, m_bodyStrike, this);

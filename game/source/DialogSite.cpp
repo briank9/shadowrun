@@ -24,8 +24,8 @@ void DialogSite::UnregisterClass()
 // FUNCTION: 007ffe70 ??0DialogSite@sr@@QAE@PAVClassData@@@Z
 DialogSite::DialogSite(ClassData* classData) : Adept::Site(classData)
 {
-    m_unknown50 = 0;
-    m_unknown54 = false;
+    m_line = 0;
+    m_hasLine = false;
 }
 
 // FUNCTION: 007ffea0 ?Create@DialogSite@sr@@SAPAXW4HandlePool@@@Z
@@ -46,7 +46,7 @@ void DialogSite::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors
 {
     Adept::Site::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
-        IO::Read(stream, m_unknown50);
+        IO::Read(stream, m_line);
 }
 
 // FUNCTION: 008000f0 ?Save@DialogSite@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
@@ -54,6 +54,6 @@ void DialogSite::Save(IO::Stream* stream, ErrorList* errors)
 {
     Adept::Site::Save(stream, errors);
     if (!errors->HasErrors())
-        IO::Write(stream, m_unknown50);
+        IO::Write(stream, m_line);
 }
 }

@@ -25,12 +25,16 @@ public:
                               float timeStep, const Vec3* target) = 0;
     // Gives a new particle its random number, its phase and its lifetime.
     virtual void InitParticle(const float* emitterValues, float* values, Component* component, Particle* particle, float time);
-    virtual bool Vf10(int unknown, float* result);
+    // The particle is gone after this step.
+    virtual bool KillParticle(Component* component, Particle* particle);
 
     // Smooth noise: the sum of several layers, each twice as fine as the one before.
     float GetNoise(const float* values, float minimum, float range, float time) const;
 
     bool TurnsToVelocity() const { return m_turnsToVelocity; }
+    Function* GetPitch() const { return m_pitch; }
+    Function* GetYaw() const { return m_yaw; }
+    Function* GetRoll() const { return m_roll; }
 
     static NodeClassData* s_class;                                     // 0x01942bc8
 
@@ -38,10 +42,9 @@ private:
     enum { kNoiseSize = 256 };
     static float s_noise[kNoiseSize];                                  // 0x019427c8  random numbers from 0 to 1
 
-    // The names of these three come from nobody but us; the exe reads them only in Load and Save.
-    Function* m_function40;                                            // +0x40
-    Function* m_function44;                                            // +0x44
-    Function* m_function48;                                            // +0x48
+    Function* m_pitch;                                                 // +0x40  the rotation of a particle, see Renderer::GetRotation
+    Function* m_yaw;                                                   // +0x44
+    Function* m_roll;                                                  // +0x48
     float     m_noisePersistence;                                      // +0x4c  how strong each layer is against the one before
     float     m_noiseFrequency;                                        // +0x50
     int       m_noiseLayers;                                           // +0x54

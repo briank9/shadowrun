@@ -51,6 +51,37 @@ public:
         }
     }
 
+    // Keeps not more than the given number of entries.
+    __forceinline void Resize(int size, int numToKeep)
+    {
+        if (size != m_size)
+        {
+            if (size > 0)
+            {
+                T* data = new (Heap) T[size];
+                if (m_data)
+                {
+                    int i = numToKeep < m_size ? numToKeep : m_size;
+                    while (i)
+                    {
+                        int place = --i;
+                        T* to = data;
+                        const T* from = m_data;
+                        to[place] = from[place];
+                    }
+                    delete[] m_data;
+                }
+                m_data = data;
+            }
+            else
+            {
+                delete[] m_data;
+                m_data = 0;
+            }
+            m_size = size;
+        }
+    }
+
     // The same for references, with the copying built into the loop.
     __forceinline void ResizeReferences(int size)
     {
@@ -125,6 +156,15 @@ public:
         return *this;
     }
 
+    __forceinline void Free()
+    {
+        if (m_size > 0)
+        {
+            delete[] m_data;
+            m_data = 0;
+            m_size = 0;
+        }
+    }
     void Clear()
     {
         if (m_size)

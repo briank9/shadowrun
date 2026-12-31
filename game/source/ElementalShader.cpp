@@ -412,6 +412,13 @@ void Shader::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 }
 
 // Copies of inline functions that stand among these in the exe.
+// INSTANTIATE: template class ArrayList<Elemental::ShaderPass::Step>;
+// INSTANTIATE: template class ArrayList<Elemental::Shader::ParameterPlace>;
+// INSTANTIATE: template class ArrayList<Elemental::Shader::TextureSlot>;
+// INLINE: 005792a0 ?SetCount@?$ArrayList@UStep@ShaderPass@Elemental@@@@QAEXH@Z
+// INLINE: 00579480 ?SetCount@?$ArrayList@UTextureSlot@Shader@Elemental@@@@QAEXH@Z
+// INLINE: 005793a0 ?SetCount@?$ArrayList@UParameterPlace@Shader@Elemental@@@@QAEXH@Z
+// INLINE: 0057a730 ?Resize@?$Array@UShaderPass@Elemental@@@@QAEXH@Z
 // INLINE: 00578590 ??A?$Array@UParameterPlace@Shader@Elemental@@@@QAEAAUParameterPlace@Shader@Elemental@@H@Z
 // INLINE: 00578660 ??0UnusedEffect@Elemental@@QAE@PAVEffect@DirectX@@@Z
 // INLINE: 00578680 ?GetCreateFunction@NodeClassData@@QBEP6APAXW4HandlePool@@@ZXZ

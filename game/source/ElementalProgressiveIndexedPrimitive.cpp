@@ -106,3 +106,5 @@ void ProgressiveIndexedPrimitive::Load(IO::Stream* stream, const ClassKey& key, 
     }
 }
 }
+// A copy of the function in the class of the buffer.
+// INLINE: 00574ce0 ?Release@StaticIB@DirectX@@QAEHXZ

@@ -346,7 +346,68 @@ public:
         }
     }
 
+    // The same for a list of references: the objects are looked up and set one by one (Elemental::ShaderBall::CollectTextures).
+    template <class Reference>
+    __forceinline void ResizeByObject(int size)
+    {
+        if (size == m_size)
+            return;
+        if (size > 0)
+        {
+            Reference* data = new (g_gameHeapReference) Reference[size];
+            if (m_data)
+            {
+                int i = size < m_size ? size : m_size;
+                while (i)
+                {
+                    --i;
+                    data[i] = m_data[i].Get();
+                }
+                delete[] m_data;
+            }
+            m_data = data;
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+        m_size = size;
+    }
+
+    // The same with small functions for each step, for the textures of a ShaderBall.
+    __forceinline void ResizeBySteps(int size)
+    {
+        if (size == GetSize())
+            return;
+        if (size > 0)
+        {
+            T* data = new (g_gameHeapReference) T[size];
+            if (m_data)
+            {
+                int i = GetSmaller(size, GetSize());
+                while (i)
+                {
+                    --i;
+                    const T& from = (*this)[i];
+                    T& to = data[i];
+                    to = from;
+                }
+                delete[] m_data;
+            }
+            m_data = data;
+        }
+        else
+        {
+            delete[] m_data;
+            m_data = 0;
+        }
+        m_size = size;
+    }
+
 private:
+    static int GetSmaller(int a, int b) { return a < b ? a : b; }
+
     T*  m_data;                                                        // +0x00
     int m_size;                                                        // +0x04
 };

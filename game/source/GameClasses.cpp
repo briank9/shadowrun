@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // GameClasses.cpp - the name is ours, the exe does not give the original one away.
-// CHECKED ELSEWHERE: 008c8890 005b77a0 005caf20 00570540 007e4e60 007e4e70 007e4e90 007e5400 008c0170 008c01b0 008c01f0 008c0230 008c0270 008bf590 008bf5b0 00636150 0084e260 0084e320 (cl does not write them here, or not the same way), 005b76f0, 005cada0
+// CHECKED ELSEWHERE: 005ca830 005caa00 005caf70 005cb0b0 00596e90 008c8890 005b77a0 005caf20 00570540 007e4e60 007e4e70 007e4e90 007e5400 008c0170 008c01b0 008c01f0 008c0230 008c0270 008bf590 008bf5b0 00636150 0084e260 0084e320 (cl does not write them here, or not the same way), 005b76f0, 005cada0
 // All classes of the game are entered into the list of classes at the start and taken out at the end, at 0x00718840-0x007190fb and
 // 0x0071c870-0x0071d0cf in the exe. ShaderNames.cpp stands between the two and was probably the same file.
 #include "AIControlsManager.h"

@@ -3,7 +3,7 @@
 
 struct ResourceId
 {
-    // INLINE: 00612440 ??0ResourceId@@QAE@XZ
+    // INLINE: 00409360 ??0ResourceId@@QAE@XZ
     ResourceId() : m_value(0) {}
     ResourceId(const ResourceId& other) : m_value(other.m_value) {}
     ResourceId& operator=(const ResourceId& other)

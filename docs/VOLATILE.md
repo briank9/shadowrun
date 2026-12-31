@@ -41,7 +41,7 @@ The original source is not known, so "shared" means that the exe shows it. It is
 
 ## Not variables of the game
 
-Windows declares the functions `InterlockedIncrement`, `InterlockedDecrement` and `InterlockedCompareExchange` with `volatile` in their arguments. The declarations are in `ReadThread.h`, `SharedWString.h`, `Fragments.h`, `ApplicationFrame.h`, `SegmentSet.cpp`, `OutboundFragmentQueue.cpp`, `EffectRandom.cpp`, `Application.cpp` and `PCSystem.cpp`.
+Windows declares the functions `InterlockedIncrement`, `InterlockedDecrement` and `InterlockedCompareExchange` with `volatile` in their arguments. The declarations are in `AdeptBipedElement.cpp`, `ShapeRenderer.cpp`, `ReadThread.h`, `SharedWString.h`, `Fragments.h`, `ApplicationFrame.h`, `SegmentSet.cpp`, `OutboundFragmentQueue.cpp`, `EffectRandom.cpp`, `Application.cpp` and `PCSystem.cpp`.
 
 ## Still left out
 

@@ -145,13 +145,24 @@ public:
     // The same for the files into which cl puts them.
     Kind GetKindInPlace() const { return m_kind; }
     unsigned GetFlagsInPlace() const { return m_flags; }
+    // INLINE: 00555630 ?SetUsedColor@Light@Elemental@@QAEXABUVec4@@@Z
     void SetUsedColor(const Vec4& color) { m_usedColor = color; }
+    void SetImportance(float importance) { m_importance = importance; }
+    // For both ranges.
+    void SetOuterRadius(float radius)
+    {
+        m_range.m_outerRadius = radius;
+        m_otherRange.m_outerRadius = radius;
+        UpdateFactors();
+        UpdateLocalBounds(true);
+    }
     void SetRangeInPlace(const LightRange& range)
     {
         m_range = range;
         UpdateFactors();
         UpdateLocalBounds(true);
     }
+    // INLINE: 00556c60 ?SetOtherRangeInPlace@Light@Elemental@@QAEXABULightRange@2@@Z
     void SetOtherRangeInPlace(const LightRange& range)
     {
         m_otherRange = range;
@@ -221,6 +232,7 @@ public:
 private:
     friend class sr::srLightManager;
     friend struct sr::LightRecord;
+    friend class LightShaftElement;
 
     Kind                  m_kind;                                      // +0x150
     Box                   m_reach;                                     // +0x154  the part of the world that the light reaches
@@ -251,7 +263,9 @@ private:
     Matrix4x4             m_unknown220;                                // +0x220
     float                 m_unknown260;                                // +0x260
     int                   m_unknown264;                                // +0x264
-    int                   m_unknown268[0x3a];                          // +0x268
+    int                   m_unknown268[2];                             // +0x268
+    Plane                 m_planes[6];                                 // +0x270  around the visible shaft, in the space of the light
+    int                   m_unknown2D0[0x20];                          // +0x2d0
     bool                  m_unknown350;                                // +0x350  without it no picture for the shadows is drawn
     int                   m_unknown354[0x57];                          // +0x354
     NodeReference<BaseTexture> m_texture;                              // +0x4b0  the picture that a projector throws

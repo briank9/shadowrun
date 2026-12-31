@@ -72,6 +72,7 @@ void SortedPrimitive::DrawStep(Snapshot* snapshot, DrawCommand* command, int buc
 SortedPrimitive::SortedPrimitive(ClassData* classData) : Primitive(classData) {}
 
 // FUNCTION: 005731a0 ??1SortedPrimitive@Elemental@@UAE@XZ
+// FUNCTION: 00573580 ??_GSortedPrimitive@Elemental@@UAEPAXI@Z
 SortedPrimitive::~SortedPrimitive() {}
 
 // Creates a drawable object whose triangles can be sorted (0xf0 bytes) in the given memory pool.

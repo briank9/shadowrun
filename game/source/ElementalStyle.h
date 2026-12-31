@@ -25,7 +25,6 @@ public:
     int GetSize() const { return m_modes.size(); }
     ObjectHandle<Mode>& operator[](const int& number) { return m_modes[number]; }
     void Set(const int& number, const ObjectHandle<Mode>& mode) { m_modes[number] = mode; }
-
     // Goes through all of them.
     class Iterator
     {
@@ -33,6 +32,11 @@ public:
         Iterator(ModeTable* table) : m_table(table)
         {
             m_place = table->m_modes.begin();
+            m_end = table->m_modes.end();
+        }
+        Iterator(ModeTable* table, const int& number) : m_table(table)
+        {
+            m_place = table->m_modes.find(number);
             m_end = table->m_modes.end();
         }
         bool IsAtEnd() const { return m_place == m_end; }
@@ -45,6 +49,15 @@ public:
         Modes::iterator m_place;                                       // +0x04
         Modes::iterator m_end;                                         // +0x08
     };
+
+    // 0: there is none with this number.
+    __forceinline Mode* Find(const int& number)
+    {
+        Iterator place(this, number);
+        if (place.IsAtEnd())
+            return 0;
+        return place.GetMode().Get();
+    }
 
 private:
     Modes m_modes;                                                     // +0x00
@@ -64,6 +77,8 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void AddShapeStatistics(ShapeStatistics* statistics);
+    // 0 when there is none with this number.
+    Mode* GetMode(int number);                                         // 0x0055fbc0
 
     static NodeClassData* s_class;                                     // 0x01279b10
 
