@@ -82,7 +82,7 @@ _As of 2026-12-31 15:54 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| jar311 | 21: hard_1166, hard_1242, hard_1243, hard_1244, hard_1245, hard_1246, hard_1247, hard_1248, hard_1249, hard_1262, hard_1263, hard_1273 ... | 57 |
+| jar311 | 22: hard_1166, hard_1242, hard_1243, hard_1244, hard_1245, hard_1246, hard_1247, hard_1248, hard_1249, hard_1262, hard_1263, hard_1273 ... | 57 |
 | briank9 | 2: hard_2241, hard_2250 | 8 |
 | burkewm | - | 7 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
