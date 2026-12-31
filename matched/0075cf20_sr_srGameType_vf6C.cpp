@@ -1,12 +1,10 @@
-// STATUS: 92.2% structure matches up to the finish arm: the original reads the vtable into ebx once for vf32 and Award, ours reads it twice; edx/eax swaps
+// STATUS: MATCH
 // DOES: [Game modes] Decides the result of a round: ends it when time runs out, or when only one team is left gives that team the win and the money bonus. Returns the result code.
-// NOTE: Id() is a pass-through helper (no code of its own) that keeps the temporary of vf32 out of the call; the direct call has the original's vtable read but scores lower (30.9%), because next then moves to ebp.
 struct TeamId {
   int value;
   TeamId() : value(0) {}
   bool operator==(const TeamId& id) const { return value == id.value; }
 };
-inline const TeamId& Id(const TeamId& x) { return x; }
 struct Team {
   char pad0[0x2c];
   TeamId id;
@@ -117,13 +115,15 @@ int srGameType::vf6C() {
   } else if (mode == 4 && !vf9F())
     finish = true;
   if (finish) {
-     Award(Id(vf32()), amount188, 0, 19, 19);
+    int amount = amount188;
+    int zero = 0;
+    Award(vf32(), amount, zero, 19, 19);
     vf68();
     return 4;
   }
   if ((!(GetVirtualDelta() < 10.0) || mode == 4) && !vf1A(0)) {
     Team* team = FindUniqueMatchingEntry();
-    if (team && !vf8F() && (count <= 0 || previous == team->id)) {
+    if (team && !vf8F() && (count <= 0 || TeamId(previous) == team->id)) {
       TeamId teamId = team->id;
       winner = teamId;
       next = 0;
