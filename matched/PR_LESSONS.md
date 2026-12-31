@@ -4,6 +4,13 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2880: Match 00b99f33 and improve three hard functions
+
+- 00b99f33: a visible `__declspec(noinline)` body of the real callee `00b99a64` is what lets the header store order and `ebx=count` hold together. `noalias` on that callee did nothing.
+- 0090f600: `state < 3` is not the original test; the exe uses `cmp 2; jle`. The selected-arm hud hoist is still open.
+- 0096ba50: a structure change that made the old text worse (`Matrix r` per block) improved it after other accessor changes. Removing an old `(double)` that no longer helped also cut rows.
+- 0096c5f0: the first matrix product decides whether the second keeps `pose[1][0]` or `r[2][0]` in a register. A lower byte score can still be the closer form when the length is exact and fewer rows differ.
+
 ## PR 2879: Log four unchanged hard batches (hard_2252-hard_2314)
 
 Observations from this round; none of them is confirmed by a full match.

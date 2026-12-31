@@ -297,6 +297,11 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - 00bed6f0: `axis << 1`, not `2 * axis` (`add cl, cl`). Rewriting all of `enable_motors` after Halo 3 makes the frame too big.
   - 008f7160: write the result of Lerp by index (`r[i]`), by name it is 27 bytes shorter.
   - 00405aa0: `if (false) { DebugPrint(DebugText("run")); }` in front of `PCNetworkManager` gives the empty unwind state; `~FloatBox() { value = 0; }` keeps a late store.
+- **00b99f33 MATCH (72.7% to 100%, no filler), 0096ba50 96.2% to 96.9%, 0090f600 and 0096c5f0 with fewer wrong places (PR 2880):**
+  - Put the real body of a called function into the file as `__declspec(noinline)`: cl then knows which registers the call leaves alone. In 00b99f33 the body of 00b99a64 fixed the store order of the header and `ebx=count` together; `noalias` on the same function did nothing. Try this for every near match with a value held across a call.
+  - 0090f600: a test of an enum in the exe as `cmp 2; jle` is `state <= 2`, not `state < 3`; the whole test is `state >= 0 && (state <= 2 || state == 4)`, as in the matched sister 00913d60. Wrong jump targets in `jumps.py` point to such tests.
+  - 0096ba50: a change that made an older text worse (`Matrix r` in each block) can help after other accessor changes; try rejected forms again after each real step. Old `(double)` casts that no longer help should go.
+  - 0096c5f0: the first matrix product decides which factor the second one keeps in a register.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

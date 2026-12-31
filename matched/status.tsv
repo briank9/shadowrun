@@ -43972,8 +43972,8 @@ matched/0090e820_Ptr_ReleaseField4.cpp	18a53059b19d	0090e820	Ptr_ReleaseField4	1
 matched/0090e850_sr_HUDBinding_vf02.cpp	9e0ace8b2687	0090e850	sr::HUDBinding::vf02	100.0	1920
 matched/0090efd0_sr_HUDBinding_vf13.cpp	583b56b8ed29	0090efd0	sr::HUDBinding::vf13	100.0	611
 matched/0090f240_sr_HUDBinding_vf12.cpp	04a9a41da525	0090f240	sr::HUDBinding::vf12	100.0	946
-matched/0090f600_Collision_TestSweep.cpp	f7f2eb328a39	0090f600	Collision_TestSweep	93.9	5348
-matched/0090f600_Collision_TestSweep.cpp	f7f2eb328a39	0090f600	Collision_TestSweep	93.9	5348
+matched/0090f600_Collision_TestSweep.cpp	94371a01efdb	0090f600	Collision_TestSweep	93.9	5348
+matched/0090f600_Collision_TestSweep.cpp	94371a01efdb	0090f600	Collision_TestSweep	93.9	5348
 matched/00910af0_Obj_QueryHandleFlags.cpp	5a9a7e71fa34	00910af0	Obj_QueryHandleFlags	100.0	352
 matched/00910c50_HUD_LayoutAndDrawElement.cpp	2cd88d45f08b	00910c50	HUD_LayoutAndDrawElement	100.0	919
 matched/00910ff0_sr_HUDBinding_ctor_dtor.cpp	343eb042bccd	00910ff0	sr::HUDBinding::ctor_dtor	100.0	1636
@@ -45901,8 +45901,8 @@ matched/0096b170_Class_CountPrefixMatches.cpp	a8475371da20	0096b170	Class_CountP
 matched/0096b3f0_Ai_CheckVisibilityAndDistance.cpp	2ae9dda6dff2	0096b3f0	Ai_CheckVisibilityAndDistance	100.0	847
 matched/0096b740_sr_Biped_vf93.cpp	310e6de7959c	0096b740	sr::Biped::vf93	100.0	627
 matched/0096b9c0_Anim_IsGroundedState.cpp	e50cf46cb6d1	0096b9c0	Anim_IsGroundedState	100.0	130
-matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	df18a3de8757	0096ba50	Orient_ComputeRelativeMatrix	96.2	2968
-matched/0096c5f0_Light_ComputeShadingTerms.cpp	712056ccd624	0096c5f0	Light_ComputeShadingTerms	98.1	3141
+matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	f39e578cd3c4	0096ba50	Orient_ComputeRelativeMatrix	96.9	2968
+matched/0096c5f0_Light_ComputeShadingTerms.cpp	19b730544ff1	0096c5f0	Light_ComputeShadingTerms	97.9	3141
 matched/0096d240_Obj_CopyVec4FromHandle.cpp	7f1236af9605	0096d240	Obj_CopyVec4FromHandle	100.0	169
 matched/0096d2f0_Wrap_00468cc0.cpp	6cf6829a6215	0096d2f0	Wrap_00468cc0	100.0	169
 matched/0096d3a0_Cam_UpdateFromTargetState.cpp	ded2774e865c	0096d3a0	Cam_UpdateFromTargetState	100.0	2726
@@ -61452,7 +61452,7 @@ matched/00b99cf1_Query_ResolveAndApply.cpp	45982a18de70	00b99cf1	Query_ResolveAn
 matched/00b99d8d_Table_InsertParsedEntry.cpp	9e301d8e982e	00b99d8d	Table_InsertParsedEntry	100.0	369
 matched/00b99efe_Obj_StoreValueThenCall.cpp	5a5ca1ca97f4	00b99efe	Obj_StoreValueThenCall	100.0	24
 matched/00b99f16_Obj_StoreAndInit.cpp	ef346308c593	00b99f16	Obj_StoreAndInit	100.0	24
-matched/00b99f33_Parse_SiuxHeaderRecords.cpp	8c6ed0233b7c	00b99f33	Parse_SiuxHeaderRecords	72.7	330
+matched/00b99f33_Parse_SiuxHeaderRecords.cpp	c6f5fe47150e	00b99f33	Parse_SiuxHeaderRecords	100.0	330
 matched/00b9a07d_Obj_ParseAndPushString.cpp	fc450320ec87	00b9a07d	Obj_ParseAndPushString	100.0	213
 matched/00b9a152_Tree_ForEachChildRecursive.cpp	5f8690562b0a	00b9a152	Tree_ForEachChildRecursive	100.0	175
 matched/00b9a201_Xui_BuildVisualTree.cpp	7fd67cbc6b19	00b9a201	Xui_BuildVisualTree	100.0	438
