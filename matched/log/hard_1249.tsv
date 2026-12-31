@@ -1,0 +1,1 @@
+00bd8100	0.0	18	0	-	skipped: CRT __allrem, hand-written MASM (llrem.obj: rcr/xchg/div, ret 0x10), not compiled C, no file
