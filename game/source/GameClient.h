@@ -109,6 +109,8 @@ public:
         flags >>= GameClientTransaction::kRunning;
         return flags & 1;
     }
+    // INLINE: 0071e240 ?GetHistory@GameClient@PCNetwork@@QBEPAVWorldUpdateHistory@sr@@XZ
+    sr::WorldUpdateHistory* GetHistory() const { return m_history; }
     bool IsPrimed() const { return m_flagBits.m_isPrimed; }
     // Whether the connection to this machine is active.
     // INLINE: 0069e0c0 ?IsActive@GameClient@PCNetwork@@QBE_NXZ

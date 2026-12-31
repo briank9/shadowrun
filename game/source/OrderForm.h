@@ -42,7 +42,9 @@ public:
     virtual void CarryOut();                                           // 0x00bc85d0
     // An object that is there already.
     virtual Node* GetObject();                                         // 0x00bc84e0
-    virtual bool IsObsolete();                                         // 0x005cdf60  the name is a guess
+    // The name is a guess.
+    // INLINE: 005cdf60 ?IsObsolete@OrderForm@Adept@@UAE_NXZ
+    virtual bool IsObsolete() { return false; }
 
     ResourceId  m_model;                                               // +0x08
     HandlePool  m_pool;                                                // +0x10

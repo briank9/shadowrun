@@ -44,6 +44,7 @@ public:
 
     // Adds the update of this kind for the object, which is made when there is none yet.
     NetUpdate* Add(Node* object, unsigned char kind, unsigned set, unsigned slot, bool isSkippedForOwner, bool usesOwnRates, int index);   // 0x00946050
+    int GetVersion() const { return m_version; }
     // The number for the next set.
     int AddSet();                                                      // 0x00945a10
     // Puts all updates into their sets.

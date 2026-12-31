@@ -45,7 +45,7 @@ public:
 
     // 0 when it is not there (yet).
     Ammo* Get() const;                                                 // 0x0088f0b0
-    Ammo* Find() const;                                                // 0x00720cf0  the same, only looks it up; not in a file yet
+    Ammo* Find() const;                                                // 0x00720cf0  the same, only looks it up
     const ObjectHandle<Ammo>& GetHandle() const { return (const ObjectHandle<Ammo>&)m_object; }
 };
 

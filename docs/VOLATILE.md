@@ -24,6 +24,7 @@ The original source is not known, so "shared" means that the exe shows it. It is
 | `gaia::PathManager::m_isBusy` (+0x61) | `PathManager.h` | the thread that looks for paths; the game waits until it is done |
 | `AIMap::PathFinder::m_lockCount` (+0xab0) | `AISearch.h` | the thread that looks for paths and the one of the game both take the lock. Allowed by the maintainer on 2026-12-29 |
 | `AIUtil_AStar::m_isCancelled` (+0x04) | `AISearch.h` | the game sets it while the thread that looks for paths is searching. Allowed by the maintainer on 2026-12-29 |
+| `Netlib::MessageReceipt::m_userCount` (+0x04) | `Fragments.h` | the threads of the game and of the network count in it with InterlockedIncrement and InterlockedDecrement; without it cl drops a store in 0x0071e4f0 |
 | `gaia::Search::m_lockCount` (+0x550) | `AISearch.h` | the thread that looks for paths (Lock) and the game (TryLock) both count in it; Unlock 0x005d1f20 matches only with it |
 | `gaia::Search::m_state` (+0x1a0) | `AISearch.h` | the thread that looks for paths writes it (0x005d27d0, 0x005d3a57), the game reads and writes it (0x005d1aa0, 0x005efec0) |
 | `gaia::PathManager::m_isCanceled` (+0x60) | `PathManager.h` | the game sets it when a match is closed (0x0074de10), the thread of the AI (0x005829a0) asks for it in 0x00584ab0 and 0x005849a0 |

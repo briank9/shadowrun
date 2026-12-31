@@ -29,8 +29,27 @@
 inline NodeReferenceBase::~NodeReferenceBase()
 {
     CountedNode* object = (CountedNode*)FindObject(m_value);
-    if (object && InterlockedDecrement(&object->m_userCount) == 0)
-        object->Node::Release();
+    if (object)
+    {
+        long count = InterlockedDecrement(&object->m_userCount);
+        if (count == 0)
+            object->Node::Release();
+    }
+}
+
+// The lists of fonts copy references in place, so this file has to see the body; the one of its own is in NodeReference.cpp.
+inline NodeReferenceBase::NodeReferenceBase(const NodeReferenceBase& other) throw()
+{
+    m_value = other.m_value;
+    CountedNode* object = (CountedNode*)FindObject(m_value);
+    if (object)
+        InterlockedIncrement(&object->m_userCount);
+}
+
+namespace IO
+{
+inline Stream* ReadValue(Stream* stream, sr::HUDItem& value) { return stream->ReadBytes(&value, sizeof(value)); }
+inline Stream* WriteValue(Stream* stream, const sr::HUDItem& value) { return stream->WriteBytes(&value, sizeof(value)); }
 }
 
 namespace sr
@@ -190,6 +209,15 @@ void HUDWindow::RemovePanel(HUDElement* panel)
         m_navPoints = 0;
     else if (panel->IsA<HUDSinglePlayer>())
         m_hintLine = 0;
+}
+
+// Nobody calls it, and nobody sets the handle.
+// FUNCTION: 0078cb70 ?ReleaseUnknown6C@HUDWindow@sr@@QAEXXZ
+void HUDWindow::ReleaseUnknown6C()
+{
+    HUDElement* element = m_unknown6C.LookUp();
+    if (element)
+        element->Release();
 }
 
 // 0 when the layout has no crosshair or it is gone.
@@ -784,8 +812,8 @@ HUDBitmap* HUDWindow::GetTechIconSmall(int tech) { return GetBitmap(m_smallTechI
 // FUNCTION: 007909c0 ?GetMagicIconSmall@HUDWindow@sr@@QAEPAVHUDBitmap@2@H@Z
 HUDBitmap* HUDWindow::GetMagicIconSmall(int magic) { return GetBitmap(m_smallMagicIcons.FindByCall(magic)); }
 
-// FUNCTION: 00790a00 ?GetItemIconSmall@HUDWindow@sr@@QAEPAVHUDBitmap@2@I@Z
-HUDBitmap* HUDWindow::GetItemIconSmall(unsigned item) { return GetBitmap(m_smallItemIcons.FindByCall(item)); }
+// FUNCTION: 00790a00 ?GetItemIconSmall@HUDWindow@sr@@QAEPAVHUDBitmap@2@W4HUDItem@2@@Z
+HUDBitmap* HUDWindow::GetItemIconSmall(HUDItem item) { return GetBitmap(m_smallItemIcons.FindByCall(item)); }
 
 // FUNCTION: 00790a40 ?GetTechIconLarge@HUDWindow@sr@@QAEPAVHUDBitmap@2@H@Z
 HUDBitmap* HUDWindow::GetTechIconLarge(int tech) { return GetBitmap(m_largeTechIcons.FindByCall(tech)); }
@@ -793,8 +821,8 @@ HUDBitmap* HUDWindow::GetTechIconLarge(int tech) { return GetBitmap(m_largeTechI
 // FUNCTION: 00790a80 ?GetMagicIconLarge@HUDWindow@sr@@QAEPAVHUDBitmap@2@H@Z
 HUDBitmap* HUDWindow::GetMagicIconLarge(int magic) { return GetBitmap(m_largeMagicIcons.FindByCall(magic)); }
 
-// FUNCTION: 00790ac0 ?GetItemIconLarge@HUDWindow@sr@@QAEPAVHUDBitmap@2@I@Z
-HUDBitmap* HUDWindow::GetItemIconLarge(unsigned item) { return GetBitmap(m_largeItemIcons.FindByCall(item)); }
+// FUNCTION: 00790ac0 ?GetItemIconLarge@HUDWindow@sr@@QAEPAVHUDBitmap@2@W4HUDItem@2@@Z
+HUDBitmap* HUDWindow::GetItemIconLarge(HUDItem item) { return GetBitmap(m_largeItemIcons.FindByCall(item)); }
 
 // FUNCTION: 00790b00 ?GetTechIconForBuying@HUDWindow@sr@@QAEPAVHUDBitmap@2@H@Z
 HUDBitmap* HUDWindow::GetTechIconForBuying(int tech) { return GetBitmap(m_buyTechIcons.FindByCall(tech)); }
@@ -802,8 +830,8 @@ HUDBitmap* HUDWindow::GetTechIconForBuying(int tech) { return GetBitmap(m_buyTec
 // FUNCTION: 00790b40 ?GetMagicIconForBuying@HUDWindow@sr@@QAEPAVHUDBitmap@2@H@Z
 HUDBitmap* HUDWindow::GetMagicIconForBuying(int magic) { return GetBitmap(m_buyMagicIcons.FindByCall(magic)); }
 
-// FUNCTION: 00790b80 ?GetItemIconForBuying@HUDWindow@sr@@QAEPAVHUDBitmap@2@I@Z
-HUDBitmap* HUDWindow::GetItemIconForBuying(unsigned group) { return GetBitmap(m_buyItemIcons.FindByCall(group)); }
+// FUNCTION: 00790b80 ?GetItemIconForBuying@HUDWindow@sr@@QAEPAVHUDBitmap@2@W4HUDItem@2@@Z
+HUDBitmap* HUDWindow::GetItemIconForBuying(HUDItem group) { return GetBitmap(m_buyItemIcons.FindByCall(group)); }
 
 // Notes the panels that are needed often: slide show, markers, hint line, crosshair and selection wheel.
 // FUNCTION: 00791280 ?AddPanel@HUDWindow@sr@@QAEXPAVHUDElement@2@@Z
@@ -850,7 +878,7 @@ SharedWString HUDWindow::FormatPickedUp(const SharedWString& item)
 
 // FUNCTION: 00792ac0 ??0HUDWindow@sr@@QAE@PAVClassData@@@Z
 HUDWindow::HUDWindow(ClassData* classData)
-    : Node(classData), m_unknown6C(0)
+    : Node(classData)
 {
     m_isVisible = false;
     m_unknown450 = Vec4::White();
@@ -961,7 +989,7 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         {
             IO::Read(stream, font);
             numFonts = 13;
-            for (int i = 0; i < kNumLanguages; ++i)
+            for (i = 0; i < kNumLanguages; ++i)
             {
                 FontIds fonts;
                 fonts.reserve(numFonts);
@@ -980,12 +1008,12 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
                 IO::Read(stream, font);
                 fonts.push_back(font);
             }
-            for (int i = 0; i < kNumLanguages; ++i)
+            for (i = 0; i < kNumLanguages; ++i)
                 m_fontIds.push_back(fonts);
         }
         else
         {
-            for (int i = 0; i < kNumLanguages; ++i)
+            for (i = 0; i < kNumLanguages; ++i)
             {
                 IO::Read(stream, numFonts);
                 FontIds fonts;
@@ -1034,12 +1062,12 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             if (key.GetVersion() < 6)
             {
                 int oldItem;
-                unsigned item;
+                HUDItem item;
                 IO::Read(stream, oldItem);
                 if (oldItem == 1)
-                    item = 0;
+                    item = (HUDItem)0;
                 else if (oldItem == 2)
-                    item = 1;
+                    item = (HUDItem)1;
                 else
                     continue;
                 bitmap = (HUDBitmap*)CreateFromStream(stream, errors, (HandlePool)4, HUDBitmap::s_class);
@@ -1047,7 +1075,7 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             }
             else
             {
-                unsigned item;
+                HUDItem item;
                 IO::Read(stream, item);
                 bitmap = (HUDBitmap*)CreateFromStream(stream, errors, (HandlePool)4, HUDBitmap::s_class);
                 m_smallItemIcons.Set(item, bitmap);
@@ -1077,7 +1105,7 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             IO::Read(stream, size);
             for (i = 0; i < size; ++i)
             {
-                unsigned item;
+                HUDItem item;
                 IO::Read(stream, item);
                 bitmap = (HUDBitmap*)CreateFromStream(stream, errors, (HandlePool)4, HUDBitmap::s_class);
                 m_largeItemIcons.Set(item, bitmap);
@@ -1107,7 +1135,7 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
             IO::Read(stream, size);
             for (i = 0; i < size; ++i)
             {
-                unsigned item;
+                HUDItem item;
                 IO::Read(stream, item);
                 bitmap = (HUDBitmap*)CreateFromStream(stream, errors, (HandlePool)4, HUDBitmap::s_class);
                 m_buyItemIcons.Set(item, bitmap);
@@ -1542,128 +1570,242 @@ void HUDWindow::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         m_text180.Load(m_textTables);
     }
 }
+
+// Loads the fonts for the language of the player.
+// FUNCTION: 00792500 ?LoadFonts@HUDWindow@sr@@QAEXXZ
+void HUDWindow::LoadFonts()
+{
+    int count = m_fontIds[g_language].size();
+    ErrorList errors;
+    m_fonts.reserve(count);
+    for (int i = 0; i < count; i++)
+    {
+        FontReference font((Elemental::TextPrimitive*)IO::GetCachable(m_fontIds[g_language][i], &errors));
+        m_fonts.push_back(font);
+    }
 }
-// INLINE: 0078af90 ?size@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@QBEIXZ
-// INLINE: 0078afb0 ??A?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@QAEAAV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
-// INLINE: 0078afd0 ??A?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAEAAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@1@I@Z
+}
 // INLINE: 0078aff0 ??EIterator@?$ObjectList@VHUDElement@sr@@@@QAEAAV01@XZ
-// INLINE: 0078b0c0 ?capacity@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QBEIXZ
-// INLINE: 0078b0e0 ?size@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QBEIXZ
 // INLINE: 0078b190 ??0?$Array@UResourceId@@@@QAE@XZ
 // INLINE: 0078b1a0 ??8const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
-// INLINE: 0078b1c0 ??8const_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
 // INLINE: 0078b300 ??0?$pair@$$CBHPAVHUDBitmap@sr@@@std@@QAE@ABHABQAVHUDBitmap@sr@@@Z
-// INLINE: 0078b340 ??0?$pair@$$CBIPAVHUDBitmap@sr@@@std@@QAE@ABIABQAVHUDBitmap@sr@@@Z
-// INLINE: 0078b4d0 ??G?$_Vector_const_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QBEHABV01@@Z
-// INLINE: 0078b4e0 ?begin@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBE?AV?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@XZ
-// INLINE: 0078b4f0 ?end@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBE?AV?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@XZ
+// INLINE: 0078b340 ??0?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@QAE@ABW4HUDItem@sr@@ABQAVHUDBitmap@3@@Z
 // INLINE: 0078b510 ?_Min@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
-// INLINE: 0078b540 ?_Min@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
 // INLINE: 0078b580 ??9const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
-// INLINE: 0078b5c0 ??Y?$_Vector_const_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAEAAV01@H@Z
 // INLINE: 0078b5d0 ??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@1@AB_N@Z
-// INLINE: 0078b5f0 ??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@1@AB_N@Z
 // INLINE: 0078b610 ?_Max@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
-// INLINE: 0078b660 ?_Max@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@PAU342@@Z
 // INLINE: 0078b6b0 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEXXZ
 // INLINE: 0078b770 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBHPAVHUDBitmap@sr@@@2@D@Z
-// INLINE: 0078b7b0 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBIPAVHUDBitmap@sr@@@2@D@Z
 // INLINE: 0078c140 ??4?$ObjectHandle@VHUDElement@sr@@@@QAEAAV0@PBVHUDElement@sr@@@Z
 // INLINE: 0078c160 ?LookUp@?$ObjectHandle@VHUDElement@sr@@@@QBEPAVHUDElement@sr@@XZ
 // INLINE: 0078c260 ??1?$Array@UResourceId@@@@QAE@XZ
 // INLINE: 0078c280 ?IsAtEnd@Iterator@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QBE_NXZ
-// INLINE: 0078c290 ?IsAtEnd@Iterator@?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QBE_NXZ
 // Copies of templates that this file uses.
-// INLINE: 0078c2c0 ?deallocate@?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@QAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
-// INLINE: 0078c2f0 ?deallocate@?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@QAEXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@I@Z
-// INLINE: 0078c430 ??G?$_Vector_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QBEHABV?$_Vector_const_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@1@@Z
 // INLINE: 0078c460 ?_Lbound@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@ABH@Z
-// INLINE: 0078c490 ?deallocate@?$HeapAllocator@UResourceId@@@@QAEXPAUResourceId@@I@Z
 // INLINE: 0078c4e0 ?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEXXZ
-// INLINE: 0078c5a0 ??Y?$_Vector_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAEAAV01@H@Z
 // INLINE: 0078c5c0 ?_Lrotate@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 0078c610 ?_Rrotate@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
-// INLINE: 0078c680 ?_Lrotate@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
-// INLINE: 0078c6d0 ?_Rrotate@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 0078c730 ??Fconst_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
-// INLINE: 0078c740 ??Fconst_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
-// INLINE: 0078caa0 ??9const_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
 // INLINE: 0078d170 ??0Iterator@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
-// INLINE: 0078d180 ??0Iterator@?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
-// INLINE: 0078d1e0 ?end@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@QBE?AV?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@2@XZ
-// INLINE: 0078d210 ?begin@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@QBE?AV?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@2@XZ
-// INLINE: 0078d220 ?begin@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAE?AV?$_Vector_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@2@XZ
 // INLINE: 0078d280 ?lower_bound@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
 // INLINE: 0078d2b0 ?_Erase@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
-// INLINE: 0078d330 ?_Erase@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@@Z
 // INLINE: 0078d370 ??Econst_iterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
-// INLINE: 0078d380 ??Econst_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
-// INLINE: 0078d3b0 ??H?$_Vector_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QBE?AV01@H@Z
 // INLINE: 0078d410 ?allocate@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@@@QAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@I@Z
-// INLINE: 0078d460 ?allocate@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@@@QAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@I@Z
-// INLINE: 0078d5a0 ??$_Uninit_copy@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAUResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0PAU1@AAV?$HeapAllocator@UResourceId@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0078d5d0 ??0Iterator@?$ObjectList@VHUDElement@sr@@@@QAE@AAV1@@Z
 // INLINE: 0078d6f0 ?clear@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEXXZ
-// INLINE: 0078d720 ?clear@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEXXZ
 // INLINE: 0078d8f0 ?erase@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
 // INLINE: 0078dba0 ?_Buynode@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@XZ
 // INLINE: 0078dc10 ?_Buynode@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHPAVHUDBitmap@sr@@@2@D@Z
-// INLINE: 0078dc80 ?erase@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
-// INLINE: 0078df30 ?_Buynode@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@XZ
 // INLINE: 0078e010 ??Eiterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AV012@H@Z
-// INLINE: 0078e030 ??Eiterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AV012@H@Z
-// INLINE: 0078e0f0 ??$unchecked_uninitialized_copy@PAUResourceId@@PAU1@V?$HeapAllocator@UResourceId@@@@@stdext@@YAPAUResourceId@@PAU1@00AAV?$HeapAllocator@UResourceId@@@@@Z
-// INLINE: 0078e120 ?destroy@?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@QAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
-// INLINE: 0078e130 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAUResourceId@@V?$HeapAllocator@UResourceId@@@@@stdext@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@0PAU1@AAV?$HeapAllocator@UResourceId@@@@@Z
-// INLINE: 0078ea10 ??0?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAE@XZ
 // INLINE: 0078ea50 ?Clear@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAEXXZ
-// INLINE: 0078eaa0 ?Clear@?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QAEXXZ
 // INLINE: 0078eb70 ?erase@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z
 // INLINE: 0078ec30 ?_Init@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXXZ
 // INLINE: 0078ec60 ?_Insert@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@2@ABU?$pair@$$CBHPAVHUDBitmap@sr@@@2@@Z
-// INLINE: 0078ee50 ?erase@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z
-// INLINE: 0078ef10 ?_Init@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXXZ
-// INLINE: 0078f170 ??$_Umove@PAUResourceId@@@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEPAUResourceId@@PAU2@00@Z
-// INLINE: 0078f1a0 ??$_Destroy_range@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0AAV?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
-// INLINE: 0078f2c0 ??$_Ucopy@PAUResourceId@@@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEPAUResourceId@@PAU2@00@Z
 // INLINE: 00790530 ??0?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@ABU?$less@H@1@ABV?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@Z
 // INLINE: 00790560 ?_Tidy@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXXZ
-// INLINE: 007905a0 ??0?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@ABU?$less@I@1@ABV?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@Z
-// INLINE: 007905d0 ?_Tidy@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@IAEXXZ
 // INLINE: 007906e0 ?insert@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAVHUDBitmap@sr@@@2@@Z
-// INLINE: 00790860 ??$_Destroy_range@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0AAV?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@Z
-// INLINE: 007908b0 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAUResourceId@@V?$HeapAllocator@UResourceId@@@@@stdext@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@0PAU1@AAV?$HeapAllocator@UResourceId@@@@@Z
 // INLINE: 00790be0 ??Y?$ObjectList@VHUDElement@sr@@@@QAEAAV0@PBVHUDElement@sr@@@Z
-// INLINE: 00790c30 ?_Destroy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@IAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0@Z
-// INLINE: 00790c50 ?_Tidy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@IAEXXZ
 // INLINE: 00790ce0 ??1?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@XZ
-// INLINE: 00790d20 ??1?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE@XZ
 // INLINE: 00790d60 ?insert@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBHPAVHUDBitmap@sr@@@2@@Z
-// INLINE: 00791040 ??$_Umove@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@1@0PAU2@@Z
-// INLINE: 007910d0 ??4?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAV01@ABV01@@Z
-// INLINE: 00791430 ??1?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@QAE@XZ
 // INLINE: 00791480 ??1?$map@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@std@@QAE@XZ
-// INLINE: 007914c0 ??1?$map@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@std@@QAE@XZ
 // INLINE: 00791500 ??0?$map@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@std@@QAE@XZ
 // INLINE: 00791530 ??A?$map@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@std@@QAEAAPAVHUDBitmap@sr@@ABH@Z
-// INLINE: 007915a0 ??0?$map@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@std@@QAE@XZ
-// INLINE: 007916a0 ??$_Fill@PAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V12@@std@@YAXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0ABV10@@Z
-// INLINE: 007916d0 ?destroy@?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@QAEXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@Z
-// INLINE: 00791710 ??$swap@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@YAXAAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0@Z
 // INLINE: 00791840 ??0?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
 // INLINE: 00791870 ??1?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
 // INLINE: 007918b0 ?Set@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAEXABHABQAVHUDBitmap@sr@@@Z
-// INLINE: 007918d0 ??0?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
-// INLINE: 00791900 ??1?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QAE@XZ
-// INLINE: 00791940 ?Set@?$Dictionary@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@@@QAEXABIABQAVHUDBitmap@sr@@@Z
-// INLINE: 00791c00 ??$fill@PAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V12@@std@@YAXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0ABV10@@Z
-// INLINE: 00791c30 ??$_Destroy_range@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@YAXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0AAV?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
-// INLINE: 00791d20 ??$_Move_backward_opt@PAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAV12@Urandom_access_iterator_tag@2@@std@@YAPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@PAV10@00Urandom_access_iterator_tag@0@U_Swap_move_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00791fa0 ??$_Destroy_range@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@YAXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@0@0AAV?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@Z
-// INLINE: 00791ff0 ??$_Unchecked_move_backward@PAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAV12@@stdext@@YAPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@PAV12@00@Z
-// INLINE: 007923f0 ?_Destroy@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@IAEXPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@0@Z
-// INLINE: 00792410 ?_Tidy@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@IAEXXZ
-// INLINE: 00792460 ?_Ufill@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@IAEPAV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@PAV32@IABV32@@Z
-// INLINE: 007926d0 ??1?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAE@XZ
-// INLINE: 007950b0 ?insert@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAE?AV?$_Vector_iterator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@2@V32@ABV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@@Z
-// INLINE: 00795230 ?push_back@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@QAEXABV?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@@Z
+// INSTANTIATE: template class std::vector<NodeReference<Elemental::TextPrimitive> >;
+// INSTANTIATE: template class Dictionary<int, sr::HUDBitmap*, std::less<int>, HeapAllocator<std::pair<const int, sr::HUDBitmap*> > >;
+// INSTANTIATE: template class Dictionary<sr::HUDItem, sr::HUDBitmap*, std::less<sr::HUDItem>, HeapAllocator<std::pair<const sr::HUDItem, sr::HUDBitmap*> > >;
+// INSTANTIATE: template class std::vector<ResourceId>;
+// INSTANTIATE: template class std::vector<std::vector<ResourceId> >;
+// INLINE: 0078af90 ?size@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBEIXZ
+// INLINE: 0078afb0 ??A?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBEABV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
+// INLINE: 0078afc0 ??A?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAEAAV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
+// INLINE: 0078afd0 ??A?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBEABV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@1@I@Z
+// INLINE: 0078b030 ?capacity@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBEIXZ
+// INLINE: 0078b050 ?_Xlen@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@KAXXZ
+// INLINE: 0078b0c0 ?capacity@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBEIXZ
+// INLINE: 0078b0e0 ?size@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBEIXZ
+// INLINE: 0078b100 ?_Xlen@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@KAXXZ
+// INLINE: 0078b1c0 ??8const_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
+// INLINE: 0078b4b0 ??G?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBEHABV01@@Z
+// INLINE: 0078b4d0 ??G?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBEHABV01@@Z
+// INLINE: 0078b4e0 ?begin@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@XZ
+// INLINE: 0078b4f0 ?end@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@XZ
+// INLINE: 0078b540 ?_Min@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@PAU342@@Z
+// INLINE: 0078b5a0 ??Y?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 0078b5c0 ??Y?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAEAAV01@H@Z
+// INLINE: 0078b5f0 ??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@1@AB_N@Z
+// INLINE: 0078b640 ?construct@?$HeapAllocator@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@@@QAEXPAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@ABQAU234@@Z
+// INLINE: 0078b660 ?_Max@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@PAU342@@Z
+// INLINE: 0078b690 ?construct@?$HeapAllocator@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@@@QAEXPAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@ABQAU234@@Z
+// INLINE: 0078b710 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEXXZ
+// INLINE: 0078b7b0 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@2@D@Z
+// INLINE: 0078b940 ??8?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 0078b970 ??$swap@PAV?$NodeReference@VTextPrimitive@Elemental@@@@@std@@YAXAAPAV?$NodeReference@VTextPrimitive@Elemental@@@@0@Z
+// INLINE: 0078b9d0 ??8?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBE_NABV01@@Z
+// INLINE: 0078c2c0 ?deallocate@?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@QAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
+// INLINE: 0078c2f0 ?deallocate@?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@QAEXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@I@Z
+// INLINE: 0078c410 ??G?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBEHABV?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@1@@Z
+// INLINE: 0078c430 ??G?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBEHABV?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@1@@Z
+// INLINE: 0078c490 ?deallocate@?$allocator@UResourceId@@@std@@QAEXPAUResourceId@@I@Z
+// INLINE: 0078c4a0 ?_Lbound@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@ABW4HUDItem@sr@@@Z
+// INLINE: 0078c4d0 ?deallocate@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@@@QAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@I@Z
+// INLINE: 0078c530 ?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEXXZ
+// INLINE: 0078c580 ??Y?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 0078c5a0 ??Y?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAEAAV01@H@Z
+// INLINE: 0078c680 ?_Lrotate@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@@Z
+// INLINE: 0078c6d0 ?_Rrotate@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@@Z
+// INLINE: 0078c740 ??Fconst_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078c910 ??$_Allocate@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@IPAV1@@Z
+// INLINE: 0078c9a0 ??$_Allocate@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@IPAV10@@Z
+// INLINE: 0078ca30 ??$_Construct@V?$NodeReference@VTextPrimitive@Elemental@@@@V1@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@ABV1@@Z
+// INLINE: 0078caa0 ??9const_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
+// INLINE: 0078cae0 ??9?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 0078d180 ??0Iterator@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@XZ
+// INLINE: 0078d190 ?begin@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBE?AV?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@XZ
+// INLINE: 0078d1a0 ?end@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBE?AV?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@XZ
+// INLINE: 0078d1b0 ?allocate@?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@QAEPAV?$NodeReference@VTextPrimitive@Elemental@@@@I@Z
+// INLINE: 0078d1d0 ?begin@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@XZ
+// INLINE: 0078d1e0 ?end@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@XZ
+// INLINE: 0078d1f0 ?allocate@?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@QAEPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@I@Z
+// INLINE: 0078d210 ?begin@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBE?AV?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@XZ
+// INLINE: 0078d220 ?begin@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@2@XZ
+// INLINE: 0078d270 ?begin@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@XZ
+// INLINE: 0078d2f0 ?begin@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@XZ
+// INLINE: 0078d300 ?lower_bound@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABW4HUDItem@sr@@@Z
+// INLINE: 0078d330 ?_Erase@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@@Z
+// INLINE: 0078d380 ??Econst_iterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078d390 ??H?$_Vector_const_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QBE?AV01@H@Z
+// INLINE: 0078d3b0 ??H?$_Vector_const_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QBE?AV01@H@Z
+// INLINE: 0078d3d0 ??Fiterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078d3e0 ??Fiterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078d460 ?allocate@?$HeapAllocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@@@QAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@I@Z
+// INLINE: 0078d4b0 ?construct@?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@QAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@ABV3@@Z
+// INLINE: 0078d4d0 ??$_Copy_backward_opt@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@Urandom_access_iterator_tag@std@@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078d560 ??$_Uninit_copy@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@@std@@YAPAUResourceId@@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0PAU1@AAV?$allocator@UResourceId@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078d590 ??$_Destroy@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
+// INLINE: 0078d5a0 ??$_Uninit_copy@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@@std@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0PAU1@AAV?$allocator@UResourceId@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078d650 ?_Buy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAE_NI@Z
+// INLINE: 0078d6a0 ?_Buy@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAE_NI@Z
+// INLINE: 0078d720 ?clear@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEXXZ
+// INLINE: 0078d750 ??0Iterator@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE@PAV1@@Z
+// INLINE: 0078d780 ??Eiterator@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078d790 ??0Iterator@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@PAV1@@Z
+// INLINE: 0078d7c0 ??Eiterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAEAAV012@XZ
+// INLINE: 0078d7f0 ?find@?$_Tree@V?$_Tmap_traits@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
+// INLINE: 0078d860 ?find@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABW4HUDItem@sr@@@Z
+// INLINE: 0078dc80 ?erase@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
+// INLINE: 0078df30 ?_Buynode@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@XZ
+// INLINE: 0078dfa0 ?_Buynode@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@2@D@Z
+// INLINE: 0078e030 ??Eiterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AV012@H@Z
+// INLINE: 0078e050 ??$_Fill@PAV?$NodeReference@VTextPrimitive@Elemental@@@@V1@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0ABV1@@Z
+// INLINE: 0078e0d0 ??$_Move_backward_opt@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@3@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078e0f0 ??$unchecked_uninitialized_copy@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@@stdext@@YAPAUResourceId@@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@0PAU1@AAV?$allocator@UResourceId@@@3@@Z
+// INLINE: 0078e120 ?destroy@?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@QAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
+// INLINE: 0078e130 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@@stdext@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@0PAU1@AAV?$allocator@UResourceId@@@3@@Z
+// INLINE: 0078e160 ??$_Uninit_copy@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@PAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@2@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@0@0PAV1@AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078e1e0 ??$_Uninit_copy@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078ea10 ??0?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAE@XZ
+// INLINE: 0078ea20 ??0?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAE@XZ
+// INLINE: 0078ea30 ?BeginByCall@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE?AVIterator@1@XZ
+// INLINE: 0078ea80 ?BeginByCall@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE?AVIterator@1@XZ
+// INLINE: 0078eaa0 ?Clear@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAEXXZ
+// INLINE: 0078eaf0 ??0Iterator@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE@PAV1@ABH@Z
+// INLINE: 0078eb30 ??0Iterator@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@PAV1@ABW4HUDItem@sr@@@Z
+// INLINE: 0078ee50 ?erase@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z
+// INLINE: 0078ef10 ?_Init@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEXXZ
+// INLINE: 0078ef40 ?_Insert@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@2@ABU?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@2@@Z
+// INLINE: 0078f140 ??$_Unchecked_move_backward@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@@stdext@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00@Z
+// INLINE: 0078f170 ??$_Ucopy@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEPAUResourceId@@V?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@1@0PAU2@@Z
+// INLINE: 0078f1a0 ??$_Destroy_range@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 0078f220 ??$_Uninit_fill_n@PAV?$NodeReference@VTextPrimitive@Elemental@@@@IV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@IABV1@AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078f2a0 ??$_Uninit_move@PAUResourceId@@PAU1@V?$allocator@UResourceId@@@std@@U_Undefined_move_tag@3@@std@@YAPAUResourceId@@PAU1@00AAV?$allocator@UResourceId@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0078f2c0 ??$_Ucopy@PAUResourceId@@@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEPAUResourceId@@PAU2@00@Z
+// INLINE: 0078f2f0 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@PAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@2@@stdext@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@0PAV1@AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@3@@Z
+// INLINE: 0078f320 ??$unchecked_uninitialized_copy@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@stdext@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@Z
+// INLINE: 007904b0 ?FindByCall@?$Dictionary@HPAVHUDBitmap@sr@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHPAVHUDBitmap@sr@@@std@@@@@@QAE?AVIterator@1@ABH@Z
+// INLINE: 007904f0 ?FindByCall@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE?AVIterator@1@ABW4HUDItem@sr@@@Z
+// INLINE: 007905a0 ??0?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE@ABU?$less@W4HUDItem@sr@@@1@ABV?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@Z
+// INLINE: 007905d0 ?_Tidy@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@IAEXXZ
+// INLINE: 00790610 ??0?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE@ABV01@@Z
+// INLINE: 007907a0 ?insert@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@2@@Z
+// INLINE: 00790860 ??$_Destroy_range@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@@Z
+// INLINE: 00790880 ??$unchecked_uninitialized_fill_n@PAV?$NodeReference@VTextPrimitive@Elemental@@@@IV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@stdext@@YAXPAV?$NodeReference@VTextPrimitive@Elemental@@@@IABV1@AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@Z
+// INLINE: 007908b0 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@@stdext@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@0PAU1@AAV?$allocator@UResourceId@@@3@@Z
+// INLINE: 007908e0 ??$_Uninit_move@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@U_Undefined_move_tag@3@@std@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00790900 ??$_Uninit_move@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAUResourceId@@V?$allocator@UResourceId@@@2@U_Undefined_move_tag@2@@std@@YAPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0PAU1@AAV?$allocator@UResourceId@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00790920 ??$_Construct@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V12@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@ABV10@@Z
+// INLINE: 00790c30 ?_Destroy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEXPAV?$NodeReference@VTextPrimitive@Elemental@@@@0@Z
+// INLINE: 00790c50 ?_Tidy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEXXZ
+// INLINE: 00790ca0 ?_Ufill@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV3@IABV3@@Z
+// INLINE: 00790d20 ??1?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE@XZ
+// INLINE: 00790ed0 ?insert@?$_Tree@V?$_Tmap_traits@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@2@@Z
+// INLINE: 00791040 ??$_Umove@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEPAUResourceId@@V?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@1@0PAU2@@Z
+// INLINE: 00791070 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@PAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@2@@stdext@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@0PAV1@AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@3@@Z
+// INLINE: 007910a0 ??$_Unchecked_uninitialized_move@PAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@stdext@@YAPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV1@00AAV?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@Z
+// INLINE: 007910d0 ??4?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEAAV01@ABV01@@Z
+// INLINE: 00791200 ?construct@?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@QAEXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@ABV32@@Z
+// INLINE: 00791220 ??$_Destroy@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@@Z
+// INLINE: 00791250 ?swap@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEXAAV12@@Z
+// INLINE: 00791340 ?reserve@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEXI@Z
+// INLINE: 00791430 ??1?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAE@XZ
+// INLINE: 007914c0 ??1?$map@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@std@@QAE@XZ
+// INLINE: 007915a0 ??0?$map@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@std@@QAE@XZ
+// INLINE: 007915d0 ??A?$map@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@std@@QAEAAPAVHUDBitmap@sr@@ABW4HUDItem@3@@Z
+// INLINE: 00791640 ??$_Umove@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEPAV?$NodeReference@VTextPrimitive@Elemental@@@@V?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@1@0PAV2@@Z
+// INLINE: 00791670 ??$_Umove@PAV?$NodeReference@VTextPrimitive@Elemental@@@@@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEPAV?$NodeReference@VTextPrimitive@Elemental@@@@PAV2@00@Z
+// INLINE: 007916a0 ??$_Fill@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V12@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0ABV10@@Z
+// INLINE: 007916d0 ?destroy@?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@std@@QAEXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@@Z
+// INLINE: 00791710 ??$swap@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@YAXAAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0@Z
+// INLINE: 00791740 ?reserve@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAEXI@Z
+// INLINE: 007918d0 ??0?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@XZ
+// INLINE: 00791900 ??1?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAE@XZ
+// INLINE: 00791940 ?Set@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QAEXABW4HUDItem@sr@@ABQAVHUDBitmap@3@@Z
+// INLINE: 00791960 ?_Insert_n@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@IAEXV?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@IABV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
+// INLINE: 00791c00 ??$fill@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V12@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0ABV10@@Z
+// INLINE: 00791c30 ??$_Destroy_range@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 00791c70 ??$_Uninit_fill_n@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IV12@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@IABV10@AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00791d20 ??$_Move_backward_opt@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@Urandom_access_iterator_tag@2@@std@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@PAV10@00Urandom_access_iterator_tag@0@U_Swap_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00791d70 ??$_Uninit_move@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@0@0PAV10@AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@0@U_Swap_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00791e60 ??$_Uninit_move@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@PAV10@00AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@0@U_Swap_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00791f50 ?insert@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@2@V32@ABV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
+// INLINE: 00791fa0 ??$_Destroy_range@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@0@0AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@0@@Z
+// INLINE: 00791fc0 ??$unchecked_uninitialized_fill_n@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IV12@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@stdext@@YAXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IABV12@AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@Z
+// INLINE: 00791ff0 ??$_Unchecked_move_backward@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@@stdext@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@00@Z
+// INLINE: 00792020 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@stdext@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@0PAV12@AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@Z
+// INLINE: 00792050 ??$_Unchecked_uninitialized_move@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@stdext@@YAPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@PAV12@00AAV?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@Z
+// INLINE: 00792380 ?push_back@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$allocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@std@@@std@@QAEXABV?$NodeReference@VTextPrimitive@Elemental@@@@@Z
+// INLINE: 007923f0 ?_Destroy@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEXPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@0@Z
+// INLINE: 00792410 ?_Tidy@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEXXZ
+// INLINE: 00792460 ?_Ufill@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@PAV32@IABV32@@Z
+// INLINE: 007924a0 ??$_Umove@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@1@V?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@1@0PAV21@@Z
+// INLINE: 007924d0 ??$_Umove@PAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEPAV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@1@PAV21@00@Z
+// INLINE: 007926d0 ??1?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAE@XZ
+// INLINE: 00792720 ?reserve@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAEXI@Z
+// INLINE: 00792820 ?_Insert_n@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@IAEXV?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@IABV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@@Z
+// INLINE: 007950b0 ?insert@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@2@V32@ABV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@@Z
+// INLINE: 00795230 ?push_back@?$vector@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@V?$allocator@V?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@@2@@std@@QAEXABV?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@2@@Z
+// INLINE: 0078b1e0 ??R?$less@H@std@@QBE_NABH0@Z
+// INLINE: 0078b2a0 ??R?$less@W4HUDItem@sr@@@std@@QBE_NABW4HUDItem@sr@@0@Z
+// INLINE: 0078c290 ?IsAtEnd@Iterator@?$Dictionary@W4HUDItem@sr@@PAVHUDBitmap@2@U?$less@W4HUDItem@sr@@@std@@V?$HeapAllocator@U?$pair@$$CBW4HUDItem@sr@@PAVHUDBitmap@2@@std@@@@@@QBE_NXZ

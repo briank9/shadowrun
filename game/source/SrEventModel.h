@@ -24,6 +24,9 @@ struct SubEffect
 class srEventModel : public PixelStorm::EventModel
 {
 public:
+    static void RegisterClass();                                       // 0x007dcc80
+    static void UnregisterClass();                                     // 0x007dc810
+
     srEventModel(ClassData* classData);                                // 0x007dc9b0
     virtual ~srEventModel();                                           // 0x007dc8e0
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x007dcfa0

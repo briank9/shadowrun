@@ -107,11 +107,11 @@ void srPlayer::OnCharacterLost()
 
 // Asks the server to give money to another player.
 // FUNCTION: 0077bc70 ?RequestGift@srPlayer@sr@@UAEXHH@Z
-void srPlayer::RequestGift(int unknown1, int unknown2) { GetObjectManager()->RequestGift(this, unknown1, unknown2); }
+void srPlayer::RequestGift(int unknown1, int unknown2) { GetObjectManager()->RequestGift(this, (srPlayer*)unknown1, unknown2); }
 
 // Asks the server for a change of this player: passes the object and the arguments on to the function that sends the message.
 // FUNCTION: 0077bc90 ?RequestPurchaseAmmo@srPlayer@sr@@UAEXHH@Z
-void srPlayer::RequestPurchaseAmmo(int unknown1, int unknown2) { GetObjectManager()->RequestAmmo(this, unknown1, unknown2); }
+void srPlayer::RequestPurchaseAmmo(int unknown1, int unknown2) { GetObjectManager()->RequestAmmo(this, *(const ResourceId*)unknown1, unknown2); }
 
 // Keeps a copy of the quick slots and empties them, before the character changes.
 // FUNCTION: 0077bcb0 ?PutAwaySpells@srPlayer@sr@@UAEXXZ
@@ -196,15 +196,15 @@ bool srPlayer::IsQuickSlotFree(int slot)
 }
 
 // Asks the server to give the player a tech or to take it away, with the quick slot for it.
-// FUNCTION: 0077bec0 ?RequestTechChange@srPlayer@sr@@QAEXHHHH@Z
-void srPlayer::RequestTechChange(int tech, int isAdded, int unknown, int slot)
+// FUNCTION: 0077bec0 ?RequestTechChange@srPlayer@sr@@QAEXH_NHH@Z
+void srPlayer::RequestTechChange(int tech, bool isAdded, int unknown, int slot)
 {
     GetObjectManager()->RequestTechChange(this, tech, isAdded, unknown, slot);
 }
 
 // Asks the server for a change of this player: passes the object and the arguments on to the function that sends the message.
-// FUNCTION: 0077bef0 ?RequestMagicChange@srPlayer@sr@@QAEXHHHH@Z
-void srPlayer::RequestMagicChange(int magic, int isAdded, int unknown, int slot)
+// FUNCTION: 0077bef0 ?RequestMagicChange@srPlayer@sr@@QAEXH_NHH@Z
+void srPlayer::RequestMagicChange(int magic, bool isAdded, int unknown, int slot)
 {
     GetObjectManager()->RequestMagicChange(this, magic, isAdded, unknown, slot);
 }

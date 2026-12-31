@@ -220,7 +220,7 @@ public:
     float GetShareAlive();
     void AddTrigger(Trigger* trigger);
     // All AI objects of the game think in the first turn again.
-    static void ResetTurns();
+    static void ResetTurns();                                          // 0x005cac20
 
     ObjectList<AI>& GetMembers() { return m_members; }
     // INLINE: 005be8f0 ?IsBlocked@AI@gaia@@QBE_NXZ
@@ -240,6 +240,7 @@ public:
     AIBlackboard* GetBlackboard() const { return m_blackboard; }
     bool GetUnknown159() const { return m_unknown159; }
     void SetUnknown159(bool value) { m_unknown159 = value; }
+    // INLINE: 005ce9b0 ?GetUnknownAF@AI@gaia@@QBE_NXZ
     bool GetUnknownAF() const { return m_unknownAF; }
     void SetUnknownAF(bool value) const { const_cast<AI*>(this)->m_unknownAF = value; }
     // Without the names of the groups it belongs to.

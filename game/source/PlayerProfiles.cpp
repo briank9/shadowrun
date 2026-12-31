@@ -865,6 +865,8 @@ void PlayerProfiles::SetKeyboardButtons(const Netlib::LocalUserIndex& user, cons
     Apply(user);
 }
 
+// Left out: Merge (0x00738230) - 33.6% (850 of 822 bytes): the exe calls operator new[] in the first loop and has it in place in the second; 8 forms tried.
+
 // Copies everything about the controls from one profile to another. Without a source the standard values are used.
 // FUNCTION: 00738570 ?CopySettings@PlayerProfiles@sr@@QAEXPAVPlayerProfile@2@PBV32@@Z
 void PlayerProfiles::CopySettings(PlayerProfile* profile, const PlayerProfile* from)
@@ -968,3 +970,11 @@ void PlayerProfiles::SetButtonLayout(const Netlib::LocalUserIndex& user, int num
     layout->Release();
 }
 }
+// INSTANTIATE: template class Array<sr::ButtonCommand>;
+// INLINE: 00736bc0 ?SetSize@?$Array@UButtonCommand@sr@@@@QAEXH@Z
+// INLINE: 00737850 ?Assign@?$Array@UButtonCommand@sr@@@@QAEXPBUButtonCommand@sr@@H@Z
+// INLINE: 007378e0 ?GrowTo@?$Array@UButtonCommand@sr@@@@QAEXH@Z
+// INLINE: 00737cc0 ?Append@?$Array@UButtonCommand@sr@@@@QAEXABUButtonCommand@sr@@@Z
+// INLINE: 00737d70 ?CopyFrom@?$Array@UButtonCommand@sr@@@@QAEXPBV1@@Z
+// INLINE: 00737f60 ??0?$Array@UButtonCommand@sr@@@@QAE@ABV0@@Z
+// INLINE: 00737fd0 ??4?$Array@UButtonCommand@sr@@@@QAEAAV0@ABV0@@Z

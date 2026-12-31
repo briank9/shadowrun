@@ -229,6 +229,15 @@ public:
     void SetUnknown349(bool value) { m_unknown349 = value; }
     void SetUnknown348(bool value) { m_unknown348 = value; }
     ObjectHandle<Biped>& GetOwnerBiped() { return m_owner; }
+    // Whether sr::ObjectManager has it in its list of tracked ones, see Entity::SetTracked.
+    bool IsTracked() const { return m_unknown58; }
+    // Whether it goes away, or is killed, when its time is over.
+    // INLINE: 0071e2d0 ?IsRemovedLater@Object@sr@@QBE_NXZ
+    bool IsRemovedLater() const { return m_isRemovedLater; }
+    // INLINE: 0071e2e0 ?IsKilledLater@Object@sr@@QBE_NXZ
+    bool IsKilledLater() const { return m_isKilledLater; }
+    // INLINE: 0071e2f0 ?GetTimeLeft@Object@sr@@QBEMXZ
+    float GetTimeLeft() const { return m_timeLeft; }
     const ObjectHandle<srPlayer>& GetOwnerPlayer() const { return m_ownerPlayer; }
     bool HasLastingEffect() const { return m_hasLastingEffect; }
     ObjectModel* GetModel() const { return (ObjectModel*)m_model.Get(); }

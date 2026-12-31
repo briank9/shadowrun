@@ -180,7 +180,13 @@ public:
 
 private:
     Data* m_data;                                                      // +0x00
-    int   m_unknown04[2];                                              // +0x04
+    char  m_unknown04;                                                 // +0x04
+    bool  m_unknown05;                                                 // +0x05
+    bool  m_unknown06;                                                 // +0x06
+    bool  m_unknown07;                                                 // +0x07
+    bool  m_unknown08;                                                 // +0x08
+    bool  m_unknown09;                                                 // +0x09
+    bool  m_unknown0A;                                                 // +0x0a
 };
 }
 

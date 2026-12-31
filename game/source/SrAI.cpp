@@ -88,7 +88,8 @@ static __forceinline float GetLength(const Vec3& v)
     return sqrtf((float)(y * y + x * x + z * z));
 }
 
-float GetWeightedDistanceSquared(const Vec3& a, const Vec3& b);        // 0x005cd700
+namespace gaia { float GetWeightedDistanceSquared(const Vec3& a, const Vec3& b); }       // 0x005cd700
+using gaia::GetWeightedDistanceSquared;
 bool FormatNumber(SharedWString& out, int value);                      // 0x00488ab0
 
 // Writes a text of at most 63 characters into a buffer on the stack.
@@ -99,6 +100,10 @@ void FormatText(ShortText& out, const wchar_t* format, ...)
     va_start(arguments, format);
     vswprintf_s(out, sizeof(out) / sizeof(out[0]), format, arguments);
 }
+
+// The real one of two places while the object is seen or heard, otherwise the one that is remembered.
+// FUNCTION: 00770ab0 ?GetUnknown80@Threat@gaia@@QAEABUMatrix4x3@@XZ
+const Matrix4x3& gaia::Threat::GetUnknown80() { return LookUpUnknown80(); }
 
 namespace sr
 {
@@ -952,10 +957,10 @@ void srAI::Vf4B()
 }
 
 // Nothing for the character of a person who is not there.
-// FUNCTION: 007731f0 ?CreateThreatFromCharacter@srAI@sr@@UAEPAVThreat@gaia@@PAVAI@4@@Z
-gaia::Threat* srAI::CreateThreatFromCharacter(gaia::AI* character)
+// FUNCTION: 007731f0 ?CreateThreatFromCharacter@srAI@sr@@UAEPAVThreat@gaia@@PAVEntity@Adept@@@Z
+gaia::Threat* srAI::CreateThreatFromCharacter(Adept::Entity* character)
 {
-    if (character->GetClass()->IsDerivedFrom(Biped::s_class) && !((Adept::Entity*)character)->GetAI().Get())
+    if (character->GetClass()->IsDerivedFrom(Biped::s_class) && !character->GetAI().Get())
         return 0;
     return new srThreat(this, character);
 }

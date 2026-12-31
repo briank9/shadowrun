@@ -1741,9 +1741,11 @@ void ControllerProfile::RegisterClass()
 }
 
 // Ignores a button until it is let go. A button that is ignored already is not added again.
-// FUNCTION: 0076e680 ?Block@ControllerProfile@sr@@QAEXUButtonNumber@2@@Z
-void ControllerProfile::Block(ButtonNumber button)
+// FUNCTION: 0076e680 ?Block@ControllerProfile@sr@@QAEXH@Z
+void ControllerProfile::Block(int number)
 {
+    const ButtonNumber& button = *(const ButtonNumber*)&number;       // the callers pass a plain number
+
     ButtonNumbers::iterator end = m_blockedButtons.end();
     ButtonNumbers::iterator i = m_blockedButtons.begin();
     while (i != end)

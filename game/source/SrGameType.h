@@ -190,7 +190,7 @@ public:
 
     // Entries of the table of the races; 0 when there is none.
     int  GetStartMoney() const { return m_startMoney; }
-    int  GetMaxObjectsOfCharacter() const { return m_unknown14C; }     // the scripts ask for so many; the name is a guess
+    int  GetMaxObjectsOfCharacter() const { return m_nextObjectNumber; } // the scripts ask for all numbers given so far; the name is a guess
     // Whether a new race has to wait for the next life: the round runs, or the match is over.
     bool IsTooLateForRace();                                           // 0x00752cc0  the name is ours
     int  GetRound() const { return m_round; }
@@ -409,6 +409,12 @@ public:
     bool AreStatisticsShown() const { return m_areStatisticsShown; }
     // INLINE: 00797860 ?AreScoresShown@srGameType@sr@@QBE_NXZ
     bool AreScoresShown() const { return m_areScoresShown; }
+    void HideResults()
+    {
+        m_areStatisticsShown = false;
+        m_areScoresShown = false;
+    }
+    bool IsAnyResultShown() const { return m_areStatisticsShown || m_areScoresShown; }
 
 protected:
     // Names of sounds, one for each team.

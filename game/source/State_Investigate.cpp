@@ -250,7 +250,7 @@ void State_Investigate::Leave()
     m_unknown46 = 0;
     if (m_check != -1)
     {
-        owner->ForgetCheck(m_check);
+        owner->GetPlaceCheckResult(m_check);
         m_check = -1;
     }
     State::Leave();

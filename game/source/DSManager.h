@@ -45,6 +45,7 @@ struct DSManagerLock
         InitializeCriticalSection(m_section);
         m_depth = 0;
     }
+    ~DSManagerLock() { DeleteCriticalSection(m_section); }
     void Enter()
     {
         EnterCriticalSection(m_section);

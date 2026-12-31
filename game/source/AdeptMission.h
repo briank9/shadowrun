@@ -50,6 +50,7 @@ public:
     const Array<ResourceId>& GetObjectFiles() const { return m_unknown48; }
     // INLINE: 007cd8f0 ?GetWorldFile@Mission@Adept@@QBEABUResourceId@@XZ
     const ResourceId& GetWorldFile() const { return m_unknown50; }
+    const ResourceId& GetAIMapFile() const { return m_aiMapFile; }
 
     static NodeClassData* s_class;                                     // 0x0127934c
 
@@ -62,7 +63,7 @@ protected:
     Array<ResourceId>                                  m_unknown48;         // +0x48
     ResourceId                                         m_unknown50;         // +0x50
     ObjectHandle<Node>                                 m_unknown58;         // +0x58
-    ResourceId                                         m_unknown60;         // +0x60
+    ResourceId                                         m_aiMapFile;         // +0x60  the AI map; there may be none
     FDataAggregate*                                    m_banks;             // +0x68
 };
 }

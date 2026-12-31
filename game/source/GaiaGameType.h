@@ -73,6 +73,9 @@ public:
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279c44
 
+    // For the names of objects that characters make, see ObjectNames.h.
+    int TakeObjectNumber() { return m_nextObjectNumber++; }
+
 protected:
     ObjectList<Encounter> m_encounters;                                // +0xf0
     bool                  m_unknown100;                                // +0x100
@@ -85,6 +88,6 @@ protected:
     ScriptStringTable*    m_texts;                                     // +0x138
     ResourceId            m_encountersFile;                            // +0x140
     int                   m_unknown148;                                // +0x148
-    int                   m_unknown14C;                                // +0x14c
+    int                   m_nextObjectNumber;                          // +0x14c
 };
 }

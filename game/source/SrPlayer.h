@@ -145,8 +145,8 @@ public:
     void SetQuickSlot(int slot, int tech, int magic, int item);
     void UseQuickSlot(int slot);
 
-    void RequestTechChange(int tech, int isAdded, int unknown, int slot);
-    void RequestMagicChange(int magic, int isAdded, int unknown, int slot);
+    void RequestTechChange(int tech, bool isAdded, int unknown, int slot);
+    void RequestMagicChange(int magic, bool isAdded, int unknown, int slot);
     void RequestRemoveTech();
     void RequestRemoveMagic();
     void AddTech(int tech, int slot);
@@ -298,6 +298,15 @@ public:
     // What the flag says is not known.
     // INLINE: 0077c840 ?ClearUnknown24C@srPlayer@sr@@QAEXXZ
     void ClearUnknown24C() { m_unknown24C = false; }
+    // INLINE: 0071e340 ?IsAbandoned@srPlayer@sr@@QBE_NXZ
+    bool IsAbandoned() const { return m_isAbandoned; }
+    // INLINE: 0071e380 ?GetUnknown24C@srPlayer@sr@@QBE_NXZ
+    bool GetUnknown24C() const { return m_unknown24C; }
+    // The seconds until he gets a new character; 999 when none is counted.
+    // INLINE: 0071e350 ?SetCountdown@srPlayer@sr@@QAEXM@Z
+    void SetCountdown(float seconds) { m_countdown = seconds; }
+    // INLINE: 0071e370 ?GetCountdown@srPlayer@sr@@QBEMXZ
+    float GetCountdown() const { return m_countdown; }
     void SetUnknown130(const Adept::PlayerIdentifier* player);         // 0x007d22a0
     void SetUnknown180(const Adept::PlayerIdentifier* player);         // 0x007acb50
 

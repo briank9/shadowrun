@@ -153,8 +153,8 @@ void srThreat::UpdatePlace()
 }
 
 // Beside the distance it counts what the threat is and does, whom the owner fights already and the settings for its team.
-// FUNCTION: 00957840 ?GetNearness@srThreat@sr@@UAENXZ
-double srThreat::GetNearness()
+// FUNCTION: 00957840 ?GetNearness@srThreat@sr@@UAEMXZ
+float srThreat::GetNearness()
 {
     srAI* owner = (srAI*)m_owner.LookUp();
     if (owner->GetSrEntity()->m_unknown168[3] && !owner->GetMagician() && m_unknown446)
@@ -593,8 +593,8 @@ int srThreat::UpdateAwareness(bool unknown)
 }
 
 // About a character.
-// FUNCTION: 00958c70 ??0srThreat@sr@@QAE@PAVsrAI@1@PAVAI@gaia@@@Z
-srThreat::srThreat(srAI* owner, gaia::AI* character)
+// FUNCTION: 00958c70 ??0srThreat@sr@@QAE@PAVsrAI@1@PAVEntity@Adept@@@Z
+srThreat::srThreat(srAI* owner, Adept::Entity* character)
     : gaia::Threat(owner, character)
 {
     m_unknown4D0[3] = false;

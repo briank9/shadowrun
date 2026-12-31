@@ -712,8 +712,8 @@ void HudRenderer::AddPendingPicture(HUDPicture* picture)
 }
 // INLINE: 006f8260 ?ResizeByCopy@?$Array@UVec2@@@@QAEXH@Z
 // INSTANTIATE: template void Array<Vec2>::ResizeByCopy(int);
-// INLINE: 006f78d0 ?_Xlen@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@KAXXZ
-// INLINE: 006f7940 ?_Xlen@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@KAXXZ
+// INLINE: 006f78d0 ?_Xlen@?$vector@UPendingPicture@sr@@V?$HeapAllocator@UPendingPicture@sr@@@@@std@@KAXXZ
+// INLINE: 006f7940 ?_Xlen@?$vector@PAVHudDrawItem@sr@@V?$HeapAllocator@PAVHudDrawItem@sr@@@@@std@@KAXXZ
 // INLINE: 006f7a80 ??$_Copy_opt@PAUPendingPicture@sr@@PAU12@Urandom_access_iterator_tag@std@@@std@@YAPAUPendingPicture@sr@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 006f7ad0 ??$_Copy_opt@PAPAVHudDrawItem@sr@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVHudDrawItem@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 006f7b10 ??$_Fill@PAUPendingPicture@sr@@U12@@std@@YAXPAUPendingPicture@sr@@0ABU12@@Z

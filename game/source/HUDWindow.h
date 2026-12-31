@@ -26,7 +26,9 @@ class HUDElement;
 class humanPlayer;
 
 typedef Dictionary<int, HUDBitmap*, std::less<int>, HeapAllocator<std::pair<const int, HUDBitmap*> > > AbilityIcons;
-typedef Dictionary<unsigned, HUDBitmap*, std::less<unsigned>, HeapAllocator<std::pair<const unsigned, HUDBitmap*> > > ItemIcons;
+// A thing that has an icon of its own. The original compares the numbers with their sign, so it had a negative one. The name is ours.
+enum HUDItem { kHUDNoItem = -1 };
+typedef Dictionary<HUDItem, HUDBitmap*, std::less<HUDItem>, HeapAllocator<std::pair<const HUDItem, HUDBitmap*> > > ItemIcons;
 
 class HUDWindow : public Node
 {
@@ -71,6 +73,7 @@ public:
     void AddPanel(HUDElement* panel);                                  // 0x00791280
     HUDElement* FindPanel(int number);                                 // 0x0078e260
     void RemovePanel(HUDElement* panel);                               // 0x0078cb00
+    void ReleaseUnknown6C();                                           // 0x0078cb70
     HUDElement* GetReticle();                                          // 0x0078cbc0
     HUDElement* GetBindingWheel();                                     // 0x0078cc10
     void SetReticleVisible(bool isVisible);                            // 0x0078cc60
@@ -94,13 +97,13 @@ public:
 
     HUDBitmap* GetTechIconSmall(int tech);                             // 0x00790980
     HUDBitmap* GetMagicIconSmall(int magic);                           // 0x007909c0
-    HUDBitmap* GetItemIconSmall(unsigned item);                        // 0x00790a00
+    HUDBitmap* GetItemIconSmall(HUDItem item);                       // 0x00790a00
     HUDBitmap* GetTechIconLarge(int tech);                             // 0x00790a40
     HUDBitmap* GetMagicIconLarge(int magic);                           // 0x00790a80
-    HUDBitmap* GetItemIconLarge(unsigned item);                        // 0x00790ac0
+    HUDBitmap* GetItemIconLarge(HUDItem item);                       // 0x00790ac0
     HUDBitmap* GetTechIconForBuying(int tech);                         // 0x00790b00
     HUDBitmap* GetMagicIconForBuying(int magic);                       // 0x00790b40
-    HUDBitmap* GetItemIconForBuying(unsigned group);                   // 0x00790b80
+    HUDBitmap* GetItemIconForBuying(HUDItem group);                  // 0x00790b80
 
     SharedWString FormatPickUpOffer(const SharedWString& item, const SharedWString& oldItem);   // 0x00792080
     SharedWString FormatPickedUp(const SharedWString& item);           // 0x00792280
@@ -127,7 +130,7 @@ public:
 
 private:
     enum { kNumLanguages = 11 };
-    typedef std::vector<ResourceId, HeapAllocator<ResourceId> > FontIds;
+    typedef std::vector<ResourceId> FontIds;
     typedef NodeReference<Elemental::TextPrimitive> FontReference;
 
     Array<ResourceId>         m_textTables;                            // +0x0c  one for each language
@@ -136,15 +139,15 @@ private:
     HUDPicture                m_plainPicture;                          // +0x20  for lines and rectangles
     bool                      m_usesOtherTexts;                        // +0x58
     ObjectList<HUDElement>    m_panels;                                // +0x5c
-    int                       m_unknown6C;                             // +0x6c
+    ObjectHandle<HUDElement>  m_unknown6C;                             // +0x6c  nobody sets it
     // Panels that are needed often.
     ObjectHandle<HUDElement>  m_slideShow;                             // +0x70
     ObjectHandle<HUDElement>  m_navPoints;                             // +0x74
     ObjectHandle<HUDElement>  m_hintLine;                              // +0x78
     ObjectHandle<HUDElement>  m_reticle;                               // +0x7c
     ObjectHandle<HUDElement>  m_bindingWheel;                          // +0x80
-    std::vector<FontReference, HeapAllocator<FontReference> > m_fonts;   // +0x84
-    std::vector<FontIds, HeapAllocator<FontIds> > m_fontIds;           // +0x94  for each language
+    std::vector<FontReference> m_fonts;                               // +0x84
+    std::vector<FontIds> m_fontIds;                                // +0x94  for each language
 
 public:
     // The texts of the panels. What each one is for can only be seen where it is used.

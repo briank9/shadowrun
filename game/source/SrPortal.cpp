@@ -1,8 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrPortal.cpp - the name is ours, the exe does not give the original one away.
-// The doors and windows between the sectors of a map, at 0x008ef9f0-0x008f0739 in the exe. Not here yet:
-//   0x008f04c0  AttachDebris
-//   0x008f0610, 0x008f0640  Create and RegisterClass
+// The doors and windows between the sectors of a map, at 0x008ef9f0-0x008f0739 in the exe.
 // CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 #include "SrPortal.h"
 #include "EffectLockGuard.h"
@@ -10,6 +8,7 @@
 #include "ElementalSnapshot.h"
 #include "GameAssert.h"
 #include "SrAggregateShape.h"
+#include "SrClassGroup.h"
 #include "SrDebrisMesh.h"
 
 namespace sr
@@ -24,6 +23,7 @@ extern int  g_numPartsDrawn;                                           // 0x0195
 extern int  g_numPartsHidden;                                          // 0x01957950
 
 NodeClassData* srPortal::s_class;                                      // 0x0195a0f4
+static const unsigned short s_versions[] = { 0 };                      // 0x00f5de14
 
 // FUNCTION: 008efa20 ?UnregisterClass@srPortal@sr@@SAXXZ
 void srPortal::UnregisterClass()
@@ -314,6 +314,29 @@ void srPortal::DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterSc
 srPortal::srPortal(ClassData* classData) : Portal(classData)
 {
     m_numActiveSectors = 0;
+}
+
+// Adds a piece of debris to the portal.
+// FUNCTION: 008f04c0 ?AttachDebris@srPortal@sr@@QAEXPAVDebrisMesh@2@@Z
+void srPortal::AttachDebris(DebrisMesh* mesh)
+{
+    m_debris += mesh;
+    Elemental::Element* element = mesh->GetElement().LookUp();
+    m_debrisElements += element;
+    element->OnRequestDone(&IO::RequestReference());
+    element->UpdatePlaces(~0u);
+    element->SetParentHandle(this);
+}
+
+// Creates a portal; this function belongs to the data of the class.
+// FUNCTION: 008f0610 ?Create@srPortal@sr@@SAPAXW4HandlePool@@@Z
+void* srPortal::Create(HandlePool pool) { return new (pool) srPortal(s_class); }
+
+// Registers the class, so that portals can be created by name.
+// FUNCTION: 008f0640 ?RegisterClass@srPortal@sr@@SAXXZ
+void srPortal::RegisterClass()
+{
+    s_class = new NodeClassData(L"sr::srPortal", Portal::s_class, kClassGroupShadowrun, 17, 6, s_versions, Create);
 }
 }
 // INLINE: 008ef9f0 ?GetFirstSector@Portal@Adept@@QBEHXZ

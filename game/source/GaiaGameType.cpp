@@ -79,7 +79,7 @@ gaiaGameType::gaiaGameType(ClassData* classData) : Adept::GameTypeRounds(classDa
     m_texts = 0;
     m_encountersFile = g_noResource;
     m_unknown100 = false;
-    m_unknown14C = 0;
+    m_nextObjectNumber = 0;
     m_unknown148 = 0;
 }
 
@@ -164,7 +164,7 @@ Encounter* gaiaGameType::FindSmallestEncounter()
 void gaiaGameType::EnterBuyTime()
 {
     Adept::GameTypeRounds::EnterBuyTime();
-    m_unknown14C = 0;
+    m_nextObjectNumber = 0;
     if (m_isMaster)
         g_worldAI->RequestRestart();
 }

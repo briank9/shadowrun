@@ -5,6 +5,7 @@
 #include "DynamicStream.h"
 #include "NodeReference.h"
 #include "Receiver.h"
+#include "ReceiverMessage.h"
 #include "TeamId.h"
 
 namespace Elemental
@@ -49,6 +50,9 @@ struct ApplicationState
 class Application : public Receiver
 {
 public:
+    // Messages to the application.
+    enum { kMessageLoadQuickGame = 2, kMessageSaveQuickGame = 3, kMessagePauseGame = 4 };
+
     const ObjectHandle<Elemental::Root>& GetRoot() const { return m_root; }
     static void RegisterClass();
     static void UnregisterClass();
@@ -136,6 +140,14 @@ public:
     // Each of the numbered saved games is only written once.
     void RequestSave(int number);
     void RequestPause();
+    bool HasSavedGame() const { return m_hasSavedGame; }
+    // Asks to load the quick game.
+    // INLINE: 0071f1a0 ?RequestLoad@Application@Adept@@QAEXXZ
+    void RequestLoad()
+    {
+        ReceiverDataMessageOf<int> message(kMessageLoadQuickGame, 1, 0, 1);
+        Receive(&message);
+    }
     void RequestResume();
     void UpdateServices(float time);
     // The three parts of a step of the objects.
@@ -156,6 +168,8 @@ public:
     // INLINE: 006f7ca0 ?GetState@Application@Adept@@QBEPAUApplicationState@2@XZ
     ApplicationState* GetState() const { return m_state; }
     int GetUnknown20() const { return m_unknown20; }
+    // For the shadows of the characters, see SrShadowPictures.cpp.
+    ArrayList<Elemental::Canvas*>& GetShadowPictures() { return (ArrayList<Elemental::Canvas*>&)m_unknown2C; }
     // The game stands still as long as this is not 0.
     int GetNumPauses() const { return m_numPauses; }
     int GetUnknown60() const { return m_unknown60; }

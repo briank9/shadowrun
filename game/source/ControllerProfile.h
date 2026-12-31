@@ -134,7 +134,7 @@ public:
     void SetCommands(const Array<ButtonCommand>& commands, bool usesMouse);
     bool IsBlocked(int button) const;
     // A blocked button gives no command until it is let go.
-    void Block(ButtonNumber button);
+    void Block(int button);
     void Unblock(int button);
     void UnblockAll();
 

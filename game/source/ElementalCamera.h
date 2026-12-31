@@ -94,6 +94,22 @@ public:
         UpdateViewportMatrix();
     }
     void SetUnknown44C(bool value) { m_unknown44C = value; }
+    // Leaves a border of the picture empty, when the picture is large enough. The name is a guess.
+    // INLINE: 00727980 ?SetInset@Camera@Elemental@@QAEXH@Z
+    void SetInset(int border)
+    {
+        if (border > 0 && (int)m_viewport.m_width >= border * 2 && (int)m_viewport.m_height >= border * 2)
+        {
+            m_unknown1F0.m_values[0] = m_viewport.m_x + border;
+            m_unknown1F0.m_values[2] = m_viewport.m_x - border * 2 + m_viewport.m_width;
+            m_unknown1F0.m_values[1] = m_viewport.m_y + border;
+            m_unknown1F0.m_values[3] = m_viewport.m_y - border * 2 + m_viewport.m_height;
+            m_unknown44C = true;
+            return;
+        }
+        m_unknown44C = false;
+    }
+    const ArrayList<ObjectHandle<Child> >& GetDrawnObjects() const { return m_drawnObjects; }
 
     // Where a point of the world is on the screen.
     // False when it is nearer than the near plane.

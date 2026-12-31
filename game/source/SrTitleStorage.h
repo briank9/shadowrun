@@ -18,11 +18,15 @@ public:
 class srTitleStorage
 {
 public:
+    srTitleStorage();                                                  // 0x007c0470
+    ~srTitleStorage();                                                 // 0x007c04d0
+
     // Asks once in a second, and an hour after everything was there again.
     void Update();                                                     // 0x007c00a0
 
     char        m_unknown00[0x14c];                                    // +0x00
     BotNameList m_botNames;                                            // +0x14c
+    char        m_unknown154[0x44];                                    // +0x154
 };
 extern srTitleStorage* g_titleStorage;                                 // 0x01957a1c
 }

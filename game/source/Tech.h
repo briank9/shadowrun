@@ -52,10 +52,11 @@ public:
     // INLINE: 00863ab0 ?CollectObjects@Tech@sr@@UAEHPAV?$ObjectList@VObject@sr@@@@@Z
     virtual int CollectObjects(ObjectList<Object>* objects) { return 0; }
     virtual void SetObjects(ObjectList<Object>& objects);
-    // INLINE: 00863ac0 ?Vf21@Tech@sr@@UAEXHHH@Z
-    virtual void Vf21(int unknown1, int unknown2, int unknown3) {}
-    // INLINE: 00863ad0 ?Vf22@Tech@sr@@UAEXH@Z
-    virtual void Vf22(int unknown) {}
+    // Makes the object that the tech stands for, and takes it back; see the same functions of Magic.
+    // INLINE: 00863ac0 ?CreateObject@Tech@sr@@UAEXPBUVec3@@PBUAngles@@0@Z
+    virtual void CreateObject(const Vec3* place, const Angles* angles, const Vec3* velocity) {}
+    // INLINE: 00863ad0 ?RemoveObject@Tech@sr@@UAEXPAVObject@2@@Z
+    virtual void RemoveObject(Object* object) {}
     // INLINE: 00863ae0 ?Vf23@Tech@sr@@UAEXXZ
     virtual void Vf23() {}
 

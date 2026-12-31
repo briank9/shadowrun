@@ -31,6 +31,9 @@ public:
     // For the camera.
     void SetCamera(Camera* camera) { m_camera = camera; }
     void SetSnapshot(Snapshot* snapshot) { m_snapshot = snapshot; }
+    void SetTarget(int target) { m_target = target; }
+    int GetTarget() const { return m_target; }
+    Camera* GetCamera() const { return m_camera; }
 
     static NodeClassData* s_class;                                     // 0x012799b4
 

@@ -231,3 +231,51 @@ void Condition_IsWithin::FinishStep()
     m_wasInside = isInside;
 }
 }
+// INLINE: 005b0b50 ?_Xlen@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@KAXXZ
+// Gets memory for entries of a vector of these; throws when there is none.
+// INLINE: 005b0ec0 ?allocate@?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@QAEPAUPlace@Condition_IsWithin@gaia@@I@Z
+// INLINE: 005b0fa0 ??$_Copy_backward_opt@PAUPlace@Condition_IsWithin@gaia@@PAU123@Urandom_access_iterator_tag@std@@@std@@YAPAUPlace@Condition_IsWithin@gaia@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b14e0 ?reserve@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAEXI@Z
+// INLINE: 005b09b0 ??E?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b09c0 ??8?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005b09e0 ??0?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@QAE@ABV0@@Z
+// The largest number of entries that a vector of these can have.
+// INLINE: 005b09f0 ?max_size@?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@QBEIXZ
+// INLINE: 005b0a00 ??0?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE@PAUPlace@Condition_IsWithin@gaia@@@Z
+// INLINE: 005b0a10 ??D?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEABUPlace@Condition_IsWithin@gaia@@XZ
+// INLINE: 005b0a20 ??G?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEHABV01@@Z
+// INLINE: 005b0a30 ??Y?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005b0a60 ??$_Ptr_cat@PAUPlace@Condition_IsWithin@gaia@@PAU123@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUPlace@Condition_IsWithin@gaia@@0@Z
+// INLINE: 005b0a70 ??$_Move_cat@PAUPlace@Condition_IsWithin@gaia@@@std@@YA?AU_Undefined_move_tag@0@ABQAUPlace@Condition_IsWithin@gaia@@@Z
+// INLINE: 005b0a90 ??$_Ptr_cat@V?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@PAUPlace@Condition_IsWithin@gaia@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAV?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@0@AAPAUPlace@Condition_IsWithin@gaia@@@Z
+// INLINE: 005b0b00 ??E?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b0b10 ??9?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005b0b40 ?max_size@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEIXZ
+// INLINE: 005b0bb0 ??0?$_Vector_val@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAE@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// Gives the memory of a vector of these back to the heap.
+// INLINE: 005b0bc0 ?deallocate@?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@QAEXPAUPlace@Condition_IsWithin@gaia@@I@Z
+// INLINE: 005b0bd0 ??0?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE@PAUPlace@Condition_IsWithin@gaia@@@Z
+// INLINE: 005b0be0 ??D?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEAAUPlace@Condition_IsWithin@gaia@@XZ
+// INLINE: 005b0c40 ??G?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEHABV?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@1@@Z
+// INLINE: 005b0c70 ??Y?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005b0c80 ??$_Destroy_range@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@YAXPAUPlace@Condition_IsWithin@gaia@@0AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 005b0e90 ?begin@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE?AV?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@2@XZ
+// INLINE: 005b0ea0 ?end@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE?AV?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@2@XZ
+// INLINE: 005b0eb0 ??C?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBEPAUPlace@Condition_IsWithin@gaia@@XZ
+// INLINE: 005b0f10 ??H?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QBE?AV01@H@Z
+// INLINE: 005b0f30 ??$_Destroy_range@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@YAXPAUPlace@Condition_IsWithin@gaia@@0AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b0f80 ??0Place@Condition_IsWithin@gaia@@QAE@ABU012@@Z
+// INLINE: 005b0fe0 ??$unchecked_uninitialized_fill_n@PAUPlace@Condition_IsWithin@gaia@@IU123@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@stdext@@YAXPAUPlace@Condition_IsWithin@gaia@@IABU123@AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b1010 ??$unchecked_uninitialized_copy@V?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@PAUPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@stdext@@YAPAUPlace@Condition_IsWithin@gaia@@V?$_Vector_const_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@0PAU123@AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b1090 ?_Destroy@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAEXPAUPlace@Condition_IsWithin@gaia@@0@Z
+// INLINE: 005b10a0 ?_Tidy@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAEXXZ
+// INLINE: 005b10d0 ??$unchecked_uninitialized_copy@PAUPlace@Condition_IsWithin@gaia@@PAU123@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@stdext@@YAPAUPlace@Condition_IsWithin@gaia@@PAU123@00AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b11a0 ??$_Uninit_move@PAUPlace@Condition_IsWithin@gaia@@PAU123@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@U_Undefined_move_tag@std@@@std@@YAPAUPlace@Condition_IsWithin@gaia@@PAU123@00AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b11c0 ??$_Uninit_move@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@PAUPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@U_Undefined_move_tag@2@@std@@YAPAUPlace@Condition_IsWithin@gaia@@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@0@0PAU123@AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b11f0 ??1?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE@XZ
+// INLINE: 005b1220 ?_Ufill@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAEPAUPlace@Condition_IsWithin@gaia@@PAU345@IABU345@@Z
+// INLINE: 005b1300 ??$_Unchecked_uninitialized_move@PAUPlace@Condition_IsWithin@gaia@@PAU123@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@stdext@@YAPAUPlace@Condition_IsWithin@gaia@@PAU123@00AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b1330 ??$_Unchecked_uninitialized_move@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@PAUPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@stdext@@YAPAUPlace@Condition_IsWithin@gaia@@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@0PAU123@AAV?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@Z
+// INLINE: 005b1410 ?erase@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@QAE?AV?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@2@V32@0@Z
+// INLINE: 005b1450 ??$_Umove@PAUPlace@Condition_IsWithin@gaia@@@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAEPAUPlace@Condition_IsWithin@gaia@@PAU234@00@Z
+// INLINE: 005b1480 ??$_Umove@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@@?$vector@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@std@@IAEPAUPlace@Condition_IsWithin@gaia@@V?$_Vector_iterator@UPlace@Condition_IsWithin@gaia@@V?$HeapAllocator@UPlace@Condition_IsWithin@gaia@@@@@1@0PAU234@@Z

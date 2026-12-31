@@ -118,6 +118,7 @@ public:
     void GetCinfo(hkCharacterProxyCinfo& info) const;                  // 0x00b59040
     const hkVector4& GetPosition() const;                              // 0x00b58fb0
     void SetPosition(const hkVector4& position);                       // 0x00b58fc0
+    hkShapePhantom* GetShapePhantom() const;                           // 0x00b59020
     const hkVector4& GetLinearVelocity() const;                        // 0x00b58ff0
     void SetLinearVelocity(const hkVector4& velocity);                 // 0x00b59000
     void AddListener(hkCharacterProxyListener* listener);              // 0x00b59f20

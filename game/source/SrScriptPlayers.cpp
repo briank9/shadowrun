@@ -7,6 +7,7 @@
 #include <wchar.h>
 #include "AIEntity.h"
 #include "Entity.h"
+#include "FirstPlayerCharacter.h"
 #include "NamedObjects.h"
 #include "ObjectList.h"
 #include "ObjectNames.h"
@@ -16,8 +17,6 @@
 #include "SrWeapon.h"
 
 #pragma intrinsic(wcscmp)
-
-void ListCharacters(ObjectList<Adept::Entity>* list, bool unknown1, bool unknown2); // 0x005ce2d0  the name is ours
 
 namespace sr
 {
@@ -90,12 +89,12 @@ void ListScriptObjects(int word, int number, ObjectList<Adept::Entity>* list)
     }
     case kPlayerTree:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             if (number == -1)
             {
                 int numThings = ((srGameType*)g_gameType)->GetMaxObjectsOfCharacter();
@@ -121,12 +120,12 @@ void ListScriptObjects(int word, int number, ObjectList<Adept::Entity>* list)
     }
     case kPlayerStrangle:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             if (number == -1)
             {
                 int numThings = ((srGameType*)g_gameType)->GetMaxObjectsOfCharacter();
@@ -152,12 +151,12 @@ void ListScriptObjects(int word, int number, ObjectList<Adept::Entity>* list)
     }
     case kPlayerMinion:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             if (number == -1)
             {
                 int numThings = ((srGameType*)g_gameType)->GetMaxObjectsOfCharacter();
@@ -183,12 +182,12 @@ void ListScriptObjects(int word, int number, ObjectList<Adept::Entity>* list)
     }
     case kPlayerAntiMagicGrenade:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             if (number == -1)
             {
                 int numThings = ((srGameType*)g_gameType)->GetMaxObjectsOfCharacter();
@@ -227,12 +226,12 @@ Adept::Receiver* FindScriptObject(int word, int number)
         return ((srGameType*)g_gameType)->GetCarriedThing(number).Get();
     case kPlayerTree:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             SharedWString name;
             Format(name, L"%s:tree%d", character->GetName()->GetText(), number);
             Adept::Receiver* thing = g_namedObjects->Find(name, false);
@@ -243,12 +242,12 @@ Adept::Receiver* FindScriptObject(int word, int number)
     }
     case kPlayerStrangle:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             SharedWString name;
             Format(name, L"%s:strangle%d", character->GetName()->GetText(), number);
             Adept::Receiver* thing = g_namedObjects->Find(name, false);
@@ -259,12 +258,12 @@ Adept::Receiver* FindScriptObject(int word, int number)
     }
     case kPlayerMinion:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             SharedWString name;
             Format(name, L"%s:minion%d", character->GetName()->GetText(), number);
             Adept::Receiver* thing = g_namedObjects->Find(name, false);
@@ -275,12 +274,12 @@ Adept::Receiver* FindScriptObject(int word, int number)
     }
     case kPlayerAntiMagicGrenade:
     {
-        ObjectList<Adept::Entity> characters;
+        ObjectList<gaia::AI> characters;
         ListCharacters(&characters, false, true);
         int count = characters.GetCount();
         for (int i = 0; i < count; ++i)
         {
-            Adept::Entity* character = characters.GetAt(i);
+            gaia::AI* character = characters.GetAt(i);
             SharedWString name;
             Format(name, L"%s:amgrenade%d", character->GetName()->GetText(), number);
             Adept::Receiver* thing = g_namedObjects->Find(name, false);

@@ -108,6 +108,8 @@ public:
 
     static ReceiverClassData* s_class;                                 // 0x01279350
 
+    bool GetUnknownB5() const { return m_unknownB5; }
+
 protected:
     // The length of the states in seconds.
     double    m_buyTime;                                               // +0x70

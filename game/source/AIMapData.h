@@ -68,10 +68,17 @@ public:
     // The zone codes of the cells of a block.
     struct Codes
     {
-        void Reset();                                                  // 0x005d8cc0
+        Codes& Reset();                                                // 0x005d8cc0
         void Set(int cell, int code);                                  // 0x005d8ce0
         void SetBit15(int cell);                                       // 0x005d8cf0
         void SetBit14(int cell);                                       // 0x005d8d00
+        Codes& operator=(const Codes& other);                          // 0x005d8d10
+        bool operator==(const Codes& other) const;                     // 0x005d8d40
+        bool AreAllEqual() const;                                      // 0x005d8d70
+        void Load(IO::Stream* stream);                                 // 0x005d8dc0
+        void Save(IO::Stream* stream);                                 // 0x005d8d90
+        bool Read(TextLines* text, int* line);                         // 0x005d8f80
+        void Write(TextLines* text, int* line);                        // 0x005d8f00
         int Get(int cell) const { return m_values[cell] & 0xfff; }
         unsigned short GetShort(int cell) const { return m_values[cell] & 0xfff; }
         struct Bits
@@ -97,10 +104,29 @@ public:
 
         unsigned short m_values[16];                                   // +0x00
     };
+    // One of the codes. The old maps have two more of them behind each block, which nobody needs.
+    struct Code
+    {
+        Code() : m_value(0) {}
+        void Load(IO::Stream* stream);                                 // 0x005d8b20
+        void Save(IO::Stream* stream);                                 // 0x005d8b00
+
+        unsigned short m_value;                                        // +0x00
+    };
     struct Heights
     {
-        void Reset();                                                  // 0x005d8a20
+        Heights& Reset();                                              // 0x005d8a20
         bool IsMarked(int cell);                                       // 0x005d8af0
+        // range: the height that 127 stands for. It is rounded up.
+        void Set(int cell, float height, float range, bool isMarked);  // 0x005d8a30
+        Heights& operator=(const Heights& other);                      // 0x005d8a70
+        bool operator==(const Heights& other) const;                   // 0x005d8aa0
+        bool AreAllEqual() const;                                      // 0x005d8ad0
+        void Load(IO::Stream* stream);                                 // 0x005d8b70
+        void Save(IO::Stream* stream);                                 // 0x005d8b40
+        bool Read(TextLines* text, int* line);                         // 0x005d8c20
+        void Write(TextLines* text, int* line);                        // 0x005d8ba0
+        float GetHeight(int cell, float step) const { return (m_values[cell] & 0x7f) * step; }
         int Get(int cell) const { return m_values[cell] & 0x7f; }
 
         unsigned char m_values[16];                                    // +0x00  above the ground of the layer, 127: its height; bit 7 is a mark
@@ -122,6 +148,10 @@ public:
         // A cell with that code, the middle ones first.
         int  FindCellWithZone(int code, const PathFlags& flags);       // 0x005fd6b0
         bool IsUsable(int cell);                                       // 0x005d94f0
+        bool IsBit14Free(int cell) const { return m_codes.IsBit14Free(cell); }
+        bool IsBit15Free(int cell) const { return m_codes.IsBit15Free(cell); }
+        float GetHeight(int cell, float step) const { return m_heights.GetHeight(cell, step); }
+        bool IsHeightMarked(int cell) { return m_heights.IsMarked(cell); }
         // The same, built into the function that calls it.
         int IsOpen(int cell) const
         {

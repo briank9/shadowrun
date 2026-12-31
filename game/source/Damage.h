@@ -45,11 +45,12 @@ public:
                       const Vec3& direction, const Vec3& origin, float radius, PixelStorm::Curve* curve, unsigned material, unsigned part,
                       float strength, float factor, bool isChosen, float choice, bool setsVelocity);
 
+    // Whether one of five rays from the origin gets to the target. True for everything that is no character and no projectile.
+    static bool IsExposed(Object* attacker, Havok::Collidable* target, const Vec3& direction, const Vec3& origin);
+
     static NodeClassData* s_class;                                     // 0x0195a0e8
 
 private:
-    // Whether one of five rays from the origin gets to the target. True for everything that is no character and no projectile.
-    static bool IsExposed(Object* attacker, Havok::Collidable* target, const Vec3& direction, const Vec3& origin);
     // Damages everything around the center, less with the distance, as the curve says.
     bool Explode(Object* attacker, Havok::Collidable* target, int mode, float amount, const Vec3& center, float radius, PixelStorm::Curve* curve,
                  float strength, float factor, bool isChosen, float choice, bool setsVelocity);

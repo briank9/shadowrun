@@ -7,7 +7,10 @@
 class ResourceManager
 {
 public:
-    virtual void Vf00();
+    ResourceManager();                                                 // 0x00483d60
+    ~ResourceManager();                                                // 0x00483e50
+
+    virtual SharedWString GetRootFolder();                             // the other paths start here
     // The whole path of a file.
     virtual SharedWString GetPath(const SharedString& name);
 

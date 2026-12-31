@@ -297,7 +297,7 @@ void WorldResetChange::Apply()
         {
             ++it;
             if (!player->IsA(botPlayer::s_class) || !((botPlayer*)player)->m_isExtra)
-                present->RespawnPlayer(player, Vec3(FLT_MAX, FLT_MAX, FLT_MAX), Angles(FLT_MAX, FLT_MAX, FLT_MAX), true, 0);
+                present->RespawnPlayer(player, Vec3(FLT_MAX, FLT_MAX, FLT_MAX), Angles(FLT_MAX, FLT_MAX, FLT_MAX), true, false);
         }
     }
     objects->DeleteObsoleteOrders();

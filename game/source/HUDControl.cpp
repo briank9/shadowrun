@@ -227,7 +227,7 @@ void HUDControl::Draw()
                 numItems = biped->CountThrowables(item);
                 if (!numItems)
                     isReady = false;
-                icon = m_window->GetItemIconSmall(item);
+                icon = m_window->GetItemIconSmall((HUDItem)item);
             }
             Vec2 size;
             size.x = m_barSize.x * scale.x;

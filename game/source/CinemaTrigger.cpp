@@ -137,3 +137,72 @@ void CinemaTrigger::Start()
     Trigger::Start();
 }
 }
+// INLINE: 005b3290 ?_Xlen@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@KAXXZ
+// INLINE: 005b3370 ??$fill@PAPAVAction@gaia@@PAV12@@std@@YAXPAPAVAction@gaia@@0ABQAV12@@Z
+// Gets memory for entries of a vector of these; throws when there is none.
+// INLINE: 005b3690 ?allocate@?$HeapAllocator@PAVAction@gaia@@@@QAEPAPAVAction@gaia@@I@Z
+// INLINE: 005b36e0 ??$_Unchecked_move_backward@PAPAVAction@gaia@@PAPAV12@@stdext@@YAPAPAVAction@gaia@@PAPAV12@00@Z
+// INLINE: 005b3d40 ??$_Umove@PAPAVAction@gaia@@@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@IAEPAPAVAction@gaia@@PAPAV23@00@Z
+// INLINE: 005b3e20 ?_Ufill@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@IAEPAPAVAction@gaia@@PAPAV34@IABQAV34@@Z
+// INLINE: 005b3e50 ?_Insert_n@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@IAEXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@IABQAVAction@gaia@@@Z
+// INLINE: 005b2c90 ?GetStartTime@Action@gaia@@QBEMXZ
+// INLINE: 005b2dc0 ?capacity@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEIXZ
+// INLINE: 005b2e20 ??D?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEABQAVAction@gaia@@XZ
+// INLINE: 005b2e30 ??E?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b2e40 ??G?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEHABV01@@Z
+// The largest number of entries that a vector of these can have.
+// INLINE: 005b2e50 ?max_size@?$HeapAllocator@PAVAction@gaia@@@@QBEIXZ
+// INLINE: 005b2e60 ??Y?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005b2e80 ??$_Iter_random@PAPAVAction@gaia@@PAPAV12@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVAction@gaia@@0@Z
+// INLINE: 005b2e90 ??$_Ptr_cat@PAPAVAction@gaia@@PAPAV12@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVAction@gaia@@0@Z
+// INLINE: 005b2ea0 ??$_Copy_opt@PAPAVAction@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVAction@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b2ee0 ??$_Destroy_range@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@YAXPAPAVAction@gaia@@0AAV?$HeapAllocator@PAVAction@gaia@@@@U_Scalar_ptr_iterator_tag@0@@Z
+// INLINE: 005b2ef0 ??$_Fill@PAPAVAction@gaia@@PAV12@@std@@YAXPAPAVAction@gaia@@0ABQAV12@@Z
+// INLINE: 005b2f10 ??$_Move_cat@PAPAVAction@gaia@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAVAction@gaia@@@Z
+// INLINE: 005b2f20 ??$_Copy_backward_opt@PAPAVAction@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVAction@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b2f50 ??M?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005b2f60 ??0?$pair@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@V12@@std@@QAE@ABV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@1@0@Z
+// INLINE: 005b2f80 ??F?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b2f90 ??$_Dist_type@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@@std@@YAPAHV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@@Z
+// INLINE: 005b2fa0 ??$_Val_type@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@@std@@YAPAPAVAction@gaia@@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@@Z
+// INLINE: 005b2fb0 ??$_Iter_cat@PAPAVAction@gaia@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVAction@gaia@@@Z
+// INLINE: 005b2fc0 ??$swap@PAVAction@gaia@@@std@@YAXAAPAVAction@gaia@@0@Z
+// INLINE: 005b2fe0 ??$_Iter_cat@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@@std@@YA?AUrandom_access_iterator_tag@0@ABV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@@Z
+// INLINE: 005b2ff0 ??$_Fill_n@PAPAVAction@gaia@@IPAV12@@std@@YAXPAPAVAction@gaia@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b3020 ??$_Uninit_move@PAPAVAction@gaia@@PAPAV12@V?$HeapAllocator@PAVAction@gaia@@@@U_Undefined_move_tag@std@@@std@@YAPAPAVAction@gaia@@PAPAV12@00AAV?$HeapAllocator@PAVAction@gaia@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b30b0 ??0?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE@PAPAVAction@gaia@@@Z
+// INLINE: 005b30c0 ??8?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005b30e0 ??0?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE@PAPAVAction@gaia@@@Z
+// INLINE: 005b3110 ??$unchecked_copy@PAPAVAction@gaia@@PAPAV12@@stdext@@YAPAPAVAction@gaia@@PAPAV12@00@Z
+// INLINE: 005b3150 ??$_Destroy_range@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@YAXPAPAVAction@gaia@@0AAV?$HeapAllocator@PAVAction@gaia@@@@@Z
+// INLINE: 005b3200 ?insert@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@IABQAVAction@gaia@@@Z
+// INLINE: 005b3250 ??D?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEAAPAVAction@gaia@@XZ
+// INLINE: 005b3260 ??E?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b3270 ??G?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@1@@Z
+// INLINE: 005b3280 ?max_size@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBEIXZ
+// Gives the memory of a vector of these back to the heap.
+// INLINE: 005b32f0 ?deallocate@?$HeapAllocator@PAVAction@gaia@@@@QAEXPAPAVAction@gaia@@I@Z
+// INLINE: 005b3300 ??Y?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005b3390 ??$_Move_backward_opt@PAPAVAction@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVAction@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b33c0 ??E?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE?AV01@H@Z
+// INLINE: 005b33d0 ??F?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005b33e0 ??Z?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005b3400 ??$iter_swap@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@V12@@std@@YAXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@0@Z
+// INLINE: 005b3420 ??$_Fill_n@PAPAVAction@gaia@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVAction@gaia@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b3450 ??$_Uninit_copy@PAPAVAction@gaia@@PAPAV12@V?$HeapAllocator@PAVAction@gaia@@@@@std@@YAPAPAVAction@gaia@@PAPAV12@00AAV?$HeapAllocator@PAVAction@gaia@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b3500 ?_Destroy@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@IAEXPAPAVAction@gaia@@0@Z
+// INLINE: 005b3520 ??9?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005b3670 ??H?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE?AV01@H@Z
+// INLINE: 005b3710 ??$unchecked_fill_n@PAPAVAction@gaia@@IPAV12@@stdext@@YAXPAPAVAction@gaia@@IABQAV12@@Z
+// INLINE: 005b3740 ??$unchecked_uninitialized_copy@PAPAVAction@gaia@@PAPAV12@V?$HeapAllocator@PAVAction@gaia@@@@@stdext@@YAPAPAVAction@gaia@@PAPAV12@00AAV?$HeapAllocator@PAVAction@gaia@@@@@Z
+// INLINE: 005b3770 ??G?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE?AV01@H@Z
+// INLINE: 005b3960 ?begin@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@XZ
+// INLINE: 005b3970 ?end@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@XZ
+// INLINE: 005b3980 ?erase@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@V32@0@Z
+// INLINE: 005b39d0 ?begin@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE?AV?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@XZ
+// INLINE: 005b39e0 ?end@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QBE?AV?$_Vector_const_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@2@XZ
+// INLINE: 005b39f0 ??$unchecked_uninitialized_fill_n@PAPAVAction@gaia@@IPAV12@V?$HeapAllocator@PAVAction@gaia@@@@@stdext@@YAXPAPAVAction@gaia@@IABQAV12@AAV?$HeapAllocator@PAVAction@gaia@@@@@Z
+// INLINE: 005b3a20 ??$_Unchecked_uninitialized_move@PAPAVAction@gaia@@PAPAV12@V?$HeapAllocator@PAVAction@gaia@@@@@stdext@@YAPAPAVAction@gaia@@PAPAV12@00AAV?$HeapAllocator@PAVAction@gaia@@@@@Z
+// INLINE: 005b3cd0 ?clear@?$vector@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@QAEXXZ
+// INLINE: 005b3d10 ??$_Uninit_fill_n@PAPAVAction@gaia@@IPAV12@V?$HeapAllocator@PAVAction@gaia@@@@@std@@YAXPAPAVAction@gaia@@IABQAV12@AAV?$HeapAllocator@PAVAction@gaia@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005b3dc0 ??$rotate@V?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@std@@@std@@YAXV?$_Vector_iterator@PAVAction@gaia@@V?$HeapAllocator@PAVAction@gaia@@@@@0@00@Z

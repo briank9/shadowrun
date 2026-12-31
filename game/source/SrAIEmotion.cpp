@@ -44,7 +44,7 @@ void srAIEmotion::Vf03(int unknown)
 // FUNCTION: 00959130 ?Vf05@srAIEmotion@sr@@UAEXHH@Z
 void srAIEmotion::Vf05(int unknown1, int unknown2)
 {
-    if (m_unknown1C[2] != unknown1)
+    if (m_unknown24 != unknown1)
     {
         switch (unknown1)
         {

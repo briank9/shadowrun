@@ -124,6 +124,9 @@ public:
     bool IsMatchRunning() { return m_isStarted && !IsMatchOver(); }
     // Whether it is the training, not a match. The name is a guess.
     bool IsTraining() const { return m_unknown68; }
+    // After how many seconds a dead player comes back.
+    // INLINE: 0071e220 ?GetRespawnTime@GameType@Adept@@QBEMXZ
+    float GetRespawnTime() const { return m_respawnTime; }
 
     // Whether Reset has run (a guess).
     // INLINE: 007cd930 ?GetUnknown5A@GameType@Adept@@QBE_NXZ
@@ -135,7 +138,7 @@ protected:
     Array<ResourceId>                          m_texts;                // +0x1c  one file for each language
     Array<ObjectHandle<GameTypeMapReference> > m_maps;                 // +0x24
     bool                                       m_canRespawn;           // +0x2c
-    float                                      m_unknown30;            // +0x30
+    float                                      m_respawnTime;          // +0x30
     bool                                       m_hasTimeLimit;         // +0x34
     float                                      m_timeLimit;            // +0x38
     DisplayString                              m_title;                // +0x3c

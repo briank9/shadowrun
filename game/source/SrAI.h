@@ -107,7 +107,7 @@ public:
     virtual void UpdateTargets();                                      // 0x007788b0
     virtual gaia::Threat* CreateThreatFromObject(const Vec3& object, float radius, float unknown);   // 0x00771060
     virtual gaia::Threat* CreateThreatFromPlace(const Vec3& place, const TeamId& team, float radius, int level);   // 0x00770fc0
-    virtual gaia::Threat* CreateThreatFromCharacter(gaia::AI* character);   // 0x007731f0
+    virtual gaia::Threat* CreateThreatFromCharacter(Adept::Entity* character);   // 0x007731f0
     virtual void CollectObstacles(gaia::AIMap::PositionList& obstacles);   // 0x00779cf0
     virtual void Vf9C(gaia::AIMap::PositionList& obstacles);           // 0x0077a8e0
     virtual bool Vf9D();                                               // 0x007725d0  whether nobody of its own team is in the way

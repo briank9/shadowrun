@@ -10,6 +10,7 @@ namespace Elemental
 {
 class ShaderBall;
 class TonemapControl;
+class ConstantTable;
 
 class ElementalConfig : public Node
 {
@@ -23,6 +24,9 @@ public:
     ShaderBall* GetDepthMaterial();                                    // 0x0053a170
     // The brightness and the colors to start with, 0 when there are none.
     TonemapControl* GetDefaultTonemap();                               // 0x00539c60
+
+    // The parameters of the shaders that the program does not know by name. 0 when there is no such file.
+    ConstantTable* GetConstantTable();                                 // 0x0053a1f0
 
     static NodeClassData* s_class;                                     // 0x01279894
 

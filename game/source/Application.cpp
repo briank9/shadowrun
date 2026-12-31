@@ -68,7 +68,6 @@ static const ReceiverClassData::MessageEntry s_messages[] =            // 0x010f
     { 3, "saveQuickGame", (ReceiverClassData::MessageHandler)&Application::OnSaveQuickGame },
     { 4, "pauseGame", (ReceiverClassData::MessageHandler)&Application::OnPauseGame },
 };
-enum { kMessageLoadQuickGame = 2, kMessageSaveQuickGame = 3, kMessagePauseGame = 4 };
 
 // FUNCTION: 004ca0e0 ?UnregisterClass@Application@Adept@@SAXXZ
 void Application::UnregisterClass()

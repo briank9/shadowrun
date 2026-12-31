@@ -205,7 +205,11 @@ private:
     unsigned                       m_settings;                         // +0x30
     IO::WaitingRequests        m_requests;                         // +0x34
     ObjectList<Entity>             m_children;                         // +0x48
+
+protected:
     bool                           m_unknown58;                        // +0x58
+
+private:
     Entity*                        m_parent;                           // +0x5c  the object that it is a part of, or the world
 
 protected:

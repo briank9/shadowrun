@@ -68,12 +68,20 @@ private:
 
 public:
     const LocalUserIndex& GetSelectedUser() const { return m_selectedUser; }
+    const LocalUserIndex& GetCurrentUser() const { return m_currentUser; }
     // The number of users at LIVE when none is chosen, otherwise whether the chosen one is there.
     int GetNumOnline() const
     {
         if (m_selectedUser.IsNobody())
             return m_numOnline;
         return IsSelectedOnline(m_selectedUser);
+    }
+    // The same for those who are signed in; the present user counts as one.
+    int GetNumSignedIn() const
+    {
+        if (m_currentUser.IsNobody())
+            return m_numSignedIn;
+        return 1;
     }
     bool IsSelectedOnline(LocalUserIndex user) const { return IsOnline(user); }
 

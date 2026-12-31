@@ -172,6 +172,7 @@ public:
     void RenderMenus();                                                // 0x007127b0
     void UpdateAndRenderMenus();
     void DrawMenus();                                                  // 0x0070c730  the same as RenderMenus
+    void ShowCursorForMenu(bool isMenuOpen, bool unknown);             // 0x00712180  without a menu the match gets the input again
     void OnLoadingEnd();                                               // 0x007121f0  the menus may go on
 
     // Begins a match with friends.
@@ -462,7 +463,7 @@ public:
 };
 
 // Begins a match with friends.
-void StartPrivateMatch(Netlib::SessionKind kind, bool unknown1, int unknown2, bool unknown3, bool unknown4); // 0x00713e40
+void StartPrivateMatch(Netlib::SessionKind kind, bool begins, bool unknown, bool isQuick, bool isAlone); // 0x00713e40
 
 inline srApplication* GetApplication() { return (srApplication*)g_application; }
 }

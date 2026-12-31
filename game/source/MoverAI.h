@@ -174,7 +174,7 @@ public:
     virtual void UpdateTargets();
     virtual Threat* CreateThreatFromObject(const Vec3& object, float radius, float unknown);
     virtual Threat* CreateThreatFromPlace(const Vec3& place, const TeamId& team, float radius, int level);
-    virtual Threat* CreateThreatFromCharacter(AI* character);
+    virtual Threat* CreateThreatFromCharacter(Adept::Entity* character);
     virtual void ReturnToStartStates();
     virtual Threat* GetFirstAlly();
     // The target is the most important threat, unless a script has set one. onlyKnown: nothing it may not react to yet.
@@ -206,11 +206,16 @@ public:
     int RequestPlaceCheck(const Vec3& from, const Vec3& place, bool isUpright, bool* isSame);
     int RequestSightCheck(const Vec3& from, const unsigned short& targetId, const Vec3& place, bool isUpright, bool* isSame);
     int GetSightCheckResult(int number);
-    void ForgetCheck(int number);
+    int GetPlaceCheckResult(int number);
 
     AIMovement* GetMovement();
     void SetUnknown1C0(float value);
     // Where the character wants to look, as long as the time of it has not run out.
+    // The squares of two distances up to which it notices others; the first one is that for sight, the second one for sounds.
+    // INLINE: 005ce520 ?GetUnknown1DCSquared@MoverAI@gaia@@QBEMXZ
+    float GetUnknown1DCSquared() const { return m_unknown1DC * m_unknown1DC; }
+    // INLINE: 005ce540 ?GetUnknown1E8Squared@MoverAI@gaia@@QBEMXZ
+    float GetUnknown1E8Squared() const { return m_unknown1E8 * m_unknown1E8; }
     float GetNoticeRadius() const { return m_noticeRadius; }
     // Asks the character to look at a place for the given time.
     // INLINE: 00802ec0 ?LookAt@MoverAI@gaia@@QAEXABUVec3@@ABM@Z
@@ -236,11 +241,14 @@ public:
     // INLINE: 00825160 ?StopIgnoringAll@MoverAI@gaia@@QAEXXZ
     void StopIgnoringAll() { m_ignored.Clear(); }
     ObjectList<AI>& GetIgnored() { return m_ignored; }
+    // INLINE: 005ce570 ?IsIgnoring@MoverAI@gaia@@QAE_NPAVAI@2@@Z
+    bool IsIgnoring(AI* character) { return m_ignored.Contains(character); }
+    // INLINE: 005ce560 ?GetScriptTargetCharacter@MoverAI@gaia@@QAEAAV?$ObjectHandle@VAI@gaia@@@@XZ
     ObjectHandle<AI>& GetScriptTargetCharacter() { return m_scriptTargetCharacter; }
     bool KnowsThreatAt(Vec3 place);
     // Finds what this AI knows about the character; with all also when it has not become aware of it.
     Threat* FindThreat(AI* character, bool all);
-    bool HasThreatAbout(AI* character);
+    bool HasThreatAbout(Adept::Entity* character);
     void MakeThreatKnown(AI* character);
     void TellAllies(Threat* threat);
     void RemoveOldThreats();
@@ -248,7 +256,7 @@ public:
     void MoveThreatToFront(Adept::Entity* character, bool isKnown, bool makesKnown);
     // Returns the threat that is in the list then, which can be another one about the same.
     Threat* AddThreat(Threat* threat);
-    Threat* NoteCharacter(AI* character, Threat* linkedThreat, float time);
+    Threat* NoteCharacter(Adept::Entity* character, Threat* linkedThreat, float time);
     Threat* NotePlace(const Vec3& place, const TeamId& team, float radius, int level, Threat* linkedThreat, float time);
     Threat* NoteObject(const Vec3& object, float radius, float unknown);
     // Deletes it in the next step.
@@ -269,11 +277,13 @@ public:
     AIStimulus* GetStimulus() const { return m_stimulus; }
     AIEmotion* GetEmotion() const { return m_emotion; }
     float GetUnknown1BC() const { return m_unknown1BC; }
+    const float& GetLowHealth() const { return m_lowHealth; }
 
     static Adept::ReceiverClassData* s_class;                          // 0x01279d84
 
 protected:
     void StopMoving(int reason);
+    void NoteSound(const SoundData& sound, TeamId team);
     __forceinline bool MoveOn(const Vec3& target, AIMap::PositionList& obstacles)
     {
         const Matrix4x3& transform = GetTransform();

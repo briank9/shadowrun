@@ -51,7 +51,7 @@ struct WeaponSlot
 class Biped : public Object
 {
 public:
-    static void RegisterClass();                                       // 0x007bd8a0
+    static void RegisterClass();                                       // 0x007be630
     static void UnregisterClass();                                     // 0x007a94c0
 
     Biped(ClassData* classData);                                       // 0x007bc870
@@ -673,6 +673,8 @@ public:
     void ResetWeaponState();                                           // 0x00940190
     bool HasShotOverlay();                                             // 0x00940230  asks the animation
     bool HasTooManyWeapons();                                          // 0x00940660
+    // INLINE: 0071e310 ?GetLastWeapon@Biped@sr@@QBEEXZ
+    unsigned char GetLastWeapon() const { return m_lastWeapon; }
     unsigned char FindFreeWeaponSlot(bool isLimited);                  // 0x00940730
     void OrderStartWeapon();                                           // 0x0093f6b0
     // The names of these are ours.
@@ -710,6 +712,7 @@ private:
 
     friend class BipedGlue;
     friend class srAIEntity;                                           // reads the state for the AI
+    friend class CameraManager;
     friend class ReloadComboHolder;
     friend class MeleeComboHolder;
     friend class WeaponAnimStateEngine;

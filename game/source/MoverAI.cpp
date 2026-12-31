@@ -5,6 +5,8 @@
 #include "Application.h"
 #include "AdeptGameType.h"
 #include "AIGroups.h"
+#include "AIMapData.h"
+#include "AnglesCode.h"
 #include "ErrorList.h"
 #include "Collidable.h"
 #include "Glue.h"
@@ -203,11 +205,12 @@ void MoverAI::ReturnToStartStates()
     }
 }
 
-// Takes the result of a check out of the list of the HavokManager without looking at it.
-// FUNCTION: 005bdcb0 ?ForgetCheck@MoverAI@gaia@@QAEXH@Z
-void MoverAI::ForgetCheck(int number)
+// Takes the result of a check that RequestPlaceCheck has begun: 0 when something is in the way, 1 when the way is free, 3 when it was
+// not done; all others mean that it is not ready.
+// FUNCTION: 005bdcb0 ?GetPlaceCheckResult@MoverAI@gaia@@QAEHH@Z
+int MoverAI::GetPlaceCheckResult(int number)
 {
-    g_havokManager->TakeResult(number, 0);
+    return g_havokManager->TakeResult(number, 0);
 }
 
 // FUNCTION: 005bdcd0 ?GetMovement@MoverAI@gaia@@QAEPAVAIMovement@2@XZ
@@ -392,8 +395,8 @@ void MoverAI::FinishStep()
 }
 
 // Creates the note about a character. Classes with notes of their own kind have their own version.
-// FUNCTION: 005bed10 ?CreateThreatFromCharacter@MoverAI@gaia@@UAEPAVThreat@2@PAVAI@2@@Z
-Threat* MoverAI::CreateThreatFromCharacter(AI* character)
+// FUNCTION: 005bed10 ?CreateThreatFromCharacter@MoverAI@gaia@@UAEPAVThreat@2@PAVEntity@Adept@@@Z
+Threat* MoverAI::CreateThreatFromCharacter(Adept::Entity* character)
 {
     return new Threat(this, character);
 }
@@ -545,6 +548,23 @@ bool MoverAI::IsNear(const Vec3& place, float distance, bool isFlat)
 static inline float GetAngleBetween(float a, float b)
 {
     return (Angle(a) - Angle(b)).m_value;
+}
+
+// The direction in which it was asked to look with LookAt; false when the time is over or the place is too close.
+// FUNCTION: 005c0020 ?GetDirectionToPoint@MoverAI@gaia@@QAE_NAAUAngles@@@Z
+bool MoverAI::GetDirectionToPoint(Angles& direction)
+{
+    if (!(m_lookTime <= 0.0f))
+    {
+        const Vec3& own = m_entity->m_unknown124;
+        Vec3 way = m_lookPlace - own;
+        if (way.Dot(way) > 1.0f)
+        {
+            direction.SetFromDirection(way);
+            return true;
+        }
+    }
+    return false;
 }
 
 // Works out how much a character has to slow down for a turn on its path or for the end of the path.
@@ -826,6 +846,26 @@ void MoverAI::OnTargetLost(AI* target)
         m_stimulus->OnFriendEvent0F(threat);
 }
 
+// Asks Havok for a ray from a point to the eyes of the character when it stands at the place. isUpright is not used.
+// FUNCTION: 005c0d30 ?RequestSightCheck@MoverAI@gaia@@QAEHABUVec3@@ABG0_NPA_N@Z
+int MoverAI::RequestSightCheck(const Vec3& from, const unsigned short& targetId, const Vec3& place, bool isUpright, bool* isSame)
+{
+    if (from.IsNear(place, Vec3::Epsilon()))
+    {
+        *isSame = true;
+        return -1;
+    }
+    Vec3 eyes = place;
+    Vec3 height = m_entity->m_eyes.position - m_entity->m_transform.position;
+    height.z = height.z;
+    eyes += height;
+    hkVector4 rayFrom;
+    Convert(rayFrom, eyes);
+    hkVector4 rayTo;
+    Convert(rayTo, from);
+    return g_havokManager->QueueRay(g_sightLayer, m_entity->m_unknown132, rayFrom, rayTo, targetId);
+}
+
 // Hears that an object was destroyed; when it is its own character, the AI dies.
 // FUNCTION: 005c0f70 ?OnObjectDestroyed@MoverAI@gaia@@UAEXPBVReceiverMessage@Adept@@@Z
 void MoverAI::OnObjectDestroyed(const Adept::ReceiverMessage* message)
@@ -917,6 +957,84 @@ void MoverAI::SetTeam(const TeamId& team)
     Receive(message);
 }
 
+// For a rotation that is set afterwards: only two of the axes get values.
+static __forceinline void SetFlatPlace(Matrix4x3& matrix, const Vec3& place)
+{
+    float zero = g_zero, one = g_one;
+    matrix.x = Vec3(one, zero, zero);
+    matrix.z = Vec3(zero, zero, one);
+    matrix.position = place;
+}
+
+// Goes on along the path, slower in turns, near its end and where the ground drops.
+// FUNCTION: 005c16f0 ?UpdateMovement@MoverAI@gaia@@UAEXM@Z
+void MoverAI::UpdateMovement(float speed)
+{
+    SetSpeed(Vec3::Zero());
+    Vec3 direction = m_movement->m_direction;
+    if (!m_canMove || IsNearByHeight(direction, GetNoOffset(), GetTolerance()) || !m_movement->IsPathReady())
+        return;
+    Vec3 target = m_movement->GetPoint();
+    if (!(target != GetNowhere()))
+        return;
+    // Only the two flat axes count.
+    const float height = target.y = 0.0f;
+    Vec3 own(m_entity->m_transform.position.x, 0.0f, m_entity->m_transform.position.z);
+    Vec3 way;
+    way.y = m_entity->m_direction.yaw;
+    way.z = m_entity->m_direction.roll;
+    way.x = 0.0f;
+    Matrix4x3 transform;
+    SetFlatPlace(transform, own);
+    ((Matrix3x3&)transform).SetFromAngles((const Angles&)way);
+    const Vec3& x = transform.x;
+    const Vec3& z = transform.z;
+    const Vec3& t = transform.position;
+    way.x = x.x * target.x + x.y * height + x.z * target.z - t.x * x.x - t.y * x.y - t.z * x.z;
+    way.z = z.x * target.x + z.y * height + z.z * target.z - z.x * t.x - z.y * t.y - z.z * t.z;
+    way.y = 0.0f;
+    float length = way.Length();
+    if (length < 0.001f)
+    {
+        way.x = 0.0f;
+        way.y = 0.0f;
+        way.z = 1.0f;
+    }
+    else
+    {
+        float scale = 1.0 / length;
+        way.x = scale * way.x;
+        way.y = scale * way.y;
+        way.z = scale * way.z;
+    }
+    float factor = GetTurnSpeedFactor(false);
+    if (!m_entity->m_unknown17C && m_movement->GetPointFlags().IsJump())
+    {
+        AIMap_Data* map = g_worldAI->GetMap()->GetData();
+        AIMapSettings* settings = map->GetSettings(m_entity->m_size);
+        const Matrix4x3& place = m_entity->m_transform;
+        if (map->CanDropDown(place.position, m_movement->GetPoint(), m_entity->m_size, &settings->m_radius, 0))
+        {
+            Vec3 rest;
+            const Vec3& point = m_movement->GetPoint();
+            rest.x = own.x - point.x;
+            rest.y = own.y - 0.0f;
+            rest.z = own.z - point.z;
+            if (rest.LengthSquared() < 2.0f)
+            {
+                factor = 0.3f;
+                speed = 1.0f;
+            }
+        }
+    }
+    factor = factor * speed;
+    way.x = factor * way.x;
+    way.y = factor * way.y;
+    way.z = factor * way.z;
+    SetSpeed(way);
+}
+
+
 // Moves the character along its path for one step, slower in turns if wanted, and turns it that way.
 // FUNCTION: 005c1c90 ?UpdateMovementAndTurn@MoverAI@gaia@@UAEXM_N@Z
 void MoverAI::UpdateMovementAndTurn(float speed, bool isFull)
@@ -1001,8 +1119,8 @@ void MoverAI::MakeThreatKnown(AI* character)
 }
 
 // Tells whether the AI has a note about a character, also among those that it has not noticed yet.
-// FUNCTION: 005c2220 ?HasThreatAbout@MoverAI@gaia@@QAE_NPAVAI@2@@Z
-bool MoverAI::HasThreatAbout(AI* character)
+// FUNCTION: 005c2220 ?HasThreatAbout@MoverAI@gaia@@QAE_NPAVEntity@Adept@@@Z
+bool MoverAI::HasThreatAbout(Adept::Entity* character)
 {
     for (Threats::iterator i = m_threats.begin(); i != m_threats.end(); ++i)
     {
@@ -1015,6 +1133,27 @@ bool MoverAI::HasThreatAbout(AI* character)
             return true;
     }
     return false;
+}
+
+// Takes the result of a check that RequestSightCheck has begun: 1 when the ray has hit the target itself or an enemy, 0 when it has hit
+// something else; all others mean that it is not ready.
+// FUNCTION: 005c2290 ?GetSightCheckResult@MoverAI@gaia@@QAEHH@Z
+int MoverAI::GetSightCheckResult(int number)
+{
+    HavokManager::RayResult hit;
+    int result = g_havokManager->TakeResult(number, &hit);
+    if (result == 0)
+    {
+        Adept::Entity* object = (Adept::Entity*)hit.m_object.LookUp();
+        if (object)
+        {
+            if ((unsigned short)object->GetHandle() == hit.m_targetId)
+                result = 1;
+            else if (object->GetTeam().IsEnemy(GetTeam()))
+                result = 1;
+        }
+    }
+    return result;
 }
 
 // 1: it can be seen, or an enemy stands in between. The others come from HavokManager.
@@ -1253,6 +1392,44 @@ void MoverAI::Ignore(AI* character)
         m_ignored += character;
 }
 
+// Finds what the AI knows about a character, noticed or not, and makes it the first of its threats. Without such a note it does nothing.
+// FUNCTION: 005c3e50 ?MoveThreatToFront@MoverAI@gaia@@QAEXPAVEntity@Adept@@_N1@Z
+void MoverAI::MoveThreatToFront(Adept::Entity* object, bool isKnown, bool makesKnown)
+{
+    AI* character = (AI*)object->GetAI().LookUp();
+    if (character == 0)
+        return;
+    Threat* threat = 0;
+    Threats::iterator i;
+    for (i = m_threats.begin(); i != m_threats.end(); ++i)
+    {
+        if ((*i)->GetCharacter().LookUp() == character)
+        {
+            threat = *i;
+            m_threats.erase(i);
+            goto found;
+        }
+    }
+    for (i = m_unnoticed.begin(); i != m_unnoticed.end(); ++i)
+    {
+        if ((*i)->GetCharacter().LookUp() == character)
+        {
+            threat = *i;
+            m_unnoticed.erase(i);
+            goto found;
+        }
+    }
+    return;
+found:
+    if (threat)
+    {
+        if (makesKnown)
+            threat->MakeKnown();
+        threat->SetKnown(isKnown);
+        m_threats.insert(m_threats.begin(), threat);
+    }
+}
+
 // Adds a copy of a box to the area; the area deletes it later.
 // FUNCTION: 005c4160 ?AddBox@AreaOfOperation@gaia@@QAEXABUOrientedBox@@@Z
 void AreaOfOperation::AddBox(const Box& box)
@@ -1387,8 +1564,8 @@ void MoverAI::SetSquad(Squad* squad)
 
 // Notes that there is a character. When there was a note already, that one counts and is returned.
 // linkedThreat: another note that belongs to it for a time. A sleeping AI notes nothing and returns 0.
-// FUNCTION: 005c50f0 ?NoteCharacter@MoverAI@gaia@@QAEPAVThreat@2@PAVAI@2@PAV32@M@Z
-Threat* MoverAI::NoteCharacter(AI* character, Threat* linkedThreat, float time)
+// FUNCTION: 005c50f0 ?NoteCharacter@MoverAI@gaia@@QAEPAVThreat@2@PAVEntity@Adept@@PAV32@M@Z
+Threat* MoverAI::NoteCharacter(Adept::Entity* character, Threat* linkedThreat, float time)
 {
     Threat* threat = CreateThreatFromCharacter(character);
     if (!m_isAsleep && threat)
@@ -1464,6 +1641,61 @@ void MoverAI::OnJustBeenShot(const Adept::ReceiverMessage* message)
     }
 }
 
+// The place becomes the one to stand on that is next to the sound. Sounds of friends without a level do not count.
+__forceinline void MoverAI::NoteSound(const SoundData& sound, TeamId team)
+{
+    if (sound.m_level == 0)
+    {
+        if (team.IsAlly(GetTeam()))
+            return;
+    }
+    Vec3 place;
+    place = (const Vec3&)sound.m_place;
+    if (g_worldAI->m_map->HasGrid(m_entity->m_size))
+    {
+        AIMap::Cell cell;
+        if (!g_worldAI->GetMap()->GetData()->IsPlaceUsable(place, m_entity->m_size))
+            g_worldAI->GetMap()->GetData()->FindStandingPlaceNear(place, m_entity->m_size, &cell, true, false);
+        if (cell.IsValid())
+        {
+            place = cell.m_place;
+            place.y += m_entity->m_unknown14C;
+        }
+    }
+    Threat* threat = NotePlace(place, team, sound.m_radius, sound.m_level, 0, 0.0f);
+    if (threat)
+    {
+        m_stimulus->OnAwarenessChanged(threat, sound.m_level);
+        threat->MakeKnown();
+        threat->SetKnown(true);
+    }
+}
+
+// Hears a sound and notes its place, unless it is out of reach or a friend made it.
+// FUNCTION: 005c5400 ?OnHeardSound@MoverAI@gaia@@UAEXPBVReceiverMessage@Adept@@@Z
+void MoverAI::OnHeardSound(const Adept::ReceiverMessage* message)
+{
+    if (!m_entity->HasCharacter())
+        return;
+    if (m_isAsleep)
+        return;
+    SoundData sound;
+    sound = ((const Adept::ReceiverDataMessageOf<SoundData>*)message)->GetData();
+    {
+        Vec3 own;
+        own = GetTransform().position;
+        float distance = GetDifference((const Vec3&)sound.m_place, own).Length();
+        if (distance < 2.0f)
+        {
+            if (sound.m_team.IsAlly(GetTeam()))
+                return;
+        }
+        if (!(distance < g_userConstants->GetSoundRange(sound.m_loudness)))
+            return;
+    }
+    NoteSound(sound, sound.m_team);
+}
+
 // Returns the area an AI character should be in now.
 // FUNCTION: 005c5730 ?GetCurrentArea@MoverAI@gaia@@QAEPAVAreaOfOperation@2@XZ
 AreaOfOperation* MoverAI::GetCurrentArea()
@@ -1535,10 +1767,10 @@ void MoverAI::UpdateTargets()
     Adept::Entity* own = m_entity->m_character.Get();
     Threats noticed;
     Threats unnoticed;
-    while (AI* character = i.Get())
+    while (Adept::Entity* character = (Adept::Entity*)i.Get())
     {
         ++i;
-        if (character == (AI*)own || HasThreatAbout(character))
+        if (character == own || HasThreatAbout(character))
             continue;
         Threat* threat = CreateThreatFromCharacter(character);
         if (!threat)
@@ -1645,7 +1877,7 @@ void MoverAI::UpdateTargets()
             if (threat->GetUnknown446())
                 m_stimulus->OnFriendEvent1A(threat);
         }
-        if (threat->IsVisible() && threat->GetOffset().m_distanceSquared < g_userConstants->m_unknown0C * g_userConstants->m_unknown0C
+        if (threat->IsVisible() && threat->GetOffset().m_distanceSquared < g_userConstants->m_closeDistance * g_userConstants->m_closeDistance
             && threat->GetTeam().IsEnemy(GetTeam()) && threat->IsAlive())
             m_stimulus->OnClose(threat);
     }
@@ -1785,3 +2017,55 @@ bool MoverAI::IsPlaceInArea(const Vec3& place)
 // INLINE: 005c4020 ?push_back@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEXABQAVThreat@gaia@@@Z
 // INLINE: 005bf6f0 ??$_Copy_opt@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@PAPAVThreat@gaia@@Urandom_access_iterator_tag@2@@std@@YAPAPAVThreat@gaia@@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@0PAPAV12@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INSTANTIATE: template class std::vector<gaia::Threat*, HeapAllocator<gaia::Threat*> >;
+// INLINE: 005be030 ?size@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBEIXZ
+// INLINE: 005be050 ??A?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBEABQAVThreat@gaia@@I@Z
+// INLINE: 005be0f0 ??0?$HeapAllocator@PAVThreat@gaia@@@@QAE@XZ
+// INLINE: 005be110 ??0?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE@PAPAVThreat@gaia@@@Z
+// INLINE: 005be140 ??D?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBEABQAVThreat@gaia@@XZ
+// INLINE: 005be150 ??E?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005be160 ??8?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005be200 ??0?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE@PAPAVThreat@gaia@@@Z
+// INLINE: 005be220 ??Y?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 005be290 ??$_Iter_cat@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@@std@@YA?AUrandom_access_iterator_tag@0@ABV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@@Z
+// INLINE: 005be2f0 ??$_Iter_random@PAPAVThreat@gaia@@PAPAV12@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVThreat@gaia@@0@Z
+// INLINE: 005be300 ??$_Ptr_cat@PAPAVThreat@gaia@@PAPAV12@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVThreat@gaia@@0@Z
+// INLINE: 005be310 ??$_Copy_opt@PAPAVThreat@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVThreat@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005be350 ??$_Destroy_range@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@YAXPAPAVThreat@gaia@@0AAV?$HeapAllocator@PAVThreat@gaia@@@@U_Scalar_ptr_iterator_tag@0@@Z
+// INLINE: 005be360 ??$_Fill@PAPAVThreat@gaia@@PAV12@@std@@YAXPAPAVThreat@gaia@@0ABQAV12@@Z
+// INLINE: 005be380 ??$_Move_cat@PAPAVThreat@gaia@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAVThreat@gaia@@@Z
+// INLINE: 005be3a0 ??$_Copy_backward_opt@PAPAVThreat@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVThreat@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005be400 ??F?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005be410 ??$_Dist_type@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@@std@@YAPAHV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@@Z
+// INLINE: 005be420 ??$_Val_type@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@@std@@YAPAPAVThreat@gaia@@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@@Z
+// INLINE: 005be430 ??$_Iter_random@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@PAPAVThreat@gaia@@@std@@YA?AUrandom_access_iterator_tag@0@ABV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@ABQAPAVThreat@gaia@@@Z
+// INLINE: 005be440 ??$_Ptr_cat@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@PAPAVThreat@gaia@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@AAPAPAVThreat@gaia@@@Z
+// INLINE: 005be450 ??$_Iter_cat@PAPAVThreat@gaia@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVThreat@gaia@@@Z
+// INLINE: 005be460 ??$swap@PAVThreat@gaia@@@std@@YAXAAPAVThreat@gaia@@0@Z
+// INLINE: 005be4b0 ??$_Fill_n@PAPAVThreat@gaia@@IPAV12@@std@@YAXPAPAVThreat@gaia@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005bf320 ?begin@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@2@XZ
+// INLINE: 005bf330 ?end@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@2@XZ
+// INLINE: 005bf410 ??9?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBE_NABV01@@Z
+// INLINE: 005bf430 ??D?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBEAAPAVThreat@gaia@@XZ
+// INLINE: 005bf440 ??E?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005bf490 ??0?$_Vector_val@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@IAE@V?$HeapAllocator@PAVThreat@gaia@@@@@Z
+// INLINE: 005bf4b0 ??G?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QBEHABV?$_Vector_const_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@1@@Z
+// INLINE: 005bf5a0 ??$unchecked_copy@PAPAVThreat@gaia@@PAPAV12@@stdext@@YAPAPAVThreat@gaia@@PAPAV12@00@Z
+// INLINE: 005bf610 ??$_Destroy_range@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@YAXPAPAVThreat@gaia@@0AAV?$HeapAllocator@PAVThreat@gaia@@@@@Z
+// INLINE: 005bf620 ??$_Move_backward_opt@PAPAVThreat@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVThreat@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005bf660 ??F?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEAAV01@XZ
+// INLINE: 005bf690 ??$iter_swap@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@V12@@std@@YAXV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@0@Z
+// INLINE: 005bf6b0 ??$_Distance2@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@I@std@@YAXV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@0AAIUrandom_access_iterator_tag@0@@Z
+// INLINE: 005bf750 ??$_Fill_n@PAPAVThreat@gaia@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVThreat@gaia@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005c1290 ?_Destroy@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@IAEXPAPAVThreat@gaia@@0@Z
+// INLINE: 005c12a0 ?_Tidy@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@IAEXXZ
+// INLINE: 005c13f0 ??$_Unchecked_uninitialized_move@PAPAVThreat@gaia@@PAPAV12@V?$HeapAllocator@PAVThreat@gaia@@@@@stdext@@YAPAPAVThreat@gaia@@PAPAV12@00AAV?$HeapAllocator@PAVThreat@gaia@@@@@Z
+// INLINE: 005c1420 ??$unchecked_fill_n@PAPAVThreat@gaia@@IPAV12@@stdext@@YAXPAPAVThreat@gaia@@IABQAV12@@Z
+// INLINE: 005c1520 ??$unchecked_uninitialized_copy@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@PAPAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@stdext@@YAPAPAVThreat@gaia@@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@0PAPAV12@AAV?$HeapAllocator@PAVThreat@gaia@@@@@Z
+// INLINE: 005c2340 ??1?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE@XZ
+// INLINE: 005c2370 ?erase@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@2@V32@@Z
+// INLINE: 005c2500 ?erase@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@2@V32@0@Z
+// INLINE: 005c2d30 ?clear@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEXXZ
+// INLINE: 005c2db0 ??$_Uninit_fill_n@PAPAVThreat@gaia@@IPAV12@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@YAXPAPAVThreat@gaia@@IABQAV12@AAV?$HeapAllocator@PAVThreat@gaia@@@@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 005c32e0 ??$insert@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAEXV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@1@00@Z
+// INLINE: 005c3df0 ?insert@?$vector@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@2@V32@ABQAVThreat@gaia@@@Z
+// INLINE: 005c56e0 ??$sort@V?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@std@@P6A_NPAVThreat@gaia@@0@Z@std@@YAXV?$_Vector_iterator@PAVThreat@gaia@@V?$HeapAllocator@PAVThreat@gaia@@@@@0@0P6A_NPAVThreat@gaia@@1@Z@Z

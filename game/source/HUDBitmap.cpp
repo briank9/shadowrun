@@ -13,6 +13,14 @@
 #include "SrClassGroup.h"
 #include "Stream.h"
 
+namespace IO
+{
+// INLINE: 00789260 ?ReadValue@IO@@YAPAVStream@1@PAV21@AAW4HUDColor@sr@@@Z
+inline Stream* ReadValue(Stream* stream, sr::HUDColor& value) { return stream->ReadBytes(&value, sizeof(value)); }
+// INLINE: 00789280 ?WriteValue@IO@@YAPAVStream@1@PAV21@ABW4HUDColor@sr@@@Z
+inline Stream* WriteValue(Stream* stream, const sr::HUDColor& value) { return stream->WriteBytes(&value, sizeof(value)); }
+}
+
 namespace sr
 {
 NodeClassData* HUDBitmap::s_class;
@@ -53,7 +61,7 @@ void HUDPicture::SetId(const ResourceId& id)
 }
 
 // FUNCTION: 00789520 ??0HUDBitmap@sr@@QAE@PAVClassData@@@Z
-HUDBitmap::HUDBitmap(ClassData* classData) : Node(classData) { m_color = 0; }
+HUDBitmap::HUDBitmap(ClassData* classData) : Node(classData) { m_color = kHUDFirstColor; }
 
 // FUNCTION: 00789550 ?Create@HUDBitmap@sr@@SAPAV12@W4HandlePool@@@Z
 HUDBitmap* HUDBitmap::Create(HandlePool pool) { return new (pool) HUDBitmap(s_class); }
@@ -82,7 +90,7 @@ void HUDBitmap::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         }
         if (!m_picture.IsLoaded())
             g_hudRenderer->AddPendingPicture(&m_picture);
-        IO::ReadValue(stream, m_color);
+        IO::Read(stream, m_color);
     }
 }
 
@@ -97,7 +105,7 @@ void HUDBitmap::Save(IO::Stream* stream, ErrorList* errors)
         IO::WriteValue(stream, m_picture.GetLastCorner());
         IO::WriteValue(stream, m_picture.GetSize());
         IO::WriteValue(stream, m_picture.GetOffset());
-        IO::WriteValue(stream, m_color);
+        IO::Write(stream, m_color);
     }
 }
 
@@ -426,3 +434,7 @@ void HUDBitmap::DrawPartCorners(const Vec2& a, const Vec2& b, const Vec2& c, con
     DrawPartCorners(a, b, c, d, textureA, textureB, textureC, textureD, color, window, value);
 }
 }
+// INSTANTIATE: template bool Node::IsA<sr::HUDBitmap>() const;
+// INLINE: 007892a0 ??$IsA@VHUDBitmap@sr@@@Node@@QBE_NXZ
+// INLINE: 00789460 ??$Read@W4HUDColor@sr@@@IO@@YAPAVStream@0@PAV10@AAW4HUDColor@sr@@@Z
+// INLINE: 00789480 ??$Write@W4HUDColor@sr@@@IO@@YAPAVStream@0@PAV10@ABW4HUDColor@sr@@@Z

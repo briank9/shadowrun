@@ -1,5 +1,5 @@
 // A screen of the menus. Only what the commands of the menus use; the classes come when their files are built.
-// CToast, CAsserts, CBugReport, CSettings and XUIMessageBox are names of the exe, the others are ours.
+// The names of the classes are those of the exe, except MenuScene and MenuSceneOf, which are ours.
 #pragma once
 
 #include "MenuSceneManager.h"
@@ -36,7 +36,9 @@ struct MenuScene
     void SetOtherUser(Netlib::LocalUserIndex user) { m_otherUser = user; }
 
     MenuElement            m_element;                                  // +0x04
-    char                   m_unknown08[0x1f];                          // +0x08
+    char                   m_unknown08[0x1c];                          // +0x08
+    bool                   m_unknown24;                                // +0x24  handed on to the function that shows the mouse cursor
+    char                   m_unknown25[2];                             // +0x25
     bool                   m_unknown27;                                // +0x27  the two switches of LoadScene
     bool                   m_unknown28;                                // +0x28
     int                    m_user;                                     // +0x2c  whose screen it is
@@ -62,21 +64,28 @@ struct AlertScene : public MenuScene
     int           m_unknown8C;                                         // +0x8c  the additional value of the command, only of CAsserts
 };
 
+// A screen that lies over a running match, in the list of sr::XUIHudManager. The names of its functions are ours.
+struct CSRInGameScene : public MenuScene
+{
+    virtual void Show() = 0;                                           // it is the topmost one now
+    virtual void Close() = 0;
+    virtual bool IsPartOfHud() = 0;                                    // true only for CSRSmartlinkHUD
+    // INLINE: 0040fc20 ?IsClosed@CSRInGameScene@@UAE_NXZ
+    virtual bool IsClosed() { return m_state == kClosed; }
+
+    enum { kShown = 1, kClosed = 3, kClosing = 4 };
+
+    char m_unknown34[0x20];                                            // +0x34
+    int  m_state;                                                      // +0x54
+};
+
 // What every screen of the type T has: the file, the one object and the function that opens it. When the screen is already open, it only
 // gets the new users and plays its animation for coming in, or the one for coming back.
 template <class T, bool kUnknown1, bool kUnknown2, class Base = MenuScene>
 struct MenuSceneOf : public Base
 {
     // Loads the screen, or brings it back when it is open under another one. Returns 0 when it is already in front.
-    // INLINE: 0073b8d0 ?Open@?$MenuSceneOf@UCBugReport@@$00$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 0073ba90 ?Open@?$MenuSceneOf@UCAsserts@@$00$00UAlertScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 0073bc30 ?Open@?$MenuSceneOf@UCToast@@$00$00UAlertScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 0073ca00 ?Open@?$MenuSceneOf@UXUIMessageBox@@$00$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 00420970 ?Open@?$MenuSceneOf@UCNullScreen@@$0A@$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 00428f50 ?Open@?$MenuSceneOf@UCSettings@@$00$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 007343f0 ?Open@?$MenuSceneOf@UCPauseMenu@@$0A@$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    // INLINE: 00734590 ?Open@?$MenuSceneOf@UCStatistics@@$0A@$0A@UMenuScene@@@@SAHHULocalUserIndex@Netlib@@_N@Z
-    static int Open(int user, Netlib::LocalUserIndex otherUser, bool isForward)
+    static int Open(Netlib::LocalUserIndex user, Netlib::LocalUserIndex otherUser, bool isForward)
     {
         if (s_instance)
         {
@@ -85,14 +94,14 @@ struct MenuSceneOf : public Base
                 return 0;
             if (manager->m_openScene == s_instance)
                 return 0;
-            s_instance->SetUser(user);
+            s_instance->SetUser(user.GetValue());
             s_instance->SetOtherUser(otherUser);
             struct
             {
                 int                    m_user;
                 Netlib::LocalUserIndex m_otherUser;
             } users;
-            users.m_user = user;
+            users.m_user = user.GetValue();
             users.m_otherUser = otherUser;
             MenuMessage message;
             ChangeDataMessage content;
@@ -113,7 +122,7 @@ struct MenuSceneOf : public Base
             }
             return result;
         }
-        int result = CXUISceneManager::s_instance->LoadScene(L"srshell.xzp", s_file, kUnknown1, kUnknown2, user, otherUser);
+        int result = CXUISceneManager::s_instance->LoadScene(L"srshell.xzp", s_file, kUnknown1, kUnknown2, user.GetValue(), otherUser);
         if (result == 0 && s_instance)
         {
             s_instance->m_unknown27 = kUnknown1;
@@ -122,15 +131,26 @@ struct MenuSceneOf : public Base
         return result;
     }
 
+    // The same, always with the animation for coming in.
+    static int Open(Netlib::LocalUserIndex user, Netlib::LocalUserIndex otherUser) { return Open(user, otherUser, true); }
+
     static T*      s_instance;
     static wchar_t s_file[260];
 };
 
 struct CBugReport : public MenuSceneOf<CBugReport, true, false> {};    // 0x011e4e60, file 0x011e4c58
-struct CNullScreen : public MenuSceneOf<CNullScreen, false, false> {}; // 0x011e2300, file 0x011e20f8
+struct CSRNullScreen : public MenuSceneOf<CSRNullScreen, false, false> {}; // 0x011e2300, file 0x011e20f8
 struct CSettings : public MenuSceneOf<CSettings, true, false> {};      // 0x011e39b0, file 0x011e37a8
-struct CPauseMenu : public MenuSceneOf<CPauseMenu, false, false> {};   // 0x011e71d0, file 0x011e6fc8
-struct CStatistics : public MenuSceneOf<CStatistics, false, false> {}; // 0x011e5708, file 0x011e5500
+
+// The menu while the game is paused.
+struct CSRPauseMenu : public MenuSceneOf<CSRPauseMenu, false, false, CSRInGameScene> // 0x011e71d0, file 0x011e6fc8
+{
+    // Shows the normal buttons again and hides the question whether the player really wants to leave.
+    int ShowMainButtons();                                             // 0x0044fe80
+};
+
+// The statistics of the match.
+struct CStats : public MenuSceneOf<CStats, false, false, CSRInGameScene> {}; // 0x011e5708, file 0x011e5500
 
 // A small notice.
 struct CToast : public MenuSceneOf<CToast, true, true, AlertScene> {}; // 0x011e52ec, file 0x011e4ed8

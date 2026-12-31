@@ -9,6 +9,7 @@
 #include "GameClock.h"
 #include "GhostModel.h"
 #include "GliderModel.h"
+#include "LevelLimits.h"
 #include "MinusYAxis.h"
 #include "RagDoll.h"
 #include "RayCaster.h"
@@ -28,12 +29,6 @@
 
 namespace sr
 {
-// The limits of the level; the class is not built yet.
-struct LevelLimits
-{
-    bool Contains(Vec3 place);                                         // 0x007da630
-};
-extern LevelLimits* g_levelLimits;                                     // 0x01957c54
 const Vec3& GetZeroVec3();                                             // 0x004a8ec0, Vec3::Zero where the exe calls it
 
 // AIMap::HasGrid (0x00594550), which the exe has in place here.

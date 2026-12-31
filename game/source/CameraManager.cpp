@@ -5,10 +5,18 @@
 #include "CameraManager.h"
 #include "BipedModel.h"
 #include "CameraPath.h"
+#include "CharacterPhantomGlue.h"
 #include "Curve.h"
+#include "AdeptEntityManager.h"
+#include "AngleTools.h"
+#include "ControlsManager.h"
 #include "ElementalCamera.h"
 #include "ErrorList.h"
+#include "FPStateSaver.h"
 #include "Glue.h"
+#include "Havok.h"
+#include "Havok/hkCapsuleShape.h"
+#include "Havok/hkCharacterProxy.h"
 #include "Havok/hkPhantom.h"
 #include "IoResource.h"
 #include "ShapeNote.h"
@@ -21,6 +29,19 @@
 // Wraps an angle in radians into [-pi, pi].
 // Another function than WrapAngle of AngleMath.h (0x0049f710); the name is ours.
 float WrapAngleWithFmod(float angle);                                  // 0x00bc1f70
+
+// -1, 0 or 1 for a number that is negative, nearly 0 or positive.
+float GetSign(float value, float tolerance);                           // 0x004885f0
+
+extern bool g_limitsMouseTurns;                                        // 0x0195792e  the name is a guess
+static const unsigned kShapeCapsule = 7;                               // see hkShape::Type
+static const float s_mouseTime = 0.0333f;                              // the mouse is read as if each frame took this time
+
+#define ATLEAST(a, b) ((a) > (b) ? (a) : (b))
+#define ATMOST(a, b) ((a) < (b) ? (a) : (b))
+
+static __forceinline float GetSign(float value) { return value < -g_epsilon ? -1.0f : value > g_epsilon ? 1.0f : 0.0f; }
+static __forceinline float GetAmount(float value) { return (float)fabs(value); }
 
 namespace sr
 {
@@ -135,7 +156,8 @@ float CameraManager::EvaluateRamp(float x, float a, float b, float c)
     return value;
 }
 
-// Left out: 008f1930 CameraManager::CameraManager (only matches with volatile on four fields).
+// Left out: 008f1930 CameraManager::CameraManager (only matches with volatile on four fields), 008f4c90 FindTargets (matched/ needs
+// filler) and 008f7160 Update (97.7 percent in matched/).
 
 // Loads camera settings, optional aim curve, and version 3 spring parameters from a stream.
 // FUNCTION: 008f1d20 ?Load@CameraManager@sr@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
@@ -263,13 +285,105 @@ void CameraManager::StopWatching()
     m_player.LookUp()->ChooseSpawnPlace(0);
 }
 
-// Left out: 008f23a0 ClosestPointOnRay (1200/1213 bytes, 46.2%; register/scheduling diff vs spec).
+static __forceinline void Subtract(Vec3& out, const Vec3& a, const Vec3& b)
+{
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
+}
+static __forceinline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static __forceinline void Cross(Vec3& out, const Vec3& a, const Vec3& b)
+{
+    out.x = a.y * b.z - a.z * b.y;
+    out.y = a.z * b.x - a.x * b.z;
+    out.z = a.x * b.y - a.y * b.x;
+}
+
+// Finds the point of a line from first to second that is nearest to a ray, and the point reached from there by moving towards the
+// ray by at most a radius.
+// FUNCTION: 008f23a0 ?GetNearestPointToRay@sr@@YAXABUVec3@@0000MAAU2@1@Z
+void GetNearestPointToRay(const Vec3& origin, const Vec3& direction, const Vec3&, const Vec3& first, const Vec3& second, float radius,
+                          Vec3& point, Vec3& axisPoint)
+{
+    struct { Vec3 toRay, line, normal; } work;
+    Vec3 start(first);
+    Subtract(work.line, second, first);
+    Cross(work.normal, work.line, direction);
+    float lengthSquared = work.normal.LengthSquared();
+    if (lengthSquared > 0.0f)
+    {
+        Subtract(work.toRay, origin, start);
+        Vec3 across;
+        across.x = direction.z * work.toRay.y - direction.y * work.toRay.z;
+        across.y = direction.x * work.toRay.z - direction.z * work.toRay.x;
+        across.z = direction.y * work.toRay.x - direction.x * work.toRay.y;
+        float t = work.normal.Dot(across) / lengthSquared;
+        if (t < 0.0f)
+            t = 0.0f;
+        else if (t > 1.0f)
+            t = 1.0f;
+        axisPoint.x = work.line.x * t;
+        axisPoint.y = work.line.y * t;
+        axisPoint.z = work.line.z * t;
+        axisPoint += first;
+    }
+    else
+        axisPoint = first;
+    Vec3 way = GetDifference(axisPoint, origin);
+    const Vec3& ray = direction;
+    float along = -Dot(ray, way);
+    way.x += ray.x * along;
+    way.y += ray.y * along;
+    way.z += ray.z * along;
+    float length = way.Length();
+    if (length > radius)
+    {
+        radius = radius / length;
+        way *= radius;
+    }
+    Vec3 from = axisPoint;
+    Subtract(point, from, way);
+}
+
+// Works out a ball around the body of a character, from the capsule that moves through the world for it. False when it has none.
+// Nobody calls it.
+// FUNCTION: 008f29b0 ?GetBodyBall@sr@@YA_NPAVBiped@1@AAUVec3@@AAM@Z
+bool GetBodyBall(Biped* character, Vec3& center, float& radius)
+{
+    Havok::CharacterPhantomGlue* glue = (Havok::CharacterPhantomGlue*)character->GetGlueHandle().LookUp();
+    if (glue)
+    {
+        hkCharacterProxy* proxy = glue->GetProxy();
+        hkShapePhantom* phantom = proxy->GetShapePhantom();
+        hkCollidable& collidable = phantom->GetCollidable();
+        const hkShape* shape = collidable.GetShape();
+        if (shape->GetType() == kShapeCapsule)
+        {
+            static Vec4 unused(0.0f, 0.0f, 0.0f, 0.12f);               // 0x0195a110
+            const hkCapsuleShape* capsule = (const hkCapsuleShape*)shape;
+            hkVector4 first = capsule->GetVertex(0);
+            hkVector4 second = capsule->GetVertex(1);
+            float capsuleRadius = capsule->GetRadius();
+            Vec3 from, to;
+            Convert(from, first);
+            Convert(to, second);
+            Vec3 half = GetDifference(to, from) * 0.5f;
+            center.x = half.x + from.x;
+            center.y = from.y + half.y;
+            center.z = from.z + half.z;
+            // ORIGINAL BUG: half of the half length, so the ball is too small.
+            radius = half.Length() * 0.5f + capsuleRadius;
+            return true;
+        }
+    }
+    return false;
+}
 
 // Binds this camera manager to the given player, or clears the reference if null.
 // FUNCTION: 008f2860 ?SetPlayer@CameraManager@sr@@QAEXPBVsrPlayer@2@@Z
 void CameraManager::SetPlayer(const srPlayer* player)
 {
-    m_player = player;
+    m_player = (const humanPlayer*)player;                             // only the player at this computer has a camera
 }
 
 // Switches to first-person view, either smoothly via the transition state or immediately.
@@ -346,6 +460,225 @@ void CameraManager::ResetZoom()
     SetZoom(1.0f, false);
 }
 
+// Left out: CreateCollisionBody (0x008f33c0) - 99.6 percent: two loads change places in the first of the eight cuts of a line with a plane.
+
+// Loads the ways of the camera that belong to the model and the state of the watched character, and makes the body of the camera if
+// there is none.
+// FUNCTION: 008f44a0 ?LoadCameraPaths@CameraManager@sr@@QAEXPAVBiped@2@@Z
+void CameraManager::LoadCameraPaths(Biped* character)
+{
+    if (!character)
+        return;
+    BipedModel* model = character->GetBipedModel();
+    if (character->IsDead(model))
+    {
+        // ORIGINAL BUG: the number of the first path is not remembered here, so it is loaded again each time.
+        const ResourceId& first = model->m_unknown890;
+        if (first != g_noResource && m_pathAId != first)
+        {
+            if (m_pathA)
+                m_pathA->Release();
+            ErrorList errors;
+            IO::Resource file(first, 1, 1);
+            m_pathA = (CameraPath*)CreateFromStream(&file, &errors, (HandlePool)4, CameraPath::s_class);
+        }
+        const ResourceId& second = model->m_unknown898;
+        if (second != g_noResource && m_pathBId != second)
+        {
+            if (m_pathB)
+                m_pathB->Release();
+            ErrorList errors;
+            IO::Resource file(second, 1, 1);
+            m_pathB = (CameraPath*)CreateFromStream(&file, &errors, (HandlePool)4, CameraPath::s_class);
+            m_pathBId = second;
+        }
+    }
+    else
+    {
+        const ResourceId& first = model->m_unknown880;
+        if (first != g_noResource && m_pathAId != first)
+        {
+            if (m_pathA)
+                m_pathA->Release();
+            ErrorList errors;
+            IO::Resource file(first, 1, 1);
+            m_pathA = (CameraPath*)CreateFromStream(&file, &errors, (HandlePool)4, CameraPath::s_class);
+            m_pathAId = first;
+        }
+        const ResourceId& second = model->m_unknown888;
+        if (second != g_noResource && m_pathBId != second)
+        {
+            if (m_pathB)
+                m_pathB->Release();
+            ErrorList errors;
+            IO::Resource file(second, 1, 1);
+            m_pathB = (CameraPath*)CreateFromStream(&file, &errors, (HandlePool)4, CameraPath::s_class);
+            m_pathBId = second;
+        }
+    }
+    if (!m_phantom)
+    {
+        srPlayer* player = m_player.Get();
+        if (player && player->GetCameras().GetCount() > 0)
+        {
+            Elemental::Camera* camera = (Elemental::Camera*)player->GetCameras()[0].Get();
+            if (camera)
+            {
+                Vec3 eye;
+                character->GetEyePosition(eye);
+                Matrix4x3 place;
+                place.SetIdentity();
+                place.position = eye;
+                Havok::Glue* glue = character->GetGlueHandle().Get();
+                if (glue)
+                    CreateCollisionBody(place, camera, glue->GetFilterGroup());
+            }
+        }
+    }
+}
+
+// Switches to the next player that can be watched. Team mates of the player come first.
+// FUNCTION: 008f4950 ?NextWatchedPlayer@CameraManager@sr@@QAEXXZ
+void CameraManager::NextWatchedPlayer()
+{
+    srPlayer* player = m_player.LookUp();
+    srPlayer* best = 0;
+    bool isFound = false;
+    bool hasOther = false;
+    if (m_watchedId.IsUnset())
+        isFound = true;
+    m_unknown1BC = m_unknown1B8 + 1.0;
+    m_unknown158 = 1.0f;
+    Biped* character;
+    srPlayer* next;
+    ObjectList<Adept::Player>::Iterator i(g_entityManager->GetPlayers());
+    next = (srPlayer*)i.Get();
+    if (next)
+    {
+        do
+        {
+            ++i;
+            if (!isFound)
+            {
+                if (next->GetId() == m_watchedId)
+                    isFound = true;
+            }
+            else
+            {
+                character = next->GetBiped().LookUp();
+                if (character)
+                {
+                    if (!best)
+                        best = next;
+                    if (character->GetTeam().m_value == player->GetTeam().m_value)
+                    {
+                        m_watchedId.SetNumber(next->GetId());
+                        m_watchedPlayer = next;
+                        player->ChooseSpawnPlace((int)character);
+                        LoadCameraPaths(character);
+                        AlignToTarget();
+                        return;
+                    }
+                    if (!hasOther)
+                    {
+                        hasOther = true;
+                        best = next;
+                    }
+                }
+            }
+            next = (srPlayer*)i.Get();
+        } while (next);
+    }
+    i.First();
+    while ((next = (srPlayer*)i.Get()) != 0)
+    {
+        ++i;
+        character = next->GetBiped().LookUp();
+        if (character)
+        {
+            if (!best)
+                best = next;
+            if (character->GetTeam().m_value == player->GetTeam().m_value)
+            {
+                m_watchedId.CopyNumber(&next->GetId());
+                m_watchedPlayer = next;
+                player->ChooseSpawnPlace((int)character);
+                LoadCameraPaths(character);
+                AlignToTarget();
+                return;
+            }
+            if (!hasOther)
+            {
+                hasOther = true;
+                best = next;
+            }
+        }
+        if (next->GetId() == m_watchedId)
+            break;
+    }
+    if (best)
+        m_watchedId.CopyNumber(&best->GetId());
+    else
+        m_watchedId.m_value = (unsigned __int64)0x80000000 << 32;
+    m_watchedPlayer = best;
+    player->ChooseSpawnPlace((int)(best ? best->GetBiped().Get() : 0));
+    if (!m_watchedPlayer.Get())
+        return;
+    LoadCameraPaths(best->GetBiped().Get());
+    AlignToTarget();
+}
+
+// FUNCTION: 008f1140 ??4AimTarget@sr@@QAEAAU01@ABU01@@Z
+AimTarget& AimTarget::operator=(const AimTarget& other)
+{
+    m_character = other.m_character;
+    m_body = other.m_body;
+    m_point = other.m_point;
+    m_axisPoint = other.m_axisPoint;
+    m_cosine = other.m_cosine;
+    m_way = other.m_way;
+    m_direction = other.m_direction;
+    m_distance = other.m_distance;
+    m_linePoint = other.m_linePoint;
+    m_sideways = other.m_sideways;
+    m_sideDistance = other.m_sideDistance;
+    m_isAlive = other.m_isAlive;
+    m_isSmoke = other.m_isSmoke;
+    return *this;
+}
+
+// Finds the target that is nearest to the line of sight. Looks for enemies first, then for team mates.
+// FUNCTION: 008f5450 ?FindBestTarget@CameraManager@sr@@QAE_NABUVec3@@0MPAUAimTarget@2@@Z
+bool CameraManager::FindBestTarget(const Vec3& eye, const Vec3& direction, float range, AimTarget* target)
+{
+    bool isFound = false;
+    AimTargetList targets;
+    FindTargets(eye, direction, range, 1, &targets);
+    if (targets.size() == 0)
+        FindTargets(eye, direction, range, 2, &targets);
+    const AimTarget* best = 0;
+    if (targets.size() != 0)
+    {
+        AimTargetList::iterator i = targets.begin();
+        while (i != targets.end())
+        {
+            const AimTarget* item = &*i;
+            if (!best || item->m_sideDistance < best->m_sideDistance
+                || (fabsf(item->m_sideDistance) <= g_epsilon && item->m_distance < best->m_distance))
+                best = item;
+            ++i;
+        }
+        if (best)
+        {
+            *target = *best;
+            isFound = true;
+        }
+    }
+    return isFound;
+}
+
+// Left out: HelpAiming (0x008f55a0) - the length is 3 bytes off and some registers differ from the second handle look-up on.
+
 // Returns the character currently watched by this camera, falling back to another player if needed.
 // FUNCTION: 008f6910 ?GetWatched@CameraManager@sr@@QAEPAVBiped@2@XZ
 Biped* CameraManager::GetWatched()
@@ -371,5 +704,140 @@ Biped* CameraManager::GetWatched()
     return character;
 }
 
-// Left out: 008f9080 CameraManager::AlignToTarget (424/424 bytes, 92.0%; minor scheduling diff in Matrix4x3 setup).
+// Turns the view by the movement of the stick or the mouse, within the limits of the character. The change may only grow and
+// shrink as fast as the model of the character allows.
+// FUNCTION: 008f6a50 ?TurnView@CameraManager@sr@@QAEXABUAngles@@MMM@Z
+void CameraManager::TurnView(const Angles& change, float duration, float, float idleTime)
+{
+    FPStateSaver state(true, true);
+    m_unknown88 = change.yaw;
+    m_unknown8C = change.pitch;
+    float roll = change.roll;
+    bool isMouse = m_player.LookUp()->GetControls().LookUp()->IsMouseAndKeyboard();
+    Biped* character = GetWatched();
+    if (character)
+    {
+        BipedModel* model = character->GetBipedModel();
+        float yawSign = GetSign(m_unknown9C);
+        float yawAmount = GetAmount(m_unknown9C);
+        float pitchSign = GetSign(m_unknownA0);
+        float pitchAmount = GetAmount(m_unknownA0);
+        if (!isMouse)
+        {
+            if (yawSign != GetSign(m_unknown88) || GetAmount(m_unknown88) < yawAmount)
+            {
+                float drop = yawAmount - m_unknown88 * yawSign;
+                if (drop > model->m_unknown5B8)
+                    m_unknown88 = (yawAmount - model->m_unknown5B8) * yawSign;
+                else if (drop < -model->m_unknown5B8)
+                    m_unknown88 = (yawAmount + model->m_unknown5B8) * yawSign;
+            }
+            if (pitchSign != GetSign(m_unknown8C) || GetAmount(m_unknown8C) < pitchAmount)
+            {
+                float drop = pitchAmount - m_unknown8C * pitchSign;
+                if (drop > model->m_unknown5BC)
+                    m_unknown8C = (pitchAmount - model->m_unknown5BC) * pitchSign;
+                else if (drop < -model->m_unknown5BC)
+                    m_unknown8C = (pitchAmount + model->m_unknown5BC) * pitchSign;
+            }
+        }
+        else if (g_limitsMouseTurns)
+        {
+            float yaw = m_unknown88, mostYaw = model->m_unknown5B8;
+            if (GetAmount(yaw) * s_mouseTime > mostYaw * duration)
+                m_unknown88 = GetSign(yaw, g_epsilon) * mostYaw * duration / s_mouseTime;
+            float pitch = m_unknown8C, mostPitch = model->m_unknown5BC;
+            if (GetAmount(pitch) * s_mouseTime > mostPitch * duration)
+                m_unknown8C = GetSign(pitch, g_epsilon) * mostPitch * duration / s_mouseTime;
+        }
+    }
+    if (!isMouse)
+    {
+        m_targetAngles.pitch = m_angles.pitch + m_unknown8C * duration;
+        m_targetAngles.pitch = ATMOST(ATLEAST(m_targetAngles.pitch, m_minPitch), m_maxPitch);
+        m_targetAngles.yaw = m_angles.yaw + m_unknown88 * duration;
+        double turn = roll * duration;
+        m_targetAngles.roll = m_angles.roll + turn;
+    }
+    else
+    {
+        m_targetAngles.pitch = m_angles.pitch + m_unknown8C * s_mouseTime;
+        m_targetAngles.pitch = ATMOST(ATLEAST(m_targetAngles.pitch, m_minPitch), m_maxPitch);
+        m_targetAngles.yaw = m_angles.yaw + m_unknown88 * s_mouseTime;
+        double turn = roll * s_mouseTime;
+        m_targetAngles.roll = m_angles.roll + turn;
+    }
+    Wrap(m_targetAngles);
+    m_isStill = GetAmount(m_unknown8C) <= g_epsilon && GetAmount(m_unknown88) <= g_epsilon;
+    if (CanTurnCharacter())
+        character->SetLookAngles(character->GetBipedModel(), m_targetAngles);
+    m_unknownA0 = m_unknown8C;
+    m_unknown9C = m_unknown88;
+    if (character)
+        character->m_unknownC6C.m_angular.y = m_unknown88;
+    m_unknown1BC = idleTime;
 }
+
+// Turns the camera at once so that it looks the way the watched character looks, and puts its body into his group of collisions.
+// FUNCTION: 008f9080 ?AlignToTarget@CameraManager@sr@@QAEXXZ
+void CameraManager::AlignToTarget()
+{
+    Biped* character = GetWatched();
+    if (!character)
+        return;
+    character->GetModelByCall();
+    Vec3 v;
+    if (IsOwnCharacter(character))
+    {
+        v.z = 0.0f;
+        v.y = m_angles.yaw;
+        v.x = m_angles.pitch;
+        m_spring.SetImmediate(v);
+    }
+    else
+    {
+        v = character->GetAimDirectionReference();
+        Angles angles(v);
+        m_spring.SetImmediate((const Vec3&)angles);
+    }
+    srPlayer* player = m_player.Get();
+    if (!player || player->GetCameras().GetCount() <= 0)
+        return;
+    Elemental::Camera* camera = (Elemental::Camera*)player->GetCameras()[0].Get();
+    if (!camera)
+        return;
+    if (!m_phantom)
+    {
+        character->GetEyePosition(v);
+        Matrix4x3 place;
+        place.SetIdentity();
+        place.position = v;
+        Havok::Glue* glue = character->GetGlueHandle().Get();
+        if (glue)
+            CreateCollisionBody(place, camera, glue->GetFilterGroup());
+    }
+    else
+    {
+        Havok::Glue* glue = character->GetGlueHandle().Get();
+        if (glue)
+            m_phantom->GetCollidable().SetCollisionFilterInfo((glue->GetFilterGroup() << 16) | 5);
+    }
+}
+}
+
+// INSTANTIATE: template void sr::AimTargetList::clear();
+// INSTANTIATE: template void sr::AimTargetList::push_back(const sr::AimTarget&);
+// INSTANTIATE: template class ShadowrunAllocator<sr::AimTarget>;
+// INLINE: 008f0950 ?_Nextnode@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@2@PAU342@@Z
+// INLINE: 008f09d0 ?_Prevnode@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@KAAAPAU_Node@?$_List_nod@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@2@PAU342@@Z
+// INLINE: 008f0a40 ??E?$_Const_iterator@$0A@@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAEAAV012@XZ
+// INLINE: 008f12c0 ??D?$_Const_iterator@$0A@@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QBEABUAimTarget@sr@@XZ
+// INLINE: 008f2c50 ?clear@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAEXXZ
+// INLINE: 008f2c90 ?_Incsize@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@IAEXI@Z
+// INLINE: 008f2d30 ?allocate@?$ShadowrunAllocator@U_Node@?$_List_nod@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@@@QAEPAU_Node@?$_List_nod@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@I@Z
+// INLINE: 008f2f90 ?_Buynode@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@IAEPAU_Node@?$_List_nod@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@2@XZ
+// INLINE: 008f2fe0 ?_Tidy@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@IAEXXZ
+// INLINE: 008f3340 ??0?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAE@XZ
+// INLINE: 008f3360 ??1?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAE@XZ
+// INLINE: 008f3380 ?_Insert@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAEXV?$_Iterator@$0A@@12@ABUAimTarget@sr@@@Z
+// INLINE: 008f4910 ?push_back@?$list@UAimTarget@sr@@V?$ShadowrunAllocator@UAimTarget@sr@@@@@std@@QAEXABUAimTarget@sr@@@Z

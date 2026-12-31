@@ -32,6 +32,8 @@ inline const double& Min(const double& a, const double& b) { return b > a ? a : 
 class MessageReceipt
 {
 public:
+    // INLINE: 0071e200 ??0MessageReceipt@Netlib@@QAE@XZ
+    MessageReceipt() : m_userCount(0) {}
     virtual void OnSent() = 0;
     virtual void OnArrived() = 0;
 
@@ -40,7 +42,8 @@ public:
     void AddUser() { InterlockedIncrement(&m_userCount); }
     long RemoveUser();
 
-    long m_userCount;                                                  // +0x04
+    // volatile: the threads of the game and of the network count in it, with the Interlocked functions of Windows.
+    volatile long m_userCount;                                         // +0x04
 };
 
 inline bool operator==(const PacketTime& a, const PacketTime& b) { return a.m_value == b.m_value; }

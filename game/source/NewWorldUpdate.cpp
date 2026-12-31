@@ -154,12 +154,12 @@ NewWorldUpdate::NewWorldUpdate(int version, const Netlib::DyconetConnectionIndex
     m_settings.m_debugLevel = debugLevel;
     m_settings.m_bandwidth = bandwidth;
     m_magic = -1;
-    m_unknown64 = 0;
+    m_checksum = 0;
     m_numClients = 0;
     m_numLiving = 0;
     m_numDead = 0;
     for (int i = 0; i < kNumSlots; ++i)
-        m_unknown6C[i] = 0;
+        m_notifiers[i] = 0;
 }
 
 // Writes into the log which object the update is for, and for some kinds also what it holds.
@@ -723,9 +723,9 @@ NewWorldUpdate::~NewWorldUpdate()
     m_magic = -1;
     for (int j = 0; j < kNumSlots; ++j)
     {
-        Counted* counted = m_unknown6C[j];
-        if (counted && InterlockedDecrement(&counted->m_numReferences) == 0)
-            delete counted;
+        srOutboundMessageNotifier* notifier = m_notifiers[j];
+        if (notifier && InterlockedDecrement(&notifier->m_userCount) == 0)
+            delete notifier;
     }
 }
 }

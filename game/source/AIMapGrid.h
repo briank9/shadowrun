@@ -36,6 +36,16 @@ public:
     bool HasCoverRating(int number);                                   // 0x005d9ac0
     int  GetNumber(int x, int z, int layer) const { return (m_numZ * layer + z) * m_numX + x; }
     int  GetAreaIndex(int x, int layer, int z);                        // 0x005d9170  -1 outside
+    // The same, built into the function that calls it.
+    int  FindArea(int x, int layer, int z) const
+    {
+        if (x < m_numX && x >= 0 && layer < m_numLayers && layer >= 0 && z < m_numZ && z >= 0)
+            return x + m_numX * m_numZ * layer + m_numX * z;
+        return -1;
+    }
+    void GetAreaPlace(int area, int* x, int* layer, int* z);           // 0x005d9800
+    // Whether the place is in the room of this grid.
+    bool Contains(const Vec3& place);                                  // 0x005d9140
 
     void BlockCell(const AIMap::Cell* cell);                           // 0x005da1f0
     void SetCellCode(const AIMap::Cell* cell, int code);               // 0x005da2d0
@@ -133,7 +143,7 @@ private:
     GaiaArray<Array<short> >     m_nodeGroups;                         // +0x38
 };
 
-// A walk through all areas that a box touches. Only the start is known.
+// A walk through all areas that a box touches.
 struct AIMapAreaWalk
 {
     AIMapAreaWalk() : m_grid(0) {}
@@ -141,10 +151,22 @@ struct AIMapAreaWalk
     // All areas around one, up to a distance.
     void Begin(AIMapGrid* grid, int area, float distance);             // 0x005d9870
     int  Next();                                                       // 0x005d9920  -1 at the end
+    int  GetStartX() const { return m_centerX - m_radiusX; }
+    int  GetEndX() const { return m_centerX + m_radiusX; }
+    int  GetStartLayer() const { return m_centerLayer - m_radiusLayer; }
+    int  GetEndLayer() const { return m_centerLayer + m_radiusLayer; }
+    int  GetStartZ() const { return m_centerZ - m_radiusZ; }
+    int  GetEndZ() const { return m_centerZ + m_radiusZ; }
 
     AIMapGrid* m_grid;                                                 // +0x00
-    int        m_radius[3];                                            // +0x04  in areas
-    int        m_center[3];                                            // +0x10
-    int        m_place[3];                                             // +0x1c
+    int        m_radiusX;                                              // +0x04  in areas
+    int        m_radiusLayer;                                          // +0x08
+    int        m_radiusZ;                                              // +0x0c
+    int        m_centerX;                                              // +0x10
+    int        m_centerLayer;                                          // +0x14
+    int        m_centerZ;                                              // +0x18
+    int        m_placeX;                                               // +0x1c
+    int        m_placeLayer;                                           // +0x20
+    int        m_placeZ;                                               // +0x24
 };
 }

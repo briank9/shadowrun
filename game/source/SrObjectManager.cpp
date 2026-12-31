@@ -1,7 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrObjectManager.cpp - the name is ours, the exe gives only the name of the class away.
-// The list of all objects of the game. The functions are at 0x0071d910-0x007275a0 in the exe. Those that need the messages of the
-// network are not here yet.
+// The list of all objects of the game. The functions are at 0x0071d910-0x007275a0 in the exe. The messages
+// between the machines are in SrObjectMessages.cpp and SrObjectHandlers.cpp, the changes in SrObjectChanges.cpp, the versions of the
+// world in SrObjectUpdates.cpp.
 // CHECKED ELSEWHERE: 00636150 0063c2d0 (cl knows the body of a function that they call in the exe)
 #include "SrObjectManager.h"
 #include "AdeptGameTypeRounds.h"
@@ -17,21 +18,23 @@
 #include "GameClient.h"
 #include "GameConnection.h"
 #include "SrWeapon.h"
+#include "SrWorld.h"
 #include "World.h"
+
+int g_numChanges = 0;                                                  // 0x01943030  that this machine has made
 
 namespace sr
 {
-// The world of the game, as far as the object manager calls it. The names are ours.
-class srWorld : public Havok::World
-{
-public:
-    virtual void Vf57();
-    virtual void Vf58();
-    virtual void PrepareFinishObjects();                               // slot 0x59
-    virtual void OnObjectsFinished();                                  // slot 0x5a
-};
+extern const float g_noCountdown = 999.0f;                             // 0x00f4a150  in seconds, for a player who does not wait
 
 typedef std::list<WeaponUseMessage*, ShadowrunAllocator<WeaponUseMessage*> > WeaponUses;
+
+// Nothing is registered here; the manager is made when the game starts.
+// FUNCTION: 0071d9c0 ?RegisterClass@ObjectManager@sr@@SAXXZ
+void ObjectManager::RegisterClass() { g_entityManager = 0; }
+
+// FUNCTION: 0071d9d0 ?UnregisterClass@ObjectManager@sr@@SAXXZ
+void ObjectManager::UnregisterClass() {}
 
 // Clears the flag at +0x10c; without it Vf06 sends no changes to the other machines.
 // FUNCTION: 0071da20 ?Vf1C@ObjectManager@sr@@UAEXXZ
@@ -51,10 +54,10 @@ void ObjectManager::Vf14()
 {
     srWorld* world = (srWorld*)g_physicsWorld;
     if (world)
-        world->PrepareFinishObjects();
+        world->Vf59();
     FinishObjects();
     if (g_physicsWorld)
-        ((srWorld*)g_physicsWorld)->OnObjectsFinished();
+        ((srWorld*)g_physicsWorld)->Vf5A();
 }
 
 // Calls virtual function 36 of the object manager and works out the limit of players again.
@@ -223,8 +226,8 @@ void ObjectManager::DeleteTrackedObjects()
         if (!entity->IsRemoved() && entity->DeletesAfterRound())
             entity->Condemn();
     }
-    std::vector<LimitedObjects*, HeapAllocator<LimitedObjects*> >::iterator limit = m_limits.begin();
-    m_unknown16C = -1;
+    Limits::iterator limit = m_limits.begin();
+    m_maxPerTeam = -1;
     while (limit != m_limits.end())
     {
         delete *limit;
@@ -246,7 +249,7 @@ void ObjectManager::Vf1A()
 ObjectManager::~ObjectManager()
 {
     Vf21();
-    std::vector<LimitedObjects*, HeapAllocator<LimitedObjects*> >::iterator limit = m_limits.begin();
+    Limits::iterator limit = m_limits.begin();
     while (limit != m_limits.end())
     {
         delete *limit;
@@ -281,7 +284,7 @@ ObjectManager::ObjectManager(bool usesThreads) : Adept::EntityManager(usesThread
 {
     m_unknown170 = false;
     m_unknown178 = 0.0;
-    m_unknown16C = -1;
+    m_maxPerTeam = -1;
     m_history = 0;
 }
 }

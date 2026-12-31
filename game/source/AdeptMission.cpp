@@ -84,7 +84,7 @@ void Mission::Save(IO::Stream* stream, ErrorList* errors)
             bool isThere = false;
             IO::WriteValue(stream, isThere);
         }
-        IO::WriteValue(stream, m_unknown60);
+        IO::WriteValue(stream, m_aiMapFile);
         IO::WriteValue(stream, m_unknown50);
         m_banks->SaveWithLength(stream, errors);
     }
@@ -293,7 +293,7 @@ void Mission::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
         if (isThere)
             m_unknown58 = (Node*)CreateFromStream(stream, errors, (HandlePool)4, Node::s_class);
     }
-    IO::ReadValue(stream, m_unknown60);
+    IO::ReadValue(stream, m_aiMapFile);
     IO::ReadValue(stream, m_unknown50);
     if (key.IsFromVersion(2))
     {

@@ -199,6 +199,7 @@ protected:
     friend class BipedGlue;
     friend class srAIEntity;
     friend class Weapon;
+    friend class CameraManager;
 
     struct TextLess
     {

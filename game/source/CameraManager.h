@@ -8,8 +8,10 @@
 #include "ObjectHandle.h"
 #include "PlayerIdentifier.h"
 #include "ResourceId.h"
+#include "ShadowrunAllocator.h"
 #include "SharedWString.h"
 #include "TeamId.h"
+#include <list>
 
 class hkShape;
 class hkSimpleShapePhantom;
@@ -40,6 +42,28 @@ struct AngleSpring
     float m_damping;                                                   // +0x28
     float m_maxStep;                                                   // +0x2c
 };
+
+// A character that the help for aiming may choose, as FindTargets writes it down.
+struct AimTarget
+{
+    AimTarget() {}
+    AimTarget& operator=(const AimTarget& other);                      // 0x008f1140
+
+    Biped* m_character;                                                // +0x00
+    Biped* m_body;                                                     // +0x04  the same one; its capsule was measured
+    Vec3   m_point;                                                    // +0x08  the point of the body next to the line of sight
+    Vec3   m_axisPoint;                                                // +0x14  the same on the middle line of the body
+    float  m_cosine;                                                   // +0x20  of the angle to the middle of the body
+    Vec3   m_way;                                                      // +0x24  from the eye to m_point
+    Vec3   m_direction;                                                // +0x30  the same with the length 1
+    float  m_distance;                                                 // +0x3c
+    Vec3   m_linePoint;                                                // +0x40  the point of the line of sight at that distance
+    Vec3   m_sideways;                                                 // +0x4c  from there to m_point, with the length 1
+    float  m_sideDistance;                                             // +0x58
+    bool   m_isAlive;                                                  // +0x5c
+    bool   m_isSmoke;                                                  // +0x5d  has turned to smoke completely
+};
+typedef std::list<AimTarget, ShadowrunAllocator<AimTarget> > AimTargetList;
 
 class CameraManager : public Node
 {
@@ -72,6 +96,12 @@ public:
     void LoadCameraPaths(Biped* character);                            // 0x008f44a0
     void NextWatchedPlayer();                                          // 0x008f4950
     // The character that the camera follows, or another one when that is gone.
+    // The characters that the player may aim at, enemies or team mates, near the line of sight. Left out, see CameraManager.cpp.
+    void FindTargets(const Vec3& eye, const Vec3& direction, float range, int relation, AimTargetList* targets);   // 0x008f4c90
+    // The nearest of them to the line of sight. Enemies come first.
+    bool FindBestTarget(const Vec3& eye, const Vec3& direction, float range, AimTarget* target);   // 0x008f5450
+    // Helps with aiming: slows the turning near a target, follows its movement and bends the shots towards it.
+    void HelpAiming(float duration, Angles* angles, bool isTurning, float* yawSpeed, float* pitchSpeed, Angles* newAngles);   // 0x008f55a0
     Biped* GetWatched();                                               // 0x008f6910
     // INLINE: 00797640 ?IsFirstPerson@CameraManager@sr@@QBE_NXZ
     bool IsFirstPerson() const { return m_isFirstPerson; }
@@ -103,7 +133,7 @@ private:
     friend class Biped;
     friend void SnapInPlace(CameraManager* camera, const Angles& angles);
 
-    ObjectHandle<srPlayer>      m_player;                              // +0x0c
+    ObjectHandle<humanPlayer>   m_player;                              // +0x0c
     ObjectHandle<srPlayer>      m_watchedPlayer;                       // +0x10
     Adept::PlayerIdentifier     m_watchedId;                           // +0x18
     bool                        m_unknown68;                           // +0x68

@@ -87,7 +87,7 @@ public:
     }
     static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
 
-    int  GetNumber() const { return m_number; }
+    const int& GetNumber() const { return m_number; }
     void SetNumber(int number) { m_number = number; }
 
     static Type s_types[kNumKinds];                                    // 0x01106460

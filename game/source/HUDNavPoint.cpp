@@ -572,7 +572,7 @@ int HUDNavPoint::Add(Adept::Receiver* object, const SharedWString& text, const V
 // INLINE: 008fdb40 ??$_Move_backward_opt@PAPAULook@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAPAULook@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdba0 ??$_Fill_n@PAPAVHUDBitmap@sr@@IPAV12@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVHUDBitmap@sr@@IABQAV12@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fdc60 ??$_Fill_n@PAPAUMarker@HUDNavPoint@sr@@IPAU123@Urandom_access_iterator_tag@std@@@std@@YAXPAPAUMarker@HUDNavPoint@sr@@IABQAU123@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 008fdce0 ??9const_iterator@?$_Tree@V?$_Tmap_traits@IPAVHUDBitmap@sr@@U?$less@I@std@@V?$HeapAllocator@U?$pair@$$CBIPAVHUDBitmap@sr@@@std@@@@$0A@@std@@@std@@QBE_NABV012@@Z
+// INLINE: 008fdce0 ??9?$_Vector_const_iterator@PAUMarker@HUDNavPoint@sr@@V?$allocator@PAUMarker@HUDNavPoint@sr@@@std@@@std@@QBE_NABV01@@Z
 // INLINE: 008fdf40 ??1Marker@HUDNavPoint@sr@@QAE@XZ
 // INLINE: 008fe130 ??$_Move_backward_opt@PAPAVHUDBitmap@sr@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVHUDBitmap@sr@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 008fe160 ??$_Move_backward_opt@PAPAUMarker@HUDNavPoint@sr@@PAPAU123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAPAUMarker@HUDNavPoint@sr@@PAPAU123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z

@@ -4,6 +4,7 @@
 
 #include "Array.h"
 #include "DyconetIdentifier.h"
+#include "Fragments.h"
 #include "GameMemory.h"
 #include "NetUpdateSet.h"
 #include "SharedString.h"
@@ -12,19 +13,32 @@ namespace PCNetwork { class GameClient; }
 
 namespace sr
 {
+// Learns whether a message has been sent and whether it has arrived.
+class srOutboundMessageNotifier : public Netlib::MessageReceipt
+{
+public:
+    // INLINE: 0071e4f0 ??0srOutboundMessageNotifier@sr@@QAE@XZ
+    srOutboundMessageNotifier() : m_isSent(false), m_hasArrived(false) {}
+    virtual void OnSent();                                             // 0x0071e510
+    virtual void OnArrived();                                          // 0x0071e520
+
+    static void* operator new(unsigned size)
+    {
+        void* block = Mem_AllocWithTlsHeap(size, g_shadowrunHeap);
+        if (block == 0)
+            throw std::bad_alloc();
+        return block;
+    }
+    static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
+
+    bool m_isSent;                                                     // +0x08
+    bool m_hasArrived;                                                 // +0x09
+};
+
 class NewWorldUpdate
 {
 public:
     enum { kNumSlots = 32 };
-
-    // Something that is counted. Nothing here ever sets one, so the type is not known.
-    struct Counted
-    {
-        static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
-
-        int  m_unknown0;                                               // +0x00
-        long m_numReferences;                                          // +0x04
-    };
 
     // Both sides must have the same ones.
     struct Settings
@@ -59,6 +73,11 @@ public:
     unsigned GetChecksum();                                            // 0x00860cb0  0 without debug level
     void DumpContents();                                               // 0x00860dd0  into the log
 
+    void SetNotifier(int client, srOutboundMessageNotifier* notifier)
+    {
+        m_notifiers[client] = notifier;
+        notifier->AddUser();
+    }
     unsigned char GetDebugLevel() const { return m_settings.m_debugLevel; }
     unsigned AddToChecksum(NetUpdate* update, unsigned checksum);      // 0x0085d090
     void     DumpUpdate(NetUpdate* update);                            // 0x0085dab0
@@ -69,9 +88,10 @@ public:
     int                            m_version;                          // +0x14
     Netlib::DyconetConnectionIndex m_client;                           // +0x18
     int                            m_magic;                            // +0x60
-    int                            m_unknown64;                        // +0x64
+    unsigned                       m_checksum;                         // +0x64  see GetChecksum
     Settings                       m_settings;                         // +0x68
-    Counted*                       m_unknown6C[kNumSlots];             // +0x6c  always empty
+    // What has become of the message about this version, for each machine. See ObjectManager::CreateWorldUpdate.
+    srOutboundMessageNotifier*     m_notifiers[kNumSlots];             // +0x6c
     int                            m_numClients;                       // +0xec  of the others; for the client this and the next are 1
     int                            m_numLiving;                        // +0xf0  characters
     int                            m_numDead;                          // +0xf4

@@ -25,6 +25,9 @@ enum HUDAlignment
     kHUDEnd                                                            // ends there
 };
 
+// The number of a color in the list of the HUDWindow, see HUDWindow::GetColor. The name is ours.
+enum HUDColor { kHUDFirstColor };
+
 // A material and the part of its texture that is shown. The material is loaded later by the HudRenderer, just before it draws.
 class HUDPicture
 {
@@ -133,6 +136,6 @@ public:
 
 private:
     HUDPicture m_picture;                                              // +0x10
-    int        m_color;                                                // +0x48  its number in the window
+    HUDColor   m_color;                                                // +0x48  its number in the window
 };
 }

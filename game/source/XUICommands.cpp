@@ -178,14 +178,14 @@ void XUIAlertCommand::Execute()
     manager->MakeRoomForAlert(*this);
     if (g_alerts[m_alert].m_kind == AlertInfo::kNotice)
     {
-        CToast::Open(m_user.m_value, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
+        CToast::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
         CToast::s_instance->SetAlertUser(m_alertUser);
         CToast::s_instance->ShowAlert(m_alert);
         CToast::s_instance->SetText(m_text);
     }
     else
     {
-        CAsserts::Open(m_user.m_value, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
+        CAsserts::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
         CAsserts::s_instance->SetAlertUser(m_alertUser);
         CAsserts::s_instance->ShowAlert(m_alert);
         CAsserts::s_instance->SetText(m_text);
@@ -266,7 +266,7 @@ void XUISingleIntCommand::Execute()
     {
         Netlib::NetworkLockHolder lock;
         if (g_gameConnection.IsDisconnected() || g_gameConnection.IsLeaving())
-            StartPrivateMatch(Netlib::SessionKind::kLive, false, 0, true, false);
+            StartPrivateMatch(Netlib::SessionKind::kLive, false, false, true, false);
         break;
     }
     case kStopQuickMatch:
@@ -277,7 +277,7 @@ void XUISingleIntCommand::Execute()
     {
         Netlib::NetworkLockHolder lock;
         if (g_gameConnection.IsDisconnected() || g_gameConnection.IsLeaving())
-            StartPrivateMatch(Netlib::SessionKind::kLive, false, 0, false, false);
+            StartPrivateMatch(Netlib::SessionKind::kLive, false, false, false, false);
         break;
     }
     case kStopFriendSearch:
@@ -368,11 +368,11 @@ void XUISingleIntCommand::Execute()
         }
         break;
     }
-    case kOpenSettings:   CSettings::Open(m_user.GetValue(), Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
-    case kOpenNullScreen: CNullScreen::Open(m_user.GetValue(), Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
-    case kOpenBugReport:  CBugReport::Open(m_user.GetValue(), Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
-    case kOpenStatistics: CStatistics::Open(m_user.GetValue(), Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
-    case kOpenPauseMenu:  CPauseMenu::Open(m_user.GetValue(), Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
+    case kOpenSettings:   CSettings::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
+    case kOpenNullScreen: CSRNullScreen::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
+    case kOpenBugReport:  CBugReport::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
+    case kOpenStatistics: CStats::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
+    case kOpenPauseMenu:  CSRPauseMenu::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true); break;
     case kSetUnknown28:   g_unknown0109AC58 = m_value; break;
     }
 }
@@ -631,7 +631,7 @@ void XUISingleVoidPointerCommand::Execute()
 // FUNCTION: 0073dd30 ?Execute@XUIMessageBoxCommand@sr@@UAEXXZ
 void XUIMessageBoxCommand::Execute()
 {
-    XUIMessageBox::Open(m_user.m_value, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
+    XUIMessageBox::Open(m_user, Netlib::LocalUserIndex(Netlib::LocalUserIndex::kNobody), true);
     if (m_text.IsBlank())
         XUIMessageBox::s_instance->Show(m_textNumber, m_unknown14, m_unknown20, m_unknown21, m_unknown22);
     else
@@ -979,3 +979,10 @@ void PostAboutPlayer(int kind, Netlib::LocalUserIndex user, const Netlib::UserId
 // INLINE: 0073e7d0 ?_Growmap@?$deque@PAVXUICommand@sr@@V?$allocator@PAVXUICommand@sr@@@std@@@std@@IAEXI@Z
 // INLINE: 0073e930 ??_GCommandQueue@sr@@QAEPAXI@Z
 // INLINE: 0073e9a0 ?push_back@?$deque@PAVXUICommand@sr@@V?$allocator@PAVXUICommand@sr@@@std@@@std@@QAEXABQAVXUICommand@sr@@@Z
+// INLINE: 0073b8d0 ?Open@?$MenuSceneOf@UCBugReport@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073ba90 ?Open@?$MenuSceneOf@UCAsserts@@$00$00UAlertScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073bc30 ?Open@?$MenuSceneOf@UCToast@@$00$00UAlertScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073ca00 ?Open@?$MenuSceneOf@UXUIMessageBox@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00420970 ?Open@?$MenuSceneOf@UCSRNullScreen@@$0A@$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00428f50 ?Open@?$MenuSceneOf@UCSettings@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00734590 ?Open@?$MenuSceneOf@UCStats@@$0A@$0A@UCSRInGameScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z

@@ -9,6 +9,8 @@
 #include "GameAssert.h"
 #include "ResourceCache.h"
 
+// The place of a name in the list, -1 when it is not there.
+// INLINE: 0057bc50 ?IndexOf@NameList@ConstantTable@Elemental@@QBEHABVSharedWString@@@Z
 namespace Elemental
 {
 NodeClassData* ConstantTable::s_class;

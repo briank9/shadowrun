@@ -73,7 +73,8 @@ public:
     static Adept::ReceiverClassData* s_class;                          // 0x01279d7c
 
 private:
-    // GetDesire of both reads m_map itself.
+    // OnHeardSound and GetDesire of the other two read m_map themselves.
+    friend class MoverAI;
     friend class sr::Bot_Fire;
     friend class sr::State_Fire;
 

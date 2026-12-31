@@ -24,6 +24,7 @@ extern const AIMap::Cell g_noCell;                                     // 0x010f
 // Marks of a path point.
 struct PathFlags
 {
+    // INLINE: 005ce9c0 ??0PathFlags@gaia@@QAE@XZ
     PathFlags() { m_isJump = 0; m_unknown2 = 0; m_unknown4 = 0; m_unknown8 = 0; }
     // INLINE: 005e9ed0 ??0PathFlags@gaia@@QAE@_N000@Z
     PathFlags(bool isJump, bool unknown2, bool unknown4, bool unknown8)

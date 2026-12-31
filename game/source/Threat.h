@@ -18,14 +18,15 @@ class MoverAI;
 class Threat
 {
     friend class sr::State_Panic;                                      // Enter reads m_objectId itself
+    friend class AIEmotion;
 
 public:
     // What Evaluate says.
     enum Verdict { kKnown, kUnknown, kGone };
     enum Kind { kKindNone, kKindEnemy, kKindAlly, kKindNeutral, kKindPlace = 6, kKindHologram, kKindMinion, kKindZombie };
-    enum { kLevelNone = 14 };
+    enum { kLevelNone = 14, kNumTurns = 15 };
 
-    Threat(MoverAI* owner, AI* character);                             // 0x005d0380
+    Threat(MoverAI* owner, Adept::Entity* character);                             // 0x005d0380
     Threat(MoverAI* owner, const Vec3& place, const TeamId& team, float radius, int level);   // 0x005d0460
     Threat(MoverAI* owner, const Vec3& object, float radius, float unknown);   // 0x005d0720
     ~Threat();                                                         // 0x005ce5a0
@@ -35,7 +36,7 @@ public:
     virtual int  UpdateAwareness(bool unknown);                        // 0x005d0ec0
     virtual const wchar_t* GetKindText(int kind);                      // 0x005ce7b0
     // The nearer, the more. Threats of the same level are sorted by it.
-    virtual double GetNearness();                                      // 0x005ce6e0
+    virtual float GetNearness();                                       // 0x005ce6e0
     virtual bool Vf04();                                               // 0x005ce650
     virtual bool Vf05();                                               // 0x005ce660  whether Evaluate is due in every step
     virtual int  Evaluate(bool unknown);                               // 0x005d0da0  a Verdict
@@ -65,13 +66,19 @@ public:
     bool IsBetterKnown(Threat* other);                                 // 0x005ce770
     void MarkUpdated();                                                // 0x005cf340
     const wchar_t* GetName();                                          // 0x005cfb60
-    bool IsAbout(AI* character);                                       // 0x005cfc00
+    bool IsAbout(Adept::Entity* character);                                 // 0x005cfc00
     bool IsSameSubject(Threat* other);                                 // 0x005cfc70
     void SetLinkedThreat(Threat* threat, float time);                  // 0x005cfe80
     // Its value at +0x460 goes on from there. The name is a guess.
     void SetUnknown460(float value);                                   // 0x005cfae0
     // Whether the time is over since it was first asked.
     bool IsExpired(double time);                                       // 0x005cfe00
+    // How long somebody waits for that already.
+    double GetWaitingTime();                                           // 0x005cfdd0
+    // How long the threat counts from now on.
+    void SetLifetime(float time);                                      // 0x005cff30
+    // The next threat gets its turn, see IsDue.
+    static void AdvanceTurn();                                         // 0x005ce580
     // Sets the mark at +0x495, and notes the time when it was not set before.
     void SetUnknown495(bool value);                                    // 0x005cefd0
     // Sets back what it knows about how the threat was noticed. The name is a guess.
@@ -122,7 +129,7 @@ public:
         }
 
         float m_unknown00[2];                                          // +0x00
-        float m_distance;                                              // +0x08  only when it was asked for
+        mutable float m_distance;                                              // +0x08  only when it was asked for
         float m_distanceSquared;                                       // +0x0c
         // The same as GetDistance, for the callers that do not contain it.
         float CallGetDistance() const;                                 // 0x005cea10
@@ -145,7 +152,7 @@ public:
         float m_unknown18;                                             // +0x18
         bool  m_unknown1C;                                             // +0x1c
         bool  m_unknown1D;                                             // +0x1d
-        bool  m_hasDistance;                                           // +0x1e
+        mutable bool m_hasDistance;                                            // +0x1e
         bool  m_hasFlatDistance;                                       // +0x1f
         bool  m_unknown20;                                             // +0x20
         bool  m_unknown21;                                             // +0x21
@@ -188,6 +195,13 @@ public:
     // INLINE: 00770a90 ?GetUnknown440@Threat@gaia@@QBE_NXZ
     bool GetUnknown440() const { return m_unknown440; }
     bool GetUnknown441() const { return m_unknown441; }
+    // INLINE: 005ce490 ?GetUnknown45C@Threat@gaia@@QBEMXZ
+    float GetUnknown45C() const { return m_unknown45C; }
+    // Another threat points to this one, or does so no longer, see SetLinkedThreat.
+    // INLINE: 005ce4b0 ?AddLink@Threat@gaia@@QAEXXZ
+    void AddLink() { m_numLinks++; }
+    // INLINE: 005ce4c0 ?RemoveLink@Threat@gaia@@QAEXXZ
+    void RemoveLink() { m_numLinks--; }
     double GetUnknown478() const { return m_unknown478; }
     double GetUnknown480() const { return m_unknown480; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
@@ -197,8 +211,9 @@ public:
     // The same as GetOffset, for the functions that change it.
     __forceinline Offset& LookUpOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
     bool GetUnknown490() const { return m_unknown490; }
+    // INLINE: 005ce4a0 ?GetUnknown495@Threat@gaia@@QBE_NXZ
     bool GetUnknown495() const { return m_unknown495; }
-    bool GetUnknown4CF() const { return m_unknown4CC[3]; }
+    bool GetUnknown4CF() const { return m_unknown4CF; }
     // INLINE: 00770aa0 ?GetUnknown460@Threat@gaia@@QBEMXZ
     float GetUnknown460() const { return m_unknown460; }
     // INLINE: 005bd8c0 ?GetKind@Threat@gaia@@QBEHXZ
@@ -215,7 +230,7 @@ public:
     bool GetUnknown493() const { return m_unknown493; }
     // INLINE: 00770b20 ?SetUnknown493@Threat@gaia@@QAEXXZ
     void SetUnknown493() { m_unknown493 = true; }
-    void SetUnknown4CE() { m_unknown4CC[2] = true; }
+    void SetUnknown4CE() { m_unknown4CE = true; }
     // How it can move along a path. The name is a guess.
     const PathFlags& GetPathFlags() const { return m_pathFlags; }
     // INLINE: 005bd910 ?GetNoticeTime@Threat@gaia@@QBENXZ
@@ -240,11 +255,12 @@ public:
     }
 
     // Finds a level by its name, for example "immediate 1".
-    static bool FindLevel(const SharedWString& name, int* level);         // 0x005d0180
+    static bool FindLevel(const SharedWString& name, int* level);      // 0x005d0180
+    static bool GetLevelName(SharedWString& name, int level);          // 0x005ce840
 
 protected:
     void Init(MoverAI* owner);                                         // 0x005ceb00
-    void ReadCharacter(AI* character);                                 // 0x005cf050
+    void ReadCharacter(Adept::Entity* character);                           // 0x005cf050
     // Notes what the owner sees of it now.
     void UpdateOffsets();                                              // 0x005cf3a0
 
@@ -255,16 +271,27 @@ protected:
     struct Link
     {
         Link() : m_threat(0) {}
+        // INLINE: 005ce4d0 ??1Link@Threat@gaia@@QAE@XZ
         ~Link()
         {
             if (m_threat)
                 m_threat->m_numLinks--;
+        }
+        Link& operator=(Threat* threat)
+        {
+            if (m_threat)
+                m_threat->m_numLinks--;
+            m_threat = threat;
+            if (threat)
+                threat->m_numLinks++;
+            return *this;
         }
 
         Threat* m_threat;                                              // +0x00
     };
 
     static int s_turn;                                                 // 0x01279de8
+    static int s_nextTurn;                                             // 0x01279de4  for the next new threat
 
     int                   m_turn;                                      // +0x10
     ObjectHandle<MoverAI> m_owner;                                     // +0x14
@@ -298,7 +325,10 @@ protected:
     bool                  m_unknown445;                                // +0x445
     bool                  m_unknown446;                                // +0x446
     bool                  m_unknown447;                                // +0x447
-    double                m_unknown448[2];                             // +0x448
+    int                   m_checkTurn;                                 // +0x448  0 to 3; characters of players are looked for only at 0
+    int                   m_ownerCheck;                                // +0x44c  the tests with rays that are at work, -1 for none:
+    int                   m_placeCheck;                                // +0x450  what m_unknown440, m_isVisible and
+    int                   m_sightCheck;                                // +0x454  m_seesOwner get when they are done
     float                 m_unknown458;                                // +0x458
     float                 m_unknown45C;                                // +0x45c
     float                 m_unknown460;                                // +0x460
@@ -315,12 +345,17 @@ protected:
     bool                  m_unknown493;                                // +0x493
     bool                  m_hasChanged;                                // +0x494
     bool                  m_unknown495;                                // +0x495
-    double                m_unknown498[2];                             // +0x498
+    double                m_unknown498;                                // +0x498  since when somebody waits for the mark at +0x495; 0 for nobody
+    double                m_unknown4A0;                                // +0x4a0  when the mark was set
     double                m_heardTime;                                 // +0x4a8
     int                   m_awareness;                                 // +0x4b0  0 to 4
     int                   m_numLinks;                                  // +0x4b4  how many threats have a link to this one
-    double                m_unknown4B8[2];                             // +0x4b8
+    double                m_lifeStart;                                 // +0x4b8
+    double                m_lifetime;                                  // +0x4c0
     Link                  m_linkedThreat;                              // +0x4c8
-    char                  m_unknown4CC[4];                             // +0x4cc
+    bool                  m_hasLifetime;                               // +0x4cc
+    bool                  m_unknown4CD;                                // +0x4cd
+    bool                  m_unknown4CE;                                // +0x4ce
+    bool                  m_unknown4CF;                                // +0x4cf
 };
 }

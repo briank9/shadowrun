@@ -13,15 +13,14 @@ class srAI;
 class srThreat : public gaia::Threat
 {
 public:
-    // The character is the game object, not its AI: Threat has the wrong type there.
-    srThreat(srAI* owner, gaia::AI* character);                        // 0x00958c70
+    srThreat(srAI* owner, Adept::Entity* character);                        // 0x00958c70
     srThreat(srAI* owner, const Vec3& place, const TeamId& team, float radius, int level);   // 0x00957420
     srThreat(srAI* owner, const Vec3& object, float radius, float unknown);   // 0x009574f0
 
     virtual void UpdatePlace();                                        // 0x00957660
     virtual int  UpdateAwareness(bool unknown);                        // 0x009589c0
     virtual const wchar_t* GetKindText(int kind);                      // 0x00957390
-    virtual double GetNearness();                                      // 0x00957840
+    virtual float GetNearness();                                       // 0x00957840
     // Whether it is a minion.
     // INLINE: 009574c0 ?Vf04@srThreat@sr@@UAE_NXZ
     virtual bool Vf04() { return m_unknown4D0[1]; }

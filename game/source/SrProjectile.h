@@ -121,6 +121,7 @@ private:
     friend class Biped;
     friend class CollidablePositionUpdate;
     friend class Magic;
+    friend class ObjectManager;
     friend class ProjectileArmedUpdate;
     friend class Teleport;
     friend class TreeOfLife;

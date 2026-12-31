@@ -909,9 +909,9 @@ void HUDBuy::RegisterClass()
 // INLINE: 00922d10 ??_GBuyWeapon@sr@@QAEPAXI@Z
 // INLINE: 00922d40 ??_GBuyAbility@sr@@QAEPAXI@Z
 // INLINE: 00922dc0 ??$_Uninit_copy@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@PAPAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@std@@YAPAPAVHUDBitmap@sr@@V?$_Vector_iterator@PAVHUDBitmap@sr@@V?$HeapAllocator@PAVHUDBitmap@sr@@@@@0@0PAPAV12@AAV?$HeapAllocator@PAVHUDBitmap@sr@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00923d00 ?_Buy@?$vector@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@V?$HeapAllocator@V?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@@@@std@@IAE_NI@Z
+// INLINE: 00923d00 ?_Buy@?$vector@UBuyArea@sr@@V?$HeapAllocator@UBuyArea@sr@@@@@std@@IAE_NI@Z
 // INLINE: 00923d50 ?_Buy@?$vector@UBuyWeapon@sr@@V?$HeapAllocator@UBuyWeapon@sr@@@@@std@@IAE_NI@Z
-// INLINE: 00923df0 ?_Buy@?$vector@V?$NodeReference@VTextPrimitive@Elemental@@@@V?$HeapAllocator@V?$NodeReference@VTextPrimitive@Elemental@@@@@@@std@@IAE_NI@Z
+// INLINE: 00923df0 ?_Buy@?$vector@V?$ObjectHandle@VsrPlayer@sr@@@@V?$HeapAllocator@V?$ObjectHandle@VsrPlayer@sr@@@@@@@std@@IAE_NI@Z
 // INLINE: 00923e40 ?_Buy@?$vector@VSharedWString@@V?$HeapAllocator@VSharedWString@@@@@std@@IAE_NI@Z
 // INLINE: 00923ef0 ??$_Copy_opt@PAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@Urandom_access_iterator_tag@std@@@std@@YAPAV?$ObjectHandle@VsrPlayer@sr@@@@PAV1@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 00923f80 ??$_Fill@PAPAVHUDBitmap@sr@@PAV12@@std@@YAXPAPAVHUDBitmap@sr@@0ABQAV12@@Z

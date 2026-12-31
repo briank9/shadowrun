@@ -25,5 +25,6 @@ enum AIPhase
 void SetAIPhase(AIPhase phase);                                        // 0x005cd330
 void ResetTurn();                                                      // 0x005cd320
 void Unknown005CD340();                                                // 0x005cd340, empty in this version
+void CreateWorldAI();                                                  // 0x005cd9b0  unless there is one
 void CreateStandingGroups();                                           // 0x005cda60
 }

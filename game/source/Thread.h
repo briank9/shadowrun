@@ -48,11 +48,7 @@ private:
 class LockGuard
 {
 public:
-    LockGuard(Lock* lock)
-    {
-        lock->Enter();
-        m_lock = lock;
-    }
+    LockGuard(Lock* lock) : m_lock(lock) { lock->Enter(); }
     ~LockGuard() { m_lock->Leave(); }
 
 private:

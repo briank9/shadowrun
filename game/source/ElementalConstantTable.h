@@ -20,7 +20,6 @@ public:
     {
     public:
         // -1 when the name is not there.
-        // INLINE: 0057bc50 ?IndexOf@NameList@ConstantTable@Elemental@@QBEHABVSharedWString@@@Z
         __forceinline int IndexOf(const SharedWString& name) const
         {
             for (int i = 0; i < m_count; ++i)

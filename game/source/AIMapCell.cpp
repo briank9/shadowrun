@@ -182,4 +182,11 @@ int GetLargestKind(const AIMap::PositionList* obstacles, const AIMap::PositionIn
     }
     return largest;
 }
+
+// These two are here and not in AIMap.cpp, because Codes::Load calls the second one there.
+// FUNCTION: 005d8b00 ?Save@Code@AIMapArea@gaia@@QAEXPAVStream@IO@@@Z
+void AIMapArea::Code::Save(IO::Stream* stream) { stream->WriteBytes(this, 2); }
+
+// FUNCTION: 005d8b20 ?Load@Code@AIMapArea@gaia@@QAEXPAVStream@IO@@@Z
+void AIMapArea::Code::Load(IO::Stream* stream) { stream->ReadBytes(this, 2); }
 }

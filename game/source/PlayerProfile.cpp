@@ -286,6 +286,8 @@ void RemoveServerWithId(Array<SavedServer>* servers, unsigned __int64 id)
 // FUNCTION: 00740f90 ?RemoveFavoriteServer@PlayerProfile@sr@@QAEX_K@Z
 void PlayerProfile::RemoveFavoriteServer(unsigned __int64 id) { RemoveServerWithId(&m_favoriteServers, id); }
 
+// Left out: ReadServers (0x00740de0) - static, gets its list in a register; only its callers (Read, 0x00742c90) make cl write it that way. Read needs filler in the matched text.
+
 // FUNCTION: 00741270 ?Save@PlayerProfile@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void PlayerProfile::Save(IO::Stream* stream, ErrorList* errors)
 {
@@ -337,6 +339,34 @@ void PlayerProfile::UseFirstLayout()
     const Array<ButtonCommand>* commands = &layout->m_commands;
     m_controllerButtons = g_playerProfiles.Merge(m_controllerButtons, *commands, PlayerProfiles::kPartSticks);
     m_controllerButtons = g_playerProfiles.Merge(m_controllerButtons, *commands, PlayerProfiles::kPartButtons);
+}
+
+// Puts a server at the end of the list of favorites. The list has no server twice; when it is full, the first one goes.
+// FUNCTION: 00741750 ?AddFavoriteServer@PlayerProfile@sr@@QAEXABUSavedServer@2@@Z
+void PlayerProfile::AddFavoriteServer(const SavedServer& server)
+{
+    RemoveServerWithId(&m_favoriteServers, server.m_id);
+    if (m_favoriteServers.GetSize() >= kMaxSavedServers)
+        RemoveServer(&m_favoriteServers, 0);
+    Array<SavedServer>& servers = m_favoriteServers;
+    int last = servers.GetSize();
+    servers.Resize(last + 1, last + 1);
+    servers[last] = server;
+    m_hasChanged = true;
+}
+
+// Puts a server at the end of the list of those last played on. The list has no server twice; when it is full, the first one goes.
+// FUNCTION: 007418c0 ?AddRecentServer@PlayerProfile@sr@@QAEXABUSavedServer@2@@Z
+void PlayerProfile::AddRecentServer(const SavedServer& server)
+{
+    RemoveServerWithId(&m_recentServers, server.m_id);
+    if (m_recentServers.GetSize() >= kMaxSavedServers)
+        RemoveServer(&m_recentServers, 0);
+    Array<SavedServer>& servers = m_recentServers;
+    int last = servers.GetSize();
+    servers.Resize(last + 1, last + 1);
+    servers[last] = server;
+    m_hasChanged = true;
 }
 
 // Sets all settings to the standard values and takes the buttons from the ready-made profile "default".
@@ -409,6 +439,8 @@ void PlayerProfile::SetDefaults(bool withName)
     m_favoriteServers.Clear();
     m_recentServers.Clear();
 }
+
+// Left out: CheckValues (0x00741e10) - 57%: cl builds operator new[] into the second copy of a list, the exe calls it; 16 forms tried.
 
 // FUNCTION: 00742590 ??0PlayerProfile@sr@@QAE@PAVClassData@@@Z
 PlayerProfile::PlayerProfile(ClassData* classData) : Node(classData) { SetDefaults(true); }
@@ -520,3 +552,19 @@ void PlayerProfile::RegisterClass()
     s_class = new NodeClassData(L"sr::PlayerProfile", Node::s_class, kClassGroupShadowrun, 313, 17, s_versions, Create);
 }
 }
+// INSTANTIATE: template class Array<sr::SavedServer>;
+// INSTANTIATE: template class Array<sr::ButtonCommand>;
+// INLINE: 0073fb20 ??0?$Array@UButtonCommand@sr@@@@QAE@XZ
+// INLINE: 0073fd30 ?GetData@?$Array@UButtonCommand@sr@@@@QAEPAUButtonCommand@sr@@XZ
+// INLINE: 0073fd40 ?GetNumBytes@?$Array@UButtonCommand@sr@@@@QBEHXZ
+// INLINE: 0073fd50 ?GetData@?$Array@USavedServer@sr@@@@QAEPAUSavedServer@sr@@XZ
+// INLINE: 0073fd60 ?GetNumBytes@?$Array@USavedServer@sr@@@@QBEHXZ
+// INLINE: 007404a0 ??0?$Array@USavedServer@sr@@@@QAE@XZ
+// INLINE: 007407b0 ?Resize@?$Array@USavedServer@sr@@@@QAEXH@Z
+// INLINE: 00740a10 ?GrowTo@?$Array@USavedServer@sr@@@@QAEXH@Z
+// INLINE: 00740d00 ?SetSize@?$Array@USavedServer@sr@@@@QAEXH@Z
+// INLINE: 00740fb0 ??1?$Array@USavedServer@sr@@@@QAE@XZ
+// INLINE: 00740fe0 ?Append@?$Array@USavedServer@sr@@@@QAEXABUSavedServer@sr@@@Z
+// INLINE: 00741130 ?Assign@?$Array@USavedServer@sr@@@@QAEXPBUSavedServer@sr@@H@Z
+// INLINE: 00742440 ?CopyFrom@?$Array@USavedServer@sr@@@@QAEXPBV1@@Z
+// INLINE: 00742a30 ??4?$Array@USavedServer@sr@@@@QAEAAV0@ABV0@@Z

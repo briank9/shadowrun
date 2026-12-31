@@ -445,7 +445,7 @@ void Damage::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 }
 
 // The rays go to the head, the feet, the middle and to both sides of it. The start of each ray is 0.3 closer to the target.
-// FUNCTION: 008ecb40 ?IsExposed@Damage@sr@@CA_NPAVObject@2@PAVCollidable@Havok@@ABUVec3@@2@Z
+// FUNCTION: 008ecb40 ?IsExposed@Damage@sr@@SA_NPAVObject@2@PAVCollidable@Havok@@ABUVec3@@2@Z
 bool Damage::IsExposed(Object* attacker, Havok::Collidable* target, const Vec3& direction, const Vec3& origin)
 {
     if (target && target->IsA(Biped::s_class))

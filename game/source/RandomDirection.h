@@ -7,9 +7,17 @@
 class RandomSource
 {
 public:
-    virtual void Vf00();
+    virtual ~RandomSource();
     virtual void Vf01();
     virtual unsigned Next();
+};
+// The usual one; the name comes from the exe.
+class Dice : public RandomSource
+{
+public:
+    Dice();                                                            // 0x00bc44f0
+
+    char m_unknown04[0x5d0];                                           // +0x04
 };
 extern RandomSource* g_randomSource;                                   // 0x01942e48
 

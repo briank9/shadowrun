@@ -2,13 +2,43 @@
 // AIMapGrid.cpp - the name is ours, the exe does not give the original one away.
 // The grid of one room of the AI map: its areas and cells, the ways and jumps between them. The functions are at 0x005d9a00-0x005e57cf in
 // the exe. Left out, because they do not match yet: CanStep 0x005dc230, FindCellInOtherGrid 0x005dcf70, TraceSecondJump 0x005ddbe0,
-// CanCrossStraight 0x005de1d0, CanSecondJump 0x005df1b0, SortNodes 0x005df830, FindFreeStretch 0x005e3f10 and CanDropDown 0x005e57d0.
+// CanCrossStraight 0x005de1d0, CanSecondJump 0x005df1b0, SortNodes 0x005df830, AIMapAreaWalk::Begin 0x005d9870, FindFreeStretch 0x005e3f10 and CanDropDown 0x005e57d0.
 // Four more are in AIMapGridPaths.cpp.
 #include "AIMapGridCode.h"
 #include "TextLines.h"
 
 namespace gaia
 {
+// FUNCTION: 005d9800 ?GetAreaPlace@AIMapGrid@gaia@@QAEXHPAH00@Z
+void AIMapGrid::GetAreaPlace(int area, int* x, int* layer, int* z)
+{
+    *x = area % m_numX;
+    *layer = area / (m_numZ * m_numX);
+    *z = area % (m_numZ * m_numX) / m_numX;
+}
+
+// The next area of the walk, or -1 at the end. Areas outside the grid are left out.
+// FUNCTION: 005d9920 ?Next@AIMapAreaWalk@gaia@@QAEHXZ
+int AIMapAreaWalk::Next()
+{
+    if (!m_grid)
+        return -1;
+    for (; m_placeLayer <= GetEndLayer(); ++m_placeLayer, m_placeZ = GetStartZ())
+    {
+        for (; m_placeZ <= GetEndZ(); ++m_placeZ, m_placeX = GetStartX())
+        {
+            while (m_placeX <= GetEndX())
+            {
+                int area = m_grid->FindArea(m_placeX, m_placeLayer, m_placeZ);
+                ++m_placeX;
+                if (area != -1)
+                    return area;
+            }
+        }
+    }
+    return -1;
+}
+
 // Takes the size of the cells from the settings of the map.
 // FUNCTION: 005d9a00 ?UpdateCellSize@AIMapGrid@gaia@@QAEXXZ
 void AIMapGrid::UpdateCellSize()
@@ -40,6 +70,14 @@ bool AIMapGrid::HasCoverRating(int number)
             return true;
     }
     return false;
+}
+
+// Whether the place is in the room of this grid.
+// FUNCTION: 005d9140 ?Contains@AIMapGrid@gaia@@QAE_NABUVec3@@@Z
+bool AIMapGrid::Contains(const Vec3& place)
+{
+    int room = AIMap::FindRoom(place, m_size);
+    return room == m_room;
 }
 
 // The number of the area at a place in the grid, or -1 outside.
@@ -94,9 +132,9 @@ void AIMapAreaWalk::Begin(AIMapGrid* grid, int area, const OrientedBox& oriented
 {
     Box box((const Transform&)orientedBox);
     m_grid = grid;
-    m_center[0] = area % grid->m_numX;
-    m_center[1] = area / (grid->m_numZ * grid->m_numX);
-    m_center[2] = (area % (grid->m_numZ * grid->m_numX)) / grid->m_numX;
+    m_centerX = area % grid->m_numX;
+    m_centerLayer = area / (grid->m_numZ * grid->m_numX);
+    m_centerZ = (area % (grid->m_numZ * grid->m_numX)) / grid->m_numX;
     Vec3 max, min;
     GetMapData()->GetRoom(grid->m_room)->GetBounds(&max, &min);
     // The compiler reads the sizes for the two ends one by one, so there were two copies.
@@ -107,18 +145,18 @@ void AIMapAreaWalk::Begin(AIMapGrid* grid, int area, const OrientedBox& oriented
     last.m_cellSize = grid->m_cellSize;
     int firstX = CountAreas(box.min.x, min.x, grid->m_cellSize);
     int lastX = CountAreas(box.max.x, min.x, grid->m_cellSize);
-    m_radius[0] = (lastX - firstX + 1) / 2 + 1;
+    m_radiusX = (lastX - firstX + 1) / 2 + 1;
     int firstLayer = CountLayers(box.min.y, min.y, first.m_layerHeight);
     int lastLayer = CountLayers(box.max.y, min.y, last.m_layerHeight);
     int radiusY = (lastLayer - firstLayer + 1) / 2 + 1;
-    m_radius[1] = radiusY;
+    m_radiusLayer = radiusY;
     int firstZ = CountAreas(box.min.z, min.z, first.m_cellSize);
     int lastZ = CountAreas(box.max.z, min.z, last.m_cellSize);
     int radiusZ = (lastZ - firstZ + 1) / 2 + 1;
-    m_radius[2] = radiusZ;
-    m_place[0] = m_center[0] - m_radius[0];
-    m_place[1] = m_center[1] - m_radius[1];
-    m_place[2] = m_center[2] - m_radius[2];
+    m_radiusZ = radiusZ;
+    m_placeX = m_centerX - m_radiusX;
+    m_placeLayer = m_centerLayer - m_radiusLayer;
+    m_placeZ = m_centerZ - m_radiusZ;
 }
 
 // For a room and a size of character: the numbers of areas and layers follow from the box around the room.
@@ -1839,3 +1877,10 @@ bool AIMapGrid::GetDropPath(const AIMap::Cell* before, const AIMap::Cell* from, 
 // INLINE: 005e0b70 ?Assign@?$GaiaArray@VAIMapNode@gaia@@@@QAEXPBVAIMapNode@gaia@@H@Z
 // INLINE: 005e1060 ?CopyFrom@?$GaiaArray@VAIMapNode@gaia@@@@QAEXPBV1@@Z
 // INLINE: 005e1a30 ??4?$GaiaArray@VAIMapNode@gaia@@@@QAEAAV0@ABV0@@Z
+// INSTANTIATE: typedef gaia::AIMapArea::Block MapBlock;
+// INSTANTIATE: bool (MapBlock::*g_useMap6)(int) = &MapBlock::IsHeightMarked;
+// INSTANTIATE: void (MapBlock::*g_useMap7)(int) = &MapBlock::Close;
+// INSTANTIATE: void (MapBlock::*g_useMap8)(int) = &MapBlock::ClearMarks;
+// INLINE: 005d94c0 ?Close@Block@AIMapArea@gaia@@QAEXH@Z
+// INLINE: 005d95a0 ?IsHeightMarked@Block@AIMapArea@gaia@@QAE_NH@Z
+// INLINE: 005d95e0 ?ClearMarks@Block@AIMapArea@gaia@@QAEXH@Z

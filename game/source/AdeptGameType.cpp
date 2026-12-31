@@ -179,7 +179,7 @@ GameType::GameType(ClassData* classData) : Receiver(classData), m_unknown40(0xff
     m_unknown5C = false;
     m_unknown5A = false;
     m_canRespawn = false;
-    m_unknown30 = 0.0f;
+    m_respawnTime = 0.0f;
     m_hasTimeLimit = false;
     m_timeLimit = 0.0f;
     m_unknown60 = 16;
@@ -412,7 +412,7 @@ void GameType::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     if (errors->HasErrors())
         return;
     IO::ReadValue(stream, m_canRespawn);
-    IO::ReadValue(stream, m_unknown30);
+    IO::ReadValue(stream, m_respawnTime);
     IO::ReadValue(stream, m_hasTimeLimit);
     IO::ReadValue(stream, m_timeLimit);
     int num;
@@ -501,7 +501,7 @@ void GameType::Save(IO::Stream* stream, ErrorList* errors)
     if (errors->HasErrors())
         return;
     IO::WriteValue(stream, m_canRespawn);
-    IO::WriteValue(stream, m_unknown30);
+    IO::WriteValue(stream, m_respawnTime);
     IO::WriteValue(stream, m_hasTimeLimit);
     IO::WriteValue(stream, m_timeLimit);
     int num = m_teams.GetSize();
