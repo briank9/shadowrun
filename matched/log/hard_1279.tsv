@@ -1,0 +1,1 @@
+009899f6	0.0	20	0	-	skipped: CRT helper Math_RoundToInt64 (117 bytes, msvcrt.lib ftol2.obj, _ftol2), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; x87 st(0) input, fistp/adc/sbb hand-written rounding, not game C++; no file written
