@@ -19,7 +19,7 @@ struct DynamicBuffers
     int        m_current;                                              // +0x10  used last when all of them are full
 };
 struct DynamicBufferTable : public LookupMap<unsigned char, DynamicBuffers> {};
-struct BufferTable : public LookupMap<int, StaticVB*> {};
+struct BufferTable : public LookupMap<unsigned, StaticVB*> {};
 
 // The state of the graphics card, as far as somebody looks at it.
 extern VertexShader*  g_vertexShader;                                  // 0x01279734

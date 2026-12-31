@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HighCapacityEmitterPointList.cpp - the name is ours, the exe does not give the original one away.
 // Very many particles that start at the points of a list. The functions are at 0x006e2090-0x006e2f1f in the exe.
-// Not here: the empty 0x006e20b0, and 0x006e26f0 StartParticle, which does not match in a form that is allowed here.
+// Not here: the empty 0x006e20b0.
 #include "HighCapacityShapes.h"
 #include "ErrorList.h"
 #include "GameMemory.h"
@@ -100,6 +100,55 @@ void HighCapacityEmitterPointList::Save(IO::Stream* stream, ErrorList* errors)
         for (int i = 0; i < m_numPoints; ++i)
             stream->WriteBytes(&GetPoint(i)->x, 4)->WriteBytes(GetPointY(i), 4)->WriteBytes(&GetPoint(i)->z, 4);
     }
+}
+
+// Starts the particle at one of the points: at any, or at the one after that of the last particle.
+// FUNCTION: 006e26f0 ?StartParticle@HighCapacityEmitterPointList@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@UEffectObject@2@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
+void HighCapacityEmitterPointList::StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer,
+                                                 HighCapacityParticle* particle, HighCapacityParticleState* state,
+                                                 EffectObject object, NodeReference<HighCapacityComponent> component)
+{
+    Adept::Entity* mover = object.LookUp();
+    if (!mover)
+        return;
+    HighCapacityComponent* owner = component.Get();
+    if (!owner)
+        return;
+    int i;
+    if (!m_isInOrder)
+        i = NextEffectRandom() % m_numPoints;
+    else
+    {
+        if (++owner->m_lastPoint == m_numPoints)
+            owner->m_lastPoint = 0;
+        i = owner->m_lastPoint;
+    }
+    Vec3 velocity;
+    Vec3 start;
+    start.x = ((m_offsetX.high - m_offsetX.low) * RandomEffectFloat() + (m_middle.x + m_offsetX.low) + m_points[i].x) * m_scale.x;
+    start.y = ((m_offsetY.high - m_offsetY.low) * RandomEffectFloat() + (m_middle.y + m_offsetY.low) + m_points[i].y) * m_scale.y;
+    start.z = ((m_offsetZ.high - m_offsetZ.low) * RandomEffectFloat() + (m_middle.z + m_offsetZ.low) + m_points[i].z) * m_scale.z;
+    Vec3 inherited;
+    inherited = Vec3::Zero();
+    if (renderer->m_isLocal)
+        particle->m_position = start;
+    else
+    {
+        Vec3 turned;
+        TurnVector(turned, start, *place);
+        particle->m_position.x = place->position.x + turned.x;
+        particle->m_position.y = place->position.y + turned.y;
+        particle->m_position.z = place->position.z + turned.z;
+        EffectVelocity speed = (const EffectVelocity&)mover->GetVelocity();
+        inherited.x = renderer->m_inheritedSpeed * speed.x;
+        inherited.y = renderer->m_inheritedSpeed * speed.y;
+        inherited.z = renderer->m_inheritedSpeed * speed.z;
+    }
+    velocity[0] = (m_speedX.high - m_speedX.low) * RandomEffectFloat() + (inherited.x + m_speedX.low);
+    velocity[1] = (m_speedY.high - m_speedY.low) * RandomEffectFloat() + (inherited.y + m_speedY.low);
+    velocity[2] = (m_speedZ.high - m_speedZ.low) * RandomEffectFloat() + (inherited.z + m_speedZ.low);
+    StartLife(particle, state, renderer, time);
+    particle->m_velocity = velocity;
 }
 
 // FUNCTION: 006e2e20 ?RegisterClass@HighCapacityEmitterPointList@PixelStorm@@SAXXZ

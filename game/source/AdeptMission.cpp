@@ -62,7 +62,7 @@ void Mission::Save(IO::Stream* stream, ErrorList* errors)
     {
         int num = (unsigned short)m_cinemaFiles.size();
         IO::WriteValue(stream, num);
-        for (std::vector<ResourceId, HeapAllocator<ResourceId> >::iterator it = m_cinemaFiles.begin(); it != m_cinemaFiles.end(); ++it)
+        for (std::vector<ResourceId>::iterator it = m_cinemaFiles.begin(); it != m_cinemaFiles.end(); ++it)
             IO::WriteValue(stream, *it);
         num = m_dropZones.GetSize();
         IO::WriteValue(stream, num);
@@ -216,7 +216,7 @@ void Mission::StartCinema(const SharedWString& name)
 // FUNCTION: 0051cab0 ?LoadCinemas@Mission@Adept@@QAEXXZ
 void Mission::LoadCinemas()
 {
-    for (std::vector<ResourceId, HeapAllocator<ResourceId> >::iterator it = m_cinemaFiles.begin(); it != m_cinemaFiles.end(); ++it)
+    for (std::vector<ResourceId>::iterator it = m_cinemaFiles.begin(); it != m_cinemaFiles.end(); ++it)
     {
         if (*it != g_noResource)
         {
@@ -307,22 +307,21 @@ void Mission::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 
 // Functions of the C++ library and of templates that belong to this file.
 // INLINE: 0051b7f0 ??1?$ObjectList@VCinema@Adept@@@@QAE@XZ
-// INLINE: 0051b850 ?size@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEIXZ
+// INLINE: 0051b850 ?size@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEIXZ
 // INLINE: 0051b870 ??EIterator@?$ObjectList@VCinema@Adept@@@@QAEAAV01@XZ
-// INLINE: 0051b890 ?capacity@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEIXZ
-// INLINE: 0051b8b0 ??0?$HeapAllocator@UResourceId@@@@QAE@XZ
+// INLINE: 0051b890 ?capacity@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEIXZ
+// INLINE: 0051b8b0 ??0?$allocator@UResourceId@@@std@@QAE@XZ
 // INLINE: 0051b8c0 ??0?$Array@UResourceId@@@@QAE@XZ
-// INLINE: 0051b8e0 ??D?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEABUResourceId@@XZ
-// INLINE: 0051b8f0 ??E?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAV01@XZ
-// INLINE: 0051b900 ??8?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBE_NABV01@@Z
-// INLINE: 0051b930 ??0?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE@PAUResourceId@@@Z
-// INLINE: 0051b940 ?max_size@?$HeapAllocator@UResourceId@@@@QBEIXZ
-// INLINE: 0051b950 ??G?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEHABV01@@Z
-// INLINE: 0051b960 ??Y?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAV01@H@Z
+// INLINE: 0051b8e0 ??D?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEABUResourceId@@XZ
+// INLINE: 0051b8f0 ??E?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEAAV01@XZ
+// INLINE: 0051b900 ??8?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 0051b930 ??0?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE@PAUResourceId@@@Z
+// INLINE: 0051b940 ?max_size@?$allocator@UResourceId@@@std@@QBEIXZ
+// INLINE: 0051b950 ??G?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEHABV01@@Z
+// INLINE: 0051b960 ??Y?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEAAV01@H@Z
 // INLINE: 0051b980 ??$_Iter_random@PAUResourceId@@PAU1@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUResourceId@@0@Z
 // INLINE: 0051b990 ??$_Ptr_cat@PAUResourceId@@PAU1@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUResourceId@@0@Z
 // INLINE: 0051b9b0 ??$_Move_cat@PAUResourceId@@@std@@YA?AU_Undefined_move_tag@0@ABQAUResourceId@@@Z
-// INLINE: 0051b9c0 ??$_Destroy_range@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@YAXPAUResourceId@@0AAV?$HeapAllocator@UResourceId@@@@U_Nonscalar_ptr_iterator_tag@0@@Z
 // INLINE: 0051b9f0 ??0?$ObjectHandle@VCinema@Adept@@@@QAE@XZ
 // INLINE: 0051ba00 ??4?$ObjectHandle@VCinema@Adept@@@@QAEAAV0@PBVCinema@Adept@@@Z
 // INLINE: 0051ba70 ??Z?$ObjectList@VCinema@Adept@@@@QAEAAV0@PBVCinema@Adept@@@Z
@@ -331,42 +330,47 @@ void Mission::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // INLINE: 0051bac0 ??0?$ObjectHandle@VNode@@@@QAE@XZ
 // INLINE: 0051bad0 ??4?$ObjectHandle@VNode@@@@QAEAAV0@PBVNode@@@Z
 // INLINE: 0051baf0 ?LookUp@?$ObjectHandle@VNode@@@@QBEPAVNode@@XZ
-// INLINE: 0051bb70 ??D?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEAAUResourceId@@XZ
-// INLINE: 0051bb80 ??E?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAV01@XZ
-// INLINE: 0051bb90 ??9?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBE_NABV01@@Z
-// INLINE: 0051bbb0 ??0?$HeapAllocator@UResourceId@@@@QAE@ABV0@@Z
-// INLINE: 0051bbc0 ??0?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE@PAUResourceId@@@Z
-// INLINE: 0051bbd0 ?max_size@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEIXZ
-// INLINE: 0051bbe0 ?_Xlen@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@KAXXZ
-// INLINE: 0051bc40 ?deallocate@?$HeapAllocator@UResourceId@@@@QAEXPAUResourceId@@I@Z
-// INLINE: 0051bc50 ??G?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBEHABV?$_Vector_const_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@1@@Z
-// INLINE: 0051bc60 ??Y?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEAAV01@H@Z
+// INLINE: 0051bb70 ??D?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEAAUResourceId@@XZ
+// INLINE: 0051bb80 ??E?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEAAV01@XZ
+// INLINE: 0051bb90 ??9?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 0051bbc0 ??0?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE@PAUResourceId@@@Z
+// INLINE: 0051bbd0 ?max_size@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEIXZ
+// INLINE: 0051bbe0 ?_Xlen@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@KAXXZ
+// INLINE: 0051bc40 ?deallocate@?$allocator@UResourceId@@@std@@QAEXPAUResourceId@@I@Z
+// INLINE: 0051bc50 ??G?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBEHABV?$_Vector_const_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@1@@Z
+// INLINE: 0051bc60 ??Y?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEAAV01@H@Z
 // INLINE: 0051bd30 ??$_Fill@PAUResourceId@@U1@@std@@YAXPAUResourceId@@0ABU1@@Z
-// INLINE: 0051bd60 ?destroy@?$HeapAllocator@UResourceId@@@@QAEXPAUResourceId@@@Z
+// INLINE: 0051bd60 ?destroy@?$allocator@UResourceId@@@std@@QAEXPAUResourceId@@@Z
 // INLINE: 0051bd70 ??$_Copy_backward_opt@PAUResourceId@@PAU1@Urandom_access_iterator_tag@std@@@std@@YAPAUResourceId@@PAU1@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 0051bee0 ?begin@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@XZ
-// INLINE: 0051bef0 ?end@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@XZ
-// INLINE: 0051bf20 ??H?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QBE?AV01@H@Z
+// INLINE: 0051bee0 ?begin@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@2@XZ
+// INLINE: 0051bef0 ?end@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@2@XZ
+// INLINE: 0051bf20 ??H?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QBE?AV01@H@Z
 // INLINE: 0051bf40 ?Resize@?$Array@V?$ObjectHandle@VDropZone@Adept@@@@@@QAEXH@Z
 // INLINE: 0051bff0 ??$fill@PAUResourceId@@U1@@std@@YAXPAUResourceId@@0ABU1@@Z
-// INLINE: 0051c020 ??$_Destroy_range@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@YAXPAUResourceId@@0AAV?$HeapAllocator@UResourceId@@@@@Z
 // INLINE: 0051c030 ??$_Move_backward_opt@PAUResourceId@@PAU1@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@3@@std@@YAPAUResourceId@@PAU1@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 0051c060 ?construct@?$HeapAllocator@UResourceId@@@@QAEXPAUResourceId@@ABU2@@Z
-// INLINE: 0051c080 ??$_Uninit_copy@PAUResourceId@@PAU1@V?$HeapAllocator@UResourceId@@@@@std@@YAPAUResourceId@@PAU1@00AAV?$HeapAllocator@UResourceId@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 0051c270 ??0Iterator@?$ObjectList@VCinema@Adept@@@@QAE@AAV1@@Z
 // INLINE: 0051c2f0 ??$_Unchecked_move_backward@PAUResourceId@@PAU1@@stdext@@YAPAUResourceId@@PAU1@00@Z
-// INLINE: 0051c320 ??$_Uninit_fill_n@PAUResourceId@@IU1@V?$HeapAllocator@UResourceId@@@@@std@@YAXPAUResourceId@@IABU1@AAV?$HeapAllocator@UResourceId@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 0051c350 ??$unchecked_uninitialized_copy@PAUResourceId@@PAU1@V?$HeapAllocator@UResourceId@@@@@stdext@@YAPAUResourceId@@PAU1@00AAV?$HeapAllocator@UResourceId@@@@@Z
-// INLINE: 0051c600 ??0?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE@XZ
-// INLINE: 0051c610 ?_Destroy@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEXPAUResourceId@@0@Z
-// INLINE: 0051c620 ??$unchecked_uninitialized_fill_n@PAUResourceId@@IU1@V?$HeapAllocator@UResourceId@@@@@stdext@@YAXPAUResourceId@@IABU1@AAV?$HeapAllocator@UResourceId@@@@@Z
-// INLINE: 0051c650 ??$_Uninit_move@PAUResourceId@@PAU1@V?$HeapAllocator@UResourceId@@@@U_Undefined_move_tag@std@@@std@@YAPAUResourceId@@PAU1@00AAV?$HeapAllocator@UResourceId@@@@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 0051c690 ?_Tidy@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEXXZ
-// INLINE: 0051c6c0 ?_Ufill@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEPAUResourceId@@PAU3@IABU3@@Z
-// INLINE: 0051c700 ??$_Unchecked_uninitialized_move@PAUResourceId@@PAU1@V?$HeapAllocator@UResourceId@@@@@stdext@@YAPAUResourceId@@PAU1@00AAV?$HeapAllocator@UResourceId@@@@@Z
+// INLINE: 0051c350 ??$unchecked_uninitialized_copy@PAUResourceId@@PAU1@V?$allocator@UResourceId@@@std@@@stdext@@YAPAUResourceId@@PAU1@00AAV?$allocator@UResourceId@@@std@@@Z
+// INLINE: 0051c600 ??0?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE@XZ
+// INLINE: 0051c610 ?_Destroy@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEXPAUResourceId@@0@Z
+// INLINE: 0051c620 ??$unchecked_uninitialized_fill_n@PAUResourceId@@IU1@V?$allocator@UResourceId@@@std@@@stdext@@YAXPAUResourceId@@IABU1@AAV?$allocator@UResourceId@@@std@@@Z
+// INLINE: 0051c690 ?_Tidy@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEXXZ
+// INLINE: 0051c6c0 ?_Ufill@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEPAUResourceId@@PAU3@IABU3@@Z
+// INLINE: 0051c700 ??$_Unchecked_uninitialized_move@PAUResourceId@@PAU1@V?$allocator@UResourceId@@@std@@@stdext@@YAPAUResourceId@@PAU1@00AAV?$allocator@UResourceId@@@std@@@Z
 // INLINE: 0051c730 ??0?$ObjectList@VCinema@Adept@@@@QAE@XZ
 // INLINE: 0051c750 ??Y?$ObjectList@VCinema@Adept@@@@QAEAAV0@PBVCinema@Adept@@@Z
-// INLINE: 0051c7a0 ??1?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE@XZ
-// INLINE: 0051c7d0 ??$_Ucopy@PAUResourceId@@@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@IAEPAUResourceId@@PAU2@00@Z
-// INLINE: 0051d010 ?insert@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$HeapAllocator@UResourceId@@@@@2@V32@ABUResourceId@@@Z
-// INLINE: 0051d060 ?push_back@?$vector@UResourceId@@V?$HeapAllocator@UResourceId@@@@@std@@QAEXABUResourceId@@@Z
+// INLINE: 0051c7a0 ??1?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE@XZ
+// INLINE: 0051c7d0 ??$_Ucopy@PAUResourceId@@@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEPAUResourceId@@PAU2@00@Z
+// INLINE: 0051d010 ?insert@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAE?AV?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@2@V32@ABUResourceId@@@Z
+// INLINE: 0051d060 ?push_back@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@QAEXABUResourceId@@@Z
+// INLINE: 0051cd80 ?_Insert_n@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAEXV?$_Vector_iterator@UResourceId@@V?$allocator@UResourceId@@@std@@@2@IABUResourceId@@@Z
+// INLINE: 0051bc80 ??$_Allocate@UResourceId@@@std@@YAPAUResourceId@@IPAU1@@Z
+// INLINE: 0051bf00 ?allocate@?$allocator@UResourceId@@@std@@QAEPAUResourceId@@I@Z
+// INLINE: 0051c290 ?_Buy@?$vector@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@IAE_NI@Z
+// INLINE: 0051b9c0 ??$_Destroy_range@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@YAXPAUResourceId@@0AAV?$allocator@UResourceId@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+// INLINE: 0051bbb0 ??0?$allocator@UResourceId@@@std@@QAE@ABV01@@Z
+// INLINE: 0051c020 ??$_Destroy_range@UResourceId@@V?$allocator@UResourceId@@@std@@@std@@YAXPAUResourceId@@0AAV?$allocator@UResourceId@@@0@@Z
+// INLINE: 0051c060 ?construct@?$allocator@UResourceId@@@std@@QAEXPAUResourceId@@ABU3@@Z
+// INLINE: 0051c080 ??$_Uninit_copy@PAUResourceId@@PAU1@V?$allocator@UResourceId@@@std@@@std@@YAPAUResourceId@@PAU1@00AAV?$allocator@UResourceId@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0051c320 ??$_Uninit_fill_n@PAUResourceId@@IU1@V?$allocator@UResourceId@@@std@@@std@@YAXPAUResourceId@@IABU1@AAV?$allocator@UResourceId@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 0051c650 ??$_Uninit_move@PAUResourceId@@PAU1@V?$allocator@UResourceId@@@std@@U_Undefined_move_tag@3@@std@@YAPAUResourceId@@PAU1@00AAV?$allocator@UResourceId@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z

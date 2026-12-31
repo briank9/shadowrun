@@ -1,10 +1,12 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Explosion.cpp - the name is ours, the exe does not give the original one away.
 // Particles that start on a ball and fly in all directions. The functions are at 0x006df0f0-0x006dfe97 in the exe.
-// Not here: the empty 0x006df110 and 0x006df570 (StartParticle; close, but the order of some multiplications is wrong).
+// Not here: the empty 0x006df110.
 #include "EmitterKinds.h"
+#include "AngleVector.h"
 #include "Component.h"
 #include "ErrorList.h"
+#include "RowPlace.h"
 #include "Stream.h"
 
 namespace PixelStorm
@@ -110,4 +112,50 @@ void Explosion::AddStepAmount(const float* values, Component* component, const C
 // Sets the amount back to 0.
 // FUNCTION: 006df550 ?ClearAmount@Explosion@PixelStorm@@UAEXPAVComponent@2@@Z
 void Explosion::ClearAmount(Component* component) { component->SetAmount(0.0f); }
+
+// Starts at a random point of a ball and flies in a random direction.
+// FUNCTION: 006df570 ?StartParticle@Explosion@PixelStorm@@UAEXPBMPAMPAVComponent@2@PAUParticle@2@PBUComponentStep@2@M@Z
+void Explosion::StartParticle(const float* emitterValues, float* values, Component* component, Particle* particle,
+                              const ComponentStep* step, float age)
+{
+    Emitter::StartParticle(emitterValues, values, component, particle, step, age);
+    Angles angles;
+    angles.pitch = RandomFloat() * kPi - kHalfPi;
+    angles.yaw = RandomFloat() * kTwoPi;
+    angles.roll = values[kValueRandom];
+    AngleVector start(angles);
+    float radius = m_radius->Evaluate(values);
+    start *= radius;
+    Angles direction;
+    direction.pitch = RandomFloat() * kPi - kHalfPi;
+    direction.yaw = RandomFloat() * kTwoPi;
+    direction.roll = m_speed->Evaluate(values);
+    Elemental::Element* effect = component->GetEffect();
+    const RowPlace& effectPlace = RowsOf(effect->GetWorldPlace());
+    if (component->IsLocal())
+        age = 0.0f;
+    RowPlace localPlace(RowsOf(component->GetPlace()));
+    RowPlace place;
+    place.SetProduct(localPlace, effectPlace);
+    Vec3& position = particle->m_position;
+    place.TransformPoint(position, start);
+    // To where the effect was at the time of the particle.
+    const Vec3& stepPosition = step->m_place->position;
+    Vec3 origin;
+    effectPlace.TransformPoint(origin, stepPosition.x, stepPosition.y, stepPosition.z);
+    const Vec3& effectPosition = effectPlace.GetRow(3);
+    Vec3 shift = effectPosition;
+    const Vec3& stepShift = step->GetShift();
+    Subtract(shift, stepShift);
+    Subtract(shift, origin);
+    AddScaled(position, shift, age);
+    AngleVector way(direction);
+    Vec3& velocity = particle->m_velocity;
+    float y = way.y;
+    float x = way.x;
+    float z = way.z;
+    place.TransformDirection(velocity, x, y, z);
+    float scale = step->m_time * age;
+    AddScaled(position, velocity, scale);
+}
 }

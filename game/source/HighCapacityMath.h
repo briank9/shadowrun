@@ -47,6 +47,23 @@ __forceinline void MovePoint(Vec3& out, const Vec3& v, const Matrix4x3& place)
     out.z = place.position.z + turned.z;
 }
 
+// The coordinates of an axis by function, and the point as a copy: the order of the products in the exe depends on both.
+__forceinline float GetX(const Vec3& v) { return v.x; }
+__forceinline float GetY(const Vec3& v) { return v.y; }
+__forceinline float GetZ(const Vec3& v) { return v.z; }
+// The point as seen from the place.
+__forceinline Vec3 GetLocalPoint(const Matrix4x3& place, Vec3 v)
+{
+    Vec3 out;
+    out.x = GetY(place.x) * v.y + GetX(place.x) * v.x + GetZ(place.x) * v.z - GetX(place.x) * place.position.x
+          - GetY(place.x) * place.position.y - GetZ(place.x) * place.position.z;
+    out.y = GetY(place.y) * v.y + GetX(place.y) * v.x + GetZ(place.y) * v.z - GetX(place.y) * place.position.x
+          - GetY(place.y) * place.position.y - GetZ(place.y) * place.position.z;
+    out.z = GetY(place.z) * v.y + GetX(place.z) * v.x + GetZ(place.z) * v.z - GetX(place.z) * place.position.x
+          - GetY(place.z) * place.position.y - GetZ(place.z) * place.position.z;
+    return out;
+}
+
 // The two joints of a bone.
 inline IO::Stream* ReadNames(IO::Stream* stream, SharedString& first, SharedString& second)
 {

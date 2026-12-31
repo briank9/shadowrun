@@ -106,6 +106,7 @@ public:
     }
     // Two bits of kVisibility.
     void SetVisibility(unsigned bits);                                 // 0x00547d60  the name is ours
+    unsigned GetMovedFlag() const { return m_flags & kHasMoved; }
     void KeepPlace() { m_unknown78 = (const Vec3&)m_bounds.m_ball; }
 
     static NodeClassData* s_class;                                     // 0x012799bc

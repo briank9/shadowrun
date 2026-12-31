@@ -23,6 +23,8 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual LayerInstance* CreateInstance(int unknown1, int unknown2, int unknown3);
 
+    const SharedWString& GetLayerName() const { return m_name; }
+
     static NodeClassData* s_class;                                     // 0x01941a80
 
 private:

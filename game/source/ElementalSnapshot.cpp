@@ -3,8 +3,6 @@
 // The store for all that is collected to draw one frame: drawing steps, the groups of values for them and the values themselves. The
 // lists are as long as the frames before needed them; what does not fit is left out of the picture, and Clear makes the list longer for
 // the next frame. The functions are at 0x005556d0-0x0055ce30 in the exe, the copies of the list functions stand among them.
-// Not here: the constructor (0x00559e10), Clear (0x0055aef0) and CopyParameters (0x00558b40); cl orders a few of their
-// steps in another way.
 // CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 #include "Direct3D.h"
 #include "DirectXRasterizer.h"
@@ -15,6 +13,7 @@
 #include "ElementalElement.h"
 #include "ElementalLight.h"
 #include "ElementalLightManager.h"
+#include "ElementalPointMemoryUsers.h"
 #include "ElementalPrimitive.h"
 #include "ElementalRasterizer.h"
 #include "ElementalShader.h"
@@ -28,6 +27,7 @@
 
 extern int g_firstMapTexture;                                          // 0x01101284
 extern const float g_smallestAngle;                                    // 0x00f1e408  0.0001
+extern int g_numStandardTextures;                                      // 0x01101268
 extern int g_shadowPictureSize;                                        // 0x0110127c
 
 extern "C" Matrix4x4* __stdcall D3DXMatrixPerspectiveLH(Matrix4x4* out, float width, float height, float nearDistance, float farDistance);   // 0x00a3c018
@@ -432,6 +432,25 @@ Parameter* Snapshot::NewParameter(unsigned short* index, unsigned short number, 
     return parameter;
 }
 
+// Adds a copy of some records behind the others; first says where they stand and is set to the new place. 0: there is no room.
+// FUNCTION: 00558b40 ?CopyParameters@Snapshot@Elemental@@QAEPAVParameter@2@PAGG@Z
+Parameter* Snapshot::CopyParameters(unsigned short* first, unsigned short count)
+{
+    int place = m_parameters.GetCount();
+    int newCount = place + count;
+    if (newCount > m_parameters.GetMinCapacity())
+    {
+        m_neededParameters += count;
+        return 0;
+    }
+    m_neededParameters = m_neededParameters < place + count - 1 ? place + count - 1 : m_neededParameters;
+    m_parameters.SetCount(newCount);
+    Parameter* parameters = &m_parameters[place];
+    memcpy_s(parameters, count * sizeof(Parameter), &m_parameters[*first], count * sizeof(Parameter));
+    *first = (unsigned short)place;
+    return parameters;
+}
+
 // ORIGINAL BUG: the address is taken before the list may move to a larger place. The list is always at its full size already, so it
 // does not happen.
 // FUNCTION: 00558ce0 ?NewDepthItem@Snapshot@Elemental@@QAEPAUDepthItem@2@XZ
@@ -587,6 +606,70 @@ void Snapshot::SetCameraValues(ParameterScope* scope, Camera* camera)
     }
 }
 
+// One of the two lights that the store has for itself. The place only lends its memory.
+__forceinline void Snapshot::SetUpLight(Light* light, const wchar_t* name, bool isEverywhere, Matrix4x3& place)
+{
+    light->m_name = name;
+    light->SetFlags(Light::kFlagOn);
+    const Vec4& white = Vec4::White();
+    light->SetUsedColor(white);
+    light->m_range.Set(0.0f, 360.0f, 10000.0f, 10000.0f);
+    light->UpdateFactors();
+    light->UpdateLocalBounds(true);
+    light->m_otherRange.Set(0.0f, 360.0f, 10000.0f, 10000.0f);
+    light->UpdateFactors();
+    light->UpdateLocalBounds(true);
+    place.SetIdentity();
+    light->SetLocalPlace(place);
+    light->m_isEverywhere = isEverywhere;
+}
+
+// The numbers say how many entries there is room for in the first frame.
+// FUNCTION: 00559e10 ??0Snapshot@Elemental@@QAE@HHHHHH@Z
+Snapshot::Snapshot(int numNumbers, int numCommands, int numScopes, int numValues, int numParameters, int numDepthItems)
+    : m_textures(g_numStandardTextures, 0)
+{
+    m_cameraPlace.CopyFrom(GetIdentityMatrix());
+    m_view.CopyFrom(GetIdentityMatrix());
+    m_lastCameraPlace.CopyFrom(GetIdentityMatrix());
+    m_lastView.CopyFrom(GetIdentityMatrix());
+    m_lastProjection = Matrix4x4::Identity();
+    m_player = -3;
+    m_numbers.SetCapacity(numNumbers);
+    m_commands.SetCapacity(numCommands);
+    m_scopes.SetCapacity(numScopes);
+    m_sortedParameters.SetCapacity(numParameters);
+    m_values.SetCapacity(numValues);
+    m_parameters.SetCapacity(numParameters);
+    m_depthItems.SetCapacity(numDepthItems);
+    m_shadowItems.SetCapacity(numDepthItems);
+    CreateBuckets();
+    ResizeBuckets(g_pointMemoryUsers.m_bucketSize);
+    m_neededCommands = 0;
+    m_neededScopes = 0;
+    m_neededNumbers = 0;
+    m_neededValues = 0;
+    m_neededParameters = 0;
+    m_neededDepthItems = 0;
+    m_neededShadowItems = 0;
+    m_isLit = true;
+    m_unknown2C1 = false;
+    m_lightPage = -1;
+    m_lightPage2 = -1;
+    m_lightPlaceList = -1;
+    m_lightPlaceIndex = -1;
+    m_lightPlaceId = 0;
+    m_lights = new sr::LightList;
+    __declspec(align(16)) Matrix4x3 place;
+    Light* mainLight = g_lightManager->CreateLightOfKind(Light::kDirection, false);
+    SetUpLight(mainLight, L"fake_key", true, place);
+    mainLight->m_importance = -2.0f;
+    m_lights->m_mainLight = mainLight;
+    Light* modelLight = g_lightManager->CreateLightOfKind(Light::kDirection, false);
+    SetUpLight(modelLight, L"fill_light", false, place);
+    m_lights->m_modelLight = modelLight;
+}
+
 // FUNCTION: 0055ab00 ??1Snapshot@Elemental@@UAE@XZ
 Snapshot::~Snapshot()
 {
@@ -612,6 +695,62 @@ Snapshot::~Snapshot()
     m_numbers.SetCapacity(0);
     m_depthItems.SetCapacity(0);
     m_shadowItems.SetCapacity(0);
+}
+
+// Before each frame. A list that was too short for the last one becomes twice as long as needed.
+// FUNCTION: 0055aef0 ?Clear@Snapshot@Elemental@@UAEXXZ
+void Snapshot::Clear()
+{
+    m_commands.SetCount(0);
+    m_scopes.SetCount(0);
+    m_numbers.SetCount(0);
+    m_values.SetCount(0);
+    m_parameters.SetCount(0);
+    m_depthItems.SetCount(0);
+    m_shadowItems.SetCount(0);
+    m_sortedParameters.SetCount(0);
+    if (m_neededCommands >= m_commands.GetMinCapacity())
+    {
+        m_commands.Free();
+        m_commands.SetCount(m_neededCommands * 2 + 2);
+        m_commands.SetCount(0);
+    }
+    if (m_neededScopes >= m_scopes.GetMinCapacity())
+    {
+        m_scopes.Free();
+        m_scopes.SetCount(m_neededScopes * 2 + 2);
+        m_scopes.SetCount(0);
+    }
+    if (m_neededNumbers >= m_numbers.GetMinCapacity())
+    {
+        m_numbers.Free();
+        m_numbers.SetCount(m_neededNumbers * 2 + 2);
+        m_numbers.SetCount(0);
+    }
+    if (m_neededValues >= m_values.GetMinCapacity())
+    {
+        m_values.Free();
+        m_values.SetCount(m_neededValues * 2 + 2);
+        m_values.SetCount(0);
+    }
+    if (m_neededParameters >= m_parameters.GetMinCapacity())
+    {
+        m_parameters.Free();
+        m_parameters.SetCount(m_neededParameters * 2 + 2);
+        m_parameters.SetCount(0);
+    }
+    if (m_neededDepthItems >= m_depthItems.GetMinCapacity())
+    {
+        m_depthItems.Free();
+        m_depthItems.SetCount(m_neededDepthItems * 2 + 2);
+        m_depthItems.SetCount(0);
+    }
+    if (m_neededShadowItems >= m_shadowItems.GetMinCapacity())
+    {
+        m_shadowItems.Free();
+        m_shadowItems.SetCount(m_neededShadowItems * 2 + 2);
+        m_shadowItems.SetCount(0);
+    }
 }
 
 // Takes room for one drawing step. 0 when there is none left; it counts how many were missing.

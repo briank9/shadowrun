@@ -101,7 +101,10 @@
 | `source/GliderModel.cpp` | 9 (sr: the glider) | all match; left out: the empty 0x007e1c30. |
 | `source/GeckoModel.cpp` | 9 (sr: the gecko tech) | all match; left out: the empty 0x007e2950. |
 | `source/MinionModel.cpp` | 9 (sr: the magic that summons a minion) | all match; left out: the empty 0x007e36f0. |
-| `source/ElementalCamera.cpp`, `ElementalCameraState.cpp`, `ElementalCanvas.cpp`, `ElementalRoot.cpp` | 69 (cameras, their settings, the picture of a camera in a render target, the uppermost element) | all match; left out: 0x00540ac0, 0x00542480, 0x0053e3a0, 0x0053f4b0, 0x00541320 |
+| `source/ElementalCamera.cpp`, `ElementalCameraState.cpp`, `ElementalCanvas.cpp`, `ElementalRoot.cpp` | 76 (cameras, their settings, the picture of a camera in a render target, the uppermost element) | all match; left out: 0x00540ac0, 0x00542480, 0x0053e3a0, 0x0053f4b0 |
+| `source/ElementalRenderTargets.cpp`, `ElementalConfig.cpp`, `ElementalLibrary.cpp` | 45, 26, 18 (the pictures that the game draws into, the settings from global.config, starting and stopping the graphics library) | all match; left out: 0x0053da00, 0x0053db40 (type not known) |
+| `source/EventModel.cpp`, `Specification.cpp`, `EffectElement.cpp` | 22, 16, 27 (PixelStorm: settings of an effect, the lists of layers, what is drawn of an effect) | all match; left out: 0x006c0e20, 0x006c1240, 0x006c1570, 0x006c2000 |
+| `source/ElementalProjection.h` | 6 (matrices for the lens) | all match |
 | `source/ElementalChunkyPrimitive.cpp`, `ElementalTextPrimitive.cpp` | 33 (shapes made of pieces, texts with the signs of buttons) | all match; left out: 0x00574800, 0x00568af0 |
 | `source/Emitter.cpp` | 8 (PixelStorm: base class of what makes particles; makes them and hands them to the physics) | all match; left out: the empty 0x006dfec0 |
 | `source/Singleton.cpp` | 13 (PixelStorm: one particle) | all match; left out: the empty 0x006dc250 |
@@ -109,8 +112,8 @@
 | `source/Beam.cpp` | 11 (PixelStorm: particles between the effect and its target) | all match; left out: the empty 0x006dad40 |
 | `source/EmitterCube.cpp` | 13 (PixelStorm: particles that start in a box) | all match; left out: the empty 0x006dc690 |
 | `source/Fountain.cpp` | 12 (PixelStorm: particles that start in an ellipsoid) | all match; left out: the empty 0x006de230 and 0x006de760 (`StartParticle`, close) |
-| `source/DebrisEmitter.cpp` | 8 (PixelStorm: pieces that start at the points of a list) | all match; left out: the empty 0x006dd570 and 0x006dd8d0 (`StartParticle`, close) |
-| `source/Explosion.cpp` | 12 (PixelStorm: particles that start in a ball) | all match; left out: the empty 0x006df110 and 0x006df570 (`StartParticle`, close) |
+| `source/DebrisEmitter.cpp` | 9 (PixelStorm: pieces that start at the points of a list) | all match; left out: the empty 0x006dd570 |
+| `source/Explosion.cpp` | 13 (PixelStorm: particles that start in a ball) | all match; left out: the empty 0x006df110 |
 | `source/HighCapacityEmitter.cpp` | 6 (PixelStorm: base class of the emitters for many simple particles) | all match; left out: the empty 0x006e5f10 |
 | `source/ReflexesModel.cpp` | 10 (sr: settings of the enhanced reflexes) | all match; left out: the empty 0x007dd630 and the constructor 0x007dd850 |
 | `source/ResurrectionModel.cpp` | 10 (sr: settings of the magic Resurrection) | all match; left out: the empty 0x007de930 and a copy of IO::Read for a type of four bytes (0x007de960). |
@@ -147,12 +150,14 @@
 | `source/Condition_Equipment.cpp` | 16 (script condition `sr::Condition_Equipment`: a player has a certain magic or tech, has it on a quick slot, or has used it), with the inline functions of its header | all match |
 | `source/Condition_Control.cpp` | 12 (script condition `sr::Condition_Control`: a player has used a certain control), with the inline functions of its header | all match |
 | `source/EffectRandom.cpp` | 4 (random numbers of the particle effects) | all match; left out: 0x006e60f0, the copy of `time` from the C library |
-| `source/HighCapacityEmitterCube.cpp` | 9 (PixelStorm: many simple particles that start in a box) | all match; left out: the empty 0x006e5370 and 0x006e5730 (`StartParticle`, 98.9%) |
+| `source/HighCapacityEmitterCube.cpp` | 10 (PixelStorm: many simple particles that start in a box) | all match; left out: the empty 0x006e5370 |
 | `source/HighCapacityEmitterSphere.cpp` | 10 (PixelStorm: many simple particles that start between two balls) | all match; left out: the empty 0x006e4570 |
-| `source/HighCapacityEmitterPointList.cpp` | 9 (PixelStorm: many simple particles that start at the points of a list) | all match; left out: the empty 0x006e20b0 and 0x006e26f0 (`StartParticle`) |
-| `source/HighCapacityEmitterBone.cpp` | 9 (PixelStorm: many simple particles that start along bones) | all match; left out: the empty 0x006e2f40, 0x006e3750 (`StartParticle`), 0x006e3140, 0x006e3550 |
+| `source/HighCapacityEmitterPointList.cpp` | 10 (PixelStorm: many simple particles that start at the points of a list) | all match; left out: the empty 0x006e20b0 |
+| `source/HighCapacityEmitterBone.cpp` | 10 + 1 (PixelStorm: many simple particles that start along bones) | all match; left out: the empty 0x006e2f40, 0x006e3140, 0x006e3550 |
 | `source/HighCapacityEmitterRibbon.cpp` | 10 (PixelStorm: a ribbon behind the effect) | all match; left out: the empty 0x006e1af0 |
-| `source/HighCapacityEmitterRibbonBone.cpp` | 9 (PixelStorm: a ribbon between two joints) | all match; left out: the empty 0x006e0810, 0x006e0f20 (`StartParticle`) and seven small functions that it uses |
+| `source/HighCapacityEmitterRibbonBone.cpp` | 10 + 1 (PixelStorm: a ribbon between two joints) | all match; left out: the empty 0x006e0810 and seven small functions that it uses |
+| `source/Component.cpp` | 19 and 3 copies of list functions (PixelStorm::Component: drawing, start and end of the particles of one emitter) | all match; left out: 0x006ac3c0, 0x006ac4f0, 0x006ac770, 0x006add80, 0x006ae9b0, 0x006af7e0 |
+| `source/EffectEvent.cpp` | 53 and 2 copies of list functions (PixelStorm::Event: a running effect with its element, sound, decal and camera shake) | all match; left out: 0x006a9ed0 |
 | `source/Layer.cpp` | 8 (PixelStorm: base class of the layers of an effect) | all match; left out: the empty 0x006b9dd0 |
 | `source/BakedModule.cpp` | 10 (PixelStorm: base class of the layers that take a prepared resource) | all match; left out: 0x006b9290 (GetReferenceByName), the empty 0x006b9050 |
 | `source/HighCapacityRenderer.cpp` | 11 (PixelStorm: draws many simple particles) | all match; left out: the empty 0x006b5980 and copies of small header functions, 0x006b59e0, 0x006b59f0, 0x006b5d70 |
@@ -260,7 +265,7 @@
 | headers of the PixelStorm files | 34 more inline functions | all match |
 | `source/ElementalElement.cpp`, `ElementalChild.cpp`, `ElementalInstance.cpp`, `ElementalGroup.cpp`, `ElementalList.cpp` | 69 (namespace `Elemental`, the graphics library: things in the world, their places, parents, children and visibility) | all match; left out: 0x005446d0, 0x00544ce0, 0x00565c60 |
 | `source/ElementalAtom.cpp`, `ElementalAtomList.cpp`, `ElementalLOD.cpp`, `ElementalPrimitive.cpp` | 42 (what can be drawn: the base, lists, versions for distances, single shapes with a material) | all match; left out: 0x00571ab0, 0x00577a00 |
-| `source/ElementalIndexedPrimitive.cpp`, `ElementalPatchPrimitive.cpp`, `ElementalProgressiveIndexedPrimitive.cpp`, `ElementalSortedPrimitive.cpp`, `ElementalFramePrimitive.cpp`, `ElementalScrollFramePrimitive.cpp` | 64 (the kinds of shapes) | all match; left out: 0x005750d0, 0x00576710, 0x00576b20, 0x00576f10 |
+| `source/ElementalIndexedPrimitive.cpp`, `ElementalPatchPrimitive.cpp`, `ElementalProgressiveIndexedPrimitive.cpp`, `ElementalSortedPrimitive.cpp`, `ElementalFramePrimitive.cpp`, `ElementalScrollFramePrimitive.cpp` | 65 (the kinds of shapes) | all match; left out: 0x005750d0, 0x00576b20, 0x00576f10 |
 | `source/State_nullLower.cpp` | 8 (an AI behaviour that does nothing, for the lower body) and 1 inline function in its header | all match |
 | `source/State_nullUpper.cpp` | 8 (an AI behaviour that does nothing, for the upper body) and 1 inline function in its header | all match |
 | `source/Action_Encounter.cpp` | 16 (script action: orders to an encounter) and 7 inline functions in its header | all match |
@@ -458,9 +463,17 @@
 | `source/DirectXTextures.cpp` | 23 (textures, surfaces and render targets of the rasterizer) | all match; left out: 0x00535a00, 0x005357c0 |
 | `source/DirectXIndexBuffer.cpp` | 13 (index buffers, fixed and filled anew while drawing) | all match |
 | `source/DirectXVertexBuffer.cpp` | 19 (vertex buffers, fixed and filled anew while drawing) | all match |
-| `source/DirectXShaders.cpp` | 32 (vertex shaders, pixel shaders, vertex formats and effects of the rasterizer) | all match; left out: 0x005378f0 |
+| `source/DirectXShaders.cpp` | 33 (vertex shaders, pixel shaders, vertex formats and effects of the rasterizer) | all match |
 | `source/DirectXEffect.cpp` | 21 (class `DirectX::Effect` and what describes its parts) | all match |
 | `source/AdeptBSPTree.cpp` | 9 (Adept: class `BSPTree`, a tree of planes that divides space) and 11 template copies or inline functions | all match |
+| `source/AdeptBSPQuery.cpp` | 7 (classes `BSPRayQuery`, `BSPBallQuery`, `BSPBoxQuery`: a ray, a ball or a box goes through the tree that divides a map) | all match |
+| `source/OrientedBox.cpp` | 7 (turned boxes and planes: distances, does it contain a point, which axis separates two boxes) | all match |
+| `source/PortalPlace.cpp` | 7 (the openings of a sector and the planes through their sides; reading and writing a list of numbers) | all match |
+| `source/ViewVolume.cpp` | 4 (class `ViewVolume`: what can be seen of a sector) | all match; left out: TestBall 0x004fe1f0 |
+| `source/AdeptSector.cpp` | 14 (class `Sector`) | all match; left out: 0x00502230, 0x00503620 |
+| `source/GeometryCopies.cpp` | 6 (calculations that nobody calls) | all match |
+| `source/GraphicsCopies.cpp` | 4 (the same for models and rooms) and 4 arrays | all match |
+| `source/AdeptDecalTriangles.cpp` | 3 (the triangles that a decal is laid onto) | all match |
 | `source/AdeptBipedElement.cpp` | 19 (Adept: class `BipedElement`, the body of a character with its own textures) and 13 template copies or inline functions | all match |
 | `source/AdeptBoneMath.cpp` | 4 (matrices and rotations of joints, constructor of `ShapeStatistics`) | all match; left out: 0x00513f80, 0x00514130 |
 | `source/AdeptChoppedElement.cpp` | 11 (Adept: class `ChoppedElement`, a mesh cut into pieces) and 5 template copies or inline functions | all match |
@@ -480,14 +493,14 @@
 | `source/ElementalTonemapControl.cpp`, `source/ElementalTonemapEvent.cpp` | 26 + 1 and 9 (Elemental: the settings of brightness, bloom and colours of the picture, the mixer that goes from one to the other, and the event that starts it) | all match; left out: 0x0056ba30, 0x00569740 |
 | `source/ElementalSectorMarkerLight.cpp` | 9 (Elemental: a light that belongs to a sector) | all match |
 | `source/ElementalLightShaft.cpp`, `source/ElementalLightShaftElement.cpp`, `source/ElementalLightShaftPrimitive.cpp` | 9, 12 and 13 (Elemental: the visible shaft of a light: its file, its place in the world and what draws it) | all match; left out: 0x0056e4c0 |
-| `source/Renderer.cpp` | 23 + 23 (PixelStorm: base class of all that draws particles) | all match; left out: 0x006d8bf0, 0x006d8f70 |
+| `source/Renderer.cpp` | 23 + 24 (PixelStorm: base class of all that draws particles) | all match; left out: 0x006d8bf0, 0x006d8f70 |
 | `source/PointRenderer.cpp`, `ShardRenderer.cpp`, `BillboardRenderer.cpp`, `CardRenderer.cpp`, `ProjectionRenderer.cpp`, `LightRenderer.cpp`, `GlowRenderer.cpp`, `AreaGlowRenderer.cpp` | 6, 9, 10, 9, 9, 10, 8, 8 (PixelStorm: particles as points, triangles, pictures, pictures thrown on the world, lights and glows that fade when something is in the way) | all match |
-| `source/ShapeRenderer.cpp`, `source/ClusterRenderer.cpp` | 14 and 9 (PixelStorm: particles that are shapes from a file, and particles that are effects of their own) | all match; left out: 0x006c9cc0, 0x006caae0 |
+| `source/ShapeRenderer.cpp`, `source/ClusterRenderer.cpp` | 15 and 9 (PixelStorm: particles that are shapes from a file, and particles that are effects of their own) | all match; left out: 0x006caae0 |
 | `source/TubeRenderer.cpp`, `HexTubeRenderer.cpp`, `PentaTubeRenderer.cpp`, `SquareTubeRenderer.cpp`, `TriTubeRenderer.cpp`, `RibbonRenderer.cpp`, `RibbonCrossRenderer.cpp` | 10, 7, 5, 6, 6, 6, 6 (PixelStorm: tubes with 6, 5, 4 and 3 sides and ribbons along the particles of a trail) | all match; left out: 0x006cdf00 |
-| `source/ProjectionComponent.cpp`, `LightComponent.cpp`, `ShapeComponent.cpp`, `ClusterComponent.cpp`, `TubeComponent.cpp` | 6, 8, 6, 8, 5 (PixelStorm: the running particles of these renderers) | all match; left out: their drawing functions and 0x006c4c40 |
-| `source/ParticleRotation.cpp` | 1 (PixelStorm: a frame that looks along a direction, in a file of its own because the exe calls it) | all match; left out: 0x006c9290 (needs filler) |
+| `source/ProjectionComponent.cpp`, `LightComponent.cpp`, `ShapeComponent.cpp`, `ClusterComponent.cpp`, `TubeComponent.cpp` | 9, 8, 10, 8, 9 (PixelStorm: the running particles of these renderers) | all match; left out: 0x006c4650 and 0x006c4c40 (ClusterComponent), 0x006c6b60 (TubeComponent) |
+| `source/ParticleRotation.cpp`, `source/DirectionFrame.cpp` | 1 and 1 (PixelStorm: a frame that looks along a direction, in files of their own because the exe calls them) | all match |
 | `source/AIMapProperties.cpp`, `AIRoomPop.cpp`, `AIRoomData.cpp` | 38 (settings, contents and rooms of the AI map) | all match; left out: 0x00521270, 0x00524580 |
-| `source/Population.cpp`, `Hell.cpp`, `CellBlock.cpp` | 46 (saved objects of a level, the cell for things outside, a rectangle of cells) | all match; left out: 0x00525b30, 0x005274a0 |
+| `source/Population.cpp`, `Hell.cpp`, `CellBlock.cpp` | 47 (saved objects of a level, the cell for things outside, a rectangle of cells) | all match; left out: 0x00525b30 |
 | `source/AdeptSite.cpp` | 35 (Site, EventSite, ScalarSite, IKSite: places on a model) | all match; left out: 0x00528510 |
 | `source/FData.cpp`, `FDataAggregate.cpp` | 84 (files in several languages, the sound banks; 63 copies of `std::vector`) | all match |
 | `source/DirectXErrors.cpp`, `DirectXVertexLayout.cpp`, `DirectXSoundBuffer.cpp`, `DirectXEar.cpp`, `DirectXSound.cpp`, `DirectXState.cpp` | 182 (error texts, vertex formats, the unused sound classes, start and end; 141 copies of the three maps) | all match; left out: 0x00535130, 0x00534900 |
@@ -498,11 +511,16 @@
 | `source/ShaderDescription.cpp` | 14 (what a shader needs: parameters, textures, passes) | all match; left out: 0x00580480 |
 | `source/ElementalConstantTable.cpp` | 12 (class `ConstantTable`: names and numbers of shader parameters) | all match; left out: the constructor 0x0057d6a0 (as 0x00534900) |
 | `source/ElementalVolumeTexture.cpp` | 11 (class `VolumeTexture`) | all match |
-| `source/ElementalLight.cpp` | 62 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x00548c50, 0x00549f80, 0x0054d410, 0x0054f0c0 (not written), 0x0054bab0, 0x0054b710 (do not match), 0x0054c310 |
-| `source/ElementalParameterScope.cpp` | 68 (groups of values for the shaders) and 3 template copies or inline functions | all match; left out: 0x005530a0, 0x00554020, 0x00554760 |
-| `source/ElementalSnapshot.cpp` | 36 (class `Snapshot`: the store for one frame) and 61 template copies or inline functions | all match; left out: 0x00558b40, 0x00559e10, 0x0055aef0 |
+| `source/ElementalLight.cpp` | 68 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x0054bab0, 0x0054b710 (do not match) |
+| `source/ElementalParameter.cpp` | 15 (class `Parameter`: size, place and hand-over of a value for a shader) | all match; left out: 0x0057f5f0, 0x0057f610, 0x0057f7a0, 0x0057f7e0, 0x0057f800, 0x0057f820 (nobody calls them, type not known) |
+| `source/ElementalDrawCommand.cpp` | 3 (class `DrawCommand`: its values for the shader) | all match |
+| `source/ShaderMatrix.cpp` | 1 (product of a place and a matrix) | matches |
+| `source/PlaceAndTurn.cpp` | 1 (a place and a turn as a matrix, nobody calls it) | matches |
+| `source/ElementalPointMemoryUsers.h` | - (one global of the start of the renderer) | |
+| `source/ElementalParameterScope.cpp` | 68 (groups of values for the shaders) and 4 template copies or inline functions | all match; left out: 0x005530a0, 0x00554020, 0x00554760 |
+| `source/ElementalSnapshot.cpp` | 39 (class `Snapshot`: the store for one frame) and 61 template copies or inline functions | all match |
 | `source/ElementalPointMemory.cpp` | 3 (shared memory for corner points) and 49 template copies or inline functions | all match |
-| `source/ElementalShaderBall.cpp` | 20 (class `ShaderBall`: a material) and 9 template copies or inline functions | all match |
+| `source/ElementalShaderBall.cpp` | 20 (class `ShaderBall`: a material) and 10 template copies or inline functions | all match |
 | `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
 | `source/PartyConnection.cpp` | 42 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
 | `source/GameConnectionChecks.cpp` | 8 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
@@ -746,6 +764,7 @@
 - Names say what a thing does. Members start with `m_`; what nobody understands yet is `m_unknownXX` with its offset, or `VfXX` for a virtual function.
 - An original file name is used when the exe gives it away (here: the warnings name `.\Havok.cpp`).
 - Two steps of the same register are sometimes a matter of chance: `GroupRayCaster::GroupRayCaster` (0x0060ddf0) swaps two loads when an unrelated header changes. Its source is right; another order of the `#include` lines in `RayCaster.cpp` brings the match back.
+- Allowed (decided Dec 31, 2026): a second name for a parameter or a variable, `const Vec3& p = point;`, when a function only matches with it. Use the new name afterwards, say so in a comment, and try the plain form first. All other filler stays out.
 - No filler and no code of the Havok SDK: the headers here are written from the exe and hold only what the game uses.
 - The files in `matched/` stay. They are what the progress number counts.
 
@@ -1871,3 +1890,35 @@
 - The rings of the tubes: `char** place` is read into a local pointer and moved on at the end through the parameter, WITHOUT a named reference to it; a named reference costs the match of two of five functions.
 - How a point is made from a vector (copy constructor or three numbers) decides the order of the loads in the whole function: see `RingPoint` and `CrossPoint` in TubeMath.h.
 - Two overloads of the same calculation that differ only in `m(0, 0)`, `m[0][0]` and `(&x)[i]` are different functions for cl. TubeMath.h keeps the forms side by side.
+- When only the order of operands or one register differs, the number of named variables in the function decides. What helped here: `const Vec4& white = Vec4::White();` in a helper (0x00559e10), one `int i` for several loops in place of one for each (0x0054f0c0), `place + count - 1` written out in place of `newCount - 1` (0x00558b40).
+- 0x0055aef0 (5885 bytes) went from 61 % to 100 % when the helper `MakeRoomFor` was written out for each list, and when `Free` of `HeapArray` gave the memory back in place of `Resize(0)`.
+- A function that calls another small one must sometimes stand in another .cpp: cl builds `Parameter::Apply` into `DrawCommand::ApplyParameters` when it sees both.
+- In a constructor, an assignment in the body in place of the list of initial values puts the store behind those of the members (0x00576710).
+- `const int& count = m_size = size; new T[count]` gives the order of the exe in a resize without a volatile heap pointer (0x0053b840).
+- Resize loops come in several forms. A name for the old list (`const T* old = m_data; data[i] = old[i];`) brought 0x0053bc10 from 87.7% to 100%; pointers to both entries (Array::ResizeByPointer) 0x006c33e0 from 95% to 100%.
+- A getter that returns `const float&` instead of `float` saves a copy on the stack (46.6% to 100%).
+- `if (!a || a->name != text) continue; return a;` and `if (a && a->name == text) return a;` are not the same to cl: 10.9% against 100% (0x006c30e0).
+- A result with a name of its own before it goes into a handle: `LayerInstance* instance = ...; m_layers[i] = instance;` (0x006c33e0).
+- Fill a second Vec3 member by member (`up.x = copy.x.y;`) instead of by its constructor: the operands of a product far above it change places (0x006c38b0, 99.6% to 100%).
+- `const Matrix4x3* p = Get(); const Matrix4x3& view = *p;` is not the same as `const Matrix4x3& view = *Get();` (0x006c38b0, 95.4% to 99.6%).
+- `way / way.Length()` instead of `*=` (0x00541320); a text let go in a function of its own, SharedString::Release (0x005378f0).
+- Matched texts have `volatile` parameters now and then where the plain parameter matches, too (0x006c9cc0): try the plain one first.
+- A copy of a Matrix4x3 with movq in the exe: copy it as a struct of numbers (EmitterMath.h, EffectElement.cpp).
+- A call `std::_Allocate` in the insert of a vector: the list has the plain allocator. `HeapAllocator::allocate` is a method (ecx is set).
+- `jae`/`jbe` in a tree with whole numbers: the key is unsigned.
+- cl loads the two factors of a product in the order of where they come from. Worth trying: the members by name on both sides (matrix.y.x instead of m[3]),
+  a second reference to the parameter together with g_zero in a local variable (only both together did it for DrawCells), a dot product as a method.
+- A question as a small method of the class (`shape->IsMopp()`, in hkMoppShape) compares in memory; `GetType() == 27` loads first.
+- The order of the parameters of a static function can be found from its caller alone: try the orders on the caller, then look at the function.
+- `template <> __forceinline hkArray<unsigned>::~hkArray()` in front of the first use puts a destructor in place that cl would call.
+- A result that is kept in a variable of its own and assigned, not initialised (`MaterialId m; m = ...`), gets its own copy.
+- A helper that fills an object must be a method of it to match.
+- The order of loads in a product of places depends on how the numbers are read, not on the order of the terms. Before you try orders, give the local places the type of the matched text: a table `m[4][3]`, four rows, or an array of axes (EffectEvent.cpp, RowPlace.h, `CameraPlace` in Component.cpp: DrawStep 0x006ad0f0 to 100%).
+- A named reference to a row (`const Vec3& effectPosition = effectPlace.GetRow(3); Vec3 shift = effectPosition;`), the parts of a vector as three floats in the order y, x, z, and names for the results of calls took Explosion::StartParticle 0x006df570 from 95.7% to 100%. No single one of them did it; try them in pairs.
+- `velocity[0] = ...` instead of `velocity.x = ...` and a second Vec3 of its own for the turned vector: 0x006e26f0.
+- A struct around a Vec3 (`struct Motion { Vec3 velocity; };`) and a named factor: 0x006e5730.
+- Getters for x, y, z and a point passed by value: 0x006e0f20.
+- `a() * b` and `b * a()` decide when cl calculates the address of b (0x006e3750).
+- A member function that writes through a pointer keeps the place of its variable on the stack; one that returns a value does not.
+- `list.Add(x)` as three lines in a function of its own (count, SetCount, assignment) can bring cl back to the same registers for the rest of a large function (Component::Update).
+- When members of a base class change places or names, compile every file that includes the header. OrderFormSrEvent.h went on compiling with the old name, which now meant another member; only Action_Effect.cpp showed it (99.4%).

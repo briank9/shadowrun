@@ -47,6 +47,8 @@ public:
 class Renderer : public Module
 {
 public:
+    friend class Component;                                            // takes many of the settings
+
     static void RegisterClass();
     static void UnregisterClass();
     static void* Create(HandlePool pool);

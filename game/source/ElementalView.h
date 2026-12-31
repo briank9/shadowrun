@@ -19,6 +19,7 @@ struct __declspec(align(16)) Matrix4x4
 {
     Matrix4x4() {}
     // One row after the other.
+    // INLINE: 0053d270 ??0Matrix4x4@@QAE@MMMMMMMMMMMMMMMM@Z
     Matrix4x4(float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float m, float n,
               float o, float p)
     {
@@ -65,6 +66,8 @@ struct __declspec(align(16)) Matrix4x4
     float m_rows[4][4];
 };
 
+struct OrientedBox;
+
 namespace Elemental
 {
 // Four numbers that are not understood.
@@ -76,6 +79,7 @@ struct Unknown16
 // The plane of all points with x * normal.x + y * normal.y + z * normal.z + distance = 0.
 struct __declspec(align(16)) Plane
 {
+    // INLINE: 004f8940 ?GetDistance@Plane@Elemental@@QBEMABUVec3@@@Z
     float GetDistance(const Vec3& point) const
     {
         return m_y * point.y + m_x * point.x + m_z * point.z + m_distance;
@@ -93,9 +97,25 @@ struct __declspec(align(16)) Plane
         return out;
     }
 
+    // How far a ball or a box is away, more than 0 in front of the plane, less behind it. 0 when the plane cuts it.
+    float GetDistanceToBall(const Vec4& ball) const;                   // 0x004f94f0
+    float GetDistanceToBox(const OrientedBox& box) const;              // 0x004f95b0
+    // How far the corner of a box that is furthest in front is away.
+    float GetDistanceToFarCorner(const Vec3& center, const Matrix4x3& rotation, const Vec3& halfSize) const;   // 0x004fd420
     // False when the points lie on one line.
     bool SetFromPoints(const Vec3& a, const Vec3& b, const Vec3& c);   // 0x004fd1e0
+    bool SetFromPointsInPlace(const Vec3& a, const Vec3& b, const Vec3& c);   // the same, see PlaneMath.h
 
+    // The same plane, seen from behind.
+    // INLINE: 004f8900 ?SetNegative@Plane@Elemental@@QAEAAU12@ABU12@@Z
+    Plane& SetNegative(const Plane& other)
+    {
+        (*this)[0] = -other[0];
+        (*this)[1] = -other[1];
+        (*this)[2] = -other[2];
+        (*this)[3] = -other[3];
+        return *this;
+    }
     Plane& operator=(const Plane& other)
     {
         m_x = other.m_x;
@@ -104,6 +124,13 @@ struct __declspec(align(16)) Plane
         m_distance = other.m_distance;
         return *this;
     }
+    // SetNegative goes through all of these: the more steps, the earlier cl reads the array that the planes are in (Adept::ViewVolume).
+    float* GetNumbers() { return &m_x; }
+    const float* GetNumbers() const { return &m_x; }
+    float& GetNumber(int i) { return GetNumbers()[i]; }
+    const float& GetNumber(int i) const { return GetNumbers()[i]; }
+    float& operator[](int i) { return GetNumber(i); }
+    const float& operator[](int i) const { return GetNumber(i); }
     Vec3& GetNormal() { return *(Vec3*)this; }
     const Vec3& GetNormal() const { return *(const Vec3*)this; }
 

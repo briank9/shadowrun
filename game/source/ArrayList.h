@@ -38,6 +38,15 @@ public:
         if (capacity > m_entries.GetSize())
             m_entries.ResizeByReference(m_minCapacity, numToKeep);
     }
+    // The same without the steps in between. cl then copies the entries in another order (Adept::ViewVolume).
+    __forceinline void SetCountDirectly(int count)
+    {
+        if (count > m_minCapacity)
+            m_minCapacity = count;
+        if (count > m_entries.m_size)
+            m_entries.Resize(m_minCapacity, m_count);
+        m_count = count;
+    }
     // Room for this number of entries, not more. Those behind it are lost.
     __forceinline void SetCapacity(int capacity)
     {

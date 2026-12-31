@@ -233,6 +233,7 @@ private:
     friend class sr::srLightManager;
     friend struct sr::LightRecord;
     friend class LightShaftElement;
+    friend class Snapshot;
 
     Kind                  m_kind;                                      // +0x150
     Box                   m_reach;                                     // +0x154  the part of the world that the light reaches

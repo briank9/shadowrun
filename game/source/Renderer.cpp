@@ -277,5 +277,6 @@ void SubEffect::RegisterClass()
 // INLINE: 006da220 ??0?$list@PAVSubEffect@PixelStorm@@V?$EffectAllocator@PAVSubEffect@PixelStorm@@@@@std@@QAE@XZ
 // INLINE: 006da240 ??1?$list@PAVSubEffect@PixelStorm@@V?$EffectAllocator@PAVSubEffect@PixelStorm@@@@@std@@QAE@XZ
 // INLINE: 006da260 ?_Insert@?$list@PAVSubEffect@PixelStorm@@V?$EffectAllocator@PAVSubEffect@PixelStorm@@@@@std@@QAEXV?$_Iterator@$0A@@12@ABQAVSubEffect@PixelStorm@@@Z
+// INLINE: 006da2a0 ?_Insert_n@?$list@PAVSubEffect@PixelStorm@@V?$EffectAllocator@PAVSubEffect@PixelStorm@@@@@std@@IAEXV?$_Iterator@$0A@@12@IABQAVSubEffect@PixelStorm@@@Z
 // INLINE: 006da540 ?push_back@?$list@PAVSubEffect@PixelStorm@@V?$EffectAllocator@PAVSubEffect@PixelStorm@@@@@std@@QAEXABQAVSubEffect@PixelStorm@@@Z
 // INLINE: 006da9e0 ??0SubEffect@PixelStorm@@QAE@PAVClassData@@@Z

@@ -19,10 +19,13 @@ public:
     virtual ~ProjectionComponent() {}
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);   // 0x006c38b0, not in ProjectionComponent.cpp yet
+    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);
     virtual bool Update(int unknown);
 
     static NodeClassData* s_class;                                     // 0x01942110
+
+private:
+    void DrawOwnParticles(Elemental::DrawCommand* command, Renderer* renderer, float* values, const Vec3& eye, const Vec3& up, char*& place);
 };
 
 // Particles that are lights.
@@ -58,7 +61,7 @@ public:
     virtual ~ShapeComponent() {}
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);   // 0x006c4220, not in ShapeComponent.cpp yet
+    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);
     virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);
 
     static NodeClassData* s_class;                                     // 0x01942118
@@ -97,9 +100,8 @@ public:
     virtual ~TubeComponent() {}
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    // Neither is in TubeComponent.cpp yet.
-    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);   // 0x006c6840
-    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);   // 0x006c6b60
+    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);
+    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);   // 0x006c6b60, not in TubeComponent.cpp yet
 
     static NodeClassData* s_class;                                     // 0x01942120
 };

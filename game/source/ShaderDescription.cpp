@@ -7,9 +7,10 @@
 #include "GameAssert.h"
 #include "SharedString.h"
 
+extern int g_numRenderTargets;                                         // 0x01101274  as a target: none
+
 namespace Elemental
 {
-extern int g_mainTarget;                                               // 0x01101274
 // Leaves the number alone when there is no such picture.
 bool FindTargetNumber(const SharedWString& name, int* number);         // 0x0071c360
 
@@ -116,7 +117,7 @@ void ShaderDescription::Technique::AddPass(DirectX::Effect* effect, void* place)
         pass->m_name = FromUtf8(name);
     }
     pass->m_name.ToLower();
-    pass->m_target = g_mainTarget;
+    pass->m_target = g_numRenderTargets;
     FindTargetNumber(pass->m_name, &pass->m_target);
     pass->m_drawsWholePicture = false;
     ReadPassNote(effect, pass->m_place, "useScreenQuad", &pass->m_drawsWholePicture);

@@ -59,7 +59,7 @@ public:
     // INLINE: 0062deb0 ?SetUserData@hkShape@@QAEXPAX@Z
     void SetUserData(void* data) { m_userData = data; }
 
-private:
+protected:
     enum { kMemoryClass = 0x25 };
 
     void*    m_userData;                                               // +0x08

@@ -46,7 +46,7 @@ public:
     }
     void SetTeam(const TeamId& team) { m_team = team; }
     // The joint or marker where the effect is.
-    void SetPart(const Node* part) { m_joint = part; }
+    void SetPart(const Node* part) { m_marker = part; }
     void SetUnknownE8(float value)
     {
         m_unknownE5 = true;

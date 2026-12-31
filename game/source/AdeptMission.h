@@ -57,7 +57,7 @@ public:
 protected:
     ObjectHandle<Cinema>                               m_mainCinema;        // +0x0c
     ObjectList<Cinema>                                 m_runningCinemas;    // +0x10
-    std::vector<ResourceId, HeapAllocator<ResourceId> > m_cinemaFiles;      // +0x20
+    std::vector<ResourceId> m_cinemaFiles;      // +0x20
     ObjectList<Cinema>                                 m_cinemas;           // +0x30  all that are loaded
     Array<ObjectHandle<DropZone> >                     m_dropZones;         // +0x40
     Array<ResourceId>                                  m_unknown48;         // +0x48

@@ -17,17 +17,17 @@ class Event;
 class OrderFormEffect : public Adept::OrderFormWithPlacement
 {
 public:
-    OrderFormEffect();                                                 // 0x006a8f70, not in a file yet
+    OrderFormEffect();                                                 // 0x006a8f70
     // Without a place (0) the effect stands at the origin. The receipt can be 0, too.
     OrderFormEffect(const ResourceId& effect, const MaterialId& material, HandlePool pool, IO::Stream* stream, const Matrix4x3* place,
                     Adept::OrderReceipt* receipt, void* context, Callback callback);   // 0x006a91a0
     virtual bool IsObsolete();                                         // 0x006a90f0
-    // The object that the effect follows, the one that caused it, and the joint or the element that it is attached to, each with the
-    // object that the part belongs to. All of them can be 0. The place is relative to the part. The names are guesses.
-    virtual void SetAttachments(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element, Node* elementOwner,
+    // The object that the effect follows, the one that caused it, and the marker or the joint that it is attached to. An effect with an
+    // end between two parts has a second one of them. All of them can be 0. The place is relative to the part.
+    virtual void SetAttachments(Node* cell, Node* object, Node* maker, Node* marker, Node* joint, Node* secondMarker, Node* secondJoint,
                                 bool isAttached, const Matrix4x3* offset);   // 0x006a9100
-    virtual void SetAttachmentsWith(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element,
-                                    Node* elementOwner, Node* unknown, bool isAttached, const Matrix4x3* offset);   // 0x006aac90
+    virtual void SetAttachmentsWith(Node* cell, Node* object, Node* maker, Node* marker, Node* joint, Node* secondMarker,
+                                    Node* secondJoint, Node* unknown, bool isAttached, const Matrix4x3* offset);   // 0x006aac90
     virtual void SetObject(Node* object, Node* maker, bool isAttached, const Matrix4x3* offset);   // 0x006aac30
     virtual void SetDirection(const Vec3& direction);                  // 0x006a4d80
     virtual void SetUnknown9C(const Vec3& value);                      // 0x006a4db0
@@ -39,13 +39,15 @@ public:
     bool IsSeenInside() const { return m_isSeenInside; }
 
 protected:
+    friend bool CreateEffect(Adept::OrderForm* order, Node* object, void* context);
+
     ObjectHandle<Node> m_cell;                                         // +0x60
     ObjectHandle<Node> m_object;                                       // +0x64
     ObjectHandle<Node> m_maker;                                        // +0x68
-    ObjectHandle<Node> m_joint;                                        // +0x6c
-    ObjectHandle<Node> m_element;                                      // +0x70
-    ObjectHandle<Node> m_jointOwner;                                   // +0x74
-    ObjectHandle<Node> m_elementOwner;                                 // +0x78
+    ObjectHandle<Node> m_marker;                                       // +0x6c
+    ObjectHandle<Node> m_secondMarker;                                 // +0x70
+    ObjectHandle<Node> m_joint;                                        // +0x74
+    ObjectHandle<Node> m_secondJoint;                                  // +0x78
     ObjectHandle<Node> m_unknown7C;                                    // +0x7c
     bool               m_isSeenOutside;                                // +0x80  these three are set by ChooseViews
     bool               m_isSeenInside;                                 // +0x81

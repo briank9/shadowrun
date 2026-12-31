@@ -41,6 +41,9 @@ public:
     virtual bool Vf20();                                               // 0x006b8c60
     virtual bool IsLooping();                                      // 0x006b8c70
 
+    const Elemental::Bounds& GetEffectBounds() const { return m_effectBounds; }
+    __forceinline Layer* GetLayer() const { return m_layer.Get(); }
+
     static NodeClassData* s_class;                                     // 0x01941a70
 
 protected:

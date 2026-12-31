@@ -130,18 +130,18 @@ bool srAggregateShape::ChooseParts(srSector* sector, Elemental::Snapshot* snapsh
     return isAnyVisible;
 }
 
-// A volume without planes lets nothing through.
+// A volume without a sector lets nothing through.
 static inline int SeesBall(const Adept::ViewVolumePair* volumes, const Vec4& ball, const Vec4& tolerance)
 {
-    if (!volumes || volumes->m_first->m_numPlanes && volumes->m_first->TestBall(ball, tolerance)
-        || volumes->m_second->m_numPlanes && volumes->m_second->TestBall(ball, tolerance))
+    if (!volumes || volumes->m_first->m_sector && volumes->m_first->TestBall(ball, tolerance)
+        || volumes->m_second->m_sector && volumes->m_second->TestBall(ball, tolerance))
         return 1;
     return 0;
 }
 static inline int SeesBox(const Adept::ViewVolumePair* volumes, const Elemental::Bounds& bounds, const Vec4& tolerance)
 {
-    if (!volumes || volumes->m_first->m_numPlanes && volumes->m_first->TestBox(bounds, tolerance)
-        || volumes->m_second->m_numPlanes && volumes->m_second->TestBox(bounds, tolerance))
+    if (!volumes || volumes->m_first->m_sector && volumes->m_first->TestBox(bounds, tolerance)
+        || volumes->m_second->m_sector && volumes->m_second->TestBox(bounds, tolerance))
         return 1;
     return 0;
 }

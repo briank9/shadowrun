@@ -1,11 +1,11 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HighCapacityEmitterRibbonBone.cpp - the name is ours, the exe does not give the original one away.
 // A ribbon between two joints of a character. The functions are at 0x006e07f0-0x006e1acf in the exe.
-// Not here: the empty 0x006e0810, 0x006e0f20 StartParticle and the small functions that it uses, 0x006e0840-0x006e08d0, 0x006e0a10 and
-// 0x006e0cc0.
+// Not here: the empty 0x006e0810 and small functions of handles and lists, 0x006e0840-0x006e08d0 and 0x006e0a10.
 #include "HighCapacityShapes.h"
 #include "ErrorList.h"
 #include "HighCapacityMath.h"
+#include "SrObject.h"
 #include "Stream.h"
 
 namespace PixelStorm
@@ -70,9 +70,107 @@ void HighCapacityEmitterRibbonBone::Save(IO::Stream* stream, ErrorList* errors)
     }
 }
 
+// The place of a joint, with the two copy functions that the exe calls.
+struct JointPlace : Matrix4x3
+{
+    void CopyFrom(const Matrix4x3& place);                             // 0x004ceb80
+    void CopyFromAgain(const Matrix4x3& place);                       // 0x00402910
+    __forceinline void Turn(Vec3* out, const Vec3& v) const
+    {
+        out->x = x.x * v.x + y.x * v.y + z.x * v.z;
+        out->y = y.y * v.y + x.y * v.x + z.y * v.z;
+        out->z = y.z * v.y + x.z * v.x + z.z * v.z;
+    }
+};
+
+float RandomEffectFloatByCall();                                       // 0x006b3bb0
+static __forceinline float GetRandom(float low, const float& high) { return (high - low) * RandomEffectFloatByCall() + low; }
+static __forceinline EffectJoint MakeHandle(Adept::JointElement* joint)
+{
+    EffectJoint handle;
+    handle.Assign(joint);
+    return handle;
+}
+
+// Starts a ribbon at the first joint. The particle behind it stands for the other end, at the second joint.
+// FUNCTION: 006e0f20 ?StartParticle@HighCapacityEmitterRibbonBone@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@UEffectObject@2@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
+void HighCapacityEmitterRibbonBone::StartParticle(const Matrix4x3*, float time, const HighCapacityRenderer* renderer,
+        HighCapacityParticle* particle, HighCapacityParticleState* state, EffectObject object, NodeReference<HighCapacityComponent> component)
+{
+    Vec3 turned;
+    sr::Object* mover = (sr::Object*)object.LookUp();
+    if (!mover)
+        return;
+    HighCapacityComponent* owner = component.Get();
+    if (!owner)
+        return;
+    if (!owner->m_firstJoints.GetCount())
+    {
+        Adept::JointElement* first = (Adept::JointElement*)mover->FindJoint(m_firstJoints[0]);
+        Adept::JointElement* second = (Adept::JointElement*)mover->FindJoint(m_secondJoints[0]);
+        if (first && second)
+        {
+            owner->m_firstJoints.Add(MakeHandle(first));
+            owner->m_secondJoints.Add(MakeHandle(second));
+        }
+    }
+    if (!owner->m_firstJoints.GetCount())
+        return;
+    Adept::JointElement* first = owner->m_firstJoints[0].Get();
+    Adept::JointElement* second = owner->m_secondJoints[0].Get();
+    if (!first || !second)
+        return;
+    JointPlace place;
+    place.CopyFrom(*first->GetPlacement());
+    place.Turn(&turned, Vec3(0.0f, 0.0f, 0.0f));
+    if (renderer->m_isLocal)
+    {
+        Matrix4x3 moverPlace = mover->GetTransform();
+        particle->m_position = GetLocalPoint(moverPlace, Sum(place.position, turned));
+    }
+    else
+    {
+        particle->m_position.x = place.position.x + turned.x;
+        particle->m_position.y = place.position.y + turned.y;
+        particle->m_position.z = place.position.z + turned.z;
+    }
+    particle->m_startTime = time;
+    particle->m_color = 0;
+    float lifetime = GetRandom(renderer->m_lifetime.low, renderer->m_lifetime.high);
+    state->m_inverseLifetime = 1.0f / lifetime;
+    particle->m_lifetime = lifetime;
+    float size = GetRandom(renderer->m_startSize.low, renderer->m_startSize.high);
+    particle->m_startSize = size;
+    float endSize = GetRandom(renderer->m_endSize.low, renderer->m_endSize.high);
+    particle->m_velocity.x = 0.0f;
+    particle->m_velocity.y = 0.0f;
+    particle->m_velocity.z = 0.0f;
+    particle->m_sizeChange = endSize - size;
+    HighCapacityParticle* end = particle + 1;
+    *end = *particle;
+    end->m_startSize = -1.0f;
+    place.CopyFromAgain(*second->GetPlacement());
+    place.Turn(&turned, Vec3(0.0f, 0.0f, 0.0f));
+    if (renderer->m_isLocal)
+    {
+        Matrix4x3 moverPlace = mover->GetTransform();
+        end->m_position = GetLocalPoint(moverPlace, Sum(place.position, turned));
+    }
+    else
+    {
+        end->m_position.x = place.position.x + turned.x;
+        end->m_position.y = place.position.y + turned.y;
+        end->m_position.z = place.position.z + turned.z;
+    }
+}
+
 // FUNCTION: 006e19d0 ?RegisterClass@HighCapacityEmitterRibbonBone@PixelStorm@@SAXXZ
 void HighCapacityEmitterRibbonBone::RegisterClass()
 {
     s_class = new NodeClassData(L"PixelStorm::HighCapacityEmitterRibbonBone", HighCapacityEmitter::s_class, kClassGroupPixelStorm, 174, 0, s_versions, Create);
 }
 }
+
+// Lists that the exe has a copy of.
+// INSTANTIATE: template class ArrayList<PixelStorm::EffectJoint>;
+// INLINE: 006e0cc0 ?Add@?$ArrayList@UEffectJoint@PixelStorm@@@@QAEHABUEffectJoint@PixelStorm@@@Z

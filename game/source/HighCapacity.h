@@ -13,6 +13,8 @@
 #include "ObjectHandle.h"
 #include <list>
 
+namespace Adept { class JointElement; }
+
 namespace PixelStorm
 {
 class HighCapacityEmitter;
@@ -97,6 +99,20 @@ struct EffectObject : ObjectHandle<Adept::Entity>
     EffectObject(const EffectObject& other) : ObjectHandle<Adept::Entity>(other) {}
 };
 
+// A joint of the object. Not an ObjectHandle: the lists of the exe need the written-out copy.
+struct EffectJoint : ObjectHandleBase
+{
+    // INLINE: 006a5020 ??0EffectJoint@PixelStorm@@QAE@XZ
+    EffectJoint() throw() { m_value = 0; }
+    EffectJoint& Assign(const Adept::JointElement* joint);             // 0x006a5030
+    Adept::JointElement* Get() const;                                  // 0x006a5050
+    EffectJoint& operator=(const EffectJoint& other)
+    {
+        m_value = other.m_value;
+        return *this;
+    }
+};
+
 // Holds the particles of one HighCapacityRenderer and lets its emitter make new ones. ParticleStore draws them.
 class HighCapacityComponent : public BakedComponent
 {
@@ -157,11 +173,11 @@ private:
     ObjectHandleBase           m_object;                               // +0x28c  the Adept::Entity that the effect belongs to
 
 public:
-    // For HighCapacityEmitterPointList. The names are guesses.
-    ArrayList<ObjectHandle<Adept::Entity> > m_pointObjects;            // +0x290
-    ArrayList<int>             m_pointNumbers;                         // +0x2a0
-    ArrayList<float>           m_pointValues;                          // +0x2b0
-    int                        m_lastPoint;                            // +0x2c0
+    // The bones, for HighCapacityEmitterBone and HighCapacityEmitterRibbonBone, which look them up only once.
+    ArrayList<EffectJoint>     m_firstJoints;                          // +0x290
+    ArrayList<EffectJoint>     m_secondJoints;                         // +0x2a0
+    ArrayList<float>           m_boneLengths;                          // +0x2b0
+    int                        m_lastPoint;                            // +0x2c0  for HighCapacityEmitterPointList
 };
 
 // One byte for each part.

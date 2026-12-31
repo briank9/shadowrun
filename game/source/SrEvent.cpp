@@ -8,6 +8,7 @@
 // calls or whose types are not known (0x007fa060-0x007fa0e0, 0x007f9ff0, 0x007fad40, 0x007fad50, 0x007fadc0, 0x007fadd0,
 // 0x007fae40, 0x007fae60, 0x007faed0, 0x007faef0, 0x007faf00, 0x007fc9e0, 0x007fd0c0).
 #include "SrEvent.h"
+#include "EffectElement.h"
 #include "AdeptEntityManager.h"
 #include "AdeptEventSite.h"
 #include "CameraPath.h"
@@ -102,8 +103,8 @@ void srEvent::SetUpViews(PixelStorm::OrderFormEffect* order)
     LoadElement(m_elementId);
     if (order->IsSeenInside())
         LoadSecondElement(m_secondElementId);
-    PixelStorm::EventElement* element = GetEventElement();
-    PixelStorm::EventElement* second = GetSecondElement();
+    PixelStorm::EffectElement* element = GetEffectElement();
+    PixelStorm::EffectElement* second = GetSecondElement();
     if (element)
     {
         if (order->IsSeenOutside())
@@ -261,7 +262,7 @@ bool CreateSrEvent(OrderFormsrEvent* order, srEvent* effect, void* context)
             effect->UpdatePlace();
         }
         else
-            part = order->m_joint.Get();
+            part = order->m_marker.Get();
         if (part && part->IsA(Adept::EventSite::s_class))
         {
             Adept::EventSite* site = (Adept::EventSite*)part;

@@ -53,6 +53,27 @@ public:
         return *this;
     }
 
+    // The same with a function of its own for letting go of the old text (EffectIncludeManager::Open).
+    void Release()
+    {
+        if (m_text && InterlockedDecrement(GetCounter()) == 0)
+        {
+            long* counter = GetCounter();
+            Mem_FreeOrRelease(counter, g_gameHeap);
+        }
+    }
+    SharedString& Assign(const SharedString& other)
+    {
+        Release();
+        m_text = other.m_text;
+        if (m_text)
+        {
+            long* counter = GetCounter();
+            InterlockedIncrement(counter);
+        }
+        return *this;
+    }
+
     // Before a change: a text of its own when others share it.
     void MakeOwn()
     {

@@ -17,17 +17,25 @@ struct hkRootCdBodyPair
 class hkCdBodyPairCollector
 {
 public:
+    hkCdBodyPairCollector() {}
     virtual ~hkCdBodyPairCollector() {}
     virtual void AddCdBodyPair() = 0;                                  // the arguments are not filled in
 
-private:
+protected:
     hkBool m_earlyOut;                                                 // +0x04
 };
 
 class hkAllCdBodyPairCollector : public hkCdBodyPairCollector
 {
 public:
+    hkAllCdBodyPairCollector() { Reset(); }
+    virtual ~hkAllCdBodyPairCollector();                               // 0x00506440
     virtual void AddCdBodyPair();
+    void Reset()
+    {
+        m_hits.Clear();
+        m_earlyOut = false;
+    }
     const hkArray<hkRootCdBodyPair>& GetHits() const { return m_hits; }
 
 private:

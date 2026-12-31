@@ -21,6 +21,7 @@
 // INLINE: 0055e530 ??$WriteArray@H@IO@@YAPAVStream@0@PAV10@ABV?$Array@H@@@Z
 // INLINE: 0055e940 ?_Lbound@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMode@Elemental@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMode@Elemental@@@@@std@@@@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$ObjectHandle@VMode@Elemental@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMode@Elemental@@@@@std@@@@$0A@@std@@@2@ABH@Z
 // INLINE: 0055ea60 ?Resize@?$Array@V?$NodeReference@VBaseTexture@Elemental@@@@@@QAEXH@Z
+// INLINE: 0055ea00 ??_EShaderTexture@Elemental@@QAEPAXI@Z
 // INLINE: 0055f1c0 ??1?$Array@UShaderTexture@Elemental@@@@QAE@XZ
 // INLINE: 0055f350 ?find@?$_Tree@V?$_Tmap_traits@HV?$ObjectHandle@VMode@Elemental@@@@U?$less@H@std@@V?$HeapAllocator@U?$pair@$$CBHV?$ObjectHandle@VMode@Elemental@@@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z
 // INSTANTIATE: template void Array<Elemental::ShaderTexture>::Resize(int);

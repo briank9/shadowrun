@@ -43,7 +43,7 @@ public:
     virtual Cell* FindCell(Elemental::Element* element, int unknown);
     virtual Cell* FindCellAt(const Vec3& place);                       // 0x004cf4c0  the name is ours
     // Both answer whether something there may be seen from here.
-    virtual bool CanSeeElement(Elemental::Element* element);           // 0x004cf0b0  true
+    virtual bool CanSeeEntity(Entity* entity);                         // 0x004cf0b0  true
     virtual bool CanSeePlace(const Vec3& place);                       // 0x004cf0c0  true
     virtual void AddEntity(Entity* entity);                            // 0x004f7580
 

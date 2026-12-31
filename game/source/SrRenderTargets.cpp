@@ -211,7 +211,7 @@ static __forceinline void SetClearing(Elemental::RenderTarget& target, bool colo
     target.m_clearsColor = color;
     target.m_clearsDepth = depth;
     target.m_clearsStencil = stencil;
-    ::Color& place = target.m_clearColor;
+    ::Color& place = (::Color&)target.m_clearColor;
     place.x = value.x;
     place.y = value.y;
     place.z = value.z;
@@ -222,7 +222,7 @@ static __forceinline void SetClearing(Elemental::RenderTarget& target, bool colo
 static __forceinline void SetClearingAtOnce(Elemental::RenderTarget& target, bool color, bool depth, bool stencil, const Vec4& value)
 {
     target.m_clearsColor = color;
-    ::Color& place = target.m_clearColor;
+    ::Color& place = (::Color&)target.m_clearColor;
     place.x = value.x;
     place.y = value.y;
     place.z = value.z;
@@ -391,7 +391,7 @@ void srRenderTargetManager::CreateTargets(bool changesScreen, int width, int hei
     bool hasGoodShaders = DirectX::g_rasterizer->SupportsVersion("ps_2_b") || DirectX::g_rasterizer->SupportsVersion("ps_3_0");
     if ((!Elemental::GetConfig() || Elemental::GetConfig()->m_pixelShaderVersion > 1) && hasGoodShaders)
     {
-        Elemental::RenderTarget* targets = m_targets;
+        Elemental::RenderTarget* targets = m_targets.GetData();
         targets[kNormals].m_scale = 1;
         Elemental::BaseTexture* texture = CreateColorTexture(width, viewHeight, smoothNormal, 0);
         targets[kNormals].SetTexture(texture);

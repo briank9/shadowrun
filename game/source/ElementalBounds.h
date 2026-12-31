@@ -27,10 +27,19 @@ namespace Elemental
 struct Bounds
 {
     Bounds() {}
+    Bounds(const Vec4& ball, const Quaternion& rotation, const Vec3& halfSize)
+    {
+        m_ball = ball;
+        m_rotation = rotation;
+        m_halfSize = halfSize;
+    }
     // The turned box of a place. The ball goes around it.
     Bounds(const Matrix4x3& place, const Vec3& halfSize);              // 0x00548950
 
     Bounds Get() const { return *this; }                               // 0x0079fe60
+    Bounds& Assign(const Bounds& other);                               // 0x005f4bd0  where the exe calls it
+    // The smallest one around both.
+    void SetUnion(const Bounds& a, const Bounds& b);                   // 0x006ac4f0
 
     Vec4       m_ball;                                                 // +0x00  the middle and the radius
     Quaternion m_rotation;                                             // +0x10

@@ -3,23 +3,22 @@
 // Cameras. The functions are at 0x0053d010-0x00542fcf in the exe. Not here:
 //   0x00540ac0, 0x00542480  UpdatePlaces and CopyToSnapshot: the operands of the matrix products are still in another order
 //   0x0053e3a0  sets a projection without perspective: matches only with a test that writes no code
-//   0x0053f4b0, 0x00541320  the outlines of a ball and a cylinder on the screen: not converted yet
-//   0x0053d610-0x0053dcff  functions for matrices, which belong to a header
+//   0x0053f4b0  the box around a ball on the screen: the same with the operands of the matrix products
+// 0x0053d610-0x0053d89f are in ElementalProjection.h, the other small functions for matrices in ElementalCameraMath.h.
 // CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 #include <math.h>
 #include "ElementalCamera.h"
 #include "ElementalCameraMath.h"
+#include "ElementalProjection.h"
 #include "Clock.h"
 #include "DirectXBuffers.h"
+#include "Upwards.h"
 
 extern "C"
 {
-Matrix4x4* __stdcall D3DXMatrixPerspectiveLH(Matrix4x4* out, float width, float height, float nearDistance, float farDistance);   // 0x00a3c018
 Matrix4x4* __stdcall D3DXMatrixPerspectiveOffCenterLH(Matrix4x4* out, float left, float right, float bottom, float top, float nearDistance,
                                                       float farDistance);   // 0x00a3c01e
 }
-
-extern const float g_smallestAngle;                                    // 0x00f1e408  0.0001
 
 namespace Elemental
 {
@@ -347,6 +346,38 @@ int Camera::ProjectPointAsBox(const Vec3& point, Vec3& low, Vec3& high) const
     return 0;
 }
 
+// The same for an upright cylinder, by eight points on its rims.
+// FUNCTION: 00541320 ?ProjectCylinder@Camera@Elemental@@QBEHABUVec3@@MMAAU3@1@Z
+int Camera::ProjectCylinder(const Vec3& middle, float halfHeight, float radius, Vec3& low, Vec3& high) const
+{
+    Vec3 way(middle.x - m_worldPlace[3][0], 0.0f, middle.z - m_worldPlace[3][2]);
+    Vec3 forward = way / way.Length();
+    Vec3 side;
+    side.SetCross(forward, Upwards());
+    forward *= radius;
+    side *= radius;
+    Vec3 up = Upwards() * halfHeight;
+    Vec3 points[8] =
+    {
+        Sum(Sum(middle, forward), up), Sum(GetDifference(middle, forward), up),
+        Sum(Sum(middle, side), up), Sum(GetDifference(middle, side), up),
+        GetDifference(Sum(middle, forward), up), GetDifference(GetDifference(middle, forward), up),
+        GetDifference(Sum(middle, side), up), GetDifference(GetDifference(middle, side), up)
+    };
+    MakeEmpty(low, high);
+    int count = 0;
+    for (int i = 0; i < 8; ++i)
+    {
+        Vec3 screen;
+        if (ProjectPoint(points[i], screen))
+        {
+            AddPoint(screen, low, high);
+            ++count;
+        }
+    }
+    return count;
+}
+
 // Creates a camera: starts from the group base, registers its view data with the renderer, and sets up an array of six 4-float vectors
 // and an array of one 96-byte element.
 // FUNCTION: 00541e10 ??0Camera@Elemental@@QAE@PAVClassData@@@Z
@@ -394,3 +425,11 @@ void Camera::ClearDrawnObjects()
 void* Camera::Create(HandlePool pool) { return new (pool) Camera(s_class); }
 
 }
+
+// Copies of inline functions that stand among these in the exe.
+// INLINE: 0053d0b0 _asinf
+// INLINE: 0053d0d0 _sqrtf
+// INLINE: 0053d4c0 _tanf
+// INLINE: 0053d4e0 ?asin@@YAMM@Z
+// INLINE: 0053d5d0 ?GetDrawnObjects@Camera@Elemental@@QBEABV?$ArrayList@V?$ObjectHandle@VChild@Elemental@@@@@@XZ
+// INLINE: 0053d9e0 ??A?$ArrayList@V?$ObjectHandle@VChild@Elemental@@@@@@QAEAAV?$ObjectHandle@VChild@Elemental@@@@H@Z

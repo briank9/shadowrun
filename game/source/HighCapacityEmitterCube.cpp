@@ -1,7 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HighCapacityEmitterCube.cpp - the name is ours, the exe does not give the original one away.
 // Very many particles that start in a box. The functions are at 0x006e5350-0x006e5eef in the exe.
-// Not here: the empty 0x006e5370, and 0x006e5730 StartParticle, which does not match yet.
+// Not here: the empty 0x006e5370.
 #include "HighCapacityShapes.h"
 #include "EffectRandom.h"
 #include "ErrorList.h"
@@ -85,6 +85,60 @@ void HighCapacityEmitterCube::Save(IO::Stream* stream, ErrorList* errors)
             ->WriteBytes(&m_speedY.low, 4)->WriteBytes(&m_speedY.high, 4)
             ->WriteBytes(&m_speedZ.low, 4)->WriteBytes(&m_speedZ.high, 4);
     }
+}
+
+// A structure of its own: with a plain Vec3 the exe would have another place for it.
+struct Motion
+{
+    Vec3 velocity;
+};
+
+static inline Vec3 TurnedCopy(const Vec3& v, const Matrix4x3& place)
+{
+    Vec3 out;
+    TurnVector(out, v, place);
+    return out;
+}
+
+// Starts the particle at a random place in the box, with a random speed for each axis.
+// FUNCTION: 006e5730 ?StartParticle@HighCapacityEmitterCube@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@UEffectObject@2@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
+void HighCapacityEmitterCube::StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer,
+                                            HighCapacityParticle* particle, HighCapacityParticleState* state,
+                                            EffectObject object, NodeReference<HighCapacityComponent> component)
+{
+    Vec3 start;
+    start.x = (RandomEffectFloat() - 0.5f) * m_size.x + m_middle.x;
+    start.y = (RandomEffectFloat() - 0.5f) * m_size.y + m_middle.y;
+    start.z = (RandomEffectFloat() - 0.5f) * m_size.z + m_middle.z;
+    Vec3 speed;
+    speed.x = m_speedX.GetRandom();
+    speed.y = m_speedY.GetRandom();
+    speed.z = m_speedZ.GetRandom();
+    StartLife(particle, state, renderer, time);
+    if (renderer->m_isLocal)
+        particle->m_position = start;
+    else
+    {
+        const Vec3& turned = TurnedCopy(start, *place);
+        particle->m_position.x = place->position.x + turned.x;
+        particle->m_position.y = place->position.y + turned.y;
+        particle->m_position.z = place->position.z + turned.z;
+    }
+    Motion moved;
+    TurnVector(moved.velocity, speed, *place);
+    Adept::Entity* mover = object.LookUp();
+    if (mover && !renderer->m_isLocal)
+    {
+        EffectVelocity inherited = (const EffectVelocity&)mover->GetVelocity();
+        float factor = renderer->m_inheritedSpeed;
+        inherited.x *= factor;
+        inherited.y *= factor;
+        inherited.z *= factor;
+        moved.velocity.x += inherited.x;
+        moved.velocity.y += inherited.y;
+        moved.velocity.z += inherited.z;
+    }
+    particle->m_velocity = moved.velocity;
 }
 
 // FUNCTION: 006e5df0 ?RegisterClass@HighCapacityEmitterCube@PixelStorm@@SAXXZ

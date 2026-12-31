@@ -1,7 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // ElementalIndexedPrimitive.cpp - the name is ours, the exe does not give the original one away.
-// Shapes made of triangles. The functions are at 0x00576220-0x005777f3 in the exe. Not here:
-//   0x00576710  the constructor: two stores are still in another order
+// Shapes made of triangles. The functions are at 0x00576220-0x005777f3 in the exe.
 #include "ElementalIndexedPrimitive.h"
 #include "ArrayList.h"
 #include "DirectXBuffers.h"
@@ -115,6 +114,15 @@ int IndexedPrimitive::GetMemory(int* numVertices, int* numIndices)
     if (numIndices)
         *numIndices += m_numIndicesInBuffer;
     return vertexMemory + indexMemory;
+}
+
+// FUNCTION: 00576710 ??0IndexedPrimitive@Elemental@@QAE@PAVClassData@@@Z
+IndexedPrimitive::IndexedPrimitive(ClassData* classData) : Primitive(classData)
+{
+    m_indexBuffer = 0;
+    m_vertexFile = g_noResource;
+    m_numVertices = 0;
+    m_numIndicesInBuffer = 0;
 }
 
 // Saves a shape made of corner points and a list of triangles, with the numbers of its bones and blend shapes.

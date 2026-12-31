@@ -168,7 +168,8 @@ public:
     {
         return 0;
     }
-    virtual void Vf5C(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6); // 0x00535720
+    // Clears only these parts, in versions that can do it.
+    virtual void ClearParts(int unknown, int numParts, const Rect* parts, const ::Color* color, float depth, int stencil); // 0x00535720
     virtual void Vf5D(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6, int unknown7); // 0x00535730
     virtual bool CanDrawInto(int format);                              // 0x00535580
     virtual bool SupportsTexture(int format);                          // 0x00535600

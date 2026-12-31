@@ -213,7 +213,7 @@ public:
     virtual void InitParticle(float* values, Component* component, float* own, const ComponentStep* step);
     virtual void UpdateParticle(const float* values, Component* component, Particle* particle, int unknown, const Matrix4x3* place, int unknown2);
     virtual void DrawShape(Elemental::Snapshot* snapshot, Component* component, const float* values, Particle* particle,
-                           Elemental::ParameterScope* scope, const Matrix4x3* place);   // 0x006c9cc0, not in ShapeRenderer.cpp yet
+                           Elemental::ParameterScope* scope, const Matrix4x3* place);
     virtual void Vf15(int, int, int, int, int);
     // Turns the shape first as the physics or the settings say.
     virtual void DrawTurnedShape(Elemental::Snapshot* snapshot, Component* component, const float* values, const Vec3& eye, const Vec3& up,

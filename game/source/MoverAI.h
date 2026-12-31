@@ -19,6 +19,15 @@ namespace gaia
 struct SoundData
 {
     SoundData();
+    // INLINE: 006a54c0 ??0SoundData@gaia@@QAE@HABUVec3@@UTeamId@@HM@Z
+    SoundData(int loudness, const Vec3& place, TeamId team, int level, float radius) : m_team(0xff)
+    {
+        m_loudness = loudness;
+        (Vec3&)m_place = place;
+        m_team = team;
+        m_level = level;
+        m_radius = radius;
+    }
     // INLINE: 005bf9b0 ??4SoundData@gaia@@QAEAAU01@ABU01@@Z
     SoundData& operator=(const SoundData& other)
     {

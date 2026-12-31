@@ -158,8 +158,8 @@ HighCapacityComponent::HighCapacityComponent(ClassData* classData) : BakedCompon
 HighCapacityComponent::~HighCapacityComponent()
 {
     g_particleStore->Remove(this);
-    m_pointObjects.SetCountByReference(0);
-    m_pointValues.SetCount(0);
+    m_firstJoints.SetCountByReference(0);
+    m_boneLengths.SetCount(0);
     m_object = 0;
 }
 
@@ -389,10 +389,10 @@ bool HighCapacityComponent::Update(int unknown)
 }
 // INLINE: 006b4010 ?Get@?$NodeReference@VHighCapacityEmitter@PixelStorm@@@@QBEPAVHighCapacityEmitter@PixelStorm@@XZ
 // INLINE: 006b40e0 ?Resize@?$Array@M@@QAEXHH@Z
-// INLINE: 006b4190 ??1?$ArrayList@V?$ObjectHandle@VEntity@Adept@@@@@@QAE@XZ
-// INLINE: 006b41b0 ??1?$ArrayList@H@@QAE@XZ
+// INLINE: 006b4190 ??1?$ArrayList@UEffectJoint@PixelStorm@@@@QAE@XZ
+// INLINE: 006b41b0 ??1?$ArrayList@M@@QAE@XZ
 // INLINE: 006b5260 ?SetCount@?$ArrayList@M@@QAEXH@Z
-// INLINE: 006b5330 ?ResizeByReference@?$Array@V?$ObjectHandle@VEntity@Adept@@@@@@QAEXHH@Z
-// INLINE: 006b53e0 ??0?$ArrayList@V?$ObjectHandle@VEntity@Adept@@@@@@QAE@XZ
-// INLINE: 006b53f0 ?SetCountByReference@?$ArrayList@V?$ObjectHandle@VEntity@Adept@@@@@@QAEXH@Z
-// INLINE: 006b54d0 ??0?$ArrayList@H@@QAE@XZ
+// INLINE: 006b5330 ?ResizeByReference@?$Array@UEffectJoint@PixelStorm@@@@QAEXHH@Z
+// INLINE: 006b53e0 ??0?$ArrayList@UEffectJoint@PixelStorm@@@@QAE@XZ
+// INLINE: 006b53f0 ?SetCountByReference@?$ArrayList@UEffectJoint@PixelStorm@@@@QAEXH@Z
+// INLINE: 006b54d0 ??0?$ArrayList@M@@QAE@XZ

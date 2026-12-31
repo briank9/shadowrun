@@ -62,7 +62,6 @@ struct DirectionFrame : Matrix4x3
     }
     void TurnAxis(const Vec3& direction, int main, int second, int third);
     // Axis "main" gets the direction, "second" comes as near to "up" as possible, the third one is at right angles to both.
-    // Left out (0x006c9290): it only matches with a second name for the direction that does nothing else.
     void TurnTwoAxes(const Vec3& direction, const Vec3& up, int main, int second);   // 0x006c9290
 };
 

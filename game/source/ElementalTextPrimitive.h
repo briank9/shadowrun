@@ -35,6 +35,9 @@ public:
 
     // Fits the letters to another size of the screen.
     void RescaleToScreen(int width, int height);
+    // Of the screen that the letters were made for.
+    const float& GetScreenWidth() const { return m_screenWidth; }
+    const float& GetScreenHeight() const { return m_screenHeight; }
     // The size on the screen.
     int MeasureText(const wchar_t* text, float* width, float* height, int onlyFirstLine);
     float MeasureWidth(const wchar_t* text);

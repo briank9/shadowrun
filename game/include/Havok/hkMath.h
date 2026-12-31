@@ -225,6 +225,8 @@ public:
         z = a.z - b.z;
         w = a.w - b.w;
     }
+    // A point of the space of the transform in the world.
+    void SetTransformed(const hkTransform& transform, const hkVector4& point);   // 0x00b3bfa0
     // A point between a (t = 0) and b (t = 1).
     // INLINE: 0060b300 ?SetInterpolated@hkVector4@@QAEXABV1@0M@Z
     void SetInterpolated(const hkVector4& a, const hkVector4& b, float t)
@@ -446,6 +448,8 @@ public:
         m_rotation.SetColumns(a, b, c);
         m_translation = d;
     }
+    void SetInverse(const hkTransform& transform);                     // 0x00b3ce60
+
     hkMatrix3 m_rotation;                                              // +0x00
     hkVector4 m_translation;                                           // +0x30
 };
@@ -532,6 +536,8 @@ public:
 class hkAabb
 {
 public:
+    hkAabb() {}
+    hkAabb(const hkVector4& minimum, const hkVector4& maximum) { m_min = minimum; m_max = maximum; }
     // INLINE: 0060e2f0 ?ContainsPoint@hkAabb@@QBE?AVhkBool@@ABVhkVector4@@@Z
     __forceinline hkBool ContainsPoint(const hkVector4& point) const
     {

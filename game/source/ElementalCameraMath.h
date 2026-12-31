@@ -46,6 +46,18 @@ inline const Vec3& MinusZAxis()
     return axis;
 }
 
+// Turns a direction.
+// INLINE: 0053dc10 ?Transform@@YAAAUVec3@@AAU1@ABU1@ABUMatrix3x3@@@Z
+inline Vec3& Transform(Vec3& out, const Vec3& v, const Matrix3x3& matrix)
+{
+    out.x = matrix.y.x * v.y + matrix.x.x * v.x + matrix.z.x * v.z;
+    out.y = matrix.x.y * v.x + matrix.y.y * v.y + matrix.z.y * v.z;
+    out.z = matrix.x.z * v.x + matrix.y.z * v.y + matrix.z.z * v.z;
+    return out;
+}
+
+inline Vec3 Sum(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
+
 // A box as its two corners. So it takes in nothing; the first point that is added makes it a box.
 inline void MakeEmpty(Vec3& low, Vec3& high)
 {
@@ -73,3 +85,4 @@ inline void AddPoint(const Vec3& point, Vec3& low, Vec3& high)
     if (point.z > high.z)
         high.z = point.z;
 }
+// INSTANTIATE: Vec3& (*g_useTransform)(Vec3&, const Vec3&, const Matrix3x3&) = &Transform;

@@ -26,6 +26,12 @@ private:
 class hkMoppShape : public hkShape
 {
 public:
+    virtual void Vf08() const; virtual void Vf09() const;
+    // The keys of the parts that a box may touch.
+    virtual void QueryAabb(const hkAabb& box, hkArray<unsigned>& keys) const;
+    // Whether it really is one: callers cast first and ask then. The name is ours. As a question of its own cl compares in memory
+    // (Adept::DecalManager::CollectTriangles).
+    bool IsMopp() const { return m_type == kTypeMopp; }
     hkShape* GetChild() const { return m_child; }
 
 private:

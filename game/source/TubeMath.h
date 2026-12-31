@@ -56,6 +56,16 @@ struct __declspec(align(16)) RingPoint : RingVector
         return out;
     }
     __forceinline void Project(RingVector& out) const { out = *this * (g_one / w); }
+    // The same; w is left as it is.
+    // INLINE: 006cb030 ?SetProjected@RingPoint@PixelStorm@@QAEAAU12@PBU12@@Z
+    RingPoint& SetProjected(const RingPoint* point)
+    {
+        double inverse = (double)g_one / (double)point->w;
+        x = (float)((double)point->x * (double)(float)inverse);
+        y = (float)((double)point->y * (double)(float)inverse);
+        z = (float)((double)point->z * (double)(float)inverse);
+        return *this;
+    }
 };
 
 // A Matrix4x3.
@@ -82,6 +92,29 @@ struct __declspec(align(16)) RingMatrix
     const float* operator[](int i) const { return m[i]; }
     const float& operator()(int row, int column) const { return m[row][column]; }
     __forceinline float& at(int i, int j) { return m[i][j]; }
+
+    // INLINE: 006cb5b0 ?SetDiagonal@RingMatrix@PixelStorm@@QAEPAU12@PBM@Z
+    RingMatrix* SetDiagonal(const float* diagonal)
+    {
+        float zero = g_zero;
+        m[0][0] = diagonal[0];
+        m[1][0] = zero;
+        m[2][0] = zero;
+        m[3][0] = zero;
+        m[0][1] = zero;
+        m[1][1] = diagonal[1];
+        m[2][1] = zero;
+        m[3][1] = zero;
+        m[0][2] = zero;
+        m[1][2] = zero;
+        m[2][2] = diagonal[2];
+        m[3][2] = zero;
+        m[0][3] = zero;
+        m[1][3] = zero;
+        m[2][3] = zero;
+        m[3][3] = diagonal[3];
+        return this;
+    }
 
     // Makes everything larger or smaller.
     __forceinline void SetScale(float scale)

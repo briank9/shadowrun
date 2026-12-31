@@ -97,9 +97,9 @@ void ClusterComponent::KillAll()
     m_last = none;
     m_numAlive = 0;
     renderer->GetEmitter()->ClearAmount(this);
-    for (int i = 0; i < m_numChildren; i++)
+    for (int i = 0; i < m_children.GetCount(); i++)
     {
-        Component* child = (Component*)FindObject(m_children[i]);
+        Component* child = (Component*)FindObject(m_children[i].m_value);
         if (child)
             child->KillAll();
     }

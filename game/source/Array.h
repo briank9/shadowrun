@@ -6,6 +6,8 @@
 // Has a form of its own for Vec2, which it copies number by number.
 template<class T> inline void CopyEntry(T& to, const T& from) { to = from; }
 
+template <class U> class ArrayList;
+
 template <class T>
 class Array
 {
@@ -129,6 +131,35 @@ public:
         m_size = size;
     }
 
+    // The same with a name for the old list, for Elemental::RenderTargetManager.
+    __forceinline void ResizeFromOld(int size)
+    {
+        if (size != m_size)
+        {
+            if (size > 0)
+            {
+                T* data = new (g_gameHeapReference) T[size];
+                if (m_data)
+                {
+                    int i = size < m_size ? size : m_size;
+                    while (i--)
+                    {
+                        const T* old = m_data;
+                        data[i] = old[i];
+                    }
+                    delete[] m_data;
+                }
+                m_data = data;
+            }
+            else
+            {
+                delete[] m_data;
+                m_data = 0;
+            }
+            m_size = size;
+        }
+    }
+
     // The same with CopyEntry, for lists of Vec2.
     __forceinline void ResizeByCopy(int size)
     {
@@ -195,6 +226,27 @@ public:
         }
     }
 
+    // An assignment that reads the new size back (Elemental::RenderTarget).
+    __forceinline void CopyFromReadBack(const Array& other)
+    {
+        if (this != &other)
+        {
+            int size = other.m_size;
+            if (size > 0)
+            {
+                const T* data = other.m_data;
+                SetSizeReadBack(size);
+                for (int i = 0; i < m_size; ++i)
+                    m_data[i] = data[i];
+            }
+            else if (m_data)
+            {
+                delete[] m_data;
+                m_size = 0;
+                m_data = 0;
+            }
+        }
+    }
     // ORIGINAL BUG: SetSize leaves the old size when the new one is 0, so the loop here writes through a null pointer.
     __forceinline void Assign(const T* data, int size)
     {
@@ -250,6 +302,16 @@ public:
             m_data[i] = value;
     }
 
+    // The same as Clear, but it looks at the memory and not at the size (Adept::Sector::Load).
+    __forceinline void FreeIfAny()
+    {
+        if (m_data)
+        {
+            delete[] m_data;
+            m_size = 0;
+            m_data = 0;
+        }
+    }
     void Clear()
     {
         if (m_size)
@@ -404,6 +466,8 @@ public:
         }
         m_size = size;
     }
+
+    template <class U> friend class ArrayList;
 
 private:
     static int GetSmaller(int a, int b) { return a < b ? a : b; }

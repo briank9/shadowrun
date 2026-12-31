@@ -36,12 +36,13 @@ public:
         m_minCapacity = capacity;
     }
 
-    // Room for twice the number that was needed and two more, none of them in use. The old ones are lost.
-    __forceinline void MakeRoomFor(const int& needed)
+    // Gives the memory back.
+    __forceinline void Free()
     {
-        SetCapacity(0);
-        SetCount(needed * 2 + 2);
-        SetCount(0);
+        if (m_count > 0)
+            m_count = 0;
+        m_entries.Free();
+        m_minCapacity = 0;
     }
 
 private:

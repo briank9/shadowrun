@@ -8,6 +8,7 @@
 #include "ObjectHandle.h"
 #include "Particle.h"
 #include "Array.h"
+#include "ArrayList.h"
 #include "GameMath.h"
 
 namespace Adept { class Entity; }
@@ -50,6 +51,20 @@ struct ComponentStep
 {
     // A Vec3 without functions: Beam::Emit copies it as a block.
     struct Shift { float x, y, z; };
+
+    // INLINE: 006c1ba0 ?Set@ComponentStep@PixelStorm@@QAEAAU12@PBUMatrix4x3@@PAV?$Array@UVec3@@@@ABUVec3@@0PBMM@Z
+    ComponentStep& Set(const Matrix4x3* place, Array<Vec3>* eyes, const Vec3& shift, const Matrix4x3* localPlace, const float* values, float time)
+    {
+        m_place = place;
+        m_localPlace = localPlace;
+        m_eyes = eyes;
+        m_values = values;
+        m_time = time;
+        m_object = 0;
+        (Vec3&)m_shift = shift;
+        return *this;
+    }
+
     const Vec3& GetShift() const { return (const Vec3&)m_shift; }
 
     const Matrix4x3* m_place;                                          // +0x00  of the effect
@@ -66,6 +81,8 @@ struct ComponentStep
 class Component : public Elemental::SortedPrimitive
 {
 public:
+    static void RegisterClass();                                       // 0x006af0a0
+    static void UnregisterClass();                                     // 0x006ae700
     static Component* Create(HandlePool pool);                         // 0x006ae780
 
     static NodeClassData* s_class;                                     // 0x01941a30
@@ -85,13 +102,18 @@ public:
     virtual void ClearParticle(Particle* particle);                    // 0x006ac2a0
     virtual void FinishParticle(Particle* particle);                   // 0x006ac2c0
     void Init(Renderer* renderer, int unknown);                        // 0x006add80
+    // Makes the parts of the effect whose time has come.
+    void AddSubEffects(const ComponentStep& step);                     // 0x006ae9b0
     bool AlwaysTrue();                                                 // 0x006ac2e0
+    float* GetParticleByCall(int i);                                   // 0x006acdc0
+    // Where the numbers of the particles stand in the snapshot, see Elemental::ParameterNumber.
+    enum { kFirstNumber = 0x37, kNumDrawnParticles = 0x38 };
 
     // INLINE: 006dae40 ?GetParticles@Component@PixelStorm@@QBEPAMXZ
     float* GetParticles() const { return Particles(); }
     void SetAmount(float amount) { *Particles() = amount; }
     Elemental::Element* GetEffect() const { return m_effect; }
-    __forceinline Renderer* GetRenderer() const { return (Renderer*)FindObject(m_renderer); }
+    __forceinline Renderer* GetRenderer() const { return (Renderer*)FindObject(m_renderer.m_value); }
     unsigned short GetNumParticles() const { return m_numParticles; }
     Particle* GetParticle(unsigned short i) const { return (Particle*)(Particles() + m_particleSize * i + m_firstParticle); }
     float GetEmitterAge() const { return m_emitterAge; }
@@ -116,6 +138,12 @@ public:
         }
         m_numAlive++;
         return (Particle*)&Particles()[m_particleSize * m_last + m_firstParticle];
+    }
+    // The particle that this component belongs to, when it is one inside another.
+    void SetOuterParticle(const Particle* particle)
+    {
+        m_values[kValueAge] = particle->m_age;
+        m_values[kValuePhase] = particle->m_phase;
     }
     float* GetRendererValues(Particle* particle) const { return (float*)particle + m_rendererValues; }
     // The same number without the particle: WriteParticle has the particle as a list of floats.
@@ -142,7 +170,7 @@ public:
         m_place.position = Vec3(zero, zero, zero);
     }
     void SetEffect(Elemental::Element* effect) { m_effect = effect; }
-    const NodeReference<Renderer>& GetRendererReference() const { return (const NodeReference<Renderer>&)m_renderer; }
+    const NodeReference<Renderer>& GetRendererReference() const { return m_renderer; }
     const ParticleBounds& GetBounds() const { return m_bounds; }
     bool IsLooping() const { return (m_flags >> 1) & 1; }
     Matrix4x3& GetLastPlace() { return m_lastPlace; }
@@ -151,20 +179,23 @@ protected:
     // The memory of the base class. The first number: how many particles are still to be made.
     __forceinline float* Particles() const { return (float*)&m_vertices[0]; }
 
-    int              m_unknown0F0;                                     // +0xf0
+    void*            m_nextSubEffect;                                  // +0xf0  a place in the list of the renderer: the next one to be made
     Elemental::Element* m_effect;                                      // +0xf4
-    unsigned         m_renderer;                                       // +0xf8  handle
+    NodeReference<Renderer> m_renderer;                                // +0xf8
     unsigned char    m_firstParticle;                                  // +0xfc  in floats
-    char             m_unknown0FD[0x43];                               // +0xfd
+    unsigned char    m_numParts;                                       // +0xfd  of each particle, see Renderer
+    float            m_values[16];                                     // +0x100 for the shader, see ParticleValue; the first and the third change from
+                                                                       // particle to particle
     unsigned short   m_numParticles;                                   // +0x140  for how many there is room
     unsigned short   m_numVertices;                                    // +0x142  that the renderer writes for one particle
     unsigned short   m_particleSize;                                   // +0x144  in floats
     unsigned short   m_rendererValues;                                 // +0x146  their place in a particle, in floats
-    int              m_numChildren;                                    // +0x148
-    int              m_unknown14C;                                     // +0x14c
-    unsigned*        m_children;                                       // +0x150  handles of components
-    char             m_unknown154[0xc];                                // +0x154
+    ArrayList<NodeReference<Component> > m_children;                   // +0x148  the effects inside this one
+    char             m_unknown158[8];                                  // +0x158
     ParticleBounds   m_bounds;                                         // +0x160
+    // Bits of m_flags.
+    enum { kIsRunning = 1, kIsLooping = 2, kIsLocal = 4 };
+    bool HasFlag(unsigned i) const { return (m_flags >> i) & 1; }      // i: the number of the bit
     unsigned         m_flags;                                          // +0x190
     char             m_unknown194[0xc];                                // +0x194
     Matrix4x3        m_place;                                          // +0x1a0  relative to the effect

@@ -104,6 +104,8 @@ public:
         block->m_next = m_freeLists[list].m_first;
         m_freeLists[list].m_first = block;
     }
+    // Puts a block back into the list for its size. The last argument is not used. The name is ours.
+    void FreeChunkBySize(void* chunk, int size, int) { FreeChunkOfList(chunk, GetList(size)); }
 
     static __forceinline hkThreadMemory& GetInstance();
 

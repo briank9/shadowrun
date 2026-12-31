@@ -94,8 +94,8 @@ int Rasterizer::ReleaseSurface(Surface* surface)
     return 0;
 }
 
-// FUNCTION: 00535720 ?Vf5C@Rasterizer@DirectX@@UAEXHHHHHH@Z
-void Rasterizer::Vf5C(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6) {}
+// FUNCTION: 00535720 ?ClearParts@Rasterizer@DirectX@@UAEXHHPBURect@2@PBUColor@@MH@Z
+void Rasterizer::ClearParts(int unknown, int numParts, const Rect* parts, const ::Color* color, float depth, int stencil) {}
 
 // FUNCTION: 00535730 ?Vf5D@Rasterizer@DirectX@@UAEXHHHHHHH@Z
 void Rasterizer::Vf5D(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6, int unknown7) {}

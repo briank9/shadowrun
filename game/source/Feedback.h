@@ -42,6 +42,8 @@ public:
     void PushPlace(float x, float y, float z);                         // 0x006bb780
     void PushRotation(float x, float y, float z);                      // 0x006bb800
 
+    bool WaitsForEnd() const { return m_waitsForEnd; }
+
     static NodeClassData* s_class;                                     // 0x01941a90
 
 private:

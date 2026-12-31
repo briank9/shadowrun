@@ -76,7 +76,8 @@ class DecalList : public std::vector<T, HeapAllocator<T> >
 public:
     DecalList() : m_unknown10(0), m_unknown14(0) {}
 
-    // Both stand in DecalListCode.h.
+    // All three stand in DecalListCode.h.
+    unsigned GetCount() const;                                         // 0x005057f0
     void SetSize(unsigned count);
     void Append(const T& value);
 

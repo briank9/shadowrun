@@ -265,6 +265,22 @@ bool ParameterScope::IsLit(const Bounds* bounds)
     return false;
 }
 
+// A middle and a radius, the same as the Vec4 of the bounds.
+struct Ball
+{
+    Vec3  m_center;                                                    // +0x00
+    float m_radius;                                                    // +0x0c
+
+    // Whether the two have a point in common, with a little room for rounding.
+    // INLINE: 00551510 ?Touches@Ball@Elemental@@QBE_NPBU12@@Z
+    bool Touches(const Ball* other) const
+    {
+        float reach = other->m_radius + m_radius;
+        return reach * reach - GetDifference(m_center, other->m_center).LengthSquared() >= -g_epsilon;
+    }
+};
+// INSTANTIATE: bool (Elemental::Ball::*useTouches)(const Elemental::Ball*) const = &Elemental::Ball::Touches;
+
 // Whether at least one light reaches the ball: x, y and z are its middle, w is its radius.
 // FUNCTION: 00551950 ?IsBallLit@ParameterScope@Elemental@@QAE_NPBUVec4@@@Z
 bool ParameterScope::IsBallLit(const Vec4* ball)
@@ -277,10 +293,7 @@ bool ParameterScope::IsBallLit(const Vec4* ball)
     int count = lights->m_count;
     for (int i = 0; i < count; i++)
     {
-        const Vec4& area = (const Vec4&)lights->m_areas[i];
-        float reach = area.w + ball->w;
-        Vec3 distance = GetDifference((const Vec3&)*ball, (const Vec3&)area);
-        if (reach * reach - distance.LengthSquared() >= -g_epsilon)
+        if (((const Ball*)ball)->Touches((const Ball*)&lights->m_areas[i]))
             return true;
     }
     return false;
@@ -587,8 +600,8 @@ Matrix4x3* ParameterScope::AddPlaceSpace(Snapshot* snapshot, int number, int cou
     return &snapshot->GetValue<Matrix4x3>(parameter);
 }
 
-// FUNCTION: 00553040 ?SetWorldPlace@ParameterScope@Elemental@@QAEXPAVSnapshot@2@ABUMatrix4x3@@@Z
-void ParameterScope::SetWorldPlace(Snapshot* snapshot, const Matrix4x3& place) { m_worldPlace = AddMatrix(snapshot, kWorldPlace, place); }
+// FUNCTION: 00553040 ?SetWorldPlace@ParameterScope@Elemental@@QAEPAVParameter@2@PAVSnapshot@2@ABUMatrix4x3@@@Z
+Parameter* ParameterScope::SetWorldPlace(Snapshot* snapshot, const Matrix4x3& place) { return m_worldPlace = AddMatrix(snapshot, kWorldPlace, place); }
 
 // FUNCTION: 00553060 ?SetView@ParameterScope@Elemental@@QAEXPAVSnapshot@2@ABUMatrix4x3@@@Z
 void ParameterScope::SetView(Snapshot* snapshot, const Matrix4x3& view) { m_view = AddMatrix(snapshot, kView, view); }

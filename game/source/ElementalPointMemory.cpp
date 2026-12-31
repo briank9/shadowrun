@@ -3,6 +3,7 @@
 // Memory that shapes share for their corner points: one growing block for each size of a point. Nothing in the exe asks for it any more.
 // The functions are at 0x0055cc90-0x0055dfb0 in the exe, most of them are copies of the map functions.
 #include "LookupMap.h"
+#include "ElementalPointMemoryUsers.h"
 #include "ArrayList.h"
 #include "ElementalHeap.h"
 #include "HeapArrayList.h"
@@ -72,13 +73,6 @@ struct PointPlace
     int m_firstPoint;                                                  // +0x08
 };
 
-// Not understood. Only the start and the end use it.
-struct PointMemoryUsers
-{
-    int                                              m_unknown00;      // +0x00
-    HeapArrayList<int, g_elementalArrayHeapReference> m_unknown04;     // +0x04
-};
-
 PointMemory*     g_pointMemory;                                        // 0x01279ad0  by the size of a point
 PointMemoryUsers g_pointMemoryUsers;                                   // 0x01279ad4
 
@@ -86,7 +80,7 @@ PointMemoryUsers g_pointMemoryUsers;                                   // 0x0127
 // FUNCTION: 0055db90 ?CreatePointMemory@Elemental@@YAXXZ
 void CreatePointMemory()
 {
-    g_pointMemoryUsers.m_unknown00 = 5;
+    g_pointMemoryUsers.m_bucketSize = 5;
     g_pointMemoryUsers.m_unknown04.SetCapacity(90);
     g_pointMemory = new (g_elementalHeapReference) PointMemory;
 }

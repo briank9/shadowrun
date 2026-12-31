@@ -6,6 +6,8 @@
 #include "Havok/hkEnum.h"
 #include "Havok/hkMath.h"
 
+class hkCdBodyPairCollector;
+class hkCollidable;
 class hkCollisionDispatcher;
 class hkEntity;
 class hkPhantom;
@@ -92,6 +94,8 @@ public:
     void RemovePhantom(hkPhantom* phantom);                            // 0x00aa4990
 
     float GetCurrentTime() const { return m_simulation->GetCurrentTime(); }
+    void GetPenetrations(const hkCollidable* collidable, const void* input, hkCdBodyPairCollector& collector);   // 0x00aa96d0
+    const void* GetCollisionInput() const { return m_collisionInput; }
     // INLINE: 0060e4f0 ?GetBroadPhase@hkWorld@@QBEPAVhkBroadPhase@@XZ
     hkBroadPhase* GetBroadPhase() const { return m_broadPhase; }
     // INLINE: 0060e500 ?GetCollisionDispatcher@hkWorld@@QBEPAVhkCollisionDispatcher@@XZ
@@ -108,7 +112,8 @@ private:
     hkVector4                m_gravity;                                // +0x10
     char                     m_unknown20[0x34];                        // +0x20
     hkBroadPhase*            m_broadPhase;                             // +0x54
-    char                     m_unknown58[0x14];                        // +0x58
+    char                     m_unknown58[0x10];                        // +0x58
+    const void*              m_collisionInput;                         // +0x68  what the tests of two shapes need
     const hkCollisionFilter* m_collisionFilter;                        // +0x6c
     hkCollisionDispatcher*   m_collisionDispatcher;                    // +0x70
     char                     m_unknown74[0x2ac];                       // +0x74

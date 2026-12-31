@@ -120,6 +120,8 @@ public:
     int ProjectBox(const Box& box, Vec3& low, Vec3& high) const;
     int ProjectBounds(const Bounds& bounds, Vec3& low, Vec3& high) const;
     int ProjectPointAsBox(const Vec3& point, Vec3& low, Vec3& high) const;
+    int ProjectCylinder(const Vec3& middle, float halfHeight, float radius, Vec3& low, Vec3& high) const;
+    void ProjectBall(const Vec4& ball, Vec3& low, Vec3& high) const;   // 0x0053f4b0
 
     // For what moves on the screen by itself.
     static Generic::FrameClock* GetClock() { return (Generic::FrameClock*)s_clock; }

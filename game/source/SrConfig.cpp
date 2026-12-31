@@ -45,7 +45,7 @@ void srConfig::Save(IO::Stream* stream, ErrorList* errors)
     IO::WriteValue(stream, m_lightVolumeShaderId);
     IO::WriteValue(stream, m_unknown90);
     IO::WriteValue(stream, m_shaderId168);
-    IO::WriteValue(stream, m_unknown58);
+    IO::WriteValue(stream, m_constantTableId);
     IO::WriteValue(stream, m_shaderId188);
     IO::WriteValue(stream, m_shaderId158);
     IO::WriteValue(stream, m_shaderId15C);
@@ -357,7 +357,7 @@ srConfig::srConfig(ClassData* classData)
     m_shaderId17C = g_noResource;
     m_shaderId180 = g_noResource;
     m_lightVolumeShaderId = g_noResource;
-    m_unknown58 = g_noResource;
+    m_constantTableId = g_noResource;
     m_shaderId188 = g_noResource;
     m_shrinkShaderId = g_noResource;
     m_spreadShaderId = g_noResource;
@@ -415,7 +415,7 @@ void srConfig::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     IO::ReadValue(stream, m_lightVolumeShaderId);
     IO::ReadValue(stream, m_unknown90);
     IO::ReadValue(stream, m_shaderId168);
-    IO::ReadValue(stream, m_unknown58);
+    IO::ReadValue(stream, m_constantTableId);
     IO::ReadValue(stream, m_shaderId188);
     if (key.IsFromVersion(20))
         IO::ReadValue(stream, m_shaderId158);

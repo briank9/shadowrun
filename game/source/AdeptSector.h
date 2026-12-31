@@ -5,23 +5,54 @@
 #include "Array.h"
 #include "ElementalView.h"
 #include "ObjectHandle.h"
+#include "OrientedBox.h"
 #include "SharedWString.h"
 #include "ViewVolume.h"
 
 namespace Adept
 {
-// An opening of a sector, as the sector knows it. The names are ours.
-struct __declspec(align(16)) PortalPlace
+// A flat box in the world and the side of it that counts. The names are ours.
+struct BoxFace
 {
-    // False when the ball does not reach the opening.
-    bool IsTouched(const Vec4& ball) const;                            // 0x004fb030
-    void MoveToOpening(Vec3& place) const;                             // 0x004fdb80  to the nearest point of it
+    // The five planes around what the face hides from the place. False when there are none, because the place lies on an edge.
+    bool GetHidingPlanes(Elemental::Plane* planes, const Vec3& place) const;   // 0x004fedb0
+    // The same for the camera, but false when the box is not on the screen.
+    bool GetHidingPlanes(Elemental::Plane* planes, const ArrayList<Elemental::Plane>& screen, const ViewVolume* volume, const Vec3& place,
+                         const Vec4& tolerance) const;                 // 0x00500ff0
 
-    Elemental::Bounds m_bounds;                                        // +0x00
-    Elemental::Plane m_plane;                                           // +0x30
-    Vec3           m_corners[4];                                       // +0x40
+    OrientedBox      m_box;                                            // +0x00
+    Elemental::Plane m_plane;                                          // +0x30
+    Vec3             m_corners[4];                                     // +0x40
+};
+
+// An opening of a sector, as the sector knows it. The names are ours.
+struct PortalPlace : public BoxFace
+{
+    PortalPlace& operator=(const PortalPlace& other);                  // 0x005000b0
+    // The planes from the place through the sides of the opening. False when the place lies on an edge.
+    bool GetSidePlanes(OpeningPlanes& planes, const Vec3& place) const;   // 0x004feb40
+    // Whether something can be seen through it. isInFront: the place is not on it or behind it, then it gives out the planes, too.
+    bool IsVisible(OpeningPlanes& planes, bool* isInFront, const void* unknown, const ViewVolume* volume, const Vec3& place,
+                   const Vec4& tolerance) const;                       // 0x00500f10
+
     unsigned short m_portal;                                           // +0x70  the number of the portal in the map
-    unsigned short m_unknown72;                                        // +0x72
+    unsigned short m_numMore;                                          // +0x72  so many after it lead into the same sector
+};
+
+// Two places and two numbers, all 0 at first. Not understood.
+struct SectorBounds
+{
+    SectorBounds() {}
+    SectorBounds(const Vec3& first, const Vec3& second) : m_unknown18(0.0f), m_unknown1c(0.0f)
+    {
+        m_unknown0c = second;
+        m_unknown00 = first;
+    }
+
+    Vec3  m_unknown00;                                                 // +0x00
+    Vec3  m_unknown0c;                                                 // +0x0c
+    float m_unknown18;                                                 // +0x18
+    float m_unknown1c;                                                 // +0x1c
 };
 
 class __declspec(novtable) Sector : public Cell
@@ -31,15 +62,27 @@ public:
     virtual ~Sector();                                                 // 0x004ff580
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00501c30
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00502080
-    virtual bool CanSeeElement(Elemental::Element* element);           // 0x004ff620
+    virtual bool CanSeeEntity(Entity* entity);                         // 0x004ff620
     virtual bool CanSeePlace(const Vec3& place);                       // 0x004ff680
     virtual void MergeMeshes(void* unknown) = 0;
-    // These two look for all sectors that are in view, through the portals.
-    virtual void CollectThroughPortals();                              // 0x00503620
-    virtual void CollectVisibleSectors();                              // 0x00502230
+    // Goes on with the search in a sector behind an opening.
+    virtual void CollectThroughPortals(const Elemental::Snapshot* snapshot, Sector* start, ArrayList<ViewVolume*>& visible,
+                                       ArrayList<ViewVolume>& volumes, ArrayList<ViewVolumePair*>& visiblePortals,
+                                       ArrayList<ViewVolumePair>& portals, Sector* from, ArrayList<OpeningPlanes>& openings,
+                                       const Vec4& tolerance);         // 0x00503620
+    // Looks for all sectors that are in view, through the portals. The camera is in this one.
+    virtual void CollectVisibleSectors(const Elemental::Snapshot* snapshot, Sector* start, ArrayList<ViewVolume*>& visible,
+                                       ArrayList<ViewVolume>& volumes, ArrayList<ViewVolumePair*>& visiblePortals,
+                                       ArrayList<ViewVolumePair>& portals);   // 0x00502230
 
     // The portal of the sector that the element is in, or 0.
     Cell* FindPortal(Elemental::Element* element);                     // 0x004ff730
+    // The sector behind the opening that the way from one place to the other goes through, or 0. Nobody calls it.
+    Sector* FindNextSector(const Vec3& from, const Vec3& to);          // 0x004ffb60
+    // Whether an opening leads to the sector with this number.
+    bool IsNeighbor(unsigned index) const;                             // 0x004ffa60
+    static void RegisterClass();                                       // 0x004ff360
+    static void UnregisterClass();                                     // 0x004fa920
     unsigned short GetIndex() const { return m_index; }
     const SharedWString& GetName() const { return m_name; }
     void ClearName();                                                  // 0x004fa960
@@ -52,16 +95,17 @@ public:
     static NodeClassData* s_class;                                     // 0x01279218
 
 protected:
+    friend class ViewVolume;                                           // goes through the hiding faces
+    // Whether the point, which lies in the plane of the opening, is between the corners. It does not use the sector.
+    bool IsInOpening(const Vec3& point, const PortalPlace* opening) const;   // 0x004fc990
+
     Array<PortalPlace> m_portals;                                      // +0x120
-    Array<int>         m_unknown128;                                   // +0x128
+    Array<BoxFace>     m_hidingFaces;                                  // +0x128  one cannot see through them
     Array<unsigned>    m_visibleSectors;                               // +0x130  one bit for each
     Array<unsigned>    m_visibleInFile;                                // +0x138
     unsigned short     m_index;                                        // +0x140  its number in the map
     SharedWString      m_name;                                         // +0x144
-    Vec3               m_unknown148;                                   // +0x148
-    Vec3               m_unknown154;                                   // +0x154
-    float              m_unknown160;                                   // +0x160
-    float              m_unknown164;                                   // +0x164
+    SectorBounds       m_unknown148;                                   // +0x148
     int                m_unknown168[6];                                // +0x168
 };
 

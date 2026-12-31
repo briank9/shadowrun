@@ -155,7 +155,78 @@ void CellBlock::UpdatePlaces(unsigned what)
     }
 }
 
-// Left out: DrawCells (0x005274a0) - two registers in the test of the loop (95.5%); the matched text fits, but not with the shared classes.
+// The plane between the two halves of a rectangle of cells.
+struct SplitPlane : public Elemental::Plane
+{
+    // INLINE: 00526ec0 ?IsInFront@SplitPlane@Adept@@QBE_NABUVec3@@@Z
+    bool IsInFront(const Vec3& point) const
+    {
+        const Vec3& p = point;
+        const float zero = g_zero;
+        return p.x * m_x + p.y * m_y + p.z * m_z + m_distance > zero;
+    }
+};
+
+// Calls itself for each half that one of the points lies in.
+// FUNCTION: 005274a0 ?DrawCells@CellBlock@Adept@@AAEXPAVSnapshot@Elemental@@PAVParameterScope@4@PBUVec3@@EEEE@Z
+void CellBlock::DrawCells(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, const Vec3* points, unsigned char firstRow,
+                          unsigned char firstColumn, unsigned char endRow, unsigned char endColumn)
+{
+    unsigned char numRows = endRow - firstRow;
+    unsigned char numColumns = endColumn - firstColumn;
+    if (numRows == 1 && numColumns == 1)
+    {
+        Cell* cell = m_cells[m_numColumns * firstRow + firstColumn].Get();
+        snapshot->DrawIfVisible(cell, scope);
+        return;
+    }
+    SplitPlane plane;
+    unsigned char firstRows[2], firstColumns[2], endRows[2], endColumns[2];
+    if (numRows >= numColumns)
+    {
+        unsigned char middle = firstRow + numRows / 2;
+        plane.m_x = 0.0f;
+        plane.m_y = 0.0f;
+        plane.m_z = -1.0f;
+        plane.m_distance = m_cellSize.z * middle + m_corner.z;
+        firstColumns[0] = firstColumn;
+        firstRows[0] = firstRow;
+        endRows[0] = middle;
+        endColumns[0] = endColumn;
+        firstRows[1] = middle;
+        firstColumns[1] = firstColumn;
+        endRows[1] = endRow;
+        endColumns[1] = endColumn;
+    }
+    else
+    {
+        unsigned char middle = firstColumn + numColumns / 2;
+        plane.m_x = -1.0f;
+        plane.m_y = 0.0f;
+        plane.m_z = 0.0f;
+        plane.m_distance = m_cellSize.x * middle + m_corner.x;
+        firstColumns[0] = firstColumn;
+        firstRows[0] = firstRow;
+        endRows[0] = endRow;
+        endColumns[0] = middle;
+        firstRows[1] = firstRow;
+        firstColumns[1] = middle;
+        endRows[1] = endRow;
+        endColumns[1] = endColumn;
+    }
+    int first = plane.IsInFront(points[0]) ? 0 : 1;
+    DrawCells(snapshot, scope, points, firstRows[first], firstColumns[first], endRows[first], endColumns[first]);
+    bool isInFirst = first != 0;
+    for (int i = 1; i < 5; ++i)
+    {
+        if (plane.IsInFront(points[i]) == isInFirst)
+        {
+            int second = first ^ 1;
+            DrawCells(snapshot, scope, points, firstRows[second], firstColumns[second], endRows[second], endColumns[second]);
+            return;
+        }
+    }
+}
 
 // FUNCTION: 005277b0 ?Load@CellBlock@Adept@@UAEXPAVStream@IO@@ABVClassKey@@PAVErrorList@@@Z
 void CellBlock::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)

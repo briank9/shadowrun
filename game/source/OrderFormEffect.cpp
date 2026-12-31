@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // OrderFormEffect.cpp - the name comes from the class name PixelStorm::OrderFormEffect.
-// Orders for effects. The functions lie between those of PixelStorm::Event: 0x006a4d80-0x006a4de3, 0x006a90f0-0x006a9398 and
+// Orders for effects. The functions lie between those of PixelStorm::Event: 0x006a4d80-0x006a4de3, 0x006a8f70-0x006a9398 and
 // 0x006aac30-0x006aad56 in the exe.
 #include "OrderFormEffect.h"
 #include "ElementalBounds.h"
@@ -22,14 +22,27 @@ void OrderFormEffect::SetUnknown9C(const Vec3& value)
 // FUNCTION: 006a4de0 ?ChooseViews@OrderFormEffect@PixelStorm@@UAEXPAVEvent@2@_N@Z
 void OrderFormEffect::ChooseViews(Event* effect, bool unknown) {}
 
+// The order without anything in it.
+// FUNCTION: 006a8f70 ??0OrderFormEffect@PixelStorm@@QAE@XZ
+OrderFormEffect::OrderFormEffect()
+{
+    m_unknown7C = 0;
+    m_isAttached = false;
+    m_offset = MakeIdentityMatrix();
+    m_hasOffset = false;
+    m_strength = 1.0f;
+    m_hasUnknown9C = false;
+    m_unknown9C = Vec3::Origin();
+}
+
 // FUNCTION: 006a90f0 ?IsObsolete@OrderFormEffect@PixelStorm@@UAE_NXZ
 bool OrderFormEffect::IsObsolete() { return true; }
 
 // FUNCTION: 006a9100 ?SetAttachments@OrderFormEffect@PixelStorm@@UAEXPAVNode@@000000_NPBUMatrix4x3@@@Z
-void OrderFormEffect::SetAttachments(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element,
-                                     Node* elementOwner, bool isAttached, const Matrix4x3* offset)
+void OrderFormEffect::SetAttachments(Node* cell, Node* object, Node* maker, Node* marker, Node* joint, Node* secondMarker,
+                                     Node* secondJoint, bool isAttached, const Matrix4x3* offset)
 {
-    SetAttachmentsWith(cell, object, maker, joint, jointOwner, element, elementOwner, 0, isAttached, offset);
+    SetAttachmentsWith(cell, object, maker, marker, joint, secondMarker, secondJoint, 0, isAttached, offset);
 }
 
 // FUNCTION: 006a9140 ?SetStrength@OrderFormEffect@PixelStorm@@UAEXM@Z
@@ -68,16 +81,16 @@ void OrderFormEffect::SetObject(Node* object, Node* maker, bool isAttached, cons
 
 // Notes in the order for an effect to which objects and joints the effect is attached.
 // FUNCTION: 006aac90 ?SetAttachmentsWith@OrderFormEffect@PixelStorm@@UAEXPAVNode@@0000000_NPBUMatrix4x3@@@Z
-void OrderFormEffect::SetAttachmentsWith(Node* cell, Node* object, Node* maker, Node* joint, Node* jointOwner, Node* element,
-                                         Node* elementOwner, Node* unknown, bool isAttached, const Matrix4x3* offset)
+void OrderFormEffect::SetAttachmentsWith(Node* cell, Node* object, Node* maker, Node* marker, Node* joint, Node* secondMarker,
+                                         Node* secondJoint, Node* unknown, bool isAttached, const Matrix4x3* offset)
 {
     m_cell = cell;
     m_object = object;
     m_maker = maker;
+    m_marker = marker;
     m_joint = joint;
-    m_jointOwner = jointOwner;
-    m_element = element;
-    m_elementOwner = elementOwner;
+    m_secondMarker = secondMarker;
+    m_secondJoint = secondJoint;
     m_unknown7C = unknown;
     m_isAttached = isAttached;
     if (offset)

@@ -208,8 +208,8 @@ public:
     virtual int ReleaseSurface(DirectX::Surface* surface) { return 1; }
     // INLINE: 004080f0 ?FillSurface@NullRasterizer@PC@@UAEHPAVSurface@DirectX@@K@Z
     virtual int FillSurface(DirectX::Surface* surface, unsigned long color) { return 1; }
-    // INLINE: 00408100 ?Vf5C@NullRasterizer@PC@@UAEXHHHHHH@Z
-    virtual void Vf5C(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6) {}
+    // INLINE: 00408100 ?ClearParts@NullRasterizer@PC@@UAEXHHPBURect@DirectX@@PBUColor@@MH@Z
+    virtual void ClearParts(int unknown, int numParts, const DirectX::Rect* parts, const ::Color* color, float depth, int stencil) {}
     // INLINE: 00408110 ?Vf5D@NullRasterizer@PC@@UAEXHHHHHHH@Z
     virtual void Vf5D(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6, int unknown7) {}
     // INLINE: 00408120 ?CanDrawInto@NullRasterizer@PC@@UAE_NH@Z

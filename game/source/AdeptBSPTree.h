@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Array.h"
+#include "ElementalView.h"
 #include "Node.h"
 #include "Transform.h"
 
@@ -10,14 +11,16 @@ namespace Adept
 class BSPTree : public Node
 {
 public:
-    // Probably a direction and a distance.
-    struct Plane : public Vec4 {};
+    // Divides a part of space in two.
+    struct Plane : public Elemental::Plane {};
 
-    // Probably the numbers of what lies on the two sides of a plane.
+    // What lies on the two sides of a plane: the number of the next branch, or 0 or less for a sector, whose number is the negative of it.
     struct Branch
     {
-        int m_unknown0;                                                // +0x0
-        int m_unknown4;                                                // +0x4
+        unsigned short m_plane;                                        // +0x0
+        short          m_behind;                                       // +0x2
+        short          m_inFront;                                      // +0x4
+        short          m_unknown6;                                     // +0x6
     };
 
     static void RegisterClass();
@@ -29,6 +32,11 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual int  GetNumBytes();
+
+    // The first one is the root.
+    const Array<Branch>& GetBranches() const { return m_branches; }
+    const Branch* GetBranch(int i) const { return &m_branches[i]; }
+    const Array<Plane>& GetPlanes() const { return m_planes; }
 
     static NodeClassData* s_class;                                     // 0x01279240
 

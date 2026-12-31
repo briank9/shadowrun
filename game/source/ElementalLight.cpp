@@ -2,21 +2,31 @@
 // ElementalLight.cpp - the name is ours, the exe does not give the original one away.
 // The class Light, at 0x00546a60-0x00550b93 in the exe.
 // Not here:
-//   0x00548c50  UpdatePlaces, 0x00549f80 GetPicturePlace, 0x0054d410 AddTo, 0x0054f0c0 CopyTo: not written yet
-//   0x0054b710  GetColorAt: registers and the order of a few loads differ
-//   0x0054bab0  Advance: the order of the steps of a matrix product differs
-//   0x0054c310  a second function that writes a LightState, with a value at the end that was never set; nobody calls it
+//   0x0054b710  GetColorAt: registers of the last product differ
+//   0x0054bab0  Advance: operands in the inlined Orthonormalize differ
+// CHECKED ELSEWHERE: 00570540 (cl only writes it where the children of a group are walked, in ElementalGroup.cpp)
 // CHECKED ELSEWHERE: 00556c60 (here cl jumps to the last function in place of a call; in ElementalSnapshot.cpp it is as in the exe)
 #include "ElementalLight.h"
 #include "ArrayStream.h"
 #include "Cachable.h"
 #include "ElementalBaseTexture.h"
+#include "ElementalCamera.h"
 #include "ElementalHeap.h"
 #include "ElementalLightManager.h"
 #include "ElementalLightShaft.h"
 #include "ElementalStyle.h"
 #include "ErrorList.h"
+#include "GameClock.h"
 #include "TextureRequests.h"
+
+extern "C" Matrix4x4* __stdcall D3DXMatrixPerspectiveLH(Matrix4x4* out, float width, float height, float nearDistance, float farDistance);   // 0x00a3c018
+extern "C" Matrix4x4* __stdcall D3DXMatrixScaling(Matrix4x4* out, float x, float y, float z);   // 0x00a3c030
+extern "C" Matrix4x4* __stdcall D3DXMatrixTranslation(Matrix4x4* out, float x, float y, float z);   // 0x00a3c02a
+extern "C" Matrix4x4* __stdcall D3DXMatrixTransformation2D(Matrix4x4* out, const Vec2* scaleMiddle, float scaleRotation, const Vec2* scale,
+                                                           const Vec2* turnMiddle, float rotation, const Vec2* shift);   // 0x00a3c036
+extern "C" void __stdcall D3DXSHEvalDirectionalLight(unsigned order, const Vec3* direction, float red, float green, float blue, float* outRed,
+                                                     float* outGreen, float* outBlue);   // 0x00a3c042
+extern "C" float* __stdcall D3DXSHAdd(float* out, unsigned order, const float* a, const float* b);   // 0x00a3c03c
 
 extern const float g_smallestAngle;                                    // 0x00f1e408  0.0001
 
@@ -26,6 +36,58 @@ NodeClassData* Light::s_class;
 
 static const unsigned short s_versions[] = { 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0 };   // 0x00f283f8
 enum { kVersionWithTurn = 15, kVersionWithUnknown1F0 = 16, kVersionWithUnknown1DC = 17 };
+
+// First a, then b.
+__forceinline void Multiply(Matrix4x4& out, const Matrix4x4& a, const Matrix4x4& b)
+{
+    out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0] + a[0][3] * b[3][0];
+    out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0] + a[1][3] * b[3][0];
+    out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0] + a[2][3] * b[3][0];
+    out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + a[3][3] * b[3][0];
+    out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1] + a[0][3] * b[3][1];
+    out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1] + a[1][3] * b[3][1];
+    out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1] + a[2][3] * b[3][1];
+    out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + a[3][3] * b[3][1];
+    out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2] + a[0][3] * b[3][2];
+    out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2] + a[1][3] * b[3][2];
+    out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2] + a[2][3] * b[3][2];
+    out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + a[3][3] * b[3][2];
+    out[0][3] = a[0][0] * b[0][3] + a[0][1] * b[1][3] + a[0][2] * b[2][3] + a[0][3] * b[3][3];
+    out[1][3] = a[1][0] * b[0][3] + a[1][1] * b[1][3] + a[1][2] * b[2][3] + a[1][3] * b[3][3];
+    out[2][3] = a[2][0] * b[0][3] + a[2][1] * b[1][3] + a[2][2] * b[2][3] + a[2][3] * b[3][3];
+    out[3][3] = a[3][0] * b[0][3] + a[3][1] * b[1][3] + a[3][2] * b[2][3] + a[3][3] * b[3][3];
+}
+
+// The same for a place, whose fourth column is 0, 0, 0, 1.
+__forceinline void MultiplyPlace(Matrix4x4& out, const Matrix4x3& a, const Matrix4x4& b)
+{
+    out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+    out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b[3][1];
+    out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
+    out[0][3] = a[0][0] * b[0][3] + a[0][1] * b[1][3] + a[0][2] * b[2][3];
+    out[1][3] = a[1][0] * b[0][3] + a[1][1] * b[1][3] + a[1][2] * b[2][3];
+    out[2][3] = a[2][0] * b[0][3] + a[2][1] * b[1][3] + a[2][2] * b[2][3];
+    out[3][3] = a[3][0] * b[0][3] + a[3][1] * b[1][3] + a[3][2] * b[2][3] + b[3][3];
+}
+
+// Without the half of a normal quaternion: it turns twice as far as the angle.
+__forceinline void SetTurn(Quaternion& out, const Vec3& axis, float angle)
+{
+    float factor = (float)sin(angle);
+    out.x = axis.x * factor;
+    out.y = axis.y * factor;
+    out.z = axis.z * factor;
+    out.w = (float)cos(angle);
+}
 
 // FUNCTION: 00546a60 ?UnregisterClass@Light@Elemental@@SAXXZ
 void Light::UnregisterClass()
@@ -266,6 +328,67 @@ bool Light::CanDrawShadow()
     return false;
 }
 
+// Moves the light with its parent. For a projector it also works out the matrix from the world to the picture that it throws, and the
+// planes around the space that the picture fills.
+// FUNCTION: 00548c50 ?UpdatePlaces@Light@Elemental@@UAEXI@Z
+void Light::UpdatePlaces(unsigned what)
+{
+    Child::UpdatePlaces(what);
+    if (m_kind == kProjector)
+    {
+        Matrix4x3 view;
+        Matrix4x4 projection, scale, shift, toPicture, scaled;
+        Invert(view, m_worldPlace);
+        float farDistance = m_range.m_outerRadius;
+        float tangent = tanf(acosf(m_range.m_outerCone));
+        float width = tangent * 2.0f;
+        D3DXMatrixPerspectiveLH(&projection, width, width, m_unknown260, farDistance);
+        ((ViewVolume*)m_planes)->Set(tangent, tangent, m_unknown260, farDistance);
+        D3DXMatrixScaling(&scale, 0.5f, -0.5f, 1.0f);
+        D3DXMatrixTranslation(&shift, 0.5f, 0.5f, 0.0f);
+        MultiplyPlace(toPicture, view, projection);
+        Multiply(scaled, toPicture, scale);
+        Multiply(m_unknown220, scaled, shift);
+    }
+}
+
+// How the picture of a projector is moved, turned and scaled at this moment.
+// FUNCTION: 00549f80 ?GetPicturePlace@Light@Elemental@@QAEXPAUMatrix4x4@@@Z
+void Light::GetPicturePlace(Matrix4x4* out)
+{
+    float time;
+    if (m_timeLeft >= 0.0f)
+    {
+        if (!(m_flags & kStartsOff))
+            time = g_gameClock->GetTime();
+        else
+            time = m_duration - m_timeLeft;
+    }
+    else
+    {
+        time = 0.0f;
+    }
+    time = fmodf(time, m_unknown4D0);
+    Vec2 shift;
+    shift.x = m_unknown4E0.x + m_unknown4E0.z * time;
+    shift.y = m_unknown4E0.y + m_unknown4E0.w * time;
+    if (m_unknown520.x != 0.0f)
+        shift.x -= fmodf(shift.x, m_unknown520.x);
+    if (m_unknown520.y != 0.0f)
+        shift.y -= fmodf(shift.y, m_unknown520.y);
+    Vec2 size;
+    size.x = m_unknown4F0.x + m_unknown4F0.z * time;
+    size.y = m_unknown4F0.y + m_unknown4F0.w * time;
+    float angle = m_unknown500.x + m_unknown500.y * time;
+    Vec2 middle(0.5f, 0.5f);
+    Matrix4x4 scale, turn, move, turned;
+    D3DXMatrixScaling(&scale, size.x, size.y, 1.0f);
+    D3DXMatrixTransformation2D(&turn, 0, 0.0f, 0, &middle, angle, 0);
+    D3DXMatrixTranslation(&move, shift.x, shift.y, 0.0f);
+    Multiply(turned, turn, scale);
+    Multiply(*out, turned, move);
+}
+
 // The box around everything that the light reaches: for a projector it starts at the light, for the others the light is in the middle.
 // FUNCTION: 0054ad60 ?UpdateLocalBounds@Light@Elemental@@QAEX_N@Z
 void Light::UpdateLocalBounds(bool updatePlaces)
@@ -417,6 +540,43 @@ float Light::GetDistance(const Element& element)
         return 0.0f;
     Vec3 middle(element.GetMiddle());
     return GetDistance(middle);
+}
+
+// FUNCTION: 0054c2b0 ?WriteValue@Elemental@@YAPAVStream@IO@@PAV23@ABULightEntry@1@@Z
+IO::Stream* WriteValue(IO::Stream* stream, const LightEntry& entry)
+{
+    stream->WriteBytes(&entry.m_id, sizeof(entry.m_id))
+        ->WriteBytes(&entry.m_unknown08, sizeof(entry.m_unknown08))
+        ->WriteBytes(&entry.m_unknown0C, sizeof(entry.m_unknown0C))
+        ->WriteBytes(&entry.m_unknown10, sizeof(entry.m_unknown10));
+    int end = 0;
+    stream->WriteBytes(&end, sizeof(end));
+    return stream;
+}
+
+// Reads what WriteValue writes. The number at the end is not looked at.
+// FUNCTION: 0054c310 ?ReadValue@Elemental@@YAPAVStream@IO@@PAV23@AAULightState@1@@Z
+IO::Stream* ReadValue(IO::Stream* stream, LightState& state)
+{
+    stream->ReadBytes(&state.m_place, sizeof(state.m_place));
+    stream->ReadBytes(&state.m_color, sizeof(state.m_color));
+    stream->ReadBytes(&state.m_unknown40, 4);
+    stream->ReadBytes(&state.m_unknown44, 4);
+    stream->ReadBytes(&state.m_unknown48, 4);
+    stream->ReadBytes(&state.m_unknown4C, 4);
+    stream->ReadBytes(&state.m_unknown50, sizeof(state.m_unknown50));
+    stream->ReadBytes(&state.m_unknown5C, sizeof(state.m_unknown5C));
+    stream->ReadBytes(&state.m_unknown68, 4);
+    stream->ReadBytes(&state.m_unknown6C, 4);
+    stream->ReadBytes(&state.m_unknown70, 4);
+    stream->ReadBytes(&state.m_unknown74, 4);
+    stream->ReadBytes(&state.m_unknown78, 1);
+    stream->ReadBytes(&state.m_unknown79, 1);
+    stream->ReadBytes(&state.m_unknown7A, 1);
+    stream->ReadBytes(&state.m_unknown7B, 1);
+    int end;
+    stream->ReadBytes(&end, sizeof(end));
+    return stream;
 }
 
 // Writes one byte after the other, not all of them at once.
@@ -640,27 +800,6 @@ float Light::GetImportance(const Vec3& eye, const Element& element, bool isAtLea
     return nearness + sum;
 }
 
-// First a, then b.
-__forceinline void Multiply(Matrix4x4& out, const Matrix4x4& a, const Matrix4x4& b)
-{
-    out[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0] + a[0][3] * b[3][0];
-    out[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0] + a[1][3] * b[3][0];
-    out[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0] + a[2][3] * b[3][0];
-    out[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + a[3][3] * b[3][0];
-    out[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1] + a[0][3] * b[3][1];
-    out[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1] + a[1][3] * b[3][1];
-    out[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1] + a[2][3] * b[3][1];
-    out[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + a[3][3] * b[3][1];
-    out[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2] + a[0][3] * b[3][2];
-    out[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2] + a[1][3] * b[3][2];
-    out[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2] + a[2][3] * b[3][2];
-    out[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + a[3][3] * b[3][2];
-    out[0][3] = a[0][0] * b[0][3] + a[0][1] * b[1][3] + a[0][2] * b[2][3] + a[0][3] * b[3][3];
-    out[1][3] = a[1][0] * b[0][3] + a[1][1] * b[1][3] + a[1][2] * b[2][3] + a[1][3] * b[3][3];
-    out[2][3] = a[2][0] * b[0][3] + a[2][1] * b[1][3] + a[2][2] * b[2][3] + a[2][3] * b[3][3];
-    out[3][3] = a[3][0] * b[0][3] + a[3][1] * b[1][3] + a[3][2] * b[2][3] + a[3][3] * b[3][3];
-}
-
 // The matrix with which a projector throws its picture.
 // FUNCTION: 0054d740 ?GetPictureMatrix@Light@Elemental@@QAEXPAUMatrix4x4@@@Z
 void Light::GetPictureMatrix(Matrix4x4* out)
@@ -674,6 +813,41 @@ void Light::GetPictureMatrix(Matrix4x4* out)
         return;
     }
     *out = m_unknown220;
+}
+
+// Adds what reaches a place to three times nine values: the direction from the place to the light, and the color with the strength there.
+// FUNCTION: 0054d410 ?AddTo@Light@Elemental@@QAEXPAMABUVec3@@M@Z
+void Light::AddTo(float* harmonics, const Vec3& place, float strength)
+{
+    if (!m_isEverywhere && GetDistance(place) < g_epsilon)
+        return;
+    float factor = GetStrength(place) * strength;
+    if (factor > 0.0f)
+    {
+        Vec3 from(place);
+        Vec3 way;
+        way[0] = m_worldPlace.position.x - from.x;
+        way.y = m_worldPlace.position.y - from.y;
+        way.z = m_worldPlace.position.z - from.z;
+        Vec4 color = GetUsedColor();
+        color *= factor;
+        if (m_kind > kAmbient && (m_kind <= kSpot || m_kind == kUnknown6))
+        {
+            if (m_kind == kDirection)
+            {
+                way.x = -m_worldPlace.z.x;
+                way.y = -m_worldPlace.z.y;
+                way.z = -m_worldPlace.z.z;
+            }
+            way.Normalize();
+            float values[3][9];
+            Vec3 direction(way);
+            D3DXSHEvalDirectionalLight(3, &direction, color.x, color.y, color.z, values[0], values[1], values[2]);
+            D3DXSHAdd(harmonics, 3, harmonics, values[0]);
+            D3DXSHAdd(harmonics + 9, 3, harmonics + 9, values[1]);
+            D3DXSHAdd(harmonics + 18, 3, harmonics + 18, values[2]);
+        }
+    }
 }
 
 // Adds a directional light to the spherical-harmonics lighting, taking the direction from the object.
@@ -807,6 +981,98 @@ Light::~Light()
 
 // FUNCTION: 0054f090 ?Create@Light@Elemental@@SAPAXW4HandlePool@@@Z
 void* Light::Create(HandlePool pool) { return new (pool) Light(s_class); }
+
+// A new light of the same kind, or the target, gets everything of this one: values, files, the shaft and the lists. The masks stay.
+// FUNCTION: 0054f0c0 ?CopyTo@Light@Elemental@@UAEPAV12@PAV12@@Z
+Light* Light::CopyTo(Light* target)
+{
+    Light* copy = target;
+    if (!target)
+    {
+        Light* light = new ((HandlePool)4) Light(s_class);
+        copy = light;
+    }
+    Kind kind = m_kind;
+    copy->m_kind = kind;
+    copy->m_usedColor = m_usedColor;
+    copy->m_color = m_color;
+    copy->m_range = m_range;
+    copy->m_unknown1B0.Set(m_unknown1B0);
+    copy->m_oneOverWidth.Set(m_oneOverWidth);
+    copy->m_unknown4E0 = m_unknown4E0;
+    copy->m_unknown4F0 = m_unknown4F0;
+    copy->m_unknown500 = m_unknown500;
+    copy->m_unknown520.Set(m_unknown520);
+    copy->m_turn = m_turn;
+    copy->m_duration = m_duration;
+    copy->m_unknown4D0 = m_unknown4D0;
+    copy->m_timeLeft = m_timeLeft;
+    copy->m_otherRange = m_otherRange;
+    copy->m_unknown1B8 = m_unknown1B8;
+    copy->m_coneExponent = m_coneExponent;
+    copy->m_strength = m_strength;
+    copy->m_otherStrength = m_otherStrength;
+    copy->m_unknown1F0 = m_unknown1F0;
+    int lightRecord = m_lightRecord;
+    copy->m_lightRecord = lightRecord;
+    copy->m_importance = m_importance;
+    copy->m_isEverywhere = m_isEverywhere;
+    copy->m_textureId = m_textureId;
+    copy->m_otherTextureId = m_otherTextureId;
+    copy->m_unknownId = m_unknownId;
+    copy->m_shaftShapeId = m_shaftShapeId;
+    copy->m_unknown1D4 = m_unknown1D4;
+    copy->m_unknown1D8 = m_unknown1D8;
+    copy->m_unknown1DC = m_unknown1DC;
+    copy->m_unknown1E0 = m_unknown1E0;
+    copy->m_unknown562 = m_unknown562;
+    copy->m_unknown1E4.Set(m_unknown1E4);
+    copy->m_unknown1CC = m_unknown1CC;
+    copy->m_name = m_name;
+    copy->m_unknown4C4 = m_unknown4C4;
+    copy->m_unknown4C8 = m_unknown4C8;
+    copy->m_localBounds = m_localBounds;
+    copy->m_parent = m_parent;
+    unsigned flags = m_flags;
+    copy->m_flags = flags;
+    copy->m_worldPlace.CopyFrom(m_worldPlace);
+    copy->SetLocalPlaceAtOnce(m_worldPlace);
+    copy->m_bounds = m_bounds;
+    copy->m_texture = m_texture;
+    copy->m_otherTexture = m_otherTexture;
+    ErrorList errors;
+    if (!copy->m_texture.Get() && copy->m_textureId != g_noResource)
+        copy->SetTexture(copy->m_textureId, &errors);
+    if (!copy->m_otherTexture.Get() && copy->m_otherTextureId != g_noResource)
+        copy->SetOtherTexture(copy->m_otherTextureId, &errors);
+    copy->m_unknown558 = m_unknown558;
+    copy->m_shaftShape = m_shaftShape;
+    copy->m_unknown55C = m_unknown55C;
+    if (m_shaft.LookUp())
+    {
+        LightShaftElement* shaft = LightShaftElement::Create((HandlePool)4);
+        shaft->CopyFrom(*m_shaft.Get());
+        shaft->m_light = copy;
+        copy->m_shaft = shaft;
+    }
+    copy->m_unknown264 = m_unknown264;
+    copy->m_unknown260 = m_unknown260;
+    copy->m_flickerStep = m_flickerStep;
+    copy->m_flicker.Resize(m_flicker.GetSize());
+    int i;
+    for (i = 0; i < m_flicker.GetSize(); ++i)
+        copy->m_flicker[i] = m_flicker[i];
+    copy->m_entries.Resize(m_entries.GetSize());
+    for (int i = 0; i < m_entries.GetSize(); ++i)
+        copy->m_entries[i] = m_entries[i];
+    copy->m_states.Resize(m_states.GetSize());
+    for (i = 0; i < copy->m_states.GetSize(); ++i)
+        copy->m_states[i] = m_states[i];
+    copy->m_names.Resize(m_names.GetSize());
+    for (i = 0; i < copy->m_names.GetSize(); ++i)
+        copy->m_names[i] = m_names[i];
+    return copy;
+}
 
 // FUNCTION: 0054fe00 ?RegisterClass@Light@Elemental@@SAXXZ
 void Light::RegisterClass()

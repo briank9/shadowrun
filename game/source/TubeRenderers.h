@@ -28,6 +28,8 @@ public:
     void WriteTurnedRing(const float* values, const Vec3* eye, const Vec3* up, const Matrix4x3* matrix, float size, unsigned short number,
                          unsigned count, char** place);                // 0x006d55d0
 
+    bool AddsPlaceOfEffect() const { return m_unknownA0; }
+
     static NodeClassData* s_class;                                     // 0x01942170
 
 protected:

@@ -44,6 +44,7 @@
 // INLINE: 005053f0 ??$_Uninit_copy@PAUDecalPoint@Adept@@PAU12@V?$HeapAllocator@UDecalPoint@Adept@@@@@std@@YAPAUDecalPoint@Adept@@PAU12@00AAV?$HeapAllocator@UDecalPoint@Adept@@@@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
 // INLINE: 00505490 ??E?$_Vector_const_iterator@UDecalPoint@Adept@@V?$HeapAllocator@UDecalPoint@Adept@@@@@std@@QAEAAV01@XZ
 // INLINE: 005054b0 ??E?$_Vector_const_iterator@UDecalVertex@Adept@@V?$HeapAllocator@UDecalVertex@Adept@@@@@std@@QAEAAV01@XZ
+// INLINE: 005057f0 ?GetCount@?$DecalList@UDecalPoint@Adept@@@Adept@@QBEIXZ
 // INLINE: 00505830 ?max_size@?$vector@UDecalPoint@Adept@@V?$HeapAllocator@UDecalPoint@Adept@@@@@std@@QBEIXZ
 // INLINE: 00505850 ?allocate@?$HeapAllocator@UDecalPoint@Adept@@@@QAEPAUDecalPoint@Adept@@I@Z
 // INLINE: 005058a0 ?max_size@?$vector@UDecalVertex@Adept@@V?$HeapAllocator@UDecalVertex@Adept@@@@@std@@QBEIXZ
@@ -135,6 +136,8 @@
 // INSTANTIATE: template class std::vector<Adept::DecalVertex, HeapAllocator<Adept::DecalVertex> >;
 namespace Adept
 {
+template <class T> unsigned DecalList<T>::GetCount() const { return size(); }
+
 template <class T> void DecalList<T>::SetSize(unsigned count) { resize(count, T()); }
 // What push_back of the library does. Written out, as cl makes a jump out of a call.
 template <class T> void DecalList<T>::Append(const T& value)

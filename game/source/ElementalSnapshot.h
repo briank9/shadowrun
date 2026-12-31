@@ -89,10 +89,10 @@ public:
 enum ParameterType
 {
     kTypePlace = 0, kTypePlaces = 1, kTypeMatrix = 2, kTypeMatrices = 3, kTypeVector = 4, kTypeVectors = 5, kTypeColor = 6, kTypeColors = 7,
-    kTypeFloat = 8, kTypeFloats = 9, kTypeInt = 10, kTypeInts = 11, kTypeTexture = 12, kTypeEffectValues = 14, kTypeText = 15, kTypeBlock = 16
+    kTypeFloat = 8, kTypeFloats = 9, kTypeInt = 10, kTypeInts = 11, kTypeTexture = 12, kTypeTextures = 13, kTypeEffectValues = 14, kTypeText = 15, kTypeBlock = 16
 };
 // How many units of 16 bytes the value takes.
-unsigned short GetParameterSize(int type, int count);                  // 0x0057f540
+unsigned short GetParameterSize(unsigned short type, unsigned short count);   // 0x0057f540
 
 // Where a value stands, for searching: sorted by the numbers of the values.
 struct ParameterIndex
@@ -122,6 +122,10 @@ enum ParameterNumber
     kOpacity            = 0x3e,                                        // the name is a guess
     kMix                = 0x3f,
     kClipPlanes         = 0x43,                                        // six planes for the shaft of a light
+    kTexturePart        = 0x45,                                        // width, height, left, top; the names of these four are guesses
+    kTextureScales      = 0x47,                                        // four times width, height
+    kTextureShifts      = 0x48,                                        // four times left, top
+    kTextureTurns       = 0x49,
     kPartColor          = 0x11f,                                       // of an sr::AggregatePart
     kVisibleParts       = 0x19a,                                       // of an sr::srAggregateShape, one number for each
     kLitParts           = 0x1a9
@@ -227,7 +231,7 @@ public:
     Parameter* AddMatrixSpace(Snapshot* snapshot, int number, Matrix4x4** out, int count);   // 0x00551200
     Matrix4x3* AddPlaceSpace(Snapshot* snapshot, int number, int count);   // 0x00552fe0
     // These note where the value stands.
-    void SetWorldPlace(Snapshot* snapshot, const Matrix4x3& place);    // 0x00553040
+    Parameter* SetWorldPlace(Snapshot* snapshot, const Matrix4x3& place);   // 0x00553040  0: there is no room
     void SetView(Snapshot* snapshot, const Matrix4x3& view);           // 0x00553060
     void SetWholeView(Snapshot* snapshot, const Matrix4x4& view);      // 0x00553080
     // The same as AddPlace, with the other kind of matrix.
@@ -260,7 +264,13 @@ public:
     ParameterScope* GetOuter() const { return m_outer; }
     void SetOuter(ParameterScope* outer) { m_outer = outer; }
 
-private:
+protected:
+    // The shader needs all values, so that no list of its own is needed.
+    void WantAll()
+    {
+        m_firstWanted = m_firstSorted;
+        m_numWanted = m_numSorted;
+    }
     void Count(unsigned short index)
     {
         if (m_count == 0)
@@ -281,7 +291,7 @@ private:
     Parameter* m_wholeView;                                            // +0x18
 public:
     int   m_kind;                                                      // +0x1c  chooses the shaders, 20 for smoke; a guess
-private:
+protected:
     LitAreas* m_lights;                                                // +0x20  a guess. -1: all of them
     int   m_firstSorted;                                               // +0x24  in Snapshot::m_sortedParameters, with those of the outer groups
     int   m_numSorted;                                                 // +0x28
@@ -457,6 +467,8 @@ public:
     void DeleteBuckets();                                              // 0x00555740
     void CreateBuckets();                                              // 0x00556e00
     void ResizeBuckets(int size);                                      // 0x00555b00
+    // For the constructor.
+    static void SetUpLight(Light* light, const wchar_t* name, bool isEverywhere, Matrix4x3& place);
     void SetCameraValues(ParameterScope* scope, Camera* camera);       // 0x00559370  what every shader gets
     void GetProjectionValues(float* nearDistance, float* farDistance, float* angle, float* aspect, int view) const;   // 0x00555910
     void SetParallelProjection(float nearDistance, float farDistance, float width, float height, int view);   // 0x00555950

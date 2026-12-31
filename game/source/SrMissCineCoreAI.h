@@ -36,7 +36,7 @@ public:
 
 private:
     typedef std::vector<ObjectHandle<ObeyCommandList>, GaiaAllocator<ObjectHandle<ObeyCommandList> > > ObeyCommandLists;
-    typedef std::vector<ResourceId, HeapAllocator<ResourceId> > ObeyCommandListIds;
+    typedef std::vector<ResourceId> ObeyCommandListIds;
 
     ObeyCommandLists   m_obeyCommandLists;                             // +0x370
     ObeyCommandListIds m_obeyCommandListIds;                           // +0x380

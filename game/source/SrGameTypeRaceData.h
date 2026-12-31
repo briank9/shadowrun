@@ -37,7 +37,7 @@ public:
     static NodeClassData* s_class;                                     // 0x01953fe4
 
     typedef std::vector<SpellNumber, HeapAllocator<SpellNumber> > ItemVector;
-    typedef std::vector<ResourceId, HeapAllocator<ResourceId> > LookVector;
+    typedef std::vector<ResourceId> LookVector;
 
     ResourceId        m_firstLook;                                     // +0x10
     ResourceId        m_secondLook;                                    // +0x18

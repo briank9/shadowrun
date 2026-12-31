@@ -6,6 +6,7 @@
 #include "DirectXEffect.h"
 #include "DirectXTables.h"
 #include "DirectXVertexLayout.h"
+#include "File.h"
 #include "SharedWString.h"
 #include "Stream.h"
 #include "FPStateSaver.h"
@@ -31,6 +32,7 @@ enum { kNoValidation = 2, kKeepState = 0x100 };                        // how an
 
 // The size of the text in front of an included file: the folder that the file stands in.
 enum { kFolderSize = 0x100 };
+enum { kReadsInOrder = 0x8000000 };                                    // an attribute for opening a file
 
 // Finds the files that a shader includes.
 class EffectIncludeManager
@@ -40,7 +42,7 @@ public:
     EffectIncludeManager(const SharedString& folder) { m_folder = folder; }
 
     // The parent is the text of the file that includes this one, or 0.
-    virtual int __stdcall Open(int kind, const char* name, const void* parent, const void** data, unsigned* size);   // 0x005378f0, not in here yet
+    virtual int __stdcall Open(int kind, const char* name, const void* parent, const void** data, unsigned* size);
     virtual int __stdcall Close(const void* data);
 
 private:
@@ -317,6 +319,38 @@ bool Rasterizer::SupportsVersion(const SharedString& version)
     if (wanted.GetText()[3] <= best[3])
         return true;
     return false;
+}
+
+// Loads a file that a shader includes. The path is relative to the file that includes it.
+// FUNCTION: 005378f0 ?Open@EffectIncludeManager@DirectX@@UAGHHPBDPBXPAPBXPAI@Z
+int __stdcall EffectIncludeManager::Open(int kind, const char* name, const void* parent, const void** data, unsigned* size)
+{
+    IO::File file;
+    SharedString path;
+    if (parent != 0)
+    {
+        SharedString parentFolder;
+        parentFolder = (const char*)parent - kFolderSize;
+        path.Assign(parentFolder + name);
+    }
+    else
+    {
+        path = name;
+    }
+    path = path.GetShortPath();
+    SharedString folder(path);
+    folder.MakeOwn();
+    folder.TrimToFolder();
+    file.Open(FromUtf8(path), kFileRead, 1, kFileOpenExisting, kReadsInOrder, 0);
+    int length = file.GetRemaining();
+    char* memory = new char[length + kFolderSize];
+    memset(memory, 0, kFolderSize);
+    unsigned folderLength = strnlen(folder.GetText(), 0x7fffffff);
+    memcpy_s(memory, kFolderSize, folder.GetText(), folderLength);
+    file.ReadBytes(memory + kFolderSize, length);
+    *data = memory + kFolderSize;
+    *size = length;
+    return 0;
 }
 
 // Compiles a shader effect from its source file, with settings for the detailed, simple or fast version.

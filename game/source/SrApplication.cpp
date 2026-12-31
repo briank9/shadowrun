@@ -395,7 +395,7 @@ void srApplication::RestoreGraphics(bool changesScreen, unsigned width, unsigned
         const Elemental::RenderTargetManager::Picture& picture = targets->GetPicture();
         width = g_pictureWidth;
         height = g_pictureHeight;
-        SetMenuArea(picture.m_x, picture.m_y, picture.m_width, picture.m_height);
+        SetMenuArea(picture.m_area.m_x, picture.m_area.m_y, picture.m_area.m_width, picture.m_area.m_height);
         if (g_hudRenderer)
             g_hudRenderer->UpdateScreenSize(g_isWideScreen);
         DirectX::PresentParameters parameters = PC::g_rasterizer->m_parameters;

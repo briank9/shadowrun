@@ -3,8 +3,10 @@
 // Particles that are 3D shapes. The functions are at 0x006c9200-0x006ca7a9 in the exe.
 #include "RendererKinds.h"
 #include "ComponentKinds.h"
+#include "ColorFunction.h"
 #include "DirectionFrame.h"
 #include "ElementalAtomList.h"
+#include "ElementalSnapshot.h"
 #include "EmitterMath.h"
 #include "ErrorList.h"
 #include "MatrixFromAnglesCode.h"
@@ -12,6 +14,8 @@
 #include "Physics.h"
 #include "Requests.h"
 #include "Stream.h"
+#include <math.h>
+#pragma intrinsic(fmod)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* value, long newValue, long oldValue);
 
@@ -185,6 +189,75 @@ void ShapeRenderer::UpdateParticle(const float* values, Component* component, Pa
             *number = (float)chosen;
         }
     }
+}
+
+// Draws the shape of a particle with its size, color and part of the texture.
+// FUNCTION: 006c9cc0 ?DrawShape@ShapeRenderer@PixelStorm@@UAEXPAVSnapshot@Elemental@@PAVComponent@2@PBMPAUParticle@2@PAVParameterScope@4@PBUMatrix4x3@@@Z
+void ShapeRenderer::DrawShape(Elemental::Snapshot* snapshot, Component* component, const float* values, Particle* particle,
+                              Elemental::ParameterScope* outer, const Matrix4x3* place)
+{
+    const float& number = component->GetRendererValues(particle)[1];
+    if (number == -1.0f)
+        return;                                                        // the file is not there yet
+    Elemental::Atom* shape = m_shape.GetByCall();
+    if (!shape)
+        return;
+    Elemental::ParameterScope* scope = snapshot->NewScope(outer);
+    if (!scope || !scope->SetWorldPlace(snapshot, *place))
+        return;
+    float size = component->GetRendererReference().GetByCall()->GetSize()->Evaluate(values);
+    Vec4 scale(size, size, size, 1.0f);
+    if (!scope->AddVector4(snapshot, Elemental::kTextScale, scale))
+        return;
+    ColorFunction* function = m_color;
+    float red = function->GetRed()->Evaluate(values);
+    float green = function->GetGreen()->Evaluate(values);
+    float blue = function->GetBlue()->Evaluate(values);
+    float alpha = function->GetAlpha()->Evaluate(values);
+    Vec4 color(red, green, blue, alpha);
+    if (!scope->AddVector4(snapshot, Elemental::kUnknown0C, color))
+        return;
+    float left = m_left->Evaluate(values);
+    float top = m_top->Evaluate(values);
+    float width = m_width->Evaluate(values);
+    float height = m_height->Evaluate(values);
+    Function* picture = m_picture;
+    if (picture->HasCurves())
+    {
+        float number = picture->Evaluate(values);
+        unsigned short row = (unsigned short)(number * width);
+        float picturesPerRow = 1.0f / width;
+        unsigned short column = (unsigned short)(number - row * picturesPerRow);
+        left = fmodf(left + column * width, 1.0f);
+        top = fmodf(top + row * height, 1.0f);
+    }
+    Vec4 part(width, height, left, top);
+    if (!scope->AddVector4(snapshot, Elemental::kTexturePart, part))
+        return;
+    // The same once more for up to four textures.
+    struct Pair { float x, y; };
+    __declspec(align(16)) Pair sizes[4];
+    __declspec(align(16)) Pair corners[4];
+    __declspec(align(16)) float turns[4];
+    for (int i = 0; i < 4; ++i)
+    {
+        sizes[i].x = width;
+        sizes[i].y = height;
+        corners[i].x = left;
+        corners[i].y = top;
+        turns[i] = 0.0f;
+    }
+    if (!scope->AddTexture(snapshot, Elemental::kTextureScales, (Elemental::BaseTexture*)sizes))
+        return;
+    if (!scope->AddTexture(snapshot, Elemental::kTextureShifts, (Elemental::BaseTexture*)corners))
+        return;
+    if (!scope->AddVector4(snapshot, Elemental::kTextureTurns, (const Vec4&)turns))
+        return;
+    scope->EnsureSorted(snapshot);
+    if (shape->IsA(Elemental::AtomList::s_class))
+        ((Elemental::AtomList*)shape)->GetAtom((int)number).GetByCall()->Draw(snapshot, scope);
+    else
+        shape->Draw(snapshot, scope);
 }
 
 // How the numbers are read decides the order of the factors.

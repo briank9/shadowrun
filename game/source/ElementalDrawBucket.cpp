@@ -156,6 +156,10 @@ DrawBucket::DrawBucket(int number) : m_count(0), m_number(number), m_sort(SortBy
 
 // INLINE: 0057e3a0 ??1DrawBucket@Elemental@@UAE@XZ
 
+// Room for this number of steps.
+// FUNCTION: 0057e3c0 ?Resize@DrawBucket@Elemental@@QAEXH@Z
+void DrawBucket::Resize(int size) { m_commands.Resize(size); }
+
 // Adds a drawing step to a group and doubles the room when the group is full.
 // FUNCTION: 0057e460 ?Add@DrawBucket@Elemental@@QAEPAVDrawCommand@2@PAV32@@Z
 DrawCommand* DrawBucket::Add(DrawCommand* command)

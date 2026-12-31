@@ -100,7 +100,9 @@ public:
     virtual void Vf21();
     virtual int __stdcall SetVector(void* place, const void* value);   // +0x88
     virtual void Vf23(); virtual void Vf24(); virtual void Vf25();
-    virtual void Vf26(); virtual void Vf27(); virtual void Vf28(); virtual void Vf29(); virtual void Vf2A();
+    virtual void Vf26(); virtual void Vf27();
+    virtual int __stdcall SetMatrixArray(void* place, const void* values, unsigned count); // +0xa0
+    virtual void Vf29(); virtual void Vf2A();
     virtual void Vf2B(); virtual void Vf2C(); virtual void Vf2D(); virtual void Vf2E(); virtual void Vf2F();
     virtual void Vf30(); virtual void Vf31(); virtual void Vf32();
     virtual int __stdcall GetText(void* place, const char** text);     // +0xcc

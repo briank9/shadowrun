@@ -164,9 +164,9 @@ static __forceinline bool IsInView(const Adept::ViewVolumePair* volumes, const T
 {
     if (volumes == 0)
         return true;
-    if (volumes->m_first->m_numPlanes != 0 && Test(volumes->m_first, bounds, tolerance))
+    if (volumes->m_first->m_sector != 0 && Test(volumes->m_first, bounds, tolerance))
         return true;
-    if (volumes->m_second->m_numPlanes != 0 && Test(volumes->m_second, bounds, tolerance))
+    if (volumes->m_second->m_sector != 0 && Test(volumes->m_second, bounds, tolerance))
         return true;
     return false;
 }
