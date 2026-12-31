@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 96.9% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the z column of the first matrix product and in the middle of the second.
+// STATUS: PARTIAL 97.0% Quaternion bone alignment, exact length, frame and calls. Left: operand order and registers in the z column of the first matrix product and in the middle of the second.
 // Turns a bone halfway toward an input orientation: finds the rotation that takes the reference bone's bind-pose
 // axis to the input's axis, applies it to the bone, then writes the slerp midpoint, relative to that bone, to dest.
 // The mix of accessors in the two products was found by search (fitted to the bytes, not proven wording).
@@ -107,8 +107,9 @@ void Orient_ComputeRelativeMatrix(Skeleton* skeleton, int ref, int bone, int des
         Matrix r;
         // Rotation from the bind pose's second axis to the input's.
         Vec3 to, from;
+        const Vec3& axis = input.m[1];
         const Vec3& bindAxis = skeleton->bind[ref].m[1];
-        to.SetNormalized(input.m[1]);
+        to.SetNormalized(axis);
         from.SetNormalized(bindAxis);
         q.FromUnitVectors(from, to);
         r.SetRotation(q);
