@@ -4,6 +4,14 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2912: Improve 00a6ecb0 (1 hard batch)
+
+- **Give a first value its own variable:** the first grid axis is chosen once before the loop, and `axis` changes inside the loop. With one variable for both, the compiler made an extra `lea` and rotated three stack slots. With `first = ...; cell[first] -= ...; axis = first;` both are right. That one change gave most of the gain.
+- **A wrong frame size can hide a right wording:** one wording fixed all instructions of a block, but made the frame 16 bytes smaller, so every stack offset looked wrong. Compare with the offsets left out, and count how many different slot shifts there are.
+- **Look at matched functions of the same class:** the matched 00a58030 has the full helper that converts a point to grid cells. It fixes the operand order that no wording of the shortened version could fix. It is not in this version yet, because it moves other x87 rows.
+- **A returned value is a copy:** the compiler orders `step * hkToIntFast(x)` by the returned copy, not by the local that was written. The original seems to use the local directly.
+- **Try leaving changes out at the end:** the best form of the search had 24 changes. Five of them were enough.
+
 ## PR 2911: hard_2310, hard_2311: 00c1f810 and 00a9e7f0 MATCH without filler; filler gone from 3 neighbours
 
 All of this is VS2005 RTM and x87. Details are in the log lines.

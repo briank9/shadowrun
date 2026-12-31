@@ -342,6 +342,12 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - A loop of two rounds and the same statements written out give the same instructions but other numbers: try both. A pair that is swapped only in the first of several equal calls means that a page of 32 numbers ends there.
   - A `setne` too many: the accessor returns `hkBool&`, not `bool&` (00a9a250).
   - 00be6010: `f(*in.a, *in.b)` loads b first, two named references load a first; a method of a small row struct gives other registers than a raw pointer; the order of the declarations picks the stack slot. Read the wrong places in context first, that found all three.
+- **00a6ecb0 61.8% to 81.4%, 72 instead of 214 rows with stack places (PR 2912):**
+  - Give the FIRST value a variable of its own when it is chosen before a loop that changes it: `first = ...; cell[first] -= ...; axis = first;`. One variable for both made an extra `lea` and rotated three stack slots.
+  - A wrong frame size can hide a right wording: compare with stack places left out, and count how many different shifts there are.
+  - Matched functions of the same class may hold the full version of a helper (00a58030 turns a point into grid cells).
+  - cl orders a product by the copy that a helper returns, not by the local that was written; use the local directly if the order is wrong.
+  - When a search ends with many changes, leave them out one by one: 5 of 24 were enough.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
