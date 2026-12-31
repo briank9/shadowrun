@@ -1,8 +1,10 @@
-// STATUS: 97.7% (7959 of 7959 bytes) exact length, frame and all stack slots, first matrix product exact, 56 of 1634 rows wrong. Left: operand order in the blend of the two camera places (both calls) and in the position row of the last matrix product
+// STATUS: MATCH (needs marked filler)
 // NOTE: FitsWorld is a made-up name for the inline box test; its locals must end before linearCast, the original never stores the last mx values
 // DOES: [Camera] Per-frame update of the character-follow camera: springs the view angles toward the look direction, blends two camera poses, pulls the camera in with a Havok linear cast, then writes the camera matrix.
 // NOTE: HandleEntry is the volatile type of game/source/HandleTable.h; the write lock is that of game/source/World.h; Mat3, Mat43 and Transform are the 16 byte aligned matrices of game/source/GameMath.h
 // NAME: CamCtrl::Update (made up)
+// NOTE: only the order of SSE2 multiplications was open. The compiler sorts the factors by value number modulo 2048, so the number of inlined calls decides it
+// FILLER: the row0 to row5 layers of the read-only operator[] and the wrappers BlendPlaces2 and BlendPlaces3 add no code, they only move the value numbers
 // FUNCTION: 0x008f7160
 #pragma warning(disable:4291)
 #include <math.h>
@@ -21,8 +23,8 @@ struct Vec3 {
     __forceinline Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
     __forceinline Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
 };
-template<class T> __forceinline T TMin(T a, T b) { return a < b ? a : b; }
-template<class T> __forceinline T TMax(T a, T b) { return a > b ? a : b; }
+#define TMin(a, b) ((a) < (b) ? (a) : (b))
+#define TMax(a, b) ((a) > (b) ? (a) : (b))
 struct hkBool { char m; __forceinline hkBool() {} __forceinline hkBool(bool b) { m = (char)b; } __forceinline operator bool() const { return m != 0; } };
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -43,8 +45,15 @@ struct __declspec(align(16)) Mat3 {
     __forceinline explicit Mat3(const Vec3& a) { SetFromEulerAngles(a); }
     Mat3* SetFromEulerAngles(const Vec3& a);
     Mat3* FromQuat(const Quat& q);
-    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
-    __forceinline float* operator[](int i) { return &(&x)[i].x; }
+    // FILLER: row0 to row5 only move the value numbers
+    __forceinline const float* row0(int i) const { return &(&x)[i].x; }
+    __forceinline const float* row1(int i) const { return row0(i); }
+    __forceinline const float* row2(int i) const { return row1(i); }
+    __forceinline const float* row3(int i) const { return row2(i); }
+    __forceinline const float* row4(int i) const { return row3(i); }
+    __forceinline const float* row5(int i) const { return row4(i); }
+    __forceinline const float* operator[](int i) const { return row5(i); }
+    __forceinline float* operator[](int i) { return &x.x + 3 * i; }
 };
 struct __declspec(align(16)) Mat43 {
     Vec3 x, y, z, position;
@@ -52,12 +61,26 @@ struct __declspec(align(16)) Mat43 {
     __forceinline Mat43(const Quat& q, const Vec3& p) : position(p) { FromQuat(q); }
     Mat3* FromQuat(const Quat& q);
     Mat3* SetFromEulerAngles(const Vec3& a);
-    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
-    __forceinline float* operator[](int i) { return &(&x)[i].x; }
+    // FILLER: row0 to row5 only move the value numbers
+    __forceinline const float* row0(int i) const { return &(&x)[i].x; }
+    __forceinline const float* row1(int i) const { return row0(i); }
+    __forceinline const float* row2(int i) const { return row1(i); }
+    __forceinline const float* row3(int i) const { return row2(i); }
+    __forceinline const float* row4(int i) const { return row3(i); }
+    __forceinline const float* row5(int i) const { return row4(i); }
+    __forceinline const float* operator[](int i) const { return row5(i); }
+    __forceinline float* operator[](int i) { return &x.x + 3 * i; }
 };
 struct __declspec(align(16)) Transform { Vec3 x, y, z, position; 
-    __forceinline const float* operator[](int i) const { return &(&x)[i].x; }
-    __forceinline float* operator[](int i) { return &(&x)[i].x; }
+    // FILLER: row0 to row5 only move the value numbers
+    __forceinline const float* row0(int i) const { return &(&x)[i].x; }
+    __forceinline const float* row1(int i) const { return row0(i); }
+    __forceinline const float* row2(int i) const { return row1(i); }
+    __forceinline const float* row3(int i) const { return row2(i); }
+    __forceinline const float* row4(int i) const { return row3(i); }
+    __forceinline const float* row5(int i) const { return row4(i); }
+    __forceinline const float* operator[](int i) const { return row5(i); }
+    __forceinline float* operator[](int i) { return &x.x + 3 * i; }
 };
 struct __declspec(align(16)) Xf16 {
     hkVector4 a, b, c, d;
@@ -350,26 +373,41 @@ __forceinline void Compose(Transform& o, const Mat3& A, const Mat3& B, const Vec
     o[2][2] = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
     o[3][2] = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
 }
+__forceinline void ComposeNamed(Transform& o, const Mat3& A, const Mat3& B, const Vec3& p, const Vec3& t)
+{
+    o.x.x = B[0][0] * A[0][0] + B[0][1] * A[1][0] + B[0][2] * A[2][0];
+    o.y.x = B[1][0] * A[0][0] + B[1][1] * A[1][0] + B[1][2] * A[2][0];
+    o.z.x = B[2][0] * A[0][0] + B[2][1] * A[1][0] + B[2][2] * A[2][0];
+    o.position.x = p.x * A[0][0] + p.y * A[1][0] + p.z * A[2][0] + t.x;
+    o.x.y = B[0][0] * A[0][1] + B[0][1] * A[1][1] + B[0][2] * A[2][1];
+    o.y.y = B[1][0] * A[0][1] + B[1][1] * A[1][1] + B[1][2] * A[2][1];
+    o.z.y = B[2][0] * A[0][1] + B[2][1] * A[1][1] + B[2][2] * A[2][1];
+    o.position.y = p.x * A[0][1] + p.y * A[1][1] + p.z * A[2][1] + t.y;
+    o.x.z = B[0][0] * A[0][2] + B[0][1] * A[1][2] + B[0][2] * A[2][2];
+    o.y.z = B[1][0] * A[0][2] + B[1][1] * A[1][2] + B[1][2] * A[2][2];
+    o.z.z = B[2][0] * A[0][2] + B[2][1] * A[1][2] + B[2][2] * A[2][2];
+    o.position.z = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
+}
 __forceinline void Compose5(Transform& o, const Mat43& a, const Mat3& b, const Vec3& t)
 {
-    o[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
-    o[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    o[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
-    o[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + t.x;
-    o[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
-    o[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
-    o[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
-    o[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + t.y;
-    o[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    o[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    o[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    o[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + t.z;
+    o.x.x = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    o.y.x = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    o.z.x = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    o.position.x = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + t.x;
+    o.x.y = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    o.y.y = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    o.z.y = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    o.position.y = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + t.y;
+    o.x.z = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    o.y.z = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    o.z.z = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    o.position.z = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + t.z;
 }
 __forceinline void XfPoint(Vec3& r, const Vec3& p, const Mat3& A, const Vec3& t)
 {
-    r.x = p.x * A[0][0] + p.y * A[1][0] + p.z * A[2][0] + t.x;
-    r.y = p.x * A[0][1] + p.y * A[1][1] + p.z * A[2][1] + t.y;
-    r.z = p.x * A[0][2] + p.y * A[1][2] + p.z * A[2][2] + t.z;
+    r.x = p[0] * A[0][0] + p[1] * A[1][0] + p[2] * A[2][0] + t.x;
+    r.y = p[0] * A[0][1] + p[1] * A[1][1] + p[2] * A[2][1] + t.y;
+    r.z = p[0] * A[0][2] + p[1] * A[1][2] + p[2] * A[2][2] + t.z;
 }
 __forceinline Vec3 XfPointV(const Vec3& p, const Mat3& A, const Vec3& t) { Vec3 r; XfPoint(r, p, A, t); return r; }
 __forceinline void Rot(Vec3& r, const Vec3& p, const Mat3& A)
@@ -385,6 +423,13 @@ __forceinline void Lerp(Vec3& r, const Vec3& a, const Vec3& b, float t)
     r[1] = a[1] * s + b[1] * t;
     r[2] = a[2] * s + b[2] * t;
 }
+__forceinline void BlendPlaces(Vec3& r, Quat& q, const Vec3& a, const Quat& qa, const Vec3& b, const Quat& qb, float t)
+{
+    Lerp(r, a, b, t);
+    q.Slerp(qa, qb, t);
+}
+__forceinline void BlendPlaces2(Vec3& r, Quat& q, const Vec3& a, const Quat& qa, const Vec3& b, const Quat& qb, float t) { BlendPlaces(r, q, a, qa, b, qb, t); } // FILLER
+__forceinline void BlendPlaces3(Vec3& r, Quat& q, const Vec3& a, const Quat& qa, const Vec3& b, const Quat& qb, float t) { BlendPlaces2(r, q, a, qa, b, qb, t); } // FILLER
 
 
 __forceinline hkBool FitsWorld(hkWorld* world, const hkCollidable* coll, const Xf16& xf, const hkVector4& to)
@@ -448,7 +493,6 @@ __declspec(noinline) Angles& Angles::FromVector(const Vec3& v)
 
 
 
-__forceinline bool Less(const double& a, const double& b) { return a < b; }
 struct CamCtrl {
     char pad0[0xc];
     unsigned handle;                 // 0x0c
@@ -573,7 +617,7 @@ void CamCtrl::Update(float dt, float dt2)
         use = true;
     } else {
         if (f1bc < f1b8) use = true;
-        if (below && Less(age, 2.0f)) use = false;
+        if (below && age < 2.0f) use = false;
     }
     PosObj* po = ch->h60.Get();
     if (CanActivateChild()) {
@@ -719,12 +763,10 @@ void CamCtrl::Update(float dt, float dt2)
                 }
             }
             f = blend;
-            Lerp(lp, pos, pos2, f);
-            q.Slerp(qa, qb, f);
+            BlendPlaces3(lp, q, pos, qa, pos2, qb, f);
         } else {
             blend = 1.0f;
-            Lerp(lp, pos, pos2, 1.0f);
-            q.Slerp(qa, qb, 1.0f);
+            BlendPlaces3(lp, q, pos, qa, pos2, qb, 1.0f);
         }
         Mat43 C(q, lp);
         Compose5(m, C, A, base);
@@ -743,7 +785,7 @@ void CamCtrl::Update(float dt, float dt2)
         pos.y += pos2.y;
         pos.z += pos2.z;
         Mat3 G(Static_GetInitBlock());
-        Compose(m, G, R, op, pos);
+        ComposeNamed(m, G, R, op, pos);
         cam->SetMatrix(&m);
     }
     if (cam->mode > 2) {
