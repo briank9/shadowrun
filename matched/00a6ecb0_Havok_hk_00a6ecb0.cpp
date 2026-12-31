@@ -1,4 +1,4 @@
-// STATUS: 61.8% (from 57.9%, 6123/6119 B; EX 91->85, NS 24->18 via difflib.SequenceMatcher on disasm_exe/disasm_obj with relocs masked to A and [esp+S] slot mask; 0 regressions); phase ^= 2 before cell[axis]/tm update fixed H7 (cell+=step reg) and H8 (vertical head/tls); left: H1 0x0060 fld/fmul, H2/H3 clip fld+imul, H4 0x0a4f lea ecx, H5 0x0c39 zb store, H6 0x101b tri xor, H9 0x132f/1344 fisub, and (0x20,0x28,0x2c) 3-slot cycle
+// STATUS: 81.4% (6123/6119 bytes, no filler). The stack layout is exact outside the vertical ray part. Left: operand order of the first product in the cell setup, the two products with the rounded number (the original uses it straight from memory), tri ^= flip (the original works in eax and then copies), and the order of subX and subZ in the vertical part.
 // DOES: [Physics] Casts a ray against a sampled height field: walks the grid cells and diagonals the ray crosses, compares its height with the field at each crossing, and reports every hit triangle with its normal to the collector
 // NOTE: Havok's timer and its float to int rounding are inline asm in the original too; no other asm.
 // FUNCTION: 00a6ecb0
@@ -192,7 +192,8 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
         union { hkReal f[4]; hkUint32 i[4]; } u;
         u.f[0] = input.m_from(0) + m_floatToIntOffsetFloorCorrected(0);
         u.f[2] = input.m_from(2) + m_floatToIntOffsetFloorCorrected(2);
-        u.f[0] *= m_floatToIntScale(0); u.f[2] *= m_floatToIntScale(2);
+        hkReal& u0 = u.f[0]; hkReal& u2 = u.f[2];
+        u0 *= m_floatToIntScale(0); u2 *= m_floatToIntScale(2);
         u.f[0] = hkReal(u.f[0] + 196608.0);
         u.f[2] = hkReal(u.f[2] + 196608.0);
         cell[0] = (short)(u.i[0] >> 6);
@@ -288,23 +289,25 @@ zDone:
     if (tDelta(1) != 0.0f) tMax[1] = (hkReal(cell[1]) - from(1)) * tDelta(1) * step[1]; else tMax[1] = HK_REAL_MAX;
 
     int axis;
+    int first;
     {
-        hkVector4 tPrev;
-        if (tDelta(0) == 0.0f) tPrev(0) = -HK_REAL_MAX; else tPrev(0) = tMax[0] - tDelta(0);
-        if (tDelta(1) == 0.0f) tPrev(1) = -HK_REAL_MAX; else tPrev(1) = tMax[1] - tDelta(1);
-        if (tDelta(2) == 0.0f) tPrev(2) = -HK_REAL_MAX; else tPrev(2) = tMax[2] - tDelta(2);
+        hkReal tPrev[3];
+        if (tDelta(0) == 0.0f) tPrev[0] = -HK_REAL_MAX; else tPrev[0] = tMax[0] - tDelta(0);
+        if (tDelta(1) == 0.0f) tPrev[1] = -HK_REAL_MAX; else tPrev[1] = tMax[1] - tDelta(1);
+        if (tDelta(2) == 0.0f) tPrev[2] = -HK_REAL_MAX; else tPrev[2] = tMax[2] - tDelta(2);
         if (useDiag) {
-            if (phase == 0) axis = 1;
-            else axis = (tPrev(0) > tPrev(2)) ? 0 : 2;
+            if (phase == 0) first = 1;
+            else first = (tPrev[0] > tPrev[2]) ? 0 : 2;
         } else if (absD(0) < absD(2)) {
-            if (phase != 0) axis = 2;
-            else axis = (tPrev(0) > tPrev(1)) ? 0 : 1;
+            if (phase != 0) first = 2;
+            else first = (tPrev[0] > tPrev[1]) ? 0 : 1;
         } else {
-            if (phase != 0) axis = 0;
-            else axis = (tPrev(1) > tPrev(2)) ? 1 : 2;
+            if (phase != 0) first = 0;
+            else first = (tPrev[1] > tPrev[2]) ? 1 : 2;
         }
     }
-    cell[axis] -= step[axis]; tMax[axis] -= tDelta(axis);
+    cell[first] -= step[first]; tMax[first] -= tDelta(first);
+    axis = first;
 
     hkReal prevH = HK_REAL_MAX; hkReal prevY = 0.0f; hkReal prevT = -1.0f;
 
@@ -326,8 +329,8 @@ zDone:
             hkReal f = hkMath::fabs(p(0) - cell[0]);
             h = (ha - hb) * f + hb;
         } else {
-            hkReal f = hkMath::fabs(p(0) - cell[0]);
             int zb = z;
+            hkReal f = hkMath::fabs(p(0) - cell[0]);
             if (useDiag) zb -= step[2]; else za -= step[2];
             hkReal ha = getHeightAt(xPrev, za);
             hkReal hb = getHeightAt(x, zb);
@@ -411,7 +414,7 @@ vertical:
         // vertical ray: a single cell
         if (hkUint32(cell[0]) >= hkUint32(m_xRes - 1) || hkUint32(cell[2]) >= hkUint32(m_zRes - 1)) return;
         int x = cell[0]; int z = cell[2]; hkShapeRayCastOutput output; hkReal fx = hkReal(x); hkReal fz = hkReal(z); hkReal subZ = from(2) - fz; hkReal subX = from(0) - fx;
-        hkVector4& normal = output.m_normal; normal.setAll(1.0f);
+        output.m_normal.setAll(1.0f); hkVector4& normal = output.m_normal;
         int tri;
         hkReal height;
         if (getTriangleFlip()) {
