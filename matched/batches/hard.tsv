@@ -2380,3 +2380,4 @@ hard_2378	009f07d0	Wwise::Geom_ComputeContactPoints	19419	29.0%, 8 tries; partia
 hard_2379	00671b90	w_QueryPerformanceCounter	56	25.0%, 8 tries; x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
 hard_2380	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 8 tries
 hard_2381	00be6010	Havok::FUN_00be6010	16424	92.5%, 11 tries; hkSolverBuildJacobianFromAtoms: length exact (16424/16424 B). With the stack offsets left out, 29 of 3995 instructions before the jump table differ (44 before). Most of the lost byte score is a 2-byte shift that starts in the pulley case. Left
+hard_2382	00a6ecb0	Havok::hk_00a6ecb0	6119	81.4%, improved from 61.8, 10 tries; 6123/6119 bytes, no filler). The stack layout is exact outside the vertical ray part. Left: operand order of the first product in the cell setup, the two products with the rounded number (the original uses it straight from 
