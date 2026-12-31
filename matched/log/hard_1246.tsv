@@ -1,0 +1,1 @@
+0098879f	0.0	12	0	-	skipped: linker delay-load stub (mov eax,IAT slot; jmp Thunk_DelayLoadHelper), not C++
