@@ -4,6 +4,24 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2879: Log four unchanged hard batches (hard_2252-hard_2314)
+
+Observations from this round; none of them is confirmed by a full match.
+
+- 004c1a00: plain `Vec4::operator=` makes the scale prefetch `[ecx+edx]`, while the four-field named assign keeps the position prefetch `[edx+ecx]`. One assign form did not satisfy both loops. `At()` on both quaternion sides breaks the products.
+- 004c1a00: the named `MulAddF` result and the four named `Vec4::operator=` fields are still required for 99.7%; no natural replacement kept that score. The prologue `identity.x` load and the d0 sum did not move.
+- 00bed6f0: a full Halo 3 `enable_motors` rewrite grows the frame from `0x274` to `0x294`. `hkPadSpu` on every `ChainSolver` field leaves the three loop-counter slots rotated and swaps two x87 products. `p = i - 1` as its own counter still gives the original slots with the wrong steps.
+- 00bed6f0: motor status needs `(axis << 1)`; `2 * axis` is a large instruction change. The original uses `add cl, cl`.
+- 008f7160: writing Lerp outputs by name (`r.x = ...`) shortens the function by 27 bytes; `r[i]` keeps the 7959-byte length. `p[i]` only in the first Compose makes the second blend exact and drops instruction rows, but the first product loads `pos` too early and the byte score falls to 97.1%.
+- 00405aa0: `if (false) { DebugPrint(DebugText("run")); }` before `PCNetworkManager` produces the original empty unwind state. `~FloatBox() { value = 0; }` is what keeps the late `movss [esp+0x188]`. Equal `s = screen` stores in both `InitGame` arms raise the byte score to 99.2% and cut slot rows, but `cmd` then homes at `0x24` instead of `0x28`, so that form was not installed.
+
+## PR 2878: 00b13700 (hard_2266): 39.8% -> 41.7% (exact 7170 B, EX 126 -> 124)
+
+- **Inlining `minSafe` (`tol_minsafe_inline`) is a raw-byte trap on `00b13700`:** removing `const double minSafe` jumped `check.py` from `41.7% → 75.4%` (`0x400..0xdff` stopped drifting by 1 byte) while actually regressing instruction diffs (`EX 124 → 137`, `NS 98 → 104`, breaking `CR`, `VL`, and `TL`). Rejected; always verify with reloc-normalized `objdump`+`difflib`.
+- **Placing `gsk.m_10 = 0` right after `angA.setMul4` hits `xor eax, eax` scheduling:** VS2005 SP1 emits `mov [esp + 0x340], eax` at exact `0x10e` (down from `0x1c9`) and flips bool store order to `0x17, 0x6f`, whereas putting the bools after `gsk.m_10 = 0` turns them into `mov byte [esp+X], al` (-1 B) instead of immediate `0`.
+- **Clean Halo 3 `hkContinuousGsk.cpp` rewrite confirms `do..while` and SP1 on `00b13700`:** `for (int i = dimB - 1; i >= 0; --i)` in `trp_10` alone adds **+575 B** (`7170 → 7745 B`), matching the bloat of the clean Halo 3 draft (`7773 B`, `576` NS). On the clean draft, SP1 (`7773 B`, `576` NS) decisively beats RTM (`8010 B`, `831` NS), while on the tuned `00b13700` file RTM and SP1 emit identical bytes.
+- **Diagnostic `dpad_top_1..32` proves entry bool placement (`0x74,0x79` vs `0xc3,0xca`) is not a global symbol-number offset:** adding 1–32 dummies moved `m_10` and `VL`/`CM` in waves (`dpad_top_16` `VL 49 → 45`, `dpad_top_31` `CM 23 → 19`), and equal dummy counts in different scopes (`top`/`loop`/`toi`/`cp`/`weld`) gave identical output — yet the two bool stores stayed pinned at `0x74,0x79` across every single `dpad` variant.
+
 ## PR 2877: hard_2291: 00be6010 remove extra forceB/motorAxis refs (83->72 exact, 45->36 slot-masked)
 
 - **Judge edits to large RTM functions by aligned instruction diffs (with and without stack offsets) and per-cluster counts, not raw byte score alone**: in `00be6010` (`16,424 B`), removing `const hkVector4& forceB = dirB;` dropped the byte score from `98.0%` to `92.3%` because of a 2-byte shift across `0x332c..0x37bf` (`mov edi, edi` loop alignment padding), while matching all ~400 instructions in `0x3338..0x378c` and cutting `C10` diffs from `26` to `15`.

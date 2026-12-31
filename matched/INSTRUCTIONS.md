@@ -290,6 +290,13 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
 - **No gain, findings only (PRs 2875, 2876), do not repeat:**
   - 006ae9b0: 350 forms and all compiler flags. Reading through `ctx->views->Data()` stops cl from moving `positions` out of the loop, but only while `views` and `count` are both read directly; any local copy brings the move back. No form gives two reads of `ctx->views` and the reload in the loop together.
   - 0054d0f0: `const Vec3& rc = s.c; Vec3 c = rc;` changes the reload order after the call. 008befb0: `for (j < 3)` fits the x87 setup better than the written-out loop. 00987d80: `goto fail_exit` keeps the loop body, `return false` moves the loop decrement. 0075cf20: `Award(vf32(), ...)` shares the read of the vtable, but in the wrong register.
+- **00b13700 a little closer (PR 2878: 164 instead of 169 rows differ with stack offsets), and findings without a gain (PR 2879):**
+  - Order of a sum of three squares: `(x*x + y*y) + z*z` as in the Halo 3 text, not x, z, y; the order of two stores of the same value (`m_numPoints2 = n; m_numPoints = n;`) also follows Halo 3. Compare such small orders with the reference line by line.
+  - 00b13700: a score that jumps (41.7 to 75.4% by removing the local `minSafe`) can still be worse: 137 instead of 124 rows differed. Count lined-up rows (`insndiff.py`) before you believe it. The two bool stores at the entry do not react to extra names at all, so they are no question of symbol numbers.
+  - 004c1a00: the named result in `MulAddF` and the four named fields in `Vec4::operator=` are still needed. One form of `operator=` does not fit both loops: plain gives the scale prefetch, named gives the position prefetch.
+  - 00bed6f0: `axis << 1`, not `2 * axis` (`add cl, cl`). Rewriting all of `enable_motors` after Halo 3 makes the frame too big.
+  - 008f7160: write the result of Lerp by index (`r[i]`), by name it is 27 bytes shorter.
+  - 00405aa0: `if (false) { DebugPrint(DebugText("run")); }` in front of `PCNetworkManager` gives the empty unwind state; `~FloatBox() { value = 0; }` keeps a late store.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
