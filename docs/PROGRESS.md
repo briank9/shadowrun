@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-31 11:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-31 11:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -18,8 +18,8 @@ _Updated 2026-12-31 11:29 by `tools/match/progress.py`. Every number here is re-
 
 | part | functions | |
 |---|---:|---|
-| Game and engine | 27 | `004c1a00` 99.7%, `00405aa0` 98.6%, `008befb0` 98.0%, `0096c5f0` 97.9%, `008f7160` 97.7%, `0096ba50` 96.9%, `0095bc00` 96.1%, `0090f600` 93.9%, `007b97d0` 87.4%, `00987d80` 87.4%, `0070f0c0` 85.3%, `00514380` 76.7%, `00969950` 70.7%, `00671ab0` 59.1%, `007b6a20` 48.7%, `004b5ca0` 43.8%, `006ae9b0` 25.7%, `00671b90` 25.0%, `0098b1b0` 23.7%, `00671c50` 16.8%, `00671dc0` 16.8%, `00671ea0` 11.9%, `00671bd0` 5.3%, `00671f90` 2.6%, `005f006e` 0.0%, `00671a60` 0.0%, `00671a80` 0.0% |
-| Wwise (sound) | 7 | `009e99e0` 99.9%, `009fa290` 99.9%, `00a014d0` 99.9%, `009ab6a0` 96.9%, `009fd1f0` 89.8%, `009ec730` 78.2%, `009f07d0` 29.0% |
+| Game and engine | 27 | `004c1a00` 99.7%, `00405aa0` 98.6%, `008befb0` 98.0%, `0096c5f0` 97.9%, `008f7160` 97.7%, `0096ba50` 97.0%, `0095bc00` 96.1%, `0090f600` 93.9%, `007b97d0` 87.4%, `00987d80` 87.4%, `0070f0c0` 85.3%, `00514380` 76.7%, `00969950` 70.7%, `00671ab0` 59.1%, `007b6a20` 48.7%, `004b5ca0` 43.8%, `006ae9b0` 25.7%, `00671b90` 25.0%, `0098b1b0` 23.7%, `00671c50` 16.8%, `00671dc0` 16.8%, `00671ea0` 11.9%, `00671bd0` 5.3%, `00671f90` 4.2%, `005f006e` 0.0%, `00671a60` 0.0%, `00671a80` 0.0% |
+| Wwise (sound) | 7 | `009e99e0` 99.9%, `009fa290` 99.9%, `00a014d0` 99.9%, `009ab6a0` 96.9%, `009fd1f0` 89.9%, `009ec730` 79.4%, `009f07d0` 29.0% |
 | Havok (physics, animation) | 7 | `00c1f810` 99.8%, `00bed6f0` 99.7%, `00a9e7f0` 99.3%, `00b09ac0` 99.1%, `00be6010` 92.3%, `00a6ecb0` 61.8%, `00b13700` 41.7% |
 
 ## Over time
@@ -78,12 +78,12 @@ Last 7 days: **384 more functions**.
 
 ## Who is working on what
 
-_As of 2026-12-31 16:29 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-31 16:31 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| jar311 | 45: hard_1166, hard_1242, hard_1243, hard_1244, hard_1245, hard_1246, hard_1247, hard_1248, hard_1249, hard_1262, hard_1263, hard_1273 ... | 57 |
-| briank9 | 2: hard_2241, hard_2250 | 8 |
+| jar311 | - | 102 |
+| briank9 | - | 10 |
 | burkewm | - | 5 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
 | Bryman360 | 1: hard_2318 | 0 |
@@ -95,10 +95,10 @@ _As of 2026-12-31 16:29 UTC (updated with every claim, renew and batch commit; a
 | [00b99f33](../matched/00b99f33_Parse_SiuxHeaderRecords.cpp) | `Parse_SiuxHeaderRecords` | 330 |
 | [00c18080](../matched/00c18080_Havok_FUN_00c18080.cpp) | `Havok::FUN_00c18080` | 7080 |
 | [004c4340](../matched/004c4340_Mat4_MultiplyTransforms.cpp) | `Mat4_MultiplyTransforms` | 6271 |
-| [00c02460](../matched/00c02460_Havok_Physics_BuildJacobianRow.cpp) | `Havok::Physics_BuildJacobianRow` | 22068 |
-| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00c11850](../matched/00c11850_Havok_FUN_00c11850.cpp) | `Havok_FUN_00c11850` | 25232 |
+| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00bfc200](../matched/00bfc200_Havok_Img_BlendPixelRows.cpp) | `Havok::Img_BlendPixelRows` | 25180 |
+| [00c02460](../matched/00c02460_Havok_Physics_BuildJacobianRow.cpp) | `Havok::Physics_BuildJacobianRow` | 22068 |
 | [00a3d7a0](../matched/00a3d7a0_Havok_FUN_00a3d7a0.cpp) | `Havok::FUN_00a3d7a0` | 4500 |
 | [00b0eb80](../matched/00b0eb80_FUN_00b0eb80.cpp) | `Havok::FUN_00b0eb80` | 5854 |
 | [00bf5d30](../matched/00bf5d30_Havok_Physics_StepSolverPass.cpp) | `Havok::Physics_StepSolverPass` | 3706 |

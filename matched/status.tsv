@@ -23991,8 +23991,7 @@ matched/00671c20_FUN_00671c20.cpp	7aa1a96c9da1	00671c20	FUN_00671c20	100.0	37
 matched/00671c50_std_bad_alloc_ctor_dtor.cpp	355c2b8f544a	00671c50	std::bad_alloc::ctor_dtor	16.8	368
 matched/00671dc0_Timer_AccumulateAndTick.cpp	dd7394bb79ea	00671dc0	Timer_AccumulateAndTick	16.8	214
 matched/00671ea0_Timer_UpdateElapsed.cpp	3cacf3c44a43	00671ea0	Timer_UpdateElapsed	11.9	235
-matched/00671f90_Timer_GetPerfCounterSeconds.cpp	d2d8d0201b57	00671f90	Timer_GetPerfCounterSeconds	2.6	192
-matched/00671f90_Timer_GetPerfCounterSeconds.cpp	d2d8d0201b57	00671f90	Timer_GetPerfCounterSeconds	2.6	192
+matched/00671f90_Timer_GetPerfCounterSeconds.cpp	6738e8f82201	00671f90	Timer_GetPerfCounterSeconds	4.2	192
 matched/00672050_Global_SetHandleValue.cpp	1c8f8baf0bb2	00672050	Global_SetHandleValue	100.0	10
 matched/00672060_Global_ClearHandleValue.cpp	17aba70e5338	00672060	Global_ClearHandleValue	100.0	11
 matched/00672070_FUN_00672070.cpp	e2cd979c1983	00672070	FUN_00672070	100.0	12
@@ -45901,7 +45900,7 @@ matched/0096b170_Class_CountPrefixMatches.cpp	a8475371da20	0096b170	Class_CountP
 matched/0096b3f0_Ai_CheckVisibilityAndDistance.cpp	2ae9dda6dff2	0096b3f0	Ai_CheckVisibilityAndDistance	100.0	847
 matched/0096b740_sr_Biped_vf93.cpp	310e6de7959c	0096b740	sr::Biped::vf93	100.0	627
 matched/0096b9c0_Anim_IsGroundedState.cpp	e50cf46cb6d1	0096b9c0	Anim_IsGroundedState	100.0	130
-matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	f39e578cd3c4	0096ba50	Orient_ComputeRelativeMatrix	96.9	2968
+matched/0096ba50_Orient_ComputeRelativeMatrix.cpp	8e7cb30ae473	0096ba50	Orient_ComputeRelativeMatrix	97.0	2968
 matched/0096c5f0_Light_ComputeShadingTerms.cpp	19b730544ff1	0096c5f0	Light_ComputeShadingTerms	97.9	3141
 matched/0096d240_Obj_CopyVec4FromHandle.cpp	7f1236af9605	0096d240	Obj_CopyVec4FromHandle	100.0	169
 matched/0096d2f0_Wrap_00468cc0.cpp	6cf6829a6215	0096d2f0	Wrap_00468cc0	100.0	169
@@ -50804,7 +50803,7 @@ matched/009e52f0_Wwise_Mix_BlendFloatArrays.cpp	5de32a8f3d37	009e52f0	Wwise::Mix
 matched/009e64e0_Wwise_Filter_ProcessDelayLines.cpp	afd46097f833	009e64e0	Wwise::Filter_ProcessDelayLines	100.0	5187
 matched/009e7930_Wwise_Filter_ProcessBlocksA.cpp	672283103f50	009e7930	Wwise::Filter_ProcessBlocksA	100.0	8364
 matched/009e99e0_Wwise_Filter_ProcessBlocksB.cpp	8447ec8d1b51	009e99e0	Wwise::Filter_ProcessBlocksB	99.9	11585
-matched/009ec730_Wwise_Math_TransformBlockFloat.cpp	4e3dc58e5353	009ec730	Wwise::Math_TransformBlockFloat	78.2	16544
+matched/009ec730_Wwise_Math_TransformBlockFloat.cpp	3554aeff001c	009ec730	Wwise::Math_TransformBlockFloat	79.4	16544
 matched/009f07d0_Wwise_Geom_ComputeContactPoints.cpp	a9b34ea07847	009f07d0	Wwise::Geom_ComputeContactPoints	29.0	19419
 matched/009f53b0_Wwise_Obj_ReadByteUnderLock.cpp	075e1b552ed6	009f53b0	Wwise::Obj_ReadByteUnderLock	100.0	31
 matched/009f53d0_Wwise_Obj_SetByteFieldLocked.cpp	d1017f7a4edb	009f53d0	Wwise::Obj_SetByteFieldLocked	100.0	31
@@ -50881,7 +50880,7 @@ matched/009f8000_Wwise_FUN_009f8000.cpp	04b95b53db39	009f8000	Wwise_FUN_009f8000
 matched/009f8030_Wwise_FUN_009f8030.cpp	ae315e52e7f3	009f8030	Wwise_FUN_009f8030	100.0	1
 matched/009f8040_Wwise_Filter_ProcessBlocksRampA.cpp	ace0baeb48f4	009f8040	Wwise::Filter_ProcessBlocksRampA	100.0	8784
 matched/009fa290_Wwise_Filter_ProcessBlocksRampB.cpp	164ca9b06ac4	009fa290	Wwise::Filter_ProcessBlocksRampB	99.9	12128
-matched/009fd1f0_Wwise_FUN_009fd1f0.cpp	2bb2439904dd	009fd1f0	Wwise::FUN_009fd1f0	89.8	17112
+matched/009fd1f0_Wwise_FUN_009fd1f0.cpp	0adef26c2e62	009fd1f0	Wwise::FUN_009fd1f0	89.9	17112
 matched/00a014d0_Wwise_FUN_00a014d0.cpp	316002a4016d	00a014d0	Wwise::FUN_00a014d0	99.9	20329
 matched/00a06440_Wwise_FUN_00a06440.cpp	4af14123bf44	00a06440	Wwise_FUN_00a06440	0.0	120
 matched/00a064c0_Wwise_FUN_00a064c0.cpp	a77a9d667d38	00a064c0	Wwise_FUN_00a064c0	100.0	30

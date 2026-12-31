@@ -2365,3 +2365,17 @@ hard_2363	00969950	sr::Biped::vf37	4432	70.7%, 16 tries; was 70.5%; 151 rows wro
 hard_2364	0090f600	Collision_TestSweep	5348	93.9%, 18 tries; ability-state test now matches the original jl; jumps.py 0 wrong targets. Left: the hud load of the selected, normal and disabled arms is hoisted above them (the original loads it in each arm, after the color index); `size` lies behind `points
 hard_2365	004c1a00	FUN_004c1a00	9085	99.7%, 20 tries; 16 rows left (8 of them are only the static identity address): identity load order in the prologue (3), one sum in d0 (4), one prefetch address order (1)
 hard_2366	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 20 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
+hard_2367	009fd1f0	Wwise::FUN_009fd1f0	17112	89.9%, improved from 89.8, 9 tries; partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact 17112/17112; SequenceMatcher EX=319 NS=113, before EX=320 NS=114; DelayFilter wrap clamp as ternary fixes rows 2590-2591 reload pair; lef
+hard_2368	009ec730	Wwise::Math_TransformBlockFloat	16544	79.4%, improved from 78.2, 10 tries; partial (from 78.2%, 16546/16544 B, cl 13.10 /O2 /Gy /arch:SSE, no filler; EX 315->126, NS 118->114 via difflib.SequenceMatcher on disasm_exe/disasm_obj with relocs masked to A and [esp+S] slot mask; rows 0..517 100% exact)
+hard_2369	00671f90	Timer_GetPerfCounterSeconds	192	4.2%, improved from 2.6, 5 tries; body closer (frame 0x10, LARGE_INTEGER copy); wait/fnstcw/or 0x300/fldcw FPU guards still not expressible in C
+hard_2370	00671ab0	Timer_QueryFrequency	93	59.1%, 5 tries; x87 control-word instructions represented by external precision helpers
+hard_2371	0098b1b0	Cpu_HasSse2	181	23.7%, 5 tries; left as it is: the original is inline assembly (see NOTE); real size 181
+hard_2372	00671a60	FUN_00671a60	29	NOFILE, 5 tries
+hard_2373	00671a80	FUN_00671a80	7	NOFILE, 5 tries
+hard_2374	00671dc0	Timer_AccumulateAndTick	214	16.8%, 7 tries; initial reconstruction from Ghidra with _control87(_PC_64, _MCW_PC))
+hard_2375	00671bd0	Math_ScaleInt64ToFloat	57	5.3%, 7 tries; x87 control word save/restore (fnstcw, fldcw) not expressible in C without asm
+hard_2376	005f006e	__break	1	0.0%, 7 tries; original is a bare int3 (1 byte, no ret); __debugbreak() emits int3 + ret
+hard_2377	004b5ca0	Hash_RotateSumBytes	72	43.8%, 8 tries
+hard_2378	009f07d0	Wwise::Geom_ComputeContactPoints	19419	29.0%, 8 tries; partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 146 wrong rows by lcs.py, before 180; left: ring header at the head, tap loop test `cmp [uDone],n`, tap products of channel 7, operand orders in t
+hard_2379	00671b90	w_QueryPerformanceCounter	56	25.0%, 8 tries; x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
+hard_2380	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 8 tries

@@ -4,6 +4,72 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2909: Log four unchanged hard batches
+
+- `_rotr` / shift-or emit `ror reg, cl` then a store, never `ror dword ptr [mem], cl`.
+- `_control87` / `_controlfp` always call the CRT; they do not emit `wait; fnstcw [global]`.
+- A higher byte score from longer CRT-call stand-ins is not a better reconstruction of these FPU wrappers.
+
+## PR 2908: Improve 00671f90 and log four finished hard batches
+
+- A plain `__int64 cc = c` is elided; `cc.LowPart = c.LowPart; cc.HighPart = c.HighPart` keeps the two-dword copy.
+- Game timers that wrap real work in `fnstcw`/`fldcw` still keep their C partials; only the pure save/restore helpers are skipped.
+- A 1-byte `int3` with no `ret` cannot come from `__debugbreak()`.
+
+## PR 2907: Log six skipped hard batches: CRT, Wwise, and asm helpers
+
+- `__alloca_probe_8` is the 8-byte twin of `__alloca_probe_16`: size in `eax`, `and 7` pad, tail `jmp __alloca_probe`.
+- Wwise needs cl 13.10.3077; do not fall back to VS2005.
+- `wait; fnstcw; or 0x300; fldcw` precision guards cannot come from `_control87` (that is a CRT call).
+
+## PR 2906: Log seven skipped CRT and delay-load hard batches
+
+- `__allshr` / `__allmul` are the same CRT family as `__allshl` / `__aullshr`: register ABI, hand-written MASM, skip.
+- `Stub_ReturnOne` pairs with `__get_sse2_info`; the original emits a junk `movapd xmm0, xmm1` that C++ `__try` does not.
+- Delay-load stubs (`mov eax, IAT; jmp Thunk_DelayLoadHelper`) and `__alloca_probe*` are linker/CRT pieces, not game C++.
+
+## PR 2905: Improve 009fd1f0 (hard_2250) 89.8% -> 89.9% (EX 320->319, NS 114->113)
+
+- On `cl 13.10 /O2 /Gy /arch:SSE` in `009fd1f0`, moving `uLeft -= n;` right after `unsigned long n = (uLeft < 32 ? uLeft : 32);` (where the original places `sub esi, edi; mov [esp+0x68], esi` at row `443`) makes rows `0..1128` AND all 206 stack slots match (`EX=362, NS=361, 1stN=1129`, vs `base` `EX=320, NS=114, 1stN=433`), proving loop-top `uLeft -= n` is the original placement — yet it flips `uBlock` from `edi` to `ebx` inside `m_pRing1[2..4]`, inflating the function to `17176 B` (`+64 B`).
+- `top_only` is extraordinarily sensitive to `cl 13.10` global register-weight tie-breaking across the outer `do { ... } while (uLeft != 0)` loop: most `CombAdd`/`CombFirst`/`AllPass`/`RingBuf`/`DelayFilter` rewordings either leave `m_pRing1[2..4]` flipped (`1stN=1129`) or push `m_pRing1[0..1]` over the edge (`1stN<=697`). Even `if (uRest != 0) do {} while (--uRest);` in the scalar mix tail shifted row `1129` (`1stN=1178`), though it deleted original row `4397` (`mov [esp+0x28], ebx`).
+- Rewriting `DelayFilter::Process`'s wrap clamp as a ternary (`uRem = (m_uRem < uLeft ? m_uRem : uLeft);`) flips a single reload pair (`2590-2591`) to exact match with zero side effects on `base` (`17112/17112 B, EX 320->319, NS 114->113`). On `top_only` it similarly flips one reload swap at row `1246` (`NS 361->360`), and on `uleft_after_c0` it improves `EX 314->313, NS 111->110`.
+- Tested helper shapes from the matched/99.9% reverb sisters `009f8040`, `00a014d0`, and `009fa290` (`GetChannel`/`Read`, `CombAdd` without top `float f` / `uRun2` / `*pC`, `CombFirst` `*pOut = *pC`, `AllPass` `/ 2` & hoisted `fG`, `RingBuf` `pEnd - p` & `uDone = uFrames` first, `LowPass` `lp_5791` / decl orders / single-expression bodies, `SetCutoff` `fTmp *= fTmp`); none beat `base_df_clamp_t` without breaking size or increasing `EX`/`NS`.
+
+## PR 2904: Log eight skipped CRT hard batches
+
+- VS2005 CRT helpers with a register ABI (`edx:eax` value, `cl` count, no stack args) — `__allshl` / `__aullshr` / `__alldiv` — are hand-written MASM. Log `0.0 ... CRT ... skipped` and move on (CONTRIBUTING 5b).
+- `Unwind_ArrayCleanup` at `00989771` is the SEH `__finally` funclet of `eh_vector_constructor_iterator`: no own frame, reads the parent via `ebp`. Plain C++ cannot express it.
+
+## PR 2903: Log six skipped CRT hard batches
+
+- CRT `eh_vector_*_iterator` uses `__SEH_prolog4` / `__SEH_epilog4` and a separate `__finally` funclet; that is msvcrt, not game C++.
+- `__get_sse2_info` uses `pushfd`/`popfd` and `cpuid`; `__readeflags`/`__cpuid` do not reproduce the handwritten layout.
+- `_ftol2` takes its value in x87 `st(0)` and uses handwritten `fistp`/`adc`/`sbb` rounding.
+- `__aullrem` / `__aulldiv` are hand-written MASM (`rcr`/`div`, `ret 0x10`).
+
+## PR 2902: Log six skipped hard batches: delay-load stubs, data, CRT
+
+- Delay-load stubs are `mov eax, IAT slot; jmp helper`. The linker emits them; they are not C++.
+- `00b73817` / `00b73897` decode as mid-table data (`cli` / `retf`), not functions.
+- CRT `__allrem` uses `rcr` / `xchg` / `div` and `ret 0x10`; VS2005 C++ does not emit that from portable C.
+
+## PR 2901: Improve 0096ba50 and log five finished hard batches
+
+- Named used reference `const Vec3& axis = input.m[1]` before SetNormalized put the convert order of product-1 `m[1][2]` right on `0096ba50`.
+- Pad counts 0–48 never flip the leftover SSE2 pairs on `008f7160`; a multiple of 32 returns the same code.
+- `p[i]` in the first Compose of `008f7160` makes the second blend exact, but pos then loads early and the byte score falls to 97.1%.
+- Visible `Set` body on `0096c5f0` changes clobber of pose across the first call; FromMatrix/Slerp/FromUnitVectors/Compose do not.
+- Rank `0096c5f0` by insndiff, not sink insn: dropping named `a10` shows 18 sink-differ rows but 22/26 on insndiff.
+- SEH `__finally` funclets have no own frame: they read the parent `ebp` locals/args and end in a plain `ret`.
+- Delay-load stubs are `mov eax, IAT slot; jmp helper`. The linker emits them; they are not C++.
+
+## PR 2900: hard_2241: improve 009ec730 (RoomVerb::Execute) 78.2% -> 79.4% (EX 315->126)
+
+- `009ec730` (`cl 13.10 /O2 /Gy /arch:SSE`): the `p first` lead from `hard_2192.tsv` (`float* p = m_pCur; float* pEnd = m_pEnd; unsigned long uRem = (unsigned long)(pEnd - m_pCur);`) **does** give `n` its `[esp+0x14]` stack home and makes rows `0..517` exact when combined with `PrefetchRing`'s `uSize` ternary — **but only when applied to `m_pRing1[0]`** (`16546 B`, `EX=136`). Applying it to all 10 `RingBuf::Process` calls blows up to `16594 B` (`EX=413`) because `m_pRing2[0]` (row `662`) loads `m_pEnd` before `m_pCur` and `m_pRing1[1..4]` shift register choices.
+- `009ec730`: `while (uDone < uFrames)` instead of `while (uFrames > uDone)` in `DelayFilter::Process` flips all five `cmp edi, [esp+0x2c]; ja` loops to the original's `cmp dword ptr [esp+0x2c], edi; jb` (`EX: 136 -> 126`, `NS: 124 -> 114`).
+- `009ec730`: `r1_0+r2_0` and `r1_0+r2_1` both scored `79.5%` (`EX=123`, `NS=111`), but only shifted 3 `mov ebx/edi, [esp+...]` reload schedules by 1 row and did not stack (`r1_0+r2_0+r2_1` stayed `EX=123`), so they were not installed.
+- `009ec730`: removing `fNewCutoff` or `fNewWidth` in `Execute`, or removing `uLeft` in `DelayFilter::Process`, drops ~160–190 B (`EX=292..298`), while `CombAdd` body/increment reordering (`++pIn; ++pC; ++pOut`, `fA += fB`, `*pOut = f + *pOut`) leaves rows `2884..3259` unchanged.
+
 ## PR 2899: Improve 00514380 and log four unchanged hard batches
 
 - Each float constant takes the lowest free xmm; leftover registers then hold hoisted loop loads.
