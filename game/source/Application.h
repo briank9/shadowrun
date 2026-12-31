@@ -32,6 +32,13 @@ struct ApplicationState
     typedef bool (Application::*LeaveFunction)(ApplicationState* next);
     typedef void (Application::*Function)();
 
+    // INLINE: 004c9f80 ??8ApplicationState@Adept@@QBE_NABU01@@Z
+    bool operator==(const ApplicationState& other) const
+    {
+        if (m_enter == other.m_enter && m_leave == other.m_leave && m_run == other.m_run && m_draw == other.m_draw)
+            return true;
+        return false;
+    }
     // INLINE: 004ca030 ??9ApplicationState@Adept@@QBE_NABU01@@Z
     bool operator!=(const ApplicationState& other) const
     {
@@ -173,6 +180,9 @@ public:
     // The game stands still as long as this is not 0.
     int GetNumPauses() const { return m_numPauses; }
     int GetUnknown60() const { return m_unknown60; }
+    bool GetUnknownE0() const { return m_unknownE0; }
+    // How many details the effects have, see PixelStorm::ParticleSystem::CreateInstance. A guess.
+    float GetEffectDetail() const { return m_effectDetail; }
     // Whether the objects of the game stand still; see RequestPause.
     // INLINE: 0074be60 ?IsPaused@Application@Adept@@QBE_NXZ
     bool IsPaused() const { return m_numPauses > 0; }
@@ -215,7 +225,7 @@ protected:
     bool                            m_unknownC5;                       // +0xc5
     InlineNodeReference<Node>       m_heldObject;                      // +0xc8
     bool                            m_unknownCC;                       // +0xcc
-    float                           m_unknownD0;                       // +0xd0
+    float                           m_effectDetail;                    // +0xd0
     ApplicationState*               m_state;                           // +0xd4
     ApplicationState*               m_requestedState;                  // +0xd8
     long                            m_activity;                        // +0xdc

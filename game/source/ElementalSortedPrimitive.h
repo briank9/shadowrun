@@ -34,7 +34,7 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01279b98
 
-private:
+protected:
     Array<char>    m_vertices;                                         // +0xe0
     unsigned short m_numVertices;                                      // +0xe8
     unsigned short m_numIndices;                                       // +0xea

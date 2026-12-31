@@ -1,7 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrDebrisMesh.cpp - the name is ours, the exe does not give the original one away.
 // Loose debris of the map. The functions are at 0x008e80e0-0x008e8560 in the exe; what joins the debris comes after them.
-// Left out: 0x008e8610 and 0x008e8bd0, which join the debris; they need the class sr::srAggregateDebrisPrimitive (0x008d6350).
+// Left out: 0x008e8bd0 (MergeDebris): it needs the body of Bounds::SetUnion (0x006ac4f0), which does not match yet. 0x008e8610 is in
+// SrAggregateDebrisPrimitive.cpp.
 #include "SrDebrisMesh.h"
 #include "AdeptEntityManager.h"
 #include "AdeptWorld.h"

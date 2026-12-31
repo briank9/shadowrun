@@ -151,12 +151,12 @@ void ListMatchPlayers(MatchPlayerList* data)
     for (int i = 0; i < application->m_numListedPlayers; ++i)
     {
         srGameTypeRaceData* race = gameType->GetRaceDataAt(application->GetListedPlayer(i).m_race);
-        int team = application->m_listedPlayers.m_players[i].m_team;
+        int team = application->m_listedPlayers[i].m_team;
         if (team == srApplication::ListedPlayer::kNoTeam)
             continue;
-        list.m_ids[team][list.GetNumPlayers(team)] = application->m_listedPlayers.m_players[i].m_user.GetNumber();
+        list.m_ids[team][list.GetNumPlayers(team)] = application->m_listedPlayers[i].m_user.GetNumber();
         SharedWString name;
-        Format(name, L"%s", application->m_listedPlayers.m_players[i].m_name.GetText());
+        Format(name, L"%s", application->m_listedPlayers[i].m_name.GetText());
         wcscpy_s(list.m_lines[team][list.m_numPlayers[team]].m_name, name.GetText());
         if (race != 0)
         {
@@ -169,12 +169,12 @@ void ListMatchPlayers(MatchPlayerList* data)
             list.m_races[team][list.m_numPlayers[team]] = 0;
         }
         wcscpy_s(list.m_lines[team][list.m_numPlayers[team]].m_readyText,
-            application->m_listedPlayers.m_players[i].m_isReady ? shellData->m_textE4.GetText() : shellData->m_textE8.GetText());
-        list.m_isReady[team][list.m_numPlayers[team]] = application->m_listedPlayers.m_players[i].m_isReady;
-        list.m_qualities[team][list.m_numPlayers[team]] = application->m_listedPlayers.m_players[i].m_quality;
+            application->m_listedPlayers[i].m_isReady ? shellData->m_textE4.GetText() : shellData->m_textE8.GetText());
+        list.m_isReady[team][list.m_numPlayers[team]] = application->m_listedPlayers[i].m_isReady;
+        list.m_localIndices[team][list.m_numPlayers[team]] = application->m_listedPlayers[i].m_localIndex;
         list.m_isBot[team][list.m_numPlayers[team]] = false;
         list.m_isUsed[team][list.m_numPlayers[team]] = true;
-        list.m_unknown34E8C[team][list.m_numPlayers[team]] = application->m_listedPlayers.m_players[i].m_unknown61;
+        list.m_unknown34E8C[team][list.m_numPlayers[team]] = application->m_listedPlayers[i].m_unknown61;
         list.m_unknown34EAC[team][list.m_numPlayers[team]] = false;
         list.m_unknown34EAC[team][list.m_numPlayers[team]] = false;
         ++list.m_numPlayers[team];
@@ -198,7 +198,7 @@ void ListMatchPlayers(MatchPlayerList* data)
                 list.m_unknown34E8C[team][list.m_numPlayers[team]] = false;
                 list.m_unknown34EAC[team][list.m_numPlayers[team]] = false;
                 list.m_isReady[team][list.m_numPlayers[team]] = true;
-                list.m_qualities[team][list.m_numPlayers[team]] = 4;
+                list.m_localIndices[team][list.m_numPlayers[team]] = 4;
                 list.m_isUsed[team][list.m_numPlayers[team]] = true;
                 list.m_isBot[team][list.m_numPlayers[team]] = true;
                 ++list.m_numPlayers[team];

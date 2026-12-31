@@ -1,4 +1,4 @@
-// The running copies of the layers of an effect. Only declarations; the classes come when their files are built.
+// The running copies of the layers of an effect. The names of the classes come from the exe, those of the functions and members are ours.
 #pragma once
 
 #include "ElementalPrimitive.h"
@@ -7,9 +7,15 @@
 
 namespace PixelStorm
 {
+class BakedComponent;
+class Component;
+
 class LayerInstance : public Elemental::Primitive
 {
 public:
+    static void RegisterClass();
+    static void UnregisterClass();
+
     LayerInstance(ClassData* classData);                               // 0x006b8da0
     virtual ~LayerInstance();                                          // 0x006b8dd0
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x006b8be0  does nothing
@@ -23,16 +29,17 @@ public:
                                 Elemental::Shader* shader);            // 0x006b6890
     virtual void AddShapeStatistics(Elemental::ShapeStatistics* statistics);   // 0x006b68d0
 
-    virtual void DrawEffect(int unknown1, int unknown2, int unknown3); // 0x006b8c00  the name is a guess
+    // projection: see ParameterScope::AddProjection. The name is a guess.
+    virtual void DrawEffect(Elemental::Snapshot* snapshot, Elemental::ParameterScope* outer, int projection);   // 0x006b8c00
     // element: the one that draws the whole effect.
     virtual void Init(const Layer* layer, int element, int unknown);   // 0x006b8e90
     virtual void Start(int unknown);                                   // 0x006b8c10
     virtual bool Update(int unknown);                                  // 0x006b8c20
     virtual void StopEmitting();                                       // 0x006b8c30  the particles that are there live on
     virtual void KillAll();                                            // 0x006b8c40
-    virtual void Vf1F();                                               // 0x006b8c50  asks whether it is over
-    virtual void Vf20();                                               // 0x006b8c60
-    virtual unsigned IsLooping();                                      // 0x006b8c70
+    virtual bool IsFinished();                                               // 0x006b8c50
+    virtual bool Vf20();                                               // 0x006b8c60
+    virtual bool IsLooping();                                      // 0x006b8c70
 
     static NodeClassData* s_class;                                     // 0x01941a70
 
@@ -47,6 +54,55 @@ protected:
 class BakedInstance : public LayerInstance
 {
 public:
-    static BakedInstance* Create(HandlePool pool);                     // 0x006b6d10
+    static void RegisterClass();
+    static void UnregisterClass();
+    static BakedInstance* Create(HandlePool pool);
+
+    BakedInstance(ClassData* classData);
+    virtual ~BakedInstance();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void DrawEffect(Elemental::Snapshot* snapshot, Elemental::ParameterScope* outer, int projection);
+    virtual void Init(const Layer* layer, int element, int unknown);
+    virtual void Start(int unknown);
+    virtual bool Update(int unknown);
+    virtual void StopEmitting();
+    virtual void KillAll();
+    virtual bool IsFinished();
+    virtual bool Vf20();
+    virtual bool IsLooping();
+
+    static NodeClassData* s_class;                                     // 0x01941a64
+
+private:
+    NodeReference<BakedComponent> m_component;                         // +0x120  the particles
+};
+
+// A running copy of a ParticleSystem.
+class ParticleSystemInstance : public LayerInstance
+{
+public:
+    static void RegisterClass();
+    static void UnregisterClass();
+    static ParticleSystemInstance* Create(HandlePool pool);
+
+    ParticleSystemInstance(ClassData* classData);
+    virtual ~ParticleSystemInstance();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void DrawEffect(Elemental::Snapshot* snapshot, Elemental::ParameterScope* outer, int projection);
+    virtual void Init(const Layer* layer, int element, int unknown);
+    virtual void Start(int unknown);
+    virtual bool Update(int unknown);
+    virtual void StopEmitting();
+    virtual void KillAll();
+    virtual bool IsFinished();
+    virtual bool Vf20();
+    virtual bool IsLooping();
+
+    static NodeClassData* s_class;                                     // 0x01941a6c
+
+private:
+    NodeReference<Component> m_component;                              // +0x120  the particles
 };
 }

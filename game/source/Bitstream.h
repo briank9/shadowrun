@@ -29,6 +29,12 @@ struct NumBots;
 struct PartyClientTransactionKind;
 struct PartyMode;
 struct PartyPhase;
+struct GameJoinResult;
+struct VoteChoice;
+struct PartyJoinResult;
+struct PartyDestinationKind;
+struct PartyDestinationResult;
+struct PartyMemberResult;
 struct RoundPhase;
 struct ServerState;
 struct SizePreferences;
@@ -762,6 +768,18 @@ public:
     void Read(PCNetwork::GameClientTransactionKind& kind);
     void Write(const PCNetwork::PartyClientTransactionKind& kind);
     void Read(PCNetwork::PartyClientTransactionKind& kind);
+    void Write(const PCNetwork::GameJoinResult& value);
+    void Read(PCNetwork::GameJoinResult& value);
+    void Write(const PCNetwork::VoteChoice& value);
+    void Read(PCNetwork::VoteChoice& value);
+    void Write(const PCNetwork::PartyJoinResult& value);
+    void Read(PCNetwork::PartyJoinResult& value);
+    void Write(const PCNetwork::PartyDestinationKind& value);
+    void Read(PCNetwork::PartyDestinationKind& value);
+    void Write(const PCNetwork::PartyDestinationResult& value);
+    void Read(PCNetwork::PartyDestinationResult& value);
+    void Write(const PCNetwork::PartyMemberResult& value);
+    void Read(PCNetwork::PartyMemberResult& value);
     void Write(const sr::GameStatus& status);                          // 0x00952880
     void Read(sr::GameStatus& status);                                 // 0x00951c90
 

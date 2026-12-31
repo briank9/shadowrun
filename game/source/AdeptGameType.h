@@ -119,6 +119,7 @@ public:
     // Package and world, and the second package if there is one.
     SharedString GetMapName(int map) const;
 
+    const DisplayString& GetTitle() const { return m_title; }
     bool IsStarted() const { return m_isStarted; }
     // INLINE: 00797870 ?IsMatchRunning@GameType@Adept@@QAE_NXZ
     bool IsMatchRunning() { return m_isStarted && !IsMatchOver(); }
@@ -128,6 +129,8 @@ public:
     // INLINE: 0071e220 ?GetRespawnTime@GameType@Adept@@QBEMXZ
     float GetRespawnTime() const { return m_respawnTime; }
 
+    // INLINE: 0072c3e0 ?GetUnknown40@GameType@Adept@@QBEABUTeamId@@XZ
+    const TeamId& GetUnknown40() const { return m_unknown40; }
     // Whether Reset has run (a guess).
     // INLINE: 007cd930 ?GetUnknown5A@GameType@Adept@@QBE_NXZ
     bool GetUnknown5A() const { return m_unknown5A; }

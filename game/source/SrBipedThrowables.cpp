@@ -167,7 +167,7 @@ void Biped::PickUpThrowable(BipedModel* model, int group, unsigned char slot, Pr
             old->Condemn();
     }
     m_throwables[group][slot] = projectile;
-    projectile->SetHolder(this, (int)model);
+    projectile->SetHolder(this, model);
     projectile->SetViewMode(2);
     srPlayer* player = m_player.Get();
     if (player)

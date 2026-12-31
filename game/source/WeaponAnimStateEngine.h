@@ -102,6 +102,9 @@ public:
 
 private:
     void TryPlayMovementOverlay(int state);
+    void StartOverlay10(int state);
+    void PlayShotOverlay(int state);
+    void AskForShellEffect();
     static bool IsHolderStateFinished(Anim::AnimHolderState* state);
 
     float                   m_unknown70;                               // +0x70

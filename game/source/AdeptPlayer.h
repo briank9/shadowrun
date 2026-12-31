@@ -52,9 +52,9 @@ public:
     virtual void SetCharacter(Entity* character);
     virtual void SetTeam(const TeamId& team);
     virtual void RequestTeam(const TeamId& team);
-    virtual void ShakeCamera(float dx, float dy);
+    virtual void Rumble(float first, float second);
     virtual void RotateView(const Matrix4x3& delta);
-    virtual void Rumble(float a, float b, float c, float d);
+    virtual void AddStickInput(float a, float b, float c, float d);
     virtual void Vf27(int axis, float a, float b, float c);
     virtual void Vf28(int axis, float a, float b, float c);
     virtual void Vf29(int axis, float a, float b, float c);

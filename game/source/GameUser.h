@@ -44,6 +44,7 @@ public:
         transaction->m_user = user;
         return transaction;
     }
+    static GameUserTransaction* CreateLoaded(const Netlib::UserIdentifier& user, bool isLoaded); // 0x0072d5c0
     static GameUserTransaction* CreateRace(const Netlib::UserIdentifier& user, const RaceIdentifier& race); // 0x0072d530
     // Tells the others which party a player is in.
     // INLINE: 0074d4e0 ?CreateParty@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABVDyconetConnectionIdentifier@4@@Z
@@ -145,6 +146,10 @@ public:
     bool IsLoaded() const { return m_isLoaded; }
     bool IsBound() const { return m_isBound; }
     bool HasFever() const { return m_hasFever; }
+    // INLINE: 0072c430 ?IsJoining@GameUser@PCNetwork@@QBE_NXZ
+    bool IsJoining() const { return m_isJoining; }
+    // INLINE: 0072c440 ?SetJoining@GameUser@PCNetwork@@QAEX_N@Z
+    void SetJoining(bool isJoining) { m_isJoining = isJoining; }
 
     // After a match.
     void ClearMatch();                                                 // 0x0069b9c0
@@ -167,7 +172,7 @@ public:
     SizePreferences                     m_sizePreferences;             // +0x1dc
     GameConnection*                     m_gameConnection;              // +0x1e0
     double                              m_timerStart;                  // +0x1e8  in seconds
-    bool                                m_unknown1F0;                  // +0x1f0
+    bool                                m_isJoining;                   // +0x1f0  the game is making his player
     bool                                m_isLoaded;                    // +0x1f1
     bool                                m_isBound;                     // +0x1f2
     bool                                m_hasFever;                    // +0x1f3

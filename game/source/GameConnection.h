@@ -17,7 +17,10 @@ class GameClient;
 class GameClientTransaction;
 class GameUser;
 class GameUserTransaction;
+class GameJoinReserveMessage;
 class GameJoinResponseMessage;
+class RequestVoteMessage;
+class VoteResultMessage;
 class VoteCastMessage;
 
 // Two players, one against the other.
@@ -85,6 +88,8 @@ public:
     GameClient* FindClient(const Netlib::DyconetConnectionIdentifier& client); // 0x00680d50
     bool HasClient(const Netlib::DyconetConnectionIndex& index);       // 0x00680d80
     GameClient* FindClient(const Netlib::DyconetConnectionIndex& index); // 0x00680d90
+    // INLINE: 0072c040 ?HasHost@GameConnection@PCNetwork@@QBE_NXZ
+    bool HasHost() const { return m_hostGameClient != 0; }
     // Opens a match on this machine.
     void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
         Netlib::DataPipeFactory* dataPipes, Netlib::TrunkIndex trunk, Netlib::KeyPair keys); // 0x0068bba0
@@ -153,6 +158,7 @@ public:
     unsigned long GetOtherClientBits() const { return m_unknown114C; }
     GameState& GetGameState();                                         // 0x00680cd0
 
+    void HandleJoinReserve(GameJoinReserveMessage* message);           // 0x00684e90
     void OnJoinResponse(GameJoinResponseMessage* message);             // 0x00680ce0
 
     // The rounds, for the results at LIVE.
@@ -164,7 +170,9 @@ public:
 
     // The votes to throw out a player. Two players can have only one vote.
     bool HasVoted(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second); // 0x00688c20
+    void HandleRequestVote(RequestVoteMessage* message);               // 0x0068b280
     void HandleVoteCast(VoteCastMessage* message);                     // 0x0068c6c0
+    void HandleVoteResult(VoteResultMessage* message);                 // 0x00685d80
     void UpdateVote();                                                 // 0x0068bc90
 
     std::vector<UserPair, HeapAllocator<UserPair> > m_votePairs;       // +0xf88  pairs of players that had a vote

@@ -25,11 +25,16 @@ enum ObjectMessage
     kMessageBipedWeapon       = 40,                                    // e_AdjustBipedWeaponInventoryWeaponID
     kMessageThrow             = 41,                                    // e_BipedThrowProjectileID
     kMessageEffectOrder       = 50,                                    // e_EffectOrderMessageID
+    kMessageObserveChange     = 51,                                    // e_ClientObserveChangeID
+    kMessageRequestChanges    = 52,                                    // e_requestStateOfTheWorldChangeMessageID
     kMessageWorldChanges      = 53,                                    // e_stateOfTheWorldChangeMessageID
     kMessageResurrection      = 54,                                    // e_RequestResurrectionMessageID
+    kMessagePlayerKilled      = 55,                                    // e_PlayerKilledPlayerMessageID
     kMessageRequestFall       = 56,                                    // e_RequestFallingDamageMessageID
     kMessageFall              = 57,                                    // e_FallingDamageMessageID
-    kMessageNewWorldVersion   = 58                                     // e_NewWorldUpdateVersionMessageID
+    kMessageNewWorldVersion   = 58,                                    // e_NewWorldUpdateVersionMessageID
+    kMessageUpdateFailure     = 59,                                    // e_WorldUpdateFailureMessageID
+    kMessageUpdateDebug       = 60                                     // e_WorldUpdateFullDebugMessageID
 };
 
 // What the machine that gets them does. The arguments are those of Adept::MessageHandler.
@@ -49,8 +54,8 @@ void HandleEffectOrder(int type, void* sender, Netlib::Bitstream* stream, int un
 void HandleResurrection(int type, void* sender, Netlib::Bitstream* stream, int unknown);       // 0x0071ea00
 void HandleRequestFall(int type, void* sender, Netlib::Bitstream* stream, int unknown);        // 0x00720ae0
 void HandleFall(int type, void* sender, Netlib::Bitstream* stream, int unknown);               // 0x00720c70
-void HandleUnused52(int type, void* sender, Netlib::Bitstream* stream, int unknown);   // 0x0071dae0
-void HandleUnused60(int type, void* sender, Netlib::Bitstream* stream, int unknown);   // 0x0071daf0
+void HandleUpdateFailure(int type, void* sender, Netlib::Bitstream* stream, int unknown);   // 0x0071dae0
+void HandleUpdateDebug(int type, void* sender, Netlib::Bitstream* stream, int unknown);   // 0x0071daf0
 void HandleNewWorldVersion(int type, void* sender, Netlib::Bitstream* stream, int unknown);    // 0x00723a20
 void HandleObserveChange(int type, void* sender, Netlib::Bitstream* stream, int unknown);      // 0x0071db20
 }

@@ -162,7 +162,7 @@ void UserManager::GoOnline(const LocalUserIndex& index)
 void UserManager::GoOffline(const LocalUserIndex& index)
 {
     m_states[index.GetValue()] = kSignedInLocally;
-    m_onlineUser = LocalUserIndex::kNobody;
+    m_onlineUser = LocalUserIndex(LocalUserIndex::kNobody);
     unsigned __int64 id;
     XUserGetXUID(index.GetValue(), &id);
     UserIdentifier user(id);
@@ -181,7 +181,7 @@ void UserManager::DeselectUser()
     m_isDefaultUser = false;
     m_selectedUser = LocalUserIndex::kNobody;
     m_currentUser = LocalUserIndex::kNobody;
-    m_onlineUser = LocalUserIndex::kNobody;
+    m_onlineUser = LocalUserIndex(LocalUserIndex::kNobody);
 }
 
 // While a user is chosen, all others count as not signed in.
@@ -274,7 +274,7 @@ void UserManager::SelectUser(const LocalUserIndex& index)
         CreateLocalUser(index, m_users[index.GetValue()], m_names[index.GetValue()]);
         m_selectedUser = index;
         m_currentUser = index;
-        m_onlineUser = LocalUserIndex::kNobody;
+        m_onlineUser = LocalUserIndex(LocalUserIndex::kNobody);
         if (m_states[index.GetValue()] == kSignedInToLive)
             m_onlineUser = index;
     }
@@ -287,7 +287,7 @@ void UserManager::SelectUser(const LocalUserIndex& index)
         CreateLocalUser(index, m_users[index.GetValue()], m_names[index.GetValue()]);
         m_selectedUser = index;
         m_currentUser = index;
-        m_onlineUser = LocalUserIndex::kNobody;
+        m_onlineUser = LocalUserIndex(LocalUserIndex::kNobody);
     }
     BuildMachineName();
 }

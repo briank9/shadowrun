@@ -20,6 +20,12 @@ public:
 
     // Moves one step of the given time towards the target and returns the new place.
     Vec3 Follow(float time, const Vec3& target, float tolerance);
+    // Starts again at the target with this speed.
+    void Push(const Vec3& velocity)
+    {
+        m_isFirstStep = true;
+        m_velocity = velocity;
+    }
 
     static NodeClassData* s_class;                                     // 0x012779a4
 

@@ -2,8 +2,38 @@
 // CHECKED ELSEWHERE: 008c0170 008c01b0 008c01f0 008c0230 008c0270 (defined in MeleeComboHolder.cpp)
 // BipedAnimStateEngine.cpp - named after its class, the exe does not give the original name away.
 // The animation states of a character's body and their transitions. The functions are at 0x008c5240-0x008c6760 in the exe.
+namespace sr
+{
+// In the exe this table lies in front of the data of the headers, so it stands before them here.
+// Which value of the character sets the speed of the change from one state to another. The numbers of the values are those of its class.
+struct SpeedValue
+{
+    int m_oldState;                                                    // +0x00
+    int m_newState;                                                    // +0x04
+    int m_property;                                                    // +0x08
+};
+static SpeedValue s_speedValues[] =                                    // 0x011051e0
+{
+    { 1, 2, 0x400 }, { 1, 3, 0x400 }, { 1, 4, 0x400 }, { 1, 5, 0x400 }, { 2, 1, 0x401 }, { 3, 1, 0x401 },
+    { 4, 1, 0x401 }, { 5, 1, 0x401 }, { 1, 6, 0xc02 }, { 1, 7, 0xc02 }, { 6, 1, 0xc02 }, { 7, 1, 0xc02 },
+    { 28, 29, 0x400 }, { 28, 30, 0x400 }, { 29, 28, 0x401 }, { 30, 28, 0x401 }, { 28, 31, 0xc02 }, { 28, 32, 0xc02 },
+    { 31, 28, 0xc02 }, { 32, 28, 0xc02 }, { 2, 4, 0x401 }, { 2, 5, 0x401 }, { 2, 3, 0x401 }, { 3, 4, 0x401 },
+    { 3, 5, 0x401 }, { 3, 2, 0x401 }, { 4, 3, 0x401 }, { 4, 5, 0x401 }, { 4, 2, 0x401 }, { 5, 3, 0x401 },
+    { 5, 4, 0x401 }, { 5, 2, 0x401 }, { 8, 9, 0x400 }, { 8, 10, 0x400 }, { 8, 11, 0x400 }, { 8, 12, 0x400 },
+    { 9, 8, 0x401 }, { 10, 8, 0x401 }, { 11, 8, 0x401 }, { 12, 8, 0x401 }, { 8, 13, 0xc02 }, { 8, 14, 0xc02 },
+    { 36, 37, 0x400 }, { 37, 36, 0x401 }, { 39, 13, 0xc02 }, { 39, 14, 0xc02 }, { 13, 39, 0xc02 }, { 14, 39, 0xc02 },
+    { 40, 36, 0xc02 }, { 41, 36, 0xc02 }, { 36, 40, 0xc02 }, { 36, 41, 0xc02 }, { 9, 11, 0x401 }, { 9, 12, 0x401 },
+    { 9, 10, 0x401 }, { 10, 11, 0x401 }, { 10, 12, 0x401 }, { 10, 9, 0x401 }, { 11, 10, 0x401 }, { 11, 12, 0x401 },
+    { 11, 9, 0x401 }, { 12, 10, 0x401 }, { 12, 11, 0x401 }, { 12, 9, 0x401 }, { 34, 35, 0x400 }, { 35, 34, 0x401 }
+};
+}
+
 #include "BipedAnimStateEngine.h"
+#include "AdeptClassData.h"
+#include "AnimBlender.h"
+#include "AnimHolder.h"
 #include "AnimMultiHolder.h"
+#include "AnimSpeedBlender.h"
 #include "ClassData.h"
 #include "ErrorList.h"
 #include "MeleeComboHolder.h"
@@ -449,8 +479,6 @@ void BipedAnimStateEngine::SetCharacter(Biped* biped)
     }
 }
 
-// NewTransition (0x008c6240 and 0x008c62e0) are omitted: matching their exact code layout requires a compiler barrier after LookUp().
-
 // Starts the pending body transition, setting priority override for special states and fixing the biped when returning to state 0.
 // FUNCTION: 008c6380 ?StartTransition@BipedAnimStateEngine@sr@@UAE_NXZ
 bool BipedAnimStateEngine::StartTransition()
@@ -471,8 +499,6 @@ bool BipedAnimStateEngine::StartTransition()
     return started;
 }
 
-// OnTransitionStart (0x008c6400) is omitted: matching the exact instruction order of its inline ObjectHandle lookup requires a volatile trick.
-
 // Returns the number of a body animation state as text.
 // FUNCTION: 008c64b0 ?GetStateName@BipedAnimStateEngine@sr@@UAE?AVSharedWString@@H@Z
 SharedWString BipedAnimStateEngine::GetStateName(int id)
@@ -489,6 +515,113 @@ SharedWString BipedAnimStateEngine::GetTriggerName(int trigger)
     SharedWString result;
     FormatNumber(result, trigger);
     return result;
+}
+
+// The animations of a transition that go faster with the character.
+__forceinline void BipedAnimStateEngine::BindSpeed(Anim::AnimTransition* transition, Biped* biped)
+{
+    Anim::BlenderNodeBase* clip = transition->GetClip();
+    if (clip)
+    {
+        if (clip->IsA(Anim::AnimSpeedBlender::s_class))
+            ((Anim::AnimSpeedBlender*)clip)->SetWantedSpeed(&biped->m_unknown41C);
+        else if (clip->IsA(Anim::AnimSpeedHolder::s_class))
+            ((Anim::AnimSpeedHolder*)clip)->SetWantedSpeed(&biped->m_unknown41C);
+    }
+}
+
+// Connects the animations with the values of the character that steer them, such as his speed, and tells the melee animations whose they are.
+// FUNCTION: 008c6020 ?BindValues@BipedAnimStateEngine@sr@@UAEXPAVBiped@2@@Z
+void BipedAnimStateEngine::BindValues(Biped* biped)
+{
+    for (int i = 0; i < m_transitions.GetSize(); ++i)
+        if (Anim::AnimTransition* transition = m_transitions[i])
+            BindSpeed(transition, biped);
+    for (int i = 0; i < m_triggeredTransitions.GetSize(); ++i)
+        if (Anim::AnimTransition* transition = m_triggeredTransitions[i])
+            BindSpeed(transition, biped);
+
+    const SpeedValue* next = s_speedValues;
+    for (int i = 0; i < 66; ++i, ++next)
+    {
+        SpeedValue value = *next;
+        Adept::EntityProperty* property = ((Adept::EntityClassData*)biped->GetClass())->FindProperty(value.m_property);
+        if (property)
+            SetTransitionSpeed(value.m_oldState, value.m_newState, (const float*)((char*)biped + property->GetPlace()), 0, 0);
+    }
+
+    for (int i = 0; i < m_triggeredTransitions.GetSize(); ++i)
+    {
+        Anim::AnimTransition* transition = m_triggeredTransitions[i];
+        if (!transition)
+            continue;
+        if (transition->m_trigger == 0x34)
+        {
+            Anim::BlenderNodeBase* clip = transition->GetClip();
+            if (clip && clip->IsA(Anim::AnimBlender1D::s_class))
+                ((Anim::AnimBlender1D*)clip)->SetInputs(&biped->m_unknownD64.y, 0, 0);
+        }
+        Anim::BlenderNodeBase* clip = transition->GetClip();
+        if (clip)
+        {
+            if (clip->IsA(MeleeComboHolder::s_class))
+                ((MeleeComboHolder*)clip)->m_biped = biped;
+            else if (clip->IsA(Anim::AnimMultiHolder::s_class))
+            {
+                Anim::AnimMultiHolder* choice = (Anim::AnimMultiHolder*)clip;
+                for (int j = 0; j < choice->m_slots.GetSize(); ++j)
+                {
+                    Anim::BlenderNodeBase* part = choice->m_slots[j]->m_animation;
+                    if (part && part->IsA(MeleeComboHolder::s_class))
+                        ((MeleeComboHolder*)part)->m_biped = biped;
+                }
+            }
+        }
+    }
+}
+
+// Makes a transition that knows its character.
+// FUNCTION: 008c6240 ?NewTransition@BipedAnimStateEngine@sr@@UAEPAVAnimTransition@Anim@@PAV34@PAVAnimHolderState@4@@Z
+Anim::AnimTransition* BipedAnimStateEngine::NewTransition(Anim::AnimTransition* source, Anim::AnimHolderState* newState)
+{
+    BipedAnimTransitionState* transition = (BipedAnimTransitionState*)BipedAnimTransitionState::Create();
+    transition->SetSource(source, newState);
+    transition->m_biped = m_biped.LookUp();
+    transition->m_owner = this;
+    return transition;
+}
+
+// The same from a state that is not itself a transition.
+// FUNCTION: 008c62e0 ?NewTransition@BipedAnimStateEngine@sr@@UAEPAVAnimTransition@Anim@@PAVAnimHolderState@4@0@Z
+Anim::AnimTransition* BipedAnimStateEngine::NewTransition(Anim::AnimHolderState* source, Anim::AnimHolderState* newState)
+{
+    BipedAnimTransitionState* transition = (BipedAnimTransitionState*)BipedAnimTransitionState::Create();
+    transition->SetSource(source, newState);
+    transition->m_biped = m_biped.LookUp();
+    transition->m_owner = this;
+    return transition;
+}
+
+// Tells the transition whose it is. One with a trigger ends the reloading of a bot.
+// FUNCTION: 008c6400 ?OnTransitionStart@BipedAnimStateEngine@sr@@UAEXPAVAnimTransition@Anim@@@Z
+void BipedAnimStateEngine::OnTransitionStart(Anim::AnimTransition* transition)
+{
+    Anim::AnimStateEngine::OnTransitionStart(transition);
+    Biped* biped = m_biped.LookUp();
+    ((BipedAnimTransitionState*)transition)->m_biped = biped;
+    if (transition->m_trigger != 0)
+    {
+        const ObjectHandle<Weapon>* weaponHandle = biped->GetWeaponInHand();
+        if (weaponHandle)
+        {
+            Weapon* weapon = weaponHandle->Get();
+            if (weapon && weapon->IsReloading() && !biped->IsHumanPlayer())
+            {
+                biped->Unknown967590();
+                weapon->FinishReload();
+            }
+        }
+    }
 }
 
 // FUNCTION: 008c6570 ?RegisterClass@BipedAnimTransitionState@sr@@SAXXZ

@@ -12,8 +12,6 @@
 
 namespace PixelStorm
 {
-extern void* g_colorTableHeap;                                         // 0x01941a14
-
 NodeClassData* HighCapacityRenderer::s_class;
 
 static const unsigned short s_versions[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };// 0x00f3f2b4
@@ -48,7 +46,7 @@ void HighCapacityRenderer::Save(IO::Stream* stream, ErrorList* errors)
     BakedModule::Save(stream, errors);
     if (!errors->HasErrors())
     {
-        stream->WriteBytes(&m_unknownD4, 4)->WriteBytes(&m_startAmount, 4)->WriteBytes(&m_amount, 4)->WriteBytes(&m_acceleration.x, 4)
+        stream->WriteBytes(&m_duration, 4)->WriteBytes(&m_startAmount, 4)->WriteBytes(&m_amount, 4)->WriteBytes(&m_acceleration.x, 4)
             ->WriteBytes(&m_acceleration.y, 4)->WriteBytes(&m_acceleration.z, 4)->WriteBytes(&m_lifetime.low, 4)->WriteBytes(&m_lifetime.high, 4)
             ->WriteBytes(&m_startSize.low, 4)->WriteBytes(&m_startSize.high, 4)->WriteBytes(&m_endSize.low, 4)->WriteBytes(&m_endSize.high, 4)
             ->WriteBytes(&m_color.r, 4)->WriteBytes(&m_color.g, 4)->WriteBytes(&m_color.b, 4)->WriteBytes(&m_color.a, 4);
@@ -85,7 +83,7 @@ void HighCapacityRenderer::Load(IO::Stream* stream, const ClassKey& key, ErrorLi
     BakedModule::Load(stream, key, errors);
     if (errors->HasErrors())
         return;
-    stream->ReadBytes(&m_unknownD4, 4)->ReadBytes(&m_startAmount, 4)->ReadBytes(&m_amount, 4);
+    stream->ReadBytes(&m_duration, 4)->ReadBytes(&m_startAmount, 4)->ReadBytes(&m_amount, 4);
     if (!key.IsFromVersion(2))
     {
         float unused;
@@ -177,7 +175,7 @@ HighCapacityRenderer::HighCapacityRenderer(ClassData* classData) : BakedModule(c
     m_colorScaleB.g = 1.0f;
     m_colorScaleB.b = 1.0f;
     m_colorScaleB.a = 1.0f;
-    m_unknownD4 = 1.0f;
+    m_duration = 1.0f;
     m_startAmount = 20.0f;
     m_amount = 10.0f;
     m_delay.low = 0.0f;

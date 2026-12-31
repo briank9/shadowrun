@@ -20,6 +20,20 @@ public:
 
     // Moves one step of the given time towards the target and returns the new rotation.
     Angles Follow(float time, const Angles& target, float tolerance);
+    // Starts again at the target with this speed. The exe has the code in two forms.
+    void Push(float pitch, float yaw, float roll)
+    {
+        m_isFirstStep = true;
+        m_velocity = Angles(pitch, yaw, roll);
+    }
+    void Push(const Angles& velocity)
+    {
+        float pitch = velocity.pitch;
+        m_isFirstStep = true;
+        m_velocity.pitch = pitch;
+        m_velocity.yaw = velocity.yaw;
+        m_velocity.roll = velocity.roll;
+    }
 
     static NodeClassData* s_class;                                     // 0x01277990
 

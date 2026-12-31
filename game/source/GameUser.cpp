@@ -239,7 +239,7 @@ GameUser::GameUser(Netlib::DyconetConnection* connection, const Netlib::UserInde
     const MapPreferences& mapPreferences, const SizePreferences& sizePreferences, const bool& wantsToWatch, bool isLoaded, bool isBound,
     const Netlib::DyconetConnectionIdentifier& party, bool hasFever)
     : Netlib::User(connection, index, identifier, client, localIndex, name, skill, mutes), m_team(team), m_race(race), m_mapPreferences(mapPreferences),
-      m_sizePreferences(sizePreferences), m_unknown1F0(false), m_isLoaded(isLoaded), m_isBound(isBound), m_hasFever(hasFever),
+      m_sizePreferences(sizePreferences), m_isJoining(false), m_isLoaded(isLoaded), m_isBound(isBound), m_hasFever(hasFever),
       m_wantsToWatch(wantsToWatch), m_isTimerRunning(false), m_party(party)
 {
     m_gameConnection = &g_gameConnection;

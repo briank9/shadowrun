@@ -18,7 +18,7 @@ struct AggregatePart
     Vec4      m_color;                                                 // +0x30
     Vec4      m_unknown40;                                             // +0x40
     Vec4      m_textureScale;                                          // +0x50  a guess
-    int       m_unknown60;                                             // +0x60
+    int       m_index;                                                 // +0x60  which of the numbers of kVisibleParts is its own
     NodeReference<Elemental::BaseTexture> m_environment;               // +0x64  what the thing mirrors
 };
 
@@ -29,9 +29,19 @@ struct AggregateDebrisPart
 
     Matrix4x3 m_place;                                                 // +0x00
     Vec4      m_textureScale;                                          // +0x30  a guess
-    int       m_index;                                                 // +0x40
+    int       m_index;                                                 // +0x40  see above
     Vec4      m_unknown50[7];                                          // +0x50
 };
+
+// Array::Append, built into the function.
+template <class T>
+static __forceinline void AppendInline(Array<T>& array, const T& value)
+{
+    int number = array.GetSize();
+    int size = number + 1;
+    array.Resize(size);
+    array[number] = value;
+}
 
 // The base of the two kinds, for debris and for things that never move.
 class srAggregatePrimitive : public Elemental::Primitive

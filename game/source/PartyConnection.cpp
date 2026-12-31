@@ -10,6 +10,7 @@
 #include "GameLog.h"
 #include "LiveConnection.h"
 #include "NetLock.h"
+#include "NetServices.h"
 #include "PartyClient.h"
 #include "PartyMessages.h"
 #include "PartyUser.h"
@@ -108,7 +109,7 @@ PartyUser* PartyConnection::FindPartyUser(const Netlib::UserIdentifier& user)
 
 // Takes back a mark whose meaning is not known.
 // FUNCTION: 0068cf60 ?OnAuthorityChanged@PartyConnection@PCNetwork@@UAEXXZ
-void PartyConnection::OnAuthorityChanged() { m_unknown15FD = false; }
+void PartyConnection::OnAuthorityChanged() { m_waitsForAnswer = false; }
 
 // Those of the match that runs, or of the one that was chosen.
 // FUNCTION: 0068cf70 ?GetMaxPlayers@PartyConnection@PCNetwork@@UAEIXZ
@@ -158,7 +159,7 @@ void PartyConnection::Reset()
     m_partyState.Reset();
     m_unknown1608 = false;
     m_unknown15FC = false;
-    m_unknown15FD = false;
+    m_waitsForAnswer = false;
     m_hasOldGameKeys = false;
     m_unknown1348.Clear();
     m_unknown13A8.Clear();
@@ -459,5 +460,135 @@ bool PartyConnection::AuthorizeTransaction(PartyStateTransaction& transaction)
     if (transaction.m_kind.m_value == PartyStateTransaction::kPhase)
         return transaction.m_source == m_authorityAddress;
     return transaction.m_source == client->m_address;
+}
+
+// Another machine wants to know whether it can join. The application writes the answer.
+// FUNCTION: 00691860 ?HandleStatusRequest@PartyConnection@PCNetwork@@QAEXPAVPartyStatusRequestMessage@2@@Z
+void PartyConnection::HandleStatusRequest(PartyStatusRequestMessage* message)
+{
+    if (IsAuthority())
+    {
+        PartyStatusResponseMessage response;
+        unsigned short version = message->m_version;
+        PartyStatusResponseMessage* answer = &response;
+        if (g_application->Vf2C(version, answer))
+            Netlib::Messenger::Get().Send(*answer, message->m_sender);
+    }
+}
+
+// Whether a machine is the one of the leader.
+// FUNCTION: 00691210 ?IsLeaderClient@PartyConnection@PCNetwork@@QAE_NPBVDyconetClient@Netlib@@@Z
+bool PartyConnection::IsLeaderClient(const Netlib::DyconetClient* client)
+{
+    Netlib::DyconetHiveState::UserMap& users = GetUsers();
+    Netlib::DyconetHiveState::UserMap::Iterator place = users.Begin();
+    while (place != users.End())
+    {
+        PartyUser* user = dynamic_cast<PartyUser*>(place.GetValue());
+        place.MoveNext();
+        const Netlib::UserIdentifier* identifier = &user->m_identifier;
+        const Netlib::Nonce* number = identifier;
+        if (m_partyState.m_leader.m_value == number->m_value)
+        {
+            if (HasClient(user->m_client))
+                return FindClient(user->m_client) == client;
+            return false;
+        }
+    }
+    return false;
+}
+
+// The leader wants to throw a machine out of the party.
+// FUNCTION: 00692030 ?HandleRequestKick@PartyConnection@PCNetwork@@QAEXPAVPartyRequestKickMessage@2@@Z
+void PartyConnection::HandleRequestKick(PartyRequestKickMessage* message)
+{
+    GAME_LOG(1, "party", ("Received PartyRequestKickMessage message from %s, requesting we kick %s",
+        message->GetPipe()->GetClient()->GetText(), message->m_client.GetText()));
+    if (IsLeaderClient(message->GetPipe()->GetClient()))
+    {
+        if (IsAuthority())
+        {
+            RequestClientLeave(message->m_client);
+            GAME_LOG(1, "party", ("Sent leave request to %s", message->m_client.GetText()));
+        }
+        else
+            GAME_LOG(2, "party", ("Non-authority received PartyRequestKickMessage"));
+    }
+    else
+        GAME_LOG(2, "party", ("Received a PartyRequestKickMessage from %s, who is not the party leader",
+            message->GetPipe()->GetClient()->GetText()));
+}
+
+// A player was thrown out of the party. The menu gets this news instead of the one that he has left.
+// FUNCTION: 00692330 ?HandleInformKick@PartyConnection@PCNetwork@@QAEXPAVPartyInformKickMessage@2@@Z
+void PartyConnection::HandleInformKick(PartyInformKickMessage* message)
+{
+    // ORIGINAL BUG: the whole name goes to the function that writes the text, not its address.
+    GAME_LOG(1, "party-connection", ("%s: received party inform kick message for gamertag %s", GetName(), message->m_name));
+    AddEvent(kPlayerKicked, message->m_name);
+    Netlib::DyconetHiveState::UserMap& users = GetUsers();
+    Netlib::DyconetHiveState::UserMap::Iterator place = users.Begin();
+    while (place != users.End())
+    {
+        PartyUser* user = dynamic_cast<PartyUser*>(place.GetValue());
+        place.MoveNext();
+        if (wcscmp(user->m_name.m_text, message->m_name.m_text) == 0)
+        {
+            user->m_leavesSilently = true;
+            return;
+        }
+    }
+}
+
+// Left out: RequestDestination (0x00691400) - 34.8 %: the frame is 4 bytes larger and other registers hold the parameters
+
+// Tells the authority how far this machine has got on the way to the new place.
+// FUNCTION: 00693e40 ?SendMemberResponse@PartyConnection@PCNetwork@@QAEXABUPartyMemberResult@2@@Z
+void PartyConnection::SendMemberResponse(const PartyMemberResult& result)
+{
+    Netlib::DyconetClient* authority = m_authority;
+    Netlib::MessagePipe* pipe = authority->GetPipe();
+    if (!pipe->IsBroken())
+    {
+        PartyMemberResponseMessage message(pipe, GetLocalUser(), result);
+        pipe->Send(&message);
+        GAME_LOG(1, "party", ("Sent %s response to authority at %s", result.GetText(), m_authority->GetText()));
+    }
+    else
+        GAME_LOG(2, "party", ("Message pipe to authority is stopped; unable to send %s response to authority at %s", result.GetText(),
+            m_authority->GetText()));
+}
+
+// The authority answers the leader who wants to take the party somewhere.
+// FUNCTION: 00690ee0 ?SendDestinationResponse@PartyConnection@PCNetwork@@QAEXABUPartyDestinationResult@2@@Z
+void PartyConnection::SendDestinationResponse(const PartyDestinationResult& result)
+{
+    Netlib::DyconetHiveState::UserMap& users = GetUsers();
+    Netlib::DyconetHiveState::UserMap::Iterator place = users.Begin();
+    while (place != users.End())
+    {
+        PartyUser* user = dynamic_cast<PartyUser*>(place.GetValue());
+        place.MoveNext();
+        const Netlib::UserIdentifier* identifier = &user->m_identifier;
+        const Netlib::Nonce* number = identifier;
+        if (m_partyState.m_leader.m_value == number->m_value)
+        {
+            const Netlib::DyconetConnectionIndex& client = user->m_client;
+            if (!HasClient(client))
+                return;
+            Netlib::MessagePipe* pipe = FindClient(client)->GetPipe();
+            if (!pipe->IsBroken())
+            {
+                GAME_LOG(1, "party", ("Authority sending party destination response of %s to leader at %s", result.GetText(),
+                    FindClient(client)->GetText()));
+                PartyDestinationResponseMessage message(pipe, result);
+                pipe->Send(&message);
+            }
+            else
+                GAME_LOG(2, "party", ("Message pipe to leader is stopped; unable to send party destination response of %s to leader at %s",
+                    result.GetText(), FindClient(client)->GetText()));
+            return;
+        }
+    }
 }
 }

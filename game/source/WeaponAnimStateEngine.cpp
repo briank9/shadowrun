@@ -814,7 +814,128 @@ void WeaponAnimStateEngine::ChangeState(int trigger, int state)
     Anim::AnimStateEngine::RequestStateWithTrigger(trigger, state);
 }
 
-// PlayOverlay (0x008c3140) is omitted: the exe calls Weapon::GetMarker364/GetInsideMarker378 out-of-line, whereas SrWeapon.h defines them inline.
+__forceinline void WeaponAnimStateEngine::StartOverlay10(int state)
+{
+    Anim::AnimHolderState* overlay = FindState(state);
+    if (overlay == 0)
+        return;
+    overlay->Reset();
+    overlay->SetPosition(0.0f, false);
+    m_aimStates[10] = overlay;
+}
+
+// Plays the animation of a state. Shots, actions of the hands and a few more play on top of the other animation; a shot also
+// throws out the empty shell.
+// FUNCTION: 008c3140 ?PlayOverlay@WeaponAnimStateEngine@sr@@QAEXH@Z
+void WeaponAnimStateEngine::PlayOverlay(int state)
+{
+    if ((state >= 4 && state <= 6) || (state >= 0x41 && state <= 0x43))
+    {
+        Biped* biped = m_biped.Get();
+        const ObjectHandle<Weapon>* handle = biped->GetWeaponInHand();
+        Weapon* weapon = 0;
+        WeaponModel* model = 0;
+        if (handle != 0)
+        {
+            weapon = handle->Get();
+            if (weapon != 0)
+                model = weapon->GetModelHandle().Get();
+        }
+        if ((state == 4 || state == 0x41) && m_aimStates[8] != 0 && m_needsShellEffect && weapon != 0)
+        {
+            m_needsShellEffect = false;
+            const ResourceId* effect = &model->m_unknown480;
+            if (*effect != g_noResource)
+            {
+                Node* marker = (Node*)weapon->GetMarker364().Get();
+                Node* insideMarker = (Node*)weapon->GetInsideMarker378().Get();
+                if (biped->IsSeenInside() == m_isSeenInside && marker != 0)
+                {
+                    OrderFormsrEvent* order = new OrderFormsrEvent(*effect, biped->GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+                    order->SetAttachments(0, biped, biped, marker, 0, insideMarker, 0, true, 0);
+                    order->Submit();
+                }
+            }
+        }
+        if (weapon != 0)
+        {
+            unsigned isLate = (unsigned)model->m_unknown36C & 1;
+            if ((isLate && (state == 5 || state == 0x42)) || (isLate != 1 && (state == 4 || state == 0x41)))
+                m_needsShellEffect = true;
+        }
+        Anim::AnimHolderState* overlay = m_aimStates[8];
+        m_aimStates[9] = 0;
+        if (overlay != 0 && overlay->GetId() == state)
+        {
+            overlay->SetPosition(overlay->m_startPosition, false);
+            return;
+        }
+        m_aimStates[8] = FindState(state);
+        if (m_aimStates[8] != 0)
+            m_aimStates[8]->SetPosition(m_aimStates[8]->m_startPosition, false);
+        return;
+    }
+    if (state >= 0x20 && state <= 0x23)
+    {
+        Anim::AnimHolderState* overlay = m_aimStates[10];
+        if (overlay != 0)
+        {
+            overlay->GetId();
+            overlay->GetId();
+        }
+        StartOverlay10(state);
+        return;
+    }
+    if (state >= 0x46 && state <= 0x47)
+    {
+        if (m_aimStates[10] != 0)
+            m_aimStates[10]->GetId();
+        StartOverlay10(state);
+        return;
+    }
+    if (state >= 0x48 && state <= 0x4b)
+    {
+        Anim::AnimHolderState* overlay = m_aimStates[10];
+        if (overlay != 0)
+        {
+            overlay->GetId();
+            overlay->GetId();
+        }
+        StartOverlay10(state);
+        return;
+    }
+    if (state >= 0x44 && state <= 0x45)
+    {
+        if (m_aimStates[10] != 0)
+            m_aimStates[10]->GetId();
+        StartOverlay10(state);
+        return;
+    }
+    if (m_isSeenInside)
+    {
+        Anim::AnimHolderState* overlay = FindState(state);
+        if (overlay != 0)
+        {
+            Anim::BlenderNodeBase* animation = overlay->m_animation;
+            if (animation != 0 && animation->IsA(Anim::AnimHolder::s_class) && ((Anim::AnimHolder*)animation)->GetUnknown14())
+            {
+                overlay->SetPosition(overlay->m_startPosition, false);
+                m_aimStates[7] = overlay;
+                return;
+            }
+        }
+        switch (state)
+        {
+        case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+            if (FindState(state) != 0)
+            {
+                Anim::AnimStateEngine::SetState(state);
+                return;
+            }
+        }
+    }
+    Anim::AnimStateEngine::RequestState(state);
+}
 
 // StartReload (0x008c3490) is omitted: inlining ChangeState with constant trigger does not reproduce the exe's exact inline handle lookup sequence without a volatile trick.
 
@@ -881,7 +1002,129 @@ void WeaponAnimStateEngine::ReturnToMovement(bool ignorePriority)
     }
 }
 
-// UpdateShotOverlay (0x008c3a10) is omitted: the exe calls Weapon::GetMarker364/GetInsideMarker378 out-of-line, whereas SrWeapon.h defines them inline.
+__forceinline void WeaponAnimStateEngine::PlayShotOverlay(int state)
+{
+    Anim::AnimHolderState* overlay = m_aimStates[8];
+    m_aimStates[9] = 0;
+    if (overlay && overlay->GetId() == state)
+        overlay->SetPosition(overlay->m_startPosition, false);
+    else
+    {
+        overlay = FindState(state);
+        m_aimStates[8] = overlay;
+        if (overlay)
+            overlay->SetPosition(overlay->m_startPosition, false);
+    }
+}
+
+static __forceinline void LimitTo(float& value, const float& low, const float& high)
+{
+    if (value < low)
+        value = low;
+    else if (value > high)
+        value = high;
+}
+
+static __forceinline Weapon* GetWeaponOf(Biped* biped)
+{
+    const ObjectHandle<Weapon>* handle = biped->GetWeaponInHand();
+    Weapon* weapon = 0;
+    if (handle)
+        weapon = handle->Get();
+    return weapon;
+}
+
+__forceinline void WeaponAnimStateEngine::AskForShellEffect()
+{
+    Weapon* weapon = GetWeaponOf(m_biped.Get());
+    if (weapon && (weapon->GetModelHandle().Get()->m_unknown36C & 1))
+        m_needsShellEffect = true;
+}
+
+// Moves the animation of a shot on: after the shot itself comes the one that loads the next round, or the one for an empty clip.
+// It throws out the empty shell a little after the start.
+// FUNCTION: 008c3a10 ?UpdateShotOverlay@WeaponAnimStateEngine@sr@@QAEXM@Z
+void WeaponAnimStateEngine::UpdateShotOverlay(float deltaTime)
+{
+    Biped* biped = m_biped.LookUp();
+    Anim::AnimHolderState* overlay = m_aimStates[8];
+    if (!overlay)
+        return;
+    float position = overlay->GetPosition();
+    float rest = -1.0f;
+    if (overlay->m_endPosition > 0.0f && position >= overlay->m_endPosition)
+        rest = position - overlay->m_endPosition;
+    else if (position >= 1.0f)
+        rest = position - 1.0;
+    Weapon* weapon = GetWeaponOf(biped);
+    if (position >= 0.14f && weapon && m_needsShellEffect)
+    {
+        WeaponModel* model = weapon->GetModelHandle().Get();
+        if (((model->m_unknown36C & 1) != 0 && (overlay->m_id == 5 || overlay->m_id == 0x42)) ||
+            ((model->m_unknown36C & 1) != 1 && (overlay->m_id == 4 || overlay->m_id == 0x41)))
+        {
+            const ResourceId* effect = &model->m_unknown480;
+            m_needsShellEffect = false;
+            if (*effect != g_noResource)
+            {
+                Node* marker = (Node*)weapon->GetMarker364().Get();
+                Node* insideMarker = (Node*)weapon->GetInsideMarker378().Get();
+                if (biped->IsSeenInside() == m_isSeenInside && marker)
+                {
+                    OrderFormsrEvent* order = new OrderFormsrEvent(*effect, biped->GetMaterial(), (HandlePool)3, 0, 0, 0, 0, CreateSrEvent);
+                    order->SetAttachments(0, biped, biped, marker, 0, insideMarker, 0, true, 0);
+                    order->Submit();
+                }
+            }
+        }
+    }
+    if (rest >= 0.0f)
+    {
+        LimitTo(rest, 0.0f, 1.0f);
+        int state = overlay->m_id;
+        if (state == 4 || state == 0x41)
+        {
+            if (m_isSeenInside)
+            {
+                if (biped->m_animationSet == 3 && (IsState10_11_24_25() || IsState7()))
+                {
+                    if (biped->HasAmmoInClip())
+                        PlayOverlay(0x42);
+                    else
+                        PlayOverlay(0x43);
+                }
+                else if (biped->HasAmmoInClip())
+                {
+                    AskForShellEffect();
+                    PlayShotOverlay(5);
+                }
+                else
+                {
+                    Weapon* weapon = GetWeaponOf(m_biped.Get());
+                    if (weapon)
+                        weapon->GetModelHandle().Get();
+                    PlayShotOverlay(6);
+                }
+            }
+            else
+            {
+                AskForShellEffect();
+                PlayShotOverlay(5);
+            }
+            if (m_aimStates[8])
+                m_aimStates[8]->SetPosition(rest, false);
+        }
+        else if (state == 5 || state == 0x42)
+            m_aimStates[8] = 0;
+        else if (state == 6 || state == 0x43)
+        {
+            m_aimStates[9] = overlay;
+            m_aimStates[8] = 0;
+        }
+    }
+    else
+        overlay->Update(deltaTime);
+}
 
 __forceinline bool WeaponAnimStateEngine::IsHolderStateFinished(Anim::AnimHolderState* state)
 {

@@ -69,7 +69,7 @@ void srEvent::QueueDecal(const ResourceId& decal)
 {
     if (!g_isDedicatedServer && decal != g_noResource && !(m_material.m_value & 0x80000000))
     {
-        DecalQueue* decals = g_frameData->m_decals;
+        DecalQueue* decals = g_mainThread->m_decals;
         decals->Push(decal, m_element.Get()->GetWorldPlace());
     }
 }

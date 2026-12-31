@@ -92,6 +92,8 @@ protected:
         CountedLock                 m_lock;                            // +0x10
     };
 
+    friend class Cell;
+
     ObjectList<Entity>        m_unknown88;                             // +0x88
     ObjectHandle<Cell>        m_secondCell;                            // +0x98  the second cell that Load reads
 public:

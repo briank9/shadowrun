@@ -193,7 +193,7 @@ void Collider::MoveParticle(float* values, Component* component, Particle* parti
         DirectionFrame frame(hit);
         frame.TurnAxis(normal, 1, 2, 0);
         if (g_physicsWorld)
-            g_frameData->m_decals->Push(m_decal, frame);
+            g_mainThread->m_decals->Push(m_decal, frame);
         particle->m_age = 0.999999f;
     }
     else

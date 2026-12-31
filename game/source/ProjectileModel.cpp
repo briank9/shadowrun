@@ -33,9 +33,9 @@ ProjectileModel::~ProjectileModel()
 // FUNCTION: 007e6e10 ??0ProjectileModel@sr@@QAE@PAVClassData@@@Z
 ProjectileModel::ProjectileModel(ClassData* classData) : ObjectModel(classData)
 {
-    m_motion = g_noMotion;
-    m_acceleration = g_noMotion;
     m_drag = g_noMotion;
+    m_startMotion = g_noMotion;
+    m_acceleration = g_noMotion;
     m_unknown3D8 = 1000.0f;
     m_unknown3DC = 0.0f;
     m_unknown338 = g_noResource;
@@ -102,7 +102,7 @@ void ProjectileModel::Load(IO::Stream* stream, const ClassKey& key, ErrorList* e
         IO::Read(stream, m_unknown3C4);
         IO::Read(stream, m_unknown3D0);
         IO::Read(stream, m_unknown3D4);
-        IO::Read(IO::Read(IO::Read(IO::Read(stream, m_motion), m_acceleration), m_drag), m_unknown3D8);
+        IO::Read(IO::Read(IO::Read(IO::Read(stream, m_drag), m_startMotion), m_acceleration), m_unknown3D8);
         IO::Read(stream, m_unknown3DC);
         IO::Read(IO::Read(stream, m_unknown338), m_unknown340);
         IO::Read(stream, m_unknown348);
@@ -170,7 +170,7 @@ void ProjectileModel::Save(IO::Stream* stream, ErrorList* errors)
         IO::Write(stream, m_unknown3C4);
         IO::Write(stream, m_unknown3D0);
         IO::Write(stream, m_unknown3D4);
-        IO::Write(IO::Write(IO::Write(IO::Write(IO::Write(stream, m_motion), m_acceleration), m_drag), m_unknown3D8), m_unknown3DC);
+        IO::Write(IO::Write(IO::Write(IO::Write(IO::Write(stream, m_drag), m_startMotion), m_acceleration), m_unknown3D8), m_unknown3DC);
         IO::Write(IO::Write(stream, m_unknown338), m_unknown340);
         IO::Write(stream, m_unknown348);
         IO::Write(stream, m_unknown3E4);

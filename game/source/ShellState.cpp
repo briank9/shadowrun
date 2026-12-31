@@ -101,7 +101,7 @@ void srApplication::RunShell()
     bool isLate = (g_isLogoShown && moviePlayer->GetPicture() > 205) || g_isLogoSkipped;
     if (canOpen && isLate)
     {
-        BackgroundJobs* jobs = g_frameData->m_backgroundJobs;
+        BackgroundJobs* jobs = g_mainThread->m_backgroundJobs;
         s_isOpeningPackage = true;
         jobs->m_queue.Add(OpenPackageJob, this);
     }

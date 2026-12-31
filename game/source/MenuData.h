@@ -4,7 +4,6 @@
 
 #include "Array.h"
 #include "Bitstream.h"
-#include "ConnectionQuality.h"
 #include "ControllerProfile.h"
 #include "GamePreferences.h"
 #include "LocalUser.h"
@@ -87,7 +86,7 @@ struct MatchPlayerList : public MenuData
     bool             m_unknown34E8C[kNumTeams][kMaxPlayers];           // +0x34e8c
     bool             m_unknown34EAC[kNumTeams][kMaxPlayers];           // +0x34eac  always false
     bool             m_isReady[kNumTeams][kMaxPlayers];                // +0x34ecc
-    ConnectionQuality m_qualities[kNumTeams][kMaxPlayers];             // +0x34eec
+    Netlib::LocalUserIndex m_localIndices[kNumTeams][kMaxPlayers];     // +0x34eec
     bool             m_isUsed[kNumTeams][kMaxPlayers];                 // +0x34f6c
     bool             m_isBot[kNumTeams][kMaxPlayers];                  // +0x34f8c
     unsigned __int64 m_ids[kNumTeams][kMaxPlayers];                    // +0x34fb0

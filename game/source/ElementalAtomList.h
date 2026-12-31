@@ -4,6 +4,17 @@
 #include "Array.h"
 #include "ElementalAtom.h"
 
+template <class T> class ObjectList;
+namespace sr
+{
+class SimpleMesh;
+class srAggregateDebrisPrimitive;
+class srAggregateShape;
+class srAggregateStaticPrimitive;
+}
+namespace Elemental { class Element; }
+namespace sr { void MergeMeshLists(ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged, int sector); }
+
 namespace Elemental
 {
 class AtomList : public Atom
@@ -31,6 +42,10 @@ public:
     static NodeClassData* s_class;                                     // 0x01279b90
 
 private:
+    friend class sr::srAggregateDebrisPrimitive;
+    friend class sr::srAggregateStaticPrimitive;
+    friend void sr::MergeMeshLists(ObjectList<sr::SimpleMesh>*, ObjectList<Element>*, ObjectList<sr::srAggregateShape>*, int);
+
     Array<NodeReference<Atom> > m_atoms;                               // +0x70
 };
 }

@@ -28,6 +28,8 @@ public:
     int GetDesirability() const { return m_desirability; }
 
 private:
+    friend void UpdateFoundMatches(bool takesAll, bool searchesAgain);
+
     // The rules for the phases of the search, the first ones are the strictest.
     void Rate1(const QuickMatchSearch& search);                        // 0x007393d0
     void Rate2(const QuickMatchSearch& search);                        // 0x00739570

@@ -316,7 +316,7 @@ void Application::SetState()
 void Application::RunState()
 {
     (this->*m_state->m_run)();
-    WorkQueue* queue = g_frameData->m_workQueue;
+    WorkQueue* queue = g_mainThread->m_workQueue;
     void* thread = TlsGetValue(g_threadSlot);
     Color color(0.0f, 0.75f, 0.75f, 1.0f);
     queue->WaitUntilDone(thread, (unsigned long)-1, (const hkVector4&)color);
@@ -443,7 +443,7 @@ Application::Application(ClassData* classData) : Receiver(classData), m_savedGam
     m_teamValues[1] = 6;
     m_teamValues[2] = 6;
     m_unknownCC = false;
-    m_unknownD0 = 1.0f;
+    m_effectDetail = 1.0f;
     m_unknown60 = 1;
     m_unknownE0 = false;
     m_unknownC4 = false;

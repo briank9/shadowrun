@@ -304,6 +304,8 @@ public:
 
     static NodeClassData* s_class;                                     // 0x01279ac4
 
+    BaseTexture* GetTexture() const { return m_texture.GetByCall(); }
+
 private:
     friend class sr::srLightManager;
 

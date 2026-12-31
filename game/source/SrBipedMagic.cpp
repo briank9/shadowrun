@@ -114,7 +114,7 @@ void Biped::UpdateEssenceSound(BipedModel* model)
         {
             float limit = *limits;
             if ((share < limit && m_unknown980 > limit) || (share > limit && m_unknown980 < limit))
-                manager->Play(((const SharedWString*)limits)[5].GetText(), (int)this);
+                manager->Play(((const SharedWString*)limits)[5].GetText(), this);
         }
         m_unknown980 = share;
     }

@@ -205,7 +205,7 @@ void MapCollision::Release()
 // FUNCTION: 007a0120 ?Save@srSector@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void srSector::Save(IO::Stream* stream, ErrorList* errors)
 {
-    Cell::Save(stream, errors);
+    Sector::Save(stream, errors);
     if (!errors->HasErrors())
     {
         stream->WriteBytes(&m_shellId, sizeof(m_shellId));
@@ -597,9 +597,9 @@ void srSector::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
     Sector::Load(stream, ClassKey(key, s_class), errors);
     if (!errors->HasErrors())
     {
-        m_lock.Enter();
+        m_children.m_lock.Enter();
         m_numChildren = m_children.GetCount();
-        m_lock.Leave();
+        m_children.m_lock.Leave();
         stream->ReadBytes(&m_shellId, sizeof(m_shellId));
         stream->ReadBytes(&m_collision[0].m_id, sizeof(ResourceId));
         if (key.IsFromVersion(14))
@@ -626,7 +626,7 @@ void srSector::DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterSc
             snapshot->ClearLightPlace();
         }
         {
-            EffectLockGuard guard(&m_lock);
+            EffectLockGuard guard(&m_children.m_lock);
             TidyObjectList<Elemental::Child>::Iterator i(m_children);
             while (Elemental::Child* child = i.Get())
             {

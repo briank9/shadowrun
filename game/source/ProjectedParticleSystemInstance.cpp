@@ -38,8 +38,8 @@ void ProjectedParticleSystemInstance::Load(IO::Stream*, const ClassKey&, ErrorLi
 // FUNCTION: 007f5fe0 ?Save@ProjectedParticleSystemInstance@sr@@UAEXPAVStream@IO@@PAVErrorList@@@Z
 void ProjectedParticleSystemInstance::Save(IO::Stream*, ErrorList*) {}
 
-// FUNCTION: 007f5ff0 ?DrawEffect@ProjectedParticleSystemInstance@sr@@UAEXHHH@Z
-void ProjectedParticleSystemInstance::DrawEffect(int, int, int) {}
+// FUNCTION: 007f5ff0 ?DrawEffect@ProjectedParticleSystemInstance@sr@@UAEXPAVSnapshot@Elemental@@PAVParameterScope@4@H@Z
+void ProjectedParticleSystemInstance::DrawEffect(Elemental::Snapshot*, Elemental::ParameterScope*, int) {}
 
 // FUNCTION: 007f6050 ??0ProjectedParticleSystemInstance@sr@@QAE@PAVClassData@@@Z
 ProjectedParticleSystemInstance::ProjectedParticleSystemInstance(ClassData* classData) : PixelStorm::LayerInstance(classData)
@@ -79,16 +79,16 @@ void ProjectedParticleSystemInstance::StopEmitting() { m_component.Get()->StopEm
 void ProjectedParticleSystemInstance::KillAll() { m_component.Get()->KillAll(); }
 
 // Passes a call (slot 1F) on to the inner particle effect of a projected one.
-// FUNCTION: 007f63f0 ?Vf1F@ProjectedParticleSystemInstance@sr@@UAEXXZ
-void ProjectedParticleSystemInstance::Vf1F() { m_component.Get()->Vf1D(); }
+// FUNCTION: 007f63f0 ?IsFinished@ProjectedParticleSystemInstance@sr@@UAE_NXZ
+bool ProjectedParticleSystemInstance::IsFinished() { return m_component.Get()->IsFinished(); }
 
 // Passes a call (slot 20) on to the inner particle effect of a projected one.
-// FUNCTION: 007f6440 ?Vf20@ProjectedParticleSystemInstance@sr@@UAEXXZ
-void ProjectedParticleSystemInstance::Vf20() { m_component.Get()->AlwaysTrue(); }
+// FUNCTION: 007f6440 ?Vf20@ProjectedParticleSystemInstance@sr@@UAE_NXZ
+bool ProjectedParticleSystemInstance::Vf20() { return m_component.Get()->AlwaysTrue(); }
 
 // Returns a mark of the inner particle effect of a projected one.
-// FUNCTION: 007f64a0 ?IsLooping@ProjectedParticleSystemInstance@sr@@UAEIXZ
-unsigned ProjectedParticleSystemInstance::IsLooping() { return m_component.Get()->IsLooping(); }
+// FUNCTION: 007f64a0 ?IsLooping@ProjectedParticleSystemInstance@sr@@UAE_NXZ
+bool ProjectedParticleSystemInstance::IsLooping() { return m_component.Get()->IsLooping(); }
 
 // FUNCTION: 007f6510 ?Create@ProjectedParticleSystemInstance@sr@@SAPAV12@W4HandlePool@@@Z
 ProjectedParticleSystemInstance* ProjectedParticleSystemInstance::Create(HandlePool pool)

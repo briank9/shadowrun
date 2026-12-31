@@ -18,6 +18,16 @@ class PartyClientTransaction;
 class PartyUserTransaction;
 
 class GameJoinResponseMessage;
+class PartyDestinationRequestMessage;
+class PartyDestinationResponseMessage;
+class PartyInformKickMessage;
+class PartyJoinReserveMessage;
+class PartyJoinResponseMessage;
+class PartyMemberResponseMessage;
+class PartyRequestKickMessage;
+class PartyStatusRequestMessage;
+struct PartyDestinationResult;
+struct PartyMemberResult;
 class PartyMemberJoinAcknowledgeMessage;
 class PartyUser;
 
@@ -89,7 +99,7 @@ public:
     void SetUnknown12DC(bool value);                                   // 0x0068ce40
     // Whether the player with this name is in the party and leads it.
     bool IsLeaderName(const Netlib::UserName& name);                  // 0x00690bd0
-    enum { kPlayerAdded = 1, kPlayerRemoved = 2 };
+    enum { kPlayerAdded = 1, kPlayerRemoved = 2, kPlayerKicked = 5 };
     // For the menu.
     void AddEvent(int kind, const Netlib::UserName& name);             // 0x00690cf0
 
@@ -132,6 +142,17 @@ public:
     Netlib::UserIdentifier GetLocalUser();                             // 0x006912e0
     // Something that the next Update does with a player, such as throwing him out.
     void AddJob(int kind, const Netlib::UserName& name);               // 0x006937e0
+    bool IsLeaderClient(const Netlib::DyconetClient* client);          // 0x00691210
+    void SendDestinationResponse(const PartyDestinationResult& result); // 0x00690ee0
+    void SendMemberResponse(const PartyMemberResult& result);          // 0x00693e40
+    void HandleStatusRequest(PartyStatusRequestMessage* message);      // 0x00691860
+    void HandleJoinReserve(PartyJoinReserveMessage* message);          // 0x00691940
+    void HandleJoinResponse(PartyJoinResponseMessage* message);        // 0x00694c30
+    void HandleRequestKick(PartyRequestKickMessage* message);          // 0x00692030
+    void HandleInformKick(PartyInformKickMessage* message);            // 0x00692330
+    void HandleDestinationRequest(PartyDestinationRequestMessage* message);     // 0x00696270
+    void HandleDestinationResponse(PartyDestinationResponseMessage* message);   // 0x00696c00
+    void HandleMemberResponse(PartyMemberResponseMessage* message);    // 0x00696ee0
     void HandleMemberJoinAcknowledge(PartyMemberJoinAcknowledgeMessage* message);   // 0x0068d0c0
 
     enum JoinResult { kNoResult, kPartyFull = 2, kPartyFailed, kGameFull, kGameFailed };
@@ -154,14 +175,14 @@ public:
     Netlib::DyconetConnectionIdentifier m_unknown1580;                 // +0x1580  a new one for each party
     Netlib::Nonce                   m_unknown15D0;                     // +0x15d0
     Netlib::Nonce                   m_unknown15D8;                     // +0x15d8
-    Netlib::Nonce                   m_unknown15E0;                     // +0x15e0
+    Netlib::NetTime                 m_answerDeadline;                  // +0x15e0  for the wish to go to a match
     int                             m_unknown15E8;                     // +0x15e8
     int                             m_unknown15EC;                     // +0x15ec
     int                             m_unknown15F0;                     // +0x15f0
     unsigned                        m_numMembersExpected;              // +0x15f4  before the leader goes on
     unsigned                        m_numMembersJoined;                // +0x15f8
     bool                            m_unknown15FC;                     // +0x15fc
-    bool                            m_unknown15FD;                     // +0x15fd
+    bool                            m_waitsForAnswer;                  // +0x15fd
     int                             m_unknown1600;                     // +0x1600
     int                             m_unknown1604;                     // +0x1604
     bool                            m_unknown1608;                     // +0x1608

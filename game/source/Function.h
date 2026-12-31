@@ -23,6 +23,7 @@ public:
     virtual float Evaluate(const float* values);
 
     void ReleaseCurves();
+    bool HasCurves() const { return m_allSteps != 0; }
 
     static PixyClassData* s_class;                                     // 0x01941a54
 

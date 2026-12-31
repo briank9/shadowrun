@@ -20,4 +20,17 @@ struct RigidPlace : Matrix4x3
     explicit RigidPlace(const Quaternion& q);                          // 0x005003a0
     explicit RigidPlace(const Angles& angles);                         // 0x00505d70
     RigidPlace& Invert();                                              // 0x004cebd0  the name is ours
+    // Turns a direction, not a place. The way of writing is the one that gives the code of Projectile::MoveToWithVelocity.
+    __forceinline void TurnOutwards(const Vec3& v, Vec3& out) const
+    {
+        const Vec3& axisX = x;
+        const float& vx = v.x;
+        const Vec3& axisY = y;
+        const float& vz = v.z;
+        out.x = axisX.x * vx + axisY.x * v.y + z.x * vz;
+        double firstY = axisX.y * vx;
+        out.y = (float)(firstY + axisY.y * v.y + z.y * vz);
+        double firstZ = axisX.z * vx;
+        out.z = (float)(firstZ + axisY.z * v.y + z.z * vz);
+    }
 };

@@ -30,6 +30,13 @@ public:
     virtual void SetNumElements(int count);                            // 0x0051a070
     virtual int GetNumMeshes();                                        // 0x00519f50
 
+    // Gives back its number.
+    int AddMesh(Elemental::Atom* mesh);                                // 0x0051ab60
+    // The mesh for the present level of detail; loads it when it is missing.
+    NodeReference<Elemental::Atom>& GetCurrentMesh();                  // 0x0051a8b0
+    // Chooses the mesh for a level of detail. 0xffff: none; level -1 and -2: for all levels. The name is a guess.
+    void SetCurrentMesh(unsigned short mesh, int level);               // 0x00519860
+
     static NodeClassData* s_class;                                     // 0x0127933c
 
 protected:

@@ -125,7 +125,7 @@ void XUIHudManager::ShowTopScene()
         return;
     }
     CSRInGameScene* scene = g_hudManager->GetTopScene();
-    CXUISceneManager::s_instance->m_unknown5D = scene->m_unknown24 != 0;
+    CXUISceneManager::s_instance->m_takesInput = scene->m_unknown24 != 0;
     application->ShowCursorForMenu(true, false);
     scene->Show();
     CXUISceneManager::s_instance->SetActiveScene(scene, true, false);

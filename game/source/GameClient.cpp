@@ -18,8 +18,6 @@ GameClient::GameClient(GameConnection* connection, const Netlib::DyconetConnecti
     const Netlib::NetworkTrunkPortAddress& address, const Netlib::JoinKind& joinKind, const Netlib::String& name, bool isAuthority, bool isLocal)
     : Netlib::DyconetClient(connection, identifier, index, joinKind, name, address, isAuthority, isLocal, 0, 0)
 {
-    unsigned char* unknown = m_unknownB34;
-    Netlib::MemorySet(unknown, 0, sizeof(m_unknownB34));
     m_flags = 0;
     m_applicationState = ApplicationState::kUnknown;
     m_roundPhase = RoundPhase::kInit;

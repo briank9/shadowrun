@@ -3,7 +3,6 @@
 #pragma once
 
 #include "Application.h"
-#include "ConnectionQuality.h"
 #include "GameSession.h"
 #include "LocalUser.h"
 #include "TeamIdentifier.h"
@@ -262,7 +261,9 @@ public:
     void ClearClientGameData(PCNetwork::GameClient* client);           // 0x0072c5e0
     srPlayer* JoinPlayer(const Netlib::UserIdentifier* user);          // 0x0072d680
     void AdmitPlayer(Netlib::UserIdentifier user);                     // 0x0072dec0
-    void AdmitNextWaitingPlayer();                                     // 0x0072dfe0
+    // Both do nothing; nobody calls them.
+    void Unknown72C1F0(int unknown);
+    void Unknown72C210(int unknown1, int unknown2);
 
     static Adept::ReceiverClassData* s_class;                                 // 0x01942c7c
 
@@ -277,27 +278,19 @@ public:
     {
         enum { kNoTeam = 0xff };
 
-        ~ListedPlayer() {}
+        ListedPlayer() : m_localIndex(Netlib::LocalUserIndex::kNobody) {}
 
         SharedWString          m_name;                                 // +0x00
+        int                    m_skill;                                // +0x04
         Netlib::UserIdentifier m_user;                                 // +0x08
         unsigned char          m_team;                                 // +0x58
         unsigned char          m_race;                                 // +0x59  its place in the list of the game type
-        ConnectionQuality      m_quality;                              // +0x5c
+        Netlib::LocalUserIndex m_localIndex;                           // +0x5c  nobody when he plays on another machine
         bool                   m_isReady;                              // +0x60
         bool                   m_unknown61;                            // +0x61
     };
 
-    struct ListedPlayers
-    {
-        ListedPlayers() : m_players(0), m_size(0) {}
-        ~ListedPlayers() { delete[] m_players; }
-
-        ListedPlayer* m_players;                                       // +0x00
-        int           m_size;                                          // +0x04
-    };
-
-    ListedPlayer& GetListedPlayer(int i) { return m_listedPlayers.m_players[i]; }
+    ListedPlayer& GetListedPlayer(int i) { return m_listedPlayers[i]; }
     // INLINE: 0074a3a0 ?GetUnknown1B8@srApplication@sr@@QBEHXZ
     int GetUnknown1B8() const { return m_unknown1B8; }
 
@@ -365,9 +358,9 @@ public:
     Netlib::NetTime m_lastUserChange;                                  // +0x170  when SendUsers sent something
     int          m_matchLock[6];                                       // +0x178  a critical section of Windows
     int          m_numListedPlayers;                                   // +0x190
-    ListedPlayers m_listedPlayers;                                     // +0x194  longer than the number of players
+    Array<ListedPlayer> m_listedPlayers;                                     // +0x194  longer than the number of players
     float        m_unknown19C;                                         // +0x19c  seconds, counts down while this machine is the authority
-    bool         m_unknown1A0;                                         // +0x1a0
+    bool         m_wasGuideOpen;                                       // +0x1a0
     SharedWString m_machineName;                                       // +0x1a4
     SharedWString m_accountName;                                       // +0x1a8
     SharedWString m_unknown1AC;                                        // +0x1ac
@@ -388,7 +381,7 @@ public:
     bool         m_unknown1D8;                                         // +0x1d8  a movie is shown
     bool         m_isMovieSkipped;                                     // +0x1d9
     bool         m_limitsPlayers;                                      // +0x1da  to those that the line can serve
-    double       m_unknown1E0;                                         // +0x1e0
+    double       m_statisticsTime;                                     // +0x1e0  see UpdateNetworkStatistics
     bool         m_isServer;                                           // +0x1e8  asked for on the command line, or chosen in the menus
     bool         m_unknown1E9;                                         // +0x1e9
     int          m_unknown1EC;                                         // +0x1ec

@@ -80,7 +80,7 @@ void Beam::Emit(const float* values, Component* component, const ComponentStep* 
     targetStep.m_shift = step->m_shift;
     targetStep.m_values = step->m_values;
     targetStep.m_time = step->m_time;
-    targetStep.m_unknown30 = 0;
+    targetStep.m_object = 0;
     // ORIGINAL BUG: m_target and m_colliderTarget stay unset, but Emitter::Emit hands them to the physics.
     Trail::Emit(values, component, &targetStep);
     *component->GetParticles() = 0.0f;

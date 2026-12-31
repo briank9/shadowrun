@@ -136,8 +136,9 @@ public:
     }
     // The same as its copy at 0x00679df0. The original surely has only one function and leaves the choice to cl.
     void SetVersionByCall(const GameVersion& version);
-    // In the same way the copies at 0x00679db0, 0x00679b10 and 0x00679b30.
+    // In the same way the copies at 0x00679db0, 0x00679dd0, 0x00679b10 and 0x00679b30.
     bool IsSearchingByCall() const;
+    void CallWithFoundGamesByCall(FoundGameList::Function function, void* argument);
     bool FindGameByCall(const Netlib::KeyPart<8>& session, FoundGame* game);
     void AddSearchUserByCall();
     // Machines with other checksums do not fit together.

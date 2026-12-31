@@ -198,7 +198,7 @@ void HUDHit::Draw()
                 if (part > 1.0f)
                     part = 1.0f;
             }
-            Vec4 color = hit->m_color;
+            Vec4 color = hit->m_hudColor;
             color.w = (1.0 - part) * color.w + part * 0.0;
             if (isSecond)
                 m_bitmap4->DrawCorners(a, b, c, d, color, window, -1.0f);

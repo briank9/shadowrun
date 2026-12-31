@@ -105,6 +105,8 @@ public:
     SharedString& Append(char character);                              // 0x00473630
     bool IsBlank() const;                                              // 0x00466df0
     // For paths: cut off the name of the file, or everything in front of it.
+    SharedString& TrimExtension();                                     // 0x00469160
+    SharedString& TrimToExtension();                                   // 0x00469110
     void TrimToFolder();                                               // 0x00469260
     void TrimToFileName();                                             // 0x00469300
     // The same path without steps back to the folder above; the name is a guess.

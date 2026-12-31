@@ -124,6 +124,9 @@ public:
     Netlib::UserIdentifier* GetUser() { return &m_user; }
     // INLINE: 007366c0 ?SmoothsMouse@PlayerProfile@sr@@QBE_NXZ
     bool SmoothsMouse() const { return m_smoothsMouse; }
+    const wchar_t* GetName() const { return m_name.GetText(); }
+    int GetStickSensitivityX() const { return m_stickSensitivityX; }
+    int GetMouseSensitivityX() const { return m_mouseSensitivityX; }
     // INLINE: 007366a0 ?GetStickSensitivityY@PlayerProfile@sr@@QBEHXZ
     int GetStickSensitivityY() const { return m_stickSensitivityY; }
     // INLINE: 007366b0 ?GetMouseSensitivityY@PlayerProfile@sr@@QBEHXZ
@@ -182,6 +185,7 @@ public:
     bool GetUnknown0C() const { return m_unknown0C; }
     PCNetwork::MapPreferences GetExcludedMaps() const { return m_excludedMaps; }
     int GetRace() const { return m_race; }
+    // INLINE: 0072c450 ?GetMatchSizes@PlayerProfile@sr@@QBE?AUSizePreferences@PCNetwork@@XZ
     PCNetwork::SizePreferences GetMatchSizes() const { return m_matchSizes; }
 
     void SetHasChanged() { m_hasChanged = true; }

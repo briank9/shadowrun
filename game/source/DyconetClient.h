@@ -100,6 +100,8 @@ public:
     MessagePipe* GetPipe() const { return m_pipe; }
     // INLINE: 0063ccb0 ?GetConduit@DyconetClient@Netlib@@QBEPAVConduit@2@XZ
     Conduit* GetConduit() const { return m_conduit; }
+    // INLINE: 0072c400 ?SetGameDataPipe@DyconetClient@Netlib@@QAEXPAVGameDataPipe@2@@Z
+    void SetGameDataPipe(GameDataPipe* gameData) { m_gameData = gameData; }
     // INLINE: 0063ccc0 ?GetTestTime@DyconetClient@Netlib@@QBEABVNetTime@2@XZ
     const NetTime& GetTestTime() const { return m_testTime; }
     // INLINE: 0063ccd0 ?GetNumTests@DyconetClient@Netlib@@QBEKXZ

@@ -44,6 +44,7 @@ protected:
     friend class srAIEntity;
     friend class ObjectDamageUpdate;
     friend class ObjectManager;
+    friend class Projectile;
     friend class SimpleObjectDamageUpdate;
 
     bool m_unknown88;                                                  // +0x88

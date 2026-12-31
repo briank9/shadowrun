@@ -53,13 +53,12 @@ void BakedModule::Save(IO::Stream* stream, ErrorList* errors)
     if (!errors->HasErrors())
     {
         stream->WriteBytes(&m_resourceId, 8);
-        stream->WriteBytes(&m_unknown48, 4)->WriteBytes(&m_unknown4C, 1)->WriteBytes(&m_numRepeats, 1);
+        stream->WriteBytes(&m_unknown48, 4)->WriteBytes(&m_vertexSize, 1)->WriteBytes(&m_numRepeats, 1);
         stream->WriteBytes(&m_numParticles, 2);
     }
 }
 
-// FUNCTION: 006b9290 ?GetReferenceByName@BakedModule@PixelStorm@@UAEHVSharedString@@@Z
-int BakedModule::GetReferenceByName(SharedString name) { return 0; }
+// Left out: GetReferenceByName (0x006b9290) - the exe frees the name with a check in two steps, SharedWString has them in one
 
 // Creates the settings of a prepared particle layer.
 // FUNCTION: 006b92c0 ??0BakedModule@PixelStorm@@QAE@PAVClassData@@@Z
@@ -77,9 +76,9 @@ void BakedModule::Load(IO::Stream* stream, const ClassKey& key, ErrorList* error
         stream->ReadBytes(&m_resourceId, 8);
         if (m_resourceId != g_noResource)
             m_resource = IO::GetCachable(m_resourceId, errors);
-        stream->ReadBytes(&m_unknown48, 4)->ReadBytes(&m_unknown4C, 1)->ReadBytes(&m_numRepeats, 1);
+        stream->ReadBytes(&m_unknown48, 4)->ReadBytes(&m_vertexSize, 1)->ReadBytes(&m_numRepeats, 1);
         stream->ReadBytes(&m_numParticles, 2);
-        m_unknown62 = false;
+        m_particleSize = 0;
     }
 }
 }

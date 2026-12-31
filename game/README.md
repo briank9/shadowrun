@@ -154,7 +154,7 @@
 | `source/HighCapacityEmitterRibbon.cpp` | 10 (PixelStorm: a ribbon behind the effect) | all match; left out: the empty 0x006e1af0 |
 | `source/HighCapacityEmitterRibbonBone.cpp` | 9 (PixelStorm: a ribbon between two joints) | all match; left out: the empty 0x006e0810, 0x006e0f20 (`StartParticle`) and seven small functions that it uses |
 | `source/Layer.cpp` | 8 (PixelStorm: base class of the layers of an effect) | all match; left out: the empty 0x006b9dd0 |
-| `source/BakedModule.cpp` | 11 (PixelStorm: base class of the layers that take a prepared resource) | all match; left out: the empty 0x006b9050 |
+| `source/BakedModule.cpp` | 10 (PixelStorm: base class of the layers that take a prepared resource) | all match; left out: 0x006b9290 (GetReferenceByName), the empty 0x006b9050 |
 | `source/HighCapacityRenderer.cpp` | 11 (PixelStorm: draws many simple particles) | all match; left out: the empty 0x006b5980 and copies of small header functions, 0x006b59e0, 0x006b59f0, 0x006b5d70 |
 | `source/AI.cpp` | 71 (class `gaia::AI`, the base of everything that thinks) and 144 inline functions in its header | all match; left out: 0x005cac20, 0x005c6410, 0x005c7e50, 0x005c7fe0 |
 | `source/MoverAI.cpp`, `MoverAIThreats.cpp` | 105 (class `MoverAI`: an AI that moves a character, sees, hears and remembers opponents) and inline functions in the headers | all match; left out: 0x005c0020, 0x005c0d30, 0x005c16f0, 0x005c2290, 0x005c3480, 0x005c3e50, 0x005c4a50, 0x005c4e00, 0x005c5400 |
@@ -365,7 +365,7 @@
 | `source/SrObjectManager.cpp` | 26 (class `sr::ObjectManager`: the list of all objects) | all match; left out: 0x00723650 |
 | `source/ObjectAnimStateEngine.cpp` | 22 (the animation states of an object) | all match |
 | `source/SrVTV.cpp`, `SrVTVGlue.cpp` | 11 and 21 (classes `sr::VTV` and `sr::VTVGlue`: a vehicle and its body) | all match; left out: 0x007f9570, 0x007f97d0 |
-| `source/SrProjectile.cpp` | 54 (class `sr::Projectile`: rockets, grenades, thrown weapons) | all match; left out: 0x008cf830, 0x008cfb30, 0x008cfe30, 0x008d09d0, 0x008d1820, 0x008d3b90, 0x008d4590, 0x008d5490, 0x008d58b0 |
+| `source/SrProjectile.cpp` | 58 (class `sr::Projectile`: rockets, grenades, thrown weapons) | all match; left out: 0x008d09d0, 0x008d1820, 0x008d3b90, 0x008d4590, 0x008d58b0 |
 | `source/OrderFormAI.cpp`, `OrderFormEffect.cpp`, `OrderFormObject.cpp`, `OrderFormProjectile.cpp` | 5, 9, 5 and 9 (the orders for these kinds of objects) | all match; left out: 0x008de670 |
 | `source/Damage.cpp` | 13 and 22 inline functions, 3 more in `LineSegment.h` | all match; left out: 0x008ee680 |
 | `source/FacialExpression.cpp` | 16 (classes `sr::FacialExpression`, `sr::BipedFacialExpression`) and 69 inline functions | all match |
@@ -450,7 +450,7 @@
 | `source/DeviceBinding.cpp` | 37 (which key, button or stick does what; the binding classes of DirectX) | all match |
 | `source/ControllerProfile.cpp` | 46 (class `sr::ControllerProfile`: turns keys, mouse and sticks into the actions of a player) | all match |
 | `source/SightCaster.cpp` | 18 (what the player looks at) | all match |
-| `source/PlayerProfile.cpp` | 70 (class `sr::PlayerProfile`: the settings and numbers of one player) | all match; left out: 0x00740de0, 0x00741e10, 0x00742c90 |
+| `source/PlayerProfile.cpp` | 68 (class `sr::PlayerProfile`: the settings and numbers of one player) | all match; left out: 0x00740de0, 0x00741750, 0x007418c0, 0x00741e10, 0x00742c90 |
 | `source/PlayerProfiles.cpp` | 53 (the profiles at this machine: load, save, volumes, controls) | all match; left out: 0x00738230 |
 | `source/SrConfig.cpp` | 66 (class `sr::srConfig`: the file with the settings of the game) | all match |
 | `source/VideoSettings.cpp` | 126 (the settings of the screen, 91 of them copies of `std::vector` and `std::sort`) | all match; left out: 0x006f4e00, 0x006f7490 |
@@ -469,8 +469,8 @@
 | `source/ElementalVolumeTexture.cpp` | 11 (class `VolumeTexture`) | all match |
 | `source/ElementalLight.cpp` | 61 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x00548c50, 0x00549f80, 0x0054d410, 0x0054f0c0 (not written), 0x0054bab0, 0x0054b710, 0x0054d0f0 (do not match), 0x0054c310 |
 | `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
-| `source/PartyConnection.cpp` | 36 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
-| `source/GameConnectionChecks.cpp` | 5 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
+| `source/PartyConnection.cpp` | 42 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
+| `source/GameConnectionChecks.cpp` | 8 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
 | `source/HudRenderer.cpp`, `HudDrawItem.h` | 88 (sr: collects what the panels of the HUD draw and draws it in the other thread) | all match; left out: 0x006f7cc0, 0x006f7ed0, 0x006fa3c0, 0x006fa850. |
 | `source/HUDBitmap.cpp` | 38 and 5 library copies | all match |
 | `source/HUDWindow.cpp` | 176 (sr: the HUD of one player with fonts, icons, colors and texts) and 95 library copies | all match; left out: 0x0078e2d0 (Draw), 0x0078ae90-0x0078aef0 |
@@ -556,8 +556,8 @@
 | `source/TeamUpdate.cpp`, `.h` | 15 (state of a team) | all match |
 | `source/Dialogue.cpp` | 20 + 272 container copies (spoken-line manager: voices, rules, queue, events) | all match; left out: TakeVoice 0x008a7570, Announce 0x008aa390, TriggerLine 0x008aa690, Update 0x008aaff0, OnKill 0x008ab530 |
 | `source/DialogueText.cpp` | 5 + 9 container copies (spoken-line text formatting, sound token expansion, playback) | all match; left out: FindAreaForPlaceholder 0x008a4980, FormatLine 0x008a7c80 |
-| `source/WeaponAnimStateEngine.cpp` | 51 (classes `sr::WeaponAnimStateEngine` and `sr::WeaponAnimTransitionState`: animation states, overlays, melee combos, and reloads of a weapon and the arms that hold it) | all match; left out: PrepareState 0x008c1840, PrepareStates 0x008c1940, PlayOverlay 0x008c3140, StartReload 0x008c3490, UpdateShotOverlay 0x008c3a10, AddAimPoses 0x008c4b10 |
-| `source/BipedAnimStateEngine.cpp` | 33 (classes `sr::BipedAnimStateEngine` and `sr::BipedAnimTransitionState`: animation states and transitions of a character's body) | all match; left out: FindTransition 0x008c5390, BindValues 0x008c6020, NewTransition 0x008c6240, NewTransition 0x008c62e0, OnTransitionStart 0x008c6400 |
+| `source/WeaponAnimStateEngine.cpp` | 53 (classes `sr::WeaponAnimStateEngine` and `sr::WeaponAnimTransitionState`: animation states, overlays, melee combos, and reloads of a weapon and the arms that hold it) | all match; left out: PrepareState 0x008c1840, PrepareStates 0x008c1940, StartReload 0x008c3490, AddAimPoses 0x008c4b10 |
+| `source/BipedAnimStateEngine.cpp` | 37 (classes `sr::BipedAnimStateEngine` and `sr::BipedAnimTransitionState`: animation states and transitions of a character's body) | all match; left out: FindTransition 0x008c5390 |
 | `source/SrBipedAnimStateEngine.cpp` | 7 (class `sr::srBipedAnimStateEngine`: derived body animation engine without fields of its own) | all match; left out: - |
 | `source/Grapple.cpp`, `Grapple.h` | 17 (class `sr::Grapple`: the tech with the hook on a rope) | all match; left out: 0x008755a0 |
 | `source/Minion.cpp`, `Minion.h` | 110 (class `sr::Minion`: the magic that summons a minion), 79 of them copies of containers | all match |
@@ -676,6 +676,32 @@
 | `source/SrObjectChanges.cpp` | 22 (class `sr::ObjectManager`: the changes of the world that wait), 85 inline copies | all match |
 | `source/SrObjectUpdates.cpp` | 13 (class `sr::ObjectManager`: the versions of the world for the network), 15 inline copies | all match; left out: 0x0071fa10, 0x00723740, 0x00723f60 |
 | `source/SrShadowPictures.cpp` | 4 (the pictures from which the characters throw their shadows) | all match; left out: 0x00728590 |
+| `source/Feedback.cpp` | 25 (PixelStorm: what a player sees and feels of a hit: rumble, camera shake, picture effects, marks of the direction), 13 inline copies | all match; left out: 0x006ba790 (UpdateHitMarks), 0x006bcc00 (UpdateForTest) |
+| `source/FeedbackTemplates.cpp` | 40 (the settings of these effects), 4 inline copies | all match |
+| `source/LayerInstance.cpp` | 23 (PixelStorm: base class of a layer that is running), 1 inline copy | all match |
+| `source/BakedInstance.cpp` | 17 (layer with a BakedComponent), 1 inline copy | all match |
+| `source/ParticleSystemInstance.cpp` | 17 (layer with a Component) | all match |
+| `source/ParticleSystem.cpp` | 9 (PixelStorm: settings of such a layer) | all match |
+| `source/BakedComponent.cpp` | 14 (PixelStorm: draws ready made particles) | all match |
+| `source/Tracer.cpp` | 9 (PixelStorm: settings of the line behind a bullet), 2 inline copies in Tracer.h | all match |
+| `source/TracerInstance.cpp` | 18 (the line itself) | all match |
+| `source/HighCapacityComponent.cpp` | 15 (PixelStorm: an effect with very many particles; makes and ages them), 9 inline copies | all match; left out: the empty 0x006b3bf0, 0x006b3fc0-0x006b3fe2, 0x006b3ff0, 0x006b40d0, 0x006b5320 |
+| `source/ParticleStore.cpp` | 6 (PixelStorm: the memory of these particles), 28 library copies, 1 inline copy | all match; left out: 0x006b2ba0 (Draw, filler in matched/), 0x006b2550, 0x006b2570, 0x006b26c0, 0x006b26d0, 0x006b34a0, 0x006b34b0 (type of the entries not known) |
+| `source/SrLobby.cpp` | 45 (the menus in each picture, the start screen, the texts of the lobby, the list of the matches that were found, the players without a character) | all match; left out: 0x00713150 (99.3 %), 0x00715510 (99.5 %) |
+| `source/GameMessages.cpp` | 115 (the messages between the machines of a match) | all match |
+| `source/PartyMessages.cpp` | 167 (the messages between the machines of a party, and the question whether a machine can be joined) | all match |
+| `source/NetworkCounters.cpp` | 15 (counts the network messages of each kind) | all match; left out: Update 0x004f4c10, GetRate 0x004f3d50 |
+| `source/Spew.cpp` | 11 (the log of the engine and what may write to it) | all match; left out: WriteSpew 0x004f61f0 |
+| `source/AdeptCell.cpp` | 16 (the parts of a level with their objects) | all match |
+| `source/DecalQueue.cpp` | 8 (decals that wait to be made, and their thread) | all match |
+| `source/SimThread.cpp` | 4 (the thread that runs the game world) | all match |
+| `source/MainThread.cpp` | 3 (the first thread and what all threads share) | all match |
+| `source/SoundInstance.cpp` | 12 (one playing sound or list of sounds) | all match |
+| `source/AdeptSoundManager.cpp` | 48 (plays the sounds with Wwise) | all match; left out: constructor 0x004e2f00, UpdateListeners 0x004e20e0, SetListenerObject 0x004e3500, SetListenerCamera 0x004e3560 |
+| `source/AdeptSoundIO.cpp` | 11 (reads the sound files and packages for Wwise) | all match; left out: ReadPackage 0x004e3620 |
+| `source/NetworkHandlers.cpp` | 28 (class `sr::srApplication` and functions beside it: players and machines that join or leave a game) | all match; left out: 0x0072c4d0, 0x0072cba0, 0x0072cde0, 0x0072d680 |
+| `source/SrAggregateDebrisPrimitive.cpp` | 16 (class `sr::srAggregateDebrisPrimitive`: many broken pieces drawn in one go), 8 inline copies | all match; left out: 0x008d6c80 |
+| `source/SrAggregateStaticPrimitive.cpp` | 19 (class `sr::srAggregateStaticPrimitive`: the same for things that never move), 6 inline copies | all match; left out: 0x008d7b60 |
 
 **Rules**
 - Every function has a `// FUNCTION: <address> <symbol>` line and still has to match the exe byte for byte.
@@ -1719,3 +1745,47 @@
 - Two copies of a template in the same order as in the exe can still be swapped: compare the names of what they call.
 - A second small definition of a class in a .cpp (srWorld in SrObjectManager.cpp) goes unnoticed as long as nobody includes both.
 - One more inline function in Entity.h also changes RayCaster (0x0060ddf0, 99.1%); put it into the class that uses it.
+- One class for each file: a constructor in the same file as a derived class is put into the derived one by cl. LayerInstance, BakedInstance and ParticleSystemInstance are three files for that reason.
+- An argument class with its own copy constructor is copied through `push ecx; mov eax, esp; mov [eax], value`; a class without one is just pushed. The arguments of a call tell which of the two it was.
+- `mov eax, [flags]; and eax, 1` as the result of a bool function comes from a bit field (`unsigned m_hasEnd : 1`), `mov al, [flags]; and al, 1` from `flags & 1`.
+- A sum that is stored and then compared: a local variable for it settles the order of the two loads (`float waited = a + b; m_waited = waited; if (waited < m_delay)`).
+- `m = a * b` for a matrix goes through a copy on the stack, `Multiply(m, a, b)` does not.
+- Copies of a struct with movq are copies of the whole block, with fld/fstp they are copies of a type with its own operator=.
+- Inline copies of 16 to 20 bytes that were assigned by their order must be checked by what they call: three "Quaternion constructors" were constructors of NodeReference.
+- The byte comparison masks addresses: a wrong member of a global array and two exchanged constants of the same kind passed it. `MORE THAN ONE` and `across files` of verify_copy.sh show them.
+- A handler with `Class* object = dynamic_cast<...>(...); object->Handle(this);` keeps `this` in esi; the same in one expression does not.
+- `const UserIdentifier* i = &user->m_identifier; const Nonce* n = i;` gives the test for null in front of a comparison.
+- `GetPipe()` against `m_pipe`, or a local for `m_authority`, turns the registers of all later calls: try both when only they differ.
+- A dead `add eax, 0x18` can come from an inline function with a SharedString by value.
+- An `operator=(int)` in a small number class changes the order of address and value; look for it before a second type is made up.
+- vector::_Insert_n with two empty bytes on the stack less than ours: the allocator is std::allocator, or the other way round.
+- cl's register order can hang on the number of declarations in front: after a change to Bitstream.h check PlayerProfile.cpp and UserManager.cpp first.
+- A function with a text buffer on the stack copies its POINTER parameters first (/GS). When the exe loads a parameter early and ours does not,
+  its type is a pointer, not a number: the three Play functions of the sounds 24-33 % to 100 %, no volatile needed.
+- A global that is `static` lets cl reorder around calls; when a load of it stands elsewhere in the exe, make it non-static
+  (DeleteSoundValues 28 %, SetSoundValue 93 % to 100 %).
+- `Map::iterator i; i = map.find(key);` and `Map::iterator i = map.find(key);` give different code (UnloadBank 71 % to 100 %).
+- A constructor that uses its argument instead of the member it was just put in (`objects->m_lock` for `m_objects->m_lock`): AddObject 94 % to 100 %.
+- A helper of the class that does not use `this` still gets it: a missing `mov ecx, esi` means that it is not static (OpenPackages 73 % to 100 %).
+- An unsigned long argument for a map with unsigned keys makes a copy for every search (OpenByNumber 22 % to 100 %).
+- A value read again in a loop although it is an argument: pass it by reference (HasRightHashes, GetResult 57 % to 100 %).
+- Every new .cpp needs `// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD` in its first line, and GameMemory.h before <list> or <map>.
+- SharedString from a text: a derived class with an inline constructor when the exe takes the address of the slot (NetworkCounters::Find, OpenPackages).
+- `T* x = Find(n); x->m_name = 0;` instead of one expression gives a tail jump; `x = x + amount` and `x += amount` differ.
+- A class with its own operator new and delete gives the clean-up of `new` (StartSpew 16 % to 91 %).
+- Class data and request members into locals first: Cell::OnObjectsLoaded 43 % to 100 %.
+- `transition->m_biped = m_biped.LookUp();` in one expression keeps the "gone: 0" way that a named local loses (0x008c6240, 0x008c62e0: 59.6 -> 100%; the matched text had needed a barrier).
+- A pointer that runs along with the counter, `for (i = 0; i < 66; ++i, ++next)`, gives the loop with a counter that goes down; the index gives a compare with the end address (0x008c6020, 57 -> 100%).
+- `int x; if (n.IsUnset()) x = 3; else x = n.m_value;` avoids cmov under /arch:SSE2 (0x0072ca80).
+- A named local for the object before a call with a temporary argument puts the loads in order (0x0072cd80).
+- A function that converts its argument by itself: pass the plain `const char*`, no temporary of your own (0x0072d130, 38 -> 100%).
+- Check the called functions by address, not by score: GameConnection.cpp had called two wrong ones (0x0072d630 and 0x0072ca60 instead of 0x0072c4c0 and 0x0072c980).
+- The result of a call as a named local before the next call: `Shader* shader = mode->ChooseShader(...)` (0x008d63a0, 0x008d7080, 72 -> 100%).
+- `int size = part + 1;` for two Resize calls instead of `part + 1` twice (0x008d9cb0, 43 -> 100%).
+- NodeReferenceCode.h and NodeReferenceRelease.h (bodies of Assign and ~NodeReferenceBase in sight) put the temporaries of references into the right places on the stack (0x008e8610, 0x008d93b0, 98 -> 100%).
+- `const Matrix4x3& jointPlace = ...` as a name for an address that is only an argument (0x008cfb30, 96 -> 100%).
+- A helper that turns a vector as a member of the matrix instead of a static function with a reference (0x008cf830, 98.7 -> 100%).
+- Code too long around matrices: look first whether the exe calls CopyFrom (0x00514b80) where the source has `=`.
+- Classes with a common base have an s_class each: a byte check does not see which one is meant, names_vs_addr.py does (AnimBlender and AnimBlender1D in 0x008c6020).
+- A table with values that is not const lies in .data together with __bad_alloc_Message of <new>. In the exe the table comes first; defined behind the headers it leaves a gap that constcheck.py reports as a wrong constant. Before the headers it fits (BipedAnimStateEngine.cpp).
+- WeaponAnimStateEngine.cpp still says that three functions need a volatile trick for the handle; for two like them in BipedAnimStateEngine.cpp assigning LookUp() directly was enough. Worth another try: 0x008c1840, 0x008c3490, 0x008c4b10.

@@ -91,6 +91,21 @@ public:
         return *this;
     }
 
+    // The first object that still exists, or 0.
+    T* GetFirst()
+    {
+        std::list<unsigned, HeapAllocator<unsigned> >::iterator end = m_handles.end();
+        std::list<unsigned, HeapAllocator<unsigned> >::iterator i = m_handles.begin();
+        while (i != end)
+        {
+            T* object = (T*)FindObject(*i);
+            if (object)
+                return object;
+            i = m_handles.erase(i);
+        }
+        return 0;
+    }
+
     // Releases all objects and empties the list.
     void ReleaseAll()
     {

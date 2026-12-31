@@ -65,10 +65,10 @@ void HighCapacityEmitterRibbon::Save(IO::Stream* stream, ErrorList* errors)
 }
 
 // Starts at the place of the effect, without a speed. The second end of the ribbon is a copy of the first.
-// FUNCTION: 006e1ca0 ?StartParticle@HighCapacityEmitterRibbon@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@V?$ObjectHandle@VEntity@Adept@@@@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
+// FUNCTION: 006e1ca0 ?StartParticle@HighCapacityEmitterRibbon@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@UEffectObject@2@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
 void HighCapacityEmitterRibbon::StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer,
                                               HighCapacityParticle* particle, HighCapacityParticleState* state,
-                                              ObjectHandle<Adept::Entity> object, NodeReference<HighCapacityComponent> component)
+                                              EffectObject object, NodeReference<HighCapacityComponent> component)
 {
     StartLife(particle, state, renderer, time);
     MovePoint(particle->m_position, Vec3(0.0f, 0.0f, 0.0f), *place);

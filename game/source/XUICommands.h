@@ -10,6 +10,7 @@
 #include "KeyPair.h"
 #include "LocalUser.h"
 #include "MatchType.h"
+#include "MenuData.h"
 #include "NetworkAddress.h"
 #include "SharedWString.h"
 
@@ -140,44 +141,6 @@ struct ControlsPage
     bool                 m_smoothsMouse[kNumUsers];                    // +0x108
     bool                 m_usesVibration[kNumUsers];                   // +0x10c
     bool                 m_togglesCrouch[kNumUsers];                   // +0x110
-};
-
-struct SoundPage
-{
-    enum { kNumUsers = Netlib::LocalUserIndex::kNumUsers };
-
-    int m_unknown00;                                                   // +0x00
-    int m_effects[kNumUsers];                                          // +0x04
-    int m_music[kNumUsers];                                            // +0x14
-    int m_announcer[kNumUsers];                                        // +0x24
-    int m_situation[kNumUsers];                                        // +0x34
-    int m_combat[kNumUsers];                                           // +0x44
-};
-
-struct VideoPage
-{
-    int      m_unknown00;                                              // +0x00
-    float    m_gamma;                                                  // +0x04
-    unsigned m_width;                                                  // +0x08
-    unsigned m_height;                                                 // +0x0c
-    bool     m_isFullScreen;                                           // +0x10
-    int      m_unknown14;                                              // +0x14
-    bool     m_hasDetailedModels;                                      // +0x18
-    bool     m_hasLargeTextures;                                       // +0x19
-    bool     m_hasGoodShaders;                                         // +0x1a
-    bool     m_hasShadows;                                             // +0x1b
-    bool     m_waitsForScreen;                                         // +0x1c
-    int      m_numSamples;                                             // +0x20
-    int      m_unknown24;                                              // +0x24  goes to SetUnknown28
-};
-
-struct PrivateMatchPage
-{
-    int  m_unknown00;                                                  // +0x00
-    int  m_size;                                                       // +0x04
-    bool m_hasHandicap;                                                // +0x08
-    bool m_unknown09;                                                  // +0x09
-    bool m_usesMatchPreferences;                                       // +0x0a
 };
 
 class XUIJoinServerCommand : public XUICommand

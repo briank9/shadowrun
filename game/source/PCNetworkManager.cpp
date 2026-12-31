@@ -4,6 +4,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "PCNetworkManager.h"
+#include "TemporaryText.h"
 #include "AdeptPlayer.h"
 #include "Application.h"
 #include "Clock.h"
@@ -15,6 +16,7 @@
 #include "NetLock.h"
 #include "NetServices.h"
 #include "NetworkCounters.h"
+#include "Spew.h"
 #include "NetworkManager.h"
 #include "PartyClient.h"
 #include "PartyUser.h"
@@ -25,8 +27,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 __int64 ReadCounter();                                                 // 0x00671b90
 double  GetCounterSeconds(const __int64* counter);                     // 0x00671bd0
 
-extern bool g_logsMessages;                                            // 0x012790d5
-extern bool g_unknown12791D9;                                          // 0x012791d9  true switches that log off
 
 // 0x0193da48: the same clock when the program started.
 static unsigned long s_startTime;
@@ -477,7 +477,7 @@ void PCNetworkManager::Receive(WrapperMessage* message)
     GameClient* sender = 0;
     if (g_gameConnection.IsJoined() && g_gameConnection.HasClient(received->m_sender))
         sender = g_gameConnection.FindClient(received->m_sender);
-    if (g_logsMessages && !g_unknown12791D9)
+    if (g_logsMessages && !g_isSpewSilent[Adept::kSpewPacketLog])
         LogReceived(&stream, sender, received->m_type);
     int time = g_application->Vf34();
     stream.BeginRead();
@@ -485,13 +485,6 @@ void PCNetworkManager::Receive(WrapperMessage* message)
     stream.SetIdle();
     delete received;
 }
-
-// A text that only lives for one call. The class is ours: the exe has the code of the destructor itself in Advertise.
-struct TemporaryText : SharedString
-{
-    __forceinline TemporaryText(const char* text) : SharedString(text) {}
-    __forceinline ~TemporaryText() {}
-};
 
 // The host makes the match known in the local network, once a second. The name is that of the player, or else of the machine.
 // FUNCTION: 0067ed20 ?Advertise@PCNetworkManager@PCNetwork@@QAEXXZ
@@ -662,7 +655,7 @@ int GetNumUsers() { return s_numUsers; }
 // INLINE: 0067ba40 ??_G?$TransactionClass@VGameStateTransaction@PCNetwork@@@Netlib@@QAEPAXI@Z
 // INLINE: 0067ba90 ??0Part@JoinData@PCNetwork@@QAE@XZ
 // INLINE: 0067baa0 ??1Part@JoinData@PCNetwork@@QAE@XZ
-// INLINE: 0067bb00 ??1TemporaryText@PCNetwork@@QAE@XZ
+// INLINE: 0067bb00 ??1TemporaryText@@QAE@XZ
 // INLINE: 0067be70 ??_GReceivedMessage@PCNetwork@@QAEPAXI@Z
 // INLINE: 0067c1c0 ??0?$TransactionClass@VGameUserTransaction@PCNetwork@@@Netlib@@QAE@PBD@Z
 // INLINE: 0067c1f0 ??0?$TransactionClass@VGameClientTransaction@PCNetwork@@@Netlib@@QAE@PBD@Z

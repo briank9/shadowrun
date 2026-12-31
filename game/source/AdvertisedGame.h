@@ -173,6 +173,7 @@ public:
                 m_element = m_element->m_next;
         }
         T* Get() const { return m_element; }
+        LinkedList* GetList() const { return m_list; }
 
     private:
         LinkedList* m_list;                                            // +0x00

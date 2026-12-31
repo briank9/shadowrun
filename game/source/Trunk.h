@@ -25,6 +25,8 @@ public:
     }
     // INLINE: 00630e70 ?IsOpen@Trunk@Netlib@@QBE_NXZ
     bool IsOpen() const { return m_isOpen; }
+    // INLINE: 0072c030 ?SetCountsUsage@Trunk@Netlib@@QAEX_N@Z
+    void SetCountsUsage(bool countsUsage) { m_countsUsage = countsUsage; }
     const TrunkIndex& GetNumber() const { return m_number; }
     const PortNumber& GetPort() const { return m_port; }
     // INLINE: 0063ed40 ?GetKindText@Trunk@Netlib@@QBEPBDXZ

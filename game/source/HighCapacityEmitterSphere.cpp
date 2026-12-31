@@ -97,10 +97,10 @@ void HighCapacityEmitterSphere::Save(IO::Stream* stream, ErrorList* errors)
 
 // Starts at a random place between the two balls. The speed leads away from the middle, or is a random one when m_speed is 0.
 // Unless the shape turns with the effect, the particle gets a part of the speed of the object, too.
-// FUNCTION: 006e4a00 ?StartParticle@HighCapacityEmitterSphere@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@V?$ObjectHandle@VEntity@Adept@@@@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
+// FUNCTION: 006e4a00 ?StartParticle@HighCapacityEmitterSphere@PixelStorm@@UAEXPBUMatrix4x3@@MPBVHighCapacityRenderer@2@PAUHighCapacityParticle@2@PAUHighCapacityParticleState@2@UEffectObject@2@V?$NodeReference@VHighCapacityComponent@PixelStorm@@@@@Z
 void HighCapacityEmitterSphere::StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer,
                                               HighCapacityParticle* particle, HighCapacityParticleState* state,
-                                              ObjectHandle<Adept::Entity> object, NodeReference<HighCapacityComponent> component)
+                                              EffectObject object, NodeReference<HighCapacityComponent> component)
 {
     float radius = m_radius.GetRandom();
     float pitch = m_pitch.GetRandom();

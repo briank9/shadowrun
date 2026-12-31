@@ -4,6 +4,7 @@
 #include "Function.h"
 #include "HandleTable.h"
 #include "Module.h"
+#include "NodeReference.h"
 
 namespace PixelStorm
 {
@@ -22,6 +23,7 @@ public:
     Function* GetPhaseMaximum() const { return m_phaseMaximum; }
     Function* GetLifetime() const { return m_lifetime; }
     Function* GetSize() const { return m_size; }
+    const NodeReference<Physics>& GetPhysicsReference() const { return (const NodeReference<Physics>&)m_physics; }
     __forceinline Physics* GetPhysics() const { return (Physics*)FindObject(m_physics); }
 
 private:

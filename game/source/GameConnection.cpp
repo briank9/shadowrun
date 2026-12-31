@@ -79,14 +79,14 @@ void GameConnection::OnClientAdded(Netlib::DyconetClient* client)
     m_unknown1148 |= bit;
     if (!client->m_isLocal)
         m_unknown114C |= bit;
-    sr::OnGameClientAdded((GameClient*)client);
+    sr::OnGameClientConnected((GameClient*)client);
 }
 
 // Called when a machine has left: tells the game and clears its bit in the lists of machines.
 // FUNCTION: 00680f50 ?OnClientRemoved@GameConnection@PCNetwork@@UAEXPAVDyconetClient@Netlib@@@Z
 void GameConnection::OnClientRemoved(Netlib::DyconetClient* client)
 {
-    sr::OnGameClientRemoved((GameClient*)client);
+    sr::OnGameClientDisconnected((GameClient*)client);
     Netlib::DyconetConnection::OnClientRemoved(client);
     GAME_LOG(1, "game-connection", ("delete game connection: trunk %s", client->m_address.GetText()));
     unsigned long others = ~(1 << client->m_index.m_value);

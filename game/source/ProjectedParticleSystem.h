@@ -44,15 +44,15 @@ public:
     virtual ~ProjectedParticleSystemInstance();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual void DrawEffect(int unknown1, int unknown2, int unknown3);
+    virtual void DrawEffect(Elemental::Snapshot* snapshot, Elemental::ParameterScope* outer, int projection);
     virtual void Init(const PixelStorm::Layer* layer, int element, int unknown);
     virtual void Start(int unknown);
     virtual bool Update(int unknown);
     virtual void StopEmitting();
     virtual void KillAll();
-    virtual void Vf1F();
-    virtual void Vf20();
-    virtual unsigned IsLooping();
+    virtual bool IsFinished();
+    virtual bool Vf20();
+    virtual bool IsLooping();
 
     static NodeClassData* s_class;                                     // 0x0195951c
 

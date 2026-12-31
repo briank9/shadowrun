@@ -69,8 +69,9 @@ protected:
 class __declspec(novtable) Portal : public Cell
 {
 public:
-    Portal(ClassData* classData) : Cell(classData) {}
+    Portal(ClassData* classData);                                      // 0x00509de0
     virtual ~Portal() {}
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00509f30
     virtual void MergeMeshes(void* unknown) = 0;
 
     // The number of the sector on one side.
@@ -98,6 +99,8 @@ class __declspec(novtable) SectorMap : public Cell
 public:
     SectorMap(ClassData* classData);                                   // 0x004cf010
     virtual ~SectorMap();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x004d0940
+    virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x004cf1b0
     virtual void Vf30(sr::SectorQuery* query) {}
     virtual void DrawSeenFrom();                                       // 0x004d21c0  the arguments are not known
     virtual void Vf32(int unknown);                                    // 0x004cdd90
@@ -105,6 +108,7 @@ public:
     const ObjectHandle<Sector>& GetSector(int index) const { return m_sectors[index]; }
     int GetNumSectors() const { return m_sectors.GetSize(); }
     const ObjectHandle<Portal>& GetPortal(int index) const { return m_portals[index]; }
+    void MakeDecal(const ResourceId& decal, const Matrix4x3& place, int unknown);   // 0x004cfc60
     void ShutDownDecals();                                             // 0x004cfcc0
 
     static NodeClassData* s_class;                                     // 0x01278c74

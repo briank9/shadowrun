@@ -105,18 +105,18 @@ void humanPlayer::PrintAchievementsReport(SharedWString& report)
         m_achievements->PrintReport(report);
 }
 
-// Adds an offset to the camera shake of the player and switches it on.
-// FUNCTION: 007c2ba0 ?ShakeCamera@humanPlayer@sr@@UAEXMM@Z
-void humanPlayer::ShakeCamera(float dx, float dy)
+// Adds to the vibration of the controller; it is handed to the controller with the next update.
+// FUNCTION: 007c2ba0 ?Rumble@humanPlayer@sr@@UAEXMM@Z
+void humanPlayer::Rumble(float first, float second)
 {
-    m_hasCameraShake = true;
-    m_shakeX = float(double(dx) + double(m_shakeX));
-    m_shakeY = float(double(m_shakeY) + double(dy));
+    m_hasRumble = true;
+    m_rumbleFirst = float(double(first) + double(m_rumbleFirst));
+    m_rumbleSecond = float(double(m_rumbleSecond) + double(second));
 }
 
-// Notes a wish to shake the controller; for each of the four values the strongest one of the frame counts.
-// FUNCTION: 007c2c00 ?Rumble@humanPlayer@sr@@UAEXMMMM@Z
-void humanPlayer::Rumble(float a, float b, float c, float d)
+// Moves the sticks a little, as a hit does it; for each of the four values the strongest one of the frame counts.
+// FUNCTION: 007c2c00 ?AddStickInput@humanPlayer@sr@@UAEXMMMM@Z
+void humanPlayer::AddStickInput(float a, float b, float c, float d)
 {
     m_hasAddedInput = true;
     if (fabsf(a) > fabsf(m_addedMoveX))
@@ -828,20 +828,20 @@ void humanPlayer::UpdateRumble()
 {
     Biped* biped = GetBiped().LookUp();
     if (biped && biped->IsMouseAndKeyboard() == 1)
-        m_hasCameraShake = false;
+        m_hasRumble = false;
     if (Netlib::LocalUser::s_users[m_unknown100] != 0 && !g_playerProfiles.GetProfile(*(Netlib::LocalUserIndex*)&m_unknown100)->m_usesVibration)
-        m_hasCameraShake = false;
-    if (m_hasCameraShake)
+        m_hasRumble = false;
+    if (m_hasRumble)
     {
-        g_input->SetVibration(Vf16(), m_shakeX, m_shakeY);
-        m_hasCameraShake = false;
+        g_input->SetVibration(Vf16(), m_rumbleFirst, m_rumbleSecond);
+        m_hasRumble = false;
     }
     else
     {
         g_input->StopVibration(Vf16());
     }
-    m_shakeX = 0.0f;
-    m_shakeY = 0.0f;
+    m_rumbleFirst = 0.0f;
+    m_rumbleSecond = 0.0f;
 }
 
 // Returns the nav-point panel of the player's HUD window, or 0.

@@ -179,6 +179,8 @@ public:
     enum { kOptionUpdatePlaces = 8, kOptionApplyMarks = 0x10, kOptionEnterCell = 0x20 };
 
 protected:
+    friend class Cell;
+
     // Bits of m_flags.
     enum
     {

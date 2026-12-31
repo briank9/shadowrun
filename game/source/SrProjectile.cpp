@@ -1,21 +1,26 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // SrProjectile.cpp - the name is ours, the exe gives only the name of the class away.
 // Rockets, grenades and thrown weapons. The functions are at 0x008cee10-0x008d61c0 in the exe. The flight
-// itself (Vf2C, EnterCell, ShowHitEffect, 0x008d1820) is not here yet.
+// itself is not here yet: TestForHit 0x008d1820. These are in
+// place except for stack slots or registers: ShowHitEffect 0x008d3b90, Vf2C 0x008d4590, StartFlight 0x008d58b0, SetHolder 0x008d09d0.
 #include "SrProjectile.h"
 #include "AdeptEntityManager.h"
 #include "AdeptGameType.h"
 #include "AdeptJointElement.h"
 #include "AICoreObject.h"
 #include "ClassData.h"
+#include "DirectionFrame.h"
 #include "GameMath.h"
 #include "Glue.h"
 #include "OrderFormSrEvent.h"
+#include "PhysicsReadLock.h"
 #include "ProjectileModel.h"
 #include "ReceiverMessage.h"
+#include "RotationCode.h"
 #include "SrBiped.h"
 #include "SrAbilities.h"
 #include "SrClassGroup.h"
+#include "SkeletonGlue.h"
 #include "SrSpareObjects.h"
 #include "Upwards.h"
 #include "World.h"
@@ -89,7 +94,7 @@ void Projectile::Reset()
 {
     m_motion = g_noMotion;
     m_worldMotion = g_noMotion;
-    m_unknown388 = g_noMotion;
+    m_acceleration = g_noMotion;
     m_unknown3A0 = Vec3::NullVector();
     m_unknown3AC = Vec3::NullVector();
     m_hasShooter = true;
@@ -228,6 +233,27 @@ void Projectile::Restart()
     Reset();
 }
 
+static __forceinline void TurnSpinOutwards(Vec3& out, const Vec3& v, const Matrix4x3& place)
+{
+    const Vec3& x = place.x;
+    const Vec3& y = place.y;
+    const float& vx = v.x;
+    out.x = x.x * vx + y.x * v.y + place.z.x * v.z;
+    out.y = x.y * vx + y.y * v.y + place.z.y * v.z;
+    out.z = x.z * vx + y.z * v.y + place.z.z * v.z;
+}
+
+// Moves the projectile and gives it a speed as seen from the new place.
+// FUNCTION: 008cf830 ?MoveToWithVelocity@Projectile@sr@@UAEXABUMatrix4x3@@ABUVec3@@1_N@Z
+void Projectile::MoveToWithVelocity(const Matrix4x3& transform, const Vec3& velocity, const Vec3& spin, bool keepBody)
+{
+    m_motion.m_linear = velocity;
+    m_motion.m_angular = spin;
+    ((const RigidPlace&)transform).TurnOutwards(m_motion.m_linear, m_worldMotion.m_linear);
+    TurnSpinOutwards(m_worldMotion.m_angular, m_motion.m_angular, transform);
+    Object::MoveToWithVelocity(transform, velocity, spin, keepBody);
+}
+
 // Sets three values (+0x18c) of a linked object when the type of this one allows it.
 // FUNCTION: 008cfaa0 ?SetEffectValues@Projectile@sr@@QAEXMMM@Z
 void Projectile::SetEffectValues(float x, float y, float z)
@@ -238,6 +264,92 @@ void Projectile::SetEffectValues(float x, float y, float z)
         if (effect)
             effect->SetUnknown18C(x, y, z);
     }
+}
+
+// A point as the bone or the object sees it, in the world. The two do the same: the exe has the code in two forms.
+static __forceinline Vec3 GetPlaceOutside(const Matrix4x3& place, const Vec3& point)
+{
+    return Vec3(place.x.x * point.x + place.y.x * point.y + place.z.x * point.z + place.position.x,
+                place.x.y * point.x + place.y.y * point.y + place.z.y * point.z + place.position.y,
+                place.x.z * point.x + place.y.z * point.y + place.z.z * point.z + place.position.z);
+}
+static __forceinline Vec3 GetPlaceOutsideByCopies(const Matrix4x3& place, const Vec3& point)
+{
+    const float y = point.y;
+    const float x = point.x;
+    const float z = point.z;
+    return Vec3(place.y.x * y + place.x.x * x + place.z.x * z + place.position.x,
+                place.x.y * x + place.y.y * y + place.z.y * z + place.position.y,
+                place.x.z * x + place.y.z * y + place.z.z * z + place.position.z);
+}
+
+// Where the projectile flies to or sticks, and the joint of the character there. The null vector when that is gone.
+// FUNCTION: 008cfb30 ?GetTargetPlace@Projectile@sr@@QAE?AUVec3@@PAPAVJointElement@Adept@@@Z
+Vec3 Projectile::GetTargetPlace(Adept::JointElement** joint)
+{
+    *joint = 0;
+    if (m_hasTarget)
+    {
+        Biped* target = m_target.Get();
+        if (target)
+        {
+            Adept::RootJointElement* element = target->GetElementHandle().Get();
+            Havok::SkeletonGlue* glue = (Havok::SkeletonGlue*)target->GetGlueHandle().Get();
+            int bone = glue->GetBoneOfBody(m_targetBone);
+            const Matrix4x3& jointPlace = element->GetJointWorldPlacement(bone);
+            Vec3 place = GetPlaceOutsideByCopies(jointPlace, m_targetOffset);
+            *joint = element->GetJoint(bone);
+            return place;
+        }
+    }
+    else if (m_hasTargetObject)
+    {
+        Havok::Collidable* target = m_targetObject.Get();
+        if (target)
+        {
+            Vec3 place = GetPlaceOutsideByCopies(target->GetElementHandle().Get()->GetWorldPlace(), m_targetOffset);
+            return place;
+        }
+    }
+    return Vec3::NullVector();
+}
+
+// The direction from a place to the target, or the z axis of the place when there is no target or it is there already.
+// FUNCTION: 008cfe30 ?GetTargetDirection@Projectile@sr@@QAE?AUVec3@@ABUMatrix4x3@@@Z
+Vec3 Projectile::GetTargetDirection(const Matrix4x3& place)
+{
+    Vec3 origin = place.position;
+    if (m_hasTarget)
+    {
+        Biped* target = m_target.Get();
+        if (target)
+        {
+            Adept::RootJointElement* element = target->GetElementHandle().Get();
+            Havok::SkeletonGlue* glue = (Havok::SkeletonGlue*)target->GetGlueHandle().Get();
+            int bone = glue->GetBoneOfBody(m_targetBone);
+            Vec3 way = GetPlaceOutside(element->GetJointWorldPlacement(bone), m_targetOffset) - origin;
+            if (!way.IsNear(Vec3::Zero(), Vec3::Epsilon()))
+            {
+                way.Normalize();
+                return way;
+            }
+        }
+    }
+    else if (m_hasTargetObject)
+    {
+        Havok::Collidable* target = m_targetObject.Get();
+        if (target)
+        {
+            Vec3 way = GetPlaceOutside(target->GetElementHandle().Get()->GetWorldPlace(), m_targetOffset) - origin;
+            if (!way.IsNear(Vec3::Zero(), Vec3::Epsilon()))
+            {
+                way.Normalize();
+                return way;
+            }
+        }
+    }
+    Vec3 forwards = place.z;
+    return forwards;
 }
 
 // Returns the character or the object that the projectile sticks to.
@@ -529,10 +641,13 @@ bool FindGrenadeKind(const SharedWString& name, int* kind)
 }
 
 // Fills the shared message that warns the bots of a dangerous place, with radius and team (message kind 20).
-// FUNCTION: 008d15c0 ?SendDangerZone@sr@@YAXMABUVec3@@MH_NABUTeamId@@HH@Z
-void SendDangerZone(float unknown, const Vec3& place, float radius, int unknown4, bool unknown5, const TeamId& team, int unknown7, int unknown8)
+// FUNCTION: 008d15c0 ?SendDangerZone@sr@@YAPAVReceiverMessage@Adept@@MABUVec3@@MH_NABUTeamId@@HH@Z
+Adept::ReceiverMessage* SendDangerZone(float unknown, const Vec3& place, float radius, int unknown4, bool unknown5, const TeamId& team, int unknown7, int unknown8)
 {
-    ((Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>*)Adept::g_dangerZoneMessage)->Set(20, unknown7, unknown8, Adept::DangerZoneMessageData(unknown, place, radius, unknown4, unknown5, team));
+    Adept::DangerZoneMessageData data(unknown, place, radius, unknown4, unknown5, team);
+    Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>* message = (Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>*)Adept::g_dangerZoneMessage;
+    message->Set(20, unknown7, unknown8, data);
+    return message;
 }
 
 // FUNCTION: 008d1690 ??1Projectile@sr@@UAE@XZ
@@ -564,6 +679,46 @@ const Vec3& Projectile::Vf46() { return m_worldMotion.m_linear; }
 // FUNCTION: 008d1810 ?Vf47@Projectile@sr@@UAEABUVec3@@XZ
 const Vec3& Projectile::Vf47() { return m_worldMotion.m_angular; }
 
+// The two points of the ray behind a contact.
+struct ContactRayVector : public hkVector4
+{
+    static double GetSquareOf(float value) { return (double)value * value; }
+    float GetSquare3() const { return GetSquareOf(y) + x * x + z * z; }
+    ContactRayVector operator-(const ContactRayVector& v) const
+    {
+        ContactRayVector out;
+        out.x = x - v.x;
+        out.y = y - v.y;
+        out.z = z - v.z;
+        out.w = w - v.w;
+        return out;
+    }
+    ContactRayVector operator*(float factor) const
+    {
+        ContactRayVector out;
+        out.x = x * factor;
+        out.y = y * factor;
+        out.z = z * factor;
+        out.w = w * factor;
+        return out;
+    }
+    __forceinline ContactRayVector GetNormalized() const
+    {
+        float square = GetSquare3();
+        float factor = 0.0f;
+        if (square != 0.0f)
+            factor = 1.0f / sqrtf(square);
+        return *this * factor;
+    }
+    void AddProduct(const ContactRayVector& v, float factor)
+    {
+        x += v.x * factor;
+        y += v.y * factor;
+        z += v.z * factor;
+        w += v.w * factor;
+    }
+};
+
 // Goes off where it is and ends.
 // FUNCTION: 008d42a0 ?GoOffNow@Projectile@sr@@QAEX_NUMaterialId@@@Z
 void Projectile::GoOffNow(bool isForced, MaterialId material)
@@ -594,6 +749,37 @@ Projectile::Projectile(ClassData* classData) : Object(classData), m_carried(), m
 
 // FUNCTION: 008d4560 ?Create@Projectile@sr@@SAPAVEntity@Adept@@W4HandlePool@@@Z
 Adept::Entity* Projectile::Create(HandlePool pool) { return new (pool) Projectile(s_class); }
+
+// Stops the projectile at whatever its shot ray has met since the last step, so that a fast one does not fly through a thin wall.
+// FUNCTION: 008d5490 ?EnterCell@Projectile@sr@@UAEPAVCell@Adept@@PAXPAV34@H@Z
+Adept::Cell* Projectile::EnterCell(void* step, Adept::Cell* cell, int options)
+{
+    cell = Object::EnterCell(step, cell, options);
+    const ProjectileModel* model = (const ProjectileModel*)((Adept::EntityStep*)step)->m_model;
+    DirectionFrame place(m_element.LookUp()->GetWorldPlace());
+    m_weapon.LookUp();
+    if (!model->m_unknown400)
+    {
+        Vec3 from = m_unknown3AC;
+        Vec3 hitPlace;
+        Vec3 normal;
+        bool hasHit;
+        {
+            PhysicsReadLock lock;
+            hasHit = TestForHit(from, place.position, &hitPlace, &normal);
+        }
+        if (hasHit)
+        {
+            m_unknown343 = true;
+            place.position = hitPlace;
+            place.TurnAxis(normal, 1, 2, 0);
+            SetTransform(place);
+            ApplyPlacementMarks(0, ~kOptionEnterCell);
+            m_unknown3CF = true;
+        }
+    }
+    return cell;
+}
 
 // What the areas around it, such as gas, do not act on.
 // FUNCTION: 008d5740 ?SetPhenomenaGroup@Projectile@sr@@QAEXG@Z

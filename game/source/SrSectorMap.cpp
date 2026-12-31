@@ -352,7 +352,7 @@ void srSectorMap::DrawContents(Elemental::Snapshot* snapshot, Elemental::Paramet
         if (g_useLightMaps)
             snapshot->SetUnknown2C1(true);
         {
-            EffectLockGuard guard(&m_lock);
+            EffectLockGuard guard(&m_children.m_lock);
             TidyObjectList<Elemental::Child>::Iterator i(m_children);
             while (Elemental::Child* child = i.Get())
             {

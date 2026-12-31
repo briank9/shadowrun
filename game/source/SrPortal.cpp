@@ -225,7 +225,7 @@ void srPortal::Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* ou
         if (g_useLightMaps)
             snapshot->SetUnknown2C1(true);
         {
-            EffectLockGuard guard(&m_lock);
+            EffectLockGuard guard(&m_children.m_lock);
             TidyObjectList<Elemental::Child>::Iterator i(m_children);
             while (Elemental::Child* child = i.Get())
             {
@@ -275,7 +275,7 @@ void srPortal::DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterSc
         if (g_useLightMaps)
             snapshot->SetUnknown2C1(true);
         {
-            EffectLockGuard guard(&m_lock);
+            EffectLockGuard guard(&m_children.m_lock);
             TidyObjectList<Elemental::Child>::Iterator i(m_children);
             while (Elemental::Child* child = i.Get())
             {

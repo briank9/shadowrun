@@ -1,5 +1,4 @@
-// The messages with which a machine asks another one whether it can be joined. Only what the searches for matches and the application
-// use; the classes come with the messages of the party. The class names are those of the exe.
+// The messages with which a machine asks another one whether it can be joined. The class names are those of the exe.
 #pragma once
 
 #include "GamePreferences.h"
@@ -19,8 +18,12 @@ public:
     // INLINE: 007874c0 ??0PartyStatusRequestMessage@PCNetwork@@QAE@G@Z
     PartyStatusRequestMessage(unsigned short version) : Netlib::MessengerMessage(Class::Get()), m_version(version) {}
     virtual void Handle();                                             // 0x00692fe0
-    virtual void Release();                                            // 0x0068fbd0
-    virtual void SerializePacket(Netlib::Packet& packet);              // 0x0068fba0
+    virtual void Release() { delete this; }
+    virtual void SerializePacket(Netlib::Packet& packet)
+    {
+        Netlib::MessengerMessage::SerializePacket(packet);
+        packet.Transfer(m_version);
+    }
 
     static void* operator new(unsigned size) { return Netlib::Allocate(size, kMemoryUse); }
     static void operator delete(void* block) { Netlib::Free(block, kMemoryUse); }
@@ -34,7 +37,33 @@ public:
 class PartyStatusResponseMessage : public Netlib::MessengerMessage
 {
 public:
+    typedef Netlib::MessengerMessageClass<PartyStatusResponseMessage> Class;
     enum Status { kUnknown0, kInParty, kInMatch };
+
+    PartyStatusResponseMessage() : Netlib::MessengerMessage(Class::Get()), m_status(kUnknown0), m_hasName(false) { m_name = L""; }
+    PartyStatusResponseMessage(Netlib::AbstractMessageClass* messageClass) : Netlib::MessengerMessage(messageClass), m_status(kUnknown0), m_hasName(false)
+    {
+        m_name = L"";
+    }
+    virtual void Handle();                                             // 0x0068fca0
+    virtual void Release() { delete this; }
+    virtual void SerializePacket(Netlib::Packet& packet)
+    {
+        Netlib::MessengerMessage::SerializePacket(packet);
+        packet.Transfer(m_hasName);
+        packet.Transfer(m_status);
+        packet.Transfer(m_status);                                     // ORIGINAL BUG: twice, which does no harm
+        packet.Transfer(m_session);
+        if (m_status == kUnknown0)
+            return;
+        packet.Transfer(m_name);
+        packet.Transfer(m_map.m_value);
+        packet.Transfer(m_unknown80);
+        packet.Transfer(m_rnaScore);
+        packet.Transfer(m_lineageScore);
+        packet.Transfer(m_numPlayers);
+        packet.Transfer(m_maxPlayers);
+    }
 
     // Whether the machine is in a party or in a match (a guess, 1 and 2 are the only states that can be joined).
     // INLINE: 00738db0 ?CanBeJoined@PartyStatusResponseMessage@PCNetwork@@QBE_NXZ
@@ -67,6 +96,11 @@ public:
 
     void Set(bool hasName, unsigned char status, SharedWString name, Netlib::KeyPart<8> session, unsigned __int64 map, unsigned char unknown80,
         unsigned char rnaScore, unsigned char lineageScore, unsigned char numPlayers, unsigned char maxPlayers); // 0x00787510
+
+    static void* operator new(unsigned size) { return Netlib::Allocate(size, kMemoryUse); }
+    static void operator delete(void* block) { Netlib::Free(block, kMemoryUse); }
+
+    enum { kMemoryUse = 0x72 };
 
     SharedWString                                                m_name; // +0x68
     Netlib::KeyPart<8>                                           m_session; // +0x6c

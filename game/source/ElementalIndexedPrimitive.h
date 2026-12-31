@@ -10,7 +10,12 @@ class StaticIB;
 class StaticVB;
 }
 
-namespace sr { class srLightManager; }
+namespace sr
+{
+class srAggregateDebrisPrimitive;
+class srAggregateStaticPrimitive;
+class srLightManager;
+}
 
 namespace Elemental
 {
@@ -41,6 +46,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01279bac
 
 protected:
+    friend class sr::srAggregateDebrisPrimitive;                       // these two draw many shapes at once
+    friend class sr::srAggregateStaticPrimitive;
     friend class sr::srLightManager;
 
     // The corner points are split up into several buffers with different values.

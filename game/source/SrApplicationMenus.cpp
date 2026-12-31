@@ -40,13 +40,13 @@
 #include "UserManager.h"
 #include "XUICommands.h"
 
-extern bool g_isStatisticsScreenOff;                                   // 0x01942c0c
+extern bool g_isDedicatedServer;                                   // 0x01942c0c
 
 // Shows or hides the statistics during a match, unless they are switched off.
 // FUNCTION: 00711c00 ?ShowStatisticsScreen@@YAX_N@Z
 void ShowStatisticsScreen(bool isShown)
 {
-    if (!g_isStatisticsScreenOff && sr::g_hudManager)
+    if (!g_isDedicatedServer && sr::g_hudManager)
         sr::g_hudManager->ShowStatisticsScreen(isShown);
 }
 
@@ -54,7 +54,7 @@ void ShowStatisticsScreen(bool isShown)
 // FUNCTION: 00711c20 ?IsStatisticsScreenOnTop@@YA_NXZ
 bool IsStatisticsScreenOnTop()
 {
-    if (!g_isStatisticsScreenOff && sr::g_hudManager)
+    if (!g_isDedicatedServer && sr::g_hudManager)
         return sr::g_hudManager->IsStatisticsScreenOnTop();
     return false;
 }

@@ -21,6 +21,11 @@ struct LocalUserIndex
     LocalUserIndex() {}
     // INLINE: 0062fb60 ??0LocalUserIndex@Netlib@@QAE@I@Z
     LocalUserIndex(unsigned value) : m_value(value) {}
+    LocalUserIndex& operator=(int value)
+    {
+        m_value = value;
+        return *this;
+    }
     // INLINE: 006316b0 ?GetValue@LocalUserIndex@Netlib@@QBEIXZ
     unsigned GetValue() const { return m_value; }
 

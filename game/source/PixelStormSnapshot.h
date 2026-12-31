@@ -29,6 +29,10 @@ public:
     virtual ~PixelStormSnapshot();                                     // 0x006ee520
     virtual void Clear();                                              // 0x006ee5c0
 
+    // Returns the place of the first number, below 0 when there is no room.
+    int ReserveNumbers(int size, int count);                           // 0x006ee8a0
+    float* GetNumbers(int first) { return &m_numbers[first]; }
+
 private:
     int              m_unknown340;                                     // +0x340  how many did not fit, probably
     ArrayList<float> m_numbers;                                        // +0x344

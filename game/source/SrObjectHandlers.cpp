@@ -41,12 +41,12 @@ namespace sr
 {
 extern DebugSwitch* g_effectDebug;                                     // 0x01942c94
 
-// Two messages that do nothing any more.
-// FUNCTION: 0071dae0 ?HandleUnused52@sr@@YAXHPAXPAVBitstream@Netlib@@H@Z
-void HandleUnused52(int type, void* sender, Netlib::Bitstream* stream, int unknown) {}
+// Messages about versions of the world that do nothing any more.
+// FUNCTION: 0071dae0 ?HandleUpdateFailure@sr@@YAXHPAXPAVBitstream@Netlib@@H@Z
+void HandleUpdateFailure(int type, void* sender, Netlib::Bitstream* stream, int unknown) {}
 
-// FUNCTION: 0071daf0 ?HandleUnused60@sr@@YAXHPAXPAVBitstream@Netlib@@H@Z
-void HandleUnused60(int type, void* sender, Netlib::Bitstream* stream, int unknown) {}
+// FUNCTION: 0071daf0 ?HandleUpdateDebug@sr@@YAXHPAXPAVBitstream@Netlib@@H@Z
+void HandleUpdateDebug(int type, void* sender, Netlib::Bitstream* stream, int unknown) {}
 
 void LogWeapon(const char* action, Biped* biped, Weapon* weapon, unsigned char slot);   // 0x0088e430
 

@@ -356,8 +356,8 @@ void World::Step(float time)
     // Not used, but the exe fills it.
     const hkStepInfo& step = hkStepInfo(time);
     void* thread = TlsGetValue(g_threadSlot);
-    int numThreads = g_frameData->m_numThreads + 1;
-    WorkQueue* queue = g_frameData->m_workQueue;
+    int numThreads = g_mainThread->m_helpers.GetSize() + 1;
+    WorkQueue* queue = g_mainThread->m_workQueue;
     StepJob job;
     job.m_world = m_hkWorld;
     job.m_time = time;

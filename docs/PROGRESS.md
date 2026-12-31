@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-31 00:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-31 01:34 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-31 00:31 by `tools/match/progress.py`. Every number here is re-
 
 ## Code base
 
-[game/](../game/README.md) puts the matched functions together into real source files with shared classes: **24,617 functions in 742 source files** so far, every one still byte-exact.
+[game/](../game/README.md) puts the matched functions together into real source files with shared classes: **25,696 functions in 768 source files** so far, every one still byte-exact.
 
 ## Still open
 
@@ -78,7 +78,7 @@ Last 7 days: **1,563 more functions**.
 
 ## Who is working on what
 
-_As of 2026-12-31 06:31 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-31 06:34 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -93,18 +93,18 @@ _As of 2026-12-31 06:31 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [00b99f33](../matched/00b99f33_Parse_SiuxHeaderRecords.cpp) | `Parse_SiuxHeaderRecords` | 330 |
 | [00c18080](../matched/00c18080_Havok_FUN_00c18080.cpp) | `Havok::FUN_00c18080` | 7080 |
 | [004c4340](../matched/004c4340_Mat4_MultiplyTransforms.cpp) | `Mat4_MultiplyTransforms` | 6271 |
-| [00bfc200](../matched/00bfc200_Havok_Img_BlendPixelRows.cpp) | `Havok::Img_BlendPixelRows` | 25180 |
-| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00c11850](../matched/00c11850_Havok_FUN_00c11850.cpp) | `Havok_FUN_00c11850` | 25232 |
+| [00bf6bb0](../matched/00bf6bb0_Havok_hk_00bf6bb0.cpp) | `Havok::hk_00bf6bb0` | 22092 |
 | [00c02460](../matched/00c02460_Havok_Physics_BuildJacobianRow.cpp) | `Havok::Physics_BuildJacobianRow` | 22068 |
-| [00bf5d30](../matched/00bf5d30_Havok_Physics_StepSolverPass.cpp) | `Havok::Physics_StepSolverPass` | 3706 |
-| [00b0eb80](../matched/00b0eb80_FUN_00b0eb80.cpp) | `Havok::FUN_00b0eb80` | 5854 |
+| [00bfc200](../matched/00bfc200_Havok_Img_BlendPixelRows.cpp) | `Havok::Img_BlendPixelRows` | 25180 |
 | [00a3d7a0](../matched/00a3d7a0_Havok_FUN_00a3d7a0.cpp) | `Havok::FUN_00a3d7a0` | 4500 |
+| [00b0eb80](../matched/00b0eb80_FUN_00b0eb80.cpp) | `Havok::FUN_00b0eb80` | 5854 |
+| [00bf5d30](../matched/00bf5d30_Havok_Physics_StepSolverPass.cpp) | `Havok::Physics_StepSolverPass` | 3706 |
 | [00c0c220](../matched/00c0c220_Anim_EvaluateChannelSet.cpp) | `Havok::Anim_EvaluateChannelSet` | 22064 |
-| [00b26bb0](../matched/00b26bb0_FUN_00b26bb0.cpp) | `Havok::FUN_00b26bb0` | 1823 |
 | [00bf3cb0](../matched/00bf3cb0_Solver_SolveBallSocketChain.cpp) | `Havok::Solver_ComputeRowJacobian` | 5482 |
+| [00b26bb0](../matched/00b26bb0_FUN_00b26bb0.cpp) | `Havok::FUN_00b26bb0` | 1823 |
 | [00afb2e0](../matched/00afb2e0_Havok_FUN_00afb2e0.cpp) | `Havok::FUN_00afb2e0` | 4900 |
 | [00ad43a0](../matched/00ad43a0_FUN_00ad43a0.cpp) | `Havok::FUN_00ad43a0` | 1721 |
-| [00a424a0](../matched/00a424a0_hkDefaultAnimatedReferenceFrame_vf03.cpp) | `hkDefaultAnimatedReferenceFrame::vf03` | 2397 |

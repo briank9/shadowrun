@@ -154,7 +154,7 @@ void EntityManager::DeleteObsoleteOrders()
 // FUNCTION: 004ebc10 ?FinishObjects@EntityManager@Adept@@QAEXXZ
 void EntityManager::FinishObjects()
 {
-    WorkQueue* queue = g_frameData->m_workQueue;
+    WorkQueue* queue = g_mainThread->m_workQueue;
     int numSteps = m_steps.GetCount();
     int numReady = 0;
     s_stepOrders->SetCount(numSteps);

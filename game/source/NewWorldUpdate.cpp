@@ -4,6 +4,7 @@
 // One version of the world: chooses what a machine gets in the next packet, writes the packet and reads it on the other side. The
 // functions are at 0x0085cf50-0x0085deeb, 0x0085fde0-0x00861570 and 0x00862140-0x00862250 in the exe.
 #include "NewWorldUpdate.h"
+#include "NetworkStatistics.h"
 #include "AdeptEntityManager.h"
 #include "AdeptNetwork.h"
 #include "AdeptPlayer.h"
@@ -45,21 +46,6 @@ struct UpdatedEntity : public Adept::Entity
 };
 
 bool g_isOutOfStep;                                                    // 0x01942e60  asks for the end of the connection
-
-// For the statistics of the network. All names are ours.
-extern unsigned short g_numUpdatesWithoutRoom[kNumNetUpdateKinds];     // 0x01942fa8
-extern unsigned short g_numUpdatesInEmptySets[kNumNetUpdateKinds];     // 0x01942fc0
-extern unsigned short g_numUpdatesNotDue[kNumNetUpdateKinds];          // 0x01942fd8
-extern unsigned short g_numUpdatesSent[kNumNetUpdateKinds];            // 0x01942ff0
-extern int      g_numSetsSent;                                         // 0x0194301c
-extern int      g_numEmptySets;                                        // 0x01943020
-extern int      g_numClientsCounted;                                   // 0x01943034
-extern int      g_numLivingCounted;                                    // 0x01943038
-extern int      g_numDeadCounted;                                      // 0x0194303c
-extern unsigned g_bandwidthSum;                                        // 0x01943040
-extern unsigned g_characterBandwidthSum;                               // 0x01943044  the part of each character
-extern int      g_numPacketsOfQuality[4];                              // 0x01943048
-extern int      g_numPackets;                                          // 0x0194305c
 
 bool     g_hasFixedQuality;                                            // 0x01959758  only for tests; nobody sets it
 unsigned g_fixedQuality = 3;                                           // 0x01104470

@@ -1,6 +1,8 @@
 // The renderer that draws very many simple particles, and what the emitters need of its component. The names of the members are ours.
 #pragma once
 
+#include "ArrayList.h"
+#include "BakedComponent.h"
 #include "EffectRandom.h"
 #include "Entity.h"
 #include "GameMath.h"
@@ -14,6 +16,8 @@
 namespace PixelStorm
 {
 class HighCapacityEmitter;
+class HighCapacityComponent;
+class ParticleStore;
 
 // Red, green, blue and alpha.
 struct EffectColor
@@ -58,7 +62,7 @@ public:
     float                                m_unknownC0[2];               // +0xc0
     char                                 m_unknownC8[8];               // +0xc8
     float                                m_inheritedSpeed;             // +0xd0  how much of the speed of the object the particle gets
-    float                                m_unknownD4;                  // +0xd4
+    float                                m_duration;                   // +0xd4  in seconds
     float                                m_startAmount;                // +0xd8  particles at once; the name is a guess
     float                                m_amount;                     // +0xdc  particles for each second
     EffectRange                          m_delay;                      // +0xe0  before the first particle, in seconds
@@ -77,22 +81,87 @@ public:
     unsigned char*                       m_colors;                     // +0x140  the table, four bytes for each colour
     int                                  m_unknown144;                 // +0x144
     NodeReference<HighCapacityEmitter>   m_emitter;                    // +0x148
-    std::list<int, HeapAllocator<int> >  m_unknown14C;                 // +0x14c  the type of the entries is a guess
+    std::list<HighCapacityComponent*, HeapAllocator<HighCapacityComponent*> > m_unknown14C; // +0x14c
     int                                  m_numParticlesPerPiece;       // +0x158  5 for ribbons, else 1; the name is a guess
     bool                                 m_isRare;                     // +0x15c  m_startAmount is between 0 and 1
     bool                                 m_dependsOnDistance;          // +0x15d  m_distanceFactor counts
     bool                                 m_isLocal;                    // +0x15e  the particles move with the effect
 };
 
-// Only what the emitters use.
-class HighCapacityComponent
+struct HighCapacityParticle;
+struct HighCapacityParticleState;
+
+// The object that an effect belongs to. Another class than ObjectHandle: the exe copies it with a constructor.
+struct EffectObject : ObjectHandle<Adept::Entity>
+{
+    EffectObject(const EffectObject& other) : ObjectHandle<Adept::Entity>(other) {}
+};
+
+// Holds the particles of one HighCapacityRenderer and lets its emitter make new ones. ParticleStore draws them.
+class HighCapacityComponent : public BakedComponent
 {
 public:
-    static HighCapacityComponent* Create(HandlePool pool);             // 0x006b57f0
-    void Init(HighCapacityRenderer* renderer, int unknown);            // 0x006b3d20
+    static void RegisterClass();
+    static void UnregisterClass();
+    static HighCapacityComponent* Create(HandlePool pool);
 
-    char m_unknown00[0x2c0];                                           // +0x00
-    int  m_lastPoint;                                                  // +0x2c0  of HighCapacityEmitterPointList
+    HighCapacityComponent(ClassData* classData);
+    virtual ~HighCapacityComponent();
+    virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
+    virtual void Save(IO::Stream* stream, ErrorList* errors);
+    virtual void Draw(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope);
+    virtual void DrawStep(Elemental::Snapshot* snapshot, Elemental::DrawCommand* command, int bucket);
+    virtual void Start(int step);
+    virtual bool Update(int step);
+    virtual void KillAll();
+
+    void Init(BakedModule* module, int unknown);
+
+    static NodeClassData* s_class;                                     // 0x01941a5c
+
+private:
+    friend class ParticleStore;
+
+    // For the particles that are due.
+    int TakeParticles()
+    {
+        int count = int(m_amountDue);
+        m_amountDue -= float(count);
+        return count;
+    }
+
+    float                      m_duration;                             // +0x210  in seconds
+    float                      m_startAmount;                          // +0x214  particles at once
+    float                      m_amount;                               // +0x218  particles for each second
+    float                      m_amountDue;                            // +0x21c  particles that are still to be made
+    float                      m_delay;                                // +0x220  before the first particle, in seconds
+    float                      m_waited;                               // +0x224
+    bool                       m_hasStarted;                           // +0x228  the delay is over
+    bool                       m_hasStartPlace;                        // +0x229
+    Vec4                       m_acceleration;                         // +0x230  only three numbers count
+    Vec4                       m_color;                                // +0x240
+    Vec3                       m_startPlace;                           // +0x250  of the first particle of a ribbon
+    float                      m_unknown25C;                           // +0x25c
+    bool                       m_repeats;                              // +0x260
+    unsigned*                  m_colors;                               // +0x264  the table of the renderer
+    float                      m_numColors;                            // +0x268  in a row of the table
+    HighCapacityRenderer*      m_renderer;                             // +0x26c
+    HighCapacityParticle*      m_particles;                            // +0x270
+    HighCapacityParticle*      m_particlesEnd;                         // +0x274
+    // For ribbons.
+    HighCapacityParticle*      m_nextFree;                             // +0x278
+    HighCapacityParticle*      m_oldest;                               // +0x27c
+    HighCapacityParticle*      m_newest;                               // +0x280
+    HighCapacityParticleState* m_states;                               // +0x284
+    int                        m_newestNumber;                         // +0x288
+    ObjectHandleBase           m_object;                               // +0x28c  the Adept::Entity that the effect belongs to
+
+public:
+    // For HighCapacityEmitterPointList. The names are guesses.
+    ArrayList<ObjectHandle<Adept::Entity> > m_pointObjects;            // +0x290
+    ArrayList<int>             m_pointNumbers;                         // +0x2a0
+    ArrayList<float>           m_pointValues;                          // +0x2b0
+    int                        m_lastPoint;                            // +0x2c0
 };
 
 // One byte for each part.
@@ -125,5 +194,6 @@ struct HighCapacityParticleState
 {
     int   m_firstColor;                                                // +0x00  in the color table of the component
     float m_inverseLifetime;                                           // +0x04
+    bool  m_isAlive;                                                   // +0x08  only for ribbons
 };
 }

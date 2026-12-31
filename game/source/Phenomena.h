@@ -71,6 +71,7 @@ public:
     bool IsReady();                                                    // always true in this version
     // Puts its shape into the physics world or takes it out.
     void SetActive(bool isActive);
+    void SetScale(float scale) { m_scale = scale; }
     // The object that it does not act on.
     void SetOwner(Object* object);
     void FollowObject(Object* object);

@@ -379,7 +379,7 @@ void srApplication::ReleaseGraphics()
         DirectX::g_rasterizer->ReleaseDynamicBuffers();
         g_renderTargetManager->ReleaseTargets(-1);
         FlushDeletedGraphics(0);
-        FlushDeletedGraphics(g_frameData->m_deletedGraphics);
+        FlushDeletedGraphics(g_mainThread->m_deletedGraphics);
         m_areGraphicsReleased = 1;
     }
 }
@@ -723,13 +723,13 @@ void srApplication::UpdateAndRenderMenus()
     RenderMenus();
 }
 
-static DebugSwitch* s_packetLayout;                                    // 0x01942c80
+DebugSwitch* g_packetLayout;                                           // 0x01942c80
 static DebugSwitch* s_worldUpdateTime;                                 // 0x01942c84
 static DebugSwitch* s_worldUpdateDetail;                               // 0x01942c88
 static DebugSwitch* s_applicationStateChange;                          // 0x01942c8c
 static DebugSwitch* s_genericDebug;                                    // 0x01942c90
 DebugSwitch* g_effectDebug;                                            // 0x01942c94
-static DebugSwitch* s_worldStateChange;                                // 0x01942c98
+DebugSwitch* g_worldStateChange;                                       // 0x01942c98
 
 // Also makes the switches for the programmers and finds out the language: that of the first file with texts that is there.
 // FUNCTION: 0070e650 ?RegisterClass@srApplication@sr@@SAXXZ
@@ -737,13 +737,13 @@ void srApplication::RegisterClass()
 {
     g_application = 0;
     s_class = new Adept::ReceiverClassData(L"sr::srApplication", Adept::Application::s_class, 0x11, 0, 0, s_versions, 0, 0, 0);
-    s_packetLayout = new DebugSwitch("NetPacketLayout");
+    g_packetLayout = new DebugSwitch("NetPacketLayout");
     s_worldUpdateTime = new DebugSwitch("NetWorldUpdateTime");
     s_worldUpdateDetail = new DebugSwitch("NetWorldUpdateDetail");
     s_applicationStateChange = new DebugSwitch("NetApplicationStateChange");
     s_genericDebug = new DebugSwitch("GenericDebug");
     g_effectDebug = new DebugSwitch("EffectDebug");
-    s_worldStateChange = new DebugSwitch("NetWorldStateChange");
+    g_worldStateChange = new DebugSwitch("NetWorldStateChange");
     g_language = 0;
     SharedWString path;
     for (unsigned char i = 0; i < kNumLanguages; ++i)
@@ -766,8 +766,8 @@ void srApplication::UnregisterClass()
 {
     delete s_class;
     s_class = 0;
-    delete s_packetLayout;
-    s_packetLayout = 0;
+    delete g_packetLayout;
+    g_packetLayout = 0;
     delete s_worldUpdateTime;
     s_worldUpdateTime = 0;
     delete s_worldUpdateDetail;
@@ -778,8 +778,8 @@ void srApplication::UnregisterClass()
     s_genericDebug = 0;
     delete g_effectDebug;
     g_effectDebug = 0;
-    delete s_worldStateChange;
-    s_worldStateChange = 0;
+    delete g_worldStateChange;
+    g_worldStateChange = 0;
 }
 
 // All of it is for dedicated servers.
@@ -827,7 +827,7 @@ void srApplication::ClosePackages(bool withCore, bool withGame)
         if (withGame || packages[i] != m_gamePackage)
             g_resourceManager->ClosePackage(packages[i]);
     }
-    g_frameData->m_deletedGraphics->m_hasNew = true;
+    g_mainThread->m_deletedGraphics->m_hasNew = true;
     if (withCore)
     {
         m_corePackage = 0;
@@ -1239,7 +1239,7 @@ srApplication::srApplication(ClassData* classData) : Adept::Application(classDat
     m_unknown144 = 0;
     m_unknown134 = 0;
     m_levelPackage = 0;
-    SetMember(m_unknown1E0, 0.0);
+    SetMember(m_statisticsTime, 0.0);
     SetMember(m_unknown268, 0.0);
     m_unknown234 = 1;
     SetMember(m_unknown214, -1);
@@ -1258,7 +1258,7 @@ srApplication::srApplication(ClassData* classData) : Adept::Application(classDat
     m_numListedPlayers = 0;
     m_unknown1F0 = false;
     m_unknown1F2 = false;
-    m_unknown1A0 = false;
+    m_wasGuideOpen = false;
     m_unknown1F4 = 0.0f;
     m_unknown1AC = 0;
     m_unknown1B0 = false;

@@ -85,6 +85,11 @@ void DrawVertices(Snapshot* snapshot, bool isNew, DrawCommand* command, const Sh
 void DrawTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                    int firstVertex, int numVertices, int firstIndex, int numIndices);   // 0x00563280
 
+// The same with values and textures of the caller in place of those of the drawing step.
+void DrawTrianglesWithValues(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket,
+                             Parameter** parameters, const void* const** values, const int* textureNumbers, BaseTexture** textures,
+                             int type, int firstVertex, int numVertices, int firstIndex, int numIndices);   // 0x00563180
+
 // The same for corner points that are written into memory which the call gives out: 0 when there is none.
 void StartTriangles(Snapshot* snapshot, bool isNew, DrawCommand* command, const ShaderPass* pass, int bucket, PrimitiveType type,
                     int numVertices, void** memory, int vertexSize);   // 0x00563510

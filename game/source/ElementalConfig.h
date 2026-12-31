@@ -8,6 +8,7 @@
 
 namespace Elemental
 {
+class BaseTexture;
 class ShaderBall;
 class TonemapControl;
 class ConstantTable;
@@ -24,6 +25,9 @@ public:
     ShaderBall* GetDepthMaterial();                                    // 0x0053a170
     // The brightness and the colors to start with, 0 when there are none.
     TonemapControl* GetDefaultTonemap();                               // 0x00539c60
+
+    // What things mirror that no sr::srLightManager knows a picture for. 0 when there is none.
+    BaseTexture* GetDefaultEnvironment();                              // 0x00539ec0
 
     // The parameters of the shaders that the program does not know by name. 0 when there is no such file.
     ConstantTable* GetConstantTable();                                 // 0x0053a1f0

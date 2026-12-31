@@ -260,6 +260,7 @@ public:
     typedef std::vector<SeenCharacter*, HeapAllocator<SeenCharacter*> > SeenVector;
 
     const wchar_t* GetName() const { return m_name.GetText(); }
+    // INLINE: 0072c420 ?GetRaceNumber@srPlayer@sr@@QBEHXZ
     int GetRaceNumber() const { return m_race; }
     // INLINE: 0077bf80 ?HasPurchases@srPlayer@sr@@QBE_NXZ
     bool HasPurchases() const 
@@ -470,9 +471,9 @@ public:
     virtual void Vf1F();
     virtual bool IsHuman();
     virtual void SetTeam(const TeamId& team);
-    virtual void ShakeCamera(float dx, float dy);
+    virtual void Rumble(float first, float second);
     virtual void RotateView(const Matrix4x3& delta);
-    virtual void Rumble(float a, float b, float c, float d);
+    virtual void AddStickInput(float a, float b, float c, float d);
     virtual void Vf27(int axis, float a, float b, float c);
     virtual void Vf28(int axis, float a, float b, float c);
     virtual void Vf29(int axis, float a, float b, float c);
@@ -581,7 +582,7 @@ public:
     // Makes a player for somebody who joins; one who has left before comes without a connection.
     static humanPlayer* Create(const Adept::PlayerIdentifier& id, Netlib::UserIdentifier user, int number, const wchar_t* name,
                                const ResourceId& look, TeamId team, Netlib::DyconetConnectionIdentifier* connection, bool isAbandoned,
-                               int unknown, const char* magic, const char* tech);   // 0x007c95c0
+                               bool isSpectator, const char* magic, const char* tech);   // 0x007c95c0
 
     static NodeClassData* s_class;                                     // 0x01957a30
 
@@ -606,9 +607,9 @@ private:
     int                     m_wheelMagic;                              // +0x68c
     ObjectHandle<HUDWindow> m_window;                                  // +0x690
     ObjectList<HUDElement>  m_panels;                                  // +0x694
-    bool                    m_hasCameraShake;                          // +0x6a4
-    float                   m_shakeX;                                  // +0x6a8
-    float                   m_shakeY;                                  // +0x6ac
+    bool                    m_hasRumble;                               // +0x6a4
+    float                   m_rumbleFirst;                             // +0x6a8
+    float                   m_rumbleSecond;                            // +0x6ac
     bool                    m_hasViewShake0;                           // +0x6b0
     bool                    m_hasViewShake1;                           // +0x6b1
     Matrix4x3               m_viewMatrix;                              // +0x6c0

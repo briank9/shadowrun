@@ -2,11 +2,14 @@
 // of it.
 #pragma once
 
+#include "ElementalPrimitive.h"
 #include "HandleTable.h"
+#include "NodeReference.h"
+#include "ObjectHandle.h"
 #include "Particle.h"
 #include "GameMath.h"
 
-namespace Elemental { class Element; }
+namespace Adept { class Entity; }
 
 namespace PixelStorm
 {
@@ -55,44 +58,10 @@ struct ComponentStep
     float            m_time;                                           // +0x1c  in seconds
     const Vec3*      m_target;                                         // +0x20
     Vec3             m_colliderTarget;                                 // +0x24  the one for Collider
-    int              m_unknown30;                                      // +0x30
+    ObjectHandle<Adept::Entity> m_object;                              // +0x30  that the effect belongs to
 };
 
-// Stands for the part of Component that comes from Elemental::Primitive.
-class ComponentShape
-{
-public:
-    virtual ~ComponentShape();
-    virtual void Vf01();
-    virtual void Vf02();
-    virtual void Vf03();
-    virtual void Vf04();
-    virtual void Vf05();
-    virtual void Vf06();
-    virtual void Vf07();
-    virtual void Vf08();
-    virtual void Vf09();
-    virtual void Vf0A();
-    virtual void Vf0B();
-    virtual void Vf0C();
-    virtual void Vf0D();
-    virtual void Vf0E();
-    virtual void Vf0F();
-    virtual void Vf10();
-    virtual void Vf11();
-    virtual void Vf12();
-    virtual void Vf13();
-    virtual void Vf14();
-    virtual void Vf15();
-    virtual void Vf16();
-    virtual void Vf17();
-    virtual void Vf18();
-
-private:
-    char m_unknown004[0xdc];                                           // +0x04
-};
-
-class Component : public ComponentShape
+class Component : public Elemental::Primitive
 {
 public:
     virtual ~Component();
@@ -100,7 +69,7 @@ public:
     virtual bool Update(int unknown);                                  // 0x006af7e0
     virtual void StopEmitting();                                       // 0x006ae1a0  the particles that are there live on
     virtual void KillAll();                                            // 0x006ad930
-    virtual void Vf1D();                                               // 0x006adb50  asks whether it is over
+    virtual bool IsFinished();                                               // 0x006adb50
     bool AlwaysTrue();                                                 // 0x006ac2e0
 
     // INLINE: 006dae40 ?GetParticles@Component@PixelStorm@@QBEPAMXZ
@@ -154,8 +123,9 @@ public:
         m_place.position = Vec3(zero, zero, zero);
     }
     void SetEffect(Elemental::Element* effect) { m_effect = effect; }
+    const NodeReference<Renderer>& GetRendererReference() const { return (const NodeReference<Renderer>&)m_renderer; }
     const ParticleBounds& GetBounds() const { return m_bounds; }
-    unsigned IsLooping() const { return (m_flags >> 1) & 1; }
+    bool IsLooping() const { return (m_flags >> 1) & 1; }
     Matrix4x3& GetLastPlace() { return m_lastPlace; }
 
 private:

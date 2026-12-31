@@ -57,7 +57,8 @@ struct AlertScene : public MenuScene
     // INLINE: 0073b580 ?SetUnknown8C@AlertScene@@QAEXH@Z
     void SetUnknown8C(int value) { m_unknown8C = value; }
 
-    char          m_unknown34[0x24];                                   // +0x34
+    char          m_unknown34[0x20];                                   // +0x34
+    int           m_alert;                                             // +0x54  its number (a guess)
     int           m_alertUser;                                         // +0x58
     SharedWString m_text;                                              // +0x5c
     char          m_unknown60[0x2c];                                   // +0x60
@@ -138,6 +139,9 @@ struct MenuSceneOf : public Base
     static wchar_t s_file[260];
 };
 
+// The first screen: press a button. And the main menu.
+struct CSRLogo : public MenuSceneOf<CSRLogo, true, false> {};          // 0x011e1acc, file 0x011e18c4
+struct CSRMainMenu : public MenuSceneOf<CSRMainMenu, true, false> {};  // 0x011e1cd8, file 0x011e1ad0
 struct CBugReport : public MenuSceneOf<CBugReport, true, false> {};    // 0x011e4e60, file 0x011e4c58
 struct CSRNullScreen : public MenuSceneOf<CSRNullScreen, false, false> {}; // 0x011e2300, file 0x011e20f8
 struct CSettings : public MenuSceneOf<CSettings, true, false> {};      // 0x011e39b0, file 0x011e37a8

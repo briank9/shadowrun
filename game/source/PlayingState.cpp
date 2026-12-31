@@ -667,7 +667,7 @@ bool srApplication::LeavePlaying(Adept::ApplicationState* next)
     {
         Netlib::NetworkLockHolder lock;
         Netlib::NetworkManager::s_instance.SendKeepAlive(30000);
-        g_frameData->m_deletedGraphics->SetNew();
+        g_mainThread->m_deletedGraphics->SetNew();
         if (!((Generic::Clock*)g_gameClock)->IsPaused())
             g_gameClock->Stop();
         bool disconnects = true;
@@ -750,11 +750,11 @@ void srApplication::CloseMatch(bool disconnects)
         }
         objects->GetAbandonedPlayers().Clear();
     }
-    FrameData* frame = g_frameData;
+    Adept::MainThread* frame = g_mainThread;
     DecalQueue* decals = frame->m_decals;
     if (decals)
         decals->Clear();
-    DecalThread* thread = frame->m_decalThread;
+    Adept::DecalThread* thread = frame->m_decalThread;
     if (thread)
     {
         thread->Wake();

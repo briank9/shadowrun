@@ -72,6 +72,7 @@ public:
     void* Start(unsigned long processor, int priority, int isBoostDisabled, Function function);
     void  WaitForEnd();
     static unsigned long __stdcall Main(void* thread);
+    unsigned long GetId() const { return m_id; }
 
 protected:
     const char*   m_name;                                              // +0x04

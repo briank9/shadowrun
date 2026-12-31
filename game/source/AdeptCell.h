@@ -5,11 +5,20 @@
 #include "ElementalElement.h"
 #include "ObjectList.h"
 #include "TidyObjectList.h"
+#include "Population.h"
 #include "Thread.h"
 
 namespace Adept
 {
 class Entity;
+
+// A list that several threads use; the caller has to take the lock. The name is ours.
+template <class T>
+class LockedObjectList : public TidyObjectList<T>
+{
+public:
+    Generic::Lock m_lock;                                              // +0x10
+};
 
 // The exe has no vtable of this class.
 class __declspec(novtable) Cell : public Elemental::Element
@@ -42,14 +51,23 @@ public:
     enum { kStateOff = 0, kStateOn = 0x30 };
     int GetState() const { return m_state; }
 
+    static void RegisterClass();                                       // 0x004f76a0
+    static void UnregisterClass();                                     // 0x004f7400
     static NodeClassData* s_class;                                     // 0x01279210
 
 protected:
-    Array<int>           m_unknownC0;                                  // +0xc0
-    Array<char>          m_unknownC8;                                  // +0xc8
-    ObjectList<Elemental::Child> m_loading;                            // +0xd0  a guess
-    TidyObjectList<Elemental::Child> m_children;                           // +0xe0
-    Generic::Lock        m_lock;                                       // +0xf0
+    void AddLooseEntity(Entity* entity);                               // 0x004f85c0  the name is ours
+
+private:
+    // They run when a file with objects of the level was loaded. The cell is the context of the request.
+    static int OnObjectsLoaded(IO::FinishedRequest* request);          // 0x004f8190
+    static int OnPlacedObjectsLoaded(IO::FinishedRequest* request);    // 0x004f8330  the objects stand relative to the first camera
+
+protected:
+    Array<ResourceId>    m_files;                                      // +0xc0  with the objects of the level
+    Array<bool>          m_isFileRequested;                            // +0xc8
+    ObjectList<Population> m_populations;                              // +0xd0
+    LockedObjectList<Elemental::Child> m_children;                     // +0xe0
     int                  m_state;                                      // +0x10c
     ObjectList<Entity>   m_entities;                                   // +0x110
 };

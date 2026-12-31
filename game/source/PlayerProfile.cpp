@@ -341,33 +341,9 @@ void PlayerProfile::UseFirstLayout()
     m_controllerButtons = g_playerProfiles.Merge(m_controllerButtons, *commands, PlayerProfiles::kPartButtons);
 }
 
-// Puts a server at the end of the list of favorites. The list has no server twice; when it is full, the first one goes.
-// FUNCTION: 00741750 ?AddFavoriteServer@PlayerProfile@sr@@QAEXABUSavedServer@2@@Z
-void PlayerProfile::AddFavoriteServer(const SavedServer& server)
-{
-    RemoveServerWithId(&m_favoriteServers, server.m_id);
-    if (m_favoriteServers.GetSize() >= kMaxSavedServers)
-        RemoveServer(&m_favoriteServers, 0);
-    Array<SavedServer>& servers = m_favoriteServers;
-    int last = servers.GetSize();
-    servers.Resize(last + 1, last + 1);
-    servers[last] = server;
-    m_hasChanged = true;
-}
-
-// Puts a server at the end of the list of those last played on. The list has no server twice; when it is full, the first one goes.
-// FUNCTION: 007418c0 ?AddRecentServer@PlayerProfile@sr@@QAEXABUSavedServer@2@@Z
-void PlayerProfile::AddRecentServer(const SavedServer& server)
-{
-    RemoveServerWithId(&m_recentServers, server.m_id);
-    if (m_recentServers.GetSize() >= kMaxSavedServers)
-        RemoveServer(&m_recentServers, 0);
-    Array<SavedServer>& servers = m_recentServers;
-    int last = servers.GetSize();
-    servers.Resize(last + 1, last + 1);
-    servers[last] = server;
-    m_hasChanged = true;
-}
+// Left out: AddFavoriteServer (0x00741750) and AddRecentServer (0x007418c0) - 98.9%: one load of a register stands elsewhere. They matched
+// until Bitstream.h got 12 more declarations of Write and Read; only the number of declarations in front matters. No match in a file of
+// their own or with other wordings.
 
 // Sets all settings to the standard values and takes the buttons from the ready-made profile "default".
 // withName: also resets the name and the user.

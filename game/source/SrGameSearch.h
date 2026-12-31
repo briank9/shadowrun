@@ -152,6 +152,8 @@ public:
     static FriendMatchSearch& Get() { return s_instance; }
 
     bool IsRunning() const { return m_isRunning; }
+    bool IsFinished() const { return m_isFinished; }
+    SrFriendGameSearch* GetSearch() const { return m_search; }
     // INLINE: 007390c0 ??0FriendMatchSearch@sr@@QAE@XZ
     FriendMatchSearch() : m_isRunning(false), m_localUser(Netlib::LocalUserIndex::kNobody) {}
 
@@ -165,6 +167,8 @@ public:
         if (!m_search->IsStarted())
             m_search->Start();
     }
+    // The same as its copy at 0x007392b0.
+    void RestartByCall();
     // Takes a match out of the choice, after joining it did not work.
     // INLINE: 007393b0 ?MarkUnjoinable@FriendMatchSearch@sr@@QAEXABVKeyPair@Netlib@@@Z
     void MarkUnjoinable(const Netlib::KeyPair& keys) { m_search->MarkUnjoinable(keys.m_id); }

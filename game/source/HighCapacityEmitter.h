@@ -19,7 +19,7 @@ public:
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     // Makes one particle. The object is the one that the effect belongs to.
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component) = 0;
     // How far the particles get on each axis, for the ball around them.
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer) = 0;

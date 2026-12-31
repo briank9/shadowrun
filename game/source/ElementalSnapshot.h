@@ -55,6 +55,7 @@ public:
     void GetAddress(Snapshot* snapshot, const Vec4** out);             // 0x0057f660
     void GetAddress(Snapshot* snapshot, const Color** out);            // 0x0057f680
     void GetAddress(Snapshot* snapshot, const wchar_t** out);          // 0x0057f700
+    void GetEffectValuesAddress(Snapshot* snapshot, float** out);      // 0x0057f720  those of AddEffectValues
     // Gives the value to the effect. value: only its second number is used, the place as Direct3D knows it.
     void Apply(Snapshot* snapshot, DirectX::Effect* effect, const ShaderPass* pass, const void* const* value);   // 0x0057f840
 };
@@ -67,12 +68,15 @@ enum ParameterNumber
     kTextScale          = 0x0a,
     kUnknown0C          = 0x0c,
     kUnknown0D          = 0x0d,
+    kEffectValues       = 0x11,                                        // see PixelStorm::ParticleValue
     kBoneMatrices       = 0x12,
+    kDebrisValues       = 0x23,                                        // seven vectors for each piece of an sr::srAggregateDebrisPrimitive
     kTextureSizes       = 0x2e,
     kEffectStep         = 0x31,
     kBlendShapeWeights  = 0x34,
     kText               = 0x3b,
     kMix                = 0x3f,
+    kPartColor          = 0x11f,                                       // of an sr::AggregatePart
     kVisibleParts       = 0x19a,                                       // of an sr::srAggregateShape, one number for each
     kLitParts           = 0x1a9
 };
@@ -97,6 +101,8 @@ public:
     bool AddPlace(Snapshot* snapshot, const Matrix4x3& place, int unknown);   // 0x005530a0
     // The value may stand in an outer group. 0: there is none.
     Parameter* Find(Snapshot* snapshot, int number);                   // 0x00553f30
+    // The same and gives out where the numbers stand.
+    Parameter* FindInts(Snapshot* snapshot, int number, int** out);    // 0x006ac210
     // These five return 0 when there is no room.
     Parameter* AddFloat(Snapshot* snapshot, int number, float value);  // 0x00552a50
     Parameter* AddInt(Snapshot* snapshot, int number, int value);      // 0x00552ab0
@@ -109,8 +115,11 @@ public:
     Parameter* AddText(Snapshot* snapshot, int number, const wchar_t* text);   // 0x00552b70
     Parameter* AddMatrix(Snapshot* snapshot, int number, const Matrix4x4& value);   // 0x005524f0
     Parameter* AddTexture(Snapshot* snapshot, int number, BaseTexture* texture);   // 0x00552b10
+    Parameter* AddEffectValues(Snapshot* snapshot, int number, const float* values);   // 0x00552c00  sixteen numbers
     // For values that stay where they are.
     Parameter* AddVectorsInPlace(Snapshot* snapshot, int number, const Vec4* values, int count);   // 0x00552e60
+    // Gives out the place where the vectors are to be written. 0 when there is no room.
+    Parameter* AddVectorSpace(Snapshot* snapshot, int number, Vec4** out, int count);   // 0x005512c0
     // count < 0: all of them. 0 when there is no room.
     int AddVectors(Snapshot* snapshot, int number, Array<Vec4>* values, int count);   // 0x00553fc0
     // Gives out the place where the matrices are to be written. 0 when there is no room.
@@ -120,6 +129,8 @@ public:
     // These two remember where they found the matrix.
     const Matrix4x3* FindWorldPlace(Snapshot* snapshot);               // 0x00554c50
     const Matrix4x3* FindView(Snapshot* snapshot);                     // 0x00554cd0
+    // From the object to the picture. 0: there is none. The name is a guess.
+    const Matrix4x4* FindWholeView(Snapshot* snapshot);                // 0x00554300
     bool HasMatrices() const { return m_worldPlace != 0 && m_view != 0; }
     bool HasLights() const { return m_lights != 0; }
     // The name is a guess.
@@ -133,6 +144,7 @@ public:
     bool TestLightsOnBox(const Bounds* bounds);                        // 0x00553eb0
     bool TestLightsOnBall(const Bounds* bounds);                       // 0x00553ee0
     void SetLights(void* lights) { m_lights = lights; }
+    Parameter* GetWorldPlaceParameter() const { return (Parameter*)m_worldPlace; }
     ParameterScope* GetOuter() const { return m_outer; }
     void SetOuter(ParameterScope* outer) { m_outer = outer; }
 
@@ -254,11 +266,20 @@ public:
     DrawCommand* CloneDrawCommand(DrawCommand* command);               // 0x0055c760  a copy that belongs to this one
     // The same. 0 when there is no room or its shape does not want to be drawn here.
     DrawCommand* CopyDrawCommand(DrawCommand* command);                // 0x0055c930
+    // Makes a step and puts it into the bucket.
+    DrawCommand* AddDrawCommand(ParameterScope* scope, Atom* atom, ShaderBall* shaderBall, Shader* shader, int bucket);   // 0x0055c970
     // Two steps without a material: one for the depth, one for the shadows. The names are guesses.
     void AddDepthCommand(ParameterScope* scope, void* vertexBuffer, void* indexBuffer, PrimitiveType type, unsigned short firstVertex,
                          unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices, unsigned char vertexSize);    // 0x0055cb30
     void AddShadowCommand(ParameterScope* scope, void* vertexBuffer, void* indexBuffer, PrimitiveType type, unsigned short firstVertex,
                           unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices, unsigned char vertexSize);   // 0x0055cb90
+    // The same for a thing with a place of its own. False when a buffer is missing or there is no room.
+    bool AddDepthItem(const Matrix4x3& place, const Matrix4x4& view, void* vertexBuffer, void* indexBuffer, PrimitiveType type,
+                      unsigned short firstVertex, unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices,
+                      unsigned char vertexSize);                       // 0x00558e30
+    bool AddShadowItem(const Matrix4x3& place, const Matrix4x4& view, void* vertexBuffer, void* indexBuffer, PrimitiveType type,
+                       unsigned short firstVertex, unsigned short numVertices, unsigned short firstIndex, unsigned short numIndices,
+                       unsigned char vertexSize);                      // 0x005590a0
     // The outer one when the element cannot be seen and onlyIfVisible is set.
     ParameterScope* OpenScope(ParameterScope* outer, Element* element, bool onlyIfVisible);   // 0x00558570
 

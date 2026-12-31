@@ -32,9 +32,9 @@ public:
     Array<ResourceId> m_names;                                         // +0x360
     DisplayString m_name;                                              // +0x368
     int m_unknown36C;                                                  // +0x36c
-    Motion m_motion;                                                   // +0x370
-    Motion m_acceleration;                                             // +0x388
-    Motion m_drag;                                                     // +0x3a0
+    Motion m_drag;                                                     // +0x370
+    Motion m_startMotion;                                              // +0x388
+    Motion m_acceleration;                                             // +0x3a0
     Vec3 m_unknown3B8;                                                 // +0x3b8
     Vec3 m_unknown3C4;                                                 // +0x3c4
     float m_unknown3D0;                                                // +0x3d0

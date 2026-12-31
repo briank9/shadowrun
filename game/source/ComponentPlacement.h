@@ -29,6 +29,7 @@ public:
     ComponentModel* GetModelByCall() const { return m_model.GetByCall(); }
     const ResourceId& GetModelId() const { return m_modelId; }
     const Vec3& GetPosition() const { return m_position; }
+    void SetPosition(const Vec3& position) { m_position = position; }
     const Angles& GetAngles() const { return m_angles; }
     const int& GetTeam() const { return m_team; }
     unsigned __int64 GetNumber() const { return m_unknown40; }

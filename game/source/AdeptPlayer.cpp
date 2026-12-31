@@ -127,14 +127,14 @@ void Player::Vf1F() {}
 // FUNCTION: 0050ed20 ?IsHuman@Player@Adept@@UAE_NXZ
 bool Player::IsHuman() { return false; }
 
-// FUNCTION: 0050ed30 ?ShakeCamera@Player@Adept@@UAEXMM@Z
-void Player::ShakeCamera(float dx, float dy) {}
+// FUNCTION: 0050ed30 ?Rumble@Player@Adept@@UAEXMM@Z
+void Player::Rumble(float first, float second) {}
 
 // FUNCTION: 0050ed40 ?RotateView@Player@Adept@@UAEXABUMatrix4x3@@@Z
 void Player::RotateView(const Matrix4x3& delta) {}
 
-// FUNCTION: 0050ed50 ?Rumble@Player@Adept@@UAEXMMMM@Z
-void Player::Rumble(float a, float b, float c, float d) {}
+// FUNCTION: 0050ed50 ?AddStickInput@Player@Adept@@UAEXMMMM@Z
+void Player::AddStickInput(float a, float b, float c, float d) {}
 
 // FUNCTION: 0050ed60 ?Vf27@Player@Adept@@UAEXHMMM@Z
 void Player::Vf27(int axis, float a, float b, float c) {}

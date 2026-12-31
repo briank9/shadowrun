@@ -264,6 +264,7 @@ public:
 
 private:
     friend class srAIEntity;
+    friend class WeaponAnimStateEngine;
     WeaponModel* GetWeaponModel() const { return GetModelHandle().LookUp(); }
     WeaponModel* GetWeaponModelByCall() const { return GetModelHandle().Get(); }
     const ObjectHandle<WeaponModel>& GetModelHandle() const { return (const ObjectHandle<WeaponModel>&)m_model; }

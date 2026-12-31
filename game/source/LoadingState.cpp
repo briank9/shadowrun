@@ -39,6 +39,7 @@
 #include "NetServices.h"
 #include "PlayerProfiles.h"
 #include "PlayerProfile.h"
+#include "Population.h"
 #include "RequestQueue.h"
 #include "Requests.h"
 #include "ResourceManager.h"
@@ -68,19 +69,6 @@ extern bool g_hasUnknown42F98;                                       // 0x01942f
 void LoadPreloadsJob(void* package);                                   // 0x0047c140
 // How many requests for files exist. volatile: the threads that load count it down (0x004893b0) while LoadLevelObjects asks for it in a loop.
 extern volatile int g_numRequests;                                     // 0x012764a8
-
-namespace Adept
-{
-// A file with objects of a level. Only what is used here; the names are ours.
-class Population : public Node
-{
-public:
-    // Stands on the first object.
-    ObjectListBase::Iterator GetObjects();                             // 0x00525b30
-
-    static NodeClassData* s_class;                                     // 0x012793f0
-};
-}
 
 namespace sr
 {
@@ -240,12 +228,12 @@ void srApplication::DrawWithoutGame()
         m_unknown4E0 = GetDetail(milliseconds);
         m_unknown4E0 *= g_detailFactor;
         m_unknown4DC *= g_detailRise;
-        m_unknownD0 = m_unknown4E0 < m_unknown4DC ? m_unknown4E0 : m_unknown4DC;
+        m_effectDetail = m_unknown4E0 < m_unknown4DC ? m_unknown4E0 : m_unknown4DC;
         srConfig* config = GetConfig();
         if (m_unknown60 > 2)
-            m_unknownD0 *= config->m_unknownB0;
+            m_effectDetail *= config->m_unknownB0;
         else if (m_unknown60 > 1)
-            m_unknownD0 *= config->m_unknownAC;
+            m_effectDetail *= config->m_unknownAC;
     }
     g_unknown1941A1C = 0;
     targets->SetLayout(numPlayers, 0);
@@ -357,7 +345,7 @@ void srApplication::LoadLevel(const SharedString& level, const SharedString& cha
         chapterName.Append((SharedString("_") + ToUtf8(g_languages[g_language].m_name)).GetText());
         m_unknown144 = g_resourceManager->OpenPackage(chapterName, 1, 8, 0);
     }
-    BackgroundJobs* const jobs = g_frameData->m_preloadJobs;
+    BackgroundJobs* const jobs = g_mainThread->m_preloadJobs;
     jobs->m_queue.Add(LoadPreloadsJob, (void*)m_unknown138);
     if (m_unknown13C)
         jobs->m_queue.Add(LoadPreloadsJob, (void*)m_unknown13C);

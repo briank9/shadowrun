@@ -7,7 +7,12 @@
 #include "ElementalSnapshot.h"
 #include "ResourceId.h"
 
-namespace sr { class srLightManager; }
+namespace sr
+{
+class srAggregateDebrisPrimitive;
+class srAggregateStaticPrimitive;
+class srLightManager;
+}
 
 namespace Elemental
 {
@@ -63,6 +68,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01279b18
 
 protected:
+    friend class sr::srAggregateDebrisPrimitive;
+    friend class sr::srAggregateStaticPrimitive;
     friend class sr::srLightManager;
 
     // The files that it still waits for.

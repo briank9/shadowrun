@@ -111,10 +111,15 @@ public:
     }
     // INLINE: 0071e240 ?GetHistory@GameClient@PCNetwork@@QBEPAVWorldUpdateHistory@sr@@XZ
     sr::WorldUpdateHistory* GetHistory() const { return m_history; }
+    // INLINE: 0072c3f0 ?SetHistory@GameClient@PCNetwork@@QAEXPAVWorldUpdateHistory@sr@@@Z
+    void SetHistory(sr::WorldUpdateHistory* history) { m_history = history; }
+    // INLINE: 0072c410 ?GetBitUsage@GameClient@PCNetwork@@QAEAAUConduitBitUsage@Netlib@@XZ
+    Netlib::ConduitBitUsage& GetBitUsage() { return m_bitUsage; }
     bool IsPrimed() const { return m_flagBits.m_isPrimed; }
     // Whether the connection to this machine is active.
     // INLINE: 0069e0c0 ?IsActive@GameClient@PCNetwork@@QBE_NXZ
     bool IsActive() const { return m_conduit->IsActive(); }
+    bool IsActiveByCall() const;                                       // 0x0069e0c0  the same, where the exe calls it
     const ApplicationState& GetApplicationState() const { return m_applicationState; }
     const RoundPhase& GetRoundPhase() const { return m_roundPhase; }
 
@@ -145,7 +150,7 @@ public:
     };
     ApplicationState m_applicationState;                               // +0xb2c
     RoundPhase       m_roundPhase;                                     // +0xb30
-    unsigned char    m_unknownB34[0x78];                               // +0xb34  only cleared here
+    Netlib::ConduitBitUsage m_bitUsage;                                // +0xb34  in the last second
     GameConnection*  m_gameConnection;                                 // +0xbac
     Netlib::Trunk*   m_trunk;                                          // +0xbb0
     sr::WorldUpdateHistory* m_history;                                 // +0xbb4

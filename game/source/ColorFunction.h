@@ -23,6 +23,8 @@ public:
     Function* GetChannel(int channel) const;
     // For the values see Function::Evaluate.
     Color Evaluate(const float* values) const;
+    // The four parts in one number, as Direct3D wants them for a corner point.
+    unsigned EvaluatePacked(const float* values) const;                // 0x006b6fd0
     // The other parts of the colour are 0.
     Color EvaluateChannel(const float* values, unsigned channel) const;
 

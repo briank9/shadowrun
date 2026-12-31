@@ -9,7 +9,10 @@
 namespace sr
 {
 class SimpleMesh;
+class srAggregateShape;
 class srSector;
+
+void MergeMeshLists(ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged, int sector);
 
 class srAggregateShape : public Adept::Shape
 {
@@ -38,6 +41,8 @@ public:
     static NodeClassData* s_class;                                     // 0x01959f30
 
 private:
+    friend void MergeMeshLists(ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged, int sector);
+
     Array<Elemental::Bounds> m_partBounds;                             // +0x170
     Array<int>               m_boundsKinds;                            // +0x178  a BoundsKind for each part
 };
@@ -45,5 +50,5 @@ private:
 // Joins debris into large meshes.
 void MergeDebris(void* unknown, ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged);   // 0x008e8bd0
 // The same for other meshes.
-void MergeMeshLists(ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged, unsigned short sector);   // 0x008d9cb0
+void MergeMeshLists(ObjectList<SimpleMesh>* meshes, ObjectList<Elemental::Element>* elements, ObjectList<srAggregateShape>* merged, int sector);   // 0x008d9cb0
 }

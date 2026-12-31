@@ -28,7 +28,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 
@@ -56,7 +56,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 
@@ -87,7 +87,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 
@@ -125,7 +125,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 
@@ -155,7 +155,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 
@@ -179,7 +179,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
     virtual void StartParticle(const Matrix4x3* place, float time, const HighCapacityRenderer* renderer, HighCapacityParticle* particle,
-                               HighCapacityParticleState* state, ObjectHandle<Adept::Entity> object,
+                               HighCapacityParticleState* state, EffectObject object,
                                NodeReference<HighCapacityComponent> component);
     virtual void GetReach(Vec3& out, const HighCapacityRenderer* renderer);
 

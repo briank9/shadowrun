@@ -22,13 +22,13 @@ void RemoveDebugSwitch(DebugSwitch* debugSwitch);                      // 0x004f
 class DebugSwitch
 {
 public:
-    DebugSwitch(const char* name) : m_name(name), m_isOn(false), m_isListed(true) { AddDebugSwitch(this); }
+    DebugSwitch(const char* name) : m_name(name), m_isSilent(false), m_isListed(true) { AddDebugSwitch(this); }
     ~DebugSwitch() { RemoveDebugSwitch(this); }
     static void operator delete(void* block) { Mem_FreeOrRelease(block, g_gameHeap); }
     static void* operator new(unsigned int size) { return ::operator new(size, g_adeptHeapReference); }
 
     const char* m_name;                                                // +0x00
-    bool        m_isOn;                                                // +0x04
+    bool        m_isSilent;                                            // +0x04  comments under this name are not written, see Spew.cpp
     bool        m_isListed;                                            // +0x05
 };
 

@@ -7,6 +7,7 @@
 
 namespace sr
 {
+class BipedModel;
 class Magic;
 class OrderFormProjectile;
 class ProjectileModel;
@@ -93,14 +94,16 @@ public:
     }
     void SetUnknown440(const Adept::Entity* object);                   // 0x008cf7a0
     void SetEffectValues(float x, float y, float z);                   // 0x008cfaa0
-    Vec3 GetTargetPlace(int* bone);                                    // 0x008cfb30
+    Vec3 GetTargetPlace(Adept::JointElement** joint);                  // 0x008cfb30
     Vec3 GetTargetDirection(const Matrix4x3& place);                   // 0x008cfe30
     Havok::Collidable* GetStuckTo();                                   // 0x008d0310  0 when it does not stick to anything
     // Its damage and what else it carries, once.
     void GoOff(const Vec3* place, const Vec3* up, bool isForced, Havok::World* world);   // 0x008d0350
+    // Whether the way from one place to the other meets anything, and where. It also does the damage.
+    bool TestForHit(Vec3 from, Vec3 to, Vec3* hitPlace, Vec3* normal); // 0x008d1820
     void End(const Matrix4x3& place, bool withFirstEffect);            // 0x008d03a0
     void UpdateFilter();                                               // 0x008d0830
-    void SetHolder(Biped* holder, int unknown);                        // 0x008d09d0
+    void SetHolder(Biped* holder, const BipedModel* model);            // 0x008d09d0
     const ObjectHandle<Biped>& GetHolder() const { return m_holder; }
     MaterialId GetHitMaterial() const { return m_hitMaterial; }
     bool IsHeld();                                                     // 0x008d0e10
@@ -110,7 +113,7 @@ public:
     void GoOffNow(bool isForced, MaterialId material);                 // 0x008d42a0
     void FollowHolder();                                               // 0x008d43e0
     // Starts where the weapon says, with the speed that its settings and the shooter give.
-    void StartFlight(const Node* weapon, const Biped* shooter, int mode);             // 0x008d58b0
+    void StartFlight(const Node* weapon, const Biped* shooter, unsigned char hasShooter);// 0x008d58b0
     void SetPhenomenaGroup(unsigned short group);                      // 0x008d5740
 
     const ObjectHandle<Adept::Entity>& GetShooter() const { return m_shooter; }
@@ -137,7 +140,7 @@ private:
     bool                        m_hasShooter;                          // +0x384
     bool                        m_unknown385;                          // +0x385
     bool                        m_canGoOff;                            // +0x386
-    Motion                      m_unknown388;                          // +0x388
+    Motion                      m_acceleration;                        // +0x388
     Vec3                        m_unknown3A0;                          // +0x3a0
     Vec3                        m_unknown3AC;                          // +0x3ac
     ObjectHandle<Object>        m_weapon;                              // +0x3b8  what has sent it; the name is a guess
@@ -162,8 +165,9 @@ private:
     float                       m_timeToGoOff;                         // +0x3f4
     float                       m_unknown3F8;                          // +0x3f8
     bool                        m_unknown3FC;                          // +0x3fc
-    int                         m_unknown400;                          // +0x400
-    int                         m_unknown404[6];                       // +0x404
+    int                         m_unknown400;                          // +0x400  the steps since the start
+    Vec3                        m_rayEnd;                              // +0x404  for one that is there at once
+    Vec3                        m_rayDirection;                        // +0x410
     float                       m_timeArmed;                           // +0x41c
     float                       m_unknown420;                          // +0x420
     bool                        m_unknown424;                          // +0x424
@@ -186,7 +190,7 @@ private:
 };
 
 // Warns the bots of a dangerous place.
-void SendDangerZone(float unknown, const Vec3& place, float radius, int unknown4, bool unknown5, const TeamId& team, int unknown7,
+Adept::ReceiverMessage* SendDangerZone(float unknown, const Vec3& place, float radius, int unknown4, bool unknown5, const TeamId& team, int unknown7,
                     int unknown8);                                     // 0x008d15c0
 // The numbers of the grenades, as the scripts and settings name them. False for an unknown name.
 bool FindGrenadeKind(const SharedWString& name, int* kind);            // 0x008d14d0

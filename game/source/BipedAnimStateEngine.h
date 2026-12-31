@@ -71,6 +71,8 @@ public:
 protected:
     friend class Biped;
 
+    static void BindSpeed(Anim::AnimTransition* transition, Biped* biped);
+
     float               m_unknown70;                                   // +0x70
     bool                m_unknown74;                                   // +0x74
     ObjectHandle<Biped> m_biped;                                       // +0x78

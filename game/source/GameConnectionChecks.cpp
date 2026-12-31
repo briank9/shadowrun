@@ -1,6 +1,6 @@
 // Which changes of the match a machine may ask for, which machine may take the match over, and who has voted already. The functions
 // are at 0x00682830-0x00682c1f, 0x006851c0-0x00685d7f and 0x0068c540-0x0068c82f in the exe, between those of GameConnection.cpp.
-// Not here: the end of a vote (0x0068bc90).
+// Not here: the end of a vote (0x0068bc90). The wishes for a vote and the votes of the players are at 0x00682d90-0x0068b280.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // CHECKED ELSEWHERE: 0063c2d0 (it calls operator delete, whose body cl knows here)
 #include "GameConnection.h"
@@ -9,6 +9,7 @@
 #include "GameMessages.h"
 #include "GameUser.h"
 #include "PartyConnection.h"
+#include "SrApplicationMenus.h"
 
 namespace PCNetwork
 {
@@ -259,7 +260,50 @@ void GameConnection::HandleVoteCast(VoteCastMessage* message)
             if (vote->m_user == user)
                 return;
         }
-        m_votes.push_back(CastVote(user, message->m_choice));
+        m_votes.push_back(CastVote(user, message->m_choice.GetValue()));
+    }
+}
+
+// Left out: SendVote (0x00682d90) - 31.6 %: cl keeps the value of the user in two registers only in a form with a plain structure
+
+// Asks the host for a vote of all others about a player.
+// FUNCTION: 00688ce0 ?RequestVoteAgainst@GameConnection@PCNetwork@@QAEXABVUserIdentifier@Netlib@@0@Z
+void GameConnection::RequestVoteAgainst(const Netlib::UserIdentifier& user, const Netlib::UserIdentifier& other)
+{
+    Netlib::MessagePipe* pipe = m_authority->GetPipe();
+    RequestVoteMessage message(pipe, user, other, !HasVoted(user, other));
+    pipe->Send(&message);
+}
+
+// The host starts a vote when a player has asked for one and none is running.
+// FUNCTION: 0068b280 ?HandleRequestVote@GameConnection@PCNetwork@@QAEXPAVRequestVoteMessage@2@@Z
+void GameConnection::HandleRequestVote(RequestVoteMessage* message)
+{
+    GAME_LOG(1, "game-connection", ("%s: received request vote", GetName()));
+    if ((m_migrationState == 0 || m_migrationState == 1) && IsAuthority() && !m_gameState.m_isVoteRunning)
+    {
+        m_votes.clear();
+        bool unknown = message->m_unknownB0;
+        float time = (float)((float)(unsigned long)GetSessionTime().m_value / 1000.0);
+        SubmitTransaction(GameStateTransaction::CreateStartVote(time, message->m_user, message->m_other, unknown));
+    }
+}
+
+// Shows how a vote has ended.
+// FUNCTION: 00685d80 ?HandleVoteResult@GameConnection@PCNetwork@@QAEXPAVVoteResultMessage@2@@Z
+void GameConnection::HandleVoteResult(VoteResultMessage* message)
+{
+    GAME_LOG(1, "game-connection", ("%s: received vote result", GetName()));
+    if (m_migrationState == 0 || m_migrationState == 1)
+    {
+        const Netlib::UserIdentifier& user = message->m_user;
+        GameUser* player = 0;
+        if (Netlib::DyconetConnection::HasUser(user))
+        {
+            Netlib::User* found = Netlib::DyconetConnection::FindUser(user);
+            player = dynamic_cast<GameUser*>(found);
+        }
+        sr::ShowVoteResult(player, user.IsUnset());
     }
 }
 }

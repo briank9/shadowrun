@@ -51,6 +51,7 @@ struct DirectionFrame : Matrix4x3
         y = Vec3(zero, one, zero);
         z = Vec3(zero, zero, one);
     }
+    explicit DirectionFrame(const Matrix4x3& place) : Matrix4x3(place) {}
     explicit DirectionFrame(const Vec3& place)
     {
         float one = g_one, zero = g_zero;

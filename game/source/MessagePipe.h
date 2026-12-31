@@ -146,9 +146,29 @@ struct BandwidthStateReason
 struct ConduitBitUsage
 {
     // INLINE: 0066b1c0 ??0ConduitBitUsage@Netlib@@QAE@XZ
-    ConduitBitUsage() { MemorySet(m_numBits, 0, sizeof(m_numBits)); }
+    ConduitBitUsage() { Clear(); }
+    // Sets all counts to 0.
+    // INLINE: 0072c3a0 ?Clear@ConduitBitUsage@Netlib@@QAEXXZ
+    void Clear() { MemorySet(m_numBits, 0, sizeof(m_numBits)); }
+    // INLINE: 0072c330 ??4ConduitBitUsage@Netlib@@QAEAAU01@ABU01@@Z
+    ConduitBitUsage& operator=(const ConduitBitUsage& other)
+    {
+        MemoryCopy(m_numBits, other.m_numBits, sizeof(m_numBits));
+        return *this;
+    }
+    // INLINE: 0072c350 ??YConduitBitUsage@Netlib@@QAEAAU01@ABU01@@Z
+    ConduitBitUsage& operator+=(const ConduitBitUsage& other)
+    {
+        for (int i = 0; i < 5; ++i)
+            for (int j = 0; j < 6; ++j)
+                AddBits(m_numBits[i][j], other.m_numBits[i][j]);
+        return *this;
+    }
 
-    unsigned m_numBits[30];
+    unsigned m_numBits[5][6];
+
+private:
+    static __forceinline void AddBits(unsigned& target, const unsigned& numBits) { target += numBits; }
 };
 
 // INLINE: 0066b740 ??$WriteOptional@VNonce@Netlib@@@Bitstream@Netlib@@QAEXABVNonce@1@@Z
@@ -181,8 +201,8 @@ public:
     bool IsLocal() const { return m_isLocal; }
     // INLINE: 00667000 ?GetPacketSize@Conduit@Netlib@@QBEIXZ
     unsigned GetPacketSize() const { return m_numPayloadBytes; }
-    // INLINE: 00667010 ?GetBitUsage@Conduit@Netlib@@QAEPAIXZ
-    unsigned* GetBitUsage() { return m_bitUsage.m_numBits; }
+    // INLINE: 00667010 ?GetBitUsage@Conduit@Netlib@@QAEPAUConduitBitUsage@2@XZ
+    ConduitBitUsage* GetBitUsage() { return &m_bitUsage; }
     void Update();                                                     // 0x0066df20
     void WritePacket(Packet* packet);                                  // 0x0066d1f0
     void ReadPacket(Packet* packet);                                   // 0x0066f4c0
