@@ -1,0 +1,1 @@
+00671a60	0.0	40	0	default	skipped: wait/fnstcw [g]/or 0x300/fldcw [esp] FPU control-word guard; needs __asm, listed skip in INSTRUCTIONS; _control87 is a CRT call; no file
