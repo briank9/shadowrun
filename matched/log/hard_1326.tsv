@@ -1,0 +1,1 @@
+00989b50	0.0	8	0	-	skipped: CRT __allshr (33 bytes, msvcrt.lib llshr.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; register ABI edx:eax value, cl count, shrd/sar hand-written CRT, not game C++; no file written; existing 6.9% reconstruct left unchanged

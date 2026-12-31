@@ -1,0 +1,1 @@
+00988748	0.0	30	0	-	skipped: linker delay-load stub Thunk_DelayLoadHelper (17 bytes; push ecx/edx/eax; push ImgDelayDescr; call __delayLoadHelper2; pop edx/ecx; jmp eax), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; not C++; no file written
