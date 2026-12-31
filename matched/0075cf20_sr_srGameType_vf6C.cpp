@@ -1,8 +1,10 @@
 // STATUS: MATCH
-// DOES: [Game modes] Decides the result of a round: ends it when time runs out, or when only one team is left gives that team the win and the money bonus. Returns the result code.
+// DOES: [Game modes] Decides the result of a round: ends it when time runs out, or when only one team is left and that team has no extra lives, gives that team the win and the money bonus. Returns the result code.
+// NAME: sr::srGameType::DecideRound
 struct TeamId {
   int value;
   TeamId() : value(0) {}
+  int GetNumber() const { return value; }
   bool operator==(const TeamId& id) const { return value == id.value; }
 };
 struct Team {
@@ -89,11 +91,13 @@ struct srGameType {
   int pad198, increment;
   char pad1A0[0x2bc-0x1a0];
   TeamId winner;
-  int count;
-  TeamId previous;
+  int extraLives;
+  TeamId extraTeam;
   int pad2C8;
   int result;
 
+  int GetExtraLives() const { return extraLives; }
+  const TeamId& GetExtraLivesTeam() const { return extraTeam; }
   void CallVirtual1C8();
   double GetVirtualDelta();
   Team* FindUniqueMatchingEntry();
@@ -115,15 +119,15 @@ int srGameType::vf6C() {
   } else if (mode == 4 && !vf9F())
     finish = true;
   if (finish) {
-    int amount = amount188;
-    int zero = 0;
-    Award(vf32(), amount, zero, 19, 19);
+    int winAmount = amount188;
+    int lossAmount = 0;
+    Award(vf32(), winAmount, lossAmount, 0x13, 0x13);
     vf68();
     return 4;
   }
   if ((!(GetVirtualDelta() < 10.0) || mode == 4) && !vf1A(0)) {
     Team* team = FindUniqueMatchingEntry();
-    if (team && !vf8F() && (count <= 0 || TeamId(previous) == team->id)) {
+    if (team && !vf8F() && (GetExtraLives() <= 0 || TeamId(GetExtraLivesTeam()) == team->id)) {
       TeamId teamId = team->id;
       winner = teamId;
       next = 0;
