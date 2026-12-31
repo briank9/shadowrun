@@ -429,3 +429,4 @@ void DyconetConnectionTransaction::Serialize(Bitstream& stream)
 }
 // Only this file contains the writing of the number of a machine, see DyconetIndexInline.h.
 // INLINE: 0063f720 ?SerializePacket@DyconetJoinResponseMessage@Netlib@@UAEXAAVPacket@2@@Z
+// CHECKED ELSEWHERE: 004d52e0 (matches in AdeptVoiceManager.cpp)

@@ -76,6 +76,14 @@ void PartyInformKickMessage::Handle()
     party->HandleInformKick(this);
 }
 
+// The authority takes the player into the party.
+// FUNCTION: 00697ac0 ?Handle@PartyUserCreateRequestMessage@PCNetwork@@UAEXXZ
+void PartyUserCreateRequestMessage::Handle()
+{
+    PartyConnection* party = GetParty(m_pipe);
+    party->HandleUserCreateRequest(this);
+}
+
 // Signs up all kinds of messages.
 // FUNCTION: 00690930 ?StartPartyMessages@PCNetwork@@YAXXZ
 void StartPartyMessages()
@@ -278,3 +286,8 @@ void StopPartyMessages()
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>;
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>;
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>;
+// INLINE: 006927b0 ?CreatePipeMessage@?$PipeMessageClass@VPartyUserCreateRequestMessage@PCNetwork@@@Netlib@@UAEPAVMessage@2@AAVBitstream@2@PAVMessagePipe@2@@Z
+// INLINE: 0068f7c0 ??0PartyInformKickMessage@PCNetwork@@QAE@PAVAbstractMessageClass@Netlib@@PAVMessagePipe@3@@Z
+// INLINE: 0068f820 ?CreatePipeMessage@?$PipeMessageClass@VPartyInformKickMessage@PCNetwork@@@Netlib@@UAEPAVMessage@2@AAVBitstream@2@PAVMessagePipe@2@@Z
+// Left out: PartyJoinReserveMessage::SerializePacket (0x0068ff30) - 34.4 %: the exe calls Read and Write of the connection identifier
+// (0x0063cf80, 0x0063cf60), cl puts them in place.

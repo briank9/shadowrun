@@ -9,6 +9,16 @@ namespace gaia
 {
 PathManager* g_pathManager;                                            // 0x01279c18
 
+// Lets the thread look at its lists. Without a thread the searches are done here and now.
+// FUNCTION: 00582f60 ?Trigger@PathManager@gaia@@QAEXXZ
+void PathManager::Trigger()
+{
+    if (m_handle != 0)
+        SetEvent(m_event);
+    else
+        Run();
+}
+
 // Takes a search for a place out of the waiting list.
 // FUNCTION: 00583ac0 ?CancelSearch@PathManager@gaia@@QAEXPAVSearch@2@@Z
 void PathManager::CancelSearch(Search* search)
@@ -368,3 +378,19 @@ void PathManager::DeletePath(AIMap::PathFinder* path)
 // INLINE: 005848b0 ?insert@?$vector@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@std@@QAE?AV?$_Vector_iterator@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@2@V32@ABQAVPathFinder@AIMap@gaia@@@Z
 // INLINE: 00584900 ?push_back@?$vector@PAVSearch@gaia@@V?$GaiaAllocator@PAVSearch@gaia@@@@@std@@QAEXABQAVSearch@gaia@@@Z
 // INLINE: 00584950 ?push_back@?$vector@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@std@@QAEXABQAVPathFinder@AIMap@gaia@@@Z
+
+// Functions of the C++ library and small functions of the headers that the exe has with these ones.
+// INLINE: 00582a70 ?size@?$vector@PAVSearch@gaia@@V?$GaiaAllocator@PAVSearch@gaia@@@@@std@@QBEIXZ
+// INLINE: 00582ae0 ?capacity@?$vector@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@std@@QBEIXZ
+// INLINE: 00582c00 ?max_size@?$HeapAllocator@PAVSearch@gaia@@@@QBEIXZ
+// INLINE: 00582c10 ?max_size@?$HeapAllocator@PAVPathFinder@AIMap@gaia@@@@QBEIXZ
+// INLINE: 00582c20 ??G?$_Vector_const_iterator@PAVSearch@gaia@@V?$GaiaAllocator@PAVSearch@gaia@@@@@std@@QBEHABV01@@Z
+// INLINE: 00582c30 ??G?$_Vector_const_iterator@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@std@@QBEHABV01@@Z
+// INLINE: 00582c40 ??Y?$_Vector_const_iterator@PAVSearch@gaia@@V?$GaiaAllocator@PAVSearch@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00582c60 ??Y?$_Vector_const_iterator@PAVPathFinder@AIMap@gaia@@V?$GaiaAllocator@PAVPathFinder@AIMap@gaia@@@@@std@@QAEAAV01@H@Z
+// INLINE: 00582d60 ??$_Fill@PAPAVSearch@gaia@@PAV12@@std@@YAXPAPAVSearch@gaia@@0ABQAV12@@Z
+// INLINE: 00582d90 ??$_Fill@PAPAVPathFinder@AIMap@gaia@@PAV123@@std@@YAXPAPAVPathFinder@AIMap@gaia@@0ABQAV123@@Z
+// INLINE: 00582dc0 ??$_Move_backward_opt@PAPAVSearch@gaia@@PAPAV12@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@4@@std@@YAPAPAVSearch@gaia@@PAPAV12@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00582df0 ??$_Move_backward_opt@PAPAVPathFinder@AIMap@gaia@@PAPAV123@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@5@@std@@YAPAPAVPathFinder@AIMap@gaia@@PAPAV123@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00582e40 ??$_Fill_n@PAPAVSearch@gaia@@IPAV12@@std@@YAXPAPAVSearch@gaia@@IABQAV12@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00582e70 ??$_Fill_n@PAPAVPathFinder@AIMap@gaia@@IPAV123@@std@@YAXPAPAVPathFinder@AIMap@gaia@@IABQAV123@U_Range_checked_iterator_tag@0@@Z

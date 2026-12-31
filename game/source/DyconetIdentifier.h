@@ -8,6 +8,15 @@ struct SocketAddress;
 namespace Netlib
 {
 
+// The name of a machine before it got one for sessions (a guess). Nothing uses its value any more.
+class DyconetIdentifier : public Nonce, public Moniker
+{
+public:
+    // INLINE: 0069d860 ??0DyconetIdentifier@Netlib@@QAE@XZ
+    DyconetIdentifier() {}
+    virtual void BuildText();                                          // 0x0069d8a0
+};
+
 // Names a machine for as long as it takes part in sessions: a random number.
 class DyconetConnectionIdentifier : public Nonce, public Moniker
 {

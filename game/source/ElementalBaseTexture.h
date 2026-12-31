@@ -62,6 +62,7 @@ public:
 
 enum { kNumTexturePlaces = 16 };
 extern BaseTexture*   g_boundTextures[kNumTexturePlaces];              // 0x01279a28
+void ForgetBoundTextures();                                            // 0x0053c3f0
 extern unsigned short g_textureSerial;                                 // 0x01279a6c
 extern bool           g_unknown01279a6e;
 extern int            g_maxTextureLevels;                              // 0x010f2dcc  the name is a guess

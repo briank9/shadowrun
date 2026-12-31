@@ -13,6 +13,7 @@ class LocatorObject : public Node
 {
 public:
     static void RegisterClass();
+    static void UnregisterClass();
     static void* Create(HandlePool pool);
 
     LocatorObject(ClassData* classData) : Node(classData), m_transform(MakeIdentityMatrix()) {}

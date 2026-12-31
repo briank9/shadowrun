@@ -448,3 +448,4 @@ template void UserMap::Clear();
 // FUNCTION: 0065bb70 ?Insert@?$Map@VNetworkTrunkPortAddress@Netlib@@PAVDyconetClient@2@@Netlib@@QAE?AVIterator@12@ABVNetworkTrunkPortAddress@2@ABQAVDyconetClient@2@@Z
 template ClientMap::Iterator ClientMap::Insert(const NetworkTrunkPortAddress&, DyconetClient* const&);
 }
+// CHECKED ELSEWHERE: 004d52e0 (matches in AdeptVoiceManager.cpp)

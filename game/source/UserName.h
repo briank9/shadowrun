@@ -28,6 +28,8 @@ struct UserName
     // The same function, for the callers in the exe that know that it throws nothing.
     UserName& AssignByCall(const wchar_t* text) throw();               // 0x0062ff00
     // The same, where the exe has it in place and not as a call.
+    enum InPlace { kInPlace };
+    __forceinline UserName(const wchar_t* text, InPlace) { Copy(text); }
     __forceinline void Copy(const wchar_t* text)
     {
         memset(m_text, 0, sizeof(m_text));

@@ -272,7 +272,7 @@ void ListPartyMembers(PartyMemberList* list)
             list->m_isMemberLeader[i] = g_partyConnection.IsLeaderName(name);
             list->m_users[i] = users[i];
             PCNetwork::PartyUser* user = g_partyConnection.FindPartyUser(users[i]);
-            list->m_isActive[i] = Generic::g_mainClock->GetTime() - user->m_unknown140 < 1.0 ? true : false;
+            list->m_isActive[i] = Generic::g_mainClock->GetTime() - user->m_voiceTime < 1.0 ? true : false;
         }
         if (g_partyConnection.IsLeader())
             list->m_isLeader = true;

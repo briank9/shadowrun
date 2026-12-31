@@ -26,6 +26,12 @@ struct Yaw
 {
     // INLINE: 005940d0 ??0Yaw@gaia@@QAE@ABM@Z
     Yaw(const float& value) : m_value(value) {}
+    // INLINE: 00608dc0 ??ZYaw@gaia@@QAEAAU01@M@Z
+    Yaw& operator-=(float angle)
+    {
+        m_value = (double)m_value - (double)angle;
+        return *this;
+    }
     // INLINE: 005efc50 ??YYaw@gaia@@QAEAAU01@M@Z
     Yaw& operator+=(float angle)
     {
@@ -108,6 +114,11 @@ public:
     struct Code
     {
         Code() : m_value(0) {}
+        Code& operator=(int value)
+        {
+            m_value = value;
+            return *this;
+        }
         void Load(IO::Stream* stream);                                 // 0x005d8b20
         void Save(IO::Stream* stream);                                 // 0x005d8b00
 
@@ -151,6 +162,8 @@ public:
         bool IsBit14Free(int cell) const { return m_codes.IsBit14Free(cell); }
         bool IsBit15Free(int cell) const { return m_codes.IsBit15Free(cell); }
         float GetHeight(int cell, float step) const { return m_heights.GetHeight(cell, step); }
+        // The same, for Build, which does not contain it.
+        float CallGetHeight(int cell, float step) const;               // 0x005d9570
         bool IsHeightMarked(int cell) { return m_heights.IsMarked(cell); }
         // The same, built into the function that calls it.
         int IsOpen(int cell) const
@@ -176,6 +189,7 @@ public:
             m_unknown06 &= mask;
         }
         Block& operator=(const Block& other);                          // 0x005fcf40
+        bool operator==(const Block& other) const;                     // 0x005fcf90
         bool operator!=(const Block& other) const;                     // 0x005fcff0
         bool IsFullyUsable() const { return m_unknown00 == 0xffff; }
         bool IsUnusable() const { return m_unknown00 == 0; }
@@ -248,6 +262,12 @@ public:
         Number() : m_value(0) {}
 
         void Clear() { m_value = 0; }
+        Number& operator=(int value)
+        {
+            m_value = value;
+            return *this;
+        }
+        void Clear(int direction);                                     // 0x00608d40
         bool operator!=(const Number& other) const { return m_value != other.m_value; }
         int  GetValue() const { return m_value; }
         // How good the cover is in one direction, 0 to 3. The other two values are written when they are asked for.
@@ -262,6 +282,8 @@ public:
     struct Side
     {
         Side() : m_value(1) {}
+        explicit Side(int value) : m_value(value) {}
+        Yaw GetPitch() const;                                          // 0x00608cd0  60 degrees down, straight or 60 degrees up
         int Set(const float& pitch);                                   // 0x00608c40
         int SetFromDirection(const Angles& direction);                 // 0x00608d20  the same with its pitch
 
@@ -271,6 +293,7 @@ public:
     {
         int  Get(int direction, int side, int* isBlocked, int* isLow) const;   // 0x006083a0  the values of the two classes
         Entry& operator=(const Entry& other);                          // 0x00608420
+        bool operator==(const Entry& other) const;                     // 0x00608440
         bool operator!=(const Entry& other) const;                     // 0x00608470
         // Looks around from the best cell of the block of a cell.
         void Compute(const AIMap::Cell* cell);                         // 0x006084b0
@@ -285,6 +308,7 @@ public:
 
     // INLINE: 005943d0 ??0AICoverRating@gaia@@QAE@XZ
     AICoverRating() : m_numUsers(0) {}
+    AICoverRating(const AICoverRating& other);                         // 0x005f9bf0
     AICoverRating& operator=(const AICoverRating& other);              // 0x005e86f0
     bool operator==(const AICoverRating& other) const;                 // 0x005e8740
 
@@ -308,6 +332,8 @@ public:
     int   m_numUsers;                                                  // +0xcc
 };
 
+// Works out the four bits of one direction. The name is ours.
+void RateCover(int direction, int side, const Vec3& place, int size, AICoverRating::Number& number);   // 0x00609050
 }
 
 #include "AIMapGrid.h"
@@ -371,6 +397,8 @@ public:
             index = 0;
         return &m_settings[index];
     }
+    // The same, for a caller in the exe that does not know what it does.
+    AIMapSettings* CallGetSettings(int size);                          // 0x005be950
     AIMapGrid* GetGrid(int room, int size)
     {
         int index;
@@ -380,7 +408,9 @@ public:
             index = 0;
         return &m_grids[index][room];
     }
-    // The same as the function above. Load and ReadText call this one; everywhere else the exe has the code in place.
+    // GetGrid, for the callers that do not contain it.
+    AIMapGrid* CallGetGrid(int room, int size);                        // 0x00595210
+    // The same as the choice in GetGrid. Load and ReadText call this one; everywhere else the exe has the code in place.
     // INLINE: 00594220 ?GetGridNumber@AIMap_Data@gaia@@SAHH@Z
     static __declspec(noinline) int GetGridNumber(int size)
     {
@@ -389,6 +419,7 @@ public:
         return 0;
     }
     // The pointer and the reference decide the order of base and index in the exe.
+    bool HasUnknown16() const { return m_unknown16; }
     bool HasGrid(const unsigned& grid) const
     {
         const bool* hasGrid = m_hasGrid;
@@ -469,6 +500,8 @@ private:
     friend class AIMapGrid;
     friend class AIMapNode;
     friend struct AIMapAreaWalk;
+    friend struct AIMapArea::Block;
+    friend struct PlaceRating;
 
     void SaveGrids(IO::Stream* stream, int count, int size);
     AIMapGrid* FindGrid(const AIMap::Cell* cell) { return &m_grids[cell->m_grid][cell->m_index]; }

@@ -3,6 +3,7 @@
 // Questions to the effects of Direct3D, at 0x00530840-0x00530aaf and 0x00530dd0-0x0053100f in the exe. What stands between them
 // belongs to the vertex formats.
 #include "DirectXEffect.h"
+#include "DirectXRasterizer.h"
 #include "SharedString.h"
 
 extern "C" const char* __stdcall DXGetErrorStringA(long error);        // a library of Direct3D
@@ -33,6 +34,12 @@ void* Effect::FindAnnotation(void* place, unsigned index) { return GetAnnotation
 // Returns a note (annotation) of a part of a shader effect by its name.
 // FUNCTION: 005308d0 ?FindAnnotation@Effect@DirectX@@QAEPAXPAXPBD@Z
 void* Effect::FindAnnotation(void* place, const char* name) { return GetAnnotationByName(place, name); }
+
+// FUNCTION: 00530b30 ??1UnusedEffect@DirectX@@QAE@XZ
+UnusedEffect::~UnusedEffect()
+{
+    g_rasterizer->ReleaseEffect(m_effect);
+}
 
 // Reads the description of a shader effect into the object (Direct3D GetDesc).
 // FUNCTION: 005308f0 ??0EffectDescription@DirectX@@QAE@PAVEffect@1@@Z

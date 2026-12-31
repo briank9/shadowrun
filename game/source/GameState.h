@@ -111,6 +111,8 @@ public:
     typedef Netlib::TransactionClass<GameStateTransaction> Class;
 
     GameStateTransaction() : Netlib::DyconetHiveTransaction(Class::Get()) {} // 0x00680020
+    // INLINE: 006801a0 ??1GameStateTransaction@PCNetwork@@UAE@XZ
+    virtual ~GameStateTransaction() {}
     virtual void Serialize(Netlib::Bitstream& stream);                 // 0x0069f550
     virtual void Apply(Netlib::DyconetHiveState* state);               // 0x006a01c0
     virtual void OnApplied(Netlib::DyconetHive* hive);                 // 0x0069f160
@@ -392,6 +394,11 @@ public:
     MapNumber GetNextMap() const { return m_nextMap; }
     // INLINE: 0074ba20 ?IsHostMoving@GameState@PCNetwork@@QBE_NXZ
     bool IsHostMoving() const { return m_isHostMoving; }
+    // The two players of the vote.
+    // INLINE: 0042a070 ?GetFirstUser@GameState@PCNetwork@@QBE?AVUserIdentifier@Netlib@@XZ
+    Netlib::UserIdentifier GetFirstUser() const { return m_firstUser; }
+    // INLINE: 0042a0b0 ?GetSecondUser@GameState@PCNetwork@@QBE?AVUserIdentifier@Netlib@@XZ
+    Netlib::UserIdentifier GetSecondUser() const { return m_secondUser; }
     void OnTransaction(const GameStateTransaction& transaction);       // 0x0069fb80
     void CollectFullState(Netlib::List<Netlib::Transaction*>* transactions); // 0x006a0200
 

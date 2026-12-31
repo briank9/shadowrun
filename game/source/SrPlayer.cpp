@@ -1413,7 +1413,7 @@ bool srPlayer::SeesCharacterWithin(float distance)
     for (SeenVector::iterator i = m_seenCharacters.begin(); i != end; ++i)
     {
         SeenCharacter* seen = *i;
-        if (seen->m_isSeen && !(seen->m_direction.m_unknown00[3] > limit))
+        if (seen->m_isSeen && !(seen->m_direction.m_distanceSquared > limit))
             return true;
     }
     return false;
@@ -2006,11 +2006,11 @@ void srPlayer::UpdateArtifactVisible(Biped* character)
             end = artifact->Vf49(element).position;
         ViewDirection view(eye, end);
         m_seesArtifact = false;
-        if (!view.IsWithin(2, 2))
+        if (!view.IsInFront(2, 2))
             return;
         Vec3 start;
         character->GetEyePosition(start);
-        view.GetDistance();
+        view.CallGetDistance();
         Vec3 aim;
         character->GetAimDirectionByCall(aim);
         Havok::Glue* glue = character->GetGlueHandle().Get();

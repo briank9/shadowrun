@@ -469,7 +469,7 @@ void XUIDoubleIntCommand::Execute()
             g_partyConnection.MakeLeader(Netlib::UserName(g_chosenMember));
             break;
         case kSetPartyFlag:
-            g_partyConnection.SetUnknown12DC(m_second != 0);
+            g_partyConnection.SetOpen(m_second != 0);
             break;
         case kHostQuickMatch:
             if (g_numMatchTypes > 0)

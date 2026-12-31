@@ -110,7 +110,7 @@ void Bot_Fire::Aim()
                 place = target->LookUpPlace().position;
                 place.y -= target->GetHeight();
                 place.y -= 0.2f;
-                Angles direction(target->GetUnknown290().m_unknown6C);
+                Angles direction(target->GetUnknown290().m_way);
                 Angles copy = direction;
                 AngleVector forward(copy);
                 forward.Normalize();

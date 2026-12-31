@@ -97,7 +97,7 @@ bool Bot_Strangle::PickGroundSpot()
     if (!target)
         return false;
     // Copied as it is, like the places in messages.
-    Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_unknown6C;
+    Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_way;
     AsVector(way) *= 1.0f / AsVector(way).Length();
     float distance = target->LookUpOffset().GetDistance();
     if (distance > 9.0f)

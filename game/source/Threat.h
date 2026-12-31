@@ -2,6 +2,7 @@
 // Only what the files here use so far. The names of the members are guesses.
 #pragma once
 
+#include "ViewDirection.h"
 #include "AISearch.h"
 #include "GameMath.h"
 #include "GameMemory.h"
@@ -85,84 +86,8 @@ public:
     void ResetNotice();                                                // 0x005ce6a0
     void MakeKnown();                                                  // 0x005d1740
 
-    // Where it is, seen from the owner. The frame of Bot_Team::Update (0x008155d0) is aligned for it.
-    struct __declspec(align(16)) Offset
-    {
-        Offset() { Clear(); }
-        // From the place and the direction of a viewer to a point.
-        // 0x00815210
-        Offset(const Matrix4x3& viewer, const Vec3& point)
-        {
-            Clear();
-            Set(viewer, point);
-        }
-        void Clear();                                                  // 0x005f8db0
-        Offset& operator=(const Offset& other);                        // 0x005d0a40
-        void Set(const Matrix4x3& viewer, const Vec3& point);          // 0x005f9820
-        // Whether the point is in front of the viewer; 3 asks for less than 22.5 degrees, 0 for nothing.
-        bool IsInFront(int sideways, int upwards);                     // 0x005f8eb0
-        float GetYaw();                                                // 0x005f91a0
-        float GetPitch();                                              // 0x005f9270
-        float GetDistance()
-        {
-            if (m_hasDistance)
-                return m_distance;
-            float distance = sqrtf(m_distanceSquared);
-            m_distance = distance;
-            m_hasDistance = true;
-            return distance;
-        }
-
-        // The same, built into the function that calls it.
-        __forceinline float LookUpDistance()
-        {
-            float distance;
-            if (m_hasDistance)
-                distance = m_distance;
-            else
-            {
-                distance = (float)sqrt((double)m_distanceSquared);
-                m_distance = distance;
-                m_hasDistance = true;
-            }
-            return distance;
-        }
-
-        float m_unknown00[2];                                          // +0x00
-        mutable float m_distance;                                              // +0x08  only when it was asked for
-        float m_distanceSquared;                                       // +0x0c
-        // The same as GetDistance, for the callers that do not contain it.
-        float CallGetDistance() const;                                 // 0x005cea10
-        // 0x00598ba0
-        Angles GetAngles() const
-        {
-            Angles angles(m_unknown6C);
-            return Angles(angles.pitch, angles.yaw, angles.roll);
-        }
-
-        // 0x00802640, the exe calls it everywhere
-        __declspec(noinline) Angles GetUnknownAngles() const
-        {
-            Angles angles(m_unknown78);
-            return Angles(angles.pitch, angles.yaw, angles.roll);
-        }
-
-        float m_flatDistance;                                          // +0x10  only when it was asked for
-        float m_unknown14;                                             // +0x14
-        float m_unknown18;                                             // +0x18
-        bool  m_unknown1C;                                             // +0x1c
-        bool  m_unknown1D;                                             // +0x1d
-        mutable bool m_hasDistance;                                            // +0x1e
-        bool  m_hasFlatDistance;                                       // +0x1f
-        bool  m_unknown20;                                             // +0x20
-        bool  m_unknown21;                                             // +0x21
-        float m_unknown24[3];                                          // +0x24
-        float m_viewer[4][3];                                          // +0x30  place and direction, as in Matrix4x3
-        Vec3  m_point;                                                 // +0x60
-        Vec3  m_unknown6C;                                             // +0x6c
-        Vec3  m_unknown78;                                             // +0x78
-        bool  m_unknown84;                                             // +0x84
-    };
+    // Where it is, seen from the owner.
+    typedef ViewDirection Offset;
 
     // INLINE: 005bd810 ?IsHeard@Threat@gaia@@QBE_NXZ
     bool IsHeard() const { return m_isHeard; }
@@ -178,7 +103,7 @@ public:
     const Matrix4x3& GetRealPlace() const { return m_realPlace; }
     // Where the owner was at that time.
     const Matrix4x3& GetOwnerPlace() const { return m_unknown50; }
-    // INLINE: 005bd860 ?GetOffset@Threat@gaia@@QAEABUOffset@12@XZ
+    // INLINE: 005bd860 ?GetOffset@Threat@gaia@@QAEABUViewDirection@2@XZ
     const Offset& GetOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }
     const Offset& GetOwnerOffset() const { return m_ownerOffset; }
     // INLINE: 005bd890 ?GetTeam@Threat@gaia@@QAEAAUTeamId@@XZ
@@ -206,7 +131,7 @@ public:
     double GetUnknown480() const { return m_unknown480; }
     Offset& GetUnknown3B0() { return m_unknown3B0; }
     Offset& GetOwnerOffset() { return m_ownerOffset; }
-    // INLINE: 00770ae0 ?GetUnknown290@Threat@gaia@@QBEABUOffset@12@XZ
+    // INLINE: 00770ae0 ?GetUnknown290@Threat@gaia@@QBEABUViewDirection@2@XZ
     const Offset& GetUnknown290() const { return m_unknown290; }
     // The same as GetOffset, for the functions that change it.
     __forceinline Offset& LookUpOffset() { return IsVisible() || m_isHeard ? m_realOffset : m_lastOffset; }

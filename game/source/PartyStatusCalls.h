@@ -40,7 +40,9 @@ public:
     typedef Netlib::MessengerMessageClass<PartyStatusResponseMessage> Class;
     enum Status { kUnknown0, kInParty, kInMatch };
 
+    // INLINE: 0068fbf0 ??0PartyStatusResponseMessage@PCNetwork@@QAE@XZ
     PartyStatusResponseMessage() : Netlib::MessengerMessage(Class::Get()), m_status(kUnknown0), m_hasName(false) { m_name = L""; }
+    // INLINE: 0068fe10 ??0PartyStatusResponseMessage@PCNetwork@@QAE@PAVAbstractMessageClass@Netlib@@@Z
     PartyStatusResponseMessage(Netlib::AbstractMessageClass* messageClass) : Netlib::MessengerMessage(messageClass), m_status(kUnknown0), m_hasName(false)
     {
         m_name = L"";
@@ -57,7 +59,7 @@ public:
         if (m_status == kUnknown0)
             return;
         packet.Transfer(m_name);
-        packet.Transfer(m_map.m_value);
+        packet.Transfer(m_map);
         packet.Transfer(m_unknown80);
         packet.Transfer(m_rnaScore);
         packet.Transfer(m_lineageScore);
@@ -78,7 +80,7 @@ public:
     // INLINE: 00738de0 ?GetStatus@PartyStatusResponseMessage@PCNetwork@@QBEEXZ
     unsigned char GetStatus() const { return m_status; }
     // INLINE: 00738df0 ?GetMap@PartyStatusResponseMessage@PCNetwork@@QBE_KXZ
-    unsigned __int64 GetMap() const { return m_map.m_value; }
+    unsigned __int64 GetMap() const { return m_map; }
     // INLINE: 00738e00 ?GetRnaScore@PartyStatusResponseMessage@PCNetwork@@QBEEXZ
     unsigned char GetRnaScore() const { return m_rnaScore; }
     // INLINE: 00738e10 ?GetLineageScore@PartyStatusResponseMessage@PCNetwork@@QBEEXZ
@@ -104,7 +106,7 @@ public:
 
     SharedWString                                                m_name; // +0x68
     Netlib::KeyPart<8>                                           m_session; // +0x6c
-    Netlib::bintOf<unsigned __int64, unsigned __int64, 32>       m_map; // +0x78
+    unsigned __int64                                             m_map; // +0x78
     unsigned char                                                m_unknown80; // +0x80
     unsigned char                                                m_rnaScore; // +0x81
     unsigned char                                                m_lineageScore; // +0x82

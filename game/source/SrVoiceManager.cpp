@@ -101,8 +101,8 @@ void srVoiceManager::RegisterClass()
 }
 
 // Routes a player's voice to every other machine in the match that has an allied player.
-// FUNCTION: 0072e420 ?RouteVoice@srVoiceManager@sr@@UAE_NPAVPlayer@Adept@@PAVDyconetConnection@Netlib@@PAVUser@6@PAX@Z
-bool srVoiceManager::RouteVoice(Adept::Player* player, Netlib::DyconetConnection* connection, Netlib::User* user, void* data)
+// FUNCTION: 0072e420 ?RouteVoice@srVoiceManager@sr@@UAE_NPAVPlayer@Adept@@PAVDyconetConnection@Netlib@@PAVUser@6@PAV?$map@PAVDyconetClient@Netlib@@KU?$less@PAVDyconetClient@Netlib@@@std@@V?$HeapAllocator@U?$pair@QAVDyconetClient@Netlib@@K@std@@@@@std@@@Z
+bool srVoiceManager::RouteVoice(Adept::Player* player, Netlib::DyconetConnection* connection, Netlib::User* user, Destinations* destinations)
 {
     Netlib::DyconetClient* source = connection->FindClient(user->m_client);
     Netlib::DyconetHiveState::UserMap& users = connection->GetUsers();
@@ -116,7 +116,7 @@ bool srVoiceManager::RouteVoice(Adept::Player* player, Netlib::DyconetConnection
         {
             Adept::Player* otherPlayer = entities->FindPlayer(&otherUser->m_identifier);
             if (otherPlayer && otherPlayer->GetTeam().IsAlly(player->GetTeam()))
-                SendVoiceToClient(connection, source, destination, data);
+                SendVoiceToClient(connection, source, destination, destinations);
         }
     }
     return true;

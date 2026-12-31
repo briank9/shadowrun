@@ -1884,3 +1884,5 @@ bool AIMapGrid::GetDropPath(const AIMap::Cell* before, const AIMap::Cell* from, 
 // INLINE: 005d94c0 ?Close@Block@AIMapArea@gaia@@QAEXH@Z
 // INLINE: 005d95a0 ?IsHeightMarked@Block@AIMapArea@gaia@@QAE_NH@Z
 // INLINE: 005d95e0 ?ClearMarks@Block@AIMapArea@gaia@@QAEXH@Z
+// INSTANTIATE: typedef std::vector<gaia::AIMap::PositionInfo, GaiaAllocator<gaia::AIMap::PositionInfo> > PositionVector;
+// INSTANTIATE: void CopyPositions(PositionVector& to, const PositionVector& from) { to = from; }

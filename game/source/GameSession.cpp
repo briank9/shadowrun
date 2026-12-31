@@ -365,6 +365,10 @@ void GameSession::Migrate()
     }
 }
 
+// Whether others may join.
+// FUNCTION: 00633cf0 ?IsOpen@GameSession@Netlib@@QBE_NXZ
+bool GameSession::IsOpen() const { return ~(m_flags >> 9) & 1; }
+
 // Sets or removes the mark 0x200 of a session and tells LIVE about the change; does nothing if it is already right.
 // FUNCTION: 006355b0 ?SetOpen@GameSession@Netlib@@QAEX_N@Z
 void GameSession::SetOpen(bool isOpen)

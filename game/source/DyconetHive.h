@@ -34,6 +34,16 @@ public:
     const UserIndex& GetIndex() const { return m_index; }
     // INLINE: 0063ce70 ?GetLocalIndex@User@Netlib@@QBEABULocalUserIndex@2@XZ
     const LocalUserIndex& GetLocalIndex() const { return m_localIndex; }
+    // Whether his bit is set in a mask with one bit for each player.
+    bool IsIn(unsigned long mask) const
+    {
+        unsigned index = m_index.m_value;
+        return (mask & (1 << index)) != 0;
+    }
+    // INLINE: 004d3400 ?GetMutes@User@Netlib@@QBEKXZ
+    unsigned long GetMutes() const { return m_mutes; }
+    // INLINE: 004d3410 ?SetVoiceTime@User@Netlib@@QAEXN@Z
+    void SetVoiceTime(double time) { m_voiceTime = time; }
 
     DyconetConnection*     m_connection;                               // +0x08
     UserIndex              m_index;                                    // +0x0c
@@ -43,7 +53,7 @@ public:
     UserName               m_name;                                     // +0xf4
     UserSkill              m_skill;                                    // +0x134
     unsigned long          m_mutes;                                    // +0x138  one bit for each player that he does not want to hear
-    double                 m_unknown140;                               // +0x140  -1 at first
+    double                 m_voiceTime;                                // +0x140  when his voice came in the last time, -1 at first
 };
 
 // Something that is kept whole on every machine.

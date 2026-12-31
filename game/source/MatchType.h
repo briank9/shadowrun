@@ -15,7 +15,11 @@ struct MatchType
     // INLINE: 006a07b0 ?IsUnset@MatchType@Netlib@@QBE_NXZ
     bool IsUnset() const { return (unsigned)m_value >= kNone; }
 
+    const char* GetText() const { return s_texts[m_value]; }
+
     int m_value;
+
+    static const char* s_texts[];                                      // 0x010f55bc
 };
 
 // INLINE: 0062fa20 ?Write@Bitstream@Netlib@@QAEXABUMatchType@2@@Z

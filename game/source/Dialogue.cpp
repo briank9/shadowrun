@@ -336,9 +336,9 @@ void Dialogue::OnSighting(Biped* target)
             if (seen && seen->m_isSeen)
             {
                 Biped* character = (Biped*)player->GetCharacter().LookUp();
-                if (character && seen->m_direction.m_unknown00[3] <= limit && seen->m_direction.m_unknown00[3] < bestDistance)
+                if (character && seen->m_direction.m_distanceSquared <= limit && seen->m_direction.m_distanceSquared < bestDistance)
                 {
-                    bestDistance = seen->m_direction.m_unknown00[3];
+                    bestDistance = seen->m_direction.m_distanceSquared;
                     nearest = character;
                 }
             }

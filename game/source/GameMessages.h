@@ -36,6 +36,10 @@ public:
 
     enum { kMemoryUse = 0x6e };
 
+    unsigned long GetNumSlots() const { return m_numSlots; }
+    unsigned long GetSequence() const { return m_sequence; }
+    unsigned short GetVersion() const { return m_version; }
+
     Netlib::DyconetConnectionIdentifier m_owner;                       // +0x068  the places are kept for this machine
     unsigned long m_numSlots;                                          // +0x0b8
     unsigned long m_sequence;                                          // +0x0bc  comes back in the answer
@@ -50,8 +54,8 @@ public:
     typedef Netlib::MessengerMessageClass<GameJoinResponseMessage> Class;
 
     GameJoinResponseMessage(Netlib::AbstractMessageClass* messageClass) : Netlib::MessengerMessage(messageClass) {}
-    GameJoinResponseMessage(const GameJoinResult& result, bool isPublic, unsigned long sequence)
-        : Netlib::MessengerMessage(Class::Get()), m_result(result), m_isPublic(isPublic), m_sequence(sequence)
+    GameJoinResponseMessage(const GameJoinResult& result, bool isDedicated, unsigned long sequence)
+        : Netlib::MessengerMessage(Class::Get()), m_result(result), m_isDedicated(isDedicated), m_sequence(sequence)
     {
     }
     virtual void SerializePacket(Netlib::Packet& packet)
@@ -59,7 +63,7 @@ public:
         Netlib::MessengerMessage::SerializePacket(packet);
         packet.Transfer(m_result);
         packet.Transfer(m_sequence);
-        packet.Transfer(m_isPublic);
+        packet.Transfer(m_isDedicated);
     }
     virtual void Handle();
     virtual void Release() { delete this; }
@@ -71,10 +75,10 @@ public:
 
     const GameJoinResult& GetResult() const { return m_result; }
     unsigned long GetSequence() const { return m_sequence; }
-    bool IsPublic() const { return m_isPublic; }
+    bool IsDedicated() const { return m_isDedicated; }
 
     GameJoinResult m_result;                                           // +0x68
-    bool m_isPublic;                                                   // +0x6c  a guess
+    bool m_isDedicated;                                                   // +0x6c  as the log says
     unsigned long m_sequence;                                          // +0x70
 };
 
@@ -84,7 +88,11 @@ class GameUserCreateRequestMessage : public Netlib::PipeMessage
 public:
     typedef Netlib::PipeMessageClass<GameUserCreateRequestMessage> Class;
 
-    GameUserCreateRequestMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe) : Netlib::PipeMessage(messageClass, pipe) {}
+    // INLINE: 006832c0 ??0GameUserCreateRequestMessage@PCNetwork@@QAE@PAVAbstractMessageClass@Netlib@@PAVMessagePipe@3@@Z
+    GameUserCreateRequestMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe)
+        : Netlib::PipeMessage(messageClass, pipe), m_localIndex(4), m_name(Netlib::UserName::kEmpty)
+    {
+    }
     // INLINE: 0074c410 ??0GameUserCreateRequestMessage@PCNetwork@@QAE@PAVMessagePipe@Netlib@@ABVUserIdentifier@3@ABVDyconetConnectionIndex@3@ABULocalUserIndex@3@ABUUserName@3@ABV?$bintOf@KK$05@3@ABVRaceIdentifier@1@ABUMapPreferences@1@ABUSizePreferences@1@ABVDyconetConnectionIdentifier@3@@Z
     GameUserCreateRequestMessage(Netlib::MessagePipe* pipe, const Netlib::UserIdentifier& user, const Netlib::DyconetConnectionIndex& client,
         const Netlib::LocalUserIndex& localIndex, const Netlib::UserName& name, const Netlib::UserSkill& skill, const RaceIdentifier& race,

@@ -169,7 +169,7 @@ bool State_Aim::Update()
                 gaia::Threat* ally = owner->GetFirstAlly();
                 if (ally && ally->GetKind() == 2 && 2.0 > ally->GetUnknown480() && ally->IsVisible() && ally->GetOffset().m_distanceSquared < 64.0f)
                 {
-                    float yaw = ally->GetOffset().GetUnknownAngles().yaw;
+                    float yaw = ally->GetOffset().GetLocalAngles().yaw;
                     if (yaw > 0.785398185f && 1.57079637f >= yaw)
                     {
                         entity->PlayAction(0x26, 0, 1, 1.0f, 1.0f);

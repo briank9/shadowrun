@@ -62,7 +62,7 @@ bool ViewVolume::TestBox(const Elemental::Bounds& bounds, const Vec4& tolerance)
     i = 0;
     if (i >= numOpenings)
         return true;
-    const OpeningPlanes* openings = &m_openings.m_openings[0];
+    const OpeningPlanes* openings = &m_openings[0];
     while (i < numOpenings)
     {
         distances[0] = openings[i].m_sides[0].GetDistanceToFarCorner(box.center, rows.GetMatrix(), *halfSize) + margin;
@@ -129,7 +129,7 @@ void ViewVolume::SetCameraPlanes(const Elemental::Snapshot* snapshot, const Sect
 void ViewVolume::AddOpenings(const Elemental::Snapshot* snapshot, const Sector* sector, const Sector* from, const ArrayList<ViewVolume>& volumes,
                              const ArrayList<OpeningPlanes>& openings, const Vec4& tolerance)
 {
-    unsigned place = m_openings.m_count;
+    unsigned place = m_openings.GetCount();
     if (m_planes.GetCount() == 0)
         SetCameraPlanes(snapshot, sector, volumes, tolerance);
     else
@@ -144,7 +144,7 @@ void ViewVolume::AddOpenings(const Elemental::Snapshot* snapshot, const Sector* 
     unsigned numNew = openings.GetCount();
     const ViewVolume& before = volumes[from->m_index];
     unsigned first = before.m_firstOpening;
-    unsigned count = before.m_openings.m_count - first;
+    unsigned count = before.m_openings.GetCount() - first;
     m_openings.SetCount(place + count + numNew);
     unsigned source = first;
     for (unsigned i = 0; i < count; ++i)
@@ -153,7 +153,7 @@ void ViewVolume::AddOpenings(const Elemental::Snapshot* snapshot, const Sector* 
         link = before.m_openings.m_links[source];
         if (link.m_ifInside == 0)
             link.m_ifInside = count - i;
-        m_openings.m_openings[place].Copy(before.m_openings.m_openings[source]);
+        m_openings[place].Copy(before.m_openings[source]);
         ++place;
         ++source;
     }
@@ -162,7 +162,7 @@ void ViewVolume::AddOpenings(const Elemental::Snapshot* snapshot, const Sector* 
         OpeningLink& link = m_openings.m_links[place];
         link.m_ifInside = 0;
         link.m_ifOutside = i < numNew - 1 ? 1 : 0;
-        OpeningPlanes& planes = m_openings.m_openings[place++];
+        OpeningPlanes& planes = m_openings[place++];
         planes.Copy(openings[i]);
     }
 }

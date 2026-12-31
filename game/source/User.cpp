@@ -105,7 +105,7 @@ User::User(DyconetConnection* connection, const UserIndex& index, const UserIden
     m_name = name;
     m_skill = skill;
     m_mutes = mutes;
-    m_unknown140 = -1;
+    m_voiceTime = -1;
     User* user = this;
     m_connection->GetHiveState()->GetUsers().Insert(m_identifier, user);
     NETLIB_LOG(1, "network:status", (source, "dyconet user added: %S %s %s %s %s skill=%d muteMask=%x", m_name.m_text, m_identifier.GetText(),
@@ -130,3 +130,4 @@ User::~User()
     NETLIB_LOG(1, "network:status", (source, "dyconet user removed: %S", m_name.m_text))
 }
 }
+// CHECKED ELSEWHERE: 004d52e0 (matches in AdeptVoiceManager.cpp)

@@ -1,10 +1,17 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DirectXVertexLayout.cpp - where each value of a corner point stands. The functions are at 0x005305d0-0x00530840 and
 // 0x00530ab0-0x00530dc5 in the exe. The names are ours.
+#include "DirectXRasterizer.h"
 #include "DirectXVertexLayout.h"
 
 // By the numbers of the engine.
 static unsigned char s_valueSizes[] = { 4, 4, 4, 8, 12, 16, 4, 8, 4, 4, 4, 8, 8, 4, 8, 4, 4, 4, 8, 8, 12, 4, 4, 0 };   // 0x010f2a98
+
+// FUNCTION: 0052f6f0 ??1UnusedLayout@DirectX@@QAE@XZ
+DirectX::UnusedLayout::~UnusedLayout()
+{
+    DirectX::g_rasterizer->ReleaseVertexLayout(m_layout);
+}
 
 namespace DirectX
 {

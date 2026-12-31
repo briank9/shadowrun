@@ -7,11 +7,11 @@
 
 class DecalQueue;
 struct BackgroundJobs;
-struct DeletedGraphics;
 
 namespace Adept
 {
 class DecalThread;
+class RenderThread;
 
 class MainThread : public Generic::Thread
 {
@@ -30,7 +30,7 @@ public:
     Array<Generic::Thread*> m_helpers;                                 // +0x20  the threads that help with the jobs
     int                     m_unknown28;                               // +0x28
     Array<Generic::Thread*> m_unknown2C;                               // +0x2c
-    DeletedGraphics*        m_deletedGraphics;                         // +0x34
+    RenderThread*           m_renderThread;                            // +0x34
     Generic::Thread*        m_gameThread;                              // +0x38
     BackgroundJobs*         m_preloadJobs;                             // +0x3c
     BackgroundJobs*         m_backgroundJobs;                          // +0x40

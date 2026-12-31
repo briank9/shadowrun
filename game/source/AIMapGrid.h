@@ -34,6 +34,7 @@ public:
     int  GetCoverRating(int i) const { return m_coverRatings[i]; }
     bool HasArea(int number);                                          // 0x005d9a80
     bool HasCoverRating(int number);                                   // 0x005d9ac0
+    int  GetRoomNumber() const { return m_room; }
     int  GetNumber(int x, int z, int layer) const { return (m_numZ * layer + z) * m_numX + x; }
     int  GetAreaIndex(int x, int layer, int z);                        // 0x005d9170  -1 outside
     // The same, built into the function that calls it.
@@ -117,10 +118,13 @@ public:
     void DrawSecondJump(const AIMap::Cell* from, const AIMap::Cell* to, const Array<Vec3>* points, ColoredPoints* lines);   // 0x005e1800
 
     float GetCellSize() const { return m_cellSize; }
+    float GetHeightStep() const { return m_heightStep; }
 
 private:
     friend class AIMapNode;
     friend struct AIMapAreaWalk;
+    friend struct AIMapArea::Block;
+    friend struct PlaceRating;
 
     __forceinline int GetSizeIndex() const { return m_size == 1 || m_size == 4 || m_size == 3 ? 1 : 0; }
     bool CheckPart(int area, int block, int cell, int code, const PathFlags& flags) const;

@@ -74,6 +74,7 @@ public:
     virtual void CollectVisibleSectors(const Elemental::Snapshot* snapshot, Sector* start, ArrayList<ViewVolume*>& visible,
                                        ArrayList<ViewVolume>& volumes, ArrayList<ViewVolumePair*>& visiblePortals,
                                        ArrayList<ViewVolumePair>& portals);   // 0x00502230
+    virtual void DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, ViewVolume* volume, const Vec4& tolerance) = 0;
 
     // The portal of the sector that the element is in, or 0.
     Cell* FindPortal(Elemental::Element* element);                     // 0x004ff730
@@ -121,6 +122,7 @@ public:
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x00509f30
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x00509fa0
     virtual void MergeMeshes(void* unknown) = 0;
+    virtual void DrawVisible(Elemental::Snapshot* snapshot, Elemental::ParameterScope* scope, const ViewVolumePair* volumes, const Vec4& tolerance) = 0;
 
     // The number of the sector on one side.
     int GetFirstSector() const { return m_firstSector; }
@@ -142,15 +144,25 @@ namespace Adept
 {
 class DecalManager;
 
-class __declspec(novtable) SectorMap : public Cell
+class BSPTree;
+class SectorMapSnapshot;
+
+class SectorMap : public Cell
 {
 public:
+    static void RegisterClass();                                       // 0x004d1400
+    static void UnregisterClass();                                     // 0x004d1560
+    static void* Create(HandlePool pool);                              // 0x004d06f0
+
     SectorMap(ClassData* classData);                                   // 0x004cf010
-    virtual ~SectorMap();
+    virtual ~SectorMap();                                              // 0x004d0750
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);   // 0x004d0940
     virtual void Save(IO::Stream* stream, ErrorList* errors);          // 0x004cf1b0
+    virtual void AddViewPoint(const void* viewPoint);                  // 0x004d0c00
+    virtual Cell* FindCell(Elemental::Element* element, int unknown);  // 0x004d15f0
     virtual void Vf30(sr::SectorQuery* query) {}
-    virtual void DrawSeenFrom();                                       // 0x004d21c0  the arguments are not known
+    // Draws what can be seen from a sector: it, the sectors in view and the portals between them.
+    virtual void DrawFrom(SectorMapSnapshot* snapshot, Elemental::ParameterScope* scope, Sector* start);   // 0x004d21c0
     virtual void Vf32(int unknown);                                    // 0x004cdd90
 
     const ObjectHandle<Sector>& GetSector(int index) const { return m_sectors[index]; }
@@ -158,14 +170,22 @@ public:
     const ObjectHandle<Portal>& GetPortal(int index) const { return m_portals[index]; }
     void MakeDecal(const ResourceId& decal, const Matrix4x3& place, int unknown);   // 0x004cfc60
     void ShutDownDecals();                                             // 0x004cfcc0
+    // The sector where a player looks from.
+    Sector* FindSector(const void* viewPoint);                         // 0x004cf2f0
+    // The numbers of all sectors that a box is in.
+    void CollectSectors(ArrayList<unsigned short>& sectors, const OrientedBox& box);   // 0x004d0eb0
 
     static NodeClassData* s_class;                                     // 0x01278c74
 
+private:
+    void DrawAllFrom(SectorMapSnapshot* snapshot, Elemental::ParameterScope* scope, Sector* start);
+
 protected:
-    int                           m_unknown120;                        // +0x120
-    char                          m_unknown124[0x3c];                  // +0x124
-    short                         m_unknown160;                        // +0x160
-    char                          m_unknown162[0x12];                  // +0x162
+    int                           m_unknown120[4];                     // +0x120
+    char                          m_viewPoint[0x30];                   // +0x130  an sr::ViewPoint; the constructor does not set it
+    unsigned short                m_currentSector;                     // +0x160  the number of the one with the view point
+    float                         m_viewPlace[3];                      // +0x164  the place of the view point
+    BSPTree*                      m_tree;                              // +0x170  which sector a place is in
     Array<ObjectHandle<Sector> >  m_sectors;                           // +0x174
     Array<ObjectHandle<Portal> >  m_portals;                           // +0x17c
     ObjectHandle<DecalManager>    m_decals;                            // +0x184

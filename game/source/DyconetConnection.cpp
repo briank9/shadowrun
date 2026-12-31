@@ -753,9 +753,9 @@ void DyconetConnection::Create(const LocalUserIndex& user, const SessionKind& ki
 
 // Starts joining a session: drops an old connection, stores the host address and identity, resets the counters and builds the "DYC#"
 // name.
-// FUNCTION: 00648240 ?Join@DyconetConnection@Netlib@@UAEXABULocalUserIndex@2@ABUSessionKind@2@ABUMatchType@2@PAVDataPipeFactory@2@HABVNetworkTrunkPortAddress@2@AAVKeyPair@2@KABVDyconetConnectionIdentifier@2@_N@Z
+// FUNCTION: 00648240 ?Join@DyconetConnection@Netlib@@UAEXABULocalUserIndex@2@ABUSessionKind@2@ABUMatchType@2@PAVDataPipeFactory@2@UTrunkIndex@2@ABVNetworkTrunkPortAddress@2@AAVKeyPair@2@KABVDyconetConnectionIdentifier@2@_N@Z
 void DyconetConnection::Join(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType,
-    DataPipeFactory* dataPipes, int trunk, const NetworkTrunkPortAddress& authority, KeyPair& keys, unsigned long numSlots,
+    DataPipeFactory* dataPipes, TrunkIndex trunk, const NetworkTrunkPortAddress& authority, KeyPair& keys, unsigned long numSlots,
     const DyconetConnectionIdentifier& reservation, bool registersKeys)
 {
     if (m_state != kDisconnected)
@@ -771,9 +771,9 @@ void DyconetConnection::Join(const LocalUserIndex& user, const SessionKind& kind
     else
         m_registeredKeys.Clear();
     m_isAuthority = false;
-    Initialize(user, kind, matchType, dataPipes, trunk);
+    Initialize(user, kind, matchType, dataPipes, trunk.m_value);
     m_localIdentifier.Randomize();
-    NETLIB_LOG(1, "dyconet:status", (source, "trunk %s local dyconet connection identifier=%s", TrunkIndex(trunk).GetText(),
+    NETLIB_LOG(1, "dyconet:status", (source, "trunk %s local dyconet connection identifier=%s", trunk.GetText(),
         m_localIdentifier.GetText()))
     m_authorityAddress = authority;
     m_keys = keys;
@@ -993,3 +993,4 @@ void DyconetConnection::RemoveClient(DyconetClient* client)
     m_hive->AddTransaction(DyconetConnectionTransaction::CreateRemove(client->m_identifier, client->GetAddress()));
 }
 }
+// CHECKED ELSEWHERE: 004d52e0 (matches in AdeptVoiceManager.cpp)

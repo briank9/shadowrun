@@ -4,6 +4,7 @@
 #include "Direct3D.h"
 
 class SharedWString;
+union SLIST_HEADER;
 
 namespace Elemental { struct ShaderPass; }
 
@@ -149,6 +150,17 @@ int SetEffectTexture(Effect* effect, void* place, void* texture);     // 0x00537
 // False when it was the last one, too.
 bool StartEffect(Effect* effect, const Elemental::ShaderPass* pass);   // 0x0057eae0
 void StopEffect();                                                     // 0x00531050  the one that is in use
+
+// Effects that nobody uses any more. The thread that draws deletes them.
+struct UnusedEffect
+{
+    UnusedEffect(Effect* effect) : m_effect(effect) {}
+    ~UnusedEffect();                                                   // 0x00530b30
+
+    void*   m_next;
+    Effect* m_effect;
+};
+extern SLIST_HEADER g_unusedEffects;                                   // 0x01279668
 
 extern Effect*                      g_effect;                          // 0x01279748  what StartEffect was called with last
 extern const Elemental::ShaderPass* g_effectPass;                      // 0x0127974c

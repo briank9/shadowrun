@@ -91,7 +91,7 @@ bool Bot_Grenade::Update()
         place.z += target->GetVelocity().z * 0.6f;
         place.y -= target->GetHeight();
         Angles angles;
-        angles = Angles(target->GetUnknown290().m_unknown6C);
+        angles = Angles(target->GetUnknown290().m_way);
         AngleVector direction(angles);
         float distanceSquared = direction.LengthSquared();
         if (distanceSquared < 25.0)

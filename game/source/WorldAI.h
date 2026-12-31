@@ -73,6 +73,9 @@ public:
     static Adept::ReceiverClassData* s_class;                          // 0x01279d7c
 
 private:
+    friend class SearchRequest;
+    friend class ScriptValue;                                         // the timers
+
     // OnHeardSound and GetDesire of the other two read m_map themselves.
     friend class MoverAI;
     friend class sr::Bot_Fire;

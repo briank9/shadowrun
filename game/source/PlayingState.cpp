@@ -280,7 +280,7 @@ void srApplication::SendPartyUsers()
     Netlib::UserManager* users = Netlib::UserManager::s_instance;
     if (!users->m_selectedUser.IsUser())
         return;
-    g_partyConnection.SetUnknown1340((int)&g_gameDataPipes);
+    g_partyConnection.SetGameDataPipes(&g_gameDataPipes);
     g_partyConnection.SetDataPipes(&g_partyDataPipes);
     if (g_partyConnection.IsDisconnected())
     {
@@ -667,7 +667,7 @@ bool srApplication::LeavePlaying(Adept::ApplicationState* next)
     {
         Netlib::NetworkLockHolder lock;
         Netlib::NetworkManager::s_instance.SendKeepAlive(30000);
-        g_mainThread->m_deletedGraphics->SetNew();
+        g_mainThread->m_renderThread->ReleaseAll();
         if (!((Generic::Clock*)g_gameClock)->IsPaused())
             g_gameClock->Stop();
         bool disconnects = true;

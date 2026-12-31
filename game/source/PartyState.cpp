@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// CHECKED ELSEWHERE: 0068f940 (it calls Reset, whose body cl knows here)
 // CHECKED ELSEWHERE: 0063c2d0 (it calls operator delete, whose body cl knows here)
 // What the machines of a party share about it. 0x006a0600-0x006a0c9f in the exe.
 #include "PartyState.h"
@@ -33,11 +34,11 @@ void PartyStateTransaction::Serialize(Netlib::Bitstream& stream)
         stream.TransferOptional(m_keys);
         stream.TransferOptional(m_address);
         stream.TransferOptional(m_matchType);
-        stream.Transfer(m_unknown370);
+        stream.Transfer(m_isNextDedicated);
         break;
     }
-    case kUnknown:
-        stream.Transfer(m_unknown371);
+    case kOpen:
+        stream.Transfer(m_isOpen);
         break;
     }
 }
@@ -60,7 +61,7 @@ void PartyState::Reset()
 {
     Clear();
     m_phase = PartyPhase::kNormal;
-    m_unknown2E1 = false;
+    m_isOpen = false;
 }
 
 // A new leader begins with an empty state: the match and the plans of the old one are gone.
@@ -87,10 +88,10 @@ void PartyState::OnTransaction(const PartyStateTransaction& transaction)
         m_nextKeys = transaction.GetKeys();
         m_nextAddress = transaction.GetAddress();
         m_nextMatchType = transaction.GetMatchType();
-        m_unknown2E0 = transaction.GetUnknown370();
+        m_isNextDedicated = transaction.IsNextDedicated();
         break;
-    case PartyStateTransaction::kUnknown:
-        m_unknown2E1 = transaction.GetUnknown371();
+    case PartyStateTransaction::kOpen:
+        m_isOpen = transaction.IsOpen();
         break;
     }
 }
@@ -100,8 +101,8 @@ void PartyState::OnTransaction(const PartyStateTransaction& transaction)
 void PartyState::CollectFullState(Netlib::List<Netlib::Transaction*>* transactions)
 {
     transactions->PushBack(PartyStateTransaction::CreateInfo(*this));
-    transactions->PushBack(PartyStateTransaction::CreatePhase(PartyPhase(m_phase), m_nextKeys, m_nextAddress, m_nextMatchType, m_unknown2E0));
-    transactions->PushBack(PartyStateTransaction::CreateUnknown(m_unknown2E1));
+    transactions->PushBack(PartyStateTransaction::CreatePhase(GetPhase(), m_nextKeys, m_nextAddress, m_nextMatchType, m_isNextDedicated));
+    transactions->PushBack(PartyStateTransaction::CreateOpen(m_isOpen));
 }
 }
 

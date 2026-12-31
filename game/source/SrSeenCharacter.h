@@ -3,29 +3,18 @@
 
 #include "GameMath.h"
 #include "ObjectHandle.h"
+#include "ViewDirection.h"
 
 namespace sr
 {
 class Biped;
 
-// The direction from an eye to a point. Only declarations, the names are ours.
-class __declspec(align(16)) ViewDirection
+// The direction from an eye to a point.
+class ViewDirection : public gaia::ViewDirection
 {
 public:
-    void Clear();                                                      // 0x005f8db0
-    void Set(const Matrix4x3& eye, const Vec3& point);                 // 0x005f9870
-    ViewDirection() { Clear(); }
-    ViewDirection(const Matrix4x3& eye, const Vec3& point)
-    {
-        Clear();
-        Set(eye, point);
-    }
-    ViewDirection& operator=(const ViewDirection& other);              // 0x005d0a40
-    bool IsWithin(int horizontal, int vertical);                       // 0x005f8eb0
-    bool IsWithinView(float halfVertical, float halfHorizontal);       // 0x005f97a0
-    float GetDistance();                                               // 0x005cea10
-
-    float m_unknown00[36];                                             // +0x00
+    ViewDirection() {}
+    ViewDirection(const Matrix4x3& eye, const Vec3& point) { SetFrom(eye, point); }
 };
 
 struct SeenCharacter

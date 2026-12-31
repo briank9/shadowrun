@@ -12,9 +12,12 @@ union SLIST_HEADER
     unsigned __int64 m_value;
     struct { void* m_first; unsigned m_countAndNumber; } m_parts;
 };
+namespace DirectX
+{
 SLIST_HEADER g_unusedLayouts;                                          // 0x01279660
 SLIST_HEADER g_unusedEffects;                                          // 0x01279668
 SLIST_HEADER g_unusedResources;                                        // 0x01279670
+}
 
 static unsigned s_numUsers;                                            // 0x01279684
 static int      s_unknown01101294;                                     // 0x01101294  is only set to 0
@@ -25,9 +28,9 @@ unsigned AddDirectXUser()
 {
     if (!s_numUsers++)
     {
-        g_unusedResources.m_value = 0;
-        g_unusedEffects.m_value = 0;
-        g_unusedLayouts.m_value = 0;
+        DirectX::g_unusedResources.m_value = 0;
+        DirectX::g_unusedEffects.m_value = 0;
+        DirectX::g_unusedLayouts.m_value = 0;
         s_unknown01101294 = 0;
         DirectX::SetUpState();
         DirectX::Unknown00536610();

@@ -158,7 +158,7 @@ void StopGameMessages()
 // INLINE: 00686030 ?CreateMessage@?$MessengerMessageClass@VGameJoinResponseMessage@PCNetwork@@@Netlib@@UAEPAVMessage@2@AAVPacket@2@@Z
 // INLINE: 0068cca0 ?GetResult@GameJoinResponseMessage@PCNetwork@@QBEABUGameJoinResult@2@XZ
 // INLINE: 0068ccb0 ?GetSequence@GameJoinResponseMessage@PCNetwork@@QBEKXZ
-// INLINE: 0068ccc0 ?IsPublic@GameJoinResponseMessage@PCNetwork@@QBE_NXZ
+// INLINE: 0068ccc0 ?IsDedicated@GameJoinResponseMessage@PCNetwork@@QBE_NXZ
 // INLINE: 0068ccd0 ?Write@Bitstream@Netlib@@QAEXABUPartyJoinResult@PCNetwork@@@Z
 // INLINE: 0068cce0 ?Read@Bitstream@Netlib@@QAEXAAUPartyJoinResult@PCNetwork@@@Z
 // INLINE: 0068ccf0 ?Write@Bitstream@Netlib@@QAEXABUPartyDestinationKind@PCNetwork@@@Z
@@ -183,3 +183,5 @@ void StopGameMessages()
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>;
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>;
 // INSTANTIATE: template class Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>;
+// Left out: GameJoinReserveMessage::SerializePacket (0x00684310) - 34 %: the exe calls Read and Write of the connection identifier
+// (0x0063cf80, 0x0063cf60), cl puts them in place.

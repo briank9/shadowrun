@@ -19,6 +19,7 @@ class GameUser;
 class GameUserTransaction;
 class GameJoinReserveMessage;
 class GameJoinResponseMessage;
+class GameUserCreateRequestMessage;
 class RequestVoteMessage;
 class VoteResultMessage;
 class VoteCastMessage;
@@ -39,6 +40,15 @@ struct CastVote
     int                    m_choice;                                   // +0x50
 
     CastVote(const Netlib::UserIdentifier& user, int choice) : m_user(user), m_choice(choice) {}
+};
+
+// One player while the teams are chosen.
+struct BalancePlayer
+{
+    Netlib::UserIdentifier m_user;                                     // +0x00
+    unsigned               m_skill;                                    // +0x50
+    int                    m_team;                                     // +0x54
+    int                    m_party;                                    // +0x58  a number of its own, -1 without a party
 };
 
 class GameConnection : public Netlib::DyconetConnection
@@ -148,6 +158,20 @@ public:
     void BalanceTeams();                                               // 0x00687630
     // Of the authority: puts the players without a team on one.
     void AssignTeams(bool usesVictories);                              // 0x00687e20
+    // Whether that would be good. With usesVictories also after a very uneven match.
+    bool NeedsNewTeams(bool usesVictories);                            // 0x00687180
+    // Of the authority: tries all teams for all players and takes the best ones.
+    void ChooseTeams();                                                // 0x00687b00
+    int FindTeams(unsigned numPlayers, BalancePlayer* players, unsigned numToChoose, unsigned numChosen, unsigned* chosen, unsigned first, int best); // 0x00680bd0
+    int RateTeams(unsigned numPlayers, BalancePlayer* players, unsigned numChosen, const unsigned* chosen, int best); // 0x006807c0
+    void SwapTeams();                                                  // 0x006870c0
+    void DealTeams();                                                  // 0x00686de0
+    void SplitUsers(Netlib::List<Netlib::UserIdentifier>& users, Netlib::List<Netlib::UserIdentifier>& first,
+        Netlib::List<Netlib::UserIdentifier>& second);                 // 0x00686d70
+    void AddToShorter(const Netlib::UserIdentifier& user, Netlib::List<Netlib::UserIdentifier>& first,
+        Netlib::List<Netlib::UserIdentifier>& second);                 // 0x00686d30
+    bool CountTeams(unsigned* numFirst, unsigned* numSecond, float* firstSkill, float* secondSkill); // 0x00684770
+    bool FindPartyTeam(GameUser* user, TeamIdentifier* team);          // 0x00684a30
     // How many players each of the teams has.
     void CountUsers(unsigned* numUsers, unsigned numTeams);            // 0x00684cc0
     // Whether all machines are ready.
@@ -158,6 +182,7 @@ public:
     unsigned long GetOtherClientBits() const { return m_unknown114C; }
     GameState& GetGameState();                                         // 0x00680cd0
 
+    void HandleUserCreateRequest(GameUserCreateRequestMessage* message); // 0x00688a80
     void HandleJoinReserve(GameJoinReserveMessage* message);           // 0x00684e90
     void OnJoinResponse(GameJoinResponseMessage* message);             // 0x00680ce0
 
@@ -175,9 +200,9 @@ public:
     void HandleVoteResult(VoteResultMessage* message);                 // 0x00685d80
     void UpdateVote();                                                 // 0x0068bc90
 
-    std::vector<UserPair, HeapAllocator<UserPair> > m_votePairs;       // +0xf88  pairs of players that had a vote
-    std::vector<CastVote, HeapAllocator<CastVote> > m_votes;           // +0xf98  in the vote that runs
-    std::vector<unsigned __int64, HeapAllocator<unsigned __int64> > m_bannedUsers; // +0xfa8
+    std::vector<UserPair> m_votePairs;                                 // +0xf88  pairs of players that had a vote
+    std::vector<CastVote> m_votes;                                     // +0xf98  in the vote that runs
+    std::vector<unsigned __int64> m_bannedUsers;                       // +0xfa8
     GameState     m_gameState;                                         // +0xfb8
     GameClient*   m_localGameClient;                                   // +0x1138
     GameClient*   m_hostGameClient;                                    // +0x113c

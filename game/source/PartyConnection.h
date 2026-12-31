@@ -7,6 +7,7 @@
 #include "DyconetHive.h"
 #include "NetListInline.h"
 #include "NetSearchListInline.h"
+#include "MessageResults.h"
 #include "PartyState.h"
 #include "UserName.h"
 
@@ -30,6 +31,7 @@ struct PartyDestinationResult;
 struct PartyMemberResult;
 class PartyMemberJoinAcknowledgeMessage;
 class PartyUser;
+class PartyUserCreateRequestMessage;
 
 // News about a player of the party, or something to do with him.
 struct PartyEvent
@@ -85,6 +87,10 @@ public:
     virtual void ClearDistributedState();                              // 0x0068ce90
     virtual void OnAuthorityChanged();                                 // 0x0068cf60
     virtual bool Vf1B();                                               // 0x00693640
+    // Joins the party at an address at once.
+    virtual void Join(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
+        Netlib::DataPipeFactory* dataPipes, Netlib::TrunkIndex trunk, Netlib::NetworkTrunkPortAddress& authority, Netlib::KeyPair& keys,
+        unsigned long numSlots, Netlib::DyconetConnectionIdentifier& reservation); // 0x006916f0
 
     // Whether something new can begin: always without a party, else only for its leader, while nothing is under way.
     bool CanBegin();                                                   // 0x00694b10
@@ -95,17 +101,17 @@ public:
     void Leave();                                                      // 0x00698ec0
     void Kick(const Netlib::UserName& name);                           // 0x00698540
     void MakeLeader(const Netlib::UserName& name);                     // 0x00698310
-    bool GetUnknown12DC() const;                                       // 0x0068ce30
-    void SetUnknown12DC(bool value);                                   // 0x0068ce40
+    bool IsOpen() const;                                       // 0x0068ce30
+    void SetOpen(bool value);                                   // 0x0068ce40
     // Whether the player with this name is in the party and leads it.
     bool IsLeaderName(const Netlib::UserName& name);                  // 0x00690bd0
-    enum { kPlayerAdded = 1, kPlayerRemoved = 2, kPlayerKicked = 5 };
+    enum { kPlayerAdded = 1, kPlayerRemoved = 2, kNewLeader = 3, kPlayerKicked = 5 };
     // For the menu.
     void AddEvent(int kind, const Netlib::UserName& name);             // 0x00690cf0
 
     // The leader takes the party to a match.
     void RequestDestination(const Netlib::MatchType& matchType, const Netlib::KeyPair& keys, const Netlib::NetworkTrunkPortAddress& address,
-        bool unknown);                                                 // 0x00691400
+        bool isDedicated);                                                 // 0x00691400
     void OnGameJoinResult(int result);                                 // 0x00693b80
     // Remembers the keys of the match before it moves to another host (a guess).
     void SaveOldGameKeys();                                            // 0x00690da0
@@ -123,7 +129,7 @@ public:
     void Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
         Netlib::TrunkIndex trunk);                                     // 0x0068dc90
     void Reset();                                                      // 0x0068db00
-    void SetUnknown1340(int value);                                    // 0x0068cdb0
+    void SetGameDataPipes(Netlib::DataPipeFactory* dataPipes);         // 0x0068cdb0
     void SetDataPipes(Netlib::DataPipeFactory* dataPipes);             // 0x0068cdc0
     PartyState* GetPartyState();                                       // 0x0068cdd0
     // Tells LIVE how many players may join: no more than still fit into the match.
@@ -132,16 +138,18 @@ public:
     // For the menu, once each. Return whether there was something.
     bool TakeJoinResult(int* result);                                  // 0x0068ce60
     bool TakeEvent(PartyEvent& event);                                 // 0x0068de30
-    // The names of the players in the party and who they are.
-    void ListMembers(Array<SharedWString>& names, Array<Netlib::UserIdentifier>& users);   // 0x00697ed0
+    // The names of the players in the party and who they are. Returns how many there are.
+    int ListMembers(Array<SharedWString>& names, Array<Netlib::UserIdentifier>& identifiers);   // 0x00697ed0
     bool HasPartyUser(const Netlib::UserIdentifier& user);              // 0x0068ced0
     // Leaves the party of the player and joins the one of the other player who has invited him.
-    void AcceptInvitation(const Netlib::Invitation& invitation);       // 0x00694860
+    void AcceptInvitation(Netlib::Invitation& invitation);      // 0x00694860
     PartyUser* FindPartyUser(const Netlib::UserIdentifier& user);      // 0x0068cee0
     bool IsReady();                                                    // 0x0068cff0
     Netlib::UserIdentifier GetLocalUser();                             // 0x006912e0
     // Something that the next Update does with a player, such as throwing him out.
+    enum { kLeave = 4, kKick = 5, kMakeLeader = 6 };
     void AddJob(int kind, const Netlib::UserName& name);               // 0x006937e0
+    void SetUnknown1610(Netlib::UserIdentifier user) { m_unknown1610 = user; }
     bool IsLeaderClient(const Netlib::DyconetClient* client);          // 0x00691210
     void SendDestinationResponse(const PartyDestinationResult& result); // 0x00690ee0
     void SendMemberResponse(const PartyMemberResult& result);          // 0x00693e40
@@ -155,36 +163,58 @@ public:
     void HandleMemberResponse(PartyMemberResponseMessage* message);    // 0x00696ee0
     void HandleMemberJoinAcknowledge(PartyMemberJoinAcknowledgeMessage* message);   // 0x0068d0c0
 
-    enum JoinResult { kNoResult, kPartyFull = 2, kPartyFailed, kGameFull, kGameFailed };
+    void HandleUserCreateRequest(PartyUserCreateRequestMessage* message);       // 0x00697870
+
+    // Starts to join another party: for this machine alone, or for all members when their leader calls it.
+    void JoinParty(const Netlib::MatchType& matchType, Netlib::KeyPair& keys, Netlib::NetworkTrunkPortAddress& address, bool isInvited); // 0x00694050
+    // Changes the match and the leader for all members.
+    void ShareInfo(const PartyInfo& info);                             // 0x00694b80
+    // Of each update: the leader tells the others in which match he is, the others follow him.
+    void ShareLeaderGame();                                            // 0x00698980
+    void FollowLeader();                                               // 0x0068dea0
+    __forceinline void ForgetNewGame()
+    {
+        m_newGameKeys.Clear();
+        m_newGameAddress.Clear();
+        m_isNewGameDedicated = false;
+    }
+
+    // What this machine is trying to reach. kAlone: not with its party. kJoinsGameLater: waits until the old match is left.
+    enum Contact { kContactsParty = 1, kContactsGame = 2, kAlone = 4, kWithParty = 8, kJoinsGameLater = 0x20 };
+    enum { kContactTime = 4500, kMemberTime = 6000, kAnswerTime = 10000, kContactInterval = 100 };   // milliseconds
+
+    enum JoinResult { kNoResult, kPartyLeaving, kPartyFull, kPartyFailed, kGameFull, kGameFailed };
 
     PartyState                      m_partyState;                      // +0xf88
-    Netlib::UserIdentifier          m_unknown1270;                     // +0x1270
+    Netlib::UserIdentifier          m_knownLeader;                     // +0x1270  the menu was told about this one
     int                             m_joinResult;                      // +0x12c0
     PartyEventQueue                 m_events;                          // +0x12c4
     Array<PartyEvent>               m_jobs;                            // +0x12d4
-    bool                            m_unknown12DC;                     // +0x12dc  the menu sets it
+    bool                            m_isOpen;                          // +0x12dc  to everybody; the menu sets it
     bool                            m_hasOldGameKeys;                  // +0x12dd
     Netlib::KeyPair                 m_oldGameKeys;                     // +0x12e0
-    int                             m_unknown1340;                     // +0x1340
-    int                             m_unknown1344;                     // +0x1344
-    Netlib::KeyPair                 m_unknown1348;                     // +0x1348
-    Netlib::NetworkTrunkPortAddress m_unknown13A8;                     // +0x13a8
-    Netlib::KeyPair                 m_unknown1460;                     // +0x1460
-    Netlib::NetworkTrunkPortAddress m_unknown14C0;                     // +0x14c0
-    bool                            m_unknown1578;                     // +0x1578
-    Netlib::DyconetConnectionIdentifier m_unknown1580;                 // +0x1580  a new one for each party
-    Netlib::Nonce                   m_unknown15D0;                     // +0x15d0
-    Netlib::Nonce                   m_unknown15D8;                     // +0x15d8
+    Netlib::DataPipeFactory*        m_gameDataPipes;                   // +0x1340  for the match that the party joins
+    // The way to another party or match. Before anybody leaves, every machine tries whether it can reach the new place.
+    unsigned                        m_contact;                         // +0x1344  bits of Contact
+    Netlib::KeyPair                 m_newPartyKeys;                    // +0x1348
+    Netlib::NetworkTrunkPortAddress m_newPartyAddress;                 // +0x13a8
+    Netlib::KeyPair                 m_newGameKeys;                     // +0x1460
+    Netlib::NetworkTrunkPortAddress m_newGameAddress;                  // +0x14c0
+    bool                            m_isNewGameDedicated;              // +0x1578
+    Netlib::DyconetConnectionIdentifier m_lastAuthority;               // +0x1580  the places at the new place are kept for this machine
+    Netlib::NetTime                 m_contactDeadline;                 // +0x15d0
+    Netlib::NetTime                 m_lastContact;                     // +0x15d8  when the last request for places was sent
     Netlib::NetTime                 m_answerDeadline;                  // +0x15e0  for the wish to go to a match
-    int                             m_unknown15E8;                     // +0x15e8
-    int                             m_unknown15EC;                     // +0x15ec
-    int                             m_unknown15F0;                     // +0x15f0
+    PartyDestinationKind            m_destinationKind;                 // +0x15e8
+    Netlib::MatchType               m_destinationMatchType;            // +0x15ec
+    bool                            m_isInvited;                       // +0x15f0  else he found the party himself
     unsigned                        m_numMembersExpected;              // +0x15f4  before the leader goes on
     unsigned                        m_numMembersJoined;                // +0x15f8
-    bool                            m_unknown15FC;                     // +0x15fc
+    bool                            m_hasSaidLeaving;                  // +0x15fc  the authority knows that this machine goes its own way
     bool                            m_waitsForAnswer;                  // +0x15fd
-    int                             m_unknown1600;                     // +0x1600
-    int                             m_unknown1604;                     // +0x1604
+    // Answers to older requests carry another number and are ignored.
+    unsigned long                   m_partySequence;                   // +0x1600
+    unsigned long                   m_gameSequence;                    // +0x1604
     bool                            m_unknown1608;                     // +0x1608
     Netlib::UserIdentifier          m_unknown1610;                     // +0x1610
 };

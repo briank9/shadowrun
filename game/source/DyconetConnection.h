@@ -209,7 +209,7 @@ public:
     DyconetConnection(bool unknownA90, bool unknownA91);
 
     virtual void Join(const LocalUserIndex& user, const SessionKind& kind, const MatchType& matchType, DataPipeFactory* dataPipes,
-        int trunk, const NetworkTrunkPortAddress& authority, KeyPair& keys, unsigned long numSlots, const DyconetConnectionIdentifier& reservation,
+        TrunkIndex trunk, const NetworkTrunkPortAddress& authority, KeyPair& keys, unsigned long numSlots, const DyconetConnectionIdentifier& reservation,
         bool registersKeys);                                           // 0x00648240
     virtual void Disconnect(DisconnectReason reason);
     virtual void ClearDisconnectReason();
@@ -249,6 +249,9 @@ public:
     {
         return m_keys.IsUnset() ? false : true;
     }
+    // Whether the keys of a session that somebody else has made were signed up here; only for a dedicated server.
+    // INLINE: 0040f8e0 ?HasRegisteredKeys@DyconetConnection@Netlib@@QBE_NXZ
+    bool HasRegisteredKeys() const { return !m_registeredKeys.IsUnset(); }
     // INLINE: 0063c730 ?GetKeys@DyconetConnection@Netlib@@QBEABVKeyPair@2@XZ
     const KeyPair& GetKeys() const { return m_keys; }
     const DyconetConnectionIdentifier& GetLocalIdentifier() const { return m_localIdentifier; }

@@ -59,4 +59,13 @@ template void List<UserProperty>::PushBack(const UserProperty&);
 // Finds a user property in the queue of values that wait to be sent to LIVE.
 // FUNCTION: 00639130 ?Find@?$SearchList@UUserProperty@Netlib@@@Netlib@@QAE?AVIterator@?$List@UUserProperty@Netlib@@@2@ABUUserProperty@2@@Z
 template List<UserProperty>::Iterator SearchList<UserProperty>::Find(const UserProperty&);
+// Takes one player out of the list and returns the next one. In the exe the lists of players stand next to GameConnection.
+// FUNCTION: 00681fb0 ?Erase@?$List@VUserIdentifier@Netlib@@@Netlib@@QAE?AVIterator@12@V312@@Z
+template List<UserIdentifier>::Iterator List<UserIdentifier>::Erase(Iterator);
+// Empties the list.
+// FUNCTION: 006840a0 ?Clear@?$List@VUserIdentifier@Netlib@@@Netlib@@QAEXXZ
+template void List<UserIdentifier>::Clear();
+// Adds a copy of an identifier at the end of the list.
+// FUNCTION: 00686380 ?PushBack@?$List@VUserIdentifier@Netlib@@@Netlib@@QAEXABVUserIdentifier@2@@Z
+template void List<UserIdentifier>::PushBack(const UserIdentifier&);
 }

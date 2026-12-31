@@ -56,6 +56,7 @@ public:
         transaction->m_party = party;
         return transaction;
     }
+    static GameUserTransaction* CreateTeamByAuthority(const Netlib::UserIdentifier& user, const TeamIdentifier& team); // 0x00686850
     static GameUserTransaction* CreateTeam(const Netlib::UserIdentifier& user, const TeamIdentifier& team); // 0x0069bfb0
     // Tells the host which maps a player does not want.
     // INLINE: 0073deb0 ?CreateMapPreferences@GameUserTransaction@PCNetwork@@SAPAV12@ABVUserIdentifier@Netlib@@ABUMapPreferences@2@@Z

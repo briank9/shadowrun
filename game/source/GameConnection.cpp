@@ -304,8 +304,8 @@ bool GameConnection::IsBanned(const Netlib::UserIdentifier& user)
 {
     if (g_dsManager->IsBanned(user))
         return true;
-    std::vector<unsigned __int64, HeapAllocator<unsigned __int64> >::iterator end = m_bannedUsers.end();
-    for (std::vector<unsigned __int64, HeapAllocator<unsigned __int64> >::iterator banned = m_bannedUsers.begin(); banned != end; ++banned)
+    std::vector<unsigned __int64>::iterator end = m_bannedUsers.end();
+    for (std::vector<unsigned __int64>::iterator banned = m_bannedUsers.begin(); banned != end; ++banned)
     {
         if (*banned == user.m_value)
             return true;
@@ -317,8 +317,8 @@ bool GameConnection::IsBanned(const Netlib::UserIdentifier& user)
 // FUNCTION: 00688c20 ?HasVoted@GameConnection@PCNetwork@@QAE_NABVUserIdentifier@Netlib@@0@Z
 bool GameConnection::HasVoted(const Netlib::UserIdentifier& first, const Netlib::UserIdentifier& second)
 {
-    std::vector<UserPair, HeapAllocator<UserPair> >::iterator end = m_votePairs.end();
-    for (std::vector<UserPair, HeapAllocator<UserPair> >::iterator pair = m_votePairs.begin(); pair != end; ++pair)
+    std::vector<UserPair>::iterator end = m_votePairs.end();
+    for (std::vector<UserPair>::iterator pair = m_votePairs.begin(); pair != end; ++pair)
     {
         if (pair->m_first == first && pair->m_second == second)
             return true;
@@ -577,12 +577,6 @@ void GameConnection::Update()
 // INLINE: 0068aaa0 ?CreateEndVote@GameStateTransaction@PCNetwork@@SAPAV12@XZ
 // INLINE: 0068ab20 ?CreateMoveHost@GameStateTransaction@PCNetwork@@SAPAV12@_N@Z
 // INLINE: 0068c2e0 ?CreateMatchState@GameStateTransaction@PCNetwork@@SAPAV12@ABVMatchState@2@@Z
-// INLINE: 00681850 ?capacity@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QBEIXZ
-// INLINE: 00681870 ?size@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QBEIXZ
-// INLINE: 006818a0 ?capacity@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QBEIXZ
-// INLINE: 006818c0 ?size@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QBEIXZ
-// INLINE: 006818f0 ?capacity@?$vector@_KV?$HeapAllocator@_K@@@std@@QBEIXZ
-// INLINE: 00681910 ?size@?$vector@_KV?$HeapAllocator@_K@@@std@@QBEIXZ
 // INLINE: 00681d50 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBJUTeamState@Adept@@@2@D@Z
 // INLINE: 006826f0 ??1GameState@PCNetwork@@QAE@XZ
 // INLINE: 00683e70 ??0UserPair@PCNetwork@@QAE@ABU01@@Z
@@ -594,11 +588,6 @@ void GameConnection::Update()
 // INLINE: 00686310 ??0_Node@?$_Tree_nod@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@2@D@Z
 // INLINE: 00686430 ??4UserPair@PCNetwork@@QAEAAU01@ABU01@@Z
 // INLINE: 00686480 ??4CastVote@PCNetwork@@QAEAAU01@ABU01@@Z
-// INLINE: 006864b0 ?construct@?$HeapAllocator@UUserPair@PCNetwork@@@@QAEXPAUUserPair@PCNetwork@@ABU23@@Z
-// INLINE: 006864d0 ?construct@?$HeapAllocator@UCastVote@PCNetwork@@@@QAEXPAUCastVote@PCNetwork@@ABU23@@Z
-// INLINE: 00688d50 ??0?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QAE@XZ
-// INLINE: 00688d60 ??0?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QAE@XZ
-// INLINE: 00688d70 ??0?$vector@_KV?$HeapAllocator@_K@@@std@@QAE@XZ
 // INLINE: 00688db0 ?_Copy@?$_Tree@V?$_Tmap_traits@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@$0A@@std@@@2@PAU342@0@Z
 // INLINE: 00688e70 ?_Buynode@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@2@D@Z
 // INLINE: 00688ef0 ?_Buynode@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@2@D@Z
@@ -607,25 +596,50 @@ void GameConnection::Update()
 // INLINE: 006893b0 ?_Copy@?$_Tree@V?$_Tmap_traits@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@$0A@@std@@@std@@IAEXABV12@@Z
 // INLINE: 00689430 ?_Copy@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@2@PAU342@0@Z
 // INLINE: 006894f0 ?_Copy@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@2@PAU342@0@Z
-// INLINE: 00689740 ??$_Ucopy@PA_K@?$vector@_KV?$HeapAllocator@_K@@@std@@IAEPA_KPA_K00@Z
 // INLINE: 006897c0 ??4?$_Tree@V?$_Tmap_traits@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@$0A@@std@@@std@@QAEAAV01@ABV01@@Z
 // INLINE: 006897f0 ?_Copy@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEXABV12@@Z
 // INLINE: 00689870 ?_Copy@?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@std@@IAEXABV12@@Z
-// INLINE: 00689900 ?erase@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@2@V32@0@Z
-// INLINE: 006899b0 ?erase@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@2@V32@0@Z
 // INLINE: 00689cd0 ??4?$map@JUTeamState@Adept@@U?$less@J@std@@V?$HeapAllocator@U?$pair@$$CBJUTeamState@Adept@@@std@@@@@std@@QAEAAV01@ABV01@@Z
 // INLINE: 00689d00 ??4?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@$0A@@std@@@std@@QAEAAV01@ABV01@@Z
 // INLINE: 00689d30 ??4?$_Tree@V?$_Tmap_traits@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@$0A@@std@@@std@@QAEAAV01@ABV01@@Z
-// INLINE: 00689d90 ?clear@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QAEXXZ
-// INLINE: 00689e00 ?clear@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QAEXXZ
 // INLINE: 00689ef0 ??0GameState@PCNetwork@@QAE@XZ
 // INLINE: 0068aba0 ??4?$map@VPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStartData@PCNetwork@@@std@@@@@std@@QAEAAV01@ABV01@@Z
 // INLINE: 0068abd0 ??4?$map@VPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@U?$less@VPlayerIdentifier@Adept@@@std@@V?$HeapAllocator@U?$pair@$$CBVPlayerIdentifier@Adept@@UPlayerStats@PCNetwork@@@std@@@@@std@@QAEAAV01@ABV01@@Z
 // INLINE: 0068b9f0 ??4MatchState@PCNetwork@@QAEAAV01@ABV01@@Z
 // INLINE: 0068ba90 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
-// INLINE: 00685f20 ?begin@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@2@XZ
-// INLINE: 00685f30 ?end@?$vector@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$HeapAllocator@UUserPair@PCNetwork@@@@@2@XZ
-// INLINE: 00685f40 ?begin@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@2@XZ
-// INLINE: 00685f50 ?end@?$vector@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$HeapAllocator@UCastVote@PCNetwork@@@@@2@XZ
-// INLINE: 00685f60 ?begin@?$vector@_KV?$HeapAllocator@_K@@@std@@QAE?AV?$_Vector_iterator@_KV?$HeapAllocator@_K@@@2@XZ
-// INLINE: 00685f70 ?end@?$vector@_KV?$HeapAllocator@_K@@@std@@QAE?AV?$_Vector_iterator@_KV?$HeapAllocator@_K@@@2@XZ
+
+// The lists of the votes and of the banned players.
+// INLINE: 00681850 ?capacity@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QBEIXZ
+// INLINE: 00681870 ?size@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QBEIXZ
+// INLINE: 006818a0 ?capacity@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QBEIXZ
+// INLINE: 006818c0 ?size@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QBEIXZ
+// INLINE: 00681a90 ?_Xlen@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@KAXXZ
+// INLINE: 00681b10 ?_Xlen@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@KAXXZ
+// INLINE: 00681b90 ?_Xlen@?$vector@_KV?$allocator@_K@std@@@std@@KAXXZ
+// INLINE: 00681dc0 ??$_Allocate@UUserPair@PCNetwork@@@std@@YAPAUUserPair@PCNetwork@@IPAU12@@Z
+// INLINE: 00681e50 ??$_Allocate@UCastVote@PCNetwork@@@std@@YAPAUCastVote@PCNetwork@@IPAU12@@Z
+// INLINE: 00681ee0 ??$_Allocate@_K@std@@YAPA_KIPA_K@Z
+// INLINE: 006841f0 ??$_Construct@UCastVote@PCNetwork@@U12@@std@@YAXPAUCastVote@PCNetwork@@ABU12@@Z
+// INLINE: 00685f20 ?begin@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@2@XZ
+// INLINE: 00685f30 ?end@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@2@XZ
+// INLINE: 00685f40 ?begin@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@2@XZ
+// INLINE: 00685f50 ?end@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@2@XZ
+// INLINE: 00685f60 ?begin@?$vector@_KV?$allocator@_K@std@@@std@@QAE?AV?$_Vector_iterator@_KV?$allocator@_K@std@@@2@XZ
+// INLINE: 00685f70 ?end@?$vector@_KV?$allocator@_K@std@@@std@@QAE?AV?$_Vector_iterator@_KV?$allocator@_K@std@@@2@XZ
+// INLINE: 00686100 ?_Buy@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@IAE_NI@Z
+// INLINE: 00686150 ?_Buy@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@IAE_NI@Z
+// INLINE: 006861a0 ?_Buy@?$vector@_KV?$allocator@_K@std@@@std@@IAE_NI@Z
+// INLINE: 006864d0 ?construct@?$allocator@UCastVote@PCNetwork@@@std@@QAEXPAUCastVote@PCNetwork@@ABU34@@Z
+// INLINE: 00686630 ??$_Uninit_copy@PAUUserPair@PCNetwork@@PAU12@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@YAPAUUserPair@PCNetwork@@PAU12@00AAV?$allocator@UUserPair@PCNetwork@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00686670 ??$_Uninit_copy@PAUCastVote@PCNetwork@@PAU12@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@YAPAUCastVote@PCNetwork@@PAU12@00AAV?$allocator@UCastVote@PCNetwork@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00689740 ??$_Ucopy@PA_K@?$vector@_KV?$allocator@_K@std@@@std@@IAEPA_KPA_K00@Z
+// INLINE: 00689900 ?erase@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@2@V32@0@Z
+// INLINE: 006899b0 ?erase@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@2@V32@0@Z
+// INLINE: 00689d90 ?clear@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAEXXZ
+// INLINE: 00689e00 ?clear@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAEXXZ
+// INLINE: 006818f0 ?capacity@?$vector@_KV?$allocator@_K@std@@@std@@QBEIXZ
+// INLINE: 00681910 ?size@?$vector@_KV?$allocator@_K@std@@@std@@QBEIXZ
+// INLINE: 006864b0 ?construct@?$allocator@UUserPair@PCNetwork@@@std@@QAEXPAUUserPair@PCNetwork@@ABU34@@Z
+// INLINE: 00688d50 ??0?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAE@XZ
+// INLINE: 00688d60 ??0?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAE@XZ
+// INLINE: 00688d70 ??0?$vector@_KV?$allocator@_K@std@@@std@@QAE@XZ

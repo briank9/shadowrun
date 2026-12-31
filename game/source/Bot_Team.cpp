@@ -133,7 +133,7 @@ bool Bot_Team::Update()
     const Matrix4x3& transform = owner->GetTransform();
     gaia::Threat::Offset offset(transform, lookPlace);
     Angles direction;
-    direction.SetFromDirection(offset.m_unknown6C);
+    direction.SetFromDirection(offset.m_way);
     owner->TurnTo(Vec3(direction.pitch, direction.yaw, direction.roll));
     float speed = GetSpeed(owner->GetTeam());
     owner->UpdateMovement(speed);

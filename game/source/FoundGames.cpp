@@ -181,3 +181,6 @@ void FoundGameList::Start(const GameVersion& version)
 }
 // INLINE: 0067b500 ?Write@Bitstream@Netlib@@QAEXABUAdvertisedGame@PCNetwork@@@Z
 // INLINE: 0067b470 ?Read@Bitstream@Netlib@@QAEXAAUAdvertisedGame@PCNetwork@@@Z
+
+// Takes a match out of the list.
+// INLINE: 0069d280 ?Remove@?$LinkedList@VFoundGame@PCNetwork@@@PCNetwork@@QAEAAV12@PAVFoundGame@2@@Z

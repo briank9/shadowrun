@@ -17,16 +17,6 @@ namespace Elemental
 {
 NodeClassData* Shader::s_class;
 
-// Effects that nobody uses any more. The thread that draws deletes them.
-struct UnusedEffect
-{
-    UnusedEffect(DirectX::Effect* effect) : m_effect(effect) {}
-
-    void*            m_next;
-    DirectX::Effect* m_effect;
-};
-extern SLIST_HEADER g_unusedEffects;                                   // 0x01279668
-
 enum { kReplacedCoordinates = 0x2d, kShaderMix = 0x3f };               // numbers of parameters
 enum { kLoadFlags = 2 };
 #define PASS_FOUND ((ShaderPass*)-1)
@@ -315,7 +305,7 @@ Shader::~Shader()
 {
     if (m_effect != 0)
     {
-        InterlockedPushEntrySList(&g_unusedEffects, new (g_elementalHeapReference) UnusedEffect(m_effect));
+        InterlockedPushEntrySList(&DirectX::g_unusedEffects, new (g_elementalHeapReference) DirectX::UnusedEffect(m_effect));
         m_effect = 0;
     }
 }
@@ -420,7 +410,7 @@ void Shader::Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors)
 // INLINE: 005793a0 ?SetCount@?$ArrayList@UParameterPlace@Shader@Elemental@@@@QAEXH@Z
 // INLINE: 0057a730 ?Resize@?$Array@UShaderPass@Elemental@@@@QAEXH@Z
 // INLINE: 00578590 ??A?$Array@UParameterPlace@Shader@Elemental@@@@QAEAAUParameterPlace@Shader@Elemental@@H@Z
-// INLINE: 00578660 ??0UnusedEffect@Elemental@@QAE@PAVEffect@DirectX@@@Z
+// INLINE: 00578660 ??0UnusedEffect@DirectX@@QAE@PAVEffect@1@@Z
 // INLINE: 00578680 ?GetCreateFunction@NodeClassData@@QBEP6APAXW4HandlePool@@@ZXZ
 // INLINE: 00578890 ??0Step@ShaderPass@Elemental@@QAE@XZ
 // INLINE: 005789b0 ??A?$ArrayList@UParameterPlace@Shader@Elemental@@@@QAEAAUParameterPlace@Shader@Elemental@@H@Z

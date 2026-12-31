@@ -15,6 +15,9 @@ public:
     virtual ~PathManager();                                            // 0x00584180
     virtual int Run();                                                 // 0x00583bc0
 
+    // Wakes the thread. Where there is none it does the work itself.
+    void Trigger();                                                    // 0x00582f60
+
     // Puts a path on the waiting list, once only, and wakes the thread.
     void AddPath(AIMap::PathFinder* path);                             // 0x00584ab0
     // Takes it out of the list.

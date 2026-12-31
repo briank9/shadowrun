@@ -133,7 +133,7 @@ void State_Fire::StartSweep()
     if (target->LookUpOffset().m_distanceSquared > 100.0)
     {
         Vec3 from = m_from;
-        Angles direction(target->LookUpOffset().m_unknown6C);
+        Angles direction(target->LookUpOffset().m_way);
         double scale = 10.0 / direction.roll;
         from.y *= scale;
         from.x *= scale;
@@ -239,7 +239,7 @@ bool State_Fire::IsAimedAtTarget()
     gaia::Threat* target = owner->GetVisibleTarget(true);
     if (target)
     {
-        Angles direction(target->LookUpOffset().m_unknown78);
+        Angles direction(target->LookUpOffset().m_localWay);
         if (fabs(direction.pitch) <= m_maxAngle && fabs(direction.yaw) <= m_maxAngle)
             isAimed = true;
     }
@@ -444,7 +444,7 @@ void State_Fire::Aim()
     srAIEntity* entity = owner->GetSrEntity();
     srThreat* target = (srThreat*)owner->GetVisibleTarget(true);
     Angles aim;
-    aim = Angles(target->LookUpOffset().m_unknown6C);
+    aim = Angles(target->LookUpOffset().m_way);
     owner->TurnTo((const Vec3&)aim);
     if (!m_isSweeping)
         return;

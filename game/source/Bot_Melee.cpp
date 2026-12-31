@@ -115,7 +115,7 @@ bool Bot_Melee::Update()
             srAIEntity* entity = owner->GetSrEntity();
             if (!entity->m_unknown17C || entity->m_velocity.y > -4.0f)
             {
-                const Angles* view = &target->GetOwnerOffset().GetUnknownAngles();
+                const Angles* view = &target->GetOwnerOffset().GetLocalAngles();
                 const WeaponModel* weapon = entity->m_weapon;
                 if (weapon && fabsf(view->yaw) < weapon->GetBotSettings().m_unknown14
                     && (fabsf(view->pitch) < 1.5707963705062866 || view->roll < 1.5f))

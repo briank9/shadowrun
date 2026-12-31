@@ -77,8 +77,10 @@ public:
     // INLINE: 0077c730 ?SetNumber@Player@Adept@@QAEXABH@Z
     void SetNumber(const int& number) { m_unknown100 = number; }
 
-    // Less than a second has gone by since the time at +0x120.
-    bool IsUnknown120New() const { return g_gameClock->GetExactTime() - m_unknown120 < 1.0; }
+    // Whether he has said something in the last second.
+    bool IsTalking() const { return g_gameClock->GetExactTime() - m_voiceTime < 1.0; }
+    // INLINE: 004d3490 ?NoteVoice@Player@Adept@@QAEXXZ
+    void NoteVoice() { m_voiceTime = g_gameClock->GetExactTime(); }
 
     const ArrayList<ObjectHandle<Node> >& GetCameras() const { return m_cameras; }
     // 0 when there are not so many.
@@ -105,7 +107,7 @@ protected:
     ArrayList<ObjectHandle<Node> >      m_cameras;                     // +0x108
     ObjectHandle<AIInterface>           m_ai;                          // +0x118
     ObjectHandle<Entity>                m_character;                   // +0x11c
-    double                              m_unknown120;                  // +0x120
+    double                              m_voiceTime;                   // +0x120  when his voice came in the last time
     TeamId                              m_team;                        // +0x128
 };
 }

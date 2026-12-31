@@ -111,12 +111,16 @@ public:
     int Host(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
         Netlib::DataPipeFactory* dataPipes, JoinData::Part* joinData, bool unknown1150, Netlib::KeyPair keys); // 0x0067bb30
     // Joins the match at an address.
+    enum { kStarted = 1, kJoining = 1004, kGameNotFound = 1006 };      // what these functions return (a guess)
     int Join(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, const Netlib::MatchType& matchType,
-        Netlib::DataPipeFactory* dataPipes, const Netlib::NetworkTrunkPortAddress& address, const Netlib::KeyPair& keys, int unknown,
+        Netlib::DataPipeFactory* dataPipes, const Netlib::NetworkTrunkPortAddress& address, Netlib::KeyPair& keys, unsigned long numSlots,
         const Netlib::DyconetConnectionIdentifier& party, bool unknown8); // 0x0069d900
+    // Joins the party of a match that was found in the local network.
+    int JoinParty(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
+        const Netlib::KeyPart<8>& session);                            // 0x0069da20
     // Joins the party of the machine with this address.
     int JoinParty(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& kind, Netlib::DataPipeFactory* dataPipes,
-        const Netlib::NetworkAddress& address, const Netlib::KeyPair& keys, const JoinData::Part& joinData, const JoinData::Player& player,
+        const Netlib::NetworkAddress& address, Netlib::KeyPair& keys, const JoinData::Part& joinData, const JoinData::Player& player,
         int unknown);                                                  // 0x0069dd10
 
     // The search for matches in the local network. Users are counted.

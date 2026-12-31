@@ -378,8 +378,8 @@ void srApplication::ReleaseGraphics()
         Elemental::OnLostDevice();
         DirectX::g_rasterizer->ReleaseDynamicBuffers();
         g_renderTargetManager->ReleaseTargets(-1);
-        FlushDeletedGraphics(0);
-        FlushDeletedGraphics(g_mainThread->m_deletedGraphics);
+        Adept::RenderThread::DeleteUnused(0);
+        Adept::RenderThread::DeleteUnused(g_mainThread->m_renderThread);
         m_areGraphicsReleased = 1;
     }
 }
@@ -827,7 +827,7 @@ void srApplication::ClosePackages(bool withCore, bool withGame)
         if (withGame || packages[i] != m_gamePackage)
             g_resourceManager->ClosePackage(packages[i]);
     }
-    g_mainThread->m_deletedGraphics->m_hasNew = true;
+    g_mainThread->m_renderThread->ReleaseAll();
     if (withCore)
     {
         m_corePackage = 0;

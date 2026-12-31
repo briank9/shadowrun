@@ -254,8 +254,8 @@ void GameConnection::HandleVoteCast(VoteCastMessage* message)
     if ((m_migrationState == 0 || m_migrationState == 1) && IsAuthority() && m_gameState.m_isVoteRunning)
     {
         const Netlib::UserIdentifier& user = message->m_user;
-        std::vector<CastVote, HeapAllocator<CastVote> >::iterator end = m_votes.end();
-        for (std::vector<CastVote, HeapAllocator<CastVote> >::iterator vote = m_votes.begin(); vote != end; ++vote)
+        std::vector<CastVote>::iterator end = m_votes.end();
+        for (std::vector<CastVote>::iterator vote = m_votes.begin(); vote != end; ++vote)
         {
             if (vote->m_user == user)
                 return;
@@ -307,3 +307,24 @@ void GameConnection::HandleVoteResult(VoteResultMessage* message)
     }
 }
 }
+
+// The lists of the votes: what the standard library adds to them.
+// INLINE: 00686550 ??$_Copy_backward_opt@PAUUserPair@PCNetwork@@PAU12@Urandom_access_iterator_tag@std@@@std@@YAPAUUserPair@PCNetwork@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 006865c0 ??$_Copy_backward_opt@PAUCastVote@PCNetwork@@PAU12@Urandom_access_iterator_tag@std@@@std@@YAPAUCastVote@PCNetwork@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00689100 ??$_Fill@PAUUserPair@PCNetwork@@U12@@std@@YAXPAUUserPair@PCNetwork@@0ABU12@@Z
+// INLINE: 00689190 ??$_Fill@PAUCastVote@PCNetwork@@U12@@std@@YAXPAUCastVote@PCNetwork@@0ABU12@@Z
+// INSTANTIATE: template class std::vector<unsigned __int64>;
+// INLINE: 00688ff0 ??$_Uninit_fill_n@PAUUserPair@PCNetwork@@IU12@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@YAXPAUUserPair@PCNetwork@@IABU12@AAV?$allocator@UUserPair@PCNetwork@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00689060 ??$_Uninit_fill_n@PAUCastVote@PCNetwork@@IU12@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@YAXPAUCastVote@PCNetwork@@IABU12@AAV?$allocator@UCastVote@PCNetwork@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00689970 ?_Ufill@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@IAEPAUUserPair@PCNetwork@@PAU34@IABU34@@Z
+// INLINE: 00689a20 ?_Ufill@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@IAEPAUCastVote@PCNetwork@@PAU34@IABU34@@Z
+// INLINE: 00689a60 ?_Ufill@?$vector@_KV?$allocator@_K@std@@@std@@IAEPA_KPA_KIAB_K@Z
+// INLINE: 00689aa0 ?_Insert_n@?$vector@_KV?$allocator@_K@std@@@std@@IAEXV?$_Vector_iterator@_KV?$allocator@_K@std@@@2@IAB_K@Z
+// INLINE: 00689e40 ?insert@?$vector@_KV?$allocator@_K@std@@@std@@QAE?AV?$_Vector_iterator@_KV?$allocator@_K@std@@@2@V32@AB_K@Z
+// INLINE: 0068b3d0 ?push_back@?$vector@_KV?$allocator@_K@std@@@std@@QAEXAB_K@Z
+// INLINE: 0068b430 ?_Insert_n@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@IAEXV?$_Vector_iterator@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@2@IABUUserPair@PCNetwork@@@Z
+// INLINE: 0068b700 ?_Insert_n@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@IAEXV?$_Vector_iterator@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@2@IABUCastVote@PCNetwork@@@Z
+// INLINE: 0068c200 ?insert@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@2@V32@ABUUserPair@PCNetwork@@@Z
+// INLINE: 0068c270 ?insert@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAE?AV?$_Vector_iterator@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@2@V32@ABUCastVote@PCNetwork@@@Z
+// INLINE: 0068c410 ?push_back@?$vector@UUserPair@PCNetwork@@V?$allocator@UUserPair@PCNetwork@@@std@@@std@@QAEXABUUserPair@PCNetwork@@@Z
+// INLINE: 0068c4b0 ?push_back@?$vector@UCastVote@PCNetwork@@V?$allocator@UCastVote@PCNetwork@@@std@@@std@@QAEXABUCastVote@PCNetwork@@@Z

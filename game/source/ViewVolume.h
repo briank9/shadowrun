@@ -15,7 +15,15 @@ class Sector;
 // The planes from the camera through the four sides of an opening.
 struct OpeningPlanes
 {
-    OpeningPlanes& operator=(const OpeningPlanes& other);              // 0x004ce960
+    // INLINE: 004ce960 ??4OpeningPlanes@Adept@@QAEAAU01@ABU01@@Z
+    OpeningPlanes& operator=(const OpeningPlanes& other)
+    {
+        m_sides[0] = other.m_sides[0];
+        m_sides[1] = other.m_sides[1];
+        m_sides[2] = other.m_sides[2];
+        m_sides[3] = other.m_sides[3];
+        return *this;
+    }
     // The same, for places where the exe does not call it.
     __forceinline void Copy(const OpeningPlanes& other)
     {
@@ -36,22 +44,36 @@ struct OpeningLink
 };
 
 // Openings one behind the other and side by side.
-class OpeningList
+class OpeningList : public ArrayList<OpeningPlanes>
 {
 public:
-    void SetCount(int count);                                          // 0x004d0580
-    unsigned GetCount() const { return m_count; }
+    // INLINE: 004d0580 ?SetCount@OpeningList@Adept@@QAEXH@Z
+    void SetCount(int count)
+    {
+        if (count > m_minCapacity)
+            m_minCapacity = count;
+        if (count > m_entries.GetSize())
+        {
+            m_links.Resize(m_minCapacity, m_count);
+            m_entries.Resize(m_minCapacity, m_count);
+        }
+        m_count = count;
+    }
 
-    int                  m_count;                                      // +0x00
-    int                  m_minCapacity;                                // +0x04
-    Array<OpeningPlanes> m_openings;                                   // +0x08
-    Array<OpeningLink>   m_links;                                      // +0x10
+    Array<OpeningLink> m_links;                                        // +0x10
 };
 
 // What is visible of one sector.
 class ViewVolume
 {
 public:
+    ViewVolume()
+    {
+        m_sector = 0;
+        m_firstOpening = -1;
+        m_unknown30 = false;
+    }
+
     // A thing may lie outside by the tolerance and still counts as visible.
     bool TestBall(const Vec4& ball, const Vec4& tolerance) const;     // 0x004fe1f0
     bool TestBox(const Elemental::Bounds& bounds, const Vec4& tolerance) const;   // 0x005008d0
@@ -77,6 +99,9 @@ public:
 // The two volumes that a portal is seen with, one for each side.
 struct ViewVolumePair
 {
+    // INLINE: 004ce170 ??0ViewVolumePair@Adept@@QAE@XZ
+    ViewVolumePair() : m_portal(0), m_first(0), m_second(0) {}
+
     Portal*     m_portal;                                              // +0x00
     ViewVolume* m_first;                                               // +0x04
     ViewVolume* m_second;                                              // +0x08

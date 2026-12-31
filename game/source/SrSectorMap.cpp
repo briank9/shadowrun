@@ -78,8 +78,8 @@ void* srSectorMap::Create(HandlePool pool)
 // FUNCTION: 007bf8b0 ??0srSectorMap@sr@@QAE@PAVClassData@@@Z
 srSectorMap::srSectorMap(ClassData* classData) : SectorMap(classData)
 {
-    m_unknown160 = -1;
-    m_unknown120 = 0;
+    m_currentSector = (unsigned short)-1;
+    m_unknown120[0] = 0;
     m_segments = 0;
     m_hasBodies = false;
     m_collision1.Reset();

@@ -186,7 +186,7 @@ public:
     void RequestRace(const Netlib::UserIdentifier& user, const PCNetwork::RaceIdentifier& race); // 0x0072d650
     void RequestUnknownFlag(bool flag);                                // 0x00786a90  of the state of the match
     void JoinMatch(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& sessionKind, const Netlib::MatchType& matchType,
-        const Netlib::NetworkTrunkPortAddress& address, const Netlib::KeyPair& keys, bool unknown); // 0x00786ec0
+        const Netlib::NetworkTrunkPortAddress& address, Netlib::KeyPair& keys, bool unknown); // 0x00786ec0
     void JoinMatch(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& sessionKind, const Netlib::KeyPart<8>& session); // 0x00787a70
     void HostMatch(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& sessionKind, const Netlib::MatchType& matchType, bool unknown,
         Netlib::KeyPair keys);                                         // 0x00788c90

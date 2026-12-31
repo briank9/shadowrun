@@ -81,6 +81,7 @@ public:
 struct UnusedLayout
 {
     UnusedLayout(VertexLayout* layout) : m_layout(layout) {}
+    ~UnusedLayout();                                                   // 0x0052f6f0
 
     void*         m_next;
     VertexLayout* m_layout;

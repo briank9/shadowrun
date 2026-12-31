@@ -35,7 +35,7 @@ public:
     // Starts to look for a place to go to, or for a path. mode 10 goes to the place itself. Without areas it takes those of the
     // character.
     void Start(const Vec3& from, const Vec3& to, int mode, const PathFlags& flags, AIMap::PositionList& obstacles, float distance,
-               int unknown, AreaOfOperation* area, AreaOfOperation* mainArea);   // 0x005f0140
+               bool prefersReachable, AreaOfOperation* area, AreaOfOperation* mainArea);   // 0x005f0140
     // It moves, or has stopped less than half a second ago.
     bool IsGettingAhead() const;                                       // 0x005f03c0
     bool HasNoPath();                                                  // 0x00770c00  the search of the path has ended without one

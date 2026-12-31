@@ -611,7 +611,7 @@ void UpdateLobbyTexts()
                 application->GetListedPlayer(application->m_numListedPlayers).m_localIndex = Netlib::LocalUserIndex::kNobody;
             application->GetListedPlayer(application->m_numListedPlayers).m_skill = user->m_skill.m_value;
             application->GetListedPlayer(application->m_numListedPlayers).m_user = user->m_identifier;
-            application->GetListedPlayer(application->m_numListedPlayers).m_unknown61 = Generic::g_mainClock->GetTime() - user->m_unknown140 < 1.0 ? true : false;
+            application->GetListedPlayer(application->m_numListedPlayers).m_unknown61 = Generic::g_mainClock->GetTime() - user->m_voiceTime < 1.0 ? true : false;
             ++application->m_numListedPlayers;
         }
     }
@@ -697,7 +697,7 @@ void AddMissingPlayers(Scoreboard* scores)
             line.m_isMissing = true;
             line.m_isBot = false;
             line.m_user = user->m_identifier;
-            line.m_isActive = Generic::g_mainClock->GetTime() - user->m_unknown140 < 1.0;
+            line.m_isActive = Generic::g_mainClock->GetTime() - user->m_voiceTime < 1.0;
             line.m_isLocal = false;
             line.m_unknown14A = false;
             (LobbyText&)line.m_name = user->m_name.m_text;

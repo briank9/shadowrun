@@ -16,6 +16,9 @@ class DeferredDeleteable;
 // Things that nobody uses any more. The thread that draws deletes them.
 struct UnusedResource
 {
+    // INLINE: 004d3060 ??1UnusedResource@DirectX@@QAE@XZ
+    ~UnusedResource();
+
     void*               m_next;
     DeferredDeleteable* m_resource;
 };
@@ -35,6 +38,7 @@ public:
     // INLINE: 00536660 ??_GDeferredDeleteable@DirectX@@UAEPAXI@Z
     virtual ~DeferredDeleteable() {}
 };
+inline UnusedResource::~UnusedResource() { delete m_resource; }
 
 // How a buffer is opened for writing.
 enum LockFlags

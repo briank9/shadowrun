@@ -2,6 +2,7 @@
 // The class name FlyGhost is that of the exe, all other names are ours.
 #pragma once
 
+#include "AdeptRenderThread.h"
 #include "FlyGhost.h"
 #include "BackgroundTasks.h"
 #include "ElementalRenderTargets.h"
@@ -41,15 +42,6 @@ public:
 
 // Tells the menus where the picture is.
 void SetMenuArea(int x, int y, int width, int height);                 // 0x00410180
-// Frees what other threads have handed over for it.
-struct DeletedGraphics
-{
-    void SetNew() { m_hasNew = true; }
-
-    char m_unknown00[0x28];                                            // +0x00
-    bool m_hasNew;                                                     // +0x28
-};
-void FlushDeletedGraphics(DeletedGraphics* graphics);                          // 0x004d31e0
 // Writes the packages that are open into the log.
 void LogOpenPackages();                                                // 0x00489b50
 // Whether a game type has been loaded since the last question (a guess).

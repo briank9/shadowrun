@@ -177,7 +177,7 @@ bool Bot_Close::Update()
     gaia::Threat* target = owner->GetTarget(true);
     if (!target)
         return true;
-    Angles angles(target->LookUpOffset().m_unknown6C);
+    Angles angles(target->LookUpOffset().m_way);
     Vec3 direction(angles.pitch, angles.yaw, angles.roll);
     Vec3 place = target->LookUpPlace().position;
     Vec3 toward = target->GetOwnerPlace().position - place;

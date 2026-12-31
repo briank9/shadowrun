@@ -194,7 +194,7 @@ void Player::SetTeam(const TeamId& team)
 // FUNCTION: 0050f070 ??0Player@Adept@@QAE@PAVClassData@@@Z
 Player::Player(ClassData* classData) : Node(classData), m_unknown100(4), m_team(0xff)
 {
-    m_unknown120 = 0;
+    m_voiceTime = 0;
 }
 
 // Takes over the network identity of the user for a player and writes it to the log.

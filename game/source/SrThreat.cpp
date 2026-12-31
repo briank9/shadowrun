@@ -194,7 +194,7 @@ float srThreat::GetNearness()
         nearness = nearness + 400.0;
     if (m_unknown4D0[9] && owner->CanUseSlot(5))
         nearness = nearness + 50.0;
-    if ((float)fabs((double)m_unknown3B0.GetUnknownAngles().yaw) < (double)0.7853982f)
+    if ((float)fabs((double)m_unknown3B0.GetLocalAngles().yaw) < (double)0.7853982f)
         nearness = nearness + 50.0;
     if (owner->GetStimulus()->GetLastAttacker() == this)
         nearness = nearness + 70.0;

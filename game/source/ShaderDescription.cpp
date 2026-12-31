@@ -264,3 +264,20 @@ void ShaderDescription::Fill(DirectX::Effect* effect, void* unknown)
 // INLINE: 00580450 ??0Parameter@ShaderDescription@Elemental@@QAE@XZ
 // INLINE: 00580460 ??0Texture@ShaderDescription@Elemental@@QAE@XZ
 // INLINE: 00581470 ??0Technique@ShaderDescription@Elemental@@QAE@XZ
+// INSTANTIATE: template class ArrayList<Elemental::ShaderDescription::Parameter*>;
+// INSTANTIATE: template class ArrayList<Elemental::ShaderDescription::Texture*>;
+// INSTANTIATE: template class ArrayList<Elemental::ShaderDescription::Pass*>;
+// INSTANTIATE: template class ArrayList<Elemental::ShaderDescription::Technique*>;
+// Which copy belongs to which type cannot be seen in the code. The types here follow the order in our object file and are a guess.
+// INLINE: 0057fef0 ?Resize@?$Array@PAUPass@ShaderDescription@Elemental@@@@QAEXHH@Z
+// INLINE: 0057ff90 ?Resize@?$Array@PAUParameter@ShaderDescription@Elemental@@@@QAEXHH@Z
+// INLINE: 00580030 ?Resize@?$Array@PAUTexture@ShaderDescription@Elemental@@@@QAEXHH@Z
+// INLINE: 005800d0 ?Resize@?$Array@PAUTechnique@ShaderDescription@Elemental@@@@QAEXHH@Z
+// INLINE: 005806a0 ?SetCount@?$ArrayList@PAUPass@ShaderDescription@Elemental@@@@QAEXH@Z
+// INLINE: 00580760 ?SetCount@?$ArrayList@PAUParameter@ShaderDescription@Elemental@@@@QAEXH@Z
+// INLINE: 00580820 ?SetCount@?$ArrayList@PAUTexture@ShaderDescription@Elemental@@@@QAEXH@Z
+// INLINE: 005808e0 ?SetCount@?$ArrayList@PAUTechnique@ShaderDescription@Elemental@@@@QAEXH@Z
+// INLINE: 005809a0 ?Add@?$ArrayList@PAUPass@ShaderDescription@Elemental@@@@QAEHABQAUPass@ShaderDescription@Elemental@@@Z
+// INLINE: 00580a60 ?Add@?$ArrayList@PAUParameter@ShaderDescription@Elemental@@@@QAEHABQAUParameter@ShaderDescription@Elemental@@@Z
+// INLINE: 00580b20 ?Add@?$ArrayList@PAUTexture@ShaderDescription@Elemental@@@@QAEHABQAUTexture@ShaderDescription@Elemental@@@Z
+// INLINE: 00580be0 ?Add@?$ArrayList@PAUTechnique@ShaderDescription@Elemental@@@@QAEHABQAUTechnique@ShaderDescription@Elemental@@@Z

@@ -129,9 +129,9 @@ bool srApplication::LeaveMpShell(Adept::ApplicationState* next)
 }
 
 // Joins a match: the leader of a party asks the host to take all of them, everybody else goes alone.
-// FUNCTION: 00786ec0 ?JoinMatch@srApplication@sr@@QAEXABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@ABVNetworkTrunkPortAddress@4@ABVKeyPair@4@_N@Z
+// FUNCTION: 00786ec0 ?JoinMatch@srApplication@sr@@QAEXABULocalUserIndex@Netlib@@ABUSessionKind@4@ABUMatchType@4@ABVNetworkTrunkPortAddress@4@AAVKeyPair@4@_N@Z
 void srApplication::JoinMatch(const Netlib::LocalUserIndex& user, const Netlib::SessionKind& sessionKind, const Netlib::MatchType& matchType,
-    const Netlib::NetworkTrunkPortAddress& address, const Netlib::KeyPair& keys, bool unknown)
+    const Netlib::NetworkTrunkPortAddress& address, Netlib::KeyPair& keys, bool unknown)
 {
     PCNetwork::PCNetworkManager* network = (PCNetwork::PCNetworkManager*)g_network;
     if (sessionKind.IsLive() && g_partyConnection.IsLeader() && (unsigned)g_partyConnection.GetNumUsers() > 1)
@@ -482,7 +482,7 @@ void __stdcall JoinPartyOf(Netlib::Invitation* invitation)
         {
             joinData.m_scrambled[i] ^= joinData.m_scrambled[PCNetwork::GameVersion::kNumParts];
         } while (++i < PCNetwork::GameVersion::kNumParts);
-        g_partyConnection.SetUnknown1340((int)&g_gameDataPipes);
+        g_partyConnection.SetGameDataPipes(&g_gameDataPipes);
         network->JoinParty(user, Netlib::SessionKind(Netlib::SessionKind::kLive), &g_partyDataPipes, invitation->m_host.m_address, invitation->m_keys,
             joinData, player, 1);
     }

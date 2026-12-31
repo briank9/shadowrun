@@ -11,6 +11,7 @@ namespace gaia
 {
 class AIMap_Data;
 class AreaOfOperation;
+class SearchRequest;
 
 class AIMap
 {
@@ -60,6 +61,7 @@ public:
     class PositionInfo
     {
     public:
+        PositionInfo();                                                // 0x005f9ce0
         PositionInfo(const Vec3& place, float radius, int kind) : m_team(0xff)
         {
             m_place = place;
@@ -114,6 +116,7 @@ public:
     public:
         PositionList() : m_unknown10(0), m_unknown14(0) {}
         ~PositionList() {}
+        void operator=(const PositionList& other);                     // 0x005fbfd0
         void Add(const PositionInfo& position) { m_positions.push_back(position); }
         void Clear() { m_positions.clear(); }
         int GetSize() const { return m_positions.size(); }
@@ -179,6 +182,8 @@ public:
     static unsigned FindRoom(const Vec3& place, int size);
 
 private:
+    friend class SearchRequest;
+
     Data* m_data;                                                      // +0x00
     char  m_unknown04;                                                 // +0x04
     bool  m_unknown05;                                                 // +0x05

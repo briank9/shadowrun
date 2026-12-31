@@ -16,7 +16,7 @@ public:
     virtual ~srVoiceManager();
     virtual void Load(IO::Stream* stream, const ClassKey& key, ErrorList* errors);
     virtual void Save(IO::Stream* stream, ErrorList* errors);
-    virtual bool RouteVoice(Adept::Player* player, Netlib::DyconetConnection* connection, Netlib::User* user, void* data);
+    virtual bool RouteVoice(Adept::Player* player, Netlib::DyconetConnection* connection, Netlib::User* user, Destinations* destinations);
     virtual void GetListenerMask(Adept::Player* player, unsigned* mask);
     virtual void GetActiveLocalChannels(unsigned* mask, bool skip);
 

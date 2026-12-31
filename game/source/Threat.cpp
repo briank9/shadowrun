@@ -170,8 +170,8 @@ PathFlags& PathFlags::operator=(const PathFlags& other)
 }
 
 // Works the root out when it is asked for the first time.
-// FUNCTION: 005cea10 ?CallGetDistance@Offset@Threat@gaia@@QBEMXZ
-float Threat::Offset::CallGetDistance() const
+// FUNCTION: 005cea10 ?CallGetDistance@ViewDirection@gaia@@QBEMXZ
+float ViewDirection::CallGetDistance() const
 {
     if (m_hasDistance != 0)
         return m_distance;
@@ -692,33 +692,33 @@ Threat::Threat(MoverAI* owner, const Vec3& object, float radius, float lifetime)
     m_unknown4CF = false;
 }
 
-// FUNCTION: 005d0a40 ??4Offset@Threat@gaia@@QAEAAU012@ABU012@@Z
-Threat::Offset& Threat::Offset::operator=(const Offset& other)
+// FUNCTION: 005d0a40 ??4ViewDirection@gaia@@QAEAAU01@ABU01@@Z
+ViewDirection& ViewDirection::operator=(const ViewDirection& other)
 {
-    m_unknown00[0] = other.m_unknown00[0];
-    m_unknown00[1] = other.m_unknown00[1];
+    m_worldPitch = other.m_worldPitch;
+    m_worldYaw = other.m_worldYaw;
     m_distance = other.m_distance;
     m_distanceSquared = other.m_distanceSquared;
     m_flatDistance = other.m_flatDistance;
-    m_unknown14 = other.m_unknown14;
-    m_unknown18 = other.m_unknown18;
-    m_unknown1C = other.m_unknown1C;
-    m_unknown1D = other.m_unknown1D;
+    m_pitch = other.m_pitch;
+    m_yaw = other.m_yaw;
+    m_hasWorldPitch = other.m_hasWorldPitch;
+    m_hasWorldYaw = other.m_hasWorldYaw;
     m_hasDistance = other.m_hasDistance;
     m_hasFlatDistance = other.m_hasFlatDistance;
-    m_unknown20 = other.m_unknown20;
-    m_unknown21 = other.m_unknown21;
-    ((Matrix4x3&)m_viewer).CopyFrom((const Matrix4x3&)other.m_viewer);
+    m_hasPitch = other.m_hasPitch;
+    m_hasYaw = other.m_hasYaw;
+    m_viewer.CopyFrom(other.m_viewer);
     m_point.x = other.m_point.x;
     m_point.y = other.m_point.y;
     m_point.z = other.m_point.z;
-    m_unknown6C.x = other.m_unknown6C.x;
-    m_unknown6C.y = other.m_unknown6C.y;
-    m_unknown6C.z = other.m_unknown6C.z;
-    m_unknown78.x = other.m_unknown78.x;
-    m_unknown78.y = other.m_unknown78.y;
-    m_unknown78.z = other.m_unknown78.z;
-    m_unknown84 = other.m_unknown84;
+    m_way.x = other.m_way.x;
+    m_way.y = other.m_way.y;
+    m_way.z = other.m_way.z;
+    m_localWay.x = other.m_localWay.x;
+    m_localWay.y = other.m_localWay.y;
+    m_localWay.z = other.m_localWay.z;
+    m_isSet = other.m_isSet;
     return *this;
 }
 
@@ -904,4 +904,4 @@ void Threat::MakeKnown()
 // These call IsVisible in the files that do not know its code.
 // CHECKED ELSEWHERE: 005bd820 005bd860
 // INLINE: 005ce4e0 ??4Link@Threat@gaia@@QAEAAU012@PAV12@@Z
-// INLINE: 005ceaf0 ??0Offset@Threat@gaia@@QAE@XZ
+// INLINE: 005ceaf0 ??0ViewDirection@gaia@@QAE@XZ

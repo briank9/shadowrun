@@ -224,7 +224,7 @@ void State_Migrate::Enter()
 // INLINE: 00599580 ??0PositionList@AIMap@gaia@@QAE@XZ
 // INSTANTIATE: template void std::vector<gaia::AIMap::PositionInfo, GaiaAllocator<gaia::AIMap::PositionInfo> >::push_back(const gaia::AIMap::PositionInfo&);
 // INSTANTIATE: template std::vector<gaia::AIMap::PositionInfo, GaiaAllocator<gaia::AIMap::PositionInfo> >::~vector();
-// INLINE: 00598ba0 ?GetAngles@Offset@Threat@gaia@@QBE?AUAngles@@XZ
+// INLINE: 00598ba0 ?GetAngles@ViewDirection@gaia@@QBE?AUAngles@@XZ
 // INSTANTIATE: template <class T> T* ObjectHandle<T>::Get() const { return LookUp(); }
 // INLINE: 00598870 ?Get@?$ObjectHandle@VAI@gaia@@@@QBEPAVAI@gaia@@XZ
 // INSTANTIATE: template class ObjectHandle<gaia::AI>;

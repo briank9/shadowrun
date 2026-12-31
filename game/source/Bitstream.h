@@ -188,8 +188,12 @@ public:
     // INLINE: 0062fd40 ?Clear@UserIdentifier@Netlib@@QAEXXZ
     void Clear() { Nonce::Clear(); }
     int IsEqual(const Nonce* value) const { return m_value == value->m_value; }
-    // INLINE: 0062fd10 ??9UserIdentifier@Netlib@@QBEHABV01@@Z
-    int operator!=(const UserIdentifier& other) const { return Nonce::operator!=((const Nonce&)*(const Nonce*)&other); }
+    // INLINE: 0062fd10 ??9UserIdentifier@Netlib@@QBE_NABV01@@Z
+    bool operator!=(const UserIdentifier& other) const
+    {
+        const Nonce* number = &other;
+        return m_value != number->m_value;
+    }
 };
 
 // The number of a player in his session.

@@ -60,14 +60,14 @@ bool Bot_Hologram::Update()
     gaia::Threat* target = owner->GetVisibleTarget(true);
     if (target)
     {
-        Angles angles(target->LookUpOffset().m_unknown6C);
+        Angles angles(target->LookUpOffset().m_way);
         Vec3 direction;
         direction = (const Vec3&)angles;
         owner->TurnTo(direction);
         if (target->LookUpOffset().IsInFront(3, 0))
         {
             // Copied as it is, like the places in messages.
-            Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_unknown6C;
+            Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_way;
             AsVector(way) *= 1.0f / AsVector(way).Length();
             float distance = target->LookUpOffset().GetDistance();
             if (distance > 9.0f)

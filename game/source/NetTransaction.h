@@ -449,7 +449,25 @@ public:
     // INLINE: 004d4bd0 ??0UserTransaction@Netlib@@QAE@XZ
     UserTransaction() : DyconetHiveTransaction(Class::Get()), m_localIndex(LocalUserIndex::kNobody), m_name(UserName::kEmpty) {}
     // INLINE: 004d4d80 ??_GUserTransaction@Netlib@@UAEPAXI@Z
-    virtual void Serialize(Bitstream& stream);
+    // Reads or writes who the user is, after the fields of all transactions.
+    // INLINE: 004d52e0 ?Serialize@UserTransaction@Netlib@@UAEXAAVBitstream@2@@Z
+    virtual void Serialize(Bitstream& stream)
+    {
+        Transaction::Serialize(stream);
+        stream.Transfer(m_kind);
+        stream.Transfer(m_user);
+        if (m_kind.m_value == UserTransactionKind::kAdd)
+        {
+            stream.Transfer(m_client);
+            stream.Transfer(m_localIndex);
+            stream.Transfer(m_name);
+            stream.Transfer(m_index);
+        }
+        if (m_kind.m_value == UserTransactionKind::kAdd || m_kind.m_value == UserTransactionKind::kSkill)
+            stream.TransferOptional(m_skill);
+        if (m_kind.m_value == UserTransactionKind::kAdd || m_kind.m_value == UserTransactionKind::kMutes)
+            stream.Transfer(m_mutes);
+    }
     virtual void Apply(DyconetHiveState* state);                       // 0x0065b7a0
     virtual void OnApplied(DyconetHive* hive);                         // 0x006594d0
     virtual bool IsAllowed(DyconetHive* hive);                         // 0x00659500

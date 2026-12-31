@@ -252,7 +252,7 @@ bool State_Charge::Update()
     }
     if (!target->Vf04())
         m_hasShouted = false;
-    Angles angles(target->LookUpOffset().m_unknown6C);
+    Angles angles(target->LookUpOffset().m_way);
     Vec3 direction(angles.pitch, angles.yaw, angles.roll);
     const Matrix4x3& place = target->LookUpPlace();
     float distance = 0.0f;

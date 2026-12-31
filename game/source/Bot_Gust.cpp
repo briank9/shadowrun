@@ -117,7 +117,7 @@ double Bot_Gust::GetDesire()
         if (m_chance.Roll(time, 1.0f))
         {
             if ((!target->Vf04() && (!target->GetUnknown4D6() || entity->m_hasNoWeapon[0]) && (!target->GetUnknown4DA() || !(25.0 > target->GetUnknown290().m_distanceSquared)))
-                || !(0.39269909262657166 > fabsf(target->GetUnknown3B0().GetUnknownAngles().yaw)))
+                || !(0.39269909262657166 > fabsf(target->GetUnknown3B0().GetLocalAngles().yaw)))
             {
                 if (!target->Vf0A() && !target->GetUnknown4D9())
                 {
@@ -146,4 +146,4 @@ void Bot_Gust::RegisterClass()
 }
 // INLINE: 00817b10 ??$IsA@VBot_Gust@sr@@@Node@@QBE_NXZ
 // INSTANTIATE: template bool Node::IsA<sr::Bot_Gust>() const;
-// INLINE: 00802640 ?GetUnknownAngles@Offset@Threat@gaia@@QBE?AUAngles@@XZ
+// INLINE: 00802640 ?GetLocalAngles@ViewDirection@gaia@@QBE?AUAngles@@XZ

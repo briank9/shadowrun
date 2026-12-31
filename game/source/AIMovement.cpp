@@ -71,9 +71,9 @@ int Search::CountResults() const
 }
 
 // Starts a movement of an AI character: notes the goal and asks for a path or for a place to go to.
-// FUNCTION: 005f0140 ?Start@AIMovement@gaia@@QAEXABUVec3@@0HABUPathFlags@2@AAVPositionList@AIMap@2@MHPAVAreaOfOperation@2@3@Z
+// FUNCTION: 005f0140 ?Start@AIMovement@gaia@@QAEXABUVec3@@0HABUPathFlags@2@AAVPositionList@AIMap@2@M_NPAVAreaOfOperation@2@4@Z
 void AIMovement::Start(const Vec3& from, const Vec3& to, int mode, const PathFlags& flags, AIMap::PositionList& obstacles, float distance,
-                       int unknown, AreaOfOperation* area, AreaOfOperation* mainArea)
+                       bool prefersReachable, AreaOfOperation* area, AreaOfOperation* mainArea)
 {
     AIMap* map = g_worldAI->GetMap();
     if (map != 0)
@@ -99,11 +99,11 @@ void AIMovement::Start(const Vec3& from, const Vec3& to, int mode, const PathFla
             SearchRequest request;
             if (mode == 6 || mode == 8 || mode == 5)
                 request.Begin(from, to, AIMap::AsObjectSize(m_owner->GetEntity()->GetSize()), mode, m_owner->GetTeam(), m_flags, 0,
-                              mainArea != 0 ? mainArea : m_owner->GetMainArea(), &obstacles, distance, unknown);
+                              mainArea != 0 ? mainArea : m_owner->GetMainArea(), &obstacles, distance, prefersReachable);
             else
                 request.Begin(from, to, AIMap::AsObjectSize(m_owner->GetEntity()->GetSize()), mode, m_owner->GetTeam(), m_flags,
                               area != 0 ? area : m_owner->GetCurrentArea(), mainArea != 0 ? mainArea : m_owner->GetMainArea(), &obstacles,
-                              distance, unknown);
+                              distance, prefersReachable);
             m_end = request.GetGoal();
             m_search->Submit(request, m_owner->GetEntity()->GetUnknown20(), m_owner->GetEntity()->GetUnknown14C());
             m_state = 1;

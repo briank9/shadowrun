@@ -27,6 +27,7 @@ class Entity : public Component
 {
 public:
     static void RegisterClass();
+    static void UnregisterClass();                                     // 0x00529360
     static Entity* Create(HandlePool pool);
     static Entity* CreateAt(HandleIndex index);
 

@@ -39,6 +39,10 @@ public:
 
     enum { kMemoryUse = 0x73 };
 
+    unsigned long GetNumSlots() const { return m_numSlots; }
+    unsigned long GetSequence() const { return m_sequence; }
+    unsigned short GetVersion() const { return m_version; }
+
     Netlib::DyconetConnectionIdentifier m_owner;                       // +0x68  the places are kept for this machine
     unsigned long m_numSlots;                                          // +0xb8
     bool m_isInvited;                                                  // +0xbc  else he found the party himself
@@ -54,9 +58,9 @@ public:
 
     PartyJoinResponseMessage(Netlib::AbstractMessageClass* messageClass) : Netlib::MessengerMessage(messageClass) {}
     PartyJoinResponseMessage(const PartyJoinResult& result, const Netlib::KeyPair& gameKeys, const Netlib::NetworkTrunkPortAddress& gameAddress,
-        bool unknown184, bool unknown185, bool unknown186, unsigned long sequence)
-        : Netlib::MessengerMessage(Class::Get()), m_result(result), m_gameKeys(gameKeys), m_gameAddress(gameAddress), m_unknown184(unknown184),
-          m_unknown185(unknown185), m_unknown186(unknown186), m_sequence(sequence)
+        bool isOpen, bool isPublic, bool isDedicated, unsigned long sequence)
+        : Netlib::MessengerMessage(Class::Get()), m_result(result), m_gameKeys(gameKeys), m_gameAddress(gameAddress), m_isOpen(isOpen),
+          m_isPublic(isPublic), m_isDedicated(isDedicated), m_sequence(sequence)
     {
     }
     virtual void SerializePacket(Netlib::Packet& packet)
@@ -65,9 +69,9 @@ public:
         packet.Transfer(m_result);
         packet.TransferOptional(m_gameKeys);
         packet.TransferOptional(m_gameAddress);
-        packet.Transfer(m_unknown184);
-        packet.Transfer(m_unknown185);
-        packet.Transfer(m_unknown186);
+        packet.Transfer(m_isOpen);
+        packet.Transfer(m_isPublic);
+        packet.Transfer(m_isDedicated);
         packet.Transfer(m_sequence);
     }
     virtual void Handle();
@@ -78,12 +82,16 @@ public:
 
     enum { kMemoryUse = 0x74 };
 
+    bool IsOpen() const { return m_isOpen; }
+    bool IsDedicated() const { return m_isDedicated; }
+    unsigned long GetSequence() const { return m_sequence; }
+
     PartyJoinResult m_result;                                          // +0x068
     Netlib::KeyPair m_gameKeys;                                        // +0x06c
     Netlib::NetworkTrunkPortAddress m_gameAddress;                     // +0x0cc
-    bool m_unknown184;                                                 // +0x184
-    bool m_unknown185;                                                 // +0x185
-    bool m_unknown186;                                                 // +0x186
+    bool m_isOpen;                                                     // +0x184
+    bool m_isPublic;                                                   // +0x185
+    bool m_isDedicated;                                                // +0x186
     unsigned long m_sequence;                                          // +0x188
 };
 
@@ -136,9 +144,9 @@ public:
 
     PartyDestinationRequestMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe) : Netlib::PipeMessage(messageClass, pipe) {}
     PartyDestinationRequestMessage(Netlib::MessagePipe* pipe, const Netlib::UserIdentifier& user, const PartyDestinationKind& kind,
-        const Netlib::MatchType& matchType, const Netlib::KeyPair& keys, const Netlib::NetworkTrunkPortAddress& address, bool isInvited, bool unknown181)
+        const Netlib::MatchType& matchType, const Netlib::KeyPair& keys, const Netlib::NetworkTrunkPortAddress& address, bool isInvited, bool isDedicated)
         : Netlib::PipeMessage(Class::Get(), pipe), m_user(user), m_kind(kind), m_matchType(matchType), m_keys(keys), m_address(address),
-          m_isInvited(isInvited), m_unknown181(unknown181)
+          m_isInvited(isInvited), m_isDedicated(isDedicated)
     {
     }
     virtual void Serialize(Netlib::Bitstream& stream)
@@ -150,7 +158,7 @@ public:
         stream.Transfer(m_keys);
         stream.Transfer(m_address);
         stream.Transfer(m_isInvited);
-        stream.Transfer(m_unknown181);
+        stream.Transfer(m_isDedicated);
     }
     virtual void Handle();
     virtual void Release() { delete this; }
@@ -160,13 +168,16 @@ public:
 
     enum { kMemoryUse = 0x77 };
 
+    bool IsInvited() const { return m_isInvited; }
+    bool IsDedicated() const { return m_isDedicated; }
+
     Netlib::UserIdentifier m_user;                                     // +0x010  the leader
     PartyDestinationKind m_kind;                                       // +0x060
     Netlib::MatchType m_matchType;                                     // +0x064
     Netlib::KeyPair m_keys;                                            // +0x068
     Netlib::NetworkTrunkPortAddress m_address;                         // +0x0c8
     bool m_isInvited;                                                  // +0x180  else he found it himself
-    bool m_unknown181;                                                 // +0x181
+    bool m_isDedicated;                                                // +0x181
 };
 
 // The answer to the leader.
@@ -231,7 +242,11 @@ class PartyUserCreateRequestMessage : public Netlib::PipeMessage
 public:
     typedef Netlib::PipeMessageClass<PartyUserCreateRequestMessage> Class;
 
-    PartyUserCreateRequestMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe) : Netlib::PipeMessage(messageClass, pipe) {}
+    // INLINE: 006907f0 ??0PartyUserCreateRequestMessage@PCNetwork@@QAE@PAVAbstractMessageClass@Netlib@@PAVMessagePipe@3@@Z
+    PartyUserCreateRequestMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe)
+        : Netlib::PipeMessage(messageClass, pipe), m_localIndex(4), m_name(Netlib::UserName::kEmpty)
+    {
+    }
     // INLINE: 0074c560 ??0PartyUserCreateRequestMessage@PCNetwork@@QAE@PAVMessagePipe@Netlib@@ABVUserIdentifier@3@ABVDyconetConnectionIndex@3@ABULocalUserIndex@3@ABUUserName@3@ABV?$bintOf@KK$05@3@@Z
     PartyUserCreateRequestMessage(Netlib::MessagePipe* pipe, const Netlib::UserIdentifier& user, const Netlib::DyconetConnectionIndex& client,
         const Netlib::LocalUserIndex& localIndex, const Netlib::UserName& name, const Netlib::UserSkill& skill)
@@ -275,7 +290,10 @@ class PartyInformKickMessage : public Netlib::PipeMessage
 public:
     typedef Netlib::PipeMessageClass<PartyInformKickMessage> Class;
 
-    PartyInformKickMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe) : Netlib::PipeMessage(messageClass, pipe) {}
+    PartyInformKickMessage(Netlib::AbstractMessageClass* messageClass, Netlib::MessagePipe* pipe)
+        : Netlib::PipeMessage(messageClass, pipe), m_name(Netlib::UserName::kEmpty)
+    {
+    }
     PartyInformKickMessage(Netlib::MessagePipe* pipe, const Netlib::UserName& name) : Netlib::PipeMessage(Class::Get(), pipe), m_name(name) {}
     virtual void Serialize(Netlib::Bitstream& stream)
     {

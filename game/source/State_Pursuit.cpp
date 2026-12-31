@@ -90,7 +90,7 @@ bool State_Pursuit::Update()
         srAI* owner = (srAI*)m_owner.Get();
         if (owner->GetMovement()->GetState())
         {
-            Angles direction(owner->GetTarget(true)->LookUpOffset().m_unknown6C);
+            Angles direction(owner->GetTarget(true)->LookUpOffset().m_way);
             const Matrix4x3& place = owner->GetTarget(true)->LookUpPlace();
             if ((place.position - owner->GetMovement()->m_end.m_place).Length() > direction.roll)
                 StartMove();

@@ -18,6 +18,8 @@ public:
     __forceinline T& operator[](int i) { return m_data[i]; }
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     __forceinline int GetSize() const { return m_size; }
+    // By reference, so that the pointer is only read when the entry is.
+    __forceinline T* const& GetData() const { return m_data; }
 
     // Keeps the entries that fit.
     __forceinline void Resize(int size)

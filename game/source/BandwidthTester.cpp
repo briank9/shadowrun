@@ -207,3 +207,4 @@ void BandwidthTester::AddResult(unsigned good, unsigned bad)
     NETLIB_LOG(1, "bandwidth:test", (source, "bandwidth test results, good = %d, bad = %d, median good= %d", good, bad, medianGood))
 }
 }
+// CHECKED ELSEWHERE: 004d52e0 (matches in AdeptVoiceManager.cpp)

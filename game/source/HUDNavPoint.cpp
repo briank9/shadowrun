@@ -130,7 +130,7 @@ void HUDNavPoint::DrawNames()
             if (aimed && aimed->IsA(Object::s_class))
             {
                 Object* object = (Object*)aimed;
-                if (object->IsDead(object->GetModelByCall()) || (*i)->m_direction.m_unknown00[3] > 900.0)
+                if (object->IsDead(object->GetModelByCall()) || (*i)->m_direction.m_distanceSquared > 900.0)
                     isTarget = false;
             }
             srPlayer* other = biped->GetPlayer().Get();
@@ -207,7 +207,7 @@ void HUDNavPoint::DrawNames()
                 Vec2 top;
                 top.x = place.x;
                 top.y = place.y - size.y;
-                if (isAlly && owner->IsUnknown120New())
+                if (isAlly && owner->IsTalking())
                 {
                     if (m_friendIcon)
                         m_friendIcon->Draw(top, m_window, -1.0f);
@@ -584,7 +584,7 @@ int HUDNavPoint::Add(Adept::Receiver* object, const SharedWString& text, const V
 // INLINE: 008ffff0 ??1Look@HUDNavPoint@sr@@QAE@XZ
 // INLINE: 009007e0 ??0Look@HUDNavPoint@sr@@QAE@XZ
 // INLINE: 009007f0 ??_GLook@HUDNavPoint@sr@@QAEPAXI@Z
-// INLINE: 00751610 ?IsUnknown120New@Player@Adept@@QBE_NXZ
+// INLINE: 00751610 ?IsTalking@Player@Adept@@QBE_NXZ
 // INLINE: 008fdd00 ?Draw@HUDBitmap@sr@@QAEXABUVec2@@PAVHUDWindow@2@M@Z
 // INLINE: 008fdd30 ?Draw@HUDBitmap@sr@@QAEXABUVec2@@ABUVec4@@PAVHUDWindow@2@M@Z
 // INLINE: 008fcd10 ?size@?$vector@PAVHUDBitmap@sr@@V?$allocator@PAVHUDBitmap@sr@@@std@@@std@@QBEIXZ

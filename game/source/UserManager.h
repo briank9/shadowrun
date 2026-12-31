@@ -98,6 +98,8 @@ public:
     int              m_numOnline;                                      // +0x010
     bool             m_isFirstOnlineCalled;                            // +0x014
     void           (*m_onFirstOnline)();                               // +0x018
+    LocalUserIndex GetOnlineUser() const { return m_onlineUser; }
+
     LocalUserIndex   m_onlineUser;                                     // +0x01c  the chosen user, when he is at LIVE
     LocalUserIndex   m_currentUser;                                    // +0x020
     int              m_states[kNumUsers];                              // +0x024

@@ -132,7 +132,7 @@ bool State_Melee::Update()
             srAIEntity* own = owner->GetSrEntity();
             if (!own->m_unknown17C || own->m_velocity.y > -4.0f)
             {
-                const Angles* view = &target->GetOwnerOffset().GetUnknownAngles();
+                const Angles* view = &target->GetOwnerOffset().GetLocalAngles();
                 const WeaponModel* weapon = own->m_weapon;
                 if (weapon)
                 {

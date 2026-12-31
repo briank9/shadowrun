@@ -174,8 +174,7 @@ public:
     void EndReportWhenSent();                                          // 0x00634c80
 
     void SetMaxPlayers(unsigned maxPlayers);
-    // INLINE: 00633cf0 ?IsOpen@GameSession@Netlib@@QBEIXZ
-    unsigned IsOpen() const { return ~(m_flags >> 9) & 1; }
+    bool IsOpen() const;                                               // 0x00633cf0
     void SetOpen(bool isOpen);
     void SetTestData(const Bitstream* data);
     void SetTestsEnabled(bool isEnabled);
@@ -202,6 +201,8 @@ public:
     // INLINE: 0063c540 ?GetFlags@GameSession@Netlib@@QBEKXZ
     unsigned long GetFlags() const { return m_flags; }
     int IsLocalOnly() const { return m_isLocalOnly; }
+    // The same as a bool: cl then compares in memory.
+    bool IsOnlyLocal() const { return m_isLocalOnly == 1; }
 
 private:
     // Flags of LIVE; what they stand for is a guess.

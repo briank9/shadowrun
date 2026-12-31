@@ -92,7 +92,7 @@ bool State_Strangle::GetAimPoint()
     if (!target)
         return false;
     // Copied as it is, like the places in messages.
-    Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_unknown6C;
+    Adept::MessagePlace way = (const Adept::MessagePlace&)target->LookUpOffset().m_way;
     AsVector(way) *= 1.0f / AsVector(way).Length();
     float distance = target->LookUpOffset().GetDistance();
     if (distance > 9.0f)
@@ -132,7 +132,7 @@ bool State_Strangle::Update()
         {
             gaia::Threat::Offset offset(entity->m_unknownA0, m_aim);
             {
-                Angles angles(offset.m_unknown6C);
+                Angles angles(offset.m_way);
                 Vec3 direction(angles.pitch, angles.yaw, angles.roll);
                 owner->TurnTo(direction);
             }

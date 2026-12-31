@@ -39,8 +39,8 @@ void PartyConnection::Shutdown()
     Netlib::DyconetConnection::Shutdown();
 }
 
-// FUNCTION: 0068cdb0 ?SetUnknown1340@PartyConnection@PCNetwork@@QAEXH@Z
-void PartyConnection::SetUnknown1340(int value) { m_unknown1340 = value; }
+// FUNCTION: 0068cdb0 ?SetGameDataPipes@PartyConnection@PCNetwork@@QAEXPAVDataPipeFactory@Netlib@@@Z
+void PartyConnection::SetGameDataPipes(Netlib::DataPipeFactory* dataPipes) { m_gameDataPipes = dataPipes; }
 
 // FUNCTION: 0068cdc0 ?SetDataPipes@PartyConnection@PCNetwork@@QAEXPAVDataPipeFactory@Netlib@@@Z
 void PartyConnection::SetDataPipes(Netlib::DataPipeFactory* dataPipes) { m_dataPipes = dataPipes; }
@@ -64,11 +64,11 @@ void PartyConnection::UpdateMaxPlayers()
 }
 
 // Whether the party is open to others; the menu decides it (a guess).
-// FUNCTION: 0068ce30 ?GetUnknown12DC@PartyConnection@PCNetwork@@QBE_NXZ
-bool PartyConnection::GetUnknown12DC() const { return m_unknown12DC; }
+// FUNCTION: 0068ce30 ?IsOpen@PartyConnection@PCNetwork@@QBE_NXZ
+bool PartyConnection::IsOpen() const { return m_isOpen; }
 
-// FUNCTION: 0068ce40 ?SetUnknown12DC@PartyConnection@PCNetwork@@QAEX_N@Z
-void PartyConnection::SetUnknown12DC(bool value) { m_unknown12DC = value; }
+// FUNCTION: 0068ce40 ?SetOpen@PartyConnection@PCNetwork@@QAEX_N@Z
+void PartyConnection::SetOpen(bool value) { m_isOpen = value; }
 
 // FUNCTION: 0068ce50 ?SetJoinResult@PartyConnection@PCNetwork@@QAEXH@Z
 void PartyConnection::SetJoinResult(int result) { m_joinResult = result; }
@@ -152,20 +152,20 @@ void PartyConnection::OnTransaction(PartyStateTransaction& transaction) {}
 // FUNCTION: 0068db00 ?Reset@PartyConnection@PCNetwork@@QAEXXZ
 void PartyConnection::Reset()
 {
-    m_unknown1344 = 0;
+    m_contact = 0;
     m_joinResult = kNoResult;
     m_events.m_first = 0;
     m_events.m_count = 0;
     m_partyState.Reset();
     m_unknown1608 = false;
-    m_unknown15FC = false;
+    m_hasSaidLeaving = false;
     m_waitsForAnswer = false;
     m_hasOldGameKeys = false;
-    m_unknown1348.Clear();
-    m_unknown13A8.Clear();
-    m_unknown1460.Clear();
-    m_unknown14C0.Clear();
-    m_unknown1578 = false;
+    m_newPartyKeys.Clear();
+    m_newPartyAddress.Clear();
+    m_newGameKeys.Clear();
+    m_newGameAddress.Clear();
+    m_isNewGameDedicated = false;
     m_oldGameKeys.Clear();
 }
 
@@ -181,7 +181,7 @@ void PartyConnection::Host(const Netlib::LocalUserIndex& user, const Netlib::Ses
     keys.Clear();
     Create(user, kind, matchType, dataPipes, trunk.m_value, keys);
     Reset();
-    m_unknown1580.Randomize();
+    m_lastAuthority.Randomize();
 }
 
 // Creates the record of a machine in a party (0xb30 bytes).
@@ -340,14 +340,14 @@ Netlib::UserIdentifier PartyConnection::GetLocalUser()
 // Creates the connection of the party, without members at first.
 // FUNCTION: 00693370 ??0PartyConnection@PCNetwork@@QAE@_N@Z
 PartyConnection::PartyConnection(bool unknown)
-    : Netlib::DyconetConnection(unknown, false), m_unknown15E8(2), m_unknown15EC(3)
+    : Netlib::DyconetConnection(unknown, false), m_destinationKind(), m_destinationMatchType()
 {
     m_unknown1608 = false;
-    m_unknown1270.Clear();
-    m_unknown12DC = false;
-    m_unknown1340 = 0;
-    m_unknown1600 = 0;
-    m_unknown1604 = 0;
+    m_knownLeader.Clear();
+    m_isOpen = false;
+    m_gameDataPipes = 0;
+    m_partySequence = 0;
+    m_gameSequence = 0;
     m_events.m_events.Resize(PartyEventQueue::kSize);
     Reset();
 }
@@ -540,7 +540,6 @@ void PartyConnection::HandleInformKick(PartyInformKickMessage* message)
     }
 }
 
-// Left out: RequestDestination (0x00691400) - 34.8 %: the frame is 4 bytes larger and other registers hold the parameters
 
 // Tells the authority how far this machine has got on the way to the new place.
 // FUNCTION: 00693e40 ?SendMemberResponse@PartyConnection@PCNetwork@@QAEXABUPartyMemberResult@2@@Z
@@ -592,3 +591,21 @@ void PartyConnection::SendDestinationResponse(const PartyDestinationResult& resu
     }
 }
 }
+
+// What the compiler writes for the events of the party and for the data of the match it goes to.
+// INLINE: 0068fa40 ??4PartyInfo@PCNetwork@@QAEAAU01@ABU01@@Z
+// INLINE: 00691140 ??0PartyInfo@PCNetwork@@QAE@ABU01@@Z
+// INLINE: 00692810 ?Resize@?$Array@UPartyEvent@PCNetwork@@@@QAEXH@Z
+// INLINE: 00692cc0 ?SetSize@?$Array@UPartyEvent@PCNetwork@@@@QAEXH@Z
+// INLINE: 00692d50 ?CreateInfo@PartyStateTransaction@PCNetwork@@SAPAV12@ABUPartyInfo@2@@Z
+// INLINE: 00697cf0 ?Assign@?$Array@UPartyEvent@PCNetwork@@@@QAEXPBUPartyEvent@PCNetwork@@H@Z
+// INLINE: 00698de0 ?CopyFrom@?$Array@UPartyEvent@PCNetwork@@@@QAEXPBV1@@Z
+// INLINE: 006990a0 ??0?$Array@UPartyEvent@PCNetwork@@@@QAE@ABV0@@Z
+// INSTANTIATE: template class Array<Netlib::UserIdentifier>;
+// INSTANTIATE: template class Array<SharedString>;
+
+// The lists of the names and of the identifiers of the members.
+// INLINE: 00692930 ?Append@?$Array@VSharedString@@@@QAEXABVSharedString@@@Z
+// INLINE: 00692ad0 ?Resize@?$Array@VUserIdentifier@Netlib@@@@QAEXH@Z
+// INLINE: 00692bc0 ?GrowTo@?$Array@VUserIdentifier@Netlib@@@@QAEXH@Z
+// INLINE: 00697be0 ?Append@?$Array@VUserIdentifier@Netlib@@@@QAEXABVUserIdentifier@Netlib@@@Z

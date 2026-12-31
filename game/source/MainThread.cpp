@@ -21,7 +21,7 @@ bool MainThread::IsGameThread()
 }
 
 // FUNCTION: 004e4e80 ??0MainThread@Adept@@QAE@PBDK@Z
-MainThread::MainThread(const char* name, unsigned long id) : Generic::Thread(name, id), m_deletedGraphics(0), m_gameThread(0)
+MainThread::MainThread(const char* name, unsigned long id) : Generic::Thread(name, id), m_renderThread(0), m_gameThread(0)
 {
     m_workQueue = 0;
     m_unknown28 = 0;

@@ -48,6 +48,8 @@ public:
     static Adept::ReceiverClassData* s_class;                          // 0x01279d78
 
 private:
+    friend class ScriptValue;                                         // the timers
+
     enum
     {
         kNumTimers = 8,

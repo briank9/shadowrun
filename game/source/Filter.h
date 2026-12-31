@@ -59,6 +59,12 @@ class __declspec(novtable) FilterOf : public Filter
 public:
     static void RegisterClass();
 
+    static void UnregisterClass()
+    {
+        delete s_class;
+        s_class = 0;
+    }
+
     FilterOf(ClassData* classData) : Filter(classData) { m_size = sizeof(T); }
     static int GetAlignment() { return __alignof(T); }
 

@@ -17,7 +17,7 @@ The original source is not known, so "shared" means that the exe shows it. It is
 | `ReadCommand::m_state` | `ReadThread.h` (also used in `ReadThread.cpp`) | the thread that reads files and the ones that wait for it |
 | `g_cursorState` 0x0193da84 | `PCWindow.cpp` | the thread of the window and the one of the game |
 | `HudRenderer::m_currentItems` | `HudRenderer.h` | the game collects, the drawing thread swaps |
-| `g_numObjectSteps` 0x0126b688 | `ApplicationFrame.h`, `Application.cpp`, `SrApplication.cpp`, `GaiaWorld.cpp` | other threads count it down while the game waits for it |
+| `g_numObjectSteps` 0x0126b688 | `ApplicationFrame.h`, `Application.cpp`, `SrApplication.cpp`, `GaiaWorld.cpp`, `AIThread.cpp` | other threads count it down while the game waits for it |
 | `srApplication::m_areGraphicsReleased` | `SrApplication.h` | the thread of the loading window and the one of the game |
 | `srApplication::m_loadStage` (+0x238) | `SrApplication.h` | the thread that loads a level counts it up while the loading screen looks at it |
 | `g_numRequests` 0x012764a8 | `LoadingState.cpp` | the files still to be read; the reading thread counts them down while the loading screen waits |
@@ -29,6 +29,8 @@ The original source is not known, so "shared" means that the exe shows it. It is
 | `gaia::Search::m_lockCount` (+0x550) | `AISearch.h` | the thread that looks for paths (Lock) and the game (TryLock) both count in it; Unlock 0x005d1f20 matches only with it |
 | `gaia::Search::m_state` (+0x1a0) | `AISearch.h` | the thread that looks for paths writes it (0x005d27d0, 0x005d3a57), the game reads and writes it (0x005d1aa0, 0x005efec0) |
 | `gaia::PathManager::m_isCanceled` (+0x60) | `PathManager.h` | the game sets it when a match is closed (0x0074de10), the thread of the AI (0x005829a0) asks for it in 0x00584ab0 and 0x005849a0 |
+| `Adept::RenderThread::m_mustReleaseAll` (+0x28) | `AdeptRenderThread.h` | the game sets it when a level is closed (0x0070fc20, 0x0074e7e0), the thread that draws reads and clears it; without it 0x004d31e0 drops to 30.6 % |
+| `Adept::RenderThread::m_mustHandOver` (+0x29) | `AdeptRenderThread.h` | the main thread sets it before it uses the graphics card itself (0x00406397, 0x00406e08), the thread that draws reads and clears it; without it 0x004d32b0 drops to 75.7 % |
 | `LiveRequest::m_result` | `LiveApi.h` | LIVE writes it in the background while the game asks for it |
 | `s_source` in the log macros | `GameLog.h`, `NetLog.h` | the first thread that reaches a log line sets it |
 | `s_position`, `s_randoms` 0x01100ce4, 0x019421d0 | `EffectRandom.cpp` | several threads take random numbers without a lock |
@@ -41,7 +43,7 @@ The original source is not known, so "shared" means that the exe shows it. It is
 
 ## Not variables of the game
 
-Windows declares the functions `InterlockedIncrement`, `InterlockedDecrement` and `InterlockedCompareExchange` with `volatile` in their arguments. The declarations are in `AdeptBipedElement.cpp`, `ShapeRenderer.cpp`, `ReadThread.h`, `SharedWString.h`, `Fragments.h`, `ApplicationFrame.h`, `SegmentSet.cpp`, `OutboundFragmentQueue.cpp`, `EffectRandom.cpp`, `Application.cpp` and `PCSystem.cpp`.
+Windows declares the functions `InterlockedIncrement`, `InterlockedDecrement` and `InterlockedCompareExchange` with `volatile` in their arguments. The declarations are in `AIThread.cpp`, `AdeptBipedElement.cpp`, `ShapeRenderer.cpp`, `ReadThread.h`, `SharedWString.h`, `Fragments.h`, `ApplicationFrame.h`, `SegmentSet.cpp`, `OutboundFragmentQueue.cpp`, `EffectRandom.cpp`, `Application.cpp` and `PCSystem.cpp`.
 
 ## Still left out
 

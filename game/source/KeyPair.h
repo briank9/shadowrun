@@ -70,7 +70,12 @@ public:
         m_key = other.m_key;
         return *this;
     }
+    // INLINE: 004089b0 ?IsUnset@KeyPair@Netlib@@QBE_NXZ
     bool IsUnset() const { return m_id.IsUnset() || m_key.IsUnset(); }
+    // INLINE: 0068c880 ??8KeyPair@Netlib@@QBE_NABV01@@Z
+    bool operator==(const KeyPair& other) const { return other.m_id == m_id && other.m_key == m_key; }
+    // INLINE: 004531a0 ??9KeyPair@Netlib@@QBE_NABV01@@Z
+    bool operator!=(const KeyPair& other) const { return !(m_id == other.m_id && m_key == other.m_key); }
     // Makes both parts of the key unset.
     // INLINE: 00633a10 ?Clear@KeyPair@Netlib@@QAEXXZ
     void Clear()

@@ -4,6 +4,7 @@
 
 #include "ArrayList.h"
 #include "ElementalSnapshot.h"
+#include "ViewVolume.h"
 
 namespace Adept
 {
@@ -14,8 +15,11 @@ public:
     virtual ~SectorMapSnapshot();
     virtual void Clear();
 
-private:
-    int m_unknown300[0x10];                                            // +0x300
+    // What is visible of each sector and of each portal of the map, and lists of those of which something is visible.
+    ArrayList<ViewVolume>      m_volumes;                              // +0x300
+    ArrayList<ViewVolumePair>  m_portals;                              // +0x310
+    ArrayList<ViewVolume*>     m_visibleSectors;                       // +0x320
+    ArrayList<ViewVolumePair*> m_visiblePortals;                       // +0x330
 };
 }
 

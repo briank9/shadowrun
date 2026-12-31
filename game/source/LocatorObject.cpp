@@ -33,6 +33,13 @@ void LocatorObject::Save(IO::Stream* stream, ErrorList* errors)
     stream->WriteBytes(&m_transform, sizeof(m_transform));
 }
 
+// FUNCTION: 0058a360 ?UnregisterClass@LocatorObject@gaia@@SAXXZ
+void LocatorObject::UnregisterClass()
+{
+    delete s_class;
+    s_class = 0;
+}
+
 // FUNCTION: 0058a5a0 ?RegisterClass@LocatorObject@gaia@@SAXXZ
 void LocatorObject::RegisterClass()
 {

@@ -318,7 +318,7 @@
 | `source/GaiaCinema.cpp` | 14 (class `gaiaCinema`) and 2 inline functions | all match; left out: 0x0058bb00 (`IsFinished`, 93.1%) |
 | `source/AdeptWorld.cpp` | 31 (class `Adept::World`) and 15 inline functions | all match; left out: 0x004f2e80 (`CreatePlacedObject`, 96.8%) |
 | `source/ComponentPlacement.cpp` | 9 (class `ComponentPlacement`) | all match |
-| `source/LocatorObject.cpp` | 6 (class `LocatorObject`) | all match |
+| `source/LocatorObject.cpp` | 7 (class `LocatorObject`) | all match |
 | `source/GaiaWorldModel.cpp` | 8 (class `gaiaWorldModel`) | all match |
 | `source/GaiaWorld.cpp` | 19 (class `gaiaWorld`) and 1 inline function | all match |
 | `source/GaiaMapProperties.cpp` | 16 (map properties and the measures `AIMapSettings` of the AI map) | all match |
@@ -508,7 +508,7 @@
 | `source/RasterizerPC9.cpp` | 23 (class `PC::RasterizerPC9`: the Direct3D 9 device of the game) | all match; left out: 0x00678260, 0x00678280, 0x00678290 (tiny, nobody can place them) |
 | `source/NullRasterizer.cpp` | 3, and 76 empty ones in the header (class `PC::NullRasterizer`: draws nothing) | all match |
 | `source/ElementalShader.cpp` | 20 (class `Elemental::Shader`: loading, techniques, parameters) | all match; ambiguous copies left out |
-| `source/ShaderDescription.cpp` | 14 (what a shader needs: parameters, textures, passes) | all match; left out: 0x00580480 |
+| `source/ShaderDescription.cpp` | 14 (what a shader needs: parameters, textures, passes) and 12 copies of the lists | all match; left out: 0x00580480 |
 | `source/ElementalConstantTable.cpp` | 12 (class `ConstantTable`: names and numbers of shader parameters) | all match; left out: the constructor 0x0057d6a0 (as 0x00534900) |
 | `source/ElementalVolumeTexture.cpp` | 11 (class `VolumeTexture`) | all match |
 | `source/ElementalLight.cpp` | 68 (class `Elemental::Light`: color, falloff, flickering, masks, loading) | all match; left out: 0x0054bab0, 0x0054b710 (do not match) |
@@ -523,6 +523,17 @@
 | `source/ElementalShaderBall.cpp` | 20 (class `ShaderBall`: a material) and 10 template copies or inline functions | all match |
 | `source/ElementalEnvMap.cpp` | 12 (class `EnvMap`: pictures of the surroundings for reflections) | all match |
 | `source/PartyConnection.cpp` | 42 (class `PCNetwork::PartyConnection`: the connection of the party) | all match; left out: 0x00699150 (Update), 0x00695a60, 0x0068dea0, 0x00697ed0, 0x00690930 (not written) |
+| `source/PartyConnectionMove.cpp` | 11 (class `PCNetwork::PartyConnection`: a party goes to a game or to another party) | all match; left out: RequestDestination 0x00691400, HandleJoinResponse 0x00694c30, CreatePhase 0x00692da0 |
+| `source/PartyConnectionMembers.cpp` | 5 (class `PCNetwork::PartyConnection`: its players and their messages) | all match; left out: ListMembers 0x00697ed0, Update 0x00699150 |
+| `source/PartyTransactions.cpp` | 3 (changes to the state of a party that all machines make) | all match |
+| `source/GameUserTransactions.cpp` | 2 (changes to the team and skill of a player) | all match |
+| `source/GameTeamBalance.cpp` | 15 (class `PCNetwork::GameConnection`: which team a player gets, and the balance between the teams), 1 inline copies | all match; left out: CountTeams 0x00684770 |
+| `source/GameConnectionJoin.cpp` | 2 (class `PCNetwork::GameConnection`: parties that join a game) | all match; left out: UpdateVote 0x0068bc90 (SendVote 0x00682d90 belongs to GameConnectionChecks.cpp) |
+| `source/PCNetworkManagerJoin.cpp` | 4 (class `PCNetwork::PCNetworkManager`: joining a game or a party) | all match |
+| `source/AdeptVoiceManager.cpp` | 27 (class `Adept::VoiceManager`: voice chat, who hears whom, muted players; the two maps come whole from the std::map declarations), 171 inline copies | all match; left out: ReceiveVoice 0x004d5f90, SendVoice 0x004d8d80 |
+| `source/AdeptSectorMap.cpp` | 12 (class `Adept::SectorMap`: which sectors can be seen through the portals), 31 inline copies | all match; left out: FindCell 0x004d15f0, Array<ViewVolume>::Resize 0x004d1ef0 |
+| `source/AdeptClasses.cpp` | 2 (signs up all classes of the engine part Adept and takes them back) | all match |
+| `source/AdeptRenderThread.cpp` | 3 (class `Adept::RenderThread`: the thread that draws), 3 inline copies | all match |
 | `source/GameConnectionChecks.cpp` | 8 (`GameConnection`: which changes are allowed, who may take a match over, counting votes) | all match; left out: 0x0068bc90 (end of a vote, not written) |
 | `source/HudRenderer.cpp`, `HudDrawItem.h` | 88 (sr: collects what the panels of the HUD draw and draws it in the other thread) | all match; left out: 0x006f7cc0, 0x006f7ed0, 0x006fa3c0, 0x006fa850. |
 | `source/HUDBitmap.cpp` | 38 and 5 library copies | all match |
@@ -623,6 +634,23 @@
 | `source/SrPlayerAI.cpp` | 14 (AI object standing for a human player in the AI world) | all match; left out: AttachToPlayer 0x0089ebc0 |
 | `source/AIMapGrid.cpp` | 60 (class `AIMapGrid`: the grid of one room of the AI map) and 31 template copies | all match; left out: 0x005dc230, 0x005dcf70, 0x005ddbe0, 0x005de1d0, 0x005df1b0, 0x005df830, 0x005e3f10, 0x005e57d0 |
 | `source/AIMapGridPaths.cpp` | 4 (jumps with a run-up and cover on the AI map) | all match |
+| `source/ViewDirection.cpp` | 12 (class `ViewDirection`: where a point is as somebody sees it) | all match |
+| `source/AnglesBetween.cpp` | 1 (the angles from one point to another) | all match |
+| `source/SearchRequest.cpp` | 29 (a bot looks for a place: hiding, shooting, areas) and 11 inline functions | all match |
+| `source/PathRequest.cpp` | 5 (the request for a path) | all match |
+| `source/AIMapBlock.cpp` | 25 (blocks of 4 x 4 cells of the AI map: what can be walked on) and 3 inline functions | all match; left out: 0x005fe550, 0x005fe840, 0x005ff070, 0x00600080 |
+| `source/AIUtil_AStar.cpp` | 6 (the A* search) and 101 template copies or inline functions | all match; left out: 0x00604010 |
+| `source/AIUtil_AStarNodes.cpp` | 1 (frees the nodes of the search) | all match |
+| `source/AIMapGridPath.cpp` | 7 (a path over the ground) and 1 inline function | all match; left out: 0x00607850, 0x006080b0 |
+| `source/AIMapFlyPath.cpp` | 9 (a path through the air) and 1 inline function | all match |
+| `source/AIMapNodePath.cpp` | 7 (a path along the nodes of the map) and 2 inline functions | all match |
+| `source/AICoverNumber.cpp` | 8 (cover of a cell in each direction, packed in one number) | all match |
+| `source/AICoverRatingEntry.cpp` | 9 (one entry of the cover rating) | all match; left out: 0x006084b0 |
+| `source/AICoverRays.cpp` | 2 (the rays that measure the cover) and 1 inline function | all match |
+| `source/HavokManager.cpp` | 7 (the thread that tests rays for the AI), its small functions are in the header | all match; left out: 0x00584fc0, 0x00585340, 0x005854a0 |
+| `source/AIThread.cpp` | 6 (class `gaiaThread`, the thread of the AI) and 7 inline functions | all match; left out: 0x00582080 |
+| `source/GaiaLibrary.cpp` | 2 (registers the 48 classes of the AI) | all match |
+| `source/ScriptValueLookUp.cpp` | 31 (class `ScriptValue`: what a text in a script stands for) and 4 inline functions | all match |
 | `source/HUDWeapon.cpp` | 13 (sr: the picture of the weapon and its ammunition) and 97 inline copies | all match |
 | `source/HUDBuy.cpp` | 13 (sr: the buy screen: loading, saving, what is allowed) and 91 inline copies | all match; left out: 0x00933210 (Fill). |
 | `source/HUDBuyEntry.cpp` | 3 (sr: the entries of its lists) and 2 inline copies | all match |
@@ -689,7 +717,7 @@
 | `source/SrGameTypeNetwork.cpp` | what srGameType sends to and gets from the other machines | all match; left out: ListPlayers 0x00754f20 |
 | `source/SrBipedLife.cpp` | 238 (class `sr::Biped`: loading, constructor and destructor, how he looks, holding on to a wall, losing tech and magic), 227 of them container and inline copies | all match; left out: 0x007b5850 Save, 0x007d5c10 |
 | `source/AIMapNode.cpp`, `CompassDirection.cpp` | 128 (nodes and links of the AI map, directions) | all match; left out: 0x005ee1e0, 0x005ee850, 0x005efb10 |
-| `source/PathManager.cpp` | 89 (the thread that looks for paths) | all match |
+| `source/PathManager.cpp` | 90 (the thread that looks for paths) | all match |
 | `source/AIEntity.cpp` | 24 (link between an AI and its character) | all match |
 | `source/AIStimulus.cpp` | 82 (hits, attackers, danger zones) | all match; 12 trivial template copies left out |
 | `source/StateOfTheWorldChange.cpp` | 170 (changes of the world: base class, table of the 23 kinds, queue, list) | all match |
@@ -1922,3 +1950,36 @@
 - A member function that writes through a pointer keeps the place of its variable on the stack; one that returns a value does not.
 - `list.Add(x)` as three lines in a function of its own (count, SetCount, assignment) can bring cl back to the same registers for the rest of a large function (Component::Update).
 - When members of a base class change places or names, compile every file that includes the header. OrderFormSrEvent.h went on compiling with the old name, which now meant another member; only Action_Effect.cpp showed it (99.4%).
+- Length with doubles, read y, x, z, in an inline function that takes `const Vec3&`: fixed the angle and distance functions that stood at 97 %.
+- A value kept at offset 8 of a 12-byte local that is otherwise unused: an `Angles` with only `roll` set. The end iterator at the third dword: an object {list, current, end}.
+- `bool` instead of `int` for a parameter: 4 bytes of the frame. A constructor call before the other arguments: a named local.
+- `void* event = m_event; WaitForSingleObject(event, 30)`: the member is loaded before the time is pushed.
+- `property >= 13 && property < 13 + 8` gives `cmp 7; ja`; one unsigned subtraction with `< 8` gives `cmp 8; jae`.
+- A `return` in each case, no shared labels: a jump table without the byte table.
+- `unsigned place = number & (kMax - 1)` as a local gives the `movzx` form.
+- A plain getter instead of the member lets cl use the register of `this` again.
+- A function the exe calls although cl would inline it belongs to another source file.
+- std containers with `GaiaAllocator` (list, hash_set with a hash of its own) give all helpers of the A* search without tricks.
+- A file that starts with ScriptValue.h needs GameMemory.h first, else it gets checked iterators.
+- A template copy whose file no longer emits it after a header change: an INSTANTIATE line that uses it (AIMapGrid.cpp, 0x005dfd00).
+- The byte comparison does not see which function is called or which global is used. Two swapped getters and a wrong heap stood at 100 %; look at the refs files
+  ("two names", MORE THAN ONE) and names_vs_addr.py before the hand-in.
+- std::map or std::vector with the plain std::allocator and the game's own inline global operator new/delete gives the exe's tree and vector
+  functions; an explicit `template class std::map<...>;` writes about 74 functions per map. Include <map> and <vector> after GameMemory.h, or cl
+  makes the checked iterators.
+- `iterator i; i = map.find(x);` (assign, do not initialize) gives the read through the returned address.
+- NotificationManager.cpp changes when one line is added to LiveApi.h or one number to the enumeration in NotificationManager.h: put new
+  declarations of LIVE beside their user.
+- An accessor of the class (`IsActive()`) instead of the member itself replaced a volatile in the matched text of UpdateMuteList.
+- The exe tests a member with `mov cl, [..]; test cl, cl` where ours has `cmp byte ptr [..], 0` is a sign of a volatile member: look for the thread that
+  writes it before deciding (RenderThread: found through g_mainThread, a constructor and two functions agree).
+- A helper called with `mov ecx, this` although it uses no member is a method (IsGameOver).
+- A class that derives from a list (OpeningList : ArrayList<OpeningPlanes>) explained four copies without a name.
+- An assignment operator written in the class: cl sometimes calls it and sometimes puts it in place, as in the exe.
+- The whole body in a `__forceinline` helper that the virtual function calls gives the reloads of the parameter (SectorMap::DrawFrom).
+- Create an object into a named local before storing its handle in an array.
+- Destructors of small list entries (UnusedEffect) without a visible body give the pair "call ~X, free" at each `delete`.
+- GAME_LOG_TO(level, "party", (source, "...")) for functions with many log lines; give the texts to the log, not the struct around them.
+- `if (d <= 0) d = -d;` is not abs(); `bool r = f(); x = r == false ? a : b;` differs from `f() ? b : a`.
+- Make 64-bit times comparable with GetMilliseconds(); accessors that return by value change the order of the loads.
+- A constructor in place (`UserName(kInPlace)`) avoids the guard of the stack that a buffer in a called helper brings.

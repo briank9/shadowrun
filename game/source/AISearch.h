@@ -4,12 +4,15 @@
 
 #include "AIMap.h"
 #include "ColoredPoint.h"
+#include <hash_set>
+#include <list>
 
 struct OrientedBox;
 
 namespace gaia
 {
 class AreaOfOperation;
+class AIMapNode;
 class AIMapGrid;
 
 // One more copy of a vector that GameMath.h has as well.
@@ -57,6 +60,7 @@ struct PathFlags
 };
 extern PathFlags g_pathFlags;                                          // 0x01279e9c  what most searches take; the name is ours
 extern PathFlags g_noPathFlags;                                        // 0x01279ea0
+extern PathFlags g_secondJumpFlags;                                    // 0x01279ea4  the name is a guess
 extern PathFlags g_flightFlags;                                        // 0x01279ea8  the name is a guess
 
 struct PathPoint
@@ -91,6 +95,13 @@ struct PathStep
     {
         m_cell = other.m_cell;
         m_flags = other.m_flags;
+    }
+
+    // 0x006047b0
+    PathStep(unsigned cell, const PathFlags& flags)
+    {
+        m_cell = cell;
+        m_flags = flags;
     }
 
     // INLINE: 005e8c00 ?GetCell@PathStep@gaia@@QBEIXZ
@@ -139,6 +150,11 @@ public:
     void Begin(const AIMap::Cell& from, const AIMap::Cell& to, const AIMap::Cell& other, const PathFlags& flags, const TeamId& team,
                const AIMap::PositionList* obstacles, bool isExact, int unknown1, int unknown2, float unknown3);   // 0x00601680
 
+    // The same for places. A start that is not nowhere is the last cell. isPossible is false when one of them is in no room.
+    void BeginAtPlaces(const Vec3& from, const Vec3& to, const Vec3& other, int size, const PathFlags& flags, const TeamId& team,
+                       const AIMap::PositionList* obstacles, bool isExact, int unknown1, int unknown2, float unknown3);   // 0x00601a10
+
+    bool IsEqual(const PathRequest& other) const;                      // 0x006014f0
     PathRequest& operator=(const PathRequest& other);                  // 0x00601950
 
     // INLINE: 005d3d40 ?GetFrom@PathRequest@AIMap@gaia@@QBEABUCell@23@XZ
@@ -155,6 +171,8 @@ public:
     const PathFlags& GetFlags() const { return m_flags; }
     // INLINE: 005d3da0 ?GetUnknown68@PathRequest@AIMap@gaia@@QBEHXZ
     int GetUnknown68() const { return m_unknown68; }
+    // INLINE: 00604840 ?GetUnknown6C@PathRequest@AIMap@gaia@@QBEMXZ
+    float GetUnknown6C() const { return m_unknown6C; }
     // INLINE: 005d3db0 ?GetTeam@PathRequest@AIMap@gaia@@QBEABUTeamId@@XZ
     const TeamId& GetTeam() const { return m_team; }
     // INLINE: 005d3dc0 ?GetObstacles@PathRequest@AIMap@gaia@@QBEABVPositionList@23@XZ
@@ -192,14 +210,65 @@ private:
     int                 m_state;                                       // +0xb0
 };
 
+// Sorts the numbers of the nodes that were seen. The names are ours.
+struct NodeHash
+{
+    enum { bucket_size = 4, min_buckets = 8 };
+
+    size_t operator()(const unsigned& node) const { return node ^ 0xdeadbeef; }
+    bool operator()(const unsigned& a, const unsigned& b) const { return a < b; }
+};
+
+// The cost of a way. A class of its own, because the exe copies it when a function gets one. The name is ours.
+struct PathCost
+{
+    PathCost() {}
+    PathCost(float value) : m_value(value) {}
+    PathCost& operator=(float value)
+    {
+        m_value = value;
+        return *this;
+    }
+
+    float m_value;                                                     // +0x00
+};
+
+// A node to which the search has found a way. The name is ours.
+struct SearchNode
+{
+    SearchNode()
+    {
+        m_total = 0.0f;
+        m_previous = 0;
+        m_node = -1;
+        m_cost = 0.0f;
+    }
+    void Set(unsigned node, PathCost cost, float total, const SearchNode* previous)
+    {
+        m_node = node;
+        m_cost = cost;
+        m_total = total;
+        m_previous = previous;
+    }
+    int  GetNumber() const { return m_node; }
+    bool HasPrevious() const { return m_previous != 0; }
+    int  GetPreviousNumber() const { return m_previous->m_node; }
+
+    int               m_node;                                          // +0x00
+    float             m_total;                                         // +0x04  with the guess for the rest of the way
+    PathCost          m_cost;                                          // +0x08  of the way so far
+    const SearchNode* m_previous;                                      // +0x0c
+};
+typedef std::list<SearchNode*, GaiaAllocator<SearchNode*> > SearchNodes;
+
 // The base of the three searches of the AI map: A*. The names of these four classes come from the exe, the rest are guesses.
 class AIUtil_AStar
 {
 public:
     AIUtil_AStar();                                                    // 0x00603d90
     virtual ~AIUtil_AStar();                                           // 0x00603a50
-    // The nodes next to a node.
-    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds) = 0;
+    // The nodes next to a node, and for each of them the kind of way to it.
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, Array<int>* kinds) = 0;
     virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind) = 0;
     // Makes the points of the path from the nodes that were found.
     virtual void MakePoints() = 0;
@@ -210,12 +279,29 @@ public:
     bool IsCancelled() const { return m_isCancelled; }
     // INLINE: 005d3ca0 ?GetNumSteps@AIUtil_AStar@gaia@@QBEHXZ
     int GetNumSteps() const { return m_numSteps; }
+    // All nodes from which the search went on.
+    const SearchNodes& GetVisitedNodes() const { return m_visited; }
 
-private:
+protected:
+    void ClearNodes() throw();                                           // 0x00603030
+    void Reset();                                                      // 0x00604480  nobody calls it
+    // 1: found, 2: GetNeighbours gave up, -1: there is no way, or too many steps. maxSteps 0: no limit
+    int  Search(unsigned start, unsigned goal, int maxSteps);          // 0x00604530
+    int  Run();                                                        // 0x006041e0
+    // A node that can be reached from the one before it.
+    void AddNode(unsigned node, const SearchNode* previous, int kind); // 0x00603e70
+    float GetTotalCost(unsigned node, const SearchNode* previous, float* cost, int kind);
+    void SetResult(const SearchNode* last);                            // 0x00604010
+
     volatile bool m_isCancelled;                                       // +0x04  set by one thread while another one searches
-    int           m_unknown08[3];                                      // +0x08
+    unsigned      m_start;                                             // +0x08
+    unsigned      m_goal;                                              // +0x0c
+    int           m_maxSteps;                                          // +0x10
     int           m_numSteps;                                          // +0x14
-    char          m_unknown18[0xc8];                                   // +0x18
+    SearchNodes   m_waiting;                                           // +0x18  the best one first
+    SearchNodes   m_visited;                                           // +0x24
+    stdext::hash_set<unsigned, NodeHash, GaiaAllocator<unsigned> > m_seen[4];   // +0x30  for each kind of way
+    std::vector<unsigned, GaiaAllocator<unsigned> > m_nodes;           // +0xd0  the result, from the start to the goal
 };
 
 // Over the cells of one grid.
@@ -224,15 +310,16 @@ class AIMap_GridPath : public AIUtil_AStar
 public:
     AIMap_GridPath();                                                  // 0x006076f0
     virtual ~AIMap_GridPath();                                         // 0x00607780
-    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00607850
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, Array<int>* kinds);   // 0x00607850
     virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);   // 0x00607270
     virtual void MakePoints();                                         // 0x00607200
     virtual Vec3 GetPlace(unsigned node);                              // 0x00607220
 
+    void Reset();                                                      // 0x00607690
     // Forgets the path that was found.
     void Clear();                                                      // 0x00607640
     // 1: there is a path.
-    int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006080b0
+    int  Find(const AIMap::PathRequest& request, bool looksForZone, int ownZone);   // 0x006080b0
 
     const PathPoints& GetPoints() const { return m_points; }
     __forceinline unsigned CountPoints() const { return m_points.m_points.size(); }
@@ -245,7 +332,8 @@ public:
 private:
     PathPoints         m_points;                                       // +0x0e0
     AIMap::PathRequest m_request;                                      // +0x0f4
-    int                m_unknown1A8[2];                                // +0x1a8
+    bool               m_looksForZone;                                 // +0x1a8  the search ends at the first cell that has a zone
+    int                m_ownZone;                                      // +0x1ac  the one that does not count
 };
 
 // Over the nodes of the map.
@@ -254,11 +342,12 @@ class AIMap_NodePath : public AIUtil_AStar
 public:
     AIMap_NodePath();                                                  // 0x005d5260
     virtual ~AIMap_NodePath();                                         // 0x005d5300
-    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00605c00
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, Array<int>* kinds);   // 0x00605c00
     virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);   // 0x006048d0
     virtual void MakePoints();                                         // 0x00605ef0
     virtual Vec3 GetPlace(unsigned node);                              // 0x00604860
 
+    void Reset();                                                      // 0x00605930  nobody calls it
     // Forgets the path that was found.
     void Clear();                                                      // 0x006058e0
     // 1: there is a path.
@@ -268,10 +357,13 @@ public:
     float GetLength() const { return m_points.m_length; }
 
 private:
+    // Adds what the obstacles on a way cost and, when the path is to keep to the cover from a place, what is missing of it.
+    template <int kKind> void AddDangers(AIMapNode* from, int i, const Vec3& rest, float& total);
+
     PathPoints         m_points;                                       // +0x0e0
     AIMap::PathRequest m_request;                                      // +0x0f4
-    AIMap::Cell        m_unknown1A8;                                   // +0x1a8
-    AIMap::Cell        m_unknown1C8;                                   // +0x1c8
+    AIMap::Cell        m_firstCell;                                    // +0x1a8  of the first node
+    AIMap::Cell        m_lastCell;                                     // +0x1c8  of the last one
 };
 
 // Through the air.
@@ -280,15 +372,16 @@ class AIMap_FlyPath : public AIUtil_AStar
 public:
     AIMap_FlyPath();                                                   // 0x00606910
     virtual ~AIMap_FlyPath();                                          // 0x006069a0
-    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, int** kinds);   // 0x00606a70
-    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);
-    virtual void MakePoints();
-    virtual Vec3 GetPlace(unsigned node);
+    virtual bool GetNeighbours(int node, std::vector<int, HeapAllocator<int> >* neighbours, Array<int>* kinds);   // 0x00606a70
+    virtual float GetStepCost(unsigned node, unsigned previous, unsigned before, float* cost, int kind);   // 0x00606410
+    virtual void MakePoints();                                         // 0x006063a0
+    virtual Vec3 GetPlace(unsigned node);                              // 0x006063c0
 
+    void Reset();                                                      // 0x006068b0  nobody calls it
     // Forgets the path that was found.
     void Clear();                                                      // 0x00606860
     // 1: there is a path.
-    int  Find(const AIMap::PathRequest& request, int unknown1, int unknown2);   // 0x006067c0
+    int  Find(const AIMap::PathRequest& request, bool looksForZone, int ownZone);   // 0x006067c0
 
     const PathPoints& GetPoints() const { return m_points; }
     float GetLength() const { return m_points.m_length; }
@@ -296,7 +389,8 @@ public:
 private:
     PathPoints         m_points;                                       // +0x0e0
     AIMap::PathRequest m_request;                                      // +0x0f4
-    int                m_unknown1A8[2];                                // +0x1a8
+    bool               m_looksForZone;                                 // +0x1a8  as in AIMap_GridPath
+    int                m_ownZone;                                      // +0x1ac
 };
 
 class AIMap::PathFinder
@@ -399,6 +493,12 @@ public:
     // Copies of the boxes of an area.
     struct BoxList
     {
+        BoxList()
+        {
+            m_unknown10[0] = 0;
+            m_unknown10[1] = 0;
+        }
+
         std::vector<OrientedBox*, HeapAllocator<OrientedBox*> > m_boxes;   // +0x00
         int                                                     m_unknown10[2];   // +0x10
     };
@@ -409,9 +509,9 @@ public:
     SearchRequest();                                                   // 0x005fbc90
     ~SearchRequest();                                                  // 0x005fbd50
 
-    // mode: the kind of place. The place has to be in both areas, as far as they are given.
+    // mode: the kind of place. The place has to be in the first area and not in the second one, as far as they are given.
     void Begin(const Vec3& from, const Vec3& to, AIMap::ObjectSize size, int mode, const TeamId& team, const PathFlags& flags, AreaOfOperation* area,
-               AreaOfOperation* mainArea, AIMap::PositionList* obstacles, float distance, int unknown);   // 0x005fc050
+               AreaOfOperation* forbiddenArea, AIMap::PositionList* obstacles, float distance, bool prefersReachable);   // 0x005fc050
 
     SearchRequest& operator=(const SearchRequest& other);              // 0x005fc7d0
 
@@ -447,8 +547,11 @@ public:
     void SetCenter(const AIMap::Cell& cell) { m_center = cell; }
     // INLINE: 005d1a10 ?SetGoal@SearchRequest@gaia@@QAEXABUCell@AIMap@2@@Z
     void SetGoal(const AIMap::Cell& cell) { m_goal = cell; }
+    bool IsEqual(const SearchRequest& other) const;                    // 0x005f9d60  nobody calls it
 
 private:
+    void ClearAreas();                                                 // 0x005fbb70
+
     AIMap::Cell         m_start;                                       // +0x00
     AIMap::Cell         m_goal;                                        // +0x20
     AIMap::Cell         m_center;                                      // +0x40  the search goes on around it: the goal or the start

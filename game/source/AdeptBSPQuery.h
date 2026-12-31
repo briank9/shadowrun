@@ -1,6 +1,7 @@
 // Questions to the tree that divides a map into its sectors: which of them a ray, a ball or a box is in. All names are ours.
 #pragma once
 
+#include <float.h>
 #include "AdeptBSPTree.h"
 #include "ArrayList.h"
 #include "OrientedBox.h"
@@ -61,6 +62,17 @@ enum { kManySectors = -0x8000 };
 // The sectors that a ball is in.
 struct BSPBallQuery
 {
+    BSPBallQuery() {}
+    BSPBallQuery(const Vec4& ball, const Array<BSPTree::Plane>* planes, const Array<BSPTree::Branch>* branches, float tolerance)
+        : m_tolerance(tolerance), m_planes(planes), m_branches(branches), m_last(0)
+    {
+        m_ball.x = ball.x;
+        m_ball.y = ball.y;
+        m_ball.z = ball.z;
+        m_ball.w = ball.w;
+        m_nearest.m_distance = -FLT_MAX;
+    }
+
     // kManySectors when it lies on a border.
     short FindSector(const BSPTree::Branch* branch);                   // 0x004f9c30
     void CollectSectors(ArrayList<unsigned short>& sectors, const BSPTree::Branch* branch);   // 0x004f9ff0
@@ -80,6 +92,9 @@ private:
 // The same for a box.
 struct BSPBoxQuery
 {
+    BSPBoxQuery() {}
+    BSPBoxQuery(const OrientedBox& box, const Array<BSPTree::Plane>* planes, const Array<BSPTree::Branch>* branches, float tolerance); // 0x004cee30
+
     short FindSector(const BSPTree::Branch* branch);                   // 0x004f9df0
     void CollectSectors(ArrayList<unsigned short>& sectors, const BSPTree::Branch* branch);   // 0x004fa4d0
 
