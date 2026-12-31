@@ -323,6 +323,9 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - 00987d80: `goto` to a common failure exit still merges the two `xor al,al`. 006ae9b0: `ctx->views->Data()` keeps the second load but not the unused first one.
   - 008befb0, 004c1a00, 00bed6f0, 0096c5f0, 0096ba50, 0090f600, 008f7160: the same forms as in PRs 2883 and 2884 were tried again with the same result.
   - 007b6a20: `Vec3 r; m.Rotate(r, Fwd())` lowers the rows from 366 to 334, but the function is 8 bytes longer. 00b13700: com1 before com0 turns the first `fmul`, but costs 11 bytes.
+- **00514380, a hint from PR 2898 (its code is not installed: filler is only for full matches):**
+  - The filler `Matrix* base = t ? t : t;` on the pointer to the world transforms lowers the rows from 84 to 72 (76.7 to 83.6%). So the exe treats that pointer as a value of its own. Look for natural code that does the same; a plain copy, a getter and a named pointer do not.
+  - Each float constant takes the lowest free xmm register, and what is left over holds loads that move out of the loop. In 008befb0 the exe has fy in xmm5, 0.5 in xmm6, h*2 in xmm7 and the middle x in xmm3; `for (j < 3)` is needed for the three x offsets.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
