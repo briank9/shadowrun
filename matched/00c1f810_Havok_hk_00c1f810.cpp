@@ -23,7 +23,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+    __forceinline void setBroadcast(const hkVector4& v, int i) { const hkReal r = v(i); x = r; y = r; z = r; w = r; }
     __forceinline void setAll3(hkReal a) { x = a; y = a; z = a; }
     __forceinline void setBroadcast3clobberW(const hkVector4& v, int i) { setAll3(v(i)); }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
