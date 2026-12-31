@@ -78,12 +78,12 @@ Last 7 days: **1,563 more functions**.
 
 ## Who is working on what
 
-_As of 2026-12-31 06:36 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-31 06:40 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | jar311 | 3: hard_2315, hard_2319, hard_2320 | 39 |
-| burkewm | - | 9 |
+| burkewm | - | 8 |
 | briank9 | 1: hard_2246 | 3 |
 | BumJamas2 | 1: hard_2275 | 1 |
 | FiveDollarBagel | 2: hard_2310, hard_2311 | 0 |
