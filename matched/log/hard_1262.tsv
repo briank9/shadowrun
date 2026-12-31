@@ -1,0 +1,1 @@
+00989724	0.0	31	0	-	skipped: CRT helper `eh vector constructor iterator' (77 bytes, msvcrt.lib ehvecctr.obj), listed in docs/NOT_GAME_CODE.md; uses __SEH_prolog4/epilog4 and calls finally funclet 00989771 Unwind_ArrayCleanup; not game source, no file written; existing 76.2% reconstruct left unchanged

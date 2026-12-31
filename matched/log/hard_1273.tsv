@@ -1,0 +1,1 @@
+0098a210	0.0	95	0	-	skipped: CRT helper __get_sse2_info (96 bytes, msvcrt.lib cpu_disp.obj), listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; pushfd/popfd/cpuid handwritten CRT, not game C++; no file written; existing 19.7% reconstruct left unchanged

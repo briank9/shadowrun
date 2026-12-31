@@ -1,0 +1,1 @@
+009892c8	0.0	90	0	-	skipped: CRT `eh_vector_destructor_iterator' (VS2005 msvcrt.lib ehvecdtr.obj); SEH prolog4/epilog4; listed in docs/NOT_GAME_CODE.md and src/not_game_code.tsv; existing 75.8% file left unchanged
