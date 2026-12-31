@@ -1,6 +1,7 @@
-// STATUS: 76.7% frame, length and calls match; left: invert load order of m[0][0] against m[3][1], last inverse mulsd roles, SSE2 roles in product columns 1 and 2, epilogue scheduling
+// STATUS: 83.6% improved from 76.7 (72 aligned rows, 72 with stack offsets); without the pointer ternary 76.7/81 rows. Left: invert load of m[0][0] against m[3][1], last inverse mulsd roles, product columns 1 and 2, epilogue
+// FILLER: `t ? t : t` on the world-placement pointer; a plain copy, getter, or named pointer does not give the same rows
 // DOES: [Animation] Stores a new world transform for one bone and also saves the same transform relative to the bone's parent.
-// NAME: Anim_SetBoneWorldTransform
+// NAME: Adept::RootJointElement::PlaceJoint
 // The incoming transform is stored in world space. The second array holds
 // the same transform relative to the indexed parent.
 struct __declspec(align(16)) Matrix {
@@ -77,7 +78,8 @@ struct AnimBlendCtx {
 // FUNCTION: 00514380
 void AnimBlendCtx::Anim_BlendTransformKey(int index, const Matrix& key)
 {
-    Matrix* base = transforms;
+    Matrix* t = transforms;
+    Matrix* base = t ? t : t;
     base[index] = key;
 
     Matrix result;
