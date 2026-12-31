@@ -4,6 +4,23 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2914: Match 008f7160 (follow camera update)
+
+- The factors of a product are sorted by the number the compiler gives each value. Float values compare modulo 2048, so a value with number 4100 ranks below one with number 1200.
+- That is why two components of the same vector can end up on different sides: here `op.x` had number 1185, and `op.y` and `op.z` had 2734 and 2735.
+- Every inlined call uses up numbers even when it adds no code. Five ways to write the row accessor gave the same bytes and only moved the numbers, by 0 to 256.
+- The effects nearly add up. Measure each wording once (all value numbers, not the score), then compute which sum puts every product in the original order. This took about 600 measured forms. Blind searches had found nothing: 57,384 forms before, and about 43,000 more in this batch.
+- Useful steps: one more nested helper gives its locals a later number. Reading a vector by index instead of by name moves its components to the late group. Min and max as macros instead of inline templates lower the numbers of the locals by about 150.
+- A plain `age < 2.0f` was better than a helper taking references.
+
+## PR 2913: Log hard_2354 (008befb0): 98.0% unchanged (526 variants)
+
+- **Three rigid VS2005 SP1 attractors on `008befb0`'s `3 x 2` offset fill (`0x112..0x1cb`):**
+  1. `base` (`1274 B, 364 rows, EX=22, NS=21`): `fy=xmm2, 0.5=xmm3, h*2=xmm4`, `x0=[0x30]->xmm5(H), x1=[0x2c]->xmm6(H), x2=[0x14]->xmm7(R)`.
+  2. `v2_xy` / `base_p_arr2` (`1277 B, 365 rows, EX=17, NS=15`): `fy=xmm5, 0.5=xmm6, h*2=xmm7` (all match original), `x0=[0x30]->xmm2(H), x1=[0x2c]->xmm3(R), x2=[0x14]->xmm4(R)` (original has `x0=[0x2c]->xmm2(R), x1=[0x30]->xmm3(H), x2=[0x14]->xmm4(R)`). Any indirect `p.y` / `p[1]` operand in `Set` switches into this attractor; reading `p.y` via a plain `float` local drops back to `base`.
+  3. `xt` / `base_xtwice` (`1270 B, 363 rows, EX=18, NS=14`): `fy=xmm5, 0.5=xmm6, h*2=[0x14]->xmm7(R as double)`, `x0=[0x28]->xmm2(H), x1=[0x30]->xmm3(H), x2=[0x2c]->xmm4(H)` — uniquely gives `x1` priority for `[0x30]` (reusing float `w*3`), matching the original's `xmm3` hoist for `x1`, though it drops `h*2` to a per-iteration double conversion.
+- **Ruled out across `s1..s14`:** `Vec4::Set(Vec2)`, `Vec4(a,b,c,d)` + `operator=`, `Vec2 xy; float z, w;`, `float[2][3][4]`, `Vec2[2][3][2]`, `Vec2[2][3]`, `Vec2[6]`, `Vec2[3]`, `float px[3]` (gives contiguous `[0x30/0x34/0x38]`), `Vec2 f{fx,fy}`, `vectors[1]` chain/`Set`, pack `Set`/unrolled/ptr-inc/`Vec2*`/`k+=2`/`idx6`/two-row-loops/`v0[i*3+j]`, `j=-1..1`, `dx` accumulator, `const half/one/zero`, `dref` probes on `xt`/`base`/`v2_xy` (including inside the loop), `DIAG_v2_cx_0/1/2/01/02/12` (always keeps `[0x30]`/`x0` hoisted), `base_x_if_j` (promotes `x1` to `xmm2` rather than `xmm3`), `RTM` (`85.4–85.5%`), and 19 VS2005 SP1 flag sets (`/O2`, `/MD`, `/Ob2`, `/Ot`, `/Oi`, `/GF`, `/Ob1`, `/Ox`, `/GR-`, `/fp:strict`, `/fp:except-`, `/fp:precise`, `/fp:fast`, `/GS-`, `/EHa`, `/arch:SSE`, `/Os`, `/O1`, `/Ob0`, `/Oy-`).
+
 ## PR 2912: Improve 00a6ecb0 (1 hard batch)
 
 - **Give a first value its own variable:** the first grid axis is chosen once before the loop, and `axis` changes inside the loop. With one variable for both, the compiler made an extra `lea` and rotated three stack slots. With `first = ...; cell[first] -= ...; axis = first;` both are right. That one change gave most of the gain.

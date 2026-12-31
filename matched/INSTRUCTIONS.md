@@ -348,6 +348,11 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - Matched functions of the same class may hold the full version of a helper (00a58030 turns a point into grid cells).
   - cl orders a product by the copy that a helper returns, not by the local that was written; use the local directly if the order is wrong.
   - When a search ends with many changes, leave them out one by one: 5 of 24 were enough.
+- **008f7160 97.7% to 100% with marked filler (PR 2914); 008befb0 98.0% unchanged, 526 forms (PR 2913):**
+  - SECOND WIN FOR "CALCULATE INSTEAD OF SEARCHING", this time SSE2: about 100,000 blind forms found nothing, 600 measured ones did. Measure once per wording how all value numbers move (not the score), then compute the sum that puts every product in the original order.
+  - The factors of an SSE2 product are sorted by value number, floats modulo 2048: number 4100 ranks below 1200. So two components of one vector can stand on different sides.
+  - Steps that move numbers without code: one more nested helper gives its locals later numbers; reading a vector by index instead of by name moves its parts to the late group; min and max as macros instead of inline templates lower the locals by about 150.
+  - 008befb0: a list of about 30 forms of the 3 x 2 offset loop that do not work is in log/hard_2354.tsv. Do not repeat them. Reading `p.y` or `p[1]` directly in `Set` puts fy, 0.5 and h*2 in the right registers, but x0 and x1 are then swapped.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then

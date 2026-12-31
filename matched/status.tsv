@@ -43454,8 +43454,8 @@ matched/008f5450_hk_008f5450.cpp	8f89e4a04c00	008f5450	Havok::hk_008f5450	100.0	
 matched/008f55a0_Havok_hk_008f55a0.cpp	0cb4b923a216	008f55a0	Havok::hk_008f55a0	100.0	4964
 matched/008f6910_Obj_ResolveOrCreateLinked.cpp	6b8fe106b9b6	008f6910	Obj_ResolveOrCreateLinked	100.0	316
 matched/008f6a50_FPStateSaver_StepPosition.cpp	e753836e658c	008f6a50	FPStateSaver::StepPosition	100.0	1799
-matched/008f7160_hkCdPointCollector_ctor.cpp	1527c96734c1	008f7160	hkCdPointCollector::ctor_dtor	97.7	7959
-matched/008f7160_hkCdPointCollector_ctor.cpp	1527c96734c1	008f7160	hkCdPointCollector::ctor_dtor	97.7	7959
+matched/008f7160_hkCdPointCollector_ctor.cpp	04a80f744a94	008f7160	hkCdPointCollector::ctor_dtor	100.0	7959
+matched/008f7160_hkCdPointCollector_ctor.cpp	04a80f744a94	008f7160	hkCdPointCollector::ctor_dtor	100.0	7959
 matched/008f9080_Camera_UpdateFromTarget.cpp	57d3a6c7ca9f	008f9080	Camera_UpdateFromTarget	100.0	424
 matched/008f9230_Anim_SetBlendAndStart.cpp	410a138ceb66	008f9230	Anim_SetBlendAndStart	100.0	263
 matched/008f9340_Anim_SetBlendAndRefresh.cpp	651abbfc848f	008f9340	Anim_SetBlendAndRefresh	100.0	263
