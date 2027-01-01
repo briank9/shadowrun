@@ -8,6 +8,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Havok float to int rounding (`hkToIntFast`) | 20 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Wwise float to int rounding (`RoundSub`) | 21 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
+| Rotate right (`RotateRight`) | 1 listed below | allowed since 2027-01-01 for this function only, rule in `tools/match/asmrule.py` |
 | Havok breakpoint (`int 3`) | 5 matches, listed below | allowed since 2026-12-29 for the five big solver functions only, rule in `tools/match/asmrule.py` |
 
 Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -247,3 +248,33 @@ __forceinline float FastSqrt(float f)
 | 00889d20 | `Geom_ComputeEllipsePoint` | 1,128 | [Combat] Applies weapon spread to an aim direction: picks a random point inside the ellipse given by the minimum and maximum spread and turns the direction by it |
 
 The rule in `asmrule.py` names these two addresses. The same helper in any other function still scores 0, until the maintainer allows it there. Compiled with `/DPLAIN_CPP`, both files are plain C++.
+
+## Rotate right
+
+The game's byte hash turns a value in memory by a count that it first loads into `ecx` (`mov ecx, [i]`, `ror dword ptr [v], cl`). The plain C++ forms in the logs, with `_rotr`, `_lrotr`, shifts and `volatile`, all turn it in a register. The assembly helper matches at once.
+
+```cpp
+#ifdef PLAIN_CPP // the same rotate in plain C++, for builds that need not match the exe (docs/INLINE_ASM.md)
+__forceinline unsigned RotateRight(unsigned v, unsigned s)
+{
+    s &= 31;
+    return (v >> s) | (v << ((32 - s) & 31));
+}
+#else
+__forceinline unsigned RotateRight(unsigned v, unsigned s)
+{
+    // INLINE ASM: rotate right
+    __asm {
+        mov ecx, s
+        ror v, cl
+    }
+    return v;
+}
+#endif
+```
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 004b5ca0 | `Hash_RotateSumBytes` | 72 | [Core] Makes a hash number from bytes: adds up each byte turned to the right by its position and clears the highest bit |
+
+The rule in `asmrule.py` names this one address. The same helper in any other function still scores 0, until the maintainer allows it there. Compiled with `/DPLAIN_CPP`, the file is plain C++.

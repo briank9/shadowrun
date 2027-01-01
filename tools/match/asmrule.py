@@ -1,6 +1,6 @@
 """asmrule.py - the one place that decides about inline assembly in matched files (used by progress.py and verify_branch.py).
 
-Inline assembly is not decompilation: a file that uses it never counts as matched. The only exceptions are five small pieces
+Inline assembly is not decompilation: a file that uses it never counts as matched. The only exceptions are six small pieces
 whose original source is (or very probably is) inline assembly. They have to look exactly like this.
 
 The timer (any variable name):
@@ -65,7 +65,20 @@ only for the breakpoint of the `default:` case that never runs):
             __asm { int 3 }
     #endif
 
-For the Wwise rounding and the fast square root: put the plain C++ version of docs/INLINE_ASM.md (`#ifdef PLAIN_CPP`) in front of it, so that builds that need not match have no assembly.
+The rotate to the right of the game's byte hash (only in the function of ROTATE_ALLOWED below, decided by the maintainer on 2027-01-01; any
+function name; nothing else in the function):
+
+    __forceinline unsigned RotateRight(unsigned v, unsigned s)
+    {
+        // INLINE ASM: rotate right
+        __asm {
+            mov ecx, s
+            ror v, cl
+        }
+        return v;
+    }
+
+For the Wwise rounding, the fast square root and the rotate: put the plain C++ version of docs/INLINE_ASM.md (`#ifdef PLAIN_CPP`) in front of it, so that builds that need not match have no assembly.
 
 Files with nothing but these blocks are scored normally, but listed separately in docs/havok_timer_matches.tsv. They stay
 out of the main number. docs/INLINE_ASM.md explains every use.
@@ -84,6 +97,9 @@ WWISE = re.compile(r'\(\s*float\s+r\s*\)\s*\{\s*int\s+i\s*;\s*//[ \t]*INLINE ASM
 FASTSQRT = re.compile(r'\(\s*float\s+f\s*\)\s*\{\s*float\s+r\s*;\s*//[ \t]*INLINE ASM: fast square root[ \t]*\r?\n'
                       r'\s*__asm\s*\{\s*mov\s+eax\s*,\s*f\s+sar\s+eax\s*,\s*1\s+add\s+eax\s*,\s*1FC00000h\s+mov\s+r\s*,\s*eax\s*\}\s*return\s+r\s*;\s*\}')
 FASTSQRT_ALLOWED = {'00889d20', '007ad6c0'}
+ROTATE = re.compile(r'\(\s*unsigned\s+v\s*,\s*unsigned\s+s\s*\)\s*\{\s*//[ \t]*INLINE ASM: rotate right[ \t]*\r?\n'
+                    r'\s*__asm\s*\{\s*mov\s+ecx\s*,\s*s\s+ror\s+v\s*,\s*cl\s*\}\s*return\s+v\s*;\s*\}')
+ROTATE_ALLOWED = {'004b5ca0'}
 BREAKPOINT = re.compile(r'//[ \t]*INLINE ASM: Havok breakpoint[ \t]*\r?\n\s*__asm\s*\{\s*int\s+3\s*\}')
 BREAKPOINT_ALLOWED = {'00c0c220', '00bf6bb0', '00c02460', '00bfc200', '00c11850'}
 FUNCTION = re.compile(r'^\s*//\s*FUNCTION:\s*(?:0x)?([0-9a-fA-F]{8})', re.M)
@@ -96,6 +112,8 @@ def kind(text):
     functions = {a.lower() for a in FUNCTION.findall(text)}
     if functions and functions <= FASTSQRT_ALLOWED:
         rest = FASTSQRT.sub('', rest)
+    if functions and functions <= ROTATE_ALLOWED:
+        rest = ROTATE.sub('', rest)
     if functions and functions <= BREAKPOINT_ALLOWED:
         rest = BREAKPOINT.sub('', rest)
     return 'asm' if ASM.search(rest) else 'timer'

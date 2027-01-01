@@ -1,0 +1,1 @@
+004b5ca0	100.0	600	1	/O2 /Gy /EHsc /arch:SSE2 /MD	match with inline assembly, allowed by the maintainer on 2027-01-01 for this function only (rule ROTATE in asmrule.py): mov ecx, s and ror v, cl in a helper, plain for loop around it. Seconds estimated
