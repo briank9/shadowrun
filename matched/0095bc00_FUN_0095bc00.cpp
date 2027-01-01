@@ -1,5 +1,5 @@
-// STATUS: 96.1% improved from 95.9%: B0::hkVector4::setRotatedDir adds qr2 into q2minus1 as (0),(3),(1),(2). Earlier: Min as b < a ? b : a; solver A pelvis goal writes -Min and the four n*up products in the caller; Mat34::setMul m[0][0] last two products as a.row * b.col; addMul4 scalar as const hkReal&; named as in setMul; 00624010 Mat34 form; volatile Resolve kept; frame 7D4h, exact length, no filler.
-// Differs: PUT_BONE setMul copy 2 (setRotatedDir ret spill/register roles, orig copy 2 hoists cvtss2sd of q2minus1.z/.x), copy 5 (setAdd4 schedule and scale-product registers), copy 6 (x of ret product and w of the translation add swapped); copies 1, 3, 4 exact; calc block (q2minus1 schedule); loop 2 and [edx+eax]; solver A still loads m_up after the negate; inB flag store; else-branch fld/dest order; root SetIdentity g_one load. insndiff 239 rows vs 258 on the 95.9% file.
+// STATUS: 96.8% improved from 96.1%: pelvis copy (B0) squares the real part inside each q2minus1 sum, in the order (3),(2),(1),(0), and writes ret as q2minus1 * direction by component; setRotatedDir adds qreal * qreal to a copy of hkQuadRealMinusHalf; named b.m_rotation. Earlier: Min as b < a ? b : a; solver A pelvis goal writes -Min and the four n*up products in the caller; Mat34::setMul m[0][0] last two products as a.row * b.col; addMul4 scalar as const hkReal&; named as in setMul; volatile Resolve kept; frame 7D4h, exact length, no filler.
+// Differs: PUT_BONE setMul copy 2 (setRotatedDir ret spill/register roles, orig copy 2 hoists cvtss2sd of q2minus1.z/.x), copy 5 (setAdd4 schedule and scale-product registers), copy 6 (x of ret product and w of the translation add swapped); copies 1, 3, 4 exact; calc block (q2minus1 schedule); loop 2 and [edx+eax]; solver A still loads m_up after the negate; inB flag store; else-branch fld/dest order; root SetIdentity g_one load. 233 wrong rows, 239 before.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -88,7 +88,7 @@ struct hkQsTransform {
     const hkQuaternion& ar = a.m_rotation;
     hkVector4 rotated; rotated.setRotatedDir(ar, b.m_translation);
     m_translation.setAdd4(a.m_translation, rotated);
-    m_rotation.setMul(ar, b.m_rotation);
+    const hkQuaternion& br = b.m_rotation; m_rotation.setMul(ar, br);
     const hkVector4& as = a.m_scale;
     m_scale.setMul4(as, b.m_scale);
   }
@@ -102,9 +102,9 @@ extern const hkVector4 hkQuadRealMinusHalf;       // 0xfeafd0
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 minusHalf = hkQuadRealMinusHalf;
+  
   hkVector4 qreal; qreal.setBroadcast(quat.m_vec, 3);
-  hkVector4 q2minus1; q2minus1.setAddMul4(minusHalf, qreal, qreal);
+  hkVector4 q2minus1 = hkQuadRealMinusHalf; q2minus1.addMul4(qreal, qreal);
   hkVector4 ret; ret.setMul4(direction, q2minus1);
   const hkVector4& imag = quat.getImag();
   hkReal imagDotDir = imag.dot3(direction);
@@ -193,14 +193,14 @@ struct __declspec(align(16)) hkVector4 {
     v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3);
   }
   __forceinline void addMul4(const hkReal& r, const hkVector4& a) {
-    for (int i = 0; i < 4; i++) (*this)(i) += r * a(i);
+    for (int i = 0; i < 4; i++) v[i] += r * a.v[i];
   }
   __forceinline hkReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const double nx = v1(1) * v2(2) - v1(2) * v2(1);
     const double ny = v1(2) * v2(0) - v1(0) * v2(2);
     const double nz = v1(0) * v2(1) - v1(1) * v2(0);
-    (*this)(0) = (hkReal)nx; (*this)(1) = (hkReal)ny; (*this)(2) = (hkReal)nz; (*this)(3) = 0.0f;
+    v[0] = (hkReal)nx; v[1] = (hkReal)ny; v[2] = (hkReal)nz; v[3] = 0.0f;
   }
   __forceinline void operator=(const hkVector4& other) {
     v[0] = other(0); v[1] = other(1); v[2] = other(2); v[3] = other(3);
@@ -251,13 +251,10 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
 {
   hkVector4 q2minus1 = (const hkVector4&)::hkQuadRealMinusHalf;
   const hkReal qreal = quat.getReal();
-  const double qr2 = (double)qreal * qreal;
-  q2minus1(0) += qr2;
-  q2minus1(3) += qr2;
-  q2minus1(1) += qr2;
-  q2minus1(2) += qr2;
+  
+  q2minus1(3) += qreal * qreal; q2minus1(2) += qreal * qreal; q2minus1(1) += qreal * qreal; q2minus1(0) += qreal * qreal;
   hkVector4 ret;
-  ret.setMul4(direction, q2minus1);
+  ret(0) = q2minus1(0) * direction(0); ret(1) = q2minus1(1) * direction(1); ret(2) = q2minus1(2) * direction(2); ret(3) = q2minus1(3) * direction(3);
   const hkReal imagDotDir = direction.dot3(quat.getImag());
   ret.addMul4(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
