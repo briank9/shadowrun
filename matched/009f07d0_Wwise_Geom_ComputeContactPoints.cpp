@@ -1,4 +1,4 @@
-// STATUS: 29.0% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 146 wrong rows by lcs.py, before 180; left: ring header at the head, tap loop test `cmp [uDone],n`, tap products of channel 7, operand orders in the comb banks)
+// STATUS: 29.0% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 19418 of 19419 bytes, 176 wrong rows with slots masked, before 177: CombFirst takes its run length from pEnd; left: ring header at the head, tap loop test `cmp [uDone],n`, tap products of channel 7, operand orders in the comb banks)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -187,7 +187,7 @@ struct StereoCombTank {
         float fIn = m_fCombIn[c];
         float fFb = m_fCombFeedback[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - pC) < uFrames ? (unsigned long)(m_pCombEnd[c] - pC) : uFrames);
+        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
