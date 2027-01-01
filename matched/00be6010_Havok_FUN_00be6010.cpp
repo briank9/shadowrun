@@ -1,4 +1,4 @@
-// STATUS: 92.5% hkSolverBuildJacobianFromAtoms: length exact (16424/16424 B). With the stack offsets left out, 29 of 3995 instructions before the jump table differ (44 before). Most of the lost byte score is a 2-byte shift that starts in the pulley case. Left: operand order in a few sums and products, two index registers in the ragdoll motor, and the order of the products in a pulley cross product.
+// STATUS: 99.4% hkSolverBuildJacobianFromAtoms: length exact (16424/16424 B). With the stack offsets left out, 17 rows of the code still differ. Left: operand order of x in the twist axis sum (case 15), of x and z in a dot product (case 18), of x in two products with the inverse masses and edi+eax against eax+edi in the result copy (case 19), and which square comes first in the first rope length test (case 20).
 // NAME: hkSolverBuildJacobianFromAtoms
 // DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
 // NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
@@ -46,6 +46,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setNeg4(const hkVector4& a) { (*this)(0) = -a(0); y = -a(1); z = -a(2); w = -a(3); }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a(0) * b(0); y = a(1) * b(1); z = a(2) * b(2); w = a(3) * b(3); }
     __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
@@ -714,7 +715,7 @@ __forceinline void buildPulleyRow(const hkpPulleyRow& r, const hkpVelocityAccumu
     hkVector4 dirB; dirB.setMul4(leverage, r.m_dirB);
     jac->m_linear[0] = r.m_dirA;
     jac->m_linear[1] = dirB;
-    hkVector4 relA; relA.setSub4(r.m_pivotA, mA.getCenterOfMassInWorld());
+    hkVector4 relA; relA = r.m_pivotA; relA.sub4(mA.getCenterOfMassInWorld());
     hkVector4 relB; relB.setSub4(r.m_pivotB, mB.getCenterOfMassInWorld());
     const hkVector4& dirA = r.m_dirA;
     { hkVector4 c; c.setCross(relA, dirA); setAngular(jac->m_angular[0], mA, c); }
