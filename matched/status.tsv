@@ -46506,7 +46506,7 @@ matched/00987d10_FUN_00987d10.cpp	661d2c7a3074	00987d10	FUN_00987d10	100.0	18
 matched/00987d30_FUN_00987d30.cpp	90177a5cd407	00987d30	FUN_00987d30	100.0	12
 matched/00987d40_w_InitializeCriticalSection.cpp	5316b00ada73	00987d40	w_InitializeCriticalSection	100.0	37
 matched/00987d70_w_DeleteCriticalSection.cpp	1ca0861d9e09	00987d70	w_DeleteCriticalSection	100.0	12
-matched/00987d80_Process_FindByNameSignature.cpp	53ab53578c9d	00987d80	Process_FindByNameSignature	87.4	673
+matched/00987d80_Process_FindByNameSignature.cpp	f81f79385e0d	00987d80	Process_FindByNameSignature	100.0	673
 matched/00988030_Session_ReleaseHandleLocked.cpp	cc9a9b4c013d	00988030	Session_ReleaseHandleLocked	100.0	58
 matched/00988070_Live_CheckSignInStatus.cpp	b77d87eaa818	00988070	Live_CheckSignInStatus	100.0	213
 matched/00988150_Session_ReleaseIfValid.cpp	86f5f37b6018	00988150	Session_ReleaseIfValid	100.0	106
