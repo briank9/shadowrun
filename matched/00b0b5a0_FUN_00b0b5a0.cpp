@@ -1,14 +1,54 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Reduces the closest-feature simplex between two convex shapes to the vertices, edges or face that still matter and gives the separating normal.
-// Stock Havok hkpGsk simplex solver: switch on (dimA << 3 | dimB), loops until the simplex no longer shrinks.
-// NOTE: no-code knobs: the unused `const int& zuN` references (x87 dot operand order) and the
-// `if (k + 4)` with two equal arms in case 1|3 (keeps k live, gives `lea eax,[edi+0xe]`).
-// NOTE: Geom_TriangleSweepTest and Geom_ClipPlanesToPoint are copies of 00b06c60 / 00b05910 (not matched here), needed
-// for the register calling convention.
+// SOURCE: the structure (one switch over both counts inside a loop, the edge case as an inline function) and what the members mean were learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360. The text and the vector helpers are our own.
+// NOTE: one copy of every vector helper serves all places; no filler (the 62 unused references and the if with two equal arms of the earlier version are gone).
 #include <math.h>
 #pragma intrinsic(fabs)
+
 typedef float hkReal;
+typedef hkReal hkSimdReal;
+
+// a member that is padded to 16 bytes on the SPU and plain everywhere else
+template <class T> class hkPadSpu {
+public:
+    __forceinline hkPadSpu() {}
+    __forceinline void operator=(const T& v) { m_storage = v; }
+    __forceinline T val() const { return m_storage; }
+    __forceinline operator T() const { return val(); }
+private:
+    T m_storage;
+};
+
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } };
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline const hkSimdReal dot3(const hkVector4& a) const { hkReal r = (x * a.x) + (y * a.y) + (z * a.z); return r; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b)
+    {
+        const hkReal nx = a.y * b.z - a.z * b.y;
+        const hkReal ny = a.z * b.x - a.x * b.z;
+        const hkReal nz = a.x * b.y - a.y * b.x;
+        set(nx, ny, nz, 0.0f);
+    }
+};
+
+extern const signed char g_gskFaceTbl[16];  // edge mask of a triangle -> corner to keep or edge
+extern const signed char g_nextIdx[5];      // 1 2 0 1 2: the next corner, and with +2 the one after it
+
+struct ClosestLineResult { hkVector4 m_closestPointA; hkVector4 m_closestAminusClosestB; hkReal m_distanceSquared; };
+int Math_ClosestPointsSegments(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB, ClosestLineResult& out);
+
+// The two file-local functions below are 00b06c60 and 00b05910 (matched in their own files). They have to stand here,
+// because the compiler passes their arguments in registers of its own choice.
 struct __declspec(align(16)) SVec4 {
     union { float v[4]; struct { float x, y, z, w; }; };
     float& operator()(int i) { return v[i]; }
@@ -25,19 +65,16 @@ struct __declspec(align(16)) SVec4 {
         z = ax * by - ay * bx;
         w = 0;
     }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
 };
 
-extern const signed char g_edgeLut[5];   // 0xfea5b0 vertexToEdgeLut: [i] = prev, [i+2] = next
 extern const hkReal hkMinusOne;
 
-// 00b05910
 static __declspec(noinline) int Geom_ClipPlanesToPoint(const SVec4& point, hkReal* w, const SVec4* verts)
 {
     for (int i = 0; i < 3; i++) {
-        const int a = g_edgeLut[i + 2];
-        const int b = g_edgeLut[i];
+        const int a = g_nextIdx[i + 2];
+        const int b = g_nextIdx[i];
         if (w[a] >= 0.0f && w[b] >= 0.0f) {
             SVec4 e0, e1, p, q;
             const SVec4& va = verts[a]; e0.setSub4(va, verts[i]);
@@ -61,15 +98,11 @@ static __declspec(noinline) int Geom_ClipPlanesToPoint(const SVec4& point, hkRea
     return -1;
 }
 
-inline void swapReal(hkReal& a, hkReal& b) {
-    hkReal t = a;
-    a = b;
-    b = t;
-}
+inline void swapReal(hkReal& a, hkReal& b) { hkReal t = a; a = b; b = t; }
 
-// 00b06c60 (file-local helper with a register calling convention)
-static __declspec(noinline) int Geom_TriangleSweepTest(const SVec4& point, const SVec4* verts, hkReal sign)
+static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point_, const hkVector4* verts_, hkReal sign)
 {
+    const SVec4& point = *(const SVec4*)&point_; const SVec4* verts = (const SVec4*)verts_;
     SVec4 bc, bd;
     struct FaceData {
         SVec4 ca, ad, ab, cd;
@@ -157,244 +190,200 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const SVec4& point, const
     return Geom_ClipPlanesToPoint(point, weights.v, verts);
 }
 
+struct hkGsk {
+    enum ReduceResult { REDUCE_OK, REDUCE_PENETRATION };
+    enum NextCase { NEXT_CASE_BREAK, NEXT_CASE_PENETRATION, NEXT_CASE_EDGE_EDGE };
 
-struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline hkVector4& operator=(const hkVector4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
-        return *this;
-    }
-    __forceinline void setSub3(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z;
-    }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline void setNeg4(const hkVector4& v) {
-        x = -v.x; y = -v.y; z = -v.z; w = -v.w;
-    }
-    __forceinline hkReal dot3(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        hkReal nx = a.y * b.z - a.z * b.y;
-        hkReal ny = a.z * b.x - a.x * b.z;
-        hkReal nz = a.x * b.y - a.y * b.x;
-        x = nx; y = ny; z = nz; w = 0;
-    }
+    hkPadSpu<int> m_dimA;                    // 0x00  corners in use of A (1 to 4)
+    hkPadSpu<int> m_dimB;                    // 0x04  corners in use of B
+    hkPadSpu<int> m_maxDimA;                 // 0x08
+    hkPadSpu<int> m_maxDimB;                 // 0x0c
+    hkPadSpu<int> m_doNotHandlePenetration;  // 0x10
+    hkPadSpu<int> m_featureChange;           // 0x14
+    int m_pad18[2];
+    hkVector4 m_verticesA[4];                // 0x20
+    hkVector4 m_dummy[4];                    // 0x60
+    hkVector4 m_verticesBinA[4];             // 0xa0  the corners of B in the space of A
+    hkVector4 m_verticesBinB[4];             // 0xe0  the same corners in the space of B
+    hkVector4 m_supportVec;                  // 0x120 from the closest point of B to the one of A
+    ClosestLineResult m_closestLineResult;   // 0x130
+    hkVector4 m_checkTriangleDots;           // 0x160
+    hkPadSpu<int> m_lastDimB;                // 0x170
+    int m_supportState;                      // 0x174 8: the normal comes from a face of B, -8: from a face of A
+
+    ReduceResult reduceDimension();
+    int TestTriangle(const hkVector4& point, hkVector4* tri, int support);
+    int ClipSegment(hkVector4* vA, hkVector4* vB, hkPadSpu<int>& dimA, hkPadSpu<int>& dimB, hkBool fromEdgeEdge, int support);
 };
 
-struct hkBool {
-    char m_bool;
-    hkBool(bool b) { m_bool = (char)b; }
-    operator bool() const { return m_bool != 0; }
-};
-
-extern const signed char g_maskToIndex[16];   // 0xfea5a0
-
-int Math_ClosestPointsSegments(const hkVector4* a, const hkVector4* dA, const hkVector4* b, const hkVector4* dB, hkVector4* out);
-
-struct __declspec(align(16)) hkpGsk {
-    int m_dimA, m_dimB;
-    int pad_8[6];
-    hkVector4 m_vA[8];        // +0x20, vertices then their copies in local space
-    hkVector4 m_vB[8];        // +0xa0
-    hkVector4 m_normal;       // +0x120
-    hkVector4 m_closest[4];   // +0x130
-    int m_prevDimB;           // +0x170
-    int m_flip;               // +0x174
-
-    int handleEdgeFace(hkVector4* edge, hkVector4* face, int* dimEdge, int* dimFace, hkBool wasEdge, int side);   // 0xb07330
-    int testTriangle(const hkVector4& point, hkVector4* tri, int side);                                          // 0xb05b00
-    int solve();
-};
-
-static __forceinline void handleVertexEdge(hkVector4* edge, const hkVector4& p, int* count, int side, hkVector4& normal) {
-    hkVector4 d, b, a;
-    d.setSub4(edge[1], edge[0]);
-    b.setSub4(edge[1], p);
-    a.setSub4(edge[0], p);
+static __forceinline void handlePointEdge(hkVector4* p, hkVector4* edge, hkPadSpu<int>& dim, hkVector4& sepOut, int support)
+{
+    hkVector4 d; d.setSub4(edge[1], edge[0]);
+    hkVector4 b; b.setSub4(edge[1], p[0]);
+    hkVector4 a; a.setSub4(edge[0], p[0]);
     hkReal da = d.dot3(a);
     hkReal db = d.dot3(b);
     int sb = db < 0.0f ? 8 : 0;
     int sa = da < 0.0f ? 8 : 0;
-    if (sb != sa) {
-        hkVector4 cross;
-        cross.setCross(b, a);
-        if (side == 8)
-            normal.setCross(d, cross);
-        else
-            normal.setCross(cross, d);
-    } else {
-        if (sb) {
-            edge[0] = edge[1];
-            edge[4] = edge[5];
-        }
-        --*count;
-        if (side == 8)
-            normal.setSub4(p, edge[0]);
-        else
-            normal.setSub4(edge[0], p);
+    if (sb != sa)
+    {
+        hkVector4 n; n.setCross(b, a);
+        if (support == 8) sepOut.setCross(d, n);
+        else sepOut.setCross(n, d);
+    }
+    else
+    {
+        if (sb) { edge[0] = edge[1]; edge[4] = edge[5]; }
+        dim = dim - 1;
+        if (support == 8) sepOut.setSub4(p[0], edge[0]);
+        else sepOut.setSub4(edge[0], p[0]);
     }
 }
 
-// FUNCTION: 00b0b5a0 ?solve@hkpGsk@@QAEHXZ
-int hkpGsk::solve() {
-    const int &zu1 = m_dimA, &zu2 = m_dimA, &zu3 = m_dimA, &zu4 = m_dimA, &zu5 = m_dimA, &zu6 = m_dimA, &zu7 = m_dimA;
-    m_flip = 0;
-    for (;;) {
-        int dimA = m_dimA;
-        int dimB = m_dimB;
-        switch ((dimA << 3) | dimB) {
+// FUNCTION: 00b0b5a0
+hkGsk::ReduceResult hkGsk::reduceDimension()
+{
+    m_supportState = 0;
+    while (1)
+    {
+        switch ((m_dimA << 3) | m_dimB)
+        {
         case (1 << 3) | 1:
-            m_normal.setSub4(m_vA[0], m_vB[0]);
+            m_supportVec.setSub4(m_verticesA[0], m_verticesBinA[0]);
             goto done;
-        case (2 << 3) | 3: {
-    const int &zu8 = m_dimA, &zu9 = m_dimA, &zu10 = m_dimA, &zu11 = m_dimA, &zu12 = m_dimA, &zu13 = m_dimA;
-            int prev = m_prevDimB;
-            int r = handleEdgeFace(m_vA, m_vB, &m_dimA, &m_dimB, prev == 2, 8);
-            switch (r) {
-            case 1: return 1;
-            case 2: goto edgeEdge;
+        case (2 << 3) | 3:
+        {
+            const int prev = m_lastDimB; NextCase next = (NextCase)ClipSegment(m_verticesA, m_verticesBinA, m_dimA, m_dimB, prev == 2, 8);
+            switch (next)
+            {
+            case NEXT_CASE_PENETRATION: goto penetration;
+            case NEXT_CASE_EDGE_EDGE: goto edgeEdge;
             default: goto done;
             }
         }
-        case (3 << 3) | 2: {
-            int prev = m_prevDimB;
-            int r = handleEdgeFace(m_vB, m_vA, &m_dimB, &m_dimA, prev == 2, -8);
-            switch (r) {
-            case 1: return 1;
-            case 2: goto edgeEdge;
+        case (3 << 3) | 2:
+        {
+            const int prev = m_lastDimB; NextCase next = (NextCase)ClipSegment(m_verticesBinA, m_verticesA, m_dimB, m_dimA, prev == 2, -8);
+            switch (next)
+            {
+            case NEXT_CASE_PENETRATION: goto penetration;
+            case NEXT_CASE_EDGE_EDGE: goto edgeEdge;
             default: goto done;
             }
         }
         case (2 << 3) | 2:
-        edgeEdge: {
-    const int &zu14 = m_dimA, &zu15 = m_dimA, &zu16 = m_dimA, &zu17 = m_dimA, &zu18 = m_dimA, &zu19 = m_dimA;
-            hkVector4 dA; dA.setSub4(m_vA[1], m_vA[0]);
-            hkVector4 dB; dB.setSub4(m_vB[1], m_vB[0]);
-            int mask = Math_ClosestPointsSegments(m_vA, &dA, m_vB, &dB, m_closest);
-
-            if (mask) {
-                if (mask & 1) {
-                    m_vA[0] = m_vA[1];
-                    m_dimA = 1;
-                } else if (mask & 2) {
-                    m_dimA = 1;
-                }
-                if (mask & 4) {
-                    m_vB[0] = m_vB[1];
-                    m_vB[4] = m_vB[5];
-                    m_dimB = 1;
-                } else if (mask & 8) {
-                    m_dimB = 1;
-                }
-                continue;
+        edgeEdge:
+        {
+            hkVector4 dA; dA.setSub4(m_verticesA[1], m_verticesA[0]);
+            hkVector4 dB; dB.setSub4(m_verticesBinA[1], m_verticesBinA[0]);
+            int result = Math_ClosestPointsSegments(m_verticesA[0], dA, m_verticesBinA[0], dB, m_closestLineResult);
+            if (result == 0)
+            {
+                m_supportVec.setCross(dA, dB);
+                hkVector4 diff; diff.setSub4(m_verticesA[0], m_verticesBinA[0]);
+                if (diff.dot3(m_supportVec) < 0.0f) m_supportVec.setNeg4(m_supportVec);
+                goto done;
             }
-    const int &zu20 = m_dimA, &zu21 = m_dimA, &zu22 = m_dimA, &zu23 = m_dimA;
-            m_normal.setCross(dA, dB);
-            hkVector4 d; d.setSub4(m_vA[0], m_vB[0]);
-
-            if (m_normal.dot3(d) < 0.0f) m_normal.setNeg4(m_normal);
-            goto done;
+            if (result & 1) { m_verticesA[0] = m_verticesA[1]; m_dimA = 1; }
+            else if (result & 2) { m_dimA = 1; }
+            if (result & 4) { m_verticesBinA[0] = m_verticesBinA[1]; m_verticesBinB[0] = m_verticesBinB[1]; m_dimB = 1; }
+            else if (result & 8) { m_dimB = 1; }
+            continue;
         }
-        default:
-            return 1;
-        case (1 << 3) | 4: {
-            int i = Geom_TriangleSweepTest(*(const SVec4*)&m_vA[0], (const SVec4*)m_vB, 1.0f);
-            if (i < 0) return 1;
-            m_dimB--;
-            m_vB[i] = m_vB[3];
-            m_vB[i + 4] = m_vB[7];
+        case (1 << 3) | 4:
+        {
+            int i = Geom_TriangleSweepTest(m_verticesA[0], m_verticesBinA, 1.0f);
+            if (i < 0) goto penetration;
+            m_dimB = m_dimB - 1;
+            m_verticesBinA[i] = m_verticesBinA[3];
+            m_verticesBinB[i] = m_verticesBinB[3];
         }
-        case (1 << 3) | 3: {
-    const int &zu24 = m_dimA, &zu25 = m_dimA, &zu26 = m_dimA, &zu27 = m_dimA;
-            int r = testTriangle(m_vA[0], m_vB, 8);
-            if (r == 14) goto done;
-            int i = g_maskToIndex[r];
-            if (i >= 0) {
-                int j = g_edgeLut[i];
-                int k = g_edgeLut[i + 2];
-                hkVector4 d, e1, e2;
-                d.setSub4(m_vA[0], m_vB[i]);
-                e1.setSub4(m_vB[j], m_vB[i]);
-                e2.setSub4(m_vB[k], m_vB[i]);
-    const int &zu28 = m_dimA, &zu29 = m_dimA, &zu30 = m_dimA, &zu31 = m_dimA, &zu32 = m_dimA;
-                m_dimB = 2;
-
-                if (d.dot3(e1) < 0.0f) {
-                    m_vB[j] = m_vB[2];
-                    m_vB[j + 4] = m_vB[6];
-    const int &zu33 = m_dimA, &zu34 = m_dimA, &zu35 = m_dimA, &zu36 = m_dimA, &zu37 = m_dimA, &zu38 = m_dimA;
-                    if (d.dot3(e2) < 0.0f) {
-                        if (k == m_dimB) k = j;
-                        m_dimB--;
-                        m_vB[k] = m_vB[m_dimB];
-                        m_vB[k + 4] = m_vB[m_dimB + 4];
+        case (1 << 3) | 3:
+        {
+            int mask = TestTriangle(m_verticesA[0], m_verticesBinA, 8);
+            if (mask == 14) goto done;
+            int index = g_gskFaceTbl[mask];
+            if (index >= 0)
+            {
+                int i1 = g_nextIdx[index];
+                int i2 = g_nextIdx[index + 2];
+                hkVector4 a; a.setSub4(m_verticesA[0], m_verticesBinA[index]);
+                hkVector4 b; b.setSub4(m_verticesBinA[i1], m_verticesBinA[index]);
+                hkVector4 c; c.setSub4(m_verticesBinA[i2], m_verticesBinA[index]);
+                if (a.dot3(b) < 0.0f)
+                {
+                    m_dimB = 2; m_verticesBinA[i1] = m_verticesBinA[2]; m_verticesBinB[i1] = m_verticesBinB[2];
+                    if (a.dot3(c) < 0.0f)
+                    {
+                        if (i2 == m_dimB) i2 = i1;
+                        m_dimB = m_dimB - 1;
+                        m_verticesBinA[i2] = m_verticesBinA[m_dimB]; m_verticesBinB[i2] = m_verticesBinB[m_dimB];
                     }
-                } else {
-                    m_vB[k] = m_vB[2];
-                    hkVector4& q = m_vB[k + 4];
-                    const hkVector4& p = m_vB[6];
-                    q.x = p.x; q.y = p.y; q.z = p.z;
-                    if (k + 4) q.w = p.w; else q.w = p.w;
+                }
+                else
+                {
+                    m_dimB = 2; m_verticesBinA[i2] = m_verticesBinA[2]; m_verticesBinB[i2] = m_verticesBinB[2];
                 }
                 continue;
             }
-
-            i += 8;
-            if (i > 3) i = 1;
-            m_dimB--;
-            m_vB[i] = m_vB[2];
-            m_vB[i + 4] = m_vB[6];
+            index += 8;
+            if (index > 3) index = 1;
+            m_dimB = m_dimB - 1;
+            m_verticesBinA[index] = m_verticesBinA[2]; m_verticesBinB[index] = m_verticesBinB[2];
         }
         case (1 << 3) | 2:
-            handleVertexEdge(m_vB, m_vA[0], &m_dimB, 8, m_normal);
+            handlePointEdge(m_verticesA, m_verticesBinA, m_dimB, m_supportVec, 8);
             goto done;
-        case (4 << 3) | 1: {
-            int i = Geom_TriangleSweepTest(*(const SVec4*)&m_vB[0], (const SVec4*)m_vA, -1.0f);
-            if (i < 0) return 1;
-            m_dimA--;
-            m_vA[i] = m_vA[3];
+        case (4 << 3) | 1:
+        {
+            int i = Geom_TriangleSweepTest(m_verticesBinA[0], m_verticesA, -1.0f);
+            if (i < 0) goto penetration;
+            m_dimA = m_dimA - 1;
+            m_verticesA[i] = m_verticesA[3];
         }
-        case (3 << 3) | 1: {
-    const int &zu39 = m_dimA, &zu40 = m_dimA, &zu41 = m_dimA, &zu42 = m_dimA, &zu43 = m_dimA, &zu44 = m_dimA, &zu45 = m_dimA;
-            int r = testTriangle(m_vB[0], m_vA, -8);
-            if (r == 14) goto done;
-            int i = g_maskToIndex[r];
-            if (i >= 0) {
-                int j = g_edgeLut[i];
-                int k = g_edgeLut[i + 2];
-                hkVector4 d, e1, e2;
-                d.setSub4(m_vB[0], m_vA[i]);
-                e1.setSub4(m_vA[j], m_vA[i]);
-                e2.setSub4(m_vA[k], m_vA[i]);
-    const int &zu46 = m_dimA, &zu47 = m_dimA, &zu48 = m_dimA;
-                m_dimA = 2;
-    const int &zu49 = m_dimA, &zu50 = m_dimA, &zu51 = m_dimA, &zu52 = m_dimA, &zu53 = m_dimA, &zu54 = m_dimA, &zu55 = m_dimA;
-                if (d.dot3(e1) < 0.0f) {
-                    m_vA[j] = m_vA[2];
-
-                    if (d.dot3(e2) < 0.0f) {
-                        if (k == m_dimA) k = j;
-                        m_dimA--;
-                        m_vA[k] = m_vA[m_dimA];
+        case (3 << 3) | 1:
+        {
+            int mask = TestTriangle(m_verticesBinA[0], m_verticesA, -8);
+            if (mask == 14) goto done;
+            int index = g_gskFaceTbl[mask];
+            if (index >= 0)
+            {
+                int i1 = g_nextIdx[index];
+                int i2 = g_nextIdx[index + 2];
+                hkVector4 a; a.setSub4(m_verticesBinA[0], m_verticesA[index]);
+                hkVector4 b; b.setSub4(m_verticesA[i1], m_verticesA[index]);
+                hkVector4 c; c.setSub4(m_verticesA[i2], m_verticesA[index]);
+                if (a.dot3(b) < 0.0f)
+                {
+                    m_dimA = 2; m_verticesA[i1] = m_verticesA[2];
+                    if (a.dot3(c) < 0.0f)
+                    {
+                        if (i2 == m_dimA) i2 = i1;
+                        m_dimA = m_dimA - 1;
+                        m_verticesA[i2] = m_verticesA[m_dimA];
                     }
-                } else {
-                    m_vA[k] = m_vA[2];
+                }
+                else
+                {
+                    m_dimA = 2; m_verticesA[i2] = m_verticesA[2];
                 }
                 continue;
             }
-    const int &zu56 = m_dimA, &zu57 = m_dimA, &zu58 = m_dimA, &zu59 = m_dimA, &zu60 = m_dimA, &zu61 = m_dimA, &zu62 = m_dimA;
-            i += 8;
-            if (i > 3) i = 1;
-            m_dimA--;
-            m_vA[i] = m_vA[2];
+            index += 8;
+            if (index > 3) index = 1;
+            m_dimA = m_dimA - 1;
+            m_verticesA[index] = m_verticesA[2];
         }
         case (2 << 3) | 1:
-            handleVertexEdge(m_vA, m_vB[0], &m_dimA, -8, m_normal);
+            handlePointEdge(m_verticesBinA, m_verticesA, m_dimA, m_supportVec, -8);
             goto done;
+        default:
+        penetration:
+            return REDUCE_PENETRATION;
         }
     }
 done:
-    m_prevDimB = m_dimB;
-    return 0;
+    m_lastDimB = m_dimB;
+    return REDUCE_OK;
 }
+
