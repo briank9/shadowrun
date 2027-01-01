@@ -1,4 +1,4 @@
-// STATUS: 99.9% one row left: the first prefetch of the position loop adds its two address registers in the other order
+// STATUS: MATCH
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 #include <xmmintrin.h>
@@ -17,12 +17,11 @@ struct __declspec(align(16)) Vec4 {
 
     Vec4() {}
     Vec4(const float& a, const float& b, const float& c, const float& d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Vec4& operator=(const Vec4& v) {
+    Vec4(const Vec4& v) {
         float a = v.x, b = v.y, c = v.z, d = v.w;
         x = a; y = b; z = c; w = d;
-        return *this;
     }
+    Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 
 // 004beb20 and 004bec70 are the separate copies of these two.
@@ -40,24 +39,25 @@ struct __declspec(align(16)) Quat {
 
     Quat() {}
     Quat(const float& a, const float& b, const float& c, const float& d) : x(a), y(b), z(c), w(d) {}
-    Quat(const Quat& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    Quat(const Quat& v) : x(v[0]), y(v[1]), z(v[2]), w(v[3]) {}
     Quat& operator=(const Quat& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return (&x)[i]; }
     static const Quat& Identity() {
         static Quat identity(0.0f, 0.0f, 0.0f, 1.0f);
         return identity;
     }
-    const float& operator[](int i) const { return (&x)[i]; }
     __forceinline Quat& operator*=(const Quat& p) {
-        *this = Quat((*this)[3] * p.x + (*this)[0] * p.w + (*this)[1] * p.z - (*this)[2] * p.y,
-                     (*this)[3] * p.y + (*this)[1] * p.w + (*this)[2] * p.x - (*this)[0] * p.z,
-                     (*this)[3] * p.z + (*this)[2] * p.w + (*this)[0] * p.y - (*this)[1] * p.x,
-                     (*this)[3] * p.w - (*this)[0] * p.x - (*this)[1] * p.y - (*this)[2] * p.z);
+        *this = Quat(w * p.x + x * p.w + y * p.z - z * p.y,
+                     w * p.y + y * p.w + z * p.x - x * p.z,
+                     w * p.z + z * p.w + x * p.y - y * p.x,
+                     w * p.w - x * p.x - y * p.y - z * p.z);
         return *this;
     }
     __forceinline Quat Multiply(const Quat& p) const { Quat r(*this); r *= p; return r; }
     __forceinline Quat operator*(const Quat& p) const { return Multiply(p); }
     float Length() const { return sqrtf(x*x + y*y + z*z + w*w); }
-    void Scale(const float& f) { x *= f; y *= f; z *= f; w *= f; }
+    void Scale(const float& f) { (*this)[0] *= f; (*this)[1] *= f; (*this)[2] *= f; (*this)[3] *= f; }
     __forceinline void Normalize() {
         float length = Length();
         float zero = g_zero;
@@ -98,9 +98,9 @@ template<class T> inline void Prefetch(const T* p) { _mm_prefetch((const char*)p
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight; weight.x = weight.y = weight.z = weight.w = t;
     Quat identity = Quat::Identity();
+    // Only the two prefetch pointers are __restrict: without it the compiler places these prefetches later.
     const char* rbase = src->base;
     const Quat* r = (const Quat*)(rbase + src->rot);
-    // Only the two prefetch pointers are __restrict. That alone swaps the address registers of these prefetches.
     const Quat* __restrict rFirst = r;
     Prefetch(rFirst);
     const Vec4* p = (const Vec4*)(rbase + src->pos);
@@ -152,33 +152,33 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     for (int i = 0; i < src->nPos; i += 8) {
         Prefetch(dp + i + 8);
         Prefetch(p + i + 8);
-        for (int j = 0; j < 8; j += 4) {
-            AddWeighted(dp, p, i + j, t);
-            AddWeighted(dp, p, i + j + 1, t);
-            AddWeighted(dp, p, i + j + 2, t);
-            AddWeighted(dp, p, i + j + 3, t);
+        for (int j = 8; j > 0; j -= 4) {
+            AddWeighted(dp, p, i + (8 - j), t);
+            AddWeighted(dp, p, i + (9 - j), t);
+            AddWeighted(dp, p, i + (10 - j), t);
+            AddWeighted(dp, p, i + (11 - j), t);
         }
     }
 
     for (int i = 0; i < src->nScale; i += 8) {
         Prefetch(ds + i + 8);
         Prefetch(s + i + 8);
-        for (int j = 0; j < 8; j += 4) {
-            AddWeighted(ds, s, i + j, t);
-            AddWeighted(ds, s, i + j + 1, t);
-            AddWeighted(ds, s, i + j + 2, t);
-            AddWeighted(ds, s, i + j + 3, t);
+        for (int j = 8; j > 0; j -= 4) {
+            AddWeighted(ds, s, i + (8 - j), t);
+            AddWeighted(ds, s, i + (9 - j), t);
+            AddWeighted(ds, s, i + (10 - j), t);
+            AddWeighted(ds, s, i + (11 - j), t);
         }
     }
 
     for (int i = 0; i < src->nFloat; i += 32) {
         Prefetch(df + i + 32);
         Prefetch(f + i + 32);
-        for (int j = 0; j < 32; j += 4) {
-            MaxChannel(df, f, i + j, t);
-            MaxChannel(df, f, i + j + 1, t);
-            MaxChannel(df, f, i + j + 2, t);
-            MaxChannel(df, f, i + j + 3, t);
+        for (int j = 32; j > 0; j -= 4) {
+            MaxChannel(df, f, i + (32 - j), t);
+            MaxChannel(df, f, i + (33 - j), t);
+            MaxChannel(df, f, i + (34 - j), t);
+            MaxChannel(df, f, i + (35 - j), t);
         }
     }
 
