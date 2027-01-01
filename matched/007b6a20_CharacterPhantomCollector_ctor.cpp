@@ -1,4 +1,4 @@
-// STATUS: 48.7% frame size exact, 32 bytes longer; 356 instruction rows differ with stack slots ignored, 472 with slots (363 and 479 before, same counter)
+// STATUS: 49.3% frame size exact, 20 bytes longer (8489 of 8469); 332 instruction rows differ with stack slots ignored, 450 with slots (337 and 453 before, same counter)
 // DOES: [Movement] Moves a character for one step: works out the wanted speed from the input and the path it follows, asks the physics how far it can go, and places and turns it.
 // left: the original loads cfg from the stack at every use, which leaves edi to info and ebx to proxy after the path block, here cfg and proxy take them; register order of the first rotation; the second rotation; one collector destructor call that the original merges
 // NOTE: not sure of: cfg as a reference to the returned pointer, and the second normalized vector written back into dir (original uses the stack slot of dir)
@@ -85,6 +85,8 @@ struct Mat3 {
         r.y = a.y * v.x + b.y * v.y + c.y * v.z;
         r.z = a.z * v.x + b.z * v.y + c.z * v.z;
     }
+    __forceinline Vec3 Turned(const Vec3& v) const { Vec3 r; Rotate(r, v); return r; }
+    __forceinline Vec3 ToWorld(const Vec3& v) const { Vec3 r; r.x = a.x * v.x + b.x * v.y + c.x * v.z; r.y = a.y * v.x + b.y * v.y + c.y * v.z; r.z = a.z * v.x + b.z * v.y + c.z * v.z; return r; }
 };
 struct Matrix : Mat3 {
     Vec3 pos;
@@ -615,7 +617,7 @@ void CharCtl::Update(float dt)
     Info* info = m_infoH.Get();
     Vec3 want;
     {
-    Vec3 dir(info->mat.Rotated(Vec3(m_cc0, 0.0f, m_cc8)));
+    Vec3 dir(info->mat.Turned(Vec3(m_cc0, 0.0f, m_cc8)));
     want = m_bd0.Flat2();
     if (NearEqualI(want, Zero(), Tol())) { want.z = dir.z; want.y = dir.y; want.x = dir.x; }
     if (m_d88 > 0.0f) {
@@ -732,7 +734,7 @@ void CharCtl::Update(float dt)
         Vec3 e;
         e = Vec3(0.0f, m_yaw, 0.0f);
         m.SetFromEuler(e);
-        Vec3 r = m.Rotated(Fwd()); SetVec4(&input.m_forward, &r);
+        const Vec3& r = m.Rotated(Fwd()); SetVec4(&input.m_forward, &r);
     }
     if (m_cf0) {
         SurfaceInfo surf;
@@ -846,8 +848,9 @@ void CharCtl::Update(float dt)
             CountDown(this, dt);
         }
     } else if (m_dac < m_pathCount) {
-            const Vec3& bp = GetBody(m_infoH.Get())->pos;
-            Vec3 d = m_path[m_dac].pos - bp;
+            Body* bd = GetBody(m_infoH.Get());
+            Elem* e = &m_path[m_dac];
+            Vec3 d = e->pos - bd->pos;
             if (m_dac == 0) {
                 m_d9c.x = d.x;
                 m_d9c.z = d.z;
@@ -862,8 +865,7 @@ void CharCtl::Update(float dt)
                 CountDown(this, dt);
             }
     } else if (hasTarget) {
-            Vec3 r;
-            info->mat.Rotate(r, m_c6c);
+            const Vec3& r = info->mat.ToWorld(m_c6c);
             output.m_velocity.x = r.x;
             output.m_velocity.z = r.z;
     }
