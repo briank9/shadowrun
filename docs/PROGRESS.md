@@ -83,7 +83,7 @@ _As of 2027-01-01 18:25 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | jar311 | - | 102 |
-| briank9 | 1: hard_2381 | 22 |
+| briank9 | 1: hard_2381 | 21 |
 | FiveDollarBagel | 1: hard_2389 | 5 |
 | burkewm | - | 1 |
 | Bryman360 | 1: hard_2361 | 0 |
