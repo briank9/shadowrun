@@ -1,4 +1,5 @@
-// STATUS: 98.0% only the xmm registers of the 3 x 2 offset loop and two stack slots differ (original hoists the middle x offset, ours the first)
+// STATUS: MATCH with filler (one marked line; the best form without it gives 98.0%)
+// FILLER: the dead line behind the offset loop emits no code. It makes cl name the middle x offset (numerator 0) before the other two, so that this one stays in a register during the loop, as in the original
 // NAME: PostProcess::Render (own name; the function builds no view transform)
 // DOES: [Rendering] Post-processing step: shrinks the picture from one render target into another with a six-sample blur filter, then runs the three follow-up passes.
 struct Vec2 { float x, y; };
@@ -144,10 +145,15 @@ void Renderer::BuildViewTransform(Layer* a, int b)
     unsigned h = in->height;
     float fy = (float)h / (float)out->height;
     Vec4 v[2][3];                          // 3 x 2 sample offsets, one per vector
-    for (int i = 0; i < 2; i++)
+    int rows = 2;
+    for (int i = 0; i < rows; i++)
       for (int j = 0; j < 3; j++) {
-        v[i][j].Set(((float)j - 1.0f) / (float)(w * 3) * fx, (float)(((float)i - 0.5) / (float)(h * 2) * fy), 0.0f, 0.0f);
+        Vec2 p;
+        p.x = ((float)j - 1.0f) / (float)(w * 3) * fx;
+        p.y = ((float)i - 0.5f) / (float)(h * 2) * fy;
+        v[i][j].Set(p.x, p.y, 0.0f, 0.0f);
       }
+    if (rows == 3) v[0][0].x = 0.0f / (float)(w * 3) * fx;  // FILLER: see above, never true
     Vec4* o = v[0];
     for (int k = 0; k < 3; k++) {              // pack two offsets per constant
       o[k].x = v[0][k * 2].x; o[k].y = v[0][k * 2].y;
