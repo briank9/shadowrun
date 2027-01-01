@@ -1,4 +1,4 @@
-// STATUS: 87.4% both rotations nearly exact, timers and meter exact but for one addend; left: landing block (the original keeps main, other and cfg in their slots and loads them at each use), a few SSE2 role swaps
+// STATUS: 89.3% timers, meter and both rotations nearly exact; left: landing block (the original reloads cfg from its slot in each branch and keeps the result of the second look-up in ecx), a few SSE2 role swaps
 // DOES: [Animation] Per-tick update of a character: clears flag bits older than a quarter second, advances timers and blends, turns the velocity into the new facing, moves the body, sets the ground/air/glide sound levels, posts footsteps, and plays the soft, medium or hard landing with its event.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
@@ -492,11 +492,11 @@ void Biped::vf2C(Frame* frame) {
         if (IsActive()) {
             if (impact.y < -5.0f) {
                 lastImpact = impact;
-                Controller* main = Tn(Resolve(primary[index]));
+                Controller* main = Resolve(primary[index]);
                 Controller* volatile other = Tn(Resolve(secondary[index]));
                 int variant = LandingVariant(style);
                 bool full = ratio >= 1.0f;
-                bool blended = false;
+                int blended = 0;
                 if (-impact.y > cfg->hard && !full) {
                     PlayState(main,52,variant);
                     PlayOverride(other,20,1);
