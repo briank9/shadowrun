@@ -28360,7 +28360,7 @@ matched/0070e650_std_bad_alloc_ctor_dtor.cpp	722654d86788	0070e650	std::bad_allo
 matched/0070ead0_Global_ReleaseSingletons_Octet.cpp	b63e5c722af6	0070ead0	Global_ReleaseSingletons_Octet	100.0	301
 matched/0070ec00_Buf_FreeField0.cpp	e225c9a1f216	0070ec00	Buf_FreeField0	100.0	20
 matched/0070ec20_CommandLine_ParseArgs.cpp	b87ead6afc64	0070ec20	CommandLine_ParseArgs	100.0	1170
-matched/0070f0c0_sr_srApplication_vf33.cpp	cebc44b389cb	0070f0c0	sr::srApplication::vf33	85.3	2901
+matched/0070f0c0_sr_srApplication_vf33.cpp	061092bf9256	0070f0c0	sr::srApplication::vf33	100.0	2901
 matched/0070fc20_Session_ResetState.cpp	7b4f791a06ed	0070fc20	Session_ResetState	100.0	306
 matched/0070fd60_Connect_EnsureParamError.cpp	721f1a2b393d	0070fd60	Connect_EnsureParamError	100.0	209
 matched/0070fe40_sr_srApplication_vf23.cpp	0a0ac72ca603	0070fe40	sr::srApplication::vf23	100.0	129
@@ -46506,7 +46506,7 @@ matched/00987d10_FUN_00987d10.cpp	661d2c7a3074	00987d10	FUN_00987d10	100.0	18
 matched/00987d30_FUN_00987d30.cpp	90177a5cd407	00987d30	FUN_00987d30	100.0	12
 matched/00987d40_w_InitializeCriticalSection.cpp	5316b00ada73	00987d40	w_InitializeCriticalSection	100.0	37
 matched/00987d70_w_DeleteCriticalSection.cpp	1ca0861d9e09	00987d70	w_DeleteCriticalSection	100.0	12
-matched/00987d80_Process_FindByNameSignature.cpp	53ab53578c9d	00987d80	Process_FindByNameSignature	87.4	673
+matched/00987d80_Process_FindByNameSignature.cpp	f81f79385e0d	00987d80	Process_FindByNameSignature	100.0	673
 matched/00988030_Session_ReleaseHandleLocked.cpp	cc9a9b4c013d	00988030	Session_ReleaseHandleLocked	100.0	58
 matched/00988070_Live_CheckSignInStatus.cpp	b77d87eaa818	00988070	Live_CheckSignInStatus	100.0	213
 matched/00988150_Session_ReleaseIfValid.cpp	86f5f37b6018	00988150	Session_ReleaseIfValid	100.0	106

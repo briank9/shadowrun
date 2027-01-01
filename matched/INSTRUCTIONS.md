@@ -353,6 +353,13 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   - The factors of an SSE2 product are sorted by value number, floats modulo 2048: number 4100 ranks below 1200. So two components of one vector can stand on different sides.
   - Steps that move numbers without code: one more nested helper gives its locals later numbers; reading a vector by index instead of by name moves its parts to the late group; min and max as macros instead of inline templates lower the locals by about 150.
   - 008befb0: a list of about 30 forms of the 3 x 2 offset loop that do not work is in log/hard_2354.tsv. Do not repeat them. Reading `p.y` or `p[1]` directly in `Set` puts fy, 0.5 and h*2 in the right registers, but x0 and x1 are then swapped.
+- **0070f0c0 85.3% to 100% with marked filler (PR 2920); logs for 008befb0, 0096c5f0, 0096ba50, 009e99e0, 00514380 (PRs 2916 to 2919):**
+  - A register looks wrong? Vary the blocks BEFORE it too. `if (jobs && g_game) { Game* game = g_game; ... }` joined a later `Finish(0)` with the register that holds zero; `if (jobs) { if (Game* game = g_game) { ... } }` gives the same test and leaves the 0 alone. That also made a `volatile` unnecessary.
+  - cl puts a variable that is set once into the expression that uses it, and that decides which operand of `old + step` comes first. 56,000 plain rewordings did not change it; a variable set in two equal arms (marked filler) did.
+  - Operand order of SSE2 products: count the wrong factor pairs instead of looking at the score. In a sum of two products the one with the larger `id1 + 2 * id2` comes first, modulo 2048. A `(double)` cast on one term moves the order of the whole sum.
+  - 0096c5f0 and 0096ba50: forms with every operand in the right order exist (log lines), only the register kept in the second product is wrong, in both at the same spot. Look for one common cause.
+  - 008befb0: the original loads only the MIDDLE of the three x offsets before the loop. Three columns written out, with the column number in a float variable and x, y through a pair, give all loop registers; only the order of the stores is open (log/hard_2383.tsv).
+  - 009e99e0: small rewordings add up their wrong rows, pairs and groups of them are no way on. 00514380: do not repeat the 426 forms in log/hard_2358.tsv.
   - WHERE THESE LESSONS MAY HELP NEXT (not tried there yet unless it says so; open functions on Dec 29):
     - 00be6010, 00b09ac0, 00a9e7f0: they still have an empty `hkVector4() {}`. Take it out and look at the rows again.
     - 00c18080, 00c1f810, 00b09ac0 (only swapped pairs left): take the helper set of 00b0eb80 as a whole; scan the symbol count to 256 and look at each place by itself, then
