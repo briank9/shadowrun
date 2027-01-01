@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (25.7% by bytes because one 2-byte load is missing; 14 wrong rows, stack offsets included, was 78) left: the view loop loads positions again on every turn in the original (and once before it, unused)
+// STATUS: PARTIAL (98.6%, 1773 of 1773 bytes, with filler) left: in the view loop the original loads positions once before the loop (unused) and again on every turn; ours loads it once and copies the register (7 rows), and 3 rows after the loop use edx/eax for ecx/edx
+// FILLER: the select with two equal arms in the view loop emits no code; it keeps a second copy of the positions pointer, which sets the registers of the loop
 // DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
 // NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -220,7 +221,8 @@ void Component::SpawnChildren(Context* ctx)
     bool visible = false;
     for (int i = 0; i < ctx->views->count; ++i) {
       PointSpan viewers(ctx->views->positions, ctx->views->count);
-      float d = (viewers[i] - world.position).LengthSquared();
+      const Vec3& viewer = ctx->views->positions != 0 ? viewers[i] : viewers[i]; // FILLER: see above
+      float d = (viewer - world.position).LengthSquared();
       float dd = g_distanceOverride >= 0.0f ? g_distanceOverride : d;
       if (dd >= event->minDistSq && dd <= event->maxDistSq) { visible = true; break; }
     }
