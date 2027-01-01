@@ -1,77 +1,116 @@
-// STATUS: 99.1% exact size and frame, no filler; left: x87 operand order at 8 places (e1/e2 dot v0, one product of both edge crosses, the y row of the B direction, three places of the B vertex transform) and one lea operand order, they follow the symbol numbers
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest features of two convex shapes (GJK): reduces the current point sets to the nearest vertex, edge or face, asks each shape for a new supporting vertex until nothing changes, and returns the separating normal with the distance in w.
-// NOTE: one copy of every vector helper serves all places. In _setTransformedPos the reference to *this comes after the three component loads; that order gives the registers of the B vertex transform.
-typedef float hkReal;
+// SOURCE: the structure (reduce step, test, three searches for a new corner, end part) and what the members mean were learned from the Halo 3 decompilation (github.com/summers-aaron/halo-3, MIT, Copyright (c) 2026 Aaron Summers), which has the same Havok 4.5 code for the Xbox 360. The text and the vector helpers are our own.
+// NOTE: one copy of every vector helper serves all places; no filler.
+// NOTE: the original is probably one plain loop: reduce, test, A (odd rounds), B, A (even rounds), end. Here the blocks stand in another order, tied together with goto: the order of the x87 operands follows the numbers
+// that the compiler gives its temporaries, and those follow the order of the text. This order was found by fitting and is not proven. The plain loop with the same helpers comes out 12 bytes shorter and differs in 128 rows.
 #include <math.h>
 #pragma intrinsic(fabs)
 
+typedef float hkReal;
+typedef hkReal hkSimdReal;
+typedef const hkSimdReal& hkSimdRealParameter;
+
 namespace hkMath {
     __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
-    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    __forceinline hkReal sqrt(hkReal r) { return sqrtf(r); }
     __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
 
-struct hkSimdReal { float m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(float r) : m_real(r) {} __forceinline operator float() const { return m_real; } };
-struct hkMatrix3;
+// a member that is padded to 16 bytes on the SPU and plain everywhere else
+template <class T> class hkPadSpu {
+public:
+    __forceinline hkPadSpu() {}
+    __forceinline void operator=(const T& v) { m_storage = v; }
+    __forceinline operator T() const { return m_storage; }
+private:
+    T m_storage;
+};
+
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } };
+
 struct hkRotation;
 struct hkTransform;
-__declspec(align(16)) struct hkVector4 {
-  hkReal x, y, z, w;
-    __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
-    __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.x - b.x; y = a(1) - b(1); z = a.z - b.z; }
-    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b.z; const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b(3); }
-    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline float lengthSquared3() const { return dot3(*this); }
-    __forceinline void _setRotatedInverseDir(const hkRotation& r, const hkVector4& v);
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 != 0.0f ? hkMath::sqrtInverse(l2) : 0.0f; }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { (*this)(0) = a; (*this)(1) = b; (*this)(2) = c; (*this)(3) = d; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void mul4(hkSimdRealParameter s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline const hkSimdReal dot3(const hkVector4& a) const { return (*this)(0) * a.x + (*this)(1) * a.y + (*this)(2) * a.z; }
+    __forceinline const hkSimdReal lengthSquared3() const { return ((*this)(0) * (*this)(0)) + ((*this)(1) * (*this)(1)) + ((*this)(2) * (*this)(2)); }
+    __forceinline const hkSimdReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-  __forceinline hkVector4() {}
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { (*this)(0) = a; y = b; z = c; w = d; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b)
+    {
+        const hkReal nx = a(1) * b(2) - a(2) * b(1);
+        const hkReal ny = a(2) * b(0) - a(0) * b(2);
+        const hkReal nz = a(0) * b(1) - a(1) * b(0);
+        set(nx, ny, nz, 0.0f);
+    }
+    __forceinline void _setRotatedInverseDir(const hkRotation& r, const hkVector4& v);
+    __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
+
 struct hkMatrix3 {
-  hkVector4 m_col0, m_col1, m_col2;
-  __forceinline hkMatrix3() {}
-  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
-  __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
-  __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
-  __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  __forceinline const hkReal operator()(int r, int c) const { return getColumn(c)(r); }
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkMatrix3() {}
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
-  hkRotation m_rotation;
-  hkVector4 m_translation;
-  __forceinline hkTransform() {}
-  __forceinline const hkRotation& getRotation() const { return m_rotation; }
-  __forceinline hkTransform(const hkTransform& t) {
-    const hkVector4 r0 = t.m_rotation.m_col0; const hkVector4 r1 = t.m_rotation.m_col1; const hkVector4 r2 = t.m_rotation.m_col2; const hkVector4 r3 = t.m_translation;
-    m_rotation.getColumn(0) = r0; m_rotation.getColumn(1) = r1; m_rotation.getColumn(2) = r2; m_translation = r3;
-  }
-  __forceinline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
-  __forceinline const hkVector4& getColumn(int i) const { return m_rotation.getColumn(i); }
-  __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  __forceinline const hkReal operator()(int r, int c) const { return getColumn(c)(r); }
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline hkTransform(const hkTransform& t)
+    {
+        const hkVector4 r0 = t.m_rotation.getColumn(0);
+        const hkVector4 r1 = t.m_rotation.getColumn(1);
+        const hkVector4 r2 = t.m_rotation.getColumn(2);
+        const hkVector4 r3 = t.m_translation;
+        m_rotation.getColumn(0) = r0;
+        m_rotation.getColumn(1) = r1;
+        m_rotation.getColumn(2) = r2;
+        m_translation = r3;
+    }
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
 };
-__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& d = *this; d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2 + t(0, 3); d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2 + t(1, 3); d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2 + t(2, 3); d(3) = 0; }
-__forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const hkVector4& v) { const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& d = *this; d(0) = r(0, 0) * v0 + r(1, 0) * v1 + r(2, 0) * v2; d(1) = r(0, 1) * v0 + r.getColumn(1).y * v1 + r(2, 1) * v2; d(2) = r.m_col2(0) * v0 + r(1, 2) * v1 + r(2, 2) * v2; d(3) = 0; }
 
-__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+__forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const hkVector4& v)
 {
-  hkTransform unaliased = t;
-  int i = numVectors - 1;
-  do
-  {
-    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
-  } while (--i >= 0);
+    const hkReal v0 = v(0);
+    const hkReal v1 = v(1);
+    const hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = r(0,0) * v0 + r(1,0) * v1 + r(2,0) * v2;
+    d(1) = r(0,1) * v0 + r(1,1) * v1 + r(2,1) * v2;
+    d(2) = r(0,2) * v0 + r(1,2) * v1 + r(2,2) * v2;
+    d(3) = 0;
 }
-struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t.m_rotation.m_col0.x * v0 + t.m_rotation.m_col1.x * v1 + t.m_rotation.m_col2.x * v2 + t.m_translation.x;
+    d(1) = t.m_rotation.m_col0.y * v0 + t.m_rotation.m_col1.y * v1 + t.m_rotation.m_col2.y * v2 + t.m_translation.y;
+    d(2) = t.m_rotation.m_col0.z * v0 + t.m_rotation.m_col1.z * v1 + t.m_rotation.m_col2.z * v2 + t.m_translation.z;
+    d(3) = 0;
+}
+
+static __forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+    hkTransform unaliased = t;
+    int i = numVectors - 1;
+    do { vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]); } while (--i >= 0);
+}
 
 struct hkConvexShape {
     virtual void v00() const; virtual void v01() const; virtual void v02() const; virtual void v03() const;
@@ -80,12 +119,14 @@ struct hkConvexShape {
     virtual void getSupportingVertex(const hkVector4& dir, hkVector4& out) const;
 };
 
-extern const signed char g_gskFaceTbl[16];
-extern const signed char g_nextIdx[5];
+extern const signed char g_gskFaceTbl[16];  // edge mask of a triangle -> corner to keep or edge
+extern const signed char g_nextIdx[5];      // 1 2 0 1 2: the next corner, and with +2 the one after it
 
-int Math_ClosestPointsSegments(const hkVector4* pA, const hkVector4* dA, const hkVector4* pB, const hkVector4* dB, void* out);
+struct ClosestLineResult { hkVector4 m_closestPointA; hkVector4 m_closestAminusClosestB; hkReal m_distanceSquared; };
+int Math_ClosestPointsSegments(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB, ClosestLineResult& out);
 
-// ---- 00b06c60 (file-local helper with a register calling convention) ----
+// The two file-local functions below are 00b06c60 and 00b05910 (matched in their own files). They have to stand here,
+// because the compiler passes their arguments in registers of its own choice.
 struct __declspec(align(16)) SVec4 {
     union { float v[4]; struct { float x, y, z, w; }; };
     float& operator()(int i) { return v[i]; }
@@ -137,8 +178,9 @@ static __declspec(noinline) int Geom_ClipPlanesToPoint(const SVec4& point, hkRea
 
 inline void swapReal(hkReal& a, hkReal& b) { hkReal t = a; a = b; b = t; }
 
-static __declspec(noinline) int Geom_TriangleSweepTest(const SVec4& point, const SVec4* verts, hkReal sign)
+static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point_, const hkVector4* verts_, hkReal sign)
 {
+    const SVec4& point = *(const SVec4*)&point_; const SVec4* verts = (const SVec4*)verts_;
     SVec4 bc, bd;
     struct FaceData {
         SVec4 ca, ad, ab, cd;
@@ -226,274 +268,320 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const SVec4& point, const
     return Geom_ClipPlanesToPoint(point, weights.v, verts);
 }
 
-static __forceinline int TriSweep(const hkVector4& p, const hkVector4* v, hkReal s)
-{
-    return Geom_TriangleSweepTest(*(const SVec4*)&p, (const SVec4*)v, s);
-}
-
 struct hkGsk {
-    int m_dimA;             // 0x00
-    int m_dimB;             // 0x04
-    int m_maxDimA;          // 0x08
-    int m_maxDimB;          // 0x0c
-    int m_noFallback;       // 0x10
-    int m_changed;          // 0x14
-    int m_pad18[2];
-    hkVector4 m_a[8];       // 0x20
-    hkVector4 m_b[8];       // 0xa0
-    hkVector4 m_normal;     // 0x120
-    char m_segOut[0x30];    // 0x130
-    hkVector4 m_weights;    // 0x160
-    int m_lastDimB;         // 0x170
-    int m_clipCode;         // 0x174
+    enum ReduceResult { REDUCE_OK, REDUCE_PENETRATION };
+    enum NextCase { NEXT_CASE_BREAK, NEXT_CASE_PENETRATION, NEXT_CASE_EDGE_EDGE };
 
-    int TestTriangle(const hkVector4& point, hkVector4* tri, int orient);
-    int ClipSegment(hkVector4* a, hkVector4* b, int* da, int* db, hkBool flip, int code);
-    void Fallback(const hkConvexShape* sA, const hkConvexShape* sB, const hkTransform& t);
-    int Compute(const hkConvexShape* sA, const hkConvexShape* sB, const hkTransform& aTb, hkVector4& out);
+    hkPadSpu<int> m_dimA;                    // 0x00  corners in use of A (1 to 4)
+    hkPadSpu<int> m_dimB;                    // 0x04  corners in use of B
+    hkPadSpu<int> m_maxDimA;                 // 0x08
+    hkPadSpu<int> m_maxDimB;                 // 0x0c
+    hkPadSpu<int> m_doNotHandlePenetration;  // 0x10
+    hkPadSpu<int> m_featureChange;           // 0x14
+    int m_pad18[2];
+    hkVector4 m_verticesA[4];                // 0x20
+    hkVector4 m_dummy[4];                    // 0x60
+    hkVector4 m_verticesBinA[4];             // 0xa0  the corners of B in the space of A
+    hkVector4 m_verticesBinB[4];             // 0xe0  the same corners in the space of B
+    hkVector4 m_supportVec;                  // 0x120 from the closest point of B to the one of A
+    ClosestLineResult m_closestLineResult;   // 0x130
+    hkVector4 m_checkTriangleDots;           // 0x160
+    hkPadSpu<int> m_lastDimB;                // 0x170
+    int m_supportState;                      // 0x174 8: the normal comes from a face of B, -8: from a face of A
+
+    __forceinline ReduceResult reduceDimension();
+    int TestTriangle(const hkVector4& point, hkVector4* tri, int support);
+    int ClipSegment(hkVector4* vA, hkVector4* vB, hkPadSpu<int>& dimA, hkPadSpu<int>& dimB, hkBool fromEdgeEdge, int support);
+    void handlePenetration(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkTransform& aTb);
+    int getClosestFeature(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkTransform& aTb, hkVector4& separatingNormal);
 };
 
-static __forceinline  void Geom_ComputeEdgeNormal(hkVector4* edge, const hkVector4& p, int* count, int side, hkVector4& normal) {
-    hkVector4 d, b, a;
-    d.setSub4(edge[1], edge[0]);
-    b.setSub4(edge[1], p);
-    a.setSub4(edge[0], p);
-    hkReal da = d.x * a.x + d(1) * a(1) + d(2) * a(2);
-    hkReal db = d.x * b.x + d(1) * b(1) + d(2) * b(2);
+static __forceinline void handlePointEdge(hkVector4* p, hkVector4* edge, hkPadSpu<int>& dim, hkVector4& sepOut, int support)
+{
+    hkVector4 d; d.setSub4(edge[1], edge[0]);
+    hkVector4 b; b.setSub4(edge[1], p[0]);
+    hkVector4 a; a.setSub4(edge[0], p[0]);
+    hkReal da = d.dot3(a);
+    hkReal db = d.dot3(b);
     int sb = db < 0.0f ? 8 : 0;
     int sa = da < 0.0f ? 8 : 0;
-    if (sb != sa) {
-        hkVector4 cross;
-        cross.setCross(b, a);
-        if (side == 8)
-            normal.setCross(d, cross);
-        else
-            normal.setCross(cross, d);
-    } else {
-        if (sb) {
-            edge[0] = edge[1];
-            edge[4] = edge[5];
-        }
-        --*count;
-        if (side == 8)
-            normal.setSub4(p, edge[0]);
-        else
-            normal.setSub4(edge[0], p);
+    if (sb != sa)
+    {
+        hkVector4 n; n.setCross(b, a);
+        if (support == 8) sepOut.setCross(d, n);
+        else sepOut.setCross(n, d);
     }
+    else
+    {
+        if (sb) { edge[0] = edge[1]; edge[4] = edge[5]; }
+        dim = dim - 1;
+        if (support == 8) sepOut.setSub4(p[0], edge[0]);
+        else sepOut.setSub4(edge[0], p[0]);
+    }
+}
+
+// signed square of the distance from b to a along the normal
+static __forceinline hkReal calcSupportDistance(const hkVector4& normal, const hkVector4& a, const hkVector4& b)
+{
+    hkVector4 d; d.setSub4(a, b);
+    hkReal r = d.dot3(normal);
+    return hkMath::fabs(r) * r;
+}
+
+__forceinline hkGsk::ReduceResult hkGsk::reduceDimension()
+{
+    m_supportState = 0;
+    while (1)
+    {
+        switch ((m_dimA << 3) | m_dimB)
+        {
+        case (1 << 3) | 1:
+            m_supportVec.setSub4(m_verticesA[0], m_verticesBinA[0]);
+            goto done;
+        case (2 << 3) | 3:
+        {
+            const int prev = m_lastDimB; NextCase next = (NextCase)ClipSegment(m_verticesA, m_verticesBinA, m_dimA, m_dimB, prev == 2, 8);
+            switch (next)
+            {
+            case NEXT_CASE_PENETRATION: goto penetration;
+            case NEXT_CASE_EDGE_EDGE: goto edgeEdge;
+            default: goto done;
+            }
+        }
+        case (3 << 3) | 2:
+        {
+            const int prev = m_lastDimB; NextCase next = (NextCase)ClipSegment(m_verticesBinA, m_verticesA, m_dimB, m_dimA, prev == 2, -8);
+            switch (next)
+            {
+            case NEXT_CASE_PENETRATION: goto penetration;
+            case NEXT_CASE_EDGE_EDGE: goto edgeEdge;
+            default: goto done;
+            }
+        }
+        case (2 << 3) | 2:
+        edgeEdge:
+        {
+            hkVector4 dA; dA.setSub4(m_verticesA[1], m_verticesA[0]);
+            hkVector4 dB; dB.setSub4(m_verticesBinA[1], m_verticesBinA[0]);
+            int result = Math_ClosestPointsSegments(m_verticesA[0], dA, m_verticesBinA[0], dB, m_closestLineResult);
+            if (result == 0)
+            {
+                m_supportVec.setCross(dA, dB);
+                hkVector4 diff; diff.setSub4(m_verticesA[0], m_verticesBinA[0]);
+                if (diff.dot3(m_supportVec) < 0.0f) m_supportVec.setNeg4(m_supportVec);
+                goto done;
+            }
+            if (result & 1) { m_verticesA[0] = m_verticesA[1]; m_dimA = 1; }
+            else if (result & 2) { m_dimA = 1; }
+            if (result & 4) { m_verticesBinA[0] = m_verticesBinA[1]; m_verticesBinB[0] = m_verticesBinB[1]; m_dimB = 1; }
+            else if (result & 8) { m_dimB = 1; }
+            continue;
+        }
+        case (1 << 3) | 4:
+        {
+            int i = Geom_TriangleSweepTest(m_verticesA[0], m_verticesBinA, 1.0f);
+            if (i < 0) goto penetration;
+            m_dimB = m_dimB - 1;
+            m_verticesBinA[i] = m_verticesBinA[3];
+            m_verticesBinB[i] = m_verticesBinB[3];
+        }
+        case (1 << 3) | 3:
+        {
+            int mask = TestTriangle(m_verticesA[0], m_verticesBinA, 8);
+            if (mask == 14) goto done;
+            int index = g_gskFaceTbl[mask];
+            if (index >= 0)
+            {
+                int i1 = g_nextIdx[index];
+                int i2 = g_nextIdx[index + 2];
+                hkVector4 a; a.setSub4(m_verticesA[0], m_verticesBinA[index]);
+                hkVector4 b; b.setSub4(m_verticesBinA[i1], m_verticesBinA[index]);
+                hkVector4 c; c.setSub4(m_verticesBinA[i2], m_verticesBinA[index]);
+                if (a.dot3(b) < 0.0f)
+                {
+                    m_dimB = 2; m_verticesBinA[i1] = m_verticesBinA[2]; m_verticesBinB[i1] = m_verticesBinB[2];
+                    if (a.dot3(c) < 0.0f)
+                    {
+                        if (i2 == m_dimB) i2 = i1;
+                        m_dimB = m_dimB - 1;
+                        m_verticesBinA[i2] = m_verticesBinA[m_dimB]; m_verticesBinB[i2] = m_verticesBinB[m_dimB];
+                    }
+                }
+                else
+                {
+                    m_dimB = 2; m_verticesBinA[i2] = m_verticesBinA[2]; m_verticesBinB[i2] = m_verticesBinB[2];
+                }
+                continue;
+            }
+            index += 8;
+            if (index > 3) index = 1;
+            m_dimB = m_dimB - 1;
+            m_verticesBinA[index] = m_verticesBinA[2]; m_verticesBinB[index] = m_verticesBinB[2];
+        }
+        case (1 << 3) | 2:
+            handlePointEdge(m_verticesA, m_verticesBinA, m_dimB, m_supportVec, 8);
+            goto done;
+        case (4 << 3) | 1:
+        {
+            int i = Geom_TriangleSweepTest(m_verticesBinA[0], m_verticesA, -1.0f);
+            if (i < 0) goto penetration;
+            m_dimA = m_dimA - 1;
+            m_verticesA[i] = m_verticesA[3];
+        }
+        case (3 << 3) | 1:
+        {
+            int mask = TestTriangle(m_verticesBinA[0], m_verticesA, -8);
+            if (mask == 14) goto done;
+            int index = g_gskFaceTbl[mask];
+            if (index >= 0)
+            {
+                int i1 = g_nextIdx[index];
+                int i2 = g_nextIdx[index + 2];
+                hkVector4 a; a.setSub4(m_verticesBinA[0], m_verticesA[index]);
+                hkVector4 b; b.setSub4(m_verticesA[i1], m_verticesA[index]);
+                hkVector4 c; c.setSub4(m_verticesA[i2], m_verticesA[index]);
+                if (a.dot3(b) < 0.0f)
+                {
+                    m_dimA = 2; m_verticesA[i1] = m_verticesA[2];
+                    if (a.dot3(c) < 0.0f)
+                    {
+                        if (i2 == m_dimA) i2 = i1;
+                        m_dimA = m_dimA - 1;
+                        m_verticesA[i2] = m_verticesA[m_dimA];
+                    }
+                }
+                else
+                {
+                    m_dimA = 2; m_verticesA[i2] = m_verticesA[2];
+                }
+                continue;
+            }
+            index += 8;
+            if (index > 3) index = 1;
+            m_dimA = m_dimA - 1;
+            m_verticesA[index] = m_verticesA[2];
+        }
+        case (2 << 3) | 1:
+            handlePointEdge(m_verticesBinA, m_verticesA, m_dimA, m_supportVec, -8);
+            goto done;
+        default:
+        penetration:
+            return REDUCE_PENETRATION;
+        }
+    }
+done:
+    m_lastDimB = m_dimB;
+    return REDUCE_OK;
 }
 
 // FUNCTION: 00b09ac0
-int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkTransform& aTb, hkVector4& out)
+int hkGsk::getClosestFeature(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkTransform& aTb, hkVector4& separatingNormal)
 {
+    transformPoints(aTb, m_verticesBinB, m_dimB, m_verticesBinA);
+    int iteration = 0;
+    hkReal epsilon = 1e-10f;
+    int oldDimSum;
+    ReduceResult reduceResult;
+    hkReal supportLenSq;
+    hkReal epsSupport;
+    goto reduce;
 
-    transformPoints(aTb, m_b + 4, m_dimB, m_b);
-    int iter = 0; hkReal eps = 1e-10f;
-    for (;;) {
-        iter++;
-        eps = eps + eps;
-        const int dimA = m_dimA; int oldSum = m_dimB + dimA;
-        m_clipCode = 0;
-        int degenerate;
-        for (;;) {
-            switch ((m_dimA << 3) | m_dimB) {
-            case 0x13: {
-                const int last = m_lastDimB; switch (ClipSegment(m_a, m_b, &m_dimA, &m_dimB, last == 2, 8)) { case 1: goto Ldegen; case 2: goto Lseg; default: goto Lfound; }
-            }
-            case 0x1a: {
-                const int last = m_lastDimB; switch (ClipSegment(m_b, m_a, &m_dimB, &m_dimA, last == 2, -8)) { case 1: goto Ldegen; case 2: goto Lseg; default: goto Lfound; }
-            }
-            case 0x12: {
-            Lseg:
-                hkVector4 dA; dA.setSub4(m_a[1], m_a[0]);
-                hkVector4 dB; dB.setSub4(m_b[1], m_b[0]);
-                int r = Math_ClosestPointsSegments(&m_a[0], &dA, &m_b[0], &dB, m_segOut);
-                if (r == 0) {
-                    m_normal.setCross(dA, dB);
-                    hkVector4 d; d.setSub4(m_a[0], m_b[0]);
-                    if (d.dot3(m_normal) < 0.0f) m_normal.setNeg4(m_normal);
-                    goto Lfound;
-                }
-                if (r & 1) { m_a[0] = m_a[1]; m_dimA = 1; }
-                else if (r & 2) { m_dimA = 1; }
-                if (r & 4) { m_b[0] = m_b[1]; m_b[4] = m_b[5]; m_dimB = 1; }
-                else if (r & 8) { m_dimB = 1; }
-                break;
-            }
-            case 0x0c: {
-                int r = TriSweep(m_a[0], m_b, 1.0f);
-                if (r < 0) goto Ldegen;
-                m_dimB--;
-                m_b[r] = m_b[3];
-                m_b[r + 4] = m_b[7];
-            }
-            case 0x0b: {
-                int r = TestTriangle(m_a[0], m_b, 8);
-                if (r == 14) goto Lfound;
-                int idx = g_gskFaceTbl[r];
-                if (idx >= 0) {
-                    int i1 = g_nextIdx[idx];
-                    int i2 = g_nextIdx[idx + 2];
-                    hkVector4 v0; v0.setSub4(m_a[0], m_b[idx]);
-                    hkVector4 e1; e1.setSub4(m_b[i1], m_b[idx]);
-                    hkVector4 e2; e2.setSub4(m_b[i2], m_b[idx]);
-                    m_dimB = 2;
-                    if (e1.dot3(v0) < 0.0f) {
-                        m_b[i1] = m_b[2]; m_b[i1 + 4] = m_b[2 + 4];
-                        if (e2.dot3(v0) < 0.0f) {
-                            if (i2 == m_dimB) i2 = i1;
-                            m_dimB--;
-                            m_b[i2] = m_b[m_dimB]; m_b[i2 + 4] = m_b[m_dimB + 4];
-                        }
-                    } else {
-                        m_b[i2] = m_b[2]; m_b[i2 + 4] = m_b[2 + 4];
-                    }
-                    break;
-                }
-                idx += 8;
-                if (idx > 3) idx = 1;
-                m_dimB--;
-                m_b[idx] = m_b[2]; m_b[idx + 4] = m_b[2 + 4];
-            }
-            case 0x0a:
-                Geom_ComputeEdgeNormal(m_b, m_a[0], &m_dimB, 8, m_normal);
-                goto Lfound;
-            case 0x21: {
-                int r = TriSweep(m_b[0], m_a, -1.0f);
-                if (r < 0) goto Ldegen;
-                m_dimA--;
-                m_a[r] = m_a[3];
-            }
-            case 0x19: {
-                int r = TestTriangle(m_b[0], m_a, -8);
-                if (r == 14) goto Lfound;
-                int idx = g_gskFaceTbl[r];
-                if (idx >= 0) {
-                    int i1 = g_nextIdx[idx];
-                    int i2 = g_nextIdx[idx + 2];
-                    hkVector4 v0; v0.setSub4(m_b[0], m_a[idx]);
-                    hkVector4 e1; e1.setSub4(m_a[i1], m_a[idx]);
-                    hkVector4 e2; e2.setSub4(m_a[i2], m_a[idx]);
-                    m_dimA = 2;
-                    if (e1.dot3(v0) < 0.0f) {
-                        m_a[i1] = m_a[2];
-                        if (e2.dot3(v0) < 0.0f) {
-                            if (i2 == m_dimA) i2 = i1;
-                            m_dimA--;
-                            m_a[i2] = m_a[m_dimA];
-                        }
-                    } else {
-                        m_a[i2] = m_a[2];
-                    }
-                    break;
-                }
-                idx += 8;
-                if (idx > 3) idx = 1;
-                m_dimA--;
-                m_a[idx] = m_a[2];
-            }
-            case 0x11:
-                Geom_ComputeEdgeNormal(m_a, m_b[0], &m_dimA, -8, m_normal);
-                goto Lfound;
-            case 0x09:
-                m_normal.setSub4(m_a[0], m_b[0]);
-                goto Lfound;
-            default:
-                goto Ldegen;
-            }
-        }
-    Lfound:
-        m_lastDimB = m_dimB;
-        degenerate = 0;
-        goto Ldone;
-    Ldegen:
-        degenerate = 1;
-    Ldone:
-        hkReal lenSq = m_normal.lengthSquared3();
-        m_changed |= m_dimA + m_dimB - oldSum;
-        hkVector4 d; d.setSub4(m_a[0], m_b[0]);
-        hkReal dist = d.dot3(m_normal);
-        if (degenerate) goto Lfallback;
+    // one round: reduce -> firstSupportA (odd rounds) -> supportB -> lastSupportA (even rounds) -> done
+lastSupportA:
+    if (!(iteration & 1) && m_dimA != m_maxDimA && m_supportState != 8)
+    {
+        hkVector4 dir; dir.setNeg4(m_supportVec);
+        shapeA->getSupportingVertex(dir, m_verticesA[m_dimA]);
+        if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[0]) > epsSupport)
         {
-            if (dist * hkMath::fabs(dist) <= lenSq * eps || lenSq < eps) goto Lfallback;
-            const hkReal thresh = lenSq * eps;
-            const int odd = iter & 1;
-            if (odd && m_dimA != m_maxDimA && m_clipCode != 8) {
-                hkVector4 dir; dir.setNeg4(m_normal);
-                shapeA->getSupportingVertex(dir, m_a[m_dimA]);
-                const int n = m_dimA;
-                const hkVector4* a = m_a; const hkVector4& nv = a[n];
-                hkVector4 q; q.setSub3(nv, m_a[0]);
-                hkReal s = q.dot3(dir);
-                s = s * hkMath::fabs(s);
-                if (s > thresh) {
-                    switch (n) {
-                    case 3: { hkVector4 q2; q2.setSub3(nv, m_a[2]); hkReal sq2 = q2.dot3(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto LtryB; }
-                    case 2: { hkVector4 q1; q1.setSub3(nv, m_a[1]); hkReal sq1 = q1.dot3(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto LtryB; }
-                    }
-                    m_dimA = n + 1;
-                    m_changed = 1;
-                    continue;
-                }
+            switch (m_dimA)
+            {
+            case 3: if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[2]) < epsSupport) break;
+            case 2: if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[1]) < epsSupport) break;
+            default:
+                m_dimA = m_dimA + 1;
+                m_featureChange = 1;
+                goto reduce;
             }
-        LtryB:
-            if (m_dimB != m_maxDimB && m_clipCode != -8) {
-                hkVector4 dir; dir._setRotatedInverseDir(aTb.getRotation(), m_normal);
-                shapeB->getSupportingVertex(dir, m_b[m_dimB + 4]);
-                const int n = m_dimB;
-                const hkVector4& nv = m_b[n + 4];
-                hkVector4 q; q.setSub3(nv, m_b[4]);
-                hkReal s = q.dot3(dir);
-                s = s * hkMath::fabs(s);
-                if (s > thresh) {
-                    switch (n) {
-                    case 3: { hkVector4 q2; q2.setSub3(nv, m_b[6]); hkReal sq2 = q2.dot3(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto LtryA; }
-                    case 2: { hkVector4 q1; q1.setSub3(nv, m_b[5]); hkReal sq1 = q1.dot3(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto LtryA; }
-                    }
-                    m_b[n]._setTransformedPos(aTb, nv);
-                    m_dimB++;
-                    m_changed = 1;
-                    continue;
-                }
-            }
-        LtryA:
-            if (!odd && m_dimA != m_maxDimA && m_clipCode != 8) {
-                hkVector4 dir; dir.setNeg4(m_normal);
-                shapeA->getSupportingVertex(dir, m_a[m_dimA]);
-                const int n = m_dimA;
-                const hkVector4& nv = m_a[n];
-                hkVector4 q; q.setSub3(nv, m_a[0]);
-                hkReal s = q.dot3(dir);
-                s = s * hkMath::fabs(s);
-                if (s > thresh) {
-                    switch (n) {
-                    case 3: { hkVector4 q2; q2.setSub3(nv, m_a[2]); hkReal sq2 = q2.dot3(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto Lfinal; }
-                    case 2: { hkVector4 q1; q1.setSub3(m_a[n], m_a[1]); hkReal sq1 = q1.dot3(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto Lfinal; }
-                    }
-                    m_dimA = n + 1;
-                    m_changed = 1;
-                    continue;
-                }
-            }
-            break;
         }
-    Lfallback:
-        if (m_noFallback == 0) {
-            Fallback(shapeA, shapeB, aTb);
-        } else {
-            if (m_dimA + m_dimB > 4) {
-                if (m_dimA > m_dimB) { m_dimA = 3; m_dimB = 1; }
-                else { m_dimA = 1; m_dimB = 3; }
-            }
-            return 4;
-        }
-        break;
     }
-Lfinal:
-    hkVector4 d; d.setSub4(m_a[0], m_b[0]);
-    m_normal.normalize3();
-    out = m_normal;
-    hkReal dist = m_normal.dot3(d);
-    out.w = dist;
-    m_normal.w = dist;
-    return 0;
+    goto done;
+
+supportB:
+    if (m_dimB != m_maxDimB && m_supportState != -8)
+    {
+        hkVector4 dir; dir._setRotatedInverseDir(aTb.getRotation(), m_supportVec);
+        shapeB->getSupportingVertex(dir, m_verticesBinB[m_dimB]);
+        if (calcSupportDistance(dir, m_verticesBinB[m_dimB], m_verticesBinB[0]) > epsSupport)
+        {
+            switch (m_dimB)
+            {
+            case 3: if (calcSupportDistance(dir, m_verticesBinB[m_dimB], m_verticesBinB[2]) < epsSupport) break;
+            case 2: if (calcSupportDistance(dir, m_verticesBinB[m_dimB], m_verticesBinB[1]) < epsSupport) break;
+            default:
+                m_verticesBinA[m_dimB]._setTransformedPos(aTb, m_verticesBinB[m_dimB]);
+                m_dimB = m_dimB + 1;
+                m_featureChange = 1;
+                goto reduce;
+            }
+        }
+    }
+    goto lastSupportA;
+
+firstSupportA:
+    if ((iteration & 1) && m_dimA != m_maxDimA && m_supportState != 8)
+    {
+        hkVector4 dir; dir.setNeg4(m_supportVec);
+        shapeA->getSupportingVertex(dir, m_verticesA[m_dimA]);
+        if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[0]) > epsSupport)
+        {
+            switch (m_dimA)
+            {
+            case 3: if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[2]) < epsSupport) break;
+            case 2: if (calcSupportDistance(dir, m_verticesA[m_dimA], m_verticesA[1]) < epsSupport) break;
+            default:
+                m_dimA = m_dimA + 1;
+                m_featureChange = 1;
+                goto reduce;
+            }
+        }
+    }
+    goto supportB;
+
+done:
+    {
+        hkVector4 diff; diff.setSub4(m_verticesA[0], m_verticesBinA[0]);
+        m_supportVec.normalize3();
+        separatingNormal = m_supportVec;
+        hkReal dist = diff.dot3(m_supportVec);
+        separatingNormal(3) = dist;
+        m_supportVec(3) = dist;
+        return 0;
+    }
+
+reduce:
+    iteration++;
+    epsilon *= 2.0f;
+    oldDimSum = m_dimA + m_dimB;
+    reduceResult = reduceDimension();
+    supportLenSq = m_supportVec.lengthSquared3();
+    m_featureChange = m_featureChange | (m_dimA + m_dimB - oldDimSum);
+    hkVector4 d; d.setSub4(m_verticesA[0], m_verticesBinA[0]);
+    hkReal dist = d.dot3(m_supportVec);
+    if (reduceResult != REDUCE_OK || hkMath::fabs(dist) * dist <= epsilon * supportLenSq || supportLenSq < epsilon)
+    {
+        if (!m_doNotHandlePenetration)
+        {
+            handlePenetration(shapeA, shapeB, aTb);
+            goto done;
+        }
+        if (m_dimA + m_dimB > 4)
+        {
+            if (m_dimA > m_dimB) { m_dimA = 3; m_dimB = 1; }
+            else { m_dimA = 1; m_dimB = 3; }
+        }
+        return 4;
+    }
+    epsSupport = epsilon * supportLenSq;
+    goto firstSupportA;
 }
