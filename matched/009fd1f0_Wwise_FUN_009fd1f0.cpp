@@ -1,4 +1,4 @@
-// STATUS: 89.9% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact 17112/17112; SequenceMatcher EX=319 NS=113, before EX=320 NS=114; DelayFilter wrap clamp as ternary fixes rows 2590-2591 reload pair; left: uLeft -= n at loop top matches rows 0-1128 and stack slots EX=362 NS=361 but flips uBlock in m_pRing1[2..4] to ebx, +64B; low-pass operand orders and comb index sums)
+// STATUS: 89.9% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler, size exact 17112/17112; 136 wrong rows with slots masked, before 138: RingBuf takes its first uRem from m_pEnd - m_pCur; DelayFilter wrap clamp as ternary fixes rows 2590-2591 reload pair; left: uLeft -= n at loop top matches rows 0-1128 and stack slots EX=362 NS=361 but flips uBlock in m_pRing1[2..4] to ebx, +64B; low-pass operand orders and comb index sums)
 // NAME: RampRoomVerb::Execute (5.1 function of the second reverb effect, see 009f6f10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -350,7 +350,7 @@ struct RingBuf {
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames) {
         float* p = m_pCur;
         float* pEnd = m_pEnd;
-        unsigned long uRem = (unsigned long)(pEnd - m_pCur);
+        unsigned long uRem = (unsigned long)(m_pEnd - m_pCur);
         unsigned long uBlock;
         unsigned long uDone;
         if (uRem < uFrames) {
