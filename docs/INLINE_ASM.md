@@ -9,6 +9,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Wwise float to int rounding (`RoundSub`) | 21 listed below | allowed since 2026-12-27, rule in `tools/match/asmrule.py` |
 | Fast square root (`FastSqrt`) | 2 listed below | allowed since 2026-12-27 for these two functions only, rule in `tools/match/asmrule.py` |
 | Rotate right (`RotateRight`) | 1 listed below | allowed since 2027-01-01 for this function only, rule in `tools/match/asmrule.py` |
+| FPU precision (`FpuBegin`, `FpuEnd`) | 8 matches listed below, 1 more function allowed | allowed since 2027-01-01 for these nine functions only, rule in `tools/match/asmrule.py` |
 | Havok breakpoint (`int 3`) | 5 matches, listed below | allowed since 2026-12-29 for the five big solver functions only, rule in `tools/match/asmrule.py` |
 
 Files with assembly are never counted in the main number. The files with allowed assembly are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -278,3 +279,42 @@ __forceinline unsigned RotateRight(unsigned v, unsigned s)
 | 004b5ca0 | `Hash_RotateSumBytes` | 72 | [Core] Makes a hash number from bytes: adds up each byte turned to the right by its position and clears the highest bit |
 
 The rule in `asmrule.py` names this one address. The same helper in any other function still scores 0, until the maintainer allows it there. Compiled with `/DPLAIN_CPP`, the file is plain C++.
+
+## FPU precision
+
+The clock functions of the game save the control word of the floating point unit in a global, set full precision, calculate, and put the saved word back (`fstcw`, `fldcw`). The compiler has no plain C++ form for these instructions; the library function `_controlfp` is a call. 00671a60 and 00671a80 are the two helpers as functions of their own, and the same code stands inlined in the other seven.
+
+```cpp
+#ifdef PLAIN_CPP // the same guard with the library function, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <float.h>
+__forceinline void FpuBegin() { g_fpuControl = _controlfp(0, 0); _controlfp(_PC_64, _MCW_PC); }
+__forceinline void FpuEnd() { _controlfp(g_fpuControl, _MCW_PC); }
+#else
+__forceinline void FpuBegin()
+{
+    // INLINE ASM: FPU precision
+    __asm { fstcw word ptr [g_fpuControl] }
+    unsigned short cw = (unsigned short)(g_fpuControl | 0x300);
+    // INLINE ASM: FPU precision
+    __asm { fldcw word ptr [cw] }
+}
+__forceinline void FpuEnd()
+{
+    // INLINE ASM: FPU precision
+    __asm { fldcw word ptr [g_fpuControl] }
+}
+#endif
+```
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 00671a60 | `Fpu_BeginFullPrecision` | 29 | [Time] Saves the control word of the floating point unit and sets it to full precision, for the calculations with the precise clock |
+| 00671a80 | `Fpu_EndFullPrecision` | 7 | [Time] Puts back the control word of the floating point unit that 00671a60 saved |
+| 00671ab0 | `Timer_QueryFrequency` | 93 | [Time] Asks Windows for the speed of the precise clock and keeps it, together with its inverse, for the timers |
+| 00671b90 | `w_QueryPerformanceCounter` | 56 | [Time] Reads the precise clock of Windows with the floating point unit set to full precision, and puts the old setting back |
+| 00671bd0 | `Math_ScaleInt64ToFloat` | 57 | [Time] Changes a count of the precise clock into seconds |
+| 00671c50 | `Clock_InitGlobals` | 368 | [Time] Start-up: makes the two global clocks of the game, the running one and the one that moves on by frames |
+| 00671dc0 | `Timer_AccumulateAndTick` | 214 | [Time] Takes back one pause of a clock. With the last one it runs again, adds the time to its offset and tells the clocks that depend on it |
+| 00671f90 | `Timer_GetPerfCounterSeconds` | 192 | [Time] Returns the time of a clock in seconds; while it is paused, the time at which it was stopped |
+
+The rule in `asmrule.py` names nine addresses: these eight and 00671ea0 (`Timer_UpdateElapsed`), which uses the same helpers and is not installed yet. The same helpers in any other function still score 0, until the maintainer allows it there. Compiled with `/DPLAIN_CPP`, the files have no assembly; `_controlfp` uses its own numbering of the bits, so the saved value in the global is then another one.
