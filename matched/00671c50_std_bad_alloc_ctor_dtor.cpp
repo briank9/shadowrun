@@ -1,6 +1,4 @@
-// STATUS: PARTIAL (16.8%)
-#include <float.h>
-// STATUS: 11.7% body exact except the inline-asm FPU precision guard (fnstcw [0x193da38] / or 0x300 / fldcw) that shifts everything
+// STATUS: MATCH with inline assembly (FPU precision, allowed by the maintainer on 2027-01-01, see docs/INLINE_ASM.md); not in the main count
 // DOES: [Time] Start-up: makes the two global clocks of the game, the running one and the one that moves on by frames.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -43,13 +41,36 @@ struct FrameClock : Clock {
 extern Generic::Clock* g_clock;        // 0x126dee8
 extern Generic::FrameClock* g_frameClock;  // 0x126deec
 
+// Saves the control word of the floating point unit and sets it to full precision; FpuEnd puts the saved one back.
+extern unsigned int g_fpuControl;      // 0x193da38, the saved control word
+#ifdef PLAIN_CPP // the same guard with the library function, for builds that need not match the exe (docs/INLINE_ASM.md)
+#include <float.h>
+__forceinline void FpuBegin() { g_fpuControl = _controlfp(0, 0); _controlfp(_PC_64, _MCW_PC); }
+__forceinline void FpuEnd() { _controlfp(g_fpuControl, _MCW_PC); }
+#else
+__forceinline void FpuBegin()
+{
+    // INLINE ASM: FPU precision
+    __asm { fstcw word ptr [g_fpuControl] }
+    unsigned short cw = (unsigned short)(g_fpuControl | 0x300);
+    // INLINE ASM: FPU precision
+    __asm { fldcw word ptr [cw] }
+}
+__forceinline void FpuEnd()
+{
+    // INLINE ASM: FPU precision
+    __asm { fldcw word ptr [g_fpuControl] }
+}
+#endif
+
 // FUNCTION: 00671c50
 void Clock_InitGlobals(float rate, float step)
 {
-    _controlfp(_PC_64, _MCW_PC);
+    FpuBegin();
     if (g_timerFreq == -1) Timer_QueryFrequency();
     g_invTimerFreq = 1.0 / (double)g_timerFreq;
     g_clock = new Generic::Clock(0);
     g_clock->Start();
     g_frameClock = new Generic::FrameClock(g_clock, rate, step);
+    FpuEnd();
 }
