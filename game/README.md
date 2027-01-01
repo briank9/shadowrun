@@ -568,6 +568,10 @@
 | `source/SrLiveConnection.cpp` | 2 (class `sr::SrLiveConnection`: invitations and the answers of hosts) | all match |
 | `source/SrGameSearch.cpp` | 25 (the quick match, the search for matches of friends, and how the matches are rated) | all match |
 | `source/XUICommands.cpp` | 77 (the orders of the menus and the two queues in which they wait; 33 of them copies of `std::deque`) | all match; left out: some copies of `std::deque` that also fit other addresses |
+| `source/XUISceneManager.cpp` | 56 (class `CXUISceneManager`: starts the menus, loads and shows the screens, alerts, keyboard and mouse for the menus), 236 copies of inline functions and containers | all match |
+| headers of `XUISceneManager.cpp` | the inline functions of all screens: `MenuStartScenes.h` 83, `MenuLoadingScenes.h` 31, `MenuLobbies.h` 79, `MenuPrivateMatch.h` 98, `MenuPublicMatch.h` 46, `MenuServers.h` 31, `MenuSettings.h` 97, `MenuTraining.h` 113, `MenuAlerts.h` 47, `MenuInGame.h` 50, `MenuControls.h` 48, `XuiElement.h` 24, `XuiModule.h` 17, `MenuScene.h` 9, `MenuSceneManager.h` 3, `XUIAlertCommand.h` 2 | all match |
+| `source/CXUIBaseScene.cpp` | 48 (class `CXUIBaseScene`, the base of all screens, and the base classes of lists, buttons and fields; only 0x00427240-0x00428000 so far), 14 copies | all match; left out: the small copy 0x004272d0, which a later part of the file brings |
+| `source/SrPCRenderThread.cpp` | 4 (class `srPCRenderThread`: makes the window and draws), 2 inline functions | all match |
 | `source/SrApplicationMenus.cpp` | 64 (the functions with which the menus give an order; movies, blocked buttons, cursor, drawing of the menus) | all match |
 | `source/SitAware.cpp` | 206 (situational awareness: call-out cooldowns, team HUD messages and markers, voice-chat speakers) | all match; left out: NoteCallOut 0x008b9ea0, UpdateSpeakerNames 0x008baf10, 9 unemitted container helpers |
 | `source/SrGameTypeSPRaceData.cpp` | 8 (per-race look overrides for srGameTypeSP; 30 total with inlines) | all match; left out: - |
@@ -1983,3 +1987,11 @@
 - `if (d <= 0) d = -d;` is not abs(); `bool r = f(); x = r == false ? a : b;` differs from `f() ? b : a`.
 - Make 64-bit times comparable with GetMilliseconds(); accessors that return by value change the order of the loads.
 - A constructor in place (`UserName(kInPlace)`) avoids the guard of the stack that a buffer in a called helper brings.
+- All screens of the menus are built from the same macros (`MENU_SCENE`, `MENU_SCENE_OPEN`, `MENU_CLASS_FUNCTIONS`): a new screen is its class, its list of messages and its members. Read `notes.md` of menu1 first.
+- A static helper in a header has one copy in each .cpp that uses it. Its `// INLINE:` line belongs at the end of that .cpp, with the address of its copy, not in the header: a file that includes the header without using the helper would fail otherwise.
+- A function that ends with `mov eax,1` / `xor eax,eax` while its callers test `al` returns bool from one expression with `||` and `&&`. With `if` and two returns cl writes `mov al,1`.
+- `f(LocalUserIndex(kNobody), LocalUserIndex(kNobody), true)` and `f(4, 4, true)` give different code: written-out objects share one register, converted ones are built in the place of the argument.
+- Two copies of the same container code with different heaps: look at the heap in `allocate`. The menus have an allocator of their own (`MenuAllocator`, heap 0x011e18b8).
+- To find the addresses of many container copies at once: compile the file, compare every COMDAT with the exe by its bytes without the addresses, then by the functions it calls and by the order. cl writes them in the same order as in the exe.
+- A base destructor that is called although it is one line long stands in another .cpp of the original: declare it in the header, write it in its own file (`Adept::RenderThread`, `sr::XUICommand`).
+- `operator delete(void*, int)` in a class: cl does not use it for a failed constructor, so `new` has no cleanup state.

@@ -13,7 +13,12 @@
 #include "GameUser.h"
 #include "HardcodedProfileList.h"
 #include "LiveCardApi.h"
+#include "MenuAlerts.h"
+#include "MenuInGame.h"
 #include "MenuScene.h"
+#include "MenuSettings.h"
+#include "MenuStartScenes.h"
+#include "MenuState.h"
 #include "PartyConnection.h"
 #include "PlayerProfile.h"
 #include "PlayerProfiles.h"
@@ -29,21 +34,9 @@
 #include "VideoSettings.h"
 
 extern bool g_isAlert37Wanted;                                         // 0x01942c79
-extern bool g_unknown11B63EB;                                          // 0x011b63eb
 extern bool g_unknown0109AC39;                                         // 0x0109ac39
-extern int  g_unknown0109AC58;                                         // 0x0109ac58
-extern int  g_unknown011B6410;                                         // 0x011b6410
 extern wchar_t g_chosenMember[];                                       // 0x011e1182  the name of the marked member of the party
 extern int  g_numMatchTypes;                                           // 0x010c76b0
-
-// The bots of the next match, for both teams.
-struct BotSettings
-{
-    int m_numBots[2];                                                  // +0x00
-    int m_skills[2];                                                   // +0x08
-    int m_races[2];                                                    // +0x10
-};
-extern BotSettings g_botSettings;                                      // 0x010c76bc
 
 // What is known about an alert.
 struct AlertInfo
@@ -979,10 +972,15 @@ void PostAboutPlayer(int kind, Netlib::LocalUserIndex user, const Netlib::UserId
 // INLINE: 0073e7d0 ?_Growmap@?$deque@PAVXUICommand@sr@@V?$allocator@PAVXUICommand@sr@@@std@@@std@@IAEXI@Z
 // INLINE: 0073e930 ??_GCommandQueue@sr@@QAEPAXI@Z
 // INLINE: 0073e9a0 ?push_back@?$deque@PAVXUICommand@sr@@V?$allocator@PAVXUICommand@sr@@@std@@@std@@QAEXABQAVXUICommand@sr@@@Z
-// INLINE: 0073b8d0 ?Open@?$MenuSceneOf@UCBugReport@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 0073ba90 ?Open@?$MenuSceneOf@UCAsserts@@$00$00UAlertScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 0073bc30 ?Open@?$MenuSceneOf@UCToast@@$00$00UAlertScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 0073ca00 ?Open@?$MenuSceneOf@UXUIMessageBox@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 00420970 ?Open@?$MenuSceneOf@UCSRNullScreen@@$0A@$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 00428f50 ?Open@?$MenuSceneOf@UCSettings@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 00734590 ?Open@?$MenuSceneOf@UCStats@@$0A@$0A@UCSRInGameScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073b8d0 ?Open@CBugReport@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073ba90 ?Open@CAsserts@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073bc30 ?Open@CToast@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 0073ca00 ?Open@XUIMessageBox@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00420970 ?Open@CSRNullScreen@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00428f50 ?Open@CSettings@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00734590 ?Open@CStats@@SAHULocalUserIndex@Netlib@@0_N@Z
+
+// The copies of the small functions for messages that this file has for itself (see XuiApi.h).
+// INLINE: 0073b4f0 ?InitMessage@@YAXPAUMenuMessage@@K@Z
+// INLINE: 0073b510 ?SetMessageData@@YAXPAUMenuMessage@@PAXK@Z
+// INLINE: 0073b530 ?SetInitMessage@@YAXPAUMenuMessage@@PAUInitMessageData@@PBX@Z

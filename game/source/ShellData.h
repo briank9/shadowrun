@@ -10,6 +10,7 @@
 #include "Filter.h"
 #include "GameMath.h"
 #include "GameState.h"
+#include "MenuData.h"
 #include "ResourceId.h"
 #include "SharedString.h"
 #include "SharedWString.h"
@@ -45,11 +46,17 @@ public:
 };
 
 // What a screen shows to choose a map and then a mode for it. The program has one, at 0x0109ac98. All names are ours.
-struct MapChoice
+struct MapChoice : public MenuData
 {
     enum { kMaxMaps = 100, kMaxModes = 50 };
 
-    int        m_unknown0;                                             // +0x00000
+    // INLINE: 004094c0 ??0MapChoice@sr@@QAE@XZ
+    MapChoice() : MenuData(kMaps)
+    {
+        m_numMaps = 0;
+        m_numModes = 0;
+    }
+
     wchar_t    m_titles[kMaxMaps][524];                                // +0x00004
     wchar_t    m_maxPlayers[kMaxMaps][60];                             // +0x19964
     wchar_t    m_names[kMaxMaps][60];                                  // +0x1c844

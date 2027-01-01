@@ -9,7 +9,7 @@
 #include "NodeReference.h"
 #include "SharedWString.h"
 
-struct CSRInGameScene;
+class CSRInGameScene;
 namespace DirectX { class Texture; }
 namespace Elemental { class BaseTexture; }
 
@@ -52,7 +52,7 @@ public:
     // Only when the display of the smartlink is on top: it shows whether the player aims at an enemy. The name is ours.
     void SetSmartlinkOnEnemy(bool isOnEnemy);
     // The pause menu is open, and no other screen is about to come.
-    static bool IsPauseMenuReady();
+    bool IsPauseMenuReady();
     // The same for the statistics.
     bool IsStatisticsScreenReady();
     // Some screen is open; the empty one and the smartlink do not count.
@@ -64,6 +64,8 @@ public:
     void RemoveScene(CSRInGameScene* scene);
     void RemoveClosedScenes();
     void RemoveAllScenes();
+    // Forgets the lines of the score board, for the next match.
+    void ClearScoreBoard();
 
     static NodeClassData* s_class;                                     // 0x01943530
 

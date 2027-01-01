@@ -30,6 +30,12 @@ RenderThread::RenderThread() : Generic::TriggeredThread("Render")
     m_application = 0;
 }
 
+// FUNCTION: 004d30d0 ??1RenderThread@Adept@@UAE@XZ
+RenderThread::~RenderThread()
+{
+    CloseHandle(m_doneEvent);
+}
+
 // Deletes the things that other threads handed over for it. If asked for, the graphics card gives up everything in use first.
 // FUNCTION: 004d31e0 ?DeleteUnused@RenderThread@Adept@@SAXPAV12@@Z
 void RenderThread::DeleteUnused(RenderThread* thread)
@@ -81,3 +87,4 @@ int RenderThread::Run()
 // INLINE: 004d3100 ??_GUnusedResource@DirectX@@QAEPAXI@Z
 // INLINE: 004d3130 ??_GUnusedEffect@DirectX@@QAEPAXI@Z
 // INLINE: 004d3160 ??_GUnusedLayout@DirectX@@QAEPAXI@Z
+// INLINE: 004d3190 ??_GRenderThread@Adept@@UAEPAXI@Z

@@ -327,7 +327,7 @@ void FillMenuData(MenuData* data)
             AddMissingPlayers((Scoreboard*)data);
         }
         break;
-    case MenuData::kTeamNames:
+    case MenuData::kMenuTexts:
         if (g_gameType != 0)
             ((srGameType*)g_gameType)->ListLobbyTeams((MenuTextLists*)data);
         break;

@@ -18,7 +18,10 @@
 #include "GameTypeMapReference.h"
 #include "GameUser.h"
 #include "LiveConnection.h"
+#include "MenuAlerts.h"
 #include "MenuScene.h"
+#include "MenuStartScenes.h"
+#include "MenuState.h"
 #include "MenuSceneManager.h"
 #include "MoviePlayer.h"
 #include "NetLock.h"
@@ -47,10 +50,10 @@
 extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* name);
 
 // Functions of the library of the menus. The names are ours.
-long __stdcall GetMenuDevice(void* context, void** device);            // 0x00ba47f8  with a reference of its own
+long __stdcall GetMenuDevice(MenuDrawContext context, DirectX::Direct3DDevice** device);            // 0x00ba47f8  with a reference of its own
 void __stdcall UpdateMenuLibrary(int unknown);                         // 0x00ba4ad6
 // Starts the menus.
-void StartMenus(void* instance, void* window, void* device, DirectX::PresentParameters* parameters,
+void StartMenus(void* instance, void* window, DirectX::Direct3DDevice* device, DirectX::PresentParameters* parameters,
                 const Elemental::RenderTargetManager::Picture* picture); // 0x0041fd30
 // Hands a button of a controller on to the menus.
 bool SendMenuButton(int button, int action, int user);                 // 0x00419200
@@ -121,7 +124,7 @@ static __forceinline void CheckOnlineUser()
 static __forceinline bool IsForOneUser()
 {
     enum { kSignInAlert = 58 };
-    AlertScene* alert = CXUISceneManager::s_instance->m_alertScene;
+    CAlertBase* alert = CXUISceneManager::s_instance->m_alertScene;
     return !alert || alert->m_alert != kSignInAlert;
 }
 
@@ -150,7 +153,7 @@ void srApplication::UpdateMenus()
 
     if (!g_isDedicatedServer)
     {
-        void* device;
+        DirectX::Direct3DDevice* device;
         GetMenuDevice(CXUISceneManager::s_instance->m_deviceContext, &device);
         if (!device)
         {
@@ -747,8 +750,8 @@ void AddMissingPlayers(Scoreboard* scores)
 }
 
 // Copies of the shared templates that the exe holds for the types of this file.
-// INLINE: 00420490 ?Open@?$MenuSceneOf@UCSRLogo@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 00420630 ?Open@?$MenuSceneOf@UCSRMainMenu@@$00$0A@UMenuScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00420490 ?Open@CSRLogo@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 00420630 ?Open@CSRMainMenu@@SAHULocalUserIndex@Netlib@@0_N@Z
 // INLINE: 00710550 ??1ListedPlayer@srApplication@sr@@QAE@XZ
 // INLINE: 00710b20 ??_EListedPlayer@srApplication@sr@@QAEPAXI@Z
 // INLINE: 007111b0 ??1?$Array@UListedPlayer@srApplication@sr@@@@QAE@XZ

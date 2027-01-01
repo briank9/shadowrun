@@ -27,6 +27,7 @@
 #include "HUDNavPoint.h"
 #include "HudRenderer.h"
 #include "HUDWindow.h"
+#include "MenuScene.h"
 #include "MenuSceneManager.h"
 #include "NamedObjects.h"
 #include "NetLock.h"
@@ -793,11 +794,10 @@ bool humanPlayer::ButtonToHud(int button, float x, float y, bool isPressed)
 bool humanPlayer::MoveInHud(float x, float y, bool isMouse)
 {
     struct AppFlags { char pad[0x650]; bool m_flag650; };
-    struct SceneFlags { char pad[0x24]; bool m_flag24; };
     if (((AppFlags*)g_application)->m_flag650 && isMouse)
     {
-        SceneFlags* scene = CXUISceneManager::s_instance ? (SceneFlags*)CXUISceneManager::s_instance->m_lastScene : 0;
-        if (!scene || scene->m_flag24)
+        CXUIBaseScene* scene = CXUISceneManager::s_instance ? CXUISceneManager::s_instance->m_lastScene : 0;
+        if (!scene || scene->m_unknown24)
             return true;
     }
     HUDWindow* window = m_window.LookUp();
@@ -811,10 +811,9 @@ bool humanPlayer::MoveInHud(float x, float y, bool isMouse)
 bool humanPlayer::LookInHud(float x, float y, bool isMouse)
 {
     struct AppFlags { char pad[0x650]; bool m_flag650; };
-    struct SceneFlags { char pad[0x24]; bool m_flag24; };
-    SceneFlags* scene;
+    CXUIBaseScene* scene;
     if (((AppFlags*)g_application)->m_flag650 && isMouse &&
-        (!CXUISceneManager::s_instance || (scene = (SceneFlags*)CXUISceneManager::s_instance->m_lastScene) == 0 || scene->m_flag24))
+        (!CXUISceneManager::s_instance || (scene = CXUISceneManager::s_instance->m_lastScene) == 0 || scene->m_unknown24))
         return true;
     HUDWindow* window = m_window.LookUp();
     if (window)

@@ -13,6 +13,12 @@ struct ScoreboardLine
 {
     enum { kNumCounters = 16 };
 
+    // INLINE: 00415380 ??0ScoreboardLine@sr@@QAE@XZ
+    ScoreboardLine()
+    {
+        m_player.Clear();
+        m_player.m_text[0] = 0;
+    }
     ScoreboardLine(const Adept::PlayerIdentifier& player);             // 0x00714640
 
     Adept::PlayerIdentifier m_player;                                  // +0x000
@@ -57,7 +63,17 @@ struct Scoreboard : public MenuData
 {
     enum { kNumTeams = 2 };
 
-    int m_unknown04;                                                   // +0x04
+    struct Team
+    {
+        SharedWString m_name;                                          // +0x00  a guess
+        int           m_unknown04;                                     // +0x04
+    };
+
+    // INLINE: 00423e90 ??0Scoreboard@sr@@QAE@XZ
+    Scoreboard() : MenuData(kScoreboard) { m_unknown04 = false; }
+
+    bool            m_unknown04;                                       // +0x04
     ScoreboardLines m_lines[kNumTeams];                                // +0x08
+    Team            m_teams[kNumTeams];                                // +0x28
 };
 }

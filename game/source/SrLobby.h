@@ -21,11 +21,17 @@ struct FoundMatchList : public MenuData
     enum { kMaxMatches = 50 };
     enum { kOpen = 0, kFull = 1, kNothing = 3 };                       // for m_states
 
+    // INLINE: 004126f0 ??0FoundMatchList@sr@@QAE@XZ
+    FoundMatchList() : MenuData(kFoundMatches), m_isLive(4), m_selectedSession()
+    {
+        memset(m_selectedName, 0, sizeof(m_selectedName));
+    }
+
     __forceinline void SetModeName(int line, const wchar_t* text) { wcscpy_s(m_modeNames[line], kMenuTextSize, text); }
     __forceinline void SetMapName(int line, const wchar_t* text) { wcscpy_s(m_mapNames[line], kMenuTextSize, text); }
 
     FoundMatchLine     m_lines[kMaxMatches];                           // +0x00004
-    int                m_isLive;                                       // +0x0ccb4  a guess
+    int                m_isLive;                                       // +0x0ccb4  a guess; 4 until the list is filled the first time
     Netlib::KeyPart<8> m_sessions[kMaxMatches];                        // +0x0ccb8
     wchar_t            m_hostNames[kMaxMatches][kMenuTextSize];        // +0x0ceac
     wchar_t            m_modeNames[kMaxMatches][kMenuTextSize];        // +0x1343c
@@ -38,6 +44,8 @@ struct FoundMatchList : public MenuData
     int                m_numPlaces[kMaxMatches];                       // +0x2680c
     int                m_states[kMaxMatches];                          // +0x268d4
     int                m_numMatches;                                   // +0x2699c
+    Netlib::KeyPart<8> m_selectedSession;                              // +0x269a0  a guess, like the next one
+    wchar_t            m_selectedName[260];                            // +0x269aa
 };
 
 extern FoundMatchList g_foundMatches;                                  // 0x011b6430

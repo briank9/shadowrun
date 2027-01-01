@@ -42,6 +42,7 @@ public:
 
     // Whether the graphics card can blend pictures of floats. It chooses between two versions of some shaders.
     bool CanBlendFloats() const { return m_canBlendFloats; }
+    void AllowFloatPictures(bool isAllowed) { m_unknown3C = isAllowed; }
 
 private:
     // A texture of its own for the target.

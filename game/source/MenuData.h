@@ -22,9 +22,11 @@ struct MenuData
 {
     enum Kind
     {
-        kScoreboard = 0, kMaps = 1, kTeamNames = 3, kMatchPlayers = 6, kExcludedMaps = 7, kMatchMaps = 8, kUnknown1B8 = 10,
-        kMatchSizes = 11, kPartyMembers = 12
+        kScoreboard = 0, kMaps = 1, kFoundMatches = 2, kMenuTexts = 3, kTeamNames = 4, kRaces = 5, kMatchPlayers = 6, kExcludedMaps = 7,
+        kMatchMaps = 8, kControls = 9, kUnknown1B8 = 10, kMatchSizes = 11, kPartyMembers = 12, kSound = 13, kVideo = 14, kPrivateMatch = 15
     };
+
+    MenuData(Kind kind) : m_kind(kind) {}
 
     int m_kind;                                                        // +0x00
 };
@@ -49,6 +51,16 @@ struct MatchPlayerLine
 struct MatchPlayerList : public MenuData
 {
     enum { kNumTeams = 2, kMaxPlayers = 16 };
+
+    // INLINE: 00412740 ??0MatchPlayerList@sr@@QAE@XZ
+    MatchPlayerList() : MenuData(kMatchPlayers)
+    {
+        for (int team = 0; team < kNumTeams; ++team)
+        {
+            for (int i = 0; i < kMaxPlayers; ++i)
+                m_localIndices[team][i] = Netlib::LocalUserIndex::kNobody;
+        }
+    }
 
     // The team has no players any more.
     // INLINE: 0074a1b0 ?ClearTeam@MatchPlayerList@sr@@QAEXH@Z
@@ -95,6 +107,9 @@ struct MatchPlayerList : public MenuData
 // The names of the teams.
 struct TeamNameList : public MenuData
 {
+    // INLINE: 00409520 ??0TeamNameList@sr@@QAE@XZ
+    TeamNameList() : MenuData(kTeamNames) {}
+
     MenuLine m_lines[2];                                               // +0x004
     int      m_numTeams;                                               // +0x834
 };
@@ -102,6 +117,9 @@ struct TeamNameList : public MenuData
 // The races that a player can choose.
 struct RaceList : public MenuData
 {
+    // INLINE: 00409530 ??0RaceList@sr@@QAE@XZ
+    RaceList() : MenuData(kRaces) {}
+
     MenuLine m_lines[50];                                              // +0x0004
     int      m_races[50];                                              // +0xccb4
     int      m_numRaces;                                               // +0xcd7c
@@ -111,6 +129,16 @@ struct RaceList : public MenuData
 struct MenuTextLists : public MenuData
 {
     enum { kNumFirstTexts = 10, kNumTeams = 2 };
+
+    // INLINE: 004126c0 ??0MenuTextLists@sr@@QAE@XZ
+    MenuTextLists() : MenuData(kMenuTexts)
+    {
+        for (int team = 0; team < kNumTeams; ++team)
+            m_numBots[team] = 10;
+        for (int team = 0; team < kNumTeams; ++team)
+            m_botSkills[team] = 6;
+        m_isInMatch = false;
+    }
 
     unsigned m_numBots[kNumTeams];                                     // +0x00004
     int      m_botSkills[kNumTeams];                                   // +0x0000c
@@ -127,6 +155,9 @@ struct MenuTextLists : public MenuData
 struct PartyMemberList : public MenuData
 {
     enum { kMaxMembers = 16 };
+
+    // INLINE: 00409590 ??0PartyMemberList@sr@@QAE@XZ
+    PartyMemberList() : MenuData(kPartyMembers) {}
 
     struct Line
     {
@@ -147,6 +178,9 @@ struct PartyMemberList : public MenuData
 // The maps that the player does not want to play.
 struct ExcludedMapsData : public MenuData
 {
+    // INLINE: 00412810 ??0ExcludedMapsData@sr@@QAE@XZ
+    ExcludedMapsData() : MenuData(kExcludedMaps), m_user(Netlib::LocalUserIndex::kNobody) {}
+
     Netlib::LocalUserIndex    m_user;                                  // +0x04
     PCNetwork::MapPreferences m_maps;                                  // +0x08
 };
@@ -156,6 +190,9 @@ struct MatchMapList : public MenuData
 {
     enum { kMaxMaps = 100 };
 
+    // INLINE: 00409540 ??0MatchMapList@sr@@QAE@XZ
+    MatchMapList() : MenuData(kMatchMaps) {}
+
     srGameTypeMasterEntry* m_maps[kMaxMaps];                           // +0x004
     int                    m_numMaps;                                  // +0x194
 };
@@ -163,6 +200,8 @@ struct MatchMapList : public MenuData
 // A value of the program whose meaning is not known.
 struct Unknown1B8Data : public MenuData
 {
+    Unknown1B8Data() : MenuData(kUnknown1B8) {}
+
     int m_unknown04;                                                   // +0x04
     int m_value;                                                       // +0x08
 };
@@ -170,6 +209,9 @@ struct Unknown1B8Data : public MenuData
 // How large the matches may be that the players look for.
 struct MatchSizesData : public MenuData
 {
+    // INLINE: 00409570 ??0MatchSizesData@sr@@QAE@XZ
+    MatchSizesData() : MenuData(kMatchSizes) {}
+
     PCNetwork::SizePreferences m_sizes[Netlib::LocalUserIndex::kNumUsers];   // +0x04
 };
 
@@ -177,6 +219,9 @@ struct MatchSizesData : public MenuData
 struct SoundPage : public MenuData
 {
     enum { kNumUsers = Netlib::LocalUserIndex::kNumUsers, kDefaultVolume = 8 };
+
+    // INLINE: 00409550 ??0SoundPage@sr@@QAE@XZ
+    SoundPage() : MenuData(kSound) {}
 
     int m_effects[kNumUsers];                                          // +0x04
     int m_music[kNumUsers];                                            // +0x14
@@ -188,6 +233,9 @@ struct SoundPage : public MenuData
 // The page for the picture.
 struct VideoPage : public MenuData
 {
+    // INLINE: 00409560 ??0VideoPage@sr@@QAE@XZ
+    VideoPage() : MenuData(kVideo) {}
+
     float    m_gamma;                                                  // +0x04
     unsigned m_width;                                                  // +0x08
     unsigned m_height;                                                 // +0x0c
@@ -207,6 +255,9 @@ struct PrivateMatchPage : public MenuData
 {
     enum { kDefaultSize = 16 };
 
+    // INLINE: 004095d0 ??0PrivateMatchPage@sr@@QAE@XZ
+    PrivateMatchPage() : MenuData(kPrivateMatch) {}
+
     int  m_size;                                                       // +0x04
     bool m_hasHandicap;                                                // +0x08
     bool m_unknown09;                                                  // +0x09
@@ -217,6 +268,10 @@ struct PrivateMatchPage : public MenuData
 struct ControlPage : public MenuData
 {
     enum { kNumUsers = Netlib::LocalUserIndex::kNumUsers };
+
+    // INLINE: 00415400 ??0ControlPage@sr@@QAE@XZ
+    ControlPage() : MenuData(kControls) {}
+    // INLINE: 00413080 ??1ControlPage@sr@@QAE@XZ
 
     int                  m_stickUpDownInOtherView[kNumUsers];          // +0x04
     int                  m_stickUpDown[kNumUsers];                     // +0x14

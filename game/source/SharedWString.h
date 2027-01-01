@@ -91,7 +91,7 @@ public:
 
     friend bool operator==(const SharedWString& a, const SharedWString& b) { return !(a != b.m_text); }
 
-    friend struct AlertScene;
+    friend class CAlertBase;
 
 private:
     long* GetCounter() const { return (long*)((char*)m_text - 4); }

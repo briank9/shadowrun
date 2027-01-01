@@ -9,7 +9,9 @@
 #include "ElementalBaseTexture.h"
 #include "ErrorList.h"
 #include "GameTypeMapReference.h"
+#include "MenuInGame.h"
 #include "MenuScene.h"
+#include "MenuStartScenes.h"
 #include "NodeReferenceCode.h"
 #include "ShellData.h"
 #include "SrApplication.h"
@@ -52,14 +54,14 @@ void XUIHudManager::UnregisterClass()
 }
 
 // Empties the lists of the scoreboard, if there is one.
-// FUNCTION: 00734080 ?ClearScoreBoard@sr@@YAXXZ
-void ClearScoreBoard()
+// FUNCTION: 00734080 ?ClearScoreBoard@XUIHudManager@sr@@QAEXXZ
+void XUIHudManager::ClearScoreBoard()
 {
     if (g_scoreBoard)
         g_scoreBoard->Clear();
 }
 
-// FUNCTION: 00734090 ?IsPauseMenuReady@XUIHudManager@sr@@SA_NXZ
+// FUNCTION: 00734090 ?IsPauseMenuReady@XUIHudManager@sr@@QAE_NXZ
 bool XUIHudManager::IsPauseMenuReady()
 {
     if (!CSRPauseMenu::s_instance)
@@ -154,7 +156,7 @@ void XUIHudManager::Save(IO::Stream* stream, ErrorList* errors)
 }
 
 // Takes a screen out of the list.
-// FUNCTION: 007350e0 ?RemoveScene@XUIHudManager@sr@@QAEXPAUCSRInGameScene@@@Z
+// FUNCTION: 007350e0 ?RemoveScene@XUIHudManager@sr@@QAEXPAVCSRInGameScene@@@Z
 void XUIHudManager::RemoveScene(CSRInGameScene* scene)
 {
     bool isChanged = false;
@@ -263,7 +265,7 @@ void XUIHudManager::RegisterClass()
 }
 
 // Moves a screen to the end of the list, where the one on top stands.
-// FUNCTION: 007361a0 ?PutOnTop@XUIHudManager@sr@@AAEXPAUCSRInGameScene@@@Z
+// FUNCTION: 007361a0 ?PutOnTop@XUIHudManager@sr@@AAEXPAVCSRInGameScene@@@Z
 void XUIHudManager::PutOnTop(CSRInGameScene* scene)
 {
     Scenes::iterator i = m_scenes.begin();
@@ -279,7 +281,7 @@ void XUIHudManager::PutOnTop(CSRInGameScene* scene)
 }
 
 // Like PutOnTop, for a screen that is not in the list.
-// FUNCTION: 00736250 ?AddScene@XUIHudManager@sr@@AAEXPAUCSRInGameScene@@@Z
+// FUNCTION: 00736250 ?AddScene@XUIHudManager@sr@@AAEXPAVCSRInGameScene@@@Z
 void XUIHudManager::AddScene(CSRInGameScene* scene)
 {
     m_scenes.push_back(scene);
@@ -336,80 +338,80 @@ void XUIHudManager::TogglePauseMenu(int number)
 }
 
 // The two screens that this file opens.
-// INLINE: 007343f0 ?Open@?$MenuSceneOf@UCSRPauseMenu@@$0A@$0A@UCSRInGameScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
-// INLINE: 007349d0 ?Open@?$MenuSceneOf@UCSRSmartlinkHUD@@$0A@$0A@UCSRInGameScene@@@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 007343f0 ?Open@CSRPauseMenu@@SAHULocalUserIndex@Netlib@@0_N@Z
+// INLINE: 007349d0 ?Open@CSRSmartlinkHUD@@SAHULocalUserIndex@Netlib@@0_N@Z
 // INSTANTIATE: template class std::vector<CSRInGameScene*>;
 // INSTANTIATE: template bool Node::IsA<sr::XUIHudManager>() const;
 // INLINE: 00734730 ??$IsA@VXUIHudManager@sr@@@Node@@QBE_NXZ
-// INLINE: 00734740 ?GetTopScene@XUIHudManager@sr@@ABEPAUCSRInGameScene@@XZ
+// INLINE: 00734740 ?GetTopScene@XUIHudManager@sr@@ABEPAVCSRInGameScene@@XZ
 // INLINE: 007343d0 ?IsAnyResultShown@srGameType@sr@@QBE_NXZ
 // INSTANTIATE: template class std::_Vector_const_iterator<CSRInGameScene*, std::allocator<CSRInGameScene*> >;
 // INSTANTIATE: template class std::_Vector_iterator<CSRInGameScene*, std::allocator<CSRInGameScene*> >;
-// INLINE: 00734120 ?size@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEIXZ
-// INLINE: 00734140 ??A?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEAAPAUCSRInGameScene@@I@Z
-// INLINE: 00734150 ?capacity@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEIXZ
-// INLINE: 00734180 ??0?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@XZ
-// INLINE: 00734190 ??C?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEPBQAUCSRInGameScene@@XZ
-// INLINE: 007341a0 ??E?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEAAV01@XZ
-// INLINE: 007341b0 ??8?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBE_NABV01@@Z
-// INLINE: 007341d0 ?_Xlen@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@KAXXZ
-// INLINE: 00734230 ??0?$allocator@PAUCSRInGameScene@@@std@@QAE@ABV01@@Z
-// INLINE: 00734240 ??0?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@PAPAUCSRInGameScene@@@Z
-// INLINE: 00734250 ?max_size@?$allocator@PAUCSRInGameScene@@@std@@QBEIXZ
-// INLINE: 00734260 ??G?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEHABV01@@Z
-// INLINE: 00734270 ??Y?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEAAV01@H@Z
-// INLINE: 00734290 ??$_Iter_random@PAPAUCSRInGameScene@@PAPAU1@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAUCSRInGameScene@@0@Z
-// INLINE: 007342a0 ??$_Ptr_cat@PAPAUCSRInGameScene@@PAPAU1@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAUCSRInGameScene@@0@Z
-// INLINE: 007342b0 ??$_Copy_opt@PAPAUCSRInGameScene@@PAPAU1@Urandom_access_iterator_tag@std@@@std@@YAPAPAUCSRInGameScene@@PAPAU1@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 007342f0 ??$_Destroy@PAUCSRInGameScene@@@std@@YAXPAPAUCSRInGameScene@@@Z
-// INLINE: 00734300 ??$_Fill@PAPAUCSRInGameScene@@PAU1@@std@@YAXPAPAUCSRInGameScene@@0ABQAU1@@Z
-// INLINE: 00734320 ??$_Move_cat@PAPAUCSRInGameScene@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAUCSRInGameScene@@@Z
-// INLINE: 00734330 ??$_Copy_backward_opt@PAPAUCSRInGameScene@@PAPAU1@Urandom_access_iterator_tag@std@@@std@@YAPAPAUCSRInGameScene@@PAPAU1@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00734360 ??$_Iter_cat@PAPAUCSRInGameScene@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAUCSRInGameScene@@@Z
-// INLINE: 00734370 ??$_Fill_n@PAPAUCSRInGameScene@@IPAU1@@std@@YAXPAPAUCSRInGameScene@@IABQAU1@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 007343a0 ??$_Unchecked_uninitialized_move@PAPAUCSRInGameScene@@PAPAU1@V?$allocator@PAUCSRInGameScene@@@std@@@stdext@@YAPAPAUCSRInGameScene@@PAPAU1@00AAV?$allocator@PAUCSRInGameScene@@@std@@@Z
-// INLINE: 00734780 ??0?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@XZ
-// INLINE: 00734790 ??D?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEABQAUCSRInGameScene@@XZ
-// INLINE: 007347a0 ??E?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEAAV01@XZ
-// INLINE: 007347b0 ??9?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBE_NABV01@@Z
-// INLINE: 007347d0 ??0?$_Vector_val@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAE@V?$allocator@PAUCSRInGameScene@@@1@@Z
-// INLINE: 007347e0 ??0?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@PAPAUCSRInGameScene@@@Z
-// INLINE: 007347f0 ?max_size@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEIXZ
-// INLINE: 00734800 ?deallocate@?$allocator@PAUCSRInGameScene@@@std@@QAEXPAPAUCSRInGameScene@@I@Z
-// INLINE: 00734810 ??G?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBEHABV?$_Vector_const_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@1@@Z
-// INLINE: 00734820 ??Y?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEAAV01@H@Z
-// INLINE: 00734840 ??$unchecked_copy@PAPAUCSRInGameScene@@PAPAU1@@stdext@@YAPAPAUCSRInGameScene@@PAPAU1@00@Z
-// INLINE: 00734880 ??$_Destroy_range@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@YAXPAPAUCSRInGameScene@@0AAV?$allocator@PAUCSRInGameScene@@@0@@Z
-// INLINE: 00734890 ??$fill@PAPAUCSRInGameScene@@PAU1@@std@@YAXPAPAUCSRInGameScene@@0ABQAU1@@Z
-// INLINE: 007348b0 ??$_Allocate@PAUCSRInGameScene@@@std@@YAPAPAUCSRInGameScene@@IPAPAU1@@Z
-// INLINE: 00734940 ??$_Move_backward_opt@PAPAUCSRInGameScene@@PAPAU1@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@3@@std@@YAPAPAUCSRInGameScene@@PAPAU1@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00734970 ??$_Fill_n@PAPAUCSRInGameScene@@IPAU1@Urandom_access_iterator_tag@std@@@std@@YAXPAPAUCSRInGameScene@@IABQAU1@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 007349a0 ??$_Uninit_move@PAPAUCSRInGameScene@@PAPAU1@V?$allocator@PAUCSRInGameScene@@@std@@U_Undefined_move_tag@3@@std@@YAPAPAUCSRInGameScene@@PAPAU1@00AAV?$allocator@PAUCSRInGameScene@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00734e40 ?begin@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@XZ
-// INLINE: 00734e50 ?end@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@XZ
-// INLINE: 00734e60 ?_Destroy@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAEXPAPAUCSRInGameScene@@0@Z
-// INLINE: 00734e70 ?_Tidy@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAEXXZ
-// INLINE: 00734ea0 ?allocate@?$allocator@PAUCSRInGameScene@@@std@@QAEPAPAUCSRInGameScene@@I@Z
-// INLINE: 00734ec0 ??H?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QBE?AV01@H@Z
-// INLINE: 00734ee0 ??$_Unchecked_move_backward@PAPAUCSRInGameScene@@PAPAU1@@stdext@@YAPAPAUCSRInGameScene@@PAPAU1@00@Z
-// INLINE: 00734f10 ??$_Uninit_fill_n@PAPAUCSRInGameScene@@IPAU1@V?$allocator@PAUCSRInGameScene@@@std@@@std@@YAXPAPAUCSRInGameScene@@IABQAU1@AAV?$allocator@PAUCSRInGameScene@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00734f40 ??$_Uninit_copy@PAPAUCSRInGameScene@@PAPAU1@V?$allocator@PAUCSRInGameScene@@@std@@@std@@YAPAPAUCSRInGameScene@@PAPAU1@00AAV?$allocator@PAUCSRInGameScene@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// INLINE: 00734f70 ??1?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@XZ
-// INLINE: 00734fa0 ?erase@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@V32@@Z
-// INLINE: 00734fe0 ?erase@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@V32@0@Z
-// INLINE: 00735030 ?_Buy@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAE_NI@Z
-// INLINE: 00735080 ??$unchecked_fill_n@PAPAUCSRInGameScene@@IPAU1@@stdext@@YAXPAPAUCSRInGameScene@@IABQAU1@@Z
-// INLINE: 007350b0 ??$unchecked_uninitialized_copy@PAPAUCSRInGameScene@@PAPAU1@V?$allocator@PAUCSRInGameScene@@@std@@@stdext@@YAPAPAUCSRInGameScene@@PAPAU1@00AAV?$allocator@PAUCSRInGameScene@@@std@@@Z
-// INLINE: 00735420 ??0?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE@XZ
-// INLINE: 00735430 ?clear@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEXXZ
-// INLINE: 00735640 ??$unchecked_uninitialized_fill_n@PAPAUCSRInGameScene@@IPAU1@V?$allocator@PAUCSRInGameScene@@@std@@@stdext@@YAXPAPAUCSRInGameScene@@IABQAU1@AAV?$allocator@PAUCSRInGameScene@@@std@@@Z
-// INLINE: 00735670 ??$_Umove@PAPAUCSRInGameScene@@@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAEPAPAUCSRInGameScene@@PAPAU2@00@Z
-// INLINE: 00735de0 ?_Ufill@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAEPAPAUCSRInGameScene@@PAPAU3@IABQAU3@@Z
-// INLINE: 00735e10 ?_Insert_n@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@IAEXV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@IABQAUCSRInGameScene@@@Z
-// INLINE: 00736100 ?insert@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@2@V32@ABQAUCSRInGameScene@@@Z
-// INLINE: 00736150 ?push_back@?$vector@PAUCSRInGameScene@@V?$allocator@PAUCSRInGameScene@@@std@@@std@@QAEXABQAUCSRInGameScene@@@Z
+// INLINE: 00734120 ?size@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEIXZ
+// INLINE: 00734140 ??A?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEAAPAVCSRInGameScene@@I@Z
+// INLINE: 00734150 ?capacity@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEIXZ
+// INLINE: 00734180 ??0?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@XZ
+// INLINE: 00734190 ??C?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEPBQAVCSRInGameScene@@XZ
+// INLINE: 007341a0 ??E?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEAAV01@XZ
+// INLINE: 007341b0 ??8?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 007341d0 ?_Xlen@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@KAXXZ
+// INLINE: 00734230 ??0?$allocator@PAVCSRInGameScene@@@std@@QAE@ABV01@@Z
+// INLINE: 00734240 ??0?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@PAPAVCSRInGameScene@@@Z
+// INLINE: 00734250 ?max_size@?$allocator@PAVCSRInGameScene@@@std@@QBEIXZ
+// INLINE: 00734260 ??G?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEHABV01@@Z
+// INLINE: 00734270 ??Y?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 00734290 ??$_Iter_random@PAPAVCSRInGameScene@@PAPAV1@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVCSRInGameScene@@0@Z
+// INLINE: 007342a0 ??$_Ptr_cat@PAPAVCSRInGameScene@@PAPAV1@@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAPAVCSRInGameScene@@0@Z
+// INLINE: 007342b0 ??$_Copy_opt@PAPAVCSRInGameScene@@PAPAV1@Urandom_access_iterator_tag@std@@@std@@YAPAPAVCSRInGameScene@@PAPAV1@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007342f0 ??$_Destroy@PAVCSRInGameScene@@@std@@YAXPAPAVCSRInGameScene@@@Z
+// INLINE: 00734300 ??$_Fill@PAPAVCSRInGameScene@@PAV1@@std@@YAXPAPAVCSRInGameScene@@0ABQAV1@@Z
+// INLINE: 00734320 ??$_Move_cat@PAPAVCSRInGameScene@@@std@@YA?AU_Undefined_move_tag@0@ABQAPAVCSRInGameScene@@@Z
+// INLINE: 00734330 ??$_Copy_backward_opt@PAPAVCSRInGameScene@@PAPAV1@Urandom_access_iterator_tag@std@@@std@@YAPAPAVCSRInGameScene@@PAPAV1@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00734360 ??$_Iter_cat@PAPAVCSRInGameScene@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAPAVCSRInGameScene@@@Z
+// INLINE: 00734370 ??$_Fill_n@PAPAVCSRInGameScene@@IPAV1@@std@@YAXPAPAVCSRInGameScene@@IABQAV1@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007343a0 ??$_Unchecked_uninitialized_move@PAPAVCSRInGameScene@@PAPAV1@V?$allocator@PAVCSRInGameScene@@@std@@@stdext@@YAPAPAVCSRInGameScene@@PAPAV1@00AAV?$allocator@PAVCSRInGameScene@@@std@@@Z
+// INLINE: 00734780 ??0?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@XZ
+// INLINE: 00734790 ??D?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEABQAVCSRInGameScene@@XZ
+// INLINE: 007347a0 ??E?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEAAV01@XZ
+// INLINE: 007347b0 ??9?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBE_NABV01@@Z
+// INLINE: 007347d0 ??0?$_Vector_val@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAE@V?$allocator@PAVCSRInGameScene@@@1@@Z
+// INLINE: 007347e0 ??0?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@PAPAVCSRInGameScene@@@Z
+// INLINE: 007347f0 ?max_size@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEIXZ
+// INLINE: 00734800 ?deallocate@?$allocator@PAVCSRInGameScene@@@std@@QAEXPAPAVCSRInGameScene@@I@Z
+// INLINE: 00734810 ??G?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBEHABV?$_Vector_const_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@1@@Z
+// INLINE: 00734820 ??Y?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEAAV01@H@Z
+// INLINE: 00734840 ??$unchecked_copy@PAPAVCSRInGameScene@@PAPAV1@@stdext@@YAPAPAVCSRInGameScene@@PAPAV1@00@Z
+// INLINE: 00734880 ??$_Destroy_range@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@YAXPAPAVCSRInGameScene@@0AAV?$allocator@PAVCSRInGameScene@@@0@@Z
+// INLINE: 00734890 ??$fill@PAPAVCSRInGameScene@@PAV1@@std@@YAXPAPAVCSRInGameScene@@0ABQAV1@@Z
+// INLINE: 007348b0 ??$_Allocate@PAVCSRInGameScene@@@std@@YAPAPAVCSRInGameScene@@IPAPAV1@@Z
+// INLINE: 00734940 ??$_Move_backward_opt@PAPAVCSRInGameScene@@PAPAV1@Urandom_access_iterator_tag@std@@U_Undefined_move_tag@3@@std@@YAPAPAVCSRInGameScene@@PAPAV1@00Urandom_access_iterator_tag@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00734970 ??$_Fill_n@PAPAVCSRInGameScene@@IPAV1@Urandom_access_iterator_tag@std@@@std@@YAXPAPAVCSRInGameScene@@IABQAV1@Urandom_access_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 007349a0 ??$_Uninit_move@PAPAVCSRInGameScene@@PAPAV1@V?$allocator@PAVCSRInGameScene@@@std@@U_Undefined_move_tag@3@@std@@YAPAPAVCSRInGameScene@@PAPAV1@00AAV?$allocator@PAVCSRInGameScene@@@0@U_Undefined_move_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00734e40 ?begin@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@XZ
+// INLINE: 00734e50 ?end@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@XZ
+// INLINE: 00734e60 ?_Destroy@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAEXPAPAVCSRInGameScene@@0@Z
+// INLINE: 00734e70 ?_Tidy@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAEXXZ
+// INLINE: 00734ea0 ?allocate@?$allocator@PAVCSRInGameScene@@@std@@QAEPAPAVCSRInGameScene@@I@Z
+// INLINE: 00734ec0 ??H?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QBE?AV01@H@Z
+// INLINE: 00734ee0 ??$_Unchecked_move_backward@PAPAVCSRInGameScene@@PAPAV1@@stdext@@YAPAPAVCSRInGameScene@@PAPAV1@00@Z
+// INLINE: 00734f10 ??$_Uninit_fill_n@PAPAVCSRInGameScene@@IPAV1@V?$allocator@PAVCSRInGameScene@@@std@@@std@@YAXPAPAVCSRInGameScene@@IABQAV1@AAV?$allocator@PAVCSRInGameScene@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00734f40 ??$_Uninit_copy@PAPAVCSRInGameScene@@PAPAV1@V?$allocator@PAVCSRInGameScene@@@std@@@std@@YAPAPAVCSRInGameScene@@PAPAV1@00AAV?$allocator@PAVCSRInGameScene@@@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// INLINE: 00734f70 ??1?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@XZ
+// INLINE: 00734fa0 ?erase@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@V32@@Z
+// INLINE: 00734fe0 ?erase@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@V32@0@Z
+// INLINE: 00735030 ?_Buy@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAE_NI@Z
+// INLINE: 00735080 ??$unchecked_fill_n@PAPAVCSRInGameScene@@IPAV1@@stdext@@YAXPAPAVCSRInGameScene@@IABQAV1@@Z
+// INLINE: 007350b0 ??$unchecked_uninitialized_copy@PAPAVCSRInGameScene@@PAPAV1@V?$allocator@PAVCSRInGameScene@@@std@@@stdext@@YAPAPAVCSRInGameScene@@PAPAV1@00AAV?$allocator@PAVCSRInGameScene@@@std@@@Z
+// INLINE: 00735420 ??0?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE@XZ
+// INLINE: 00735430 ?clear@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEXXZ
+// INLINE: 00735640 ??$unchecked_uninitialized_fill_n@PAPAVCSRInGameScene@@IPAV1@V?$allocator@PAVCSRInGameScene@@@std@@@stdext@@YAXPAPAVCSRInGameScene@@IABQAV1@AAV?$allocator@PAVCSRInGameScene@@@std@@@Z
+// INLINE: 00735670 ??$_Umove@PAPAVCSRInGameScene@@@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAEPAPAVCSRInGameScene@@PAPAV2@00@Z
+// INLINE: 00735de0 ?_Ufill@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAEPAPAVCSRInGameScene@@PAPAV3@IABQAV3@@Z
+// INLINE: 00735e10 ?_Insert_n@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@IAEXV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@IABQAVCSRInGameScene@@@Z
+// INLINE: 00736100 ?insert@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@2@V32@ABQAVCSRInGameScene@@@Z
+// INLINE: 00736150 ?push_back@?$vector@PAVCSRInGameScene@@V?$allocator@PAVCSRInGameScene@@@std@@@std@@QAEXABQAVCSRInGameScene@@@Z
 // INSTANTIATE: template class std::allocator<CSRInGameScene*>;
-// INLINE: 00734170 ??0?$allocator@PAUCSRInGameScene@@@std@@QAE@XZ
+// INLINE: 00734170 ??0?$allocator@PAVCSRInGameScene@@@std@@QAE@XZ
 // INSTANTIATE: template class ArrayList<SharedWString>;
 // The names of the pictures.
 // INLINE: 00735470 ?Add@?$ArrayList@VSharedWString@@@@QAEHABVSharedWString@@@Z

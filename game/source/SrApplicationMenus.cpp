@@ -25,7 +25,9 @@
 #include "ElementalRenderTargets.h"
 #include "Language.h"
 #include "LiveConnection.h"
+#include "MenuInGame.h"
 #include "MenuScene.h"
+#include "MenuStartScenes.h"
 #include "MoviePlayer.h"
 #include "PCWindow.h"
 #include "ShellData.h"
@@ -178,7 +180,7 @@ void srApplication::RenderMenus()
     }
     if (!m_unknown1D8)
     {
-        CXUISceneManager::s_instance->PrepareDrawing();
+        CXUISceneManager::s_instance->Draw();
         if ((m_state == &s_shellState || m_state == &s_mpShellState) && CXUISceneManager::s_instance->m_lastScene == CSRNullScreen::s_instance)
         {
             Elemental::RenderTargetManager* targets = g_renderTargetManager;

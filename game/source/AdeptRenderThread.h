@@ -11,9 +11,7 @@ class RenderThread : public Generic::TriggeredThread
 {
 public:
     RenderThread();                                                    // 0x004d3070
-    // INLINE: 004d30d0 ??1RenderThread@Adept@@UAE@XZ
-    // INLINE: 004d3190 ??_GRenderThread@Adept@@UAEPAXI@Z
-    virtual ~RenderThread() { CloseHandle(m_doneEvent); }
+    virtual ~RenderThread();                                           // 0x004d30d0
     virtual int Run();                                                 // 0x004d32b0
 
     // Deletes the graphics things that nobody uses any more. The thread may be missing.
