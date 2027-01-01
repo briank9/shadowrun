@@ -1,5 +1,5 @@
-// STATUS: PARTIAL 41.7% (check.py), exact length 7170 B and frame 0x4e4; 124 of 1846 rows differ with exact stack offsets, 98 with offsets masked (reloc-normalized objdump+difflib); no filler
-// Left: two bool stores scheduled at 0x74/0x79 instead of 0xc3/0xca (order 0x17,0x6f now right), msB/shapeB/msA/shapeA spill order, 0x18/0x4c slot swap, x87 operand order in cross_1, vertex loop, rin_11, and blended CoM/cross.
+// STATUS: PARTIAL 77.9% (check.py), exact length 7170 B and frame 0x4e4; 98 of 1846 rows differ with stack offsets masked (the version before, 41.7%, has 142 by the same count); no filler
+// Left: the two bool stores come before the spills of shapeA/msA/shapeB/msB, x87 operand order in cross_1 and cross_2 (normal.z must be loaded before angle.x), rin_11, a few rows in the vertex loop and in blendB.
 // DOES: [Physics] Finds the time inside the step at which two fast moving convex objects first touch, steps forward carefully until the gap closes, refines the moment, and reports contact point, normal and closing speed as a time of impact.
 // NAME: hk4dGskCollideCalcToi
 // FLAGS: /O2 /Gy /GS-
@@ -309,10 +309,12 @@ static __declspec(noinline) hkReal calcSeparatingVelocity(const hkVector4* pt, c
 }
 static __forceinline void initMotion(Motion& m, const hkpAgent3ProcessInput& in)
 {
-    const hkpShape* shapeA = in.m_bodyA->m_shape;
-    const hkpShape* shapeB = in.m_bodyB->m_shape;
-    const hkMotionState* mA = in.m_bodyA->m_motion;
-    const hkMotionState* mB = in.m_bodyB->m_motion;
+    const hkpCdBody& bodyA = *in.m_bodyA;
+    const hkpCdBody& bodyB = *in.m_bodyB;
+    const hkpShape* shapeB = bodyB.m_shape;
+    const hkpShape* shapeA = bodyA.m_shape;
+    const hkMotionState* mB = bodyB.m_motion;
+    const hkMotionState* mA = bodyA.m_motion;
     m.m_msA = mA;
     m.m_msB = mB;
     m.m_radiusSum = shapeB->m_radius + shapeA->m_radius;
@@ -331,21 +333,19 @@ static __forceinline void initMotion(Motion& m, const hkpAgent3ProcessInput& in)
     m.m_invQuad = 1.0f / (m.m_quad + 1.1920928955078125e-7f);
 }
 
-static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a) { const hkReal r = rs; o(0) = r * a.x; o.y = r * a.y; o(2) = r * a(2); o.w = r * a.w; }
+static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a) { hkReal r = rs; o(0) = r * a(0); o(1) = a(1) * r; o(2) = r * a(2); o.w = a.w * r; }
 static __forceinline void blendB(hkVector4& c, const hkVector4& a, const hkVector4& b, hkReal rt) { const hkReal s = 1.0f - rt; c.x = s * a.x + rt * b.x; c(1) = s * a.y + rt * b(1); c.z = s * a(2) + rt * b.z; }
 
 
-static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = a.y * b(2) - a.z * b.y; o.y = a.z * b.x - a.x * b(2); o.z = b.y * a.x - a.y * b.x; o.w = 0.0f; }
-static __forceinline void cross_2(hkVector4& o, const hkVector4& a, const hkVector4& b) { const hkReal nx = a.y * b.z - a.z * b.y; const double ny = a(2) * b.x - a.x * b.z; const hkReal nz = a.x * b.y - a.y * b.x; o.x = nx; o.y = ny; o.z = nz; o.w = 0.0f; }
+static __forceinline void cross_1(hkVector4& o, const hkVector4& a, const hkVector4& b) { o.x = a(1) * b.z - a.z * b.y; o(1) = b.x * a(2) - b.z * a.x; o.z = a.x * b.y - a.y * b.x; o(3) = 0.0f; }
+static __forceinline void cross_2(hkVector4& o, const hkVector4& a, const hkVector4& b) { o(0) = b.z * a(1) - b.y * a(2); o(1) = b.x * a(2) - a(0) * b.z; o(2) = b(1) * a(0) - a(1) * b(0); o.w = 0.0f; }
 static __forceinline hkReal len_3(const hkVector4& v) { return sqrtf((v(1) * v.y) + (v.x * v.x) + (v.z * v.z)); }
 static __forceinline hkReal len_4(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z)); }
 static __forceinline hkReal dot_5(const hkVector4& a, const hkVector4& b) { return a(0) * b(0) + a(1) * b(1) + a(2) * b.z; }
 static __forceinline void rot_6(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal& v0 = v.x; const hkReal& v1 = v.y; const hkReal& v2 = v.z; o.x = v0 * c0.x + v1 * c1.x + v2 * c2.x; o.y = v0 * c0.y + v1 * c1.y + v2 * c2.y; o.z = v0 * c0.z + v1 * c1.z + v2 * c2.z; o.w = 0.0f; }
 static __forceinline void tin_7(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const hkReal v0 = v.x - t.m_translation.x; const hkReal v1 = v.y - t.m_translation.y; const hkReal v2 = v.z - t.m_translation.z; o.x = c0.x * v0 + c0.y * v1 + c0.z * v2; o(1) = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
 static __forceinline void rin_8(hkVector4& o, const hkRotation& t, const hkVector4& v) { hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o(0) = t(0,0) * v0 + t(1,0) * v1 + t(2,0) * v2; o.y = t(0,1) * v0 + t(1,1) * v1 + t(2,1) * v2; o.z = t(0,2) * v0 + t(1,2) * v1 + t(2,2) * v2; o.w = 0.0f; }
-__forceinline void close_9(const hkpGsk& g, const hkVector4& out, hkVector4& p) { if (g.m_dimA == 1) p = g.m_verticesA[0]; else if (g.m_dimB == 1) { const hkVector4& b0 = g.m_verticesBinA[0]; hkReal r = out.w; p.x = b0.x + r * out.x; p.y = b0.y + r * out.y; p.z = b0.z + r * out.z; p.w = b0.w + r * out.w; } else p = g.m_pointA; }
-static __forceinline void trp_10(hkVector4& o, const hkTransform& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); o.x = c2.x * v2 + c1.x * v1 + c0.x * v0 + t.m_translation.x; o(1) = c1.y * v1 + c0(1) * v0 + c2(1) * v2 + t.m_translation.y; o.z = c0.z * v0 + c1.z * v1 + c2.z * v2 + t.m_translation.z; o.w = 0.0f; }
-static __forceinline void rin_11(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkVector4& c0 = t.getColumn(0); const hkVector4& c1 = t.getColumn(1); const hkVector4& c2 = t.getColumn(2); const double v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); o.x = c0.y * v1 + c0.x * v0 + c0.z * v2; o.y = c1.x * v0 + c1.y * v1 + c1.z * v2; o.z = c2.x * v0 + c2.y * v1 + c2.z * v2; o.w = 0.0f; }
+static __forceinline void rin_11(hkVector4& o, const hkRotation& t, const hkVector4& v) { const hkReal v0 = v(0); const double v1 = v.y; const double v2 = v.z; o(0) = t(2,0) * v2 + v1 * t(1,0) + t(0,0) * v0; o.y = t(2,1) * v2 + v1 * t(1,1) + v0 * t(0,1); o.z = v0 * t(0,2) + t(1,2) * v1 + v2 * t(2,2); o.w = 0.0f; }
 static __forceinline hkReal len_12(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z)); }
 static __forceinline hkReal len_13(const hkVector4& v) { return sqrtf((v.x * v.x) + (v.y * v.y) + (v(2) * v.z)); }
 // FUNCTION: 00b13700
@@ -365,21 +365,20 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
 
     const hkpCdBody& bodyA = *in.m_bodyA;
     const hkpCdBody& bodyB = *in.m_bodyB;
-    const hkpShape* shapeA = bodyA.m_shape;
-    const hkpShape* shapeB = bodyB.m_shape;
-    const hkMotionState* msA = bodyA.m_motion;
-    const hkMotionState* msB = bodyB.m_motion;
-
     Motion motion;
     hkpGsk gsk;
     hkTransform tB2;
+    const hkpShape* shapeA = bodyA.m_shape;
+    const hkpShape* shapeB = bodyB.m_shape;
+    const hkMotionState* msA = bodyA.m_motion;
+    gsk.m_10 = 0;
     bool started = false;
     bool done1 = false;
+    const hkMotionState* msB = bodyB.m_motion;
+    const hkReal dt = input->m_stepInfo.m_deltaTime;
+    hkVector4 angA; angA.setMul4(msA->m_swept.m_com1.w * dt, msA->m_deltaAngle);
     motion.m_points = 0;
-    hkReal dt = in.m_input->m_stepInfo.m_deltaTime;
-    hkVector4 angA; angA.setMul4(dt * msA->m_swept.m_com1.w, msA->m_deltaAngle);
-    gsk.m_10 = 0;
-    hkVector4 angB; angB.setMul4(dt * msB->m_swept.m_com1.w, msB->m_deltaAngle);
+    hkVector4 angB; angB.setMul4(msB->m_swept.m_com1.w * dt, msB->m_deltaAngle);
     motion.m_angA = angA;
     motion.m_angB = angB;
     gsk.m_dimA = gskCache.m_dimA;
@@ -517,12 +516,24 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             aTb2.setMulInverseMul(tA2, tB2);
             if (gskOk) {
                 gsk.getClosestFeature(in.m_bodyA->m_shape, in.m_bodyB->m_shape, aTb2, out2);
-                close_9(gsk, out2, pt);
+                if (gsk.m_dimA == 1) pt = gsk.m_verticesA[0];
+                else if (gsk.m_dimB == 1) { const hkReal r = out2(3); pt(0) = gsk.m_verticesBinA[0](0) + r * out2(0); pt.y = gsk.m_verticesBinA[0].y + r * out2.y; pt.z = gsk.m_verticesBinA[0](2) + r * out2.z; pt(3) = gsk.m_verticesBinA[0].w + out2.w * r; }
+                else pt = gsk.m_pointA;
             } else {
                 int i = gsk.m_dimB - 1;
                 do {
                     const hkVector4& v = gsk.m_verticesB[i];
-                    trp_10(gsk.m_verticesBinA[i], aTb2, v);
+                    const hkVector4& c0 = aTb2.getColumn(0);
+                    const hkVector4& c1 = aTb2.getColumn(1);
+                    const hkVector4& c2 = aTb2.getColumn(2);
+                    const hkReal v0 = v(0);
+                    const hkReal v1 = v.y;
+                    const hkReal v2 = v.z;
+                    hkVector4& o = gsk.m_verticesBinA[i];
+                    o(0) = c0.x * v0 + c1.x * v1 + c2.x * v2 + aTb2(0,3);
+                    o(1) = v1 * c1.y + c0(1) * v0 + v2 * c2.y + aTb2(1,3);
+                    o.z = c2(2) * v2 + c1(2) * v1 + v0 * c0.z + aTb2(2,3);
+                    o.w = 0.0f;
                 } while (--i >= 0);
                 hkVector4 nA; rin_11(nA, tA2.getRotation(), lastNormal);
                 FUN_00b064b0(gsk.m_verticesA, gsk.m_verticesBinA, gsk.m_dimA, gsk.m_dimB, nA, pt, out2);
@@ -575,10 +586,10 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         {
             hkReal ts = (toi - mA->m_swept.m_com0.w) * mA->m_swept.m_com1.w;
             hkVector4 c;
-            const hkVector4& a0 = mA->m_swept.m_com0; const hkVector4& b0 = mA->m_swept.m_com1; const hkReal s = 1.0f - ts; c(0) = s * a0.x + ts * b0.x; c.y = s * a0(1) + ts * b0(1); c.z = ts * b0.z + s * a0.z;
+            const hkReal s = 1.0f - ts; const hkVector4& a0 = mA->m_swept.m_com0; const hkVector4& b0 = mA->m_swept.m_com1; c(0) = s * a0.x + ts * b0.x; c(1) = s * a0(1) + ts * b0(1); c(2) = ts * b0.z + s * a0(2);
             hkVector4 r0; r0.setSub4(cp.m_position, c);
             hkVector4 cr;
-            { const hkVector4& an = motion.m_angA; const double nx = an(1) * r0(2) - r0(1) * an(2); const double ny = r0(0) * an(2) - an(0) * r0(2); const double nz = an(0) * r0(1) - an(1) * r0(0); cr(0) = nx; cr(1) = ny; cr(2) = nz; }
+            { const hkVector4& an = motion.m_angA; cr(0) = r0.z * an(1) - r0(1) * an(2); cr(1) = r0.x * an(2) - an.x * r0.z; cr(2) = an(0) * r0(1) - r0.x * an.y; }
             relVel(0) += cr(0); relVel(1) += cr(1); relVel(2) += cr(2);
         }
         {
@@ -587,7 +598,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             blendB(c, mB->m_swept.m_com0, mB->m_swept.m_com1, ts);
             hkVector4 r0; r0.setSub4(cp.m_position, c);
             hkVector4 cr;
-            { const hkVector4& an = motion.m_angB; const double nx = an.y * r0.z - an(2) * r0(1); const double ny = an(2) * r0.x - r0.z * an.x; const double nz = an.x * r0.y - an.y * r0.x; cr(0) = nx; cr.y = ny; cr(2) = nz; }
+            { cr.x = r0.z * motion.m_angB.y - motion.m_angB.z * r0.y; cr(1) = r0(0) * motion.m_angB.z - motion.m_angB(0) * r0(2); cr(2) = r0(1) * motion.m_angB(0) - motion.m_angB(1) * r0(0); }
             relVel(0) -= cr.x; relVel(1) -= cr.y; relVel.z -= cr.z;
         }
         const hkVector4& nn = cp.m_separatingNormal; hkReal projVel = relVel.y * nn.y + relVel(0) * nn(0) + relVel(2) * nn.z;
@@ -601,7 +612,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             mulAngleA(dA, sA, mA->m_deltaAngle);
             hkReal sB = dt * mB->m_swept.m_com1.w;
             hkVector4 dB;
-            const hkVector4& wB = mB->m_deltaAngle; dB.x = sB * wB(0); dB.y = sB * wB.y; dB.z = sB * wB.z; dB.w = sB * wB.w;
+            const hkVector4& wB = mB->m_deltaAngle; dB(0) = wB.x * sB; dB(1) = sB * wB(1); dB.z = sB * wB(2); dB.w = wB(3) * sB;
             motion2.m_angA = dA;
             motion2.m_angB = dB;
             hkVector4 ca; { const hkReal wx = dA.y * cp.m_separatingNormal(2) - dA.z * cp.m_separatingNormal.y; const double wy = dA.z * cp.m_separatingNormal(0) - dA(0) * cp.m_separatingNormal(2); const double wz = dA.x * cp.m_separatingNormal.y - dA(1) * cp.m_separatingNormal.x; ca.x = wx; ca(1) = wy; ca.z = wz; }
