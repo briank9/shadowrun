@@ -4,6 +4,58 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2920: Match 0070f0c0 (sr::Application::RenderFrame)
+
+- A zero passed to a call can join a register that holds zero much further down. Here the `0` of `Finish(0)` joined the zero of the countdown and of the last stores.
+- The cause was an earlier test. `if (jobs && g_game) { Game* game = g_game; ... }` joins them. `if (jobs) { if (Game* game = g_game) { ... } }` gives the same code for the test itself but leaves the `0` as an immediate.
+- So when a register choice looks wrong, also vary the blocks before it, not only the statement itself.
+- cl substitutes a variable that is set once into the expression that uses it. That decides which operand of `old + step` is computed first. A variable set in two equal arms stays a variable.
+- The condition of such a pair matters. Reading the `double` product kept the multiplication in one register and the rounded value in another, like the original. Conditions on other values did not.
+- About 56,000 plain rewordings of the addition did not change its operand order.
+
+## PR 2919: Log hard_2383: loop registers of 008befb0 explained, store order open
+
+- The open registers and both wrong stack slots come from one choice. Of the three x offsets, the original loads only the middle one before the loop and reloads the other two in each pass.
+- As a loop over the columns, cl always keeps the first offset, or the first two, in registers.
+- Writing the three columns out by hand, with the column number in a `float` or `double` variable and x and y going through a pair, gives the exact length and all loop registers of the original.
+- With literal column numbers cl folds `0 - 1`, and the x87 part before the loop changes.
+- How the pair is filled decides the stack slots: plain assignments to a `float[2]` and an inline setter on a struct give different slots for the same registers.
+- Passing the values directly to `Set` gives the original store order but the wrong registers. Going through a pair does the opposite.
+
+Still open: a form that reloads the first offset in the loop and stores it before `i` is converted. The details are in the log line.
+
+## PR 2918: Log hard_2355 and hard_2356: operand order solved, register choice open
+
+- Counting wrong factor pairs is a better search target here than the byte score. For both functions this gave a form with every multiplication and addition in the original order, which the score alone never showed.
+- Those forms score lower than the installed ones (86.2% and 90.7%), because the registers then differ. In the second product cl keeps a different element in a register than the original, which keeps `pose.m[1].x`.
+- In 0096c5f0 the register choice in the second product changes when one read in the first product changes, even though the first product itself is then exact. About 1,400 single changes from that form did not give the original choice.
+- Both functions stop at the same spot, so a common cause outside the accessors is likely.
+- In a sum of two products, the product with the larger `id1 + 2 * id2` comes first. These sums compare modulo 2048, like the ids themselves.
+- Plain `a.m[i].x * b.m[k].x` with `m[i][j]` as target makes the first product of 0096c5f0 byte-exact. No mixed accessors are needed there.
+- A `(double)` cast on one term changes which element gets its number first, so it moves the order of the whole sum.
+
+The full wording of the best forms is in the log lines.
+
+## PR 2917: Log hard_2346 (009e99e0): 99.9% unchanged
+
+- **009e99e0 (cl 13.10):** 101 single rewordings, all 1,758 pairs of the 60 that change the code, and 1,800 random groups of 3 to 5 gave nothing better. The wrong rows of two rewordings mostly add up instead of cancelling, so combining small rewordings is not a good way on.
+- **009e99e0:** reading `pBufR` before `uValid` fixes both reload pairs but puts 8 or more other rows wrong. The two `[ebx+ecx+4]` index orders did not move in any of the about 190 nearest forms.
+
+## PR 2916: Log hard_2358 (00514380): 76.7% unchanged (426 variants)
+
+- **Inside-getter ternary avoids the top regression of inline `t ? t : t`:** wrapping `transforms` in `struct Arr { Matrix* p; int n; Matrix* Data() { return p ? p : 0; } };` lowers `00514380` from `EX=54, NS=53` (`76.7%`) to **`EX=46, NS=45` (`83.6%`, `1281/1281 B`)** and keeps `top=2` exact (`mov ebx, [ecx+0x268]` stays at `023`, unlike inline `base = transforms ? transforms : transforms` which drops it to `top=25`, `EX=48`), while cutting `m22: 12->10`, `m32: 14->3`, `epi: 17->7`. Not installed because `return p ? p : 0;` is filler (`return p;` stays `EX=54`; `if (p) return p; return 0;` emits `1288 B, EX=81`; `return n ? p : 0;` emits `1294 B, EX=72`).
+- **Symbol numbering does not move `c1`/`m02`/`m12`/`m22`/`m32`/`epi`:** 0..31 `const float&` pad scans on both `base` and `arr_t` show all six tail regions stay completely frozen (only `top`, `inv`, and `c0` change).
+- **Root cause of `m02=16` is `xmm1`/`xmm2` swap on `a[0][0]` vs `a[0][1]`:** the original hoists `movss xmm1, [eax]` (`a[0][0]`) into the tail of `m[3][0]` and loads `movss xmm2, [eax+0x4]` (`a[0][1]`) in `m[0][1]`. Both `m02_am1` and `m02_a01_ref` reproduce those exact two load registers, but split `a[0][1]` into a separate reload at `0x386`.
+- **Other diagnostic hits:** `inv_res_m30_all` fixes both Region A (`m[0][0]` before `m[3][1]`) and Region B (`mulsd xmm7, xmm5; movss xmm5, [edx+0x2c]; subsd`) at `1277 B` (`-4 B`); `yz_is_m21` cuts `c0: 10->5` (hoisting `movss xmm2, [eax]` and matching `movss xmm0, [edx+0x14]` at row 176) but raises `c1: 11->31`; `m32_b32_1st` lifts byte score to `81.0%` (`EX=50, epi 17->7`) but adds `b.m[3][2]` first instead of last (rejected).
+- **Flags & accessors:** 11 VS2005 SP1 flag sets (`/O2`, `/Ob1`, `/Ox`, `/MD`, `/GR-`, `/GS-`, `/EHa`, `/GF`, `/Ob2`, `/Oi /Ot`, `/fp:except-`) emit byte-identical `1281 B, EX=54`; `all_am_b_op` (`a.m` + `b[]`) hits `1281 B, EX=97`; `all_a_m_b_m` and `inlined_flat` both grow to `1360 B`; `all_a_op_b_op` drops to `1280 B, EX=142`.
+
+## PR 2915: 00987d80 matches (hard_2357); log hard_2348
+
+- **An own `xor al,al` per exit, with the epilogue after the success path, can mean an inline helper that ends in `if (!Helper(...)) return false; return true;`.** In 00987d80 plain returns, labels, a lock object and one result variable all joined the failing exits. `return Helper(...)` and `bool q = Helper(...)` do not give this layout either.
+- **Where the unlock is written decides whether its `push` moves above the branch.** With `LeaveCriticalSection` in the helper on every exit, the push of the lock address moves above `je` as in the exe. With the unlock left to the caller, the exits are right but the push stays in each arm and the early failures jump into the wrong exit (98.3% of rows, 74.8% of bytes, 1 byte long).
+- **The way out inside the helper matters less:** `break`, `goto` and an own unlock for the early failures gave the same code in most forms. `if (r != 2) { add; unlock; return false; }` before the success path is needed; `if (r == 2)` first puts the blocks in another order.
+- **Remove a barrier before searching:** the old file's barrier hid this. The search started from the plain form.
+
 ## PR 2914: Match 008f7160 (follow camera update)
 
 - The factors of a product are sorted by the number the compiler gives each value. Float values compare modulo 2048, so a value with number 4100 ranks below one with number 1200.
