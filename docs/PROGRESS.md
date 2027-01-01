@@ -78,7 +78,7 @@ Last 7 days: **158 more functions**.
 
 ## Who is working on what
 
-_As of 2027-01-01 07:07 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2027-01-01 07:09 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -86,6 +86,7 @@ _As of 2027-01-01 07:07 UTC (updated with every claim, renew and batch commit; a
 | briank9 | 2: hard_2362, hard_2368 | 15 |
 | FiveDollarBagel | 3: hard_2350, hard_2365, hard_2366 | 0 |
 | burkewm | - | 2 |
+| Bryman360 | 1: hard_2344 | 0 |
 
 ## Latest matches
 
