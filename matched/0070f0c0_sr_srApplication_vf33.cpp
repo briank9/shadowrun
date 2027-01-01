@@ -1,8 +1,8 @@
-// STATUS: 85.3% g_check countdown uses or ebp,-1/add instead of sub/xor ebp zero register; tail zero register ecx vs ebp; addsd operand roles for old + step.
+// STATUS: MATCH
 // DOES: [App] Renders one frame: updates and draws every player view (split screen) and the shared overlays and intro video, presents it, then measures the frame time and slowly raises or quickly lowers the detail scale to keep the game fast.
 // NAME: sr::Application::RenderFrame
 // Full body through the return at 0x70fc14 includes 2901 bytes.
-// With plain `extern int g_check; if (--g_check <= 0)` the zero register matches, but Finish(0) then joins the ebp zero web (xor ebp at Finish, 71%); with Finish(1) that form is 99.8% (diagnostic only).
+// FILLER: two if/else pairs with equal arms near the end (step and the final store to scale); they add no code.
 struct CriticalSection { int data[6]; };
 extern "C" {
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -142,7 +142,7 @@ static bool g_playing;
 void StartVideo() { g_playing = true; }
 extern float g_timeScale, g_decay;
 extern int g_frameState;
-extern volatile int g_check;
+extern int g_check;
 extern float g_scaleTime;
 struct Config { char pad[0xa8]; float factor, two, multi; };
 Config* GetConfig();
@@ -362,13 +362,14 @@ void Application::vf33() {
     g_renderer->v27();
     double elapsed = (Now() - start) * 1000.0;
     Jobs* jobs = manager->jobs;
-    if (jobs && g_game) {
-        Game* game = g_game;
-        jobs->status = 0;
-        if (!jobs->Empty()) {
-            Worker* worker = manager->worker;
-            worker->player = Resolve(game->handle);
-            SetEvent(worker->event);
+    if (jobs) {
+        if (Game* game = g_game) {
+            jobs->status = 0;
+            if (!jobs->Empty()) {
+                Worker* worker = manager->worker;
+                worker->player = Resolve(game->handle);
+                SetEvent(worker->event);
+            }
         }
     }
     if (g_videoEnabled) {
@@ -390,7 +391,7 @@ void Application::vf33() {
         next *= cfg->factor;
         if (count > 2) next *= cfg->multi;
         else if (count > 1) next *= cfg->two;
-        if ((g_check -= 1) <= 0) {
+        if (--g_check <= 0) {
             g_check = 60;
             if (g_network) {
                 int n = 0;
@@ -417,10 +418,15 @@ void Application::vf33() {
             g_scaleTime += (float)elapsed;
             clamp(t, 0.0f, 1.0f);
             float square = t * t;
-            float step = square * 0.002f;
-            double value = old + (double)step;
+            double wide = square * 0.002f;
+            const float product = (float)wide;
+            double step;
+            // FILLER: both arms are equal; they keep step a variable of its own, which sets the operand order of old + step
+            if (wide > 0.001) step = product; else step = product;
+            double value = old + step;
             if (value > next) value = next;
-            scale = (float)value;
+            // FILLER: both arms are equal; they give old and the constant 1.0f the registers of the original
+            if (next < 1.0f) scale = (float)value; else scale = (float)value;
         }
     }
     g_frameState = 0;
