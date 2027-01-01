@@ -1,7 +1,7 @@
-// STATUS: 49.3% frame size exact, 20 bytes longer (8489 of 8469); 332 instruction rows differ with stack slots ignored, 450 with slots (337 and 453 before, same counter)
+// STATUS: 49.3% frame size exact, 20 bytes longer (8489 of 8469); insndiff.py counts 351 wrong rows with stack slots ignored, 455 with slots (361 and 478 before, same counter)
 // DOES: [Movement] Moves a character for one step: works out the wanted speed from the input and the path it follows, asks the physics how far it can go, and places and turns it.
 // left: the original loads cfg from the stack at every use, which leaves edi to info and ebx to proxy after the path block, here cfg and proxy take them; register order of the first rotation; the second rotation; one collector destructor call that the original merges
-// NOTE: not sure of: cfg as a reference to the returned pointer, and the second normalized vector written back into dir (original uses the stack slot of dir)
+// NOTE: not sure of: info and proxy as references to the returned pointers, and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -613,8 +613,8 @@ __declspec(noinline) void Ctrl::Ctrl_ComputeAimParams(float& a, float& b, float&
 void CharCtl::Update(float dt)
 {
     if (g_updateDelay < 5) { g_updateDelay++; return; }
-    Cfg* const& cfg = m_cfgH.Get();
-    Info* info = m_infoH.Get();
+    Cfg* cfg = m_cfgH.Get();
+    Info* const& info = m_infoH.Get();
     Vec3 want;
     {
     Vec3 dir(info->mat.Turned(Vec3(m_cc0, 0.0f, m_cc8)));
@@ -638,7 +638,7 @@ void CharCtl::Update(float dt)
     output.m_inputVelocity.SetZero();
     ud.b248 = 0; ud.b249 = 0; ud.v214.SetZero(); ud.v224.SetZero();
     input.m_userData = &ud;
-    Proxy* proxy = m_proxyH.Get();
+    Proxy* const& proxy = m_proxyH.Get();
     hkCharacterProxy* rb = proxy->m_proxy;
     float a, b, c, dx, dy;
     float speed = cfg->f568;
