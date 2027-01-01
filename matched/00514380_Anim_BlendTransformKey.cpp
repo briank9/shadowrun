@@ -1,4 +1,4 @@
-// STATUS: 76.7% frame, length and calls match; left: invert load order of m[0][0] against m[3][1], last inverse mulsd roles, SSE2 roles in product columns 1 and 2, epilogue scheduling
+// STATUS: 82.4% frame, length and calls match; left: invert load order of m[0][0] against m[3][1], last inverse mulsd roles, SSE2 roles in product columns 1 and 2, epilogue scheduling
 // DOES: [Animation] Stores a new world transform for one bone and also saves the same transform relative to the bone's parent.
 // NAME: Anim_SetBoneWorldTransform
 // The incoming transform is stored in world space. The second array holds
@@ -60,8 +60,8 @@ __forceinline void ComposeRelative(Matrix& product, const Matrix& a, const Matri
     double t121 = a[1][1] * b.m[1][2];
     double t122 = a[1][2] * b.m[2][2];
     product.m[1][2] = t120 + t121 + t122;
-    product.m[2][2] = a[2][1] * b.m[1][2] + a[2][2] * b.m[2][2] + a[2][0] * b.m[0][2];
-    product.m[3][2] = a[3][0] * b.m[0][2] + a[3][1] * b.m[1][2] + a[3][2] * b.m[2][2] + b.m[3][2];
+    product.m[2][2] = a[2][2] * b.m[2][2] + a[2][0] * b.m[0][2] + a[2][1] * b.m[1][2];
+    product.m[3][2] = a[3][0] * b.m[0][2] + a[3][2] * b.m[2][2] + a[3][1] * b.m[1][2] + b.m[3][2];
 }
 
 struct AnimBlendCtx {
