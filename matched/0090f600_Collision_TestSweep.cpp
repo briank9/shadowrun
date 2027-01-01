@@ -1,8 +1,10 @@
-// FUNCTION: 0x0090f600
-// STATUS: 93.9% ability-state test now matches the original jl; jumps.py 0 wrong targets. Left: the hud load of the selected, normal and disabled arms is hoisted above them (the original loads it in each arm, after the color index); `size` lies behind `points` where the original has it at 0x48 in front of them
+// STATUS: MATCH 100% (5348 of 5348 bytes), with two marked fillers: a compiler barrier in Tint and one statement written in both arms of an if
+// FILLER: both emit no code. The barrier keeps cl from moving the hud load of three icon arms above them. The double statement counts as more uses of `size`, which puts its stack slot before `points`
 // NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
 // DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
 #include <math.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
@@ -128,7 +130,10 @@ struct HUDBinding {
     char pad248[0x2a0 - 0x248];
     Color normalText, selectedMissing, normalMissing;
     __declspec(noinline) void Rotate(float, float, Vec2&, Angle);
-    const Color& Tint(int c) { return hud->GetColor(c); }
+    const Color& Tint(int c) {
+        _ReadWriteBarrier(); // FILLER: see above
+        return hud->GetColor(c);
+    }
 
     void DrawSegment(const Vec2&, Angle, bool, bool, const Binding*);
 };
@@ -311,22 +316,25 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
                 }
             }
         }
-        pos.x += (margin.x * ratio.x + size.x) * drawScale.x;
+        if (active) // FILLER: see above, both arms are the same
+            pos.x += (margin.x * ratio.x + size.x) * drawScale.x;
+        else
+            pos.x += (margin.x * ratio.x + size.x) * drawScale.x;
         pos.y += (size.y - markerSize.y * ratio.y + margin.y * ratio.y) * drawScale.y;
         points[0].x = pos.x;
         points[1].x = pos.x + markerSize.x * ratio.x * drawScale.x;
         points[2].x = points[1].x;
         points[3].x = pos.x;
         for (int i = 0; i < nItems; ++i) {
-            points[0].y = points[1].y = pos.y;
-            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
+            points[1].y = points[0].y = pos.y;
+            points[3].y = points[2].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < items.Count(); ++j)
                 items[j]->Draw(points[0], points[1], points[2], points[3], hud, -1);
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nFilled; ++i) {
-            points[0].y = points[1].y = pos.y;
-            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
+            points[1].y = points[0].y = pos.y;
+            points[3].y = points[2].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < abilities.Count(); ++j) {
                 const Color& tint = hud->GetColor(filledColor);
                 abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
@@ -334,8 +342,8 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEntries; ++i) {
-            points[0].y = points[1].y = pos.y;
-            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
+            points[1].y = points[0].y = pos.y;
+            points[3].y = points[2].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < entries.Count(); ++j) {
                 const Color& tint = hud->GetColor(filledColor);
                 entries[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
@@ -343,8 +351,8 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEmpty; ++i) {
-            points[0].y = points[1].y = pos.y;
-            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
+            points[1].y = points[0].y = pos.y;
+            points[3].y = points[2].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < abilities.Count(); ++j) {
                 const Color& tint = hud->GetColor(emptyColor);
                 abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
